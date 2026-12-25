@@ -32,6 +32,14 @@ These parts were held back. They are now on the website, fixed by hand in `data/
     - radio waves have the longest wavelength ticked (1)
     - all electromagnetic waves transfer energy ticked (1)
     - -1 for each additional tick if more than three ticks shown
+- **IG-PH-1P-2306-R-Q4dii**: our copy of the scheme has a garbled note about increasing the length of wire, left out here; please check what it says.
+    - any two from:
+    - weaker magnetic field (1)
+    - moving magnets further apart (1)
+    - using weaker magnets (1)
+    - lower current (1)
+    - decreasing diameter of wire (1)
+    - decrease voltage of supply (1)
 - **IG-PH-1P-2306-Q10a**: answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy.
     - surface of slope: control (1)
     - angle of slope: control (1)

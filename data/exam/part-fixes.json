@@ -70,7 +70,7 @@
  "IG-PH-1P-2101-Q6": {
   "ms": [
    "max 2 marks for each group of points:",
-   "varying temperature: suitable method of heating the ball, e.g. water bath, oven, freezer, or a thermometer / temperature sensor used to measure the temperature (1)",
+   "varying temperature: suitable method of heating the ball, e.g. water bath, oven, freezer, or a thermometer / temperature sensor (and data logger) used to measure the temperature (1)",
    "varying temperature: a second point from this group (1)",
    "control variables: height the ball is dropped from, bouncing surface, or ball dropped from rest each time (allow idea of no force used to drop the ball) (1)",
    "control variables: a second, different control variable (1)",
@@ -174,7 +174,7 @@
  },
  "IG-PH-1P-2206-R-Q5a": {
   "ms": [
-   "coolest to hottest: Betelgeuse, Arcturus, Sun, Sirius, Rigel (allow colours instead of names)",
+   "coolest to hottest: Betelgeuse, Arcturus, Sun, Sirius, Rigel (allow colours instead of names, or a mix of names and colours)",
    "1 star in the correct place (1)",
    "2 stars in the correct places (1)",
    "all stars in the correct places (1)"
@@ -232,10 +232,14 @@
  "IG-PH-1P-2306-R-Q4dii": {
   "ms": [
    "any two from:",
-   "weaker magnetic field / using weaker magnets / moving the magnets further apart (1)",
-   "lower current / decrease voltage of supply (1)",
-   "decreasing diameter of wire (1)"
-  ]
+   "weaker magnetic field (1)",
+   "moving magnets further apart (1)",
+   "using weaker magnets (1)",
+   "lower current (1)",
+   "decreasing diameter of wire (1)",
+   "decrease voltage of supply (1)"
+  ],
+  "check": "our copy of the scheme has a garbled note about increasing the length of wire, left out here; please check what it says"
  },
  "IG-PH-1P-2306-Q10a": {
   "check": "answers worked out by us from the physics and the question's picture: the scheme's own grid isn't in our copy",
@@ -586,8 +590,7 @@
    "any two from:",
    "current heats up the filament (allow higher voltage increases temperature; condone lamp for filament) (1)",
    "resistance changes with temperature (1)",
-   "idea that the change of resistance affects the gradient of the graph (1)",
-   "allow 'increasing resistance decreases current for the same voltage' for the second and third points"
+   "idea that the change of resistance affects the gradient of the graph (1)"
   ]
  },
  "IG-PH-1P-2506-R-Q10b": {
@@ -610,7 +613,21 @@
   ]
  },
  "IG-PH-1P-2406-Q8": {
-  "draw": true
+  "draw": true,
+  "ms": [
+   "any six from:",
+   "ray A is refracted and changes direction (1)",
+   "ray B is refracted and changes direction (1)",
+   "correctly measured angle of incidence for either ray, 34 to 38° for A, 58 to 62° for B (1)",
+   "correctly calculated angle of refraction for either ray, expect 24 to 28° for A, 39 to 42° for B, ecf (1)",
+   "water and air have different (optical) densities (1)",
+   "light travels slower in water than air (allow the reverse argument) (1)",
+   "TIR does not happen because water is more optically dense than air (1)",
+   "max 1 from the first two points if either ray is refracted the wrong way"
+  ],
+  "accepted": [
+   "refraction shown on diagram"
+  ]
  },
  "IG-PH-2P-2201-Q6bi": {
   "drop_figs": [

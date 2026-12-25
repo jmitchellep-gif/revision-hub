@@ -667,3 +667,7 @@ nav h2{font-size:16px}
 /* a long key idea name on the way-back button wraps rather than run off a narrow column (the review, 24 Dec) */
 .mfoot .btn,.acts .btn{max-width:100%;white-space:normal;text-align:center}
 .mfoot.haswhy{flex-wrap:wrap}.mfoot.haswhy .why{flex:1 0 100%;min-width:0;margin:0 0 8px}.why .whyseg{width:100%;box-sizing:border-box}
+/* a single question with the drawing tools puts four buttons in the phone's tool bar (a paper hides Specification): they share the width */
+@media (max-width:600px){body.has-toolrail .toolrail{padding-left:3px;padding-right:3px;gap:0}body.has-toolrail .toolrail>button{flex:1 1 auto;min-width:0;gap:3px;padding:0 2px}}
+@media (min-width:1000px){.qsplit.drawright{grid-template-columns:minmax(260px,.75fr) minmax(0,1.5fr)}}
+@media (min-width:1000px){.qsplit.drawright .aside .fitbox>.qtext .qfig img{max-height:calc(100vh - var(--qtop, 220px) - 170px)}}

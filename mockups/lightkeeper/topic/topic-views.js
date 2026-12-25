@@ -188,7 +188,7 @@ function glueOps(h){ var n = 0; return String(h).replace(/&nbsp;=&nbsp;/g, " = "
     .replace(/ =&nbsp;((?:<span class="nobr">[^<]*<sup>[^<]*<\/sup><\/span>|[^\s<>;,&])+)/g, ' <span class="nobr">=&nbsp;$1</span>')
     .replace(/<\/span>([;,])/g, "$1</span>"); }   // a clause's ; stays with its equation
 function msName(p, i){ var f = (window.COSMOS_ONFIG || {})[p.id]; return f && f.ms ? f.ms[i] || "" : ""; }
-function cleanPoint(t){ return String(t).replace(/(^|[\s(:,])-(?=\d)/g, "$1−").replace(/\s*(?:^|(?<=[^\d.]))\(\d\)\s*$/, "").replace(/^MP\d+[.:)]?\s*/i, ""); }
+function cleanPoint(t){ return String(t).replace(/\bPOT error\b/g, "power of ten error").replace(/(^|[\s(:,])-(?=\d)/g, "$1−").replace(/\s*(?:^|(?<=[^\d.]))\(\d\)\s*$/, "").replace(/^MP\d+[.:)]?\s*/i, ""); }
 function maxMarks(p){ return p.marks; }
 // A scheme line ending "(1)" is a mark point. Other lines ("any two from:", "ignore ...", "e.g. ...") are the
 // examiners' notes: shown, never ticked. A part with no "(1)" lines at all keeps every line tickable.
@@ -447,10 +447,13 @@ function renderPart(s, pid){
   // a part measured or drawn on its picture gets the ruler, protractor and pen here too (25 Dec), drawing until the answer is in
   SOLO = soloTools(p) ? {q: p.id.replace(/(Q\d+).*/, "$1"), lock: !!st.committed} : null;
   $("#main").innerHTML = h;
+  // drawing on a picture beside the question (plotting a graph): that column gets the room, so the squares are big enough
+  var qs = $(".qsplit"); if (SOLO && !SOLO.lock && qs && document.querySelector(".qsplit .aside .qfig img")) qs.classList.add("drawright");
   fitSplit();
   if (SOLO){ // a picture shown in an earlier part and again in this one is drawn on once, where this part shows it
     var seen = {}; [].slice.call(document.querySelectorAll("#main .qsplit .qfig img")).reverse().forEach(function(im){ var k = im.getAttribute("src"); if (seen[k]) im.closest(".qfig").style.display = "none"; seen[k] = 1; });
-    pcase(true); if (SOLO.lock && PEN.tool) penSet(null); drawAll(); }
+    // once the answer is in, the tools and the ruler and protractor go away; the drawing stays on the picture
+    if (SOLO.lock) pcase(false); else pcase(true); drawAll(); }
   [".qside", ".aside"].forEach(function(k, j){ var e = $(k); if (e) e.scrollTop = keep[j]; });
   if (window.innerWidth < 1000){ var su = st.sure ? $(".mfoot .sure") : mcq && st.committed ? $(".abox .acts") : null; if (su && stage && !kept || su && st.sure) su.scrollIntoView({block: "center"}); }
   // sizes are only known once the pictures and fonts have loaded (or after 1.2 s: lazy pictures out of view never do)
@@ -468,6 +471,9 @@ function renderPart(s, pid){
   var fx = $("[data-fix]"); if (fx) fx.addEventListener("input", function(){ st.fix = fx.value; st.fixSaved = false; });
 }
 var PART_KEY = "", RENDERS = 0, SOLO = null;
+// a picture given the paper's width but held to a height by its column would be squashed: it keeps its shape instead
+function keepShape(){ document.querySelectorAll(".qsplit .qfig img").forEach(function(im){ if (!im.naturalWidth || !im.style.width || im.style.width === "auto") return;
+  if (Math.abs(im.clientWidth / im.clientHeight - im.naturalWidth / im.naturalHeight) > 0.03) im.style.width = "auto"; }); }
 function soloTools(p){ return !!(p.meas || p.draws || onPaper(p)) && /\[\[fig:/.test([p.stem, p.text].concat((p.prev || []).map(function(q){ return q.text; })).join(" ")); }
 // a formula on its own line shrinks to fit a narrow column rather than break (never below 14px; then it may scroll)
 /* ---------- answers written in place: on a picture, in a sentence's gap, in an empty table cell or a nuclear equation's box ----------
@@ -659,7 +665,7 @@ window.addEventListener("resize", fitPage);
 // laptops: a long question moves left when the set-up leaves room; a long answer box gives up height if the question is cut;
 // on moving to marking, the left column shows the question and, above all, the student's own answer; wide tables tighten
 function arrange(toMark, ready){
-  fitEqs(); fitSplit();
+  fitEqs(); fitSplit(); keepShape();
   if (window.innerWidth >= 1000){
     document.querySelectorAll(".qsplit .qtab").forEach(function(t){ if (t.scrollWidth > t.parentElement.clientWidth + 1) t.classList.add("tight"); });
     var qs = $(".qside"), aq = $(".fitbox>.qtext:not(.moved)");
@@ -1413,7 +1419,7 @@ document.addEventListener("keydown", function(e){ if (document.querySelector(".m
    is resized). Scales are real; the numbers, the grip and the ruler's length are kept big enough to read and use on a phone. */
 var INST = {
   ruler: {name: "Ruler", make: function(k){ var fs = Math.max(3.6, 13 / k), us = Math.max(2.8, 12 / k), gr = Math.max(5, 22 / k), h = Math.max(20, fs + 12),
-      cm = Math.max(5, Math.min(15, Math.floor(((Math.min(innerWidth, 1200) - 24) / k - 10 - 2 * gr - 4) / 10))), L = cm * 10, w = L + 10 + 2 * gr + 4;
+      cm = Math.max(5, Math.min(15, Math.floor((((INST_ROOM || Math.min(innerWidth, 1200)) - 24) / k - 10 - 2 * gr - 4) / 10))), L = cm * 10, w = L + 10 + 2 * gr + 4;
       var s = '<rect class="ib" x="0.5" y="0.5" width="' + (w - 1) + '" height="' + (h - 1) + '" rx="1.5"/>';
       for (var i = 0; i <= L; i++){ var x = 5 + i, l = i % 10 ? (i % 5 ? 2.5 : 4) : 6; s += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + l + '"/>'; if (!(i % (fs > 7 ? 20 : 10))) s += '<text x="' + x + '" y="' + (7 + fs) + '" style="font-size:' + fs + 'px">' + i / 10 + '</text>'; }
       var gx = L + 10 + gr, gy = h / 2;
@@ -1426,6 +1432,9 @@ var INST = {
           s += lab(R - 6.5 - fo * 0.5, fo, t, '') + (inner ? lab(R - 8 - fo - fi * 0.5, fi, 180 - t, ' class="in"') : ''); } }
       var ga = 55 * Math.PI / 180, gd = Math.min(24, R - 16 - fo - (inner ? fi : 0) - gr);   // the grip sits off the 90° line, clear of a normal drawn there
       return {w: 106, h: 61, ox: 53, oy: 53, svg: s + '<line x1="3" y1="53" x2="103" y2="53"/><line x1="53" y1="47" x2="53" y2="53"/><circle class="ic" cx="53" cy="53" r="1.2"/>' + grip(53 + gd * Math.cos(ga), 53 - gd * Math.sin(ga), gr)}; }}};
+// on a single question the ruler fits the column its picture is in, so it never lies over the answer box
+var INST_ROOM = 0;
+function instRoom(im){ var c = SOLO && im && im.closest(".qside, .aside"); INST_ROOM = c ? c.getBoundingClientRect().width : 0; return c ? c.getBoundingClientRect() : null; }
 function grip(x, y, r){ return '<circle class="ig" data-turn cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + r.toFixed(2) + '"/><path class="igi" d="M' + (x - r * 0.5).toFixed(2) + ' ' + (y - r * 0.36).toFixed(2) + 'a' + (r * 0.6).toFixed(2) + ' ' + (r * 0.6).toFixed(2) + ' 0 1 1 0 ' + (r * 0.72).toFixed(2) + '" style="stroke-width:' + (r * 0.14).toFixed(2) + 'px"/>'; }
 function pics(){ return [].slice.call(document.querySelectorAll("#main .dfig img")).filter(function(im){ return im.offsetParent && im.naturalWidth; }); }
 function kOf(im){ return contentRect(im).width / im.naturalWidth * DPI / 25.4; }   // screen px per mm of the paper
@@ -1439,9 +1448,9 @@ function instOn(t, again){ var top = topBar();
   var v = L.filter(function(v){ return v.im.closest(".dfig").dataset.draw === PEN.last; })[0] || L[0];
   if (!v){ var near = pics().sort(function(a, b){ var ra = contentRect(a), rb = contentRect(b); return Math.abs(ra.top + ra.height / 2 - innerHeight / 2) - Math.abs(rb.top + rb.height / 2 - innerHeight / 2); })[0];
     if (!near || again) return; near.scrollIntoView({block: "center"}); return instOn(t, true); }   // none in view: the nearest picture comes into view
-  var k = kOf(v.im), D = INST[t].make(k), r = contentRect(v.im);
+  var cr = instRoom(v.im), k = kOf(v.im), D = INST[t].make(k), r = contentRect(v.im);
   var x = t === "ruler" ? v.l + Math.min(v.w * 0.06, 30) : (v.l + v.r) / 2, y = t === "ruler" ? Math.min(v.t + (v.b - v.t) * 0.5, v.b - D.h * k) : Math.min(v.b - 8 * k, Math.max(v.t + 53 * k, v.t + (v.b - v.t) * 0.8));
-  x = Math.min(x, railLeft() - (D.w - D.ox) * k); x = Math.max(x, 6 + D.ox * k); y = Math.max(y, top + 4 + D.oy * k);   // clear of the tool rail and the timer bar
+  x = Math.min(x, railLeft() - (D.w - D.ox) * k); if (cr) x = Math.min(x, cr.right - 4 - (D.w - D.ox) * k); x = Math.max(x, 6 + D.ox * k); y = Math.max(y, top + 4 + D.oy * k);   // clear of the tool rail and the timer bar
   var st = PEN.inst[t] = {t: t, on: v.im.closest(".dfig").dataset.draw, im: v.im, rx: (x - r.left) / r.width, ry: (y - r.top) / r.height, a: 0, k: 0};
   var el = st.el = document.createElement("div"); el.className = "inst i-" + t; el.dataset.inst = t; el.tabIndex = 0; el.setAttribute("role", "img"); el.setAttribute("aria-label", INST[t].name);
   instLayer().appendChild(el); instPlace(t);
@@ -1464,7 +1473,7 @@ function instLayer(){ var l = document.querySelector(".instlayer"); if (!l){ l =
   l.style.height = document.documentElement.scrollHeight + "px"; return l; }
 function instPlace(t){ var st = PEN.inst[t], im = picOf(st); instLayer(); st.el.hidden = !im; if (!im) return; st.im = im;
   var r = contentRect(im), k = kOf(im); st.x = scrollX + r.left + st.rx * r.width; st.y = scrollY + r.top + st.ry * r.height;
-  if (Math.abs(k - st.k) > 1e-3){ st.k = k; st.D = INST[t].make(k); st.el.innerHTML = '<svg viewBox="0 0 ' + st.D.w + ' ' + st.D.h + '" aria-hidden="true">' + st.D.svg + '</svg>'; }
+  instRoom(im); if (Math.abs(k - st.k) > 1e-3 || st.room !== INST_ROOM){ st.k = k; st.room = INST_ROOM; st.D = INST[t].make(k); st.el.innerHTML = '<svg viewBox="0 0 ' + st.D.w + ' ' + st.D.h + '" aria-hidden="true">' + st.D.svg + '</svg>'; }
   // a picture scrolled out of its column (a single question's set-up scrolls on its own) takes its instrument with it
   var col = im.closest(".qside, .aside"), cr = col && col.getBoundingClientRect(), vy = st.y - scrollY;
   if (cr && (vy < cr.top || vy > cr.bottom)){ st.el.hidden = true; return; }

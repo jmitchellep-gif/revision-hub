@@ -132,6 +132,8 @@ def fixes(blocks, parts):
             continue
         if "ms" in f:
             p["ms"] = list(f["ms"])
+        if "accepted" in f:
+            p["accepted"] = list(f["accepted"])
         if "note_last" in f:
             assert p["ms"][-1].lower().startswith(f["note_last"].lower()), pid
             p["ms"][-1] = PT.sub("", p["ms"][-1]).rstrip()
