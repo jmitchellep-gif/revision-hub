@@ -146,7 +146,7 @@
       ]); },
       meter(r) { return from(r, 'S3.4-meter', [
         ['How is an ammeter connected?', [['In series with the component'], ['In parallel with the component', 'That is how a voltmeter goes'], ['In parallel with the battery', 'An ammeter goes in series with the component'], ['Across the switch', 'An ammeter goes in series with the component']]],
-        ['How is a voltmeter connected?', [['In parallel with the component'], ['In series with the component', 'That is how an ammeter goes'], ['In parallel with the switch', 'That measures the voltage across the switch, not the component'], ['In series with the battery', 'That is how an ammeter goes']]],
+        ['How is a voltmeter connected to measure a component\'s voltage?', [['In parallel with the component'], ['In series with the component', 'That is how an ammeter goes'], ['In parallel with the switch', 'That measures the voltage across the switch, not the component'], ['In series with the battery', 'That is how an ammeter goes']]],
         ['In a series circuit, an ammeter moves to the other side of a lamp. Its reading…', [['stays the same'], ['goes up', 'The current is the same all round a series circuit'], ['goes down', 'The current is the same all round a series circuit'], ['drops to zero', 'The circuit is still complete']]],
         ['What should an ammeter read before the circuit is switched on?', [['Zero'], ['The current you expect', 'No current flows yet: it should read zero'], ['A small reading, as it warms up', 'A reading with no current is a zero error'], ['Whatever it read last time', 'No current flows yet: it should read zero']]]
       ]); },
@@ -191,7 +191,7 @@
       },
       many(r) {
         if (r() < 0.5) {
-          const t = pick(r, [1.42, 1.25, 0.86, 1.6]), n = pick(r, [10, 20]), tot = r2(t * n);
+          const t = pick(r, [1.42, 1.25, 0.86, 1.64]), n = pick(r, [10, 20]), tot = r2(t * n);
           return typed('S3.5-many', (n === 10 ? 'Ten' : 'Twenty') + ' swings of a pendulum take ⟦' + tot.toFixed(1) + ' s⟧. Find the time for one swing.', 's', t,
             [['one swing', 'total time ÷ ' + n], ['one swing', tot.toFixed(1) + ' ÷ ' + n], ['one swing', num(t) + ' s']], { key: 'pe' + t + n, group: 'pendulum' });
         }
