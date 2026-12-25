@@ -975,10 +975,13 @@ function reviewClick(e){
   if (e.target.closest("[data-ready]") && !e.target.closest("[data-start]")){ readyCard(); return; }
   if (e.target.closest("[data-start]")){ var rc = document.getElementById("readyCard"); if (rc) rc.classList.remove("open"); RV.started = Date.now(); RV.endAt = RV.started + reviewSecs() * 1000; RV.pauseMs = 0; if (RV.test && TEST.untimed) RV.off = RV.everOff = true; renderReviewTest(); window.scrollTo(0, 0); return; }
   if (e.target.closest("[data-gwhy]")){ RV.why = !RV.why; keepScroll(renderReviewResults); return; }
-  if ((t = e.target.closest("[data-submit]"))){   // parts left unanswered: the button says how many, and a second press submits
+  if ((t = e.target.closest("[data-submit]"))){   // parts left unanswered: a card says how many before it is handed in (John, 25 Dec)
     readReview(); var left = unanswered();
-    if (left && !t.hasAttribute("data-sure")){ t.setAttribute("data-sure", ""); t.textContent = "Submit with " + left + " not answered"; return; }
-    submitReview(); return; }
+    if (!left || RV.kind !== "paper" && t.hasAttribute("data-sure")){ submitReview(); return; }
+    if (RV.kind !== "paper"){ t.setAttribute("data-sure", ""); t.textContent = "Submit with " + left + " not answered"; return; }
+    var of = RV.B.reduce(function(n, b){ return n + b.part.marks; }, 0), tm = triedMarks();
+    if (RV.over && !RV.everOff && tm * 10 >= of){ submitReview(); return; }   // time ran out: blanks score 0, no question
+    finishCard(left, tm, of); return; }
   if (!RV) return;
   if (!RV.submitted && RV.started){
     if (e.target.closest("[data-pause]")){ readReview(); RV.paused = true; RV.everPaused = true; RV.pausedAt = Date.now(); RV.pauseY = scrollY; clearTimeout(RV.timer); keepScroll(renderReviewTest); return; }
@@ -1143,6 +1146,7 @@ function renderPaperResults(got, of, open){
   var gr = open || nog ? '' : gradeFor(got, of);
   var gbox = nog ? '' : open ? '<div class="stat"><b>–</b><span>grade, once you have marked your answers</span></div>'
     : '<div class="stat grade"><b>' + esc(gr) + '</b><span>estimated grade</span>' + (flags.length || sm ? '<span class="gflags">' + flags.concat(sm ? ['you marked ' + sm + ' of ' + RV.B.length + ' parts yourself'] : []).map(function(f){ return '<span>' + esc(f) + '</span>'; }).join("") + '</span>' : '') + '</div>';
+  if (!open && !RV.saved){ if (!none){ savePaper(); lostSaveAll(); } RV.saved = true; keepPaper(); }
   var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + ': your results</h1><div class="pts">' + timeLine() + '</div></div></div>' +
     '<section class="box">' + (none && !open ? '' : '<div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks' + (open ? ' so far' : '') + '</span></div><div class="stat"><b>' + pc + '%</b><span>' + (open ? 'so far' : 'of the marks') + '</span></div>' + gbox + '</div>') +
     (open ? '<p>' + open + (open === 1 ? ' answer' : ' answers') + ' to mark. The clock has stopped.</p><div class="acts"><button class="btn main" data-firstmark>Start marking</button></div>'
@@ -1150,8 +1154,7 @@ function renderPaperResults(got, of, open){
           : few ? '<p>Fewer than half the marks were answered, so this paper has no grade and doesn\u2019t count in your average exam grade.</p><p class="saved">' + ic("tick") + 'Saved</p>'
           : nog ? '<p class="saved">' + ic("tick") + 'Saved</p>' : '<p class="gnote">This grade is an estimate, based on an average of past grade boundaries. ' + (RV.whole ? 'Your real grade depends on both papers and on that year\'s boundaries.' : 'Your real grade depends on whole papers.') + ' <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
             '<p class="saved">' + ic("tick") + 'Saved</p>') +
-    '</section>' + paperBody(true) + endBox(open, none ? 'Nothing answered' : '<b>' + got + ' / ' + of + '</b> marks · ' + pc + '%' + (gr ? ' · estimated grade ' + esc(gr) : ''));
-  if (!open && !RV.saved){ if (!none){ savePaper(); lostSaveAll(); } RV.saved = true; keepPaper(); }
+    asideHTML() + '</section>' + paperBody(true) + endBox(open, none ? 'Nothing answered' : '<b>' + got + ' / ' + of + '</b> marks · ' + pc + '%' + (gr ? ' · estimated grade ' + esc(gr) : ''));
   $("#main").innerHTML = h;
 }
 // a finished paper, saved as the hub reads it (agreed with the hub thread, 23 Dec): ordinary "Topic review" rows, one
@@ -1211,16 +1214,16 @@ document.addEventListener("click", function(e){ var t = e.target.closest("[data-
     if (RV.lostSaved) lostPut([{part: b.part.id, star: b.part.star, why: why, by: "student"}]); return; }
   var x = lostOf(pid); lostPut([{part: pid, star: x ? x.star : (box.dataset.star || ""), why: why, by: "student"}]); });
 function paperPart(){ var of = RV.B.reduce(function(n, b){ return n + b.part.marks; }, 0);
-  return "Paper " + RV.id + " " + (RV.everOff ? "untimed" : RV.everPaused ? "paused" : "timed") + (RV.over && !RV.everOff ? " late" : "") + (tooFew(of) ? " few" : ""); }
+  return "Paper " + RV.id + " " + (RV.everOff ? "untimed" : RV.everPaused ? "paused" : "timed") + (RV.over && !RV.everOff ? " late" : "") + (tooFew(of) ? " few" : RV.early ? " early" : ""); }
 function savePaper(){
-  var t = Date.now(), part = paperPart(), by = {}, got = 0, of = 0;
+  var t = Date.now(), part = paperPart(), by = {}, got = 0, of = 0; RV.sit = "pp-" + t.toString(36); RV.flag = / (few|early)$/.test(part);
   RV.B.forEach(function(b){ var p = b.part, auto = !!(p.opts.length || b.auto), r = by[p.star] = by[p.star] || {a: [0, 0, []], s: [0, 0, []]}, x = auto ? r.a : r.s;
     var g = p.opts.length ? (b.pick === p.key ? p.marks : 0) : marksFor(p, b.ticks);
     x[0] += g; x[1] += p.marks; var av = ansOf(p, b.pick, b.fin); x[2].push(av === undefined ? [p.id, g, p.marks] : [p.id, g, p.marks, av]); got += g; of += p.marks; });
   Object.keys(by).forEach(function(star){ [["a", true], ["s", false]].forEach(function(k){ var x = by[star][k[0]]; if (!x[1]) return;
     saveResult({id: "pp-" + t.toString(36) + "-" + star + (k[1] ? "a" : "s"), t: t, star: star, kind: "Topic review", part: part, auto: k[1], got: x[0], of: x[1], parts: x[2].slice(0, 40), date: today()}); }); });   // parts: [id, got, of], for the core skills
   // a copy for the demo pages, which list a paper's latest result (the hub works it out from the rows above)
-  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, name: RV.title, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: RV.test && !(window.CosmosTest && CosmosTest.grade()) || of < GRADED || tooFew(of) ? null : gradeFor(got, of), counts: !tooFew(of), route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
+  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, name: RV.title, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: RV.test && !(window.CosmosTest && CosmosTest.grade()) || of < GRADED || tooFew(of) ? null : gradeFor(got, of), counts: !tooFew(of), few: tooFew(of), sit: RV.sit, route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
 }
 document.addEventListener("input", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a],[data-b]")){ readReview(); keepPaper(); } });
 document.addEventListener("change", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a]")){ readReview(); keepPaper(); } });
@@ -1230,7 +1233,7 @@ function whoNow(){ try { return (typeof SITE_WHO !== "undefined" && SITE_WHO) ||
 var PKEY = "lk-paper-now-" + SLUG + (whoNow() ? "-" + whoNow() : "");
 function openList(fn){ try { var l = JSON.parse(localStorage.getItem("lk-papers-open")) || []; l = fn(l.filter(function(x){ return x.key !== PKEY; })); localStorage.setItem("lk-papers-open", JSON.stringify(l.slice(0, 20))); } catch (e) {} }
 // a topic review in progress (or marked but not yet saved) lasts through a reload, with the same questions drawn
-var VKEY = "lk-review-now-" + SLUG, RVF = ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took"];
+var VKEY = "lk-review-now-" + SLUG, RVF = ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took", "early"];
 function keepReview(){ try {
   if (!RV.started || RV.saved){ sessionStorage.removeItem(VKEY); return; }
   var k = {total: RV.total, mins: RV.mins, A: RV.A.map(function(a){ return [a.item.id, a.vi, a.order, a.resp, a.star]; }),
@@ -1251,10 +1254,10 @@ function keepPaper(){ if (!RV || RV.viewOnly) return; if (RV.kind !== "paper"){ 
   if (!RV.started || RV.saved){ localStorage.removeItem(PKEY); sessionStorage.removeItem(PKEY); openList(function(l){ return l; }); return; }
   openList(function(l){ return [{key: PKEY, id: RV.id, name: RV.title, href: location.pathname + location.search + (location.hash || "#paper"), who: whoNow(), started: RV.started, paused: !!RV.paused, marking: !!RV.submitted}].concat(l); });
   localStorage.setItem(PKEY, JSON.stringify(paperRec())); } catch (e) {} }
-function paperRec(){ return {id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took, y: RV.y,
+function paperRec(){ return {id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took, y: RV.y, early: RV.early, sit: RV.sit, flag: RV.flag, saved: RV.saved,
     b: RV.B.map(function(b){ return [b.ans, b.fin, b.pick, b.ticks, b.done, b.auto, b.why || "", !!b.wby, !!b.blank]; })}; }
 function resumePaper(key){ try { var k = JSON.parse(key ? localStorage.getItem(key) : localStorage.getItem(PKEY) || sessionStorage.getItem(PKEY)); if (!k || !paperDef() || k.id !== paperDef().id) return null;
-  var r = buildPaper(); ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took", "y"].forEach(function(f){ r[f] = k[f]; });
+  var r = buildPaper(); ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took", "y", "early", "sit", "flag", "saved"].forEach(function(f){ r[f] = k[f]; });
   r.B.forEach(function(b, i){ var v = k.b[i] || []; b.ans = v[0] || ""; b.fin = v[1] || ""; b.pick = v[2] || null; b.ticks = v[3] || {}; b.done = !!v[4]; b.auto = !!v[5]; b.why = v[6] || ""; b.wby = !!v[7]; b.blank = !!v[8]; }); return r; } catch (e) { return null; } }
 window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); keepPaper(); }
@@ -1687,4 +1690,49 @@ function joinAll(){
   else if (JONE){ var f = joinFig(document.getElementById("main"), JONE.p); if (f) joinMount(f, JONE.p, JONE.st, !!JONE.st.committed, JONE.change); }
 }
 var JONE = null;
+
+/* ---------- Handing in a paper with parts left (John, 25 Dec: "What we don't want to do is have them answer 1 or 2, have
+   to go off somewhere and thus kind of record that as a mark") ----------
+   Leaving a paper keeps it, paused, and nothing is saved. Handing it in with parts blank asks first: with under half the
+   marks answered, "Have you finished?" (Not yet keeps it paused); otherwise how many are left. A paper handed in early with
+   blanks is saved as " early", one with under half answered as " few"; only those can later be set aside as Not finished,
+   so a real low mark always counts (docs/hub.md "Papers not finished"). Time running out asks nothing, unless almost nothing
+   was answered. */
+function finishCard(left, tm, of){
+  var m = document.getElementById("finCard"), few = tm * 2 < of, what = RV.test ? "test" : "paper";
+  if (!m){ m = document.createElement("div"); m.id = "finCard"; m.className = "modal"; document.body.appendChild(m);
+    m.addEventListener("click", function(e){ var t = e.target.closest("[data-fin-go]");
+      if (t){ m.classList.remove("open"); RV.early = !RV.over || RV.everOff; submitReview(); return; }
+      if (e.target === m || e.target.closest("[data-fin-no]")){ m.classList.remove("open");
+        var p = e.target.closest("[data-fin-no]") && m.dataset.few && document.querySelector("#main [data-pause]"); if (p) p.click(); } });
+    document.addEventListener("keydown", function(e){ if (!m.classList.contains("open")) return; if (e.key === "Escape") m.classList.remove("open");
+      if (e.key === "Tab"){ var f = [].slice.call(m.querySelectorAll("button")), i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); } }); }
+  m.dataset.few = few ? "1" : "";
+  var n = left + (left === 1 ? " part" : " parts");
+  m.innerHTML = '<div class="mbox finbox" role="dialog" aria-modal="true" aria-labelledby="finT"><div class="mbody">' +
+    (few ? '<h2 id="finT">Have you finished this ' + what + '?</h2><p>' + tm + ' of ' + of + ' marks answered and ' + n + ' left. With under half answered it has no grade and doesn\u2019t count towards your average.</p>'
+         : '<h2 id="finT">Submit with ' + n + ' not answered?</h2><p>A part left blank scores 0.</p>') + '</div>' +
+    '<div class="mfoot"><button class="btn" data-fin-no>' + (few ? 'Not yet' : 'Keep going') + '</button><button class="btn done" data-fin-go>' + (few ? 'Yes, I\u2019ve finished' : 'Submit') + '</button></div></div>';
+  m.classList.add("open"); m.querySelector("[data-fin-no]").focus();
+}
+// a flagged sitting set aside as Not finished, or counted again: signed in, the hub moves its rows (live.js); for the
+// made-up students this page moves them itself, the same way, so every other page leaves them out too
+function asideOf(sit){ try { return !!(JSON.parse(localStorage.getItem("lk-not-counted")) || {})[sit]; } catch (e) { return false; } }
+function canAside(){ return !window.COSMOS_HUB || (COSMOS_HUB.setsAside && COSMOS_HUB.setsAside()); }
+function setAside(sit, on){ try {
+  var nc = JSON.parse(localStorage.getItem("lk-not-counted")) || {}; if (on) nc[sit] = true; else delete nc[sit]; localStorage.setItem("lk-not-counted", JSON.stringify(nc));
+  if (!window.COSMOS_HUB){
+    var away = JSON.parse(localStorage.getItem("lk-set-aside")) || [], mine = function(r){ return String(r.id || "").indexOf(sit + "-") === 0; };
+    if (on) Object.keys(localStorage).filter(function(k){ return /^lk-[a-z]+-results$/.test(k); }).forEach(function(k){ var a = JSON.parse(localStorage.getItem(k)) || [];
+      a.filter(mine).forEach(function(r){ r._from = k; away.push(r); }); localStorage.setItem(k, JSON.stringify(a.filter(function(r){ return !mine(r); }))); });
+    else { away.filter(mine).forEach(function(r){ var k = r._from; delete r._from; var a = JSON.parse(localStorage.getItem(k)) || []; a.push(r); localStorage.setItem(k, JSON.stringify(a)); }); away = away.filter(function(r){ return !mine(r); }); }
+    localStorage.setItem("lk-set-aside", JSON.stringify(away));
+    var ps = JSON.parse(localStorage.getItem("lk-papers")) || []; ps.forEach(function(x){ if (x.sit === sit){ x.aside = on; x.counts = !on && !x.few; } }); localStorage.setItem("lk-papers", JSON.stringify(ps));
+  }
+  if (RV.whole && location.hash !== "#marked") location.hash = "#marked"; location.reload(); } catch (e) {} }
+function asideHTML(){ if (!RV.saved || !RV.sit || !RV.flag || !canAside()) return "";
+  return asideOf(RV.sit) ? '<div class="aside-row"><span class="tagnc">Not counted</span><button class="btn" data-recount>Count it</button></div>'
+    : '<div class="aside-row"><button class="btn" data-setaside>Not finished</button></div>'; }
+document.addEventListener("click", function(e){ if (!RV || !RV.sit) return;
+  if (e.target.closest("[data-setaside]")) setAside(RV.sit, true); else if (e.target.closest("[data-recount]")) setAside(RV.sit, false); });
 })();

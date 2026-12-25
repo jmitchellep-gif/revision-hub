@@ -707,3 +707,8 @@ svg.flip{transform:scaleX(-1)}
 }
 @media (max-width:999px){.jlay .jbox{touch-action:pan-y} .qfig.joinfig .jlay{touch-action:pan-y}}
 .jacts .btn:disabled{opacity:.45;cursor:default}
+/* handing in a paper with parts left, and a sitting set aside as Not finished */
+.finbox{width:min(480px,100%)}
+.finbox p{margin:10px 0 0}
+.aside-row{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.tagnc{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--edge);font-weight:700}
