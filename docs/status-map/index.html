@@ -147,7 +147,7 @@ details ul{margin:0 0 12px;padding-left:20px}details li{margin:0 0 6px;font-size
 <li><div><b>The Map</b><span>Finish it in the dashboard, then check it at every laptop size.</span></div></li>
 <li><div><b>The 5 Jan demo route</b><span>Walk it again as the made-up students and fix what we find.</span></div></li>
 <li><div><b>Lab pictures</b><span>Send ChatGPT one combined brief after its allowance resets on Tue 29 Dec.</span></div></li>
-<li><div><b>Teacher view</b><span>Build on the class page once you have tried it.</span></div></li>
+<li><div><b>Teacher view</b><span>Build the rest of it from the class page you are happy with.</span></div></li>
 </ol>
 </section>
 <section>
@@ -155,7 +155,7 @@ details ul{margin:0 0 12px;padding-left:20px}details li{margin:0 0 6px;font-size
 <div class="card"><p>Each ring shows how complete a part is; the yellow stretch is what was added since Tue 22 Dec. A number in orange is how many of the items above sit on that part. Each part also has a shape for where it stands: live and reviewed, built but not reviewed, waiting, and so on (key above the map). Percentages marked ~ are estimates; "measured" ones are counted.</p></div>
 </section>
 </div>
-<p class="foot">Updated Fri 25 Dec, 20:05 (your time), from the repo, the project notes and every thread. Yellow on each ring and bar is progress since the map of Tue 22 Dec, 19:40 (about two and a half days; the nearest earlier map to 48 hours). Parts that are new since then count from zero. Percentages marked ~ are estimates; "measured" ones are counted.</p>
+<p class="foot">Updated Sat 26 Dec, 00:50 (your time), from the repo, the project notes and every thread. Yellow on each ring and bar is progress since the map of Tue 22 Dec, 19:40 (about two and a half days; the nearest earlier map to 48 hours). Parts that are new since then count from zero. Percentages marked ~ are estimates; "measured" ones are counted.</p>
 
 <script>
 {
@@ -176,7 +176,7 @@ const NEEDS=[
  ]},
  {g:'To look at',items:[
   {n:3,t:'Look at the new Motion graphs page',r:'The new version, with the booster, is the last lab not yet in the new format.',h:'Holds up Motion graphs replacing the old Forces sections.',l:L('Motion graphs',LK+'sims/motion-lab.html'),l2:L('Labs thread',T.labs)},
-  {n:4,t:'Try the teacher class page',r:'A first working version in the dashboard’s look.',h:'Holds up the teacher view.',l:L('Class page',SITE+'mockups/teacher/class.html'),l2:L('Thread',T.teach)}
+  {n:4,t:'Review the rewards list',r:'The reward paths: quotes, the history of rocketry, images of space.',h:'Holds up the rewards being built.',l:L('Rewards list',GH+'docs/reward-paths.md'),l2:L('Thread',T.story)}
  ]}
 ];
 const COMING='ChatGPT is out of usage until Tue 29 Dec, 13:21. Then: the cutaway message to paste to it, the ship cutaway, the launch and deck pictures, and real lab pictures.';
@@ -194,14 +194,14 @@ const AHEAD=[
 ];
 
 const LATER=[
- ['Before the pilot','Student data: school approval, a record of what is kept and a deletion plan; the pilot class and dates; your mark sheet headings; whether Feedback is named or anonymous.'],
- ['Before the pilot','Teacher moderation of about 1 in 10 self-marked answers.'],
+ ['Before going live','Student data: a record of what is kept and a deletion plan; your mark sheet headings for the real exam grades.'],
+ ['Before going live','Teacher moderation of about 1 in 10 self-marked answers.'],
  ['Your own rules','20 older rules that look out of date, and the open items in docs/guide-conflicts.md. Nothing changes until you say.'],
  ['Content','The 20-point Electricity key-word sample; the 54 hand-written earlier answers; whether S76 and S77 are really outside Double Award; the two videos a topic.'],
  ['Pictures','ChatGPT\'s new Radioactivity Lab pictures (one combined brief after 29 Dec); the three plinth artefacts that are factually wrong.'],
- ['Rewards','The 40 rewards and their milestones; the three quote sets; the Hitchhiker\'s whale passage; the Welcome and "Why" cards.'],
+ ['Rewards','The three quote sets; the Hitchhiker\'s whale passage; the Welcome and "Why" cards.'],
  ['Rocket','One of ChatGPT\'s future Starship designs, then the launch video storyboard.'],
- ['After the pilot','AI marking of written answers; what counts as 100%; surprise rewards.']
+ ['After going live','AI marking of written answers; what counts as 100%; surprise rewards.']
 ];
 const SETTLED='Settled since the last version: “weight” is the one term for the force on an object, with “gravitational force” kept for orbits and stars; mind maps and flashcards for every topic (your go); the 3D ship shape (your yes).';
 
@@ -222,7 +222,7 @@ const B=[
  {n:'Plan and Revise for a test',p:70,st:'live',done:['Topic, date and time a day make a day-by-day plan on Home']},
  {n:'Resources',p:80,st:'live',done:['Every simulation, notes and flashcards by topic; two videos a topic (to approve later)']},
  {n:'How it works',p:90,st:'live',done:['The rules students can see: stages, quick checks, the 30-mark grade rule']},
- {n:'Teacher class page',p:50,st:'built',dec:['No. 4: try it'],done:['First version in the dashboard’s look'],miss:['Your try (no. 4)'],links:[L('Open',SITE+'mockups/teacher/class.html')]}
+ {n:'Teacher class page',p:60,st:'built',done:['First version in the dashboard’s look','You tried it and are happy with it'],links:[L('Open',SITE+'mockups/teacher/class.html')]}
 ]},
 {n:'Quizzes and diagnostics',sum:'Every key idea has a 5-question quiz; stars with a simulation have a 10-question test in it.',subs:[
  {n:'Questions for every star',p:97,st:'live',done:['3,458 questions, every kind mixed, matched to the target grade','Independent check of every question, the labs and core skills: 193 changed'],links:[L('List of changes',GH+'docs/reviews/2026-12-25-question-check.md')]},
@@ -262,7 +262,7 @@ const B=[
 {n:'Working hub',sum:'School sign-in and saving to the Sheet.',subs:[
  {n:'Live version on Google',p:95,st:'live',done:['Version 8 live: reasons for lost marks and corrections saved','Signing in opens the new student pages (tested with made-up students on a copy)'],miss:['Real school sign-in still to try']},
  {n:'Next update',p:90,st:'hold',dec:['No. 2: deploy it'],done:['Planner, half-finished quizzes, topics covered in school'],links:[L('Thread',T.hub)]},
- {n:'Data and rights',p:0,st:'plan',miss:['Before the pilot']}
+ {n:'Data and rights',p:30,st:'plan',done:['School permission to link real student data: you have it'],miss:['What is kept and the deletion plan, before going live']}
 ]},
 {n:'Galaxy, rocket and launch',sum:'The story world.',subs:[
  {n:'Star chart and colour galaxy',p:90,st:'live',done:['Second click opens what was clicked; topic names clear of the edge']},
@@ -274,20 +274,21 @@ const B=[
  {n:'Artefact close-ups (8)',p:90,st:'live',miss:['Three plinth artefacts are factually wrong: a brief for ChatGPT once you pick the set']},
  {n:'Books',p:80,st:'live',done:['"Under construction" instead of stand-in notes']},
  {n:'Quote cards',p:60,st:'built'},
- {n:'The 40 rewards',p:70,st:'doc'}
+ {n:'The 40 rewards',p:70,st:'doc',dec:['No. 4: review the list']}
 ]},
 {n:'Quality checks',sum:'How work is checked before you see it.',subs:[
  {n:'Gate before you see it',p:100,st:'live',done:['Fresh reviewer, layout check on every page (now catches split equations), your corrections list']},
  {n:'Whole-site checks',p:100,st:'live',done:['Independent physics check of the labs: eight corrections (not every slider setting or Learn step)','Independent question check of the whole bank','Right answers shown the same way everywhere except the Radioactivity Lab']},
  {n:'Old rules to tidy',p:0,st:'doc'}
 ]},
-{n:'Student pilot',sum:'One class, one topic, two weeks, in January.',subs:[
- {n:'Pilot plan',p:5,st:'plan'},
- {n:'Bare-bones version (mid Jan)',p:90,st:'wip',done:['Dashboard, quizzes, notes, every lab, exams, all core skill stars, hub version 8'],miss:['The hub deploy (no. 2); real sign-in tried']}
+{n:'Going live with students',sum:'Staff demo Tue 5 Jan. Students only once you are confident it is complete and high quality, a few weeks later; no rush.',subs:[
+ {n:'Staff demo (Tue 5 Jan)',p:85,st:'wip',done:['Demo route walked as the made-up students; faults fixed']},
+ {n:'Complete and high quality',p:80,st:'wip',done:['Dashboard, quizzes, notes, every lab, exams, all 15 core skill stars, hub version 8'],miss:['Real pictures, the Map, the teacher view, the hub deploy (no. 1)']},
+ {n:'Go live on Google',p:0,st:'plan',miss:['All resources up, then linked to real student data and exam grades (school permission: yes)']}
 ]}
 ];
 
-const WAS={"81 stars plus 15 core skill stars": 90, "Star rules": 90, "How the whole site works": 0, "Roles and ChatGPT link": 100, "Decisions log": 95, "Dashboard (Home)": 0, "Map": 0, "My results and Confidence": 0, "Exams page": 0, "Plan and Revise for a test": 0, "Resources": 0, "How it works": 0, "Teacher class page": 20, "Questions for every star": 90, "Quick checks": 50, "Diagnostic tests": 0, "Nine nuclear questions": 0, "Revision notes": 0, "Notes maps and flashcards": 0, "Learn lessons": 30, "Star-lab page": 0, "Marking and Guided": 90, "Parts ready": 42, "Pencil case": 0, "Reasons for lost marks": 0, "Average exam grade": 0, "Radioactivity": 95, "Waves": 0, "Energy": 0, "Electricity": 50, "Forces": 40, "Solids, liquids and gases": 0, "Magnetism": 0, "Astrophysics": 0, "Calculations (K1 to K6)": 0, "Data and graphs (K7 to K10)": 0, "The last five (K11 to K15)": 0, "Read the scale, Plot points": 80, "Tags on exam parts": 0, "Live version on Google": 85, "Next update": 0, "Data and rights": 0, "Star chart and colour galaxy": 85, "Earth Home (story on)": 70, "Rocket and fuel": 75, "Launch and Pale Blue Dot": 70, "Artefact close-ups (8)": 90, "Books": 80, "Quote cards": 55, "The 40 rewards": 70, "Gate before you see it": 100, "Whole-site checks": 80, "Old rules to tidy": 0, "Pilot plan": 5, "Bare-bones version (mid Jan)": 55};
+const WAS={"81 stars plus 15 core skill stars": 90, "Star rules": 90, "How the whole site works": 0, "Roles and ChatGPT link": 100, "Decisions log": 95, "Dashboard (Home)": 0, "Map": 0, "My results and Confidence": 0, "Exams page": 0, "Plan and Revise for a test": 0, "Resources": 0, "How it works": 0, "Teacher class page": 20, "Questions for every star": 90, "Quick checks": 50, "Diagnostic tests": 0, "Nine nuclear questions": 0, "Revision notes": 0, "Notes maps and flashcards": 0, "Learn lessons": 30, "Star-lab page": 0, "Marking and Guided": 90, "Parts ready": 42, "Pencil case": 0, "Reasons for lost marks": 0, "Average exam grade": 0, "Radioactivity": 95, "Waves": 0, "Energy": 0, "Electricity": 50, "Forces": 40, "Solids, liquids and gases": 0, "Magnetism": 0, "Astrophysics": 0, "Calculations (K1 to K6)": 0, "Data and graphs (K7 to K10)": 0, "The last five (K11 to K15)": 0, "Read the scale, Plot points": 80, "Tags on exam parts": 0, "Live version on Google": 85, "Next update": 0, "Data and rights": 0, "Star chart and colour galaxy": 85, "Earth Home (story on)": 70, "Rocket and fuel": 75, "Launch and Pale Blue Dot": 70, "Artefact close-ups (8)": 90, "Books": 80, "Quote cards": 55, "The 40 rewards": 70, "Gate before you see it": 100, "Whole-site checks": 80, "Old rules to tidy": 0, "Staff demo (Tue 5 Jan)": 70, "Complete and high quality": 55, "Go live on Google": 0, "Pilot plan": 5, "Bare-bones version (mid Jan)": 55};
 // compute
 const avg=a=>{const v=a.filter(x=>x!=null);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length):null};
 B.forEach(b=>{b.subs.forEach(s=>{s.d=s.decN||(s.dec?s.dec.length:0);const k=b.n==='Simulation labs'||!(s.n in WAS)?(b.n==='Simulation labs'&&s.n in WAS?WAS[s.n]:(s.n in WAS?WAS[s.n]:s.p)):WAS[s.n];s.w=Math.min(s.p,k)});b.p=avg(b.subs.map(s=>s.p));b.w=avg(b.subs.map(s=>s.w));b.d=b.subs.reduce((t,s)=>t+s.d,0)});
