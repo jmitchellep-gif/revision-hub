@@ -452,3 +452,6 @@ Everything is drawn in code as a stand-in. All scenes share one dark sky. Star c
 | Gravity on other worlds | A stand with a newtonmeter, a ball and a ruler on four worlds, a rover, a planet with its star: drawn in code | Ground and sky for the Moon, Mars, Venus and the Earth in one style; a newtonmeter with no scale; one rover, side view; three or four plain planets |
 | Star colour and temperature | One glowing star, a night sky with a telescope view: drawn in code | A star surface in white that code can colour; a telescope ring |
 | Life cycles of stars | Nebula, protostar, red giant, white dwarf, supernova, neutron star, black hole: drawn in code | One picture for each stage on a clear background, all from the same angle, so that one can fade into the next |
+| Absolute magnitude and the HR diagram | Five stars with a glow, the diagram: drawn in code | Nothing for the diagram (it is worked out). The star surface from Star colour and temperature is enough |
+| Red-shift | The Earth, a spiral galaxy, two spectra: drawn in code | The same galaxies as in Galaxies and the universe; spectra stay in code |
+| The Big Bang | Glowing gas, many small galaxies, a dish on a stand: drawn in code | A texture of glowing gas with no edge and no centre; a microwave dish on a stand as two pieces, so that it turns |

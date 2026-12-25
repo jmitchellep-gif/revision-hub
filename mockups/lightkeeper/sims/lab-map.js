@@ -4,7 +4,7 @@
    topic/radioactivity-stars.js; here it has only what the student website needs. */
 /* Stars whose section's Check asks all ten of its questions about that one star (John, 24 Dec: each simulation test covers one star). The student website sends
    students to the simulation for these stars' checks; the others have a check of their own until their test is split. Add a star here when its test is ready. */
-window.COSMOS_LAB_TESTS = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32", "S33", "S34", "S35", "S36", "S37", "S38", "S39", "S40", "S41", "S42", "S43", "S44", "S45", "S46", "S47", "S48", "S49", "S50", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59", "S60", "S61", "S62", "S63", "S64", "S65", "S66", "S67", "S68", "S69", "S70", "S71", "S72", "S73", "S74", "S75", "S76", "S77", "S78", "S79"];
+window.COSMOS_LAB_TESTS = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32", "S33", "S34", "S35", "S36", "S37", "S38", "S39", "S40", "S41", "S42", "S43", "S44", "S45", "S46", "S47", "S48", "S49", "S50", "S51", "S52", "S53", "S55", "S56", "S57", "S58", "S59", "S60", "S61", "S62", "S63", "S64", "S65", "S66", "S67", "S68", "S69", "S70", "S71", "S72", "S73", "S74", "S75", "S76", "S77", "S78", "S79", "S80", "S81", "S82"];
 window.COSMOS_LAB_MAP = (function(){
   var L = {
     motion: "Motion graphs", push: "Resultant force", lift: "Lift-off", air: "Air resistance", fma: "F = ma", fall: "Coming home",
@@ -17,7 +17,7 @@ window.COSMOS_LAB_MAP = (function(){
     emu: "Uses and dangers of EM waves", hea: "Sound and hearing", osc: "Oscilloscope traces",
     sto: "Energy stores and conservation", eff: "Efficiency and Sankey diagrams", con: "Conduction, convection and radiation", ins: "Radiation and insulation", wrk: "Work done", gpe: "GPE and KE", pow: "Power", gen: "Power stations",
     den: "Density", mea: "Measuring density", prs: "Pressure", flu: "Pressure in liquids and gases", chs: "Changes of state", shc: "Specific heat capacity", gmp: "Gas molecules and pressure", abz: "Absolute zero and the Kelvin scale", tms: "Temperature and molecular speed", gsl: "Gas laws",
-    uni: "Galaxies and the universe", grv: "Gravity on other worlds", col: "Star colour and temperature", lif: "Life cycles of stars",
+    uni: "Galaxies and the universe", grv: "Gravity on other worlds", col: "Star colour and temperature", lif: "Life cycles of stars", mag: "Absolute magnitude and the HR diagram", red: "Red-shift", bbg: "The Big Bang",
     mgm: "Magnets and materials", mgf: "Magnetic field patterns", mgw: "Magnetic field of a current", mge: "Electromagnets and fields", mot: "The motor effect", idv: "Induced voltage", gtr: "Generators", tfm: "Transformers"};
   function s(sim, does, also){ return {sim: sim, name: L[sim], does: does, also: also || ""}; }
   function f(sim, does){ var x = s(sim, does); x.file = "forces-lab.html"; return x; }
@@ -105,7 +105,10 @@ window.COSMOS_LAB_MAP = (function(){
       S62: [f("orbit", "See how gravity keeps a spacecraft in orbit, and switch it off.")],
       S63: [f("orbit", "Compare speed, height and time for one orbit.")],
       S64: [s("col", "Change the temperature of a star and point a telescope at real ones.")],
-      S65: [s("lif", "Take a star like the Sun and two much larger ones through their lives.")]
+      S65: [s("lif", "Take a star like the Sun and two much larger ones through their lives.")],
+      S80: [s("mag", "Put five stars at the same distance, then move a star round the HR diagram.")],
+      S81: [s("red", "Move a galaxy, watch its dark lines shift and find its speed.")],
+      S82: [s("bbg", "Watch the universe expand, look from other galaxies and detect the CMB.")]
     }},
     radioactivity: {file: "radioactivity-lab.html", name: "Radioactivity Lab", stars: {
       S51: [{sim: "atom", name: "Atom"}], S52: [{sim: "geiger", name: "Penetration"}], S53: [{sim: "equation", name: "Decay"}],
