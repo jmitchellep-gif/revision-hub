@@ -279,3 +279,12 @@ All ten Waves simulations now follow "Wave basics, new version". Each group went
 - In S41 the arrows near the gauge are left out, so that they never cross its label.
 - When a reading is hidden for a question, the gauge has no needle and the graph that would show it is not offered.
 - All pictures are stand-ins.
+
+## Magnetism Lab: the first four (LIVE 25 Dec 2026)
+
+- `magnetism-lab.html`, sims/magnetism/: S45 (`mgm`, magnets.js), S46 (`mgf`, patterns.js), S47 (`mgw`, wire.js), S78 (`mge`, electromagnets.js, Physics only). Shared: `field.js` works out the field of any set of pole faces and wires, follows field lines, and draws magnets, compasses, filings and wires end-on. Each has 6 information cards, 11 to 14 Learn steps and 15 to 17 questions, plus 18 to 27 from the question bank. A fresh reviewer's 26 points were all corrected.
+- Spec 6.8 (S47, Double Award too) asks only that a current produces a field. The circles are shown there, but the questions about their shape are in S78 (6.10P, Physics only).
+- Our choices, easy to change: two magnets 2.0 N at a gap of 10 mm; an iron nail holds six clips; about 60 mT at the end of a bar magnet; the field of a wire is 200 µT × current in A ÷ distance in mm; an electromagnet holds turns × current ÷ 20 clips; the moving particle has the charge and mass of a proton, whatever the sign of its charge.
+- The magnetic field of the Earth is left out, except that compasses point north when the current is off.
+- On a phone, a Learn step that uses the picture now scrolls back to the picture (`core/cards.js`).
+- All pictures are stand-ins.

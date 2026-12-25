@@ -426,3 +426,14 @@ Everything is drawn in code as a stand-in. Same flat style as the other labs: cr
 | Measuring density | Ruler, balance, measuring cylinder, displacement can, stone: drawn in code | One set of apparatus, side view, with no readings or scales in the picture (scales stay in code so they are exact) |
 | Pressure | Box on foam, drawing pin and thumb, student on snow: drawn in code | Box in three positions; thumb and pin; one student, side view, with snowshoes, boots and heels as separate pieces |
 | Pressure in liquids and gases | Tank, pressure sensor, bottle with holes on a stand: drawn in code | Glass tank and sensor (the sensor turns); bottle on a stand; water jets stay in code |
+
+## Magnetism Lab (`mockups/lightkeeper/sims/magnetism-lab.html`, 25 Dec 2026)
+
+Everything is drawn in code as a stand-in. Same flat style as the other labs. N is orange and S is blue everywhere. Field lines, filings, compass needles and arrows stay in code, because they are worked out. Parts that move must be separate pictures.
+
+| Where | Now | Wanted |
+|---|---|---|
+| Magnets and materials | Two bar magnets, eight blocks, a nail on a stand, paper clips: drawn in code | One bar magnet (both ways round), blocks of clearly different metals and plastic, an iron nail and a steel nail, one paper clip |
+| Magnetic field patterns | Bar magnets and large flat magnets seen from above, plotting compass: drawn in code | The same magnets from above, a sheet of paper as the background, a compass case with no needle |
+| Magnetic field of a current | A copper wire through a card, small compasses: drawn in code | Card on a stand with a hole, thick copper wire in two pieces (above and below the card), compass case lying flat |
+| Electromagnets and fields | Coil cut through, electromagnet over a tray of clips, a space with crosses or dots: drawn in code | A coil on a cardboard tube, iron and steel cores as separate pieces, a stand, a power supply with an empty display |
