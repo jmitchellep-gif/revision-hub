@@ -26,7 +26,7 @@ The split between sections 1, 2 and 3 is Claude's suggestion.
 
 | Ref | Question | Recommendation | Now |
 | --- | --- | --- | --- |
-| Learn cards | Should Learn cards tell students to learn equations so they can write them down? | No, to match "equations are never recalled". Say "choose it from the sheet" instead | 13 cards on the newer topics say to learn the equation. See section 4, row 1 |
+| Learn cards | Should Learn cards tell students to learn equations so they can write them down? | No, to match "equations are never recalled". Say "choose it from the sheet" instead | Done (ours, 25 Dec, applying John's 16 Dec rule): re-counted, no Learn card asks students to recall an equation now; they were reworded on 24 Dec, and tools/questions/check-learn.js fails any recall wording |
 | Activities 15 | When the target changes, re-judge stars at once? | Yes, with a one-line note; rewards already earned are kept | Not built |
 | Activities 19 | Exam phases | Learning until 10 weeks before the first physics paper, run-in from 10 to 4 weeks, then exam weeks | Not built |
 | Unit points | Where do the "use these units" spec points go? | The Calculations core skill, not a star | 7 exam parts have no star |
@@ -119,7 +119,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 
 | # | Where | What it says | What looks wrong | Suggested fix |
 | --- | --- | --- | --- | --- |
-| 1 | 13 Learn cards (`tools/questions/topics/*/learn_*.json`) | "Learn this equation well enough to write it down" | John, 16 Dec: equations are never recalled, because students get the equation list | Reword the cards |
+| 1 | Learn cards (`tools/questions/topics/*/learn_*.json`) | Used to say "Learn this equation well enough to write it down" | Settled (ours, 25 Dec, applying John's 16 Dec rule "equations are never recalled"): re-counted 25 Dec, 0 cards say it; all 345 cards pass check-learn.js, which fails recall wording | Nothing more to do |
 | 2 | `HANDOVER.md`, opening lines | "If this file and an older doc disagree, this file wins" | John, 17 Dec: it's a guide and never replaces a rule on its own | Say so in the opening lines |
 | 3 | `HANDOVER.md` section 3, rule 2 | Confidence colours always need a second cue (icon or text) | John, 16 Dec: they're fine without icons, because the colours are distinct | Match it to `CLAUDE.md` |
 | 4 | `HANDOVER.md` sections 1, 3, 5 and 6; `docs/workstreams.md` strands 1 and 2 | Final art is a demo must-have | John, 22 Dec: not focusing on visuals at all | Say that ChatGPT makes the images and John chooses, that Claude's strands don't work on visuals, and that rocket art is on hold |
@@ -209,7 +209,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 
 | Date | Decision |
 | --- | --- |
-| 16 Dec | Star checks use that star's questions only: about 10 the first time, 4 to 6 for a review; stop early once a pass is impossible |
+| 16 Dec | Star checks use that star's questions only: about 10 the first time, 4 to 6 for a review; stop early once a pass is impossible. Stopping early was replaced (ours, 25 Dec) by the fixed 10-question check that sets the stage (John, 23 Dec: one scale out of 10), so a check never stops early |
 | 16 Dec | A pass relights at once, then a next-day check makes it stick; always worded kindly |
 | 16 Dec | Home suggests 2 checks a day (1 in exam weeks); students can always keep going |
 | 16 Dec | Topic review: always available, much harder, can light stars; one own question per spec point plus about twice as many exam marks; no hints; about 40 minutes |
