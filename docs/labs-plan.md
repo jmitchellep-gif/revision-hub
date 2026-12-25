@@ -322,3 +322,11 @@ One fresh review: 20 points, all corrected; the corrections were checked by us, 
 - 50 information cards (it was 31), most with a small drawing; the Learn pop-ups use some of them (`nPic`). The Learn steps and questions are the ones reviewed before.
 - Fresh review: 23 points, all corrected; the corrections were checked by us, not by a second reviewer.
 - Our choices, easy to change: while a car brakes or a band launches the toy, the row names the two stores and the method; at rest it names only the store that holds the energy. The work done on the ramp shows only in Explore, because Learn asks for it.
+
+## Matter Lab: the four older simulations in the new format (LIVE 25 Dec 2026)
+Density (S37), Measuring density (S38), Pressure (S39) and Pressure in liquids and gases (S40): one picture fills the bench, graph or table on a dark board, readings under the picture, six cards each, most with a small drawing. Learn steps and questions unchanged.
+- Reviewed once by a fresh reviewer; 14 of 16 points corrected and tested again. Left: the eye close to the cylinder's base for a very small pour, and board questions with no picture (13 of them) show a nearly empty board.
+- Ours: the foam and the snow always sink by the true amount, even when the pressure is hidden, because the same box sinking less or more is what the student is meant to see. The number stays hidden.
+- Ours: the stone or bolt is on the balance first, then on a thread, when the balance reads 0.0 g and the mass stays written under it.
+- Ours: the tank is 6.5 m deep and the sensor goes to 5 m, so there is water under it at every setting.
+
