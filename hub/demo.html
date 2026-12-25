@@ -13,7 +13,7 @@
 <script src="script/Stars.js"></script><script src="script/StarList.js"></script><script src="script/TeacherData.js"></script><script src="script/Code.js"></script><script src="script/TestData.js"></script>
 <script>
 (function () {
-  var Q = new URLSearchParams(location.search), KEY = 'cosmos-hub-demo-4', MOCK = 'P1.4 P1.7 P1.11 P1.17 P2.9 P2.20 P2.8 P3.2 P3.5 P3.12 P4.2 P4.4 P4.11 P5.3 P5.5 P5.15 P6.2 P6.8 P6.12 P7.2 P7.7 P7.14'.split(' ');
+  var Q = new URLSearchParams(location.search), KEY = 'cosmos-hub-demo-5', MOCK = 'P1.4 P1.7 P1.11 P1.17 P2.9 P2.20 P2.8 P3.2 P3.5 P3.12 P4.2 P4.4 P4.11 P5.3 P5.5 P5.15 P6.2 P6.8 P6.12 P7.2 P7.7 P7.14'.split(' ');
   if (Q.has('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} Q.delete('reset'); history.replaceState(null, '', location.pathname + (Q.toString() ? '?' + Q : '')); }
   var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (document.referrer.split(/[?#]/)[0].replace(/index\.html$/, '') === new URL('../', location).href) try { sessionStorage.removeItem('hub-teacher-place'); } catch (e) {}      // from the front page it opens on the first class
@@ -21,10 +21,10 @@
   window.COSMOS_SITE = new URL('start.html', location.href).href;
   FakeGoogle.install(window, { teacher: 'teacher@example.test', me: Q.get('as') || 'teacher@example.test', sheet: saved ? FakeGoogle.unpack(saved) : FakeGoogle.sampleSheet(new URL('start.html', location.href).href) });
   if (!saved) { mock(); FakeGoogle.as('teacher@example.test'); setupCosmos(); addTestData(); madeUpFeedback(); FakeGoogle.as(Q.get('as') || 'teacher@example.test'); }
-  /** Plain names (the front page says that everyone is made up), one course for each class, and a mock exam on seven topics, with one student away. */
+  /** Plain names (the front page says that everyone is made up), one course for each class, no Chloe (the student website has its own), and a mock exam on seven topics, with one student away. */
   function mock() {
     var S = FakeGoogle.sheet, q = MOCK.map(function (p, i) { return ['EX2', String(i + 1), 4, p]; }), plain = function (r) { r[1] = r[1].replace(' (made up)', ''); };
-    S('Students').rows.slice(1).forEach(function (r) { plain(r); if (/^(Grace|Isla|Olivia)$/.test(r[1])) r[2] = '11B'; if (/^(Daniel|Farid|Jun)$/.test(r[1])) r[2] = '11A'; r[3] = r[2] === '11B' ? 'Double Award' : 'Separate science'; }); S('Exams').rows.push(['EX2', 'December mock', new Date(Date.now() - 12 * 86400000), 'All']); S('Exams').rows.slice(1).forEach(plain);
+    S('Students').rows.slice(1).forEach(function (r) { plain(r); if (r[1] === 'Chloe') r[1] = 'Clara'; if (/^(Grace|Isla|Olivia)$/.test(r[1])) r[2] = '11B'; if (/^(Daniel|Farid|Jun)$/.test(r[1])) r[2] = '11A'; r[3] = r[2] === '11B' ? 'Double Award' : 'Separate science'; }); S('Exams').rows.push(['EX2', 'December mock', new Date(Date.now() - 12 * 86400000), 'All']); S('Exams').rows.slice(1).forEach(plain);
     q.forEach(function (x) { S('ExamQuestions').rows.push(x); });
     var marks = S('ExamMarks').rows; marks.splice(1); q = S('ExamQuestions').rows.slice(1);
     S('Students').rows.slice(1).forEach(function (s, i) {
