@@ -151,7 +151,7 @@ For every picture here, the page draws the arrows, waves, particles, bars, graph
 
 ## 10. New simulations: matter, and the new layout
 
-Matter has six more simulations to come, so this section will grow. First, a change that affects every lab after Radioactivity: John finds those labs far weaker than the Radioactivity Lab, so we are moving them from two dark boxes to **one scene that fills the lab bench**. Wave basics is the first ([our stand-ins](2026-12-24-lab-pictures-chatgpt-brief/waves-basics-new.webp)), and is waiting for John's yes. Draw every object to stand on one bench, in the same light and at the same scale, as in the Atom lab.
+First, a change that affects every lab after Radioactivity: John finds those labs far weaker than the Radioactivity Lab, so we are moving them from two dark boxes to **one scene that fills the lab bench**. Every lab now has this layout. Wave basics was the first ([our stand-ins](2026-12-24-lab-pictures-chatgpt-brief/waves-basics-new.webp)). Draw every object to stand on one bench, in the same light and at the same scale, as in the Atom lab.
 
 **Rope, spring and pond, new layout** ([our stand-ins](2026-12-24-lab-pictures-chatgpt-brief/waves-basics-new.webp))
 
@@ -170,6 +170,38 @@ Matter has six more simulations to come, so this section will grow. First, a cha
 - **Teaches:** pressure is force divided by area; in a liquid it acts in all directions and increases with depth.
 - **Send, from the side:** a box in three positions; a thumb and a drawing pin; a student standing, with snowshoes, boots and heels as separate pieces; a deep glass tank; a pressure sensor on a cable, which the page turns; a plastic bottle with three holes, on a stand.
 - **Must stay right:** the page draws the foam, the snow, the water and the jets, because how far they sink or reach is worked out.
+
+## 11. New simulations: the rest of matter
+
+Six more, live now with stand-ins drawn in code ([our stand-ins](2026-12-24-lab-pictures-chatgpt-brief/new-matter.webp), left to right: pressure in a gas, absolute zero, molecular speed, gas laws, changes of state, specific heat capacity).
+
+- **Teaches:** gas pressure comes from molecules hitting the walls; heating makes them faster; energy melts or warms a substance.
+- **Send, from the side:** a gas box with thick glass walls and a loose lid; a pressure gauge with an empty dial and a separate needle; a round flask in a water bath; a gas syringe with its piston separate; a sealed can; an electric heater plate; a beaker; ice cubes; a joulemeter with an empty display; blocks of aluminium, copper and iron, each with two holes; an immersion heater; an insulating jacket.
+- **Must stay right:** the page draws every molecule. The piston slides straight along the tube.
+
+## 12. New simulations: magnetism
+
+Eight simulations ([our stand-ins](2026-12-24-lab-pictures-chatgpt-brief/new-magnetism.webp), left to right: magnets, field patterns, field of a wire, electromagnets, motor effect, induced voltage, generator, transformer).
+
+- **Teaches:** fields, the force on a current, and voltage from a changing field.
+- **Send:** a bar magnet with orange and blue ends and no letters; blocks of iron, steel, nickel, copper, aluminium and plastic; nails; a plotting compass with a separate needle; a copper wire through a card, seen from slightly above; a flat coil and a solenoid; a motor and a generator in the same style, with the coil, brushes and magnets separate; a loudspeaker cut in half; a voltmeter with an empty dial; a transformer core; a pylon and a house.
+- **Must stay right:** the page draws the field lines, the arrows, N and S, and the turns on every coil, because students count them. The motor has a split ring; the generator has two slip rings.
+
+## 13. New simulations: astrophysics
+
+Seven simulations ([our stand-ins](2026-12-24-lab-pictures-chatgpt-brief/new-astrophysics.webp), left to right: the universe, gravity on other worlds, star colour, life cycles, brightness, red-shift, the Big Bang).
+
+- **Teaches:** how big and how old the universe is, and how stars change.
+- **Send:** the ground and sky on the Moon, Mars, Venus and the Earth, all with the ground at the same height; a newtonmeter with a separate pointer; a nebula; a main sequence star, a red giant, a red supergiant, a white dwarf, a supernova, a neutron star and a black hole; one spiral galaxy seen at an angle; a telescope. Real photographs from NASA or ESA would suit the Earth, the Milky Way and the galaxies better than drawings, so tell us if you agree.
+- **Must stay right:** the page colours the stars from their temperature, so send them in neutral white and grey. Sizes are not to scale with each other unless the page says so. The spectra stay in code.
+
+## 14. Forces: the new layout
+
+Ten simulations, live in the new layout ([our stand-ins](2026-12-24-lab-pictures-chatgpt-brief/new-forces.webp), left to right: lift-off, resultant force, air resistance, F = ma, coming home, orbit, stopping distances, springs, momentum, moments).
+
+- **Teaches:** how forces change motion, stretch things and turn them.
+- **Send, from the side:** Starship, using the ship John approved on 25 Dec; a Dragon capsule, alone and with its trunk; one drogue parachute and one main parachute, open; the space station's docking end; one person pushing, one skydiver spread out, head down and hanging; one astronaut pushing off; a crate; a car with its wheels separate; a spring stand; two track gliders; a beam and pivot; a bridge on two supports.
+- **Must stay right:** every arrow, number, graph and ruler stays in code. The spring, rubber band and wire stay in code too, because they stretch.
 
 ## Sending pictures back
 
