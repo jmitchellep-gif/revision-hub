@@ -84,6 +84,7 @@ h1{font-size:1.8rem}
 /* launch sequence */
 .seq{position:fixed;inset:0;z-index:80;background:var(--black);display:none}
 .seq.open{display:block}
+body:has(.seq.open) .lkd-pill{display:none} /* the Demo tab stays off the full-screen launch */
 .seq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;transform:scale(1.02)}
 .seq img.on{opacity:1;animation:pan 4.2s linear forwards}
 @keyframes pan{from{transform:scale(1.02)}to{transform:scale(1.08)}}
