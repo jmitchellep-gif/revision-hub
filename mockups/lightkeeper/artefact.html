@@ -113,7 +113,8 @@ h.push(`<div class="nos"><span class="no">Artefact ${a.t} of 8</span><span class
 h.push(`<h1>${got?esc(a.name):"Artefact "+a.t}</h1>`);
 if(got){
  if(a.made)h.push(`<p class="made">${esc(a.made)}</p>`);
- h.push(`<p class="art">Artist's impression</p>`);
+ /* placeholder outlines (artefacts.js placeholder:true) are not an artist's impression: no line until the real picture arrives */
+ if(!a.placeholder)h.push(`<p class="art">Artist's impression</p>`);
  h.push(`<p class="line">${esc(a.line)}</p>`);
  if(S)h.push(`<p class="earn">Found in <b>${esc(SHORT[a.t-1])}</b></p>`);
  if(a.quote)h.push(`<blockquote>${esc(a.quote.text)}<cite><b>${esc(a.quote.who)}</b>, ${esc(a.quote.where)}</cite></blockquote>`);
