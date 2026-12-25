@@ -6,91 +6,47 @@ John asked for an independent check of every question and response: is it accura
 
 ## Waiting for John: Radioactivity Lab
 
-Nothing below has been changed in the lab.
+Nothing in this section has been changed in the lab.
 
-**Penetration Learn: match radiation** (wrong)
-
-- "Stopped by a few cm of air" is also true of alpha, so a student who matches it to alpha is right but is marked wrong.
-  - Before: `['Gamma', 'Reduced by thick lead, not stopped']], ['Stopped by a few cm of air'],`
-  - After: `['Gamma', 'Reduced by thick lead, not stopped']], ['Not reduced by any absorber'],`
-
-**PS12** (wrong)
-
-- "Stopped by a few cm of air" is also true of alpha, so a student who matches it to alpha is right but is marked wrong.
-  - Before: `pick([['Stopped by a few cm of air'], []])`
-  - After: `pick([['Not reduced by any absorber'], []])`
-
-**PS32 and its Easier copy** (wrong)
-
-- The mean background can fairly be worked out after the source is measured, so a correct order can be marked wrong; joining it to the background step fixes that.
-  - Before: `'Measure the background count 3 times', 'Work out the mean background',`
-  - After: `'Measure the background count 3 times and find the mean',`
-
-**PE20** (unclear)
-
-- An extra Neutron card is in the pile, but the question never says a card is spare, and neutrons are penetrating too, so a student cannot tell it should be left out.
-  - Before: `ddOrder(['Gamma', 'Beta', 'Alpha'], ['Neutron'])`
-  - After: `ddOrder(['Gamma', 'Beta', 'Alpha'])`
-
-**PS1 (part 2) and its Easier copy** (unclear)
-
-- "First" has no meaning until the student is told the order in which the absorbers are tried.
-  - Before: `q:'Which absorber first brings Source S down to the background count rate?'`
-  - After: `q:'The absorbers are tried in the order paper, aluminium, lead. Which is the first to bring Source S down to the background count rate?'`
-
-**DS29** (wrong)
-
-- The key "deep underground" is right only for high-level waste, and this lab teaches that low-level waste is buried near the surface; it is also the plan, not how most of it is kept now.
-  - Before: `q:'How is radioactive waste from power stations usually stored?'`
-  - After: `q:'How should high-level radioactive waste from power stations be stored?'`
-
-**CS23** (wrong)
-
-- The key "deep underground" is right only for high-level waste, and this lab teaches that low-level waste is buried near the surface; it is also the plan, not how most of it is kept now.
-  - Before: `q:'How is radioactive waste from a reactor dealt with?'`
-  - After: `q:'How should high-level radioactive waste from a reactor be stored?'`
-
-**US27** (small)
-
-- In most countries, including the UK, high-level waste is still waiting for a deep store, so "is stored" is not true yet.
-  - Before: `q:'How is high-level radioactive waste stored?'`
-  - After: `q:'How should high-level radioactive waste be stored?'`
-
-**US14** (unclear)
-
-- "More dangerous for a long time" is hard to read and could mean two things.
-  - Before: `q:'Which is more dangerous for a long time: an irradiated apple or a contaminated apple?'`
-  - After: `q:'Which apple is more dangerous to eat: an irradiated apple or a contaminated apple?'`
-
-**FS18** (unclear)
-
-- The question "What happens to the energy?" does not match the answer "It is the kinetic energy of…".
-  - Before: `q:'What happens to the energy released in fission?'`
-  - After: `q:'Which of these is true about the energy released in fission?'`
-
-**FS17** (small)
-
-- Temperature is not a speed; a higher temperature means the particles move faster on average.
-  - Before: `why:'Temperature is how fast the particles move.'`
-  - After: `why:'At a higher temperature, particles move faster on average.'`
-
-**HS19** (small)
-
-- "What fraction of it" does not say it means the nuclei.
-  - Before: `What fraction of it has decayed after`
-  - After: `What fraction of its nuclei has decayed after`
-
-**HE6** (small)
-
-- The count rate halves only after the background is taken away, which is what the card itself says.
-  - Before: `'The nuclei, the activity and the count rate all halve.`
-  - After: `'The undecayed nuclei, the activity and the corrected count rate all halve.`
-
-**Half-life Easier Learn: read the half-life** (unclear)
-
-- "That is half of something else" does not tell the student what went wrong.
-  - Before: `'That is half of something else. Read the time where the nuclei have halved.'`
-  - After: `'That is too early: more than 200 nuclei are left then. Read the time where 200 are left.'`
+1. **Match each radiation to what happens to it (Learn, and test question PS12)**. The spare card is also true of alpha, so a right match is marked wrong.
+   - Now: Spare card: Stopped by a few cm of air
+   - Proposed: Spare card: Not reduced by any absorber
+2. **Put the count rate experiment in order (PS32 and its Easier copy)**. The mean background can fairly be worked out later, so a right order can be marked wrong.
+   - Now: Two cards: Measure the background count 3 times / Work out the mean background
+   - Proposed: One card: Measure the background count 3 times and find the mean
+3. **Waste from power stations (DS29)**. The answer, deep underground, is only right for high-level waste. It is also the plan, not what usually happens now.
+   - Now: How is radioactive waste from power stations usually stored?
+   - Proposed: How should high-level radioactive waste from power stations be stored?
+4. **Waste from a reactor (CS23)**. The same.
+   - Now: How is radioactive waste from a reactor dealt with?
+   - Proposed: How should high-level radioactive waste from a reactor be stored?
+5. **High-level waste (US27)**. The same: most countries are still waiting for a deep store.
+   - Now: How is high-level radioactive waste stored?
+   - Proposed: How should high-level radioactive waste be stored?
+6. **Put the radiations in order of penetration (PE20)**. There is a spare Neutron card, but nothing says a card is spare.
+   - Now: Cards: Gamma, Beta, Alpha, Neutron
+   - Proposed: Cards: Gamma, Beta, Alpha
+7. **Which absorber first (PS1, part 2, and its Easier copy)**. “First” means nothing until the order is given.
+   - Now: Which absorber first brings Source S down to the background count rate?
+   - Proposed: The absorbers are tried in the order paper, aluminium, lead. Which is the first to bring Source S down to the background count rate?
+8. **Two apples (US14)**. “More dangerous for a long time” can be read two ways.
+   - Now: Which is more dangerous for a long time: an irradiated apple or a contaminated apple?
+   - Proposed: Which apple is more dangerous to eat: an irradiated apple or a contaminated apple?
+9. **Energy from fission (FS18)**. The question doesn’t match its answer, “It is the kinetic energy of the daughter nuclei and neutrons”.
+   - Now: What happens to the energy released in fission?
+   - Proposed: Which of these is true about the energy released in fission?
+10. **Read the half-life from the graph (Learn, Easier)**. The feedback doesn’t say what went wrong.
+   - Now: That is half of something else. Read the time where the nuclei have halved.
+   - Proposed: That is too early: more than 200 nuclei are left then. Read the time where 200 are left.
+11. **Feedback on temperature (FS17)**. Temperature isn’t a speed.
+   - Now: Temperature is how fast the particles move.
+   - Proposed: At a higher temperature, particles move faster on average.
+12. **What fraction has decayed (HS19)**. It doesn’t say a fraction of what.
+   - Now: What fraction of it has decayed after …
+   - Proposed: What fraction of its nuclei has decayed after …
+13. **Feedback on half-life (HE6)**. The count rate only halves once background is taken away.
+   - Now: The nuclei, the activity and the count rate all halve.
+   - Proposed: The undecayed nuclei, the activity and the corrected count rate all halve.
 
 # Changed and live
 
