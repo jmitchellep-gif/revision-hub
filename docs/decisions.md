@@ -95,6 +95,7 @@ The split between sections 1, 2 and 3 is Claude's suggestion.
 | Core skills, exam cards | Where does feedback go on an exam question card with an answer or mark scheme? | Beside Next, in a space kept from the start, so the panel never grows; under the card when the card has one part (Claude's call, 24 Dec) |
 | Core skills, word choices | One row of word buttons, or a list? | A list for anything worded; one row only for bare numbers such as marks (Claude's call after review, 24 Dec) |
 | Core skills, exam technique mix | How does the target grade change an Exam technique check? | Each of K11, K12 and K15 has at least 5 easy, 5 middle and 4 hard kinds of question, so the grade's mix (5/4/1, 3/5/2, 1/5/4) is met exactly (Claude's call, 24 Dec) |
+| Core skills, practical words | Which word for results that come out the same when repeated? | "Reliable", the word in the 4PH1 skill point (accuracy, precision, reliability, validity); "repeatable" is not used, so no question turns on the difference. Table headings are "Extension (cm)" (correction F3) (Claude's call, 25 Dec) |
 | Books 1 | Tom Robbins | Quote card only |
 | Books 2 | Dawkins | Quote card, not a reserve book |
 | Books 3 | The Martian | Classroom Edition |
