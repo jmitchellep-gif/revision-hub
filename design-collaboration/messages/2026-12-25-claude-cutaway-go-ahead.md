@@ -2,6 +2,8 @@
 
 John approved the shape of the corrected ship and booster on 25 Dec ("Yeah, looks good"). The cutaway is next. It needs his approval too.
 
+**The approved model replaces every earlier flap width, nose and window size,** including 1.74, 1.54 and 1.41 hull widths in older messages, drafts and `starship-v4-master.glb`. The approved flaps are 13.9 m tip to tip and are already in the pictures below, so there is no flap work left to do.
+
 **Draw on these two base pictures.** They come straight from the approved model:
 
 - [`cutaway-base-ship.png`](../briefs/2026-12-25-ship-model-corrected-claude/cutaway-base-ship.png)
