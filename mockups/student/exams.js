@@ -49,7 +49,7 @@ window.StudentExams = (function () {
   function canTest(ts, m, not) { return ts.length > 0 && ts.reduce(function (a, t) { return a + room(t, not); }, 0) >= (not && not.length ? 1.6 * m + 5 : m + 10); }     // with key ideas left out there are fewer questions to fit together
   /** the address of a made test, or null while these topics can't fill it */
   function testUrl(ts, m, untimed, school) {
-    var not = (school ? school.not : []).filter(function (s) { return S.by[s] && ts.indexOf(S.by[s].t) >= 0; });
+    var not = school ? school.not : [];     // from every topic: a Matter question can need Weight
     ts = [].concat(ts).map(Number).filter(function (t) { return S.TOPICS[t]; });
     if (!canTest(ts, m, not)) return null;
     return S.examUrl(S.starsOf(ts[0])[0].id).replace(/[^\/]+\.html\?/, 'test.html?t=' + ts.join(',') + '&marks=' + m + '&').replace(/#.*$/, '') + (untimed ? '&timer=0' : '') + (school ? '&school=1' : '') + (not.length ? '&not=' + not.join(',') : '') + '#paper';
@@ -61,7 +61,7 @@ window.StudentExams = (function () {
     var m = LENGTHS.indexOf(+a[2]) >= 0 ? +a[2] : 30, un = a.indexOf('untimed') > 2, C = window.StudentSchool ? StudentSchool.covered() : { topics: [], not: [] };
     // covered in school is the starting choice once it can fill a test; a door to one topic starts with everything on it
     var sch = !!C.topics.length && (a.indexOf('school') > 2 || !a[1] && canTest(C.topics, LENGTHS[0], C.not)), not = sch ? C.not : [];
-    if (sch) { ts = ts.filter(function (t) { return C.topics.indexOf(t) >= 0; }); if (!a[2] && !canTest(ts, m, not)) m = LENGTHS[0]; }
+    if (sch) { ts = ts.filter(function (t) { return C.topics.indexOf(t) >= 0; }); if (!ts.length && a[1] !== 'none') ts = C.topics; if (!a[2] && !canTest(ts, m, not)) m = LENGTHS[0]; }
     var full = sch ? C.topics : [1, 2, 3, 4, 5, 6, 7, 8];
     var chips = [1, 2, 3, 4, 5, 6, 7, 8].map(function (t) {
       if (full.indexOf(t) < 0) return '<span class="x-ch x-no"><span>' + esc(S.TOPICS[t]) + '</span></span>';
@@ -85,7 +85,7 @@ window.StudentExams = (function () {
       (url ? '<a class="gold" href="' + url + '">Start</a>' : '') + '</div>' +
       '<div class="x-mk">' + (window.StudentSchool ? '<h3>Content' + (C.topics.length ? '<a href="#school">Change what you\'ve covered</a>' : '') + '</h3><div class="r-ms x-sg x-sg2 x-sg3">' + kind + '</div>' : '') + '<h3>Topics</h3><div class="x-chs">' + chips + '<a class="x-ch x-all" href="' + testHash(all ? [] : full, m, un, sch) + '"><span>' + (all ? 'Clear' : 'All topics') + '</span></a></div>' +
       '<h3>Length<a href="#how/grades">' + ((CosmosStars.RULES || {}).graded || 30) + ' marks or more gives an estimated grade</a></h3><div class="r-ms x-sg">' + lens + '</div><h3>Timer<span>Only timed tests count in your average grade</span></h3><div class="r-ms x-sg x-sg2">' + tim + '</div>' +
-      (what ? '<p class="x-what">' + what + '</p>' : '') + '</div>' +
+      (url ? '<p class="x-what">' + what + '</p>' : ts.length ? '<p class="x-what">' + (canTest(ts, LENGTHS[0], not) ? 'Not enough exam questions for ' + m + '\u00a0marks' : 'Not enough exam questions on this yet') + '</p>' : '') + '</div>' +
       (l.length ? '<div class="r-gp"><h3>Ready-made topic papers</h3></div><ul class="r-ls">' + l.join('') + '</ul>' : '') + '</section>';
   }
 

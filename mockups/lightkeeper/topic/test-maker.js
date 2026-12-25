@@ -32,9 +32,9 @@ window.CosmosTest = (function () {
   function alike(a, b) { var s = {}, n = 0, u = 0; a.forEach(function (w) { s[w] = 1; }); b.forEach(function (w) { if (s[w] === 1) { n++; s[w] = 2; } }); u = a.length + b.length - n; return u ? n / u : 0; }
   function rnd(seed) { var x = 0; for (var i = 0; i < seed.length; i++) x = (x * 31 + seed.charCodeAt(i)) >>> 0; return function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; }
   /** pick whole questions to about `target` marks. done(id) says whether a part was answered before. not: key ideas that haven't been covered in
-      school; a question with a part on one of them is left out whole. gen_exam.py counts these the same way (exam-index.js "_sets"). */
+      school; a question with a part that needs one of them (its star, or also) is left out whole. gen_exam.py counts these the same way (exam-index.js "_sets"). */
   function build(parts, target, seed, onPaper, done, not) {
-    var r = rnd(seed), gs = groups(parts, onPaper).filter(function (g) { return g.marks >= 3 && !g.parts.some(function (p) { return (not || []).indexOf(p.star) >= 0; }); }), all = gs.reduce(function (a, g) { return a + g.marks; }, 0);
+    var r = rnd(seed), gs = groups(parts, onPaper).filter(function (g) { return g.marks >= 3 && !g.parts.some(function (p) { return [p.star].concat(p.also || []).some(function (s) { return (not || []).indexOf(s) >= 0; }); }); }), all = gs.reduce(function (a, g) { return a + g.marks; }, 0);
     var share = all ? gs.reduce(function (a, g) { return a + g.calc; }, 0) / all : 0;
     gs.forEach(function (g) { g.fresh = !g.parts.some(function (p) { return done(p.id); }); g.r = r(); g.rc = recall(g); });
     var pick = [], got = 0, calc = 0, seen = [], over = 2;
