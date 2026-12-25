@@ -171,7 +171,7 @@ window.Dash = (function () {
     }); });
     var ideas = mine.map(function (s) { return { id: s.id, quiz: skillChecks(s.id).pop(), conf: L[s.id].level || 0, exam: pts[s.id] || { got: 0, of: 0, t: 0 }, due: L[s.id].fading }; });
     var tried = ideas.filter(function (x) { return x.quiz; }), rated = ideas.filter(function (x) { return x.conf; }), quiz = mean(tried, function (x) { return 100 * x.quiz.got / x.quiz.of; }), conf = mean(rated, function (x) { return x.conf; });
-    return { ideas: ideas, of: ideas.length, tried: tried.length, begun: ideas.filter(function (x) { var l = L[x.id]; return l.stage || l.tries; }).length, rated: rated.length, due: ideas.filter(function (x) { return x.due; }).length, n: n, marks: { got: got, of: of }, points: pts, mean: conf,
+    return { ideas: ideas, of: ideas.length, tried: tried.length, begun: ideas.filter(function (x) { var l = L[x.id]; return l.stage || l.tries || x.exam.of; }).length, rated: rated.length, due: ideas.filter(function (x) { return x.due; }).length, n: n, marks: { got: got, of: of }, points: pts, mean: conf,
       quiz: quiz == null ? null : Math.round(quiz), conf: conf == null ? null : Math.round(conf * 20), exam: of < NEED ? null : pc(got, of) };
   }
   function skills() {

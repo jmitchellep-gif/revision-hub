@@ -72,7 +72,7 @@ window.Run = (function () {
   function lessonSteps(p, s) { var L = Stu.LEARN[p]; return [{ k: 'idea', pt: p, star: s }].concat(L.ex ? [{ k: 'ex', pt: p, star: s }] : []); }
   function make(o) {
     var r = { type: o.type, t: o.t, star: o.star, stars: o.stars, pt: o.pt, pos: 0, resp: {}, done: {}, part: {}, order: {}, at: Date.now() }, s = o.star;
-    if (o.type === 'check') { r.steps = check(s, Stu.checkLength(s)); var l = Stu.life()[s]; r.need = l.fading ? Stu.RULES.review : l.quick ? null : Stu.RULES.light; }     // a set stops once this is out of reach; five right out of five is never a reason to stop at the first slip
+    if (o.type === 'check') { r.steps = check(s, Stu.checkLength(s)); }
     if (o.type === 'mixed') r.steps = M.shuffle([].concat.apply([], o.stars.map(function (x) { return check(x, Stu.RULES.quick); })));
     if (isDiag(o)) r.steps = Diagnostic.build(o.t, pool(stars(o)[0]), function (x) { return past(x).seen; }).map(function (x) { return q(x.item, x.variant); });
     if (o.type === 'learn' && Learn.has(s)) { r.steps = Learn.steps(s); r.learn = Learn.begin(s); }     // learn.js draws these
@@ -112,8 +112,7 @@ window.Run = (function () {
 
   /* ---- marking ---- */
   function scored() { return run.steps.map(function (s, i) { return s.k === 'q' && run.done[i] && !run.done[i].suggest ? { i: i, s: s, ok: run.done[i].ok } : null; }).filter(Boolean); }
-  function stopped() { return run.type === 'check' && M.shouldStop(scored().map(function (x) { return x.ok; }), run.steps.length, run.need); }
-  function ended() { return run.pos >= run.steps.length - 1 || stopped(); }
+  function ended() { return run.pos >= run.steps.length - 1; }     // a check always runs to its last question
   function answered(it, r, part) {
     if (r == null) return false;
     if (it.type === 'mcq') return true; if (it.type === 'multi') return r.length > 0;
@@ -126,6 +125,7 @@ window.Run = (function () {
   }
   function unitOf(it, v) { return M.fill((it.unit && it.unit.show) || (it.unit && !/^[\d.]/.test(v.u || '') ? v.u : '') || (it.unit && it.unit.accept && it.unit.accept[0]) || '', v); }
   /** Why, in a sentence or two: what was wrong with this choice, then the physics. */
+  var DULL = ['unit', 'units', 'rearranging', 'substitution', 'percentage', 'graph', 'direction', 'uses', 'answer'];     // tags that say nothing on their own (the same list as sims/core/labs.js)
   function reason(it, v, res, r) {
     var why = [].concat(res.why || []).filter(Boolean).map(function (w) { return M.fill(w, v); }).filter(function (w, k, l) { return l.indexOf(w) === k; }).slice(0, it.type === 'multi' ? 2 : 9), fb = it.feedback || '', say = [];
     if (it.type === 'numeric' && !res.ok) {
@@ -137,7 +137,7 @@ window.Run = (function () {
     if (!res.ok) say = say.concat(why); else if (res.spelled) say.push('It\'s spelled ' + res.spelled + '.');
     var long = M.fill(say.join(' '), v).length > 90 && !/\n/.test(fb);
     if (fb && !long) say.push(fb);
-    return say.map(function (t) { return '<div class="r">' + T.fbRich(M.fill(t, v), v) + '</div>'; }).join('') + ((it.key_terms || []).length ? '<div class="r kt' + (say.length ? '' : ' kt1') + '"><b>Key terms:</b> ' + it.key_terms.map(T.esc).join(', ') + '</div>' : '');     // after an answer, never during a question (John, 16 Dec)
+    return say.map(function (t) { return '<div class="r">' + T.fbRich(M.fill(t, v), v) + '</div>'; }).join('') + ((it.key_terms = (it.key_terms || []).filter(function (w) { return DULL.indexOf(w) < 0; })).length ? '<div class="r kt' + (say.length ? '' : ' kt1') + '"><b>Key terms:</b> ' + it.key_terms.map(T.esc).join(', ') + '</div>' : '');     // after an answer, never during a question (John, 16 Dec)
   }
   /** Every reason this question could end with, so the space for the longest is kept from the start and nothing moves on marking. */
   function reasons(it, v) {
@@ -482,12 +482,12 @@ window.Run = (function () {
     stars(run).forEach(function (s) { if (s) before[s] = { stage: L0[s].stage, fading: L0[s].fading, full: L0[s].full }; });
     sc.forEach(function (x) { var p = byPt[x.s.pt] = byPt[x.s.pt] || { pt: x.s.pt, star: x.s.star, lost: 0, of: 0, t: now, missed: [] }; p.of++; if (!x.ok) { p.lost++; p.missed.push({ id: x.s.id, v: x.s.v }); } });
     var pts = Object.keys(byPt).map(function (k) { return byPt[k]; }).sort(function (a, b) { return b.lost - a.lost || b.lost / b.of - a.lost / a.of; });
-    var res = { type: run.type, star: run.star, stars: run.stars, pt: run.pt, marks: sc.map(function (x) { return x.ok; }), of: run.type === 'check' || early ? run.steps.filter(function (x) { return x.k === 'q'; }).length : sc.length, left: early ? run.steps.filter(function (x) { return x.k === 'q'; }).length - sc.length : 0, before: before, pts: pts, t: now, stop: !early && stopped() && sc.length < run.steps.length, need: run.need ? Math.ceil(run.need * run.steps.length / 100) + '/' + run.steps.length : '' };
+    var res = { type: run.type, star: run.star, stars: run.stars, pt: run.pt, marks: sc.map(function (x) { return x.ok; }), of: run.type === 'check' || early ? run.steps.filter(function (x) { return x.k === 'q'; }).length : sc.length, left: early ? run.steps.filter(function (x) { return x.k === 'q'; }).length - sc.length : 0, before: before, pts: pts, t: now };
     res.got = res.marks.filter(Boolean).length; if (run.type === 'mixed') res.stars = run.stars.filter(function (s) { return sc.some(function (x) { return x.s.star === s; }); });
     if (run.type === 'check' || run.type === 'mixed') {
       stars(run).forEach(function (s, n) {
         var mine = sc.filter(function (x) { return x.s.star === s; }); if (!mine.length) return; var got = mine.filter(function (x) { return x.ok; }).length;
-        Stu.mine.results.push({ id: 's' + now + '-' + n, star: s, kind: 'Star check', got: got, of: run.steps.filter(function (x) { return x.star === s; }).length, auto: true, t: now, stop: res.stop,
+        Stu.mine.results.push({ id: 's' + now + '-' + n, star: s, kind: 'Star check', got: got, of: run.steps.filter(function (x) { return x.star === s; }).length, auto: true, t: now,
           miss: Stu.by[s].pts.filter(function (p) { return !mine.some(function (x) { return x.s.pt === p && x.ok; }); }), asked: mine.map(function (x) { var a = run.done[x.i].a; return [x.s.id + '#' + x.s.v, x.ok ? 1 : 0].concat(a ? [a] : []); }) });
       });
       Stu.mine.weak = pts.filter(function (p) { return p.lost; }).slice(0, 3).concat(Stu.mine.weak.filter(function (w) { return stars(run).indexOf(w.star) < 0; })).slice(0, 6);
