@@ -351,7 +351,8 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .top .who>span{white-space:nowrap}
 .top .who .fbtop span{border:0;padding:0}
 .fbend{display:none}
-.fbend .fbtop{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 14px;border:0;border-radius:12px;background:none;color:var(--dash-bar-ink);font:inherit;font-size:var(--fs-body,16px);font-weight:700;cursor:pointer}
+.fbend .fbtop{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 14px;border:0;border-radius:12px;background:none;color:var(--dash-bar-ink);font:inherit;font-size:18px;font-weight:800;cursor:pointer}
 .fbend .fbtop:hover{background:var(--dash-bar-on)}
+.fbend .fbtop .ic{width:20px;height:20px}
 @media (max-width:600px){.top .who .fbtop{display:none}.fbend{display:block;text-align:center;padding:16px 0 24px}}
 .cfb{color-scheme:light}     /* tokens.css makes the page dark; the white box needs light form controls, or the unticked box draws solid */
