@@ -97,9 +97,10 @@ var TeacherData = (function () {
   function group(c, students, now, lists) {
     var l = students.map(function (s) { return student(s, c.taught, now, lists); }), G = lists.grades[c.route], cols = {};
     c.taught.map(function (t) { return 't' + t; }).concat(['k1', 'k2', 'k3', 'k4']).forEach(function (k) {
-      var b = l.map(function (s) { return s.cols[k]; }), j = b.filter(function (x) { return x.state === 'judged'; }), m = mean(j.map(function (x) { return x.pct; }));
+      var b = l.map(function (s) { return s.cols[k]; }), j = b.filter(function (x) { return x.state === 'judged'; }), enough = j.length > 0 && j.length * 2 >= l.length;
+      var m = mean((enough ? j : b.filter(function (x) { return x.state !== 'none'; })).map(function (x) { return x.pct; }));      // a provisional average takes in the provisional scores
       var full = b.filter(function (x, i) { return l[i].route === c.route; })[0];
-      cols[k] = { pct: m === null ? null : Math.round(m), scores: j.length, enough: j.length > 0 && j.length * 2 >= l.length, tried: Math.round(mean(b.map(function (x) { return x.tried; })) || 0), total: full ? full.total : 0 };
+      cols[k] = { pct: m === null ? null : Math.round(m), scores: j.length, enough: enough, tried: Math.round(mean(b.map(function (x) { return x.tried; })) || 0), total: full ? full.total : 0 };
     });
     var pct = mean(l.filter(function (s) { return s.pct !== null && s.route === c.route; }).map(function (s) { return s.pct; })), tg = mean(l.filter(function (s) { return s.target; }).map(function (s) { return s.target; }));
     return { id: c.id, route: c.route, taught: c.taught.slice(), students: l, cols: cols, grade: pct === null ? null : grade(G, pct), target: tg === null ? null : Math.round(tg) };

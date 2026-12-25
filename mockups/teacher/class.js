@@ -20,7 +20,7 @@
   function box(b, label, attr) {
     var c, txt, say;
     if (!b || b.state === 'none') { c = 't-none'; txt = '–'; say = 'no work yet'; }
-    else if (b.state === 'early') { var c = 't-early'; txt = say = few(b); say = 'too few results yet: ' + say; }
+    else if (b.state === 'early') { c = 't-early t-r' + TeacherRules.band(b.pct); txt = b.pct + '%'; say = b.pct + '% of marks, provisional' + (b.answers ? ', from ' + few(b) : ''); }
     else { c = 't-r' + TeacherRules.band(b.pct); txt = b.pct + '%' + (b.old ? CLOCK : ''); say = b.pct + '% of marks' + (b.old ? ', newest work ' + date(b.at) : ''); }
     return attr ? '<button class="t-bx ' + c + '" ' + attr + ' aria-label="' + esc(label + ': ' + say) + '">' + txt + '</button>' : '<span class="t-bx ' + c + '">' + txt + '</span>';
   }
@@ -29,8 +29,9 @@
     return '<button class="t-hd ' + c + '" data-sort="' + key + '" aria-pressed="' + on + '"><span>' + label + '</span><svg viewBox="0 0 12 8" ' + (on ? 'role="img" aria-label="' + (key === 'name' ? sort.up ? 'A to Z' : 'Z to A' : sort.up ? 'lowest first' : 'highest first') + '"' : 'aria-hidden="true"') + '><path d="' + (on && !sort.up ? 'M0 0h12L6 8z' : 'M0 8h12L6 0z') + '"/></svg></button>';
   }
   var SPLIT = '<div class="t-kn"></div><div></div><div class="t-sk"></div>';      // the space between the two panels
-  /** What the boxes mean. old = is there an older result on this page? */
-  function key(old) { return '<ul class="t-key"><li><b>Marks scored</b></li><li><i class="t-r0"></i>Under 40%</li><li><i class="t-r1"></i>40–59%</li><li><i class="t-r2"></i>60–79%</li><li><i class="t-r3"></i>80% or more</li><li><i class="t-few"></i>Too few results</li><li><span>–</span>No work</li>' + (old ? '<li>' + CLOCK + 'Over 4 weeks old</li>' : '') + '</ul>'; }
+  /** What the boxes mean. old, early = is there an older or a provisional result on this page? The student page leaves out the bands, since each box says its percentage (John, 26 Dec). */
+  function marks(old, early) { return (early ? '<li><i class="t-early"></i>Provisional</li>' : '') + (old ? '<li>' + CLOCK + 'Over 4 weeks old</li>' : ''); }
+  function key(old) { return '<ul class="t-key"><li><b>Marks scored</b></li><li><i class="t-r0"></i>Under 40%</li><li><i class="t-r1"></i>40–59%</li><li><i class="t-r2"></i>60–79%</li><li><i class="t-r3"></i>80% or more</li><li><span>–</span>No work</li>' + marks(old, true) + '</ul>'; }
   function cell(html, k) { return '<div class="t-c ' + k + '">' + html + '</div>'; }
   function columns(taught) { return taught.map(function (t) { return { key: 't' + t, n: TOPICS[t - 1], k: 't-kn' }; }).concat(SKILLS.map(function (n, i) { return { key: 'k' + (i + 1), n: n, k: 't-sk' }; })); }
   function row(first, target, exam, cols, fn, c) {
@@ -41,7 +42,7 @@
   function averages(c, cols, many) {
     return '<div class="t-avs">' + row('<b>' + (many ? esc(c.id) : 'Class') + ' average</b>', '<b>' + (c.target || '–') + '</b>', '<b>' + (c.grade || '–') + '</b>', cols, function (x) {
       var a = c.cols[x.key]; if (!a) return '';
-      return a.enough ? box({ state: 'judged', pct: a.pct }) : a.scores ? '<span class="t-bx t-early">' + count(a.scores, 'score') + '</span>' : box(null);
+      return a.enough ? box({ state: 'judged', pct: a.pct }) : a.pct !== null ? box({ state: 'early', pct: a.pct }) : box(null);
     }, 't-av') + row('<b>Average tried</b>', '', '', cols, function (x) {
       var a = c.cols[x.key]; return a ? '<span class="t-tri">' + a.tried + ' of ' + a.total + '<i><i style="width:' + 100 * a.tried / a.total + '%"></i></i></span>' : '';
     }, 't-dn') + '</div>';
@@ -51,12 +52,11 @@
     function v(s) {
       if (by === 'target') return s.target;
       if (by === 'exam') return s.pct;
-      var b = s.cols[by]; return b && b.state === 'judged' ? b.pct : null;
+      var b = s.cols[by]; return b && b.state !== 'none' ? b.pct : null;      // no work stays at the bottom either way
     }
-    function late(s) { var b = s.cols[by]; return b && b.state === 'early' ? 1 : 2; }      // too few results, then no work, stay at the bottom either way
     return c.students.slice().sort(function (a, b) {
       var name = a.name < b.name ? -1 : 1; if (by === 'name') return name * dir;
-      var x = v(a), y = v(b); if (x === null || y === null) return x === y ? late(a) - late(b) || name : x === null ? 1 : -1;
+      var x = v(a), y = v(b); if (x === null || y === null) return x === y ? name : x === null ? 1 : -1;
       return (x - y) * dir || name;
     });
   }
@@ -103,20 +103,21 @@
   /* ---- one student: what their own dashboard shows, with the class page's marks ---- */
   function lastWork(s) { return s.last ? 'Last worked ' + date(s.last) : 'No website work yet'; }
   function bar(b, v) {
-    var n = b.bars[v]; if (n === null && v === 'exam' && b.bars.marks[1]) return '<span class="t-bar t-txt"><i class="t-sw t-exam"></i>' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') + '</span>'; if (n === 0) return '<span class="t-bar t-no t-txt">0%</span>';
+    var n = b.bars[v]; if (n === null && v === 'exam' && b.bars.marks[1]) return '<span class="t-few"><span class="t-bar"><i class="t-exam" style="width:' + 100 * b.bars.marks[0] / b.bars.marks[1] + '%"></i></span>' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') + '</span>'; if (n === 0) return '<span class="t-bar t-no t-txt">0%</span>';
     return '<span class="t-bar' + (n === null ? ' t-no' : '') + '">' + (n === null ? '' : '<i class="t-' + v + '" style="width:' + n + '%"></i>') + '</span>';
   }
-  function say(b) { return (b.state === 'judged' ? b.pct + '% of marks. ' : '') + BARS.map(function (x) { var n = b.bars[x[0]]; return x[1] + (n === null ? ' none yet' : x[0] === 'conf' ? ' ' + conf(b.conf) : ' ' + n + '%'); }).join('. '); }
+  function say(b) { return (b.state === 'none' ? '' : b.pct + '% of marks' + (b.state === 'early' ? ', provisional' : '') + '. ') + BARS.map(function (x) { var n = b.bars[x[0]]; return x[1] + (n === null && x[0] === 'exam' && b.bars.marks[1] ? ' ' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') : n === null ? ' none yet' : x[0] === 'conf' ? ' ' + conf(b.conf) : ' ' + n + '%'); }).join('. '); }
   function part(s, key, name) {
     var b = s.cols[key];
     return '<button class="t-pt" data-who="' + esc(s.id) + '" data-col="' + key + '" aria-label="' + name + '. ' + esc(say(b)) + '"><span class="t-pn"><b>' + name + '</b><small>' + b.tried + ' of ' + b.total + ' tried</small></span>' + box(b) + '<span class="t-brs">' + BARS.map(function (x) { return bar(b, x[0]); }).join('') + '</span></button>';
   }
   function studentPage(s) {
+    function has(fn) { return Object.keys(s.cols).some(function (k) { return fn(s.cols[k]); }); }
     var c = cls(s.cls), n = c.taught.length, half = Math.ceil(n / 2), tried = c.taught.reduce(function (a, t) { return [a[0] + s.cols['t' + t].tried, a[1] + s.cols['t' + t].total]; }, [0, 0]);
     document.title = 'Cosmos · ' + s.name; top(at().cls, s);
     $('#page').innerHTML = '<section class="d-sts" aria-label="Student"><div class="d-st t-who"><a class="t-up" href="' + link(at().cls) + '" aria-label="Back to ' + (at().cls === 'all' ? 'all classes' : esc(at().cls)) + '"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5 1.5 8l6 6.5"/></svg></a><div><h1 tabindex="-1">' + esc(s.name) + '</h1><span class="d-lb">' + esc(s.cls) + ' · ' + lastWork(s) + '</span></div></div>' +
       stat('Target grade', s.target || '–', s.target ? '' : 'Not set') + stat('Average exam grade', s.grade || '–', s.grade ? 'estimated · ' + count(s.graded, 'exam') : 'No exams yet') + stat('Key ideas tried on the website', tried[0] + ' of ' + tried[1]) + '</section>' +
-      '<div class="t-two"><section class="t-pan t-kn" aria-label="Topics"><div class="t-ph"><h2>Topics</h2><div class="t-keys">' + key(Object.keys(s.cols).some(function (k) { return s.cols[k].old; })) + '<ul class="t-key">' + BARS.map(function (x) { return '<li><i class="t-' + x[0] + '"></i>' + x[1] + '</li>'; }).join('') + '</ul></div></div><div class="t-pts" style="--rows:' + half + '">' + c.taught.map(function (t) { return part(s, 't' + t, TOPICS[t - 1]); }).join('') + '</div></section>' +
+      '<div class="t-two"><section class="t-pan t-kn" aria-label="Topics"><div class="t-ph"><h2>Topics</h2><div class="t-keys"><ul class="t-key">' + marks(has(function (b) { return b.old; }), has(function (b) { return b.state === 'early' || b.bars.exam === null && b.bars.marks[1]; })) + BARS.map(function (x) { return '<li><i class="t-' + x[0] + '"></i>' + x[1] + '</li>'; }).join('') + '</ul></div></div><div class="t-pts" style="--rows:' + half + '">' + c.taught.map(function (t) { return part(s, 't' + t, TOPICS[t - 1]); }).join('') + '</div></section>' +
       '<section class="t-pan t-sk" aria-label="Core skills"><div class="t-ph"><h2>Core skills</h2></div><div class="t-pts" style="--rows:4">' + SKILLS.map(function (x, i) { return part(s, 'k' + (i + 1), x); }).join('') + '</div></section></div>' +
       '<div class="t-two t-low"><section class="t-pan t-ex"><h2>Exams</h2>' + (s.exams.length ? '<table class="t-dt"><thead><tr><th>Exam</th><th>Date</th><th>Marks</th><th>Percentage</th><th>Grade</th></tr></thead><tbody>' + s.exams.map(function (e) { var p = Math.round(100 * e.got / e.of); return '<tr><th scope="row">' + esc(e.name) + '</th><td>' + date(e.t) + '</td><td>' + e.got + ' of ' + e.of + '</td><td>' + box({ state: 'judged', pct: p }) + '</td><td><b>' + (e.grade || '–') + '</b></td></tr>'; }).join('') + '</tbody></table>' : '<p>No exams yet</p>') + '</section>' +
       '<section class="t-pan t-lt"><h2>Latest website work</h2>' + (s.latest.length ? '<ul class="t-wk">' + s.latest.map(function (r) { return '<li><span><b>' + idea(r.n || r.kind) + '</b><small>' + (r.n ? r.kind + ' · ' : '') + date(r.t) + '</small></span><b>' + r.got + ' of ' + r.of + '</b></li>'; }).join('') + '</ul>' : '<p>No website work yet</p>') + '</section></div>';
@@ -138,16 +139,17 @@
   }
   function facts(l) { return '<dl class="t-fx">' + l.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>'; }
   function conf(v) { return v ? (v % 1 ? v.toFixed(1) : v) + ' of 5' : '–'; }
+  function score(b) { return b.pct + '% <small>' + (b.state === 'early' ? 'provisional, from ' + few(b) : 'of marks') + '</small>'; }
   function boxPop(s, col) {
     var b = s.cols[col], n = +col.slice(1), skill = col.charAt(0) === 'k', name = (skill ? SKILLS : TOPICS)[n - 1], f = [];
     if (b.teacher) {
       f.push([esc(b.teacher.name) + (b.teacher.name.indexOf(name) < 0 ? ', ' + name + ' questions' : ''), b.teacher.got + ' of ' + b.teacher.of + ' <small>marks</small>'], ['Marked', date(b.teacher.t)]);
-      f.push(['Website since then', b.since.state === 'none' ? 'No work yet' : b.since.state === 'early' ? few(b.since) : b.since.pct + '% <small>of marks</small>']);
-    } else f.push(['Website work', b.state === 'none' ? 'No work yet' : b.state === 'early' ? few(b) : b.pct + '% <small>of marks</small>']);
+      f.push(['Website since then', b.since.state === 'none' ? 'No work yet' : score(b.since)]);
+    } else f.push(['Website work', b.state === 'none' ? 'No work yet' : score(b)]);
     if (b.at && b.from !== 'teacher') f.push(['Newest work', date(b.at)]);
     f.push(['Key ideas tried', b.tried + ' of ' + b.total], ['Confidence', conf(b.conf)]);
     if (b.stretch && b.stretch.of) f.push(['Stretch questions right', b.stretch.got + ' of ' + b.stretch.of]);
-    pop(s.name, name, facts(f) + '<table class="t-dt"><thead><tr><th>Key idea</th><th>Marks scored</th><th>Confidence</th></tr></thead><tbody>' + b.ideas_.map(function (x) { return '<tr><th scope="row">' + idea(x.n) + '</th><td>' + box(x.box) + '</td><td>' + conf(x.conf) + '</td></tr>'; }).join('') + '</tbody></table>', true);
+    pop(s.name, name, facts(f) + (b.ideas_.some(function (x) { return x.box.state === 'early'; }) ? '<ul class="t-key">' + marks(false, true) + '</ul>' : '') + '<table class="t-dt"><thead><tr><th>Key idea</th><th>Marks scored</th><th>Confidence</th></tr></thead><tbody>' + b.ideas_.map(function (x) { return '<tr><th scope="row">' + idea(x.n) + '</th><td>' + box(x.box) + '</td><td>' + conf(x.conf) + '</td></tr>'; }).join('') + '</tbody></table>', true);
   }
   function openBox(id, col) { if (one && one.id === id) return boxPop(one, col); TeacherSource.student(id, function (s) { if (s) boxPop(s, col); }); }
   function quietPop() {
