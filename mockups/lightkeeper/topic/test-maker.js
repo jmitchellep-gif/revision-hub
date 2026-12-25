@@ -2,7 +2,8 @@
    Built from WHOLE released questions, never loose parts, so every part keeps its own set-up and the parts before it,
    as on the real paper. A part answered on paper, or one that needs a part that isn't there, is left out (and so is
    anything after it that needs it). Questions not done yet come first, the mix of calculation marks follows the
-   questions available, and two questions whose short recall parts ask nearly the same thing are never both picked.
+   questions available, and two questions whose short recall parts ask nearly the same thing are never both picked
+   unless the marks can't be reached without.
    The same seed always gives the same test. tools/topic/gen_exam.py counts the marks available the same way
    (exam-index.js "_test"; questions of 3 marks or more), so the student site can tell when a choice can't be filled.
    GRADE (John, 24 Dec): true = a test of 30 marks or more ends with an estimated grade; under 30, marks and % only. */
@@ -34,16 +35,25 @@ window.CosmosTest = (function () {
   /** pick whole questions to about `target` marks. done(id) says whether a part was answered before. not: key ideas that haven't been covered in
       school; a question with a part that needs one of them (its star, or also) is left out whole. gen_exam.py counts these the same way (exam-index.js "_sets"). */
   function build(parts, target, seed, onPaper, done, not) {
+    var best = null;
+    for (var i = 0; i < 12; i++) {   // big questions picked first can leave a gap nothing fits: start again in another order (the same seed still gives the same test)
+      var t = attempt(parts, target, i ? seed + "~" + i : seed, onPaper, done, not, i === 11);   // last of all, two questions may ask for the same formula
+      if (!best || t.marks > best.marks) best = t;
+      if (best.marks >= least(target) || best.available < target) break;
+    }
+    return best;
+  }
+  function least(target) { return target >= (((window.CosmosStars || {}).RULES || {}).graded || 30) ? target : target - 1; }   // from 30 marks never short, so the grade rule is kept
+  function attempt(parts, target, seed, onPaper, done, not, repeats) {
     var r = rnd(seed), gs = groups(parts, onPaper).filter(function (g) { return g.marks >= 3 && !g.parts.some(function (p) { return [p.star].concat(p.also || []).some(function (s) { return (not || []).indexOf(s) >= 0; }); }); }), all = gs.reduce(function (a, g) { return a + g.marks; }, 0);
     var share = all ? gs.reduce(function (a, g) { return a + g.calc; }, 0) / all : 0;
     gs.forEach(function (g) { g.fresh = !g.parts.some(function (p) { return done(p.id); }); g.r = r(); g.rc = recall(g); });
     var pick = [], got = 0, calc = 0, seen = [], over = 2;
-    var G = ((window.CosmosStars || {}).RULES || {}).graded || 30;
-    while (got < (target >= G ? target : target - 1)) {   // from 30 marks never short, so the grade rule is kept
+    while (got < least(target)) {
       var best = null, bs = 1e9;
       gs.forEach(function (g) {
         if (g.used || got + g.marks > target + over) return;
-        if (g.rc.some(function (a) { return seen.some(function (b) { return alike(a, b) > 0.5; }); })) return;
+        if (!repeats && g.rc.some(function (a) { return seen.some(function (b) { return alike(a, b) > 0.5; }); })) return;
         var sh = (calc + g.calc) / (got + g.marks), s = Math.abs(sh - share) + (g.fresh ? 0 : 1) + g.r * 0.6;
         if (s < bs) { bs = s; best = g; }
       });
