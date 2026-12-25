@@ -7,7 +7,18 @@ var TeacherRules = (function () {
   var BANDS = [40, 60, 80];              // red under 40, dark blue, light blue, green from 80 (starting guesses)
   var QUIET = 14, WEEK = 7, SURE = 4, SURE_UNDER = 50, OLD = 28;
 
-  function sum(list) { var g = 0, o = 0; list.forEach(function (r) { g += r.got; o += r.of; }); return { got: g, of: o, pct: o ? Math.round(100 * g / o) : null }; }
+  /** Marks added up. A question on two key ideas is saved under both, so the same question at the same moment counts once.
+      parts: [[question, marks, out of]], on the rows of a paper or a teacher's exam. */
+  function sum(list) {
+    var g = 0, o = 0, seen = {};
+    function add(key, got, of) { if (key && seen[key]) return; if (key) seen[key] = 1; g += got; o += of; }
+    list.forEach(function (r) {
+      var sat = r.t + '|' + (r.kind === 'Teacher exam' ? r.name : '') + '|';
+      if (r.parts && r.parts.length) r.parts.forEach(function (x) { add(sat + x[0], x[1], x[2]); });
+      else add(r.kind === 'Exam question' && r.part ? sat + r.part : '', r.got, r.of);
+    });
+    return { got: g, of: o, pct: o ? Math.round(100 * g / o) : null };
+  }
   function band(pct) { return pct == null ? -1 : BANDS.filter(function (b) { return pct >= b; }).length; }
   function starsIn(list) { var s = {}; list.forEach(function (r) { s[r.star] = 1; }); return Object.keys(s).length; }
   function byTime(a, b) { return a.t - b.t; }
@@ -28,7 +39,7 @@ var TeacherRules = (function () {
     if (!checked.length) return out;
     var exams = checked.filter(function (r) { return r.kind === 'Teacher exam'; });
     if (exams.length) {
-      var t = exams[exams.length - 1].t, piece = sum(exams.filter(function (r) { return r.t === t; }));
+      var t = exams[exams.length - 1].t, last = exams[exams.length - 1].name, piece = sum(exams.filter(function (r) { return r.t === t && r.name === last; }));
       out.teacher = { t: t, name: exams[exams.length - 1].name, got: piece.got, of: piece.of, pct: piece.pct };
       var newer = checked.filter(function (r) { return r.t > t; });
       var use = latest(newer), enough = sum(use).of >= need && starsIn(use) >= needStars;
@@ -103,6 +114,6 @@ worked: [0, 1].map(function (i) { return list.filter(function (s) { return s.wee
   }
   /** Rated 4 or 5, scoring under 50%. */
   function sure(level, b) { return level >= SURE && b.state === 'judged' && b.pct < SURE_UNDER; }
-  return { BANDS: BANDS, sure: sure, band: band, box: box, student: student, overview: overview, ideas: ideas, low: low };
+  return { BANDS: BANDS, sum: sum, sure: sure, band: band, box: box, student: student, overview: overview, ideas: ideas, low: low };
 })();
 if (typeof module !== 'undefined') module.exports = TeacherRules;

@@ -72,17 +72,32 @@ Settled (John, 24 Dec): predicted grade and target grade are the same thing, so 
 
 For the design to allow for (ours, from the scoring change of 23 Dec): the target grade now sets how hard a student's first questions are, so the same website percentage can mean different things for two students. Suggested, as facts only: the target grade beside the name, and stretch questions right, such as "4 of 6" (`CosmosStars.stretch` counts them).
 
-## Our version of ChatGPT's class page (24 Dec, waiting for John)
-`mockups/teacher/class.html`, from [ChatGPT's draft](../design-collaboration/briefs/teacher-dashboard-chatgpt-draft.html), because John asked us to mock it up. The page above is unchanged. The look is the student dashboard's: it loads `student.css` and `dashboard.css`.
-- Kept from ChatGPT: topics and core skills in one row for each student, target and average exam grade beside the name, class averages directly above their columns in place of the right-hand panel, no overall ranking.
+## The new teacher view: class page and student page
+John approved the class page on 26 Dec: "the teacher view looks right for the moment. I think we can roll that out." The student page follows it in the same look and is waiting for him. Both are `mockups/teacher/class.html` (`#11B`, `#all`, `#11B/11b-dina`), started from [ChatGPT's draft](../design-collaboration/briefs/teacher-dashboard-chatgpt-draft.html). The page described above stays as it is until this one replaces it in the hub.
+- Kept from ChatGPT: topics and core skills in one row for each student, target and average exam grade beside the name, class averages directly above their columns, no overall ranking.
 - Changed (ours): "how much has been done" is key ideas tried, not how many students have worked; text is 14 px or more; no advice, notes or footnotes on the page.
 - "Tried" counts website work only, because one test would mark a whole topic as tried.
-- Core skill scores come from website exam questions: each saves its part id and marks, and `part-skills.js` says which skill points it tests. The same thresholds as topics (ours). The mock-up's skill scores are made up, and the hub doesn't add them up yet.
-- An exam counts towards the average grade from 30 marks. The mock-up adds up the marks on each key idea; the hub needs the paper's real total.
-- 10A is shown as Double Award, to try grades such as 7-6.
+- Student page: the marks box from the class page, with the three bars of the student's own dashboard (confidence, quizzes, exam questions). A bar needs 10 exam marks; below that it says "3 of 5 marks". Exams with their grades, and the latest website work. A topic or skill opens to its key ideas.
+- Core skills: the 15 core skill stars, scored from their quizzes and from website exam questions (`part-skills.js` says which skill points each part tests). A question on several key ideas counts for each of them, and its marks count once. Same thresholds as topics, except a skill with two key ideas needs only two (ours).
+- An exam or website paper counts towards the average grade from 30 marks.
+- 10A is shown as Double Award, to try grades such as 7-6. Its target is still one number, because that is what the profile stores.
+
+### Joining it to the hub
+| File | What it does |
+|---|---|
+| `rules.js`, `teacher-data.js` | Work out every number, with no page needed, so they can run on the Google side. Test: `node tools/teacher/test-data.js` |
+| `class.js`, `class.css` | Draw the page, and nothing else |
+| `class-demo.js` | Made-up students, and `TeacherSource`. The hub replaces this file |
+
+`TeacherSource` has three functions: `classes(fn)`, `student(id, fn)` and `taught(class, list, fn)`. The students handed to `TeacherData` need:
+- `results`: website rows and teacher-exam rows in one list. Teacher-exam rows need `parts` (`[[question, marks, out of]]`), so a question on two key ideas counts once.
+- `exams`: the real totals, never a sum over key ideas, plus the website papers that count towards a grade.
+- `lessons`: when each lesson was finished, so a student who only did lessons isn't listed as having done no work.
+- A name for each website paper row (`name`), for "Latest website work".
+- Topics taught, saved for each class.
 
 ## Needs building before it is real
-- A tick for each topic taught, per class.
+- Saving the topics taught for each class.
 - A star that is already lit stays lit after a bad teacher mark, so stars never set a box's colour.
 
 ## Tasks for the reviewer, with no guidance

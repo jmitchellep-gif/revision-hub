@@ -1,58 +1,27 @@
-/* The teacher's class page, a mock-up from ChatGPT's draft (design-collaboration/briefs/teacher-dashboard-chatgpt-draft.html).
-   Facts only, no advice. Every number is worked out from the students' results by rules.js, as on the current teacher page. */
+/* The teacher pages: a class (#11B) and one student (#11B/11b-dina), from ChatGPT's draft (design-collaboration/briefs/teacher-dashboard-chatgpt-draft.html).
+   John, 26 Dec: "the teacher view looks right for the moment. I think we can roll that out." Facts only, no advice.
+   This file only draws. Every number comes from TeacherSource (class-demo.js here, the hub there), worked out by teacher-data.js. */
 (function () {
   'use strict';
-  var R = TeacherRules, NOW = TeacherDemo.NOW, CLASSES = TeacherDemo.CLASSES, DAY = 86400000, PAPER = 30;      // an exam counts towards the grade from 30 marks (John)
-  var TOPICS = ['Forces', 'Electricity', 'Waves', 'Energy', 'Matter', 'Magnetism', 'Radioactivity', 'Astrophysics'], SKILLS = ['Calculations', 'Data and graphs', 'Practical skills', 'Exam technique'];
-  var raw = ClassDemo.build(), people = {}, sort = { by: 'name', up: true }, back = null;
+  var TOPICS = ['Forces', 'Electricity', 'Waves', 'Energy', 'Matter', 'Magnetism', 'Radioactivity', 'Astrophysics'], SKILLS = ['Calculations', 'Data and graphs', 'Practical skills', 'Exam technique'], COURSE = { '4PH1': 'Physics 4PH1', '4SD0': 'Double Award 4SD0' };
+  var BARS = [['conf', 'Confidence'], ['quiz', 'Quizzes'], ['exam', 'Exam questions']];      // as on the student dashboard
+  var CLASSES = [], one = null, sort = { by: 'name', up: true }, back = null, place = {};
   var $ = function (q) { return document.querySelector(q); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function date(t) { var x = new Date(t + 8 * 3600000); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][x.getUTCMonth()]; }
-  function mean(v) { return v.length ? v.reduce(function (a, x) { return a + x; }, 0) / v.length : null; }
+  /** What there is so far, where it is too little for a score: marks, or key ideas once there are marks enough. */
+  function few(b) { return b.answers >= b.need && b.ideas ? count(b.ideas, 'idea') : count(b.answers, 'mark'); }
   function count(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
   function cls(id) { return CLASSES.filter(function (c) { return c.id === id; })[0]; }
-  function starsOf(c) { var r = ClassDemo.ROUTE[c.id]; return LK_STARS_ALL.filter(function (x) { return !x.route || x.route === r; }); }
   function idea(x) { return esc(x).replace(/\(?[A-Z] = \w+\)?/, '<span class="eq">$&</span>'); }
-
-  /* ---- grades: '7' for Physics, '7-6' for Double Award ---- */
-  function grades(c) { return COSMOS_GRADES[ClassDemo.ROUTE[c.id]]; }
-  function gradeAt(c, pct) { var G = grades(c); for (var i = 0; i < G.pct.length; i++) if (pct >= G.pct[i]) return G.grades[i]; return 'U'; }
-  /** The exams that count towards a student's grade, oldest first: 30 marks or more. */
-  function exams(s) {
-    var by = {}; s.results.forEach(function (r) { if (r.kind === 'Teacher exam') { var e = by[r.name] = by[r.name] || { name: r.name, t: r.t, got: 0, of: 0 }; e.got += r.got; e.of += r.of; } });
-    return Object.keys(by).map(function (k) { return by[k]; }).filter(function (e) { return e.of >= PAPER; }).sort(function (a, b) { return a.t - b.t; });
-  }
-
-  function work() {
-    CLASSES.forEach(function (c) {
-      var stars = starsOf(c);
-      people[c.id] = raw.filter(function (s) { return s.cls === c.id; }).map(function (s) {
-        var o = R.student(s, stars, c.taught, NOW), seen = {}, sk = {};
-        o.target = s.target; o.exams = exams(s); o.exam = mean(o.exams.map(function (e) { return 100 * e.got / e.of; }));
-        s.results.forEach(function (r) { if (r.kind !== 'Teacher exam') seen[r.star] = 1; }); s.skills.forEach(function (r) { seen[r.star] = 1; (sk[r.star] = sk[r.star] || []).push(r); });
-        o.seen = seen; o.cols = {}; o.points = {};
-        c.taught.forEach(function (t) {
-          var b = o.topics[t], mine = stars.filter(function (x) { return x.t === t; });
-          b.total = mine.length; b.tried = mine.filter(function (x) { return seen[x.id]; }).length; o.cols['t' + t] = b;
-        });
-        ClassDemo.SIZE.forEach(function (n, i) {
-          var k = i + 1, b = R.box(s.skills.filter(function (r) { return r.star.charAt(1) === String(k); }), true);
-          b.old = b.state === 'judged' && NOW - b.at > 28 * DAY; b.total = n; b.tried = 0;
-          for (var j = 1; j <= n; j++) { var id = 'S' + k + '.' + j; o.points[id] = R.box(sk[id] || [], false); if (seen[id]) b.tried++; }
-          o.cols['k' + k] = b;
-        });
-        return o;
-      });
-    });
-  }
 
   /* ---- the parts of the table ---- */
   var CLOCK = '<svg class="t-ck" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M8 4.2V8l2.6 1.8"/></svg>';
   function box(b, label, attr) {
     var c, txt, say;
     if (!b || b.state === 'none') { c = 't-none'; txt = '–'; say = 'no work yet'; }
-    else if (b.state === 'early') { var few = b.answers >= b.need && b.ideas, n = few ? b.ideas : b.answers; c = 't-early'; txt = say = count(n, few ? 'idea' : 'answer'); say = 'too few answers yet: ' + say; }
-    else { c = 't-r' + R.band(b.pct); txt = b.pct + '%' + (b.old ? CLOCK : ''); say = b.pct + '% of marks' + (b.old ? ', newest work ' + date(b.at) : ''); }
+    else if (b.state === 'early') { var c = 't-early'; txt = say = few(b); say = 'too few results yet: ' + say; }
+    else { c = 't-r' + TeacherRules.band(b.pct); txt = b.pct + '%' + (b.old ? CLOCK : ''); say = b.pct + '% of marks' + (b.old ? ', newest work ' + date(b.at) : ''); }
     return attr ? '<button class="t-bx ' + c + '" ' + attr + ' aria-label="' + esc(label + ': ' + say) + '">' + txt + '</button>' : '<span class="t-bx ' + c + '">' + txt + '</span>';
   }
   function head(key, label, c) {
@@ -60,6 +29,8 @@
     return '<button class="t-hd ' + c + '" data-sort="' + key + '" aria-pressed="' + on + '"><span>' + label + '</span><svg viewBox="0 0 12 8" ' + (on ? 'role="img" aria-label="' + (key === 'name' ? sort.up ? 'A to Z' : 'Z to A' : sort.up ? 'lowest first' : 'highest first') + '"' : 'aria-hidden="true"') + '><path d="' + (on && !sort.up ? 'M0 0h12L6 8z' : 'M0 8h12L6 0z') + '"/></svg></button>';
   }
   var SPLIT = '<div class="t-kn"></div><div></div><div class="t-sk"></div>';      // the space between the two panels
+  /** What the boxes mean. old = is there an older result on this page? */
+  function key(old) { return '<ul class="t-key"><li><b>Marks scored</b></li><li><i class="t-r0"></i>Under 40%</li><li><i class="t-r1"></i>40–59%</li><li><i class="t-r2"></i>60–79%</li><li><i class="t-r3"></i>80% or more</li><li><i class="t-few"></i>Too few results</li><li><span>–</span>No work</li>' + (old ? '<li>' + CLOCK + 'Over 4 weeks old</li>' : '') + '</ul>'; }
   function cell(html, k) { return '<div class="t-c ' + k + '">' + html + '</div>'; }
   function columns(taught) { return taught.map(function (t) { return { key: 't' + t, n: TOPICS[t - 1], k: 't-kn' }; }).concat(SKILLS.map(function (n, i) { return { key: 'k' + (i + 1), n: n, k: 't-sk' }; })); }
   function row(first, target, exam, cols, fn, c) {
@@ -68,28 +39,22 @@
     return h + '<div class="t-sk"></div></div>';
   }
   function averages(c, cols, many) {
-    var list = people[c.id], G = grades(c).grades, ex = mean(list.map(function (s) { return s.exam; }).filter(function (x) { return x !== null; })), tg = mean(list.filter(function (s) { return s.target; }).map(function (s) { return G.indexOf(String(s.target)); }));
-    var has = function (x) { return list[0].cols[x.key]; };
-    return '<div class="t-avs">' + row('<b>' + (many ? c.id : 'Class') + ' average</b>', '<b>' + (tg === null ? '–' : G[Math.round(tg)]) + '</b>', '<b>' + (ex === null ? '–' : gradeAt(c, ex)) + '</b>', cols, function (x) {
-      if (!has(x)) return '';
-      var j = list.map(function (s) { return s.cols[x.key]; }).filter(function (b) { return b.state === 'judged'; });
-      if (!j.length) return box(null);
-      return j.length * 2 >= list.length ? box({ state: 'judged', pct: Math.round(mean(j.map(function (b) { return b.pct; }))) }) : '<span class="t-bx t-early">' + count(j.length, 'score') + '</span>';
+    return '<div class="t-avs">' + row('<b>' + (many ? esc(c.id) : 'Class') + ' average</b>', '<b>' + (c.target || '–') + '</b>', '<b>' + (c.grade || '–') + '</b>', cols, function (x) {
+      var a = c.cols[x.key]; if (!a) return '';
+      return a.enough ? box({ state: 'judged', pct: a.pct }) : a.scores ? '<span class="t-bx t-early">' + count(a.scores, 'score') + '</span>' : box(null);
     }, 't-av') + row('<b>Average tried</b>', '', '', cols, function (x) {
-      if (!has(x)) return '';
-      var n = Math.round(mean(list.map(function (s) { return s.cols[x.key].tried; }))), of = has(x).total;
-      return '<span class="t-tri">' + n + ' of ' + of + '<i><i style="width:' + 100 * n / of + '%"></i></i></span>';
+      var a = c.cols[x.key]; return a ? '<span class="t-tri">' + a.tried + ' of ' + a.total + '<i><i style="width:' + 100 * a.tried / a.total + '%"></i></i></span>' : '';
     }, 't-dn') + '</div>';
   }
   function order(c) {
-    var by = sort.by, G = grades(c).grades, dir = sort.up ? 1 : -1;
+    var by = sort.by, dir = sort.up ? 1 : -1;
     function v(s) {
-      if (by === 'target') return s.target ? -G.indexOf(String(s.target)) : null;
-      if (by === 'exam') return s.exam;
+      if (by === 'target') return s.target;
+      if (by === 'exam') return s.pct;
       var b = s.cols[by]; return b && b.state === 'judged' ? b.pct : null;
     }
-    function late(s) { var b = s.cols[by]; return b && b.state === 'early' ? 1 : 2; }      // too few answers, then no work, stay at the bottom either way
-    return people[c.id].slice().sort(function (a, b) {
+    function late(s) { var b = s.cols[by]; return b && b.state === 'early' ? 1 : 2; }      // too few results, then no work, stay at the bottom either way
+    return c.students.slice().sort(function (a, b) {
       var name = a.name < b.name ? -1 : 1; if (by === 'name') return name * dir;
       var x = v(a), y = v(b); if (x === null || y === null) return x === y ? late(a) - late(b) || name : x === null ? 1 : -1;
       return (x - y) * dir || name;
@@ -97,34 +62,37 @@
   }
   function rows(c, cols) {
     return order(c).map(function (s) {
-      var who = 'data-who="' + s.id + '"';
-      return row('<button class="t-nme" ' + who + '>' + esc(s.name) + '</button>', '<span class="t-gr">' + (s.target || '–') + '</span>', '<span class="t-gr">' + (s.exam === null ? '–' : gradeAt(c, s.exam)) + '</span>', cols, function (x) {
+      var who = 'data-who="' + esc(s.id) + '"';
+      return row('<a class="t-nme" href="' + link(at().cls, s.id) + '">' + esc(s.name) + '</a>', '<span class="t-gr">' + (s.target || '–') + '</span>', '<span class="t-gr">' + (s.grade || '–') + '</span>', cols, function (x) {
         return s.cols[x.key] ? box(s.cols[x.key], s.name + ', ' + x.n, who + ' data-col="' + x.key + '"') : '';
       });
     }).join('');
   }
 
-  /* ---- the page ---- */
-  function at() { var h = decodeURIComponent(location.hash.slice(1)); return h === 'all' || cls(h) ? h : CLASSES[0].id; }
+  /* ---- the class page ---- */
+  function link(c, s) { return '#' + encodeURIComponent(c) + (s ? '/' + encodeURIComponent(s) : ''); }
+  function at() { var p = location.hash.slice(1).split('/').map(decodeURIComponent); return { cls: p[0] === 'all' || cls(p[0]) ? p[0] : CLASSES[0].id, student: p[1] || '' }; }
   function stat(label, value, note, act) { return '<' + (act ? 'button data-act="' + act + '"' : 'div') + ' class="d-st"><span class="d-lb">' + label + '</span><span class="d-vl"><span class="t-v">' + value + '</span>' + (note ? ' <small>' + note + '</small>' : '') + '</span></' + (act ? 'button' : 'div') + '>'; }
-  function draw() {
-    var id = at(), many = id === 'all', shown = many ? CLASSES : [cls(id)], list = [].concat.apply([], shown.map(function (c) { return people[c.id]; }));
+  function top(id, student) {
+    $('#bar').innerHTML = '<a class="brand" href="' + link(CLASSES[0].id) + '"><span class="gal" aria-hidden="true"></span>Cosmos</a><nav class="nav" aria-label="Classes">' + CLASSES.map(function (c) { return [c.id, c.id]; }).concat([['all', 'All classes']]).map(function (x) { return '<a href="' + link(x[0]) + '"' + (x[0] === id ? ' aria-current="' + (student ? 'true' : 'page') + '"' : '') + '>' + esc(x[1]) + '</a>'; }).join('') + '</nav>' +
+      '<div class="me">' + (id === 'all' || student ? '' : '<button class="who" data-act="taught">Topics taught</button>') + '</div>';
+  }
+  function classPage(id) {
+    var many = id === 'all', shown = many ? CLASSES : [cls(id)], list = [].concat.apply([], shown.map(function (c) { return c.students; }));
     var taught = [1, 2, 3, 4, 5, 6, 7, 8].filter(function (t) { return shown.some(function (c) { return c.taught.indexOf(t) >= 0; }); }), cols = columns(taught);
     if (!/^(name|target|exam)$/.test(sort.by) && !cols.some(function (x) { return x.key === sort.by; })) sort = { by: 'name', up: true };
     var worked = [0, 1].map(function (i) { return list.filter(function (s) { return s.weeks[i]; }).length; }), quiet = list.filter(function (s) { return s.quiet; }).length;
     var old = list.some(function (s) { return cols.some(function (x) { return s.cols[x.key] && s.cols[x.key].old; }); });
     var tried = shown.map(function (c) {
-      function all(s, k) { return c.taught.reduce(function (n, t) { return n + s.topics[t][k]; }, 0); }
-      return '<span class="nw">' + (many ? '<small>' + c.id + '</small> ' : '') + Math.round(mean(people[c.id].map(function (s) { return all(s, 'tried'); }))) + ' of ' + all(people[c.id][0], 'total') + '</span>';
+      function all(o, k) { return c.taught.reduce(function (n, t) { return n + (o.cols['t' + t] ? o.cols['t' + t][k] : 0); }, 0); }
+      return '<span class="nw">' + (many ? '<small>' + esc(c.id) + '</small> ' : '') + Math.round(c.students.reduce(function (n, s) { return n + all(s, 'tried'); }, 0) / (c.students.length || 1)) + ' of ' + all(c, 'total') + '</span>';
     }).join(' ');
-    document.title = 'Cosmos · ' + (many ? 'All classes' : id);
-    $('#bar').innerHTML = '<a class="brand" href="#' + CLASSES[0].id + '"><span class="gal" aria-hidden="true"></span>Cosmos</a><nav class="nav" aria-label="Classes">' + CLASSES.map(function (c) { return [c.id, c.id]; }).concat([['all', 'All classes']]).map(function (x) { return '<a href="#' + x[0] + '"' + (x[0] === id ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</nav>' +
-      '<div class="me">' + (many ? '' : '<button class="who" data-act="taught">Topics taught</button>') + '</div>';
+    document.title = 'Cosmos · ' + (many ? 'All classes' : id); top(id);
     var y = $('.t-tb') ? $('.t-tb').scrollTop : 0;
-    $('#page').innerHTML = '<section class="d-sts" aria-label="Class"><div class="d-st"><h1>' + (many ? 'All classes' : id) + '</h1><span class="d-lb">' + (many ? count(list.length, 'student') : (ClassDemo.ROUTE[id] === '4PH1' ? 'Physics 4PH1' : 'Double Award 4SD0') + ' · ' + count(list.length, 'student')) + '</span></div>' +
+    $('#page').innerHTML = '<section class="d-sts" aria-label="Class"><div class="d-st"><h1 tabindex="-1">' + (many ? 'All classes' : esc(id)) + '</h1><span class="d-lb">' + (many ? '' : COURSE[shown[0].route] + ' · ') + count(list.length, 'student') + '</span></div>' +
       stat('Worked in the last 7 days', worked[0] + ' of ' + list.length, worked[1] + ' the week before') + stat('No work for 2 weeks', quiet, quiet === 1 ? 'student' : 'students', quiet ? 'quiet' : '') +
       stat('Key ideas tried on the website', tried, many ? '' : 'on average') + '</section>' +
-      '<section class="tbl" style="--t:' + taught.length + '" aria-label="Students"><div class="t-th"><div class="t-tr t-tt"><div class="t-kn t-ttl"><h2>Topics</h2><ul class="t-key"><li><b>Marks scored</b></li><li><i class="t-r0"></i>Under 40%</li><li><i class="t-r1"></i>40–59%</li><li><i class="t-r2"></i>60–79%</li><li><i class="t-r3"></i>80% or more</li><li><i class="t-few"></i>Too few results</li><li><span>–</span>No work</li>' + (old ? '<li>' + CLOCK + 'Over 4 weeks old</li>' : '') + '</ul></div><div></div><div class="t-sk t-ttl"><h2>Core skills</h2></div></div>' +
+      '<section class="tbl" style="--t:' + taught.length + '" aria-label="Students"><div class="t-th"><div class="t-tr t-tt"><div class="t-kn t-ttl"><h2>Topics</h2>' + key(old) + '</div><div></div><div class="t-sk t-ttl"><h2>Core skills</h2></div></div>' +
       row(head('name', 'Student', 't-lf'), head('target', 'Target grade', ''), head('exam', 'Average exam grade', ''), cols, function (x) { return head(x.key, x.n.replace(/ (?=\w+$)/, '<br>'), ''); }, 't-hr') +
       (many ? '' : averages(shown[0], cols)) + '</div><div class="t-tb" tabindex="-1">' + shown.map(function (c) { return '<div class="t-cl">' + (many ? averages(c, cols, true) : '') + rows(c, cols) + '</div>'; }).join('') + '</div></section>';
     fit(); $('.t-tb').scrollTop = y;
@@ -132,63 +100,90 @@
   /** The headings stay put above the scrolling list, so leave room for its scroll bar. */
   function fit() { var b = $('.t-tb'); if (b) $('.t-th').style.paddingRight = b.offsetWidth - b.clientWidth + 'px'; }
 
-  /* ---- opened from a name or a box ---- */
+  /* ---- one student: what their own dashboard shows, with the class page's marks ---- */
+  function lastWork(s) { return s.last ? 'Last worked ' + date(s.last) : 'No website work yet'; }
+  function bar(b, v) {
+    var n = b.bars[v]; if (n === null && v === 'exam' && b.bars.marks[1]) return '<span class="t-bar t-txt"><i class="t-sw t-exam"></i>' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') + '</span>'; if (n === 0) return '<span class="t-bar t-no t-txt">0%</span>';
+    return '<span class="t-bar' + (n === null ? ' t-no' : '') + '">' + (n === null ? '' : '<i class="t-' + v + '" style="width:' + n + '%"></i>') + '</span>';
+  }
+  function say(b) { return (b.state === 'judged' ? b.pct + '% of marks. ' : '') + BARS.map(function (x) { var n = b.bars[x[0]]; return x[1] + (n === null ? ' none yet' : x[0] === 'conf' ? ' ' + conf(b.conf) : ' ' + n + '%'); }).join('. '); }
+  function part(s, key, name) {
+    var b = s.cols[key];
+    return '<button class="t-pt" data-who="' + esc(s.id) + '" data-col="' + key + '" aria-label="' + name + '. ' + esc(say(b)) + '"><span class="t-pn"><b>' + name + '</b><small>' + b.tried + ' of ' + b.total + ' tried</small></span>' + box(b) + '<span class="t-brs">' + BARS.map(function (x) { return bar(b, x[0]); }).join('') + '</span></button>';
+  }
+  function studentPage(s) {
+    var c = cls(s.cls), n = c.taught.length, half = Math.ceil(n / 2), tried = c.taught.reduce(function (a, t) { return [a[0] + s.cols['t' + t].tried, a[1] + s.cols['t' + t].total]; }, [0, 0]);
+    document.title = 'Cosmos · ' + s.name; top(at().cls, true);
+    $('#page').innerHTML = '<section class="d-sts" aria-label="Student"><div class="d-st t-who"><a class="t-up" href="' + link(at().cls) + '" aria-label="Back to ' + (at().cls === 'all' ? 'all classes' : esc(at().cls)) + '"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5 1.5 8l6 6.5"/></svg></a><div><h1 tabindex="-1">' + esc(s.name) + '</h1><span class="d-lb">' + esc(s.cls) + ' · ' + lastWork(s) + '</span></div></div>' +
+      stat('Target grade', s.target || '–', s.target ? '' : 'Not set') + stat('Average exam grade', s.grade || '–', s.grade ? 'estimated · ' + count(s.graded, 'exam') : 'No exams yet') + stat('Key ideas tried on the website', tried[0] + ' of ' + tried[1]) + '</section>' +
+      '<div class="t-two"><section class="t-pan t-kn" aria-label="Topics"><div class="t-ph"><h2>Topics</h2><div class="t-keys">' + key(Object.keys(s.cols).some(function (k) { return s.cols[k].old; })) + '<ul class="t-key">' + BARS.map(function (x) { return '<li><i class="t-' + x[0] + '"></i>' + x[1] + '</li>'; }).join('') + '</ul></div></div><div class="t-pts" style="--rows:' + half + '">' + c.taught.map(function (t) { return part(s, 't' + t, TOPICS[t - 1]); }).join('') + '</div></section>' +
+      '<section class="t-pan t-sk" aria-label="Core skills"><div class="t-ph"><h2>Core skills</h2></div><div class="t-pts" style="--rows:4">' + SKILLS.map(function (x, i) { return part(s, 'k' + (i + 1), x); }).join('') + '</div></section></div>' +
+      '<div class="t-two t-low"><section class="t-pan t-ex"><h2>Exams</h2>' + (s.exams.length ? '<table class="t-dt"><thead><tr><th>Exam</th><th>Date</th><th>Marks</th><th>Percentage</th><th>Grade</th></tr></thead><tbody>' + s.exams.map(function (e) { var p = Math.round(100 * e.got / e.of); return '<tr><th scope="row">' + esc(e.name) + '</th><td>' + date(e.t) + '</td><td>' + e.got + ' of ' + e.of + '</td><td>' + box({ state: 'judged', pct: p }) + '</td><td><b>' + (e.grade || '–') + '</b></td></tr>'; }).join('') + '</tbody></table>' : '<p>No exams yet</p>') + '</section>' +
+      '<section class="t-pan t-lt"><h2>Latest website work</h2>' + (s.latest.length ? '<ul class="t-wk">' + s.latest.map(function (r) { return '<li><span><b>' + idea(r.n || r.kind) + '</b><small>' + (r.n ? r.kind + ' · ' : '') + date(r.t) + '</small></span><b>' + r.got + ' of ' + r.of + '</b></li>'; }).join('') + '</ul>' : '<p>No website work yet</p>') + '</section></div>';
+  }
+
+  /** The latest work fills its panel with whole rows. */
+  function whole() {
+    var p = $('.t-lt'), l = p ? [].slice.call(p.querySelectorAll('li')) : []; l.forEach(function (x) { x.hidden = false; });
+    if (innerWidth > 900) for (var i = l.length - 1; i > 0 && p.scrollHeight > p.clientHeight + 1; i--) l[i].hidden = true;
+  }
+
+  /* ---- opened from a box, a topic or a figure ---- */
   function shut() { var v = $('.veil'); if (!v) return; v.remove(); if (back && document.contains(back)) back.focus(); }
   function pop(title, sub, inner, wide) {
     var from = $('.veil') ? back : document.activeElement; if ($('.veil')) $('.veil').remove(); back = from;
     var d = document.createElement('div'); d.className = 'veil';
     d.innerHTML = '<div class="pop' + (wide ? ' t-wd' : '') + '" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><h2>' + esc(title) + (sub ? '<small>' + sub + '</small>' : '') + '</h2><div class="pb" tabindex="0">' + inner + '</div><div class="pfoot"><span></span><button class="blue" data-act="shut">Done</button></div></div>';
-    document.body.appendChild(d); (d.querySelector('.pb button,.pb input') || d.querySelector('.blue')).focus({ preventScroll: true });
+    document.body.appendChild(d); (d.querySelector('.pb button,.pb a,.pb input') || d.querySelector('.blue')).focus({ preventScroll: true });
   }
-  function find(id) { return [].concat.apply([], CLASSES.map(function (c) { return people[c.id]; })).filter(function (s) { return s.id === id; })[0]; }
-  function lastWork(s) { return s.last ? 'Last worked ' + date(s.last) : 'No website work yet'; }
   function facts(l) { return '<dl class="t-fx">' + l.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>'; }
   function conf(v) { return v ? (v % 1 ? v.toFixed(1) : v) + ' of 5' : '–'; }
-  function openStudent(id) {
-    var s = find(id), c = cls(s.cls);
-    pop(s.name, s.cls + ' · ' + lastWork(s), facts([['Target grade', s.target || 'Not set'], ['Average exam grade', s.exam === null ? 'No exams yet' : gradeAt(c, s.exam) + ' <small>estimated</small>']].concat(s.exams.map(function (e) { return [esc(e.name) + ', ' + date(e.t), e.got + ' of ' + e.of + ' <small>marks</small>']; }))) +
-      '<table class="t-dt"><thead><tr><th>Topic</th><th>Marks scored</th><th>Key ideas tried</th><th>Confidence</th></tr></thead><tbody>' + c.taught.map(function (t) { var b = s.topics[t]; return '<tr><th scope="row"><button data-who="' + id + '" data-col="t' + t + '">' + TOPICS[t - 1] + '</button></th><td>' + box(b) + '</td><td>' + b.tried + ' of ' + b.total + '</td><td>' + conf(b.conf) + '</td></tr>'; }).join('') +
-      '</tbody><thead><tr><th>Core skill</th><th>Marks scored</th><th>Key ideas tried</th><th></th></tr></thead><tbody>' + SKILLS.map(function (n, i) { var b = s.cols['k' + (i + 1)]; return '<tr><th scope="row"><button data-who="' + id + '" data-col="k' + (i + 1) + '">' + n + '</button></th><td>' + box(b) + '</td><td>' + b.tried + ' of ' + b.total + '</td><td></td></tr>'; }).join('') + '</tbody></table>', true);
-  }
-  function openBox(id, col) {
-    var s = find(id), b = s.cols[col], n = +col.slice(1), skill = col.charAt(0) === 'k', f = [];
-    if (b.teacher) { f.push([esc(b.teacher.name) + (b.teacher.name.indexOf(TOPICS[n - 1]) < 0 ? ', ' + TOPICS[n - 1] + ' questions' : ''), b.teacher.got + ' of ' + b.teacher.of + ' <small>marks</small>']); f.push(['Website since then', b.since.state === 'none' ? 'No work yet' : b.since.state === 'early' ? count(b.since.answers, 'answer') : b.since.pct + '% <small>of marks</small>']); }
-    else f.push([skill ? 'Exam questions on the website' : 'On the website', b.state === 'none' ? 'No work yet' : b.state === 'early' ? count(b.answers, 'answer') : b.pct + '% <small>of marks</small>']);
+  function boxPop(s, col) {
+    var b = s.cols[col], n = +col.slice(1), skill = col.charAt(0) === 'k', name = (skill ? SKILLS : TOPICS)[n - 1], f = [];
+    if (b.teacher) {
+      f.push([esc(b.teacher.name) + (b.teacher.name.indexOf(name) < 0 ? ', ' + name + ' questions' : ''), b.teacher.got + ' of ' + b.teacher.of + ' <small>marks</small>'], ['Marked', date(b.teacher.t)]);
+      f.push(['Website since then', b.since.state === 'none' ? 'No work yet' : b.since.state === 'early' ? few(b.since) : b.since.pct + '% <small>of marks</small>']);
+    } else f.push(['Website work', b.state === 'none' ? 'No work yet' : b.state === 'early' ? few(b) : b.pct + '% <small>of marks</small>']);
     if (b.at && b.from !== 'teacher') f.push(['Newest work', date(b.at)]);
-    f.push(['Key ideas tried', b.tried + ' of ' + b.total]);
-    if (!skill) f.push(['Confidence', conf(b.conf)]);
-    if (b.teacher) f.splice(1, 0, ['Marked', date(b.teacher.t)]);
-    var ids = skill ? Object.keys(s.points).filter(function (p) { return +p.charAt(1) === n; }).map(function (p) { return { id: p, n: SKILL_POINTS[p] }; }) : starsOf(cls(s.cls)).filter(function (x) { return x.t === n; });
-    pop(s.name, skill ? SKILLS[n - 1] : TOPICS[n - 1], facts(f) + '<table class="t-dt"><thead><tr><th>' + 'Key idea' + '</th><th>Marks scored</th>' + (skill ? '' : '<th>Confidence</th>') + '</tr></thead><tbody>' + ids.map(function (x) {
-      var p = skill ? s.points[x.id] : s.stars[x.id];
-      return '<tr><th scope="row">' + idea(x.n) + '</th><td>' + box(p) + '</td>' + (skill ? '' : '<td>' + conf(p.level) + '</td>') + '</tr>'; }).join('') + '</tbody></table>', true);
+    f.push(['Key ideas tried', b.tried + ' of ' + b.total], ['Confidence', conf(b.conf)]);
+    if (b.stretch && b.stretch.of) f.push(['Stretch questions right', b.stretch.got + ' of ' + b.stretch.of]);
+    pop(s.name, name, facts(f) + '<table class="t-dt"><thead><tr><th>Key idea</th><th>Marks scored</th><th>Confidence</th></tr></thead><tbody>' + b.ideas_.map(function (x) { return '<tr><th scope="row">' + idea(x.n) + '</th><td>' + box(x.box) + '</td><td>' + conf(x.conf) + '</td></tr>'; }).join('') + '</tbody></table>', true);
   }
+  function openBox(id, col) { if (one && one.id === id) return boxPop(one, col); TeacherSource.student(id, function (s) { if (s) boxPop(s, col); }); }
   function quietPop() {
-    var id = at(), l = [].concat.apply([], (id === 'all' ? CLASSES : [cls(id)]).map(function (c) { return people[c.id]; })).filter(function (s) { return s.quiet; }).sort(function (a, b) { return (a.last || 0) - (b.last || 0); });
-    pop('No work for 2 weeks', '', '<ul class="t-qt">' + l.map(function (s) { return '<li><button data-who="' + s.id + '"><b>' + esc(s.name) + (id === 'all' ? ' · ' + s.cls : '') + '</b><span>' + lastWork(s) + '</span></button></li>'; }).join('') + '</ul>');
+    var id = at().cls, l = [].concat.apply([], (id === 'all' ? CLASSES : [cls(id)]).map(function (c) { return c.students; })).filter(function (s) { return s.quiet; }).sort(function (a, b) { return (a.last || 0) - (b.last || 0); });
+    pop('No work for 2 weeks', '', '<ul class="t-qt">' + l.map(function (s) { return '<li><a href="' + link(id, s.id) + '"><b>' + esc(s.name) + (id === 'all' ? ' · ' + esc(s.cls) : '') + '</b><span>' + lastWork(s) + '</span></a></li>'; }).join('') + '</ul>');
   }
   function taughtPop() {
-    var c = cls(at());
-    pop('Topics taught', c.id, '<div class="t-tk">' + TOPICS.map(function (n, i) { var on = c.taught.indexOf(i + 1) >= 0; return '<label><input type="checkbox" data-t="' + (i + 1) + '"' + (on ? ' checked' : '') + (on && c.taught.length === 1 ? ' disabled' : '') + '>' + n + '</label>'; }).join('') + '</div>');
+    var c = cls(at().cls);
+    pop('Topics taught', esc(c.id), '<div class="t-tk">' + TOPICS.map(function (n, i) { var on = c.taught.indexOf(i + 1) >= 0; return '<label><input type="checkbox" data-t="' + (i + 1) + '"' + (on ? ' checked' : '') + (on && c.taught.length === 1 ? ' disabled' : '') + '>' + n + '</label>'; }).join('') + '</div>');
   }
 
+  /* ---- moving about ---- */
+  /** Draw the page in the address. The class page comes back as it was left. */
+  function draw(moved) {
+    var w = at(), y = place[w.cls] || 0;
+    if (!w.student) { one = null; classPage(w.cls); if (moved) { $('.t-tb').scrollTop = y; var a = place.who && $('.t-nme[href$="' + CSS.escape(encodeURIComponent(place.who)) + '"]'); (a || $('h1')).focus({ preventScroll: true }); place.who = ''; } return; }
+    TeacherSource.student(w.student, function (s) { if (at().student !== w.student) return; if (!s || w.cls !== 'all' && w.cls !== s.cls) { location.replace(link(s ? s.cls : w.cls, s && s.id)); return; } one = s; place.who = s.id; studentPage(s); whole(); if (moved) $('h1').focus({ preventScroll: true }); });
+  }
+  function got(d) { CLASSES = d.classes; }
   document.addEventListener('click', function (e) {
     if (e.target.classList.contains('veil')) return shut();
+    var a = e.target.closest('a[href^="#"]'); if (a && $('.t-tb')) place[at().cls] = $('.t-tb').scrollTop;
     var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
-    if (d.sort) { sort = { by: d.sort, up: sort.by === d.sort ? !sort.up : true }; draw(); $('.t-tb').scrollTop = 0; $('[data-sort="' + d.sort + '"]').focus(); }
-    else if (d.col) openBox(d.who, d.col); else if (d.who) openStudent(d.who);
+    if (d.sort) { sort = { by: d.sort, up: sort.by === d.sort ? !sort.up : true }; classPage(at().cls); $('.t-tb').scrollTop = 0; $('[data-sort="' + d.sort + '"]').focus(); }
+    else if (d.col) openBox(d.who, d.col);
     else if (d.act) ({ shut: shut, quiet: quietPop, taught: taughtPop })[d.act]();
   });
   document.addEventListener('change', function (e) {
-    var t = +e.target.dataset.t; if (!t) return; var c = cls(at()), i = c.taught.indexOf(t);
-    if (i >= 0) c.taught.splice(i, 1); else c.taught.push(t);
-    c.taught.sort(); work(); draw(); taughtPop(); back = $('[data-act=taught]'); $('[data-t="' + t + '"]').focus();
+    var t = +e.target.dataset.t; if (!t) return; var c = cls(at().cls), l = c.taught.filter(function (x) { return x !== t; }); if (l.length === c.taught.length) l.push(t);
+    TeacherSource.taught(c.id, l.sort(), function (d) { got(d); classPage(c.id); taughtPop(); back = $('[data-act=taught]'); $('[data-t="' + t + '"]').focus(); });
   });
   document.addEventListener('keydown', function (e) {
     var v = $('.veil'); if (!v) return; if (e.key === 'Escape') return shut();
-    if (e.key !== 'Tab') return; var l = v.querySelectorAll('button:not(:disabled),input:not(:disabled)'), a = l[0], z = l[l.length - 1];
+    if (e.key !== 'Tab') return; var l = v.querySelectorAll('button:not(:disabled),a,input:not(:disabled),.pb'), a = l[0], z = l[l.length - 1];
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   });
-  addEventListener('hashchange', function () { shut(); draw(); $('.t-tb').scrollTop = 0; }); addEventListener('resize', fit);
-  work(); draw();
+  addEventListener('hashchange', function () { back = null; shut(); draw(true); }); addEventListener('resize', function () { fit(); whole(); });
+  TeacherSource.classes(function (d) { got(d); draw(); });
 })();
