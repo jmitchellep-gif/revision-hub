@@ -168,6 +168,7 @@ def fixes(blocks, parts):
             src = ALL_PARTS[f["draw_here"]["part"]]
             p["figures"] = list(p.get("figures") or []) + [g for g in src["figures"] if g["id"] == f["draw_here"]["fig"]]
             p["text"] = p["text"] + "\n\n[[fig:" + f["draw_here"]["fig"] + "]]"
+            p["draw_here"] = SAME_PICTURE.get(paper_of(pid) + "/" + f["draw_here"]["fig"], "").split("/")[-1] or f["draw_here"]["fig"]
         p["drop_stems"] = f.get("drop_stems", [])
         p["draw_too"] = bool(f.get("draw"))
 
@@ -606,6 +607,8 @@ def main(topics):
                     rec["why"] = why
                 rec["prev"] = []   # earlier parts are above it on the paper; their answers are never given
                 rec["print"] = {"pre": [ptext(bl) for bl in pblocks if last < at(bl) <= at(p)], "text": ptext(p)}
+                if p.get("draw_here"):   # printed once, in the earlier part, as the paper does
+                    rec["print"]["text"] = re.sub(r"\s*\[\[fig:[^\]]*/" + re.escape(p["draw_here"]) + r"\|[^\]]*\]\]", "", rec["print"]["text"]).strip()
                 last = at(p)
                 recs.append(rec)
             total = sum(x["marks"] for x in recs)

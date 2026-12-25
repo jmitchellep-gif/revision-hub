@@ -712,3 +712,5 @@ svg.flip{transform:scaleX(-1)}
 .finbox p{margin:10px 0 0}
 .aside-row{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
 .tagnc{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--edge);font-weight:700}
+/* a single question's picture leaves room for the drawing frame, which sits outside it */
+.qsplit .dfig.qfig:not(.slotfig) img{max-width:calc(100% - 30px) !important;margin-inline:6px}

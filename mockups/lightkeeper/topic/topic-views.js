@@ -1371,7 +1371,7 @@ function drawAll(){
     if (Math.max.apply(0, xs) - Math.min.apply(0, xs) < 14 && Math.max.apply(0, ys) - Math.min.apply(0, ys) < 14) return;   // a tap is a click already
     var cx = (Math.max.apply(0, xs) + Math.min.apply(0, xs)) / 2, cy = (Math.max.apply(0, ys) + Math.min.apply(0, ys)) / 2;
     setTimeout(function(){ var t = document.elementFromPoint(cx, cy); if (t && g.f.contains(t)) t.dispatchEvent(new MouseEvent("click", {bubbles: true, clientX: cx, clientY: cy})); }, 0); }, true); })();
-function figDraw(f){ var im = f.querySelector("img"), cv = f.querySelector("canvas.dcv"), da = f.querySelector(".dacts"); if (da) da.hidden = !(sitting() && drawGet(f.dataset.draw).length);
+function figDraw(f){ var im = f.querySelector("img"), cv = f.querySelector("canvas.dcv"), da = f.querySelector(".dacts"); if (da){ da.hidden = !(sitting() && (drawGet(f.dataset.draw).length || (HIST[f.dataset.draw] || []).length)); var cl = da.querySelector("[data-dclear]"); if (cl) cl.disabled = !drawGet(f.dataset.draw).length; }
   if (!im || !cv || !im.naturalWidth) return;
   var r = contentRect(im), fr = f.getBoundingClientRect(), dp = window.devicePixelRatio || 1, L = (f._cur ? f._L : drawGet(f.dataset.draw)).concat(f._cur ? [f._cur] : []);
   cv.style.left = (r.left - fr.left) + "px"; cv.style.top = (r.top - fr.top) + "px"; cv.style.width = r.width + "px"; cv.style.height = r.height + "px";
