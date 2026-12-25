@@ -12,7 +12,8 @@ section{background:var(--lt-card);border:1px solid var(--lt-line);border-radius:
 section>h2{margin-bottom:14px}
 .defs{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin:0}
 .defs div{break-inside:avoid}.defs dt{font-weight:800}.defs dd{margin:0}.defs .eg{color:var(--lt-soft)}
-mark{background:var(--lt-select);color:inherit;box-shadow:inset 0 -2px var(--lt-main);padding:1px 2px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* the key words are marked for the flashcards; the notes show them plain */
+mark{background:none;color:inherit}
 .nl{margin:0 0 10px}.nl ol{margin:4px 0 0;padding-left:22px}
 .fx{margin:0 0 16px;display:grid;gap:6px}.fx b{white-space:nowrap}
 .fx span{font-size:19px;font-weight:700;white-space:nowrap}.fx i{font-style:normal;color:var(--lt-soft);margin-left:14px}
@@ -39,7 +40,7 @@ figure{margin:0 0 14px}figure svg{display:block;width:100%;height:auto}figcaptio
 @media screen and (max-width:380px){.fx span{font-size:15px;letter-spacing:-.03em}.work{font-size:15px}}
 @media print{:root{background:#fff;background:var(--lt-white)}body{background:none}body,.inside{font-size:8.8pt;line-height:1.25;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;padding:0}h1{font-size:19pt;margin-bottom:2mm}h2{font-size:13.5pt}h3{font-size:10.5pt;margin-bottom:1.2mm}p{margin-bottom:1.2mm}
  section{border:0;border-top:1.2pt solid var(--lt-main);border-radius:0;padding:2mm 0 0;margin-bottom:1.8mm}section>h2{margin-bottom:1.5mm;break-after:avoid}.fx{break-inside:avoid}.fx{break-after:avoid}
- mark{padding:0 .3mm;box-shadow:inset 0 -.3mm var(--lt-main);border-radius:.5mm}.defs{display:block;columns:2;column-gap:7mm;font-size:8.4pt;line-height:1.2}.defs>div{margin-bottom:.5mm}.defs .eg::before{content:" "}.defs dt,.defs dd{display:inline}.defs dt::after{content:": "}.duo>div:first-child{columns:2;column-gap:7mm}.duo p{break-inside:avoid}.duo .mis{margin-top:0!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}.body.duo{grid-template-columns:minmax(0,1fr)}.two figure{width:62mm;margin-inline:auto}.body{grid-template-columns:minmax(0,1fr) 60mm;gap:1mm 6mm}figure{margin-bottom:1mm;break-inside:avoid}figcaption,.tn-t{font-size:9.6pt}.tn-t{margin-bottom:1.5mm}.tn-t th,.tn-t td{padding:.4mm 3mm .4mm 0}.tn-t{break-inside:avoid}p{orphans:3;widows:3}
+ .defs{display:block;columns:2;column-gap:7mm;font-size:8.4pt;line-height:1.2}.defs>div{margin-bottom:.5mm}.defs .eg::before{content:" "}.defs dt,.defs dd{display:inline}.defs dt::after{content:": "}.duo>div:first-child{columns:2;column-gap:7mm}.duo p{break-inside:avoid}.duo .mis{margin-top:0!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}.body.duo{grid-template-columns:minmax(0,1fr)}.two figure{width:62mm;margin-inline:auto}.body{grid-template-columns:minmax(0,1fr) 60mm;gap:1mm 6mm}figure{margin-bottom:1mm;break-inside:avoid}figcaption,.tn-t{font-size:9.6pt}.tn-t{margin-bottom:1.5mm}.tn-t th,.tn-t td{padding:.4mm 3mm .4mm 0}.tn-t{break-inside:avoid}p{orphans:3;widows:3}
  .tn-eq{font-size:11pt;gap:4px}.fx{margin-bottom:2mm;gap:1mm}.fx span{font-size:11pt}.panel{padding:2.5mm 3.5mm;border-radius:2mm;margin:.5mm 0 1.5mm}.prac{grid-template-columns:minmax(0,1fr) 62mm;gap:1mm 6mm}.prac li{margin-bottom:.6mm}
  .mis ul{gap:1mm 6mm;grid-template-columns:1fr 1fr 1fr}.body .mis{margin-top:2mm}.body .mis ul{grid-template-columns:minmax(0,1fr)}.tn-dec td:nth-child(n+4){white-space:nowrap}.body>div:empty{display:none}.body>div:only-child{grid-column:1/-1}.mis p{padding-left:5mm}.mis svg{width:3.4mm;height:3.4mm}}
 

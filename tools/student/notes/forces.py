@@ -47,7 +47,7 @@ S.append(dict(star='S5',name='Velocity–time graphs',definitions=[],
  mistakes=[m('Multiplying a velocity by a time read from the graph.','That only works for a flat line. Find the <b>area under the line</b>.','IG-PH-1P-2201-Q6aii'),
  m('Finding only one part of the area.','Add <b>every</b> part, from the start time to the end time.','IG-PH-1P-1906-Q4aii')]))
 S.append(dict(star='S6',name='Types of force and friction',definitions=[
- d('friction','Friction','What is friction?','A force that *opposes motion*. It acts between two surfaces that slide, or try to slide, past each other.||brakes on a wheel, shoes on the ground')],formulas=[],
+ d('friction','Friction','What is friction?','A force that *opposes motion*. It acts between surfaces that rub together. It also acts on objects moving through a liquid or gas, where it is called drag.||brakes rubbing on a wheel, air resistance on a parachutist (drag), water resistance on a swimmer (drag)')],formulas=[],
  notes=[n('1.11','A force can change an object’s <b>speed</b>, <b>direction</b> or <b>shape</b>.'),
  n('1.12',table(['Force','Where it acts'],[['Weight','on any mass, because of gravity'],['Electrostatic','between electric charges'],['Magnetic','between magnets, or on magnetic materials'],['Friction','between surfaces that rub'],['Drag, air resistance','on objects that move through a liquid or gas'],['Upthrust','upwards, on objects in a liquid or gas'],['Tension','in a stretched rope or spring'],['Normal reaction','at a right angle to a surface']])),
  n('1.16','Friction acts in the opposite direction to the motion, so it slows an object down and heats the surfaces.')],

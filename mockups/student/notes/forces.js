@@ -394,8 +394,8 @@
     "id": "friction",
     "term": "Friction",
     "q": "What is friction?",
-    "text": "A force that <mark>opposes motion</mark>. It acts between two surfaces that slide, or try to slide, past each other.",
-    "eg": "brakes on a wheel, shoes on the ground"
+    "text": "A force that <mark>opposes motion</mark>. It acts between surfaces that rub together. It also acts on objects moving through a liquid or gas, where it is called drag.",
+    "eg": "brakes rubbing on a wheel, air resistance on a parachutist (drag), water resistance on a swimmer (drag)"
    }
   ],
   "formulas": [],
