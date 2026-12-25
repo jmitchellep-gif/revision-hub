@@ -185,6 +185,8 @@ if(S&&window.LK&&STARS){
 /* the dashboard student this Home student is: the one it came from (lk-as) when that is the same demo student (each demo student has its own), else the usual one */
 const AS_OF={sam:"new",chloe:"discovering",ella:"evidence",leo:"halfway",maya:"ready"};
 API.offURL=()=>{const as=get("lk-as"),pick=as&&AS_OF[as]===ID?as:({new:"sam",evidence:"ella",discovering:"chloe",halfway:"leo",ready:"maya"}[ID]||"chloe");return (SRC||location.pathname).replace(/[^/]*$/,"")+"../student/dashboard.html?as="+pick+"&route="+(get("lk-route")||"4PH1")};
+/* the Plan button, lectern and planner parts open the dashboard's Plan for the same student (the older story planner is retired) */
+if(S&&!API.planURL)API.planURL=API.offURL().replace(/#.*$/,"")+"#plan";
 window.LK_STUDENT=API;
 
 /* ---- page hooks ---- */

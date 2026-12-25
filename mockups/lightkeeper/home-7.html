@@ -221,13 +221,16 @@ function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Bui
  Each set shows its earned slots, then "?" (its need is the hover name); the next need is beside the shelf name. Moments come from moments.js. */
  const SL=window.LK_SLOTS||[],has=x=>window.LK_EARNED?!!LK_EARNED(x):false,MOS=window.LK_MOMENTS?LK_MOMENTS.list():[];
  const BOOKN={};BOOKS.forEach(([f,t],i)=>BOOKN[i+1]=[f,t]);
+ /* "in 6 topics" read as six more: say the total and how many are done now (a topic all lit for a space image, all Main-sequence for a book) */
+ const TT=HK.TOPICS.filter(t=>t.total),dn={image:TT.filter(t=>t.lit>=t.total).length,book:TT.filter(t=>t.bright>=t.total).length};
+ const need=x=>{const m=String(x.need||"").match(/^(.*) in (\d+) topics$/);return m&&dn[x.set]!=null?`${m[1]} in ${+m[2]===TT.length?"all "+TT.length:m[2]+" of "+TT.length} topics (${dn[x.set]} done)`:x.need};
  const slot=(x,first)=>{if(has(x)){
    if(x.set==="book"){const [f,t]=BOOKN[x.n];return `<button class="it" data-go="${x.href}" title="${esc(t)}"><img src="img/books/${f}.png" alt="${esc(t)}"></button>`}
    if(x.set==="artefact")return `<button class="it art" data-go="${x.href}" title="${esc(HK.TOPICS[x.t-1].short)}"><img src="${x.img}" alt="${esc(HK.TOPICS[x.t-1].short)} artefact"></button>`;
    return `<button class="it got" data-go="card.html?c=${encodeURIComponent(x.id)}" title="${esc(x.name)}">${x.img?`<img src="${x.img}" alt="${esc(x.name)}">`:ic(x.set==="rocketry"?"skills":"map",22)}</button>`}
-  return `<span class="it lock" title="${esc(x.need)}">?</span>`};
+  return `<span class="it lock" title="${esc(need(x))}">?</span>`};
  const shelf=(set,name)=>{const xs=SL.filter(x=>x.set===set);let nx=true;const n=xs.filter(has).length,nx1=xs.find(x=>!has(x));
-  return `<div class="shelf7"><h3>${name} <span>${n} of ${xs.length}${nx1?" · Next: "+esc(nx1.need):""}</span></h3><div class="row">${xs.map(x=>{const g=has(x),f=!g&&nx;if(f)nx=false;return slot(x,f)}).join("")}</div></div>`};
+  return `<div class="shelf7"><h3>${name} <span>${n} of ${xs.length}${nx1?" · Next: "+esc(need(nx1)):""}</span></h3><div class="row">${xs.map(x=>{const g=has(x),f=!g&&nx;if(f)nx=false;return slot(x,f)}).join("")}</div></div>`};
  const nm=MOS.filter(m=>m.got).length;
  return `<button class="btn back" data-door="close">${ic("back",18)}${EARTH?"Back to Earth":"Back to the room"}</button><h2>Collection and tools</h2>
  <div class="shelf7" style="flex:.8"><h3>Tools</h3><div class="row">${[["calc","Calculator","Fractions, powers and roots as written"],["paper","Equations","Pearson's list, words and symbols"],["book","Specification","Every point, with your ratings"]].map(([i,n,d],k)=>`<button class="it tool" data-tool-open="${k}">${ic(i,26)}${n}<span>${d}</span></button>`).join("")}</div></div>
