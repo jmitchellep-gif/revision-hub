@@ -337,3 +337,12 @@ Density (S37), Measuring density (S38), Pressure (S39) and Pressure in liquids a
 - Every Learn step and all 203 Check questions run at laptop and phone size. One fresh review: 22 points, all corrected; the corrections were checked by us, not by a second reviewer.
 - Every worked answer in this lab now follows John's order: formula, substitute, rearrange, answer.
 - Ours: near an uncharged ball only the electrons move, the protons stay evenly spread. "Make the current exactly" no longer shows the current before Submit. The paint sprayer can now be opened in Explore.
+
+## Forces Lab in the new format (LIVE 25 Dec 2026)
+
+- Ten of the eleven simulations. Motion graphs is unchanged until John has looked at the new one (`motion-lab.html`).
+- `forces/format.js` sets the layout: the picture on top, one row of readings under it, then the controls. `forces/cards.js` holds the small drawings on the information cards. `forces/pictures.js` holds stand-in pictures until the ones on the image list (F44 to F53) are made.
+- While a student has to work a number out, the force diagram and the Numbers button are hidden (`masked` in `format.js`), because they would show the answer.
+- One fresh review: 23 points, all corrected; the corrections were checked by us, not by a second reviewer. Every Learn step passes with real clicks at laptop and phone size.
+- Questions put right: two F = ma questions could not be answered with the sliders, and four stopping distance questions had no picture.
+- Ours: arrows for weights and supports in one picture share one scale. A collision pauses while its pair of forces shows. Distances along the road start where the ball appears.

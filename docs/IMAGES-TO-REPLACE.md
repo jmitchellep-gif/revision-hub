@@ -257,6 +257,8 @@ One comic style for the whole set (the pages already use comic lettering). 124 p
 | 134 | Nudging an asteroid | Astronomers comparing two orbit timings on a screen |  |
 | 135 | Nudging an asteroid | The Earth, safe, with a tiny asteroid passing far away |  |
 
+Forces Lab stand-ins (25 Dec): rocket, capsule, Dragon, parachutes, space station and Earth are drawn in code in `sims/forces/pictures.js` until F44 to F53 are made. The small drawings on the information cards (`sims/forces/cards.js`) can stay.
+
 ## Electricity Lab (`mockups/lightkeeper/sims/electricity-lab.html`)
 
 Circuits use the standard exam symbols and graphs are drawn by the page, so these need no pictures. LDRs and thermistors needs five, in the labs' picture style (cream bodies, plum outlines, amber details, grey metal), side on, with a clear background. The page adds every number, label, ray and bubble.
