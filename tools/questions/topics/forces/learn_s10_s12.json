@@ -43,7 +43,7 @@
  },
  "P1.21": {
   "key": [
-   "A falling object has two forces on it: its weight downwards and air resistance (drag) upwards. Call the downward force weight (or gravitational force), not just 'gravity'.",
+   "A falling object has two forces on it: its weight downwards and air resistance (drag) upwards. Call the downward force weight, not just 'gravity'.",
    "At first weight is bigger than air resistance, so it accelerates. Air resistance grows with speed, so the resultant force and the acceleration get smaller.",
    "When air resistance equals weight, the resultant force is zero and the object falls at a constant speed: its terminal velocity.",
    "Opening a parachute makes air resistance bigger than weight, so the skydiver slows down (still moving down) until the forces balance at a lower terminal velocity."

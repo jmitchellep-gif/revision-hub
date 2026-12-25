@@ -317,8 +317,8 @@ typed("S40-14", "P5.7", 1, "In the equation p = h × ρ × g, what is the name o
           "strength of the field": "Which field? Say gravitational field strength.",
           "magnetic field strength": "g is about gravity, not magnetism: gravitational field strength.",
           "electric field strength": "g is about gravity, not electricity: gravitational field strength.",
-          "force per kg": "Which force? Its name is gravitational field strength: the gravitational force on each kilogram.",
-          "force per kilogram": "Which force? Its name is gravitational field strength: the gravitational force on each kilogram."},
+          "force per kg": "Which force? Its name is gravitational field strength: the force due to gravity on each kilogram.",
+          "force per kilogram": "Which force? Its name is gravitational field strength: the force due to gravity on each kilogram."},
       accept_if=[["gravitational", "field", "strength"], ["field", "strength"], ["free", "fall"], ["acceleration", "gravity"], ["gravitational", "acceleration"]],
       reject_words=["force", "pull", "energy", "potential", "weight", "constant"])
 
@@ -469,7 +469,7 @@ typed("S41-02", "P5.15", 1, "Complete the sentence. Each time a gas molecule bou
           "heat": "The collision exerts a force (a push) on the wall, which is what causes the pressure.",
           "temperature": "Temperature isn't exerted. Each collision exerts a force (a push) on the wall.",
           "momentum": "The molecule's momentum changes as it bounces back; that is why it exerts a force on the wall. The word needed is force.",
-          "weight": "Weight is the pull of gravity. The molecule exerts a push on the wall: a force.",
+          "weight": "Weight is the force due to gravity. The molecule exerts a push on the wall: a force.",
           "pull": "The molecule pushes on the wall as it bounces off; it doesn't pull it.",
           "friction": "Friction acts along a surface. The molecule pushes on the wall: a force.",
           "speed": "The molecule has speed; what it exerts on the wall is a force.",

@@ -48,7 +48,7 @@
 | T11 | Calculator: only what 4PH1 Physics needs: numbers, + − × ÷, brackets, (−), fraction, x², power, √, ×10ˣ, π, sin, sin⁻¹, Ans, S⇔D, DEL, AC, ◀ ▶. No log, ln, ENG, cos, tan, Shift or history | 22 Dec | |
 | T12 | Teacher talk never shows to students. The three stages are "Example", "With help", "Your turn", never "I do, we do, you do" ("a teacher talk version. It's not one that the student should see"). The three names are Claude's | 23 Dec | |
 | T13 | Definitions use the mark scheme's own words. Isotopes: "the same number of protons, a different number of neutrons" ("let's use that language in our revision as well") | 23 Dec | |
-| T14 | Never "the force of gravity": it leads to misconceptions. Always "the force due to gravity" ("We're just not going to do it"). Pearson's own exam and mark scheme text stays as printed, and "force of gravity" is still accepted when a student types it | 25 Dec | |
+| T14 | One name for the force on an object: **weight** ("we should just use one term only, and our term is going to be weight"). Not "force of gravity", "pull of gravity", "gravitational pull" or "gravitational force". The definition still says what weight is: the force on an object due to gravity. Pearson's own exam and mark scheme text stays as printed, and typed answers still accept every term the mark schemes accept. Still open with John: what to call the force where "weight" is wrong (orbits, stars, types of force, third-law pairs); those keep their present wording until he answers | 25 Dec | |
 
 ## Questions
 

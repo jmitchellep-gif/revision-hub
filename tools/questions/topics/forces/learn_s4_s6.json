@@ -122,7 +122,7 @@
    ]
   },
   "wrong": "Labelling the downward force 'gravity', or calling it 'downthrust'.",
-  "right": "Call the downward force weight (or gravitational force), not just 'gravity'. 'Gravity' on its own does not earn the mark."
+  "right": "Call the downward force weight, not just 'gravity'. 'Gravity' on its own does not earn the mark."
  },
  "P1.16": {
   "key": [

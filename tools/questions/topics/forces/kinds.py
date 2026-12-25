@@ -360,7 +360,7 @@ twotier("S6-83", "P1.12", 2,
         [o("Any two masses attract each other, even far apart.", True, sup="Gravitational"),
          o("The Earth's iron core pulls on the satellite's steel.", why="A magnetic force needs magnetic materials, and it would be tiny this far away. Gravity acts on any mass.", sup="Magnetic"),
          o("A gravitational force needs air to act through.", why="Gravity acts across empty space. That is how the Sun holds the Earth in its orbit.", sup="None: it is in space"),
-         o("Objects in space have no weight.", why="There is still a gravitational pull in space. That pull is what keeps the satellite curving round the Earth.", sup="None: it is in space")],
+         o("Objects in space have no weight.", why="The satellite still has weight in space. Its weight is what keeps it curving round the Earth.", sup="None: it is in space")],
         "Gravitational force is a non-contact force between any two masses. It acts across empty space and keeps the satellite in its orbit.",
         ["gravitational force", "non-contact force"])
 K(TWO, ["S6-18"])
@@ -494,7 +494,7 @@ misc("S9-81", "P1.18", 2, "An astronaut lets go of a hammer above the Moon's sur
       "So the hammer floats where it was let go."], 2,
      [o("It does have weight: gravity still acts on its mass.", True),
       o("It does have weight: the Moon's rocks are magnetic.",
-        why="Weight is a gravitational force, not a magnetic one. The Moon's mass pulls on the hammer."),
+        why="Weight is a force due to gravity, not a magnetic one. The Moon's mass pulls on the hammer."),
       o("It does have weight: the Earth's air still reaches it.",
         why="Gravity doesn't need air. The Moon's mass pulls on the hammer, even in a vacuum."),
       o("It does have weight: weight and mass are the same thing.",
@@ -528,8 +528,8 @@ multi("S9-83", "P1.18", 2,
        o("Mass is a force, and it is measured in kilograms.",
          why="Mass is not a force. Weight is the force, measured in newtons."),
        o("Weight is the amount of matter in an object.",
-         why="That describes mass. Weight is the gravitational force on that mass.")],
-      "Mass is the amount of matter, in kg, and it is the same everywhere. Weight is the gravitational force on that mass, in N, and it changes with g (W = m × g).",
+         why="That describes mass. Weight is the force on that mass due to gravity.")],
+      "Mass is the amount of matter, in kg, and it is the same everywhere. Weight is the force on that mass due to gravity, in N, and it changes with g (W = m × g).",
       ["mass", "weight"])
 K(SCORE, ["S1-24", "S1-82", "S6-08", "S9-05", "S9-07", "S9-08", "S9-12", "S9-13", "S9-19", "S9-64", "S9-81", "S9-82"])
 
@@ -573,7 +573,7 @@ twotier("S10-83", "P1.21", 2,
         [o("With no air resistance, they have the same acceleration.", True, sup="Both together"),
          o("The coin has more weight, so it falls faster.", why="The coin's bigger weight has more mass to speed up, so its acceleration is the same.", sup="The coin first"),
          o("Heavier objects always fall faster than light ones.", why="Only in air, where air resistance matters more for the light ones. In a vacuum all objects fall together.", sup="The coin first"),
-         o("With no air, the feather has no weight.", why="Weight is the pull of gravity, and gravity doesn't need air.", sup="The feather first")],
+         o("With no air, the feather has no weight.", why="Weight is the force due to gravity, and gravity doesn't need air.", sup="The feather first")],
         "With no air, the only force on each object is its weight, so both accelerate at g and land together. In air, air resistance slows the feather far more than the coin.",
         ["weight", "air resistance", "acceleration"])
 K(TWO, ["S5-08", "S9-81", "S10-18", "S10-19"])

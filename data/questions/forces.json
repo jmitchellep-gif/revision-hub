@@ -19465,7 +19465,7 @@
       {
        "t": "Contact force",
        "ok": false,
-       "why": "Weight is the Earth's gravitational pull. It acts even when nothing is touching, for example on a falling ball."
+       "why": "Weight is the force due to gravity. It acts even when nothing is touching, for example on a falling ball."
       }
      ]
     },
@@ -19669,24 +19669,23 @@
      "gravitational"
     ]
    },
-   "feedback": "The force on an object due to gravity is its weight (a gravitational force), measured in newtons.",
+   "feedback": "The force on an object due to gravity is its weight, measured in newtons.",
    "key_terms": [
-    "weight",
-    "gravitational force"
+    "weight"
    ],
    "reject_why": {
-    "gravity": "Gravity is the cause. Give the name of the force: weight (or gravitational force).",
-    "gravitation": "Say what it is: the gravitational force, called weight.",
-    "gravitational": "Say what it is: the gravitational force, called weight.",
+    "gravity": "Gravity is the cause. Give the name of the force: weight.",
+    "gravitation": "Name the force: weight.",
+    "gravitational": "Name the force: weight.",
     "mass": "Mass is the amount of matter, in kg. The force caused by gravity is weight, in N.",
     "gravitational field strength": "Field strength, g, is the force on each kilogram (N/kg). The force itself is the weight.",
     "g": "g is the gravitational field strength, not the force. The force is called weight.",
     "gfs": "g is the gravitational field strength, not the force. The force is called weight.",
     "gravitational field": "The field is the region where the force acts. The force on the object is its weight.",
     "acceleration due to gravity": "That is g. The force on the object is its weight.",
-    "upthrust": "Upthrust is the upward push of a liquid or gas. The downward pull of gravity is weight.",
-    "downthrust": "There is no force called downthrust. The downward pull of gravity is weight.",
-    "normal reaction": "Normal reaction is the push from a surface. The pull of gravity is weight.",
+    "upthrust": "Upthrust is the upward push of a liquid or gas. The downward force due to gravity is weight.",
+    "downthrust": "There is no force called downthrust. The downward force due to gravity is weight.",
+    "normal reaction": "Normal reaction is the push from a surface. The force due to gravity is weight.",
     "pull": "Name the force: it is called weight.",
     "attraction": "Name the force: it is called weight."
    },
@@ -20302,12 +20301,12 @@
       {
        "t": "Magnetic",
        "ok": false,
-       "why": "Keys made of brass or aluminium still fall. The Earth's gravitational pull (weight) acts on every mass."
+       "why": "Keys made of brass or aluminium still fall. Weight acts on every mass."
       },
       {
        "t": "Electrostatic",
        "ok": false,
-       "why": "The key isn't charged. The Earth's gravitational pull (weight) makes it fall."
+       "why": "The key isn't charged. Its weight makes it fall."
       }
      ]
     }
@@ -20801,7 +20800,7 @@
      }
     ]
    },
-   "feedback": "Mass is measured in kilograms and is not a force. The downward gravitational force on the lamp is its weight, measured in newtons.",
+   "feedback": "Mass is measured in kilograms and is not a force. The downward force on the lamp due to gravity is its weight, measured in newtons.",
    "key_terms": [
     "weight",
     "tension"
@@ -21027,7 +21026,7 @@
      {
       "t": "Objects in space have no weight.",
       "ok": false,
-      "why": "There is still a gravitational pull in space. That pull is what keeps the satellite curving round the Earth.",
+      "why": "The satellite still has weight in space. Its weight is what keeps it curving round the Earth.",
       "sup": "None: it is in space"
      }
     ]
@@ -22858,7 +22857,7 @@
     "total force": "'Total' sounds like adding all the sizes, which is wrong when forces act in opposite directions. Say resultant force.",
     "unbalanced force": "The forces are unbalanced when there is a resultant force. The name of the single force is the resultant force.",
     "balanced force": "Balanced forces have no resultant at all. The single force that replaces them all is the resultant force.",
-    "weight": "Weight is just one of the forces: the pull of gravity. The single force that replaces them all is the resultant force.",
+    "weight": "Weight is just one of the forces: the force due to gravity. The single force that replaces them all is the resultant force.",
     "friction": "Friction is just one of the forces. The single force that replaces them all is the resultant force.",
     "reaction force": "That is just one of the forces. The single force that replaces them all is the resultant force.",
     "driving force": "That is just one of the forces. The single force that replaces them all is the resultant force.",
@@ -31583,12 +31582,12 @@
        "why": ""
       },
       {
-       "t": "The gravitational force on an object, in N",
+       "t": "The force on an object due to gravity, in N",
        "ok": false,
        "why": "That is weight. Mass is the amount of matter, in kg."
       },
       {
-       "t": "The gravitational force on each kilogram, in N/kg",
+       "t": "The force on each kilogram due to gravity, in N/kg",
        "ok": false,
        "why": "That is gravitational field strength. Mass is the amount of matter, in kg."
       }
@@ -31598,7 +31597,7 @@
      "q": "Weight",
      "options": [
       {
-       "t": "The gravitational force on an object, in N",
+       "t": "The force on an object due to gravity, in N",
        "ok": true,
        "why": ""
       },
@@ -31608,7 +31607,7 @@
        "why": "That is mass. Weight is a force, so it is measured in newtons."
       },
       {
-       "t": "The gravitational force on each kilogram, in N/kg",
+       "t": "The force on each kilogram due to gravity, in N/kg",
        "ok": false,
        "why": "That is gravitational field strength, g. Weight is the force on the whole object, in N."
       }
@@ -31618,7 +31617,7 @@
      "q": "Gravitational field strength",
      "options": [
       {
-       "t": "The gravitational force on each kilogram, in N/kg",
+       "t": "The force on each kilogram due to gravity, in N/kg",
        "ok": true,
        "why": ""
       },
@@ -31628,14 +31627,14 @@
        "why": "That is mass. g is the force on each kilogram, in N/kg."
       },
       {
-       "t": "The gravitational force on an object, in N",
+       "t": "The force on an object due to gravity, in N",
        "ok": false,
        "why": "That is weight. g is the force on each kilogram, in N/kg."
       }
      ]
     }
    ],
-   "feedback": "Mass: amount of matter, kg. Weight: gravitational force, N. Gravitational field strength: force per kilogram, N/kg. W = m × g.",
+   "feedback": "Mass: amount of matter, kg. Weight: force due to gravity, N. Gravitational field strength: force per kilogram, N/kg. W = m × g.",
    "key_terms": [
     "mass",
     "weight",
@@ -32026,19 +32025,19 @@
    "reject_why": {
     "gravity": "Examiners don't accept 'gravity' as the name of a force. The force is called weight.",
     "W": "W is the symbol. Give the name of the force: weight.",
-    "earth's gravity": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
-    "gravity of the earth": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
+    "earth's gravity": "Name the force: weight. 'Gravity' on its own isn't credited.",
+    "gravity of the earth": "Name the force: weight. 'Gravity' on its own isn't credited.",
     "mass": "Mass is the amount of matter, in kg, not a force. The force is weight, in N.",
     "g": "g is the gravitational field strength, in N/kg. The force on the object is its weight.",
     "gravitational field strength": "That is g, the force on each kilogram. The force on the whole object is its weight.",
-    "reaction": "The reaction force from a surface pushes up. The downward pull of gravity is weight.",
-    "normal reaction": "The normal reaction pushes up from a surface. The downward pull of gravity is weight.",
-    "friction": "Friction opposes motion along a surface. The downward pull of gravity is weight.",
-    "upthrust": "Upthrust pushes up from a liquid or gas. The downward pull of gravity is weight.",
-    "air resistance": "Air resistance opposes motion through the air. The downward pull of gravity is weight.",
-    "tension": "Tension is the pull in a rope or cable. The downward pull of gravity is weight.",
-    "drag": "Drag opposes motion through a fluid. The downward pull of gravity is weight.",
-    "thrust": "Thrust is a pushing force, for example from an engine. The downward pull of gravity is weight."
+    "reaction": "The reaction force from a surface pushes up. The downward force due to gravity is weight.",
+    "normal reaction": "The normal reaction pushes up from a surface. The downward force due to gravity is weight.",
+    "friction": "Friction opposes motion along a surface. The downward force due to gravity is weight.",
+    "upthrust": "Upthrust pushes up from a liquid or gas. The downward force due to gravity is weight.",
+    "air resistance": "Air resistance opposes motion through the air. The downward force due to gravity is weight.",
+    "tension": "Tension is the pull in a rope or cable. The downward force due to gravity is weight.",
+    "drag": "Drag opposes motion through a fluid. The downward force due to gravity is weight.",
+    "thrust": "Thrust is a pushing force, for example from an engine. The downward force due to gravity is weight."
    },
    "accept_if": [
     [
@@ -33683,7 +33682,7 @@
      {
       "t": "It does have weight: the Moon's rocks are magnetic.",
       "ok": false,
-      "why": "Weight is a gravitational force, not a magnetic one. The Moon's mass pulls on the hammer."
+      "why": "Weight is a force due to gravity, not a magnetic one. The Moon's mass pulls on the hammer."
      },
      {
       "t": "It does have weight: the Earth's air still reaches it.",
@@ -33833,10 +33832,10 @@
     {
      "t": "Weight is the amount of matter in an object.",
      "ok": false,
-     "why": "That describes mass. Weight is the gravitational force on that mass."
+     "why": "That describes mass. Weight is the force on that mass due to gravity."
     }
    ],
-   "feedback": "Mass is the amount of matter, in kg, and it is the same everywhere. Weight is the gravitational force on that mass, in N, and it changes with g (W = m × g).",
+   "feedback": "Mass is the amount of matter, in kg, and it is the same everywhere. Weight is the force on that mass due to gravity, in N, and it changes with g (W = m × g).",
    "key_terms": [
     "mass",
     "weight"
@@ -33921,7 +33920,7 @@
      ]
     }
    ],
-   "feedback": "Her weight is the gravitational force acting downwards. Air resistance acts upwards, opposing her fall.",
+   "feedback": "Her weight acts downwards. Air resistance acts upwards, opposing her fall.",
    "key_terms": [
     "weight",
     "air resistance",
@@ -34167,10 +34166,10 @@
     "gravitational field strength"
    ],
    "reject_why": {
-    "gravity": "Gravity is the cause. Give the name of the force: weight (or gravitational force).",
-    "earth's gravity": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
-    "gravity of the earth": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
-    "gravity pulling it down": "Name the force: weight (or gravitational force). 'Gravity' on its own isn't credited.",
+    "gravity": "Gravity is the cause. Give the name of the force: weight.",
+    "earth's gravity": "Name the force: weight. 'Gravity' on its own isn't credited.",
+    "gravity of the earth": "Name the force: weight. 'Gravity' on its own isn't credited.",
+    "gravity pulling it down": "Name the force: weight. 'Gravity' on its own isn't credited.",
     "g force": "g is the gravitational field strength, not a force. The force is weight.",
     "mass": "Mass is measured in kg and is not a force. The force is weight = mass × g.",
     "gravitational field strength": "That is g, in N/kg. The force is weight = mass × g.",
@@ -36112,7 +36111,7 @@
      }
     ]
    },
-   "feedback": "The downward force is her weight, which is the gravitational force on her. Mass is measured in kilograms and is not a force.",
+   "feedback": "The downward force is her weight. Mass is measured in kilograms and is not a force.",
    "key_terms": [
     "weight",
     "air resistance"
@@ -36461,7 +36460,7 @@
      {
       "t": "With no air, the feather has no weight.",
       "ok": false,
-      "why": "Weight is the pull of gravity, and gravity doesn't need air.",
+      "why": "Weight is the force due to gravity, and gravity doesn't need air.",
       "sup": "The feather first"
      }
     ]

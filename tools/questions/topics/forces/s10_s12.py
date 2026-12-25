@@ -44,7 +44,7 @@ cols("S10-01", "P1.21", 1, "A skydiver falls vertically through still air. Ignor
                             o("Weight", why="Weight acts downwards. The upward force on her is air resistance (drag)."),
                             o("Lift", why="Lift is the upward force on a wing moving through air. On a falling skydiver it is air resistance (drag)."),
                             o("Normal reaction", why="A normal reaction comes from a surface pushing back, like the ground. Nothing she touches is pushing up on her: the upward force is air resistance.")])],
-     "Her weight is the gravitational force acting downwards. Air resistance acts upwards, opposing her fall.",
+     "Her weight acts downwards. Air resistance acts upwards, opposing her fall.",
      ["weight", "air resistance", "drag"])
 
 typed("S10-02", "P1.21", 1, "A ball falls through the air. Name the upward force on it that gets bigger as the ball falls faster.", "One or two words",
@@ -89,10 +89,10 @@ typed("S10-03", "P1.21", 1, "A stone falls through the air. Name the downward fo
       ["gravity", "mass", "g", "gravitational field strength", "air resistance", "acceleration", "the earths gravity", "gravity pulling it down"],
       "The downward force on a falling object is its weight, caused by the Earth's gravity. W = m × g, where g is the gravitational field strength.",
       ["weight", "gravitational field strength"],
-      rw={"gravity": "Gravity is the cause. Give the name of the force: weight (or gravitational force).",
-          "earth's gravity": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
-          "gravity of the earth": "Name the force: weight (or the Earth's gravitational pull). 'Gravity' on its own isn't credited.",
-          "gravity pulling it down": "Name the force: weight (or gravitational force). 'Gravity' on its own isn't credited.",
+      rw={"gravity": "Gravity is the cause. Give the name of the force: weight.",
+          "earth's gravity": "Name the force: weight. 'Gravity' on its own isn't credited.",
+          "gravity of the earth": "Name the force: weight. 'Gravity' on its own isn't credited.",
+          "gravity pulling it down": "Name the force: weight. 'Gravity' on its own isn't credited.",
           "g force": "g is the gravitational field strength, not a force. The force is weight.",
           "mass": "Mass is measured in kg and is not a force. The force is weight = mass × g.",
           "gravitational field strength": "That is g, in N/kg. The force is weight = mass × g.",
@@ -991,7 +991,7 @@ spot("S10-61", "P1.21", 1, "A student describes the forces on a falling skydiver
       o("The downward force is her speed.", why="Speed is not a force. The downward force is her weight."),
       o("The downward force is her acceleration.", why="Acceleration is not a force. The downward force is her weight."),
       o("The downward force is air resistance.", why="Air resistance acts upwards on a falling object. The downward force is her weight.")],
-     "The downward force is her weight, which is the gravitational force on her. Mass is measured in kilograms and is not a force.",
+     "The downward force is her weight. Mass is measured in kilograms and is not a force.",
      ["weight", "air resistance"], practice=True)
 
 spot("S10-62", "P1.21", 1, "A student explains terminal velocity.",
