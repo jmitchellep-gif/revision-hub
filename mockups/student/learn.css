@@ -741,7 +741,7 @@ section.lrn:has(.fc-set,.fc-play,.fc-end){max-width:1320px;padding:10px 24px 14p
 .fc-f,.fc-b{position:absolute;inset:0;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden;border:2px solid var(--c);background:var(--lt-card);box-shadow:0 10px 26px color-mix(in srgb,var(--lt-ink) 16%,transparent)}
 .fc-b{transform:rotateY(180deg);background:color-mix(in srgb,var(--c) 7%,var(--lt-card))}
 .fc header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:40px;box-sizing:border-box;padding:6px 20px;background:var(--c);color:var(--lt-white);font:700 17px/22px var(--font-body)}
-.fc header span{display:flex;align-items:center;gap:6px;flex:none}.lrn .fc header .l-mk path{stroke:var(--lt-white)}
+.fc header span{flex:none;padding:1px 10px;border:1.500px solid;border-radius:999px;font-size:16px}
 .fc-t{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:safe center;gap:.5em;padding:14px 34px;line-height:1.25;overflow:hidden}
 .fc-f .fc-t{font-family:var(--font-head);font-weight:800;text-align:center}.lrn .fc-t p{margin:0}.lrn .fc-b .fc-t>p:first-child{font-weight:500}
 .lrn .fc-t .fc-eg,.lrn .fc-t .fc-not{font-size:max(16px,.74em);line-height:1.35}.fc-t ol{margin:0;padding-left:1.3em;list-style:decimal}.fc-t li{margin-bottom:.3em}

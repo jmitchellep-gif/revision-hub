@@ -5,7 +5,7 @@ window.Stu = (function () {
   'use strict';
   var DAY = CosmosStars.DAY, RULES = CosmosStars.RULES, J = RULES.judge, STARS = LK_STARS;
   var TOPICS = ['', 'Forces', 'Electricity', 'Waves', 'Energy', 'Matter', 'Magnetism', 'Radioactivity', 'Astrophysics'], SLUGS = LK_TOPIC_PAGES;
-  var LABS = [{ t: 1, n: 'Forces Lab', f: 'forces-lab.html' }, { t: 2, n: 'Electricity Lab', f: 'electricity-lab.html' }, { t: 3, n: 'Waves Lab', f: 'waves-lab.html' }, { t: 4, n: 'Energy Lab', f: 'energy-lab.html' }, { t: 5, n: 'Matter Lab', f: 'matter-lab.html' }, { t: 6, n: 'Magnetism Lab', f: 'magnetism-lab.html' }, { t: 7, n: 'Radioactivity Lab', f: 'radioactivity-lab.html' }];
+  var LABS = [{ t: 1, n: 'Forces Lab', f: 'forces-lab.html' }, { t: 2, n: 'Electricity Lab', f: 'electricity-lab.html' }, { t: 3, n: 'Waves Lab', f: 'waves-lab.html' }, { t: 4, n: 'Energy Lab', f: 'energy-lab.html' }, { t: 5, n: 'Matter Lab', f: 'matter-lab.html' }, { t: 6, n: 'Magnetism Lab', f: 'magnetism-lab.html' }, { t: 7, n: 'Radioactivity Lab', f: 'radioactivity-lab.html' }, { t: 8, n: 'Astrophysics Lab', f: 'astrophysics-lab.html' }];
   var SKILLS = ['Calculations', 'Data and graphs', 'Practical skills', 'Exam technique'];
   /* LK_JOIN: work saved for a star that has since joined another (stars.js) counts for the star it is part of now */
   function get(k, d) { try { var v = JSON.parse(LK_JOIN(localStorage.getItem(k))); return v == null ? d : v; } catch (e) { return d; } }
@@ -116,7 +116,7 @@ window.Stu = (function () {
   /** The simulation for a star, or null. */
   function lab(s) {
     var m = (window.COSMOS_LAB_MAP || {})[SLUGS[by[s].t]], l = m && m.stars[s] && m.stars[s][0]; if (!l) return null;
-    return { name: l.name, url: '../lightkeeper/sims/' + m.file + '?route=' + LK_ROUTE + '#sim=' + l.sim + '&mode=explore&from=' + s };
+    return { name: l.name, url: '../lightkeeper/sims/' + (l.file || m.file) + '?route=' + LK_ROUTE + '#sim=' + l.sim + '&mode=explore&from=' + s };
   }
   /** Where a star's check is, if it is in a simulation (John, 24 Dec): null for one whose simulation has no test of its own, one that is strong, or one ready for a quick check. */
   function labFirst(s) { var L = life()[s]; return L.stage < 3 && !L.quick && (window.COSMOS_LAB_TESTS || []).indexOf(s) >= 0 ? lab(s) : null; }

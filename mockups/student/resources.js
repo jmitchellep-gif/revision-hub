@@ -10,7 +10,7 @@ window.Resources = (function () {
     if (m) S.starsOf(t).forEach(function (s) {
       (m.stars[s.id] || []).forEach(function (x) {
         if (seen[x.sim]) return; seen[x.sim] = true;
-        l.push({ name: x.name, url: '../lightkeeper/sims/' + m.file + '?route=' + LK_ROUTE + '#sim=' + x.sim + '&mode=explore&from=' + s.id, last: Object.keys(m.stars).filter(function (k) { return m.stars[k][0].sim === x.sim; }).length === 1 && S.lastTest(s.id) });
+        l.push({ name: x.name, url: '../lightkeeper/sims/' + (x.file || m.file) + '?route=' + LK_ROUTE + '#sim=' + x.sim + '&mode=explore&from=' + s.id, last: Object.keys(m.stars).filter(function (k) { return m.stars[k][0].sim === x.sim; }).length === 1 && S.lastTest(s.id) });
       });
     });
     return l;

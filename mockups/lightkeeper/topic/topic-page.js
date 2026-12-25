@@ -27,7 +27,7 @@ function hasLab(s){ return !!(PAGE.lab && s.lab.length); }
 function checkUrl(id, what){
   var st = S.filter(function(x){ return x.id === id; })[0], L = st && st.lab, d = DEMO[id];
   if (what === "check" && PAGE.lab && L && L.length && L[0].sim && !(d && d.state === "fading"))
-    return "../sims/" + PAGE.lab.file + "?route=" + (window.LK_ROUTE || "4PH1") + "#sim=" + L[0].sim + "&mode=check&from=" + id;
+    return "../sims/" + (L[0].file || PAGE.lab.file) + "?route=" + (window.LK_ROUTE || "4PH1") + "#sim=" + L[0].sim + "&mode=check&from=" + id;
   return "../questions/index.html?topic=" + PAGE.slug + "#" + id + "/" + what;
 }
 /* "Under construction": the same centred card as Home's, no × (closes on Done, Esc or a click outside) */
@@ -218,7 +218,7 @@ function nextStep0(s){
   return {why: (STORY ? "Not lit yet." : "Not started.") + " A first Star check shows where you are.", btn: "Start the check", note: checkLen(d), or: ["Learn first", "Open the lab"]};
 }
 
-function labUrl(l, mode, id){ return PAGE.lab && l ? '../sims/' + PAGE.lab.file + '#sim=' + l.sim + '&mode=' + mode + '&from=' + id : '#' + id + '/lab'; }
+function labUrl(l, mode, id){ return PAGE.lab && l ? '../sims/' + (l.file || PAGE.lab.file) + '#sim=' + l.sim + '&mode=' + mode + '&from=' + id : '#' + id + '/lab'; }
 window.COSMOS_LAB_URL = labUrl;
 /* where each action goes; one place, so the Next step card and the boxes always agree */
 function act(s, what){

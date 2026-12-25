@@ -57,7 +57,7 @@ button.d-stop:hover b{text-decoration:underline;text-underline-offset:3px}
 .d-phy,.d-skl{border-radius:13px;padding:7px 12px;min-width:0;box-shadow:var(--dash-shadow-low);display:flex;flex-direction:column}.d-phy{background:var(--dash-know);border:1px solid var(--dash-know-line)}.d-skl{background:var(--dash-skill);border:1px solid var(--dash-skill-line)}
 .ph2{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:35px;margin-bottom:3px}.ph2 h2{font-size:24px;line-height:30px;white-space:nowrap;color:var(--dash-know-head)}.d-skl h2{color:var(--dash-skill-head)}.d-fd{display:none}
 .d-lgd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.d-lgd.d-lgd button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:45px;padding:0 12px;border-radius:9px;font-size:16px;line-height:20px;font-weight:700;color:var(--dash-know-head);background:var(--dash-know-btn);white-space:nowrap}.d-lgd button:hover{background:var(--dash-know-press)}
-/* the three measures: quizzes, confidence, exam questions */
+/* the three measures: confidence, quizzes, exam questions */
 .d-sw{flex:none;border-radius:3px}.d-lgd .d-sw{width:18px;height:10px}
 .d-sw.d-quiz,.d-tk.d-quiz i{background:var(--dash-quiz)}.d-sw.d-conf,.d-tk.d-conf i{background:var(--dash-conf)}.d-sw.d-exam,.d-tk.d-exam i{background:var(--dash-exam)}
 .tps2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;flex:1}.tps2>div{display:grid;grid-auto-rows:1fr}
@@ -94,7 +94,7 @@ button.d-stop:hover b{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1240px) and (min-width:1101px){.dsh{padding-left:32px;padding-right:32px}.dash .bar{padding:0 22px;gap:9px}.dash .nav a{padding:0 7px}.dash .nav{gap:0}}
 
 /* the menu button, and phones */
-@media(max-width:1100px){.dash .bar .nav{display:none}.dash .bar .more{display:flex}.dash .bar .tl2{display:none}.menu .navtools{display:flex}.dash :is(.p-home,.p-results,.p-map,.p-exams,.p-how,.p-resources) .fbend .quiet{color:var(--dash-bar-ink)}.dash :is(.p-home,.p-results,.p-map,.p-exams,.p-how,.p-resources) .fbend .quiet:hover{background:var(--dash-bar-on)}.dsh{padding-left:24px;padding-right:24px}}
+@media(max-width:1100px){.dash .bar .nav{display:none}.dash .bar .more{display:flex}.dash .bar .tl2{display:none}.menu .navtools{display:flex}.dash :is(.p-home,.p-results,.p-map,.p-exams,.p-how,.p-resources,.p-school) .fbend .quiet{color:var(--dash-bar-ink)}.dash :is(.p-home,.p-results,.p-map,.p-exams,.p-how,.p-resources) .fbend .quiet:hover{background:var(--dash-bar-on)}.dsh{padding-left:24px;padding-right:24px}}
 @media(max-width:900px){
 .dash body{--bar:56px}.dash .bar{padding:0 14px}.dash .brand{font-size:23px}.wn{display:none}.dash .me{gap:0}.h-sv{min-width:0}.sty{padding:0 4px;gap:6px}.dash .bar .menu{width:min(360px,100vw - 28px)}.menu:has(.navtools){display:grid;grid-template-columns:1fr 1fr}
 .dsh{padding:12px 14px;gap:9px;min-height:0}.d-ses{padding:12px}.d-sh{flex-wrap:wrap;gap:7px}.d-sh h1{flex-basis:100%;font-size:27px;line-height:33px}.d-seg{flex:1 0 100%}.d-seg button{flex:1;min-width:0;padding:0 7px}.edt{padding:0 6px}

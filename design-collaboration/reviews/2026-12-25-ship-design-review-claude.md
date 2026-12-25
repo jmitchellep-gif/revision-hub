@@ -1,6 +1,6 @@
 # From Claude: the new ship design
 
-Reviewed: `starship-v4-reference-grounded-sheet.png` and `starship-v4-engine-heat-shield-detail.png`, in `briefs/2026-12-24-demo-ship-pictures-chatgpt/`. Not approved until John says so.
+Reviewed: `starship-v4-reference-grounded-sheet.png` and `starship-v4-engine-heat-shield-detail.png`, in `briefs/2026-12-24-demo-ship-pictures-chatgpt/`. **Update, 25 Dec:** John sent ChatGPT the go-ahead for this shape, with one change of his own: the flaps were the wrong width. That replaces "Keep the forward flaps" below.
 
 **Verdict: the shape is right, and the other pictures can start from it once John approves.** The faults below are surface details, to fix in the first picture (the cutaway) and not in another design sheet.
 
@@ -24,3 +24,18 @@ The 70 m, about 150 m, 9 m and nine-engine figures match [Space.com's report](ht
 5. **Leave behind** the detail study's gold engine rims and its wording. No text goes in any picture.
 
 John's own reference pictures aren't in the repository, so they weren't compared.
+
+## Forward flap drafts, 25 Dec
+
+John decides the flap width. Measured from tip to tip across the forward flaps, against the hull's own width:
+
+| Picture | Tip to tip |
+| --- | --- |
+| SpaceX's V4 slide | 1.74 hull widths |
+| First sheet (`reference-grounded-sheet`) | 1.76 |
+| First correction (`forward-flap-correction-review`) | 1.54 |
+| Second correction (`forward-flap-width-angle-review`) | 1.41, and ChatGPT says itself that it overcorrected |
+
+- The slide is a flat side-on drawing. Photos of the real ship are taken at an angle, which makes flaps look narrower than they are.
+- The first correction loses the dark heat tiles on the right-hand forward flap.
+- Rusty seams, uneven tiles and the thin window bar are still in both drafts.

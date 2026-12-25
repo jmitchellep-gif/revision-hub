@@ -52,6 +52,14 @@ Shape: `starship-v4-reference-grounded-sheet.png`, once John approves it. The pa
 - **The telescope and instruments are inside,** seen through the cut. Nothing is added outside.
 - **The deck shows behind the one window** and must look like the same room as the deck picture to come.
 
+## If you make a 3D model (added 25 Dec)
+
+John says you may build one, so that every picture shows the same ship. If you do, please push the model too, because it could also give us the launch video:
+
+- a `.glb` file with its materials inside it, and the Blender file or script it came from, if there is one. Keep each file under 50 MB;
+- real sizes in metres: hull 9 m wide, ship 70 m, booster 80 m;
+- ship, booster, each flap, each grid fin and the two window shutters as separate named parts, so they can move.
+
 ## Sending back
 
 Push to the repo as `design-collaboration/briefs/2026-12-24-demo-ship-pictures-chatgpt/` with a short note `2026-12-24-demo-ship-pictures-chatgpt.md`. Give each picture its real size. Claude checks the facts and sizes, then John approves each one before it goes on the site.

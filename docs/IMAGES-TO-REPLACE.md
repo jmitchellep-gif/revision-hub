@@ -441,3 +441,14 @@ Everything is drawn in code as a stand-in. Same flat style as the other labs. N 
 | Induced voltage | A coil, a bar magnet, a voltmeter with zero in the middle: drawn in code | The coil in two layers (front and back, so the magnet can go inside), the same bar magnet, the voltmeter with no needle |
 | Generators | A coil with slip rings and a handle, a magnet beside a coil on an iron core: drawn in code | The motor pieces again with two slip rings and a handle, an iron core with a coil, a short bar magnet on an axle |
 | Transformers | An iron core with two coils, a lamp, a power station, pylons and homes: drawn in code | The core with no coils, one turn of wire that can be repeated, a lamp (off and lit), a landscape with a power station, two pylons, two transformers and homes; the cables stay in code |
+
+## Astrophysics Lab (`mockups/lightkeeper/sims/astrophysics-lab.html`, 25 Dec 2026)
+
+Everything is drawn in code as a stand-in. All scenes share one dark sky. Star colours, arrows, orbits and scales stay in code. Parts that move must be separate pictures.
+
+| Where | Now | Wanted |
+|---|---|---|
+| Galaxies and the universe | Six pictures from the Earth to a field of galaxies, a patch of sky with 20 squares: drawn in code | Earth, Solar System, a spiral galaxy from above, small galaxies of several shapes on a clear background (the number in each square is counted, so code places them) |
+| Gravity on other worlds | A stand with a newtonmeter, a ball and a ruler on four worlds, a rover, a planet with its star: drawn in code | Ground and sky for the Moon, Mars, Venus and the Earth in one style; a newtonmeter with no scale; one rover, side view; three or four plain planets |
+| Star colour and temperature | One glowing star, a night sky with a telescope view: drawn in code | A star surface in white that code can colour; a telescope ring |
+| Life cycles of stars | Nebula, protostar, red giant, white dwarf, supernova, neutron star, black hole: drawn in code | One picture for each stage on a clear background, all from the same angle, so that one can fade into the next |

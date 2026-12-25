@@ -28,7 +28,7 @@
   if (h) { document.getElementById("homeLink").href = h; document.getElementById("homeCrumb").href = h; }
 })();
 /* A test made to order (John, 24 Dec: "make me a test for a topic", or a mix): whole released questions from the chosen
-   topics, about the marks asked, timed at the real papers' rate (120 minutes for 110 marks) unless timer=0. topic/test.html?t=2,6&marks=30[&timer=0][&s=seed].
+   topics, about the marks asked, timed at the real papers' rate (120 minutes for 110 marks) unless timer=0. topic/test.html?t=2,6&marks=30[&timer=0][&school=1&not=S22,S23][&s=seed] (not: key ideas not covered in school yet).
    The questions are picked by test-maker.js; the seed is kept in the address, so a reload gives the same test. */
 var TOPICS = {1: ["forces", "Forces and motion"], 2: ["electricity", "Electricity"], 3: ["waves", "Waves"], 4: ["energy", "Energy"], 5: ["matter", "Solids, liquids and gases"], 6: ["magnetism", "Magnetism"], 7: ["radioactivity", "Radioactivity"], 8: ["astrophysics", "Astrophysics"]};
 var QS = location.search, ts = ((QS.match(/[?&]t=([\d,]+)/) || [])[1] || "").split(",").map(Number).filter(function(t){ return TOPICS[t]; }).filter(function(t, i, a){ return a.indexOf(t) === i; }).sort();
@@ -36,7 +36,7 @@ var marks = Math.max(10, Math.min(110, +((QS.match(/[?&]marks=(\d+)/) || [])[1] 
 if (!seed){ seed = Math.random().toString(36).slice(2, 8); history.replaceState(null, "", location.pathname + QS + (QS ? "&" : "?") + "s=" + seed + "#paper"); }
 var testName = ts.length === 1 ? TOPICS[ts[0]][1] + " test" : ts.length === 2 ? TOPICS[ts[0]][1] + " and " + TOPICS[ts[1]][1] + " test" : "Mixed topic test";
 window.COSMOS_PAGE = {slug: "test-" + ts.join("-") + "-" + marks + "-" + seed, name: testName, t: ts.length === 1 ? ts[0] : 0, whole: "test",
-  test: {key: ts.join("-") + "-" + marks + "-" + seed, marks: marks, seed: seed, untimed: /[?&]timer=0/.test(QS), back: [15, 30, 45, 60].indexOf(marks) >= 0 ? ts.join(",") + "/" + marks + (/[?&]timer=0/.test(QS) ? "/untimed" : "") : ""}};
+  test: {key: ts.join("-") + "-" + marks + "-" + seed, marks: marks, seed: seed, untimed: /[?&]timer=0/.test(QS), not: ((QS.match(/[?&]not=([\w,]+)/) || [])[1] || "").split(",").filter(Boolean), back: [15, 30, 45, 60].indexOf(marks) >= 0 ? ts.join(",") + "/" + marks + (/[?&]timer=0/.test(QS) ? "/untimed" : "") + (/[?&]school=1/.test(QS) ? "/school" : "") : ""}};
 var ALL = [];
 ts.forEach(function(t){ document.write('<script src="' + TOPICS[t][0] + '-exam.js"><\/script><script>ALL = ALL.concat(window.COSMOS_EXAM || []);<\/script>'); });
 </script>

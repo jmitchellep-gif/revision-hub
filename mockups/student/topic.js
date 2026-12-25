@@ -79,7 +79,7 @@ window.TopicSpace = (function () {
   }
   function topic(g) {
     var t = g.t, F = D.facts(t), n = next(t), on = tray || n.tile, note = { learn: '', quiz: F.quiz == null ? '' : 'Average ' + F.quiz + '%', exam: F.marks.of ? F.marks.got + ' / ' + F.marks.of + ' marks' : '', lab: '' };
-    return back('map', 'Whole course') + head(Art.topic(t), g.name, '<a class="tp-res" href="#results/quiz/' + t + '">Results</a>') + bar(g) + review(g) +
+    return back('map', 'Whole course') + head(Art.topic(t), g.name, '<a class="tp-res" href="#results/quiz/' + t + '">Results</a>') + bar(g) + (window.StudentSchool ? StudentSchool.line(t) : '') + review(g) +
       '<div class="tp-four">' + ['learn', 'quiz', 'exam', 'lab'].map(function (k) { return '<button class="tp-t" data-tp="tray" data-k="' + k + '" aria-expanded="' + (k === on) + '">' + I(ICON[k]) + '<span><b>' + NAME[k] + '</b><small>' + (k === n.tile && k !== on ? 'Next step' : note[k]) + '</small></span></button>'; }).join('') + '</div>' +
       '<div class="tp-tray">' + (options(t, on, n) || first(t)) + '</div>' + list(g);
   }
