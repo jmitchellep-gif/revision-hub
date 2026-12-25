@@ -1254,11 +1254,18 @@ function keepPaper(){ if (!RV || RV.viewOnly) return; if (RV.kind !== "paper"){ 
   if (!RV.started || RV.saved){ localStorage.removeItem(PKEY); sessionStorage.removeItem(PKEY); openList(function(l){ return l; }); return; }
   openList(function(l){ return [{key: PKEY, id: RV.id, name: RV.title, href: location.pathname + location.search + (location.hash || "#paper"), who: whoNow(), started: RV.started, paused: !!RV.paused, marking: !!RV.submitted}].concat(l); });
   localStorage.setItem(PKEY, JSON.stringify(paperRec())); } catch (e) {} }
-function paperRec(){ return {id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took, y: RV.y, early: RV.early, sit: RV.sit, flag: RV.flag, saved: RV.saved,
+function paperRec(){ return {id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took, y: RV.y, early: RV.early, sit: RV.sit, flag: RV.flag, saved: RV.saved, leftAt: RV.leftAt || null,
     b: RV.B.map(function(b){ return [b.ans, b.fin, b.pick, b.ticks, b.done, b.auto, b.why || "", !!b.wby, !!b.blank]; })}; }
 function resumePaper(key){ try { var k = JSON.parse(key ? localStorage.getItem(key) : localStorage.getItem(PKEY) || sessionStorage.getItem(PKEY)); if (!k || !paperDef() || k.id !== paperDef().id) return null;
   var r = buildPaper(); ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took", "y", "early", "sit", "flag", "saved"].forEach(function(f){ r[f] = k[f]; });
+  if (k.leftAt && !k.paused && !k.off && !k.submitted && Date.now() - k.leftAt > 60000){ r.paused = r.everPaused = true; r.pausedAt = k.leftAt; }   // left for more than a minute: the clock stopped when they went
   r.B.forEach(function(b, i){ var v = k.b[i] || []; b.ans = v[0] || ""; b.fin = v[1] || ""; b.pick = v[2] || null; b.ticks = v[3] || {}; b.done = !!v[4]; b.auto = !!v[5]; b.why = v[6] || ""; b.wby = !!v[7]; b.blank = !!v[8]; }); return r; } catch (e) { return null; } }
+/* A paper or test left part way (the tab closed, or put away on a phone) is kept with its answers and drawings, and its
+   clock stops from the moment the student went: on coming back after more than a minute it opens paused (John, 25 Dec:
+   students who "have to go off somewhere"). A reload or a quick look at another tab changes nothing. */
+function leaving(gone){ if (!RV || RV.kind !== "paper" || !RV.started || RV.submitted || RV.viewOnly) return; RV.leftAt = gone ? Date.now() : null; try { readReview(); } catch (e) {} keepPaper(); }
+window.addEventListener("pagehide", function(){ leaving(true); });
+document.addEventListener("visibilitychange", function(){ leaving(document.visibilityState === "hidden"); });
 window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); keepPaper(); }
 window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.matches && e.target.matches("[data-atext],[data-anum]")) e.preventDefault(); });
