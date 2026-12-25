@@ -23,7 +23,7 @@ Settled by John on Fri 25 Dec 2026, replacing draft 3 (22 Dec). Marked **John** 
 
 John: "all of the rewards should basically be cards… photo cards… quote cards… history of rocketry cards. Obviously, the books are going to be slightly different". ChatGPT designs one card family, a wrapper with an animation to open it, and a binder that holds them all, "on the bookshelf alongside the books". Brief: `design-collaboration/briefs/2026-12-25-quote-cards-claude.md`. The Collection stays as built until ChatGPT's design is approved.
 
-- **Open:** whether artefacts become cards only, or stay on their plinths with a matching card in the binder (the coordinator's suggestion; John asked).
+- **Artefacts stay on their plinths** (John, 25 Dec), with no card; each artefact's story stays on its close-up. The plinths go on board the ship after launch too (John). So the binder holds 24 cards: space photos, rocketry and quotes.
 
 ## Big moments: what triggers them, what stays, and their quote
 
