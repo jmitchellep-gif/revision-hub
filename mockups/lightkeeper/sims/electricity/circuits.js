@@ -106,7 +106,7 @@ function eSec(o){ const s = Object.assign({
     s.act = function(a){ if(a === 'take') return this.take(); if(a === 'clear'){ this.pts = []; return; } if(a === 'plot') return this.startPlot(); if(a === 'more'){ this.was = this.plot; this.plot = null; renderTools(); return; } if(a === 'marks'){ this.plot.check(); blip(this.plot.done ? 760 : 260, .12, .05); return; } act.call(this, a); };
     s.overlay = function(){ return this.plot ? ePlotButtons(this) : ov.call(this); };
     s.draw = function(){ if(this.plot) ePlotStage(this, this.plot.title); else dr.call(this); }; 
-    s.reset = function(){ const P = this.plot; if(P){ P.at = P.at.map(a => P.pickOdd != null ? a : null); P.bad = []; P.odd = null; P.cur = 0; P.done = false; P.msg = ''; return; } this.cfg(this.kept || null); this.card = null; this.autoCard = null; }; }
+    s.reset = function(){ const P = this.plot; if(P && P.shown) return; if(P){ P.at = P.at.map(a => P.pickOdd != null ? a : null); P.bad = []; P.odd = null; P.cur = 0; P.done = false; P.msg = ''; return; } this.cfg(this.kept || null); this.card = null; this.autoCard = null; }; }
   LAB.starsOf[o.id] = {}; SIMS.push(s); return s; }
 /* the stage in two parts: a picture above the controls. Returns the picture's box. */
 function eStage(title, ctl = 164){ drawLab(H - ctl, {deco:[], lamps:[W*.25, W*.75]}); const b = {x:12, y:12, w:W - 24, h:H - ctl - 24}; panelBox(b.x, b.y, b.w, b.h, title); return b; }

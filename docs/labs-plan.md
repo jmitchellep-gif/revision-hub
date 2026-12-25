@@ -330,3 +330,10 @@ Density (S37), Measuring density (S38), Pressure (S39) and Pressure in liquids a
 - Ours: the stone or bolt is on the balance first, then on a thread, when the balance reads 0.0 g and the mass stays written under it.
 - Ours: the tank is 6.5 m deep and the sensor goes to 5 m, so there is water under it at every setting.
 
+
+## Electricity Lab in the new format (LIVE 25 Dec 2026)
+
+- All eight simulations (S13 to S21, S70 to S72): one picture fills the bench, graph, table or close-up on a dark board, a row of readings under the picture, 49 information cards, most with a small drawing. `electricity/bench.js` holds the circuit drawings for the cards.
+- Every Learn step and all 203 Check questions run at laptop and phone size. One fresh review: 22 points, all corrected; the corrections were checked by us, not by a second reviewer.
+- Every worked answer in this lab now follows John's order: formula, substitute, rearrange, answer.
+- Ours: near an uncharged ball only the electrons move, the protons stay evenly spread. "Make the current exactly" no longer shows the current before Submit. The paint sprayer can now be opened in Explore.

@@ -15,6 +15,6 @@ const qM = (x, y, k) => `<circle cx="${x}" cy="${y}" r="13" fill="${qBg}" stroke
 const qQ = (x, y, s, r = 9) => `<circle cx="${q1(x)}" cy="${q1(y)}" r="${r}" fill="${s > 0 ? C.purple : C.sky}" stroke="#0b1a20"/><path d="M${q1(x - r*.55)} ${q1(y)}h${q1(r*1.1)}${s > 0 ? `M${q1(x)} ${q1(y - r*.55)}v${q1(r*1.1)}` : ''}" stroke="#0b1a20" stroke-width="2.4"/>`;
 const qChain = L => wbS(L.length*42 - 8, L.map(([t, c], i) => nBox(30, 2 + i*42, 220, t, c || C.sky, 28) + (i ? wbA(140, i*42 - 11, 140, i*42 + 1, qC) : '')).join(''));
 /* current against voltage, both ways: f(u) for u from −1 to 1 */
-const qIV = L => wbS(122, nLine(70, 58, 210, 58) + nLine(140, 4, 140, 112) + L.map(([f, c]) => `<path d="${Array.from({length:81}, (_, i) => { const u = i/40 - 1; return (i ? 'L' : 'M') + q1(140 + 62*u) + ' ' + q1(58 - 48*f(u)); }).join('')}" fill="none" stroke="${c}" stroke-width="3"/>`).join('') + wbT(216, 63, 'Voltage', EC.V, 'start') + wbT(132, 18, 'Current', EC.I, 'end'));
+const qIV = (L, more = '') => wbS(122, nLine(70, 58, 210, 58) + nLine(140, 4, 140, 112) + L.map(([f, c]) => `<path d="${Array.from({length:81}, (_, i) => { const u = i/40 - 1; return (i ? 'L' : 'M') + q1(140 + 62*u) + ' ' + q1(58 - 48*f(u)); }).join('')}" fill="none" stroke="${c}" stroke-width="3"/>`).join('') + wbT(216, 63, 'Voltage', EC.V, 'start') + wbT(132, 18, 'Current', EC.I, 'end') + more);
 /* the words of a card, with numbers kept beside their units */
 const eNbS2 = s => s.replace(/(\d) (?=(?:N|A|V|Ω|mA|mV|kV|C|nC|J|W|kW|s|minutes|lux|kΩ|°C|mm|cm|m|litres)(?![a-z]))/g, '$1\u00a0');
