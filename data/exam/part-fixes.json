@@ -691,5 +691,14 @@
    "gamma: a cross for 10 cm of lead only (1)"
   ],
   "john": "John 25 Dec: 10 cm of lead is expected to stop gamma, so gamma gets a cross for lead"
+ },
+ "IG-PH-1P-2406-Q4a": {
+  "ms": [
+   "chemical: stays the same (1)",
+   "gravitational potential: decreases (1)",
+   "nuclear: stays the same (1)",
+   "thermal: increases (1)"
+  ],
+  "john": "John 25 Dec: the chemical store stays the same"
  }
 }
