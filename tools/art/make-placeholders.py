@@ -237,7 +237,7 @@ def main():
             pc.rect(600, ground - 20, 680, ground)
         pc.save(name, at=(W / 2, 96))
 
-    pad_scene("rocket/l1-pad-dusk.jpg", ground=540, rh=330)
+    pad_scene("rocket/l1-pad-dusk.jpg", ground=470, rh=300)
     pad_scene("rocket/l2-ready.jpg")
     pad_scene("rocket/l5-booster-landing.jpg", catch=True)
 
@@ -256,15 +256,15 @@ def main():
         pc.im.alpha_composite(img, (int(at[0] * S - img.width / 2), int(at[1] * S - img.height / 2)))
     pc = Pic(W, H)
     pc.ellipse(W / 2, H + 2600, 3000, 2650, a0=250, a1=290)
-    tilted(lambda L: rocket_outline(L, 40, 10, 250, 32, ring=False), 80, 260, -35, (740, 250))
+    tilted(lambda L: rocket_outline(L, 40, 10, 250, 32, ring=False), 80, 260, -35, (720, 250))
     lay_booster = lambda L: L.line([(30, 10), (60, 10), (60, 230), (30, 230)], closed=True)
-    tilted(lay_booster, 90, 240, -35, (575, 520))
+    tilted(lay_booster, 90, 240, -35, (615, 520))
     pc.save("rocket/l4-staging.jpg", at=(W / 2, 96))
 
     pc = Pic(W, H)
-    galaxy(pc, 760, 330, 210)
-    tilted(lambda L: rocket_outline(L, 40, 10, 210, 30, ring=False), 80, 230, -60, (540, 500))
-    pc.save("rocket/l7-to-the-galaxy.jpg", at=(W / 2, 96))
+    galaxy(pc, 735, 160, 80)
+    tilted(lambda L: rocket_outline(L, 30, 8, 118, 20, ring=False), 60, 130, -60, (590, 215))
+    pc.save("rocket/l7-to-the-galaxy.jpg", at=(W / 2, 60))
 
     # --- big moments (moment.html GEN) ---
     pc = Pic(W, H); galaxy(pc, W / 2, H / 2 + 20, 170); star(pc, W / 2 + 85, H / 2 - 5, 12)
@@ -277,7 +277,7 @@ def main():
         star(pc, W / 2 + math.cos(a) * (35 + 11 * i), H / 2 + 20 + math.sin(a) * (18 + 6 * i), 7)
     pc.save("moments/all-lit.jpg", at=(W / 2, 96))
     pc = Pic(W, H)
-    for (x, y, r, rot) in ((590, 290, 80, -20), (770, 250, 60, 30), (700, 470, 95, 10), (560, 520, 45, -40)):
+    for (x, y, r, rot) in ((590, 290, 80, -20), (770, 250, 60, 30), (545, 430, 70, 10), (720, 425, 45, -40)):
         galaxy(pc, x, y, r, rot=rot)
     pc.save("moments/all-main.jpg", at=(W / 2, 96))
 
