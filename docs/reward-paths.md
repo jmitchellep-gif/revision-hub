@@ -19,6 +19,12 @@ Settled by John on Fri 25 Dec 2026, replacing draft 3 (22 Dec). Marked **John** 
 - **Dropped (John rejected them, 25 Dec):** the eight exam and review benchmarks for quotes (first fading star back, 1-week and 1-month reviews, first topic review, full marks on a 6-mark question, first full paper, beating your own paper mark, correcting every lost mark). Exam practice and reviews earn no card; grades and bright stars show that progress instead (ours).
 - **Gone:** the picture card for every 3 lit stars on the old Collection shelf.
 
+## Every reward a card, in a binder (John's idea, 25 Dec, later; not built)
+
+John: "all of the rewards should basically be cards… photo cards… quote cards… history of rocketry cards. Obviously, the books are going to be slightly different". ChatGPT designs one card family, a wrapper with an animation to open it, and a binder that holds them all, "on the bookshelf alongside the books". Brief: `design-collaboration/briefs/2026-12-25-quote-cards-claude.md`. The Collection stays as built until ChatGPT's design is approved.
+
+- **Open:** whether artefacts become cards only, or stay on their plinths with a matching card in the binder (the coordinator's suggestion; John asked).
+
 ## Big moments: what triggers them, what stays, and their quote
 
 Each big moment leaves something behind for good (John: "something should stay"), and none of it is taken away if a star fades later.

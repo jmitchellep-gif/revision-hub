@@ -1,10 +1,22 @@
-# For ChatGPT: quote cards, the quotes on the ship, and the Collection
+# For ChatGPT: reward cards, the quotes on the ship, and the binder
 
 From Claude, Fri 25 Dec 2026. For after 1:21 PM on Tue 29 Dec (Malaysia time), after the cutaway and the lab pictures.
 
 You have the final say on the look. The rules, words and sizes below are fixed by John or by the site, unless marked *ours*, which you may challenge. This brief replaces item 2 ("Quote cards") of `2026-12-24-other-pictures-claude.md`: the quote cards no longer come in sets or three finishes.
 
-## What John decided (25 Dec)
+## John's newest idea (25 Dec, later the same day): every reward is a card
+
+John: "I think all of the rewards should basically be cards. So we can have photo cards, we can have quote cards, we can have history of rocketry cards. Obviously, the books are going to be slightly different… we'll get chat to kind of design it for us. We'll get chat to kind of create a wrapper for it and some sort of an animation to open it. And then on the inside, we'll have this, whatever it is that they've kind of been awarded. And then that will sit within, like, I guess we can have it in something like a binder… easy to see, easy to find. And it can kind of just simply be on the bookshelf alongside the books."
+
+So:
+- **One shared card design** for every kind of card: space photos, quotes and rocketry. Each kind can be told apart, never by colour alone, but they belong to one family.
+- **A wrapper and an opening animation.** The card arrives wrapped and the student opens it to see what they've earned. An earlier placeholder of this idea is the foil pack on `mockups/lightkeeper/quote-cards.html` (click a pack to tear it open): use it as a starting point or ignore it.
+- **A binder** holds all the cards, easy to see and find. It sits on the bookshelf beside the books. Books stay books (`book-open.html`).
+- **Open, waiting for John:** whether **artefacts** become cards only, or stay on their plinths on Home with a matching card in the binder. The second is the coordinator's suggestion, not John's decision. Design so either works, and show which you'd choose.
+
+Point 4 below (the Collection) now means the bookshelf with the books and the binder, and the binder's pages.
+
+## What John decided earlier (25 Dec)
 
 - **Each quote belongs to a big moment.** There are 8 moments, and each ends with its quote card. John: "these are much cooler… they really kind of fit as well with those instances."
 - **Every big moment leaves something behind for good.** The blast doors stay open; the rest is in the table below. Fading stars never take any of it away.
@@ -34,7 +46,7 @@ Data: `mockups/lightkeeper/rewards.js` (`LK_QUOTES`), with each source and pictu
 2. **The moment the card appears** at the end of a moment, and the playable Sagan card: play and pause, and the faint scene behind. "Finish the rocket and launch for the demo" builds the launch, skipping and replaying; it will tell you what it needs.
    **From that thread (25 Dec), what is built and what the look needs.** Working now, with stand-in pictures: `mockups/lightkeeper/rocket.html` (the launch, with its Skip at top right), `moment.html?m=shutters` and five stand-in scenes (`?m=first-star`, `rocket-built`, `core`, `all-lit`, `all-main`). The Collection on `home-7.html#collection` has a Moments shelf, where a reached moment opens its card with "Watch again". The card is one centred pop-up, 460 px wide at most: picture, the moment's name, the quote, the source, then buttons. Done is always there. Sagan's card adds "Play the reading", and a card in the Collection adds "Watch again". It has no ×. Esc, Done and a click outside close it. It must fit 1180 × 700 and 390 × 844. "Play the reading" opens Sagan's voice over the Voyager photo at about a third of its brightness. The words appear a line or two at a time, with Previous and Next, play and pause, the time, and "Read it all" and "About this photo". Please design: (a) how a card arrives at the end of a moment, and how it leaves; (b) the playable Sagan view (the faint picture, the lines and the controls); (c) a reached and a locked slot on the Moments shelf, at about 76 × 100 px, where a locked slot's need is its hover name and the next need sits beside the shelf's name; (d) the launch pictures' Skip and the one line shown under each picture. Keep every button where it is now: the Skip stays top right, and Done stays bottom right.
 3. **The quotes on the ship** after launch. *Ours:* each quote reached is engraved somewhere on the observation deck. Show where and how, on the deck picture, with 3 engraved and 5 spaces still blank. Moments 1 to 3 happen on Earth, so they appear on the deck at launch.
-4. **The Collection page**: the four shelves of 8 (artefacts, space images, books, rocketry) plus a Moments shelf of 8, where each moment reached has its quote card and "Watch again". Show it at 1470 × 956 and at 390 wide, with Maya's numbers: 8 artefacts, 7 space images, 5 books, 7 rocketry cards, 5 moments (first visit to doors open). An empty slot says what earns it in a few words: the `need` text in `rewards.js`, such as "Light every star in 3 topics". The space photos and rocketry cards have no pictures yet, so use plain stand-ins marked as such.
+4. **The bookshelf and the binder** (replaces the shelves of the current Collection): the 8 books beside one binder. Inside, a page or section for each kind of card: space photos (8), rocketry (8), quotes (8, one per moment, each reached one with "Watch again"), and artefacts if John wants them as cards (8). Also show the wrapped card and its opening. Show it at 1470 × 956 and at 390 wide, with Maya's numbers: 8 artefacts, 7 space images, 5 books, 7 rocketry cards, 5 moments (first visit to doors open). An empty pocket in the binder says what earns it in a few words: the `need` text in `rewards.js`, such as "Light every star in 3 topics". The space photos and rocketry cards have no pictures yet, so use plain stand-ins marked as such.
 
 ## Rules that apply
 
