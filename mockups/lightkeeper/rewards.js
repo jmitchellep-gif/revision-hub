@@ -5,7 +5,7 @@
    - quotes: they belong to the big moments, one each (moments.js, "Finish the rocket and launch for the demo", lists the moments and plays them)
    Load after artefacts.js (needs LK_ARM, LK_RULES, LK_MEETS). The Collection shelves in home-7.html are to read LK_SLOTS and LK_EARNED.
    Space images and rocketry cards arrive in a fixed order, whichever topic or skill earns them, so the photos travel further
-   from home and the rocketry cards run in date order (ours, not John's). No pictures yet: img is null until they are chosen. */
+   from home and the rocketry cards run in date order (ours, not John's). Card design, wrapper and binder: ChatGPT's (brief 2026-12-25-quote-cards-claude.md). */
 (function(){
 "use strict";
 /* ok:false = not on the site yet (wording not confirmed against the original). check = what is still to be checked. */
@@ -37,35 +37,71 @@ window.LK_QUOTES={
 const TOPIC=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"];
 const ART=["hammer-feather","tesla-coil","galileo-telescope","heat-shield","depth-gauge","lodestone-compass","curie-notebook","golden-record"];
 
-/* space images: the nth topic finished earns the nth photo (John 22 Dec: the most famous mixed with recent ones; none repeat the rocketry cards) */
+/* The 16 picture cards (first draft, 25 Dec). Each: the real photo from its agency (img/cards/, at most 1600 px), its credit,
+   a title, two or three facts and the sources they are checked against. src[0] is the photo's own page. No story text.
+   space images: the nth topic finished earns the nth photo (John 22 Dec: the most famous mixed with recent ones; none repeat the rocketry cards) */
+const NIL="https://images.nasa.gov/details/";
 const IMAGES=[
- ["blue-marble","The Blue Marble","The whole Earth, Apollo 17, 1972","NASA"],
- ["earthrise","Earthrise","Earth from the Moon, Apollo 8, 1968","NASA"],
- ["earthset","Earthset","Earth setting behind the Moon, taken by Christina Koch, Artemis II, 6 Apr 2026","NASA (licence to confirm)"],
- ["pluto-heart","Pluto's heart","New Horizons, 2015","NASA/JHUAPL/SwRI"],
- ["pillars","Pillars of Creation","Hubble, 1995","NASA/ESA"],
- ["milky-way-heart","The heart of the Milky Way","300 million stars in one mosaic, Roman Space Telescope, 7 Dec 2026","NASA, STScI, Caltech/IPAC"],
- ["m87","The first photo of a black hole","M87*, Event Horizon Telescope, 2019","EHT, CC BY 4.0 (to check)"],
- ["webb-deep-field","Webb's First Deep Field","James Webb Space Telescope, 2022","NASA, ESA, CSA, STScI"]];
+ {id:"blue-marble",name:"The Blue Marble",line:"The whole Earth, Apollo 17, 7 Dec 1972",credit:"NASA",
+  facts:["Taken by the Apollo 17 crew on their way to the Moon.","It runs from the Mediterranean Sea to the south polar ice cap, the first time an Apollo flight path allowed a photo of it.","Almost the whole coastline of Africa can be seen."],
+  src:[["NASA image AS17-148-22727",NIL+"as17-148-22727"]]},
+ {id:"earthrise",name:"Earthrise",line:"Earth from the Moon, Apollo 8, 24 Dec 1968",credit:"NASA",
+  facts:["Taken from lunar orbit on Christmas Eve 1968.","The Moon's horizon in the photo is about 570 km from the spacecraft; Earth is about 386,000 km away.","The line between day and night crosses Africa."],
+  src:[["NASA image AS08-14-2383",NIL+"as08-14-2383"]]},
+ {id:"earthset",name:"Earthset",line:"Earth setting behind the Moon, Artemis II, 6 Apr 2026",credit:"NASA",
+  facts:["Taken by the Artemis II crew from the Orion spacecraft as it passed behind the far side of the Moon.","It was one of many photos from the crew's seven-hour lunar flyby.","It echoes Earthrise, taken by Apollo 8 in 1968."],
+  src:[["NASA image art002e021278",NIL+"art002e021278"]]},
+ {id:"pluto-heart",name:"Pluto's heart",line:"New Horizons, 14 Jul 2015",credit:"NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+  facts:["Taken by NASA's New Horizons spacecraft as it flew past Pluto.","The colours are enhanced to show the differences between parts of the surface.","It shows details as small as 1.3 km."],
+  src:[["NASA image PIA19952",NIL+"PIA19952"]]},
+ {id:"pillars",name:"Pillars of Creation",line:"Hubble Space Telescope, 1995",credit:"NASA, ESA, STScI, and Jeff Hester (Arizona State University)",
+  facts:["Three columns of cold gas in the Eagle Nebula (M16), about 6,500 light years away.","New stars form in the dense knots of gas and dust at the tips of the columns.","The tallest column is about four light years tall."],
+  src:[["NASA: Pillars of Creation 1995","https://science.nasa.gov/image-detail/hubble-eaglenebula-browse"],["ESA/Hubble image opo9544a (the file used)","https://esahubble.org/images/opo9544a/"],["NASA: Hubble revisits the Pillars of Creation","https://science.nasa.gov/missions/hubble-space-telescope/hubble-goes-high-definition-to-revisit-iconic-pillars-of-creation/"]]},
+ {id:"milky-way-heart",name:"The heart of the Milky Way",line:"Nancy Grace Roman Space Telescope, released 7 Dec 2026",credit:"NASA, STScI, Caltech/IPAC; image processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+  facts:["About 300 million stars in one picture.","It is 28 of Roman's views joined together, about 10 gigapixels.","A supermassive black hole sits at the centre of our galaxy."],
+  src:[["NASA: Roman reveals the Milky Way's heart","https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/"]]},
+ {id:"m87",name:"The first photo of a black hole",line:"M87*, Event Horizon Telescope, released 10 Apr 2019",credit:"EHT Collaboration (CC BY 4.0)",
+  facts:["The black hole at the centre of the galaxy Messier 87.","The dark centre is the black hole's shadow; its event horizon is just under 40 billion km across.","The bright ring is about 40 microarcseconds across."],
+  src:[["ESO image eso1907a","https://www.eso.org/public/images/eso1907a/"]]},
+ {id:"webb-deep-field",name:"Webb's First Deep Field",line:"James Webb Space Telescope, 12 Jul 2022",credit:"NASA, ESA, CSA, STScI",
+  facts:["Thousands of galaxies, seen in near-infrared light.","The gravity of the galaxy cluster SMACS 0723 bends the light of galaxies far behind it, so they look stretched or doubled.","The tiniest, most distant galaxies look clumpier than galaxies near us."],
+  src:[["NASA image webb_first_deep_field",NIL+"webb_first_deep_field"]]}];
 /* rocketry: the nth core skill milestone (a skill finished or mastered) earns the nth card, in date order */
 const ROCKETS=[
- ["goddard","The first liquid-fuelled rocket flies","1926 · Robert Goddard"],
- ["v2","A rocket reaches space for the first time","1944 · the V-2"],
- ["sputnik","The first satellite orbits Earth","1957 · Sputnik 1"],
- ["gagarin-tereshkova","People go into space","1961 and 1963 · Yuri Gagarin and Valentina Tereshkova"],
- ["apollo-11","People walk on the Moon","1969 · Armstrong and Aldrin, with Collins"],
- ["voyager-1","A probe reaches interstellar space","Launched 1977, crossed over 2012 · Voyager 1"],
- ["falcon-9","A used rocket flies again","2017 · Falcon 9"],
- ["artemis-2","People fly around the Moon again","2026 · Artemis II"]];
+ {id:"goddard",name:"The first liquid-fuelled rocket flies",line:"16 Mar 1926 · Robert Goddard",credit:"NASA",
+  facts:["Robert Goddard beside his rocket, in the frame it was fired from at Auburn, Massachusetts.","It burned liquid oxygen and petrol.","By 1941 his larger rockets reached heights of 2,400 m."],
+  src:[["NASA image: First flight of a liquid propellant rocket",NIL+"GSFC_20171208_Archive_e002224"]]},
+ {id:"v2",name:"A rocket reaches space for the first time",line:"20 Jun 1944 · the V-2",credit:"NASA",about:"A V-2 at White Sands, New Mexico, 1946",
+  facts:["A V-2 test launch on 20 Jun 1944 reached about 175 km, above the edge of space.","The V-2 was a weapon. About 20,000 forced labourers from Nazi concentration camps died building it.","After the war, US Army teams launched more than sixty V-2s at White Sands."],
+  src:[["NASA image 9131496",NIL+"9131496"],["Astronomy: MW 18014, 80 years later","https://www.astronomy.com/space-exploration/devils-bargain-remembering-mw-18014-80-years-later/"]]},
+ {id:"sputnik",name:"The first satellite orbits Earth",line:"4 Oct 1957 · Sputnik 1",credit:"NASA",about:"A full-size model at the Paris Air Show, 1975",
+  facts:["Launched by the Soviet Union.","A sphere 58 cm across, with a mass of 83.6 kg.","It took about 98 minutes to go once round Earth."],
+  src:[["NASA image S76-22361",NIL+"S76-22361"],["NASA: Dawn of the space age","https://www.nasa.gov/history/dawn-of-the-space-age"]]},
+ {id:"gagarin-tereshkova",name:"People go into space",line:"1961 and 1963 · Yuri Gagarin and Valentina Tereshkova",credit:"",
+  facts:["On 12 Apr 1961, Yuri Gagarin, aged 27, became the first person to orbit Earth, in Vostok 1.","On 16 Jun 1963, Valentina Tereshkova, aged 26, became the first woman in space, in Vostok 6.","Her flight lasted 2 days, 23 hours and 12 minutes."],
+  src:[["NASA: Vostok 1","https://www.nasa.gov/image-article/vostok-1-control-panel/"],["ESA: First woman in space","https://www.esa.int/About_Us/ESA_history/50_years_of_humans_in_space/First_woman_in_space_Valentina"]],
+  check:"No photo yet: the ones found are credited to Roscosmos with no licence"},
+ {id:"apollo-11",name:"People walk on the Moon",line:"20 Jul 1969 · Armstrong and Aldrin, with Collins",credit:"NASA",
+  facts:["Buzz Aldrin walking near the lunar module Eagle; Neil Armstrong took the photo.","They landed in the Sea of Tranquillity.","Michael Collins stayed in orbit in the command module Columbia."],
+  src:[["NASA image AS11-40-5903",NIL+"as11-40-5903"]]},
+ {id:"voyager-1",name:"A probe reaches interstellar space",line:"Launched 5 Sep 1977, into interstellar space 25 Aug 2012 · Voyager 1",credit:"NASA/JPL-Caltech/KSC",
+  facts:["Launched on a Titan/Centaur rocket from Kennedy Space Center.","On about 25 Aug 2012 it left the Sun's bubble of particles. By Sep 2013 it was about 19 billion km from the Sun.","Scientists knew from the plasma around it, which was more than 40 times denser than inside the bubble."],
+  src:[["NASA image PIA21747",NIL+"PIA21747"],["NASA/JPL: Voyager 1 enters interstellar space","https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space"]]},
+ {id:"falcon-9",name:"A used rocket flies again",line:"30 Mar 2017 · Falcon 9",credit:"SpaceX (CC0)",
+  facts:["The first reflight of an orbital-class rocket stage, carrying the SES-10 satellite.","The booster had flown and landed before, on 8 Apr 2016, sending supplies to the ISS.","It landed again, on a drone ship at sea, about 10 minutes after launch."],
+  src:[["SpaceX photo on Wikimedia Commons","https://commons.wikimedia.org/wiki/File:SES-10_Launch_-_world%27s_first_reflight_of_an_orbital_class_rocket_(33361035200).jpg"],["Guinness World Records","https://www.guinnessworldrecords.com/world-records/468195-first-re-use-of-an-orbital-class-rocket-stage"]]},
+ {id:"artemis-2",name:"People fly around the Moon again",line:"1 Apr 2026 · Artemis II",credit:"NASA/Michael DeMocker",
+  facts:["The first crewed flight of NASA's Artemis programme, launched by the SLS rocket.","The crew: Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen of the Canadian Space Agency.","A journey of about 10 days around the Moon and back."],
+  src:[["NASA image SLS_MAF_20260401_ArtemisIILaunch_03",NIL+"SLS_MAF_20260401_ArtemisIILaunch_03"]]}];
 
 const slots=[];
 ART.forEach((id,i)=>slots.push({id:"artefact-"+id,set:"artefact",n:i+1,t:i+1,img:"img/artefacts/"+id+".png",href:"artefact.html?a="+id,
  need:"Light your first "+TOPIC[i]+" star"}));
-IMAGES.forEach(([id,name,line,credit],i)=>slots.push({id:"image-"+id,set:"image",n:i+1,name,line,credit,img:null,
+IMAGES.forEach((c,i)=>slots.push({...c,id:"image-"+c.id,set:"image",n:i+1,img:"img/cards/"+c.id+".jpg",
  need:i?"Light every star in "+(i+1)+" topics":"Light every star in a topic"}));
 for(let i=0;i<8;i++)slots.push({id:"book-"+(i+1),set:"book",n:i+1,href:"book-open.html?b="+i,
  need:i?"Make every star Main-sequence in "+(i+1)+" topics":"Make every star in a topic Main-sequence"});
-ROCKETS.forEach(([id,name,line],i)=>slots.push({id:"rocketry-"+id,set:"rocketry",n:i+1,name,line,img:null,
+ROCKETS.forEach((c,i)=>slots.push({...c,id:"rocketry-"+c.id,set:"rocketry",n:i+1,img:c.credit?"img/cards/"+c.id+".jpg":null,
  need:i?"Finish or master core skills ("+(i+1)+" of 8)":"Light every star in a core skill"}));
 window.LK_SLOTS=slots;
 

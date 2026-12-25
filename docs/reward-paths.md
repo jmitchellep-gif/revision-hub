@@ -15,7 +15,7 @@ Settled by John on Fri 25 Dec 2026, replacing draft 3 (22 Dec). Marked **John** 
 - **Order (ours):** space images and rocketry cards come in a fixed order, whichever topic or skill earns them, so the photos travel further from home and the rocketry cards run in date order. Books already work this way.
 - **Fading (ours, as before):** a star that has reached a stage keeps counting after it fades, so nothing earned is taken back.
 - **Double Award:** students only need the stars on their own course.
-- **Demo students (ours):** they hold core skills as levels 0 to 3; level 2 counts as the skill finished and level 3 as mastered. Maya has 8 artefacts, 7 space images, 5 books and 7 rocketry cards; Leo 7, 1, 1 and 1; Priya 3 artefacts only.
+- **Demo students (ours):** they hold core skills as levels 0 to 3; level 2 counts as the skill finished and level 3 as mastered. Since the story students changed on 25 Dec: Maya has 8 artefacts, 7 space images, 5 books and 7 rocketry cards; Chloe (was Priya) 5, 4, 0 and 1; Leo 4, 2, 0 and 1; Sam none.
 - **Dropped (John rejected them, 25 Dec):** the eight exam and review benchmarks for quotes (first fading star back, 1-week and 1-month reviews, first topic review, full marks on a 6-mark question, first full paper, beating your own paper mark, correcting every lost mark). Exam practice and reviews earn no card; grades and bright stars show that progress instead (ours).
 - **Gone:** the picture card for every 3 lit stars on the old Collection shelf.
 
@@ -53,6 +53,10 @@ Each big moment leaves something behind for good (John: "something should stay")
 ## Books (8)
 
 Taken in shelf order (`book-open.html`, `books.js`). The passages are John's choice.
+
+## The 16 picture cards: first draft (25 Dec)
+
+Each space photo and rocketry card has the real photo from its agency (15 of 16), a title, a date line, three checked facts and their sources: `rewards.js` (`LK_SLOTS`), shown plainly by `card.html?c=<id>` until ChatGPT designs the card. The facts are taken from the sources' own words, with no story text; choosing which three facts is ours. Rocketry 4 (Gagarin and Tereshkova) has no photo yet (`docs/IMAGES-TO-REPLACE.md`).
 
 ## Rocketry (8): the core skills
 
@@ -98,7 +102,7 @@ The most famous space photos mixed with the newest (John, 22 Dec), none repeated
 | --- | --- | --- |
 | 1 | The Blue Marble: the whole Earth (Apollo 17, 1972) | NASA |
 | 2 | Earthrise: Earth from the Moon (Apollo 8, 1968) | NASA |
-| 3 | Earthset: Earth setting behind the Moon, taken by Christina Koch (Artemis II, 6 Apr 2026) | NASA (licence to confirm on NASA's image library) |
+| 3 | Earthset: Earth setting behind the Moon, taken by the Artemis II crew (6 Apr 2026; NASA doesn't name which astronaut) | NASA (art002e021278) |
 | 4 | Pluto's heart (New Horizons, 2015) | NASA |
 | 5 | Pillars of Creation (Hubble, 1995) | NASA/ESA |
 | 6 | The heart of the Milky Way: 300 million stars in one mosaic (Roman Space Telescope, released 7 Dec 2026, [NASA](https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/)) | NASA, STScI, Caltech/IPAC |

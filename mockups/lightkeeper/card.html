@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Nunito+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
+<!-- One space photo or rocketry card, plainly shown (?c=<slot id>, e.g. image-earthrise, rocketry-v2). Data: rewards.js (LK_SLOTS).
+     First draft (25 Dec): the card's own look, wrapper and binder are ChatGPT's to design. -->
+<style>
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.5 var(--font-body)}
+.page{min-height:100vh;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);grid-template-rows:auto minmax(0,1fr);gap:0 28px;padding:12px 24px 24px}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding-bottom:12px}
+.top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pic{margin:0;min-height:0;display:flex;align-items:center;justify-content:center}
+.pic img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;border-radius:8px;display:block}
+.pic .none{width:min(100%,420px);aspect-ratio:4/5;border:2px dashed var(--edge2);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--dim);font:800 2rem var(--font-head)}
+.txt{align-self:center;max-width:44ch}
+.k{font:700 var(--fs-cap) var(--font-body);color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin:0}
+h1{font:800 1.9rem/1.15 var(--font-head);margin:.25em 0 .2em}
+.line{color:var(--dim);margin:0 0 1em}
+ul{margin:0 0 1.2em;padding-left:1.1em}
+li{margin:.35em 0}
+.cr,.src{font-size:var(--fs-cap);color:var(--dim);margin:.3em 0}
+.src a{color:var(--dim)}
+.need{font:700 var(--fs-small) var(--font-body);color:var(--acc-gold)}
+@media (max-width:760px){.page{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:16px;padding:12px 16px 24px}.pic img{max-height:60vh}.txt{max-width:none}}
+</style></head><body>
+<div class="page">
+ <div class="top"><a class="btn quiet" id="back" href="home-7.html#collection"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Back to Collection</a></div>
+ <figure class="pic" id="pic"></figure>
+ <div class="txt" id="txt"></div>
+</div>
+<script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script>
+<script>
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SETS={image:"Space photo",rocketry:"Rocketry"};
+const id=(location.search.match(/[?&]c=([a-z0-9-]+)/)||[])[1]||"image-earthrise";
+const c=LK_SLOTS.find(s=>s.id===id&&SETS[s.set])||LK_SLOTS.find(s=>s.id==="image-earthrise");
+const got=LK_EARNED(c)!==false;
+document.title=c.name;
+const k=SETS[c.set]+" "+c.n+" of 8";
+if(!got){
+ document.getElementById("pic").innerHTML='<div class="none" aria-hidden="true">?</div>';
+ document.getElementById("txt").innerHTML=`<p class="k">${esc(k)}</p><h1>Not yet earned</h1><p class="need">${esc(c.need)}</p>`;
+}else{
+ document.getElementById("pic").innerHTML=c.img?`<img src="${esc(c.img)}" alt="${esc(c.name)}">`:'<div class="none" aria-hidden="true">?</div>';
+ document.getElementById("txt").innerHTML=`<p class="k">${esc(k)}</p><h1>${esc(c.name)}</h1><p class="line">${esc(c.line)}</p>
+ <ul>${c.facts.map(f=>`<li>${esc(f).replace(/(\d) (?=[a-z])/g,"$1&nbsp;")}</li>`).join("")}</ul>
+ ${c.credit?`<p class="cr">Photo${c.about?": "+esc(c.about)+".":":"} ${esc(c.credit)}</p>`:""}
+ <p class="src">Sources: ${c.src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p>`;
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")location.href=document.getElementById("back").href});
+</script></body></html>
