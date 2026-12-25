@@ -81,6 +81,12 @@ window.StudentDemo = (function () {
     /* whole school exams: name, marks, out of, days ago. With tests and papers of 30 marks or more, these make the average exam grade */
     out.exams = ({ chloe: [['Year 10 exam, Paper 1P', 66, 110, 180], ['November exam, Paper 1P', 60, 110, 33]], leo: [['Year 10 exam, Paper 1P', 71, 110, 180]], maya: [['Year 10 exam, Paper 1P', 64, 110, 180], ['November exam, Paper 1P', 68, 110, 33]] }[id] || [])
       .map(function (x) { return { name: x[0], got: x[1], of: x[2], t: weekday(now - x[3] * DAY) }; });
+    /* what has been covered in school: [topic, days since it was started, days since it was finished, or 0 with how many key ideas so far] */
+    out.school = {}; ({ chloe: [[1, 330, 260], [2, 255, 190], [7, 120, 60], [3, 58, 18], [4, 16, 0, 3]], leo: [[1, 330, 250], [2, 240, 165], [7, 110, 40], [4, 30, 0, 4]], ella: [[1, 40, 0, 4]], maya: [[1, 420, 350], [2, 345, 270], [7, 265, 210], [4, 200, 150], [3, 140, 60], [5, 50, 0, 4], [8, 20, 0, 2]] }[id] || []).forEach(function (x) {
+      function iso(ago) { return new Date(weekday(now - ago * DAY) + 8 * 3600000).toISOString().slice(0, 10); }
+      out.school[x[0]] = x[2] ? { from: iso(x[1]), to: iso(x[2]) } : { from: iso(x[1]), ideas: {} };
+      stars.filter(function (s) { return s.t === x[0]; }).slice(0, x[3] || 0).forEach(function (s, i) { out.school[x[0]].ideas[s.id] = iso(x[1] - 3 * i); });
+    });
     if (id === 'maya') out.test = { topic: 1, t: now + DAY };
     out.labs = { chloe: { 7: [8, 10] }, sam: {}, leo: { 7: [9, 10], 1: [7, 10] }, ella: {}, maya: { 7: [10, 10], 1: [6, 10], 2: [8, 10] } }[id];
     out.skills = { chloe: [2, 0, 1, 0], sam: [0, 0, 0, 0], leo: [2, 1, 1, 1], ella: [0, 0, 0, 0], maya: [3, 2, 1, 2] }[id];

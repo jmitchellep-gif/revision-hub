@@ -988,7 +988,7 @@ function doneBefore(){ var ids = {}; try { Object.keys(localStorage).forEach(fun
   return function(id){ return !!ids[id]; }; }
 function paperDef(){
   if (TEST){ if (!TESTDEF){ var TK = "lk-test-" + TEST.key, kept = null; try { kept = JSON.parse(localStorage.getItem(TK)); } catch (e) {}
-      var b = kept && kept.qs ? kept : CosmosTest.build(testParts(), TEST.marks, TEST.seed, onPaper, doneBefore());
+      var b = kept && kept.qs ? kept : CosmosTest.build(testParts(), TEST.marks, TEST.seed, onPaper, doneBefore(), TEST.not);
       if (!kept && b.qs.length) try { localStorage.setItem(TK, JSON.stringify({qs: b.qs, skip: b.skip, marks: b.marks})); } catch (e) {}   // the same address reopens the same test
       TESTDEF = {id: "TEST-" + TEST.key, name: PG.name, qs: b.qs, skip: b.skip, marks: b.marks, whole: true, test: true}; }
     return TESTDEF.qs.length ? TESTDEF : null; }

@@ -31,22 +31,23 @@ window.CosmosTest = (function () {
   function recall(g) { return g.parts.filter(function (p) { return p.marks <= 2 && /recall|definition/.test(p.type || ""); }).map(function (p) { return words(p.text); }); }
   function alike(a, b) { var s = {}, n = 0, u = 0; a.forEach(function (w) { s[w] = 1; }); b.forEach(function (w) { if (s[w] === 1) { n++; s[w] = 2; } }); u = a.length + b.length - n; return u ? n / u : 0; }
   function rnd(seed) { var x = 0; for (var i = 0; i < seed.length; i++) x = (x * 31 + seed.charCodeAt(i)) >>> 0; return function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; }
-  /** pick whole questions to about `target` marks. done(id) says whether a part was answered before. */
-  function build(parts, target, seed, onPaper, done) {
-    var r = rnd(seed), gs = groups(parts, onPaper).filter(function (g) { return g.marks >= 3; }), all = gs.reduce(function (a, g) { return a + g.marks; }, 0);
+  /** pick whole questions to about `target` marks. done(id) says whether a part was answered before. not: key ideas that haven't been covered in
+      school; a question with a part on one of them is left out whole. gen_exam.py counts these the same way (exam-index.js "_sets"). */
+  function build(parts, target, seed, onPaper, done, not) {
+    var r = rnd(seed), gs = groups(parts, onPaper).filter(function (g) { return g.marks >= 3 && !g.parts.some(function (p) { return (not || []).indexOf(p.star) >= 0; }); }), all = gs.reduce(function (a, g) { return a + g.marks; }, 0);
     var share = all ? gs.reduce(function (a, g) { return a + g.calc; }, 0) / all : 0;
     gs.forEach(function (g) { g.fresh = !g.parts.some(function (p) { return done(p.id); }); g.r = r(); g.rc = recall(g); });
-    var pick = [], got = 0, calc = 0, seen = [];
+    var pick = [], got = 0, calc = 0, seen = [], over = 2;
     var G = ((window.CosmosStars || {}).RULES || {}).graded || 30;
     while (got < (target >= G ? target : target - 1)) {   // from 30 marks never short, so the grade rule is kept
       var best = null, bs = 1e9;
       gs.forEach(function (g) {
-        if (g.used || got + g.marks > target + 2) return;
+        if (g.used || got + g.marks > target + over) return;
         if (g.rc.some(function (a) { return seen.some(function (b) { return alike(a, b) > 0.5; }); })) return;
         var sh = (calc + g.calc) / (got + g.marks), s = Math.abs(sh - share) + (g.fresh ? 0 : 1) + g.r * 0.6;
         if (s < bs) { bs = s; best = g; }
       });
-      if (!best) break;
+      if (!best) { if (over > 2) break; over = 10; continue; }   // few questions to choose from: a longer one rather than a test that falls short
       best.used = true; pick.push(best); got += best.marks; calc += best.calc; seen = seen.concat(best.rc);
     }
     pick.sort(function (a, b) { return a.marks - b.marks || (a.q < b.q ? -1 : 1); });   // short questions first, as on a real paper

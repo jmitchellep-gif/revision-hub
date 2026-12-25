@@ -86,6 +86,11 @@ const { chromium } = require('playwright'), assert = require('assert');
   await wipe(); await again(); assert.deepEqual(await ev(() => { const r = Run.all()[0]; return [r.star, r.pos, r.steps.length]; }), half); assert.equal(await ev(() => Stu.mine.plan.goals.phys), 15);
   await ev(() => Run.start({ type: 'check', star: 'S57' })); await f().waitForSelector('.card .act'); await take(true); await W(300); assert.equal(await ev(() => Stu.onStar('S57').pop().of), half[2]); assert.equal((await kept()).length, 1); ok('the planner and a half-finished quiz come back, and the quiz can be finished');
 
+  /* covered in school (John, 25 Dec): kept with the planner; a date or key idea that can't be right is not taken */
+  const school = { 2: { from: '2026-09-01', to: '2026-10-20' }, 3: { from: '2026-11-03', ideas: { S22: '2026-11-05' } } };
+  await step('covered in school', async () => { await ev(x => { Stu.mine.school = x; Stu.save(); }, school); await f().goto(S + 'hub/start.html'); await W(1500); }, 0);
+  await wipe(); await again(); assert.deepEqual(await ev(() => Stu.mine.school), school); assert.deepEqual(await ev(() => StudentSchool.covered().topics), [2, 3]); await same('after covered in school'); assert.equal((await kept()).length, 1); ok('what has been covered in school comes back, and changes no star');
+
   /* another laptop keeps a newer planner: an older tab takes it when it signs in again */
   await f().goto(D); await home(); await W(1500);      // this tab has nothing of its own waiting
   await p.evaluate(() => { FakeGoogle.as('isla.test@example.test'); const o = JSON.parse(api_start(null).kept.s).v.plan; o.goals.phys = 60; api_save([{ id: 'other-laptop-1', t: Date.now(), type: 'kept', keep: JSON.stringify({ plan: o }) }], null, api_start(null).student.key); });
