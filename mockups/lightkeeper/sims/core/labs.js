@@ -754,6 +754,15 @@ function makeSet(templates, n=10, minSim=4){ const all = [], key = ((app.sim && 
 function mcqW(pairs){ const items = pairs.map(([t, w], i) => ({t, w, ok:!i})); shuffle(items); const w = {}; items.forEach((x, i) => { if(x.w) w[i] = x.w; }); return {type:'mc', o:items.map(x => x.t), c:items.findIndex(x => x.ok), w, sh:true}; }
 function mcq(o, correctIndex=0){ const items = o.map((t,i) => ({t, ok:i === correctIndex})); shuffle(items); return {type:'mc', o:items.map(x => x.t), c:items.findIndex(x => x.ok), sh:true}; }
 
+/* Key terms, only once a question has been answered (John, 16 Dec). A quiz question carries its own (q.terms).
+   For the lab's own questions they are the words the question or its reason uses: from this simulation's Key words, or else from the whole lab's words and its quiz questions' terms */
+const KT_CAPS = /^(Newton|Doppler|Hooke|Boyle|Celsius|Milky|Hubble|Big Bang|Fleming|Sun\b)/, KT_DULL = ['unit', 'units', 'rearranging', 'substitution', 'percentage', 'graph', 'direction', 'uses', 'answer'];
+function keyTerms(q){ let L = (q.terms || []).filter(w => !KT_DULL.includes(w)); if(!q.terms){ const t = String(q.q + ' ' + (q.why || '')).replace(/<[^>]+>/g, ' ').replace(/\u2060/g, '').toLowerCase(),
+      name = k => (typeof k === 'string' ? DEF9[k] : k)[0].replace(/<[^>]+>/g, '').replace(/ \(.*\)/, ''), used = l => [...new Set(l.map(w => /^[A-Z][a-z]/.test(w) && !KT_CAPS.test(w) ? w[0].toLowerCase() + w.slice(1) : w))].filter(w => w.length > 2 && !KT_DULL.includes(w) && new RegExp('(^|[^a-z])' + w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|es)?([^a-z]|$)').test(t));
+    L = used((KW9[app.sim.id] || []).map(name)); if(!L.length) L = used(Object.values(KW9).flat().map(name).concat(typeof STAR_BANK === 'undefined' ? [] : Object.values(STAR_BANK).flat().flatMap(x => x.key_terms || [])));
+    L = L.filter(w => !L.some(x => x !== w && x.toLowerCase().includes(w.toLowerCase()))).slice(0, 4); }
+  return L.length ? `<span class="kterms"><b>Key terms:</b> ${L.join(', ')}</span>` : ''; }
+
 function renderCheck(){
   const bar = $('#checkbar'), c = chk(), wasHidden = bar.classList.contains('hidden');
   if(!c){ bar.classList.add('hidden'); $('#progress').classList.add('hidden'); renderDDov(); $('#cpop').classList.add('hidden'); if(!wasHidden) setTimeout(resize, 0); return; }
@@ -781,7 +790,7 @@ function renderCheck(){
   const H = hintsOf(q), used = H.slice(0, c.stuck);
   const hintHTML = !c.solved && used.length ? `<div class="cb-hints">${used.map((h,k) => `<div class="cb-fb hint"><span><b>Hint${H.length > 1 ? ' ' + (k+1) : ''}:</b> ${h}</span></div>`).join('')}</div>` : '';
   const stuckBtn = !c.solved && c.stuck < H.length ? `<button class="btn stuck" data-cact="stuck">${c.stuck ? 'Another hint' : 'Stuck?'}</button>` : '';
-  const fb = c.solved ? `<div class="cb-fb ok${c.revealed ? ' told' : ''}"><span><b>${c.near != null ? `Very close! You typed ${fxn(c.near)}; the exact answer is ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.close != null ? `Close enough. You typed ${fxn(c.close)}; ${a.lo != null ? 'the expected answer is about' : 'the exact answer is'} ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.first ? 'Correct.' : (c.revealed ? 'The right answer.' : 'That’s it.')}</b>${q.why ? `<span class="howto"><b>How to get it:</b> ${whyHTML(q)}</span>` : ''}${q.watch ? `<span class="watch"><b>Watch out:</b> ${q.watch}</span>` : ''}</span></div>`
+  const fb = c.solved ? `<div class="cb-fb ok${c.revealed ? ' told' : ''}"><span><b>${c.near != null ? `Very close! You typed ${fxn(c.near)}; the exact answer is ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.close != null ? `Close enough. You typed ${fxn(c.close)}; ${a.lo != null ? 'the expected answer is about' : 'the exact answer is'} ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.first ? 'Correct.' : (c.revealed ? 'The right answer.' : 'That’s it.')}</b>${q.why ? `<span class="howto"><b>How to get it:</b> ${whyHTML(q)}</span>` : ''}${q.watch ? `<span class="watch"><b>Watch out:</b> ${q.watch}</span>` : ''}${keyTerms(q)}</span></div>`
     : c.fb ? `<div class="cb-fb no"><span><b>Not quite.</b> ${c.fb}</span></div>`
     : c.hint ? `<div class="cb-fb hint"><span><b>First:</b> ${c.hint}</span></div>`
     : a.type === 'goal' ? `<div class="cb-fb goal" id="cbGoal">${a.prog ? a.prog(app.sim, c) : 'Use the controls to make it happen.'}</div>`
@@ -950,10 +959,10 @@ function renderCard(c, q){
         <div class="cbtns"><button class="btn" data-cc="keep">Keep going</button><button class="btn primary" data-cc="endyes">End round</button></div></div>`
     : ok
     ? `<div class="cc ok" role="alertdialog" aria-labelledby="ccT"><div class="cr"><div class="ci">${TICK}</div><div class="ct" id="ccT">${c.first ? 'Correct!' : 'That’s it!'}</div></div>
-        ${q.why ? `<div class="cx">${whyHTML(q)}</div>` : ''}${DDS.chk && DDS.chk.a === q.a && DDS.chk.spell && DDS.chk.spell.length ? `<div class="cx">Check the spelling: ${DDS.chk.spell.map(w => `<b>${w}</b>`).join(', ')}</div>` : ''}<div class="cs">${c.first ? (c.hinted && c.hinted[c.i] ? '+1 point, with a hint' : '+1 point') : 'No point this time, because it took more than one go'} · score ${c.score} of ${c.i+1}</div>
+        ${q.why ? `<div class="cx">${whyHTML(q)}</div>` : ''}${keyTerms(q)}${DDS.chk && DDS.chk.a === q.a && DDS.chk.spell && DDS.chk.spell.length ? `<div class="cx">Check the spelling: ${DDS.chk.spell.map(w => `<b>${w}</b>`).join(', ')}</div>` : ''}<div class="cs">${c.first ? (c.hinted && c.hinted[c.i] ? '+1 point, with a hint' : '+1 point') : 'No point this time, because it took more than one go'} · score ${c.score} of ${c.i+1}</div>
         <div class="cbtns hassug">${sugLink()}<button class="btn primary" data-cc="next">${c.i+1 < n ? 'Next question' : 'See my score'}</button></div></div>`
     : c.card === 'shown' ? `<div class="cc no" role="alertdialog" aria-labelledby="ccT"><div class="ci">${CROSS}</div><div class="ct" id="ccT">Here is the right answer</div>
-        <div class="cx">Look at where each one goes.${q.why ? ' ' + q.why : ''}</div><div class="cs">No point this time · score ${c.score}</div>
+        <div class="cx">Look at where each one goes.${q.why ? ' ' + q.why : ''}</div>${keyTerms(q)}<div class="cs">No point this time · score ${c.score}</div>
         <div class="cbtns hassug">${sugLink()}<button class="btn primary" data-cc="next">${c.i+1 < n ? 'Next question' : 'See my score'}</button></div></div>`
     : `<div class="cc no" role="alertdialog" aria-labelledby="ccT"><div class="ci">${CROSS}</div><div class="ct" id="ccT">Not quite</div>
         <div class="cx">${c.fb||''}</div>

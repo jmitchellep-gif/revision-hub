@@ -147,6 +147,11 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - Every lab except Radioactivity shows a dashed "Placeholder pictures" tag in the top bar, off the picture and the controls (`sims/core/placeholder.js`). It hides on a phone while a question is open. When a lab's final pictures are in, take that script line out of its page.
 - The code-drawn pictures stay as they are: nearly all show the physics or are read, moved or measured. What is only scenery (hills, the lab wall and bench) is already plain, and is on the picture brief for ChatGPT.
 
+## Key terms after an answer (25 Dec 2026)
+
+- One line at the end of the feedback in every Check, "Key terms: …", only once the question is answered (John, 16 Dec). The quiz player will use the same look. Not in the Radioactivity Lab, which has its own copy of the frame.
+- Quiz questions carry their own `key_terms`. For the labs' own questions, `keyTerms()` in `forces-lab.html` picks the words from the simulation's Key words, or from the lab's other words, that the question or its reason uses. About 1 in 30 has none (the new Motion graphs page about 1 in 3) and shows no line.
+
 ## On the preview, waiting for John
 
 - Fusion: the fast particles streaming past are gone (John, 24 Dec). The glass stripes are gone too (John, 24 Dec). The slider shows the temperature with no word such as "Low" beside it.

@@ -29,7 +29,7 @@ const BYUNIT = {N:'Force', A:'Current', 'Ω':'Resistance', V:'Voltage', m:'Dista
 const boardText = (t, title) => { const r = boardBg(title); if(small.matches) return; const T = t.replace(/ (?=[=×÷+−] )/g, '\u00a0').replace(/([=×÷+−]) /g, '$1\u00a0').replace(/(\d) (?=\d{3})/g, '$1\u00a0').split(' '), w = Math.min(r.w - 60, 760); let size = 32, L;
   for(;; size -= 2){ L = []; let line = ''; for(const x of T){ const y = line ? line + ' ' + x : x; if(line && tw(y, size, 700) > w){ L.push(line); line = x; } else line = y; } L.push(line); if(size <= 20 || L.length*size*1.4 < r.h - 30) break; }
   const lh = size*1.4, x = r.x + (r.w - Math.max(...L.map(l => tw(l, size, 700))))/2, y = r.y + (r.h - L.length*lh)/2 + lh/2; L.forEach((l, i) => txt(l, x, y + i*lh, {size, w:700, color:'#eef6f8'})); };
-const quizQ = it => () => { const v = it.variants ? pick(it.variants) : {}, f = t => fillIn(t, v), q = {kind:'board', q:f(it.stem), why:working(f(it.feedback)), code:it.id, spec:it.spec}, title = starName(it.star);
+const quizQ = it => () => { const v = it.variants ? pick(it.variants) : {}, f = t => fillIn(t, v), q = {kind:'board', q:f(it.stem), why:working(f(it.feedback)), code:it.id, spec:it.spec, terms:it.key_terms}, title = starName(it.star);
   q.plain = !it.graph && (it.type === 'mcq' || it.type === 'numeric'); /* nothing to look at, so on a laptop the question itself goes on the board */
   q.fig = q.plain ? () => boardText(q.q, '') : it.graph ? quizGraph(JSON.parse(f(JSON.stringify(it.graph))), title) : () => boardBg(title);
   if(it.type === 'mcq') q.a = mcqW([...it.options].sort((a, b) => (b.ok ? 1 : 0) - (a.ok ? 1 : 0)).map(o => [f(o.t), f(o.why || '')]));
