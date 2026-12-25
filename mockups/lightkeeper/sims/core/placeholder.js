@@ -1,0 +1,5 @@
+/* The drawings in these labs are stand-ins until the final pictures arrive, and this tag in the top bar says so (John, 25 Dec).
+   It is on every lab except Radioactivity. A lab whose final pictures are in just drops this script; when they all are, delete the file. */
+{ const st = document.createElement('style'); st.textContent = `.phtag{flex:none;align-self:center;border:2px dashed #8fabb6;border-radius:8px;padding:5px 10px;color:#cfe0e6;font-size:15px;font-weight:650;line-height:1.2;white-space:nowrap;cursor:default}
+@media (max-width:760px){.top .brand.brand{flex:1 1 45%}.phq .phtag{display:none}.phtag{order:0;white-space:normal;width:min-content;padding:2px 6px;text-align:center;line-height:1.15}} /* on a phone it sits between the title and the sound button, and a question needs the whole bar */`; document.head.appendChild(st);
+  const tag = document.createElement('span'); tag.className = 'phtag'; tag.textContent = 'Placeholder pictures'; const back = document.getElementById('backStar'); back.parentNode.insertBefore(tag, back); }

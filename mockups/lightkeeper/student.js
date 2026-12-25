@@ -1,9 +1,9 @@
-/* Cosmos demo students (window.LK_STUDENT). For the staff demo: try the site as one of four made-up students,
+/* Cosmos demo students (window.LK_STUDENT). For the staff demo: try the site as one of four made-up students (and Ella, from the dashboard),
    and replay the key moments. Everything lives in this browser only (localStorage), so many people can use the
    public site at once without seeing each other's progress.
 
    Load it straight after stars.js (or on its own on pages without star data). It:
-   - picks the student from ?student=new|discovering|halfway|ready (remembered as lk-student);
+   - picks the student from ?student=new|evidence|discovering|halfway|ready (remembered as lk-student);
    - choosing a student WIPES every saved lk-* setting first, so a shared laptop never shows the last person's state;
    - rewrites the made-up evidence in data.js (LK.points) so every page agrees on which stars are lit, Bright or fading;
    - writes the student's profile (name, class, target grade) for profile.js;
@@ -27,15 +27,22 @@ const STUDENTS={
  new:{name:"Sam",cls:"10B",target:null,label:"Brand new",when:"First visit",
   blurb:"Opening quote, welcome, choose a target grade. Empty star chart, bare launch pad.",
   stars:["0000000000000000","000000000000","0000000000","00000000","0000000000","00000000","00000000","000000000"],parts:[],days:[0,0],rated:false,mk:[0,0,0,0]},
- discovering:{name:"Priya",cls:"10B",target:6,label:"Discovering",when:"3 weeks in",
-  blurb:"A few stars lit and two fading. Rocket over half built. Still on Earth.",
-  stars:["2211000000000000","2F1000000000","1000000000","00000000","0000000000","00000000","332F2100","000000000"],parts:["1","2","3","4","5","6","7","9","11"],days:[60,80],rated:true,mk:[1,0,0,0]},
+ discovering:{name:"Chloe",cls:"10B",target:6,label:"Discovering",when:"Term 1",
+  blurb:"Four topics fully lit, one star fading. Rocket over half built. Still on Earth.",
+  /* the same stars as Chloe on the student dashboard (mockups/student/demo.js), so the Story switch shows one student */
+  stars:["2233222322223F22","322232223222","2223222232","22100000","0000000000","00000000","33323332","000000000"],parts:["1","2","3","4","5","6","7","9","11"],days:[60,80],rated:true,mk:[2,0,1,0]},
+ evidence:{name:"Ella",cls:"10B",target:5,label:"Just started",when:"First week",
+  blurb:"First stars started in Forces and Electricity. Rocket just begun. On Earth.",
+  /* the same stars as Ella on the student dashboard */
+  stars:["2110000000000000","100000000000","0000000000","00000000","0000000000","00000000","00000000","000000000"],parts:["1","2"],days:[0,0],rated:false,mk:[0,0,0,0]},
  halfway:{name:"Leo",cls:"10B",target:7,label:"Halfway",when:"Launched",
-  blurb:"On board the ship. Radioactivity finished, so the shutters have opened on the colour galaxy.",
-  stars:["3333222211001000","332F22100000","2221100000","32210000","2100000000","21000000","33333333","000000000"],parts:ALLPARTS,launched:true,shutters:true,drive:0,days:[20,80],rated:true,mk:[2,1,1,1]},
+  blurb:"On board the ship. Every Forces star lit, so the shutters have opened on the colour galaxy.",
+  /* the same stars as Leo on the student dashboard (mockups/student/demo.js), so the Story switch shows one student */
+  stars:["3322232223223F22","322221100000","0000000000","22310000","0000000000","00000000","3FF23322","000000000"],parts:ALLPARTS,launched:true,shutters:true,drive:0,days:[20,80],rated:true,mk:[2,1,1,1]},
  ready:{name:"Maya",cls:"10B",target:8,label:"Exam-ready",when:"Spring term",
   blurb:"Nearly every star main-sequence, seven topics finished, drives taking the ship deeper.",
   stars:["3333333333333333","333333333333","33333F3232","33333333","3333322F22","33333333","33333333","333221100"],parts:ALLPARTS,launched:true,shutters:true,drive:3,days:[3,80],rated:true,mk:[3,3,2,3]}};
+/* the four on the front page and the Demo tab; Ella (evidence) is only opened by the student dashboard's Story switch */
 const ORDER=["new","discovering","halfway","ready"];
 
 /* ---- which student ---- */
@@ -92,9 +99,9 @@ if(S){
     review (4 or 5 of 5) each time it was due, 1, 4, 11 and 41 days later, so it isn't due yet. Fading main-sequence: its last review never
     happened. Leo's and Maya's first main-sequence Radioactivity star was first passed 50 days ago, so it shows all four reviews.
     Igniting stars marked fading ("f") get igniting rows only: under the 22 Dec rule only main-sequence stars fade (guess, unconfirmed). */
- {const R=[],now=Date.now(),D=86400000,AGE={discovering:21,halfway:60,ready:150}[ID]||0,CUM=[1,4,11,41,131],
+ {const R=[],now=Date.now(),D=86400000,AGE={evidence:7,discovering:21,halfway:60,ready:150}[ID]||0,CUM=[1,4,11,41,131],
    h=x=>{let v=7;for(const c of x)v=(v*31+c.charCodeAt(0))%9973;return v},
-   row=(id,ago,kind,got,of)=>R.push({id:id+"-"+R.length,t:now-ago*D,star:id,kind,got,of,auto:true});let long=ID!=="discovering";
+   row=(id,ago,kind,got,of)=>R.push({id:id+"-"+R.length,t:now-ago*D,star:id,kind,got,of,auto:true});let long=ID!=="discovering"&&ID!=="evidence";
   (window.LK_STARS_ALL||[]).forEach(s=>{const j=JALL[s.id];if(j==null||HID.has(s.t+":"+j)||!AGE)return;const {st,fd}=stageTJ(s.t,j),k=h(s.id+ID);
    if(st===1)row(s.id,1+k%Math.min(20,AGE),"Star check",1,5);
    else if(st===2)row(s.id,1+k%AGE,"Star check",3,5);
@@ -131,10 +138,10 @@ if(S&&window.LK&&STARS){
  P.forEach(p=>{if(!done.has(p.id)&&ID==="new"){p.ev=null;p.n=0;p.h=[];p.r=null;p.next=null}});
  /* simulation labs: none tried by a brand-new student; only Radioactivity so far for Discovering */
  /* one lab for each of the eight topics (all live, 25 Dec); each demo student's best score per lab, in topic order (null = not tried) */
- const LABBEST={new:[null,null,null,null,null,null,null,null],discovering:[null,null,null,null,null,null,6,null],
-  halfway:[10,8,7,null,null,null,9,null],ready:[10,10,10,10,10,10,10,10]}[ID]||[null,null,null,null,null,null,null,null];
+ const LABBEST={new:[null,null,null,null,null,null,null,null],discovering:[null,null,null,null,null,null,8,null],evidence:[null,null,null,null,null,null,null,null],
+  halfway:[7,null,null,null,null,null,9,null],ready:[10,10,10,10,10,10,10,10]}[ID]||[null,null,null,null,null,null,null,null];
  if(window.LK.sims&&!window.LK.sims.fixed){const real=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"].map((n,i)=>({n:n+" Lab",t:i+1,real:1,href:"sims/"+n.toLowerCase()+"-lab.html"}));window.LK.sims.length=0;window.LK.sims.push(...real);window.LK.sims.fixed=1}
- (window.LK.sims||[]).forEach(x=>{const b=LABBEST[x.t-1];x.best=b;x.tries=b==null?0:ID==="ready"?3:b>=9?2:1;x.last=b==null?null:ID==="discovering"?3:ID==="ready"?2:6});
+ (window.LK.sims||[]).forEach(x=>{const b=LABBEST[x.t-1];x.best=b;x.tries=b==null?0:ID==="ready"?3:b>=9?2:1;x.last=b==null?null:ID==="discovering"||ID==="evidence"?3:ID==="ready"?2:6});
  if(ID==="new")(window.LK.missions||[]).forEach(m=>{m.got=null});
 
  /* Home's next steps, "Needs you" and core skills for this student (home.js and home-charts.js read LK_STUDENT.home) */
@@ -151,7 +158,7 @@ if(S&&window.LK&&STARS){
   const nx2=PR[1]||NO[1]||NO[0];if(nx2&&nx2!==nx)steps.push(mk(3,{t:nx2.t,star:nx2.id,art:"img/disc/protostar-disc.png",mins:10,story:["Try "+nx2.n,"First look · 10 questions"],plain:["Try "+nx2.n,"First look · 10 questions"],why:"Next along its arm. A first try shows where to start.",res:"5 of 10 correct",resS:nx2.n+" started",resP:nx2.n+" started"}));
   const b=BR[BR.length-1];if(b)steps.push(mk(6,{t:b.t,star:b.id,art:"img/disc/red-giant.png",mins:15,kind:"Exam questions",btn:"Start the questions",story:["Stretch: exam questions on "+b.n,"Real past-paper parts"],plain:["Stretch: exam questions on "+b.n,"Real past-paper parts"],why:b.n+" is a main-sequence star. Exam questions keep it there and practise for marks.",res:"9 of 11 marks",resS:b.n+" stays on the main sequence",resP:b.n+" stays strong"}));
   steps.push(mk(4,{t:0,skill:"graph",art:"img/disc/comet.png",mins:8,kind:"Core skill builder",btn:"Start the builder",story:["Data and graphs: gradients","Worked example, then your turn."],plain:["Data and graphs: gradients","Worked example, then your turn."],why:"Data and graphs is your weakest core skill.",res:"Builder finished",resS:"Data and graphs up",resP:"Data and graphs up"}))}
- const SK={new:[0,0,0,0],discovering:[34,15,22,18],halfway:[64,49,56,60],ready:[86,79,81,84]}[ID];
+ const SK={new:[0,0,0,0],evidence:[8,0,0,0],discovering:[34,15,22,18],halfway:[64,49,56,60],ready:[86,79,81,84]}[ID];
  const needs=ID==="new"?[
   {ic:"conf",col:"var(--info)",t:`${(window.LK_STARS||[]).length} stars not rated yet`,d:"Start with Radioactivity",btn:"Rate",or:1,go:{kind:"Confidence rating"}},
   {ic:"check",col:"var(--info)",t:"No Star checks yet",d:"Your first one lights a star",btn:"Try one",or:2,go:{kind:"Star check",t:7,star:"S51"}},
@@ -160,21 +167,22 @@ if(S&&window.LK&&STARS){
   F.length?{ic:"warn",col:"var(--fade)",t:(Math.min(3,F.length)===1?"1 star":Math.min(3,F.length)+" stars")+" to review today",d:F.slice(0,3).map(x=>x.n).join(" · "),btn:"Review",or:2,go:{kind:"Star check",t:F[0].t,star:F[0].id}}:{ic:"check",col:"var(--info)",t:"Nothing fading",d:"Every lit star is up to date",btn:"Next step",or:1},
   (PR[0]||NO[0])?{ic:"conf",col:"var(--fade)",t:(PR[0]||NO[0]).n+" rated too high",d:"Your rating is ahead of your results",btn:"Check it",or:1,go:{kind:"Star check",t:(PR[0]||NO[0]).t,star:(PR[0]||NO[0]).id}}:{ic:"conf",col:"var(--info)",t:BR[0].n+": better than you think",d:"Your results are ahead of your rating",btn:"Re-rate",or:1,go:{kind:"Confidence rating"}},
   {ic:"skills",col:"var(--notyet)",t:"Data and graphs is your weakest skill",d:SK[1]+"%, mostly gradients",btn:"Practise",or:4,go:{kind:"Core skill builder"}}];
- const fog={new:[5,8],discovering:[5,8],halfway:[8],ready:[]}[ID];
+ const fog={new:[5,8],evidence:[5,8],discovering:[5,8],halfway:[8],ready:[]}[ID];
  const labs=LABBEST.map(b=>[b]);
  /* exam practice per student (made-up, but it matches what each one has done: Sam has done none) */
  const exam={new:{parts:[0,0,0,0,0,0,0,0],pct:[null,null,null,null,null,null,null,null],lastAgo:null,marked:0,fixes:0,recent:[]},
+  evidence:{parts:[0,0,0,0,0,0,0,2],pct:[null,null,null,null,null,null,null,67],lastAgo:6,marked:2,fixes:1,recent:[[6,"Forces · 2 parts",67]]},
   discovering:{parts:[0,0,0,0,4,0,6,5],pct:[null,null,null,null,42,null,47,51],lastAgo:5,marked:15,fixes:3,recent:[[5,"Radioactivity · 5 parts",51],[12,"Radioactivity · 6 parts",47],[24,"Forces · 4 parts",42]]},
-  halfway:{parts:[0,6,0,12,8,0,14,9],pct:[null,48,null,55,61,null,66,73],lastAgo:4,marked:41,fixes:9,recent:[[4,"Electricity · 9 parts",73],[13,"Mixed paper 1P section",66],[24,"Radioactivity · 8 parts",61],[30,"Forces · 6 parts",55],[42,"Waves · 12 parts",48]]},
+  halfway:{parts:[0,6,0,12,8,0,14,9],pct:[null,48,null,55,61,null,66,73],lastAgo:4,marked:41,fixes:9,recent:[[4,"Electricity · 9 parts",73],[13,"Mixed paper 1P section",66],[24,"Radioactivity · 8 parts",61],[30,"Forces · 6 parts",55],[42,"Energy · 4 parts",48]]},
   ready:{parts:[8,10,12,9,14,11,15,12],pct:[62,66,70,71,74,78,80,83],lastAgo:2,marked:91,fixes:14,recent:[[2,"Paper 1P, full",83],[8,"Astrophysics · 10 parts",80],[15,"Magnetism · 11 parts",78],[21,"Mixed paper 2P section",74],[28,"Waves · 12 parts",71]]}}[ID];
  API.home={steps,needs,sk:SK,name:S.name,fog,labs,exam};
  /* the map lights a star that went up a stage since it was last looked at: set what it last saw */
  if(TOP){const old=getJ("lk-map-seen",null);if(API.focus&&API.was!=null){const m=old||seen;Object.keys(seen).forEach(k=>{if(m[k]==null)m[k]=seen[k]});m[API.focus.id]=API.was;set("lk-map-seen",JSON.stringify(m))}else if(!old)set("lk-map-seen",JSON.stringify(seen))}
 }
 /* story off opens the student dashboard as the same student (John, 24 Dec: the new dashboard replaces the old story-off Home) */
-/* the dashboard student this Home student is: the one it came from (lk-as) when that is the same demo student (ella and chloe are both "discovering"), else the usual one */
-const AS_OF={sam:"new",chloe:"discovering",ella:"discovering",leo:"halfway",maya:"ready"};
-API.offURL=()=>{const as=get("lk-as"),pick=as&&AS_OF[as]===ID?as:({new:"sam",discovering:"chloe",halfway:"leo",ready:"maya"}[ID]||"chloe");return (SRC||location.pathname).replace(/[^/]*$/,"")+"../student/dashboard.html?as="+pick+"&route="+(get("lk-route")||"4PH1")};
+/* the dashboard student this Home student is: the one it came from (lk-as) when that is the same demo student (each demo student has its own), else the usual one */
+const AS_OF={sam:"new",chloe:"discovering",ella:"evidence",leo:"halfway",maya:"ready"};
+API.offURL=()=>{const as=get("lk-as"),pick=as&&AS_OF[as]===ID?as:({new:"sam",evidence:"ella",discovering:"chloe",halfway:"leo",ready:"maya"}[ID]||"chloe");return (SRC||location.pathname).replace(/[^/]*$/,"")+"../student/dashboard.html?as="+pick+"&route="+(get("lk-route")||"4PH1")};
 window.LK_STUDENT=API;
 
 /* ---- page hooks ---- */

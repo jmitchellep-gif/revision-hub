@@ -141,7 +141,7 @@ Claude's strands don't work on visuals, so use these to stop an old fault coming
 
 | # | Detail | Noted |
 | --- | --- | --- |
-| R1 | Galaxy Map, story on: the key says "Main-sequence" while every count says "strong" (ours, from the Map plan). Pick one word for both. | 25 Dec |
+| R1 | Galaxy Map, story on: the key said "Main-sequence" while every count says "strong" (ours, from the Map plan). Done 25 Dec: the key says Strong in both modes, as the counts do. | 25 Dec |
 | R2 | Galaxy Map: the four core group areas are small to click (about 32 to 57 px across), because the core is one tight spiral (John's choice). Each star is still a target of its own. | 25 Dec |
 | R3 | Galaxy Map: zoomed into a core group, the painting is soft, because it is enlarged about four times. A larger picture of the centre would fix it. | 25 Dec |
 | R4 | Galaxy Map: on a chosen arm, a few names sit about as near a neighbouring star as their own (Electricity "Static: dangers and uses", Matter "Pressure in liquids and gases" at 1280 and 1180). | 25 Dec |

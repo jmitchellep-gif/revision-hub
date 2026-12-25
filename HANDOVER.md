@@ -169,7 +169,7 @@ The status map (`docs/status-map/index.html`, live on Pages) gives % per area; l
 | Books (`book-open.html`) | Covers + spines done; opening animation built. Prelude cover still reuses Foundation. |
 | Profile, tools | `profile.js`, `tools.js` built (equation sheet copied from Pearson's booklet). |
 | Planner (`planner.html`) | Mock-up, awaiting John's review. |
-| Demo students + moments | Built: `student.js` (Sam new, Priya 3 weeks, Leo launched, Maya exam-ready), Demo tab on every page, `moment.html` (opening, shutters). |
+| Demo students + moments | Built: `student.js` (Sam new, Chloe term 1, Leo launched, Maya exam-ready, plus Ella (student=evidence, only from the dashboard); Chloe, Leo and Maya have the same stars as on the dashboard), Demo tab on every page, `moment.html` (opening, shutters). |
 | Core skills builder | Plan + ladders written (docs); no UI yet. |
 | Exam question hub | Plan in design doc; not built. Bank data in `data/exam/`. |
 | Teacher view, Sheet wiring, LockService, caching, sim hosting, pilot | Not started (after the demo). |

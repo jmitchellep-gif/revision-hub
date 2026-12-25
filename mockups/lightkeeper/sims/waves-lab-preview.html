@@ -89,6 +89,7 @@ delete document.documentElement.dataset.look; FONT = FONT.replace('"Barlow Lab",
   renderRail = () => { old(); for(const b of document.querySelectorAll('#rail .tile')){ const n = N[b.dataset.sim]; if(n){ b.title = b.querySelector('span').textContent; b.querySelector('span').textContent = n; } } }; }</script>
 <script>labStart(['wav', 'weq', 'dop', 'ray', 'rix', 'tir', 'ems', 'emu', 'hea', 'osc']);</script>
 <script src="../feedback.js"></script><script src="core/feedback-here.js"></script>
+<script src="core/placeholder.js"></script>
 <script src="core/back.js" data-topic="waves" data-name="Waves"></script>
 </body>
 </html>
