@@ -132,6 +132,11 @@
       });
       Object.keys(a1).forEach(function (s) { if (a1[s]) a1[s] = true; else delete a1[s]; });
       v = JSON.stringify(a1);
+    } else if (k === 'lk-on-record') {
+      // weak spots tests the student added to their record: {sitting: true}. Saved as the same kind of note as a paper set aside, under the sitting with "rec" after it, which every script since 26 Dec can keep
+      var r0 = parse(old, {}), r1 = parse(v, {});
+      if (!setsAside()) return old == null ? '{}' : old;
+      Object.keys(Object.assign({}, r0, r1)).forEach(function (s) { if (/^pp-[a-z0-9]{6,9}$/.test(s) && !!r0[s] !== !!r1[s]) ev.push({ id: uid(), t: t, type: 'off', sit: s + 'rec', off: !r1[s] }); });
     } else if (k === 'lk-tests') {
       // [{id, topic: 1 to 8 or 0 for the whole course, date: "2027-01-12"}]. A test the student deletes: leave it out,
       // or for a past one mark it gone: true, because past ones a page drops from its list are kept
@@ -166,6 +171,8 @@
   /** A paper sitting, from the id of one of its rows. Only one the website flagged can be set aside: " few", under half the marks answered, or " early", handed in before time with blanks. The script checks the same (Code.js, aside_). */
   function sitting(r) { var m = /^(pp-[a-z0-9]+)-/.exec(r.id || ''); return m && r.kind === 'Topic review' ? m[1] : ''; }
   function flagged(r) { return / (few|early)$/.test(r.part || ''); }
+  /** Does a paper count towards the average grade? A test made from weak spots only if the student added it to their record; one with notes, or of questions done before, never (John, 26 Dec). The same rule: paperCounts in topic/topic-views.js, counts_ in Code.js. */
+  function countable(id, sit, rec) { var m = /^TEST-.*?(?:-(weak|redo))?(-notes)?$/.exec(id); return !m || !m[2] && (!m[1] || m[1] === 'weak' && !!rec[sit]); }
   /** Can papers be set aside? Not with a script too old to keep it, or while looking at a real student. */
   function setsAside() { var m = meta(); return !!m && !!m.aside && !m.student.readOnly; }
   /** Move a sitting's rows out of the lists of results, or back, so that no page has to leave them out itself. False if there are none that can move. */
@@ -178,7 +185,7 @@
       moved = far.filter(is); raw.set('hub:lk-set-aside', JSON.stringify(far.filter(not)));
       moved.forEach(function (r) { var k = 'hub:lk-' + slugOf(r.star) + '-results'; raw.set(k, JSON.stringify(raw.json(k, []).concat(r).sort(function (a, b) { return a.t - b.t; }))); });
     }
-    if (moved.length) raw.set('hub:lk-papers', JSON.stringify(raw.json('hub:lk-papers', []).map(function (p) { if ((p.sit || 'pp-' + Number(p.t).toString(36)) !== sit) return p; p.sit = sit; p.counts = !off && !/ few$/.test(p.part || ''); if (off) p.aside = true; else delete p.aside; return p; })));
+    if (moved.length) raw.set('hub:lk-papers', JSON.stringify(raw.json('hub:lk-papers', []).map(function (p) { if ((p.sit || 'pp-' + Number(p.t).toString(36)) !== sit) return p; p.sit = sit; p.counts = !off && !/ few$/.test(p.part || '') && countable(p.id, sit, raw.json('hub:lk-on-record', {})); if (off) p.aside = true; else delete p.aside; return p; })));
     return moved.length > 0;
   }
 
@@ -343,7 +350,8 @@
       else if (e.type === 'test') { if (!tests[e.test] || !(tests[e.test].t > e.t)) tests[e.test] = { id: e.test, topic: e.topic, date: e.date, t: e.t, gone: e.gone === true }; }
       else if (e.type === 'profile') ['target', 'extra', 'extraPct', 'story', 'examYear'].forEach(function (k) { if (e[k] !== undefined && !(d.set[k] > e.t)) st[k] = e[k]; });
     });
-    var isOff = function (r) { var s = sitting(r); return !!s && flagged(r) && !!off[s] && off[s].off; }, every = res, not = {};
+    var isOff = function (r) { var s = sitting(r); return !!s && flagged(r) && !!off[s] && off[s].off; }, every = res, not = {}, rec = {};
+    Object.keys(off).forEach(function (s) { var m = /^(pp-[a-z0-9]{6,9})rec$/.exec(s); if (m && !off[s].off) rec[m[1]] = true; });
     res = every.filter(function (r) { return !isOff(r); });
     var by = {}, D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     res.sort(function (a, b) { return a.t - b.t; }).forEach(function (r) {
@@ -352,7 +360,7 @@
       (by[k] = by[k] || []).push(r);
     });
     raw.set('hub:lk-set-aside', JSON.stringify(every.filter(isOff).map(function (r) { not[sitting(r)] = true; return r; })));
-    raw.set('hub:lk-not-counted', JSON.stringify(not));
+    raw.set('hub:lk-not-counted', JSON.stringify(not)); raw.set('hub:lk-on-record', JSON.stringify(rec));
     Object.keys(by).forEach(function (k) { raw.set('hub:lk-' + k + '-results', JSON.stringify(by[k])); });
     putSkills(skills);
     core.forEach(function (r) { r.who = 'hub'; });      // the skills pages and the student site keep a name with these
@@ -364,18 +372,18 @@
     raw.set('hub:lk-rate5', JSON.stringify(rate));
     raw.set('hub:lk-profile', JSON.stringify({ who: 'hub', name: st.name, cls: st.cls, board: 'edexcel', target: st.target, extra: st.extra, extraPct: st.extraPct, examYear: st.examYear || null }));
     raw.set('hub:lk-route', st.route);
-    raw.set('hub:lk-papers', JSON.stringify(papers(every, not)));
+    raw.set('hub:lk-papers', JSON.stringify(papers(every, not, rec)));
     raw.set('hub:cs-who', '"hub"');
     raw.set('hub:lk-student', st.key);     // the labs clear their own saved work when this changes
     raw.set('hub:lk-game', st.story ? 'on' : 'off');
   }
 
   /** Papers sat, worked out from their rows: one sitting = the same paper and time (topic/topic-views.js, savePaper). back = it came from the Sheet, without its name and grade. */
-  function papers(rows, not) {
+  function papers(rows, not, rec) {
     var by = {};
     rows.forEach(function (r) {
       var m = r.kind === 'Topic review' && /^Paper (.+?) (timed|untimed|paused)( late)?( few| early)?$/.exec(r.part || ''), k = m && r.t + ' ' + m[1]; if (!m) return;
-      var p = by[k] = by[k] || { id: m[1], who: 'hub', t: r.t, got: 0, of: 0, counts: m[4] !== ' few', part: r.part, self: 0, back: true, sit: sitting(r) };
+      var p = by[k] = by[k] || { id: m[1], who: 'hub', t: r.t, got: 0, of: 0, counts: m[4] !== ' few' && countable(m[1], sitting(r), rec), part: r.part, self: 0, back: true, sit: sitting(r) };
       if (not[p.sit]) { p.aside = true; p.counts = false; }     // set aside as not finished
       p.got += r.got; p.of += r.of; if (!r.auto) p.self += (r.parts || []).length;
     });
