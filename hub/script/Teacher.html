@@ -71,9 +71,10 @@
  /* plinths (John 16 Dec): light above = Bright stars (one colour); gems on the front = the topic's sim labs */
  --plinth-light:#fff0c8; --gem-gold:#ffd84a; --gem-off:#262b40; --gem-edge:#b88a3c;
 
- /* topic arms: the same colours as the nebula map */
- --arm1:#ff9f43; --arm2:#ffd84a; --arm3:#5ecbff; --arm4:#7bed6f;
- --arm5:#f78fb3; --arm6:#c58bff; --arm7:#5ff0c0; --arm8:#a3a8ff;
+ /* topic arms: each topic's colour is its painted arm's colour. Since 26 Dec (John) the biggest topics have the longest arms:
+    topic t sits on painted arm ((t+1) mod 8)+1, so Forces is the long blue arm and Matter the long teal one */
+ --arm1:#5ecbff; --arm2:#7bed6f; --arm3:#f78fb3; --arm4:#c58bff;
+ --arm5:#5ff0c0; --arm6:#a3a8ff; --arm7:#ff9f43; --arm8:#ffd84a;
 
  /* type: students get 16 px or more for anything they read */
  --font-head:"Exo 2","Nunito Sans",system-ui,sans-serif;
