@@ -271,7 +271,7 @@ const B=[
 {n:'Rewards and artefacts',sum:'Artefacts, books, quotes and the big moments.',subs:[
  {n:'Artefact close-ups (8)',p:90,st:'live',done:['Artefacts stay on their plinths (you)'],miss:['Three wrong ones show plain outline placeholders until ChatGPT redraws them']},
  {n:'Books',p:95,st:'live',done:['All 8 passages you pasted are in, word for word, with author and chapter']},
- {n:'Reward cards and Collection',p:70,st:'built',done:['Collection shelves for books, artefacts, space images, rocketry and moments','First draft of the 16 picture cards from real agency photos','Big moments end on their quote card and can be watched again'],miss:['Card design, wrapper and binder: ChatGPT (job 7)']},
+ {n:'Reward cards and Collection',p:70,st:'built',done:['Collection shelves for books, artefacts, space images, rocketry and moments','First draft of the 16 picture cards from real agency photos','Big moments end on their quote card and can be watched again'],miss:['Card design, wrapper and binder: ChatGPT (job 8)']},
  {n:'Rewards list',p:85,st:'doc',dec:['No. 3: review the list'],done:['Settled 25 Dec: what each reward is for'],links:[L('Open',GH+'docs/reward-paths.md')]}
 ]},
 {n:'Quality checks',sum:'How work is checked before you see it.',subs:[
@@ -307,7 +307,7 @@ const DEMO=[
  {n:'Rocket view',p:85,was:75,need:'Setup tasks build parts for real; fuel from 15 lit stars. Cutaway waits for ChatGPT, back Tue 29 Dec.'},
  {n:'Rocket launch',p:60,was:60,need:'Launch and Pale Blue Dot with your recording work. Pictures wait for the new ship design.'},
  {n:'Demo students',p:85,was:85,need:'Made-up students with results behind every star; story switch keeps the student both ways.'},
- {n:'Artefacts on show',p:85,was:85,need:'All 8 close-ups. Three wrong ones show outlines until ChatGPT redraws them (job 5).'}
+ {n:'Artefacts on show',p:85,was:85,need:'All 8 close-ups. Three wrong ones show outlines until ChatGPT redraws them (job 6).'}
 ];
 document.getElementById('demo').innerHTML=DEMO.map(x=>`<div class="dcard"><b>${x.n}</b><div class="mini"><i style="width:${x.was}%"></i><i class="y" style="width:${x.p-x.was}%"></i></div><p>~${x.p}%${x.p>x.was?` (up from ~${x.was}%)`:''} · ${esc(x.need)}</p></div>`).join('');
 // status
