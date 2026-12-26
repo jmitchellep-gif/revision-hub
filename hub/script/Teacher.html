@@ -709,9 +709,9 @@ button.d-st{text-align:left}button.d-st:hover{background:var(--dash-stats-hover)
 
 .t-bx{width:100%;height:38px;border-radius:7px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:18px;line-height:22px;font-weight:800;color:var(--lt-ink);white-space:nowrap}
 .t-r0{background:var(--res-0)}.t-bx.t-r0{color:var(--lt-white)}.t-r1{background:var(--res-1)}.t-r2{background:var(--res-2)}.t-r3{background:var(--res-3)}.t-bx.t-r2,.t-key .t-r2{box-shadow:inset 0 0 0 1px var(--dash-started-line)}
-/* a provisional result: its own colour, faded and striped, no edge */
-.t-early,.t-few .t-bar i{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) var(--on,46%),var(--lt-white)) 0 4px,color-mix(in srgb,var(--c) var(--off,25%),var(--lt-white)) 4px 8px)}
-.t-early.t-r0{--c:var(--res-0);--on:55%}.t-early.t-r1{--c:var(--res-1);--on:62%;--off:34%}.t-early.t-r2{--c:var(--res-2);--on:100%;--off:45%}.t-early.t-r3{--c:var(--res-3);--on:88%;--off:42%}.t-key .t-early{--c:var(--dash-know-soft)}.pb .t-key{padding:0 0 4px}.t-few{--c:var(--dash-exam);--on:58%}
+/* a provisional result: its own colour, muted and softly striped, no edge, so the solid boxes stand out (John, 27 Dec) */
+.t-early,.t-few .t-bar i{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) var(--on,36%),var(--lt-white)) 0 4px,color-mix(in srgb,var(--c) var(--off,22%),var(--lt-white)) 4px 8px)}
+.t-early.t-r0{--c:var(--res-0);--on:34%}.t-early.t-r1{--c:var(--res-1);--on:44%;--off:28%}.t-early.t-r2{--c:var(--res-2);--on:75%;--off:45%}.t-early.t-r3{--c:var(--res-3);--on:40%;--off:25%}.t-key .t-early{--c:var(--dash-know-soft)}.pb .t-key{padding:0 0 4px}.t-few{--c:var(--dash-exam)}
 .t-bx.t-early,.t-key .t-early{color:var(--dash-ink);box-shadow:none}.t-bx.t-none{color:var(--dash-none);font-weight:700}
 button.t-bx{position:relative}button.t-bx:hover{outline:2px solid var(--dash-ink);outline-offset:0}button.t-bx:focus-visible{outline:3px solid var(--lt-main);outline-offset:1px;z-index:1}
 .t-bx .t-ck{margin-right:-3px}

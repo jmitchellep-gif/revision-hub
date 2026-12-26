@@ -251,11 +251,18 @@ function runParts(what){
    or badly answered parts (under half marks) come first once due again, two days after the last try (as missed Check
    questions return); then parts not yet tried; then the rest, the longest ago first; flagged parts not yet due last.
    So nothing repeats until the others on the key idea are used. Paper order is kept within each group. */
+/* EASIEST FIRST (John, rule 13 part 2): with a target grade of 5 or below, parts not yet tried go easiest first: those most
+   candidates got right in the examiners' report, or by the type of question where the report gives no band. */
 var COME_BACK_MS = 2 * 86400000;
-function runOrder(ps){ var now = Date.now();
+var BAND_EASE = {"over 75": 0, "50 to 75": 1, "25 to 50": 2, "partial only": 2.5, "under 25": 3};
+var TYPE_EASE = {"multiple choice": 0.5, "recall or definition": 0.8, "graph or data reading": 1.2, "calculation": 1.5, "explanation (1 to 4 marks)": 1.5, "sketch or draw": 1.5,
+  "deduce and conclude": 2, "experimental method": 2, "explanation": 2.2, "extended response": 3};
+function ease(p){ var b = BAND_EASE[(p.er || {}).band]; return (b != null ? b : TYPE_EASE[p.type] != null ? TYPE_EASE[p.type] : 1.5) + p.marks / 12; }
+function easyFirst(){ try { var t = typeof targetOf === "function" ? targetOf() : +((JSON.parse(localStorage.getItem("lk-profile")) || {}).target); return t > 0 && t <= 5; } catch (e) { return false; } }
+function runOrder(ps){ var now = Date.now(), ez = easyFirst();
   return ps.map(function(p, i){ var l = lastFor(p.id), f = flagOf(p.id), want = (f && !f.done) || (l && l.got * 2 < l.of), due = !l || now - (l.t || 0) >= COME_BACK_MS;
-    return {p: p, i: i, g: want && l ? (due ? 0 : 3) : !l ? 1 : 2, t: l ? l.t || 0 : 0}; })
-    .sort(function(a, b){ return a.g - b.g || (a.g === 2 ? a.t - b.t : 0) || a.i - b.i; }).map(function(x){ return x.p; }); }
+    return {p: p, i: i, g: want && l ? (due ? 0 : 3) : !l ? 1 : 2, t: l ? l.t || 0 : 0, e: ez ? ease(p) : 0}; })
+    .sort(function(a, b){ return a.g - b.g || (a.g === 1 ? a.e - b.e : 0) || (a.g === 2 ? a.t - b.t : 0) || a.i - b.i; }).map(function(x){ return x.p; }); }
 function startRun(what){
   var ps = runOrder(runParts(what)); if (!ps.length) return false;
   try { sessionStorage.setItem(RUNKEY, JSON.stringify({what: what, ids: ps.map(function(p){ return p.id; })})); } catch (e) {}
@@ -470,12 +477,13 @@ function markingHTML(p, st, after){
     if (!isPoint(p, i)) return '<li class="note"><span class="pt">' + glueOps(rich(m)) + '</span></li>';
     var on = !!st.ticks[i], kw = g && !onPaper(p) ? kwFor(p, i) : [], lk = i === ansPoint(p) && ansLocked(p, st) && !st.done;
     return '<li class="' + (on ? "on" : "") + (lk ? " lockd" : "") + '"><button class="tick" data-tick="' + i + '" aria-pressed="' + on + '" aria-label="I made this point"' + (st.done || lk ? " disabled" : "") + '>' + (on ? ic("tick") : "") + '</button>' +
-      '<div><span class="pt">' + (msName(p, i) ? '<span class="mut">' + esc(msName(p, i)) + ':</span> ' : '') + glueOps(rich(cleanPoint(m))) + '</span>' +
+      '<div><span class="pt">' + (msName(p, i) ? '<span class="mut">' + esc(msName(p, i)) + ':</span> ' : '') + (st.done ? earns(p, i, cleanPoint(m)) : glueOps(rich(cleanPoint(m)))) + '</span>' +
       (kw.length ? '<span class="kw">' + kw.map(function(forms){ var y = kwUsed(st.ans, forms); return '<span class="chipw' + (y ? " y" : "") + '">' + rich(forms[0]) + '</span>'; }).join("") + '</span>' : '') +
       (lk && p.ans.ecf && finTyped(st) ? '<button class="btn sm claim" data-claim>I carried an error forward</button>' : '') + '</div></li>';
   }).join("") + '</ol>';
   if (g && (p.accepted.length || p.rejected.length)) h += '<div class="acc">' + (p.accepted.length ? '<p><b>Also accepted:</b> ' + p.accepted.map(rich).join("; ") + '</p>' : '') + (p.rejected.length ? '<p><b>Not accepted:</b> ' + p.rejected.map(rich).join("; ") + '</p>' : '') + '</div>';
   if (g && p.er.errors.length) h += '<div class="didyou"><div class="k">Did you…?</div><ul>' + p.er.errors.map(function(e){ return '<li>' + rich(e) + '</li>'; }).join("") + '</ul><p class="small">Common slips from the examiners\' report.</p></div>';
+  if (st.done) h += wordsHTML(p);
   // a single question's reason sits in the pinned bar, so it is seen beside Next question (the overnight check, 24 Dec)
   h += '<div class="mfoot' + (st.sure && !st.done ? ' asking' : '') + (st.done && st.whyRow ? ' haswhy' : '') + '">' + (st.done && st.whyRow ? st.whyRow : '') + '<span class="score"><b>' + got + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</span>' +
     (st.done ? (after ? (after.flag || '') + (after.next || '') : '') : st.sure ? '' : '<button class="btn done" data-done>Done</button>') +
@@ -483,6 +491,25 @@ function markingHTML(p, st, after){
     (st.sure && !st.done ? '<div class="sure"><p>' + (onPaper(p) ? 'Nothing is drawn' : 'You didn\'t type an answer') + '. Did you answer on paper?</p>' +
       '<div class="acts"><button class="btn" data-recheck>Check again</button><button class="btn done" data-done data-sure>Yes, on paper</button></div></div>' : '') + '</div>';
   return h;
+}
+/* WORDS THAT KEEP EARNING MARKS (John, 26 Dec: "this is where the marks come every time. Here's how many times it's come up"):
+   the same question asked again and again in past papers, and the words its mark schemes credit each time. Data:
+   repeat-words.js (COSMOS_REPEATS, made by the thread that found them; parts: id -> [scheme line, row, exact words]).
+   Shown only once the part is marked, as it gives the scheme away; the words are underlined in the scheme. */
+function repeatsOf(p){ return (window.COSMOS_REPEATS || []).filter(function(r){ return r.parts && r.parts[p.id]; }); }
+// the words are found in the scheme's own text, before it is set out, then marked: \u000e and \u000f stand for the marks meanwhile
+function earns(p, i, raw){ var t = String(raw), low = t.toLowerCase();
+  repeatsOf(p).forEach(function(r){ r.parts[p.id].forEach(function(x){ if (x[0] !== i) return; var w = String(x[2]), k = t.indexOf(w); if (k < 0) k = low.indexOf(w.toLowerCase());
+    if (k < 0 || /[\u000e\u000f]/.test(t.slice(k, k + w.length))) return;
+    t = t.slice(0, k) + "\u000e" + t.slice(k, k + w.length) + "\u000f" + t.slice(k + w.length); low = t.toLowerCase(); }); });
+  // a mark never spans a tag the setting-out added (a fraction, an equation): it closes before each tag and opens again after
+  return glueOps(rich(t)).replace(/\u000e([^\u000f]*)\u000f/g, function(m, x){ return ('<mark class="earn">' + x.replace(/<[^>]+>/g, function(g){ return '</mark>' + g + '<mark class="earn">'; }) + '</mark>').replace(/<mark class="earn"><\/mark>/g, ""); }); }
+function wordsHTML(p){
+  return repeatsOf(p).map(function(r){ var asked = Object.keys(r.parts).length;
+    return '<div class="earns"><div class="k">Words that keep earning marks</div><h3>' + esc(r.q) + '</h3><p class="small">Asked ' + asked + ' time' + (asked === 1 ? '' : 's') + ' in past papers</p>' +
+      '<ul>' + r.rows.map(function(x, j){ return '<li><span>' + rich(x.t).replace(/&nbsp;|\u00a0/g, " ") + '</span><span class="n"><b>' + x.n + '</b> of ' + x.of + '</span></li>'; }).join("") + '</ul>' +
+      (r.slips && r.slips.length ? '<p class="small nos">Doesn\u2019t score</p><ul class="nos">' + r.slips.map(function(x){ return '<li><span><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</span></li>'; }).join("") + '</ul>' : '') + '</div>';
+  }).join("");
 }
 // How candidates did, in the examiners' own approximate terms (never a ranking or percentile)
 var BAND = {"over 75": "Examiners' report: more than three quarters of candidates got full marks.",
@@ -858,6 +885,25 @@ function progressHTML(s, st){
     (st.now.due ? ' · next review ' + esc(st.now.due) : '') + '</span></p>';
 }
 // one exam question marked: its reason worked out and saved (or an old one cleared once it is answered right)
+var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function dayWords(t){ var d = new Date(t); return DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()]; }   // "Fri 11 Dec"
+// a reattempt, once the part is marked: the answer given last time, under this time's
+function oldAnswer(p, b){ if (!(b.done || b.auto || b.blank) || p.opts.length || !RV) return ""; askOld(); var o = answerBefore(p.id, RV.sit); if (!o) return "";
+  return '<div class="oldans"><div class="k">Your answer last time · ' + esc(dayWords(o.t)) + '</div><p>' + esc(o.text).replace(/\n/g, "<br>") + '</p></div>'; }
+/* WRITTEN ANSWERS KEPT (John, 26 Dec: "the site can save written answers"): lk-answers {part id: [{t, who, sit, text}]},
+   newest last, the last 2 per part and student, text up to 1,500 characters; written parts only. Only the student's own
+   pages read it (a reattempt shows last time's answer once marked); never the teacher view. Format agreed with the hub thread. */
+function answersAll(){ try { return JSON.parse(localStorage.getItem("lk-answers")) || {}; } catch (e) { return {}; } }
+function keepAnswer(p, text, sit, t){ text = String(text || "").trim(); if (!text || p.opts.length) return;
+  var all = answersAll(), w = whoNow() || "", l = (all[p.id] || []).concat({t: t || Date.now(), who: w, sit: sit || "", text: text.slice(0, 1500)});
+  var mine = l.filter(function(x){ return (x.who || "") === w; }).slice(-2); all[p.id] = l.filter(function(x){ return (x.who || "") !== w; }).concat(mine);
+  try { localStorage.setItem("lk-answers", JSON.stringify(all)); } catch (e) {} }
+/* signed in, older answers aren't loaded when the site opens: a reattempt asks the hub for them once and draws them when they come */
+var OLD_ASKED = false;
+function askOld(){ if (OLD_ASKED || !RV || !RV.test || !TEST || TEST.kind !== "redo" || !(window.COSMOS_HUB && COSMOS_HUB.answers)) return; OLD_ASKED = true;
+  var ids = RV.B.filter(function(b){ return !b.part.opts.length; }).map(function(b){ return b.part.id; }).slice(0, 80); if (!ids.length) return;
+  try { COSMOS_HUB.answers(ids, RV.started || Date.now(), function(ok){ if (ok && RV && RV.submitted) keepScroll(renderReviewResults); }); } catch (e) {} }
+function answerBefore(pid, sit){ var w = whoNow() || ""; return (answersAll()[pid] || []).filter(function(x){ return (x.who || "") === w && (!sit || x.sit !== sit); }).pop() || null; }
 function partWhy(p, s, st){ flagMarked(p.id, s.id, p.opts.length ? (st.pick === p.key ? p.marks : 0) : st.join ? (st.jres || {}).got || 0 : marksFor(p, st.ticks), p.marks); partWhy0(p, s, st); }
 function partWhy0(p, s, st){ if (lostMarks(p, st.pick, st.ticks, st.done || st.committed && p.opts.length, false)) lostPut([{part: p.id, star: s.id, why: siteWhy(p, st.pick, st.fin), by: "site"}]);
   else if (lostOf(p.id)) lostPut([{part: p.id, star: s.id, why: "", by: "site"}]); }
@@ -866,7 +912,7 @@ function partClick(e, s, pid){
   var p = partsOf(s.id).filter(function(x){ return x.id === pid; })[0], st = exState(pid), t;
   if ((t = e.target.closest("[data-pick]"))){ st.pick = t.dataset.pick; renderPart(s, pid); return; }
   if (e.target.closest("[data-commit]")){
-    var ta = $("[data-ans]"); if (ta) st.ans = ta.value; var fi = $("[data-fin]"); if (fi) st.fin = fi.value; st.committed = true;
+    var ta = $("[data-ans]"); if (ta) st.ans = ta.value; var fi = $("[data-fin]"); if (fi) st.fin = fi.value; st.committed = true; keepAnswer(p, st.ans, "");
     if (p.ans && finalRight(p, st.fin)){
       st.auto = st.done = true; p.ms.forEach(function(m, i){ if (isPoint(p, i)) st.ticks[i] = true; });
       saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: p.marks, of: p.marks, date: today(), auto: true, ans: ansOf(p, null, st.fin)});
@@ -1011,7 +1057,7 @@ function bItemHTML(b, k, lock){
   // the marked results say where the marks went by type of question (marksByType)
   // reattempt questions (John, 26 Dec): once marked, last time's marks beside this time's
   var pv = lock && RV.test && TESTDEF && TESTDEF.prev && TESTDEF.prev[p.id];
-  if (pv && (b.done || b.auto || b.blank || p.opts.length && b.pick)) h += '<p class="lastmk">Last time ' + pv[0] + ' out of ' + pv[1] + ', now ' + (p.opts.length ? (b.pick === p.key ? p.marks : 0) : marksFor(p, b.ticks || {})) + ' out of ' + p.marks + '</p>';
+  if (pv && (b.done || b.auto || b.blank || p.opts.length && b.pick)) h += '<p class="lastmk">Last time ' + pv[0] + ' out of ' + pv[1] + ', now ' + (p.opts.length ? (b.pick === p.key ? p.marks : 0) : marksFor(p, b.ticks || {})) + ' out of ' + p.marks + '</p>' + oldAnswer(p, b);
   if (fl) h += '<div class="flagrow">' + fl + '</div>';
   return h + '</div></div>';
 }
@@ -1095,10 +1141,11 @@ function reviewScore(){
 var TYPE_WORD = {"calculation": "Calculations", "recall or definition": "Recall and definitions", "explanation (1 to 4 marks)": "Explanations", "explanation": "Explanations",
   "extended response": "Long answers", "experimental method": "Practical work", "graph or data reading": "Graphs and data", "deduce and conclude": "Graphs and data",
   "sketch or draw": "Drawing and diagrams", "multiple choice": "Multiple choice"};
+var LONG_TYPES = /^(extended response|explanation|explanation \(1 to 4 marks\)|experimental method|deduce and conclude)$/;   // long answers = written answers of 4+ marks, as in Make a test (test-maker.js)
 function marksByType(){
   var by = {}, add = function(w, got, of){ var r = by[w] = by[w] || [0, 0]; r[0] += got; r[1] += of; };
   (RV.A || []).forEach(function(a){ add("Quick questions", a.res && a.res.ok ? 1 : 0, 1); });
-  RV.B.forEach(function(b){ var p = b.part; add(TYPE_WORD[p.type] || "Other questions", p.opts.length ? (b.pick === p.key ? p.marks : 0) : marksFor(p, b.ticks || {}), p.marks); });
+  RV.B.forEach(function(b){ var p = b.part; add(p.marks >= 4 && LONG_TYPES.test(p.type || "") ? "Long answers" : p.type === "extended response" ? "Explanations" : TYPE_WORD[p.type] || "Other questions", p.opts.length ? (b.pick === p.key ? p.marks : 0) : marksFor(p, b.ticks || {}), p.marks); });
   var l = Object.keys(by).map(function(w){ return [w, by[w][0], by[w][1]]; }).sort(function(a, b){ return (b[2] - b[1]) - (a[2] - a[1]) || b[2] - a[2]; });
   if (l.length < 2) return "";
   var lost = l.filter(function(x){ return x[2] > x[1]; }), most = lost.slice(0, 2).map(function(x){ return x[0].toLowerCase(); });
@@ -1371,7 +1418,7 @@ function renderPaperResults(got, of, open){
   var gbox = nog ? '' : open ? '<div class="stat"><b>–</b><span>grade, once you have marked your answers</span></div>'
     : '<div class="stat grade"><b>' + esc(gr) + '</b><span>estimated grade</span>' + (flags.length || sm ? '<span class="gflags">' + flags.concat(sm ? ['you marked ' + sm + ' of ' + RV.B.length + ' parts yourself'] : []).map(function(f){ return '<span>' + esc(f) + '</span>'; }).join("") + '</span>' : '') + '</div>';
   if (!open && !RV.saved){ if (!none){ savePaper(); lostSaveAll(); } RV.saved = true; keepPaper(); }
-  var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + ': your results</h1><div class="pts">' + timeLine() + '</div></div></div>' +
+  var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">' + esc(RV.title) + (/:/.test(RV.title) ? ' · your results' : ': your results') + '</h1><div class="pts">' + timeLine() + '</div></div></div>' +
     '<section class="box">' + (none && !open ? '' : '<div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks' + (open ? ' so far' : '') + '</span></div><div class="stat"><b>' + pc + '%</b><span>' + (open ? 'so far' : 'of the marks') + '</span></div>' + gbox + '</div>') +
     (open ? '<p>' + open + (open === 1 ? ' answer' : ' answers') + ' to mark. The clock has stopped.</p><div class="acts"><button class="btn main" data-firstmark>Start marking</button></div>'
           : none ? '<p>Nothing was answered, so this paper has no marks or grade and was not saved.</p>'
@@ -1380,7 +1427,7 @@ function renderPaperResults(got, of, open){
       (notes ? 'You had the notes beside you, so this grade isn\u2019t recorded and doesn\u2019t count in your average exam grade. '
         : ty ? 'This test has only ' + (ty === "long" ? 'long answers' : 'calculations') + ', unlike a real paper, so this grade isn\u2019t recorded and doesn\u2019t count in your average exam grade. '
         : kind === "redo" ? 'You have seen the mark schemes for these questions before, so this grade isn\u2019t recorded and doesn\u2019t count in your average exam grade. '
-        : onRecord(RV.sit) ? 'It is on your record and counts in your average exam grade. ' : canAside() ? 'It isn\u2019t on your record unless you add it. ' : 'It isn\u2019t on your record. ') : '') + 'This grade is an estimate, based on an average of past grade boundaries. ' + (RV.whole ? 'Your real grade depends on both papers and on that year\'s boundaries.' : 'Your real grade depends on whole papers.') + ' <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
+        : onRecord(RV.sit) ? 'It is on your record and counts in your average exam grade. ' : canAside() ? 'It isn\u2019t on your record unless you add it. ' : 'It isn\u2019t on your record. ') : '') + 'This grade is an estimate, based on an average of past grade boundaries. ' + (RV.whole && !RV.test ? 'Your real grade depends on both papers and on that year\'s boundaries.' : 'Your real grade depends on whole papers.') + ' <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
             (unrec && kind === "weak" && !notes && !ty && RV.sit && canAside() ? '<div class="acts"><button class="btn recb" data-onrec aria-pressed="' + onRecord(RV.sit) + '">' + (onRecord(RV.sit) ? ic("tick") + 'On my record' : 'Add to my record') + '</button></div>' : '') +
             '<p class="saved">' + ic("tick") + 'Saved</p>') +
     (open || none ? '' : marksByType()) + asideHTML() + '</section>' + paperBody(true) + endBox(open, none ? 'Nothing answered' : '<b>' + got + ' / ' + of + '</b> marks · ' + pc + '%' + (gr ? ' · estimated grade ' + esc(gr) : ''));
@@ -1481,6 +1528,7 @@ function savePaper(){
   RV.B.forEach(function(b){ var p = b.part, auto = !!(p.opts.length || b.auto), r = by[p.star] = by[p.star] || {a: [0, 0, []], s: [0, 0, []]}, x = auto ? r.a : r.s;
     var g = p.opts.length ? (b.pick === p.key ? p.marks : 0) : marksFor(p, b.ticks);
     x[0] += g; x[1] += p.marks; var av = ansOf(p, b.pick, b.fin); x[2].push(av === undefined ? [p.id, g, p.marks] : [p.id, g, p.marks, av]); got += g; of += p.marks; });
+  RV.B.forEach(function(b){ if (!b.blank) keepAnswer(b.part, b.ans, RV.sit, t); });   // one time for the whole paper, so the hub saves it as one row
   Object.keys(by).forEach(function(star){ [["a", true], ["s", false]].forEach(function(k){ var x = by[star][k[0]]; if (!x[1]) return;
     saveResult({id: "pp-" + t.toString(36) + "-" + star + (k[1] ? "a" : "s"), t: t, star: star, kind: "Topic review", part: part, auto: k[1], got: x[0], of: x[1], parts: x[2].slice(0, 40), date: today(), notes: notesOn() || undefined}); }); });   // parts: [id, got, of], for the core skills
   // a copy for the demo pages, which list a paper's latest result (the hub works it out from the rows above)
@@ -1531,6 +1579,7 @@ function leaving(gone){ if (!RV || RV.kind !== "paper" || !RV.started || RV.subm
 window.addEventListener("pagehide", function(){ leaving(true); });
 document.addEventListener("visibilitychange", function(){ leaving(document.visibilityState === "hidden"); });
 window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)
+window.COSMOS_EARNS = function(p, i){ return earns(p, i, cleanPoint(p.ms[i])); };   // for the check that every repeated phrase is underlined
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); keepPaper(); }
 window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.matches && e.target.matches("[data-atext],[data-anum]")) e.preventDefault(); });
 

@@ -1,9 +1,9 @@
 /* About (about.js): cards and headings from how.css, the part buttons and the list from results.css */
 .dash .bar .abt[aria-current]{background:var(--dash-bar-on)}.navabt{display:none!important}
 .r-ms.a-ms{display:flex;width:auto}.a-ms a{justify-content:center;padding:4px 18px}
-.a-two{grid-template-columns:1fr 1fr}.a-two .h-card{padding:14px 24px 18px}.a-two .h-card h2{margin-bottom:6px}
-.a-st{list-style:none;padding:0;margin-top:14px;counter-reset:s;position:relative}
-.a-st li{counter-increment:s;position:relative;padding:0 0 10px 54px;min-height:52px}.a-st+h3{border-top:1px solid var(--lt-line);padding-top:10px;margin-top:12px}.a-st li:last-child{padding-bottom:0}
+.a-two{grid-template-columns:1fr 1fr}.a-two .h-card{padding:12px 24px 12px}.a-two .h-card h2{margin-bottom:6px}
+.a-st~p{line-height:22px}.a-kp{margin-top:1px}.a-st{list-style:none;padding:0;margin-top:8px;counter-reset:s;position:relative}
+.a-st li{counter-increment:s;position:relative;padding:0 0 6px 54px;min-height:50px}.a-st+h3{border-top:1px solid var(--lt-line);padding-top:8px;margin-top:8px}.a-st li:last-child{padding-bottom:0}
 .a-st li:before{content:counter(s);position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--lt-main);color:var(--lt-white);font-weight:800}
 .a-st li:not(:last-child):after{content:"";position:absolute;left:17px;top:42px;bottom:2px;width:2px;background:var(--lt-line)}
 .a-st b{display:block;font-size:18px;font-weight:800}.a-st span{color:var(--lt-soft)}

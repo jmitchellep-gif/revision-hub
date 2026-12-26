@@ -6,7 +6,7 @@ const WB = {rope:{name:'Rope', part:'marked piece', min:10, max:40, step:10, a:2
 const wbX = {dist:{xmax:3, xbig:.5, xn:5, xl:'Distance (m)'}, time:{xmax:2, xbig:.5, xn:5, xl:'Time (s)'}};
 
 wvSec({
-  id:'wav', name:'Wave basics', icon:'wav',
+  id:'wav', half:true, name:'Wave basics', icon:'wav',
   base:{k:'rope', view:'dist', f:1, A:20, lab:true, mask:''},
   units:{f:v => fmt(v, 1) + ' Hz', A:v => v + ' cm'},
   cards:[

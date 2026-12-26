@@ -29,7 +29,7 @@ const UNI_CARDS = [
   ['Too many to count', '', wbS(100, `<rect x="62" y="6" width="156" height="88" fill="#03060e" stroke="#8fa3ae" stroke-width="2"/>` + [101, 140, 179].map(x => `<path d="M${x} 6V94" stroke="#4f6773"/>`).join('') + '<path d="M62 50H218" stroke="#4f6773"/>' + `<rect x="101" y="6" width="39" height="44" fill="none" stroke="${C.yellow}" stroke-width="3"/>` + [[110, 18], [128, 24], [116, 38], [76, 26], [88, 72], [156, 30], [166, 78], [196, 22], [206, 64], [122, 74], [72, 84], [152, 66], [186, 88]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="2" transform="rotate(${i*37} ${x} ${y})" fill="#c9d8ff"/>`).join('')), '<p>Astronomers count the galaxies in <b>one small part</b> of a photograph. Then they multiply by the number of parts.</p>', 'Choose Patch of sky. Count two squares and compare them.', ['vw']]];
 
 eSec({
-  noPlay:false, id:'uni', name:'Galaxies and the universe', icon:'uni', grp:'Astrophysics', t:0, max:13, backTo:'Back to the picture',
+  noPlay:false, id:'uni', half:true, name:'Galaxies and the universe', icon:'uni', grp:'Astrophysics', t:0, max:13, backTo:'Back to the picture',
   base:{v:'zoom', lv:0, c:0, lab:true, mask:''}, units:{},
   cards:UNI_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.Z = this.lv; this.been = {[this.lv]:1}; this.picks = {}; this.noPlay = this.v !== 'zoom'; },

@@ -48,7 +48,7 @@ const TS_CARDS = [
   ['Example', 'V = I × R', '', '<p>A thermistor has 6.0 V across it and a current of 5.0 mA. Find its resistance.</p>' + eW('5.0 mA = 0.0050 A') + eW('6.0 = 0.0050 × R|R = 6.0 ÷ 0.0050|R = 1200 Ω') + '<p>This is <b>1.2 kΩ</b>.</p>', 'Press In a circuit. Work out one resistance.', ['vw', 'set']]];
 
 eSec({
-  id:'ts', name:'LDRs and thermistors', icon:'ts', backTo:'Back to the readings',
+  id:'ts', half(){ return [this.comp === 'ldr' ? 'Lamp' : 'Heater', this.view === 'cir' ? 'Circuit' : 'Readings']; }, name:'LDRs and thermistors', icon:'ts', backTo:'Back to the readings',
   base:{comp:'ldr', view:'res', L:200, T:20, fix:false, num:true, mask:'', tab:true},
   units:{L:v => v + ' lux', T:v => v + ' °C'},
   cards:TS_CARDS.map(c => [c[0], c[1], c[2] + eNbS2(c[3]), eNbS2(c[4]), c[5]]),

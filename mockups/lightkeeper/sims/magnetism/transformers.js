@@ -30,7 +30,7 @@ const TFM_CARDS = [
   ['The national grid', '', wbS(92, wbT(140, 18, 'High voltage', C.sky) + wbA(140, 24, 140, 38, '#fff') + wbT(140, 54, 'Low current', C.yellow) + wbA(140, 60, 140, 74, '#fff') + wbT(140, 90, 'Less energy wasted')), '<p>A <b>step-up</b> transformer at the power station increases the voltage. The current in the cables is smaller, so less energy is lost by <b>heating</b>.</p><p>A <b>step-down</b> transformer gives homes a <b>safer</b> voltage.</p>', 'Choose National grid. Change the voltage of the cables.', ['vw', 'kv']]];
 
 eSec({
-  noPlay:false, phys:true, id:'tfm', name:'Transformers', icon:'tfm', grp:'Magnetism', t:0, max:14, backTo:'Back to the transformer',
+  noPlay:false, phys:true, id:'tfm', half:true, name:'Transformers', icon:'tfm', grp:'Magnetism', t:0, max:14, backTo:'Back to the transformer',
   base:{v:'tr', np:200, ns:400, Vp:6, ac:1, on:0, kv:100, lab:true, mask:''}, units:{},
   cards:TFM_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.tt = 0; this.ran = {}; this.noPlay = this.v === 'grid'; }, Vs(){ return this.on && +this.ac ? this.Vp*this.ns/this.np : 0; }, Is(){ return this.Vs()/TF.R; }, Ip(){ return this.on && +this.ac ? this.Vs()*this.Is()/this.Vp : 0; },

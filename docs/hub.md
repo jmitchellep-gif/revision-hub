@@ -37,7 +37,7 @@ The class page John approved on 26 Dec, and the student page that goes with it (
 
 ## What is saved
 
-One row per event in `CosmosLog`, never changed or deleted: confidence ratings (per spec point), Star checks, simulation quizzes, the diagnostic test, exam questions (mark and who marked it), topic reviews, target grade, extra time and Story mode. Written answers are not saved. Teacher-marked exams are read from the `Exams`, `ExamQuestions` and `ExamMarks` tabs.
+One row per event in `CosmosLog`, never changed or deleted: confidence ratings (per spec point), Star checks, simulation quizzes, the diagnostic test, exam questions (mark and who marked it), topic reviews, target grade, extra time and Story mode. Written exam answers have a tab of their own once the later update is in ("Written answers", below). Teacher-marked exams are read from the `Exams`, `ExamQuestions` and `ExamMarks` tabs.
 
 **Dated history** (John, 23 Dec: "we might at some point choose to look at progress over time"). Nothing is overwritten. Each result, confidence rating, target grade change and test date is its own row with **Done at**, so progress can be worked out later, though no page shows it yet. The option chosen or number typed is kept too (**Answers**, below).
 
@@ -222,6 +222,7 @@ A result may carry `asked`: a list of `[question id, 1 or 0 for right]`, with `#
 - Saving: only one save can write to the Sheet at a time, about 0.9 s each, so with 30 at once the last waited 27 s (John's test, 24 Dec). Saves that arrive together are now written as one group (`together_` in `Code.js`). **Built and tested on the pretend Sheet; not on Google yet.** Google also allows only 30 calls at once under the owner's account, so a long queue would have kept other students out.
 - New students, class changes and exam marks reach students within an hour. A student taken off the list can still open their own work for that hour. To send changes at once, run **forgetCopies**. The teacher view shows its ready copy at once, then reads the Sheet behind the page and changes what is different.
 - **Targets** (John, 26 Dec: "unbelievably quick", 10 times faster): `node hub/test/speed.test.js` opens seven main pages as a laptop and as a slow phone, first and later visits, and fails if one goes over its time or size. Run it after changing what a page loads, and lower a target whenever a page gets quicker.
+- Joined files: a page may join its scripts into one deferred file, `live.js` and `star-rules.js` included. How is at the top of `live.js`; `node hub/test/student.test.js joined` tests it. Not for the story pages.
 - The opening page starts fetching the student Home at once, so that most of it is there when Google answers.
 - Google's own time is in the Apps Script tab, under **Executions**.
 

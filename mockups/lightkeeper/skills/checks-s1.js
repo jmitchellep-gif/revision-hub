@@ -505,7 +505,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         const m = pick(r, [2, 4, 5]), a = pick(r, [0.5, 1, 1.5]), t = pick(r, [2, 3, 4]), v = a * t, KE = sf(0.5 * m * v * v, 6);
         if (sf(KE, 3) !== KE) return this.steps(r);   // at most 3 significant figures, so a rounded answer is the answer
         return typed('S1.8-steps', 'A ⟦' + num(m) + ' kg⟧ trolley accelerates from rest at ⟦' + a + ' m/s²⟧ for ⟦' + t + ' s⟧. Find the trolley\'s KE.', 'J', KE,
-          [['a', '(v − u) ÷ t'], [String(a), '(v − 0) ÷ ' + t], ['v', a + ' × ' + t], ['v', v + ' m/s'], ['KE', '½ × m × v²'], ['KE', '½ × ' + num(m) + ' × ' + v + '²'], ['KE', num(KE) + ' J']], { key: 's' + m + a + t });
+          [['u', '0 m/s (it starts from rest)'], ['a', '(v − u) ÷ t'], [String(a), '(v − 0) ÷ ' + t], ['v', a + ' × ' + t], ['v', v + ' m/s'], ['KE', '½ × m × v²'], ['KE', '½ × ' + num(m) + ' × ' + v + '²'], ['KE', num(KE) + ' J']], { key: 's' + m + a + t });
       }
     }
   };

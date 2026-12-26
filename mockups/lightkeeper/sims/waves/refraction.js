@@ -50,7 +50,7 @@ const RX_CARDS = [
   ['The graph', 'n = sin i ÷ sin r', wbS(124, '<path d="M44 8V92H250" fill="none" stroke="#eef4f6" stroke-width="2.4"/><path d="M44 92L206 14" stroke="#E69F00" stroke-width="4"/>' + [[76, 77], [104, 63], [132, 50], [160, 36], [188, 23]].map(([x, y]) => `<path d="M${x - 5} ${y - 5}l10 10M${x + 5} ${y - 5}l-10 10" stroke="#fff" stroke-width="2"/>`).join('') + wbT(147, 114, 'sin r') + `<g transform="translate(26,52) rotate(-90)">${wbT(0, 0, 'sin i')}</g>`), '<p>The points lie on a straight line through the origin.</p><p>The <b>gradient is the refractive index</b>.</p>', 'Record six readings for block X and find its refractive index.', ['vw', 'set']]];
 
 eSec({
-  id:'rix', name:'Refraction and refractive index', icon:'rix', grp:'Waves', backTo:'Back to the readings', max:9,
+  id:'rix', short:'Refraction', half:['Ray', 'Readings'], name:'Refraction and refractive index', icon:'rix', grp:'Waves', backTo:'Back to the readings', max:9,
   base:{sh:'rect', k:'glass', view:'off', i:40, lab:true, pro:true, mask:''}, units:{i:v => v + '°'},
   cards:RX_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   low(){ return this.sh === 'tri' ? 10 : 0; }, high(){ return this.sh === 'tri' ? 50 : 80; }, n(){ return RX.n[this.k]; }, r(){ return Math.round(rxR(this.i, this.n())); },
@@ -63,7 +63,7 @@ eSec({
   pointer(e, x, y){ if(this.plot) return this.plot.pointer(e, x, y); const g = this.g; if(!g || !g.h) return false; const near = Math.hypot(x - g.h[0], y - g.h[1]) < (ePhone() ? 40 : 34);
     if(e === 'down'){ this.drag = near; return near; } if(e === 'up'){ if(this.drag) renderControls(); this.drag = false; return false; } if(e === 'leave') return false; if(!this.drag) return near ? 'grab' : false;
     const dx = x - g.E[0], dy = y - g.E[1], n = dx*g.N[0] + dy*g.N[1], t = -(dx*g.T[0] + dy*g.T[1]), v = clamp(Math.round(dpDeg(Math.atan2(t, Math.max(1, n)))/10)*10, this.low(), this.high()); if(v !== this.i){ this.i = v; this.onSet('i'); renderControls(); } this.draw(); return 'grabbing'; },
-  draw(){ const B = this.drawn(), tab = this.view === 'tab', row = ePhone() ? 128 : 112, h = tab ? B - row - 8 : B; drawLab(B, {deco:[], lamps:[]});
+  draw(){ const B = this.drawn(), tab = this.view === 'tab', row = ePhone() ? 128 : 112, h = tab ? B - row - 8 : B; this.cutY = tab ? h + 2 : 0; drawLab(B, {deco:[], lamps:[]});
     this.g = rxScene({x:0, y:0, w:W, h, big:true}, {sh:this.sh, n:this.n(), i:this.i, lab:this.lab, pro:this.pro, hide:this.mask.includes('r'), name:RX.name[this.k], grab:true}); if(tab) this.readRow({x:8, y:h + 6, w:W - 16, h:row});
     this.drawFocus(); },
   readRow(b){ const L = this.pts.slice().sort((a, c) => a[2] - c[2]), n = Math.max(6, L.length), hd = ePhone() ? 58 : 84, cw = (b.w - hd - 20)/n, rh = (b.h - 12)/4; panelBox(b.x, b.y, b.w, b.h, ''); ['i (°)', 'r (°)', 'sin i', 'sin r'].forEach((t, k) => { const y = b.y + 6 + rh*(k + .5); if(k) wvLine([[b.x + 10, y - rh/2], [b.x + b.w - 10, y - rh/2]], 'rgba(159,195,208,.25)', 1); txt(t, b.x + 14, y, {size:16, w:800, color:k === 2 ? WC.len : k === 3 ? '#e2a3c6' : '#dbe7ec'}); L.forEach((p, i) => txt([p[2], p[3], p[1].toFixed(2), p[0].toFixed(2)][k] + '', b.x + hd + 10 + cw*(i + .5), y, {size:16, w:700, align:'center', color:'#fff'})); }); for(let i = 0; i < n; i++){ const x = b.x + hd + 10 + cw*i; wvLine([[x, b.y + 8], [x, b.y + b.h - 8]], 'rgba(159,195,208,.25)', 1); } },

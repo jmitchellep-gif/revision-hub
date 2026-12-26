@@ -33,7 +33,7 @@ const LIF_CARDS = [
   ['Mass decides', '', wbS(90, wbT(74, 18, 'Mass like the Sun') + wbT(74, 48, 'Red giant') + wbT(74, 76, 'White dwarf') + wbT(208, 18, 'Much larger mass') + wbT(208, 48, 'Red supergiant') + wbT(208, 76, 'Supernova') + '<path d="M141 6V84M10 28H270" stroke="#4f6773" stroke-width="2"/>'), '<p>The <b>mass</b> of a star decides what happens to it. A star with a larger mass has a <b>shorter</b> life.</p>', 'Compare the times on the main sequence.', ['ms']]];
 
 eSec({
-  noPlay:false, id:'lif', name:'Life cycles of stars', icon:'lif', grp:'Astrophysics', t:0, max:14, backTo:'Back to the star',
+  noPlay:false, id:'lif', half:true, name:'Life cycles of stars', icon:'lif', grp:'Astrophysics', t:0, max:14, backTo:'Back to the star',
   base:{v:'life', M:1, s:0, fo:0, lab:true, mask:''}, units:{},
   cards:LIF_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.s = Math.min(+this.s, LV[this.M].length - 1); this.p = +this.s; this.tt = 0; this.been = {[this.M + '-' + this.s]:1}; }, L(){ return LV[this.M]; }, last(){ return this.s >= this.L().length - 1; },

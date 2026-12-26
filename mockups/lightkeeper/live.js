@@ -7,13 +7,16 @@
      for the school Sheet. Nothing leaves the queue until the Sheet confirms it, so a lost connection loses nothing;
    - fills in LK.points and LK_STUDENT from saved results, using the star rules in star-rules.js.
 
+   Several scripts joined in one file: set window.COSMOS_JOINED = true before this one, and put star-rules.js and then `if (window.COSMOS_HUB) COSMOS_HUB.boot();`
+   straight after it. Then nothing here is written into the page, so the joined file may be deferred. Not for the story pages.
+
    Loaded by student.js (first line), and directly by questions/index.html and the lab pages. See docs/hub.md. No emails or full names reach this file. */
 (function () {
   'use strict';
   var top_ = null, w = window;
   try { for (;;) { if (w.name === 'cosmos-frame') { top_ = w; break; } if (w.parent === w) break; w = w.parent; void w.document; } } catch (e) {}
   if (!top_ || window.COSMOS_HUB) return;
-  var H = {}, HERE = document.currentScript.src.replace(/live\.js.*$/, ''), ROOT = HERE + '../../hub/';
+  var H = {}, JOINED = !!window.COSMOS_JOINED, HERE = JOINED ? location.href.replace(/[?#].*$/, '').replace(/\/(mockups|hub)\/.*$/, '/mockups/lightkeeper/') : document.currentScript.src.replace(/live\.js.*$/, ''), ROOT = HERE + '../../hub/';
 
   /* ---- storage: lk-* becomes hub:lk-*, and writes are noticed ---- */
   var LS = window.localStorage, SS = window.sessionStorage, SP = Storage.prototype, get0 = SP.getItem, set0 = SP.setItem, del0 = SP.removeItem;
@@ -256,11 +259,11 @@
   }
 
   /* ---- story mode: the story pages (story-live.js) on this student's own work, once the script can keep what they need ---- */
-  /** false = only on the try-it page, whose Sheet is made up. Set to true to let it start at the school. */
+  /** false = only on the try-it page, whose Sheet is made up (tests turn it off there with COSMOS_STORY_OFF). Set to true to let it start at the school. */
   var STORY_LIVE = false, STORY = /\/lightkeeper\/(home-7|rocket|moment|map|chart|artefact|book-open)\.html$/, MOMENTS = ['opening', 'first-star', 'rocket-built', 'launch', 'doors', 'core', 'all-lit', 'all-main'];
   /** The rocket parts' keys (rocket-parts.js), which a page may pass to LK_STUDENT.used. */
   var USES = ['profile', 'rate1', 'learn', 'star', 'skill', 'exam', 'flash', 'blurt', 'long', 'fix', 'diag', 'rateall', 'main', 'marks30', 'paper'];
-  function canStory() { var m = meta(); return !!m && !!m.keeps && (STORY_LIVE || m.origin === location.origin); }
+  function canStory() { var m = meta(); return !!m && !!m.keeps && (STORY_LIVE || m.origin === location.origin && !window.COSMOS_STORY_OFF); }
   function storyOn() { return canStory() && raw.get('hub:lk-game') !== 'off'; }
   /** Story on or off, from the dashboard's switch: saved, then the Home that goes with it. The story Home's own switch writes lk-game. */
   function setStory(on) {
@@ -549,5 +552,5 @@
 
   window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, answers: answers, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, canStory: canStory, storyOn: storyOn, setStory: setStory, facts: facts, note: note, json: function (k, d) { return raw.json('hub:' + k, d); }, top: window === top_, home: HOME, warm: warm, readOnly: !!(meta() && meta().student.readOnly), status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
   if (STORY.test(location.pathname)) document.write((window.LK_STARS_ALL ? '' : '<script src="' + HERE + 'stars.js"><\/script>') + '<script src="' + HERE + 'skill-stars.js"><\/script><script src="' + HERE + 'rocket-parts.js"><\/script>');
-  document.write('<script src="' + HERE + 'star-rules.js"><\/script><script>COSMOS_HUB.boot()<\/script>');
+  if (!JOINED) document.write('<script src="' + HERE + 'star-rules.js"><\/script><script>COSMOS_HUB.boot()<\/script>');
 })();

@@ -17,7 +17,7 @@ const MGM_CARDS = [
   ['Magnetically hard', '', wbS(100, mmNail(60, 8, '#b4bfc7', 2) + wbA(100, 46, 160, 46, '#dbe7ec') + mmNail(206, 8, '#b4bfc7', 2)), '<p><b>Steel</b> is <b>magnetically hard</b>. It is difficult to magnetise, but it <b>keeps</b> its magnetism.</p><p>It is used for permanent magnets and compass needles.</p>', 'Do the same with the steel nail.', ['nl', 'hh']]];
 
 eSec({
-  id:'mgm', name:'Magnets and materials', icon:'mgm', grp:'Magnetism', t:0, max:12, backTo:'Back to the magnets',
+  id:'mgm', half:true, name:'Magnets and materials', icon:'mgm', grp:'Magnetism', t:0, max:12, backTo:'Back to the magnets',
   base:{v:'obj', o:'mN', f:'N', g:120, nl:'Fe', h:60, stays:0, pq:0, lab:true, mask:''}, units:{},
   cards:MGM_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.seen = {}; this.note(); }, note(){ if(this.v === 'obj'){ if(this.g <= 40){ this.seen[this.o] = true; this.seen[this.o + this.f] = true; } } else { if(this.h <= 4){ this.seen['on' + this.nl] = true; if(this.nl === 'St') this.stays = 1; } if(this.h >= 50 && this.seen['on' + this.nl]) this.seen['off' + this.nl] = true; } },

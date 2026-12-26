@@ -23,7 +23,7 @@ const GRV_CARDS = [
   ['The Sun does not matter', '', wbS(92, ascDark(280, 92) + ascS(28, 46, 18, 5800) + `<circle cx="126" cy="46" r="14" fill="#a79a8c"/><circle cx="238" cy="46" r="14" fill="#a79a8c"/>` + wbT(126, 84, '10 N/kg', C.sky) + wbT(238, 84, '10 N/kg', C.sky)), '<p>The field strength at the surface of a planet does <b>not</b> depend on its distance from the Sun.</p>', 'Move your planet away from its star.', ['ds']]];
 
 eSec({
-  noPlay:false, id:'grv', name:'Gravity on other worlds', icon:'grv', grp:'Astrophysics', t:0, max:12, backTo:'Back to the planet',
+  noPlay:false, id:'grv', half:true, name:'Gravity on other worlds', icon:'grv', grp:'Astrophysics', t:0, max:12, backTo:'Back to the planet',
   base:{v:'world', w:'earth', m:1, M:1, R:1, far:0, lab:true, bare:0, mask:''}, units:{},
   cards:GRV_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.y = 0; this.tm = 0; this.fell = {}; this.noPlay = this.v !== 'world'; }, gw(){ return GV.W[this.w][1]; }, T(){ return Math.sqrt(2*GV.h/this.gw()); }, gm(){ return GV.g(this.M, this.R); },

@@ -33,7 +33,7 @@ const MOT_CARDS = [
   ['Loudspeaker', '', wbS(100, mgcBox(20, 20, 50, 60, MG.S) + mgcBox(50, 40, 40, 20, MG.N) + `<path d="M96 40L150 8V92L96 60Z" fill="#e9dcc3"/>` + [172, 190, 208, 226].map(x => `<path d="M${x} 20Q${x + 16} 50 ${x} 80" fill="none" stroke="${MG.line}" stroke-width="3"/>`).join('') + wbA(118, 50, 146, 50, MG.F) + wbA(114, 50, 96, 50, MG.F)), '<p>An <b>alternating current</b> in the coil changes direction, so the force on the coil changes direction.</p><p>The coil and the cone <b>vibrate</b>. This makes a sound wave.</p>', 'Choose Loudspeaker. Compare d.c. with a.c.', ['vw', 'sp']]];
 
 eSec({
-  noPlay:false, id:'mot', name:'The motor effect', icon:'mot', grp:'Magnetism', t:0, max:14, backTo:'Back to the wire',
+  noPlay:false, id:'mot', half:true, name:'The motor effect', icon:'mot', grp:'Magnetism', t:0, max:14, backTo:'Back to the wire',
   base:{v:'wire', on:0, I:3, B:.3, d:1, n:1, ring:'split', ac:0, f:200, lab:true, mask:''}, units:{},
   cards:MOT_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.a = -.35; this.w = 0; this.turn = 0; this.tt = 0; this.rt = 0; this.x = 0; this.runs = {}; }, F(){ return MO.F(this.I, this.B); }, rpm(){ return Math.abs(this.w)*30/Math.PI; },

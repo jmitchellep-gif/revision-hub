@@ -19,7 +19,7 @@ const WB_CARDS = [
   ['Wavefronts', wbS(112, '<rect x="10" y="6" width="250" height="68" rx="6" fill="#2f7ea6"/>' + [40, 95, 150, 205].map(x => `<path d="M${x} 6V74" stroke="#effaff" stroke-width="4"/>`).join('') + wb2(95, 88, 150, 88, wbB1) + '<path d="M95 74V94M150 74V94" stroke="#56B4E9" stroke-width="1.6"/>' + wbT(122, 110, 'Wavelength', wbB1) + wbA(212, 40, 256, 40, '#fff')), '<p>A <b>wavefront</b> joins points at the same stage of a wave, such as all along one crest.</p><p>Wavefronts next to each other are <b>one wavelength</b> apart.</p>', 'On the pond, find the line across each crest.', ['kd']]];
 
 wvSec({
-  id:'wav', name:'Wave basics', icon:'wav',
+  id:'wav', half:['Wave', 'Graph'], name:'Wave basics', icon:'wav',
   base:{k:'rope', view:'off', f:1, A:20, lab:true, ms:false, slow:false, xm:1.5, p:.6, q:1.4, mask:'', t0:0},
   units:{f:v => fmt(v, 1) + ' Hz', A:v => v + ' cm'},
   cards:WB_CARDS.map(c => [c[0], '', c[1] + c[2], c[3], c[4]]),
@@ -45,9 +45,9 @@ wvSec({
     if(this.hold === 'xm') this.xm = clamp(Math.round((x - (this.k === 'pond' ? g.dx*.5 : 0) - g.L)/g.w*WV.wide*20)/20, .2, 2.8); else this[this.hold] = clamp(Math.round(m.inv(x)*50)/50, 0, m.max);
     this.draw(); return 'grabbing'; },
   draw(){ const B = this.drawn(), full = this.view === 'off', time = this.view === 'time', o = Object.assign(this.wave(), {lab:this.lab && full}); drawLab(B, {deco:[], lamps:[W*.25, W*.75]});
-    const g = this.g = wbDraw(o, full, B), w = WB[this.k]; if(full) wbRule(g, o, true); this.mz = null;
+    const g = this.g = wbDraw(o, full, B), w = WB[this.k]; this.cutY = 0; if(full) wbRule(g, o, true); this.mz = null;
     if(full){ if(!this.mask.includes('n')) this.count(g); this.mz = {X:g.X, inv:x => (x - g.L)/g.w*WV.wide, max:3, y0:ePhone() ? 40 : 8, y1:g.B - 24, u:'m'}; }
-    else { const y0 = g.h + 14, h = B - y0 - 8, a = Object.assign({}, w.y, wbX[this.view], this.k === 'spring' && ePhone() ? {yl:'Displacement away from motor (cm)'} : {}); panelBox(8, y0, W - 16, h, ''); const G = wvAxes({x:g.L - 62, y:y0 + 4, w:g.w + 80, h:h - 4}, a);
+    else { const y0 = g.h + 14; this.cutY = y0 - 6; const h = B - y0 - 8, a = Object.assign({}, w.y, wbX[this.view], this.k === 'spring' && ePhone() ? {yl:'Displacement away from motor (cm)'} : {}); panelBox(8, y0, W - 16, h, ''); const G = wvAxes({x:g.L - 62, y:y0 + 4, w:g.w + 80, h:h - 4}, a);
       if(this.k === 'spring' && !ePhone()) txt('Positive: away from the motor', G.L + G.Wd, G.T + G.Ht + 36, {size:14, w:600, align:'right', color:C.muted});
       /* against time: the curve is drawn as time passes, then the dot goes over the same whole waves again and again */
       if(time){ let dotNow = null; const tau = Math.max(0, wbTau(o, o.xm)), P = Math.floor(2*this.f + 1e-6)/this.f, all = tau >= 2, u = all ? (tau - 2) % P : tau, Yt = t => this.A*Math.sin(2*Math.PI*this.f*t), end = all ? 2 : u; if(tau > 0){ wvLine(Array.from({length:201}, (_, i) => [G.X(end*i/200), G.Y(Yt(end*i/200))]), WC.wave, 3.4); dotNow = () => wbFade(Math.min(all ? u : 1, (all ? P : 2) - u)/.09 + .05, () => dot(G.X(u), G.Y(Yt(u)), 9, LT.amber, '#fff', 2.4)); } /* the dot fades out at the end and in at the start */

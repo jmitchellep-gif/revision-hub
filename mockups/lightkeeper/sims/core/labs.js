@@ -513,7 +513,11 @@ function nextTarget(){ const s = app.sim, q = curQ();
   if(s.next){ const n = s.next(); if(n !== undefined) return n; }
   const b = $('#playBtn'); return !app.playing && !b.disabled && !b.classList.contains('hidden') ? '#playBtn' : null; }
 let glowEl = null;
-function renderGlow(){ const sel = nextTarget(); let el = sel ? document.querySelector(sel) : null; if(el && el.closest('.tddmenu.hidden')) el = el.closest('.tdd').querySelector('.tddcur');
+/* a step that names a row of choices rings the choice its words ask for, or the whole row when they name none that is still to press */
+function glowChoice(el, sel){ if(!el || !el.matches('.tiles [data-set]') || /data-v/.test(sel)) return el; const row = [...el.closest('.tiles').querySelectorAll(`[data-set="${el.dataset.set}"]`)]; if(row.length < 2) return el;
+  const plain = t => t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase(), st = app.mode === 'learn' && curStep(), q = curQ(), said = String((st ? lstr(st.do, app.sim, lrn()) : q && q.q) || ''), bold = [...said.matchAll(/<b>(.*?)<\/b>/g)].map(m => plain(m[1]));
+  const free = row.filter(b => b.getAttribute('aria-pressed') !== 'true' && !b.disabled), name = b => plain(b.textContent); return free.find(b => bold.includes(name(b))) || (free.length === 1 ? free[0] : el.closest('.tiles')); }
+function renderGlow(){ const sel = nextTarget(); let el = sel ? document.querySelector(sel) : null; if(el && el.closest('.tddmenu.hidden')) el = el.closest('.tdd').querySelector('.tddcur'); el = glowChoice(el, sel);
   /* v14 (John): while a pop-up is open, the run button looks switched off, so OK is clearly next */
   $('#playBtn').classList.toggle('popwait', !!app.popOpen);
   if(el === glowEl && el && el.classList.contains('glow')) return;
@@ -634,23 +638,25 @@ function renderTop(){
   $('#soundBtn').setAttribute('aria-pressed', app.sound); $('#soundBtn').innerHTML = ic(app.sound?'sound':'mute'); $('#soundBtn').setAttribute('aria-label', app.sound ? 'Sound on' : 'Sound off'); $('#soundBtn').title = app.sound ? 'Sound on' : 'Sound off';
 }
 document.addEventListener('keydown', e => {
-  if(e.target.closest('input,textarea')) return;
-  if(e.key === 'Escape'){ if(!$('#modal').classList.contains('hidden')) closeModal(); return; }
+  if(e.key === 'Escape' && !$('#modal').classList.contains('hidden')){ closeModal(); return; } /* also while an answer box has the focus */
+  if(e.target.closest('input,textarea') || e.key === 'Escape') return;
   if(!$('#modal').classList.contains('hidden')) return;
   if(e.code === 'Space'){ e.preventDefault(); if(WALK) return; if(app.popOpen){ const ok = $('#popOk'); if(ok) ok.click(); } else $('#playBtn').click(); }
   if(e.key === 'r' || e.key === 'R') resetSim();
 });
 
 /* ----- main loop ----- */
-let last = 0, roT = 0;
+let last = 0, roT = 0, drawn = '';
 /* v20 (item 211): a board figure draws inside a scaled frame, so it fills the board */
 function drawFig(q){ ctx.save(); try{ q.fig(); } finally { ctx.restore(); } }
 function frame(t){
   const dt = Math.min(.05, (t - last)/1000 || 0); last = t;
   const s = app.sim;
   if(s){ const q = curQ(), board = q && q.kind === 'board';
+    /* behind a pop-up the simulation holds still (John, 26 Dec 2026); fr-quiet: one opened from the website's menu */
+    const still = !!document.querySelector('#modal:not(.hidden),dialog[open],html.fr-quiet'), now = s.id + ctx.canvas.width + 'x' + ctx.canvas.height, same = now === drawn; drawn = now;
     if(board){ drawFig(q); }
-    else { if(app.playing && !app.popOpen) s.step(dt); if(s.anim && (!app.popOpen || WALK)) s.anim(dt); s.draw(); if(!app.popOpen){ checkTick(dt); learnTick(dt); } }
+    else { if(!still && app.playing && !app.popOpen) s.step(dt); if(!still && s.anim && (!app.popOpen || WALK)) s.anim(dt); if(!still || !same) s.draw(); if(!still && !app.popOpen){ checkTick(dt); learnTick(dt); } }
     roT += dt; if(roT > .12){ roT = 0; renderReadouts(); renderDoNow(); renderGlow(); renderBarTime(); renderInfo(); renderOv(); if(app.mode === 'learn' && !app.popOpen && !WALK && lrn()) renderLearn(); } }
   clickBudget = Math.min(clickBudget + dt*40, 6);
   requestAnimationFrame(frame);
@@ -1022,7 +1028,7 @@ function showScores(id){ const all = Storage.results(), mine = roundsFor(id);
     ${n ? `<p class="note">Right first time in each finished round, out of 10.${mine.some(r => r.lvl === 'easy') ? ' Hollow dots are Easier rounds.' : ''}</p>${svg}
     <div class="sctable"><table class="res"><thead><tr><th>Round</th><th>When</th><th>Right first time</th><th>On a retry</th><th>Not yet</th></tr></thead><tbody>${rows}</tbody></table></div>`
     : `<p>No finished rounds yet. Finish a round of Check, or end it early, and your score is saved here.</p>`}
-    <p class="note">Scores are saved in this browser on this computer.</p>
+    <p class="note">Scores are saved in this browser on this device.</p>
     <div class="acts">${sugLink()}<span style="flex:1"></span>${all.length ? '<button class="btn" id="scCsv">' + ic('download') + 'Export all labs (CSV)</button>' : ''}<button class="btn primary" data-close>Close</button></div>`, 'scores');
 }
 /* v36: exporting asks once for the student's school ID or initials and class (never a full name); nothing else leaves the browser */
@@ -1030,7 +1036,7 @@ function whoAsk(title, go, cb){ const w = Storage.who(), esc = t => String(t).re
   openModal(`${modalHead(title)}
     <div class="whoform"><label><span>School ID or initials</span><input id="whoId" maxlength="40" autocomplete="off" value="${esc(w.studentOrId)}"></label>
     <label><span>Class</span><input id="whoClass" maxlength="40" autocomplete="off" value="${esc(w.class)}"></label></div>
-    <p class="note">Not your full name. This stays on this computer and goes only into files you download.</p>
+    <p class="note">Not your full name. This stays on this device and goes only into files you download.</p>
     <div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" id="whoGo">${go}</button></div>`, 'who');
   setTimeout(() => { const i = $('#whoId'); if(i) i.focus(); }, 0);
   $('#whoGo').onclick = () => { Storage.setWho($('#whoId').value, $('#whoClass').value); closeModal(); cb(); }; }
@@ -1190,7 +1196,7 @@ function applyLock(){ const L = lrn(), st = curStep(); const on = !!(L && (L.ph 
   let sel = ''; if(on && L.ph === 'do'){ let g = st.glow; if(typeof g === 'function'){ try{ g = g(app.sim, L); }catch(e){ g = null; } } sel = [g, st.allow].filter(Boolean).join(', '); }
   for(const el of document.querySelectorAll('#controlsCard button, #controlsCard input, #controlsCard select, #ovctl button, #ovctl select, #ovctl input, #toggles .tool, #toggles .tddmenu button, #playBtn')){
     let ok = !on || (el.id === 'playBtn' && app.sim.learnRestart); if(on && sel && !ok){ try{ ok = el.matches(sel) || !!el.closest(sel) || !!el.querySelector(sel) || (el.classList.contains('tddcur') && !!el.parentNode.querySelector(sel)); }catch(e){ ok = true; } }
-    el.classList.toggle('lk', !ok); } }
+    el.classList.toggle('lk', !ok); el.classList.toggle('may', !!(on && sel && ok)); /* a control this step uses is never dimmed */ } }
 function explainStep(){ const L = lrn(); if(!L) return; const st = curStep(), prev = L.i > 0 ? L.steps[L.i - 1] : null, s = app.sim;
   let h = '';
   if(st){ const hint = L.ph === 'name' ? (st.nameHint ? lstr(st.nameHint, s, L) : 'Look at what changed on the card: the top number, the bottom number, or the charge?') : st.hint ? lstr(st.hint, s, L) : st.pred && lbAsk(L) ? 'Press Look again to see the lab, then answer.' : '';
@@ -1423,7 +1429,7 @@ let LVASK = false;
 function lvlAsk(){ openModal(`${modalHead('Which questions would you like?')}
   <div class="lvpick"><button class="lvbox std" data-lvp="std"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L10 9l4 5 6-9"/></svg><b>Standard</b><span>The questions in full.</span></button>
   <button class="lvbox easy" data-lvp="easy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg><b>Easier</b><span>The same physics, in smaller steps, with worked examples.</span></button></div>
-  <p class="note">You can change this any time, under the title.</p>`, 'lvask'); }
+  <p class="note">You can change this any time.</p>`, 'lvask'); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-lv],[data-lvp]'); if(!b) return; const v = b.dataset.lv || b.dataset.lvp; if(b.dataset.lvp) closeModal(); audio(); lvlSet(v); });
 { const rl = renderLearn, rc = renderCheck;
   renderLearn = function(){ rl(); lvlDecorate($('#learnbar')); };
@@ -1851,7 +1857,7 @@ function x9Open(kind){ const s = app.sim; if(!s) return; let body = '', title = 
   if(kind === 'cm'){ title = 'Common mistakes: ' + s.name; body = (CM9[s.id] || []).map(([no, yes]) => `<div class="mk"><div class="no"><i>Mistake</i>${no}</div><div class="yes"><i>Instead</i>${yes}</div></div>`).join(''); }
   if(kind === 'en'){ title = 'Exam notes: ' + s.name;
     { const cur = -1; body = '<p class="ent">What the mark scheme looks for.</p><ol class="en">' + (EN9[s.id] || []).map((x, i) => `<li class="${i === cur || (cur === 3 && i === 2) ? 'now' : ''}"><b class="L">${i + 1}</b><span>${x}</span></li>`).join('') + '</ol>'; } }
-  app.playing = false; renderPlay(); openModal(modalHead(title) + body, 'x9'); }
+  openModal(modalHead(title) + body, 'x9'); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-x9]'); if(b){ blip(700, .05, .04); x9Open(b.dataset.x9); } });
 const XROW9 = '<div class="xrow"><button class="xb" data-x9="kw">Key words</button><button class="xb" data-x9="cm">Common mistakes</button><button class="xb" data-x9="en">Exam notes</button></div>';
 { const ich = infoCardsHTML; infoCardsHTML = (...a) => ich(...a) + XROW9; }

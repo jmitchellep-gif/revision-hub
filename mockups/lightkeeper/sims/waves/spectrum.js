@@ -44,7 +44,7 @@ const EM_CARDS = [
   ['Comparing two waves', '', wbS(92, '<rect x="8" y="6" width="128" height="80" rx="6" fill="#20404c"/><rect x="144" y="6" width="128" height="80" rx="6" fill="#20404c"/>' + wbT(72, 27, 'The same', wbY1) + wbT(72, 51, 'Speed') + wbT(72, 73, 'Transverse') + wbT(208, 27, 'Different', wbB1) + wbT(208, 51, 'Wavelength') + wbT(208, 73, 'Frequency')), '<p>Say <b>how</b> they differ: X-rays have a <b>shorter</b> wavelength and a <b>higher</b> frequency than light.</p><p>The speeds are the same in a vacuum.</p>', 'Compare microwaves with X&#8209;rays.', ['set']]];
 
 eSec({
-  id:'ems', name:'The EM spectrum', icon:'ems', grp:'Waves', noPlay:true, t:0,
+  id:'ems', half:true, halfH:() => 340, name:'The EM spectrum', icon:'ems', grp:'Waves', noPlay:true, t:0,
   base:{v:'wave', u:5, x:1, det:'th', from:'sun', lab:true, mask:'', seen:[]}, units:{u:v => EMW.names[emK(v)], x:v => EMP[v]},
   cards:EM_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   T(){ return EMD[this.from].T; }, fresh(){ this.t = this.t0 || 0; this.done = false; this.noPlay = this.v !== 'race'; if(!this.kept || !this.kept.seen) this.seen = []; this.look(); }, look(){ if(this.v === 'rain') this.seen[this.x] = true; },

@@ -22,7 +22,7 @@ const DEN_CARDS = [
   ['Finding the mass', 'ρ = m ÷ V', '', '<p>Aluminium has a density of 2.7 g/cm³. A block is 40 cm³.</p>' + eW('2.7 = m ÷ 40') + eW('m = 2.7 × 40 = 108 g') + '<p>Check that the units match first.</p>', 'Choose Two blocks. Check one mass.', ['vw']]];
 
 eSec({
-  id:'den', name:'Density', icon:'den', grp:'Matter', max:7, backTo:'Back to the blocks',
+  id:'den', half(){ return this.v === 'gas' ? true : ['Picture', this.v === 'one' ? 'Readings' : 'Values']; }, name:'Density', icon:'den', grp:'Matter', max:7, backTo:'Back to the blocks',
   base:{v:'two', va:30, vb:50, mt:'ti', vv:10, gv:100, mask:''}, units:{va:v => v + ' cm³', vb:v => v + ' cm³', vv:v => v + ' cm³', gv:v => v + ' cm³'},
   cards:DEN_CARDS.map(c => [c[0], c[1], c[2] + nUn(c[3]), nUn(c[4]), c[5]]),
   read(){ return [this.vv, deM(this.mt, this.vv)]; }, paper(){ const q = DE.M[this.mt]; return {title:'MASS AGAINST VOLUME', colX:MC.vol, colY:MC.mass, x:{name:'Volume', unit:'cm³', dp:0, lo:0, hi:70, big:10, n:2}, y:{name:'Mass', unit:'g', dp:0, lo:0, hi:q[2], big:q[3], n:5}, line:rs => { const k = rs.reduce((a, p) => a + p[0]*p[1], 0)/rs.reduce((a, p) => a + p[0]*p[0], 0), X = Math.min(70, q[2]/k); return [[0, 0], [X, k*X]]; }}; },

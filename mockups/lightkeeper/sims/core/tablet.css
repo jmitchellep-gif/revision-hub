@@ -5,15 +5,17 @@
 body{overflow-y:auto}.app{height:auto;min-height:100vh;grid-template-rows:auto auto}
 .app>.main.main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-content:start;gap:8px;padding:8px 10px}
 .main>.stage{height:max(560px,calc(100vh - 480px))}
-:is(.m-learn,.m-check) .main>.rail.rail{order:3}
-/* a question: the picture takes what the question leaves, down to 440 px; the list is below the screen */
-:is(.m-learn,.m-check) .app>.main.main{grid-template-rows:minmax(440px,1fr) auto auto;min-height:calc(100vh + 6px)}
+/* a question: the picture takes what the question leaves, down to 500 px; the list is below the screen, so it takes no height here */
+:is(.m-learn,.m-check) .app>.main.main{grid-template-rows:minmax(500px,1fr) auto;position:relative}:is(.m-learn,.m-check) .app{grid-template-rows:auto minmax(0,1fr)}
+:is(.m-learn,.m-check) .main>.rail.rail{position:absolute;top:100%;left:10px;right:10px;margin-bottom:10px}
 :is(.m-learn,.m-check) .main>.stage{height:auto;contain:size}
 /* one line above the three tabs */
-.app>.top{gap:6px;padding:6px 10px;row-gap:4px}.app>.top :is(.tool,#beyBtn,.backstar){min-height:38px;padding:4px 10px;font-size:.95rem;letter-spacing:0;white-space:nowrap}.app>.top .brand{flex:1 0 auto}.app>.top #beyBtn{flex:0 0 auto;max-width:158px;padding-block:1px}.app>.top #beyBtn .bk{white-space:normal;line-height:1.05;text-align:left}.app>.top .phtag{font-size:.9rem;padding:4px 8px}
+.app>.top{gap:5px;padding:6px 8px;row-gap:4px}.app>.top :is(.tool,#beyBtn,.backstar){min-height:38px;padding:4px 8px;font-size:.95rem;letter-spacing:0;white-space:nowrap}.app>.top .brand{flex:1 0 auto}.app>.top #beyBtn{flex:0 0 auto;max-width:158px;padding-block:1px}.app>.top #beyBtn .bk{white-space:normal;line-height:1.05;text-align:left}.app>.top .phtag{font-size:.95rem;padding:2px 8px;white-space:normal;width:102px;line-height:1.05;text-align:center}
 /* the list: rows of buttons, all the same height */
 .main>.rail.rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;padding:6px;overflow:visible}
 .main>.rail.rail>.tile{min-height:42px;padding:3px 6px;gap:0;line-height:1.15;justify-content:center}#rail#rail>.tile{min-height:40px !important}#rail#rail svg,#rail#rail>:is(.rsep,.grp,.spacer),#rail#rail>.tile::before{display:none !important}
+/* no single simulation left over on a row of its own */
+@media (max-width:930px){.main>.rail.rail:has(:nth-child(7 of .tile)):not(:has(:nth-child(9 of .tile))){grid-template-columns:repeat(4,1fr)}.main>.rail.rail:has(:nth-child(9 of .tile)):not(:has(:nth-child(11 of .tile))){grid-template-columns:repeat(5,1fr)}}
 /* the cards read in two columns */
 .main>.panel{overflow:visible;min-height:232px;display:flex;flex-direction:row;align-items:flex-start;gap:8px}.main>.panel>*{min-height:232px;height:auto}.main>.panel>*{flex:1 1 0;min-width:0}
 .main>.panel>.why.info{display:block;columns:2;column-gap:28px;overflow:visible;max-height:none}.why.info>.ik{column-span:all;margin-bottom:8px}.why.info>*{break-inside:avoid}.why.info>:is(.try,.xrow){margin-top:8px}
@@ -22,7 +24,23 @@ body{overflow-y:auto}.app{height:auto;min-height:100vh;grid-template-rows:auto a
 .main>.panel>.checkbar.checkbar{gap:10px;padding:10px 14px}.main>.panel>.checkbar .cb-q.cb-q{font-size:1.25rem;line-height:1.3}
 .main>.panel>.checkbar .cb-opts.cb-opts{grid-template-columns:1fr 1fr;gap:8px}.main>.panel>.checkbar .cb-opts.cb-opts .tile{min-height:46px;font-size:1.06rem;padding:6px 14px}
 .main>.panel>.checkbar .cb-num.cb-num>.btn.primary{flex:0 1 200px;width:auto}.main>.panel>.checkbar .cb-num.cb-num label{flex-basis:auto}
-#checkbar .ddw{gap:8px}#checkbar .ddpool{padding:5px 8px}#checkbar .ddz.slot{min-height:48px;padding:3px}#checkbar .ddt{min-height:46px;padding-block:3px}#checkbar .ddmatch{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px}#checkbar .ddmatch .mh{display:none}#checkbar .ddmatch .mrow{grid-template-columns:auto 1fr}
-.main>.panel>.checkbar .btn.pass{min-height:40px;padding-block:6px}
+#checkbar .ddw{gap:8px}#checkbar .ddw .ddtick{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}#checkbar .ddpool{padding:5px 8px}#checkbar .ddz.slot{min-height:48px;padding:3px}#checkbar .ddt{min-height:46px;padding-block:3px}#checkbar .ddmatch{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px}#checkbar .ddmatch .mh{display:none}#checkbar .ddmatch .mrow{grid-template-columns:auto 1fr}
+/* Pass sits at the end of the top line, and Submit beside the answer, so the picture keeps its height. After a wrong answer the reason takes the place of the hints */
+#checkbar{display:flex;flex-flow:row wrap;align-content:flex-start;align-items:center}#checkbar>*{flex:1 1 100%;min-width:0}#checkbar>.cb-top.cb-top{flex:1 1 0;margin:0}#checkbar>:is(.cb-q,.cb-hints,.cb-row){order:2}
+#checkbar>.cb-row:has(>.pass){display:contents}#checkbar>.cb-row>.btn.pass.pass{order:1;flex:0 0 84px;width:auto;min-height:38px;padding:4px 10px;margin:0}#checkbar>.cb-row:has(>.pass)>span:empty{display:none}#checkbar>.cb-row:has(>.pass)>.cb-fb{order:3;flex:1 1 60%;margin:0}#checkbar>.cb-row:has(>.pass)>.btn.primary{order:4;flex:0 0 170px;width:auto;margin:0}
+#checkbar:has(.cb-fb.no) .cb-hints{display:none}
+#checkbar .cb-row:has(>[data-cact=next]){display:flex;flex-flow:row nowrap;align-items:center;gap:12px}#checkbar .cb-row>[data-cact=next][data-cact=next]{flex:0 0 180px;width:auto;margin:0}#checkbar .cb-row:has(>[data-cact=next])>.cb-fb{flex:1 1 0;min-width:0;margin:0}
+#checkbar .cb-row:has(>.cb-frac){display:flex;flex-flow:row nowrap;align-items:center;gap:16px}#checkbar .cb-row:has(>.cb-frac)>.btn{flex:0 0 170px;width:auto}
+#checkbar .cb-num.stk.stk{display:flex;flex-flow:row wrap;align-items:center;gap:8px 12px}#checkbar .cb-num.stk input{flex:0 1 110px;width:110px}
+#checkbar .cb-num:not(.stk){flex-wrap:nowrap}#checkbar .cb-num:not(.stk) input{flex:0 1 130px;min-width:0}#checkbar .cb-num:not(.stk)>.btn.primary{flex:0 1 200px;min-width:110px;margin:0}
 .main>.panel>.checkbar .cb-endacts.cb-endacts{flex-flow:row nowrap}.main>.panel>.checkbar .cb-endacts.cb-endacts>*{flex:1 1 0;width:auto;min-width:0}
+/* Learn: the answer box and Submit on one row; the end of Learn lists its steps in two columns */
+#learnbar#learnbar .cb-top.cb-top{display:flex;flex-flow:row nowrap;align-items:center;justify-content:space-between;gap:12px;margin:0}#learnbar#learnbar .cb-top>*{flex:0 1 auto;width:auto}#learnbar#learnbar .cb-top .lb-btns.lb-btns{display:flex;flex:none;width:auto;margin:0;gap:8px}#learnbar#learnbar .cb-top .tagq{display:flex;flex:none;flex-flow:row-reverse nowrap;align-items:center;gap:12px}#learnbar#learnbar .cb-top .lb-stepn{white-space:nowrap}#learnbar#learnbar .cb-top .cb-sc{min-width:0}
+#learnbar#learnbar{gap:6px}#learnbar#learnbar .cb-num.cb-num{display:flex;flex-flow:row nowrap;align-items:center;gap:8px 10px}#learnbar#learnbar .cb-num.cb-num input{flex:0 1 110px;min-width:0}#learnbar#learnbar .cb-num.cb-num>.btn.primary{flex:0 1 150px;min-width:96px;width:auto;margin:0}
+#learnbar#learnbar .lb-miss.lb-miss{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#learnbar#learnbar .lb-miss.lb-miss .btn{width:auto;margin:0;min-height:44px;white-space:normal;line-height:1.15}#learnbar#learnbar .lb-acts.lb-acts{display:flex;gap:8px}#learnbar#learnbar .lb-acts.lb-acts .btn{flex:1 1 0;width:auto;margin:0}
+/* a graph being plotted has its own table of readings beside it, so the copy in the panel isn't needed */
+.m-learn:has(#ovctl [data-act="marks"]) #learnbar#learnbar :is(.lb-dg,.res.mini){display:none}
+/* simulations that need more height: Lift-off has a graph, readings and a game's bars; Penetration and Stopping distances have a whole scene */
+.main:has(>.rail [data-sim="lift"][aria-pressed="true"])>.stage{min-height:650px}body:is(.m-learn,.m-check) .app>.main.main:has(>.rail [data-sim="geiger"][aria-pressed="true"]){grid-template-rows:minmax(570px,1fr) auto}body:is(.m-learn,.m-check) .app>.main.main:has(>.rail [data-sim="stop"][aria-pressed="true"]){grid-template-rows:minmax(540px,1fr) auto}
+:is(.m-learn,.m-check) .main:has(>.rail [data-sim="lift"][aria-pressed="true"])>.stage{min-height:0}
 }

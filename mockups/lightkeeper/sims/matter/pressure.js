@@ -24,7 +24,7 @@ const PRS_CARDS = [
   ['More or less pressure', '', '', '<p>A <b>small</b> area gives a <b>large</b> pressure: a knife, a needle, an ice skate.</p><p>A <b>large</b> area gives a <b>small</b> pressure: tractor tyres, skis, the base of a building.</p>', 'Choose Footwear. Find the lowest pressure.', ['ft']]];
 
 eSec({
-  id:'prs', name:'Pressure', icon:'prs', grp:'Matter',
+  id:'prs', half(){ return this.v === 'pin' ? ['Picture', 'Values'] : true; }, name:'Pressure', icon:'prs', grp:'Matter',
   base:{v:'box', F:300, fc:'l', pf:20, sw:600, ft:'bo', mask:''}, units:{F:v => v + ' N', pf:v => v + ' N', sw:v => v + ' N'},
   cards:PRS_CARDS.map(c => [c[0], c[1], c[2] + nUn(c[3]), nUn(c[4]), c[5]]),
   onSet(){ this.auto(this.v === 'box' ? 1 : this.v === 'pin' ? 2 : 3); }, tallOn(){ return this.v === 'pin' ? 740 : 560; },

@@ -1034,6 +1034,7 @@ body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscal
 </style>
 <link rel="stylesheet" href="core/text.css" media="(max-width:760px)">
 <link rel="stylesheet" href="core/phone.css">
+<link rel="stylesheet" href="core/quiet.css">
 <link rel="stylesheet" href="core/tablet.css">
 <link rel="stylesheet" href="radioactivity/fit.css" media="(max-width:760px)">
 <link rel="stylesheet" href="radioactivity/v40/sizes.css" media="(min-width:761px)">
@@ -1734,23 +1735,25 @@ function renderTop(){
   $('#soundBtn').setAttribute('aria-pressed', app.sound); $('#soundBtn').innerHTML = ic(app.sound?'sound':'mute'); $('#soundBtn').setAttribute('aria-label', app.sound ? 'Sound on' : 'Sound off'); $('#soundBtn').title = app.sound ? 'Sound on' : 'Sound off';
 }
 document.addEventListener('keydown', e => {
-  if(e.target.closest('input,textarea')) return;
-  if(e.key === 'Escape'){ if(!$('#modal').classList.contains('hidden')) closeModal(); return; }
+  if(e.key === 'Escape' && !$('#modal').classList.contains('hidden')){ closeModal(); return; } /* also while an answer box has the focus */
+  if(e.target.closest('input,textarea') || e.key === 'Escape') return;
   if(!$('#modal').classList.contains('hidden')) return;
   if(e.code === 'Space'){ e.preventDefault(); if(WALK) return; if(app.popOpen){ const ok = $('#popOk'); if(ok) ok.click(); } else $('#playBtn').click(); }
   if(e.key === 'r' || e.key === 'R') resetSim();
 });
 
 /* ----- main loop ----- */
-let last = 0, roT = 0;
+let last = 0, roT = 0, drawn = '';
 /* v20 (item 211): a board figure draws inside a scaled frame, so it fills the board */
 function drawFig(q){ ctx.save(); try{ q.fig(); } finally { ctx.restore(); figMin = SCENEMIN(); } }
 function frame(t){
   const dt = Math.min(.05, (t - last)/1000 || 0); last = t;
   const s = app.sim;
   if(s){ const q = curQ(), board = q && q.kind === 'board';
+    /* behind a pop-up the simulation holds still (John, 26 Dec 2026); fr-quiet: one opened from the website's menu */
+    const still = !!document.querySelector('#modal:not(.hidden),dialog[open],html.fr-quiet'), now = s.id + ctx.canvas.width + 'x' + ctx.canvas.height, same = now === drawn; drawn = now;
     if(board){ drawFig(q); }
-    else { if(app.playing && !app.popOpen) s.step(dt); if(s.anim && (!app.popOpen || WALK)) s.anim(dt); s.draw(); if(!app.popOpen){ checkTick(dt); learnTick(dt); } }
+    else { if(!still && app.playing && !app.popOpen) s.step(dt); if(!still && s.anim && (!app.popOpen || WALK)) s.anim(dt); if(!still || !same) s.draw(); if(!still && !app.popOpen){ checkTick(dt); learnTick(dt); } }
     roT += dt; if(roT > .12){ roT = 0; renderReadouts(); renderDoNow(); renderGlow(); renderBarTime(); renderInfo(); renderOv(); if(app.mode === 'learn' && !app.popOpen && !WALK && lrn()) renderLearn(); } }
   clickBudget = Math.min(clickBudget + dt*40, 6);
   requestAnimationFrame(frame);
@@ -2518,7 +2521,7 @@ let LVASK = false;
 function lvlAsk(){ openModal(`${modalHead('Which questions would you like?')}
   <div class="lvpick"><button class="lvbox std" data-lvp="std"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L10 9l4 5 6-9"/></svg><b>Standard</b><span>The questions in full.</span></button>
   <button class="lvbox easy" data-lvp="easy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg><b>Easier</b><span>The same physics, in smaller steps, with worked examples.</span></button></div>
-  <p class="note">You can change this any time, under the title.</p>`, 'lvask'); }
+  <p class="note">You can change this any time.</p>`, 'lvask'); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-lv],[data-lvp]'); if(!b) return; const v = b.dataset.lv || b.dataset.lvp; if(b.dataset.lvp) closeModal(); audio(); lvlSet(v); });
 { const rl = renderLearn, rc = renderCheck;
   renderLearn = function(){ rl(); lvlDecorate($('#learnbar')); };
@@ -8588,6 +8591,8 @@ function cosmosLinks(){
 <script>var miniGraph = window.miniGraph || function(){}, roBox = window.roBox || function(){ return 0; };</script>
 <script src="radioactivity/phone.js"></script>
 <script src="core/phone.js"></script>
+<script>for(const s of SIMS) { s.half = s.id === 'decay' ? ['Sample', 'Graph'] : s.id === 'chain' ? ['Core', 'Readings'] : true; s.halfNat = true; s.natMin = s.id === 'atom' ? 1 : .85; if(s.half !== true) s.cutY = s.id === 'decay' ? 354 : 325; }</script>
+<script src="core/phone-half.js"></script>
 <script src="core/equations.js"></script>
 <script src="../feedback.js"></script><script src="core/feedback-here.js"></script>
 <script src="core/back.js" data-topic="radioactivity" data-name="Radioactivity"></script>

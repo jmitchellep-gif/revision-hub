@@ -26,7 +26,7 @@ const POW_CARDS = [
   ['Climbing stairs', 'power = work done ÷ time', '', '<p>A 50 kg student climbs 4 m in 10 s. The work done equals the GPE gained.</p>' + eW('work done = m × g × h') + eW('work done = 50 × 10 × 4 = 2000 J') + eW('power = 2000 ÷ 10 = 200 W'), 'Choose Stairs. Change the mass.', ['vw']]];
 
 eSec(Object.assign({}, enRun, {
-  id:'pow', name:'Power', icon:'pow', grp:'Energy', max:7, rate:6, backTo:'Back to the heater',
+  id:'pow', half(){ return ['Picture', this.v === 'heat' ? 'Readings' : 'Graph']; }, name:'Power', icon:'pow', grp:'Energy', max:7, rate:6, backTo:'Back to the heater',
   base:{v:'two', pp:60, pq:20, ht:'a', mt:20, sm:60, sp:'wa', u:0, mask:''}, units:{pp:v => v + ' W', pq:v => v + ' W', mt:v => v + ' s', sm:v => v + ' kg'},
   cards:POW_CARDS.map(c => [c[0], c[1], c[2] + nUn(c[3]), nUn(c[4]), c[5]]),
   tt(){ return this.v === 'two' ? this.f()*PO.T : this.f()*PO.sp[this.sp][1]; }, f(){ return clamp((this.u + (app.playing ? Math.min(1, this.acc || 0) : 0))/24, 0, 1); }, fresh(){ this.acc = 0; this.noPlay = this.v === 'heat'; this.rate = this.v === 'two' ? 6 : 24/PO.sp[this.sp][1]; },

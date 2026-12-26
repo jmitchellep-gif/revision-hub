@@ -4,7 +4,11 @@ const { chromium } = require('playwright'), assert = require('assert');
 (async () => {
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 700 } })).newPage(), errs = [];
   /* story mode has its own test (story.test.js); here the website is as the school has it until that's turned on (STORY_LIVE in live.js) */
-  await p.context().route('**/lightkeeper/live.js*', async r => { try { const { 'if-modified-since': _, ...headers } = r.request().headers(), x = await r.fetch({ headers }), t = await x.text(), off = t.replace('(STORY_LIVE || m.origin === location.origin)', 'false'); assert.notEqual(off, t); await r.fulfill({ response: x, body: off }); } catch (e) { if (!/closed|disposed/.test(e.message)) throw e; } });
+  await p.context().addInitScript(() => { window.COSMOS_STORY_OFF = true; });
+  /* node hub/test/student.test.js joined: the same with every script of the dashboard joined in one deferred file, as docs/hub.md says a page may load them */
+  if (process.argv[2] === 'joined') { const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '../../mockups/student'); let all = '', used = 0;
+    await p.context().route('**/student/dashboard.html*', r => { all = 'window.COSMOS_JOINED = true;\n'; used++; const html = fs.readFileSync(dir + '/dashboard.html', 'utf8').replace(/<script src="([^"]+)"[^>]*><\/script>/g, (_, u) => { all += fs.readFileSync(path.join(dir, u.split('?')[0]), 'utf8') + '\n;\n' + (/star-rules\.js/.test(u) ? 'if (window.COSMOS_HUB) COSMOS_HUB.boot();\n' : ''); return ''; }); r.fulfill({ contentType: 'text/html', body: html.replace('</head>', '<script defer src="joined-for-test.js"></script></head>') }); });
+    await p.context().route('**/joined-for-test.js', r => r.fulfill({ contentType: 'text/javascript', body: all })); process.on('exit', () => console.log('     joined pages opened: ' + used)); }
   p.on('dialog', d => d.accept()); p.on('pageerror', e => errs.push(e.message + String(e.stack).split('\n').slice(1, 4).join('')));
   const S = 'http://localhost:8123/', D = S + 'mockups/student/dashboard.html', W = t => p.waitForTimeout(t), f = () => p.frame({ name: 'cosmos-frame' }), ev = (g, x) => f().evaluate(g, x), ok = n => console.log('ok   ' + n);
   let who = 'isla';

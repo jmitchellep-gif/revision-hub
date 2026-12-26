@@ -48,7 +48,7 @@ window.StudentExams = (function () {
     return Object.keys(x._sets || {}).reduce(function (a, k) { return a + (k.split(' ').some(function (s) { return not.indexOf(s) >= 0; }) ? 0 : x._sets[k][ROUTE]); }, 0);
   }
   function marksOf(ts, not, ty) { return ts.reduce(function (a, t) { return a + room(t, not, ty); }, 0); }
-  function canTest(ts, m, not, ty) { return ts.length > 0 && marksOf(ts, not, ty) >= (not && not.length ? 1.6 * m + 5 : ty ? m + 6 : m + 10); }     // with key ideas left out there are fewer questions to fit together
+  function canTest(ts, m, not, ty) { return ts.length > 0 && marksOf(ts, not, ty) >= (not && not.length ? 1.6 * m + 5 : ty ? m + 4 : m + 10); }     // with key ideas left out there are fewer questions to fit together
   /** the address of a made test, or null while these topics can't fill it */
   /** kind (John, 26 Dec): 'weak' = my weak spots, else a fair paper; notes: the notes for each question beside it */
   function testUrl(ts, m, untimed, school, kind, notes, type) {

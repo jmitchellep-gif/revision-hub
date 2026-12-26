@@ -414,7 +414,7 @@ John: "definitely looks like an improvement", needs more time. Changed: the lab'
 
 ## Upright tablets (26 Dec 2026)
 
-- `core/tablet.css` (loaded last, after `phone.css`) covers 761 to 1100 px wide when the screen is upright. The three columns left the picture about 330 px, so its controls overlapped. Now the list is on top, the picture has the full width, and the cards are underneath in two columns. In Learn and Check the picture shrinks (never under 440 px) so the question and its answers share the screen, and the list moves below.
+- `core/tablet.css` (loaded last, after `phone.css`) covers 761 to 1100 px wide when the screen is upright. The three columns left the picture about 330 px, so its controls overlapped. Now the list is on top, the picture has the full width, and the cards are underneath in two columns. In Learn and Check the picture shrinks (never under 500 px) so the question and its answers share the screen, and the list moves below.
 - Checked at 768 x 954, 768 x 1024 and 820 x 1180, and in the menu bar preview. Laptops and phones are unchanged.
 - The Radioactivity Lab has the same fault and needs John's yes first.
 - On the Radioactivity preview page only, `core/tablet.css` is linked for John to look at.
@@ -422,3 +422,15 @@ John: "definitely looks like an improvement", needs more time. Changed: the lab'
 ## Out by a power of ten (26 Dec 2026)
 
 A wrong typed answer in a lab's Check that is right apart from a power of ten now says so (`tenOut` in `forces-lab.html`; same rule and words as `powerOfTen` in `questions/mark.js`). The mark doesn't change, a question's own message for that slip comes first, and answers with no unit are skipped as counts. Not in the Radioactivity Lab.
+
+## Phones: the new layout in every lab (26 Dec 2026, John: "Definitely go with the new layout for phone simulation")
+
+- `core/phone-half.js` (after `phone-check.js`) is in all seven labs, 760 px wide or less. Explore, Learn and Check stay along the top; one button drops down the lab's own list of simulations (at the foot of the page during a question); the picture stays on the screen while the controls scroll under it; Start and the answer box wait at the bottom; the lab's name, route and sound are at the foot.
+- A section says how it fits with `half`: `true` = one picture; two names = two pictures with a switch (a function can give either). `halfH()` asks for a taller picture. `short` is the name used beside a switch. `cutY` (set in `draw`) is where a second panel starts, for a section that draws both on one stage. `halfFit` and `halfTall` (forces/format.js) are for the Forces Lab, whose small graph is in the strip above.
+- Motion graphs keeps its three pictures one above the other, because changing one graph changes the others. It has the rest of the layout.
+- Plotting with a finger: a tap places a cross, a short hold moves it, a swipe up or down scrolls. The reading to plot is named beside the task. A swipe that starts on a slider leaves the slider as it was.
+- Learn: the yellow ring is on the choice the words ask for (`glowChoice`), or round the whole row if the words name none; a control that the step uses is never dimmed (`.may`).
+- Simulations hold still behind any pop-up and carry on from the same place (`still` in `frame`), with `core/quiet.css`.
+- Two fresh reviews (Electricity in full, then the others by sampling); corrected after each. A few long questions still scroll 10 to 45 px on a short phone; LS7 (label the rocket's forces) about 110 px.
+- Radioactivity: preview page only. `halfNat` keeps John's drawings at their own height, or down to 85% of it where the screen is short; Atom is never made shorter. Half-life and Reactor have a switch.
+- Known, not from this work: reopening the Radioactivity Lab at another simulation straight after leaving Penetration's counting step shows its results table for a moment.

@@ -23,7 +23,7 @@ const FLU_CARDS = [
   ['What does not matter', '', wbS(92, `<path d="M20 10V84H80V10M120 10L104 84H176L160 10M206 10L190 84H270L246 10" fill="none" stroke="#dff1f8" stroke-width="2.500"/><path d="M20 24H80V84H20zM117 24L104 84H176L163 24zM203 24L190 84H270L249 24z" fill="rgba(86,170,220,.55)"/>` + [50, 140, 230].map(x => `<circle cx="${x}" cy="74" r="6" fill="#fff"/>`).join('')), '<p>The <b>shape</b> and the <b>width</b> of the container do not change the pressure.</p><p>At the same depth in the same liquid the pressure is the same.</p>', 'Choose Depth. What does change the reading?', ['vw']]];
 
 eSec({
-  id:'flu', name:'Pressure in liquids and gases', icon:'flu', grp:'Matter', max:7, backTo:'Back to the tank',
+  id:'flu', short:'Liquids and gases', half(){ return this.v === 'dir' ? true : ['Picture', this.v === 'hol' ? 'Pressure' : 'Readings']; }, name:'Pressure in liquids and gases', icon:'flu', grp:'Matter', max:7, backTo:'Back to the tank',
   base:{v:'dir', dr:'dn', d:2, lq:'wa', wl:30, hs:'th', mask:'', seen:{}}, units:{d:v => fmt(v, 1) + ' m', wl:v => v + ' cm'},
   cards:FLU_CARDS.map(c => [c[0], c[1], c[2] + nUn(c[3]), nUn(c[4]), c[5]]),
   fresh(){ this.see(); }, see(){ this.seen = Object.assign({}, this.seen, {[this.dr]:1}); },

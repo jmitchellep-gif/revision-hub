@@ -51,7 +51,7 @@ const STO_CARDS = [
   ['Describing a transfer', '', wbS(118, nBox(30, 2, 220, 'Store that decreases', NC.kin) + nDn(140, 34, 5) + nBox(30, 46, 220, 'Method of transfer', '#dbe7ec') + nDn(140, 78, 5) + nBox(30, 88, 220, 'Store that increases', NC.the, 28)), '<p>The <b>kinetic</b> store of the car decreases. Energy is transferred <b>mechanically</b> to the <b>thermal</b> store of the brakes.</p>', 'Choose Braking. Name both stores.', ['sc']]];
 
 eSec({
-  id:'sto', name:'Energy stores and conservation', icon:'sto', grp:'Energy', noPlay:false,
+  id:'sto', short:'Energy stores', half:['Picture', 'Energy'], name:'Energy stores and conservation', icon:'sto', grp:'Energy', noPlay:false,
   base:{k:'ball', u:0, end:24, air:'off', val:true, hide:'', lab:true}, units:{u:v => v + ''},
   cards:STO_CARDS.map(c => [c[0], c[1], c[2] + nUn(c[3]), nUn(c[4]), c[5]]),
   tt(){ return this.u/24*ST[this.k].T; }, fresh(){ this.acc = 0; }, at(){ return stAt(this.k, this.tt(), this.air === 'on'); },

@@ -18,7 +18,7 @@ const COL_CARDS = [
   ['Real stars', '', wbS(116, [['Betelgeuse', 3500], ['Alpha Centauri', 5800], ['Sirius', 9900], ['Spica', 25000]].map(([n, T], i) => ascS(28, 18 + i*27, 8, T) + wbT(52, 23 + i*27, n, '#fff', 'start') + wbT(268, 23 + i*27, coK(T), C.sky, 'end')).join('')), '<p>You can see the colours of the brightest stars without a telescope.</p>', 'Choose Night sky. Look at all eight stars.', ['vw']]];
 
 eSec({
-  id:'col', name:'Star colour and temperature', icon:'col', grp:'Astrophysics', noPlay:true, t:0, max:10, backTo:'Back to the star',
+  id:'col', half:true, name:'Star colour and temperature', icon:'col', grp:'Astrophysics', noPlay:true, t:0, max:10, backTo:'Back to the star',
   base:{v:'star', i:5, big:0, c:2, lab:true, mask:''}, units:{},
   cards:COL_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.saw = {}; this.look = {[this.c]:1}; }, T(){ return CO.T[this.i]; }, k(){ return asClass(this.T()); },

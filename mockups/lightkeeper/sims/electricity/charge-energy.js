@@ -24,7 +24,7 @@ const CE_CARDS = [
   ['Example', 'E = I × V × t', '', '<p>A 12 V heater has a current of 2.0 A for 5 minutes. Find the energy transferred.</p>' + eW('t = 5 × 60 = 300 s') + eW('E = 2.0 × 12 × 300|E = 7200 J') + '<p>Time must be in <b>seconds</b>.</p>', 'Choose Energy. Check one value.', ['vw', 'set']]];
 
 eSec({
-  id:'ce', name:'Charge and energy', icon:'ce',
+  id:'ce', half:['Wire', 'Readings'], name:'Charge and energy', icon:'ce',
   base:{view:'charge', ac:false, I:1.5, t:0, V:6, T:0, num:true, mask:'', mins:false},
   units:{I:v => fmt(v, 1) + ' A', t:v => v + ' s', V:v => v + ' V', T:v => app.sim.mins ? v/60 + ' min' : v + ' s'},
   cards:CE_CARDS.map(c => [c[0], c[1], c[2] + eNbS2(c[3]), eNbS2(c[4]), c[5]]),

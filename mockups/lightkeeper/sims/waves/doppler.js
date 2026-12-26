@@ -50,7 +50,7 @@ const DP_CARDS = [
   ['All waves', wbS(100, wbW(10, 86, 26, 16, 34, '#E69F00', 4) + wbT(48, 88, 'Light') + '<g transform="translate(100,0)">' + Array.from({length:44}, (_, i) => `<circle cx="${(6 + (i % 11)*7.4 + 4*Math.sin((i % 11)*1.5)).toFixed(1)}" cy="${18 + Math.floor(i/11)*11}" r="2.4" fill="#dbe9ef"/>`).join('') + wbT(42, 88, 'Sound') + '</g><rect x="200" y="12" width="74" height="46" rx="5" fill="#2f7ea6"/><path d="M214 12V58M232 12V58M250 12V58" stroke="#effaff" stroke-width="3"/>' + wbT(237, 88, 'Water')), '<p><b>All waves</b> can be reflected and refracted: water waves, sound, light and every other electromagnetic wave.</p>', '', []]];
 
 wvSec({
-  id:'dop', name:'Doppler, reflection and refraction', icon:'dop',
+  id:'dop', short:'Doppler and waves', half(){ return ['Waves', this.k === 'move' ? 'Graphs' : 'Values']; }, name:'Doppler, reflection and refraction', icon:'dop',
   base:{k:'move', view:'off', u:0, dir:'r', i:40, ord:'ds', lab:true, ms:false, p:52, q:70, mask:'', t0:0},
   units:{u:v => v + ' cm/s', i:v => v + '°'},
   cards:DP_CARDS.map(c => [c[0], '', c[1] + c[2], c[3], c[4]]),
@@ -70,7 +70,7 @@ wvSec({
     if(e === 'down'){ this.hold = near(); return !!this.hold; } if(e === 'up'){ const h = this.hold; this.hold = null; if(h === 'i') renderControls(); return false; } if(e === 'leave') return false; if(!this.hold) return near() ? 'grab' : false;
     if(this.hold === 'i'){ const v = clamp(Math.round(dpDeg(Math.atan2(g.x0 - x, Math.max(1, g.y0 - y)))/10)*10, 0, this.k === 'edge' && this.ord === 'sd' ? 40 : 60); if(v !== this.i){ this.i = v; this.onSet('i'); renderControls(); } } else this[this.hold] = clamp(Math.round((x/W*DP.tank)*4)/4, 6, 84);
     this.draw(); return 'grabbing'; },
-  draw(){ const B = this.drawn(), off = this.view === 'off', mv = this.k === 'move', hide = k => this.mask.includes(k), ts = this.t*DP.slow, low = mv ? Math.round(B*.4) : ePhone() ? 142 : 122, h = off ? B : B - low - 8; drawLab(B, {deco:[], lamps:[]}); this.mz = null;
+  draw(){ const B = this.drawn(), off = this.view === 'off', mv = this.k === 'move', hide = k => this.mask.includes(k), ts = this.t*DP.slow, low = mv ? Math.round(B*.4) : ePhone() ? 142 : 122, h = off ? B : B - low - 8; drawLab(B, {deco:[], lamps:[]}); this.mz = null; this.cutY = off ? 0 : h + 2;
     if(mv){ const r = {x:0, y:0, w:W, h:h - 40, big:true}; ctx.fillStyle = '#c8d2d6'; ctx.fillRect(0, 0, W, h); const X = dpTank(r, {u:this.vel(), t:ts, x:this.place(), fade:this.fade(), a:'A', b:'B'}); dpRule(X, h - 35); this.g = {X}; const m = r.h/2;
       if(this.lab && !hide('f')) for(const [n, x, f, al] of [['A', 6, this.fA(), 'left'], ['B', 84, this.fB(), 'right']]){ const px = al === 'left' ? 10 : W - 10, L = dpL(this.vel(), n); pill(fmt(f, 1) + ' Hz', px, m + 32, {size:16, w:800, align:al, bar:WC.per}); if(!hide('l')) pill(fmt(L, 1) + ' cm', off ? px : al === 'left' ? px + 82 : px - 82, off ? m + 64 : m + 32, {size:16, w:800, align:al, bar:WC.len}); }
       if(this.ms){ this.mz = {X, y0:2, y1:h - 30}; wbCallipers(X, this.p, this.q, 2, h - 36, hide('m') ? '' : fmt(Math.abs(this.q - this.p), 1) + ' cm'); }

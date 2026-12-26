@@ -22,7 +22,7 @@ const IDV_CARDS = [
   ['A straight wire', '', wbS(100, mocP(1, 30) + mocP(0, 204) + mgcL('M80 34H200M80 66H200') + mgcH(188, 34, 0) + mgcH(188, 66, 0) + mgcW(140, 50, 1, 10) + wbA(140, 36, 140, 6, '#fff') + wbA(140, 64, 140, 94, '#fff')), '<p>A voltage is induced in a wire that moves <b>across</b> the field lines.</p><p>If it moves <b>along</b> the lines, it does not cut them, so there is no voltage.</p>', 'Choose Straight wire. Move it both ways.', ['vw', 'mv']]];
 
 eSec({
-  noPlay:false, id:'idv', name:'Induced voltage', icon:'idv', grp:'Magnetism', t:0, max:13, backTo:'Back to the coil',
+  noPlay:false, id:'idv', half:true, name:'Induced voltage', icon:'idv', grp:'Magnetism', t:0, max:13, backTo:'Back to the coil',
   base:{v:'coil', sp:20, N:200, S:1, e:1, mv:'mag', w:'ud', lab:true, mask:''}, units:{},
   cards:IDV_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.go = 0; this.p = this.v === 'coil' ? IV.lim : -1; this.V = 0; this.pk = 0; this.runs = []; }, full(){ return 40; },

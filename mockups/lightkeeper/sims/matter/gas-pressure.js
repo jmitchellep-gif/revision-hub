@@ -12,7 +12,7 @@ const GMP_CARDS = [
   ['Inside and outside', '', wbS(104, '<rect x="134" y="8" width="10" height="84" fill="#ffb03b"/>' + wbA(76, 34, 130, 34, C.orange) + wbA(182, 68, 148, 68, '#56B4E9') + wbT(66, 26, 'Inside') + wbT(214, 60, 'Outside')), '<p>There is gas on both sides of a lid. Each gas pushes on it.</p><p>If the pressures are different, there is a <b>resultant force</b> away from the higher pressure.</p>', 'Choose Lid. Take away some of the gas outside.', ['vw', 'oo']]];
 
 eSec({
-  noPlay:false, id:'gmp', name:'Gas molecules and pressure', icon:'gmp', grp:'Matter', t:0, max:12, backTo:'Back to the gas',
+  noPlay:false, id:'gmp', half:true, name:'Gas molecules and pressure', icon:'gmp', grp:'Matter', t:0, max:12, backTo:'Back to the gas',
   base:{v:'box', n:40, i:40, o:40, side:'r', at:.4, lab:true, mask:'', T0:0}, units:{},
   cards:GMP_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.G = gsNew(this.v === 'one' ? 1 : this.v === 'lid' ? this.i : this.n, this.v === 'lid' ? 150 : GP.w, GP.h, this.v === 'one' ? 5 : 0); this.O = gsNew(this.o, 150, GP.h, 77); this.clock = 0; this.path = []; this.sides = {}; this.runs = {}; this.last = null; if(this.T0) for(let q = 0; q < this.T0; q += .05) this.move(.05); },
