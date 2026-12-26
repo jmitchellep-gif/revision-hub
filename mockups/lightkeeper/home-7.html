@@ -132,6 +132,11 @@ body{background:#07060a}
  .tabs7{flex-direction:row;flex-wrap:wrap}
  .srow{flex-wrap:wrap;gap:12px 16px}.srow>.st7{flex:1 1 26%}.srow>:not(.st7){flex:1 1 100%;min-width:0}
 }
+/* Earth: the rocket pad underneath (rocket.html?home=1); it comes to the front while its task list is open */
+iframe.pad{position:fixed;left:0;top:0;width:100vw;height:100vh;border:0;z-index:0;background:var(--rk-bg3)}
+body.pad .room{background:none}body.pad .room::before,body.pad .stage::before{display:none}
+body.pad-open iframe.pad{z-index:60}
+body.pad .room,body.pad .stage{pointer-events:none}body.pad .stage .hot{pointer-events:auto}
 </style></head><body>
 <div class="room"><div class="stage" id="stage">
  <iframe class="sky" id="sky" src="map.html?bg=1&amp;win=1" tabindex="-1" title=""></iframe>
@@ -150,16 +155,24 @@ body{background:#07060a}
 const {esc,ic}=HK;
 const LAUNCHED=/[?&]launched=1/.test(location.search),EARTH=!LAUNCHED&&!/[?&]scene=deck/.test(location.search),DRIVE=(location.search.match(/[?&]drive=(\d)/)||[])[1]||0;
 /* each plinth's own geometry in the scene image: x, top of the bell jar, top of the capital, plaque centre, foot, perspective scale */
-const GEO=EARTH?[[441,497,552,587,685,1.12],[515,495,546,581,670,1.04],[589,492,541,574,660,.98],[663,491,536,568,650,.94],[739,490,533,564,642,.92],[816,489,531,561,637,.9],[892,489,530,560,635,.9],[970,488,529,560,635,.9]]
+/* Earth (John, 26 Dec): the rocket pad is Home's picture (rocket.html?home=1 underneath, drawn to the same scale); the plinths stand in a row right of the tower */
+const GEO=EARTH?[0,1,2,3,4,5,6,7].map(i=>[830+53*i,540,578,600,628,.78])
  :[[314,428,505,562,638,1.18],[409,428,497,553,618,1.09],[513,428,492,546,604,1.03],[618,428,490,543,597,1],[726,428,490,543,597,1],[832,428,492,546,604,1.03],[936,428,497,553,618,1.09],[1030,428,505,562,638,1.18]];
 const PX=GEO.map(g=>g[0]);
 /* launched but the shutters are still closed: no view through the window yet */
 if(LAUNCHED&&window.LK_STUDENT&&LK_STUDENT.student&&!LK_STUDENT.shutters){const k=document.getElementById("sky");if(k)k.style.visibility="hidden"}
-if(EARTH){const R=document.querySelector(".rm");R.src="img/home/earth-night-v1.jpg";const k=document.getElementById("sky");if(k)k.remove();
- const st=document.getElementById("stage");st.querySelector('[data-door="plan"]').remove();
- const w=st.querySelector('[data-door="galaxy"]');w.classList.remove("win");Object.assign(w.style,{left:"360px",top:"60px",width:"420px",height:"260px"});w.setAttribute("aria-label","Your galaxy, seen from Earth: open the map");w.querySelector(".hl").textContent="Your galaxy · seen from Earth";
- const sh=st.querySelector('[data-door="shelf"]');Object.assign(sh.style,{left:"1236px",top:"250px",width:"108px",height:"440px"});sh.setAttribute("aria-label","Field cabin: collection and tools");
- st.insertAdjacentHTML("beforeend",`<button class="hot" data-door="galaxy" style="left:990px;top:400px;width:110px;height:300px" aria-label="Telescope: the grainy view of your galaxy"><span class="hl">Telescope · your galaxy</span></button><button class="hot" data-door="rocket" style="left:850px;top:360px;width:90px;height:120px" aria-label="Your rocket: the build view"><span class="hl">Your rocket</span></button>`)}
+if(EARTH){document.querySelector(".rm").remove();const k=document.getElementById("sky");if(k)k.remove();document.body.classList.add("pad");
+ const st=document.getElementById("stage");st.querySelectorAll('[data-door="plan"],[data-door="galaxy"],[data-door="shelf"]').forEach(x=>x.remove());
+ /* the pad picture: the rocket (click it for the task list), the tower, a small galaxy in the sky (not clickable), a telescope that opens the Map */
+ document.body.insertAdjacentHTML("afterbegin",'<iframe class="pad" id="pad" src="rocket.html?home=1" title="Your rocket on the launch pad"></iframe>');
+ st.insertAdjacentHTML("beforeend",`<button class="hot" data-door="galaxy" style="left:1226px;top:520px;width:104px;height:120px" aria-label="Telescope: open the Map"><span class="hl">Map</span></button>`);
+ /* #rocket (from a next step or a link) opens the task list in place */
+ const padOpen=()=>{const f=document.getElementById("pad");f.contentWindow.postMessage({rocketOpen:true},location.origin);history.replaceState(null,"",location.pathname+location.search)};
+ addEventListener("hashchange",()=>{if(location.hash==="#rocket")padOpen()});
+ addEventListener("message",e=>{if(e.origin!==location.origin||!e.data)return;const d=e.data;
+  if(d.rocketReady){padFit();if(location.hash==="#rocket")padOpen()}
+  if(d.rocketOpen!==undefined)document.body.classList.toggle("pad-open",!!d.rocketOpen);
+  if(d.rocketHome==="galaxy")show("galaxy")})}
 else document.getElementById("sky").src="map.html?bg=1&win=1"+(LAUNCHED?"&drive="+DRIVE:"&see=1");
 /* plinths (John 16 Dec, mock for review): artefact = topic content complete; the light above = share of the topic's stars that are Bright, one colour;
    gems along the front = the topic's sim labs, one gem per lab: dark = not started, half-lit = started, glowing = 10/10. No sim = no gems. Demo data (best score of 10, null = not started). */
@@ -169,7 +182,8 @@ if(window.LK_STUDENT&&LK_STUDENT.home)LABS=LK_STUDENT.home.labs;
 const gemT=l=>!l.length?"no lab yet":l[0]==null?"lab not tried":l[0]===10?"lab at 10/10":"lab best "+l[0]+"/10";
 const gems=l=>l.length?`<span class="gems">${l.map(x=>`<i class="gem ${x===10?"on":x!=null?"half":""}"></i>`).join("")}</span>`:"";
 const ART=["hammer-feather","tesla-coil","galileo-telescope","heat-shield","depth-gauge","lodestone-compass","curie-notebook","golden-record"];
-let S=1,X=0;
+let S=1,X=0,STG=null;
+const padFit=()=>{const f=document.getElementById("pad");if(f&&STG&&f.contentWindow)f.contentWindow.postMessage({stage:STG},location.origin)};
 function fit(){{const rm=document.querySelector(".rm");if(rm)document.querySelector(".room").style.setProperty("--roombg",`url("${rm.getAttribute("src")}")`)}const r=document.querySelector(".room"),W=r.clientWidth,H=r.clientHeight,lw=W<1300?330:Math.min(380,W*.26);
  S=Math.min(H/756,(W-lw-46)/1031);
  /* Earth scene: plinth plaques and gems sit low (~628px of 756), so on short screens zoom in (sky crops) until they clear the floor strip */
@@ -178,11 +192,14 @@ function fit(){{const rm=document.querySelector(".rm");if(rm)document.querySelec
  /* fill the window's height when the plinth row still fits right of the left column (no dark band above the scene) */
  if(!EARTH&&S<H/756){const S2=H/756,X2=Math.max(W-1344*S2,lw+24-262*S2);if(X2+1050*S2<=W-8){S=S2;X=X2}}
  /* when zoomed, keep the first plinth clear of the left column (the cabin side may crop) */
- if(EARTH)X=Math.max(X,lw+24-(GEO[0][0]-56)*S);const Y=H-756*S;
- document.getElementById("stage").style.transform=`translate(${X}px,${Y}px) scale(${S})`;
+ /* Earth: the telescope ends just left of the Demo tab; the rocket then clears the left column */
+ if(EARTH)X=W-60-1330*S;const Y=H-756*S;
+ document.getElementById("stage").style.transform=`translate(${X}px,${Y}px) scale(${S})`;STG=[S,X,Y+r.getBoundingClientRect().top];padFit();
  const ui=document.getElementById("ui");ui.style.setProperty("--lw",lw+"px");
  /* the strip sits on the floor between the left column and the lectern */
- const sx=Math.max(0,X+262*S-lw-30),ex=X+1050*S-lw-30;ui.style.setProperty("--sx",sx+"px");ui.style.setProperty("--sw",Math.max(420,ex-sx)+"px")}
+ const sx=Math.max(0,X+262*S-lw-30),ex=X+1050*S-lw-30;ui.style.setProperty("--sx",sx+"px");ui.style.setProperty("--sw",Math.max(420,ex-sx)+"px");
+ /* Earth: the strip keeps its full width under the pad, starting at the left column */
+ if(EARTH){ui.style.setProperty("--sx","0px");ui.style.setProperty("--sw",Math.min(W-lw-90,760)+"px")}}
 function plinths(){document.getElementById("plinths").innerHTML=HK.TOPICS.map((t,i)=>{const f=t.total?t.lit/t.total:0,full=LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact),fd=t.stars.filter(s=>s.fading).length;
  return `<button class="hot pl" data-door="topic" data-t="${t.i}" style="left:${GEO[i][0]-42}px;top:${GEO[i][1]-10}px;height:${GEO[i][4]-GEO[i][1]+10}px;--s:${GEO[i][5]};--cap:${GEO[i][2]-GEO[i][1]+10}px;--mid:${GEO[i][3]-GEO[i][1]+10}px" aria-label="${esc(t.n)}: ${t.lit} of ${t.total} lit">
   ${full?`<img class="obj" src="img/artefacts/${ART[i]}.png" alt="">`:""}
@@ -235,23 +252,23 @@ function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Bui
  const shelf=(set,name)=>{const xs=SL.filter(x=>x.set===set);let nx=true;const n=xs.filter(has).length,nx1=xs.find(x=>!has(x));
   return `<div class="shelf7"><h3>${name} <span>${n} of ${xs.length}${nx1?" · Next: "+esc(need(nx1)):""}</span></h3><div class="row">${xs.map(x=>{const g=has(x),f=!g&&nx;if(f)nx=false;return slot(x,f)}).join("")}</div></div>`};
  const nm=MOS.filter(m=>m.got).length;
- return `<button class="btn back" data-door="close">${ic("back",18)}${EARTH?"Back to Earth":"Back to the room"}</button><h2>Collection and tools</h2>
+ return `<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><h2>Collection and tools</h2>
  <div class="shelf7" style="flex:.8"><h3>Tools</h3><div class="row">${[["calc","Calculator","Fractions, powers and roots as written"],["paper","Equations","Pearson's list, words and symbols"],["book","Specification","Every point, with your ratings"]].map(([i,n,d],k)=>`<button class="it tool" data-tool-open="${k}">${ic(i,26)}${n}<span>${d}</span></button>`).join("")}</div></div>
  <div class="cgrid">${shelf("book","Books")}${shelf("artefact","Artefacts")}${shelf("image","Space images")}${shelf("rocketry","Rocketry")}</div>
  <div class="shelf7"><h3>Moments <span>${nm} of ${MOS.length}${(m=>m?" · Next: "+esc(m.earn):"")(MOS.find(m=>!m.got))}</span></h3><div class="row">${MOS.map(m=>m.got?`<button class="it card" data-moment="${m.id}" title="${esc(m.n)}"><img src="${esc(m.pic)}" alt="${esc(m.n)}"></button>`:`<span class="it lock" title="${esc(m.earn)}">?</span>`).join("")}</div></div>`}
 let VIEW=null;
 function show(v,t){VIEW=v;const g=document.getElementById("gview"),c=document.getElementById("cview");
- if(v==="galaxy"){g.innerHTML=`<button class="btn back" data-door="close">${ic("back",18)}${EARTH?"Back to Earth":"Back to the room"}</button><iframe src="${LAUNCHED?"map.html":"chart.html"}${t?"#topic-"+t:""}" title="${LAUNCHED?"Your galaxy":"Your star chart"}"></iframe>`}
+ if(v==="galaxy"){g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe src="${LAUNCHED?"map.html":"chart.html"}${t?"#topic-"+t:""}" title="${LAUNCHED?"Your galaxy":"Your star chart"}"></iframe>`}
  g.classList.toggle("open",v==="galaxy");g.classList.toggle("chart",!LAUNCHED);c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(!VIEW)g.innerHTML=""},600)}
 document.addEventListener("click",e=>{const d=e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;if(k==="scope")window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used("scope");
-  if(k==="close")show(null);else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic")show("galaxy",d.dataset.t);else if(k==="plan"){if(window.LK_STUDENT&&LK_STUDENT.planURL)location.href=LK_STUDENT.planURL;else HKP.open()}else if(k==="rocket")location.href="rocket.html";return}
+  if(k==="close"){const f=document.querySelector("#gview iframe");try{if(d.closest("#gview")&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic"){if(EARTH){const i=+d.dataset.t-1,t=HK.TOPICS[i];if(t&&LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact))location.href="artefact.html?a="+ART[i]}else show("galaxy",d.dataset.t)}else if(k==="plan"){if(window.LK_STUDENT&&LK_STUDENT.planURL)location.href=LK_STUDENT.planURL;else HKP.open()}else if(k==="rocket"){if(EARTH)document.getElementById("pad").contentWindow.postMessage({rocketOpen:true},location.origin);else location.href="rocket.html"}return}
  const to=e.target.closest("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
  const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-home7-tab",TAB)}catch(x){}render();return}
  const gl=e.target.closest("[data-go]");if(gl){location.href=gl.dataset.go;return}
  /* a moment: its quote card, with Watch again; one with no quote yet plays straight away */
  const mo=e.target.closest("[data-moment]");if(mo){const m=LK_MOMENTS.list().find(x=>x.id===mo.dataset.moment);if(m.quote)LK_MOMENTS.card(m.id,{again:m.again});else location.href=m.again;return}
  const it=e.target.closest("[data-item]");if(it)HK.uc(it.dataset.item.replace(/^./,c=>c.toUpperCase()))});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW&&!document.querySelector(".qk-ov,.pbd-ov"))show(null)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW&&!document.querySelector(".qk-ov,.pbd-ov")){const f=document.querySelector("#gview iframe");try{if(VIEW==="galaxy"&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}});
 /* back from watching a moment again: the Collection; otherwise a big moment just reached plays now */
 if(location.hash==="#collection")show("shelf");else if(window.LK_MOMENTS&&LK_STUDENT&&LK_STUDENT.student){const nx=LK_MOMENTS.next();if(nx)location.replace(nx.play)}
 HK.openTopic=t=>show("galaxy",t);HK.on(render);addEventListener("resize",render);

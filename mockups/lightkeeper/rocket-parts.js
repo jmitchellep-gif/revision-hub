@@ -16,7 +16,7 @@ window.LK_PARTS = [
   { n: 9,  key: 'long',    id: '15', task: 'Mark a longer answer',      d: 'Mark an answer worth 5 marks or more against its mark scheme', place: 'exams', go: '#exams', word: 'Exams', group: 'Revision' },
   { n: 10, key: 'fix',     id: '12', task: 'Put a lost mark right',     d: 'Go back to a question you lost marks on and put it right', place: 'results', go: '#results', word: 'My results', group: 'Revision' },
   { n: 11, key: 'diag',    id: '14', task: 'A diagnostic test',         d: 'Finish a diagnostic test in any topic or the core skills', place: 'map', go: '#map', word: 'the Map', group: 'Revision' },
-  { n: 12, key: 'rateall', id: '4',  task: 'Rate every topic',          d: 'Rate every topic for confidence. “Not started yet” counts for a whole topic', place: 'confidence', go: '#results/conf/1', word: 'Confidence', group: 'Revision' },
+  { n: 12, key: 'rateall', id: '4',  task: 'Rate every topic',          d: 'Rate every topic for confidence. “Topic not started” counts for a whole topic', place: 'confidence', go: '#results/conf/1', word: 'Confidence', group: 'Revision' },
   { n: 13, key: 'main',    id: '5',  task: 'A main-sequence star',      d: 'Score 9 or 10 on a Star check or simulation check', place: 'map', go: '#map', word: 'the Map', group: 'Revision' },
   { n: 14, key: 'marks30', id: '6',  task: '30 exam marks',             d: 'Earn 30 marks on exam questions', place: 'exams', go: '#exams', word: 'Exams', group: 'Revision' },
   { n: 15, key: 'paper',   id: '11', task: 'Topic review or paper', d: 'Finish a topic review or a timed paper', place: 'exams', go: '#exams', word: 'Exams', group: 'Revision' }

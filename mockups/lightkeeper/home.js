@@ -82,7 +82,7 @@ function pick(i){const x=Q.splice(i,1)[0];Q.unshift(x);fire()}
 /* the main button opens the real task (full check, 22 Dec: no made-up results on Home) */
 function taskHref(s){const slug=s.t&&window.LK_TOPIC_PAGES?LK_TOPIC_PAGES[s.t]:null;
  if(s.kind==="Core skill builder")return "skills/index.html";
- if(s.kind==="Rocket")return "rocket.html";
+ if(s.kind==="Rocket")return "home-7.html#rocket";   // before launch the rocket is on Home: #rocket opens its task list
  if(!slug)return null;
  if(s.kind==="Exam questions"&&s.star)return `topic/${slug}.html#${s.star}/exam`;
  /* a star's Star check is in its simulation where a lab section covers it (John, 24 Dec); quick checks, rating checks and stars with no lab use the question page */

@@ -309,6 +309,8 @@ cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.
 cv.addEventListener("wheel",e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:.87,e.clientX-b.left,e.clientY-b.top)},{passive:false});
 document.getElementById("zin").onclick=()=>zoomAt(1.35);document.getElementById("zout").onclick=()=>zoomAt(1/1.35);
 document.getElementById("homeb").onclick=()=>{userMoved=false;FOC=-1;home()};
+/* Home's back button steps back once: from a zoomed or opened arm to the whole galaxy, and only then out (John, 26 Dec) */
+window.LK_BACK=()=>{if(FOC>=0||userMoved){userMoved=false;FOC=-1;home();return true}return false};
 addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("button"))return;if(e.key==="+"||e.key==="=")zoomAt(1.25);else if(e.key==="-")zoomAt(.8);else if(e.key==="0"||e.key==="Escape"){userMoved=false;FOC=-1;home()}});
 function focusHash(){const m=location.hash.match(/topic-(\d)/);if(m)focusOn(+m[1]-1)}
 addEventListener("hashchange",focusHash);setTimeout(focusHash,50);

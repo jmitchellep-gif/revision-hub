@@ -322,3 +322,7 @@ body.rm *{transition:none!important;animation:none!important}
 .modal.uc h2{margin:0;font-size:1.5rem;line-height:1.25}
 .modal.uc .mfoot{border-top:0;padding:0 24px 20px}
 .pick-l{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}.pick-l a{display:flex;align-items:center;min-height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;color:var(--ink);text-decoration:none;font-size:16px}.pick-l a:hover,.pick-l a:focus-visible{border-color:var(--info);background:var(--free)}
+
+/* ONE back button on every full-picture story page (John, 26 Dec): top left, the same size and look, saying where it goes */
+.btn.bk{position:fixed;left:18px;top:14px;z-index:70;min-height:48px;padding:0 18px 0 12px;gap:8px;border-radius:24px;background:rgba(8,12,28,.88);border:1px solid var(--edge2);color:var(--ink);font:700 1rem var(--font-body);white-space:nowrap;text-decoration:none;backdrop-filter:blur(6px)}
+.btn.bk:hover{background:rgba(24,32,64,.95)}.btn.bk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}

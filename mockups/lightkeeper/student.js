@@ -130,7 +130,8 @@ if(S){
   if(me){let m=0;(me.results||[]).forEach(r=>{const k=r.kind||"";if(/check$/i.test(k)&&r.got>0)f.push("star");if(/check$/i.test(k)&&r.of===10&&r.got>=9)f.push("main");
     if(k==="Exam question"){f.push("exam");m+=+r.got||0;if(r.of>=5)f.push("long")}if(/review|paper/i.test(k))f.push("paper");if(/diagnostic/i.test(k))f.push("diag")});if(m>=30)f.push("marks30");
    if(Object.keys(me.learned||{}).length)f.push("learn");
-   const rt=me.ratings||{};if(ST.length&&ST.every(x=>rt[x.id]))f.push("rateall");if([1,2,3,4,5,6,7,8].some(t=>{const a=ST.filter(x=>x.t===t);return a.length&&a.every(x=>rt[x.id])}))f.push("rate1")}
+   /* a topic is rated when every key idea has a rating, or Covered in school says "Topic not started" */
+   const rt=me.ratings||{},sc=me.school||{},done=t=>{const a=ST.filter(x=>x.t===t);return a.length&&(sc[t]&&sc[t].none||a.every(x=>rt[x.id]))};if([1,2,3,4,5,6,7,8].every(done))f.push("rateall");if([1,2,3,4,5,6,7,8].some(done))f.push("rate1")}
   }catch(e){}return f.map(k=>USE_PART[k])})();
  /* the made-up students' parts agree with what each has done (stars, ratings, labs and exam work as in LABBEST and exam below):
     Ella 4, Chloe 13 (no mind map and blurt, no topic review yet, so the demo can finish her rocket), Leo and Maya launched */
