@@ -53,7 +53,7 @@ a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padd
     START = d;
     if (READY) begin();
   }
-  function begin() { SENT = true; tell({ type: 'start', data: { student: START.student, ratings: START.ratings, rated: START.rated, set: START.set, results: START.results, skills: START.skills, core: START.core, tests: START.tests, learned: START.learned, lost: START.lost, off: START.off, aside: START.aside, exams: START.exams, kept: START.kept, now: START.now } }); }
+  function begin() { SENT = true; tell({ type: 'start', data: { student: START.student, ratings: START.ratings, rated: START.rated, set: START.set, results: START.results, skills: START.skills, core: START.core, tests: START.tests, learned: START.learned, lost: START.lost, flags: START.flags, off: START.off, aside: START.aside, exams: START.exams, kept: START.kept, now: START.now } }); }
   function tell(msg) { var f = document.getElementById('site'); if (f) { msg.cosmos = 1; msg.who = START.student.key; f.contentWindow.postMessage(msg, ORIGIN); } }
   window.addEventListener('message', function (e) {
     var f = document.getElementById('site');

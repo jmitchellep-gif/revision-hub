@@ -66,6 +66,10 @@ const { chromium } = require('playwright'), assert = require('assert');
   }, 2); assert.equal(r[0].what, 'Exam question'); assert.equal(r[1].what, 'Lost marks'); assert.ok(p.context().pages().length === 1);
   await step('back to the student site', async () => { await f().click('#homeLink'); await home(); }, 0); assert.match(f().url(), /student\/dashboard/); assert.equal(await ev(() => Stu.exams().of > 0), true); await same('after an exam question'); ok('an exam question is saved once, opens in the same tab, and counts on the student site');
 
+  /* questions to come back to: sent when something changes, not each time the list is written */
+  const F0 = { part: 'IG-PH-1P-2001-Q3ciii', star: 'S51', by: 'student', t: Date.now(), who: 'hub', got: 1, of: 4, done: null }, fl = l => ev(x => localStorage.setItem('lk-flags', JSON.stringify(x)), l);
+  r = await step('flagged', () => fl([F0]), 1); assert.equal(r[0].what, 'Come back to'); await step('written again', () => fl([F0]), 0); await step('cleared', () => fl([{ ...F0, done: F0.t + 5 }]), 1);
+  await ev(() => { Stu.mine.noTest = { 2: 5 }; Stu.save(); }); await f().goto(D); await home(); await W(1500); await wipe(); await again(); assert.deepEqual(await ev(() => JSON.parse(localStorage.getItem('lk-flags'))), [{ ...F0, done: F0.t + 5 }]); assert.deepEqual(await ev(() => Stu.mine.noTest), { 2: 5 }); ok('questions to come back to, and a skipped diagnostic test, come back');
   /* a paper: its rows as topic-views.js saves them, one for the website's marks and one for the student's */
   const t0 = Date.now(); r = await step('paper', () => ev(t => { const l = JSON.parse(localStorage.getItem('lk-rad-results') || '[]'); l.push({ id: 'pp-' + t.toString(36) + '-S51a', t, star: 'S51', kind: 'Topic review', part: 'Paper RAD-1 timed', auto: true, got: 14, of: 16, parts: [['P7.1a', 8, 9], ['P7.1b', 6, 7]] }, { id: 'pp-' + t.toString(36) + '-S52s', t, star: 'S52', kind: 'Topic review', part: 'Paper RAD-1 timed', auto: false, got: 10, of: 16, parts: [['P7.2a', 10, 16]] });
     localStorage.setItem('lk-rad-results', JSON.stringify(l)); }, t0), 2);

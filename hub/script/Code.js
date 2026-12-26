@@ -143,7 +143,7 @@ function examResults_(withParts, marks) {
   return out;
 }
 
-function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], core: [], profile: {}, set: {}, targets: [], tests: {}, learned: [], lost: {}, off: {}, last: 0, end: '' }; }
+function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], core: [], profile: {}, set: {}, targets: [], tests: {}, learned: [], lost: {}, off: {}, flags: {}, last: 0, end: '' }; }
 
 /** The star an old id belongs to now: S54 became part of S52. */
 function starNow_(id) { return COSMOS_JOINED[id] || id; }
@@ -158,7 +158,7 @@ function starFor_(id, student) { id = starNow_(String(id)); return COSMOS_STARS.
 function apply_(u, r) {
   var t = ms_(r[3]), what = String(r[4]), extra = {};
   if (r[12]) try { extra = JSON.parse(r[12]); } catch (e) { extra = {}; }
-  if (t > u.last && what !== 'Test date' && what !== 'Lost marks' && what !== 'Not counted') u.last = t;     // noting a test or a reason isn't work
+  if (t > u.last && what !== 'Test date' && what !== 'Lost marks' && what !== 'Not counted' && what !== 'Come back to') u.last = t;     // noting a test, a reason or a flag isn't work
   if (what === 'Rating') {
     list_(r[6]).forEach(function (p) {
       if (u.rated[p] > t) return;
@@ -178,6 +178,8 @@ function apply_(u, r) {
     u.learned.push({ id: String(r[1]), t: t, star: starNow_(String(r[5])) });
   } else if (what === 'Lost marks') {
     (extra.lost || []).forEach(function (a) { var said = u.lost[a[0]]; if (!said || !(said.t > t)) u.lost[a[0]] = { t: t, star: starNow_(a[1]), why: a[2], by: a[3], fix: a[4] || '' }; });
+  } else if (what === 'Come back to') {
+    (extra.flags || []).forEach(function (a) { var had = u.flags[a[0]]; if (!had || !(had.at > t)) u.flags[a[0]] = { at: t, star: starNow_(a[1]), by: a[2], t: a[3], got: a[4], of: a[5], done: a[6] || null }; });
   } else if (what === 'Not counted') {
     if (!u.off[extra.sit] || !(u.off[extra.sit].t > t)) u.off[extra.sit] = { t: t, off: extra.off === true };
   } else if (SKILL_KINDS.indexOf(what) >= 0) {
@@ -429,6 +431,7 @@ function start_(s, u, exams, site, readOnly, plan) {
   out.skills = u.skills || [];
   out.core = u.core;
   out.learned = u.learned;
+  out.flags = Object.keys(u.flags).map(function (k) { var x = u.flags[k]; return { part: k, star: x.star, by: x.by, t: x.t, got: x.got, of: x.of, done: x.done, at: x.at }; });     // its being here also tells the website this script can keep them
   out.lost = Object.keys(u.lost).map(function (k) { var x = u.lost[k]; return { part: k, star: x.star, why: x.why, by: x.by, fix: x.fix, t: x.t }; });
   out.tests = Object.keys(u.tests).map(function (k) { var x = u.tests[k]; return { id: k, topic: x.topic, date: x.date, t: x.t, gone: x.gone }; });     // past ones too
   out.exams = exams;
@@ -502,7 +505,7 @@ function saveKept_(plans, email, now) {
     var find = function (sh) { var n = sh ? sh.getLastRow() : 1, l = n > 1 ? sh.getRange(2, 1, n - 1, 1).getValues() : []; for (var i = 0; i < l.length; i++) if (low_(l[i][0]) === email) return i + 2; return 0; };
     var put = function (sh, at, old) {
       var o = keptParts_(old), last = 0;
-      changes.forEach(function (c) { Object.keys(c[0]).slice(0, 40).forEach(function (k) { if (!/^[a-z]{1,20}$/.test(k) || o.t[k] > c[1]) return; o.t[k] = c[1]; if (c[0][k] === null) delete o.v[k]; else o.v[k] = c[0][k]; }); });
+      changes.forEach(function (c) { Object.keys(c[0]).slice(0, 40).forEach(function (k) { if (!/^[a-zA-Z]{1,20}$/.test(k) || o.t[k] > c[1]) return; o.t[k] = c[1]; if (c[0][k] === null) delete o.v[k]; else o.v[k] = c[0][k]; }); });
       Object.keys(o.t).forEach(function (k) { last = Math.max(last, Number(o.t[k]) || 0); });
       var s = JSON.stringify(o); if (s.length > KEPT_CELL) throw new Error('too long for one cell');
       sh.getRange(at, 1, 1, 3).setValues([[email, new Date(last), s]]);
@@ -732,6 +735,20 @@ function row_(e, student, now) {
     });
     if (!lost.length) return null;
     row[4] = 'Lost marks'; row[12] = JSON.stringify({ lost: lost });
+    return row;
+  }
+  // exam questions to come back to (John, 26 Dec): flagged by the website after a poor mark, or by the student. done: when it was cleared. One row for everything flagged together; the newest counts for each part
+  if (e.type === 'flag') {
+    var mine = {}, flags = [], now = Date.now(), mark = function (x) { return typeof x === 'number' && x >= 0 && x <= 200; }, day = function (x) { return typeof x === 'number' && x > 1.7e12 && x < now + 864e5; };
+    COSMOS_STARS.forEach(function (s) { if (!s.route || s.route === student.route) mine[s.id] = 1; });
+    (Array.isArray(e.list) ? e.list : []).slice(0, 60).forEach(function (x) {
+      var on = x && starNow_(String(x.star));
+      if (!x || mine[on] !== 1 || !/^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,60}$/.test(String(x.part)) || !day(x.t) || x.done != null && !day(x.done)) return;
+      var marked = mark(x.got) && mark(x.of) && x.got <= x.of;      // a question flagged before it is answered has no marks yet
+      flags.push([String(x.part), on, x.by === 'site' ? 'site' : 'student', x.t, marked ? x.got : null, marked ? x.of : null].concat(x.done || []));
+    });
+    if (!flags.length) return null;
+    row[4] = 'Come back to'; row[12] = JSON.stringify({ flags: flags });
     return row;
   }
   // a paper the student hadn't finished, set aside so that it doesn't count, or put back. A sitting is the start of its rows' ids. Nothing is changed or deleted: the newest row wins

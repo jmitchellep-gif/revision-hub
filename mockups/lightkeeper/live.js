@@ -112,6 +112,12 @@
       parse(old, []).forEach(function (x) { if ((x.why || x.fix) && !says[x.part]) news.push({ part: x.part, star: x.star, why: '', by: 'student', fix: '' }); });
       news = news.filter(function (x) { return onRoute(x.star); });
       if (KEEP_REASONS) for (var i = 0; i < news.length; i += 60) ev.push({ id: uid(), t: t, type: 'lost', list: news.slice(i, i + 60) });
+    } else if (k === 'lk-flags') {
+      // exam questions to come back to: [{part, star, by: 'site' or 'student', t, got, of, done: when it was cleared, or null}]. Only what changed is sent; a script too old to keep them leaves them for this visit
+      var was = {}, flag = function (x) { return { part: x.part, star: x.star, by: x.by === 'site' ? 'site' : 'student', t: x.t, got: x.got == null ? null : x.got, of: x.of == null ? null : x.of, done: x.done || null }; }, put1 = [];
+      parse(old, []).forEach(function (x) { was[x.part] = JSON.stringify(flag(x)); });
+      parse(v, []).forEach(function (x) { if (x && x.part && was[x.part] !== JSON.stringify(flag(x)) && onRoute(x.star)) put1.push(flag(x)); });
+      if ((meta() || {}).flags) for (var n = 0; n < put1.length; n += 60) ev.push({ id: uid(), t: t, type: 'flag', list: put1.slice(n, n + 60) });
     } else if (k === 'lk-not-counted') {
       // papers set aside as not finished: {sitting: true}, a sitting being the start of its rows' ids ("pp-..."). Left out = counts again
       var a0 = parse(old, {}), a1 = parse(v, {});
@@ -287,6 +293,7 @@
     return { now: Number(d.now), off: off, aside: rows(d.aside), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), core: rows(d.core), exams: rows(d.exams), tests: tests(d.tests), kept: d.kept ? parse(String(d.kept.s).replace(/[<>]/g, ''), {}) : null,
       learned: (Array.isArray(d.learned) ? d.learned : []).map(function (x) { return { id: txt(x.id), star: starNow(txt(x.star)), t: Number(x.t) }; }).filter(function (x) { return /^[SK]\d+$/.test(x.star) && x.t > 0; }),
       lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), by: x.by === 'site' ? 'site' : 'student', fix: txt(x.fix), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
+      flags: Array.isArray(d.flags) ? d.flags.map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), by: x.by === 'site' ? 'site' : 'student', t: Number(x.t) || 0, got: x.got == null ? null : Number(x.got), of: x.of == null ? null : Number(x.of), done: Number(x.done) || null, at: Number(x.at) || 0 }; }).filter(function (x) { return x.part; }) : null,
       student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false } };
   }
 
@@ -298,7 +305,7 @@
     gone.forEach(raw.del);
     if (other) del0.call(LS, 'physlabs.shared.who');           // the initials the last student typed into a lab
     var skew = d.now > 0 ? d.now - Date.now() : 0;             // a laptop whose clock is wrong still saves the right time
-    raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin, skew: Math.abs(skew) > 120000 ? skew : 0, keeps: !!d.kept, aside: !!d.off }));
+    raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin, skew: Math.abs(skew) > 120000 ? skew : 0, keeps: !!d.kept, aside: !!d.off, flags: !!d.flags }));
     list('queue').forEach(function (e) { e.tab = tab(); keep('queue', e); });      // left by a tab that closed: this one sends it now (twice does no harm)
     list('refused').forEach(function (e) { e.tab = tab(); if (keep('queue', e)) drop('refused', e.id); });
     // the planner and half-finished quizzes: whatever is newer than this tab last had, for hub.js to put in place
@@ -313,13 +320,14 @@
     raw.set('hub:cs-kept', JSON.stringify(newer)); raw.set('hub:cs-kept-at', JSON.stringify(at));
     var rate = d.ratings, res = d.results.concat(d.aside), off = d.off || {}, skills = (d.skills || []).slice(), core = d.core.slice(), st = d.student, have = {}, tests = {};
     d.tests.forEach(function (x) { tests[x.id] = x; });
-    var lost = {}; d.lost.forEach(function (x) { lost[x.part] = x; });
+    var lost = {}, flags = {}; d.lost.forEach(function (x) { lost[x.part] = x; }); (d.flags || []).forEach(function (x) { flags[x.part] = x; });
     var learned = d.learned.slice(); learned.forEach(function (x) { have[x.id] = 1; });
     res.concat(skills, core).forEach(function (r) { have[r.id] = 1; });
     list('queue').forEach(function (e) {           // work not yet in the Sheet still counts on this screen, unless the Sheet has newer
       if (e.type === 'rating') e.pts.forEach(function (p) { if (d.rated[p] > e.t) return; if (e.level) rate[p] = e.level; else delete rate[p]; });
       else if (e.type === 'result' && !have[e.id]) { e.star = starNow(e.star); (/^Skill /.test(e.kind) ? skills : isCore(e.star) ? core : res).push(e); }
       else if (e.type === 'lesson') { if (!have[e.id]) learned.push({ id: e.id, star: starNow(e.star), t: e.t }); }
+      else if (e.type === 'flag') (e.list || []).forEach(function (x) { if (!flags[x.part] || !(flags[x.part].at > e.t)) flags[x.part] = Object.assign({}, x, { star: starNow(x.star), at: e.t }); });
       else if (e.type === 'lost') (e.list || []).forEach(function (x) { if (!lost[x.part] || !(lost[x.part].t > e.t)) lost[x.part] = { part: x.part, star: starNow(x.star), why: x.why, by: x.by, fix: x.fix, t: e.t }; });
       else if (e.type === 'off') { if (!off[e.sit] || !(off[e.sit].t > e.t)) off[e.sit] = { t: e.t, off: e.off === true }; }
       else if (e.type === 'test') { if (!tests[e.test] || !(tests[e.test].t > e.t)) tests[e.test] = { id: e.test, topic: e.topic, date: e.date, t: e.t, gone: e.gone === true }; }
@@ -340,6 +348,7 @@
     core.forEach(function (r) { r.who = 'hub'; });      // the skills pages and the student site keep a name with these
     if (core.length) raw.set('hub:lk-skills-results', JSON.stringify(skills.concat(core).sort(function (a, b) { return a.t - b.t; })));
     raw.set('hub:lk-learned', JSON.stringify(learned.sort(function (a, b) { return a.t - b.t; })));
+    if (d.flags) raw.set('hub:lk-flags', JSON.stringify(Object.keys(flags).map(function (p) { var x = flags[p]; return { part: p, star: x.star, by: x.by, t: x.t, who: 'hub', got: x.got, of: x.of, done: x.done }; })));
     raw.set('hub:lk-lost', JSON.stringify(Object.keys(lost).map(function (p) { lost[p].who = 'hub'; return lost[p]; })));
     raw.set('hub:lk-tests', JSON.stringify(Object.keys(tests).filter(function (i) { return !tests[i].gone; }).map(function (i) { return { id: i, topic: tests[i].topic, date: tests[i].date }; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })));
     raw.set('hub:lk-rate5', JSON.stringify(rate));

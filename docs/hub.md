@@ -86,6 +86,8 @@ Switched on, 25 Dec 2026 (`KEEP_REASONS` in `live.js`).
 - **What happens:** `live.js` moves the paper's rows from `lk-<topic>-results` to `lk-set-aside`, so no page has to leave them out itself. In `lk-papers` it stays, with `aside: true` and `counts: false`. Stars, averages, core skills and the teacher view all leave it out.
 - **In the Sheet** it is one `Not counted` row, `{"sit": ..., "off": true}`. The newest row for a sitting wins. The paper's own rows are never changed or deleted. Teachers' exams can't be set aside.
 
+**Questions to come back to** (John, 26 Dec: "we flag an exam question they've done poorly on ... or even where a student chooses to flag a question they want to revisit later"): `lk-flags` is a list with one entry for each exam part, `{part, star, by: "site" or "student", t, who, got, of, done}`. `t` is when it was flagged and `done` when it was cleared, or null. `got` and `of` are null for a question not answered yet. Write the whole list each time: only what changed is sent, as one `Come back to` row with part ids and marks, never answers. The newest counts for each part, and nothing is deleted. It changes no marks or stages. `COSMOS_HUB` keeps it only for that visit with a script older than 26 Dec.
+
 **Exam parts inside a paper:** a `Paper ...` row may carry `parts: [[part id, marks, out of], ...]`, up to 40, so those marks can count towards the core skills each part tests (`part-skills.js`). Ids and marks only.
 
 To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to its topic's results list in localStorage, as the Star check page does. `kind` must be in `KINDS` in `Code.js`; the labs use `Lab check`, through `sims/lab-results.js`.

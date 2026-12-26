@@ -149,6 +149,14 @@ test('finished lessons: star and date only, each time kept, never a result or a 
   const want = [['S55', t - 9000], ['S55', t], ['S52', t]], got = () => d().learned.map(x => [x.star, x.t]); assert.deepEqual(got(), want); F.dropCache(); assert.deepEqual(got(), want); assert.equal(d().results.length, n);
   F.as(B); assert.deepEqual(d().learned, []); assert.equal(put('S66', t), 0);
 });
+test('exam questions to come back to: part, star, who flagged it, marks and when cleared; the newest counts, and marks and stages stay as they were', () => {
+  F.as(A); const t = Date.now(), d = () => J(g.api_start(null)), was = d(), put = (l, at) => save([{ id: id(), t: at || t, type: 'flag', list: l }], null).saved.length, f = { part: 'IG-PH-1P-2001-Q3ciii', star: 'S15', by: 'site', t: t - 1000, got: 1, of: 4, done: null };
+  assert.deepEqual(was.flags, []); const n = F.sheet('CosmosLog').rows.length;
+  assert.equal(put([{ ...f, answer: 'their words' }, { ...f, part: 'Q2', by: 'student', got: null, of: null }, { ...f, part: 'Q3', star: 'S999' }, { ...f, part: '<b>' }, { ...f, part: 'Q4', t: 5 }, { ...f, part: 'Q5', done: 'x' }]), 1);
+  assert.equal(F.sheet('CosmosLog').rows.length, n + 1); assert.doesNotMatch(JSON.stringify(F.sheet('CosmosLog').rows[n]), /their words/);
+  assert.equal(put([{ ...f, done: t }], t + 1), 1); assert.equal(put([f], t - 500), 1);
+  for (const quick of [true, false]) { if (!quick) F.dropCache(); const now = d(); assert.deepEqual(now.flags.map(x => [x.part, x.star, x.by, x.t, x.got, x.of, x.done]), [[f.part, 'S15', 'site', t - 1000, 1, 4, t], ['Q2', 'S15', 'student', t - 1000, null, null, null]]); assert.deepEqual(now.results, was.results); }
+});
 test('why marks were lost: part, star, one of three reasons and the date; the newest counts, and marks and stages stay as they were', () => {
   F.as(A); const t = Date.now(), put = o => save([{ id: id(), t: o.t || t, type: 'lost', list: [{ star: 'S51', part: 'IG-PH-1P-2506-Q7a', why: 'knowledge', ...o }] }], null).saved.length, d = () => J(g.api_start(null)), was = d().results;
   assert.equal(put({ answer: 'their words' }), 1); assert.equal(put({ t: t - 5000, why: 'application' }), 1); assert.deepEqual(d().lost.map(x => x.why), ['knowledge']); assert.equal(put({ why: 'technique', by: 'site' }), 1); assert.equal(d().lost[0].by, 'site'); assert.equal(put({ why: 'technique', by: '<b>' }), 1);
