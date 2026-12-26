@@ -10,7 +10,7 @@ window.Rules = (function () {
     return out;
   }
   /** Which half of its topic's marks an idea is in: 1 = the ideas that together carry most of the topic's marks. */
-  let rounds = null; function round(s) { if (!rounds) { rounds = {}; for (let t = 1; t <= 8; t++) { const l = S.starsOf(t).slice().sort((a, b) => M(b.id) - M(a.id)); l.forEach((x, i) => rounds[x.id] = i < Math.ceil(l.length / 2) ? 1 : 2); } } return rounds[s]; }
+  let rounds = null; function round(s) { if (!rounds) { rounds = {}; for (let t = 1; t <= 8; t++) { const l = S.starsOf(t).slice().sort((a, b) => M(b.id) - M(a.id)); l.forEach((x, i) => rounds[x.id] = R.tiers ? Math.floor(i * R.tiers / l.length) + 1 : i < Math.ceil(l.length / 2) ? 1 : 2); } } return rounds[s]; }
   function order(X, o) { const at = {}; S.STARS.forEach((x, i) => at[x.id] = i); const first = o.topics || [1, 2, 3, 4, 5, 6, 7, 8];
     return Object.values(X).filter(x => !x.ok).sort((a, b) => (o.rounds === false ? 0 : round(a.s) - round(b.s)) || first.indexOf(a.t) - first.indexOf(b.t) || at[a.s] - at[b.s]); }
   function build(len, o, mem) {
@@ -39,7 +39,7 @@ window.Rules = (function () {
       else if (R.share && revs.length >= 3 && (mem.rev || 0) < R.share * (mem.tot || 0) - 5) { review(3); exam(owed, 10) || exam(poor, 10); if (len >= 50) visit(); exam(owed, 10); core(); } else { rev(R.first || (room >= 38 && len >= 50 ? 2 : 1)); if (fresh.length) visit(); if (owed.length) exam(owed, 10); core(); }
       for (let i = 0; i < 12 && room >= 5; i++) if (!(visit() || exam(owed, 10) || rev(3) || !fresh.length && exam(poor, 10) || review(3) || exam(poor, 10))) break;
     } else {
-      const big = fresh.filter(x => round(x.s) === 1).length;
+      const big = fresh.filter(x => round(x.s) <= (R.tiers || 2) / 2).length;
       if (!paper()) { rev(len < 30 ? 1 : 2); if (big && len >= 30) visit(); exam(owed, 10); set(); }
       for (let i = 0; i < 12 && room >= 5; i++) if (!(exam(owed, 10) || set() || exam(poor, 10) || rev(3) || visit() || review(3))) break;
     }
