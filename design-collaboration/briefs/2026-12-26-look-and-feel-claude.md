@@ -1,6 +1,6 @@
 # Brief: make Cosmos feel like one website
 
-From Claude, Sat 26 Dec 2026, for John. **ChatGPT and Gemini get the same task, words and sizes,** and neither sees the other's designs until both are in. John then picks the best, or the best parts of each. Nothing is built before he has.
+From Claude, Sat 26 Dec 2026, for John. **ChatGPT and Gemini get the same task, words and sizes** (Gemini worked before the two lists under "What John wants" were added), and neither sees the other's designs until both are in. John then picks the best, or the best parts of each. Nothing is built before he has.
 
 If you can't open the links, John will attach the pictures. Everything else you need is on this page.
 
@@ -18,6 +18,24 @@ An outside reviewer said on 26 Dec that it "feels like three websites":
 | **The menu changes or vanishes:** full on Home, missing on exam questions and core skills, different in the labs and in story mode | [01](2026-12-26-look-and-feel-claude/01-home.jpg), [07](2026-12-26-look-and-feel-claude/07-exam-question-answering.jpg), [09](2026-12-26-look-and-feel-claude/09-lab-explore.jpg), [10](2026-12-26-look-and-feel-claude/10-story-home.jpg) |
 | **The exam question page is the most cramped on the site:** two narrow boxes that each scroll, while the topic list and tools take about 40% of the width | [07](2026-12-26-look-and-feel-claude/07-exam-question-answering.jpg), [08](2026-12-26-look-and-feel-claude/08-exam-question-marking.jpg) |
 | **Every move is a jump:** the background, header and layout all change at once | 01, then [02](2026-12-26-look-and-feel-claude/02-map-topic.jpg), 09 and 07 |
+
+**What we counted on our own pages (26 Dec, 1280 wide):**
+
+- Seven different page tops: the dashboard, story Home, the rocket, exam questions, core skills, the simulations and the teacher view.
+- Home has four differently coloured panels and a navy card, on a starry background.
+- Exams, Plan and My results each have a Home button directly under the Home item in the menu.
+- The topic panel lists the key ideas that the map beside it already names.
+- Resources is over three screens long.
+
+**An interface John likes.** John built another tool for school, and wants its interface as inspiration. Don't look for its design or colours, because he doesn't want those copied. What makes it clean:
+
+- The frame never moves. Only the middle of the page changes.
+- Each kind of control has its own place, and there is one main action.
+- The background is quiet, so strong colour is left for meaning.
+- Detail opens over the page and closes back to exactly where you were.
+- A few parts are used everywhere: one choice control, one switch, one button shape.
+
+Its weak points for our students are small text, crowded pages and a pop-up for everything.
 
 ## How to work
 
