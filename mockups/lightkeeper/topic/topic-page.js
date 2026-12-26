@@ -105,7 +105,8 @@ function siteId(){ var D = window.StudentDemo && StudentDemo.WHO; if (!D) return
   return SITE_OLD ? (StudentDemo.ORDER || Object.keys(D)).filter(function(k){ return D[k].old === SITE_OLD; })[0] || null : null; }
 function siteMine(id){ try { return JSON.parse(localStorage.getItem("cs-" + id)) || {}; } catch (e) { return {}; } }
 var SITE_BASE = {};
-function siteResults(id){ var b = SITE_BASE[id] || (SITE_BASE[id] = StudentDemo.build(id, window.LK_STARS || [], Date.now()));
+function siteResults(id){ if (window.COSMOS_HUB) return [];   // signed in: COSMOS_RESULTS has every saved result already
+  var b = SITE_BASE[id] || (SITE_BASE[id] = StudentDemo.build(id, window.LK_STARS || [], Date.now()));
   return (b.results || []).concat(siteMine(id).results || []); }
 function siteWho(){ var D = window.StudentDemo && StudentDemo.WHO, id = siteId(); if (id){ var t = siteMine(id).target; WHO = {name: D[id].name, target: t === undefined ? D[id].target : t}; } }
 function buildState(){   // run on every view, so a result saved a moment ago shows at once
