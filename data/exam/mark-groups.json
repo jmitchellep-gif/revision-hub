@@ -1,9 +1,178 @@
 {
-  "_about": "Schemes that cap marks per group of points (whole-site review, 26 Dec: 2P 2206 Q6(b) gave 5 of 6 for one group). Each entry: [first point line, last point line, most marks], line numbers counting from 0 in the part's ms list as printed. Read by tools/topic/gen_exam.py; topic-views.js marksFor applies them. Groups whose lines hold only as many points as the cap need no entry (1P 1906 Q4(b), 1P 2101 Q6).",
-  "IG-PH-2P-1906-Q7b": [[1, 4, 2], [6, 9, 2]],
-  "IG-PH-2P-2206-Q6b": [[1, 5, 4], [7, 11, 4]],
-  "IG-PH-2P-2301-Q4c": [[1, 2, 2], [4, 7, 2], [8, 11, 2]],
-  "IG-PH-2P-1906-R-Q1b": [[1, 3, 2], [5, 7, 2]],
-  "IG-PH-1P-2111-Q4e": [[0, 4, 2], [5, 10, 2]],
-  "IG-PH-2P-2311-Q3a": [[1, 10, 5], [11, 12, 1]]
+  "_about": "Schemes that cap marks per group of points (whole-site review, 26 Dec: 2P 2206 Q6(b) gave 5 of 6 for one group). Each entry: [first point line, last point line, most marks], line numbers counting from 0 in the part's ms list as printed. Read by tools/topic/gen_exam.py; topic-views.js marksFor applies them. Four more from the fresh review, 26 Dec. Groups whose lines hold only as many points as the cap need no entry (1P 1906 Q4(b), 1P 2101 Q6).",
+  "IG-PH-2P-1906-Q7b": [
+    [
+      1,
+      4,
+      2
+    ],
+    [
+      6,
+      9,
+      2
+    ]
+  ],
+  "IG-PH-2P-2206-Q6b": [
+    [
+      1,
+      5,
+      4
+    ],
+    [
+      7,
+      11,
+      4
+    ]
+  ],
+  "IG-PH-2P-2301-Q4c": [
+    [
+      1,
+      2,
+      2
+    ],
+    [
+      4,
+      7,
+      2
+    ],
+    [
+      8,
+      11,
+      2
+    ]
+  ],
+  "IG-PH-2P-1906-R-Q1b": [
+    [
+      1,
+      3,
+      2
+    ],
+    [
+      5,
+      7,
+      2
+    ]
+  ],
+  "IG-PH-1P-2111-Q4e": [
+    [
+      0,
+      4,
+      2
+    ],
+    [
+      5,
+      10,
+      2
+    ]
+  ],
+  "IG-PH-2P-2311-Q3a": [
+    [
+      1,
+      10,
+      5
+    ],
+    [
+      11,
+      12,
+      1
+    ]
+  ],
+  "IG-PH-2P-2506-R-Q5c": [
+    [
+      1,
+      3,
+      2
+    ],
+    [
+      5,
+      8,
+      2
+    ],
+    [
+      10,
+      12,
+      2
+    ]
+  ],
+  "IG-PH-1P-2101-R-Q11b": [
+    [
+      1,
+      2,
+      2
+    ],
+    [
+      4,
+      6,
+      2
+    ]
+  ],
+  "IG-PH-1P-2411-Q6a": [
+    [
+      1,
+      5,
+      3
+    ],
+    [
+      7,
+      8,
+      2
+    ]
+  ],
+  "IG-PH-1P-2411-Q5c": [
+    [
+      1,
+      5,
+      3
+    ],
+    [
+      7,
+      9,
+      1
+    ]
+  ],
+  "IG-PH-1P-2206-Q11a": [
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      3,
+      5,
+      2
+    ]
+  ],
+  "IG-PH-1P-2301-R-Q3aii": [
+    [
+      1,
+      4,
+      2
+    ]
+  ],
+  "IG-PH-1P-2406-R-Q5a": [
+    [
+      3,
+      11,
+      3
+    ]
+  ],
+  "IG-PH-1P-2011-Q10b": [
+    [
+      1,
+      7,
+      4
+    ],
+    [
+      8,
+      10,
+      1
+    ]
+  ],
+  "IG-PH-1P-2201-R-Q7a": [
+    [
+      1,
+      7,
+      5
+    ]
+  ]
 }

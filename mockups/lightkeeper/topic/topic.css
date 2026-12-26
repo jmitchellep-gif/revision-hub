@@ -717,6 +717,6 @@ svg.flip{transform:scaleX(-1)}
 /* story off: no list of stars beside the questions (the student dashboard's Map does that job) */
 body.nonav .wrap{grid-template-columns:minmax(0,1fr);max-width:1240px}body.nonav .wrap>#nav{display:none}
 /* a calculation's answer mark waits for a final answer the scheme accepts, or for "I think I'm right" */
-.ms li.lockd .tick{opacity:.45;cursor:not-allowed}.ms .claim{margin-top:8px;min-height:44px}
+.ms li.lockd .tick{opacity:.45;cursor:not-allowed}.ms .claim{margin-top:8px;min-height:48px}
 /* no mark scheme while a paper is sat (topic-views.js schemeHeld) */
 body.scheme-held #nav a[href="#scheme"]{display:none}

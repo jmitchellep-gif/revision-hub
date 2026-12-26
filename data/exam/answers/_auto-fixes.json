@@ -751,5 +751,12 @@
   ],
   "u": "kg",
   "why": "Thousands groups were split: answer is 3 000 000 kg."
+ },
+ "IG-PH-1P-2306-Q6c": {
+  "v": [
+   "1.3"
+  ],
+  "u": "g/cm^3",
+  "why": "The '2' came from 'answer given to 2 s.f.'; the scheme's answer is 17/13 = 1.3 g/cm3 (fresh review, 26 Dec)."
  }
 }

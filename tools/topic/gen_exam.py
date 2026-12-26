@@ -302,6 +302,97 @@ def answers(slug):
     return json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
 
 
+
+# ---- more of what the scheme accepts (fresh review, 26 Dec: "accept" lines were ignored, so 21.7 was marked wrong
+# while the card printed "Also accepted: 21.7") and which mark point is the evaluation
+ACC_SKIP = re.compile(r"ecf|\bPOT\b|power[- ]of[- ]ten|scores?\b|\bmarks?\b|\bMP\d|seen|working|symbol|substitut|route|method|ignore|reject|"
+                      r"for no\b|incorrect|^\s*-\s*1\b|\bif\b|unit changed|\bsf\b|s\.f|\bdp\b|d\.p|fraction|expression|=|independent|alternative|via\b|"
+                      r"\bfor\b|using|\bfrom\b|\bwith\b|divide|\bby\b|\+|\d\s*:\s*\d|\d\s*/\s*\d|use of|giv(?:es|ing)|million|thousand|billion", re.I)
+NUM = r"(?<![\w.^])(\d*\.\d{3}(?:[ \u00a0]\d{3})+|\d{1,3}(?:[ \u00a0]\d{3})+(?:\.\d+)?|\d*\.?\d+)(?:\.{2,}|…)?(?:\s*[x×]\s*10\s*\^\s*\(?([-−–]?\d+)\)?|e([-+]?\d+))?"
+UNIT_AFTER = re.compile(r"\s*\(?\s*([A-Za-zΩμ°%][A-Za-zΩμ°/\^\d ]{0,8}?)\s*\)?\s*(?=$|[,;]|\s(?:or|and|condoned?|however)\b)")
+PRE = {"k": 1e3, "M": 1e6, "G": 1e9, "m": 1e-3, "μ": 1e-6, "n": 1e-9, "c": 1e-2}
+
+
+def _num(m):
+    v = float(m.group(1).replace(" ", "").replace("\u00a0", "")) * 10 ** int((m.group(2) or m.group(3) or "0").replace("−", "-").replace("–", "-"))
+    return v
+
+
+def _fmt(v):
+    return ("%.6g" % v).replace("e+0", "e").replace("e+", "e").replace("e-0", "e-")
+
+
+def _factor(unit, want):
+    """what a value in `unit` is multiplied by to be in `want`; None if not the same quantity"""
+    n = lambda u: re.sub(r"\s+", "", u.replace("ohms", "Ω").replace("ohm", "Ω").replace("²", "^2"))
+    unit, want = n(unit), n(want)
+    if not unit or unit == want or unit.lower() == want.lower() and not re.search(r"[mMpP]", unit): return 1.0
+    for a, b, f in ((unit, want, 1), (want, unit, -1)):
+        if len(a) > 1 and a[0] in PRE and a[1:] == b: return PRE[a[0]] ** f
+        if len(a) > 1 and len(b) > 1 and a[0] in PRE and b[0] in PRE and a[1:] == b[1:]: return (PRE[a[0]] / PRE[b[0]]) ** f
+    return None
+
+
+def _half(t):
+    """half a unit in the last place of a number as written ("0.11" -> 0.005)"""
+    t = re.split(r"[x×e]", t)[0].strip().replace(" ", "").replace("\u00a0", "").rstrip(".…")
+    if "." in t: return 0.5 * 10 ** -len(t.split(".")[1])
+    z = len(t) - len(t.rstrip("0"))   # "rounds to 140": 2 significant figures, so 135 to 145
+    return 0.5 * 10 ** z
+
+
+def ans_more(p, a):
+    if not a: return a
+    a = dict(a); vs, rr = list(a.get("v") or []), [list(r) for r in a.get("rr") or []]
+    u = a.get("u") or ""
+    for item in [x for y in p.get("accepted") or [] for x in y.split(";")]:
+        it = item.replace("\\times", "×").replace("$", "").replace("^{", "^").replace("}", "")
+        it = re.sub(r"(\d)\.?\(\d+[.…]*\)|(?<=\d)\(\.\d+\)", r"\1", it)   # "575.(499...)", "4.76(9)", "2(.0)"
+        it = re.sub(r"\(\s*[-+−]\s*\)|(?<![\^\w)])[−–-](?=\s*\d)", "", it)   # signs are ignored, as the schemes do
+        it = re.sub(r"\(\s*[A-Za-zΩ%/^ \d]{1,8}\s*\)", "", it).strip()   # "(A)", "(ohm)"
+        it = re.sub(r"\s*\(?\b(?:for|with|using|if)\s+g\s*=\s*9\.81?(?:\s*(?:/|or|,)\s*9\.81?)*\s*(?:N/kg)?\)?\s*$", "", it)   # "4800, 4846 for g = 9.8/9.81": answers all the same
+        rnd = re.search(r"round(?:s|ing)? to|correctly rounded", it, re.I)
+        if rnd: it = re.split(r"\be\.?g\.?\b", it)[0]   # "rounds to 140, e.g. 142": the examples are inside it
+        if ACC_SKIP.search(it) and not rnd: continue
+        nums = list(re.finditer(NUM, it))
+        if not nums: continue
+        # a unit written after the numbers must be the scheme's, or one a prefix away
+        um = UNIT_AFTER.match(it[nums[-1].end():]); unit = um.group(1).strip() if um else ""
+        if unit.lower() in ("or", "and", "to", "condone", "condoned", "however", "rounded", "etc", "e.g"): unit = ""
+        if unit == "%" and u != "%": continue
+        f = _factor(unit, u) if unit else 1.0
+        if f is None: continue
+        vals = [_num(m) * f for m in nums]
+        rng = re.search(NUM + r"\s*[A-Za-zΩ%]*\s*(?:to|-|–|and)\s*" + NUM, it)
+        if rnd and len(vals) >= 2 and re.search(r"\bto\b.*\bto\b", it):   # "answers rounding to 6.3 to 6.8"
+            h = _half(nums[0].group(0)) * f; rr.append([_fmt(vals[0] - h), _fmt(vals[1] + h)])
+        elif rnd:   # "any value that would round to 0.11 or 0.12"
+            for m, v in zip(nums, vals): h = _half(m.group(0)) * f * (10 ** int((m.group(2) or m.group(3) or "0").replace("−", "-"))); rr.append([_fmt(v - h), _fmt(v + h)])
+        elif rng and len(vals) == 2 and re.search(r"\d\s*[A-Za-zΩ%]*\s*(?:to|–|-|and)\s*\d", it) and (" to " in it or "between" in it or re.search(r"\d\s*[-–]\s*\d", it)):
+            lo, hi = sorted(vals); rr.append([_fmt(lo), _fmt(hi)])
+        else:
+            for m, v in zip(nums, vals):
+                plain = m.group(1).replace(" ", "").replace("\u00a0", "")
+                if _fmt(v) not in vs and plain not in vs: vs.append(plain if f == 1 and not (m.group(2) or m.group(3)) else _fmt(v))
+    # "allow answers that round to 1.2" written on the evaluation point itself
+    ms0 = split_points(p["ms"]) if isinstance(p["ms"], str) else p["ms"]
+    for line in ms0:
+        if not re.search(r"evaluat|^\s*(?:speed|answer)\b", line, re.I) or re.search(r"scores|ecf:", line, re.I): continue
+        for m in re.finditer(r"(?:answers?|values?|anything)\s+(?:that\s+)?(?:would\s+)?round(?:s|ing)?\s+to\s+" + NUM + r"(?:\s+or\s+" + NUM + r")?", line, re.I):
+            for g in (1, 4):
+                if not m.group(g): continue
+                t = m.group(g); e = m.group(g + 1) or m.group(g + 2) or "0"; v = float(t.replace(" ", "")) * 10 ** int(e.replace("−", "-"))
+                h = _half(t) * 10 ** int(e.replace("−", "-")); rr.append([_fmt(v - h), _fmt(v + h)])
+    a["v"] = vs
+    if rr: a["rr"] = rr
+    # the evaluation point, where the last mark point is for significant figures, a unit or a conversion
+    ms = split_points(p["ms"]) if isinstance(p["ms"], str) else p["ms"]
+    pts = [i for i, m in enumerate(ms) if re.search(r"(?:^|[^\d.])\([1-9]\)\s*$", m)]
+    if pts and not re.search(r"evaluat", ms[pts[-1]], re.I) and re.search(r"\bs\.?f\b|significant|decimal place|\bd\.?p\b", ms[pts[-1]], re.I):
+        ev = [i for i in pts[:-1] if re.search(r"evaluat|answer", ms[i], re.I)] or pts[-2:-1]
+        if ev: a["pt"] = ev[-1]
+    return a
+
 BLANK = re.compile(r"^[ \t]*(?:_{2,}|=[ \t]*_{2,}|\[answer lines\]|\d[ \t]+_{2,})[ \t]*$", re.M)
 ANSLINE = re.compile(r"^[^\n]{0,80}=[ \t]*_{2,}[^\n]*$", re.M)
 
@@ -478,7 +569,7 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
         "po": bool(STAR_BY_ID[star].get("route")),   # Physics-only star: 4PH1 route only
         # key words are written per line of the scheme as printed: a part whose lines were split keeps none
         "kw": kw_record(p, kw),
-        "ans": (ans or {}).get(p["id"]),
+        "ans": ans_more(p, (ans or {}).get(p["id"])),
         "sk": SKILLS.get(p["id"], []),
         **({"groups": GROUPS[p["id"]]} if p["id"] in GROUPS else {}),
         "cause": {L: c for L, c in CAUSES.get(p["id"], {}).items() if L != p["mcq_key"]},   # wrong option letter -> cause   # core skill points it tests (the other project's uncapped tags)

@@ -280,7 +280,28 @@ var UNITRE = /([\d.)⁰¹²³⁴⁵⁶⁷⁸⁹])\s*((?![xX×]\s*10)(?![eE][-+]?
 function stripUnit(t){ return String(t || "").trim().replace(UNITRE, "$1"); }
 function unitTyped(t){ var m = UNITRE.exec(String(t || "").trim()); return m ? m[2].trim() : ""; }
 // a unit the student typed must be the scheme's own (8750 Bq is not marked by the website; they self-mark)
-function unitOk(p, t){ var u = unitTyped(t); return !u || u.replace(/\s/g, "") === String(p.ans.u || "").replace(/\s/g, ""); }
+/* A unit typed another way still counts (fresh review, 26 Dec): words (volts, metres), m/s², ms^-2, a missing capital
+   where it changes nothing (as questions/mark.js unitSame: m/M and p/P must match), a prefix (79.4 kPa for 79 400 Pa)
+   and % for a fraction. unitFactor gives what the typed number is multiplied by to be in the scheme's unit, or 0. */
+var UWORD = {volt: "V", volts: "V", amp: "A", amps: "A", ampere: "A", amperes: "A", ohm: "Ω", ohms: "Ω", joule: "J", joules: "J", watt: "W", watts: "W",
+  newton: "N", newtons: "N", metre: "m", metres: "m", meter: "m", meters: "m", second: "s", seconds: "s", sec: "s", secs: "s", hertz: "Hz", coulomb: "C", coulombs: "C",
+  kelvin: "K", pascal: "Pa", pascals: "Pa", gram: "g", grams: "g", kilogram: "kg", kilograms: "kg", min: "minutes", mins: "minutes", minute: "minutes",
+  degree: "°", degrees: "°", deg: "°", year: "years", yr: "years", yrs: "years", y: "years", becquerel: "Bq", becquerels: "Bq"};
+function unitNorm(u){ u = String(u || "").trim().replace(/²/g, "^2").replace(/³/g, "^3").replace(/µ/g, "μ").replace(/[−–]/g, "-").replace(/[·⋅*]/g, " ");
+  u = u.replace(/[A-Za-z]+/g, function(w){ return UWORD[w.toLowerCase()] || (w.length > 3 && UWORD[w.toLowerCase().replace(/s$/, "")]) || w; }).replace(/\s+/g, "");
+  return u.replace(/\/s\/s$/, "/s^2").replace(/([^\/])s\^?-1$/, "$1/s").replace(/([^\/])s\^?-2$/, "$1/s^2").replace(/\/s2$/, "/s^2").replace(/^(.+)\/(m|cm)\^?([23])$/, "$1/$2^$3").replace(/(c?m)([23])$/, "$1^$2"); }
+function unitSame(a, u){ if (a === u) return true; if (a.toLowerCase() !== u.toLowerCase()) return false;
+  for (var i = 0; i < a.length; i++) if (a[i] !== u[i] && "mMpP".indexOf(a[i]) >= 0) return false;
+  return !(/^[nN][sm]$/.test(a) && a[0] !== u[0]); }   // nm and ns are nanometres and nanoseconds, never N m or N s
+var UPRE = {k: 1e3, M: 1e6, G: 1e9, m: 1e-3, "μ": 1e-6, u: 1e-6, n: 1e-9, c: 1e-2}, UBASE = ["m", "s", "A", "V", "W", "J", "N", "Pa", "Hz", "C", "g", "Bq", "Ω"];
+function unitSplit(u){ var m = /^(.+?)(\^([23]))?$/.exec(u), b = m[1], pw = +(m[3] || 1);
+  if (UBASE.indexOf(b) < 0 && b.length > 1 && UPRE[b[0]] && UBASE.indexOf(b.slice(1)) >= 0) return [Math.pow(UPRE[b[0]], pw), b.slice(1) + (m[2] || "")];
+  return [1, u]; }
+function unitFactor(p, t){ var ty = unitTyped(t), sc = unitNorm(p.ans.u); if (!ty) return 1; ty = unitNorm(ty);
+  if (ty === "%") return sc === "%" ? 1 : sc === "" ? 0.01 : 0;
+  if (unitSame(ty, sc)) return 1;
+  var a = unitSplit(ty), b = unitSplit(sc); return a[1] === b[1] && a[1] !== ty || a[1] === b[1] && b[1] !== sc ? a[0] / b[0] : 0; }
+function unitOk(p, t){ return unitFactor(p, t) > 0; }
 // the student's answer as they wrote it, with the unit they typed or else the scheme's
 function finWithUnit(p, t, nice){ var u = unitTyped(t) || p.ans.u || ""; return (nice ? finalNice(t) : esc(stripUnit(t))) + (u ? " " + esc(u) : ""); }
 var SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
@@ -306,10 +327,11 @@ function same(a, b){ return Math.abs(a - b) <= Math.abs(b) * 1e-9; }
 // right: exactly a listed value; or inside a stated range; or the same as a listed value of 3+ figures at whatever
 // precision the student wrote (0.91111 for 0.911; 0.91 is listed already), never below 2 figures
 function finalRight(p, t){
-  var v = parseNum(t); if (v == null || !p.ans || !unitOk(p, t)) return false;
+  var v = parseNum(t), k = p.ans ? unitFactor(p, t) : 0; if (v == null || !k) return false; v *= k;
   if (p.ans.pos && /^\s*\(?\s*[-−–]/.test(String(t))) return false;   // a minus sign only counts against where the scheme says so
-  if (p.ans.r && v >= parseFloat(p.ans.r[0]) - 1e-12 && v <= parseFloat(p.ans.r[1]) + 1e-12) return true;
-  var sv = sigFigs(numText(t));
+  var inR = function(r){ return v >= parseFloat(r[0]) * (1 - 1e-9) - 1e-12 && v <= parseFloat(r[1]) * (1 + 1e-9) + 1e-12; };
+  if (p.ans.r && inR(p.ans.r) || (p.ans.rr || []).some(inR)) return true;   // rr: more ranges, from the scheme's "accept" lines
+  var sv = sigFigs(numText(t)); if (k !== 1) sv = Math.max(sv, 2);
   return p.ans.v.some(function(a){ var av = parseFloat(a), sa = sigFigs(a);
     if (same(v, av)) return true;
     if (sa < 3 || sv < 2) return false;
@@ -366,8 +388,9 @@ function highlight(ans, p){
    the final value, the last mark point is the answer mark: it can be ticked only if the typed final answer is one the
    scheme accepts, or once the student says "I think I'm right" (an answer worked from their own earlier value, ECF, or a
    form we don't read). Method marks stay theirs to judge (John, 21 Dec). */
-function ansPoint(p){ if (!p.ans) return -1; var l = -1; p.ms.forEach(function(m, i){ if (isPoint(p, i)) l = i; }); return l; }
-function ansLocked(p, st){ var i = ansPoint(p); return i >= 0 && !st.auto && !st.claim && !st.ticks[i] && !finalRight(p, st.fin); }
+function ansPoint(p){ if (!p.ans) return -1; if (p.ans.pt != null) return p.ans.pt; var l = -1; p.ms.forEach(function(m, i){ if (isPoint(p, i)) l = i; }); return l; }   // pt: the evaluation point where it isn't the last (gen_exam)
+// nothing typed at all: no lock, Done asks whether it was answered on paper instead (fresh review, 26 Dec: two prompts were one too many)
+function ansLocked(p, st){ var i = ansPoint(p); return i >= 0 && !st.auto && !st.claim && !st.ticks[i] && !finalRight(p, st.fin) && !nothingTyped(p, st); }
 // nothing typed at all: ticks are fine if it was answered on paper, so Done asks once (same review)
 function nothingTyped(p, st){ return !p.opts.length && !p.join && !onPaper(p) && !String(st.ans || "").trim() && !String(st.fin || "").trim(); }
 function markAttrs(h, k){ return h.replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-recheck/g, 'data-brecheck="' + k + '"').replace(/data-claim/g, 'data-bclaim="' + k + '"').replace(/data-guided/g, "data-guided-r"); }
@@ -379,8 +402,9 @@ function markingHTML(p, st, after){
   var h = '<div class="mhead"><h2>' + (p.join ? 'Marked by the website' : 'Mark it with the mark scheme') + '</h2>' +
     (p.join ? '' : '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button>') + '</div>';
   if (p.ans && !st.auto && commaSlip(p, st.fin)) h += '<p class="hint">' + finWithUnit(p, st.fin) + ' uses a comma. Write decimals with a decimal point, then tick the marks you earned.</p>';
+  else if (p.ans && !st.auto && st.claim) h += '';
   else if (p.ans && !st.auto && String(st.fin || "").trim()) h += '<p class="hint">' + finWithUnit(p, st.fin, true) + ' isn\'t a final answer the scheme accepts, so tick the method marks you earned.</p>';
-  else if (p.ans && !st.auto) h += '<p class="hint">No final answer, so tick the method marks you earned.</p>';
+  else if (p.ans && !st.auto && !nothingTyped(p, st)) h += '<p class="hint">No final answer, so tick the method marks you earned.</p>';
   if (g && p.kw && !onPaper(p) && p.kw.some(function(k){ return k.some(function(forms){ return kwUsed(st.ans, forms); }); })) h += '<p class="hint">Underlined: key words your answer uses. A word on its own doesn\'t earn the mark; tick a point only if your answer says the whole idea correctly.</p>';
   h += '<ol class="ms">' + p.ms.map(function(m, i){
     if (!isPoint(p, i)) return '<li class="note"><span class="pt">' + glueOps(rich(m)) + '</span></li>';
