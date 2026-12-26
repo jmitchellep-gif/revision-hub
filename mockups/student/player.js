@@ -133,6 +133,7 @@ window.Run = (function () {
       if (res.numberOk && !res.unitOk) say.push('The number is right, but the unit is missing or wrong.');
       else if (res.numberOk && !res.sfOk) say.push('The number is right, but not to ' + it.sf + ' significant figures.');
       else if (res.unreadable) say.push("That isn't a number.");
+      else if (res.tenWhy) say.push(res.tenWhy);
     }
     if (it.type === 'spot' && !res.lineOk && (it.carried || []).indexOf((r || {}).line) >= 0) say.push('Line ' + (r.line + 1) + ' is wrong only because of line ' + (it.wrong + 1) + '.');
     if (!res.ok) say = say.concat(why); else if (res.spelled) say.push('It\'s spelled ' + res.spelled + '.');

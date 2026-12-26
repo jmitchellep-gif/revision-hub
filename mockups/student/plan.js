@@ -91,7 +91,7 @@ window.Plan = (function () {
   function item(t) {
     var s = t.star, k = t.kind === 'confirm' ? 'check' : t.kind, n = t.name || (k === 'lab' && s && !NEW ? t.title : k === 'improve' ? S.point(t.run.pt) : s ? S.name(s) : S.TOPICS[t.t]);
     var m = t.m || (k === 'check' || k === 'review' ? S.checkLength(s) : k === 'learn' ? 2 * S.by[s].pts.length + 1 : k === 'rate' ? 2 : k === 'exam' ? 10 : k === 'lab' ? 15 : 5);
-    return { k: k, star: s, t: s ? S.by[s].t : t.t || 0, m: m, title: k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : t.title, name: n, why: NEW && k === 'lab' && s ? t.title + ', with ' + S.RULES.check + ' questions under Check' : t.why, run: t.run, href: t.href, key: k + (k === 'improve' ? t.run.pt : s || t.t || '') };
+    return { k: k, star: s, t: s ? S.by[s].t : t.t || 0, m: m, title: k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : t.title, name: n, why: NEW && k === 'lab' && s ? (t.title === n + ' simulation' ? '' : t.title + ', with ') + S.RULES.check + ' questions under Check' : t.why, run: t.run, href: t.href, key: k + (k === 'improve' ? t.run.pt : s || t.t || '') };
   }
   function result(s) { var r = S.latest(s); return r.state === 'judged' ? 'Your latest result is ' + r.pct + '%' : r.state === 'early' ? r.answers + (r.answers === 1 ? ' answer' : ' answers') + ' so far' : 'No results yet'; }
   /* How a session is made: ChatGPT's session guidance, 23 Dec (design-collaboration/briefs/2026-12-23-session-guidance-chatgpt.md).

@@ -37,19 +37,22 @@ window.Dash = (function () {
   }
   function total(seq) { return seq.reduce(function (n, s) { return n + s.m; }, 0); }
   function work(seq) { return seq.filter(function (s) { return s.k !== 'end'; }); }
-  function doing(g) { return g.s.k === 'exam' || g.s.k === 'lab' ? Plan.kind(g.s) + ' <span class="d-own">' + min(g.s.m) + '</span>' : g.parts.map(function (s) { return '<span class="nw">' + Plan.kind(s) + ' ' + s.m + ' min</span>'; }).join(' · '); }
-  /** Minutes for the last stop, and any left over, from the time chosen. A session under way has no spare time to show. */
-  function last(seq, left) { var m = left == null ? seq[seq.length - 1].m : left; return '<span class="nw">' + min(Math.min(5, m)) + ' ·</span> optional' + (m > 5 ? ' <span class="d-own nw">' + (m - 5) + ' min spare</span>' : ''); }
+  /** What a stop is ("Learn and quiz") and how long it takes. */
+  function doing(g) { return g.s.k === 'rest' ? KIND.rest : g.s.k === 'end' ? 'Optional' : g.parts.map(function (s, i) { var k = Plan.kind(s); return i ? k.charAt(0).toLowerCase() + k.slice(1) : k; }).join(' and '); }
+  function takes(g, seq, left) { return g.s.k === 'end' ? Math.min(5, left == null ? g.s.m : left) : total(g.parts); }
   function name(s) { return s.name || (s.k === 'end' ? KIND.end : s.title); }
+  /** Where the longest words may break, with a hyphen, when a step is narrower than the word. */
+  function soft(t) { return t.replace(/(electro)(magnet)|(trans)(former)|(gravi)(tation)|(conser)(vation)|(temper)(ature)|(oscillo)(scope)|(acceler)(ation)|(ther)(mistor)/gi, function (w) { return [].slice.call(arguments, 1, 17).filter(Boolean).join('&shy;'); }); }
+  /** One stop after the first. Every stop is the same width and has the same rows, so the row reads straight across: number and minutes, what it is, the key idea, and a note if it has one. */
   function stop(g, seq, left) {
-    var s = g.s, end = s.k === 'end', b = '<span class="d-dot">' + (s.k === 'rest' ? PAUSE : g.n) + '</span><span class="d-tx">' + (isPause(s) ? '<b>' + KIND[s.k] + '</b><span class="d-ty">' + (end ? last(seq, left) : min(s.m)) + '</span>' : '<span class="d-ty">' + doing(g) + '</span><b>' + esc(name(s)) + '</b>' + (s.k === 'exam' || s.lost ? '<span class="d-nt">' + dated(s.why) + '</span>' : '')) + '</span>';
-    return end ? '<button class="d-stop d-end" data-dash="confidence">' + b + '</button>' : s.k === 'rest' ? '<div class="d-stop d-rest">' + b + '</div>' : '<button class="d-stop" data-dash="open" data-n="' + g.at + '">' + b + '</button>';
+    var s = g.s, end = s.k === 'end', rest = s.k === 'rest', spare = end && left == null && s.m > 5 ? s.m - 5 + ' min spare' : '', note = s.k === 'exam' || s.lost ? dated(s.why) : spare;     // a session under way has no spare time to show
+    var b = '<span class="d-dot">' + (rest ? PAUSE : g.n) + '</span><span class="d-mn">' + takes(g, seq, left) + ' min</span><span class="d-tx"><span class="d-ty">' + doing(g) + '</span>' + (rest ? '' : '<span class="d-nm"><b>' + soft(esc(name(s))) + '</b>' + (note ? '<span class="d-nt">' + note + '</span>' : '') + '</span>') + '</span>';
+    return end ? '<button class="d-stop d-end" data-dash="confidence">' + b + '</button>' : rest ? '<div class="d-stop d-rest">' + b + '</div>' : '<button class="d-stop" data-dash="open" data-n="' + g.at + '">' + b + '</button>';
   }
-  function widths(l) { return l.map(function (g) { return g.s.k === 'end' ? 'minmax(112px,.7fr)' : g.s.k === 'rest' ? 'minmax(56px,.4fr)' : 'minmax(0,1.3fr)'; }).join(' '); }
   function path(l, seq, btn, left) {
     var a = l[0], s = a.s, g = Plan.live(), q = g && s.opened && Plan.labScore(g, s), why = q ? 'Quiz: ' + q.got + '/' + q.of : s.k === 'rest' ? '' : s.k === 'end' ? ideas().length ? 'How confident are you now?' : '' : s.k === 'mixed' && s.run.stars.length > 1 ? s.run.stars.map(S.name).join(' · ') : s.why || '';
-    return '<div class="d-path' + (s.k === 'mixed' || s.k === 'diagnostic' && !g || name(s).length > 24 ? ' d-wide' : '') + '"><div class="d-first"><p class="d-ty"><span class="d-dot">' + (s.k === 'rest' ? PAUSE : a.n) + '</span><span>' + (isPause(s) ? '<span class="nw">' + Math.min(5, s.m) + ' min</span>' : doing(a)) + '</span></p><h2>' + esc(isPause(s) ? KIND[s.k] : name(s)) + '</h2>' + (why ? '<p class="d-rs">' + dated(why) + '</p>' : '') + '<div class="d-go2">' + btn + '</div></div>' +
-      (l.length > 1 ? '<div class="d-route" style="--cols:' + widths(l.slice(1)) + '">' + l.slice(1).map(function (g) { return stop(g, seq, left); }).join('') + '</div>' : '') + '</div>';
+    return '<div class="d-path"><div class="d-first"><p class="d-hr"><span class="d-dot">' + (s.k === 'rest' ? PAUSE : a.n) + '</span>' + '<span class="d-go1">' + (g ? 'Now' : 'Start here') + '</span><span class="d-ty">' + (isPause(s) ? '' : doing(a) + ' · ') + min(takes(a, seq, left)) + '</span></p><h2>' + esc(isPause(s) ? KIND[s.k] : name(s)) + '</h2>' + (why ? '<p class="d-rs">' + dated(why) + '</p>' : '') + '<div class="d-go2">' + btn + '</div></div>' +
+      (l.length > 1 ? '<div class="d-route' + (l.length > 7 ? ' d-many' : '') + '" style="--n:' + (l.length - 1) + '">' + l.slice(1).map(function (g) { return stop(g, seq, left); }).join('') + '</div>' : '') + '</div>';
   }
   function gold(words, act) { return '<button class="gold" ' + act + '>' + words + '</button>'; }
   function heading() {
