@@ -88,11 +88,20 @@ window.StudentExams = (function () {
       var x = p.last, how = x && (/ untimed/.test(x.part) ? ', untimed' : / paused/.test(x.part) ? ', paused' : '') + (/ late\b/.test(x.part) && !/ untimed/.test(x.part) ? ', over time' : '');
       return row({ href: p.url, name: p.name, note: S.TOPICS[t] + ' · ' + p.marks + '\u00a0marks · ' + p.mins + '\u00a0minutes', score: x ? x.got + ' / ' + x.of : '', sub: x ? (x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) + how : '' });
     }));
+    // tests already made and marked, the latest sitting of each, so the marking (and Add to my record) can be opened again (coordinator, 26 Dec)
+    var mine = []; try { mine = JSON.parse(localStorage.getItem('lk-papers')) || []; } catch (e) {}
+    var who = (S.examUrl(S.starsOf(1)[0].id).match(/[?&]who=(\w+)/) || [])[1], seen = {};
+    var made = mine.filter(function (x) { return /^TEST-/.test(x.id || '') && x.href && (!who || x.who === who); }).sort(function (a, b) { return b.t - a.t; })
+      .filter(function (x) { if (seen[x.id]) return false; seen[x.id] = 1; try { return !!localStorage.getItem('lk-paper-now-test-' + x.id.slice(5) + (who ? '-' + who : '') + '-done'); } catch (e) { return false; } }).slice(0, 6)
+      .map(function (x) { var k = /-(weak|redo)(-notes)?$/.exec(x.id) || [], notes = /-notes$/.test(x.id);
+        var sub = x.grade ? 'Estimated grade ' + x.grade + (k[1] === 'weak' ? ', on my record' : '') : k[1] === 'weak' && !notes && x.screen ? 'Not on my record' : '';
+        return row({ href: '../lightkeeper/' + x.href + '#marked', name: x.name, note: S.date(x.t) + (notes ? ' · with notes' : ''), score: x.got + ' / ' + x.of, sub: sub }); });
     return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Make a test</h2></div>' +
       (url ? '<a class="gold" href="' + url + '">Start</a>' : '') + '</div>' +
       '<div class="x-mk">' + (window.StudentSchool ? '<h3>Content' + (C.topics.length ? '<a href="#school">Change what you\'ve covered</a>' : '') + '</h3><div class="r-ms x-sg x-sg2 x-sg3">' + kind + '</div>' : '') + '<h3>Questions</h3><div class="r-ms x-sg x-q3">' + qk + '</div><h3>Notes</h3><div class="r-ms x-sg x-sg2 x-sg3">' + nk + '</div><h3>Topics</h3><div class="x-chs">' + chips + '<a class="x-ch x-all" href="' + testHash(all ? [] : full, m, un, sch) + '"><span>' + (all ? 'Clear' : 'All topics') + '</span></a></div>' +
       '<h3>Length<a href="#how/grades">' + ((CosmosStars.RULES || {}).graded || 30) + ' marks or more gives an estimated grade</a></h3><div class="r-ms x-sg">' + lens + '</div><h3>Timer<span>A timed fair paper without notes counts in your average grade</span></h3><div class="r-ms x-sg x-sg2">' + tim + '</div>' +
       (url ? '<p class="x-what">' + what + '</p>' : ts.length ? '<p class="x-what">' + (canTest(ts, LENGTHS[0], not) ? 'Not enough exam questions for ' + m + '\u00a0marks' : 'Not enough exam questions on this yet') + '</p>' : '') + '</div>' +
+      (made.length ? '<div class="r-gp"><h3>Your tests</h3></div><ul class="r-ls">' + made.join('') + '</ul>' : '') +
       (l.length ? '<div class="r-gp"><h3>Ready-made topic papers</h3></div><ul class="r-ls">' + l.join('') + '</ul>' : '') + '</section>';
   }
 
