@@ -91,6 +91,8 @@ window.TopicSpace = (function () {
   /* ---- one key idea ---- */
   function chip(where, level) { return '<a class="cfl" href="#results/conf/' + where + '">' + (level ? '<b class="r' + (level < 3 ? 'low' : level === 3 ? 'mid' : 'high') + '">' + level + '</b>Confidence' : 'Rate confidence') + '</a>'; }
   function tile(k, note, go, gold) { return item(NAME[k], note, go, 'tp-t' + (gold ? ' tp-f' : '')).replace(/><b>(.*?)<\/b>(<small>.*<\/small>)?</, function (x, b, s) { return '>' + I(ICON[k]) + '<span><b>' + b + '</b>' + (s || '') + '</span><'; }); }
+  /** The practicals the exam board names on this key idea, each a page of its own. */
+  function practicals(id) { var l = window.Practicals ? Practicals.forStar(id) : []; return l.length ? '<div class="tp-tray tp-pr">' + l.map(function (p) { return item(p.name, 'Practical', { href: p.url }); }).join('') + '</div>' : ''; }
   function idea(g, x) {
     var t = g.t, id = x.id, L = S.life()[id], c = S.lastQuiz(id), m = D.facts(t).ideas.filter(function (y) { return y.id === id; })[0].exam, lab = Pages.lab(t, id), own = lab && COSMOS_LAB_TESTS.indexOf(id) >= 0;
     var on = L.fading ? 'quiz' : L.stage === 3 ? 'exam' : (!c || c.got / c.of < .5) && !(S.mine.learned[id] > (c ? c.t : 0)) ? 'learn' : S.labFirst(id) ? 'lab' : 'quiz', test = !own || L.stage === 3 || L.quick;
@@ -99,7 +101,7 @@ window.TopicSpace = (function () {
       '<div class="tp-four">' + tile('learn', S.learnMins(id) + ' min', { run: { type: 'learn', star: id } }, on === 'learn') +
       (!test ? tile('quiz', 'In the simulation', { href: lab.url.replace('mode=explore', 'mode=check') }) : L.stage === 3 && !L.fading ? tile('quiz', 'Due ' + S.date(L.due), 'none') : tile('quiz', S.checkLength(id) + ' questions', { run: { type: 'check', star: id } }, on === 'quiz')) +
       tile('exam', m.of ? m.got + ' / ' + m.of + ' marks' : count(exams(t, id), 'question'), paper(t, id), on === 'exam') +
-      (lab ? tile('lab', esc(lab.name), { href: lab.url }, on === 'lab') : tile('lab', 'Under construction', 'none')) + '</div>' + list(g, id);
+      (lab ? tile('lab', esc(lab.name), { href: lab.url }, on === 'lab') : tile('lab', 'Under construction', 'none')) + '</div>' + practicals(id) + list(g, id);
   }
 
   /* ---- core skills ---- */

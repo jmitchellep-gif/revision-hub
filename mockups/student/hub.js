@@ -17,7 +17,7 @@
   d.results.forEach(function (r) {
     var o = Object.assign({}, r, { t: here(r.t) }); delete o.date;
     if (r.kind === 'Teacher exam') school.push(o);
-    else if (r.kind === 'Topic review' && r.parts && r.parts.length) r.parts.forEach(function (x) { all.push({ id: r.id + '/' + x[0], star: r.star, kind: 'Exam question', part: x[0], got: x[1], of: x[2], auto: r.auto, t: o.t, sat: o.t }); });
+    else if (r.kind === 'Topic review' && r.parts && r.parts.length) r.parts.forEach(function (x) { all.push({ id: r.id + '/' + x[0], star: r.star, kind: 'Exam question', part: x[0], got: x[1], of: x[2], auto: r.auto, t: o.t, sat: o.t, notes: CosmosStars.noted(r) || undefined }); });
     else all.push(o);
   });
   /* a question on two key ideas is in both their rows, so the exam's own total (r.total) is the one shown. A school exam on several topics is one exam; one on a single topic is that topic's test, which dashboard.js lists from base.results */
@@ -60,8 +60,8 @@
   /* papers come back from the Sheet without their names */
   var MON = { '01': 'Jan', '06': 'Jun', '11': 'Nov' }, TOPIC = ['', 'Forces and motion', 'Electricity', 'Waves', 'Energy', 'Solids, liquids and gases', 'Magnetism', 'Radioactivity', 'Astrophysics'];
   function paperName(id) {
-    var own = (window.COSMOS_PAPERS || []).filter(function (p) { return p.id === id; })[0], m = /^IG-PH-(\dP)-(\d\d)(\d\d)(-R)?$/.exec(id), t = /^TEST-((?:[1-8]-)+)\d+-\w+?(?:-(weak|redo))?(-notes)?$/.exec(id), kind = '';
-    if (t) { kind = (t[2] ? t[2] === 'weak' ? ', weak spots' : ', reattempt' : '') + (t[3] ? ', notes on' : ''); t = t[1].slice(0, -1).split('-'); }
+    var own = (window.COSMOS_PAPERS || []).filter(function (p) { return p.id === id; })[0], m = /^IG-PH-(\dP)-(\d\d)(\d\d)(-R)?$/.exec(id), t = /^TEST-((?:[1-8]-)+)\d+-\w+?(?:-(weak|redo))?(-long|-calc)?(-notes)?$/.exec(id), kind = '';
+    if (t) { kind = (t[2] ? t[2] === 'weak' ? ', weak spots' : ', reattempt' : '') + (t[3] ? t[3] === '-long' ? ', long answers' : ', calculations' : '') + (t[4] ? ', notes on' : ''); t = t[1].slice(0, -1).split('-'); }
     return own ? own.name : m ? (MON[m[3]] || m[3]) + ' 20' + m[2] + ' Paper ' + m[1] + (m[4] ? 'R' : '') : t && t.length < 3 ? t.map(function (x) { return TOPIC[x]; }).join(' and ') + ' test' + kind : t ? 'Mixed topic test' + kind : 'Paper';
   }
   var G = (window.COSMOS_GRADES || {})[d.student.route];

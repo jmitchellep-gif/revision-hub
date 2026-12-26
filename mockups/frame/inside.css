@@ -34,12 +34,47 @@ html.fr-topic .parthead .grow{row-gap:10px}html.fr-topic .parthead .backlink{mar
  html.fr-dash .p-map .dsh{padding-right:14px!important;padding-left:14px!important}
  html:is(.fr-topic,.fr-skills) .wrap>nav{top:16px!important;max-height:calc(100vh - 32px)!important}
  html.fr-skills .wrap>nav{max-height:calc(100vh - 98px)!important}
+ html.fr-skills .wrap{padding-bottom:12px}
 }
-/* where the Map has the galaxy beside its list (from 901 wide) */
+/* The Map, from 901 wide: the galaxy fills the page, and the panel is there only while a topic, a key idea or the list is open (John, 26 Dec 2026).
+   Clicking empty sky or Esc closes it. The Map always fits the window, so it never scrolls. */
 @media(min-width:901px){
+ html.fr-dash:has(body.p-map),html.fr-dash body.p-map{overflow:hidden!important;height:100%;min-height:0}
+ html.fr-dash .p-map .m-pg.m-pg{padding:10px 14px!important;min-height:0;box-sizing:border-box;height:100vh}
+ html.fr-dash:not(.fr-list) .p-map .m-pg.m-pg:has(.tp-all){grid-template-columns:minmax(0,1fr)}
+ html.fr-dash:not(.fr-list) .m-pg:has(.tp-all) .m-r{display:none}
  html.fr-dash .p-map .tp-b{position:fixed;left:28px;top:22px;z-index:5}
- html.fr-dash .p-map:has(.tp-b) .gm-core{top:70px!important}
+ html.fr-dash .p-map:has(.tp-b) .gm-core{left:200px!important}
+ html.fr-dash .p-map .gm-core{width:max-content!important;min-width:0!important}
+ html.fr-list .gm-rev{display:none}      /* the open list has its own */
+ .fr-all{position:absolute;z-index:3;left:0;bottom:0;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border:0;border-radius:0 12px 0 0;background:var(--dash-bar-on);color:var(--map-ink);font:800 14px var(--font-head);cursor:pointer}
+ .fr-all:hover,.fr-all:focus-visible{background:var(--map-hi);outline:0;box-shadow:0 0 0 2px var(--map-point)}
+ .fr-all[aria-expanded=true]{background:var(--map-name)}
+ html.fr-dash .p-map .gm-key{padding-left:150px;min-height:44px;box-sizing:border-box;align-items:center}
+ html.fr-dash .p-map:has(.tp-b) .gm-key{padding-left:12px}
+ .fr-all svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+ .p-map:has(.tp-b) .fr-all{display:none}
 }
+@media(min-width:901px) and (max-width:1100px){html.fr-list .fr-all{width:44px;padding:0 12px;font-size:0}html.fr-list.fr-dash .p-map .gm-key{padding-left:52px;gap:12px}}
+@media(max-width:900px){.fr-all{display:none}}
+/* a short window: the whole panel scrolls, so its list is never squeezed to nothing */
+@media(min-width:901px) and (max-height:660px){html.fr-dash .m-pg .m-r{overflow-y:auto}html.fr-dash .m-pg .m-r>*{flex:none}html.fr-dash .m-pg .m-r :is(.m-ls,.tp-all){overflow:visible;max-height:none;mask-image:none}}
+/* a narrow window has no room to name the key ideas beside the panel, so the panel takes the page */
+@media(min-width:901px) and (max-width:1000px){html.fr-dash .m-pg.m-pg:has(.tp-b){grid-template-columns:minmax(0,1fr)}html.fr-dash .m-pg:has(.tp-b) .m-l{display:none}html.fr-dash .m-pg:has(.tp-b) .m-r{padding-top:70px}}
+/* notes and flashcards: their top margin no longer makes the page a little taller than the window */
+html.fr-dash :is(.p-notes,.p-cards) #page{display:flow-root}
+html.fr-dash .p-notes #lrn{margin-top:8px;margin-bottom:4px}
+/* My week: all seven days in view from 761 wide */
+@media(min-width:761px) and (max-width:1000px){html.fr-dash .wk{grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible}html.fr-dash .wk .dy{padding-left:2px;padding-right:2px}html.fr-dash .wk .blk{padding-left:5px;padding-right:3px;letter-spacing:-.025em}}
+/* My results and Home: their headings fit from 901 wide */
+@media(min-width:901px) and (max-width:1010px){
+ html.fr-dash .r-top h1{font-size:25px;white-space:nowrap}html.fr-dash .r-tt{gap:8px;padding-left:4px}
+ html.fr-dash .r-ms{width:auto}html.fr-dash .r-ms a{padding:4px 7px;gap:6px}html.fr-dash .r-ms span{gap:5px}html.fr-dash .r-ms b{font-size:17px}html.fr-dash .r-ms .d-sw{width:10px}
+ html.fr-dash .d-phy .ph2 h2{font-size:21px;white-space:nowrap}html.fr-dash .d-lgd{gap:3px}html.fr-dash .d-lgd button{padding-left:6px;padding-right:6px;gap:5px;white-space:nowrap}html.fr-dash .d-lgd .d-sw{width:10px}
+ html.fr-dash .d-nm{hyphens:auto}
+}
+/* Covered in school: its five columns fit from 1001 wide */
+@media(min-width:1001px) and (max-width:1160px){html.fr-dash :is(.sc-h,.sc-rw){grid-template-columns:minmax(100px,.4fr) minmax(330px,1fr) 138px 138px 112px;column-gap:14px}}
 /* story mode's Home: the menu has these */
 html.fr-story #top :is(.brand,.hk-story,.ab,[data-hkp-open],[data-hk=tools],[data-lkp-open]){display:none!important}
 /* core skills: of the page's own top line, only the way back to Core skills stays */

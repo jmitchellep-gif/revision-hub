@@ -6,3 +6,9 @@
 - `parts_index.csv`: one row per question part: spec point, question type, command word, auto-markable.
 
 Unreleased papers are not in this repository, and neither is anything about them, including counts and "last seen" dates. Figure images are not included.
+
+## repeat-words.json: words that keep earning marks
+Questions that come up again and again (3 or more times) in the released papers, with the points the mark schemes credit. Written questions worth 2 marks or more; calculations, tables and graph drawing are left out. Chosen by hand, long answers first.
+- One set per question: `rows` are the points (`asked` lists the questions that asked for a point, when not all did), `parts` gives each question's quoted words, one per row, `null` where that mark scheme doesn't credit the point. `4:words` means line 4 of the mark scheme. Words in brackets in a mark scheme aren't needed for the mark, so a point that is only in brackets isn't counted.
+- `node tools/topic/make-repeat-words.js` counts everything and writes `mockups/lightkeeper/topic/repeat-words.js` for the exam pages. It stops if a question isn't in the bank or the quoted words aren't in a line that earns a mark. Add `--list` to read every quote beside its line.
+- After adding a paper: add its questions to the sets they belong to, then run it again.

@@ -1,12 +1,6 @@
 """Practical: density (5.4). Words and drawings. Every mistake and question comes from a released exam part (build.py checks)."""
-from kit import *
-_svg=maker('pr-den')
-def svg(name,h,title,body,x=0,w=340,y=0):
-    """340 units wide instead of 420, so 17-unit labels stay above 15 px in a column on a small laptop"""
-    return _svg(name,h,title,body).replace(f'viewBox="0 0 420 {h}"',f'viewBox="{x} {y} {w} {h-y}"')
-SKY='#D5E8F6'; WARM='#F9E3C2'; STONE='#9AA6B8'
-def path(d,f='none',s=INK,w=2.2): return f'<path d="{d}" fill="{f}" stroke="{s}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>'
-def both(x1,y1,x2,y2): return line(x1,y1,x2,y2,INK,2,'marker-start="url(#@a)" marker-end="url(#@a)"')
+from shared import *
+svg=frame('pr-den')
 
 def block():
     # a box seen from the front and above, its length beside a ruler that starts at the box's own edge. One cm is 40 units, in millimetres like a school ruler
@@ -37,44 +31,29 @@ def liquid():
     return s+t(312,Y+44,'eye level','middle')+t(232,184,'balance')
 
 P=dict(id='density',spec='5.4',star='S38',t=5,name='Density',title='Measuring density',formula='density = mass ÷ volume',skills=['K13','K14'],
- variables='Nothing is changed in this practical. You <b>measure</b> the mass and the volume, and <b>calculate</b> the density.',
  methods=[
   dict(name='Regular solid',svg=svg('block',178,'A rectangular block with its length, width and height marked. A ruler lies along its length with zero at the edge of the block.',block(),w=352,y=-8),
-   steps=['Put a balance on a level surface and zero it. Measure the <b>mass</b>.','Measure the length, width and height with a <b>ruler</b>. Use callipers for a small object.','Measure each side in several places, and find a mean.','Calculate the <b>volume</b>, then the <b>density</b>.'],
+   steps=['Zero a balance. Measure the <b>mass</b>.','Measure the length, width and height with a <b>ruler</b>.','Repeat in several places, and find the mean.','Calculate the volume.'],
    eq='volume = length × width × height',
-   also='Ball: measure the diameter with callipers in several directions, and find the mean. Halve it to find the radius, r.',alsoEq='volume = ⁴⁄₃ × π × r³'),
+   also='Ball: measure the diameter with <b>callipers</b>, and halve it to find the radius.',alsoEq='volume = ⁴⁄₃ × π × r³'),
   dict(name='Irregular solid',svg=svg('rise',204,'Two measuring cylinders. Before: the water is at 30 cm³. After a stone is lowered in on a thread and covered, the water is at 42 cm³.',rise(),24),
-   steps=['Put a balance on a level surface and zero it. Measure the <b>mass</b> of the solid while it is dry.','Part-fill a <b>measuring cylinder</b> with water. Read the <b>volume</b> at eye level, from the bottom of the curved surface (the meniscus).','Lower the solid in gently on a thread, until it is fully submerged. No water should splash out.','Read the new volume in the same way, and subtract. Calculate the <b>density</b>.'],
+   steps=['Zero a balance. Measure the <b>mass</b> of the dry solid.','Put water in a <b>measuring cylinder</b>. Read the volume.','Lower the solid in on a thread, without splashing, until it is fully <b>submerged</b>.','Read the new volume.'],
    eq='volume = new reading − first reading',
-   also='Too big for the cylinder: fill a displacement (eureka) can to the spout, and lower the solid in gently until it is fully submerged. Catch all the water that runs out in a measuring cylinder. Its volume is the volume of the solid.'),
+   also='Too big: lower it into a full <b>eureka can</b>. Catch the water that runs out in a <b>measuring cylinder</b>. Its volume is the volume of the solid.'),
   dict(name='Liquid',svg=svg('liquid',196,'A measuring cylinder of liquid on a balance. An eye is level with the bottom of the curved surface of the liquid.',liquid(),40),
-   steps=['Put a balance on a level surface and zero it. Measure the mass of an empty, dry <b>measuring cylinder</b>.','Pour in the liquid, and measure the mass again.','Subtract to find the <b>mass</b> of the liquid.','Stand the cylinder on a level surface, and wait for the liquid to run down the sides. Read the <b>volume</b> at eye level, from the bottom of the meniscus.','Calculate the <b>density</b>.'],
-   eq='mass = total − empty cylinder',
-   also='Or zero the balance with the empty cylinder on it. It then shows only the mass of the liquid.')],
- results=dict(intro='A dry stone has a mass of 62.5 g. Its volume is measured four times.',
-  head='Volume in cm³',values=['25','24','31','26'],odd=2,oddWord='anomalous',
+   steps=['Zero a balance. Measure the <b>mass</b> of an empty <b>measuring cylinder</b>.','Pour in the liquid. Measure the mass again.','Read the <b>volume</b> at eye level, from the bottom of the curved surface (the meniscus).'],
+   eq='mass = total − empty cylinder')],
+ results=dict(intro='A stone has a mass of 62.5 g. Its volume is measured four times.',
+  head='Volume (cm³)',values=['25','24','31','26'],odd=2,oddWord='anomalous',
   lines=[['mean volume','(25 + 24 + 26) ÷ 3'],['','25 cm³'],['density','mass ÷ volume'],['','62.5 ÷ 25'],['','<b>2.5 g/cm³</b>']]),
- better=[['Zero the balance first.','This makes the mass more accurate.'],
-  ['Repeat each measurement.','Leave out anomalous results, and find the mean. This makes the result more reliable.'],
-  ['Give the mean to the same number of decimal places as the readings.',''],
-  ['For small objects, measure several identical ones together.','Then divide by how many there are. An error in the reading matters less.']],
+ better=[['Level surface:','for the balance and the measuring cylinder.'],['Repeat:','leave out anomalous results, and find the mean.'],['Small objects:','measure several together, then divide.']],
  mistakes=[
-  m('Measure the mass with a “scale”.','Write <b>balance</b>. A scale is only the markings on an instrument.','IG-PH-1P-2301-R-Q8ai'),
-  m('“Avoid parallax”, and nothing more.','Say how: read the bottom of the meniscus at <b>eye level</b>.','IG-PH-1P-2011-R-Q6b'),
-  m('Find the volume first, then the mass.','Find the <b>mass first</b>. A wet solid has a larger mass.','IG-PH-1P-2001-R-Q8a'),
-  m('Asked how to improve reliability: “repeat it”, and nothing more.','Repeat, leave out anomalous results and <b>find the mean</b>.','IG-PH-1P-2301-R-Q8aii'),
-  m('Asked how to measure the mass accurately: “repeat and find the mean”.','Say <b>how to use the balance</b>: zero it, on a level surface.','IG-PH-2P-2506-Q1a'),
-  m('Include the anomalous result in the mean.','Leave it out, and divide by the number of results <b>you used</b>.','IG-PH-1P-2111-Q5cii'),
-  m('“Measure the mass and the volume”, and nothing more.','Say <b>how</b>: name each instrument and describe how to use it.','IG-PH-1P-2001-R-Q8a')],
- # one line for each question, in the student's words; build.py adds the paper and the marks
- questions=[('Mass, repeats and volume of a gold ring',['IG-PH-1P-2506-R-Q10ai','IG-PH-1P-2506-R-Q10aii','IG-PH-1P-2506-R-Q10aiii','IG-PH-1P-2506-R-Q10b']),
-  ('Mass and volume of a dice',['IG-PH-2P-2506-Q1a','IG-PH-2P-2506-Q1bi']),
-  ('Mass and volume of small rocks',['IG-PH-1P-2406-R-Q5a']),
-  ('Mass and volume of a knee bone',['IG-PH-1P-2306-Q6b']),
-  ('Air in a foil balloon',['IG-PH-1P-2301-R-Q8ai','IG-PH-1P-2301-R-Q8aii','IG-PH-1P-2301-R-Q8c']),
-  ('Density of a hailstone',['IG-PH-1P-2206-R-Q8ai']),
-  ('Accuracy, repeats and a mean',['IG-PH-1P-2111-Q5a','IG-PH-1P-2111-Q5b','IG-PH-1P-2111-Q5ci','IG-PH-1P-2111-Q5cii']),
-  ('Two ways to find the volume of a liquid',['IG-PH-1P-2101-Q11c']),
-  ('Mass and volume of a liquid',['IG-PH-1P-2011-R-Q6a','IG-PH-1P-2011-R-Q6b']),
-  ('Working with liquid nitrogen',['IG-PH-2P-2011-Q1bi','IG-PH-2P-2011-Q1bii']),
-  ('Mass and volume of a rock',['IG-PH-1P-2001-R-Q8a'])])
+  m('Measure the mass with a “scale”.','Use a <b>balance</b>.','IG-PH-1P-2301-R-Q8ai'),
+  m('“Avoid parallax”, and nothing more.','Read the bottom of the meniscus at <b>eye level</b>.','IG-PH-1P-2011-R-Q6b'),
+  m('Find the volume first, then the mass.','Find the <b>mass first</b>, while the solid is dry.','IG-PH-1P-2001-R-Q8a'),
+  m('“Repeat it”, and nothing more.','Repeat, and <b>find the mean</b>.','IG-PH-1P-2301-R-Q8aii'),
+  m('Include the anomalous result in the mean.','Leave it out, and divide by the number of results <b>you used</b>.','IG-PH-1P-2111-Q5cii')],
+ # one line for each question, in the student's words; build.py adds its parts, the paper and the marks
+ questions={'1P-2511-Q8':'Volume of clay in a pot','1P-2506-R-Q10':'Mass, repeats and volume of a gold ring','2P-2506-Q1':'Mass and volume of a dice','1P-2406-R-Q5':'Mass and volume of small rocks','1P-2306-Q6':'Mass and volume of a knee bone',
+  '1P-2301-R-Q8':'Air in a foil balloon','1P-2206-R-Q8':'Density of a hailstone','1P-2111-Q5':'Accuracy, repeats and a mean','1P-2101-Q11':'Two ways to find the volume of a liquid','1P-2011-R-Q6':'Mass and volume of a liquid',
+  '2P-2011-Q1':'Working with liquid nitrogen','1P-2001-R-Q8':'Mass and volume of a rock'})

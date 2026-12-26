@@ -4,50 +4,59 @@ window.COSMOS_PRACTICALS={
   {
    "spec": "1.5",
    "t": 1,
-   "name": "Motion of everyday objects"
+   "name": "Motion of everyday objects",
+   "id": "motion"
   },
   {
    "spec": "1.22",
    "t": 1,
-   "name": "Force and extension"
+   "name": "Force and extension",
+   "id": "extension"
   },
   {
    "spec": "2.9",
    "t": 2,
-   "name": "Current and voltage"
+   "name": "Current and voltage",
+   "id": "current-voltage"
   },
   {
    "spec": "2.23P",
    "t": 2,
    "name": "Charging by friction",
-   "only": "4PH1"
+   "only": "4PH1",
+   "id": "charging"
   },
   {
    "spec": "3.17",
    "t": 3,
-   "name": "Refraction in blocks and prisms"
+   "name": "Refraction in blocks and prisms",
+   "id": "refraction"
   },
   {
    "spec": "3.19",
    "t": 3,
-   "name": "Refractive index of glass"
+   "name": "Refractive index of glass",
+   "id": "refractive-index"
   },
   {
    "spec": "3.25P",
    "t": 3,
    "name": "Speed of sound in air",
-   "only": "4PH1"
+   "only": "4PH1",
+   "id": "speed-of-sound"
   },
   {
    "spec": "3.27P",
    "t": 3,
    "name": "Frequency of a sound wave",
-   "only": "4PH1"
+   "only": "4PH1",
+   "id": "frequency"
   },
   {
    "spec": "4.9",
    "t": 4,
-   "name": "Conduction, convection and radiation"
+   "name": "Conduction, convection and radiation",
+   "id": "energy-transfer"
   },
   {
    "spec": "5.4",
@@ -59,26 +68,1457 @@ window.COSMOS_PRACTICALS={
    "spec": "5.11P",
    "t": 5,
    "name": "Temperature in a change of state",
-   "only": "4PH1"
+   "only": "4PH1",
+   "id": "change-of-state"
   },
   {
    "spec": "5.14P",
    "t": 5,
    "name": "Specific heat capacity",
-   "only": "4PH1"
+   "only": "4PH1",
+   "id": "specific-heat-capacity"
   },
   {
    "spec": "6.6",
    "t": 6,
-   "name": "Magnetic field patterns"
+   "name": "Magnetic field patterns",
+   "id": "magnetic-fields"
   },
   {
    "spec": "7.6",
    "t": 7,
-   "name": "Penetrating power of radiation"
+   "name": "Penetrating power of radiation",
+   "id": "penetrating-power"
   }
  ],
  "pages": {
+  "motion": {
+   "id": "motion",
+   "spec": "1.5",
+   "star": "S2",
+   "t": 1,
+   "name": "Motion of everyday objects",
+   "title": "Investigating motion",
+   "formula": "average speed = distance ÷ time",
+   "skills": [
+    "K13",
+    "K14",
+    "K8"
+   ],
+   "methods": [
+    {
+     "name": "Toy car on a ramp",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 10 420 186\" role=\"img\" aria-label=\"A toy car rolls down a ramp and along a track between two marks that are 1.0 metre apart, timed with a stopwatch.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n1rampp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n1rampn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n1rampe\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n1rampa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M10 60L150 138H10Z\" fill=\"var(--lt-mist)\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><g transform=\"translate(46 70) rotate(29) scale(.62)\"><g transform=\"translate(100 0) scale(-1 1)\"><path d=\"M4 -10V-24Q6 -30 22 -32L36 -48H66L80 -32Q96 -30 96 -22V-10Z\" fill=\"#C9DDF0\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M42 -33L46 -42H54V-33ZM58 -33V-42H64L72 -33Z\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"26\" cy=\"-10\" r=\"10\" fill=\"var(--lt-ink)\"/><circle cx=\"26\" cy=\"-10\" r=\"4\" fill=\"#fff\"/><circle cx=\"74\" cy=\"-10\" r=\"10\" fill=\"var(--lt-ink)\"/><circle cx=\"74\" cy=\"-10\" r=\"4\" fill=\"#fff\"/></g></g><path d=\"M10 138L410 138\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" /><g transform=\"translate(238 138) scale(-.62 .62)\"><path d=\"M4 -10V-24Q6 -30 22 -32L36 -48H66L80 -32Q96 -30 96 -22V-10Z\" fill=\"#C9DDF0\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M42 -33L46 -42H54V-33ZM58 -33V-42H64L72 -33Z\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"26\" cy=\"-10\" r=\"10\" fill=\"var(--lt-ink)\"/><circle cx=\"26\" cy=\"-10\" r=\"4\" fill=\"#fff\"/><circle cx=\"74\" cy=\"-10\" r=\"10\" fill=\"var(--lt-ink)\"/><circle cx=\"74\" cy=\"-10\" r=\"4\" fill=\"#fff\"/></g><path d=\"M170 138L170 90\" stroke=\"#B84E00\" stroke-width=\"2.4\" fill=\"none\" /><path d=\"M380 138L380 90\" stroke=\"#B84E00\" stroke-width=\"2.4\" fill=\"none\" /><path d=\"M276 160L172 160\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n1rampa)\"/><path d=\"M276 160L378 160\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n1rampa)\"/><text x=\"275\" y=\"182\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">1.0 m</text><text x=\"170\" y=\"82\" text-anchor=\"middle\" fill=\"#B84E00\" font-weight=\"700\" font-size=\"20\">start</text><text x=\"380\" y=\"82\" text-anchor=\"middle\" fill=\"#B84E00\" font-weight=\"700\" font-size=\"20\">stop</text><circle cx=\"275\" cy=\"42\" r=\"26\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M275 16v-8M275 42l12 -12\" stroke=\"var(--lt-ink)\" stroke-width=\"3\"/><text x=\"310\" y=\"40\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">stopwatch</text></svg>",
+     "steps": [
+      "Mark a start and a finish. Measure the <b>distance</b> between them with a metre ruler.",
+      "Measure the height of the ramp. Release the car from the top. Don’t push it.",
+      "<b>Time</b> it from start to finish with a stopwatch.",
+      "Repeat, and find the mean time.",
+      "Change the height of the ramp, and repeat."
+     ],
+     "vars": [
+      "height of the ramp",
+      "average speed",
+      "same car, surface and distance"
+     ],
+     "also": "With a light gate: divide the length of the card on the car by the time the beam is blocked."
+    },
+    {
+     "name": "Bouncing ball",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"20 0 390 230\" role=\"img\" aria-label=\"A ball is dropped next to an upright ruler. It bounces to a height lower than the height it was dropped from.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-motbouncep\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-motbouncen\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-motbouncee\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-motbouncea\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><rect x=\"60\" y=\"14\" width=\"30\" height=\"186\" rx=\"2\" fill=\"#FCEFDB\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><path d=\"M90 181.4L82 181.4\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M90 162.8L82 162.8\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M90 144.2L82 144.2\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M90 125.6L82 125.6\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M90 107.0L76 107.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M90 88.39999999999999L82 88.39999999999999\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M90 69.79999999999998L82 69.79999999999998\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M90 51.19999999999999L82 51.19999999999999\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M90 32.599999999999994L82 32.599999999999994\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M30 200L400 200\" stroke=\"var(--lt-ink)\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M90 200V184H106V200\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"150\" cy=\"40\" r=\"13\" fill=\"#F0E442\" stroke=\"var(--lt-ink)\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"104\" r=\"13\" fill=\"#F0E442\" stroke=\"var(--lt-ink)\" stroke-width=\"2\"/><path d=\"M150.0 58.0L150.0 186.0\" fill=\"none\" stroke=\"var(--lt-soft)\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"6 5\"/><path d=\"M152.0 186.0L156.9 179.4L161.8 173.1L166.7 167.1L171.6 161.5L176.5 156.2L181.4 151.3L186.3 146.7L191.2 142.5L196.1 138.6L201.0 135.0L205.9 131.8L210.8 128.9L215.7 126.3L220.6 124.1L225.5 122.2L230.4 120.7L235.3 119.5\" fill=\"none\" stroke=\"var(--lt-soft)\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"6 5\"/><path d=\"M186 54L186 198\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" marker-start=\"url(#pr-motbouncea)\" marker-end=\"url(#pr-motbouncea)\"/><text x=\"194\" y=\"84\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">drop height</text><path d=\"M290 118L290 198\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" marker-start=\"url(#pr-motbouncea)\" marker-end=\"url(#pr-motbouncea)\"/><text x=\"300\" y=\"152\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">bounce</text><text x=\"300\" y=\"180\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">height</text><text x=\"75\" y=\"222\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">ruler</text></svg>",
+     "steps": [
+      "Clamp a ruler vertically. Check it with a set square.",
+      "Hold the ball at a measured height. Let go without pushing.",
+      "<b>Film</b> the bounce. Read its height from the video.",
+      "Repeat, and find the mean height.",
+      "Change the type of ball, and repeat."
+     ],
+     "vars": [
+      "type of ball",
+      "height of the bounce",
+      "same drop height and surface"
+     ]
+    }
+   ],
+   "results": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"30 0 320 232\" role=\"img\" aria-label=\"A graph of average speed against the height of the ramp. The line curves, getting less steep.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-motgraphp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-motgraphn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-motgraphe\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-motgrapha\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M70 190L70 14\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#pr-motgrapha)\"/><path d=\"M70 190L330 190\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#pr-motgrapha)\"/><text x=\"200.0\" y=\"220\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">height of ramp</text><text transform=\"translate(56 102.0) rotate(-90)\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-size=\"20\">average speed</text><path d=\"M70.0 190.0L73.8 170.6L77.7 162.6L81.5 156.5L85.3 151.3L89.2 146.7L93.0 142.6L96.8 138.8L100.7 135.2L104.5 131.9L108.3 128.8L112.2 125.8L116.0 122.9L119.8 120.2L123.7 117.5L127.5 115.0L131.3 112.5L135.2 110.2L139.0 107.8L142.8 105.6L146.7 103.4L150.5 101.3L154.3 99.2L158.2 97.1L162.0 95.1L165.8 93.2L169.7 91.3L173.5 89.4L177.3 87.5L181.2 85.7L185.0 83.9L188.8 82.2L192.7 80.5L196.5 78.8L200.3 77.1L204.2 75.4L208.0 73.8L211.8 72.2L215.7 70.6L219.5 69.1L223.3 67.5L227.2 66.0L231.0 64.5L234.8 63.0L238.7 61.5L242.5 60.1L246.3 58.7L250.2 57.2L254.0 55.8L257.8 54.4L261.7 53.1L265.5 51.7L269.3 50.4L273.2 49.0L277.0 47.7L280.8 46.4L284.7 45.1L288.5 43.8L292.3 42.5L296.2 41.3L300.0 40.0\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M110.0 116.9l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M156.0 89.1l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M202.0 67.8l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M248.0 49.8l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M294.0 34.0l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/></svg>",
+    "reads": [
+     [
+      "Curve of best fit:",
+      "one smooth line, not dot to dot."
+     ],
+     [
+      "Line graph",
+      "for numbers, such as height."
+     ],
+     [
+      "Bar chart",
+      "for categories, such as type of ball."
+     ]
+    ]
+   },
+   "better": [
+    [
+     "Large distance:",
+     "reaction time matters less."
+    ],
+    [
+     "At least five heights:",
+     "the shape of the graph is clearer."
+    ]
+   ],
+   "mistakes": [
+    {
+     "wrong": "Control variable: “same launcher”.",
+     "right": "Name what must not change: the <b>launch speed</b> or the <b>angle</b>."
+    },
+    {
+     "wrong": "“Use light gates”, and nothing more.",
+     "right": "Say how the readings give the <b>speed</b>."
+    },
+    {
+     "wrong": "Range of a ball: “measure where it lands”, and nothing more.",
+     "right": "Say how you see where it lands: <b>film it</b>, or land it in sand. Measure with a ruler."
+    },
+    {
+     "wrong": "A line graph “is easier to read”.",
+     "right": "<b>Both variables are continuous</b>."
+    },
+    {
+     "wrong": "Swap the independent and dependent variables.",
+     "right": "<b>Independent</b>: you change it. <b>Dependent</b>: you measure it."
+    }
+   ],
+   "questions": [
+    {
+     "name": "Which ball bounces highest?",
+     "paper": "June 2025 · Paper 2PR · Q5(c)",
+     "pp": "2P",
+     "marks": 6,
+     "star": "S2",
+     "parts": [
+      "IG-PH-2P-2506-R-Q5c"
+     ]
+    },
+    {
+     "name": "Ball rolling down a slope",
+     "paper": "June 2023 · Paper 1P · Q10(a), (b)(i)–(iii)",
+     "pp": "1P",
+     "marks": 10,
+     "star": "S2",
+     "parts": [
+      "IG-PH-1P-2306-Q10a",
+      "IG-PH-1P-2306-Q10bi",
+      "IG-PH-1P-2306-Q10bii",
+      "IG-PH-1P-2306-Q10biii"
+     ]
+    },
+    {
+     "name": "Range of a launched ball",
+     "paper": "June 2022 · Paper 1P · Q11(a), (b)(i)–(iv)",
+     "pp": "1P",
+     "marks": 13,
+     "star": "S2",
+     "parts": [
+      "IG-PH-1P-2206-Q11a",
+      "IG-PH-1P-2206-Q11bi",
+      "IG-PH-1P-2206-Q11bii",
+      "IG-PH-1P-2206-Q11biii",
+      "IG-PH-1P-2206-Q11biv"
+     ]
+    },
+    {
+     "name": "Surface of a ramp and speed",
+     "paper": "June 2019 · Paper 1PR · Q7(a), (b)",
+     "pp": "1P",
+     "marks": 7,
+     "star": "S2",
+     "parts": [
+      "IG-PH-1P-1906-R-Q7a",
+      "IG-PH-1P-1906-R-Q7b"
+     ]
+    }
+   ]
+  },
+  "extension": {
+   "id": "extension",
+   "spec": "1.22",
+   "star": "S12",
+   "t": 1,
+   "name": "Force and extension",
+   "title": "Force and extension",
+   "skills": [
+    "K13",
+    "K14",
+    "K8"
+   ],
+   "methods": [
+    {
+     "name": "Stretching a spring",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"4 0 400 236\" role=\"img\" aria-label=\"Two springs hang from a clamp beside a ruler. One carries no load. The other carries a load and is longer. The extension is the difference in length.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n1hookep\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n1hooken\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n1hookee\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n1hookea\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M50 16L330 16\" stroke=\"var(--lt-ink)\" stroke-width=\"5\" fill=\"none\" /><path d=\"M112.0 18.0L101.0 22.4L123.0 31.1L101.0 39.9L123.0 48.6L101.0 57.4L123.0 66.1L101.0 74.9L123.0 83.6L112.0 88.0\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M112 88L112 100\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" /><path d=\"M220.0 18.0L209.0 26.4L231.0 43.1L209.0 59.9L231.0 76.6L209.0 93.4L231.0 110.1L209.0 126.9L231.0 143.6L220.0 152.0\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M200 164H240V200H200Z\" fill=\"#C9DDF0\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M220 152L220 164\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" /><rect x=\"300\" y=\"26\" width=\"26\" height=\"196\" fill=\"#FFF7DF\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\"/><path d=\"M300 35.8L308 35.8\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 45.6L308 45.6\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 55.400000000000006L308 55.400000000000006\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 65.2L308 65.2\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 75.0L313 75.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 84.80000000000001L308 84.80000000000001\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 94.60000000000001L308 94.60000000000001\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 104.4L308 104.4\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 114.2L308 114.2\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 124.0L313 124.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 133.8L308 133.8\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 143.60000000000002L308 143.60000000000002\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 153.4L308 153.4\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 163.20000000000002L308 163.20000000000002\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 173.0L313 173.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 182.8L308 182.8\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 192.60000000000002L308 192.60000000000002\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 202.4L308 202.4\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><path d=\"M300 212.20000000000002L308 212.20000000000002\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\" fill=\"none\" /><text x=\"338\" y=\"130\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">ruler</text><text x=\"250\" y=\"190\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">load</text><path d=\"M126 88L190 88\" stroke=\"var(--lt-soft)\" stroke-width=\"1.6\" fill=\"none\" stroke-dasharray=\"5 5\"/><path d=\"M130 152L206 152\" stroke=\"var(--lt-soft)\" stroke-width=\"1.6\" fill=\"none\" stroke-dasharray=\"5 5\"/><path d=\"M150 120L150 150\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n1hookea)\"/><path d=\"M150 120L150 90\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n1hookea)\"/><text x=\"140\" y=\"127\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">extension</text><text x=\"12\" y=\"60\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">no load</text></svg>",
+     "steps": [
+      "Clamp a <b>ruler</b> vertically beside the spring. Check it with a set square.",
+      "Measure the original length of the spring.",
+      "Hang a weight on it. Measure the new length at <b>eye level</b>.",
+      "Add more weights, one at a time. Measure the length each time.",
+      "Repeat, and find the mean."
+     ],
+     "eq": "extension = new length − original length",
+     "vars": [
+      "force (the weight added)",
+      "extension",
+      "same spring"
+     ],
+     "also": "Repeat with a metal wire and a rubber band. Use a long wire, because its extension is small. Wear goggles."
+    }
+   ],
+   "results": {
+    "big": 1,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 206\" role=\"img\" aria-label=\"Three graphs of force against extension. A spring gives a straight line through the origin, then curves after the limit of proportionality. A metal wire is similar, but the straight part is steeper and it then stretches a lot. A rubber band gives an S-shaped curve.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n1stretchp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n1stretchn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n1stretche\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n1stretcha\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M30 140L30 14\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n1stretcha)\"/><path d=\"M30 140L142 140\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n1stretcha)\"/><text x=\"84\" y=\"166\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"19\">extension</text><text transform=\"translate(20 78) rotate(-90)\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-size=\"19\">force</text><path d=\"M30.0 140.0L90.0 62.0L92.0 58.9L94.0 56.2L96.0 53.9L98.0 51.8L100.0 49.9L102.0 48.3L104.0 46.8L106.0 45.6L108.0 44.4L110.0 43.4L112.0 42.6L114.0 41.8L116.0 41.1L118.0 40.5L120.0 40.0L122.0 39.5L124.0 39.1L126.0 38.7L128.0 38.4L130.0 38.1L132.0 37.9\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"84\" y=\"196\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">spring</text><path d=\"M166 140L166 14\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n1stretcha)\"/><path d=\"M166 140L278 140\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n1stretcha)\"/><text x=\"220\" y=\"166\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"19\">extension</text><text transform=\"translate(156 78) rotate(-90)\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-size=\"19\">force</text><path d=\"M166.0 140.0L188.0 56.0L192.0 52.7L196.0 50.1L200.0 47.9L204.0 46.1L208.0 44.6L212.0 43.4L216.0 42.4L220.0 41.6L224.0 41.0L228.0 40.4L232.0 40.0L236.0 39.6L240.0 39.3L244.0 39.1L248.0 38.9L252.0 38.7L256.0 38.6L260.0 38.5L264.0 38.4\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"220\" y=\"196\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">metal wire</text><path d=\"M303 140L303 14\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n1stretcha)\"/><path d=\"M303 140L415 140\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n1stretcha)\"/><text x=\"357\" y=\"166\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"19\">extension</text><text transform=\"translate(293 78) rotate(-90)\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-size=\"19\">force</text><path d=\"M303.0 140.0L304.9 134.4L306.8 129.6L308.7 125.4L310.6 121.7L312.5 118.6L314.4 115.8L316.3 113.4L318.2 111.4L320.1 109.5L322.0 108.0L323.9 106.6L325.8 105.4L327.7 104.3L329.6 103.3L331.5 102.4L333.4 101.6L335.3 100.9L337.2 100.2L339.1 99.5L341.0 98.8L342.9 98.2L344.8 97.5L346.7 96.8L348.6 96.1L350.5 95.3L352.4 94.5L354.3 93.6L356.2 92.7L358.1 91.7L360.0 90.5L361.9 89.3L363.8 88.0L365.7 86.6L367.6 85.1L369.5 83.4L371.4 81.6L373.3 79.6L375.2 77.5L377.1 75.2L379.0 72.7L380.9 70.1L382.8 67.2L384.7 64.2L386.6 60.9L388.5 57.4L390.4 53.6L392.3 49.6L394.2 45.4L396.1 40.9L398.0 36.0\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"357\" y=\"196\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">rubber band</text><circle cx=\"90\" cy=\"62\" r=\"5\" fill=\"#B84E00\"/><circle cx=\"188\" cy=\"56\" r=\"5\" fill=\"#B84E00\"/></svg>",
+    "reads": [
+     [
+      "Straight line through the origin:",
+      "extension is directly proportional to force (Hooke’s law)."
+     ],
+     [
+      "Curve:",
+      "Hooke’s law is no longer obeyed."
+     ]
+    ]
+   },
+   "better": [
+    [
+     "Fix a pointer to the spring:",
+     "it makes the ruler easier to read accurately."
+    ],
+    [
+     "Measure again while taking the weights off:",
+     "then find the mean."
+    ]
+   ],
+   "mistakes": [
+    {
+     "wrong": "“Avoid parallax”, and nothing more.",
+     "right": "Read the ruler at <b>eye level</b>."
+    },
+    {
+     "wrong": "“Measure the extension”, and nothing more.",
+     "right": "Measure both lengths with a <b>ruler</b>, and subtract."
+    },
+    {
+     "wrong": "Leave out the point at the origin.",
+     "right": "Plot it: no force, no extension."
+    },
+    {
+     "wrong": "Join the first point to the last.",
+     "right": "Draw the line that fits <b>all</b> the points, except anomalous ones."
+    }
+   ],
+   "questions": [
+    {
+     "name": "Original length of a spring",
+     "paper": "June 2023 · Paper 1PR · Q8(a)(i)",
+     "pp": "1P",
+     "marks": 1,
+     "star": "S12",
+     "parts": [
+      "IG-PH-1P-2306-R-Q8ai"
+     ]
+    },
+    {
+     "name": "Method and graph for a spring",
+     "paper": "Jan 2022 · Paper 1P · Q9(a), (b)(i)–(iii)",
+     "pp": "1P",
+     "marks": 10,
+     "star": "S12",
+     "parts": [
+      "IG-PH-1P-2201-Q9a",
+      "IG-PH-1P-2201-Q9bi",
+      "IG-PH-1P-2201-Q9bii",
+      "IG-PH-1P-2201-Q9biii"
+     ]
+    },
+    {
+     "name": "Extension of a rubber band",
+     "paper": "Nov 2021 · Paper 1P · Q10(a)",
+     "pp": "1P",
+     "marks": 3,
+     "star": "S12",
+     "parts": [
+      "IG-PH-1P-2111-Q10a"
+     ]
+    }
+   ]
+  },
+  "current-voltage": {
+   "id": "current-voltage",
+   "spec": "2.9",
+   "star": "S16",
+   "t": 2,
+   "name": "Current and voltage",
+   "title": "Current and voltage",
+   "skills": [
+    "K13",
+    "K8",
+    "K9"
+   ],
+   "methods": [
+    {
+     "name": "Wire, resistor, lamp or diode",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"30 0 360 226\" role=\"img\" aria-label=\"A battery, a switch, a variable resistor, an ammeter and the component in one loop. A voltmeter is connected across the component.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n2ivcircuitp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n2ivcircuitn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n2ivcircuite\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n2ivcircuita\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M70 34L120 34\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g transform=\"translate(140 34)\"><path d=\"M-20 -17V17\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-11 -8V8\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-8 0H8\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"3 5\"/><path d=\"M11 -17V17\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M20 -8V8\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g><path d=\"M160 34L190 34\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g transform=\"translate(210 34)\"><path d=\"M-20 0L16 -15\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"-20\" cy=\"0\" r=\"3\" fill=\"var(--lt-ink)\"/><circle cx=\"20\" cy=\"0\" r=\"3\" fill=\"var(--lt-ink)\"/></g><path d=\"M230 34L258 34\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g transform=\"translate(285 34)\"><path d=\"M-27 -10H27V10H-27Z\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-24 22L24 -22\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n2ivcircuita)\"/></g><path d=\"M312 34L350 34\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M350 34L350 66\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M368 84A18 18 0 1 1 332 84A18 18 0 1 1 368 84\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"350\" y=\"91\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">A</text><path d=\"M350 102L350 130\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M70 34L70 130\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M70 130L183 130\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g transform=\"translate(210 130)\"><path d=\"M-27 -10H27V10H-27Z\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g><path d=\"M237 130L350 130\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M150 130L150 192\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M270 192L270 130\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M150 192L192 192\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M228 192A18 18 0 1 1 192 192A18 18 0 1 1 228 192\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"210\" y=\"199\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">V</text><path d=\"M228 192L270 192\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"150\" cy=\"130\" r=\"4.5\" fill=\"var(--lt-ink)\"/><circle cx=\"270\" cy=\"130\" r=\"4.5\" fill=\"var(--lt-ink)\"/><text x=\"210\" y=\"112\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">component</text></svg>",
+     "steps": [
+      "Connect the ammeter and variable resistor in <b>series</b> with the component, and the voltmeter in <b>parallel</b> with it.",
+      "Record the current and the voltage.",
+      "Adjust the <b>variable resistor</b> to change the voltage. Record both again.",
+      "<b>Switch off</b> between readings, so the component doesn’t heat up.",
+      "Reverse the battery for negative values.",
+      "Repeat, and find the mean."
+     ],
+     "vars": [
+      "voltage across the component",
+      "current",
+      "same component"
+     ]
+    }
+   ],
+   "results": {
+    "big": 1,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 214\" role=\"img\" aria-label=\"Three graphs of current against voltage. A resistor gives a straight line through the origin. A filament lamp gives a curve that gets less steep. A diode has no current until the voltage is forwards, then the current rises steeply.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n2ivp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n2ivn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n2ive\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n2iva\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M70 178L70 38\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\" fill=\"none\" /><path d=\"M12 108L128 108\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\" fill=\"none\" /><path d=\"M18.0 164.1L19.3 162.7L20.6 161.3L21.9 159.9L23.2 158.5L24.5 157.1L25.8 155.7L27.1 154.3L28.4 152.9L29.7 151.5L31.0 150.1L32.3 148.7L33.6 147.3L34.9 145.9L36.2 144.5L37.5 143.1L38.8 141.7L40.1 140.3L41.4 138.9L42.7 137.5L44.0 136.1L45.3 134.6L46.6 133.2L47.9 131.8L49.2 130.4L50.5 129.0L51.8 127.6L53.1 126.2L54.4 124.8L55.7 123.4L57.0 122.0L58.3 120.6L59.6 119.2L60.9 117.8L62.2 116.4L63.5 115.0L64.8 113.6L66.1 112.2L67.4 110.8L68.7 109.4L70.0 108.0L71.3 106.6L72.6 105.2L73.9 103.8L75.2 102.4L76.5 101.0L77.8 99.6L79.1 98.2L80.4 96.8L81.7 95.4L83.0 94.0L84.3 92.6L85.6 91.2L86.9 89.8L88.2 88.4L89.5 87.0L90.8 85.6L92.1 84.2L93.4 82.8L94.7 81.4L96.0 80.0L97.3 78.5L98.6 77.1L99.9 75.7L101.2 74.3L102.5 72.9L103.8 71.5L105.1 70.1L106.4 68.7L107.7 67.3L109.0 65.9L110.3 64.5L111.6 63.1L112.9 61.7L114.2 60.3L115.5 58.9L116.8 57.5L118.1 56.1L119.4 54.7L120.7 53.3L122.0 51.9\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"70\" y=\"206\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">resistor</text><path d=\"M210 178L210 38\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\" fill=\"none\" /><path d=\"M152 108L268 108\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\" fill=\"none\" /><path d=\"M158.0 166.3L159.3 165.6L160.6 164.9L161.9 164.2L163.2 163.5L164.5 162.7L165.8 161.9L167.1 161.1L168.4 160.2L169.7 159.4L171.0 158.5L172.3 157.6L173.6 156.6L174.9 155.7L176.2 154.6L177.5 153.6L178.8 152.5L180.1 151.4L181.4 150.2L182.7 149.1L184.0 147.8L185.3 146.5L186.6 145.2L187.9 143.8L189.2 142.4L190.5 140.9L191.8 139.3L193.1 137.7L194.4 136.0L195.7 134.2L197.0 132.3L198.3 130.4L199.6 128.4L200.9 126.3L202.2 124.0L203.5 121.7L204.8 119.2L206.1 116.7L207.4 113.9L208.7 111.0L210.0 108.0L211.3 105.0L212.6 102.1L213.9 99.3L215.2 96.8L216.5 94.3L217.8 92.0L219.1 89.7L220.4 87.6L221.7 85.6L223.0 83.7L224.3 81.8L225.6 80.0L226.9 78.3L228.2 76.7L229.5 75.1L230.8 73.6L232.1 72.2L233.4 70.8L234.7 69.5L236.0 68.2L237.3 66.9L238.6 65.8L239.9 64.6L241.2 63.5L242.5 62.4L243.8 61.4L245.1 60.3L246.4 59.4L247.7 58.4L249.0 57.5L250.3 56.6L251.6 55.7L252.9 54.9L254.2 54.1L255.5 53.3L256.8 52.5L258.1 51.8L259.4 51.1L260.7 50.4L262.0 49.7\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"210\" y=\"206\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">filament lamp</text><path d=\"M346 178L346 38\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\" fill=\"none\" /><path d=\"M288 108L404 108\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\" fill=\"none\" /><path d=\"M294.0 108.0L295.3 108.0L296.6 108.0L297.9 108.0L299.2 108.0L300.5 108.0L301.8 108.0L303.1 108.0L304.4 108.0L305.7 108.0L307.0 108.0L308.3 108.0L309.6 108.0L310.9 108.0L312.2 108.0L313.5 108.0L314.8 108.0L316.1 108.0L317.4 108.0L318.7 108.0L320.0 108.0L321.3 108.0L322.6 108.0L323.9 108.0L325.2 108.0L326.5 108.0L327.8 108.0L329.1 108.0L330.4 108.0L331.7 108.0L333.0 108.0L334.3 108.0L335.6 108.0L336.9 108.0L338.2 108.0L339.5 108.0L340.8 108.0L342.1 108.0L343.4 108.0L344.7 108.0L346.0 108.0L347.3 108.0L348.6 108.0L349.9 108.0L351.2 108.0L352.5 108.0L353.8 108.0L355.1 108.0L356.4 108.0L357.7 108.0L359.0 108.0L360.3 108.0L361.6 108.0L362.9 108.0L364.2 108.0L365.5 108.0L366.8 108.0L368.1 108.0L369.4 108.0L370.7 107.9L372.0 107.7L373.3 107.2L374.6 106.5L375.9 105.6L377.2 104.4L378.5 103.0L379.8 101.2L381.1 99.2L382.4 96.9L383.7 94.4L385.0 91.5L386.3 88.3L387.6 84.8L388.9 81.0L390.2 76.9L391.5 72.4L392.8 67.7L394.1 62.6L395.4 57.2L396.7 51.4L398.0 45.3\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"346\" y=\"206\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">diode</text><text x=\"70\" y=\"28\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"19\">current</text><text x=\"107\" y=\"132\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"19\">voltage</text><text x=\"210\" y=\"28\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"19\">current</text><text x=\"247\" y=\"132\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"19\">voltage</text><text x=\"346\" y=\"28\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"19\">current</text><text x=\"383\" y=\"132\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"19\">voltage</text></svg>",
+    "reads": [
+     [
+      "Resistor, or wire at constant temperature:",
+      "current is directly proportional to voltage."
+     ],
+     [
+      "Filament lamp:",
+      "it gets hotter, so its resistance increases."
+     ],
+     [
+      "Diode:",
+      "current in one direction only."
+     ]
+    ]
+   },
+   "better": [
+    [
+     "More voltages:",
+     "the shape of the graph is clearer."
+    ],
+    [
+     "Low current:",
+     "keeps a wire or resistor cool."
+    ]
+   ],
+   "mistakes": [
+    {
+     "wrong": "Put the voltmeter in series.",
+     "right": "Voltmeter in <b>parallel</b> with the component. Ammeter in series."
+    },
+    {
+     "wrong": "Draw a circuit with no way to change the voltage.",
+     "right": "Add a <b>variable resistor</b> or a variable power supply."
+    },
+    {
+     "wrong": "Draw a thermistor for the variable resistor.",
+     "right": "A variable resistor has an <b>arrow</b> through it."
+    },
+    {
+     "wrong": "The variable resistor “changes the resistance”.",
+     "right": "It changes the <b>current</b> in the component, and the <b>voltage</b> across it."
+    },
+    {
+     "wrong": "Read the voltage from the power supply.",
+     "right": "Measure it <b>across the component</b> with a voltmeter."
+    }
+   ],
+   "questions": [
+    {
+     "name": "Circuit for a diode",
+     "paper": "Nov 2024 · Paper 1P · Q9(a)",
+     "pp": "1P",
+     "marks": 4,
+     "star": "S16",
+     "parts": [
+      "IG-PH-1P-2411-Q9a"
+     ]
+    },
+    {
+     "name": "What is component X? (straight line)",
+     "paper": "June 2024 · Paper 1PR · Q7(a), (b)(i), (iv)",
+     "pp": "1P",
+     "marks": 7,
+     "star": "S16",
+     "parts": [
+      "IG-PH-1P-2406-R-Q7a",
+      "IG-PH-1P-2406-R-Q7bi",
+      "IG-PH-1P-2406-R-Q7biv"
+     ]
+    },
+    {
+     "name": "Circuit and graph for a filament lamp",
+     "paper": "June 2023 · Paper 1P · Q2(a), (b)(i)",
+     "pp": "1P",
+     "marks": 6,
+     "star": "S16",
+     "parts": [
+      "IG-PH-1P-2306-Q2a",
+      "IG-PH-1P-2306-Q2bi"
+     ]
+    },
+    {
+     "name": "Comparing two resistors",
+     "paper": "June 2023 · Paper 1PR · Q6(a), (b), (c)(i)–(ii)",
+     "pp": "1P",
+     "marks": 14,
+     "star": "S16",
+     "parts": [
+      "IG-PH-1P-2306-R-Q6a",
+      "IG-PH-1P-2306-R-Q6b",
+      "IG-PH-1P-2306-R-Q6ci",
+      "IG-PH-1P-2306-R-Q6cii"
+     ]
+    },
+    {
+     "name": "Lamp graph, and an LED with a.c.",
+     "paper": "Jan 2023 · Paper 1P · Q7(a)(ii), (b)(ii), (v), (c)",
+     "pp": "1P",
+     "marks": 6,
+     "star": "S16",
+     "parts": [
+      "IG-PH-1P-2301-Q7aii",
+      "IG-PH-1P-2301-Q7bii",
+      "IG-PH-1P-2301-Q7bv",
+      "IG-PH-1P-2301-Q7c"
+     ]
+    },
+    {
+     "name": "Lamp circuit, graph and improvements",
+     "paper": "Jan 2023 · Paper 1PR · Q4(a), (b)(i)–(ii), (c)(i)–(ii)",
+     "pp": "1P",
+     "marks": 9,
+     "star": "S16",
+     "parts": [
+      "IG-PH-1P-2301-R-Q4a",
+      "IG-PH-1P-2301-R-Q4bi",
+      "IG-PH-1P-2301-R-Q4bii",
+      "IG-PH-1P-2301-R-Q4ci",
+      "IG-PH-1P-2301-R-Q4cii"
+     ]
+    },
+    {
+     "name": "Changing a circuit to investigate a resistor",
+     "paper": "Jan 2022 · Paper 1PR · Q9(c)(iii)",
+     "pp": "1P",
+     "marks": 3,
+     "star": "S16",
+     "parts": [
+      "IG-PH-1P-2201-R-Q9ciii"
+     ]
+    },
+    {
+     "name": "Meters and graph for an LED",
+     "paper": "June 2021 · Paper 1P · Q5(a), (b)(i)–(iv)",
+     "pp": "1P",
+     "marks": 9,
+     "star": "S16",
+     "parts": [
+      "IG-PH-1P-2106-Q5a",
+      "IG-PH-1P-2106-Q5bi",
+      "IG-PH-1P-2106-Q5bii",
+      "IG-PH-1P-2106-Q5biii",
+      "IG-PH-1P-2106-Q5biv"
+     ]
+    },
+    {
+     "name": "Plotting results for a metal foil resistor",
+     "paper": "Jan 2021 · Paper 1PR · Q12(c)(i)–(iii)",
+     "pp": "1P",
+     "marks": 5,
+     "star": "S16",
+     "parts": [
+      "IG-PH-1P-2101-R-Q12ci",
+      "IG-PH-1P-2101-R-Q12cii",
+      "IG-PH-1P-2101-R-Q12ciii"
+     ]
+    },
+    {
+     "name": "Measuring a current",
+     "paper": "Nov 2020 · Paper 2P · Q2(c)(iv)",
+     "pp": "2P",
+     "marks": 1,
+     "star": "S16",
+     "parts": [
+      "IG-PH-2P-2011-Q2civ"
+     ]
+    },
+    {
+     "name": "What is component X? (curve)",
+     "paper": "Nov 2020 · Paper 1P · Q5(a), (b)(i)–(iii)",
+     "pp": "1P",
+     "marks": 9,
+     "star": "S16",
+     "parts": [
+      "IG-PH-1P-2011-Q5a",
+      "IG-PH-1P-2011-Q5bi",
+      "IG-PH-1P-2011-Q5bii",
+      "IG-PH-1P-2011-Q5biii"
+     ]
+    },
+    {
+     "name": "Circuit and method for a filament lamp",
+     "paper": "June 2019 · Paper 1P · Q6(a)(i)–(ii)",
+     "pp": "1P",
+     "marks": 8,
+     "star": "S16",
+     "parts": [
+      "IG-PH-1P-1906-Q6ai",
+      "IG-PH-1P-1906-Q6aii"
+     ]
+    },
+    {
+     "name": "Meters for a cylinder of putty",
+     "paper": "June 2019 · Paper 1PR · Q5(b)",
+     "pp": "1P",
+     "marks": 3,
+     "star": "S16",
+     "parts": [
+      "IG-PH-1P-1906-R-Q5b"
+     ]
+    }
+   ]
+  },
+  "charging": {
+   "id": "charging",
+   "spec": "2.23P",
+   "star": "S70",
+   "t": 2,
+   "name": "Charging by friction",
+   "title": "Charging by friction",
+   "skills": [
+    "K13",
+    "K8"
+   ],
+   "methods": [
+    {
+     "name": "Same or opposite charge",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 214\" role=\"img\" aria-label=\"Seen from above. A charged rod hangs from a thread at its middle. A second rod with the same charge is held close to one end, and the hanging rod turns away from it.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n2rodsp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n2rodsn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n2rodse\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n2rodsa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><g transform=\"rotate(-9 150 92)\"><rect x=\"30\" y=\"79\" width=\"240\" height=\"26\" rx=\"13\" fill=\"#DCE6F2\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\"/><path d=\"M194 92h12\" stroke=\"#0072B2\" stroke-width=\"3\"/><path d=\"M218 92h12\" stroke=\"#0072B2\" stroke-width=\"3\"/><path d=\"M242 92h12\" stroke=\"#0072B2\" stroke-width=\"3\"/></g><circle cx=\"150\" cy=\"92\" r=\"4.5\" fill=\"var(--lt-ink)\"/><path d=\"M150 92L118 38\" stroke=\"var(--lt-soft)\" stroke-width=\"1.6\" fill=\"none\" /><text x=\"12\" y=\"30\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">thread</text><rect x=\"196\" y=\"140\" width=\"208\" height=\"26\" rx=\"13\" fill=\"#DCE6F2\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\"/><path d=\"M210 153h12\" stroke=\"#0072B2\" stroke-width=\"3\"/><path d=\"M234 153h12\" stroke=\"#0072B2\" stroke-width=\"3\"/><path d=\"M258 153h12\" stroke=\"#0072B2\" stroke-width=\"3\"/><path d=\"M290 66L290.0 38.0\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M290 28L297.0 41.0L283.0 41.0Z\" fill=\"#B84E00\"/><text x=\"304\" y=\"54\" text-anchor=\"start\" fill=\"#B84E00\" font-weight=\"700\" font-size=\"20\">turns away</text><text x=\"300\" y=\"194\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">rod held close</text><text x=\"20\" y=\"150\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">rod free to turn</text></svg>",
+     "steps": [
+      "Rub a polythene rod with a dry cloth. Hang it so that it can <b>turn</b>.",
+      "Rub a second polythene rod. Hold it near one end of the first.",
+      "Try again with a rubbed <b>acetate</b> rod."
+     ],
+     "also": "<b>Repel:</b> same charge. <b>Attract:</b> opposite charges, or only one rod is charged."
+    },
+    {
+     "name": "Comparing materials",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"40 0 370 224\" role=\"img\" aria-label=\"A positively charged ball hangs on a string in front of a centimetre scale. It has moved towards a negatively charged rod.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-chahangp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-chahangn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-chahange\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-chahanga\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M170 14L290 14\" stroke=\"var(--lt-ink)\" stroke-width=\"4\" fill=\"none\" /><rect x=\"50\" y=\"92\" width=\"300\" height=\"34\" rx=\"2\" fill=\"#FCEFDB\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><path d=\"M60 92L60 105\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M88 92L88 100\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M116 92L116 100\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M144 92L144 100\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M172 92L172 100\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M200 92L200 105\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M228 92L228 100\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M256 92L256 100\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M284 92L284 100\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M312 92L312 100\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M340 92L340 105\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><text x=\"61\" y=\"121\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">0</text><text x=\"343\" y=\"121\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">10 cm</text><path d=\"M200 14L200 150\" stroke=\"var(--lt-soft)\" stroke-width=\"1.8\" fill=\"none\" stroke-dasharray=\"6 5\"/><path d=\"M200 14L246 166\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" /><circle cx=\"249\" cy=\"178\" r=\"15\" fill=\"#E69F00\" stroke=\"var(--lt-ink)\" stroke-width=\"2\"/><text x=\"249\" y=\"185\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">+</text><path d=\"M296 166H400V192H296Z\" fill=\"#DCE4F0\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M306 179h11\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M326 179h11\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M346 179h11\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M366 179h11\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"348\" y=\"216\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">charged rod</text><text x=\"120\" y=\"184\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">charged ball</text><path d=\"M178 180L230 180\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /></svg>",
+     "steps": [
+      "Hang a charged ball in front of a <b>scale</b>. Read its position.",
+      "Rub a rod with a cloth. Hold it a fixed distance from the ball.",
+      "Read the new position. Subtract to find how far the ball <b>moved</b>.",
+      "Repeat, and find the mean. Then change the rod."
+     ],
+     "vars": [
+      "material of the rod",
+      "distance the ball moves",
+      "same size of rod, number of rubs and distance from the ball"
+     ]
+    }
+   ],
+   "results": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"30 0 350 232\" role=\"img\" aria-label=\"A bar chart of the distance moved for rods of three different materials.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-chagraphp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-chagraphn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-chagraphe\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-chagrapha\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M70 190L70 20\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#pr-chagrapha)\"/><path d=\"M70 190L360 190\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#pr-chagrapha)\"/><text x=\"215.0\" y=\"220\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">material of the rod</text><text transform=\"translate(56 105.0) rotate(-90)\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-size=\"20\">distance moved</text><rect x=\"94\" y=\"58\" width=\"54\" height=\"132\" rx=\"0\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"180\" y=\"134\" width=\"54\" height=\"56\" rx=\"0\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"266\" y=\"94\" width=\"54\" height=\"96\" rx=\"0\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/></svg>",
+    "reads": [
+     [
+      "Bar chart:",
+      "the material is a category, not a number."
+     ],
+     [
+      "Larger distance:",
+      "larger force, so more charge on the rod."
+     ]
+    ]
+   },
+   "better": [
+    [
+     "Dry rods and cloth:",
+     "damp lets the charge leak away."
+    ],
+    [
+     "Anomalous result:",
+     "leave it out of the mean, or measure it again."
+    ]
+   ],
+   "mistakes": [
+    {
+     "wrong": "Swap the independent and dependent variables.",
+     "right": "<b>Independent</b>: the material. <b>Dependent</b>: what you measure."
+    },
+    {
+     "wrong": "Control variable: “same cloth” or “same string”.",
+     "right": "Same <b>size of rod</b>, or same <b>distance</b> from the ball."
+    },
+    {
+     "wrong": "“Use a bar chart”, and nothing more.",
+     "right": "Say why: the material is <b>categoric</b>."
+    },
+    {
+     "wrong": "Include the anomalous reading in the mean.",
+     "right": "<b>Leave it out</b>. Keep the sign of the charge."
+    }
+   ],
+   "questions": [
+    {
+     "name": "Charged ball in front of a scale",
+     "paper": "June 2025 · Paper 2P · Q5(d), (e)(i)",
+     "pp": "2P",
+     "marks": 3,
+     "star": "S70",
+     "parts": [
+      "IG-PH-2P-2506-Q5d",
+      "IG-PH-2P-2506-Q5ei"
+     ]
+    },
+    {
+     "name": "Charge on rubbed rods",
+     "paper": "June 2024 · Paper 2P · Q4(a)(i), (b)(i)–(iii)",
+     "pp": "2P",
+     "marks": 5,
+     "star": "S70",
+     "parts": [
+      "IG-PH-2P-2406-Q4ai",
+      "IG-PH-2P-2406-Q4bi",
+      "IG-PH-2P-2406-Q4bii",
+      "IG-PH-2P-2406-Q4biii"
+     ]
+    },
+    {
+     "name": "Charged clothes in a tumble dryer",
+     "paper": "Jan 2023 · Paper 2PR · Q3(a)(i)–(iii), (c)",
+     "pp": "2P",
+     "marks": 6,
+     "star": "S70",
+     "parts": [
+      "IG-PH-2P-2301-R-Q3ai",
+      "IG-PH-2P-2301-R-Q3aii",
+      "IG-PH-2P-2301-R-Q3aiii",
+      "IG-PH-2P-2301-R-Q3c"
+     ]
+    }
+   ]
+  },
+  "refraction": {
+   "id": "refraction",
+   "spec": "3.17",
+   "star": "S28",
+   "t": 3,
+   "name": "Refraction in blocks and prisms",
+   "title": "Refraction in blocks and prisms",
+   "skills": [
+    "K13",
+    "K14"
+   ],
+   "methods": [
+    {
+     "name": "Rectangular block",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"26 0 316 212\" role=\"img\" aria-label=\"A ray passing through a rectangular glass block. It bends towards the normal as it enters the glass and away from the normal as it leaves, so it leaves parallel to the way it came in.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n3blockp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n3blockn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n3blocke\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n3blocka\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M40 62L330 62L330 154L40 154Z\" fill=\"#D5E8F6\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M150 8L150 128\" stroke=\"var(--lt-soft)\" stroke-width=\"1.7\" fill=\"none\" stroke-dasharray=\"6 5\"/><path d=\"M204.64780225202568 98L204.64780225202568 204\" stroke=\"var(--lt-soft)\" stroke-width=\"1.7\" fill=\"none\" stroke-dasharray=\"6 5\"/><path d=\"M88.7 10.6L150 62\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M116.3 33.7L101.1 30.1L110.1 19.4Z\" fill=\"#B84E00\"/><path d=\"M150 62L204.6 154\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M184.1 119.5L171.0 111.0L183.0 103.9Z\" fill=\"#B84E00\"/><path d=\"M204.6 154L258.3 199.0\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M240.3 183.9L225.0 180.3L234.0 169.5Z\" fill=\"#B84E00\"/><path d=\"M122.4 38.9A36 36 0 0 1 150.0 26.0\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\"/><text x=\"131\" y=\"22\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">i</text><path d=\"M172.5 99.8A44 44 0 0 1 150.0 106.0\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\"/><text x=\"167\" y=\"128\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">r</text><text x=\"322\" y=\"114\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">glass</text><text x=\"322\" y=\"48\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">air</text></svg>",
+     "steps": [
+      "Draw around the block on paper.",
+      "Shine a <b>thin ray</b> at one side with a ray box.",
+      "Mark the ray going in and coming out with crosses.",
+      "Take the block away. Join the crosses, draw the ray <b>inside</b> the block, and draw the <b>normal</b>.",
+      "Measure <b>i</b> and <b>r</b> with a protractor."
+     ],
+     "also": "The ray comes out <b>parallel</b> to the ray going in."
+    },
+    {
+     "name": "Semi-circular block",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 216\" role=\"img\" aria-label=\"A ray enters the centre of the flat side of a semi-circular glass block and bends towards the normal. It leaves the curved side without bending.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-rfrsemip\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-rfrsemin\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-rfrsemie\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-rfrsemia\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M78 84H262A92 92 0 0 1 78 84Z\" fill=\"#D5E8F6\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M170 8L170 150\" stroke=\"var(--lt-soft)\" stroke-width=\"1.7\" fill=\"none\" stroke-dasharray=\"6 5\"/><path d=\"M90.3 17.2L170 84\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M140.3 59.1L125.1 55.4L134.1 44.7Z\" fill=\"#B84E00\"/><path d=\"M170 84L216.98405917796399 163.09802894612216\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M217.0 163.1L244.6 209.5\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M236.2 195.5L223.1 187.0L235.1 179.9Z\" fill=\"#B84E00\"/><path d=\"M144.0 62.1A34 34 0 0 1 170 50\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M170 122A38 38 0 0 0 189.4 116.7\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"148\" y=\"42\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">i</text><text x=\"185\" y=\"144\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">r</text><text x=\"178\" y=\"24\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">normal</text><text x=\"120\" y=\"118\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">glass</text></svg>",
+     "steps": [
+      "Draw around the block on paper.",
+      "Shine the ray at the <b>centre of the flat side</b>.",
+      "Mark the rays, and draw the normal at the flat side.",
+      "Measure <b>i</b> and <b>r</b>. Change i, and repeat."
+     ],
+     "also": "The ray doesn’t bend at the curved side. It meets it at 90°, along the normal."
+    },
+    {
+     "name": "Triangular prism",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 206\" role=\"img\" aria-label=\"A ray bends towards the normal as it enters a triangular glass prism, and away from the normal as it leaves.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-rfrprismp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-rfrprismn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-rfrprisme\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-rfrprisma\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M170 20L76 183H264Z\" fill=\"#D5E8F6\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M68.86257738807143 83.28000000000002L155.46511776651528 133.28000000000003\" stroke=\"var(--lt-soft)\" stroke-width=\"1.7\" fill=\"none\" stroke-dasharray=\"6 5\"/><path d=\"M184.85576794106632 133.83642947165742L271.4583083195102 83.83642947165744\" stroke=\"var(--lt-soft)\" stroke-width=\"1.7\" fill=\"none\" stroke-dasharray=\"6 5\"/><path d=\"M10.8 145.9L117.4 111.3\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M77.0 124.4L65.9 135.4L61.6 122.1Z\" fill=\"#B84E00\"/><path d=\"M117.4 111.3L223.0 111.8\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M183.4 111.6L169.4 118.6L169.5 104.6Z\" fill=\"#B84E00\"/><path d=\"M223.0 111.8L321.2 146.0\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M284.5 133.3L269.0 135.3L273.6 122.1Z\" fill=\"#B84E00\"/><text x=\"170\" y=\"170\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">glass</text></svg>",
+     "steps": [
+      "Draw around the prism on paper.",
+      "Shine the ray at one side.",
+      "Mark the rays, and draw a normal at <b>both</b> sides.",
+      "Measure the angles at each side."
+     ],
+     "also": "The ray bends <b>twice</b>, both times towards the base. White light splits into colours."
+    }
+   ],
+   "results": {
+    "reads": [
+     [
+      "Into glass:",
+      "light slows down and bends <b>towards</b> the normal, so r is smaller than i."
+     ],
+     [
+      "Out of glass:",
+      "light speeds up and bends <b>away from</b> the normal."
+     ],
+     [
+      "Along the normal:",
+      "it doesn’t change direction."
+     ]
+    ]
+   },
+   "better": [
+    [
+     "Thin ray:",
+     "it is easier to mark the middle."
+    ],
+    [
+     "Crosses far apart:",
+     "the line you draw has a more accurate angle."
+    ],
+    [
+     "Several angles:",
+     "find n = sin i ÷ sin r for each, then the mean."
+    ]
+   ],
+   "mistakes": [
+    {
+     "wrong": "Measure the angle from the surface of the glass.",
+     "right": "Measure it from the <b>normal</b>."
+    },
+    {
+     "wrong": "Swap i and r.",
+     "right": "<b>i</b> is for the ray going in. <b>r</b> is for the ray after it bends."
+    },
+    {
+     "wrong": "Independent variable: “the incident ray”.",
+     "right": "The <b>angle</b> of incidence."
+    },
+    {
+     "wrong": "Include the anomalous angle in the mean.",
+     "right": "Leave it out, and use <b>brackets</b> on your calculator."
+    }
+   ],
+   "questions": [
+    {
+     "name": "Measuring angles for a prism",
+     "paper": "June 2023 · Paper 2P · Q7(a)(i)",
+     "pp": "2P",
+     "marks": 1,
+     "star": "S28",
+     "parts": [
+      "IG-PH-2P-2306-Q7ai"
+     ]
+    },
+    {
+     "name": "Semi-circular block: variables and a mean",
+     "paper": "June 2022 · Paper 2PR · Q6(a)(i)–(iii)",
+     "pp": "2P",
+     "marks": 5,
+     "star": "S28",
+     "parts": [
+      "IG-PH-2P-2206-R-Q6ai",
+      "IG-PH-2P-2206-R-Q6aii",
+      "IG-PH-2P-2206-R-Q6aiii"
+     ]
+    },
+    {
+     "name": "Drawing a normal and measuring an angle",
+     "paper": "June 2019 · Paper 1PR · Q9(b)(i)–(ii)",
+     "pp": "1P",
+     "marks": 2,
+     "star": "S28",
+     "parts": [
+      "IG-PH-1P-1906-R-Q9bi",
+      "IG-PH-1P-1906-R-Q9bii"
+     ]
+    }
+   ]
+  },
+  "refractive-index": {
+   "id": "refractive-index",
+   "spec": "3.19",
+   "star": "S28",
+   "t": 3,
+   "name": "Refractive index of glass",
+   "title": "Refractive index of glass",
+   "formula": "n = sin i ÷ sin r",
+   "skills": [
+    "K13",
+    "K14",
+    "K10"
+   ],
+   "methods": [
+    {
+     "name": "Glass block and ray box",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"26 0 316 212\" role=\"img\" aria-label=\"A ray passing through a rectangular glass block. It bends towards the normal as it enters the glass and away from the normal as it leaves, so it leaves parallel to the way it came in.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n3blockp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n3blockn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n3blocke\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n3blocka\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M40 62L330 62L330 154L40 154Z\" fill=\"#D5E8F6\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M150 8L150 128\" stroke=\"var(--lt-soft)\" stroke-width=\"1.7\" fill=\"none\" stroke-dasharray=\"6 5\"/><path d=\"M204.64780225202568 98L204.64780225202568 204\" stroke=\"var(--lt-soft)\" stroke-width=\"1.7\" fill=\"none\" stroke-dasharray=\"6 5\"/><path d=\"M88.7 10.6L150 62\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M116.3 33.7L101.1 30.1L110.1 19.4Z\" fill=\"#B84E00\"/><path d=\"M150 62L204.6 154\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M184.1 119.5L171.0 111.0L183.0 103.9Z\" fill=\"#B84E00\"/><path d=\"M204.6 154L258.3 199.0\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M240.3 183.9L225.0 180.3L234.0 169.5Z\" fill=\"#B84E00\"/><path d=\"M122.4 38.9A36 36 0 0 1 150.0 26.0\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\"/><text x=\"131\" y=\"22\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">i</text><path d=\"M172.5 99.8A44 44 0 0 1 150.0 106.0\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\"/><text x=\"167\" y=\"128\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">r</text><text x=\"322\" y=\"114\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">glass</text><text x=\"322\" y=\"48\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">air</text></svg>",
+     "steps": [
+      "Draw around the block on paper. Draw a <b>normal</b> at one side.",
+      "Shine a thin ray from a <b>ray box</b> at the point where the normal meets the block.",
+      "Mark the ray going in and coming out with crosses.",
+      "Take the block away. Join the crosses, then draw the ray <b>inside</b> the block.",
+      "Measure <b>i</b> and <b>r</b> from the normal with a protractor.",
+      "Repeat for at least five angles of incidence."
+     ],
+     "vars": [
+      "angle of incidence, i",
+      "angle of refraction, r",
+      "same block and colour of light"
+     ]
+    }
+   ],
+   "results": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"70 0 340 220\" role=\"img\" aria-label=\"A graph of sin i against sin r is a straight line through the origin, and its gradient is the refractive index.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n3sinesp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n3sinesn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n3sinese\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n3sinesa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M120 186L120 14\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n3sinesa)\"/><path d=\"M120 186L350 186\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n3sinesa)\"/><path d=\"M120 186L262.6 34.03800000000004\" stroke=\"#0072B2\" stroke-width=\"3\" fill=\"none\" /><path d=\"M153.1 137.5l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M189.9 98.3l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M212.9 75.4l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M231.3 54.2l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M245.1 37.8l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><text transform=\"translate(104 100) rotate(-90)\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-size=\"20\">sin i</text><text x=\"235\" y=\"212\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">sin r</text><text x=\"246\" y=\"112\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">gradient = n</text></svg>",
+    "reads": [
+     [
+      "Plot sin i against sin r:",
+      "a straight line through the origin."
+     ],
+     [
+      "Gradient:",
+      "this is the refractive index, n."
+     ]
+    ],
+    "lines": [
+     [
+      "n",
+      "change in sin i ÷ change in sin r"
+     ],
+     [
+      "",
+      "0.90 ÷ 0.60"
+     ],
+     [
+      "",
+      "<b>1.5</b>"
+     ]
+    ]
+   },
+   "better": [
+    [
+     "Several angles:",
+     "use the gradient, or the mean of n."
+    ],
+    [
+     "Large triangle:",
+     "gives a more accurate gradient."
+    ]
+   ],
+   "mistakes": [
+    {
+     "wrong": "Measure the angles from the surface of the glass.",
+     "right": "Measure them from the <b>normal</b>."
+    },
+    {
+     "wrong": "“Repeat and average”, and nothing more.",
+     "right": "<b>Change i</b>, find n each time, then find the mean of n."
+    },
+    {
+     "wrong": "Use a torch.",
+     "right": "Use a <b>ray box</b> or a laser: the ray must be thin."
+    },
+    {
+     "wrong": "“Find i and r”, and nothing more.",
+     "right": "Say how: <b>mark the rays</b>, draw the normal, use a protractor."
+    },
+    {
+     "wrong": "Plot sin r up, and say the gradient is n.",
+     "right": "Put <b>sin i up</b>. The other way round, the gradient is 1 ÷ n."
+    }
+   ],
+   "questions": [
+    {
+     "name": "Method for a transparent block",
+     "paper": "Nov 2024 · Paper 1P · Q6(a)",
+     "pp": "1P",
+     "marks": 5,
+     "star": "S28",
+     "parts": [
+      "IG-PH-1P-2411-Q6a"
+     ]
+    },
+    {
+     "name": "Describe the whole experiment",
+     "paper": "Jan 2022 · Paper 1PR · Q7(a)",
+     "pp": "1P",
+     "marks": 6,
+     "star": "S28",
+     "parts": [
+      "IG-PH-1P-2201-R-Q7a"
+     ]
+    },
+    {
+     "name": "Equipment, angles and using a graph",
+     "paper": "Nov 2021 · Paper 1P · Q6(a), (b)(iii), (c)",
+     "pp": "1P",
+     "marks": 7,
+     "star": "S28",
+     "parts": [
+      "IG-PH-1P-2111-Q6a",
+      "IG-PH-1P-2111-Q6biii",
+      "IG-PH-1P-2111-Q6c"
+     ]
+    },
+    {
+     "name": "Flint glass: angles and reliability",
+     "paper": "Jan 2021 · Paper 1P · Q9(a)(ii), (v)",
+     "pp": "1P",
+     "marks": 5,
+     "star": "S28",
+     "parts": [
+      "IG-PH-1P-2101-Q9aii",
+      "IG-PH-1P-2101-Q9av"
+     ]
+    },
+    {
+     "name": "Method, graph and gradient",
+     "paper": "Jan 2020 · Paper 1PR · Q10(b)(i)–(iv)",
+     "pp": "1P",
+     "marks": 10,
+     "star": "S28",
+     "parts": [
+      "IG-PH-1P-2001-R-Q10bi",
+      "IG-PH-1P-2001-R-Q10bii",
+      "IG-PH-1P-2001-R-Q10biii",
+      "IG-PH-1P-2001-R-Q10biv"
+     ]
+    }
+   ]
+  },
+  "speed-of-sound": {
+   "id": "speed-of-sound",
+   "spec": "3.25P",
+   "star": "S73",
+   "t": 3,
+   "name": "Speed of sound in air",
+   "title": "Speed of sound in air",
+   "skills": [
+    "K13",
+    "K14"
+   ],
+   "methods": [
+    {
+     "name": "See it, then hear it",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 172\" role=\"img\" aria-label=\"Two students stand at least 100 metres apart. One hits two blocks together. The other has a stopwatch.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-sndfarp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-sndfarn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-sndfare\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-sndfara\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M10 120L330 120\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" fill=\"none\" /><circle cx=\"44\" cy=\"67\" r=\"9\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2\"/><path d=\"M34 96V86q0 -7 10 -7t10 7V96H50V120H45V102H43V120H38V96Z\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"296\" cy=\"67\" r=\"9\" fill=\"#F3C38A\" stroke=\"var(--lt-ink)\" stroke-width=\"2\"/><path d=\"M286 96V86q0 -7 10 -7t10 7V96H302V120H297V102H295V120H290V96Z\" fill=\"#F3C38A\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"62\" y=\"76\" width=\"8\" height=\"22\" rx=\"1\" fill=\"#EBCF9F\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"73\" y=\"76\" width=\"8\" height=\"22\" rx=\"1\" fill=\"#EBCF9F\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><path d=\"M94 78q7 9 0 18\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M105 73q8 14 0 28\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M116 68q9 19 0 38\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"270\" cy=\"84\" r=\"10\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2\"/><path d=\"M270 84L274 78\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" /><path d=\"M270 74L270 69\" stroke=\"var(--lt-ink)\" stroke-width=\"3\" fill=\"none\" /><path d=\"M44 140L296 140\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" marker-start=\"url(#pr-sndfara)\" marker-end=\"url(#pr-sndfara)\"/><text x=\"170\" y=\"164\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"18\">at least 100 m</text><text x=\"66\" y=\"36\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"18\">hits blocks</text><text x=\"274\" y=\"36\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"18\">times</text></svg>",
+     "steps": [
+      "Stand far apart. Measure the distance with a <b>trundle wheel</b>.",
+      "One student hits two blocks together.",
+      "<b>Start</b> the stopwatch when you <b>see</b> the hit. <b>Stop</b> when you <b>hear</b> it.",
+      "Repeat, and find the mean time."
+     ],
+     "eq": "speed = distance ÷ time"
+    },
+    {
+     "name": "Echo from a wall",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 172\" role=\"img\" aria-label=\"A student stands at least 50 metres from a wall. The sound travels to the wall and back.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-sndechop\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-sndechon\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-sndechoe\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-sndechoa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M10 120L316 120\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" fill=\"none\" /><circle cx=\"44\" cy=\"67\" r=\"9\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2\"/><path d=\"M34 96V86q0 -7 10 -7t10 7V96H50V120H45V102H43V120H38V96Z\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M300 14H322V120H300Z\" fill=\"#D8E0EC\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"62\" y=\"76\" width=\"8\" height=\"22\" rx=\"1\" fill=\"#EBCF9F\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"73\" y=\"76\" width=\"8\" height=\"22\" rx=\"1\" fill=\"#EBCF9F\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><path d=\"M96 76L282.0 76.0\" stroke=\"#0072B2\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M292 76L279.0 83.0L279.0 69.0Z\" fill=\"#0072B2\"/><path d=\"M292 98L106.0 98.0\" stroke=\"#0072B2\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M96 98L109.0 91.0L109.0 105.0Z\" fill=\"#0072B2\"/><path d=\"M44 140L298 140\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" marker-start=\"url(#pr-sndechoa)\" marker-end=\"url(#pr-sndechoa)\"/><text x=\"170\" y=\"164\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"18\">at least 50 m</text><text x=\"190\" y=\"64\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"18\">sound</text><text x=\"290\" y=\"34\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"18\">wall</text></svg>",
+     "steps": [
+      "Measure the distance to a large wall with a <b>tape measure</b>.",
+      "Hit two blocks together again and again, each time you hear the <b>echo</b>.",
+      "Time 20 gaps between hits with a <b>stopwatch</b>, then divide by 20.",
+      "Repeat, and find the mean time."
+     ],
+     "eq": "speed = 2 × distance ÷ time"
+    },
+    {
+     "name": "Two microphones",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 172\" role=\"img\" aria-label=\"A loudspeaker in line with two microphones at least 1 metre apart, both connected to a timer.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-sndmicsp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-sndmicsn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-sndmicse\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-sndmicsa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M12 50H24L42 36V82L24 68H12Z\" fill=\"#F9E3C2\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M50 50q7 9 0 18\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M61 45q8 14 0 28\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M72 40q9 19 0 38\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"97\" y=\"44\" width=\"14\" height=\"26\" rx=\"7\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><path d=\"M104 70L104 142\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" /><rect x=\"293\" y=\"44\" width=\"14\" height=\"26\" rx=\"7\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><path d=\"M300 70L300 142\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" /><path d=\"M104 142L152 142\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" /><path d=\"M252 142L300 142\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" /><rect x=\"152\" y=\"126\" width=\"100\" height=\"32\" rx=\"4\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"202\" y=\"149\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"18\">timer</text><path d=\"M106 96L298 96\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" marker-start=\"url(#pr-sndmicsa)\" marker-end=\"url(#pr-sndmicsa)\"/><text x=\"202\" y=\"88\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"18\">at least 1 m</text><text x=\"108\" y=\"32\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"18\">mic 1</text><text x=\"300\" y=\"32\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"18\">mic 2</text></svg>",
+     "steps": [
+      "Put two microphones in line with the sound. Measure the distance between them with a <b>metre ruler</b>.",
+      "Connect them to a <b>timer</b> or datalogger.",
+      "Make a short, loud sound. The timer starts at mic 1 and stops at mic 2.",
+      "Repeat, and find the mean time."
+     ],
+     "eq": "speed = distance ÷ time"
+    }
+   ],
+   "results": {
+    "intro": "Two students stand 200 m apart, and time the sound four times.",
+    "head": "Time (s)",
+    "values": [
+     "0.60",
+     "0.58",
+     "0.79",
+     "0.59"
+    ],
+    "odd": 2,
+    "oddWord": "anomalous",
+    "lines": [
+     [
+      "mean time",
+      "(0.60 + 0.58 + 0.59) ÷ 3"
+     ],
+     [
+      "",
+      "0.59 s"
+     ],
+     [
+      "speed",
+      "distance ÷ time"
+     ],
+     [
+      "",
+      "200 ÷ 0.59"
+     ],
+     [
+      "",
+      "<b>340 m/s</b>"
+     ]
+    ]
+   },
+   "better": [
+    [
+     "Large distance:",
+     "the time is longer, so reaction time matters less."
+    ],
+    [
+     "Microphones:",
+     "there is no reaction time."
+    ],
+    [
+     "Still, quiet day:",
+     "wind changes the speed, and noise hides the sound."
+    ]
+   ],
+   "mistakes": [
+    {
+     "wrong": "“Human error”.",
+     "right": "<b>Reaction time</b>: the time is too short to measure by hand."
+    },
+    {
+     "wrong": "Stand 10 m apart with a stopwatch.",
+     "right": "Stand <b>at least 100 m</b> apart."
+    },
+    {
+     "wrong": "Echo: use the distance to the wall.",
+     "right": "<b>Double it</b>: the sound goes there and back."
+    },
+    {
+     "wrong": "Write a mean time of 0.866 s.",
+     "right": "<b>0.87 s</b>: the same decimal places as the readings."
+    },
+    {
+     "wrong": "Any straight line shows direct proportion.",
+     "right": "Only if it goes <b>through the origin</b>."
+    }
+   ],
+   "questions": [
+    {
+     "name": "Echo from a wall: evaluate and improve",
+     "paper": "Nov 2024 · Paper 2P · Q8(a), (c), (d)",
+     "pp": "2P",
+     "marks": 8,
+     "star": "S73",
+     "parts": [
+      "IG-PH-2P-2411-Q8a",
+      "IG-PH-2P-2411-Q8c",
+      "IG-PH-2P-2411-Q8d"
+     ]
+    },
+    {
+     "name": "Echo from a wall: timing 20 gaps",
+     "paper": "June 2024 · Paper 2PR · Q7(a), (b)(i)–(iv)",
+     "pp": "2P",
+     "marks": 9,
+     "star": "S73",
+     "parts": [
+      "IG-PH-2P-2406-R-Q7a",
+      "IG-PH-2P-2406-R-Q7bi",
+      "IG-PH-2P-2406-R-Q7bii",
+      "IG-PH-2P-2406-R-Q7biii",
+      "IG-PH-2P-2406-R-Q7biv"
+     ]
+    },
+    {
+     "name": "Describe an investigation",
+     "paper": "June 2022 · Paper 2PR · Q2(a)",
+     "pp": "2P",
+     "marks": 5,
+     "star": "S73",
+     "parts": [
+      "IG-PH-2P-2206-R-Q2a"
+     ]
+    },
+    {
+     "name": "Wooden blocks in an open space",
+     "paper": "Jan 2022 · Paper 2PR · Q3(a), (b)(i)–(iii)",
+     "pp": "2P",
+     "marks": 10,
+     "star": "S73",
+     "parts": [
+      "IG-PH-2P-2201-R-Q3a",
+      "IG-PH-2P-2201-R-Q3bi",
+      "IG-PH-2P-2201-R-Q3bii",
+      "IG-PH-2P-2201-R-Q3biii"
+     ]
+    },
+    {
+     "name": "Reflected sound: mean time and speed",
+     "paper": "June 2021 · Paper 2P · Q2(a), (b), (c), (d)",
+     "pp": "2P",
+     "marks": 8,
+     "star": "S73",
+     "parts": [
+      "IG-PH-2P-2106-Q2a",
+      "IG-PH-2P-2106-Q2b",
+      "IG-PH-2P-2106-Q2c",
+      "IG-PH-2P-2106-Q2d"
+     ]
+    },
+    {
+     "name": "What is wrong with this method?",
+     "paper": "Jan 2021 · Paper 2PR · Q4(b)",
+     "pp": "2P",
+     "marks": 5,
+     "star": "S73",
+     "parts": [
+      "IG-PH-2P-2101-R-Q4b"
+     ]
+    },
+    {
+     "name": "Microphones, and air temperature",
+     "paper": "Nov 2020 · Paper 2PR · Q4(a)(i)–(ii), (b)(i)–(vi)",
+     "pp": "2P",
+     "marks": 13,
+     "star": "S73",
+     "parts": [
+      "IG-PH-2P-2011-R-Q4ai",
+      "IG-PH-2P-2011-R-Q4aii",
+      "IG-PH-2P-2011-R-Q4bi",
+      "IG-PH-2P-2011-R-Q4bii",
+      "IG-PH-2P-2011-R-Q4biii",
+      "IG-PH-2P-2011-R-Q4biv",
+      "IG-PH-2P-2011-R-Q4bv",
+      "IG-PH-2P-2011-R-Q4bvi"
+     ]
+    },
+    {
+     "name": "Describe an experiment",
+     "paper": "June 2019 · Paper 2P · Q3(a)",
+     "pp": "2P",
+     "marks": 5,
+     "star": "S73",
+     "parts": [
+      "IG-PH-2P-1906-Q3a"
+     ]
+    }
+   ]
+  },
+  "frequency": {
+   "id": "frequency",
+   "spec": "3.27P",
+   "star": "S74",
+   "t": 3,
+   "name": "Frequency of a sound wave",
+   "title": "Frequency of a sound wave",
+   "formula": "f = 1 ÷ T",
+   "skills": [
+    "K7",
+    "K14"
+   ],
+   "methods": [
+    {
+     "name": "Microphone and oscilloscope",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"12 0 400 192\" role=\"img\" aria-label=\"A microphone connected to an oscilloscope, which shows the sound as a wave on its screen.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n3setupp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n3setupn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n3setupe\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n3setupa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><rect x=\"186\" y=\"14\" width=\"224\" height=\"128\" rx=\"8\" fill=\"#E9F0FA\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><rect x=\"200\" y=\"28\" width=\"132\" height=\"100\" rx=\"4\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\"/><path d=\"M200.0 78.0L202.0 70.1L204.0 62.9L206.0 56.8L208.0 52.5L210.0 50.3L212.0 50.3L214.0 52.5L216.0 56.8L218.0 62.9L220.0 70.1L222.0 78.0L224.0 85.9L226.0 93.1L228.0 99.2L230.0 103.5L232.0 105.7L234.0 105.7L236.0 103.5L238.0 99.2L240.0 93.1L242.0 85.9L244.0 78.0L246.0 70.1L248.0 62.9L250.0 56.8L252.0 52.5L254.0 50.3L256.0 50.3L258.0 52.5L260.0 56.8L262.0 62.9L264.0 70.1L266.0 78.0L268.0 85.9L270.0 93.1L272.0 99.2L274.0 103.5L276.0 105.7L278.0 105.7L280.0 103.5L282.0 99.2L284.0 93.1L286.0 85.9L288.0 78.0L290.0 70.1L292.0 62.9L294.0 56.8L296.0 52.5L298.0 50.3L300.0 50.3L302.0 52.5L304.0 56.8L306.0 62.9L308.0 70.1L310.0 78.0L312.0 85.9L314.0 93.1L316.0 99.2L318.0 103.5L320.0 105.7L322.0 105.7L324.0 103.5L326.0 99.2L328.0 93.1L330.0 85.9L332.0 78.0\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"370\" cy=\"46\" r=\"13\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2\"/><path d=\"M370 46L370 35\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" /><circle cx=\"370\" cy=\"86\" r=\"13\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2\"/><path d=\"M370 86L370 75\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" /><circle cx=\"370\" cy=\"122\" r=\"6\" fill=\"var(--lt-ink)\"/><rect x=\"61\" y=\"57\" width=\"18\" height=\"30\" rx=\"9\" fill=\"#C9DDF0\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><path d=\"M70 87L70 116\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" fill=\"none\" /><path d=\"M70 116L70 156L370 156L370 128\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><text x=\"70\" y=\"40\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">microphone</text><text x=\"298\" y=\"180\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">oscilloscope</text></svg>",
+     "steps": [
+      "Connect a <b>microphone</b> to the oscilloscope. Play a steady note near it.",
+      "Adjust the oscilloscope for a <b>steady trace</b>.",
+      "Adjust the <b>time base</b> (the time for each square) until a few complete waves fit on the screen.",
+      "Count the squares across several waves. Divide by the number of waves.",
+      "Multiply by the time base. This is the <b>time period</b>, T.",
+      "Calculate the <b>frequency</b>."
+     ]
+    }
+   ],
+   "results": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"60 0 300 204\" role=\"img\" aria-label=\"An oscilloscope screen with squares. One complete wave is 4 squares wide, and the time base is 0.50 milliseconds per square.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n3scopep\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n3scopen\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n3scopee\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n3scopea\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><rect x=\"122\" y=\"10\" width=\"176\" height=\"132\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M144 10L144 142\" stroke=\"var(--lt-edge)\" stroke-width=\"1\" fill=\"none\" /><path d=\"M166 10L166 142\" stroke=\"var(--lt-edge)\" stroke-width=\"1\" fill=\"none\" /><path d=\"M188 10L188 142\" stroke=\"var(--lt-edge)\" stroke-width=\"1\" fill=\"none\" /><path d=\"M210 10L210 142\" stroke=\"var(--lt-edge)\" stroke-width=\"1\" fill=\"none\" /><path d=\"M232 10L232 142\" stroke=\"var(--lt-edge)\" stroke-width=\"1\" fill=\"none\" /><path d=\"M254 10L254 142\" stroke=\"var(--lt-edge)\" stroke-width=\"1\" fill=\"none\" /><path d=\"M276 10L276 142\" stroke=\"var(--lt-edge)\" stroke-width=\"1\" fill=\"none\" /><path d=\"M122 32L298 32\" stroke=\"var(--lt-edge)\" stroke-width=\"1\" fill=\"none\" /><path d=\"M122 54L298 54\" stroke=\"var(--lt-edge)\" stroke-width=\"1\" fill=\"none\" /><path d=\"M122 76L298 76\" stroke=\"var(--lt-edge)\" stroke-width=\"1\" fill=\"none\" /><path d=\"M122 98L298 98\" stroke=\"var(--lt-edge)\" stroke-width=\"1\" fill=\"none\" /><path d=\"M122 120L298 120\" stroke=\"var(--lt-edge)\" stroke-width=\"1\" fill=\"none\" /><path d=\"M122.0 76.0L124.0 69.7L126.0 63.6L128.0 57.7L130.0 52.2L132.0 47.2L134.0 42.7L136.0 39.0L138.0 36.0L140.0 33.8L142.0 32.4L144.0 32.0L146.0 32.4L148.0 33.8L150.0 36.0L152.0 39.0L154.0 42.7L156.0 47.2L158.0 52.2L160.0 57.7L162.0 63.6L164.0 69.7L166.0 76.0L168.0 82.3L170.0 88.4L172.0 94.3L174.0 99.8L176.0 104.8L178.0 109.3L180.0 113.0L182.0 116.0L184.0 118.2L186.0 119.6L188.0 120.0L190.0 119.6L192.0 118.2L194.0 116.0L196.0 113.0L198.0 109.3L200.0 104.8L202.0 99.8L204.0 94.3L206.0 88.4L208.0 82.3L210.0 76.0L212.0 69.7L214.0 63.6L216.0 57.7L218.0 52.2L220.0 47.2L222.0 42.7L224.0 39.0L226.0 36.0L228.0 33.8L230.0 32.4L232.0 32.0L234.0 32.4L236.0 33.8L238.0 36.0L240.0 39.0L242.0 42.7L244.0 47.2L246.0 52.2L248.0 57.7L250.0 63.6L252.0 69.7L254.0 76.0L256.0 82.3L258.0 88.4L260.0 94.3L262.0 99.8L264.0 104.8L266.0 109.3L268.0 113.0L270.0 116.0L272.0 118.2L274.0 119.6L276.0 120.0L278.0 119.6L280.0 118.2L282.0 116.0L284.0 113.0L286.0 109.3L288.0 104.8L290.0 99.8L292.0 94.3L294.0 88.4L296.0 82.3L298.0 76.0\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M144 160L232 160\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" marker-start=\"url(#n3scopea)\" marker-end=\"url(#n3scopea)\"/><path d=\"M144 32L144 160\" stroke=\"var(--lt-soft)\" stroke-width=\"1.7\" fill=\"none\" stroke-dasharray=\"6 5\"/><path d=\"M232 32L232 160\" stroke=\"var(--lt-soft)\" stroke-width=\"1.7\" fill=\"none\" stroke-dasharray=\"6 5\"/><text x=\"188\" y=\"188\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">1 wave = 4 squares</text></svg>",
+    "reads": [
+     [
+      "Time base:",
+      "each square is 0.50 ms (0.00050 s)."
+     ]
+    ],
+    "lines": [
+     [
+      "T",
+      "squares × time base"
+     ],
+     [
+      "",
+      "4 × 0.00050"
+     ],
+     [
+      "",
+      "0.0020 s"
+     ],
+     [
+      "f",
+      "1 ÷ T"
+     ],
+     [
+      "",
+      "1 ÷ 0.0020"
+     ],
+     [
+      "",
+      "<b>500 Hz</b>"
+     ]
+    ]
+   },
+   "better": [
+    [
+     "Several waves:",
+     "gives a more accurate time period."
+    ],
+    [
+     "No other sounds:",
+     "the trace is steadier."
+    ]
+   ],
+   "mistakes": [
+    {
+     "wrong": "Use 0.5 for a time base of 0.5 ms.",
+     "right": "<b>Change ms to s</b> first: 0.5 ms = 0.0005 s."
+    },
+    {
+     "wrong": "Use the width of the whole screen.",
+     "right": "Count the squares for <b>one complete wave</b>."
+    },
+    {
+     "wrong": "Measure the height of the wave.",
+     "right": "Measure <b>across</b>. The height is the amplitude."
+    },
+    {
+     "wrong": "Only write “use f = 1 ÷ T”.",
+     "right": "Say how to <b>get T</b>: steady trace, count squares, multiply by the time base."
+    }
+   ],
+   "questions": [
+    {
+     "name": "Describe the whole investigation",
+     "paper": "Nov 2025 · Paper 2P · Q4(a)",
+     "pp": "2P",
+     "marks": 5,
+     "star": "S74",
+     "parts": [
+      "IG-PH-2P-2511-Q4a"
+     ]
+    },
+    {
+     "name": "Drawing the trace for 250 Hz",
+     "paper": "June 2024 · Paper 2PR · Q9(b)",
+     "pp": "2P",
+     "marks": 5,
+     "star": "S74",
+     "parts": [
+      "IG-PH-2P-2406-R-Q9b"
+     ]
+    },
+    {
+     "name": "Time period from a trace",
+     "paper": "Nov 2023 · Paper 2P · Q7(b)(i)",
+     "pp": "2P",
+     "marks": 2,
+     "star": "S74",
+     "parts": [
+      "IG-PH-2P-2311-Q7bi"
+     ]
+    },
+    {
+     "name": "Frequency from a trace",
+     "paper": "Jan 2023 · Paper 2P · Q7(b)(i)",
+     "pp": "2P",
+     "marks": 4,
+     "star": "S74",
+     "parts": [
+      "IG-PH-2P-2301-Q7bi"
+     ]
+    },
+    {
+     "name": "Time period of ultrasound",
+     "paper": "June 2022 · Paper 2P · Q4(b)(ii), (c)(i)",
+     "pp": "2P",
+     "marks": 5,
+     "star": "S74",
+     "parts": [
+      "IG-PH-2P-2206-Q4bii",
+      "IG-PH-2P-2206-Q4ci"
+     ]
+    },
+    {
+     "name": "How to measure a time period",
+     "paper": "Nov 2021 · Paper 2P · Q8(a)(ii)",
+     "pp": "2P",
+     "marks": 2,
+     "star": "S74",
+     "parts": [
+      "IG-PH-2P-2111-Q8aii"
+     ]
+    },
+    {
+     "name": "Sound from a sonometer",
+     "paper": "Jan 2020 · Paper 2P · Q5(a)",
+     "pp": "2P",
+     "marks": 4,
+     "star": "S74",
+     "parts": [
+      "IG-PH-2P-2001-Q5a"
+     ]
+    }
+   ]
+  },
+  "energy-transfer": {
+   "id": "energy-transfer",
+   "spec": "4.9",
+   "star": "S32",
+   "t": 4,
+   "name": "Conduction, convection and radiation",
+   "title": "Conduction, convection and radiation",
+   "skills": [
+    "K13",
+    "K8"
+   ],
+   "methods": [
+    {
+     "name": "Conduction",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"8 0 368 212\" role=\"img\" aria-label=\"Three rods of the same size, copper, iron and glass, touch a heater at one end. A coin is stuck under the other end of each rod with wax.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n4rodsp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n4rodsn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n4rodse\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n4rodsa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><rect x=\"14\" y=\"34\" width=\"50\" height=\"142\" rx=\"6\" fill=\"#F9E3C2\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"39\" y=\"24\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">heater</text><rect x=\"64\" y=\"48\" width=\"220\" height=\"12\" rx=\"3\" fill=\"#E0A070\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><ellipse cx=\"276\" cy=\"64\" rx=\"7\" ry=\"4\" fill=\"#F0E442\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\"/><rect x=\"262\" y=\"68\" width=\"28\" height=\"7\" rx=\"3\" fill=\"#D8E0EC\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"304\" y=\"62\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">copper</text><rect x=\"64\" y=\"98\" width=\"220\" height=\"12\" rx=\"3\" fill=\"#C3CAD6\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><ellipse cx=\"276\" cy=\"114\" rx=\"7\" ry=\"4\" fill=\"#F0E442\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\"/><rect x=\"262\" y=\"118\" width=\"28\" height=\"7\" rx=\"3\" fill=\"#D8E0EC\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"304\" y=\"112\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">iron</text><rect x=\"64\" y=\"148\" width=\"220\" height=\"12\" rx=\"3\" fill=\"#DCEBF5\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><ellipse cx=\"276\" cy=\"164\" rx=\"7\" ry=\"4\" fill=\"#F0E442\" stroke=\"var(--lt-ink)\" stroke-width=\"1.4\"/><rect x=\"262\" y=\"168\" width=\"28\" height=\"7\" rx=\"3\" fill=\"#D8E0EC\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"304\" y=\"162\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">glass</text><text x=\"276\" y=\"202\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">coin held on with wax</text></svg>",
+     "steps": [
+      "Stick a coin to the end of each rod with <b>wax</b>.",
+      "Touch the other ends to the same heater. Start a <b>stopwatch</b>.",
+      "Record the time for each coin to fall.",
+      "Let the rods <b>cool</b>. Repeat, and find the mean time."
+     ],
+     "vars": [
+      "material of the rod",
+      "time for the coin to fall",
+      "same length and thickness of rod, and amount of wax"
+     ],
+     "also": "Shortest time: best conductor."
+    },
+    {
+     "name": "Convection",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"20 0 290 212\" role=\"img\" aria-label=\"A beaker of water is heated under a purple crystal at one side. The purple water rises, moves across the top and sinks at the other side.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-eneconvp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-eneconvn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-eneconve\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-eneconva\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M80 40V166a8 8 0 0 0 8 8H252a8 8 0 0 0 8 -8V40\" fill=\"#D5E8F6\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M81 41H259\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M106 160C104 110 104 70 128 62H212C236 70 238 120 232 158C226 166 160 166 136 164\" fill=\"none\" stroke=\"#7A3E9D\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-opacity=\".55\"/><path transform=\"translate(105 104) rotate(-90)\" d=\"M9 0L-7 -8V8Z\" fill=\"#7A3E9D\"/><path transform=\"translate(170 62) rotate(0)\" d=\"M9 0L-7 -8V8Z\" fill=\"#7A3E9D\"/><path transform=\"translate(236 112) rotate(90)\" d=\"M9 0L-7 -8V8Z\" fill=\"#7A3E9D\"/><path transform=\"translate(180 164) rotate(180)\" d=\"M9 0L-7 -8V8Z\" fill=\"#7A3E9D\"/><path d=\"M100 172l5 -9h9l5 9Z\" fill=\"#7A3E9D\" stroke=\"#7A3E9D\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M110 180q-12 13 0 24q12 -11 0 -24Z\" fill=\"#F6A03C\" stroke=\"#B84E00\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"74\" y=\"196\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">heat</text><text x=\"115\" y=\"136\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"18\">warm</text><text x=\"226\" y=\"136\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"18\">cool</text><path d=\"M122 170L150 196\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><text x=\"156\" y=\"204\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">purple crystal</text></svg>",
+     "steps": [
+      "Put a purple <b>crystal</b> (potassium manganate(VII)) at the bottom of a beaker of cold water, at one side.",
+      "Heat gently under the crystal.",
+      "Watch where the colour moves."
+     ],
+     "also": "Warm water is <b>less dense</b>, so it rises. Cooler, denser water sinks and takes its place."
+    },
+    {
+     "name": "Radiation",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"36 8 350 208\" role=\"img\" aria-label=\"A dull black can and a shiny silver can of water stand the same distance from a heater, each with a thermometer in it.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n4cansp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n4cansn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n4canse\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n4cansa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M100 16L100 70\" stroke=\"var(--lt-ink)\" stroke-width=\"3.2\" fill=\"none\" /><path d=\"M100 26L100 60\" stroke=\"#B84E00\" stroke-width=\"1.4\" fill=\"none\" /><rect x=\"70\" y=\"56\" width=\"60\" height=\"84\" rx=\"5\" fill=\"#1F2A3C\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"100\" y=\"174\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">dull black</text><path d=\"M320 16L320 70\" stroke=\"var(--lt-ink)\" stroke-width=\"3.2\" fill=\"none\" /><path d=\"M320 26L320 60\" stroke=\"#B84E00\" stroke-width=\"1.4\" fill=\"none\" /><rect x=\"290\" y=\"56\" width=\"60\" height=\"84\" rx=\"5\" fill=\"#F4F7FB\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"320\" y=\"174\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">shiny silver</text><rect x=\"186\" y=\"60\" width=\"48\" height=\"76\" rx=\"5\" fill=\"#F3C38A\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"210\" y=\"46\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">heater</text><path d=\"M144 78q6 -7 12 0t12 0\" fill=\"none\" stroke=\"#B84E00\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M250 78q6 -7 12 0t12 0\" fill=\"none\" stroke=\"#B84E00\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M144 98q6 -7 12 0t12 0\" fill=\"none\" stroke=\"#B84E00\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M250 98q6 -7 12 0t12 0\" fill=\"none\" stroke=\"#B84E00\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M144 118q6 -7 12 0t12 0\" fill=\"none\" stroke=\"#B84E00\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M250 118q6 -7 12 0t12 0\" fill=\"none\" stroke=\"#B84E00\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M132 148L186 148\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" marker-start=\"url(#n4cansa)\" marker-end=\"url(#n4cansa)\"/><path d=\"M234 148L288 148\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" marker-start=\"url(#n4cansa)\" marker-end=\"url(#n4cansa)\"/><text x=\"210\" y=\"204\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">equal distances</text></svg>",
+     "steps": [
+      "Put <b>equal volumes</b> of cold water in a black can and a silver can.",
+      "Put both the <b>same distance</b> from the heater.",
+      "Measure the temperature of the water at the start, and after ten minutes.",
+      "Repeat, and find the mean."
+     ],
+     "vars": [
+      "colour of the can",
+      "temperature rise",
+      "same volume, distance, time and starting temperature"
+     ],
+     "also": "The water in the black can gets hotter: dull black is the better <b>absorber</b>."
+    }
+   ],
+   "results": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"30 0 350 232\" role=\"img\" aria-label=\"A bar chart of the time for the coin to fall. Copper has the shortest time, then iron, then glass.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-enegraphp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-enegraphn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-enegraphe\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-enegrapha\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M70 190L70 20\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#pr-enegrapha)\"/><path d=\"M70 190L360 190\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#pr-enegrapha)\"/><text transform=\"translate(56 105.0) rotate(-90)\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-size=\"20\">time (s)</text><rect x=\"94\" y=\"156\" width=\"56\" height=\"34\" rx=\"0\" fill=\"#E0A070\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"122\" y=\"216\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">copper</text><rect x=\"182\" y=\"114\" width=\"56\" height=\"76\" rx=\"0\" fill=\"#C3CAD6\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"210\" y=\"216\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">iron</text><rect x=\"270\" y=\"38\" width=\"56\" height=\"152\" rx=\"0\" fill=\"#DCEBF5\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"298\" y=\"216\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">glass</text></svg>",
+    "reads": [
+     [
+      "Bar chart:",
+      "the material is a category, not a number."
+     ],
+     [
+      "Shortest bar:",
+      "the best conductor."
+     ]
+    ]
+   },
+   "better": [
+    [
+     "Fair test (valid):",
+     "control the other variables."
+    ],
+    [
+     "Reliable:",
+     "repeat, leave out anomalous results, and find the mean."
+    ]
+   ],
+   "mistakes": [
+    {
+     "wrong": "Control variable: “same beaker” or “same strips”.",
+     "right": "Same <b>length</b>, <b>thickness</b> or starting temperature."
+    },
+    {
+     "wrong": "A bar chart “is easier to read”.",
+     "right": "The material is <b>categoric</b>, not continuous."
+    },
+    {
+     "wrong": "To make it more reliable, test more metals.",
+     "right": "<b>Repeat</b> with the same metals, and find the mean."
+    },
+    {
+     "wrong": "To make it valid, repeat it.",
+     "right": "Name a variable to <b>keep the same</b>."
+    },
+    {
+     "wrong": "Count up in 3s or 30s on the axis.",
+     "right": "Use steps of <b>1, 2, 5 or 10</b>."
+    }
+   ],
+   "questions": [
+    {
+     "name": "Conduction in four metal bars",
+     "paper": "June 2025 · Paper 1PR · Q4(a)(i)–(ii), (b)(i)",
+     "pp": "1P",
+     "marks": 11,
+     "star": "S32",
+     "parts": [
+      "IG-PH-1P-2506-R-Q4ai",
+      "IG-PH-1P-2506-R-Q4aii",
+      "IG-PH-1P-2506-R-Q4bi"
+     ]
+    },
+    {
+     "name": "Coins falling from metal rods",
+     "paper": "Nov 2024 · Paper 1P · Q10(a)(i)–(iv), (b)(i)–(ii)",
+     "pp": "1P",
+     "marks": 10,
+     "star": "S32",
+     "parts": [
+      "IG-PH-1P-2411-Q10ai",
+      "IG-PH-1P-2411-Q10aii",
+      "IG-PH-1P-2411-Q10aiii",
+      "IG-PH-1P-2411-Q10aiv",
+      "IG-PH-1P-2411-Q10bi",
+      "IG-PH-1P-2411-Q10bii"
+     ]
+    },
+    {
+     "name": "Radiation: black and silver bottles",
+     "paper": "June 2024 · Paper 2P · Q3(a)",
+     "pp": "2P",
+     "marks": 6,
+     "star": "S32",
+     "parts": [
+      "IG-PH-2P-2406-Q3a"
+     ]
+    },
+    {
+     "name": "Conduction in metal strips",
+     "paper": "Nov 2023 · Paper 1P · Q5(c)(i)–(ii)",
+     "pp": "1P",
+     "marks": 3,
+     "star": "S32",
+     "parts": [
+      "IG-PH-1P-2311-Q5ci",
+      "IG-PH-1P-2311-Q5cii"
+     ]
+    }
+   ]
+  },
   "density": {
    "id": "density",
    "spec": "5.4",
@@ -91,50 +1531,46 @@ window.COSMOS_PRACTICALS={
     "K13",
     "K14"
    ],
-   "variables": "Nothing is changed in this practical. You <b>measure</b> the mass and the volume, and <b>calculate</b> the density.",
    "methods": [
     {
      "name": "Regular solid",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -8 352 186\" role=\"img\" aria-label=\"A rectangular block with its length, width and height marked. A ruler lies along its length with zero at the edge of the block.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-denblockp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-denblockn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-denblocke\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-denblocka\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M84 62H244V122H84Z\" fill=\"#F9E3C2\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 62L118 34H278L244 62Z\" fill=\"#FCEFDB\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M244 62L278 34V94L244 122Z\" fill=\"#EBCF9F\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 130H330V170H84Z\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M88 130L88 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M92 130L92 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M96 130L96 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M100 130L100 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M104 130L104 142\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M108 130L108 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M112 130L112 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M116 130L116 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M120 130L120 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M124 130L124 146\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M128 130L128 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M132 130L132 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M136 130L136 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M140 130L140 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M144 130L144 142\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M148 130L148 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M152 130L152 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M156 130L156 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M160 130L160 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M164 130L164 146\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M168 130L168 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M172 130L172 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M176 130L176 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M180 130L180 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M184 130L184 142\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M188 130L188 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M192 130L192 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M196 130L196 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M200 130L200 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M204 130L204 146\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M208 130L208 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M212 130L212 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M216 130L216 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M220 130L220 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M224 130L224 142\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M228 130L228 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M232 130L232 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M236 130L236 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M240 130L240 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M244 130L244 146\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M248 130L248 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M252 130L252 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M256 130L256 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M260 130L260 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M264 130L264 142\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M268 130L268 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M272 130L272 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M276 130L276 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M280 130L280 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M284 130L284 146\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M288 130L288 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M292 130L292 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M296 130L296 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M300 130L300 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M304 130L304 142\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M308 130L308 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M312 130L312 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M316 130L316 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M320 130L320 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><text x=\"124\" y=\"165\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">1</text><text x=\"164\" y=\"165\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">2</text><text x=\"204\" y=\"165\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">3</text><text x=\"244\" y=\"165\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">4</text><text x=\"284\" y=\"165\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">5</text><text x=\"325\" y=\"165\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">cm</text><path d=\"M118 24L278 24\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" marker-start=\"url(#pr-denblocka)\" marker-end=\"url(#pr-denblocka)\"/><text x=\"198\" y=\"16\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">length</text><path d=\"M70 63L70 121\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" marker-start=\"url(#pr-denblocka)\" marker-end=\"url(#pr-denblocka)\"/><text x=\"61\" y=\"98\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">height</text><path d=\"M254 124L287 97\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" marker-start=\"url(#pr-denblocka)\" marker-end=\"url(#pr-denblocka)\"/><text x=\"290\" y=\"123\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">width</text></svg>",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -8 352 186\" role=\"img\" aria-label=\"A rectangular block with its length, width and height marked. A ruler lies along its length with zero at the edge of the block.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-denblockp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-denblockn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-denblocke\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-denblocka\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M84 62H244V122H84Z\" fill=\"#F9E3C2\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M84 62L118 34H278L244 62Z\" fill=\"#FCEFDB\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M244 62L278 34V94L244 122Z\" fill=\"#EBCF9F\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M84 130H330V170H84Z\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M88 130L88 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M92 130L92 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M96 130L96 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M100 130L100 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M104 130L104 142\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M108 130L108 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M112 130L112 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M116 130L116 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M120 130L120 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M124 130L124 146\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M128 130L128 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M132 130L132 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M136 130L136 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M140 130L140 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M144 130L144 142\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M148 130L148 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M152 130L152 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M156 130L156 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M160 130L160 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M164 130L164 146\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M168 130L168 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M172 130L172 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M176 130L176 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M180 130L180 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M184 130L184 142\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M188 130L188 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M192 130L192 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M196 130L196 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M200 130L200 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M204 130L204 146\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M208 130L208 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M212 130L212 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M216 130L216 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M220 130L220 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M224 130L224 142\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M228 130L228 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M232 130L232 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M236 130L236 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M240 130L240 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M244 130L244 146\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M248 130L248 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M252 130L252 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M256 130L256 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M260 130L260 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M264 130L264 142\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M268 130L268 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M272 130L272 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M276 130L276 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M280 130L280 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M284 130L284 146\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M288 130L288 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M292 130L292 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M296 130L296 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M300 130L300 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M304 130L304 142\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M308 130L308 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M312 130L312 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M316 130L316 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><path d=\"M320 130L320 138\" stroke=\"var(--lt-ink)\" stroke-width=\"1.1\" fill=\"none\" /><text x=\"124\" y=\"165\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">1</text><text x=\"164\" y=\"165\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">2</text><text x=\"204\" y=\"165\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">3</text><text x=\"244\" y=\"165\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">4</text><text x=\"284\" y=\"165\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">5</text><text x=\"325\" y=\"165\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">cm</text><path d=\"M118 24L278 24\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" marker-start=\"url(#pr-denblocka)\" marker-end=\"url(#pr-denblocka)\"/><text x=\"198\" y=\"16\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">length</text><path d=\"M70 63L70 121\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" marker-start=\"url(#pr-denblocka)\" marker-end=\"url(#pr-denblocka)\"/><text x=\"61\" y=\"98\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">height</text><path d=\"M254 124L287 97\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" marker-start=\"url(#pr-denblocka)\" marker-end=\"url(#pr-denblocka)\"/><text x=\"290\" y=\"123\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">width</text></svg>",
      "steps": [
-      "Put a balance on a level surface and zero it. Measure the <b>mass</b>.",
-      "Measure the length, width and height with a <b>ruler</b>. Use callipers for a small object.",
-      "Measure each side in several places, and find a mean.",
-      "Calculate the <b>volume</b>, then the <b>density</b>."
+      "Zero a balance. Measure the <b>mass</b>.",
+      "Measure the length, width and height with a <b>ruler</b>.",
+      "Repeat in several places, and find the mean.",
+      "Calculate the volume."
      ],
      "eq": "volume = length × width × height",
-     "also": "Ball: measure the diameter with callipers in several directions, and find the mean. Halve it to find the radius, r.",
+     "also": "Ball: measure the diameter with <b>callipers</b>, and halve it to find the radius.",
      "alsoEq": "volume = ⁴⁄₃ × π × r³"
     },
     {
      "name": "Irregular solid",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"24 0 340 204\" role=\"img\" aria-label=\"Two measuring cylinders. Before: the water is at 30 cm³. After a stone is lowered in on a thread and covered, the water is at 42 cm³.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-denrisep\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-denrisen\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-denrisee\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-denrisea\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M66 78.0Q70 83.0 94 83.0Q118 83.0 122 78.0V172H66Z\" fill=\"#D5E8F6\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 78.0Q70 83.0 94 83.0Q118 83.0 122 78.0\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 22V172H122V22\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M122 133.0L104 133.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 120.5L112 120.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 108.0L104 108.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 95.5L112 95.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 83.0L104 83.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 70.5L112 70.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 58.0L104 58.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 45.5L112 45.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 33.0L104 33.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><text x=\"130\" y=\"139.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">10</text><text x=\"130\" y=\"114.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">20</text><text x=\"130\" y=\"89.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">30</text><text x=\"130\" y=\"64.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">40</text><text x=\"130\" y=\"39.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">50</text><path d=\"M232 48.0Q236 53.0 260 53.0Q284 53.0 288 48.0V172H232Z\" fill=\"#D5E8F6\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M232 48.0Q236 53.0 260 53.0Q284 53.0 288 48.0\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M259 6L259 136\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M244 162q-5 -19 9 -24q17 -6 25 6q7 15 -3 21q-22 6 -31 -3Z\" fill=\"#9AA6B8\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M232 22V172H288V22\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M288 133.0L270 133.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 120.5L278 120.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 108.0L270 108.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 95.5L278 95.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 83.0L270 83.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 70.5L278 70.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 58.0L270 58.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 45.5L278 45.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 33.0L270 33.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><text x=\"296\" y=\"139.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">10</text><text x=\"296\" y=\"114.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">20</text><text x=\"296\" y=\"89.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">30</text><text x=\"296\" y=\"64.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">40</text><text x=\"296\" y=\"39.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">50</text><text x=\"94\" y=\"196\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">before</text><text x=\"260\" y=\"196\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">after</text><text x=\"180\" y=\"100\" text-anchor=\"middle\" fill=\"var(--lt-soft)\" font-weight=\"400\" font-size=\"17\">cm³</text></svg>",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"24 0 340 204\" role=\"img\" aria-label=\"Two measuring cylinders. Before: the water is at 30 cm³. After a stone is lowered in on a thread and covered, the water is at 42 cm³.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-denrisep\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-denrisen\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-denrisee\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-denrisea\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M66 78.0Q70 83.0 94 83.0Q118 83.0 122 78.0V172H66Z\" fill=\"#D5E8F6\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M66 78.0Q70 83.0 94 83.0Q118 83.0 122 78.0\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M66 22V172H122V22\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M122 133.0L104 133.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 120.5L112 120.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 108.0L104 108.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 95.5L112 95.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 83.0L104 83.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 70.5L112 70.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 58.0L104 58.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 45.5L112 45.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M122 33.0L104 33.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><text x=\"130\" y=\"139.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">10</text><text x=\"130\" y=\"114.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">20</text><text x=\"130\" y=\"89.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">30</text><text x=\"130\" y=\"64.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">40</text><text x=\"130\" y=\"39.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">50</text><path d=\"M232 48.0Q236 53.0 260 53.0Q284 53.0 288 48.0V172H232Z\" fill=\"#D5E8F6\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M232 48.0Q236 53.0 260 53.0Q284 53.0 288 48.0\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M259 6L259 136\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M244 162q-5 -19 9 -24q17 -6 25 6q7 15 -3 21q-22 6 -31 -3Z\" fill=\"#9AA6B8\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M232 22V172H288V22\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M288 133.0L270 133.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 120.5L278 120.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 108.0L270 108.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 95.5L278 95.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 83.0L270 83.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 70.5L278 70.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 58.0L270 58.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 45.5L278 45.5\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><path d=\"M288 33.0L270 33.0\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" fill=\"none\" /><text x=\"296\" y=\"139.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">10</text><text x=\"296\" y=\"114.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">20</text><text x=\"296\" y=\"89.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">30</text><text x=\"296\" y=\"64.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">40</text><text x=\"296\" y=\"39.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">50</text><text x=\"94\" y=\"196\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">before</text><text x=\"260\" y=\"196\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">after</text><text x=\"180\" y=\"100\" text-anchor=\"middle\" fill=\"var(--lt-soft)\" font-weight=\"400\" font-size=\"17\">cm³</text></svg>",
      "steps": [
-      "Put a balance on a level surface and zero it. Measure the <b>mass</b> of the solid while it is dry.",
-      "Part-fill a <b>measuring cylinder</b> with water. Read the <b>volume</b> at eye level, from the bottom of the curved surface (the meniscus).",
-      "Lower the solid in gently on a thread, until it is fully submerged. No water should splash out.",
-      "Read the new volume in the same way, and subtract. Calculate the <b>density</b>."
+      "Zero a balance. Measure the <b>mass</b> of the dry solid.",
+      "Put water in a <b>measuring cylinder</b>. Read the volume.",
+      "Lower the solid in on a thread, without splashing, until it is fully <b>submerged</b>.",
+      "Read the new volume."
      ],
      "eq": "volume = new reading − first reading",
-     "also": "Too big for the cylinder: fill a displacement (eureka) can to the spout, and lower the solid in gently until it is fully submerged. Catch all the water that runs out in a measuring cylinder. Its volume is the volume of the solid."
+     "also": "Too big: lower it into a full <b>eureka can</b>. Catch the water that runs out in a <b>measuring cylinder</b>. Its volume is the volume of the solid."
     },
     {
      "name": "Liquid",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"40 0 340 196\" role=\"img\" aria-label=\"A measuring cylinder of liquid on a balance. An eye is level with the bottom of the curved surface of the liquid.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-denliquidp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-denliquidn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-denliquide\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-denliquida\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M120 72Q124 78 152 78Q180 78 184 72V140H120Z\" fill=\"#F7DFA0\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M120 72Q124 78 152 78Q180 78 184 72\" fill=\"none\" stroke=\"#9A6B00\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M120 14V140H184V14\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M184 30L168 30\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 42L175 42\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 54L168 54\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 66L175 66\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 78L168 78\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 90L175 90\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 102L168 102\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 114L175 114\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 126L168 126\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M84 142H220V150H84Z\" fill=\"#D8E0EC\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M92 150H212L222 188H82Z\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M122 160H182V180H122Z\" fill=\"#EAF1FC\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"152\" y=\"176\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">142 g</text><path d=\"M154 78L286 78\" stroke=\"#0072B2\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6 5\"/><path d=\"M290 78Q312 58 334 78Q312 98 290 78Z\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"306\" cy=\"78\" r=\"7.5\" fill=\"var(--lt-ink)\"/><text x=\"312\" y=\"122\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">eye level</text><text x=\"232\" y=\"184\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">balance</text></svg>",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"40 0 340 196\" role=\"img\" aria-label=\"A measuring cylinder of liquid on a balance. An eye is level with the bottom of the curved surface of the liquid.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-denliquidp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-denliquidn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-denliquide\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-denliquida\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M120 72Q124 78 152 78Q180 78 184 72V140H120Z\" fill=\"#F7DFA0\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M120 72Q124 78 152 78Q180 78 184 72\" fill=\"none\" stroke=\"#9A6B00\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M120 14V140H184V14\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M184 30L168 30\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 42L175 42\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 54L168 54\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 66L175 66\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 78L168 78\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 90L175 90\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 102L168 102\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 114L175 114\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M184 126L168 126\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M84 142H220V150H84Z\" fill=\"#D8E0EC\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M92 150H212L222 188H82Z\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M122 160H182V180H122Z\" fill=\"#EAF1FC\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"152\" y=\"176\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"17\">142 g</text><path d=\"M154 78L286 78\" stroke=\"#0072B2\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6 5\"/><path d=\"M290 78Q312 58 334 78Q312 98 290 78Z\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"306\" cy=\"78\" r=\"7.5\" fill=\"var(--lt-ink)\"/><text x=\"312\" y=\"122\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">eye level</text><text x=\"232\" y=\"184\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">balance</text></svg>",
      "steps": [
-      "Put a balance on a level surface and zero it. Measure the mass of an empty, dry <b>measuring cylinder</b>.",
-      "Pour in the liquid, and measure the mass again.",
-      "Subtract to find the <b>mass</b> of the liquid.",
-      "Stand the cylinder on a level surface, and wait for the liquid to run down the sides. Read the <b>volume</b> at eye level, from the bottom of the meniscus.",
-      "Calculate the <b>density</b>."
+      "Zero a balance. Measure the <b>mass</b> of an empty <b>measuring cylinder</b>.",
+      "Pour in the liquid. Measure the mass again.",
+      "Read the <b>volume</b> at eye level, from the bottom of the curved surface (the meniscus)."
      ],
-     "eq": "mass = total − empty cylinder",
-     "also": "Or zero the balance with the empty cylinder on it. It then shows only the mass of the liquid."
+     "eq": "mass = total − empty cylinder"
     }
    ],
    "results": {
-    "intro": "A dry stone has a mass of 62.5 g. Its volume is measured four times.",
-    "head": "Volume in cm³",
+    "intro": "A stone has a mass of 62.5 g. Its volume is measured four times.",
+    "head": "Volume (cm³)",
     "values": [
      "25",
      "24",
@@ -168,64 +1604,50 @@ window.COSMOS_PRACTICALS={
    },
    "better": [
     [
-     "Zero the balance first.",
-     "This makes the mass more accurate."
+     "Level surface:",
+     "for the balance and the measuring cylinder."
     ],
     [
-     "Repeat each measurement.",
-     "Leave out anomalous results, and find the mean. This makes the result more reliable."
+     "Repeat:",
+     "leave out anomalous results, and find the mean."
     ],
     [
-     "Give the mean to the same number of decimal places as the readings.",
-     ""
-    ],
-    [
-     "For small objects, measure several identical ones together.",
-     "Then divide by how many there are. An error in the reading matters less."
+     "Small objects:",
+     "measure several together, then divide."
     ]
    ],
    "mistakes": [
     {
      "wrong": "Measure the mass with a “scale”.",
-     "right": "Write <b>balance</b>. A scale is only the markings on an instrument."
+     "right": "Use a <b>balance</b>."
     },
     {
      "wrong": "“Avoid parallax”, and nothing more.",
-     "right": "Say how: read the bottom of the meniscus at <b>eye level</b>."
+     "right": "Read the bottom of the meniscus at <b>eye level</b>."
     },
     {
      "wrong": "Find the volume first, then the mass.",
-     "right": "Find the <b>mass first</b>. A wet solid has a larger mass."
+     "right": "Find the <b>mass first</b>, while the solid is dry."
     },
     {
-     "wrong": "Asked how to improve reliability: “repeat it”, and nothing more.",
-     "right": "Repeat, leave out anomalous results and <b>find the mean</b>."
-    },
-    {
-     "wrong": "Asked how to measure the mass accurately: “repeat and find the mean”.",
-     "right": "Say <b>how to use the balance</b>: zero it, on a level surface."
+     "wrong": "“Repeat it”, and nothing more.",
+     "right": "Repeat, and <b>find the mean</b>."
     },
     {
      "wrong": "Include the anomalous result in the mean.",
      "right": "Leave it out, and divide by the number of results <b>you used</b>."
-    },
-    {
-     "wrong": "“Measure the mass and the volume”, and nothing more.",
-     "right": "Say <b>how</b>: name each instrument and describe how to use it."
     }
    ],
    "questions": [
     {
-     "name": "Mass, repeats and volume of a gold ring",
-     "paper": "June 2025 · Paper 1PR · Q10(a)(i)–(iii), (b)",
+     "name": "Volume of clay in a pot",
+     "paper": "Nov 2025 · Paper 1P · Q8(a), (b)",
      "pp": "1P",
-     "marks": 10,
+     "marks": 5,
      "star": "S38",
      "parts": [
-      "IG-PH-1P-2506-R-Q10ai",
-      "IG-PH-1P-2506-R-Q10aii",
-      "IG-PH-1P-2506-R-Q10aiii",
-      "IG-PH-1P-2506-R-Q10b"
+      "IG-PH-1P-2511-Q8a",
+      "IG-PH-1P-2511-Q8b"
      ]
     },
     {
@@ -237,6 +1659,19 @@ window.COSMOS_PRACTICALS={
      "parts": [
       "IG-PH-2P-2506-Q1a",
       "IG-PH-2P-2506-Q1bi"
+     ]
+    },
+    {
+     "name": "Mass, repeats and volume of a gold ring",
+     "paper": "June 2025 · Paper 1PR · Q10(a)(i)–(iii), (b)",
+     "pp": "1P",
+     "marks": 10,
+     "star": "S38",
+     "parts": [
+      "IG-PH-1P-2506-R-Q10ai",
+      "IG-PH-1P-2506-R-Q10aii",
+      "IG-PH-1P-2506-R-Q10aiii",
+      "IG-PH-1P-2506-R-Q10b"
      ]
     },
     {
@@ -305,17 +1740,6 @@ window.COSMOS_PRACTICALS={
      ]
     },
     {
-     "name": "Mass and volume of a liquid",
-     "paper": "Nov 2020 · Paper 1PR · Q6(a), (b)",
-     "pp": "1P",
-     "marks": 4,
-     "star": "S38",
-     "parts": [
-      "IG-PH-1P-2011-R-Q6a",
-      "IG-PH-1P-2011-R-Q6b"
-     ]
-    },
-    {
      "name": "Working with liquid nitrogen",
      "paper": "Nov 2020 · Paper 2P · Q1(b)(i)–(ii)",
      "pp": "2P",
@@ -327,6 +1751,17 @@ window.COSMOS_PRACTICALS={
      ]
     },
     {
+     "name": "Mass and volume of a liquid",
+     "paper": "Nov 2020 · Paper 1PR · Q6(a), (b)",
+     "pp": "1P",
+     "marks": 4,
+     "star": "S38",
+     "parts": [
+      "IG-PH-1P-2011-R-Q6a",
+      "IG-PH-1P-2011-R-Q6b"
+     ]
+    },
+    {
      "name": "Mass and volume of a rock",
      "paper": "Jan 2020 · Paper 1PR · Q8(a)",
      "pp": "1P",
@@ -334,6 +1769,634 @@ window.COSMOS_PRACTICALS={
      "star": "S38",
      "parts": [
       "IG-PH-1P-2001-R-Q8a"
+     ]
+    }
+   ]
+  },
+  "change-of-state": {
+   "id": "change-of-state",
+   "spec": "5.11P",
+   "star": "S76",
+   "t": 5,
+   "name": "Temperature in a change of state",
+   "title": "Temperature in a change of state",
+   "skills": [
+    "K14",
+    "K8",
+    "K9"
+   ],
+   "methods": [
+    {
+     "name": "Melting ice",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"70 0 330 184\" role=\"img\" aria-label=\"A beaker of crushed ice with a thermometer in it, heated gently from below.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n5beakerp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n5beakern\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n5beakere\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n5beakera\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M130 132V142Q130 148 136 148H254Q260 148 260 142V132Z\" fill=\"#D5E8F6\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M130 30V142Q130 148 136 148H254Q260 148 260 142V30\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"140\" y=\"60\" width=\"24\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" transform=\"rotate(8 152 70)\"/><rect x=\"172\" y=\"64\" width=\"24\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" transform=\"rotate(-12 184 74)\"/><rect x=\"222\" y=\"62\" width=\"24\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" transform=\"rotate(14 234 72)\"/><rect x=\"144\" y=\"90\" width=\"24\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" transform=\"rotate(-8 156 100)\"/><rect x=\"216\" y=\"92\" width=\"24\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" transform=\"rotate(6 228 102)\"/><rect x=\"148\" y=\"120\" width=\"24\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" transform=\"rotate(5 160 130)\"/><rect x=\"180\" y=\"122\" width=\"24\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" transform=\"rotate(-6 192 132)\"/><rect x=\"224\" y=\"121\" width=\"24\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"1.6\" transform=\"rotate(10 236 131)\"/><rect x=\"196\" y=\"10\" width=\"9\" height=\"106\" rx=\"4\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"199.2\" y=\"70\" width=\"2.6\" height=\"42\" rx=\"1\" fill=\"#B84E00\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M196 172q-13 -10 0 -20q13 10 0 20Z\" fill=\"#F0B24A\" stroke=\"#B84E00\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M206 24L274 24\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><text x=\"280\" y=\"31\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">thermometer</text><path d=\"M242 104L274 104\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><text x=\"280\" y=\"111\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">crushed ice</text></svg>",
+     "steps": [
+      "Put crushed ice from a freezer in a beaker, with a <b>thermometer</b> in the middle.",
+      "Record the temperature. Start a <b>stopwatch</b>.",
+      "Heat gently. <b>Stir</b> once some ice has melted.",
+      "Record the temperature every 30 s, until the water is warm."
+     ],
+     "vars": [
+      "time",
+      "temperature",
+      "same rate of heating"
+     ],
+     "also": "Freezing: let a hot liquid cool, and record its temperature until it is solid."
+    }
+   ],
+   "results": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 4 424 228\" role=\"img\" aria-label=\"A temperature–time graph. The temperature of the ice increases from minus 10 to 0 degrees Celsius, stays at 0 while the ice melts, then increases to 20.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-chsgraphp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-chsgraphn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-chsgraphe\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-chsgrapha\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M78 196L78 14\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#pr-chsgrapha)\"/><path d=\"M78 196L404 196\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#pr-chsgrapha)\"/><text transform=\"translate(18 105.0) rotate(-90)\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-size=\"20\">temperature (°C)</text><text x=\"241\" y=\"224\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">time</text><path d=\"M72 174.0L78 174.0\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" /><text x=\"68\" y=\"181.0\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">−10</text><path d=\"M72 130.0L78 130.0\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" /><text x=\"68\" y=\"137.0\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">0</text><path d=\"M72 86.0L78 86.0\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" /><text x=\"68\" y=\"93.0\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">10</text><path d=\"M72 42.0L78 42.0\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" fill=\"none\" /><text x=\"68\" y=\"49.0\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">20</text><path d=\"M78 130.0L398 130.0\" stroke=\"var(--lt-soft)\" stroke-width=\"1.7\" fill=\"none\" stroke-dasharray=\"6 5\"/><path d=\"M78.0 174.0L112.0 130.0L248.0 130.0L384.0 42.0\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"180\" y=\"118.0\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">melting</text><text x=\"118\" y=\"178.0\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">ice</text><text x=\"304\" y=\"84.0\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">water</text></svg>",
+    "reads": [
+     [
+      "Flat part:",
+      "the ice is melting. The temperature stays constant."
+     ],
+     [
+      "Height of the flat part:",
+      "the melting point."
+     ]
+    ]
+   },
+   "better": [
+    [
+     "Electric heater:",
+     "keep it covered by the ice or water, with a lid on the beaker."
+    ],
+    [
+     "Repeat:",
+     "find the mean, without anomalous results."
+    ]
+   ],
+   "mistakes": [
+    {
+     "wrong": "Draw a line with no flat part.",
+     "right": "It is <b>flat</b> while the state changes."
+    },
+    {
+     "wrong": "Leave the axes without a scale.",
+     "right": "Mark the <b>temperatures and times</b> in the question."
+    },
+    {
+     "wrong": "Draw the ice and water lines equally steep.",
+     "right": "Ice has a lower specific heat capacity, so its line is <b>steeper</b>."
+    },
+    {
+     "wrong": "Stir “to spread the energy”.",
+     "right": "Stir so that all the water is at the <b>same temperature</b>."
+    }
+   ],
+   "questions": [
+    {
+     "name": "Cooling graph for gallium",
+     "paper": "June 2024 · Paper 2PR · Q3(b)",
+     "pp": "2P",
+     "marks": 3,
+     "star": "S76",
+     "parts": [
+      "IG-PH-2P-2406-R-Q3b"
+     ]
+    },
+    {
+     "name": "Measuring the temperature of chocolate",
+     "paper": "June 2023 · Paper 2P · Q2(b)(ii)",
+     "pp": "2P",
+     "marks": 1,
+     "star": "S76",
+     "parts": [
+      "IG-PH-2P-2306-Q2bii"
+     ]
+    },
+    {
+     "name": "Water cooling and freezing",
+     "paper": "June 2022 · Paper 2P · Q7(d)",
+     "pp": "2P",
+     "marks": 4,
+     "star": "S76",
+     "parts": [
+      "IG-PH-2P-2206-Q7d"
+     ]
+    },
+    {
+     "name": "Why stir the water?",
+     "paper": "June 2022 · Paper 2PR · Q4(c)",
+     "pp": "2P",
+     "marks": 1,
+     "star": "S76",
+     "parts": [
+      "IG-PH-2P-2206-R-Q4c"
+     ]
+    },
+    {
+     "name": "Melting point from a graph",
+     "paper": "June 2021 · Paper 2P · Q5(b)(i)",
+     "pp": "2P",
+     "marks": 1,
+     "star": "S76",
+     "parts": [
+      "IG-PH-2P-2106-Q5bi"
+     ]
+    },
+    {
+     "name": "Boiling point from a graph",
+     "paper": "Jan 2021 · Paper 2PR · Q1(b)(i)–(ii)",
+     "pp": "2P",
+     "marks": 2,
+     "star": "S76",
+     "parts": [
+      "IG-PH-2P-2101-R-Q1bi",
+      "IG-PH-2P-2101-R-Q1bii"
+     ]
+    },
+    {
+     "name": "Graph for melting ice",
+     "paper": "Jan 2020 · Paper 2PR · Q5(a)(i)–(ii)",
+     "pp": "2P",
+     "marks": 4,
+     "star": "S76",
+     "parts": [
+      "IG-PH-2P-2001-R-Q5ai",
+      "IG-PH-2P-2001-R-Q5aii"
+     ]
+    },
+    {
+     "name": "Sketch graph for an ice cube",
+     "paper": "June 2019 · Paper 2P · Q9(b)",
+     "pp": "2P",
+     "marks": 3,
+     "star": "S76",
+     "parts": [
+      "IG-PH-2P-1906-Q9b"
+     ]
+    },
+    {
+     "name": "Heating stearic acid",
+     "paper": "June 2019 · Paper 2PR · Q5(a)(i)",
+     "pp": "2P",
+     "marks": 1,
+     "star": "S76",
+     "parts": [
+      "IG-PH-2P-1906-R-Q5ai"
+     ]
+    }
+   ]
+  },
+  "specific-heat-capacity": {
+   "id": "specific-heat-capacity",
+   "spec": "5.14P",
+   "star": "S77",
+   "t": 5,
+   "name": "Specific heat capacity",
+   "title": "Specific heat capacity",
+   "formula": "c = ΔQ ÷ (m × ΔT)",
+   "skills": [
+    "K13",
+    "K14",
+    "K3"
+   ],
+   "methods": [
+    {
+     "name": "Solid block",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"10 0 410 204\" role=\"img\" aria-label=\"A metal block, wrapped in insulation, with a heater and a thermometer in two holes. The heater is connected to a joulemeter.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n5shcp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n5shcn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n5shce\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n5shca\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><rect x=\"138\" y=\"68\" width=\"144\" height=\"124\" rx=\"10\" fill=\"#F9E3C2\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"150\" y=\"80\" width=\"120\" height=\"100\" rx=\"5\" fill=\"#D8E0EC\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"176\" y=\"50\" width=\"14\" height=\"92\" rx=\"3\" fill=\"#F3C38A\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"232\" y=\"30\" width=\"8\" height=\"112\" rx=\"4\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"234.4\" y=\"96\" width=\"3.2\" height=\"42\" rx=\"1\" fill=\"#B84E00\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M180 50V24H64V60\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M186 50V36H92V60\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"20\" y=\"60\" width=\"100\" height=\"64\" rx=\"5\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"70\" y=\"85\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">joule-</text><text x=\"70\" y=\"113\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">meter</text><path d=\"M244 44L290 44\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><text x=\"296\" y=\"51\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">thermometer</text><text x=\"130\" y=\"156\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">heater</text><path d=\"M134 148L174 126\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><path d=\"M262 136L292 136\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><text x=\"298\" y=\"143\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">metal block</text><path d=\"M276 180L292 180\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><text x=\"298\" y=\"187\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">insulation</text></svg>",
+     "steps": [
+      "Measure the <b>mass</b> of the block with a <b>balance</b>. Wrap it in insulation.",
+      "Put the heater and thermometer in the holes. Record the temperature.",
+      "Switch on for ten minutes. Read the <b>energy</b> from the joulemeter.",
+      "Switch off. Record the <b>highest</b> temperature reached."
+     ],
+     "eq": "ΔT = highest − starting temperature"
+    },
+    {
+     "name": "Water",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"16 0 388 252\" role=\"img\" aria-label=\"A heater in an insulated beaker of water with a lid. An ammeter is in series with the heater and a voltmeter is across it. A thermometer is in the water.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-shcwaterp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-shcwatern\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-shcwatere\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-shcwatera\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><rect x=\"214\" y=\"116\" width=\"160\" height=\"104\" rx=\"8\" fill=\"#F9E3C2\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><path d=\"M228 120V196a8 8 0 0 0 8 8H352a8 8 0 0 0 8 -8V120\" fill=\"#D5E8F6\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"208\" y=\"104\" width=\"172\" height=\"14\" rx=\"3\" fill=\"#D8E0EC\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><path d=\"M256 118V178q0 10 9 10t9 -10V118\" fill=\"none\" stroke=\"#B84E00\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M324 184V58a4 4 0 0 1 8 0V184a6 6 0 1 1 -8 0Z\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M328 136L328 188\" stroke=\"#B84E00\" stroke-width=\"3\" fill=\"none\" /><circle cx=\"328\" cy=\"188\" r=\"3.6\" fill=\"#B84E00\"/><path d=\"M256 118L256 20L112 20\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M76 20L30 20L30 178L44 178\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M114 178L184 178L184 88L274 88L274 118\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M112 20A18 18 0 1 1 76 20A18 18 0 1 1 112 20\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"94\" y=\"27\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">A</text><circle cx=\"184\" cy=\"20\" r=\"4.5\" fill=\"var(--lt-ink)\"/><circle cx=\"184\" cy=\"88\" r=\"4.5\" fill=\"var(--lt-ink)\"/><path d=\"M184 20L184 36\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M184 72L184 88\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M202 54A18 18 0 1 1 166 54A18 18 0 1 1 202 54\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"184\" y=\"61\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">V</text><rect x=\"44\" y=\"160\" width=\"70\" height=\"36\" rx=\"4\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"79\" y=\"185\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">12 V</text><text x=\"192\" y=\"216\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">heater</text><path d=\"M196 208L256 172\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /><text x=\"328\" y=\"48\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">thermometer</text><text x=\"294\" y=\"242\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">insulation</text></svg>",
+     "steps": [
+      "Use a <b>balance</b> to measure the mass of the empty beaker, then with water in. Subtract.",
+      "Record the temperature. Switch on the heater, and start a <b>stopwatch</b>.",
+      "Record the <b>current</b> and <b>voltage</b>. Stir the water.",
+      "Switch off after ten minutes. Record the <b>highest</b> temperature reached."
+     ],
+     "eq": "energy supplied = current × voltage × time"
+    }
+   ],
+   "results": {
+    "intro": "18 000 J heats a 1.0 kg aluminium block from 21 °C to 41 °C.",
+    "lines": [
+     [
+      "ΔQ",
+      "m × c × ΔT"
+     ],
+     [
+      "18 000",
+      "1.0 × c × 20"
+     ],
+     [
+      "c",
+      "18 000 ÷ (1.0 × 20)"
+     ],
+     [
+      "",
+      "<b>900 J/kg °C</b>"
+     ]
+    ],
+    "reads": [
+     [
+      "Or use a graph of temperature against time:",
+      "c = power ÷ (mass × gradient)"
+     ]
+    ]
+   },
+   "better": [
+    [
+     "Insulation and a lid:",
+     "less energy is transferred to the surroundings."
+    ],
+    [
+     "Without them:",
+     "the temperature rise is too small, so your value of c is too large."
+    ]
+   ],
+   "mistakes": [
+    {
+     "wrong": "Measure the mass with a “scale”.",
+     "right": "Use a <b>balance</b>."
+    },
+    {
+     "wrong": "Read the temperature as soon as you switch off.",
+     "right": "Wait for the <b>highest</b> temperature."
+    },
+    {
+     "wrong": "Copy the equation from the formula sheet, and stop.",
+     "right": "<b>Rearrange</b> it to make c the subject."
+    },
+    {
+     "wrong": "Your value is different because of “human error”.",
+     "right": "Energy was transferred to the <b>surroundings</b> or the container."
+    }
+   ],
+   "questions": [
+    {
+     "name": "Heating a metal block: time and variables",
+     "paper": "Nov 2025 · Paper 2P · Q7(a)(i)–(ii)",
+     "pp": "2P",
+     "marks": 2,
+     "star": "S77",
+     "parts": [
+      "IG-PH-2P-2511-Q7ai",
+      "IG-PH-2P-2511-Q7aii"
+     ]
+    },
+    {
+     "name": "Method for a liquid",
+     "paper": "Nov 2024 · Paper 2P · Q5(a)",
+     "pp": "2P",
+     "marks": 5,
+     "star": "S77",
+     "parts": [
+      "IG-PH-2P-2411-Q5a"
+     ]
+    },
+    {
+     "name": "Method for water, with a circuit",
+     "paper": "Nov 2023 · Paper 2P · Q3(a)",
+     "pp": "2P",
+     "marks": 6,
+     "star": "S77",
+     "parts": [
+      "IG-PH-2P-2311-Q3a"
+     ]
+    },
+    {
+     "name": "Method for concrete",
+     "paper": "June 2023 · Paper 2P · Q8(a)",
+     "pp": "2P",
+     "marks": 5,
+     "star": "S77",
+     "parts": [
+      "IG-PH-2P-2306-Q8a"
+     ]
+    },
+    {
+     "name": "Stearic acid: why the value is different",
+     "paper": "June 2023 · Paper 2PR · Q5(b)(ii)",
+     "pp": "2P",
+     "marks": 1,
+     "star": "S77",
+     "parts": [
+      "IG-PH-2P-2306-R-Q5bii"
+     ]
+    },
+    {
+     "name": "Method for water, with a 50 W heater",
+     "paper": "Jan 2023 · Paper 2PR · Q6(a)",
+     "pp": "2P",
+     "marks": 5,
+     "star": "S77",
+     "parts": [
+      "IG-PH-2P-2301-R-Q6a"
+     ]
+    },
+    {
+     "name": "Hot aluminium block in water",
+     "paper": "June 2022 · Paper 2P · Q7(b)",
+     "pp": "2P",
+     "marks": 2,
+     "star": "S77",
+     "parts": [
+      "IG-PH-2P-2206-Q7b"
+     ]
+    },
+    {
+     "name": "Method for a solid",
+     "paper": "June 2021 · Paper 2P · Q5(a)",
+     "pp": "2P",
+     "marks": 5,
+     "star": "S77",
+     "parts": [
+      "IG-PH-2P-2106-Q5a"
+     ]
+    }
+   ]
+  },
+  "magnetic-fields": {
+   "id": "magnetic-fields",
+   "spec": "6.6",
+   "star": "S46",
+   "t": 6,
+   "name": "Magnetic field patterns",
+   "title": "Magnetic field patterns",
+   "skills": [
+    "K13"
+   ],
+   "wide": 1,
+   "methods": [
+    {
+     "name": "Plotting compass",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"90 0 320 158\" role=\"img\" aria-label=\"Four plotting compasses in a curve around a bar magnet. Their needles point along a field line, from the north pole to the south pole.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n6compassp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n6compassn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n6compasse\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n6compassa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M149.9 104.8L151.2 98.9L152.6 93.1L154.3 87.3L156.2 81.7L158.4 76.1L161.0 70.7L163.9 65.4L167.1 60.4L170.8 55.6L174.9 51.2L179.3 47.2L184.2 43.7L189.4 40.7L194.9 38.3L200.6 36.6L206.5 35.7L212.5 35.5L218.5 36.2L224.3 37.6L230.0 39.7L235.3 42.4L240.3 45.8L244.9 49.6L249.1 53.9L252.8 58.5L256.2 63.5L259.2 68.7L261.9 74.1L264.1 79.6L266.1 85.3L267.8 91.1L269.2 96.9L270.4 102.8L270.9 105.7\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"6 5\"/><rect x=\"130\" y=\"110\" width=\"80.0\" height=\"40\" rx=\"0\" fill=\"#F0B98A\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"210.0\" y=\"110\" width=\"80.0\" height=\"40\" rx=\"0\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"170.0\" y=\"137.0\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">N</text><text x=\"250.0\" y=\"137.0\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">S</text><circle cx=\"154.7\" cy=\"85.9\" r=\"15\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><path d=\"M151.3 96.4L155.3 84.0\" stroke=\"#B84E00\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M158.4 74.5L161.0 89.0L147.7 84.7Z\" fill=\"#B84E00\"/><circle cx=\"186.7\" cy=\"42.1\" r=\"15\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><path d=\"M177.2 47.6L188.4 41.1\" stroke=\"#B84E00\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M197.1 36.1L189.3 48.7L182.3 36.5Z\" fill=\"#B84E00\"/><circle cx=\"235.3\" cy=\"42.4\" r=\"15\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><path d=\"M225.8 36.8L237.0 43.4\" stroke=\"#B84E00\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M245.6 48.5L230.8 47.9L238.0 35.9Z\" fill=\"#B84E00\"/><circle cx=\"266.5\" cy=\"86.7\" r=\"15\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><path d=\"M263.3 76.2L267.1 88.6\" stroke=\"#B84E00\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M270.0 98.2L259.5 87.8L272.9 83.7Z\" fill=\"#B84E00\"/><text x=\"306\" y=\"40\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">plotting</text><text x=\"306\" y=\"69\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">compass</text><path d=\"M300 58L284 72\" stroke=\"var(--lt-ink)\" stroke-width=\"1.5\" fill=\"none\" /></svg>",
+     "steps": [
+      "Put a bar magnet on paper, and draw around it.",
+      "Put a <b>plotting compass</b> near the north pole. Mark a dot where the needle points.",
+      "<b>Move</b> the compass so that its tail is on the dot. Mark the next dot.",
+      "Repeat until you reach the south pole. <b>Join the dots</b> with a smooth curve.",
+      "Add an arrow the way the needle points. Start again from other places."
+     ],
+     "also": "Shows the <b>shape</b> and the <b>direction</b>."
+    },
+    {
+     "name": "Iron filings",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"16 0 388 208\" role=\"img\" aria-label=\"Iron filings on a card over a bar magnet. They lie along curves from one pole to the other.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-magfilingsp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-magfilingsn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-magfilingse\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-magfilingsa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><rect x=\"24\" y=\"8\" width=\"372\" height=\"192\" rx=\"6\" fill=\"#fff\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><path d=\"M37.5 20.7L31.3 14.5M37.3 31.2L30.5 25.6M38.2 55.3L30.4 51.2M38.1 63.4L30.0 59.9M42.1 85.0L33.5 83.3M41.4 118.4L32.7 119.7M42.3 139.7L34.1 142.9M41.8 160.7L34.4 165.4M40.1 170.9L33.1 176.3M38.0 183.9L31.6 189.9M47.3 23.9L41.2 17.6M50.5 33.8L43.9 27.9M53.4 42.9L46.5 37.4M49.0 56.0L41.4 51.6M50.2 67.2L42.1 63.7M51.6 78.7L43.1 76.2M52.1 95.8L43.3 95.0M49.5 107.6L40.7 107.9M52.6 131.4L44.2 134.1M52.5 159.2L45.3 164.3M50.1 169.0L43.3 174.6M52.8 180.8L46.7 187.2M60.2 32.9L54.1 26.6M64.2 44.4L57.6 38.7M59.0 52.8L51.7 47.8M62.9 64.0L55.2 59.8M61.9 100.1L53.1 99.7M60.8 107.3L52.1 107.6M64.2 128.6L55.8 131.4M60.6 137.7L52.5 141.2M60.1 151.8L52.7 156.6M71.4 21.2L66.5 13.9M73.8 67.3L66.1 63.0M75.7 79.3L67.4 76.2M70.7 99.7L61.9 99.1M76.2 108.7L67.4 109.3M74.6 130.9L66.4 134.2M69.9 141.4L62.2 145.6M82.1 23.9L77.6 16.4M85.1 45.9L79.3 39.4M81.5 77.1L73.5 73.5M85.9 86.2L77.5 83.6M84.3 100.1L75.5 99.5M82.9 151.0L76.2 156.6M85.3 157.9L79.2 164.2M84.6 182.5L80.2 190.1M94.5 34.7L90.1 27.1M92.2 47.5L86.7 40.7M95.5 67.4L88.6 62.0M96.0 97.2L87.3 96.1M97.0 106.9L88.2 107.4M93.1 115.5L84.5 117.5M93.8 138.9L86.6 144.0M95.0 146.6L88.5 152.5M92.4 169.1L87.5 176.5M101.9 35.5L98.0 27.6M106.3 68.5L99.8 62.5M107.5 96.7L98.9 95.1M108.6 117.0L100.2 119.8M107.7 126.5L100.1 130.9M102.6 136.4L95.6 141.8M105.9 149.3L100.4 156.1M106.9 159.9L102.5 167.5M105.9 181.5L103.1 189.8M111.5 22.8L109.6 14.3M112.7 44.4L109.1 36.4M115.0 77.9L108.2 72.4M114.4 85.4L106.8 81.0M116.1 109.6L107.4 111.1M118.4 118.1L110.4 121.8M118.6 128.5L111.9 134.2M117.0 138.9L111.4 145.7M114.9 156.5L110.9 164.3M116.6 168.4L113.9 176.7M115.0 182.9L113.2 191.5M123.7 23.9L123.0 15.2M127.3 55.6L124.6 47.2M126.1 69.1L121.6 61.5M128.8 81.3L123.1 74.6M130.2 91.1L122.9 86.1M130.4 99.9L121.8 98.1M126.0 108.0L117.3 109.5M126.6 117.6L119.1 122.2M127.8 124.2L121.4 130.3M124.8 139.4L120.3 146.9M124.5 150.3L121.2 158.4M137.3 23.5L138.5 14.8M136.2 35.4L136.4 26.6M135.8 44.9L135.4 36.1M138.6 79.1L135.3 71.0M139.6 90.3L134.5 83.2M136.3 99.7L127.9 97.1M139.2 105.3L130.5 106.4M140.0 117.0L134.7 124.0M136.0 125.5L131.6 133.1M137.2 149.8L135.9 158.5M134.8 167.7L134.5 176.4M136.8 183.2L137.8 192.0M144.1 46.4L145.0 37.7M144.1 69.9L143.4 61.2M148.8 77.4L149.0 68.6M145.7 92.7L142.8 84.5M146.7 117.6L144.8 126.2M145.1 127.7L143.8 136.4M148.6 135.4L149.0 144.2M146.6 150.1L147.3 158.8M142.6 171.2L143.7 180.0M143.4 177.9L145.1 186.5M154.6 38.1L157.8 29.8M156.7 60.0L159.5 51.7M157.9 69.4L160.9 61.1M157.5 76.7L160.6 68.5M153.6 90.1L156.1 81.7M154.2 99.4L160.3 93.0M155.3 107.3L162.8 111.8M153.3 113.2L156.5 121.4M155.9 124.0L158.9 132.3M154.9 135.9L157.2 144.4M158.1 146.0L161.2 154.3M158.2 157.2L161.6 165.3M157.6 181.1L161.6 188.9M164.3 24.9L169.4 17.7M163.5 34.0L168.2 26.5M164.8 45.4L169.5 38.0M163.1 58.6L167.3 50.8M165.2 65.4L169.9 58.0M165.6 80.8L171.1 74.0M167.3 88.8L174.3 83.5M164.5 99.0L172.9 96.2M165.0 104.9L173.7 105.4M166.0 114.6L173.6 119.1M163.4 125.2L168.8 132.2M164.6 138.1L169.2 145.5M164.8 149.3L169.3 156.8M168.1 162.1L173.4 169.1M164.6 170.5L169.4 177.9M164.6 183.6L169.8 190.7M176.3 36.8L182.9 31.0M177.0 45.5L183.6 39.7M177.6 58.1L184.3 52.4M178.1 68.4L185.2 63.1M175.7 76.2L182.8 70.9M174.9 90.0L182.9 86.4M174.6 96.8L183.1 94.6M177.4 109.6L186.1 111.1M174.4 114.5L182.6 117.5M177.4 129.7L184.8 134.5M175.2 135.7L182.0 141.3M178.3 162.1L185.1 167.7M172.9 178.9L179.2 185.1M186.2 21.5L194.0 17.6M183.6 54.9L191.1 50.3M183.8 67.7L191.5 63.4M185.0 75.5L193.0 71.8M183.5 88.2L191.9 85.5M188.4 95.5L197.1 94.4M185.9 107.3L194.7 107.8M184.9 119.3L193.4 121.8M186.1 127.0L194.3 130.0M184.1 138.8L191.9 143.0M186.4 150.5L194.2 154.5M187.4 174.8L195.3 178.6M185.1 181.7L192.9 185.9M195.5 19.9L204.1 17.9M196.6 30.7L205.2 28.8M193.7 87.6L202.4 86.2M196.0 106.4L204.8 106.5M198.0 117.4L206.8 118.1M198.4 127.0L207.1 128.1M193.8 142.8L202.3 145.2M207.2 21.2L216.0 21.6M205.1 30.4L213.9 30.3M204.8 40.8L213.6 40.6M209.9 62.5L218.7 63.3M210.5 98.9L219.3 99.1M207.2 109.3L216.0 109.3M206.3 129.1L215.1 129.0M209.9 142.2L218.6 141.4M206.0 150.2L214.8 150.1M209.9 162.6L218.6 161.7M207.1 176.2L215.9 175.9M217.5 27.6L225.9 30.1M217.4 42.1L225.8 44.6M220.2 72.8L228.7 75.3M220.2 86.9L228.9 88.5M220.1 97.7L228.8 98.3M219.3 106.2L228.1 106.0M221.0 130.0L229.5 127.6M220.8 144.1L229.1 141.2M220.8 155.6L229.0 152.5M217.4 161.6L225.9 159.1M217.1 188.0L225.6 185.6M231.0 15.7L238.4 20.4M228.4 30.5L235.9 35.0M227.3 39.7L234.9 44.1M232.9 60.5L240.1 65.6M227.7 71.6L235.7 75.4M232.1 83.3L240.2 86.7M231.9 95.5L240.6 97.1M228.1 108.3L236.9 107.6M227.2 122.4L235.6 119.8M232.4 134.3L240.1 129.9M232.3 144.7L239.6 139.8M232.4 157.1L239.5 151.9M228.1 163.3L235.6 158.8M229.4 187.7L237.0 183.1M242.8 15.5L248.9 21.8M245.0 61.8L250.6 68.5M242.0 73.0L248.5 78.8M239.2 86.3L247.1 90.3M238.2 94.7L246.7 96.9M240.4 105.8L249.2 105.3M239.8 123.1L247.5 118.8M239.7 134.6L246.6 129.1M240.5 146.6L246.8 140.4M241.4 155.8L247.4 149.4M242.0 168.6L247.9 162.0M252.5 13.6L257.5 20.8M255.3 26.9L259.5 34.6M251.5 36.3L256.1 43.8M254.1 51.0L258.1 58.8M252.8 62.6L257.1 70.3M255.4 73.0L259.6 80.7M251.7 80.3L257.4 87.0M253.4 97.9L261.6 100.9M251.8 109.1L260.3 106.8M250.1 121.0L256.9 115.5M254.4 134.4L258.9 126.9M254.0 142.9L258.1 135.2M251.9 154.7L256.2 147.1M253.3 164.9L257.5 157.1M254.9 176.7L259.1 168.9M253.2 189.9L258.0 182.5M263.7 28.8L266.6 37.1M267.8 46.4L269.5 55.1M267.8 59.2L269.0 67.9M265.2 69.9L266.9 78.5M265.4 79.5L267.2 88.1M265.6 122.4L267.7 113.9M263.5 135.9L265.7 127.3M267.1 145.4L268.4 136.7M262.9 168.3L265.6 159.9M267.2 181.1L269.7 172.7M279.8 12.8L281.3 21.5M280.6 49.4L279.9 58.2M280.1 61.0L278.7 69.6M276.6 67.8L275.5 76.5M277.9 81.1L275.2 89.5M282.0 93.7L275.3 99.4M276.9 125.4L274.3 117.0M282.0 131.8L278.8 123.7M280.5 145.5L278.9 136.8M278.0 166.1L278.2 157.3M276.1 179.2L277.2 170.4M290.6 29.1L289.8 37.8M289.9 39.2L288.5 47.9M289.0 49.4L286.9 58.0M292.8 59.0L289.4 67.1M292.0 71.9L287.3 79.3M294.9 82.6L288.4 88.5M294.1 95.5L285.8 98.5M292.6 111.6L284.2 108.7M294.1 123.3L287.4 117.7M289.7 136.5L285.4 128.8M288.1 145.1L285.1 136.8M288.6 156.9L286.5 148.4M286.6 178.5L286.3 169.7M286.9 188.5L287.1 179.7M301.4 51.1L297.6 59.1M302.6 59.1L297.9 66.5M305.1 72.9L298.7 78.9M306.3 82.0L298.9 86.7M303.9 96.9L295.3 98.7M301.6 106.3L292.8 105.6M302.2 123.1L294.7 118.5M304.1 135.5L297.9 129.3M299.0 156.1L295.4 148.0M299.2 176.3L297.2 167.7M302.1 191.3L300.8 182.6M310.9 39.1L307.1 47.1M314.3 49.2L309.4 56.5M315.2 75.3L307.9 80.2M316.4 98.2L307.6 99.3M314.5 109.8L305.8 108.6M314.9 134.3L307.8 129.1M313.6 144.2L307.4 137.9M315.7 155.5L310.4 148.4M311.3 190.5L309.0 182.0M326.6 14.2L323.3 22.4M324.4 47.7L318.9 54.5M323.2 72.5L315.8 77.3M326.5 82.7L318.3 86.0M328.4 141.1L321.2 136.0M323.8 169.3L319.0 161.9M323.5 191.5L320.3 183.3M334.1 14.2L330.2 22.1M335.3 28.7L330.5 36.1M336.2 51.9L329.7 57.8M338.9 58.5L331.9 63.8M337.7 73.2L329.9 77.2M340.2 117.3L331.6 115.5M335.0 129.8L326.9 126.3M334.0 179.4L329.3 172.0M337.1 191.1L332.9 183.4M344.2 18.2L339.5 25.6M344.4 29.8L339.0 36.7M345.5 49.0L338.8 54.8M348.7 75.7L340.5 79.0M346.9 85.7L338.4 87.9M347.9 118.9L339.3 117.1M344.7 187.0L339.8 179.7M356.8 18.5L351.4 25.5M355.5 48.0L348.6 53.4M357.3 72.1L349.2 75.5M360.5 97.0L351.8 97.8M360.3 132.3L352.0 129.3M357.2 155.1L350.0 150.1M356.4 163.1L349.6 157.5M358.1 190.0L352.8 183.1M371.7 39.5L364.8 44.9M369.6 63.3L361.7 67.1M373.1 83.7L364.5 85.6M367.7 107.2L358.9 106.9M372.7 120.2L364.0 118.6M370.3 176.9L363.8 171.0M381.9 17.9L375.7 24.1M378.9 121.1L370.2 119.5M381.2 156.9L373.5 152.6M377.8 163.5L370.5 158.6M382.3 186.9L375.9 180.8\" fill=\"none\" stroke=\"#46546C\" stroke-width=\"1.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"126\" y=\"84\" width=\"168\" height=\"40\" fill=\"#fff\" fill-opacity=\".72\" stroke=\"var(--lt-ink)\" stroke-width=\"1.8\" stroke-dasharray=\"6 5\"/><text x=\"210\" y=\"111\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"18\">magnet under card</text></svg>",
+     "steps": [
+      "Put a card on top of the magnet.",
+      "<b>Sprinkle</b> iron filings thinly over the card.",
+      "<b>Tap</b> the card gently, until the pattern shows.",
+      "Use a plotting compass to find the <b>direction</b>."
+     ],
+     "also": "Filings show the <b>shape</b> only."
+    }
+   ],
+   "results": {
+    "pics": [
+     [
+      "One bar magnet",
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"16 0 388 216\" role=\"img\" aria-label=\"The magnetic field of a bar magnet. The field lines go from the north pole to the south pole, and they are closest together at the poles.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n6barp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n6barn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n6bare\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n6bara\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M151.5 100.9L155.3 96.2L159.1 91.6L163.0 87.0L167.1 82.6L171.3 78.4L175.8 74.4L180.5 70.7L185.6 67.5L190.9 64.7L196.5 62.5L202.3 61.0L208.2 60.3L214.2 60.3L220.2 61.2L225.9 62.8L231.5 65.1L236.7 68.0L241.7 71.4L246.3 75.2L250.7 79.3L254.9 83.6L258.8 88.1L262.6 92.8L266.3 97.5L269.9 102.3L269.9 102.3\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M218.2 60.3L206.2 66.1L206.3 54.2Z\" fill=\"#0072B2\"/><path d=\"M151.5 115.1L155.3 119.8L159.1 124.4L163.0 129.0L167.1 133.4L171.3 137.6L175.8 141.6L180.5 145.3L185.6 148.5L190.9 151.3L196.5 153.5L202.3 155.0L208.2 155.7L214.2 155.7L220.2 154.8L225.9 153.2L231.5 150.9L236.7 148.0L241.7 144.6L246.3 140.8L250.7 136.7L254.9 132.4L258.8 127.9L262.6 123.2L266.3 118.5L269.9 113.7L269.9 113.7\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M218.2 155.7L206.3 161.8L206.2 149.9Z\" fill=\"#0072B2\"/><path d=\"M147.3 99.1L148.1 93.2L149.1 87.2L150.2 81.3L151.5 75.5L153.0 69.7L154.7 63.9L156.7 58.3L159.0 52.7L161.6 47.3L164.6 42.1L168.0 37.2L171.8 32.5L175.9 28.2L180.5 24.3L185.4 20.9L190.7 18.0L196.3 15.8L202.1 14.3L208.0 13.6L214.0 13.6L220.0 14.4L225.8 16.0L231.3 18.3L236.6 21.2L241.4 24.7L245.9 28.6L250.0 33.0L253.7 37.7L257.0 42.8L259.9 48.0L262.5 53.4L264.7 59.0L266.5 64.7L268.1 70.5L269.5 76.4L270.6 82.2L271.6 88.2L272.4 94.1L273.1 100.1L273.1 100.1\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M218.0 13.6L206.0 19.5L206.1 7.5Z\" fill=\"#0072B2\"/><path d=\"M147.3 116.9L148.1 122.8L149.1 128.8L150.2 134.7L151.5 140.5L153.0 146.3L154.7 152.1L156.7 157.7L159.0 163.3L161.6 168.7L164.6 173.9L168.0 178.8L171.8 183.5L175.9 187.8L180.5 191.7L185.4 195.1L190.7 198.0L196.3 200.2L202.1 201.7L208.0 202.4L214.0 202.4L220.0 201.6L225.8 200.0L231.3 197.7L236.6 194.8L241.4 191.3L245.9 187.4L250.0 183.0L253.7 178.3L257.0 173.2L259.9 168.0L262.5 162.6L264.7 157.0L266.5 151.3L268.1 145.5L269.5 139.6L270.6 133.8L271.6 127.8L272.4 121.9L273.1 115.9L273.1 115.9\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M218.0 202.4L206.1 208.5L206.0 196.5Z\" fill=\"#0072B2\"/><path d=\"M142.6 99.7L140.4 94.1L138.3 88.5L136.2 82.8L134.3 77.2L132.5 71.4L130.8 65.7L129.2 59.9L127.9 54.0L126.7 48.2L125.7 42.2L124.9 36.3L124.3 30.3L123.9 24.3L123.8 18.3L123.8 12.3L124.2 6.4L124.3 4.9\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M126.1 45.7L134.5 56.2L122.7 58.7Z\" fill=\"#0072B2\"/><path d=\"M295.7 4.9L296.1 10.8L296.2 16.8L296.1 22.8L295.8 28.8L295.3 34.8L294.5 40.8L293.6 46.7L292.4 52.6L291.1 58.4L289.6 64.2L288.0 70.0L286.2 75.7L284.3 81.4L282.2 87.1L280.1 92.7L277.9 98.3L277.4 99.7\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M290.6 60.9L287.3 47.9L299.0 50.4Z\" fill=\"#0072B2\"/><path d=\"M142.6 116.3L140.4 121.9L138.3 127.5L136.2 133.2L134.3 138.8L132.5 144.6L130.8 150.3L129.2 156.1L127.9 162.0L126.7 167.8L125.7 173.8L124.9 179.7L124.3 185.7L123.9 191.7L123.8 197.7L123.8 203.7L124.2 209.6L124.3 211.1\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M126.1 170.3L122.7 157.3L134.5 159.8Z\" fill=\"#0072B2\"/><path d=\"M295.7 211.1L296.1 205.2L296.2 199.2L296.1 193.2L295.8 187.2L295.3 181.2L294.5 175.2L293.6 169.3L292.4 163.4L291.1 157.6L289.6 151.8L288.0 146.0L286.2 140.3L284.3 134.6L282.2 128.9L280.1 123.3L277.9 117.7L277.4 116.3\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M290.6 155.1L299.0 165.6L287.3 168.1Z\" fill=\"#0072B2\"/><path d=\"M138.5 103.0L133.6 99.6L128.6 96.2L123.7 92.7L118.8 89.3L114.0 85.7L109.2 82.1L104.4 78.5L99.7 74.8L95.0 71.1L90.3 67.3L85.7 63.4L81.2 59.5L76.7 55.6L72.2 51.5L67.8 47.5L63.5 43.3L59.2 39.1L54.9 34.9L50.7 30.6L46.6 26.3L42.5 21.9L38.5 17.4L34.5 12.9L30.6 8.4L27.7 4.9\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M73.7 52.9L86.6 56.4L78.7 65.4Z\" fill=\"#0072B2\"/><path d=\"M392.3 4.9L388.4 9.5L384.5 14.1L380.5 18.5L376.5 23.0L372.4 27.4L368.2 31.7L364.0 36.0L359.8 40.2L355.4 44.4L351.1 48.5L346.7 52.5L342.2 56.6L337.7 60.5L333.1 64.4L328.5 68.2L323.9 72.0L319.2 75.8L314.4 79.4L309.6 83.0L304.8 86.6L299.9 90.1L295.1 93.6L290.1 97.0L285.2 100.4L281.5 103.0\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M334.7 63.1L339.8 50.7L347.7 59.8Z\" fill=\"#0072B2\"/><path d=\"M138.5 113.0L133.6 116.4L128.6 119.8L123.7 123.3L118.8 126.7L114.0 130.3L109.2 133.9L104.4 137.5L99.7 141.2L95.0 144.9L90.3 148.7L85.7 152.6L81.2 156.5L76.7 160.4L72.2 164.5L67.8 168.5L63.5 172.7L59.2 176.9L54.9 181.1L50.7 185.4L46.6 189.7L42.5 194.1L38.5 198.6L34.5 203.1L30.6 207.6L27.7 211.1\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M73.7 163.1L78.7 150.6L86.6 159.6Z\" fill=\"#0072B2\"/><path d=\"M392.3 211.1L388.4 206.5L384.5 201.9L380.5 197.5L376.5 193.0L372.4 188.6L368.2 184.3L364.0 180.0L359.8 175.8L355.4 171.6L351.1 167.5L346.7 163.5L342.2 159.4L337.7 155.5L333.1 151.6L328.5 147.8L323.9 144.0L319.2 140.2L314.4 136.6L309.6 133.0L304.8 129.4L299.9 125.9L295.1 122.4L290.1 119.0L285.2 115.6L281.5 113.0\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M334.7 152.9L347.7 156.2L339.8 165.3Z\" fill=\"#0072B2\"/><path d=\"M24 108L132 108\" stroke=\"#0072B2\" stroke-width=\"2\" fill=\"none\" /><path d=\"M67.0 108.0L79.0 102.0L79.0 114.0Z\" fill=\"#0072B2\"/><path d=\"M288 108L396 108\" stroke=\"#0072B2\" stroke-width=\"2\" fill=\"none\" /><path d=\"M335.0 108.0L347.0 102.0L347.0 114.0Z\" fill=\"#0072B2\"/><rect x=\"130\" y=\"88\" width=\"80.0\" height=\"40\" rx=\"0\" fill=\"#F0B98A\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"210.0\" y=\"88\" width=\"80.0\" height=\"40\" rx=\"0\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"170.0\" y=\"115.0\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">N</text><text x=\"250.0\" y=\"115.0\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">S</text></svg>"
+     ],
+     [
+      "Two magnets, opposite poles facing",
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 100\" role=\"img\" aria-label=\"Opposite poles of two magnets face each other. The field lines between them are straight, parallel and equally spaced, from north to south.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n6uniformp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n6uniformn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n6uniforme\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n6uniforma\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><rect x=\"8\" y=\"6\" width=\"64\" height=\"88\" rx=\"0\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"72\" y=\"6\" width=\"48\" height=\"88\" rx=\"0\" fill=\"#F0B98A\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"96\" y=\"57\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">N</text><text x=\"40\" y=\"57\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">S</text><rect x=\"300\" y=\"6\" width=\"48\" height=\"88\" rx=\"0\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"348\" y=\"6\" width=\"64\" height=\"88\" rx=\"0\" fill=\"#F0B98A\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"324\" y=\"57\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">S</text><text x=\"380\" y=\"57\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">N</text><path d=\"M122 16L298 16\" stroke=\"#0072B2\" stroke-width=\"2.2\" fill=\"none\" /><path d=\"M219.0 16.0L207.0 22.0L207.0 10.0Z\" fill=\"#0072B2\"/><path d=\"M122 33L298 33\" stroke=\"#0072B2\" stroke-width=\"2.2\" fill=\"none\" /><path d=\"M219.0 33.0L207.0 39.0L207.0 27.0Z\" fill=\"#0072B2\"/><path d=\"M122 50L298 50\" stroke=\"#0072B2\" stroke-width=\"2.2\" fill=\"none\" /><path d=\"M219.0 50.0L207.0 56.0L207.0 44.0Z\" fill=\"#0072B2\"/><path d=\"M122 67L298 67\" stroke=\"#0072B2\" stroke-width=\"2.2\" fill=\"none\" /><path d=\"M219.0 67.0L207.0 73.0L207.0 61.0Z\" fill=\"#0072B2\"/><path d=\"M122 84L298 84\" stroke=\"#0072B2\" stroke-width=\"2.2\" fill=\"none\" /><path d=\"M219.0 84.0L207.0 90.0L207.0 78.0Z\" fill=\"#0072B2\"/></svg>"
+     ],
+     [
+      "Two magnets, like poles facing",
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 154\" role=\"img\" aria-label=\"Two north poles face each other. The field lines from each pole bend away from the other pole, and none of them touch or cross.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n6repelp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n6repeln\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n6repele\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n6repela\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M117.0 57.0L122.0 53.7L126.6 49.8L130.9 45.7L135.1 41.4L139.1 36.9L142.9 32.2L146.5 27.4L149.9 22.5L153.0 17.4L155.9 12.1L158.4 6.7L159.6 3.9\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M150.6 21.8L148.5 35.0L138.7 28.0Z\" fill=\"#0072B2\"/><path d=\"M117.0 65.0L122.8 63.5L128.5 61.5L134.0 59.3L139.5 56.8L144.9 54.2L150.2 51.4L155.4 48.5L160.5 45.3L165.4 41.8L170.1 38.1L174.6 34.1L178.6 29.6L182.2 24.8L185.2 19.7L187.8 14.2L189.9 8.6L191.5 2.8L191.5 2.8\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M176.5 32.5L171.5 44.9L163.6 36.0Z\" fill=\"#0072B2\"/><path d=\"M117.0 72.0L123.0 71.5L128.9 70.9L134.9 70.1L140.8 69.2L146.8 68.3L152.7 67.3L158.6 66.2L164.5 65.0L170.3 63.7L176.1 62.2L181.8 60.4L187.4 58.2L192.7 55.3L197.4 51.6L201.0 46.8L203.5 41.4L205.1 35.6L206.1 29.7L206.8 23.7L207.2 17.7L207.6 11.7L207.8 5.7L207.9 2.7\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M200.6 49.2L195.0 61.4L187.5 52.0Z\" fill=\"#0072B2\"/><path d=\"M117.0 80.0L123.0 80.5L128.9 81.1L134.9 81.9L140.8 82.8L146.8 83.7L152.7 84.7L158.6 85.8L164.5 87.0L170.3 88.3L176.1 89.8L181.8 91.6L187.4 93.8L192.7 96.7L197.4 100.4L201.0 105.2L203.5 110.6L205.1 116.4L206.1 122.3L206.8 128.3L207.2 134.3L207.6 140.3L207.8 146.3L207.9 149.3\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M200.6 102.8L187.5 100.0L195.0 90.6Z\" fill=\"#0072B2\"/><path d=\"M117.0 87.0L122.8 88.5L128.5 90.5L134.0 92.7L139.5 95.2L144.9 97.8L150.2 100.6L155.4 103.5L160.5 106.7L165.4 110.2L170.1 113.9L174.6 117.9L178.6 122.4L182.2 127.2L185.2 132.3L187.8 137.8L189.9 143.4L191.5 149.2L191.5 149.2\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M176.5 119.5L163.6 116.0L171.5 107.1Z\" fill=\"#0072B2\"/><path d=\"M117.0 95.0L122.0 98.3L126.6 102.2L130.9 106.3L135.1 110.6L139.1 115.1L142.9 119.8L146.5 124.6L149.9 129.5L153.0 134.6L155.9 139.9L158.4 145.3L159.6 148.1\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M150.6 130.2L138.7 124.0L148.5 117.0Z\" fill=\"#0072B2\"/><path d=\"M303.0 57.0L298.0 53.7L293.4 49.8L289.1 45.7L284.9 41.4L280.9 36.9L277.1 32.2L273.5 27.4L270.1 22.5L267.0 17.4L264.1 12.1L261.6 6.7L260.4 3.9\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M269.4 21.8L281.3 28.0L271.5 35.0Z\" fill=\"#0072B2\"/><path d=\"M303.0 65.0L297.2 63.5L291.5 61.5L286.0 59.3L280.5 56.8L275.1 54.2L269.8 51.4L264.6 48.5L259.5 45.3L254.6 41.8L249.9 38.1L245.4 34.1L241.4 29.6L237.8 24.8L234.8 19.7L232.2 14.2L230.1 8.6L228.5 2.8L228.5 2.8\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M243.5 32.5L256.4 36.0L248.5 44.9Z\" fill=\"#0072B2\"/><path d=\"M303.0 72.0L297.0 71.5L291.1 70.9L285.1 70.1L279.2 69.2L273.2 68.3L267.3 67.3L261.4 66.2L255.5 65.0L249.7 63.7L243.9 62.2L238.2 60.4L232.6 58.2L227.3 55.3L222.6 51.6L219.0 46.8L216.5 41.4L214.9 35.6L213.9 29.7L213.2 23.7L212.8 17.7L212.4 11.7L212.2 5.7L212.1 2.7\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M219.4 49.2L232.5 52.0L225.0 61.4Z\" fill=\"#0072B2\"/><path d=\"M303.0 80.0L297.0 80.5L291.1 81.1L285.1 81.9L279.2 82.8L273.2 83.7L267.3 84.7L261.4 85.8L255.5 87.0L249.7 88.3L243.9 89.8L238.2 91.6L232.6 93.8L227.3 96.7L222.6 100.4L219.0 105.2L216.5 110.6L214.9 116.4L213.9 122.3L213.2 128.3L212.8 134.3L212.4 140.3L212.2 146.3L212.1 149.3\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M219.4 102.8L225.0 90.6L232.5 100.0Z\" fill=\"#0072B2\"/><path d=\"M303.0 87.0L297.2 88.5L291.5 90.5L286.0 92.7L280.5 95.2L275.1 97.8L269.8 100.6L264.6 103.5L259.5 106.7L254.6 110.2L249.9 113.9L245.4 117.9L241.4 122.4L237.8 127.2L234.8 132.3L232.2 137.8L230.1 143.4L228.5 149.2L228.5 149.2\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M243.5 119.5L248.5 107.1L256.4 116.0Z\" fill=\"#0072B2\"/><path d=\"M303.0 95.0L298.0 98.3L293.4 102.2L289.1 106.3L284.9 110.6L280.9 115.1L277.1 119.8L273.5 124.6L270.1 129.5L267.0 134.6L264.1 139.9L261.6 145.3L260.4 148.1\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M269.4 130.2L271.5 117.0L281.3 124.0Z\" fill=\"#0072B2\"/><rect x=\"8\" y=\"54\" width=\"54\" height=\"44\" rx=\"0\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"62\" y=\"54\" width=\"54\" height=\"44\" rx=\"0\" fill=\"#F0B98A\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"89\" y=\"83\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">N</text><text x=\"35\" y=\"83\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">S</text><rect x=\"304\" y=\"54\" width=\"54\" height=\"44\" rx=\"0\" fill=\"#F0B98A\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><rect x=\"358\" y=\"54\" width=\"54\" height=\"44\" rx=\"0\" fill=\"#A9CBE8\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\"/><text x=\"331\" y=\"83\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">N</text><text x=\"385\" y=\"83\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"20\">S</text></svg>"
+     ]
+    ],
+    "reads": [
+     [
+      "Arrows",
+      "go from north to south."
+     ],
+     [
+      "Lines close together:",
+      "the field is strong."
+     ],
+     [
+      "Evenly spaced, parallel lines:",
+      "the field is uniform."
+     ]
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Iron filings show the direction of the field.",
+     "right": "Only a <b>plotting compass</b> shows the direction."
+    },
+    {
+     "wrong": "Sprinkle the filings, and nothing more.",
+     "right": "<b>Tap the card</b> so that they line up."
+    },
+    {
+     "wrong": "“Put compasses around the magnet”, and nothing more.",
+     "right": "Mark dots, move the compass, and <b>join the dots</b>."
+    }
+   ],
+   "questions": [
+    {
+     "name": "Field between two magnets",
+     "paper": "Nov 2025 · Paper 1P · Q6(a)(ii)",
+     "pp": "1P",
+     "marks": 3,
+     "star": "S46",
+     "parts": [
+      "IG-PH-1P-2511-Q6aii"
+     ]
+    },
+    {
+     "name": "Shape of the field",
+     "paper": "Jan 2022 · Paper 1P · Q1(d)",
+     "pp": "1P",
+     "marks": 3,
+     "star": "S46",
+     "parts": [
+      "IG-PH-1P-2201-Q1d"
+     ]
+    },
+    {
+     "name": "Finding the direction",
+     "paper": "June 2021 · Paper 1P · Q2(a)",
+     "pp": "1P",
+     "marks": 1,
+     "star": "S46",
+     "parts": [
+      "IG-PH-1P-2106-Q2a"
+     ]
+    },
+    {
+     "name": "Shape and direction of the field",
+     "paper": "Nov 2020 · Paper 1PR · Q10(a)",
+     "pp": "1P",
+     "marks": 3,
+     "star": "S46",
+     "parts": [
+      "IG-PH-1P-2011-R-Q10a"
+     ]
+    },
+    {
+     "name": "Field around a bar magnet",
+     "paper": "June 2019 · Paper 1P · Q2(a)",
+     "pp": "1P",
+     "marks": 3,
+     "star": "S46",
+     "parts": [
+      "IG-PH-1P-1906-Q2a"
+     ]
+    },
+    {
+     "name": "Method for shape and direction",
+     "paper": "June 2019 · Paper 1PR · Q11(a)",
+     "pp": "1P",
+     "marks": 3,
+     "star": "S46",
+     "parts": [
+      "IG-PH-1P-1906-R-Q11a"
+     ]
+    }
+   ]
+  },
+  "penetrating-power": {
+   "id": "penetrating-power",
+   "spec": "7.6",
+   "star": "S52",
+   "t": 7,
+   "name": "Penetrating power of radiation",
+   "title": "Penetrating power of radiation",
+   "skills": [
+    "K13",
+    "K8"
+   ],
+   "methods": [
+    {
+     "name": "Counting through absorbers",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 240\" role=\"img\" aria-label=\"A source, an absorber and a Geiger-Müller tube in line, with the tube connected to a counter\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n7prp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n7prn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n7pre\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n7pra\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><rect x=\"35\" y=\"100\" width=\"6\" height=\"90\" fill=\"#8A93A6\"/><rect x=\"21\" y=\"184\" width=\"34\" height=\"6\" rx=\"2\" fill=\"#5E687B\"/><rect x=\"18\" y=\"82\" width=\"36\" height=\"28\" rx=\"4\" fill=\"#5E687B\"/><rect x=\"54\" y=\"90\" width=\"7\" height=\"12\" rx=\"1.5\" fill=\"#E69F00\"/><rect x=\"133\" y=\"140\" width=\"6\" height=\"50\" fill=\"#8A93A6\"/><rect x=\"119\" y=\"184\" width=\"34\" height=\"6\" rx=\"2\" fill=\"#5E687B\"/><rect x=\"131\" y=\"58\" width=\"10\" height=\"84\" rx=\"1.5\" fill=\"#D5DCE6\" stroke=\"#70809A\" stroke-width=\"1.4\"/><rect x=\"227\" y=\"106\" width=\"6\" height=\"84\" fill=\"#8A93A6\"/><rect x=\"213\" y=\"184\" width=\"34\" height=\"6\" rx=\"2\" fill=\"#5E687B\"/><rect x=\"180\" y=\"82\" width=\"110\" height=\"28\" rx=\"6\" fill=\"#39465C\"/><rect x=\"174\" y=\"85\" width=\"8\" height=\"22\" rx=\"2\" fill=\"#B9C8E2\"/><path d=\"M290 96C320 96 318 150 336 150\" fill=\"none\" stroke=\"var(--lt-ink)\" stroke-width=\"3\"/><rect x=\"334\" y=\"128\" width=\"78\" height=\"62\" rx=\"6\" fill=\"#39465C\"/><rect x=\"343\" y=\"138\" width=\"60\" height=\"28\" rx=\"3\" fill=\"#EAF1FC\"/><text x=\"373\" y=\"160\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"700\" font-size=\"22\">250</text><circle cx=\"353\" cy=\"178\" r=\"4.5\" fill=\"#B9C8E2\"/><circle cx=\"373\" cy=\"178\" r=\"4.5\" fill=\"#B9C8E2\"/><rect x=\"4\" y=\"190\" width=\"412\" height=\"8\" rx=\"2\" fill=\"#C9B79C\"/><text x=\"38\" y=\"226\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"22\">source</text><text x=\"136\" y=\"226\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"22\">absorber</text><text x=\"373\" y=\"226\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"22\">counter</text><text x=\"250\" y=\"66\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"22\">Geiger-Müller tube</text></svg>",
+     "steps": [
+      "Keep the source away. Measure the <b>background count</b> for one minute.",
+      "Put the source close to the Geiger-Müller tube. Measure the count for one minute.",
+      "Put <b>paper</b> between them, and count again.",
+      "Do the same with <b>aluminium</b>, then <b>lead</b>.",
+      "Repeat each count, and find the mean."
+     ],
+     "eq": "corrected count = count − background count",
+     "vars": [
+      "absorber",
+      "count in one minute",
+      "same distance and time"
+     ],
+     "also": "<b>Safety:</b> hold the source with tongs, point it away from people, and keep it in a lead-lined box."
+    }
+   ],
+   "results": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"30 0 350 232\" role=\"img\" aria-label=\"A graph of count rate against thickness of lead for gamma radiation. The count rate decreases along a curve.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"pr-pengraphp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"pr-pengraphn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"pr-pengraphe\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"pr-pengrapha\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M70 190L70 14\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#pr-pengrapha)\"/><path d=\"M70 190L350 190\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#pr-pengrapha)\"/><text x=\"210.0\" y=\"220\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">thickness of lead</text><text transform=\"translate(56 102.0) rotate(-90)\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-size=\"20\">count rate</text><text x=\"162\" y=\"82\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">gamma</text><path d=\"M70.0 40.0L75.0 45.0L80.0 49.9L85.0 54.5L90.0 59.1L95.0 63.5L100.0 67.7L105.0 71.8L110.0 75.7L115.0 79.5L120.0 83.2L125.0 86.8L130.0 90.3L135.0 93.6L140.0 96.8L145.0 99.9L150.0 102.9L155.0 105.8L160.0 108.7L165.0 111.4L170.0 114.0L175.0 116.5L180.0 119.0L185.0 121.4L190.0 123.7L195.0 125.9L200.0 128.0L205.0 130.1L210.0 132.1L215.0 134.0L220.0 135.9L225.0 137.7L230.0 139.5L235.0 141.2L240.0 142.8L245.0 144.4L250.0 145.9L255.0 147.4L260.0 148.8L265.0 150.2L270.0 151.5L275.0 152.8L280.0 154.0L285.0 155.2L290.0 156.4L295.0 157.5L300.0 158.6L305.0 159.7L310.0 160.7L315.0 161.6L320.0 162.6\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M64.0 34.0l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M114.0 77.2l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M164.0 108.0l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M214.0 129.9l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M264.0 145.5l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/><path d=\"M314.0 156.6l12 12m0 -12l-12 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.4\"/></svg>",
+    "reads": [
+     [
+      "Paper lowers the count:",
+      "alpha."
+     ],
+     [
+      "A few mm of aluminium lowers it:",
+      "beta."
+     ],
+     [
+      "Only thick lead lowers it a lot:",
+      "gamma."
+     ]
+    ]
+   },
+   "better": [
+    [
+     "Count for longer:",
+     "decay is random, so a larger count is more reliable."
+    ],
+    [
+     "Comparing absorbers of gamma:",
+     "use the same thickness of each."
+    ]
+   ],
+   "mistakes": [
+    {
+     "wrong": "Measure the background with the source in place.",
+     "right": "<b>Take the source away</b>, measure the count, then subtract it."
+    },
+    {
+     "wrong": "The highest count shows the best absorber.",
+     "right": "The <b>lowest</b> count shows the best absorber."
+    },
+    {
+     "wrong": "“Repeat it”, and nothing more.",
+     "right": "Repeat, and <b>find the mean</b>."
+    },
+    {
+     "wrong": "Join the points dot to dot.",
+     "right": "Draw one <b>smooth curve</b> of best fit."
+    },
+    {
+     "wrong": "Safety: “be careful”.",
+     "right": "Say what to do: hold the source with <b>tongs</b>."
+    }
+   ],
+   "questions": [
+    {
+     "name": "Radiation from protactinium",
+     "paper": "June 2023 · Paper 1PR · Q7(b)(i)–(iii)",
+     "pp": "1P",
+     "marks": 6,
+     "star": "S52",
+     "parts": [
+      "IG-PH-1P-2306-R-Q7bi",
+      "IG-PH-1P-2306-R-Q7bii",
+      "IG-PH-1P-2306-R-Q7biii"
+     ]
+    },
+    {
+     "name": "Count rate and thickness of lead",
+     "paper": "Jan 2023 · Paper 1P · Q4(b)(i)–(iv)",
+     "pp": "1P",
+     "marks": 8,
+     "star": "S52",
+     "parts": [
+      "IG-PH-1P-2301-Q4bi",
+      "IG-PH-1P-2301-Q4bii",
+      "IG-PH-1P-2301-Q4biii",
+      "IG-PH-1P-2301-Q4biv"
+     ]
+    },
+    {
+     "name": "Variables for lead sheets",
+     "paper": "Jan 2022 · Paper 1PR · Q1(c)",
+     "pp": "1P",
+     "marks": 3,
+     "star": "S52",
+     "parts": [
+      "IG-PH-1P-2201-R-Q1c"
+     ]
+    },
+    {
+     "name": "Showing that the radiation is gamma",
+     "paper": "Nov 2020 · Paper 1P · Q10(b)",
+     "pp": "1P",
+     "marks": 5,
+     "star": "S52",
+     "parts": [
+      "IG-PH-1P-2011-Q10b"
+     ]
+    },
+    {
+     "name": "Comparing absorbers of gamma",
+     "paper": "Jan 2020 · Paper 1P · Q9(b), (c), (d), (e)(i)–(iii)",
+     "pp": "1P",
+     "marks": 10,
+     "star": "S52",
+     "parts": [
+      "IG-PH-1P-2001-Q9b",
+      "IG-PH-1P-2001-Q9c",
+      "IG-PH-1P-2001-Q9d",
+      "IG-PH-1P-2001-Q9ei",
+      "IG-PH-1P-2001-Q9eii",
+      "IG-PH-1P-2001-Q9eiii"
      ]
     }
    ]

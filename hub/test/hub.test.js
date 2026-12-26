@@ -490,9 +490,24 @@ test('ready pages for teachers: the same as from the Sheet, only for teachers, a
   F.as(T); g.forgetCopies(); assert.ok(!g.page_({}).classes); assert.equal(g.page_(url).have, undefined);
 });
 test('teacher view: weak spots tests count only when on the record; notes on and reattempts never', () => {
-  const u = g.empty_(), s = { email: A, name: 'Aisha', cls: 'x', route: '4PH1' }, ids = ['TEST-7-32-ab1', 'TEST-7-32-ab2-weak', 'TEST-7-32-ab3-weak', 'TEST-7-32-ab4-redo', 'TEST-7-32-ab5-notes', 'TEST-1-2-32-ab6-weak-notes', 'IG-PH-1P-2001'];
+  const u = g.empty_(), s = { email: A, name: 'Aisha', cls: 'x', route: '4PH1' }, ids = ['TEST-7-32-ab1', 'TEST-7-32-ab2-weak', 'TEST-7-32-ab3-weak', 'TEST-7-32-ab4-redo', 'TEST-7-32-ab5-notes', 'TEST-1-2-32-ab6-weak-notes', 'TEST-7-32-ab7-weak-long', 'TEST-7-32-ab8-calc', 'IG-PH-1P-2001'];
   ids.forEach((x, i) => { u.results.push({ id: 'pp-mabcdef' + i + '-S51a', t: 1000 + i, star: 'S51', kind: 'Topic review', part: 'Paper ' + x + ' timed', got: 20, of: 32 }); u.off['pp-mabcdef' + i + 'rec'] = { t: 1, off: i === 2 }; });
-  const e = J(g.forTeacher_(s, 'Aisha', u, [], []).exams); assert.deepEqual(e.map(x => x.counts), [true, true, false, false, false, false, true]);
-  assert.deepEqual(e.slice(1, 6).map(x => x.name.replace(/^.*? test/, '')), [', weak spots', ', weak spots', ', reattempt', ', notes on', ', weak spots, notes on']);
+  const e = J(g.forTeacher_(s, 'Aisha', u, [], []).exams); assert.deepEqual(e.map(x => x.counts), [true, true, false, false, false, false, false, false, true]);
+  assert.deepEqual(e.slice(1, 8).map(x => x.name.replace(/^.*? test/, '')), [', weak spots', ', weak spots', ', reattempt', ', notes on', ', weak spots, notes on', ', weak spots, long answers', ', calculations']);
+});
+test('marks earned with the notes open light no star', () => {
+  const now = Date.now(), P = id => ({ id: 'pp-m' + id + '-S51a', t: now - 86400000, star: 'S51', kind: 'Topic review', part: 'Paper TEST-7-32-ab1' + id + ' timed', auto: true, got: 30, of: 32, parts: [['P7.1a', 30, 32]] });
+  assert.equal(g.CosmosStars.star([P('-notes')], 6, now).tries, 0); assert.equal(g.CosmosStars.star([Object.assign(P(''), { notes: true })], 6, now).stage, 0); assert.equal(g.CosmosStars.star([P('')], 6, now).stage, 2); assert.equal(g.CosmosStars.star([P('-weak')], 6, now).stage, 2);
+});
+test('written answers: kept in a tab of their own, only the student gets them back, never in the teacher view', () => {
+  F.as(A); const key = g.key_(A), t0 = Date.now() - 50000, id = n => 'answer-000' + n, ev = (n, t, sit, list) => ({ id: id(n), t, type: 'answers', sit, list }), P = 'IG-PH-1P-2001-Q', log = (F.sheet('CosmosLog') || { rows: [] }).rows.length;
+  let r = g.api_save([ev(1, t0, 'pp-mabcde1', [[P + '1', '=SUM(A1) first'], [P + '2b', 'two\nlines "quoted"']]), ev(2, t0 + 1000, '', [[P + '1', 'second']]), ev(3, t0 + 2000, 'pp-mabcde2', [[P + '1', 'x'.repeat(2000)]])], null, key); assert.equal(r.saved.length, 3); assert.equal(F.sheet('CosmosLog').rows.length, log);
+  const get = (parts, before) => J(g.api_answers(parts, before, null, key));
+  assert.deepEqual(get([P + '1', P + '2b', P + '9'], t0 + 2000), [{ part: P + '1', t: t0 + 1000, sit: '', text: 'second' }, { part: P + '2b', t: t0, sit: 'pp-mabcde1', text: 'two\nlines "quoted"' }]); assert.equal(get([P + '1'], t0 + 1000)[0].text, '=SUM(A1) first'); assert.equal(get([P + '1'], t0 + 9000)[0].text.length, 1500); assert.deepEqual(get([P + '1'], t0), []);
+  r = g.api_save([ev(4, t0, '', [['<b>', 'x']]), ev(5, t0, '', []), ev(6, t0, 'bad sit', [[P + '1', 'x']])], null, key); assert.equal(r.refused.length, 3);
+  F.as(B); assert.deepEqual(J(g.api_answers([P + '1'], t0 + 9000, null, g.key_(B))), []); assert.throws(() => g.api_answers([P + '1'], t0 + 9000, null, key), /different person/); assert.throws(() => g.api_answers([P + '1'], t0 + 9000, key, key), /teachers/);
+  F.as('teacher@example.test'); assert.ok(!/first|second/.test(JSON.stringify([g.api_classes(), g.api_studentPage(key)])));
+  const real = 'real@school.example', rk = g.key_(real), st = F.sheet('Students').rows; st.push([real, 'Real', '11A', 'Separate science', 'Y']); F.dropCache(); F.sheet('Answers').rows.push(['x', real, new Date(t0), '', P + '1', JSON.stringify({ [P + '1']: 'private' })]);
+  assert.deepEqual(J(g.api_answers([P + '1'], t0 + 9000, rk, rk)), []); F.as(real); assert.equal(g.api_answers([P + '1'], t0 + 9000, null, rk)[0].text, 'private'); st.pop(); F.dropCache();
 });
 console.log(n + ' passed');

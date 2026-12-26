@@ -79,7 +79,7 @@
     if (f === work && w.location.href.indexOf(DASH) === 0) { var home = placeOf(w.location.href); w.location.replace('about:blank'); history.replaceState(null, '', '#' + home); return show(home); }      // a page in here sent itself to the dashboard, which is already open
     d.fr = true; var s = d.createElement('style'); s.textContent = css; d.head.appendChild(s); d.documentElement.classList.add('in-frame', 'fr-' + (f === dash ? 'dash' : (/\/(topic|skills|sims|questions)\//.exec(w.location.pathname) || [0, 'story'])[1]));
     function ready() {
-      story(); if (f === work && !dash.getAttribute('src')) { hunt(dash); dash.src = DASH + (q ? '?as=' + q : '') + '#home'; } if (f === work && at[0] === '~') { follow(placeOf(w.location.href) || at); front(work); } mark(f); dim(f);
+      story(); if (f === work && !dash.getAttribute('src')) { hunt(dash); dash.src = DASH + (q ? '?as=' + q : '') + '#home'; } if (f === work && at[0] === '~') { follow(placeOf(w.location.href) || at); front(work); } if (f === dash) mapKeys(d); mark(f); dim(f);
       if (d.body) { var o = new w.MutationObserver(function () { if (due) return; due = setTimeout(function () { due = 0; dim(f); }, 30); }), due = 0; o.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open', 'hidden'] }); eyes.set(d, o); }
     }
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
@@ -100,7 +100,19 @@
   function wayBack() { if (!origin) return; win(work).document.querySelectorAll('.parthead .backlink[href*="#exams/"]').forEach(function (a) { a.href = DASH + '#' + origin.p; a.lastChild.textContent = origin.name; }); }
   /** A Feedback box never stays open over another page or question: it would name the wrong one. */
   function hush(w) { var b = w.document.querySelector('dialog.cfb[open]'); if (b) b.close(); }
-  function dim(f) { if (f === shown) { look(f); paint(); if (f === work) wayBack(); } if (f === dash && R.classList.contains('over') && !pop(win(dash).document) && !win(dash).document.body.classList.contains('lt-open')) unover(); }
+  /** The Map's list of every topic, which opens beside the galaxy only when it is asked for. */
+  function mapList(on) { var w = win(dash), H = w.document.documentElement; if (H.classList.contains('fr-list') === on) return; H.classList.toggle('fr-list', on); w.dispatchEvent(new w.Event('resize')); mapButton(); }
+  function mapButton() {
+    var w = win(dash), d = w.document, H = d.documentElement; if (H.classList.contains('fr-list') && w.location.hash !== '#map') return mapList(false);
+    var box = d.querySelector('.p-map .m-l'), core = box && box.querySelector('.gm-core'), b = box && box.querySelector('.fr-all'); if (!core) return;
+    if (!b) { b = d.createElement('button'); b.type = 'button'; b.className = 'fr-all'; b.setAttribute('aria-label', 'All topics'); b.innerHTML = I('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>') + 'All topics'; b.addEventListener('click', function () { mapList(!H.classList.contains('fr-list')); }); box.appendChild(b); }
+    var on = String(H.classList.contains('fr-list')); if (b.getAttribute('aria-expanded') !== on) b.setAttribute('aria-expanded', on);
+  }
+  function mapKeys(d) {
+    d.addEventListener('click', function (e) { if (d.documentElement.classList.contains('fr-list') && e.target.closest('.gm') && !e.target.closest('a,button,.gm-key')) mapList(false); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop(d) && !d.querySelector('#ltDrawer.open,body.lt-open')) mapList(false); }, true);
+  }
+  function dim(f) { if (f === shown) { look(f); paint(); if (f === work) wayBack(); else mapButton(); } if (f === dash && R.classList.contains('over') && !pop(win(dash).document) && !win(dash).document.body.classList.contains('lt-open')) unover(); }
   /** The pop-up open on a page, if there is one. */
   function pop(d) { return [].filter.call(d.querySelectorAll('.veil,.lkp-veil,dialog[open],[role=dialog]:not(#gview,#cview)'), function (x) { return x.offsetWidth && getComputedStyle(x).visibility !== 'hidden' && getComputedStyle(x).pointerEvents !== 'none'; })[0]; }
   function look(f) { var w = win(f); R.classList.toggle('dim', !!(w && w.document.body && pop(w.document))); }

@@ -41,6 +41,7 @@
   /* ---- results by kind ---- */
   var own = D.results.filter(function (r) { return r.kind !== 'Teacher exam'; }), quiz = own.filter(function (r) { return /^(Star check|Mixed practice|Diagnostic test)$/.test(r.kind); }), labs = own.filter(function (r) { return r.kind === 'Lab check'; });
   var exam = [], sits = {}; own.forEach(function (r) {
+    if (CosmosStars.noted(r)) return;      // done with the notes open
     if (r.kind === 'Exam question') exam.push({ t: r.t, got: r.got, of: r.of, part: r.part });
     else if (r.kind === 'Topic review') { (r.parts && r.parts.length ? r.parts : [[r.id, r.got, r.of]]).forEach(function (p) { exam.push({ t: r.t, got: p[1], of: p[2], part: p[0] }); }); if (/^Paper /.test(r.part || '')) sits[r.t + r.part] = 1; }
   });
@@ -57,7 +58,7 @@
   /* ---- what the points show on the map, the chart and Home. live.js has set the stage; here is the history: [day, kind, %], day 78 is today ---- */
   if (window.LK && LK.points) {
     var of = {}, KIND = { 'Lab check': 'simulation', 'Exam question': 'exam', 'Teacher exam': 'exam' }, hist = {};
-    D.results.forEach(function (r) { (hist[r.star] = hist[r.star] || []).push([78 - ago(r.t), KIND[r.kind] || (r.kind === 'Topic review' ? (/^Paper /.test(r.part || '') ? 'past paper' : 'exam') : 'quiz'), Math.round(100 * r.got / r.of)]); });
+    D.results.forEach(function (r) { if (!CosmosStars.noted(r)) (hist[r.star] = hist[r.star] || []).push([78 - ago(r.t), KIND[r.kind] || (r.kind === 'Topic review' ? (/^Paper /.test(r.part || '') ? 'past paper' : 'exam') : 'quiz'), Math.round(100 * r.got / r.of)]); });
     D.stars.forEach(function (s) { s.pts.forEach(function (p) { of[p] = s.id; }); });
     LK.points.forEach(function (p) { p.h = hist[of[p.id]] || []; });
     var LAB = ['Forces', 'Electricity', 'Waves', 'Energy', 'Matter', 'Magnetism', 'Radioactivity', 'Astrophysics'];

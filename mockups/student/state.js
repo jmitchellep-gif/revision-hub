@@ -68,7 +68,9 @@ window.Stu = (function () {
   /** Another tab has saved this student's work: take it up here, or the next save from this tab would undo it. */
   addEventListener('storage', function (e) { if (e.key !== 'cs-' + id || !e.newValue) return; var now = get('cs-' + id, null); if (!now) return; Object.keys(mine).forEach(function (k) { delete mine[k]; }); Object.assign(mine, now); fresh = null; });
   /** Everything done, without Paper 2P questions on Double Award. */
-  function results() { var l = base.results.concat(mine.results); return LK_ROUTE === '4SD0' ? l.filter(function (r) { return !/-2P-/.test(r.part || ''); }) : l; }
+  /** Marks earned with the notes open show nothing about what the student knows, so they stay out of every figure (26 Dec). */
+  function noted(r) { return !!r.notes || / TEST-\S*-notes /.test(' ' + (r.part || '') + ' '); }
+  function results() { var l = base.results.concat(mine.results).filter(function (r) { return !noted(r); }); return LK_ROUTE === '4SD0' ? l.filter(function (r) { return !/-2P-/.test(r.part || ''); }) : l; }
   function target() { return mine.target || 6; }
   var fresh = null;
   function life() { return fresh || (fresh = CosmosStars.all(STARS, results(), mine.ratings, target(), Date.now(), examDate())); }
@@ -249,7 +251,7 @@ window.Stu = (function () {
   }
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
-    save: save, life: life, latest: latest, lastCheck: lastCheck, lastQuiz: lastQuiz, lastTest: lastTest, offer: offer, then: then, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
+    save: save, life: life, latest: latest, lastCheck: lastCheck, lastQuiz: lastQuiz, lastTest: lastTest, offer: offer, then: then, stretch: stretch, noted: noted, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
     examYear: examYear, examYears: examYears, yearGroup: yearGroup, examPapers: examPapers, examWait: examWait, examDate: examDate, setExamYear: function (y) { mine.examYear = y; keepYear(); save(); },
     learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, begin: begin, improve: improve, checkLength: checkLength, lab: lab, learnLab: learnLab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, sittings: sittings, minutes: minutes, paperMins: paperMins, load: load, LEARN: LEARN,
     setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); mine.examYear = null; keepYear(); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); localStorage.removeItem('cs-run-' + id); localStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }

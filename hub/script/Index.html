@@ -67,6 +67,10 @@ a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padd
       }
     }
     if (!START) return;
+    if (e.data.type === 'answers' && e.data.who === START.student.key) {      // the student's own earlier answers, to set beside new ones
+      var ask = e.data.ask, back = function (l) { if (document.getElementById('site') === f) tell({ type: 'answers', ask: ask, list: Array.isArray(l) ? l : [] }); };
+      call('api_answers', [e.data.parts || [], e.data.before, AS, START.student.key], back, function () { back([]); });
+    }
     if (e.data.type === 'save' && e.data.who === START.student.key) {
       SAVING++;
       call('api_save', [e.data.events || [], AS, START.student.key], function (r) { SAVING--; if (document.getElementById('site') === f) tell({ type: 'saved', saved: r.saved, refused: r.refused }); }, function (x) {

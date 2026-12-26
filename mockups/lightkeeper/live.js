@@ -172,7 +172,7 @@
   function sitting(r) { var m = /^(pp-[a-z0-9]+)-/.exec(r.id || ''); return m && r.kind === 'Topic review' ? m[1] : ''; }
   function flagged(r) { return / (few|early)$/.test(r.part || ''); }
   /** Does a paper count towards the average grade? A test made from weak spots only if the student added it to their record; one with notes, or of questions done before, never (John, 26 Dec). The same rule: paperCounts in topic/topic-views.js, counts_ in Code.js. */
-  function countable(id, sit, rec) { var m = /^TEST-.*?(?:-(weak|redo))?(-notes)?$/.exec(id); return !m || !m[2] && (!m[1] || m[1] === 'weak' && !!rec[sit]); }
+  function countable(id, sit, rec) { var m = /^TEST-.*?(?:-(weak|redo))?(-long|-calc)?(-notes)?$/.exec(id); return !m || !m[2] && !m[3] && (!m[1] || m[1] === 'weak' && !!rec[sit]); }
   /** Can papers be set aside? Not with a script too old to keep it, or while looking at a real student. */
   function setsAside() { var m = meta(); return !!m && !!m.aside && !m.student.readOnly; }
   /** Move a sitting's rows out of the lists of results, or back, so that no page has to leave them out itself. False if there are none that can move. */

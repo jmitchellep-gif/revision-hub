@@ -66,6 +66,8 @@ var CosmosStars = (function () {
   function quickOne(r) { return (r.kind === 'Star check' || r.kind === 'Mixed practice') && r.of < RULES.check; }
   function isCheck(r) { return labTest(r) || r.kind === 'Star check' && r.of >= RULES.check; }
 
+  /** From a test done with the notes open? Its marks count nowhere but in the list of papers: not on stars, percentages or lost marks (26 Dec). */
+  function noted(r) { return !!r.notes || r.kind === 'Topic review' && /^Paper TEST-\S*-notes /.test((r.part || '') + ' '); }
   /** The student site keeps each exam part of a paper or topic review as its own row, with the time it was sat (sat). For the stars they are one piece of
       evidence again, as in the hub, which has one row for the marks the website gave (auto) and one for those the student gave. */
   function sittings(rows) {
@@ -81,7 +83,7 @@ var CosmosStars = (function () {
   function star(results, target, now, exam) {
     var s = { lit: false, checked: false, open: false, at: 0, main: false, gap: 0, due: null, passed: null, reviewed: null, failed: false, any: false, tries: 0, last: null, passes: [] };
     var recentExam = [], seenPart = {}, checksOn = {}, id = ((results || [])[0] || {}).star;
-    var list = sittings(results || []).filter(function (r) { var on = r.of > 0 && (r.kind !== DIAGNOSTIC || passedDiagnostic(r)); if (on && r.got > 0) s.any = true; return on; }).sort(function (a, b) { return a.t - b.t; });
+    var list = sittings(results || []).filter(function (r) { var on = r.of > 0 && !noted(r) && (r.kind !== DIAGNOSTIC || passedDiagnostic(r)); if (on && r.got > 0) s.any = true; return on; }).sort(function (a, b) { return a.t - b.t; });
 
     function fading(t) { return s.main && (s.failed || t >= s.due); }
     function setDue(t, days) {
@@ -240,6 +242,6 @@ var CosmosStars = (function () {
     return steps;
   }
 
-  return { DAY: DAY, DIAGNOSTIC: DIAGNOSTIC, passedDiagnostic: passedDiagnostic, labTest: labTest, isCheck: isCheck, STAGES: STAGES, PLAIN: PLAIN, word: word, lightMark: lightMark, reaches: reaches, mix: mix, mixOf: mixOf, stretch: stretch, RULES: RULES, dayOf: dayOf, star: star, rating: rating, flag: flag, all: all, nextSteps: nextSteps };
+  return { DAY: DAY, DIAGNOSTIC: DIAGNOSTIC, noted: noted, passedDiagnostic: passedDiagnostic, labTest: labTest, isCheck: isCheck, STAGES: STAGES, PLAIN: PLAIN, word: word, lightMark: lightMark, reaches: reaches, mix: mix, mixOf: mixOf, stretch: stretch, RULES: RULES, dayOf: dayOf, star: star, rating: rating, flag: flag, all: all, nextSteps: nextSteps };
 })();
 if (typeof module !== 'undefined') module.exports = CosmosStars;

@@ -15,6 +15,7 @@
  *
  * Every save is one or more rows added to the CosmosLog tab. Rows are never changed or removed.
  * Feedback goes to a tab of its own, where the only thing that changes is the Done column.
+ * Written exam answers have a tab too: only the student gets them back, and only when a page asks (api_answers). They are in no teacher page.
  * The planner and half-finished quizzes have a tab too, with one row a student that is written over: only the newest matters.
  */
 
@@ -30,6 +31,9 @@ var FEEDBACK_WHY = { hard: 'Too hard', confusing: 'Unclear', wrong: 'Wrong', dis
 var KEPT = 'Planner';           // each student's planner and half-finished quizzes, as the website keeps them. Made by the first one that arrives
 var KEPT_HEAD = ['Student email', 'Saved at', 'Kept by the website'];
 var KEPT_MOST = 30000, KEPT_CELL = 48000;      // characters in one save, and in a cell, which holds 50,000
+var ANSWERS = 'Answers';        // written exam answers, for the student alone (John, 26 Dec). One row a sitting, or a question on its own. Made by the first one that arrives
+var ANSWERS_HEAD = ['Event ID', 'Student email', 'Done at', 'Sitting', 'Question parts', 'What they wrote'];
+var ANSWER_MOST = 1500, ANSWERS_MOST = 40;      // characters in one answer, and answers in one row
 var MAX_EVENTS = 100;
 var LOOK_BACK = 2000;     // rows checked for an event sent twice
 var TEST_DOMAIN = '@example.test';
@@ -452,6 +456,7 @@ function start_(s, u, exams, site, readOnly, plan) {
   out.student = {
     key: key_(s.email),
     name: firstName_(s.name),
+    answers: true,      // tells the website that this script can keep written answers
     box: 2,      // tells the website that this script can keep a difficulty and a spot from the Feedback box
     cls: s.cls, route: s.route, exam: s.exam, readOnly: readOnly,
     target: u.profile.target || null, extra: !!u.profile.extra, extraPct: u.profile.extraPct || 25, story: u.profile.story !== false,
@@ -489,18 +494,67 @@ function api_save(events, viewAs, key) {
 function save_(events, w) {
   if (w.readOnly) throw new Error('You are looking at a real student, so nothing is saved.');
   if (!Array.isArray(events) || events.length > MAX_EVENTS) throw new Error('Too much to save at once.');
-  var now = Date.now(), rows = [], refused = [], notes = [], plans = [];
+  var now = Date.now(), rows = [], refused = [], notes = [], plans = [], wrote = [];
   events.forEach(function (e) {
     if (e && e.type === 'feedback') { notes.push(e); return; }
+    if (e && e.type === 'answers') { wrote.push(e); return; }
     if (e && e.type === 'kept') { plans.push(e); return; }
     var row = row_(e, w.student, now);
     if (row) rows.push(row); else refused.push(String(e && e.id));
   });
   if (rows.length) together_(rows);
   var saved = rows.map(function (r) { return r[1]; });
+  if (wrote.length) { var a = saveAnswers_(wrote, w.student.email, now); saved = saved.concat(a.saved); refused = refused.concat(a.refused); }
   if (plans.length) { var k = saveKept_(plans, w.student.email, now); saved = saved.concat(k.saved); refused = refused.concat(k.refused); }
   if (notes.length) { var f = saveFeedback_(notes, w.student.email, now); saved = saved.concat(f.saved); refused = refused.concat(f.refused); }
   return { saved: saved, refused: refused };
+}
+
+/* ---- written exam answers: added to a tab of their own, so that opening the website never reads them ---- */
+
+/** A fault here never holds up the student's results, which are saved first. A row sent twice does no harm: reading takes the newest. */
+function saveAnswers_(events, email, now) {
+  var rows = [], ids = [], refused = [];
+  events.forEach(function (e) {
+    var t = Math.min(Number(e.t), now), sit = String(e.sit || ''), say = {}, parts = [];
+    (Array.isArray(e.list) ? e.list : []).slice(0, ANSWERS_MOST).forEach(function (x) {
+      if (!Array.isArray(x) || !/^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,60}$/.test(String(x[0])) || typeof x[1] !== 'string') return;
+      var text = x[1].replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, ANSWER_MOST);
+      if (text && !say.hasOwnProperty(x[0])) { say[x[0]] = text; parts.push(x[0]); }
+    });
+    var s = JSON.stringify(say);
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]{7,39}$/.test(String(e.id)) || !(t > 0) || !/^(pp-[a-z0-9]{6,12})?$/.test(sit) || !parts.length || s.length > KEPT_CELL) { refused.push(String(e.id)); return; }
+    rows.push([String(e.id), email, new Date(t), sit, parts.join('|'), s]); ids.push(String(e.id));
+  });
+  if (!rows.length) return { saved: [], refused: refused };
+  try {
+    var lock = LockService.getScriptLock(); lock.waitLock(25000);
+    try {
+      var sh = ss_().getSheetByName(ANSWERS), all = ANSWERS_HEAD.length;
+      if (!sh) { sh = ss_().insertSheet(ANSWERS); sh.getRange(1, 1, 1, all).setValues([ANSWERS_HEAD]); sh.setFrozenRows(1); }
+      var last = sh.getLastRow(), max = sh.getMaxRows(); if (last + rows.length > max) sh.insertRowsAfter(max, last + rows.length - max + 200);
+      sh.getRange(last + 1, 1, rows.length, all).setValues(rows); SpreadsheetApp.flush();
+    } finally { lock.releaseLock(); }
+  } catch (x) { Logger.log('Answers not saved: ' + x); return { saved: [], refused: refused.concat(ids) }; }
+  return { saved: ids, refused: refused };
+}
+
+/** The signed-in student's own last answer to each of these exam parts, from before a time: [{part, t, sit, text}]. A teacher looking at a real student gets none. */
+function api_answers(parts, before, viewAs, key) {
+  var email = low_(Session.getActiveUser().getEmail()), me = viewAs ? null : meCopy_(email), w = me ? { student: me.student, readOnly: false } : who_(viewAs);
+  if (!w.student || w.readOnly) return [];
+  if (key !== key_(w.student.email)) throw new Error('A different person is signed in to Google now. Reload the page.');
+  var sh = ss_().getSheetByName(ANSWERS), last = sh ? sh.getLastRow() : 1, best = Object.create(null), text = {};
+  parts = (Array.isArray(parts) ? parts : []).slice(0, 80).map(String).filter(function (p, i, l) { return l.indexOf(p) === i; });
+  if (last < 2 || !parts.length) return [];
+  sh.getRange(2, 2, last - 1, 4).getValues().forEach(function (r, i) {      // everything but the answers themselves
+    if (low_(r[0]) !== w.student.email) return; var t = ms_(r[1]); if (!(t < Number(before))) return;
+    String(r[3]).split('|').forEach(function (p) { if (parts.indexOf(p) >= 0 && !(best[p] && best[p].t > t)) best[p] = { part: p, t: t, sit: String(r[2]), row: i + 2 }; });
+  });
+  return parts.filter(function (p) { return best[p]; }).map(function (p) {
+    var b = best[p]; if (!text[b.row]) try { text[b.row] = JSON.parse(String(sh.getRange(b.row, 6, 1, 1).getValues()[0][0])) || {}; } catch (x) { text[b.row] = {}; }
+    return { part: p, t: b.t, sit: b.sit, text: String(text[b.row][p] || '') };
+  }).filter(function (x) { return x.text; });
 }
 
 /* ---- the planner and half-finished quizzes: one row a student, the newest written over the last ---- */
@@ -897,15 +951,15 @@ function shortNames_(studs) {
 
 /** What a paper sat on the website is called (the same names as mockups/student/hub.js). */
 function paperName_(id) {
-  var m = /^IG-PH-(\dP)-(\d\d)(\d\d)(-R)?$/.exec(id), t = /^TEST-((?:[1-8]-)+)\d+-\w+?(?:-(weak|redo))?(-notes)?$/.exec(id), kind = t ? (t[2] ? t[2] === 'weak' ? ', weak spots' : ', reattempt' : '') + (t[3] ? ', notes on' : '') : '';
+  var m = /^IG-PH-(\dP)-(\d\d)(\d\d)(-R)?$/.exec(id), t = /^TEST-((?:[1-8]-)+)\d+-\w+?(?:-(weak|redo))?(-long|-calc)?(-notes)?$/.exec(id), kind = t ? (t[2] ? t[2] === 'weak' ? ', weak spots' : ', reattempt' : '') + (t[3] ? t[3] === '-long' ? ', long answers' : ', calculations' : '') + (t[4] ? ', notes on' : '') : '';
   if (t) t = t[1].slice(0, -1).split('-').map(function (x) { return TOPIC_NAMES[x - 1]; });
   return COSMOS_PAPER_NAMES[id] || (m ? ({ '01': 'Jan', '06': 'Jun', '11': 'Nov' }[m[3]] || m[3]) + ' 20' + m[2] + ' Paper ' + m[1] + (m[4] ? 'R' : '') : t ? t.length < 3 ? t.join(' and ') + ' test' + kind : 'Mixed topic test' + kind : 'Paper');
 }
 
-/** Does this paper count towards the average grade? A test made from weak spots only if the student added it to their record (a Not counted row for the sitting with "rec" after it, off: false); one with notes, or of questions done before, never (John, 26 Dec). The same rule: countable in live.js. */
+/** Does this paper count towards the average grade? A test made from weak spots only if the student added it to their record (a Not counted row for the sitting with "rec" after it, off: false); one with notes, of one type of question, or of questions done before, never (John, 26 Dec). The same rule: countable in live.js. */
 function counts_(u, id, rowId) {
-  var m = /^TEST-.*?(?:-(weak|redo))?(-notes)?$/.exec(id), sit = /^(pp-[a-z0-9]+)-/.exec(rowId), rec = sit && u.off[sit[1] + 'rec'];
-  return !m || !m[2] && (!m[1] || m[1] === 'weak' && !!rec && !rec.off);
+  var m = /^TEST-.*?(?:-(weak|redo))?(-long|-calc)?(-notes)?$/.exec(id), sit = /^(pp-[a-z0-9]+)-/.exec(rowId), rec = sit && u.off[sit[1] + 'rec'];
+  return !m || !m[2] && !m[3] && (!m[1] || m[1] === 'weak' && !!rec && !rec.off);
 }
 
 /** One student as TeacherData.js wants them. exams: every school exam with its real total, and every paper sat on the website; one that was untimed, paused or mostly blank doesn't count towards the average grade, and one set aside as not finished is left out. */

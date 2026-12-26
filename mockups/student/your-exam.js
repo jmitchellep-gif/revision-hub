@@ -42,10 +42,10 @@ window.YourExam = (function () {
   function needs() {
     var y = S.examYear(), sure = y && y <= BOOKLET_TO;     // a later year must not be told to skip learning the equations
     return '<div class="r-gp"><h2>In the exam</h2></div><div class="y-bs">' +
-      box('Bring', ['Black pen', 'HB pencil for diagrams and graphs', 'Ruler and protractor', 'Calculator that can’t store text or formulae'], 'tick') +
-      box('Given to you', ['<button class="y-eq" data-lt-open="1">Equation booklet</button>' + (sure ? '' : '<small>Only confirmed up to summer ' + BOOKLET_TO + '</small>'), 'g = 10\u00a0m/s², on the page of formulae', 'The marks for each question, in brackets'], 'tick') +
-      box('Know by heart', (sure ? [] : ['The equations, unless Pearson confirms the booklet for your year']).concat(['The unit for every quantity: the booklet leaves them out', 'Definitions and circuit symbols', 'How to do each practical'], DA ? [] : ['The principle of moments and conservation of momentum']), 'tick') +
-      box('Not needed', (sure ? ['Learning the equations in the booklet'] : []).concat(['A practical exam: the papers ask about practicals instead'], DA ? ['Paper 2P or Physics\u2011only content'] : ['Physics\u2011only content in Paper 1P']), 'cross') + '</div>' +
+      box('Bring', ['Black pen', 'HB pencil for diagrams and graphs', 'Ruler and protractor', 'Calculator that can’t store text or formulae', 'All in a see\u2011through pencil case'], 'tick') +
+      box('Given to you', ['<button class="y-eq" data-lt-open="1">Equation booklet</button>' + (sure ? '' : '<small>Only confirmed up to summer ' + BOOKLET_TO + '</small>'), 'g = 10\u00a0m/s², on the page of formulae'], 'tick') +
+      box('Know by heart', (sure ? [] : ['The equations, unless Pearson confirms the booklet for your year']).concat(['The unit for every quantity: the booklet leaves them out', 'Definitions and circuit symbols', 'How to do each practical']), 'tick') +
+      box('Not needed', (sure ? ['Learning the equations in the booklet'] : []).concat(DA ? ['Paper 2P or Physics\u2011only content'] : ['Physics\u2011only content in Paper 1P']), 'cross') + '</div>' +
       '<ul class="y-do"><li><b>Answer every question</b>There is no choice of questions</li><li><b>About ' + (S.extra() ? Math.round(10 * mins('1P') / 110) / 10 + ' minutes' : 'a minute') + ' a mark</b>' + (S.extra() ? 'With your extra time' : 'More marks need more points') + '</li><li><b>Show every step</b>Working earns marks even if the answer is wrong</li><li><b>Give the unit</b>With every calculated answer</li></ul>';
   }
 
@@ -69,7 +69,7 @@ window.YourExam = (function () {
   function grades() {
     var G = W.grades[DA ? '4SD0' : '4PH1'], of = DA ? 330 : 180, tg = S.target(), mine = DA ? tg + '-' + tg : String(tg);
     return '<div class="r-gp"><div><h2>Marks for each grade</h2><p>Out of ' + of + ', the average from ' + G.series[0] + ' to ' + G.series[G.series.length - 1] + ', without November 2021 to January 2023. The real marks change every time.</p></div></div><ul class="y-gr">' +
-      G.grades.map(function (g, i) { var me = g === mine; return '<li' + (me ? ' class="y-me"' : '') + '><b>' + g + '</b><span>' + G.marks[i] + '</span>' + (me ? '<small>Your target</small>' : '') + '</li>'; }).join('') + '</ul>';
+      G.grades.map(function (g, i) { var me = g === mine; return '<li' + (me ? ' class="y-me"' : '') + '><b>' + g + '</b><span>' + G.marks[i] + '</span>' + (me ? '<small>Your target</small>' : '') + '</li>'; }).reverse().join('') + '</ul>';
   }
 
   document.addEventListener('click', function (e) {
