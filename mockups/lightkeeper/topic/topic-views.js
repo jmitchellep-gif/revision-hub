@@ -238,11 +238,12 @@ function renderExamList(s){
 }
 
 /* ---------- Going straight through (student site, 24 Dec): #go/all = the whole topic, #go/S51 = one key idea,
-   #go/S1.3 = one core skill point (part-skills tags). Next question follows the run, in runOrder. */
+   #go/P5.4 = one specification point (a practical's page), #go/S1.3 = one core skill point (part-skills tags). Next question follows the run, in runOrder. */
 var RUNKEY = "lk-run-" + SLUG;
 function runParts(what){
   if (what === "all") return [].concat.apply([], S.map(function(s){ return partsOf(s.id); }));
   if (STAR[what]) return partsOf(what);
+  if (/^P\d+\.\d+P?$/.test(what)) return [].concat.apply([], S.map(function(s){ return partsOf(s.id); })).filter(function(p){ return p.spec === what; });
   if (/^S\d+\.\d+$/.test(what)) return [].concat.apply([], S.map(function(s){ return partsOf(s.id); })).filter(function(p){ return (p.sk || []).indexOf(what) >= 0; });
   return [];
 }
@@ -1831,7 +1832,7 @@ window.COSMOS_VIEWS = {
       renderNav("paper"); RV = RVS.paper || (RVS.paper = resumePaper()) || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted){ renderReviewTest(); if (RV.y) setTimeout(function(){ window.scrollTo(0, RV.y); }, 60); } else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
     if (h === "review"){ RV = RVS.review || (RVS.review = resumeReview()) || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted && !RV.saved) renderReviewResults(); else renderReviewIntro(); return true; }
     if (!/^S\d+\/exam\/./.test(h)) try { sessionStorage.removeItem(RUNKEY); } catch (e) {}   // a run ends when the student leaves its questions
-    var g = h.match(/^go\/(all|S\d+(?:\.\d+)?)$/);
+    var g = h.match(/^go\/(all|S\d+(?:\.\d+)?|P\d+\.\d+P?)$/);
     if (g) { if (startRun(g[1])) return true; location.replace("#map"); return true; }
     if (!m || !STAR[m[1]]) return false;
     var s = STAR[m[1]];

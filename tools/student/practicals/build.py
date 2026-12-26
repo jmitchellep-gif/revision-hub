@@ -1,10 +1,10 @@
 """Builds mockups/student/practicals-data.js: the 14 practicals named in the 4PH1 specification, and the page of each one that is written.
-   Run: python3 tools/student/practicals/build.py. To add a page: write <name>.py like density.py, then import it in PAGES.
+   Run: python3 tools/student/practicals/build.py. To add a page: write <name>.py like density.py, then add it to PAGES.
    Checks: every mistake and question is a released exam part ready on the website, and no question on the practical's key idea is left out."""
 import csv,importlib,json,os,re,sys
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,os.path.join(HERE,'..','notes')]
 import kit
-PAGES=['density']
+PAGES=['motion','extension','iv','charging','refraction','refractive_index','speed_of_sound','frequency','energy_transfer','density','change_of_state','specific_heat_capacity','magnetic_fields','penetration']
 SLUG={1:'forces',2:'electricity',3:'waves',4:'energy',5:'matter',6:'magnetism',7:'radioactivity',8:'astrophysics'}
 # spec point, topic, name on the list. P = Physics only
 LIST=[('1.5',1,'Motion of everyday objects'),('1.22',1,'Force and extension'),('2.9',2,'Current and voltage'),('2.23P',2,'Charging by friction'),
@@ -22,19 +22,22 @@ def numbers(L):
     """the parts a row covers, as the paper prints them: 10(a)(i), 10(a)(ii), 10(a)(iii), 10(b) is 10(a)(i)–(iii), (b)"""
     G={}
     for x in L: q,a,i=re.match(r'(\d+)(\(\w\))?(\(\w+\))?$',x).groups(); G.setdefault(a or '',[]).append(i or '')
-    return q+', '.join(a+(i[0] if len(i)==1 else i[0]+'–'+i[-1]) for a,i in G.items())
+    R=['i','ii','iii','iv','v','vi','vii','viii']; run=lambda i:len(i)>1 and [R.index(x[1:-1]) for x in i]==list(range(R.index(i[0][1:-1]),R.index(i[0][1:-1])+len(i)))
+    return q+', '.join(a+(i[0]+'–'+i[-1] if run(i) else ', '.join(i)) for a,i in G.items())
 def page(name):
     P=importlib.import_module(name).P; E=exam(P['t']); used=[]
-    for x in P['mistakes']: assert idx[x['_src']]['in_student_bank']=='True',x; del x['_src']
-    Q=[]
-    for title,ids in P['questions']:
-        parts=[E[i] for i in ids]; used+=ids; mo,yr,pa=re.match(r'(\w+) (\d+) (.*)',parts[0]['paper']).groups()
-        assert len({(p['paper'],re.match(r'\d+',p['label'])[0]) for p in parts})==1,title
-        num=numbers([p['label'] for p in parts])
-        Q.append(dict(name=title,paper=f'{MON.get(mo,mo)} {yr} · {pa} · Q{num}',pp=parts[0]['pp'],marks=sum(p['marks'] for p in parts),star=parts[0]['star'],parts=ids))
-    left=[i for i,p in E.items() if p['spec']=='P'+P['spec'].rstrip('P') and i not in used]; assert not left,left
+    for x in P['mistakes']:
+        assert idx[x['_src']]['in_student_bank']=='True' and '-2606' not in x['_src'],x
+        del x['_src']
+    # a question's parts are the ones on this practical's specification point; newest paper first
+    Q=[]; when=lambda k:(re.search(r'-(\d{4})',k)[1],'-R' not in k,k)
+    for key in sorted(P['questions'],key=when,reverse=True):
+        ids=[i for i,p in E.items() if p['spec']=='P'+P['spec'] and re.match(re.escape('IG-PH-'+key)+r'(?!\d)',i)]; assert ids,(name,key)
+        parts=sorted((E[i] for i in ids),key=lambda p:p['id']); used+=ids; mo,yr,pa=re.match(r'(\w+) (\d+) (.*)',parts[0]['paper']).groups()
+        Q.append(dict(name=P['questions'][key],paper=f'{MON.get(mo,mo)} {yr} · {pa} · Q{numbers([p["label"] for p in parts])}',pp=parts[0]['pp'],marks=sum(p['marks'] for p in parts),star=parts[0]['star'],parts=[p['id'] for p in parts]))
+    left=[i for i,p in E.items() if p['spec']=='P'+P['spec'] and i not in used]; assert not left,left
     P['questions']=Q
-    fix=lambda o:{k:fix(v) if k not in('svg','id') else v for k,v in o.items()} if isinstance(o,dict) else [fix(v) for v in o] if isinstance(o,list) else kit.tidy(o) if isinstance(o,str) else o
+    fix=lambda o:{k:fix(v) if k not in('svg','id') else v for k,v in o.items()} if isinstance(o,dict) else [fix(v) for v in o] if isinstance(o,list) else kit.tidy(o) if isinstance(o,str) and not o.startswith('<svg') else o
     return fix(P)
 pages=[page(n) for n in PAGES]; by={p['spec']:p for p in pages}
 out=dict(list=[dict(spec=s,t=t,name=n,**({'only':'4PH1'} if s.endswith('P') else {}),**({'id':by[s]['id']} if s in by else {})) for s,t,n in LIST],pages={p['id']:p for p in pages})

@@ -14,12 +14,18 @@ window.Practicals = (function () {
     }).join('') + '</section></main>';
   }
   function eq(e) { return '<p class="pr-eq">' + e + '</p>'; }
-  function method(m) {
-    return '<section class="pr-m"><h3>' + m.name + '</h3>' + m.svg + '<ol>' + m.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' + eq(m.eq) + (m.also ? '<div class="pr-also"><p>' + m.also + '</p>' + (m.alsoEq ? eq(m.alsoEq) : '') + '</div>' : '') + '</section>';
+  function vars(v) { return v ? '<dl class="pr-vs">' + ['Independent', 'Dependent', 'Control'].map(function (n, i) { return '<div><dt>' + n + '</dt><dd>' + v[i] + '</dd></div>'; }).join('') + '</dl>' : '<i></i>'; }
+  /** One way of doing it. Side by side with others, every part has its own row, so an empty one still holds its place; on its own, the steps go beside the picture. */
+  function method(m, i, all) {
+    var steps = '<ol>' + m.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>', e = m.eq ? eq(m.eq) : '<i></i>',
+      also = m.also ? '<div class="pr-also"><p>' + m.also + '</p>' + (m.alsoEq ? eq(m.alsoEq) : '') + '</div>' : '<i></i>', h = '<h3>' + m.name + '</h3>';
+    return '<section class="pr-m">' + (all.length > 1 ? h + m.svg + steps + e + vars(m.vars) + also : '<div>' + h + m.svg + '</div><div class="pr-st">' + steps + e + also + '</div><div class="pr-vb">' + vars(m.vars) + '</div>') + '</section>';
   }
+  function points(L) { return '<ul class="pr-bt">' + L.map(function (b) { return '<li><b>' + b[0] + '</b> ' + b[1] + '</li>'; }).join('') + '</ul>'; }
   function results(r) {
-    return '<p>' + r.intro + '</p><div class="pr-res"><table><tr><th scope="col">' + r.head + '</th></tr>' + r.values.map(function (v, i) { return '<tr' + (i === r.odd ? ' class="pr-odd"' : '') + '><td><b>' + v + '</b>' + (i === r.odd ? '<small>' + r.oddWord + '</small>' : '') + '</td></tr>'; }).join('') + '</table>' +
-      '<div class="work">' + r.lines.map(function (l) { return '<span>' + l[0] + '</span><span class="weq">=</span><span>' + l[1] + '</span>'; }).join('') + '</div></div>';
+    var table = r.values ? '<table><tr><th scope="col">' + r.head + '</th></tr>' + r.values.map(function (v, i) { return '<tr' + (i === r.odd ? ' class="pr-odd"' : '') + '><td><b>' + v + '</b>' + (i === r.odd ? '<small>' + r.oddWord + '</small>' : '') + '</td></tr>'; }).join('') + '</table>' : '';
+    return (r.pics ? '<div class="pr-pics">' + r.pics.map(function (p) { return '<figure>' + p[1] + '<figcaption>' + p[0] + '</figcaption></figure>'; }).join('') + '</div>' : '') + (r.svg ? '<div class="pr-gr' + (r.big ? ' pr-big' : '') + '">' + r.svg + '</div>' : '') + (r.intro ? '<p>' + r.intro + '</p>' : '') + (r.reads && !r.intro ? points(r.reads) : '') +
+      (r.lines ? '<div class="pr-res">' + table + '<div class="work">' + r.lines.map(function (l) { return '<span>' + l[0] + '</span><span class="weq">=</span><span>' + l[1] + '</span>'; }).join('') + '</div></div>' : '') + (r.reads && r.intro ? points(r.reads) : '');
   }
   function mark(k) { return '<svg viewBox="0 0 20 20" role="img" aria-label="' + (k ? 'Right' : 'Wrong') + '"><path d="' + (k ? 'M3 11L8 16L17 4' : 'M4 4L16 16M16 4L4 16') + '" fill="none" stroke="var(--ans-' + (k ? 'right' : 'wrong') + ')" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
   /** A released question; the student's latest marks on the parts of it they have done. */
@@ -34,12 +40,12 @@ window.Practicals = (function () {
     var skills = P.skills.map(function (k) { return { n: core[k].n, u: Dash.coreUrl(k) }; }).filter(function (k) { return k.u; });
     return '<main class="dsh pr-pg" id="main">' + top('practicals', 'Practicals', P.title, '<div class="pr-go"><a class="r-back pr-b" href="#map/' + P.t + '/' + P.star + '">' + S.TOPICS[P.t] + '</a>' + (lab ? '<a class="r-back pr-b" href="' + lab.url + '">Simulation</a>' : '') + '</div>') +
       '<section class="h-card"><div class="pr-hd"><h2>Method</h2>' + (P.formula ? eq(P.formula) : '') + '</div><div class="pr-ms pr-n' + P.methods.length + '">' + P.methods.map(method).join('') + '</div></section>' +
-      '<div class="pr-two"><section class="h-card"><h2>Results</h2><p class="pr-v">' + P.variables + '</p>' + results(P.results) + '<h3>Better results</h3><ul class="pr-bt">' + P.better.map(function (b) { return '<li><b>' + b[0] + '</b> ' + b[1] + '</li>'; }).join('') + '</ul></section>' +
+      '<div class="pr-two' + (P.wide ? ' pr-wide' : '') + '"><section class="h-card"><h2>Results</h2>' + results(P.results) + (P.better ? '<h3>Better results</h3>' + points(P.better) : '') + '</section>' +
       '<section class="h-card"><h2>Common mistakes</h2><ul class="pr-x">' + P.mistakes.map(function (m) { return '<li><p class="no">' + mark(0) + m.wrong + '</p><p>' + mark(1) + m.right + '</p></li>'; }).join('') + '</ul></section></div>' +
-      '<section class="h-card x-main"><div class="pr-hd"><h2>Past exam questions</h2><a class="gold" href="' + S.examUrl(P.star).replace(/#.*$/, '#go/' + P.star) + '" target="_blank" rel="noopener">Go through all</a></div><ul class="pr-q">' + Q.map(question).join('') + '</ul>' +
+      '<section class="h-card x-main"><div class="pr-hd"><h2>Past exam questions</h2><a class="gold" href="' + S.examUrl(P.star).replace(/#.*$/, '#go/P' + P.spec) + '" target="_blank" rel="noopener">Go through all</a></div><ul class="pr-q">' + Q.map(question).join('') + '</ul>' +
       (skills.length ? '<div class="pr-sk"><h3>Core skills</h3>' + skills.map(function (k) { return '<a href="' + k.u + '">' + k.n + '</a>'; }).join('') + '</div>' : '') + '</section></main>';
   }
-  /** The practical on a key idea, {name, url}, or null if there is none or its page isn't written yet. */
-  function forStar(star) { var k = Object.keys(X.pages).filter(function (i) { return X.pages[i].star === star; })[0]; return k ? { name: X.pages[k].name, url: '#practicals/' + k } : null; }
-  return { page: function (id) { var P = X.pages[id]; return P ? one(P) : list(); }, forStar: forStar };
+  /** The practicals on a key idea, [{name, url}], leaving out any that isn't on the student's course. */
+  function forStar(star) { return X.list.filter(function (x) { return x.id && mine(x) && X.pages[x.id].star === star; }).map(function (x) { return { name: x.name, url: '#practicals/' + x.id }; }); }
+  return { page: function (id) { var P = X.pages[id]; return P && X.list.some(function (x) { return x.id === id && mine(x); }) ? one(P) : list(); }, forStar: forStar };
 })();
