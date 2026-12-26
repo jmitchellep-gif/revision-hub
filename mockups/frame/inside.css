@@ -28,6 +28,7 @@ html.in-frame :is(.r-back,.tp-b,.backlink,.back){display:inline-flex!important;a
 html.in-frame :is(.r-back,.tp-b,.backlink,.back):hover{background:var(--lt-mist,#eaf1fc)!important}
 html.in-frame .backlink{margin:0 0 12px!important}
 html.fr-topic .parthead .grow{align-items:center}
+@media(min-width:761px){html.fr-topic .parthead .backlink{margin:0!important}html.fr-topic .parthead h1.title{margin:0}}
 @media(min-width:761px){
  html.fr-dash .dsh{padding-left:24px!important;padding-right:24px!important}
  html.fr-dash .p-map .dsh{padding-right:14px!important;padding-left:14px!important}
@@ -45,4 +46,5 @@ html.fr-skills .top .crumb{font-size:0}
 html.fr-skills .top .crumb a:not(#homeCrumb){display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 16px;border-radius:12px;background:var(--lt-white);color:var(--lt-ink);font:700 16px/1.2 var(--font-body);text-decoration:none}
 html.fr-skills .top .crumb a:not(#homeCrumb)::before{content:"";width:8px;height:8px;margin-right:2px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
 html.fr-skills .top .crumb a:not(#homeCrumb):hover{background:var(--lt-mist)}
-html.fr-questions .back{margin:0 0 14px!important;padding-left:18px!important}
+html.fr-questions .back{margin:0 0 14px!important;padding-left:16px!important}
+html.fr-questions .back::before{content:"";width:8px;height:8px;margin-right:2px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
