@@ -37,6 +37,7 @@ function doGet(e) {
   if (timing_(e)) return HtmlService.createHtmlOutputFromFile('TimingPage').setTitle('30 at once');     // Timing.js: does nothing except for the Sheet's owner
   var p = page_(e && e.parameter || {}), html = HtmlService.createHtmlOutputFromFile(p.file).getContent();
   if (p.have) html = withWork_(html, p.have);
+  if (p.classes) html = html.split('/*CLASSES*/null').join(inPage_(p.classes));
   if (p.as) html = html.split('/*AS*/null').join(JSON.stringify(p.as));
   return HtmlService.createHtmlOutput(html).setTitle('Cosmos')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
@@ -45,19 +46,19 @@ function doGet(e) {
 /** Which page to open. It only picks the page: the functions named api_ check who is asking before they answer.
     A student whose work is ready gets it with the page, instead of asking for it once the page has opened. ?student=<code> is a teacher opening that student's website. */
 function page_(q) {
-  if (/^[\w=-]{8,60}$/.test(q.student || '')) return { file: 'Index', as: q.student };
+  var as = /^[\w=-]{8,60}$/.test(q.student || '') ? q.student : null;
   try {
+    if (as) { var theirs = isTeacher_() && readyFor_(as); return theirs ? { file: 'Index', as: as, have: theirs } : { file: 'Index', as: as }; }
     var email = low_(Session.getActiveUser().getEmail()), have = ready_(email);
     if (have) return { file: 'Index', have: have };
-    if (email && teacher_(email, config_())) return { file: 'Teacher' };
+    if (isTeacher_()) return { file: 'Teacher', classes: classesCopy_() };
   } catch (x) { Logger.log('Not ready: ' + x); }
-  return { file: 'Index' };
+  return as ? { file: 'Index', as: as } : { file: 'Index' };
 }
 
 /** Safe inside a script tag: nothing in a name can end it. */
-function withWork_(html, have) {
-  return html.split('/*WORK*/null').join(JSON.stringify(have).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'));
-}
+function inPage_(x) { return JSON.stringify(x).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'); }
+function withWork_(html, have) { return html.split('/*WORK*/null').join(inPage_(have)); }
 
 /* ------------------------------------------------------------------ reading the Sheet */
 
@@ -226,6 +227,12 @@ function readLog_(only, upTo) {
 
 function teacher_(email, cfg) { return email === low_(Session.getEffectiveUser().getEmail()) || cfg.teachers.indexOf(email) >= 0; }
 
+/** Is the person asking a teacher? The Sheet's owner always is; for anyone else the Config tab is read each time, never a copy. */
+function isTeacher_() { var e = low_(Session.getActiveUser().getEmail()); return !!e && (e === low_(Session.getEffectiveUser().getEmail()) || teacher_(e, config_())); }
+
+/** A teacher may look at a real student's pages but never save as them. Made-up students can be tried out in full. */
+function readOnly_(s) { return s.email.slice(-TEST_DOMAIN.length) !== TEST_DOMAIN; }
+
 /** viewAs: the student a teacher wants to open, by their code (key_) or their address. */
 function who_(viewAs) {
   var email = low_(Session.getActiveUser().getEmail());
@@ -237,28 +244,31 @@ function who_(viewAs) {
     student = students_(cfg).filter(want.indexOf('@') < 0 ? function (s) { return key_(s.email) === want; } : function (s) { return s.email === low_(want); })[0];
     if (!student) throw new Error(teacher ? 'That student is not in the Students tab.' : 'You are not on the Cosmos list yet. Ask your teacher to add ' + email + '.');
   }
-  // A teacher can look at a real student's pages but never save as them. Made-up students can be tried out in full.
   return { cfg: cfg, email: email, teacher: teacher, student: student,
-    readOnly: !!(teacher && student && student.email.slice(-TEST_DOMAIN.length) !== TEST_DOMAIN) };
+    readOnly: !!(teacher && student && readOnly_(student)) };
 }
 
 /* ------------------------------------------------------------------ student */
 
 /* Reading the Sheet takes seconds; Google's cache takes a fraction of one. So two copies per student are kept there, up to 6 hours:
      work:<email>   what the log says about them, with the number of log rows it covers. api_save adds each new row to it.
-     me:<email>     who they are, the settings and their teacher-marked exams, trusted for ME_TIME only.
+     me:<email>     who they are, the settings and their teacher-marked exams (marks: question by question, for the teacher view), trusted for ME_TIME only.
      last:<email>   the last row saved for them, noted BEFORE the row is written. A copy of the work that doesn't end with it missed something and isn't used.
+   For teachers, so that their pages don't wait for the Sheet either:
+     classes        every class as last worked out. The page shows it at once, then asks for it to be worked out again (api_classes).
+     codes          each student's code -> their address.
    The Sheet is always the truth: a missing or doubtful copy means reading it again. keepReady() makes everyone's copies, run by a timer. */
 var FORMAT = '6:';      // put a new number here whenever apply_, empty_ or me_ changes: the hourly timer and the live version can be running different code
 var CACHE_TIME = 21600, ME_TIME = 2 * 3600000, CHUNK = 30000;     // characters; Google counts bytes, up to 100 KB each
 
 function cacheGet_(name) { return cacheGetAll_([name])[name] || null; }
 
-/** Several copies at once: Google answers one long question much faster than many short ones. A missing or damaged copy is left out. */
-function cacheGetAll_(names) {
+/** Several copies at once: Google answers one long question much faster than many short ones. A missing or damaged copy is left out. plain: one more entry, a bit of text, put in into.v. */
+function cacheGetAll_(names, plain, into) {
   var out = {};
   try {
-    var c = CacheService.getScriptCache(), first = c.getAll(names), keys = [], got;
+    var c = CacheService.getScriptCache(), first = c.getAll(plain ? names.concat(plain) : names), keys = [], got;
+    if (plain) into.v = first[plain];
     names.forEach(function (n) { var h = String(first[n] || '').split(' '); if (h[0][0] !== '{') for (var i = 0; i < Number(h[1]); i++) keys.push(n + ':' + i); });
     got = keys.length ? c.getAll(keys) : {};
     names.forEach(function (n) {
@@ -292,7 +302,7 @@ function cachePut_(name, value) {
   try { CacheService.getScriptCache().putAll(pieces_(name, value, {}), CACHE_TIME); } catch (e) { Logger.log('No copy kept: ' + e); }      // slower next time, nothing lost
 }
 
-function me_(s, cfg, exams) { return { at: Date.now(), site: cfg.site, student: s, exams: exams || [] }; }
+function me_(s, cfg, exams, marks) { return { at: Date.now(), site: cfg.site, student: s, exams: exams || [], marks: marks || [] }; }
 
 /** The copy of who this is, or null if it is missing or too old. Never for teachers: what they may see is always checked in the Sheet. */
 function meCopy_(email) {
@@ -309,12 +319,30 @@ function whole_(kept) {
 
 /** Everything a student's page needs, from the copies alone, or null. Reads no part of the Sheet. */
 function ready_(email) {
-  var me = meCopy_(email), kept = me && workCopy_(email);
-  if (!kept) return null;
-  var last = CacheService.getScriptCache().get(FORMAT + 'last:' + email);
-  if (last && last !== kept.u.end) return null;
-  var plan = cacheGet_(FORMAT + 'kept:' + email);
-  return plan ? start_(me.student, kept.u, me.exams, me.site, false, plan) : null;
+  if (!email || email === low_(Session.getEffectiveUser().getEmail())) return null;
+  var c = copiesOf_(email, ['kept']);
+  return c ? start_(c.me.student, c.u, c.me.exams, c.me.site, false, c.kept) : null;
+}
+
+/** One student's copies in one question to the cache: who they are, their work, and each of `more`. Null if any is missing, too old or may have missed a row. */
+function copiesOf_(email, more) {
+  var name = function (n) { return FORMAT + n + ':' + email; }, last = {}, got = cacheGetAll_(['me', 'work'].concat(more).map(name), name('last'), last), me = got[name('me')], kept = whole_(got[name('work')]);
+  if (!me || !kept || Date.now() - me.at >= ME_TIME || last.v && last.v !== kept.u.end) return null;
+  var out = { me: me, u: kept.u };
+  return more.every(function (n) { return out[n] = got[name(n)]; }) ? out : null;
+}
+
+/** The copies of the student with this code, for a teacher. The caller has checked who is asking. */
+function copiesByCode_(code, more) {
+  var codes = cacheGet_(FORMAT + 'codes'), email = codes && Object.prototype.hasOwnProperty.call(codes, code) ? codes[code] : '';
+  return email ? copiesOf_(email, more) : null;
+}
+
+/** ready_, for a teacher opening a student's website. */
+function readyFor_(code) {
+  var c = copiesByCode_(code, ['kept']); if (!c) return null;
+  var out = start_(c.me.student, c.u, c.me.exams, c.me.site, readOnly_(c.me.student), c.kept); out.teacher = true;
+  return out;
 }
 
 /** Put copies in the cache, leaving out any student with rows after the ones the copies cover. The lock keeps a save from landing in between. */
@@ -338,16 +366,19 @@ function keepReady() {
 }
 
 function copies_() {
-  var cfg = config_(), exams = examResults_(), plans = null, sh = ss_().getSheetByName(LOG), rows = sh ? sh.getLastRow() : 1;
+  var cfg = config_(), marks = examMarks_(), exams = examResults_(false, marks), by = marksOf_(marks), codes = {}, plans = null, sh = ss_().getSheetByName(LOG), rows = sh ? sh.getLastRow() : 1;
   var end = rows > 1 ? String(sh.getRange(rows, 2, 1, 1).getValues()[0][0]) : '', log = readLog_(null, rows), some = {}, n = 0;
   try { plans = keptAll_(); } catch (x) { Logger.log('Planners not read: ' + x); }
   students_(cfg).forEach(function (s) {
     if (cfg.teachers.indexOf(s.email) >= 0) return;
-    some[s.email] = [[FORMAT + 'me:' + s.email, me_(s, cfg, exams[s.email])], [FORMAT + 'work:' + s.email, { rows: rows, end: end, u: log[s.email] || empty_() }]];
+    codes[key_(s.email)] = s.email;
+    some[s.email] = [[FORMAT + 'me:' + s.email, me_(s, cfg, exams[s.email], by[s.email])], [FORMAT + 'work:' + s.email, { rows: rows, end: end, u: log[s.email] || empty_() }]];
     if (plans && !cacheGet_(FORMAT + 'kept:' + s.email)) some[s.email].push([FORMAT + 'kept:' + s.email, plans[s.email] || { t: 0, s: '' }]);     // one already there is as new as the Sheet or newer
     if (++n % 20 === 0) { putCopies_(some, rows, 20000); some = {}; }
   });
   putCopies_(some, rows, 20000);
+  cachePut_(FORMAT + 'codes', codes);
+  try { classes_(cfg, { log: log, marks: marks }); } catch (x) { Logger.log('Classes not worked out: ' + x); }
   Logger.log('Ready: ' + n + ' students.');
 }
 
@@ -377,7 +408,7 @@ function studentLog_(email) {
 /** Run this after changing CosmosLog or taking a student off the list, or the old copies last until the next hourly run. A student whose row was deleted keeps theirs for up to 2 hours: mark them inactive first. */
 function forgetCopies() {
   ownerOnly_();
-  var gone = [];
+  var gone = [FORMAT + 'classes', FORMAT + 'codes'];
   readTab_('Students').forEach(function (s) { var e = low_(s['Student email']); gone.push(FORMAT + 'work:' + e, FORMAT + 'me:' + e, FORMAT + 'last:' + e, FORMAT + 'kept:' + e); });      // those who left too
   CacheService.getScriptCache().removeAll(gone);
   Logger.log('Done. Everyone gets the Sheet\'s rows when they next open Cosmos.');
@@ -404,13 +435,14 @@ function link_() { try { return ScriptApp.getService().getUrl() || ''; } catch (
 
 /** Everything the page needs when it opens. */
 function api_start(viewAs) {
+  if (viewAs && isTeacher_()) { var quick = readyFor_(String(viewAs)); if (quick) return quick; }
   var have = viewAs ? null : ready_(low_(Session.getActiveUser().getEmail()));
   if (have) return have;
   var w = who_(viewAs);
   if (!w.student) return { teacher: true, url: link_() };
-  var u = studentLog_(w.student.email), exams = examResults_()[w.student.email] || [], out = start_(w.student, u, exams, w.cfg.site, w.readOnly, kept_(w.student.email));
+  var u = studentLog_(w.student.email), marks = examMarks_().filter(function (m) { return m.email === w.student.email; }), exams = examResults_(false, marks)[w.student.email] || [], out = start_(w.student, u, exams, w.cfg.site, w.readOnly, kept_(w.student.email));
   if (w.teacher) out.teacher = true;
-  else cachePut_(FORMAT + 'me:' + w.student.email, me_(w.student, w.cfg, exams));
+  else cachePut_(FORMAT + 'me:' + w.student.email, me_(w.student, w.cfg, exams, marks));
   return out;
 }
 
@@ -882,23 +914,42 @@ function forTeacher_(s, name, u, rows, marks) {
 function marksOf_(marks) { var out = Object.create(null); marks.forEach(function (m) { (out[m.email] = out[m.email] || []).push(m); }); return out; }
 
 /** Every class. A class with students on both courses takes the course most of them are on; each student is still judged on their own. */
-function api_classes() {
-  var w = who_(null); if (!w.teacher) throw new Error('This page is for teachers.');
-  var now = Date.now(), log = readLog_(), marks = examMarks_(), rows = examResults_(true, marks), by = marksOf_(marks), studs = students_(w.cfg), names = shortNames_(studs), taught = taught_(), lists = lists_(), classes = {};
+function classes_(cfg, have) {
+  var now = Date.now(), log = have ? have.log : readLog_(), marks = have ? have.marks : examMarks_(), rows = examResults_(true, marks), by = marksOf_(marks), studs = students_(cfg), names = shortNames_(studs), taught = taught_(), lists = lists_(), classes = {};
   studs.forEach(function (s) { var c = s.cls || 'No class'; (classes[c] = classes[c] || []).push(s); });
-  return { now: now, site: w.cfg.site, url: link_(), classes: Object.keys(classes).sort(function (a, b) { return (a === 'No class') - (b === 'No class') || (a < b ? -1 : 1); }).map(function (id) {
+  var out = { now: now, made: now, site: cfg.site, url: link_(), classes: Object.keys(classes).sort(function (a, b) { return (a === 'No class') - (b === 'No class') || (a < b ? -1 : 1); }).map(function (id) {
     var l = classes[id], two = l.filter(function (s) { return s.route === '4SD0'; }).length;
     var g = TeacherData.group({ id: id, route: two * 2 > l.length ? '4SD0' : '4PH1', taught: EVERY }, l.map(function (s) { return forTeacher_(s, names[s.email], log[s.email] || empty_(), rows[s.email] || [], by[s.email] || []); }), now, lists);
     g.taught = taught[id] || EVERY;
     return g;
   }) };
+  var old = cacheGet_(FORMAT + 'classes');
+  if (old && same_(old, out)) out.made = old.made;      // nothing new, so a page holding that copy is up to date
+  cachePut_(FORMAT + 'classes', out);
+  return out;
+}
+/** The copy of every class, with this web app's own link: the hourly timer that made it may not know that. */
+function classesCopy_() { var have = cacheGet_(FORMAT + 'classes'); if (have) have.url = link_(); return have; }
+/** The same but for when they were worked out? */
+function same_(a, b) { var t = function (x) { return JSON.stringify([x.site, x.classes]); }; return t(a) === t(b); }
+
+/** Every class, as text: Google drops empty values from anything else it sends. With nothing, the copy that is ready, if there is one. With `made` from the copy a page is showing, worked out again from the Sheet: "same" if nothing has changed. */
+function api_classes(made) {
+  if (!isTeacher_()) throw new Error('This page is for teachers.');
+  var have = made ? null : classesCopy_();
+  if (have) return JSON.stringify(have);
+  var out = classes_(config_());
+  return out.made === made ? 'same' : JSON.stringify(out);
 }
 
-/** One student's own page, by their code. */
+/** One student's own page, by their code, as text. */
 function api_studentPage(key) {
+  if (!isTeacher_()) throw new Error('This page is for teachers.');
+  var c = copiesByCode_(String(key), []);
+  if (c && c.me.marks) return JSON.stringify(TeacherData.student(forTeacher_(c.me.student, c.me.student.name, c.u, examResults_(true, c.me.marks)[c.me.student.email] || [], c.me.marks), EVERY, Date.now(), lists_(), true));
   var w = who_(key); if (!w.teacher || !w.student) throw new Error('This page is for teachers.');
   var s = w.student, marks = examMarks_().filter(function (m) { return m.email === s.email; });
-  return TeacherData.student(forTeacher_(s, s.name, studentLog_(s.email), examResults_(true, marks)[s.email] || [], marks), EVERY, Date.now(), lists_(), true);
+  return JSON.stringify(TeacherData.student(forTeacher_(s, s.name, studentLog_(s.email), examResults_(true, marks)[s.email] || [], marks), EVERY, Date.now(), lists_(), true) || null);
 }
 
 /** Topics just ticked or unticked for a class, as {topic: true or false}, so two teachers changing different ones keep both. The names go in the Sheet, never numbers, which it could read as a date. */
@@ -920,6 +971,8 @@ function api_taught(cls, change) {
     }
     sh.getRange(at, b + 1).setValues([[l.map(function (t) { return TOPIC_NAMES[t - 1]; }).join(', ')]]);
     SpreadsheetApp.flush();
+    var copy = cacheGet_(FORMAT + 'classes');
+    if (copy) { copy.classes.forEach(function (c) { if (c.id === cls) c.taught = l; }); copy.made = Date.now(); cachePut_(FORMAT + 'classes', copy); }
   } finally { lock.releaseLock(); }
 }
 
