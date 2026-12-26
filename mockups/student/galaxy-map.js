@@ -83,7 +83,7 @@ window.GalaxyMap = (function () {
         /* the arm runs down the page, first key idea at the top, as it is read (John, 25 Dec) */
         var th = Math.PI / 2 - Math.atan2(fp[fp.length - 1][1] - fp[0][1], fp[fp.length - 1][0] - fp[0][0]), co = Math.cos(th), si = Math.sin(th), rx0 = 1e9, rx1 = -1e9, ry0 = 1e9, ry1 = -1e9;
         fp.forEach(function (q) { var dx = q[0] - fcx, dy = q[1] - fcy, rx = dx * co - dy * si, ry = dx * si + dy * co; rx0 = Math.min(rx0, rx); rx1 = Math.max(rx1, rx); ry0 = Math.min(ry0, ry); ry1 = Math.max(ry1, ry); });
-        var k = Math.min((H - 60 - 150) / Math.max(1, ry1 - ry0), (W - 2 * 270) / Math.max(1, rx1 - rx0), s * 2.6), hc = (H - 60) / 2 + 18 - (ry0 + ry1) / 2 * k, wc = W / 2 - (rx0 + rx1) / 2 * k;
+        var k = Math.min((H - 60 - 150) / Math.max(1, ry1 - ry0), Math.max(W - 2 * 270, W * .18) / Math.max(1, rx1 - rx0), s * 2.6), hc = (H - 60) / 2 + 18 - (ry0 + ry1) / 2 * k, wc = W / 2 - (rx0 + rx1) / 2 * k;
         TF = { cx: fcx, cy: fcy, th: th, k: k, wc: wc, hc: hc }; sk = k;
         P = function (x, y) { var dx = x - fcx, dy = y - fcy; return [wc + (dx * co - dy * si) * k, hc + (dx * si + dy * co) * k]; };
       } else FT = ''; }
