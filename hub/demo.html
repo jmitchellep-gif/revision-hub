@@ -48,6 +48,7 @@
   var P = page_({ student: Q.get('student') });
   fetch('script/' + P.file + '.html').then(function (r) { return r.text(); }).then(function (t) {
     if (P.have) t = withWork_(t, P.have);
+    if (P.classes) t = t.split('/*CLASSES*/null').join(inPage_(P.classes));
     if (P.as) t = t.split('/*AS*/null').join(JSON.stringify(P.as));
     t = t.split('https://jmitchellep-gif.github.io/revision-hub/mockups/').join('../mockups/');      // pictures from this copy of the site
     var doc = new DOMParser().parseFromString(t, 'text/html');
