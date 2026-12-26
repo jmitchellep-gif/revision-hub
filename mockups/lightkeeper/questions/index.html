@@ -616,6 +616,7 @@ function tryCard(it, key, opts){
       if (res.numberOk && !res.unitOk) why.push("The number is right, but the unit is missing or wrong.");
       if (res.numberOk && res.unitOk && !res.sfOk) why.push("The number is right, but not to " + it.sf + " significant figures.");
       if (res.unreadable) why.push("That isn't a number.");
+      if (res.tenWhy) why.push(res.tenWhy);
       var un = M.fill((it.unit && it.unit.show) || (v.u || '') || (it.unit && it.unit.accept && it.unit.accept[0]) || '', v);
       why.push("Answer: " + (it.plus && res.answer > 0 ? "+" : "") + fmtNum(res.answer, it.sf) + (un ? "\u00A0" + un : ""));   // it.plus: a charge shown with its sign, +11
     }
