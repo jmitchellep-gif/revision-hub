@@ -4,7 +4,7 @@ const { chromium } = require('playwright'), assert = require('assert');
 (async () => {
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 700 } })).newPage(), errs = [];
   /* story mode has its own test (story.test.js); here the website is as the school has it until that's turned on (STORY_LIVE in live.js) */
-  await p.context().route('**/lightkeeper/live.js*', async r => { const { 'if-modified-since': _, ...headers } = r.request().headers(), x = await r.fetch({ headers }), t = await x.text(), off = t.replace('(STORY_LIVE || m.origin === location.origin)', 'false'); assert.notEqual(off, t); await r.fulfill({ response: x, body: off }); });
+  await p.context().route('**/lightkeeper/live.js*', async r => { try { const { 'if-modified-since': _, ...headers } = r.request().headers(), x = await r.fetch({ headers }), t = await x.text(), off = t.replace('(STORY_LIVE || m.origin === location.origin)', 'false'); assert.notEqual(off, t); await r.fulfill({ response: x, body: off }); } catch (e) { if (!/closed|disposed/.test(e.message)) throw e; } });
   p.on('dialog', d => d.accept()); p.on('pageerror', e => errs.push(e.message + String(e.stack).split('\n').slice(1, 4).join('')));
   const S = 'http://localhost:8123/', D = S + 'mockups/student/dashboard.html', W = t => p.waitForTimeout(t), f = () => p.frame({ name: 'cosmos-frame' }), ev = (g, x) => f().evaluate(g, x), ok = n => console.log('ok   ' + n);
   let who = 'isla';
@@ -63,13 +63,13 @@ const { chromium } = require('playwright'), assert = require('assert');
     await ev(() => { window.open(Stu.examUrl('S51')); }); await f().waitForSelector('.prow'); await f().click('.prow >> nth=0'); await W(400);
     const k = await f().$('[data-pick]'); if (k) await k.click(); const a = await f().$('[data-ans]'); if (a) await a.fill('neutrons'); await f().click('[data-commit]'); await W(400);
     for (let i = 0; i < 3; i++) { const d = await f().$('[data-done]'); if (d) await d.click(); await W(200); }
-  }, 2); assert.equal(r[0].what, 'Exam question'); assert.equal(r[1].what, 'Lost marks'); assert.ok(p.context().pages().length === 1);
+  }, 3); assert.deepEqual(r.map(x => x.what).sort(), ['Come back to', 'Exam question', 'Lost marks']); r = r.filter(x => x.what === 'Exam question'); assert.ok(p.context().pages().length === 1);
   await step('back to the student site', async () => { await f().click('#homeLink'); await home(); }, 0); assert.match(f().url(), /student\/dashboard/); assert.equal(await ev(() => Stu.exams().of > 0), true); await same('after an exam question'); ok('an exam question is saved once, opens in the same tab, and counts on the student site');
 
   /* questions to come back to: sent when something changes, not each time the list is written */
   const F0 = { part: 'IG-PH-1P-2001-Q3ciii', star: 'S51', by: 'student', t: Date.now(), who: 'hub', got: 1, of: 4, done: null }, fl = l => ev(x => localStorage.setItem('lk-flags', JSON.stringify(x)), l);
   r = await step('flagged', () => fl([F0]), 1); assert.equal(r[0].what, 'Come back to'); await step('written again', () => fl([F0]), 0); await step('cleared', () => fl([{ ...F0, done: F0.t + 5 }]), 1);
-  await ev(() => { Stu.mine.noTest = { 2: 5 }; Stu.mine.examQuiz = 7; Stu.save(); }); await f().goto(D); await home(); await W(1500); await wipe(); await again(); assert.deepEqual(await ev(() => JSON.parse(localStorage.getItem('lk-flags'))), [{ ...F0, done: F0.t + 5 }]); assert.deepEqual(await ev(() => [Stu.mine.noTest, Stu.mine.examQuiz]), [{ 2: 5 }, 7]); ok('questions to come back to, a skipped diagnostic test and the exam page\'s quiz come back');
+  await ev(() => { Stu.mine.noTest = { 2: 5 }; Stu.mine.examQuiz = 7; Stu.save(); }); await f().goto(D); await home(); await W(1500); await wipe(); await again(); assert.deepEqual(await ev(() => JSON.parse(localStorage.getItem('lk-flags')).filter(x => x.part === 'IG-PH-1P-2001-Q3ciii')), [{ ...F0, done: F0.t + 5 }]); assert.deepEqual(await ev(() => [Stu.mine.noTest, Stu.mine.examQuiz]), [{ 2: 5 }, 7]); ok('questions to come back to, a skipped diagnostic test and the exam page\'s quiz come back');
   /* the year of their exams: an exam date in the Sheet that is in another year isn't theirs */
   const yr = y => ev(y => { const p = JSON.parse(localStorage.getItem('lk-profile')); p.examYear = y; localStorage.setItem('lk-profile', JSON.stringify(p)); return COSMOS_HUB.read().student; }, y), due = Date.UTC(2027, 4, 25);
   assert.equal(await ev(() => Stu.base.examYear), null); r = await step('exam year', () => yr(2029), 1); assert.equal(r[0].what, 'Profile'); await wipe(); await again(); assert.equal(await ev(() => Stu.base.examYear), 2029);
