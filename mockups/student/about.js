@@ -71,7 +71,7 @@ window.About = (function () {
       ['A student', 'Confidence, quizzes and exam questions for each topic, school exams, and their latest work.'],
       ['Their website', 'Open it from the student’s page to see what they see.'],
       ['Self-marked answers', 'They don’t change a topic’s percentage or colour. They do count in the exam questions bar, lost marks and average exam grade.']]) +
-      (window.COSMOS_HUB ? '' : '<a class="line a-tv" href="../../hub/demo.html">Open the teacher website' + I('go') + '</a>') + '</section>' +
+      (window.COSMOS_HUB ? '' : '<a class="line a-tv" href="../../hub/demo.html">See it with made-up classes' + I('go') + '</a>') + '</section>' +
       '<section class="h-card"><h2>Ways to use it</h2>' + dl([
       ['Before a lesson', 'Sort the class by a topic to see who has gaps. Open its class average to see where marks are lost, and why.'],
       ['In a lesson', 'Show a simulation on the board. Every one is in Resources.'],
