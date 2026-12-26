@@ -136,6 +136,7 @@ Claude's strands don't work on visuals, so use these to stop an old fault coming
 | W4 | When John asks for a look, change the look only. Don't add features (the calculator copied his picture's design but gained log, ln, ENG, cos, tan, Shift and history; he said "added functionality we don't want") | 22 Dec |
 | W5 | On test pages John opens, the countdown and results sit in the middle of the page: a bar at the top of his screen covers the first lines | 22 Dec |
 | W6 | When John asks to change one part of a view (here the Map's core stars), change only that part: "compact" was about the core, and moving the topic stars on their arms was wrong. Read a short ask as narrowly as it was said | 24 Dec |
+| W7 | Revision pages say each thing once, in the fewest words that still earn the mark: no reason after every step, no repeat of a point made elsewhere on the page. The density practical, "actually really good", was "still a little bit too wordy in places" and lost about half its words | 26 Dec |
 
 ## For the refining round (details noted while finishing, not John's corrections yet)
 

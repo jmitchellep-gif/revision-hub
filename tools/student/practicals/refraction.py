@@ -31,7 +31,7 @@ P=dict(id='refraction',spec='3.17',star='S28',t=3,name='Refraction in blocks and
    steps=['Draw around the prism on paper.','Shine the ray at one side.','Mark the rays, and draw a normal at <b>both</b> sides.','Measure the angles at each side.'],
    also='The ray bends <b>twice</b>, both times towards the base. White light splits into colours.')],
  results=dict(reads=[['Into glass:','light slows down and bends <b>towards</b> the normal, so r is smaller than i.'],['Out of glass:','light speeds up and bends <b>away from</b> the normal.'],['Along the normal:','it doesn’t change direction.']]),
- better=[['Thin ray:','it is easier to mark the middle.'],['Crosses far apart:','the line you draw has a more accurate angle.'],['Several angles:','find n = sin i ÷ sin r for each, then the mean of n.']],
+ better=[['Thin ray:','it is easier to mark the middle.'],['Crosses far apart:','the line you draw has a more accurate angle.'],['Several angles:','find n = sin i ÷ sin r for each, then the mean.']],
  mistakes=[
   m('Measure the angle from the surface of the glass.','Measure it from the <b>normal</b>.','IG-PH-1P-2111-Q6biii'),
   m('Swap i and r.','<b>i</b> is for the ray going in. <b>r</b> is for the ray after it bends.','IG-PH-1P-2101-Q9aii'),

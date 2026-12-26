@@ -8,7 +8,7 @@ def circuit():
     s+=wire((256,118),(256,20),(112,20))+wire((76,20),(30,20),(30,178),(44,178))+wire((114,178),(184,178),(184,88),(274,88),(274,118))+sym('A',94,20)
     s+=node(184,20)+node(184,88)+wire((184,20),(184,36))+wire((184,72),(184,88))+sym('V',184,54)
     s+=box(44,160,70,36)+t(79,185,'12 V','middle')
-    return s+t(328,48,'thermometer','middle')+t(294,242,'insulation','middle')
+    return s+t(192,216,'heater','end')+line(196,208,256,172,INK,1.5)+t(328,48,'thermometer','middle')+t(294,242,'insulation','middle')
 P=dict(id='specific-heat-capacity',spec='5.14P',star='S77',t=5,name='Specific heat capacity',title='Specific heat capacity',formula='c = ΔQ ÷ (m × ΔT)',skills=['K13','K14','K3'],
  methods=[
   dict(name='Solid block',svg=notes('matter','shc',10,0,410),

@@ -4,7 +4,7 @@ svg=frame('pr-cha')
 def hang():
     # a charged ball on a string, pulled towards a rod of opposite charge; a centimetre scale behind the string
     X=lambda c:60+c*28; s=line(190-20,14,290,14,INK,4)
-    s+=box(X(0)-10,92,X(10)-X(0)+20,34,'#FCEFDB',2)+''.join(line(X(i),92,X(i),92+(13 if i%5==0 else 8),INK,1.5) for i in range(11))+t(X(0)+1,121,'0','middle',z=17)+t(X(10)+8,121,'10 cm','end',z=17)
+    s+=box(X(0)-10,92,X(10)-X(0)+20,34,'#FCEFDB',2)+''.join(line(X(i),92,X(i),92+(13 if i%5==0 else 8),INK,1.5) for i in range(11))+t(X(0)+1,121,'0','middle',z=17)+t(X(10)+3,121,'10 cm','end',z=17)
     s+=line(200,14,200,150,SOFT,1.8,'stroke-dasharray="6 5"')+line(200,14,246,166,INK,2.2)+f'<circle cx="249" cy="178" r="15" fill="{P}" stroke="{INK}" stroke-width="2"/>'+t(249,185,'+','middle',w=700)
     s+=path('M296 166H400V192H296Z','#DCE4F0')+''.join(path(f'M{x} 179h11',s=BE,w=2.8) for x in(306,326,346,366))
     return s+t(348,216,'charged rod','middle')+t(120,184,'charged ball','middle')+line(178,180,230,180,INK,1.5)
