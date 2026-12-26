@@ -63,6 +63,7 @@ button{font:inherit;color:inherit}
 .rail .tag{font-size:.66rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
 .rail .spacer{flex:1}
 .stage{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.cb-endacts.low{flex-flow:row wrap}.cb-endacts.low [data-cact="relearn"]{flex:1 1 100%}
 .canvas-wrap{position:relative;flex:1;min-height:0}
 #stage{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:0 0 var(--r) var(--r)}
 .stage-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--surface);border-radius:var(--r) var(--r) 0 0;position:relative;z-index:5}

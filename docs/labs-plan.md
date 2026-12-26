@@ -379,3 +379,10 @@ Density (S37), Measuring density (S38), Pressure (S39) and Pressure in liquids a
 - `minus()` in forces-lab.html gives every number drawn or shown on a slider a proper minus sign, and turns −0 into 0.
 - Total internal reflection: critical angles stay whole degrees, but below them the angles and shares come from the refractive index shown (`tiN`).
 - A Learn step with a number to type must not also have a `test`: the test finishing shows the answer. Four old Motion graphs steps did this. With light gates on, Learn and Check hide the car's speed.
+
+## After the outside review (26 Dec)
+
+- A question with no picture is real text on the board (`#boardQ` in core/star-tests.js), not drawn. Check pictures get a description made from their own labels. Not in the Radioactivity Lab.
+- A score of 4 or less: "Go back over it in Learn" is the main button and starts Learn from step 1 (`data-cact="relearn"`).
+- Explore, Learn and Check are written the same way in every lab.
+- Phones: pinning the picture above the sliders was tried and doesn't fit, because most pictures are 530 to 730 px tall. It needs a phone layout with the picture at about half the screen, and the graph or table under a switch.
