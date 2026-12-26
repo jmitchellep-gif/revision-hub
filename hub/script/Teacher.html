@@ -659,6 +659,7 @@ button.d-stop:hover b{text-decoration:underline;text-underline-offset:3px}
 .st-on :is(.r-back[href="#home"],.r-back[data-story-home]){display:none}
 .sty[aria-pressed=true] i{background:var(--dash-now-dot)}.sty[aria-pressed=true] i:before{left:auto;right:3px;background:var(--dash-now)}
 @media(max-width:360px){.d-bk{padding:0 8px 0 2px}.sty{font-size:0;gap:0}}
+button[aria-busy=true]{cursor:progress;opacity:.75}     /* pressed before its files have arrived (later.js) */
 
 /* The teacher's class page. The top bar, background, panels and pop-ups are the student dashboard's (student.css, dashboard.css); colours are in ../lightkeeper/tokens.css. */
 .p-home{height:100vh;display:flex;flex-direction:column;overflow:hidden}

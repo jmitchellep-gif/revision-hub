@@ -31,7 +31,7 @@ window.Run = (function () {
   /* other sets left half way, newest first: starting something else never loses them */
   function kept() { try { return (JSON.parse(LK_JOIN(localStorage.getItem(KEY() + '-kept'))) || []).filter(function (r) { return !inLab(r); }); } catch (e) { return []; } }
   /** An old lesson on a key idea that is now learned in its lab (learn.js) can't be carried on. */
-  function inLab(r) { return !!r && r.type === 'learn' && !!Learn.lab(r.star); }
+  function inLab(r) { return !!r && r.type === 'learn' && !!Stu.learnLab(r.star); }
   function setKept(l) { try { localStorage.setItem(KEY() + '-kept', JSON.stringify(l.slice(0, 40))); } catch (e) {} }
   function current() {
     if (run) return run.over ? null : run;

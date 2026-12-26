@@ -636,3 +636,19 @@ window.Plan = (function () {
   var kit = { lost: lost, technique: technique, coreStep: coreStep, item: item, perMark: perMark, DAYS: DAYS, P: P, iso: iso, fromIso: fromIso, midnight: midnight, plus: plus, day: day, dur: dur, blocksFor: blocksFor, examStars: examStars, exam: exam, reviews: reviews, diagnostic: diagnostic, marksOn: marksOn, changeTests: changeTests, remember: remember };     // for test-plan.js
   return { kind: kind, labScore: labScore, kit: kit, following: following, lately: lately, rated: rated, draw: draw, after: after, stopped: stopped, next: next, go: go, skipTest: skipTest, newYear: newYear, live: live, choosing: choosing, build: build, plan: plan, isOwn: isOwn, keep: keep, length: length, blank: blank, topic: topicNow, setTopic: setTopic, size: size, marksOn: marksOn, perMark: perMark, others: others, swapIn: swapIn };
 })();
+
+/* A Learn finished in a lab is a finished lesson here too. The labs add {id, star, t} to lk-learned (docs/hub.md, "Finished lessons"), a list with no names
+   in it, so what was already there when this student was chosen belongs to whoever was here before. Here and not in learn.js, because Home needs it at once. */
+(function () {
+  'use strict';
+  function get(k, d) { try { return JSON.parse(LK_JOIN(localStorage.getItem(k))) || d; } catch (e) { return d; } }
+  function fromLabs() {
+    var l = get('lk-learned', []), o = get('cs-learned-who', {}), mine = Stu.mine.learned, more = false;
+    if (o.who !== Stu.id) { try { localStorage.setItem('cs-learned-who', JSON.stringify({ who: Stu.id, had: l.map(function (x) { return x.id; }) })); } catch (e) {} return false; }
+    l.forEach(function (x) { if (o.had.indexOf(x.id) < 0 && Stu.by[x.star] && x.t > (mine[x.star] || 0)) { mine[x.star] = x.t; more = true; Plan.after({ type: 'learn', star: x.star, t: x.t }); } });
+    if (more) Stu.save(); return more;
+  }
+  /* so that a session's Learn step is ticked; and straight away if the lab is open in another tab */
+  addEventListener('DOMContentLoaded', fromLabs);
+  addEventListener('storage', function (e) { if (e.key === 'lk-learned' && fromLabs() && !Run.now() && !document.querySelector('.veil,.menu')) Pages.draw(); });
+})();

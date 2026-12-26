@@ -297,7 +297,7 @@ ul.big .d2{display:block}
 @media(max-width:760px){.card.tight .ln{padding-top:8px;padding-bottom:8px}.card.tight .ans{padding-top:10px;padding-bottom:10px}}
 
 /* Feedback: in the top bar on laptops; on phones and narrow windows, in the Menu and as the last line of the page */
-.fbtop .ic{width:22px;height:22px}.fbtop.tight span{display:none}.fbend{display:none;text-align:center;padding:0 16px 20px}
+.fbtop .ic{width:22px;height:22px}.fbtop.tight span{display:none}.fbend{display:none;text-align:center;padding:0 16px 20px}#page:empty~.fbend{visibility:hidden}
 .l-quietbar #bar .me .fbtop{display:flex!important}     /* a guided lesson clears the bar, but a lesson can need reporting too */
 .nav .fbnav{display:none}
 @media(min-width:1101px){.menu .fbnav{display:none}}

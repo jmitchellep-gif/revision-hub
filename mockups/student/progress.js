@@ -137,6 +137,6 @@ window.Progress = (function () {
   });
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-progress]'); if (b) { all = !all; var y = scrollY, s = b.closest('.pg'), o = document.createElement('div'); o.innerHTML = ideas(topic); s.replaceWith(o.firstChild); document.querySelector('[data-progress]').focus({ preventScroll: true }); if (all) scrollTo(0, y); } else if (e.target.closest('[data-rate],[data-act],.veil,.drawer')) setTimeout(log, 50); });
   var topic = 0;
-  addEventListener('DOMContentLoaded', log); addEventListener('hashchange', log);
+  addEventListener('cosmos-ready', log); addEventListener('hashchange', log);
   return { body: function (t) { if (t !== topic) all = false; topic = t; return body(t); }, reached: reached, log: log };
 })();

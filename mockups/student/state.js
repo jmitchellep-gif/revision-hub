@@ -145,6 +145,8 @@ window.Stu = (function () {
     return { name: l.name, url: '../lightkeeper/sims/' + (l.file || m.file) + '?route=' + LK_ROUTE + '#sim=' + l.sim + '&mode=explore&from=' + s };
   }
   /** Where a star's check is, if it is in a simulation (John, 24 Dec): null for one whose simulation has no test of its own, one that is strong, or one ready for a quick check. */
+  /** The address of the lab where a key idea is learned (John, 24 Dec: one place to learn), or null for a lesson that is on this website's own pages. */
+  function learnLab(s) { return /^S5[35]$/.test(s) && lab(s) ? lab(s).url.replace('mode=explore', 'mode=learn') : null; }
   function labFirst(s) { var L = life()[s]; return L.stage < 3 && !L.quick && (window.COSMOS_LAB_TESTS || []).indexOf(s) >= 0 ? lab(s) : null; }
   /** The quiz to offer on some stars, best first, after flashcards or notes: a quick check on the ones ready for one, or else the first check not taken yet. Null if there is nothing to gain today. */
   function offer(l) {
@@ -249,7 +251,7 @@ window.Stu = (function () {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
     save: save, life: life, latest: latest, lastCheck: lastCheck, lastQuiz: lastQuiz, lastTest: lastTest, offer: offer, then: then, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
     examYear: examYear, examYears: examYears, yearGroup: yearGroup, examPapers: examPapers, examWait: examWait, examDate: examDate, setExamYear: function (y) { mine.examYear = y; keepYear(); save(); },
-    learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, begin: begin, improve: improve, checkLength: checkLength, lab: lab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, sittings: sittings, minutes: minutes, paperMins: paperMins, load: load, LEARN: LEARN,
+    learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, begin: begin, improve: improve, checkLength: checkLength, lab: lab, learnLab: learnLab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, sittings: sittings, minutes: minutes, paperMins: paperMins, load: load, LEARN: LEARN,
     setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); mine.examYear = null; keepYear(); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); localStorage.removeItem('cs-run-' + id); localStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
   };
 })();

@@ -11,7 +11,8 @@ window.GalaxyMap = (function () {
   var IW = 1344, IH = 756, CORE = [672, 368];
   var PLATE = new Image(), ready = false, last = null;
   PLATE.onload = function () { ready = true; if (last) draw.apply(null, last); };
-  PLATE.src = HERE + '../lightkeeper/img/plate-lit.jpg';
+  function plate() { if (!PLATE.src) PLATE.src = HERE + '../lightkeeper/img/plate-lit.webp'; }     // fetched when the Map is opened, or once the page has been open a little while
+  setTimeout(plate, 4000);
   var ARMS = window.LK_LAYOUT ? LK_LAYOUT.ARMS : [], XYC = {};
   /* every key idea's spot in its own painted arm (galaxy-layout.js, the same spots as the other galaxy views; Physics-only ideas are fitted in
      between). The arms' innermost ideas then step a little further out from the centre, so the core's 15 stars have room for their own small
@@ -60,7 +61,7 @@ window.GalaxyMap = (function () {
     return [['strong', false, w], ['started', false, 'Started'], ['none', false, 'Not started'], ['strong', true, 'To review']].map(function (r) { return k(r[0], r[1], r[2]); }).join('');
   }
 
-  function draw(box, view, data) {
+  function draw(box, view, data) { plate();
     last = [box, view, data];
     var W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
     var root = box.querySelector('.gm'); if (!root) { root = document.createElement('div'); root.className = 'gm'; root.innerHTML = '<canvas></canvas><div class="gm-o"></div>'; box.appendChild(root); }

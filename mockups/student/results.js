@@ -201,6 +201,6 @@ window.Results = (function () {
   function find() { var r = document.querySelector('.r-rt[aria-current]'), b = r && (r.querySelector('[aria-checked=true]') || r.querySelector('[data-rate]')); if (b) { r.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); }
     var o = document.querySelector('button.r-rw[aria-expanded=true]'); if (o) { o.parentNode.scrollIntoView({ block: 'nearest' }); if (!went) o.focus({ preventScroll: true }); } }
   addEventListener('hashchange', function () { if (!/^#results/.test(location.hash)) return; var a = went && document.querySelector(went === '.r-pk' ? '.r-pk select' : went + ' [aria-current]'); if (a) a.focus({ preventScroll: true }); find(); went = ''; });
-  addEventListener('DOMContentLoaded', find);
+  addEventListener('cosmos-drawn', find);
   return { page: page, coreExams: coreExams };
 })();
