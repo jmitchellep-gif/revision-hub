@@ -83,7 +83,9 @@ window.Plan = (function () {
 
   /* ---- today's session ---- */
   var KIND = { check: ['Check'], review: ['Review'], mixed: ['Review'], learn: ['Learn'], improve: ['Improve'], practise: ['Practise'], diagnostic: ['Diagnostic'], rate: ['Rate'], exam: ['Exam questions'], lab: [window.Resources || window.COSMOS_DASHBOARD ? 'Simulation' : 'Lab'], rest: ['Break'], end: ['Finish'], paper: ['Timed test'] };
-  if (window.COSMOS_DASHBOARD) { KIND.exam = ['Exam questions and review']; KIND.end = ['Review confidence']; KIND.diagnostic = ['Diagnostic test']; }     // the same words as Home
+  if (window.COSMOS_DASHBOARD) { KIND.exam = ['Exam questions and review']; KIND.end = ['Review confidence']; KIND.diagnostic = ['Diagnostic test']; KIND.check = ['Quiz']; }     // the same words as Home
+  /** A step's kind in words. A simulation on one key idea ends with that idea's quiz, so it says so; and a lesson done again after a low score is not a new one. */
+  function kind(s) { return s.again ? 'Go back over' : NEW && s.k === 'lab' && s.star ? 'Simulation and quiz' : KIND[s.k][0]; }
   function tested(k) { return k === 'check' || k === 'review' || k === 'mixed'; }
   function item(t) {
     var s = t.star, k = t.kind === 'confirm' ? 'check' : t.kind, n = t.name || (k === 'lab' && s ? t.title : k === 'improve' ? S.point(t.run.pt) : s ? S.name(s) : S.TOPICS[t.t]);
@@ -121,6 +123,8 @@ window.Plan = (function () {
     return e ? { name: e.p, d: e.d, t: 0 } : null;
   }
   /** Has this student answered anything yet? If not, the page asks what they are studying. */
+  /** A new student who hasn't said what they are studying, and has no test to revise for. */
+  function choosing() { return blank() && S.mine.topic == null && !(NEW && window.TestPlan && TestPlan.current()); }
   function blank() { return !S.base.results.length && !S.mine.results.length; }
   /** The test today's plan is for: the next one, unless the student has chosen to do another topic since. */
   function following() { var T = NEW && window.TestPlan && TestPlan.current(), a = S.mine.away; return T && !(a && a.id === T.id && a.day === iso(midnight())) ? T : null; }
@@ -157,7 +161,7 @@ window.Plan = (function () {
   /** The core skill that needs work most, as one step: a review that is due, then the lowest check, then the first not tried. It opens on the skills pages. */
   function coreStep() {
     var x = window.Dash && Dash.corePick([].concat.apply([], [1, 2, 3, 4].map(function (k) { return Dash.skill(k).ideas; }))); if (!x) return null; var c = Dash.CORE[x.id];
-    var o = item({ kind: x.due ? 'review' : x.learn ? 'learn' : 'check', m: x.learn ? 5 : 10, title: c.n, name: c.n, why: x.due ? 'Due for review' : x.quiz ? 'Your last check was ' + x.quiz.got + '/' + x.quiz.of : 'No quiz yet', href: Dash.coreUrl(x.id, !x.learn) }); o.key += x.id; o.core = 1; return o;
+    var o = item({ kind: x.due ? 'review' : x.learn ? 'learn' : 'check', m: x.learn ? 5 : 10, title: c.n, name: c.n, why: x.due ? 'Due for review' : x.quiz ? 'Your last quiz was ' + x.quiz.got + '/' + x.quiz.of : 'No quiz yet', href: Dash.coreUrl(x.id, !x.learn) }); o.key += x.id; o.core = 1; return o;
   }
   /** Key ideas to work on, best first, each as the steps it needs: [improve or learn, check], or just a check. */
   function blocksFor(t) {
@@ -221,7 +225,7 @@ window.Plan = (function () {
     if (seq.length && seq[seq.length - 1].k === 'rest') seq.pop();
     seq.push({ k: 'end', m: Math.min(5, end + room), name: '', title: 'Finish' }); return seq;
   }
-  function labStep(l) { var d = (S.base.labs || {})[l.t]; return { kind: 'lab', t: l.t, title: l.n, name: l.n, why: d ? 'Your last lab check was ' + d[0] + '/' + d[1] : 'Not tried yet', href: '../lightkeeper/sims/' + l.f + '?route=' + LK_ROUTE }; }
+  function labStep(l) { var d = (S.base.labs || {})[l.t]; return { kind: 'lab', t: l.t, title: l.n, name: l.n, why: d ? 'Your last quiz in it was ' + d[0] + '/' + d[1] : 'Not tried yet', href: '../lightkeeper/sims/' + l.f + '?route=' + LK_ROUTE }; }
   /** A test of the whole topic, where there is one and the topic has few answers so far. */
   function diagnostic(t) { var d = t && window.Diagnostic && Diagnostic.info && S.topic(t).exam.state !== 'judged' && Diagnostic.info(t); return d ? item({ kind: 'diagnostic', t: t, m: d.m, title: 'Diagnostic test on ' + S.TOPICS[t], name: S.TOPICS[t], why: d.open ? 'You have started this' : 'Not enough answers yet to suggest what to work on', run: d.run }) : null; }
   /** Today's plan: the suggestion, or the student's own version of it until they pick a time again or finish more work. */
@@ -244,7 +248,7 @@ window.Plan = (function () {
   /** Keep a whole new version of today's plan, from the dashboard's Edit plan. */
   function keep(seq, say, t) { keep1(say); if (t != null && t !== topicNow()) putTopic(t); S.mine.own = { day: iso(midnight()), len: length(), n: S.mine.results.length, t: topicNow(), at: Date.now(), seq: tidy(seq) }; S.save(); redraw(); toast(say, true); }
   /** A step in words, for the one line that says what changed. */
-  function said(s) { return s.k === 'rest' ? 'the break' : ({ check: 'the check on ', review: 'the review of ', mixed: 'the review of ', learn: 'the lesson on ', improve: 'work on ', paper: 'the timed test, ', practise: 'practice on ', rate: 'rating ', diagnostic: 'the diagnostic test on ', lab: 'the ', exam: 'exam questions on ' }[s.k] || '') + s.name; }
+  function said(s) { return s.again ? 'going back over ' + s.name : s.k === 'rest' ? 'the break' : ({ check: 'the quiz on ', review: 'the review of ', mixed: 'the review of ', learn: 'the lesson on ', improve: 'work on ', paper: 'the timed test, ', practise: 'practice on ', rate: 'rating ', diagnostic: 'the diagnostic test on ', lab: 'the ', exam: 'exam questions on ' }[s.k] || '') + s.name; }
   function total(seq) { return seq.reduce(function (n, s) { return n + s.m; }, 0); }
   /** Change today's plan. Breaks that no longer sit between two steps go. */
   function edit(say, fn) {
@@ -274,10 +278,10 @@ window.Plan = (function () {
   /** Why this order, saying only what is true of this session. */
   function reasons(seq) {
     var out = [], near = soon(), ex = seq.filter(function (s) { return s.k === 'exam'; }), T = topicNow();
-    function pair(k) { return seq.some(function (s, i) { return s.k === k && seq[i + 1].k === 'check' && seq[i + 1].star === s.star; }); }
+    function pair(k) { return seq.some(function (s, i) { return s.k === k && (seq[i + 1].k === 'check' || seq[i + 1].k === 'lab') && seq[i + 1].star === s.star; }); }
     if (near && 2 * total(ex) > total(seq) && (!near.t || !T || T === near.t)) out.push('Your ' + near.name + ' is on ' + day(fromIso(near.d)) + ', so exam questions get the most time.');
     if (/mixed|review/.test(seq[0].k)) out.push('Remembering something from before is a good way to start, and it keeps it in your memory.');
-    if (pair('learn')) out.push('A check straight after a lesson shows what you understood.');
+    if (pair('learn')) out.push('A quiz straight after a lesson shows what you understood.');
     if (ex.some(function (e) { return seq.slice(0, seq.indexOf(e)).some(function (s) { return s.star === e.star; }); })) out.push('Exam questions on the same idea show whether you can use it.');
     if (seq.some(function (s) { return s.k === 'rest'; })) out.push('A short break helps you concentrate.');
     return out.length ? out : [isOwn() ? 'You chose this order.' : 'The step that helps you most comes first.'];
@@ -287,7 +291,7 @@ window.Plan = (function () {
   function begins() { return Math.ceil(nowMin() / 5) * 5; }
   function live() { var s = S.mine.session; return s && (s.day === iso(midnight()) || Date.now() - s.t0 < 4 * 3600000) ? s : null; }     // a session begun before midnight carries on after it
   function gold(act, word) { return '<button class="gold" data-pl="' + act + '"><span>' + word + '</span>' + I('arrow') + '</button>'; }
-  function sentence(s) { var g = live(), d = g && g.did[g.did.length - 1]; return s.k === 'rest' ? 'Up next: ' + g.steps[g.i + 1].title : why(s, d) || ''; }
+  function sentence(s) { var g = live(), d = g && g.did[g.did.length - 1], r = g && s.opened && labScore(g, s); if (r) return 'Quiz: ' + r.got + '/' + r.of; return s.k === 'rest' ? 'Up next: ' + g.steps[g.i + 1].title : why(s, d) || ''; }
   function first(s, label, times, btn, act, extra) {
     return '<div class="now1"><div class="pp">' + (s.k === 'rest' || s.core ? '<span class="cup">' + I(s.core ? 'skill' : 'cup') + '</span>' : s.t ? Art.picture(s.star, s.t) : Art.picture(s.run.stars[0], S.by[s.run.stars[0]].t)) + '</div><div class="pwh"><p class="lab">' + label + '</p><h2>' + esc(s.title) + '</h2><p class="why">' + esc(sentence(s)) + '</p><p class="tm">' + I('clock') + times + '</p>' + gold(act, btn) + (extra || '') + '</div></div>';
   }
@@ -295,12 +299,12 @@ window.Plan = (function () {
     var g = live(); if (g) return going(g);
     var len = length(), seq = plan(), sum = total(seq), t0 = begins(), own = LENS.indexOf(len) < 0;
     var ask = '<div class="ask"><h1 id="howlong">How long have you got?</h1><div class="lens" role="radiogroup" aria-labelledby="howlong">' + LENS.map(function (m) { var on = m === len && !other; return '<button role="radio" aria-checked="' + on + '" data-pl="len" data-n="' + m + '">' + (on && !NEW ? I('tick') : '') + (NEW && m === 60 ? '1 hour' : dur(m)) + '</button>'; }).join('') +
-      (other ? '<span class="oth"><input id="mins" inputmode="numeric" aria-label="Minutes" placeholder="Minutes" value="' + (own ? len : '') + '"><button class="blue" data-pl="mins">Done</button></span>' : '<button role="radio" aria-checked="' + own + '" data-pl="other">' + (own ? (NEW ? '' : I('tick')) + dur(len) : 'Other') + '</button>') + '</div>' + (other ? '<p class="err" role="alert"></p>' : '') + (blank() && S.mine.topic == null ? '' : '<label class="tpc"><span>Topic</span><select id="tpc">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (t) { return '<option value="' + t + '"' + (t === topicNow() ? ' selected' : '') + '>' + (t ? S.TOPICS[t] : 'Any topic') + '</option>'; }).join('') + '</select></label>') + '</div>';
-    if (blank() && S.mine.topic == null) return ask + '<div class="tt2"><div class="pln studying"><h2>What are you studying?</h2><div class="tps">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (t) { return '<button data-pl="topic" data-n="' + t + '">' + Art.topic(t) + '<span>' + S.TOPICS[t] + '</span></button>'; }).join('') + '</div><button class="quiet" data-pl="topic" data-n="0">Not sure</button></div>' + mine() + '</div>';
+      (other ? '<span class="oth"><input id="mins" inputmode="numeric" aria-label="Minutes" placeholder="Minutes" value="' + (own ? len : '') + '"><button class="blue" data-pl="mins">Done</button></span>' : '<button role="radio" aria-checked="' + own + '" data-pl="other">' + (own ? (NEW ? '' : I('tick')) + dur(len) : 'Other') + '</button>') + '</div>' + (other ? '<p class="err" role="alert"></p>' : '') + (choosing() ? '' : '<label class="tpc"><span>Topic</span><select id="tpc">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (t) { return '<option value="' + t + '"' + (t === topicNow() ? ' selected' : '') + '>' + (t ? S.TOPICS[t] : 'Any topic') + '</option>'; }).join('') + '</select></label>') + '</div>';
+    if (choosing()) return ask + '<div class="tt2"><div class="pln studying"><h2>What are you studying?</h2><div class="tps">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (t) { return '<button data-pl="topic" data-n="' + t + '">' + Art.topic(t) + '<span>' + S.TOPICS[t] + '</span></button>'; }).join('') + '</div><button class="quiet" data-pl="topic" data-n="0">Not sure</button></div>' + mine() + '</div>';
     var none = seq[0].k === 'end';
     return ask + '<div class="tt2"><div class="go1">' + (none ? '' : '<b class="clk">' + hm(t0) + ' to ' + hm(t0 + sum) + '</b><p class="why">' + (sum === 60 ? '1 hour' : sum > 60 ? dur(sum) : sum + ' minutes') + '</p>' + gold('start', 'Start')) + '</div>' +
       '<div class="pln">' + (none ? '<div class="nowt"><p>Nothing in this session</p></div>' : '<div class="tbl" role="table"><div class="tl th" role="row"><span role="columnheader">Time</span><span role="columnheader">Activity</span><span role="columnheader">Topic</span><span role="columnheader">Length</span></div>' +
-      seq.map(function (s, i) { var c = '<span role="cell" class="t">' + hm(t0 + s.at) + '</span><b role="cell">' + KIND[s.k][0] + '</b><span role="cell" class="nm1">' + (s.k === 'rest' ? I('cup') : s.core ? I('skill') : s.t ? Art.topic(s.t) : s.k === 'mixed' ? Art.stage({ fading: true }) : '') + '<i>' + esc(s.k === 'end' ? (none ? '' : 'How confident are you now?') : s.name) + (why(s, seq[i - 1]) && s.k !== 'rest' && !(NEW && s.k === 'lab' && s.star) ? '<small>' + esc(why(s, seq[i - 1])) + '</small>' : '') + '</i></span><span role="cell" class="m">' + (NEW && s.k === 'end' && !s.m ? 'Optional' : s.m + ' min') + '</span>';
+      seq.map(function (s, i) { var c = '<span role="cell" class="t">' + hm(t0 + s.at) + '</span><b role="cell">' + kind(s) + '</b><span role="cell" class="nm1">' + (s.k === 'rest' ? I('cup') : s.core ? I('skill') : s.t ? Art.topic(s.t) : s.k === 'mixed' ? Art.stage({ fading: true }) : '') + '<i>' + esc(s.k === 'end' ? (none ? '' : 'How confident are you now?') : s.name) + (why(s, seq[i - 1]) && s.k !== 'rest' ? '<small>' + esc(why(s, seq[i - 1])) + '</small>' : '') + '</i></span><span role="cell" class="m">' + (NEW && s.k === 'end' && !s.m ? 'Optional' : s.m + ' min') + '</span>';
         return s.k !== 'end' ? '<button role="row" class="tl" data-pl="row" data-n="' + i + '">' + c + '</button>' : '<div role="row" class="tl fin1">' + c + '</div>'; }).join('') + '</div>') +
       '<div class="pf1">' + (none ? '' : '<button class="quiet" data-pl="why">Why this order?</button>') + (NEW ? none ? '' : '<button class="quiet" data-dash="edit">Edit plan</button>' : S.mine.own && seq.length && isOwn() ? '<button class="quiet" data-pl="again">Suggest again</button>' : '') + '<span class="gap"></span>' + backs() + '</div></div>' +
       mine() + '</div>';
@@ -337,7 +341,7 @@ window.Plan = (function () {
   /** The result page asks this once for each finished set: was it the session's step? */
   function after(r) {
     var g = live(), s = g && step(g); if (!s || g.seen === r.t || r.t < g.t0) return; g.seen = r.t;
-    if (s.run && r.type === s.run.type && (r.star || '') === (s.run.star || '') && (r.pt || '') === (s.run.pt || '') && (s.k !== 'diagnostic' || r.topic === s.run.t)) { g.did.push({ k: s.k, star: s.star, stars: s.run.stars, name: s.name, got: r.got, of: r.of }); g.i++; adapt(g, s, r); }
+    if (s.run && r.type === s.run.type && (r.star || '') === (s.run.star || '') && (r.pt || '') === (s.run.pt || '') && (s.k !== 'diagnostic' || r.topic === s.run.t)) { g.did.push({ k: s.k, star: s.star, stars: s.run.stars, name: s.name, again: s.again, got: r.got, of: r.of }); g.i++; adapt(g, s, r); }
     else g.did.push({ k: r.type, star: r.star, stars: r.stars, name: r.type === 'diagnostic' ? S.TOPICS[r.topic] : r.type === 'improve' ? S.point(r.pt) : r.star ? S.name(r.star) : '', got: r.got, of: r.of });     // extra work, such as an improving page, is listed too
     S.save();
   }
@@ -349,6 +353,16 @@ window.Plan = (function () {
       g.steps = g.steps.filter(function (x, i) { return i < g.i || x.k !== 'rest' || i > g.i && g.steps[i - 1].k !== 'rest' && g.steps[i + 1].k !== 'end'; }); S.save();
     }
     return true;
+  }
+  /** The newest score on the quiz in this step's simulation, from this session, or undefined. */
+  function labScore(g, s) { return s.k === 'lab' && s.star ? S.onStar(s.star).filter(function (r) { return r.kind === 'Lab check' && r.t >= g.t0; }).pop() : undefined; }
+  function low(d) { return d.of && 100 * d.got / d.of < S.RULES.open; }
+  /** A low score on the quiz in a simulation: go back over the idea next, on a point that was missed if some of it was right, and leave its exam questions for another day. */
+  function backOver(g, s, r) {
+    var pt = r.got && (r.miss || [])[0], x = item(pt ? S.improve({ star: s.star, pt: pt, lost: 1, of: 1, missed: [], t: r.t }) : S.task('learn', s.star));
+    x.again = 1; x.title = 'Go back over ' + (pt ? S.point(pt).replace(/^[A-Z](?=[a-z])/, function (a) { return a.toLowerCase(); }) : S.name(s.star)); x.why = 'You got ' + r.got + '/' + r.of + ' on the quiz';
+    g.steps = g.steps.filter(function (y, i) { return i < g.i || !(y.k === 'exam' && y.star === s.star); }); g.steps.splice(g.i, 0, x);
+    g.steps = g.steps.filter(function (y, i) { return i <= g.i || y.k !== 'rest' || g.steps[i - 1].k !== 'rest' && g.steps[i + 1].k !== 'end'; });
   }
   /** A check that went badly: the point that lost most marks comes before the exam questions on the same idea, inside the same time. */
   function adapt(g, s, r) {
@@ -374,7 +388,7 @@ window.Plan = (function () {
     if (!g.kept) { g.kept = 1; finished(g); if (NEW) { var k = iso(new Date(g.t0)), l = S.mine.sessions = S.mine.sessions || []; if (l.indexOf(k) < 0) { l.push(k); S.save(); } } }
     if (NEW) g.did.forEach(function (d) { if (d.k === 'exam') S.onStar(d.star).forEach(function (r) { if (r.kind === 'Exam question' && r.t >= g.t0) { d.sum = d.sum || [0, 0]; d.sum[0] += r.got; d.sum[1] += r.of; } }); if (d.sum) { d.got = d.sum[0]; d.of = d.sum[1]; delete d.sum; } });
     var L = S.life(), seen = {}, did = g.did, st = [].concat.apply([], did.map(function (d) { return d.stars || (d.star ? [d.star] : []); })).filter(function (s) { return !seen[s] && (seen[s] = 1); });
-    return '<div class="fin"><h1>' + (g.ended ? 'Session ended' : NEW ? 'Today\'s session' : 'Session finished') + '</h1><div class="fg"><ul class="didl">' + did.map(function (d) { return '<li>' + I('tick') + '<b>' + KIND[d.k][0] + '</b><span>' + esc(d.name) + '</span><span class="m">' + (d.of ? d.got + '/' + d.of : '') + '</span></li>'; }).join('') + '</ul>' +
+    return '<div class="fin"><h1>' + (g.ended ? 'Session ended' : NEW ? 'Today\'s session' : 'Session finished') + '</h1><div class="fg"><ul class="didl">' + did.map(function (d) { return '<li>' + (low(d) || d.none ? '<i class="todo"></i>' : I('tick')) + '<b>' + kind(d) + '</b><span>' + esc(d.name) + '</span><span class="m">' + (d.of ? d.got + '/' + d.of : d.none ? 'No quiz' : '') + '</span></li>'; }).join('') + '</ul>' +
       (st.length && !window.Dash ? '<div><h2>How confident are you now?</h2>' + st.slice(0, 6).map(function (x) { return '<div class="rr"><b>' + esc(S.name(x)) + '</b>' + Pages.rate(L[x].level, x, true) + '</div>'; }).join('') + '</div>' : '') + '</div><div class="end">' + (st.length && window.Dash ? '<button class="line" data-dash="confidence">Review confidence</button>' : '') + '<button class="blue" data-pl="close">' + (NEW ? 'Finish session' : 'Done') + '</button></div></div>';
   }
 
@@ -392,15 +406,18 @@ window.Plan = (function () {
     if (!NEW) return ''; var k = iso(d);
     return P().exams.filter(function (e) { return e.d === k; }).map(function (e) { return '<button class="blk tst" data-pl="exam" data-id="' + e.id + '"><b>Exam</b><span>' + esc(paper(e)) + '</span></button>'; }).concat(S.tests().filter(function (T) { return T.date === k; }).map(function (T) { return '<button class="blk tst" data-test="open" data-id="' + T.id + '"><b>Test</b><span>' + esc(S.TOPICS[T.topic] || 'Physics') + '</span></button>'; })).join('');
   }
+  /** The sessions still to come in the plans for tests, by day: { date: [the test, minutes] }. */
+  function sessions() { var o = {}; if (NEW && window.TestPlan) S.tests().forEach(function (T) { if (T.days > 0) TestPlan.plan(T).days.forEach(function (x) { o[x.d] = [T, TestPlan.fills(x)]; }); }); return o; }
   function myWeek() {
+    var due = week < 0 ? {} : sessions();
     var a = monday(week), all = blocks(week), m = iso(a), e = firstExam(), T = NEW && S.test(); if (T && e && e.d < T.date) T = null;
     return '<div class="wkb"><button class="line sqb" data-pl="wk" data-n="-1" aria-label="Week before">' + I('back') + '</button><h1>' + span(week) + '</h1><button class="line sqb" data-pl="wk" data-n="1" aria-label="Week after">' + I('go') + '</button>' + (week ? '<button class="line" data-pl="wk" data-n="0">This week</button>' : '') + '<span class="gap"></span>' + backs() + '<button class="line" data-pl="add" data-d="' + (week ? 0 : dayNo()) + '">' + I('plus') + 'Add block</button><button class="gold" data-pl="fill"' + (week < 0 ? ' disabled' : '') + '><span>Fill my week</span></button></div>' +
       '<div class="dsel" role="radiogroup" aria-label="Day">' + DAYS.map(function (d, i) { return '<button role="radio" aria-checked="' + (i === sel) + '" data-pl="day" data-n="' + i + '">' + d + '<b>' + plus(a, i).getDate() + '</b></button>'; }).join('') + '</div>' +
       '<div class="wk">' + DAYS.map(function (d, i) {
-        var now = !week && i === dayNo();
+        var now = !week && i === dayNo(), x = due[iso(plus(a, i))], at = x && all.filter(function (b) { return b.d === i && b.sj === 'phys' && !isPast(b, week); })[0], says = x && '<span class="tses">' + esc(TestPlan.topicName(x[0].topic)) + ' revision, <span class="nw">' + dur(x[1]) + '</span></span>';     // on a day with a physics block the session is in it
         return '<section class="dy' + (now ? ' now' : '') + (i === sel ? ' sel' : '') + '" data-day="' + i + '"><h2>' + d + ' ' + plus(a, i).getDate() + (now ? '<span>Today</span>' : '') + '</h2>' + dayTests(plus(a, i)) + all.filter(function (b) { return b.d === i; }).map(function (b) {
           var st = mark(b);
-          return '<button class="blk sj-' + b.sj + (isPast(b, week) ? ' was' : '') + '" data-pl="edit" data-id="' + b.id + '"><b>' + subj(b.sj) + '</b><span>' + hm(b.s) + '–' + hm(b.s + b.len) + '</span>' + (st ? '<span class="st">' + I(st === 'done' ? 'tick' : 'minus') + (st === 'done' ? 'Done' : 'Missed') + '</span>' : '') + '</button>'; }).join('') +
+          return '<button class="blk sj-' + b.sj + (isPast(b, week) ? ' was' : '') + '" data-pl="edit" data-id="' + b.id + '"><b>' + subj(b.sj) + '</b><span>' + hm(b.s) + '–' + hm(b.s + b.len) + '</span>' + (b === at ? says : '') + (st ? '<span class="st">' + I(st === 'done' ? 'tick' : 'minus') + (st === 'done' ? 'Done' : 'Missed') + '</span>' : '') + '</button>'; }).join('') + (x && !at ? '<button class="blk sj-phys" data-test="open" data-id="' + x[0].id + '"><b>' + subj('phys') + '</b>' + says + '</button>' : '') +
           '<button class="add" data-pl="add" data-d="' + i + '" aria-label="Add a block on ' + d + '">' + I('plus') + '</button></section>'; }).join('') + '</div>' +
       '<div class="wkf"><button class="quiet" data-pl="hours">Weekly hours' + I('go') + '</button>' + (T ? '<button class="ex1" data-test="open" data-id="' + T.id + '"><b>Next test</b><span>' + esc(TestPlan.name(T)) + ' · ' + day(fromIso(T.date)) + '</span>' + I('go') + '</button>' : e ? '<button class="ex1" data-pl="exam" data-id="' + e.id + '"><b>First exam</b><span>' + esc(paper(e)) + ' · ' + day(fromIso(e.d)) + '</span>' + I('go') + '</button>' : '') + '</div>';
   }
@@ -495,14 +512,14 @@ window.Plan = (function () {
 
   /* ---- drag a block to another day: it lands in the first free gap at or after where it is dropped ---- */
   var drag = null, justDragged = false;
-  document.addEventListener('pointerdown', function (e) { var b = e.target.closest('.blk:not(.was)'); if (!b || e.button || innerWidth <= 760 || e.pointerType === 'touch') return; drag = { el: b, b: find(b.dataset.id), x: e.clientX, y: e.clientY }; });
+  document.addEventListener('pointerdown', function (e) { var b = e.target.closest('.blk[data-pl=edit]:not(.was)'); if (!b || e.button || innerWidth <= 760 || e.pointerType === 'touch') return; drag = { el: b, b: find(b.dataset.id), x: e.clientX, y: e.clientY }; });
   document.addEventListener('pointermove', function (e) {
     if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.on && Math.abs(dx) + Math.abs(dy) < 8) return;
     drag.on = true; document.body.classList.add('dragging'); drag.el.classList.add('lift'); drag.el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
     var col = [].filter.call(document.querySelectorAll('.dy'), function (c) { var r = c.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right; })[0], old = $('.drop'); if (old) old.remove(); drag.to = null; if (!col) return;
-    var d = +col.dataset.day, above = [].filter.call(col.querySelectorAll('.blk:not(.lift)'), function (x) { var r = x.getBoundingClientRect(); return r.top + r.height / 2 < e.clientY; }).pop(), a = above && find(above.dataset.id), s = slot(d, drag.b.len, drag.b.id, week, a ? a.s + a.len : 0);
+    var d = +col.dataset.day, above = [].filter.call(col.querySelectorAll('.blk[data-pl=edit]:not(.lift)'), function (x) { var r = x.getBoundingClientRect(); return r.top + r.height / 2 < e.clientY; }).pop(), a = above && find(above.dataset.id), s = slot(d, drag.b.len, drag.b.id, week, a ? a.s + a.len : 0);
     if (s == null) s = slot(d, drag.b.len, drag.b.id, week);
-    var after = [].filter.call(col.querySelectorAll('.blk:not(.lift)'), function (x) { return s != null && find(x.dataset.id).s < s; }).pop() || col.querySelector('h2');
+    var after = [].filter.call(col.querySelectorAll('.blk[data-pl=edit]:not(.lift)'), function (x) { return s != null && find(x.dataset.id).s < s; }).pop() || col.querySelector('h2');
     after.insertAdjacentHTML('afterend', '<div class="drop' + (s == null ? ' no' : '') + '">' + (s == null ? 'No free time' : hm(s) + '–' + hm(s + drag.b.len)) + '</div>'); if (s != null) drag.to = { d: d, s: s };
   });
   var dr = null;     // a line of today's plan, dragged up or down
@@ -538,7 +555,7 @@ window.Plan = (function () {
     unskip: function () { var g = S.mine.session; if (g && g.kept && S.mine.done) delete S.mine.done[g.kept]; S.mine.session = JSON.parse(kept); S.save(); redraw(); toast('Undone'); }, close: function () { S.mine.session = null; S.save(); location.hash = '#home'; },
     why: function () { Pages.pop('Why this order?', '<ul class="plain why3">' + reasons(plan()).map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>'); },
     past: function () { var g = live(); g.i++; S.save(); go(); },
-    did: function () { var o = $('.toast'); if (o) o.remove(); var g = live(), s = step(g); g.did.push({ k: s.k, star: s.star, name: s.name }); if (s.k === 'paper') TestPlan.sat(); g.i++; S.save(); redraw(); },
+    did: function () { var o = $('.toast'); if (o) o.remove(); var g = live(), s = step(g); g.did.push({ k: s.k, star: s.star, name: s.name, again: s.again }); if (s.k === 'paper') TestPlan.sat(); g.i++; var d = g.did[g.did.length - 1], r = labScore(g, s); if (r) { d.got = r.got; d.of = r.of; if (low(d)) backOver(g, s, r); } else if (NEW && s.k === 'lab' && s.star) d.none = 1; S.save(); redraw(); },
     row: function (d) { if (!justDragged) row(+d.n); }, leave: function () { var i = ed.row, s = plan()[i]; Pages.shut(); edit('Left out ' + said(s), function (q) { q.splice(i, 1); }); },
     mv: function (d) { var to = ed.row + +d.n; Pages.shut(); move(ed.row, to); document.querySelector('[data-pl=row][data-n="' + to + '"]').focus(); row(to); var b = document.querySelector('.pop [data-pl=mv][data-n="' + d.n + '"]'); if (!b.disabled) b.focus(); },
     swap: function (d) { var i = ed.row, x = ed.seq[+d.n]; Pages.shut(); edit('Swapped in ' + said(x), function (q) { swapIn(q, i, x); }); },
@@ -594,5 +611,5 @@ window.Plan = (function () {
     TestPlan.tell(); S.save(); redraw(); toast(say, true);
   }
   var kit = { item: item, perMark: perMark, DAYS: DAYS, P: P, iso: iso, fromIso: fromIso, midnight: midnight, plus: plus, day: day, dur: dur, blocksFor: blocksFor, examStars: examStars, exam: exam, reviews: reviews, diagnostic: diagnostic, marksOn: marksOn, changeTests: changeTests, remember: remember };     // for test-plan.js
-  return { kit: kit, following: following, lately: lately, rated: rated, draw: draw, after: after, stopped: stopped, next: next, go: go, live: live, build: build, plan: plan, isOwn: isOwn, keep: keep, length: length, blank: blank, topic: topicNow, setTopic: setTopic, size: size, marksOn: marksOn, perMark: perMark, others: others, swapIn: swapIn };
+  return { kind: kind, labScore: labScore, kit: kit, following: following, lately: lately, rated: rated, draw: draw, after: after, stopped: stopped, next: next, go: go, live: live, choosing: choosing, build: build, plan: plan, isOwn: isOwn, keep: keep, length: length, blank: blank, topic: topicNow, setTopic: setTopic, size: size, marksOn: marksOn, perMark: perMark, others: others, swapIn: swapIn };
 })();

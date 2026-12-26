@@ -88,18 +88,31 @@ window.Diagnostic = (function () {
     var l = S.tasks().filter(function (x) { return x.star && S.by[x.star].t === t && !x.resume; }); return l.length ? l.slice(0, 1) : [S.task('exam', S.starsOf(t)[0].id)];
   }
   function crumbs(t, star) { return '<a href="#' + (star ? 'diagnostic/' : 'topic/') + t + '">' + Art.topic(t) + (star ? 'Diagnostic result' : S.TOPICS[t]) + '</a>'; }
-  /** Every star tested, best first, with its score and its stage, then where to start. No overall score. */
+  /** The result in a sentence or two, without an overall score: what is known, then what comes next (outside review, 26 Dec: a page of 0/3 is no way to start). */
+  function summary(l, missed) {
+    var n = l.length, all = l.filter(function (r) { return r.got === r.of; }).length, some = l.filter(function (r) { return r.got && r.got < r.of; }).length, w = S.W.star(n), rest = missed ? ' You haven\u2019t answered questions on ' + (missed === 1 ? 'one more' : missed + ' more') + ' yet.' : '';
+    if (!all && !some) return ['Now you know where to start', (missed ? 'Take them one at a time.' : 'All ' + n + ' ' + w + ' are new to you or need another look. Take them one at a time.') + rest];
+    if (all === n) return [n === 1 ? 'You know this ' + w : 'You know all ' + n + ' ' + w + ' tested', 'You got every question right.' + rest];
+    if (some === n) return ['You know something about ' + (n === 1 ? 'this ' : 'all ' + n + ' ') + w + (n === 1 ? '' : ' tested'), 'You can build on that.' + rest];
+    return all ? ['You already know ' + all + ' of the ' + n + ' ' + w + ' tested', (some ? (some === 1 ? 'You know part of one more. ' : 'You know part of ' + some + ' more. ') : '') + (all + some < n || !some ? 'The rest is what to learn next.' : 'Build on ' + (some === 1 ? 'that.' : 'those.')) + rest]
+      : ['You know something about ' + some + ' of the ' + n + ' ' + w + ' tested', 'You can build on that.' + rest];
+  }
+  var shown = {};     // the topics whose list the student has opened or closed
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-dg]'); if (!b) return; shown[b.dataset.dg] = b.getAttribute('aria-expanded') !== 'true'; Pages.draw(); b = document.querySelector('[data-dg]'); if (b) b.focus(); });
+  /** What the test showed in words and where to start, with every star tested beside it, best first: its score and its stage. Nothing is hidden (John,
+      23 Dec), but the list waits for a press when most of it would be zeros. */
   function draw(t, parts) {
     var l = rows(t); if (!l.length) return null;
     var one = LK_STAR(location.hash.split('/')[2]), row = l.filter(function (r) { return r.star === one; })[0]; if (row) return answers(t, row, parts);
     var L = S.life(), n = next(t), a = n[0], on = Plan.next(), lit = l.some(function (r) { return L[r.star].stage > 1; });
     l = l.map(function (r, i) { return { r: r, i: i }; }).sort(function (x, y) { return y.r.got / y.r.of - x.r.got / x.r.of || x.i - y.i; });
-    var main = '<p class="lab">' + (S.start(t) ? 'Start here' : 'Next') + '</p><h2>' + esc(a.title) + '</h2><p class="why">' + [a.kind === 'learn' ? '' : a.why, a.len, a.pass].filter(Boolean).map(esc).join('<br>') + '</p>' + parts.gold(a) + '<div class="ors">' + n.slice(1).map(parts.other).join('') + '</div>';
-    var missed = stars(t).filter(function (s) { return !S.onStar(s).length; });     // a test submitted before these came up
+    var missed = stars(t).filter(function (s) { return !L[s].fading && !l.some(function (x) { return x.r.star === s; }); });     // a test submitted before these came up
+    var list = shown[t] != null ? shown[t] : 2 * l.filter(function (x) { return x.r.got; }).length >= l.length, say = summary(l.map(function (x) { return x.r; }), missed.length);
+    var main = '<div class="dsum"><h2>' + say[0] + '</h2><p>' + say[1] + '</p><button class="line" data-dg="' + t + '" aria-expanded="' + list + '">' + (list ? 'Hide' : 'See') + ' the ' + S.W.star(2) + I('down') + '</button></div><p class="lab">' + (S.start(t) ? 'Start here' : 'Next') + '</p><h2>' + esc(a.title) + '</h2><p class="why">' + [a.kind === 'learn' ? '' : a.why, a.len, a.pass].filter(Boolean).map(esc).join('<br>') + '</p>' + parts.gold(a);
     var side = '<h2 class="hl">Your ' + S.W.star(2) + '</h2><ul class="pts' + (l.length + missed.length > 4 ? ' two' : '') + '">' + l.map(function (x) {
       var s = x.r.star; return '<li><a href="#diagnostic/' + t + '/' + s + '">' + Art.stage(L[s]) + '<span><b>' + named(S.name(s)) + '</b><span>' + (L[s].stage || !S.story() ? [S.W.stage(L[s])] : []).concat(x.r.asked.length && x.r.asked.length < x.r.of ? '<span class="nw">' + (x.r.of - x.r.asked.length) + ' not answered</span>' : []).join(' · ') + '</span></span><b class="sc">' + x.r.got + '/' + x.r.of + '</b>' + I('go') + '</a></li>'; }).concat(missed.map(function (s) {
       return '<li><a href="#star/' + s + '">' + Art.stage(L[s]) + '<span><b>' + named(S.name(s)) + '</b><span>Not answered</span></span><b class="sc"></b>' + I('go') + '</a></li>'; })).join('') + '</ul>';
-    return parts.head('Diagnostic result', crumbs(t), '<span class="tag">Finished ' + S.when(l[0].r.t) + '</span>') + '<main class="wrap" id="main"><section class="panel result diag"><div class="dn"><div class="sd">' + side + '</div><div class="mn">' + main + '</div></div>' +
+    return parts.head('Diagnostic result', crumbs(t), '<span class="tag">Finished ' + S.when(l[0].r.t) + '</span>') + '<main class="wrap" id="main"><section class="panel result diag"><div class="dn' + (list ? '' : ' solo') + '">' + (list ? '<div class="sd">' + side + '</div>' : '') + '<div class="mn">' + main + '</div></div>' +
       '<div class="end">' + (S.story() && lit ? '<a class="quiet" href="#galaxy/' + t + '">See it in your galaxy' + I('go') + '</a>' : '') + '<a class="line" href="' + (on ? '#plan">Your session' : '#topic/' + t + '">Back to ' + S.TOPICS[t]) + '</a></div></section></main>';
   }
 

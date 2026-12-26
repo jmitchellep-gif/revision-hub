@@ -45,13 +45,17 @@ window.TestPlan = (function () {
   /** What there is to do on this test, best first. gaps = key ideas to learn or improve, each with its check. */
   function material(T) {
     var L = S.life(), ok = function (s) { return !(T.skip || []).length || T.skip.indexOf(s) < 0; }, all = K.blocksFor(T.topic).filter(function (b) { return ok(b[0].star); });
+    all = all.map(function (b) { var s = b[0].star; return b.length > 1 && b[0].k === 'learn' && !b[0].lost && S.mine.learned[s] && !L[s].tries ? b.slice(1) : b; });     // the lesson is done: only its quiz is left
     var gaps = all.filter(function (b) { return b.length > 1 || !(L[b[0].star].stage || L[b[0].star].tries || L[b[0].star].tested); });
     var secure = all.filter(function (b) { return gaps.indexOf(b) < 0; }), at = {}, weak = {}; S.STARS.forEach(function (x, i) { at[x.id] = i; }); gaps.forEach(function (b) { weak[b[0].star] = 1; });
     /* ideas already tried and found weak first, then new ones in the order they are taught, because later ones build on earlier ones */
     var isNew = function (b) { return !L[b[0].star].stage && !L[b[0].star].tries && !L[b[0].star].tested; }; gaps = gaps.filter(function (b) { return !isNew(b); }).concat(gaps.filter(isNew).sort(function (a, b) { return at[a[0].star] - at[b[0].star]; }));
     /* ideas to come back to: ones met once first, then the longest ago */
     var back = S.STARS.filter(function (x) { var l = L[x.id]; return (!T.topic || x.t === T.topic) && ok(x.id) && !weak[x.id] && l.tries && !l.full && !S.resting(x.id) && l.last < +K.midnight(); }).map(function (x) { return x.id; }).sort(function (a, b) { return (L[a].tries > 1) - (L[b].tries > 1) || L[a].last - L[b].last; });
-    return { gaps: gaps, secure: secure, back: back, exam: K.examStars(T.topic).filter(ok), ok: ok, L: L,
+    /* ideas tried before that aren't strong yet, or are due: each needs at least a review, a quiz or exam questions before the test */
+    var known = S.STARS.filter(function (x) { var l = L[x.id]; return (!T.topic || x.t === T.topic) && ok(x.id) && !weak[x.id] && (l.stage || l.tries || l.tested) && (l.stage < 3 || l.fading) && !S.resting(x.id) && !(l.last >= +K.midnight()); }).map(function (x) { return x.id; });
+    back = back.concat(known.filter(function (s) { return back.indexOf(s) < 0; }));
+    return { gaps: gaps, secure: secure, back: back, known: known, exam: K.examStars(T.topic).filter(ok), ok: ok, L: L,
       tried: S.STARS.filter(function (x) { return (!T.topic || x.t === T.topic) && ok(x.id) && (L[x.id].stage || L[x.id].tries || L[x.id].tested); }).length, of: S.STARS.filter(function (x) { return (!T.topic || x.t === T.topic) && ok(x.id); }).length };
   }
   function sum(l) { return l.reduce(function (n, x) { return n + x.m; }, 0); }
@@ -83,13 +87,16 @@ window.TestPlan = (function () {
   function marksOf(T, l) { return T.marks != null ? T.marks : suggest(T, l); }
 
   /** One session. st = what the sessions before it have used. i of n; the first is ready to start, the rest are what is expected.
-      st.tight: 0 there is time for everything, 1 shorter exam questions, 2 new ideas come before exam questions, except in every third session. The last session always has exam questions. */
+      st.tight: 0 there is time for everything, 1 shorter exam questions, 2 new ideas come before exam questions, except in every third session. The last session always has exam questions.
+      st.short: { idea: its lesson on its own } when there isn't time for a lesson and a quiz on every idea, or null for an idea whose lesson is done and whose quiz there is no time for.
+      st.cover: ideas tried before that no session so far comes back to are put in as reviews, ahead of more exam questions. */
   function session(T, M, st, len, i, n, sit, marks, fix) {
-    var end = len < FEW ? 0 : 3, room = len - end, seq = [], since = 0, breaks = len < 60 ? 0 : 1 + Math.floor((len - 60) / 40), now = !i, last = i === n - 1, tight = last ? 0 : st.tight === 2 && i % 3 === 2 ? 1 : st.tight;
-    function put(x) { seq.push(x); room -= x.m; since += x.m; }
+    var end = len < FEW ? 0 : 3, room = len - end, seq = [], since = 0, breaks = len < 60 ? 0 : 1 + Math.floor((len - 60) / 40), now = !i, last = i === n - 1, brief = st.short, tight = last && !brief ? 0 : st.tight === 2 && i % 3 === 2 && !brief ? 1 : st.tight;
+    function put(x) { seq.push(x); room -= x.m; since += x.m; (x.run && x.run.stars || x.ids || [x.star]).forEach(function (s) { if (s) st.seen[s] = 1; }); }
+    function unseen() { return st.cover ? M.known.filter(function (s) { return !st.seen[s]; }) : []; }
     function rest() { if (breaks && since >= 25 && room >= 15) { seq.push({ k: 'rest', m: 5, name: '', title: 'Break' }); room -= 5; since = 0; breaks--; } }
     function gap() {
-      for (var j = 0; j < M.gaps.length; j++) { var b = M.gaps[j], s = b[0].star; if (st.used[s] || st.out[s]) continue; if (sum(b) > room) { if (now && b[0].m <= room && !seq.length) { rest(); st.used[s] = 1; put(b[0]); return s; } if (!M.L[s].stage && !M.L[s].tries) return null; continue; }
+      for (var j = 0; j < M.gaps.length; j++) { var b = M.gaps[j], s = b[0].star; if (st.used[s] || st.out[s]) continue; if (brief && s in brief) { b = brief[s]; if (!b) continue; } if (sum(b) > room) { if (brief) continue; if (now && b[0].m <= room && !seq.length) { rest(); st.used[s] = 1; put(b[0]); return s; } if (!M.L[s].stage && !M.L[s].tries) return null; continue; }
         rest(); if (sum(b) > room) return null; b.forEach(put); st.used[s] = 1; st.met.unshift({ s: s, i: i }); return s; }
       return null;
     }
@@ -99,55 +106,77 @@ window.TestPlan = (function () {
     function checks() { for (var j = 0; j < M.secure.length; j++) { var b = M.secure[j]; if (!st.used[b[0].star] && sum(b) <= room) { rest(); if (sum(b) > room) return false; put(b[0]); st.used[b[0].star] = 1; return true; } } return false; }
 
     /* nothing known about the topic yet: its diagnostic test finds the gaps */
-    var d = now && T.topic && !(T.skip || []).length && 2 * M.tried < M.of && K.diagnostic(T.topic); if (d && (d.m > len && 3 * d.m > M.time || i === sit)) d = null;
+    var d = now && T.topic && !(T.skip || []).length && 2 * M.tried < M.of && K.diagnostic(T.topic); if (d && (d.m > len && 3 * d.m > M.time || brief && 4 * d.m > M.time || i === sit)) d = null;
     if (!now && st.diag && i !== sit) d = Object.assign({}, st.diag);     // a long one is paused and carried on over the next sessions
     if (d) { var whole = d.m; d.m = Math.min(whole, room); put(d); st.diag = whole > d.m ? Object.assign({}, d, { m: whole - d.m }) : null; if (st.diag && now) d.why = 'About ' + d.m + ' of ' + whole + ' questions today'; }
     /* something from before, first */
-    var most = len < FEW || len < 50 && last ? 1 : len < 50 ? 2 : 3, rev = null;
-    if (tight > 1) most = Math.min(most, len < 50 ? 1 : 2);
+    function review(l) {
+      st.met = st.met.filter(function (x) { return l.indexOf(x.s) < 0; }).concat(l.map(function (s) { return { s: s, i: i }; })); var n = l.length > 1 ? l.length + ' key ideas' : S.name(l[0]);
+      return now ? K.item({ kind: 'mixed', title: 'Review ' + n, name: n, m: 5 * l.length, why: l.length > 1 ? l.map(S.name).join(', ') : '', run: { type: 'mixed', stars: l } }) : { k: 'mixed', m: 5 * l.length, name: n, ids: l };
+    }
+    var most = len < FEW || len < 50 && last ? 1 : len < 50 ? 2 : 3;
+    if (tight > 1) most = Math.min(most, len < 50 || brief ? 1 : 2);
     if (i === sit) most = Math.min(most, Math.floor((room - need(marks)) / 5));
+    if (brief && len < FEW && M.gaps.some(function (b) { var s = b[0].star; return !st.used[s] && !st.out[s] && !(s in brief) && sum(b) <= room && sum(b) > room - 5; })) most = 0;     // a short session is one whole visit or a review, not half of each
+    var rev = null;
     if (room >= 13 && most > 0 && !d) {
       if (now) {
-        rev = K.reviews(most, T.topic, M.ok); var had = rev ? rev.run.stars || [rev.run.star] : [], l = had.concat(tight ? [] : M.back.filter(function (s) { return had.indexOf(s) < 0; })).slice(0, most);     // what is due, then what was met longest ago if there is time
-        if (l.length > had.length) rev = K.item({ kind: 'mixed', title: 'Review ' + (l.length > 1 ? l.length + ' key ideas' : S.name(l[0])), name: l.length > 1 ? l.length + ' key ideas' : S.name(l[0]), m: 5 * l.length, why: l.length > 1 ? l.map(S.name).join(', ') : '', run: { type: 'mixed', stars: l } });
-        st.met = st.met.filter(function (x) { return l.indexOf(x.s) < 0; }).concat(l.map(function (s) { return { s: s, i: 0 }; }));
+        rev = K.reviews(most, T.topic, M.ok); var had = rev ? rev.run.stars || [rev.run.star] : [], l = had.concat(tight ? [] : M.back.filter(function (s) { return had.indexOf(s) < 0; }), unseen().filter(function (s) { return had.indexOf(s) < 0; })).filter(function (s, j, a) { return a.indexOf(s) === j; }).slice(0, most);     // what is due, then what was met longest ago if there is time
+        if (l.length > had.length) rev = review(l); else st.met = st.met.filter(function (x) { return l.indexOf(x.s) < 0; }).concat(l.map(function (s) { return { s: s, i: 0 }; }));
       }
-      else { var back = st.met.filter(function (x) { return x.i < i; }).slice(0, most); if (back.length) { st.met = st.met.filter(function (x) { return back.indexOf(x) < 0; }).concat(back.map(function (x) { return { s: x.s, i: i }; })); rev = { k: 'mixed', m: 5 * back.length, name: back.length === 1 ? S.name(back[0].s) : back.length + ' key ideas' }; } }
+      else { var first = unseen(), back = st.met.filter(function (x) { return x.i < i; }).sort(function (a, b) { return (first.indexOf(b.s) >= 0) - (first.indexOf(a.s) >= 0); }).slice(0, most); if (back.length) rev = review(back.map(function (x) { return x.s; })); }
       if (rev) put(rev);
     }
-    if (i === sit) { rest(); put(paper(T, marks)); while (room >= 8 && exams(weakest(), 15)); }
+    function more() { var l = unseen().slice(0, Math.min(3, Math.floor(room / 5))); if (!l.length) return false; rest(); l = l.slice(0, Math.floor(room / 5)); if (!l.length) return false; put(review(l)); return true; }
+    if (i === sit) { rest(); put(paper(T, marks)); if (st.cover) while (more()); while (room >= 8 && exams(weakest(), 15)); }
     else if (!d || !now && room >= 8) {
       if (i === fix) { var w = lost(T); if (sit >= 0) put({ k: 'fix', m: Math.min(10, room), name: 'Corrections' }); else if (w) exams(w.s, 15, 'You lost ' + w.lost + ' of ' + w.of + ' marks on this in your timed test'); }
-      var s = len < FEW && rev || last && n > 1 && i ? null : gap();
-      if (!s || tight < 2) exams(s || weakest(), tight ? 8 : 15);
+      var s = len < FEW && rev && !brief || last && n > 1 && i ? null : gap();
+      if (brief && last && i) exams(weakest(), 10); else if (!s || tight < 2) exams(s || weakest(), tight ? 8 : 15);
+      if (brief) while (gap());
+      if (st.cover) while (more());
       for (var j = 0; j < 12 && room >= 8; j++) if (!(last && exams(weakest(), 15) ? true : !(last && i) && (s = gap()) ? (tight > 1 || exams(s, tight ? 8 : 15), true) : exams(weakest(), 15) || checks())) break;
     }
     while (seq.length && seq[seq.length - 1].k === 'rest') seq.pop();
     if (!seq.length) { var b = M.gaps.concat(M.secure).filter(function (b) { return b[0].m <= room; })[0]; if (b) put(b[0]); }     // a very short session is one step
     seq.push({ k: 'end', m: Math.max(0, Math.min(5, end + room)), name: '', title: 'Finish' }); return seq;
   }
-  function lay(T, M, l, sit, marks, out, tight) { var st = { used: {}, out: out, met: M.back.map(function (s) { return { s: s, i: -1 }; }), ex: {}, spent: {}, tight: tight }, fix = fixing(T, l, sit); l.forEach(function (x, i) { x.seq = session(T, M, st, x.m, i, l.length, sit, marks, fix); }); return M.gaps.filter(function (b) { return !st.used[b[0].star]; }).map(function (b) { return b[0].star; }); }
-  /** The whole plan: days = [{d, m, seq}], left = key ideas there is no time for. len: minutes today, if not the ones kept. New ideas that come
-      last in a topic are the first to go, since nothing else in the plan builds on them; ones already tried and found weak are kept longest. */
+  /** Every session laid out, and the ideas none of them comes to: gaps first, then ones tried before. */
+  function lay(T, M, l, sit, marks, out, tight, short, cover) {
+    var st = { used: {}, seen: {}, out: out, short: short, cover: cover, met: M.back.map(function (s) { return { s: s, i: -1 }; }), ex: {}, spent: {}, tight: tight }, fix = fixing(T, l, sit);
+    l.forEach(function (x, i) { x.seq = session(T, M, st, x.m, i, l.length, sit, marks, fix); });
+    return M.gaps.map(function (b) { return b[0].star; }).filter(function (s) { return !st.used[s] && !(short && short[s] === null); }).concat(M.known.filter(function (s) { return !st.seen[s]; }));
+  }
+  /** The whole plan: days = [{d, m, seq}], left = key ideas there is no time for, short = how many get a lesson but no quiz. len: minutes today, if
+      not the ones kept. Every idea gets at least a short visit (coordinator, 26 Dec), and the time over goes to the weak ones first. */
   function plan(T, len) {
-    var p = make(T, len, true); if (T.auto !== false && p.sit >= 0 && !p.booked && (2 * p.left.length > p.of || p.left.length && p.days.length < 3)) { p = make(T, len, false); p.dropped = 1; }     // too little covered, or too few days left, for a suggested test on the whole topic to be worth the time
+    var p = make(T, len, true), q; if (T.auto !== false && p.sit >= 0 && !p.booked && (p.left.length || 3 * p.short > p.of)) { q = make(T, len, false); if (q.left.length < p.left.length || q.short < p.short) { p = q; p.dropped = 1; } }     // a suggested test on the whole topic isn't worth the time when it takes it from many ideas
     return p;
   }
   function make(T, len, test) {
     var k = today(), l = dates(T).map(function (d) { var i = K.iso(d); return { d: i, m: i === k && len != null ? len : minutes(T, d), done: i === k && len == null && finished(k) }; }), done = l.filter(function (x) { return x.done; });
     l = l.filter(function (x) { return x.m && !x.done; }); if (!l.length && len != null) l = [{ d: k, m: len }];
-    var M = material(T); M.time = l.reduce(function (n, x) { return n + x.m; }, 0); var marks = test ? marksOf(T, l) : 0, sit = sitting(T, l, marks), out = {}, left = l.length ? lay(T, M, l, sit, marks, out, 0) : M.gaps.map(function (b) { return b[0].star; });
+    var M = material(T); M.time = l.reduce(function (n, x) { return n + x.m; }, 0); var marks = test ? marksOf(T, l) : 0, sit = sitting(T, l, marks), out = {}, short = null, tight = 0, cover = false, go = function () { return lay(T, M, l, sit, marks, out, tight, short, cover); }, left = l.length ? go() : M.gaps.map(function (b) { return b[0].star; });
+    if (l.length && left.length) { cover = true; left = go(); }
+    if (l.length) while (left.length && tight < 2) { tight++; left = go(); }     // shorter exam questions, then learning before exam questions
     if (left.length && l.length) {
-      left = lay(T, M, l, sit, marks, out, 1); var tight = 1; if (left.length) { left = lay(T, M, l, sit, marks, out, 2); tight = 2; }     // shorter exam questions, then learning before exam questions
-      var fresh = function (s) { return !M.L[s].stage && !M.L[s].tries && !M.L[s].tested; };
-      for (var n = 0; n < 90; n++) {
-        var open = left.filter(function (s) { return !out[s]; }); if (!open.length) break;
-        var keep = {}; M.gaps.forEach(function (b) { var s = b[0].star; if (!out[s] && fresh(s)) (keep[S.by[s].t] = keep[S.by[s].t] || []).push(s); });
-        var c = Object.keys(keep).map(function (t) { return keep[t]; }).sort(function (a, b) { return b.length - a.length; })[0]; c = c && c.pop(); if (!c) break;     // the last idea of the topic with most new ones
-        out[c] = 1; left = lay(T, M, l, sit, marks, out, tight);
-      }
+      var ids = M.gaps.map(function (b) { return b[0].star; }), gone = function () { return left.filter(function (s) { return ids.indexOf(s) >= 0 && !out[s]; }).length; };
+      [1, .75, .5, 0].some(function (f) { short = {}; M.gaps.forEach(function (b) { short[b[0].star] = visit(b, f); }); left = go(); return !left.length; });
+      if (left.length) ids.slice().reverse().some(function (s) { if (gone() && short[s]) { out[s] = 1; left = go(); } return !gone(); });     // not even that fits: the last ideas are the first to go
+      else share(ids, M.L).forEach(function (s) { var was = short[s]; delete short[s]; if (go().length) short[s] = was; });     // a full visit, quiz and all, wherever there is time: weak ideas first, then in teaching order
+      left = go();
     }
-    return { days: l, done: done, left: left, marks: marks, sit: sit, booked: booked(T, l, marks) >= 0, of: M.of };
+    return { days: l, done: done, left: left, short: short ? Object.keys(short).filter(function (s) { return left.indexOf(s) < 0; }).length : 0, marks: marks, sit: sit, booked: booked(T, l, marks) >= 0, of: M.of };
+  }
+  /** Which ideas get a full visit first: ones tried and still weak, then the first new one of every topic, the second of every topic and so on. */
+  function share(ids, L) {
+    var n = {}, l = ids.map(function (s, i) { var t = S.by[s].t, weak = L[s].stage || L[s].tries || L[s].tested; return { s: s, i: i, r: weak ? -1 : n[t] = (n[t] || 0) + 1 }; });
+    return l.sort(function (a, b) { return a.r - b.r || a.i - b.i; }).map(function (x) { return x.s; });
+  }
+  /** A short visit to a key idea: its lesson or improving page without the quiz, in the share f of its usual time but at least 3 minutes. */
+  function visit(b, f) {
+    var x = b[0], s = x.star; if (!/^(learn|improve)$/.test(x.k)) { if (S.mine.learned[s]) return null; x = K.item(S.task('learn', s)); }
+    x = Object.assign({}, x); x.m = Math.min(x.m, Math.max(3, Math.round(x.m * f))); return [x];
   }
   /** Today's session for the test the plan follows, for the planner. */
   function build(T, len) { return plan(T, len).days[0].seq; }
@@ -208,19 +237,21 @@ window.TestPlan = (function () {
     var ds = dates(ed), wk = ds.length > 7, t = ed.time || usual(ed), cells = wk ? K.DAYS.map(function (w, i) { return [i, w]; }) : ds.map(function (d) { return [dow(d), K.iso(d) === today() ? 'Today' : K.DAYS[dow(d)] + ' ' + d.getDate()]; });
     h += '<h3 class="t-h">Time to revise</h3><div class="t-ds">' + cells.map(function (c) { var m = wk ? t[c[0]] : minutes(ed, ds[cells.indexOf(c)]); return '<label><span>' + c[1] + '</span><select data-t="time" data-n="' + c[0] + '" aria-label="Time on ' + c[1] + '"' + (m ? '' : ' class="no"') + '>' + (TIMES.indexOf(m) < 0 ? TIMES.concat(m).sort(function (a, b) { return a - b; }) : TIMES).map(function (x) { return opt(x, x ? K.dur(x) : 'None', x === m); }).join('') + '</select></label>'; }).join('') + '</div>';
     if (!ds.length) h = h.replace(/<h3 class="t-h">Time to revise.*$/, '');
-    return h + '<h3 class="t-h">Your plan<span>' + (p.days.length ? p.days.length + (p.days.length === 1 ? ' session' : ' sessions') + ', ' + K.dur(p.days.reduce(function (n, x) { return n + x.m; }, 0)) : '') + '</span></h3>' + notes(p) + '<ol class="t-pl">' + p.done.map(function (x) { return '<li><b>Today</b><span class="t-m">' + I('tick') + 'Done</span><span></span></li>'; }).join('') +
-      p.days.map(function (x) { return '<li><b>' + (x.d === today() ? 'Today' : K.day(K.fromIso(x.d))) + '</b><span class="t-m">' + K.dur(x.m) + '</span><span>' + words(x.seq) + '</span></li>'; }).join('') + '<li class="t-end"><b>' + K.day(K.fromIso(ed.date)) + '</b><span class="t-m"></span><span>' + name(ed) + '</span></li></ol><p class="err" role="alert"></p>';
+    return h + '<h3 class="t-h">Your plan<span>' + (p.days.length ? p.days.length + (p.days.length === 1 ? ' session' : ' sessions') + ', ' + K.dur(p.days.reduce(function (n, x) { return n + fills(x); }, 0)) : '') + '</span></h3>' + notes(p) + '<ol class="t-pl">' + p.done.map(function (x) { return '<li><b>Today</b><span class="t-m">' + I('tick') + 'Done</span><span></span></li>'; }).join('') +
+      p.days.map(function (x, i) { return '<li><b>' + (x.d === today() ? 'Today' : K.day(K.fromIso(x.d))) + '</b><span class="t-m">' + K.dur(fills(x)) + '</span><span>' + words(x.seq, i) + '</span></li>'; }).join('') + '<li class="t-end"><b>' + K.day(K.fromIso(ed.date)) + '</b><span class="t-m"></span><span>' + name(ed) + '</span></li></ol><p class="err" role="alert"></p>';
   }
   function notes(p) {
     var l = [], long = p.days.some(function (x) { return x.m >= need(p.marks); }); if (p.marks && p.sit < 0 && !ed.sat && p.days.length) l.push(long ? 'No time for the timed test' : 'A timed test of ' + p.marks + ' marks needs ' + need(p.marks) + ' min on one day');
-    if (!p.days.length && !p.done.length) l.push('No time chosen yet'); else if (p.left.length) l.push('No time for ' + names(p.left.map(S.name), 3));
+    if (!p.days.length && !p.done.length) l.push('No time chosen yet'); else { if (p.short) l.push('Time is tight, so ' + p.short + ' key ' + (p.short === 1 ? 'idea gets' : 'ideas get') + ' a short visit without a quiz'); if (p.left.length) l.push('No time for ' + names(p.left.map(S.name), 3)); }
     return l.map(function (x) { return '<p class="t-no">' + esc(x) + '</p>'; }).join('');
   }
-  /** One day in words. A lesson and its check are one thing to do. */
-  function words(seq) {
+  /** The minutes a session fills: the time chosen for that day, or less when there isn't that much to do. */
+  function fills(x) { var m = sum(x.seq); return x.m - m < 10 ? x.m : m; }
+  /** One day in words. A lesson and its quiz are one thing to do, wherever the quiz is. */
+  function words(seq, day) {
     var out = [], ex = 0; seq.forEach(function (s, i) { var n = esc(s.name || ''), c = seq[i - 1];
-      if (s.k === 'rest' || s.k === 'end') return; if (s.fix) { out.push('Corrections'); return; } if (s.k === 'exam') { ex = 1; return; } if (s.k === 'check' && c && c.star === s.star) return;
-      out.push(s.k === 'learn' ? 'Learn ' + n : s.k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : s.k === 'check' ? 'Check ' + n : s.k === 'mixed' || s.k === 'review' ? 'Review ' + n.replace(' due', '') : s.k === 'paper' ? 'Timed test, ' + n.replace(/ on .*/, '') : s.k === 'fix' ? n : s.k === 'diagnostic' ? 'Diagnostic test' : n); });
+      if (s.k === 'rest' || s.k === 'end') return; if (s.fix) { out.push('Corrections'); return; } if (s.k === 'exam') { ex = 1; return; } if ((s.k === 'check' || s.k === 'lab') && c && s.star && c.star === s.star) { out[out.length - 1] += ', then its quiz'; return; }
+      out.push(s.k === 'learn' ? 'Learn ' + n : s.k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : s.k === 'check' || s.k === 'lab' && s.star ? 'Quiz on ' + esc(s.star ? S.name(s.star) : s.name) : s.k === 'mixed' || s.k === 'review' ? 'Review ' + n.replace(' due', '') : s.k === 'paper' ? 'Timed test, ' + n.replace(/ on .*/, '') : s.k === 'fix' ? n : s.k === 'diagnostic' ? day ? 'Rest of the diagnostic test' : 'Diagnostic test' : n); });
     if (ex) out.push('Exam questions'); return out.map(function (x) { return '<i>' + x + '</i>'; }).join('');
   }
   function ready() { var b = $('.tpop [data-test=save]'); b.disabled = !goodDate(); var e = $('.tpop .err'); if (e) e.textContent = ed.date > '1900' && !goodDate() ? 'Choose a date after today' : ''; }
@@ -253,5 +284,5 @@ window.TestPlan = (function () {
     var b = e.target.closest('[data-test]'); if (!b || b.disabled) return; var a = b.dataset.test;
     if (a === 'open') { Pages.shut(); open(b.dataset.id); } else if (a === 'save') save(); else if (a === 'del') del(); else if (a === 'ideas') { ideas = !ideas; redraw('[data-test=ideas]'); }
   });
-  return { bare: bare, build: build, plan: plan, current: current, length: length, minutes: minutes, setToday: setToday, time: time, putTime: putTime, has: has, lens: lens, begun: begun, sat: sat, tell: tell, name: name, missedLine: missedLine, open: open, topicName: topicName };
+  return { fills: fills, bare: bare, build: build, plan: plan, current: current, length: length, minutes: minutes, setToday: setToday, time: time, putTime: putTime, has: has, lens: lens, begun: begun, sat: sat, tell: tell, name: name, missedLine: missedLine, open: open, topicName: topicName };
 })();

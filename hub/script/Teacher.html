@@ -528,6 +528,9 @@ ul.big .d2{display:block}
 @media(max-width:350px){.card .ft .act .quiet.quiet{white-space:normal;text-align:left}.card .ft .act .gold{white-space:normal}.card[data-test] .ph{flex-wrap:wrap}.card[data-test] .ph h1{font-size:19px;align-self:center}.card[data-test] .ph h1 span{display:none}}
 @media(max-width:760px){.card .lines .ln.ln:has(em){padding-bottom:20px!important}}     /* room for the tag on the line's lower edge */
 .tgq{border-left:4px solid var(--lt-main);background:var(--lt-mist);border-radius:4px 14px 14px 4px;padding:10px 16px;font-size:17px;line-height:25px}.grades:not(.xt4) button{padding:9px 6px}
+/* a diagnostic test's result in words, above the next step */
+.diag .dsum h2{font-size:26px;line-height:32px;margin-top:0}.dsum{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--lt-line)}.dsum p{font-size:19px;line-height:28px;margin:0 0 14px}.dsum [aria-expanded=true] .ic{transform:rotate(180deg)}.diag .dn.solo{grid-template-columns:1fr}.diag .dn.solo .mn{border-left:0;padding-left:0}
+@media(max-width:760px){.diag .dn{display:flex;flex-direction:column}.diag .mn{order:-1;border-top:0}}
 
 /* The student dashboard, story off (dashboard.html): ChatGPT's design of 24 Dec. Colours are --dash- in ../lightkeeper/tokens.css. */
 .nw{white-space:nowrap}
@@ -637,7 +640,7 @@ button.d-stop:hover b{text-decoration:underline;text-underline-offset:3px}
 .d-phy:not(.open) .d-lgd,.d-phy:not(.open) .tps2,.d-skl:not(.open) .d-sks{display:none}.open{padding-bottom:6px}.d-lgd{margin-bottom:6px;gap:5px}.d-lgd.d-lgd button{padding:4px;gap:5px;white-space:normal;text-align:left}.d-lgd .d-sw{width:8px}.tps2{display:block}.tps2>div:first-child .d-tpw:last-child{border-bottom:1px solid var(--dash-know-rule)}
 .d-eds li{grid-template-columns:22px minmax(0,1fr) 48px 84px;padding:6px 0 2px;row-gap:0}.d-en{grid-column:2/-2}.d-sp{grid-column:4;grid-row:1}.d-eds .d-pt,.d-stp{grid-column:2}.d-stp{max-width:150px}.edp .pfoot{gap:6px}.edp .pfoot .d-gap,.d-xs{display:none}.edp .pfoot>:first-child{margin-right:auto;padding-left:0;gap:8px}.d-dif{order:3}.d-dif,.d-sh .edt[data-pl=stop]{margin-left:-6px}}
 .dash .tabs[hidden]{display:none}
-.dash .didl li{grid-template-columns:28px 148px 1fr auto}
+.dash .didl li{grid-template-columns:28px 190px 1fr auto}
 @media(max-width:900px){.dash .didl li{grid-template-columns:28px 1fr auto}.dash .didl li>span:nth-of-type(1){grid-column:2;grid-row:2}}
 .dash .fg{grid-template-columns:minmax(0,760px)}
 .d-skw .d-bw:hover .d-tk{box-shadow:0 0 0 2px var(--dash-skill-soft)}

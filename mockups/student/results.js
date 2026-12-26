@@ -60,12 +60,13 @@ window.Results = (function () {
     return ({ '01': 'Jan', '06': 'June', 11: 'Nov' }[m[3]] || '') + ' 20' + m[2] + ' · Paper\u00a0' + m[1] + (m[4] ? 'R' : '') + ' · <span class="nw">Q' + m[5] + (m[6] ? '(' + m[6] + ')' : '') + (m[7] ? '(' + m[7] + ')' : '') + '</span>';
   }
   function asked(r, name) { return result({ name: S.date(r.t), note: (name ? esc(S.name(r.star)) + ' · ' : '') + where(r.part), x: r, v: 'exam', href: S.examUrl(r.star) + (r.part ? '/' + r.part : ''), away: true }); }
-  /** Exam questions on a core skill star: the skill point and topic with most of them. */
-  function practise(k) {
+  /** Exam questions on a core skill star: the topic and skill point with most of them, { t, href }, or null. */
+  function coreExams(k) {
     var X = window.COSMOS_EXAM_INDEX || {}, way = LK_ROUTE === '4SD0' ? 1 : 0, best = 0, t, p;
-    D.CORE[k].pts.forEach(function (x) { Object.keys(X).forEach(function (y) { var n = (X[y][x] || [])[way] || 0; if (n > best) { best = n; t = y; p = x; } }); });
-    return best ? '<div class="r-go"><a class="line" href="' + S.examUrl(S.starsOf(+t)[0].id).replace(/#.*$/, '#go/' + p) + '" target="_blank" rel="noopener">Exam questions in ' + S.TOPICS[t] + '</a></div>' : '<p>No exam questions yet</p>';
+    Dash.CORE[k].pts.forEach(function (x) { Object.keys(X).forEach(function (y) { var n = (X[y][x] || [])[way] || 0; if (n > best) { best = n; t = y; p = x; } }); });
+    return best ? { t: +t, href: S.examUrl(S.starsOf(+t)[0].id).replace(/#.*$/, '#go/' + p) } : null;
   }
+  function practise(k) { var x = coreExams(k); return x ? '<div class="r-go"><a class="line" href="' + x.href + '" target="_blank" rel="noopener">Exam questions in ' + S.TOPICS[x.t] + '</a></div>' : '<p>No exam questions yet</p>'; }
   /** Every result behind a row, newest first, with a way to go and work on it. id is a key idea, or a core skill star such as K3. */
   function every(id) {
     var idea = S.by[id], l = [], go = '', exam = idea ? S.onStar(id).filter(function (r) { return r.kind === 'Exam question'; }) : (of(at.t).points[id] || { l: [] }).l;
@@ -195,5 +196,5 @@ window.Results = (function () {
     var o = document.querySelector('button.r-rw[aria-expanded=true]'); if (o) { o.parentNode.scrollIntoView({ block: 'nearest' }); if (!went) o.focus({ preventScroll: true }); } }
   addEventListener('hashchange', function () { if (!/^#results/.test(location.hash)) return; var a = went && document.querySelector(went === '.r-pk' ? '.r-pk select' : went + ' [aria-current]'); if (a) a.focus({ preventScroll: true }); find(); went = ''; });
   addEventListener('DOMContentLoaded', find);
-  return { page: page };
+  return { page: page, coreExams: coreExams };
 })();

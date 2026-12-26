@@ -4,7 +4,7 @@
 window.Dash = (function () {
   'use strict';
   var S = Stu, I = Art.icon, esc = QText.esc, LENS = [20, 40, 60], SKILL_STEPS = 27;     // steps planned for Data and graphs (draft ladder)
-  var KIND = { review: 'Review', mixed: 'Review', check: 'Check', learn: 'Learn', improve: 'Improve', exam: 'Exam questions and review', lab: 'Simulation', diagnostic: 'Diagnostic test', practise: 'Practise', rate: 'Rate', rest: 'Break', end: 'Review confidence', paper: 'Timed test' };
+  var KIND = { review: 'Review', mixed: 'Review', check: 'Quiz', learn: 'Learn', improve: 'Improve', exam: 'Exam questions and review', lab: 'Simulation', diagnostic: 'Diagnostic test', practise: 'Practise', rate: 'Rate', rest: 'Break', end: 'Review confidence', paper: 'Timed test' };
   var PAUSE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7v10M15 7v10"/></svg>', UP = '<span class="d-up">' + I('down') + '</span>';
   function count(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
   function min(n) { return '<span class="nw">' + n + ' min</span>'; }
@@ -33,7 +33,7 @@ window.Dash = (function () {
   }
   function total(seq) { return seq.reduce(function (n, s) { return n + s.m; }, 0); }
   function work(seq) { return seq.filter(function (s) { return s.k !== 'end'; }); }
-  function doing(g) { return g.s.k === 'exam' ? KIND.exam + ' <span class="d-own">' + min(g.s.m) + '</span>' : g.parts.map(function (s) { return '<span class="nw">' + KIND[s.k] + ' ' + s.m + ' min</span>'; }).join(' · '); }
+  function doing(g) { return g.s.k === 'exam' || g.s.k === 'lab' ? Plan.kind(g.s) + ' <span class="d-own">' + min(g.s.m) + '</span>' : g.parts.map(function (s) { return '<span class="nw">' + Plan.kind(s) + ' ' + s.m + ' min</span>'; }).join(' · '); }
   /** Minutes for the last stop, and any left over, from the time chosen. A session under way has no spare time to show. */
   function last(seq, left) { var m = left == null ? seq[seq.length - 1].m : left; return '<span class="nw">' + min(Math.min(5, m)) + ' ·</span> optional' + (m > 5 ? ' <span class="d-own nw">' + (m - 5) + ' min spare</span>' : ''); }
   function name(s) { return s.name || (s.k === 'end' ? KIND.end : s.title); }
@@ -43,7 +43,7 @@ window.Dash = (function () {
   }
   function widths(l) { return l.map(function (g) { return g.s.k === 'end' ? 'minmax(112px,.7fr)' : g.s.k === 'rest' ? 'minmax(56px,.4fr)' : 'minmax(0,1.3fr)'; }).join(' '); }
   function path(l, seq, btn, left) {
-    var a = l[0], s = a.s, why = s.k === 'rest' ? '' : s.k === 'end' ? ideas().length ? 'How confident are you now?' : '' : s.k === 'mixed' && s.run.stars.length > 1 ? s.run.stars.map(S.name).join(' · ') : s.why || '';
+    var a = l[0], s = a.s, g = Plan.live(), q = g && s.opened && Plan.labScore(g, s), why = q ? 'Quiz: ' + q.got + '/' + q.of : s.k === 'rest' ? '' : s.k === 'end' ? ideas().length ? 'How confident are you now?' : '' : s.k === 'mixed' && s.run.stars.length > 1 ? s.run.stars.map(S.name).join(' · ') : s.why || '';
     return '<div class="d-path' + (s.k === 'mixed' || name(s).length > 24 ? ' d-wide' : '') + '"><div class="d-first"><p class="d-ty"><span class="d-dot">' + (s.k === 'rest' ? PAUSE : a.n) + '</span><span>' + (isPause(s) ? '<span class="nw">' + Math.min(5, s.m) + ' min</span>' : doing(a)) + '</span></p><h2>' + esc(isPause(s) ? KIND[s.k] : name(s)) + '</h2>' + (why ? '<p class="d-rs">' + dated(why) + '</p>' : '') + '<div class="d-go2">' + btn + '</div></div>' +
       (l.length > 1 ? '<div class="d-route" style="--cols:' + widths(l.slice(1)) + '">' + l.slice(1).map(function (g) { return stop(g, seq, left); }).join('') + '</div>' : '') + '</div>';
   }
@@ -62,7 +62,7 @@ window.Dash = (function () {
   function carry(d) { var r = Run.all()[+d.n]; Pages.shut(); if (r) Run.start(Run.ask(r)); }
   function session() {
     var g = Plan.live(); if (g && g.steps[g.i].k === 'end' && !g.did.length) { S.mine.session = null; S.save(); g = null; } if (g) return underWay(g);
-    var T = Plan.following(), gone = T && TestPlan.missedLine(T), choose = Plan.blank() && S.mine.topic == null && !T, len = Plan.length(), seq = plan(), l = stops(seq), lens = T ? TestPlan.lens(T, LENS, len) : LENS.concat(LENS.indexOf(len) < 0 ? len : []).sort(function (a, b) { return a - b; }), next = S.test(), plans = T || (next && next.days ? next : null);
+    var T = Plan.following(), gone = T && TestPlan.missedLine(T), choose = Plan.choosing(), len = Plan.length(), seq = plan(), l = stops(seq), lens = T ? TestPlan.lens(T, LENS, len) : LENS.concat(LENS.indexOf(len) < 0 ? len : []).sort(function (a, b) { return a - b; }), next = S.test(), plans = T || (next && next.days ? next : null);
     return '<section class="d-ses" aria-label="Session"><div class="d-sh"><h1>' + (choose ? 'What are you studying?' : heading()) + '</h1>' + (!choose && !T && Plan.blank() ? '<button class="edt d-dif" data-pl="anytopic">Choose a different topic</button>' : '') + '<div class="d-seg" role="group" aria-label="Session length">' + lens.map(function (m) { return '<button data-pl="len" data-n="' + m + '" aria-pressed="' + (m === len) + '">' + (m === 60 ? '1 hour' : Plan.kit.dur(m)) + '</button>'; }).join('') + '</div>' + (choose ? pausedBtn() + '<button class="edt" data-test="open">Revise for a test</button>' : pausedBtn() + (plans ? '<button class="edt" data-test="open" data-id="' + plans.id + '">Test plan</button>' : '') + '<button class="edt" data-dash="edit">Edit plan</button>') + '</div>' +
       (choose ? '<div class="d-picks">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (t) { return '<button data-pl="topic" data-n="' + t + '">' + S.TOPICS[t] + '</button>'; }).join('') + '<button data-pl="topic" data-n="0">Not sure</button></div>' :
         isPause(l[0].s) ? '<p class="d-nt">Nothing left in this session</p>' : path(l, seq, gold('Start session', 'data-pl="start"'))) + (gone ? '<p class="d-ms">' + dated(gone) + '</p>' : '') + '</section>';
@@ -169,9 +169,9 @@ window.Dash = (function () {
       got += r.got; of += r.of; n++;
       on.forEach(function (c) { var x = pts[c.id] = pts[c.id] || { got: 0, of: 0, n: 0, t: 0, l: [] }; x.l.push(r); x.got += r.got; x.of += r.of; x.n++; x.t = Math.max(x.t, r.t); if (r.got < r.of && r.t >= (x.lostAt || 0)) { x.lostAt = r.t; x.lost = r.star; } });
     }); });
-    var ideas = mine.map(function (s) { return { id: s.id, quiz: skillChecks(s.id).pop(), conf: L[s.id].level || 0, exam: pts[s.id] || { got: 0, of: 0, t: 0 }, due: L[s.id].fading }; });
+    var ideas = mine.map(function (s) { var l = L[s.id]; return { id: s.id, begun: !!(l.stage || l.tries || (pts[s.id] || {}).of), quiz: skillChecks(s.id).pop(), conf: L[s.id].level || 0, exam: pts[s.id] || { got: 0, of: 0, t: 0 }, due: L[s.id].fading }; });
     var tried = ideas.filter(function (x) { return x.quiz; }), rated = ideas.filter(function (x) { return x.conf; }), quiz = mean(tried, function (x) { return 100 * x.quiz.got / x.quiz.of; }), conf = mean(rated, function (x) { return x.conf; });
-    return { ideas: ideas, of: ideas.length, tried: tried.length, begun: ideas.filter(function (x) { var l = L[x.id]; return l.stage || l.tries || x.exam.of; }).length, rated: rated.length, due: ideas.filter(function (x) { return x.due; }).length, n: n, marks: { got: got, of: of }, points: pts, mean: conf,
+    return { ideas: ideas, of: ideas.length, tried: tried.length, begun: ideas.filter(function (x) { return x.begun; }).length, rated: rated.length, due: ideas.filter(function (x) { return x.due; }).length, n: n, marks: { got: got, of: of }, points: pts, mean: conf,
       quiz: quiz == null ? null : Math.round(quiz), conf: conf == null ? null : Math.round(conf * 20), exam: of < NEED ? null : pc(got, of) };
   }
   function skills() {
@@ -198,11 +198,11 @@ window.Dash = (function () {
   function most(s) { return Math.ceil(Plan.marksOn(s.star) * Plan.perMark()); }
   function budget() { var b = balance(); function kept(t) { return t.replace(/(\d+) min/g, '$1\u00a0min'); } return kept(b < 0 ? -b + ' min over budget' : Plan.length() + ' min · ' + (b < 2 ? b + ' min spare' : Math.min(5, b) + ' min for confidence review' + (b > 5 ? ' · ' + (b - 5) + ' min spare' : ''))); }
   /** What could go in a line instead, under it. */
-  function choices(l, s) { alt = Plan.others(l, s, onT); return '<ul class="swp d-alt">' + (alt.length ? alt.map(function (x, n) { return '<li><button data-dash="put" data-n="' + n + '"><b>' + KIND[x.k] + '</b><span>' + esc(x.name) + '</span><i>' + x.m + ' min</i></button></li>'; }).join('') : '<li>Nothing else to swap in</li>') + '</ul>'; }
+  function choices(l, s) { alt = Plan.others(l, s, onT); return '<ul class="swp d-alt">' + (alt.length ? alt.map(function (x, n) { return '<li><button data-dash="put" data-n="' + n + '"><b>' + Plan.kind(x) + '</b><span>' + esc(x.name) + '</span><i>' + x.m + ' min</i></button></li>'; }).join('') : '<li>Nothing else to swap in</li>') + '</ul>'; }
   function editor() {
     var l = work(draft), b = balance(), num = {}, acts = l.filter(function (s) { return !isPause(s); }).length; stops(l).forEach(function (g) { num[g.at] = g.n; });
     var T = Plan.following() || S.test(); return '<div class="d-tr"><label class="tpc d-tpc"><span>Topic</span><select data-dash-topic>' + S.TOPICS.map(function (w, t) { return '<option value="' + t + '"' + (t === onT ? ' selected' : '') + '>' + (w || 'Any topic') + '</option>'; }).join('') + '</select></label><button class="line" data-test="open"' + (T && T.days ? ' data-id="' + T.id + '">' + TestPlan.name(T) + ', ' + S.date(T.t) : '>Revise for a test') + '</button></div><p class="d-bud' + (b < 0 ? ' over' : '') + '" role="status">' + budget() + '</p><ol class="d-eds">' + l.map(function (s, i) {
-      return '<li><span class="d-ix">' + (s.k === 'rest' ? PAUSE : num[i] || '') + '</span><span class="d-en"><b>' + KIND[s.k] + '</b>' + (s.name ? '<small>' + esc(s.name) + '</small>' : '') + '</span>' +
+      return '<li><span class="d-ix">' + (s.k === 'rest' ? PAUSE : num[i] || '') + '</span><span class="d-en"><b>' + Plan.kind(s) + '</b>' + (s.name ? '<small>' + esc(s.name) + '</small>' : '') + '</span>' +
         (s.k === 'exam' ? '<span class="d-stp"><button data-dash="less" data-n="' + i + '" aria-label="2 minutes less"' + (s.m < 5 ? ' disabled' : '') + '>' + I('minus') + '</button><span>' + s.m + ' min</span><button data-dash="more" data-n="' + i + '" aria-label="2 minutes more"' + (s.m >= most(s) ? ' disabled' : '') + '>' + I('plus') + '</button></span>' : '<span class="d-pt">' + s.m + ' min · ' + (s.k === 'rest' ? 'suggested' : 'estimate') + '</span>') +
         (s.k === 'rest' ? '<span class="d-sp"></span><span class="d-mu"></span>' : '<button class="d-sp" data-dash="swap" data-n="' + i + '" aria-expanded="' + (swapAt === i) + '">Swap</button><button class="d-mu" data-dash="up" data-n="' + i + '" title="Move earlier" aria-label="Move earlier"' + (i ? '' : ' disabled') + '>' + UP + '</button>') + '<button class="d-rm" data-dash="drop" data-n="' + i + '"' + (s.k !== 'rest' && acts < 2 ? ' disabled' : '') + '>' + (s.k === 'rest' ? 'Skip' : 'Remove') + '</button>' + (swapAt === i ? choices(l, s) : '') + '</li>'; }).join('') +
       '<li><span class="d-ix">' + (b < 2 ? '' : stops(l).filter(function (g) { return g.n; }).length + 1) + '</span><span class="d-en"><b>' + KIND.end + '</b></span><span class="d-pt">' + (b < 2 ? 0 : Math.min(5, b)) + ' min · optional</span><span class="d-sp"></span><span class="d-mu"></span><span class="d-rm"></span></li></ol>';
@@ -240,16 +240,16 @@ window.Dash = (function () {
   function marksNow() { var o = {}; Object.keys(S.SLUGS).map(function (t) { return S.SLUGS[t]; }).forEach(function (g) { var k = g === 'radioactivity' ? 'lk-rad-results' : 'lk-' + g + '-results', l; try { l = JSON.parse(LK_JOIN(localStorage.getItem(k))) || []; } catch (e) { l = []; } l.forEach(function (r) {
     if (r.kind === 'Exam question' && r.part) o[r.star + '/' + r.part + '/' + r.got + '/' + r.date] = r;
     else if (r.kind === 'Topic review' && r.parts) r.parts.forEach(function (x) { o[r.id + '/' + x[0]] = { star: r.star, kind: 'Exam question', part: x[0], got: x[1], of: x[2], auto: r.auto, sat: r.t }; });     // a paper or a test counts as the exam questions in it
-    else if (r.kind === 'Lab check' && r.id) o['lab/' + r.id] = { star: r.star, kind: r.kind, got: r.got, of: r.of, auto: true, sat: r.t };     // a simulation's quiz counts like any other
+    else if (r.kind === 'Lab check' && r.id) o['lab/' + r.id] = { star: r.star, kind: r.kind, got: r.got, of: r.of, auto: true, sat: r.t, miss: r.miss };     // a simulation's quiz counts like any other
     else if (r.kind === 'Topic review') o['review/' + r.star + '/' + r.got + '/' + r.of + '/' + r.date] = r; }); }); return o; }
   function takeMarks() {
     var o = get('cs-exam-who'), now = marksNow(), new1 = 0;
     if (o.who !== S.id) { try { localStorage.setItem('cs-exam-who', JSON.stringify({ who: S.id, had: Object.keys(now) })); } catch (e) {} return; }
     Object.keys(now).forEach(function (k) { var r = now[k], id = 'exam/' + k; if (o.had.indexOf(k) >= 0 || !S.by[r.star] || S.mine.results.some(function (x) { return x.id === id; })) return;
-      S.mine.results.push({ id: id, star: r.star, t: r.sat || Date.now(), kind: r.kind, got: r.got, of: r.of, auto: !!r.auto, part: r.part, sat: r.sat }); new1 = 1; });
+      S.mine.results.push({ id: id, star: r.star, t: r.sat || Date.now(), kind: r.kind, got: r.got, of: r.of, auto: !!r.auto, part: r.part, sat: r.sat, miss: r.miss }); new1 = 1; });
     if (new1) S.save();
   }
   takeMarks();
-  addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#results.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) Pages.draw(); });     // work finished in another tab
+  addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#plan.*|#results.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) Pages.draw(); });     // work finished in another tab
   return { bar: bar, course: course, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, CORE: CORE, coreLife: coreLife, coreUrl: coreUrl, coreNext: coreNext, corePick: corePick, edit: edit, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
 })();

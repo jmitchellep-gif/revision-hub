@@ -62,7 +62,7 @@ window.TopicSpace = (function () {
     var due = l.filter(function (x) { return x.due; }).sort(mine)[0], weak = S.start(t), low = l.filter(function (x) { return weak ? x.id === weak : x.quiz && L[x.id].stage < 3 && x.quiz.got / x.quiz.of < .9; }).sort(function (a, b) { return a.quiz.got / a.quiz.of - b.quiz.got / b.quiz.of || mine(a, b); })[0], x = due || low || l.filter(function (x) { return !x.quiz; })[0];
     if (!x) return { tile: 'exam', name: 'All ' + S.TOPICS[t] + ' questions', note: count(all(t), 'question'), go: paper(t, 'all') };
     var k = due ? 'review' : weak && low ? S.lesson(weak).kind : low && low.quiz.got / low.quiz.of >= .5 ? 'check' : 'learn', lab = !due && (k === 'check' || S.mine.learned[x.id] > ((S.lastQuiz(x.id) || {}).t || 0)) && S.labFirst(x.id), n = S.name(x.id);
-    if (lab) return { tile: 'lab', star: x.id, name: lab.name, note: 'Ends with the check on ' + esc(n), go: { href: lab.url } };
+    if (lab) return { tile: 'lab', star: x.id, name: lab.name, note: 'Ends with the quiz on ' + esc(n), go: { href: lab.url } };
     if (k === 'learn') return { tile: 'learn', star: x.id, name: 'Learn ' + n, note: S.learnMins(x.id) + ' min', go: { run: { type: 'learn', star: x.id } } };
     return { tile: 'quiz', star: x.id, name: (L[x.id].quick ? 'Quick check: ' : 'Check ') + n, note: S.checkLength(x.id) + ' questions' + (S.pass(x.id) ? ' · ' + S.pass(x.id) : ''), go: { run: { type: 'check', star: x.id } } };
   }
@@ -105,19 +105,19 @@ window.TopicSpace = (function () {
   /* ---- core skills ---- */
   function skill(g) {
     var k = +g.t.charAt(1);
-    return back('map', 'Whole course') + head('', g.name, '<a class="tp-res" href="#results/quiz/' + g.t + '">Results</a>') + bar(g) + review(g) + (D.coreNext(D.skill(k)) || item('Lessons', 'Under construction', 'none')) + list(g);
+    return back('map', 'Whole course') + head('', g.name, '<a class="tp-res" href="#results/quiz/' + g.t + '">Results</a>') + bar(g) + review(g) + (D.coreNext(D.skill(k)) || item('Lessons', '', { href: D.coreUrl(g.ideas[0].id) })) + list(g);
   }
   function core(g, x) {
-    var L = D.coreLife()[x.id], c = D.skillChecks(x.id).pop(), url = D.coreUrl(x.id), learn = !x.due && (!c || c.got / c.of < .5);
+    var L = D.coreLife()[x.id], ex = Results.coreExams(x.id), c = D.skillChecks(x.id).pop(), url = D.coreUrl(x.id), learn = !x.due && (!c || c.got / c.of < .5);
     return back('map/' + g.t, g.name) + head('', x.name) + '<div class="tp-is"><span>' + dot(x) + (x.due ? 'To review' : word(x).replace(/^./, function (a) { return a.toUpperCase(); })) + (c ? ' · last quiz ' + c.got + '/' + c.of : '') + '</span>' + chip(g.t + '/' + x.id, L.level) + '<a class="tp-res" href="#results/quiz/' + g.t + '/' + x.id + '">Results</a></div>' +
-      '<div class="tp-four">' + (url ? tile('learn', '', { href: url }, learn && L.stage < 3) + (L.wait ? tile('quiz', L.stage === 3 && L.due ? 'Due ' + S.date(L.due) : 'From tomorrow', 'none') : L.stage === 3 && !x.due ? tile('quiz', 'Due ' + S.date(L.due), 'none') : tile('quiz', (L.quick ? S.RULES.quick : S.RULES.check) + ' questions', { href: D.coreUrl(x.id, true) }, !learn)) : tile('learn', 'Under construction', 'none') + tile('quiz', 'Under construction', 'none')) + '</div>' + list(g, x.id);
+      '<div class="tp-four">' + (url ? tile('learn', '', { href: url }, learn && L.stage < 3) + (L.wait ? tile('quiz', L.stage === 3 && L.due ? 'Due ' + S.date(L.due) : 'From tomorrow', 'none') : L.stage === 3 && !x.due ? tile('quiz', 'Due ' + S.date(L.due), 'none') : tile('quiz', (L.quick ? S.RULES.quick : S.RULES.check) + ' questions', { href: D.coreUrl(x.id, true) }, !learn)) : tile('learn', 'Under construction', 'none') + tile('quiz', 'Under construction', 'none')) + (ex ? tile('exam', 'In ' + S.TOPICS[ex.t], { href: ex.href, away: true }) : '') + '</div>' + list(g, x.id);
   }
 
   /* ---- everything ---- */
   var VERB = { learn: 'Learn ', check: 'Check ', review: 'Quick check: ', mixed: 'Review ', improve: 'Improve ', exam: 'Exam questions: ', diagnostic: 'Diagnostic test: ', lab: '', paper: '' };
   /** The step Home would start with. Home asks a new student to pick a topic instead, and here the list below does that. */
   function step(words) {
-    var g = Plan.live(), T = Plan.following(); if (!g && Plan.blank() && S.mine.topic == null && !T) return '';
+    var g = Plan.live(), T = Plan.following(); if (!g && Plan.choosing()) return '';
     var l = g ? g.steps : Plan.plan(), n = -1; l.some(function (s, i) { if ((!g || i >= g.i) && s.k !== 'rest' && s.k !== 'end') { n = i; return true; } return false; }); if (n < 0) return '';
     return (words ? '<p class="lab">Next step</p>' : '') + item((l[n].k === 'mixed' && l[n].run && (l[n].run.star || (l[n].run.stars || []).length === 1) ? VERB.review : VERB[l[n].k] || '') + l[n].name, words ? l[n].m + ' min' : '', { dash: 'open', n: n }, 'gold');
   }

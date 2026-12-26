@@ -127,7 +127,7 @@ The six reasons for arriving are *suggested*. We haven't asked any students yet.
 | "Give me exam questions" | Exams. Or a topic on the Map, with that topic already chosen |
 | "How am I doing?" | My results, then straight to the star that needs work |
 
-**Revise for a test.** The student enters the topic, the date and the time they have on each day. They can also change the marks in the timed test and which key ideas are on it. They get a plan for each day.
+**Revise for a test.** The student enters the topic, the date and the time they have on each day. They can also change the marks in the timed test and which key ideas are on it. They get a plan for each day. Every key idea gets at least a short visit, and the plan says when time is tight. The sessions show in My week.
 
 - *Test tomorrow:* a short check, the weakest idea, exam questions on it, then corrections.
 - *Two weeks to go:* find the gaps, learn them over several sessions with earlier ideas coming back, sit a timed test, then fix what it showed.

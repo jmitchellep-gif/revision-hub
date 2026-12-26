@@ -25,9 +25,9 @@ window.TopicMap = (function () {
   function state(L) { return L.stage === 3 ? 'strong' : L.stage || L.tries || L.tested ? 'started' : 'none'; }
   /** Everything on the Map, for the galaxy and the panel: each topic and core skill group with its key ideas or skills in teaching order. */
   function data() {
-    var L = S.life(), C = D.coreLife();
+    var L = S.life(), C = D.coreLife(), tried = {}; [1, 2, 3, 4].forEach(function (k) { D.skill(k).ideas.forEach(function (x) { tried[x.id] = x.begun; }); });     // a skill used in exam questions has been started, as on Home
     function group(t, name, l, life) {
-      var g = { t: t, name: name, of: l.length, strong: 0, started: 0, none: 0, due: 0, ideas: l.map(function (x) { return { id: x[0], name: x[1], state: state(life[x[0]]), due: !!life[x[0]].fading }; }) };
+      var g = { t: t, name: name, of: l.length, strong: 0, started: 0, none: 0, due: 0, ideas: l.map(function (x) { return { id: x[0], name: x[1], state: state(life[x[0]]) === 'none' && tried[x[0]] ? 'started' : state(life[x[0]]), due: !!life[x[0]].fading }; }) };
       g.ideas.forEach(function (x) { g[x.state]++; if (x.due) g.due++; }); return g;
     }
     return { topics: ALL.map(function (t) { return group(t, S.TOPICS[t], S.starsOf(t).map(function (s) { return [s.id, S.name(s.id)]; }), L); }),
