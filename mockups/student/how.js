@@ -19,7 +19,7 @@ window.HowItWorks = (function () {
     return '<main class="dsh h-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1 tabindex="-1">How it works</h1></div></div><div class="h-two">' +
       '<section class="h-card"><h2>Key ideas</h2>' +
         '<h3>Check<span>' + R.check + ' questions, in a simulation or a quiz</span></h3>' + check(R.check, from(R.check, R.open), from(R.check, R.strong), started, strong) +
-        '<h3>Diagnostic test<span>all ' + R.diagnostic.each + ' right on a key idea makes it strong, first review after a week or more; any wrong and it stays as it was</span></h3>' +
+        '<h3>Diagnostic test<span>optional, skip it at any time; all ' + R.diagnostic.each + ' right on a key idea makes it strong, first review after a week or more; any wrong and it stays as it was</span></h3>' +
         '<h3>Quick check<span>' + R.quick + ' questions, from the day after the check</span></h3><div class="h-qk"><div>' + boxes(R.quick, R.quick) + line(strong, 'All ' + R.quick, 'Makes it strong') + '</div><div>' + boxes(R.quick, from(R.quick, R.review)) + line(strong, from(R.quick, R.review) + ' or ' + R.quick, 'Passes a review') + '</div></div>' +
         '<h3>Reviews<span>the gap grows with each pass, or repeats after a miss</span></h3><ol class="h-gp">' + R.gaps.map(function (d) { return '<li>' + due + '<span>' + gap(d) + '</span></li>'; }).join('') + '</ol>' +
         '<p class="h-no">The ' + LK_SKILL_STARS.length + ' core skills follow the same rules. Confidence ratings, topic notes and flashcards don’t change a key idea.</p></section>' +

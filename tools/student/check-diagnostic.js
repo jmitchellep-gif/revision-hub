@@ -94,5 +94,10 @@ if (OUT) fs.mkdirSync(OUT, { recursive: true });
   await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await ending(jobs.shift()); }));
   ok('every ending at five sizes, story on and off: stars only ever go up');
   for (const t of [1, 2, 3, 4, 5, 6, 7, 8]) { p = await open('?as=sam#topic/' + t, SIZES[0]); assert.ok(await p.$('[data-act=diagnostic]')); await p.context().close(); } ok('every topic has one');
+  /* never compulsory (John, 26 Dec) */
+  p = await open('?as=sam#topic/2', SIZES[0]); const none = () => p.evaluate(() => [Diagnostic.skipped(2), Stu.mine.results.length, !!Diagnostic.open(2)]);
+  await p.click('[data-act=diagnostic]'); await p.click('.pop [data-pl=skiptest]'); assert.deepEqual(await none(), [true, 0, false]); await p.click('.toast [data-pl=unskip]'); assert.equal((await none())[0], false);
+  await p.click('[data-act=diagnostic]'); await p.click('.pop [data-act=diagnostic-go]'); await p.waitForSelector('.card .act'); await p.click('.act [data-act=skip]'); await p.waitForTimeout(600);
+  await p.click('[data-act=stop]'); await p.click('[data-stop=skip]'); await p.waitForFunction(() => Run.now() && Run.now().type === 'learn'); assert.deepEqual(await none(), [true, 0, false]); await p.context().close(); ok('skipped before starting or part way: nothing saved, straight to a lesson');
   assert.deepEqual(errors, []); ok('no errors on any page'); await b.close(); console.log(n + ' passed');
 })().catch(e => { console.error(e); process.exit(1); });

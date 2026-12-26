@@ -74,6 +74,7 @@ window.Run = (function () {
     var r = { type: o.type, t: o.t, star: o.star, stars: o.stars, pt: o.pt, pos: 0, resp: {}, done: {}, part: {}, order: {}, at: Date.now() }, s = o.star;
     if (o.type === 'check') { r.steps = check(s, Stu.checkLength(s)); }
     if (o.type === 'mixed') r.steps = M.shuffle([].concat.apply([], o.stars.map(function (x) { return check(x, Stu.RULES.quick); })));
+    if (isDiag(o)) Diagnostic.unskip(o.t);     // taken after all
     if (isDiag(o)) r.steps = Diagnostic.build(o.t, pool(stars(o)[0]), function (x) { return past(x).seen; }).map(function (x) { return q(x.item, x.variant); });
     if (o.type === 'learn' && Learn.has(s)) { r.steps = Learn.steps(s); r.learn = Learn.begin(s); }     // learn.js draws these
     else if (o.type === 'learn') r.steps = [].concat.apply([], Stu.by[s].pts.map(function (p) { return lessonSteps(p, s); }));
@@ -426,6 +427,7 @@ window.Run = (function () {
     var row = function (act, name, note, c) { return '<button class="stw' + (c || '') + '" data-stop="' + act + '"><b>' + name + '</b><span>' + note + '</span></button>'; };
     Pages.pop('Stop ' + (isDiag(run) ? 'the test' : 'here') + '?', row('pause', 'Pause and leave', run.steps[run.pos].k === 'q' ? 'Carry on from question ' + Math.min(n, sc.length + 1) : 'Carry on from here') +
       (set && sc.length ? row('submit', 'Submit now', (isDiag(run) ? sc.length + ' of ' + n + ' answered' : 'Score ' + got + ' / ' + n) + (left ? ', ' + left + ' not answered' : '')) : '') +
+      (isDiag(run) ? row('skip', 'Skip the test', 'Saves nothing and starts learning') : '') +
       (sure ? row('reset', 'Reset and lose ' + sc.length + (sc.length === 1 ? ' answer' : ' answers'), 'Nothing is saved', ' red') : row(sc.length ? 'sure' : 'reset', 'Reset', 'Start again with new questions')), '<button class="line" data-act="shut">Cancel</button>');
     if (sure) document.querySelector('[data-stop=reset]').focus();
   }
@@ -434,6 +436,7 @@ window.Run = (function () {
     if (a === 'sure') return stopping(true);
     Pages.shut();
     if (a === 'pause') { if (run.type === 'check') { Stu.mine.open = { star: run.star, step: 'check' }; Stu.save(); } run.hold = true; if (!isDiag(run) && run.done[run.pos] && !run.done[run.pos].suggest && !ended()) run.pos++; keep(); location.hash = from || run.from || (Plan.live() || isDiag(run) || !run.star ? '#home' : '#star/' + run.star); }
+    if (a === 'skip') { var t = run.t; run = null; try { localStorage.removeItem(KEY()); } catch (e) {} return Plan.skipTest(t); }
     if (a === 'submit') { if (isDiag(run)) handIn(); else finish(true); }
     if (a === 'reset') {
       var o = ask(run); from = from || run.from || '';

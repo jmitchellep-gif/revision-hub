@@ -108,7 +108,7 @@ The whole-topic tests do different jobs. *Suggested:* each button shows how many
 | Test | What it is |
 | --- | --- |
 | Mixed check | A quick check on up to three stars together, five questions on each, chosen from those that most need it (*suggested*) |
-| Diagnostic test | Three questions on each star, to find where to start. Offered on every topic until it has been taken (*suggested*) |
+| Diagnostic test | Three questions on each star, to find where to start. Offered on every topic until it has been taken, and never compulsory: it can be skipped before starting or part way, which saves nothing and goes straight to learning (*suggested*) |
 | Topic review | Every star in the topic, with exam questions, against a timer |
 | Make a test | The student picks one topic or several, the marks, and timed or untimed. The site picks the questions |
 

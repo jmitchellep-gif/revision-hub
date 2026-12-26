@@ -16,6 +16,11 @@ window.Diagnostic = (function () {
   function open(t) { return (S.mine.diagnostic || {})[t] || null; }
   /** Stars with something to gain: a main-sequence star is already as high as it goes, unless it is fading. */
   function stars(t) { var L = S.life(); return S.starsOf(t).filter(function (s) { return L[s.id].stage < 3 || L[s.id].fading; }).map(function (s) { return s.id; }); }
+  /** Never compulsory (John, 26 Dec): a test skipped before it starts or part way saves nothing and isn't suggested again, though it can still be
+      taken from the Map under Quiz. S.mine.noTest = { topic: when it was skipped }. */
+  function skipped(t) { return !!(S.mine.noTest || {})[t]; }
+  function skip(t) { (S.mine.noTest = S.mine.noTest || {})[t] = Date.now(); if (S.mine.diagnostic) delete S.mine.diagnostic[t]; S.save(); }
+  function unskip(t, half) { if (S.mine.noTest) delete S.mine.noTest[t]; if (half) (S.mine.diagnostic = S.mine.diagnostic || {})[t] = half; S.save(); }
   /** For the topic page and the planner: null if this topic has no test to take. m = minutes and n = questions still to answer. */
   function info(t) {
     if (TOPICS.indexOf(t) < 0 || rows(t).length) return null;
@@ -81,7 +86,7 @@ window.Diagnostic = (function () {
     var i = info(t), story = S.story(), low = Math.min.apply(null, stars(t).map(function (s) { return S.life()[s].stage; })), all = D.each + '/' + D.each; if (!i) return;
     Pages.pop('Diagnostic test: ' + S.TOPICS[t], '<ul class="facts"><li>' + S.questions(i.n).replace(' · About', ', about') + '</li><li>Pause at any time and carry on later</li><li>' +
       (low > 2 ? all + (story ? ' restores a fading star' : ' keeps a key idea Strong') : all + ' on a ' + S.W.star(1) + ' makes it ' + (story ? 'main-sequence' : 'Strong')) + '</li></ul>',
-      '<button class="line" data-act="shut">Cancel</button><button class="gold" data-act="diagnostic-go" data-t="' + t + '">Start' + I('arrow') + '</button>');
+      '<button class="line" data-act="shut">Cancel</button>' + (skipped(t) ? '' : '<button class="quiet" data-pl="skiptest" data-t="' + t + '">Skip the test</button>') + '<button class="gold" data-act="diagnostic-go" data-t="' + t + '">Start' + I('arrow') + '</button>');
   }
   function next(t) {
     var s = S.start(t); if (s) return [s].concat(S.shorts(t).filter(function (x) { return x !== s; }).slice(0, 2)).map(function (x) { return S.lesson(x); });
@@ -173,5 +178,5 @@ window.Diagnostic = (function () {
     return parts.head(esc(S.name(s)), crumbs(t, true), '<span class="tag">' + Art.stage(L) + row.got + '/' + row.of + '</span>') + '<main class="wrap" id="main"><section class="panel result qs1">' + (row.asked.length && row.asked.length < row.of ? '<p class="stop">' + S.questions(row.of - row.asked.length).replace(/ · .*/, '') + ' not answered</p>' : '') + h +
       '<div class="end"><a class="line" href="#diagnostic/' + t + '">Back to your result</a>' + (go ? parts.gold(go) : '<a class="line" href="#star/' + s + '">Open ' + esc(S.name(s)) + '</a>') + '</div></section></main>';
   }
-  return { sisters: sisters, info: info, open: open, build: build, coming: coming, save: save, button: button, ask: ask, draw: draw };
+  return { skipped: skipped, skip: skip, unskip: unskip, sisters: sisters, info: info, open: open, build: build, coming: coming, save: save, button: button, ask: ask, draw: draw };
 })();

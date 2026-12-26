@@ -49,7 +49,7 @@ window.TopicSpace = (function () {
       them can change (his rule: everything has an outcome). On a topic not started it is the diagnostic test. but: a key idea already offered on its own. */
   function quick(t, but) {
     var L = S.life(), F = D.facts(t).ideas, share = function (x) { return x.quiz ? x.quiz.got / x.quiz.of : 2; }, info = Diagnostic.info(t), l;
-    if (info && (info.open || !F.some(function (x) { return L[x.id].stage || L[x.id].tries; }))) return item('Diagnostic test', info.open ? 'Carry on' : 'Finds where to start', { act: info.open ? 'diagnostic-go' : 'diagnostic', t: t });
+    if (info && (info.open || !Diagnostic.skipped(t) && !F.some(function (x) { return L[x.id].stage || L[x.id].tries; }))) return item('Diagnostic test', info.open ? 'Carry on' : 'Finds where to start', { act: info.open ? 'diagnostic-go' : 'diagnostic', t: t });
     l = F.filter(function (x) { return L[x.id].quick && !L[x.id].full && !S.resting(x.id); }).sort(function (a, b) { return !!b.due - !!a.due || share(a) - share(b); }).slice(0, 3);
     if (!l.length || l.length === 1 && l[0].id === but) return '';
     return item(l.length > 1 ? 'Mixed check' : 'Quick check', count(l.length, 'key idea') + ', ' + 5 * l.length + ' questions', { run: l.length === 1 ? { type: 'check', star: l[0].id } : { type: 'mixed', stars: l.map(function (x) { return x.id; }) } });
@@ -83,7 +83,7 @@ window.TopicSpace = (function () {
     var t = g.t, F = D.facts(t), n = next(t), on = tray || n.tile, note = { learn: '', quiz: F.quiz == null ? '' : 'Average ' + F.quiz + '%', exam: F.marks.of ? F.marks.got + ' / ' + F.marks.of + ' marks' : '', lab: '' };
     return back('map', 'Whole course') + head(Art.topic(t), g.name, '<a class="tp-res" href="#results/quiz/' + t + '">Results</a>') + bar(g) + (window.StudentSchool ? StudentSchool.line(t) : '') + review(g) +
       '<div class="tp-four">' + ['learn', 'quiz', 'exam', 'lab'].map(function (k) { return '<button class="tp-t" data-tp="tray" data-k="' + k + '" aria-expanded="' + (k === on) + '">' + I(ICON[k]) + '<span><b>' + NAME[k] + '</b><small>' + (k === n.tile && k !== on ? 'Next step' : note[k]) + '</small></span></button>'; }).join('') + '</div>' +
-      '<div class="tp-tray">' + (options(t, on, n) || first(t)) + (on !== 'quiz' && !g.ideas.some(function (x) { return x.state !== 'none'; }) ? placed(t) : '') + '</div>' + list(g);
+      '<div class="tp-tray">' + (options(t, on, n) || first(t)) + (on !== 'quiz' && !Diagnostic.skipped(t) && !g.ideas.some(function (x) { return x.state !== 'none'; }) ? placed(t) : '') + '</div>' + list(g);
   }
   /** A topic with no notes yet still has its key ideas to learn: the first that isn't strong. */
   function first(t) { var L = S.life(), s = S.starsOf(t).filter(function (s) { return L[s.id].stage < 3; })[0] || S.starsOf(t)[0]; return item('Learn ' + S.name(s.id), S.learnMins(s.id) + ' min', { run: { type: 'learn', star: s.id } }); }
