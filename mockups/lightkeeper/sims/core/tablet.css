@@ -24,5 +24,5 @@ body{overflow-y:auto}.app{height:auto;min-height:100vh;grid-template-rows:auto a
 .main>.panel>.checkbar .cb-num.cb-num>.btn.primary{flex:0 1 200px;width:auto}.main>.panel>.checkbar .cb-num.cb-num label{flex-basis:auto}
 #checkbar .ddw{gap:8px}#checkbar .ddpool{padding:5px 8px}#checkbar .ddz.slot{min-height:48px;padding:3px}#checkbar .ddt{min-height:46px;padding-block:3px}#checkbar .ddmatch{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px}#checkbar .ddmatch .mh{display:none}#checkbar .ddmatch .mrow{grid-template-columns:auto 1fr}
 .main>.panel>.checkbar .btn.pass{min-height:40px;padding-block:6px}
-.main>.panel>.checkbar .cb-endacts.cb-endacts{flex-flow:row nowrap}
+.main>.panel>.checkbar .cb-endacts.cb-endacts{flex-flow:row nowrap}.main>.panel>.checkbar .cb-endacts.cb-endacts>*{flex:1 1 0;width:auto;min-width:0}
 }
