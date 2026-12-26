@@ -453,7 +453,9 @@ function renderPart(s, pid){
   if (!p){ location.replace("#" + s.id + "/exam"); return; }
   var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1], run = runFor(pid);
   if (run) nx = run.next;
-  var re = run && runEnd(), h = '<div class="headrow parthead"><div class="grow">' + (re && re.href !== "#map" ? '<a class="backlink" href="' + re.href + '">' + ic("left") + 'Exams</a>' : (window.siteMap && siteMap(s.id) ? back(s.id, s.name) : '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>')) +
+  // a core skill run (#go/S1.10) is named after its skill, not the star the question sits under (student website thread, 26 Dec)
+  var skn = run && /^S\d+\.\d+$/.test(run.what) && (window.COSMOS_SKILL_NAMES || {})[run.what];
+  var re = run && runEnd(), h = '<div class="headrow parthead"><div class="grow">' + (skn ? '<a class="backlink" href="' + (re ? re.href : "#map") + '">' + ic("left") + 'Exam questions: ' + esc(skn) + '</a>' : re && re.href !== "#map" ? '<a class="backlink" href="' + re.href + '">' + ic("left") + 'Exams</a>' : (window.siteMap && siteMap(s.id) ? back(s.id, s.name) : '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>')) +
     '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + (run ? run.at + ' of ' + run.of + ' · ' : '') + esc(p.spec) + ' · ' + esc(cap(p.cmd || p.type)) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
   // laptops (John, 22 Dec: no scrolling to answer): the set-up (stem, earlier parts, pictures, tables) on the left,
   // scrolling in its own column if it's long; the question being asked, the answer box and its button on the right.
