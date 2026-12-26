@@ -110,6 +110,12 @@ Marks earned with the notes open count nowhere but in the list of papers: not on
 
 **Add to my record** (`lk-on-record`) is saved as a `Not counted` row for the sitting with `rec` after it: `off: false` = on the record, `off: true` = taken off. That way version 9 keeps it with no update.
 
+## Written answers
+
+John, 26 Dec: the site may keep them, so that a reattempt can show the old answer beside the new one. Pages write `lk-answers`: `{exam part: [{t, who, sit, text}]}`, newest last, up to 1,500 characters each, and the last two of each part stay in the tab. `live.js` sends what is new to a tab called **Answers** (branch `claude/hub-feedback-box`; with the older script they last for the visit only). They don't come with the student's work when the website opens. A page asks for the ones it needs, with `COSMOS_HUB.answers(parts, before, done)`: the last answer to each part from before that time goes into `lk-answers`, then `done(true)`, or `done(false)` if they can't be had. No teacher page gets them, and a teacher looking at a real student's website is given none; whoever can open the Sheet can read the tab.
+
+Room: 1,914 written question parts. A student who answered every one of them once, at about 100 characters each, writes about 0.2 MB, so 150 students (a guess at a year group) about 35 MB, in at most 1.7 million cells of the 10 million a Google Sheet holds.
+
 ## Feedback
 
 One small box for the whole website (John, 23 Dec: "general feedback or feedback specific to whatever they're looking at the time. So if they are on a question, then we should link it to that question"). On the student pages now, as a mock-up.
