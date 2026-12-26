@@ -3,6 +3,7 @@
    Nobody types a count: each one is counted here from the words quoted. It stops, and writes nothing, if
      - a question isn't in data/exam/bank (released papers only) or isn't on the exam pages,
      - the quoted words aren't in a line of that question's mark scheme that earns a mark,
+     - two quotes from one question partly overlap in the same line (the page underlines each one), or a quote carries raw markup ($ { }),
      - a set has fewer than 3 questions.
    Run: node tools/topic/make-repeat-words.js [--list]     --list prints every quote beside its mark scheme line, for checking by eye. */
 'use strict';
@@ -44,6 +45,14 @@ for (const s of read('data/exam/repeat-words.json')) {
     return { t: r.t, n: n[i], of: (r.asked || ids).length };
   });
   out.push({ key: s.key, star: s.star, q: s.q, most: Math.max(...rows.map(r => r.n)), rows, parts, slips: s.slips });
+}
+const quotes = {};                                                   // question|line -> [start, end, words]
+for (const s of out) for (const id in s.parts) for (const [i, , w] of s.parts[id]) {
+  if (/[${}]/.test(w)) problems.push(s.key + ': ' + id + ' quotes raw markup "' + w + '"');
+  if (i < 0) continue;
+  const at = shown[id].ms[i].indexOf(w), q = quotes[id + '|' + i] = quotes[id + '|' + i] || [];
+  for (const [a, b, v] of q) if (v !== w && at < b && a < at + w.length) problems.push(s.key + ': ' + id + ' line ' + i + ' has overlapping quotes "' + v + '" and "' + w + '"');
+  q.push([at, at + w.length, w]);
 }
 if (problems.length) { console.error(problems.length + ' problems, nothing written:\n' + problems.join('\n')); process.exit(1); }
 if (process.argv.includes('--list')) list.forEach(l => console.log(l.join(' | ')));
