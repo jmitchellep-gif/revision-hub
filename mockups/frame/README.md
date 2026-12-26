@@ -16,11 +16,11 @@ Open: `mockups/frame/?as=leo` (or `sam`, `chloe`, `maya`, `ella`).
 - The student dashboard stays loaded in the first inner frame. The menu moves it by its own address (`#home`, `#map/2/S15`).
 - The second inner frame loads only when it is needed: exam questions, core skills, simulations and story mode.
 - The outer address says where you are, so Back, reload and links work: `#map/2/S15`, or `#~lightkeeper/topic/electricity.html?…#S15/exam` for a page of its own.
-- `data-side` on `<html>` is `left`, `top` or `bottom`. `data-tone` is set for each page: ordinary, `galaxy` (the Map and story mode) or `quiet` (a question is on screen, so nothing sits behind it). `data-theme="dark"` is room for a light and dark choice; nothing sets it yet.
-- Phones always have the menu at the bottom: Home, Map, Exams, My results and More.
+- `data-tone` is set for each page: ordinary, `galaxy` (the Map and story mode) or `quiet` (a question is on screen, so nothing sits behind it). `data-theme="dark"` is room for a light and dark choice; nothing sets it yet.
+- Where it sits (John, 26 Dec 2026): left on laptops and on a tablet held sideways, bottom on a tablet held upright and on phones. Phones show Home, Map, Exams, My results and More. The top of each page is then free for that page's own controls.
+- To change the laptop position, set `data-side` in `index.html`.
 
 ## Before it goes live
 
 - `live.js` must save straight to the school page, and only one inner page may send the queue. The hub thread will do this once John has approved the preview.
-- The "Menu position" choice in the name menu is for John to compare. Take it out once he has picked.
 - The dashboard's addresses, `#bar` with its `data-act` names, and `--bar` are what the frame relies on.

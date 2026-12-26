@@ -28,14 +28,17 @@ html.in-frame :is(.r-back,.tp-b,.backlink,.back){display:inline-flex!important;a
 html.in-frame :is(.r-back,.tp-b,.backlink,.back):hover{background:var(--lt-mist,#eaf1fc)!important}
 html.in-frame .backlink{margin:0 0 12px!important}
 html.fr-topic .parthead .grow{align-items:center}
-@media(min-width:761px){html.fr-topic .parthead .backlink{margin:0!important}html.fr-topic .parthead h1.title{margin:0}}
+html.fr-topic .parthead .grow{row-gap:10px}html.fr-topic .parthead .backlink{margin:0!important}html.fr-topic .parthead h1.title{margin:0}
 @media(min-width:761px){
  html.fr-dash .dsh{padding-left:24px!important;padding-right:24px!important}
  html.fr-dash .p-map .dsh{padding-right:14px!important;padding-left:14px!important}
- html.fr-dash .p-map .tp-b{position:fixed;left:28px;top:22px;z-index:5}
- html.fr-dash .p-map:has(.tp-b) .gm-core{top:70px!important}
  html:is(.fr-topic,.fr-skills) .wrap>nav{top:16px!important;max-height:calc(100vh - 32px)!important}
  html.fr-skills .wrap>nav{max-height:calc(100vh - 98px)!important}
+}
+/* where the Map has the galaxy beside its list (from 901 wide) */
+@media(min-width:901px){
+ html.fr-dash .p-map .tp-b{position:fixed;left:28px;top:22px;z-index:5}
+ html.fr-dash .p-map:has(.tp-b) .gm-core{top:70px!important}
 }
 /* story mode's Home: the menu has these */
 html.fr-story #top :is(.brand,.hk-story,.ab,[data-hkp-open],[data-hk=tools],[data-lkp-open]){display:none!important}

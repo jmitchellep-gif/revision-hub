@@ -123,12 +123,11 @@
     var S = win(dash).Stu, m = document.createElement('div'), k = document.createElement('div'), yr = S.mine.examYear; m.className = 'fmenu'; k.className = 'fback'; k.onclick = function () { closeMenu(); }; b.setAttribute('aria-expanded', 'true');
     m.innerHTML = '<a class="only" href="#resources">Resources</a><a class="only" href="#plan">Plan</a><button class="only" data-do="tools">Tools</button><button class="only" data-do="story">Story<b>' + (story() ? 'On' : 'Off') + '</b></button><hr class="only">' +
       '<button data-in="[data-act=target]">Target grade<b>' + (S.mine.target || '–') + '</b></button><button data-in="[data-act=examyear]">Exams<b>' + (yr ? 'Summer ' + yr : '–') + '</b></button><button data-in="[data-act=extra]">Extra time<b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button><a href="#school">Covered in school</a><hr>' +
-      '<a href="#about">About</a><button data-do="feedback">Feedback</button><hr class="desk"><p class="desk">Menu position</p><div class="fseg desk" role="group" aria-label="Menu position">' + ['left', 'top', 'bottom'].map(function (x) { return '<button data-side="' + x + '" aria-pressed="' + (R.dataset.side === x) + '">' + x[0].toUpperCase() + x.slice(1) + '</button>'; }).join('') + '</div>';
+      '<a href="#about">About</a><button data-do="feedback">Feedback</button>';
     rail.after(k, m); [].filter.call(m.querySelectorAll('a,button'), function (x) { return x.offsetWidth; })[0].focus();
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('a,button'); if (!b) return; var d = b.dataset, was = !!$('.fmenu');
-    if (d.side) { R.dataset.side = d.side; key('cs-frame-side', d.side); b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); return; }
     closeMenu(); if (b.tagName === 'A') { e.preventDefault(); var to = b.getAttribute('href').slice(1), w = win(work); if (to === 'home' && w && w.document.querySelector('#gview.open,#cview.open')) w.show(null); return go(to); }
     if (d.do === 'me') { if (!was) openMenu(b); }
     if (d.in) inDash(d.in);
