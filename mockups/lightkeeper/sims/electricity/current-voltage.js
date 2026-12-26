@@ -77,7 +77,7 @@ SIMS.push({
     const V = this.V(), t = Math.abs(i) >= .005 ? `${this.comp === 'lamp' ? fmt(Math.abs(this.mV()/parseFloat(this.aI().replace('−', '-'))), 1) : fmt(Math.abs(V/i), Math.abs(V/i) < 10 && this.comp !== 'wire' ? 1 : 0)} Ω` : V ? 'Very high' : '–';
     wvVals(v, [['Voltmeter', 'Voltmeter', eN(this.mV(), 2) + ' V', '#9fd4f5'], ['Ammeter', 'Ammeter', this.noI ? '? A' : this.aI(), EC.I]].concat(this.num ? [['Resistance', 'Resistance', t, EC.R]] : []));
     /* the graph, or the table */
-    if(this.hand){ const [x, y] = [{name:'Voltage', unit:'V'}, {name:'Current', unit:'A'}], B = enBoard(b); labTable({x:B.x + 6, y:B.y + 6, w:B.w - 12, h:B.h - 12}, {x, y, rows:this.pts, min:Math.max(8, this.pts.length), colX:EC.V, colY:EC.I}); this.drawFocus(); return; }
+    if(this.hand){ const [x, y] = [{name:'Voltage', unit:'V'}, {name:'Current', unit:'A'}], B = enBoard(b); labTable({x:B.x + 6, y:B.y + 6, w:B.w - 12, h:B.h - 12}, {x, y, rows:this.pts, min:Math.max(this.half && ph ? 6 : 8, this.pts.length), colX:EC.V, colY:EC.I}); this.drawFocus(); return; }
     const B = enBoard(b), g = ivAxes(B, {vmax:6, imax:C0.imax, vstep:2, istep:C0.istep, neg:true});
     if(this.fit && this.pts.length >= 5){ const [m, n] = this.span(); ivCurve(g, ivPts(this.comp, m, n, this.R), C.orange); }
     this.pts.forEach(p => xMark(g.X(p[0]), g.Y(p[1]), 5.5, C.sky, 2.6)); dot(g.X(this.mV()), g.Y(this.mI()), 6, null, '#eef4f6', 2.2);
