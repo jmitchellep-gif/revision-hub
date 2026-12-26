@@ -277,8 +277,15 @@ window.addEventListener("pagehide", keepEx); document.addEventListener("visibili
 // comma ("1,5") is not read, so the student is asked for a decimal point rather than marked on a guess.
 // a unit typed after the number ("0.91 C", "8.3 m/s^2") is dropped; "× 10" is not a unit
 var UNITRE = /([\d.)⁰¹²³⁴⁵⁶⁷⁸⁹])\s*((?![xX×]\s*10)(?![eE][-+]?\d)[A-Za-zΩμµ°%][A-Za-zΩμµ°%\/\s\^²³·\-]*\d?)$/;
-function stripUnit(t){ return String(t || "").trim().replace(UNITRE, "$1"); }
-function unitTyped(t){ var m = UNITRE.exec(String(t || "").trim()); return m ? m[2].trim() : ""; }
+// "= 4.4 V", "V = 4.4", "+4.4" and "4.4 V." are the same answer (recheck, 26 Dec); units in words become symbols
+var UPHRASE = [[/\bmetres? per second squared\b/gi, "m/s^2"], [/\bmetres? per second\b/gi, "m/s"], [/\bkilometres?\b|\bkilometers?\b/gi, "km"], [/\bcentimetres?\b/gi, "cm"],
+  [/\bmillimetres?\b/gi, "mm"], [/\bkilopascals?\b/gi, "kPa"], [/\bkilojoules?\b/gi, "kJ"], [/\bkilowatts?\b/gi, "kW"], [/\bdegrees? (celsius|centigrade)\b/gi, "°C"],
+  [/\bper ?cent\b/gi, "%"], [/º/g, "°"], [/^\s*per second\b/gi, "s^-1"], [/(\d\s*)per second\b/gi, "$1s^-1"], [/\bcounts? ?(\/|per) ?s(ec(ond)?)?\b/gi, "counts per second"], [/\bcps\b/gi, "counts per second"],
+  [/\bJ ?kg\^?-1 ?°C\^?-1\b|J ?kg\^?-1 ?°C\^?-1/g, "J/kg °C"], [/\bN ?kg\^?-1/g, "N/kg"], [/\bkg ?m\^?-3/g, "kg/m^3"], [/\bg ?cm\^?-3/g, "g/cm^3"]];
+function finClean(t){ t = String(t || "").trim().replace(/^[A-Za-zΩλθ_\s]{0,14}=\s*/, "").replace(/^=\s*/, "").replace(/^\+\s*/, "").replace(/\s*\.\s*$/, "");
+  UPHRASE.forEach(function(x){ t = t.replace(x[0], x[1]); }); return t; }
+function stripUnit(t){ return finClean(t).replace(UNITRE, "$1"); }
+function unitTyped(t){ var m = UNITRE.exec(finClean(t)); return m ? m[2].trim() : ""; }
 // a unit the student typed must be the scheme's own (8750 Bq is not marked by the website; they self-mark)
 /* A unit typed another way still counts (fresh review, 26 Dec): words (volts, metres), m/s², ms^-2, a missing capital
    where it changes nothing (as questions/mark.js unitSame: m/M and p/P must match), a prefix (79.4 kPa for 79 400 Pa)
@@ -337,6 +344,7 @@ function finalRight(p, t, loose){
   var v = parseNum(t), k = p.ans ? unitFactor(p, t) : 0; if (v == null || !k) return false; v *= k;
   if (p.ans.pos && /^\s*\(?\s*[-−–]/.test(String(t))) return false;   // a minus sign only counts against where the scheme says so
   var inR = function(r){ return v >= parseFloat(r[0]) * (1 - 1e-9) - 1e-12 && v <= parseFloat(r[1]) * (1 + 1e-9) + 1e-12; };
+  if (unitNorm(p.ans.u) === "%" && !unitTyped(t) && v <= 1 && v > 0){ v *= 100; }   // 0.69 for 69% (an efficiency as a fraction)
   if (p.ans.r && inR(p.ans.r) || (p.ans.rr || []).some(inR)) return true;   // rr: more ranges, from the scheme's "accept" lines
   var sv = sigFigs(numText(t)); if (k !== 1) sv = Math.max(sv, 2);
   return p.ans.v.some(function(a){ var av = parseFloat(a), sa = sigFigs(a);
@@ -404,7 +412,11 @@ function ansPoint(p){ if (!p.ans) return -1; if (p.ans.pt != null) return p.ans.
 // nothing typed at all: no lock, Done asks whether it was answered on paper instead (fresh review, 26 Dec: two prompts were one too many)
 function ansLocked(p, st){ var i = ansPoint(p); return i >= 0 && !st.auto && !st.claim && !st.ticks[i] && !finalRight(p, st.fin, true) && !nothingTyped(p, st); }
 // nothing typed at all: ticks are fine if it was answered on paper, so Done asks once (same review)
-function nothingTyped(p, st){ return !p.opts.length && !p.join && !onPaper(p) && !String(st.ans || "").trim() && !String(st.fin || "").trim(); }
+// nothing typed: blank, or nothing a word or number could be ("x", "-", "?"); a picture drawn on (single questions) with nothing drawn
+function blankish(t){ t = String(t || ""); return !/[A-Za-z]{2}|\d/.test(t); }
+function nothingTyped(p, st){ if (p.opts.length || p.join) return false;
+  if (onPaper(p)) return !RV && soloTools(p) && !soloInked(p);
+  return blankish(st.ans) && blankish(st.fin); }
 function markAttrs(h, k){ return h.replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-recheck/g, 'data-brecheck="' + k + '"').replace(/data-claim/g, 'data-bclaim="' + k + '"').replace(/data-guided/g, "data-guided-r"); }
 // one follow-up button where Check or Done was: Next question, or back to the star after the last one (the back link above stays)
 function afterBtns(s, nx, run){ return nx ? '<a class="btn main" href="#' + nx.star + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : run ? '<a class="btn main" href="' + runEnd().href + '">' + esc(runEnd().word) + '</a>' : '<a class="btn main" href="#' + s.id + '">Back to ' + esc(s.name) + '</a>'; }
@@ -414,7 +426,8 @@ function markingHTML(p, st, after){
   var h = '<div class="mhead"><h2>' + (p.join ? 'Marked by the website' : 'Mark it with the mark scheme') + '</h2>' +
     (p.join ? '' : '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button>') + '</div>';
   if (p.ans && !st.auto && commaSlip(p, st.fin)) h += '<p class="hint">' + finWithUnit(p, st.fin) + ' uses a comma. Write decimals with a decimal point, then tick the marks you earned.</p>';
-  else if (p.ans && !st.auto && st.claim) h += '';
+  else if (p.ans && !st.auto && st.claim) h += st.done ? '<p class="hint">You gave yourself the answer mark ("I think I\'m right").</p>' : '';
+  else if (p.ans && !st.auto && String(st.fin || "").trim() && parseNum(st.fin) == null) h += '<p class="hint">Your final answer isn\'t a number the website can check, so tick the marks you earned.</p>';
   else if (p.ans && !st.auto && String(st.fin || "").trim()) h += '<p class="hint">' + finWithUnit(p, st.fin, true) + (finalRight(p, st.fin, true) ? ' is right before rounding, so tick the marks you earned.</p>' :
     p.ans.ecf ? ' isn\'t the scheme\'s answer. If you used your own answer from an earlier part, it may still be right.</p>' :
     ' isn\'t a final answer the scheme accepts, so tick the method marks you earned.</p>');
@@ -434,7 +447,7 @@ function markingHTML(p, st, after){
   h += '<div class="mfoot' + (st.sure && !st.done ? ' asking' : '') + (st.done && st.whyRow ? ' haswhy' : '') + '">' + (st.done && st.whyRow ? st.whyRow : '') + '<span class="score"><b>' + got + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</span>' +
     (st.done ? (after || '') : st.sure ? '' : '<button class="btn done" data-done>Done</button>') +
     // Full marks claimed on a calculation whose final answer didn't match: ask once (John, 21 Dec), inside the pinned bar so it's in view
-    (st.sure && !st.done ? '<div class="sure"><p>You didn\'t type an answer. Did you answer on paper?</p>' +
+    (st.sure && !st.done ? '<div class="sure"><p>' + (onPaper(p) ? 'Nothing is drawn' : 'You didn\'t type an answer') + '. Did you answer on paper?</p>' +
       '<div class="acts"><button class="btn" data-recheck>Check again</button><button class="btn done" data-done data-sure>Yes, on paper</button></div></div>' : '') + '</div>';
   return h;
 }
