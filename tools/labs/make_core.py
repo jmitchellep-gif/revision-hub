@@ -45,8 +45,6 @@ js = re.sub(r"const fmt = \(v, d=0\) => \{.*?\}; \};|const fmt = \(v, d=0\) => \
 js = swap(js, "txt(title, x + 12, y + 14, {size:11.5,", "txt(title, x + 12, y + 17, {size:15,")
 for gone in ("'forces', a", "motion:{S2", "Speed</b> is"):
     assert gone not in js, gone
-# a lab with lookFirst does the lab part, then looks, then answers (the Radioactivity Lab's order), with no teaching card first
-js = swap(js, "const tStep = st => !!(st &&", "const tStep = st => !!(!LAB.lookFirst && st &&")
 js = js.replace("Forces Lab v11: Learn teaches first", "Learn teaches first").replace("Forces Lab: shared drawing", "Shared drawing")
 
 # Key words, Common mistakes and Exam notes: the three buttons under every section's cards

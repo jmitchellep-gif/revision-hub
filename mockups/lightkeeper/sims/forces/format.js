@@ -1,6 +1,6 @@
 /* The Forces Lab in the layout the other labs use (docs/labs-plan.md, "Forces Lab in the new format"): the picture on top, one row of readings under it, then the controls on the bench.
    Each section still draws itself. While it draws, the stage is shorter by the height of the row, and its numbers box goes to the row.
-   Load after the lab's own scripts and before core/phone.js. Motion graphs is left as it is until John has looked at the new one. */
+   Load after the lab's own scripts and before core/phone.js. Motion graphs draws its own row. */
 { const ph = () => W < 600, GAP = 8, board = () => { const q = curQ(); return !!q && q.kind === 'board'; };
   const lines = L => Math.ceil(L.length/(ph() ? 3 : 5)), rowH = n => n*50 + 6;
   const low = o => o && o.boxes ? o.boxes.filter(b => b.y > H*.4) : [], topOf = o => Math.min(...low(o).map(b => b.y));

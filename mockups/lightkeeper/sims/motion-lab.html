@@ -4,70 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motion graphs</title>
-<link rel="stylesheet" href="core/labs.css">
-<link rel="stylesheet" href="core/text.css">
-<link rel="stylesheet" href="core/phone.css">
-<style>/* one simulation on this page, so its list is put away and the picture gets the room */
-#rail{display:none}@media (min-width:761px){.main{grid-template-columns:minmax(0,1fr) 316px}}</style>
-</head>
-<body>
-<div class="app">
-  <header class="top">
-    <div class="brand">
-      <svg viewBox="0 0 26 26" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M4 3v19h19" stroke="#cfe0e6"/><path d="M5 21c8-1 13-6 16-16" stroke="#E69F00"/></svg>
-
-      <div class="brandt"><span>Motion graphs</span>
-        <div class="awdd" id="dblBtn"><button class="awcur" id="awCur" aria-haspopup="true" aria-expanded="false" title="Double Award or Physics"><span id="awLab">Physics</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5L5 6.5 8 3.5"/></svg></button>
-          <div class="awmenu hidden" id="awMenu" role="menu"><button data-aw="dbl" role="menuitemradio" aria-pressed="false">Double Award</button><button data-aw="phys" role="menuitemradio" aria-pressed="true">Physics</button></div></div>
-        <div class="awdd" id="lvDd"><button class="awcur" id="lvCur" aria-haspopup="true" aria-expanded="false" title="Standard or Easier"><span id="lvLab">Standard</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5L5 6.5 8 3.5"/></svg></button>
-          <div class="awmenu hidden" id="lvMenu" role="menu"><button data-lvm="std" role="menuitemradio" aria-pressed="true">Standard</button><button data-lvm="easy" role="menuitemradio" aria-pressed="false">Easier</button><p class="lvnote hidden" id="lvNote">Starts with your next Learn or Check.</p></div></div></div>
-    </div>
-    <a class="tool backstar hidden" id="backStar" href="#"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg><span></span></a>
-    <div class="seg" id="modeSeg" role="group" aria-label="Mode"></div>
-    <button class="tool" id="soundBtn" aria-pressed="true" title="Sound on or off"></button>
-  </header>
-  <main class="main">
-    <nav class="card rail" id="rail" aria-label="Simulations"></nav>
-    <section class="card stage">
-      <div class="stage-bar">
-        <div class="sb-l"><div class="toggles" id="toggles"></div><div class="bartime hidden" id="barTime"></div></div>
-        <span class="sb-sp"></span>
-        <button class="btn primary main" id="playBtn" title="Space bar also does this"></button>
-        <span class="sb-sp"></span>
-        <button class="btn sb-reset" id="resetBtn" title="Reset (R)" aria-label="Reset"><svg viewBox="0 0 16 16"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4"/><path d="M2.5 2.5v3h3"/></svg><span>Reset</span></button>
-        <button class="btn sb-newtab hidden" id="newTabBtn" title="Show in new tab" aria-label="Show in new tab"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5L7.5 8.5"/><path d="M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></button>
-      </div>
-      <div class="donow hidden" id="doNow" aria-live="polite"></div>
-      <div class="canvas-wrap" id="wrap"><canvas id="stage"></canvas><div class="ovctl hidden" id="ovctl"></div><div class="pop hidden" id="pop" role="dialog" aria-live="polite"></div><div class="cpop hidden" id="cpop"></div></div>
-    </section>
-    <aside class="panel" id="panel">
-      <div class="checkbar hidden" id="checkbar"></div>
-      <div class="checkbar learnbar hidden" id="learnbar"></div>
-      <div class="card task hidden" id="task"></div>
-      <div class="card progress hidden" id="progress"></div>
-      <div class="card" id="controlsCard"><div id="controls"></div></div>
-      <div class="card" id="readoutCard"><div class="readouts" id="readouts"></div></div>
-      <div class="card why" id="why"></div>
-    </aside>
-  </main>
-</div>
-<div class="modal hidden" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
-<script src="../live.js"></script><script src="lab-results.js"></script><script src="../stars.js"></script>
+<!-- the new Motion graphs was looked at here before it went into the Forces Lab (26 Dec): old links go on to it -->
 <script>
-/* A new demo student starts clean, and the route picked on the website sets Physics or Double Award */
-if(window.COSMOS_LAB){ COSMOS_LAB.fresh('physlabs.motion.'); COSMOS_LAB.fresh('physlabs.results'); }
-try{ const r = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1] || localStorage.getItem('lk-route'); if(r) localStorage.setItem('physlabs.shared.dbl', JSON.stringify(r === '4SD0')); }catch(e){}
-/* lookFirst: Learn goes do, look, answer, as in the Radioactivity Lab. The star numbers are the Forces Lab's, plus questions 37 to 45 */
-window.LAB_DEF = {id:'motion', title:'Motion graphs', version:1, topic:'forces', letters:{motion:'M'}, lookFirst:true, starsOf:{motion:{S2:[9, 10, 17, 18, 22, 24, 25, 26, 35, 36, 37, 40], S3:[1, 6, 8, 20], S4:[11, 12, 13, 14, 19, 27, 28, 29, 33, 34, 41, 42, 43], S5:[2, 3, 4, 5, 7, 15, 16, 21, 23, 30, 31, 32, 38, 39, 44, 45]}}, physicsOnly:[]};
+{ const h = new URLSearchParams(location.hash.slice(1)); h.set('sim', 'motion'); location.replace('forces-lab.html' + location.search + '#' + h); }
 </script>
-<script src="core/labs.js"></script>
-<script src="core/plot.js"></script>
-<script src="forces/motion.js"></script>
-<script src="core/phone.js"></script>
-<script src="core/equations.js"></script>
-<script>labStart(['motion']);</script>
-<script src="../feedback.js"></script><script src="core/feedback-here.js"></script>
-<script src="core/placeholder.js"></script>
-<script src="core/back.js" data-topic="forces" data-name="Forces"></script>
-</body>
+</head>
+<body><a href="forces-lab.html#sim=motion">Motion graphs</a></body>
 </html>

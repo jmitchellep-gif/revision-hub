@@ -1,9 +1,7 @@
 /* ===== Motion graphs, rebuilt to the Radioactivity Lab's standard (docs/labs-plan.md). Spec 1.1, 1.3 to 1.10.
-   Shown on ../motion-lab.html for John to look at; the Forces Lab still has the first draft.
+   Part of the Forces Lab since 26 Dec, when it replaced the first draft. Load after the lab's own script and core/plot.js.
    Scenes: 'car' (steady speed or acceleration), 'draw' (drag the velocity-time points and the car drives them) and John's booster catch.
    Every position and velocity is exact, from motAt(). The check questions up to number 36 are the Forces Lab's own, in the same order. ===== */
-delete document.documentElement.dataset.look; /* the plain look of the shared frame, without the Forces Lab's mission panels */
-FONT = FONT.replace('"Barlow Lab",', '');
 const MO_T = 10, MO_ARM = 200, MO_CAR = 4.2, MO_NODE = 2;
 const MOC = {x:C.orange, v:C.sky, area:C.purple, grad:C.yellow, old:'#a9bcc5'};
 /* the flat drawing style of the Radioactivity Lab's apparatus: cream bodies, plum outlines, amber details, grey metal, a dark teal background */
@@ -12,7 +10,6 @@ const MOP = {ink:'#681858', cream:'#f8e8d0', pale:'#fff6ea', shade:'#e9d0b0', am
 const moDur = r => r.scene === 'booster' ? Math.max(20, (moRise(r) || {end:0}).end) : MO_T;
 const moN = W => W < 600;
 const moTop = v => [5, 10, 20, 30, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300].find(x => x >= v - 1e-9) || 400;
-const niceCeil = v => { if(v <= 0) return 10; const p = Math.pow(10, Math.floor(Math.log10(v))), m = v/p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 4 ? 4 : m <= 5 ? 5 : 10)*p; };
 /* the booster's fuel, counted as the speed its engines could take off it (m/s). To slow it at a they also hold up its weight, so they burn g + a every second.
    The load is a tenth more than the right catch needs. Its mass is taken as fixed. */
 const MO_G = 10, moLoad = u => Math.min(240, 1.1*(u + 2*MO_G*MO_ARM/u));
@@ -172,7 +169,7 @@ const moEq = (a, b, c) => `<div class="moeq">${a} = <span class="f"><b>${b}</b><
 
 /* ===== the section ===== */
 SIMS.push({
-  id:'motion', name:'Motion graphs', grp:'Motion', icon:'track',
+  id:'motion', lookFirst:true, name:'Motion graphs', grp:'Motion', icon:'track',
   init(){ this.cfg({}, true); },
   base:{scene:'car', fuel:true, u:4, acc:0, jv:[0, 4, 8, 8, 4, 0], gates:false, gA:5, gB:25, noT:false, noV:false, at:0, grad:false, area:false, mask:'', rec:null, given:null, speed:1},
   /* mask: values the question asks for. v = no velocity written on the road, V = no velocity-time line, X = no distance-time line and no distances on the road, g = no gate readings. c = a sum to do before the run, so it cannot be started. Any mask also puts the settings away. It lifts once the question is answered. rec: record these times, then plot. given: a table to plot straight away */
@@ -444,3 +441,4 @@ SIMS.push({
 KW9.motion = [['Speed', 'Distance travelled ÷ time taken, in m/s.'], ['Velocity', 'Speed in a given direction. It has a size and a direction, so it is a vector.'], ['Acceleration', 'Change in velocity ÷ time taken, in m/s².'], ['Gradient', 'The steepness of a graph line. On a distance–time graph it is the speed. On a velocity–time graph it is the acceleration.'], ['Area under a velocity–time graph', 'The distance travelled.']];
 CM9.motion = [['A flat line on a velocity–time graph means it has stopped.', 'A flat line means a steady velocity. Stopped is a line along the time axis (0 m/s).'], ['Distance from a velocity–time graph is speed × time.', 'It is the whole area under the line. For a sloping line that is a triangle or a trapezium.'], ['A negative acceleration always means going backwards.', 'It means the velocity is decreasing: the object is slowing down.'], ['Reading “ms” as minutes.', '1 ms is a millisecond: 0.001 s.']];
 EN9.motion = ['The <b>gradient</b> of a distance–time graph is the <b>speed</b>.', 'The <b>gradient</b> of a velocity–time graph is the <b>acceleration</b>. Say this: it earns its own mark.', 'The <b>area under</b> a velocity–time graph is the <b>distance travelled</b>. Use the whole area.', 'For a curved line, draw a <b>tangent</b> and find its gradient.', 'Change units first: km to m, minutes and hours to s, ms to s.'];
+{ const i = SIMS.findIndex(s => s.id === 'motion'); SIMS.unshift(SIMS.splice(i, 1)[0]); } /* first in the list */

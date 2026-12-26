@@ -360,7 +360,7 @@ Density (S37), Measuring density (S38), Pressure (S39) and Pressure in liquids a
 
 ## Forces Lab in the new format (LIVE 25 Dec 2026)
 
-- Ten of the eleven simulations. Motion graphs is unchanged until John has looked at the new one (`motion-lab.html`).
+- Ten of the eleven simulations. The new Motion graphs joined it on 26 Dec.
 - `forces/format.js` sets the layout: the picture on top, one row of readings under it, then the controls. `forces/cards.js` holds the small drawings on the information cards. `forces/pictures.js` holds stand-in pictures until the ones on the image list (F44 to F53) are made.
 - While a student has to work a number out, the force diagram and the Numbers button are hidden (`masked` in `format.js`), because they would show the answer.
 - One fresh review: 23 points, all corrected; the corrections were checked by us, not by a second reviewer. Every Learn step passes with real clicks at laptop and phone size.
@@ -392,3 +392,16 @@ Density (S37), Measuring density (S38), Pressure (S39) and Pressure in liquids a
 - `sims/electricity-lab-phone-preview.html` with `core/phone-half.js`; `sims/phone-compare.html` shows it beside the present page. Only Current and voltage uses it (`half` names its two pictures). The live labs don't load it.
 - The picture takes half the screen and stays at the top, with a switch between circuit and graph (or table). The sliders, then the readings, sit under it. The sections are one row that slides. In Learn and Check the task shows above the picture once its panel is scrolled away.
 - Fresh review: better than the present page; its three main points are corrected. Not tried on a real phone. Waiting for John before it is copied to other sections.
+
+## Motion graphs in the Forces Lab (26 Dec, John: "they look significantly better")
+
+- The new Motion graphs (`forces/motion.js`, with `core/plot.js`) is now the section in `forces-lab.html`. The first draft is in Git history (last in commit 8a547bb). `motion-lab.html` only sends old links on.
+- S2 to S5 each have their own 10-question test on it, with the same question numbers as before plus 37 to 45.
+- `lookFirst:true` on a section means Learn goes do, look, answer.
+- Easier is offered in Learn only. A star's test is the same for everyone (`lvlHas` in core/star-tests.js). The Easier check questions stay in the file, unused.
+- The old section's "Fly it" booster game went with the first draft. Its code (`GM9.catch`) is still in the lab, but its picture doesn't fit the new layout, so it isn't in a menu.
+
+## Radioactivity Lab, two changes John approved (26 Dec)
+
+- Reactor: the core stays at 20 °C until nuclei split, instead of warming to 120 °C. It then warms with the fission rate as before (about 250 to 600 °C in a steady run, shutdown at 1000 °C). After a run it settles at up to 120 °C, because the used fuel's nuclei go on decaying.
+- A score of 4 or less: "Go back over it in Learn" is the main button, as in the other labs. Both changes are in the live page and the preview.

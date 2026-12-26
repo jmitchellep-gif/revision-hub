@@ -108,6 +108,10 @@ const make0 = makeSet;
 makeSet = function(T, n, minSim){ const s = app.sim, star = s && testOf(s.id); if(!star || MKLV) return make0(T, n, minSim);
   const set = make0(poolFor(s, star), 10, minSim); set.forEach(q => { if(q.from) q.code = q.from; }); return set; };
 
+/* a star's test is the same for everyone, so Easier (Motion graphs has it) is for Learn only */
+{ const has0 = lvlHas, top0 = lvTop; lvlHas = (s, m) => has0(s, m) && !(m === 'check' && testOf(s.id));
+  lvTop = function(){ top0(); if(app.mode === 'check' && !lvlHas(app.sim, 'check')) $('#lvDd').classList.add('hidden'); }; }
+
 /* ---- a round belongs to one star; an unfinished one waits while another star's test is open ---- */
 const new0 = newCheckSet;
 newCheckSet = function(){ const id = app.sim.id, star = testOf(id); if(!star) return new0(); const k = id + '~' + star;

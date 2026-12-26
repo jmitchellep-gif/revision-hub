@@ -738,6 +738,7 @@ select.sel::-ms-expand{display:none}
 .panel .checkbar .cb-num input{height:52px;font-size:1.4rem}
 .panel .checkbar .cb-fb{font-size:1.08rem;line-height:1.42}
 .panel .checkbar .cb-res b{font-size:2rem}
+.cb-endacts.low{flex-flow:row wrap}.cb-endacts.low [data-cact="relearn"]{flex:1 1 100%}
 .panel .checkbar .cb-endacts{flex-direction:column;align-items:stretch;gap:8px}.panel .checkbar .cb-endacts .btn{flex:none;width:100%;justify-content:center;white-space:normal} /* item 250: the two buttons stack so they always fit */
 .panel .learnbar .lb-q{font-size:1.4rem}
 .panel .learnbar .cb-opts .tile{font-size:1.14rem;min-height:54px}
@@ -1876,11 +1877,12 @@ function renderCheck(){
     renderCard(c, null);
     /* v13 (item 142): right first time, right on another try, not yet, and a message by first-time score */
     const f1 = c.score, f2 = (c.res2 || []).filter(Boolean).length, f0 = Math.max(0, n - f1 - f2), hn = (c.hinted||[]).filter((h,k) => h && c.res && c.res[k]).length;
+    const low = f1 <= 4 && app.sim.learnSteps;   /* a low score: the main button goes back to Learn, from step 1 (John, 26 Dec) */
     const band = f1 <= 4 ? 'This topic needs some more review. Go back over it, in Learn or with your notes and lessons.' : f1 <= 8 ? 'You have a good understanding of this. It’s worth coming back to make it really secure.' : 'Congratulations, you have an excellent understanding of this topic.';
     bar.innerHTML = `<div class="cb-top"><span class="tagq">Finished</span><span class="cb-sc">Score ${c.score} of ${n}${newBtn}</span></div>
       <div class="cb-res"><div class="r1"><b>${f1}</b>Right first time${hn ? `<small>${hn} with a hint</small>` : ''}</div><div class="r2"><b>${f2}</b>Right on a retry</div><div class="r0"><b>${f0}</b>Not yet</div></div>
       <div class="cb-fb plain cb-band">${band}</div>${c.ended ? `<div class="cb-fb plain">You ended this round early, so unanswered questions count as not yet.</div>` : ''}
-      <div class="cb-row cb-endacts"><button class="btn" data-cact="scores">${ic('chart')}My scores</button><button class="btn primary" data-cact="new">New set of questions</button></div>`;
+      <div class="cb-row cb-endacts${low ? ' low' : ''}">${low ? '<button class="btn primary" data-cact="relearn">Go back over it in Learn</button>' : ''}<button class="btn" data-cact="scores">${ic('chart')}My scores</button><button class="btn${low ? '' : ' primary'}" data-cact="new">New set of questions</button></div>`;
     renderDDov(); saveProg(); return;
   }
   const a = q.a; let ans = '';
@@ -1930,6 +1932,7 @@ const numAsk = (...ids) => ids.some(i => { const el = $('#' + i); return !el || 
 function readNum(id){ const el = $('#' + id); return el ? parseNum(el.value) : NaN; }
 function checkAct(a, el){
   const c = CHK[app.sim.id], q = curQ();
+  if(a === 'relearn'){ document.querySelector('#modeSeg [data-mode="learn"]').click(); restartLearn(); return; }
   if(a === 'new'){ CHK[app.sim.id] = null; newCheckSet(); renderControls(); renderPlay(); return; }
   if(a === 'scores'){ showScores(app.sim.id); return; }
   if(!q) return;
@@ -6679,7 +6682,8 @@ SIMS.push({
     const N = this.ns.length, ln = Math.log(N + 1); this.g += ((ln - this.lnN)/dt - this.g)*Math.min(1, dt*.6); this.lnN = ln;
     const hb = Math.floor(this.t/.25); if(hb !== this.hb){ this.hb = hb; this.hist.push(this.rate()); if(this.hist.length > 160) this.hist.shift(); }
     // core temperature follows the fission rate
-    const rt = this.rate(), target = this.started && N ? 150 + .8*rt*rt : this.started ? 120 : 20; this.temp += (target - this.temp)*Math.min(1, dt/(this.safety ? 2.5 : 1.6));
+    // no fission, no heating: the core stays at 20 °C until nuclei split. After a run the used fuel keeps it warm, as its nuclei go on decaying
+    const rt = this.rate(), warm = 20 + 100*Math.min(1, this.fiss/50), target = N && rt ? Math.max(warm, 20 + 130*Math.min(1, rt/5)) + .8*rt*rt : warm; this.temp += (target - this.temp)*Math.min(1, dt/(this.safety ? 2.5 : 1.6));
     if(!this.safety && this.temp > HOT){ this.alarmT -= dt; if(this.alarmT <= 0){ this.alarmT = .45; blip(this.temp > 1500 ? 760 : 620, .22, .07, 'square'); } }
     if(!this.safety && this.temp > HOT && rt > 15) this.temp += dt*(this.temp - HOT)*.3; // the coolant boils away, so it heats faster and faster
     if(!this.safety && this.temp >= MELT){ this.meltdown(); return; }
