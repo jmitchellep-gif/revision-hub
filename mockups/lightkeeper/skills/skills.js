@@ -62,18 +62,7 @@
   // its questions: one easy, one middle and one hard on each star, so the marks spread out and a less confident student still scores (John, 26 Dec).
   // An easy one comes first; after that they are mixed, with never three hard ones running and never one star twice running.
   const DIAG = { id: 'diag', name: 'Diagnostic test', diag: true, skill: 'All core skills',
-    items(r, stars) { return diagOrder(r, shuffle(r, [].concat(...stars.map(kid => CHECKS.mixed(r, KSTARS[kid].points, [1, 1, 1], Object.assign({}, KSTARS[kid].o, { cover: false, hardFirst: true })).map(it => Object.assign(it, { k: kid })))))); } };
-  function diagOrder(r, pool) {
-    const out = [], hard = it => it.lv === 3;
-    const first = pool.findIndex(it => it.lv === 1); if (first >= 0) out.push(pool.splice(first, 1)[0]);
-    while (pool.length) {
-      const prev = out[out.length - 1], run = out.length >= 2 && hard(out[out.length - 1]) && hard(out[out.length - 2]);
-      let j = pool.findIndex(it => (!prev || it.k !== prev.k) && !(run && hard(it)));
-      if (j < 0) j = pool.findIndex(it => !prev || it.k !== prev.k); if (j < 0) j = 0;
-      out.push(pool.splice(j, 1)[0]);
-    }
-    return out;
-  }
+    items(r, stars) { return CHECKS.diagOrder(r, [].concat(...stars.map(kid => CHECKS.mixed(r, KSTARS[kid].points, [1, 1, 1], Object.assign({}, KSTARS[kid].o, { cover: false, hardFirst: true })).map(it => Object.assign(it, { k: kid }))))); } };
   function shuffle(r, a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function target() { if (DEMO) { const own = load('cs-' + WHO, {}); return +own.target || DEMO.target || 6; } const st = window.LK_STUDENT && window.LK_STUDENT.student; return (st && +st.target) || 6; }
   function starNow(id) { return CS ? CS.star(starRows(id), target(), Date.now()) : { stage: 0 }; }
@@ -517,7 +506,7 @@
   /** where the student stands: their marks on the easy, middle and hard questions */
   function diagLevels() {
     const t = [1, 2, 3].map(l => { const at = S.items.map((it, j) => [it, j]).filter(([it]) => (it.lv || 2) === l); return [at.filter(([it, j]) => right(it, S.ans[j])).length, at.length]; });
-    return '<p class="small dgl">' + ['Easy', 'Middle', 'Hard'].map((w, i) => t[i][1] ? w + ' questions: ' + t[i][0] + ' out of ' + t[i][1] : '').filter(Boolean).join(' · ') + '</p>';
+    return '<p class="small dgl">' + ['Easy', 'Medium', 'Hard'].map((w, i) => t[i][1] ? '<span>' + w + ' questions: ' + t[i][0] + ' out of ' + t[i][1] + '</span>' : '').filter(Boolean).join('<span class="sep"> · </span>') + '</p>';
   }
   function diagDone() { const l = diagLines(); return '<section class="box tbox">' + (l ? '<div class="dg">' + l + '</div>' : '<p class="small">Every core skill star is already ' + (STORY ? 'main-sequence' : 'strong') + '.</p>') + '</section>'; }
   /** under a check's score: what the star is now */

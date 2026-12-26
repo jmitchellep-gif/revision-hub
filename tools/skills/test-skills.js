@@ -136,6 +136,13 @@ for (let s = 1; s <= 200; s++) { const r = rng(s * 104729), stems = {};
     if (lv !== '1/1/1') bad.push('Diagnostic ' + id + ' seed ' + s + ' gives ' + lv + ' easy/middle/hard, not 1/1/1');
     if (l.length !== 3) bad.push('Diagnostic ' + id + ' seed ' + s + ' gives ' + l.length + ' questions, not 3');
     l.forEach((it) => { const k = it.key || it.stem; if (stems[k]) bad.push('Diagnostic seed ' + s + ' asks the same question twice: ' + it.stem); stems[k] = 1; }); } }
+// and its order, for a full sitting and for fewer stars left: easy first, never three hard running, never one star twice running
+for (let s = 1; s <= 3000; s++) { const r = rng(s * 7919), n = [15, 12, 8, 5, 3, 2, 1][s % 7], ids = builtQs.slice(0, n);
+  const pool = [].concat(...ids.map((id) => CK.mixed(r, CK.STARS[id].points, [1, 1, 1], Object.assign({}, CK.STARS[id].o, { cover: false, hardFirst: true })).map((it) => Object.assign(it, { k: id }))));
+  const o = CK.diagOrder(r, pool);
+  if (o.length !== pool.length) bad.push('Diagnostic order seed ' + s + ' loses questions');
+  if (!CK.diagOrderOk(o)) bad.push('Diagnostic order with ' + n + ' stars breaks the order rule');
+}
 if (['A', 'B', 'C'].some((k) => (ckKeys[k] || 0) < 100)) bad.push('Skill checks: the right choice is not spread over the letters ' + JSON.stringify(ckKeys));
 const rt = ranks[0] + ranks[1] + ranks[2];
 if (rt && ranks.some((c) => c / rt < 0.25)) bad.push('Recognise: the right answer is not spread over smallest/middle/largest ' + ranks.join('/'));
