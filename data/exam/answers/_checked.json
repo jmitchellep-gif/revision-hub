@@ -1,0 +1,872 @@
+{
+ "_about": "Corrections from a second check of all 352 calculation answers (another thread, 26 Dec, at 0af3ab6): values and ranges to add or remove per part. Applied last by tools/topic/gen_exam.py. 2P-2306-Q7aiv 1.45-1.54 and 2P-2411-Q3biv 69.5-70.5 are that checker's judgement.",
+ "parts": {
+  "IG-PH-2P-1906-R-Q7bi": {
+   "label": "7(b)(i)",
+   "group": "A",
+   "add_v": [
+    "0.494",
+    "0.470588"
+   ],
+   "now": [
+    "0.47",
+    "0.5",
+    "0.4705"
+   ],
+   "why": "scheme allows 0.49 when 0.884 is carried through; that is also the unrounded answer"
+  },
+  "IG-PH-2P-2306-Q6aiii": {
+   "label": "6(a)(iii)",
+   "group": "A",
+   "add_v": [
+    "31733"
+   ],
+   "add_range": [
+    "31700",
+    "35000"
+   ],
+   "now": [
+    "32000"
+   ],
+   "why": "scheme allows 31 700 to 35 000; exact answer 31 733"
+  },
+  "IG-PH-2P-2201-Q8ai": {
+   "label": "8(a)(i)",
+   "group": "A",
+   "add_v": [
+    "8.06e-8",
+    "8e-8"
+   ],
+   "now": [
+    "8.1e-8"
+   ],
+   "why": "scheme allows 8.06 x 10^-8 and condones 1 s.f."
+  },
+  "IG-PH-2P-2201-Q9bii": {
+   "label": "9(b)(ii)",
+   "group": "A",
+   "add_v": [
+    "1388.9",
+    "1341.7"
+   ],
+   "now": [
+    "1300",
+    "1400"
+   ],
+   "why": "scheme gives 1388.8 full marks; 2898 J gives 1341.7"
+  },
+  "IG-PH-1P-2206-Q10bii": {
+   "label": "10(b)(ii)",
+   "group": "A",
+   "add_v": [
+    "370440",
+    "370818"
+   ],
+   "add_range": [
+    "370000",
+    "372000"
+   ],
+   "now": [
+    "380000",
+    "400000",
+    "378000",
+    "379000"
+   ],
+   "why": "scheme allows 370 000 to 372 000 (g = 9.8, 9.81)"
+  },
+  "IG-PH-1P-2206-R-Q4biv": {
+   "label": "4(b)(iv)",
+   "group": "A",
+   "add_v": [
+    "0.697"
+   ],
+   "now": [
+    "0.68"
+   ],
+   "why": "scheme allows 0.697, from 410 Pa, the earlier answer the page itself shows"
+  },
+  "IG-PH-1P-2106-Q4aii": {
+   "label": "4(a)(ii)",
+   "group": "A",
+   "add_v": [
+    "93.75"
+   ],
+   "now": [
+    "93"
+   ],
+   "why": "scheme allows 93.75 by v2 = u2 + 2as"
+  },
+  "IG-PH-2P-2411-Q4cii": {
+   "label": "4(c)(ii)",
+   "group": "A",
+   "add_v": [
+    "6.6667e-6",
+    "6.25e-6"
+   ],
+   "add_range": [
+    "5.5e-6",
+    "7.49e-6"
+   ],
+   "now": [
+    "6.5e-6",
+    "6.45e-6"
+   ],
+   "why": "scheme: 6.25 to 6.67 x 10^-6, and anything rounding to 6 or 7 x 10^-6"
+  },
+  "IG-PH-2P-2206-R-Q7c": {
+   "label": "7(c)",
+   "group": "A",
+   "add_v": [
+    "125",
+    "125.9"
+   ],
+   "now": [
+    "130",
+    "126"
+   ],
+   "why": "scheme allows 125 (from 400 N m)"
+  },
+  "IG-PH-2P-2506-Q4aiii": {
+   "label": "4(a)(iii)",
+   "group": "A",
+   "add_v": [],
+   "add_range": [
+    "1.55",
+    "1.65"
+   ],
+   "now": [
+    "1.63",
+    "1.6",
+    "1.4"
+   ],
+   "why": "scheme allows any answer rounding to 1.6"
+  },
+  "IG-PH-1P-2101-Q7biv": {
+   "label": "7(b)(iv)",
+   "group": "A",
+   "add_v": [
+    "0.0041837",
+    "0.0041794"
+   ],
+   "now": [
+    "0.0041"
+   ],
+   "why": "scheme allows g = 9.8, 9.81"
+  },
+  "IG-PH-1P-2101-R-Q11aiii": {
+   "label": "11(a)(iii)",
+   "group": "A",
+   "add_v": [
+    "1.4014",
+    "1.4028"
+   ],
+   "now": [
+    "1.43"
+   ],
+   "why": "scheme allows g = 9.8, 9.81"
+  },
+  "IG-PH-1P-2101-R-Q7aiii": {
+   "label": "7(a)(iii)",
+   "group": "A",
+   "add_v": [
+    "2328",
+    "2328.48",
+    "2330.86"
+   ],
+   "now": [
+    "2400",
+    "2376"
+   ],
+   "why": "scheme allows g = 9.8, 9.81"
+  },
+  "IG-PH-1P-2306-Q5b": {
+   "label": "5(b)",
+   "group": "A",
+   "add_v": [
+    "5.0769",
+    "4.9754",
+    "4.9805"
+   ],
+   "now": [
+    "5.1",
+    "5.076",
+    "5.0"
+   ],
+   "why": "scheme allows g = 9.8, 9.81; also truncated 5.076"
+  },
+  "IG-PH-1P-2001-R-Q2c": {
+   "label": "2(c)",
+   "group": "A",
+   "add_v": [
+    "0.9375",
+    "0.95663",
+    "0.95566"
+   ],
+   "now": [
+    "0.94",
+    "0.937",
+    "0.96"
+   ],
+   "why": "0.9375 rounds to 0.938, which is refused; g = 9.8 gives 0.957"
+  },
+  "IG-PH-1P-2201-R-Q10aiii": {
+   "label": "10(a)(iii)",
+   "group": "A",
+   "add_v": [
+    "0.77687"
+   ],
+   "now": [
+    "0.809"
+   ],
+   "why": "scheme allows a = 10, which gives 0.777"
+  },
+  "IG-PH-1P-2001-R-Q12bii": {
+   "label": "12(b)(ii)",
+   "group": "A",
+   "add_v": [
+    "4.5792"
+   ],
+   "now": [
+    "4.8",
+    "4.76",
+    "4.77",
+    "4.57"
+   ],
+   "why": "g = 9.81 carried unrounded gives 4.58"
+  },
+  "IG-PH-1P-2106-Q9a": {
+   "label": "9(a)",
+   "group": "A",
+   "add_v": [
+    "6.5666",
+    "6.5699"
+   ],
+   "now": [
+    "6.6",
+    "6.63",
+    "6.56"
+   ],
+   "why": "g = 9.8 or 9.81 gives 6.57; only the cut-off 6.56 is listed"
+  },
+  "IG-PH-2P-2001-Q3bi": {
+   "label": "3(b)(i)",
+   "group": "A",
+   "add_v": [
+    "2.2368"
+   ],
+   "now": [
+    "2.3",
+    "2.27",
+    "2.22",
+    "2.23"
+   ],
+   "why": "42.5 / 19 = 2.2368, so 2.24; only the cut-off 2.23 is listed"
+  },
+  "IG-PH-1P-1906-Q4aiii": {
+   "label": "4(a)(iii)",
+   "group": "B",
+   "add_v": [
+    "4.8387"
+   ],
+   "now": [
+    "4.8"
+   ],
+   "why": "only the rounded answer is listed"
+  },
+  "IG-PH-1P-2011-Q7a": {
+   "label": "7(a)",
+   "group": "B",
+   "add_v": [
+    "575.5"
+   ],
+   "now": [
+    "580",
+    "575"
+   ],
+   "why": "575.499 rounds to 575.5"
+  },
+  "IG-PH-1P-2011-R-Q12aiii": {
+   "label": "12(a)(iii)",
+   "group": "B",
+   "add_v": [
+    "1.3673"
+   ],
+   "now": [
+    "1.4"
+   ],
+   "why": "only the rounded answer is listed"
+  },
+  "IG-PH-1P-2011-R-Q5biii": {
+   "label": "5(b)(iii)",
+   "group": "B",
+   "add_v": [
+    "0.25362"
+   ],
+   "now": [
+    "0.25"
+   ],
+   "why": "only the rounded answer is listed"
+  },
+  "IG-PH-1P-2101-R-Q3c": {
+   "label": "3(c)",
+   "group": "B",
+   "add_v": [
+    "311666"
+   ],
+   "now": [
+    "310000"
+   ],
+   "why": "2 s.f. answer listed only"
+  },
+  "IG-PH-1P-2101-R-Q7av": {
+   "label": "7(a)(v)",
+   "group": "B",
+   "add_v": [
+    "0.0820693",
+    "0.0823689",
+    "0.0820503"
+   ],
+   "now": [
+    "0.082"
+   ],
+   "why": "101 000 x 0.084 / 103 376 or 103 000"
+  },
+  "IG-PH-1P-2201-Q3bii": {
+   "label": "3(b)(ii)",
+   "group": "B",
+   "add_v": [
+    "0.057692"
+   ],
+   "now": [
+    "0.058",
+    "0.06",
+    "0.0576"
+   ],
+   "why": "only the rounded answer is listed"
+  },
+  "IG-PH-1P-2311-Q11aii": {
+   "label": "11(a)(ii)",
+   "group": "B",
+   "add_v": [
+    "0.78782"
+   ],
+   "now": [
+    "0.772",
+    "0.8",
+    "0.77",
+    "0.79",
+    "0.787"
+   ],
+   "why": "g = 9.8"
+  },
+  "IG-PH-1P-2406-R-Q10c": {
+   "label": "10(c)",
+   "group": "B",
+   "add_v": [
+    "0.23148"
+   ],
+   "now": [
+    "0.23",
+    "0.2"
+   ],
+   "why": "only the rounded answer is listed"
+  },
+  "IG-PH-1P-2411-Q8c": {
+   "label": "8(c)",
+   "group": "B",
+   "add_v": [
+    "5.5556e14"
+   ],
+   "now": [
+    "5.6e14",
+    "6e14",
+    "5.55e14"
+   ],
+   "why": "5.5 x 10^14 stays refused, as the scheme says"
+  },
+  "IG-PH-2P-2011-Q6b": {
+   "label": "6(b)",
+   "group": "B",
+   "add_v": [
+    "46.111"
+   ],
+   "now": [
+    "46"
+   ],
+   "why": "only the rounded answer is listed"
+  },
+  "IG-PH-2P-2001-R-Q3d": {
+   "label": "3(d)",
+   "group": "B",
+   "add_v": [
+    "19.112",
+    "19.177"
+   ],
+   "now": [
+    "19",
+    "19.1"
+   ],
+   "why": "neutron momentum 3.67 or 3.7 x 10^-24"
+  },
+  "IG-PH-2P-2101-R-Q6b": {
+   "label": "6(b)",
+   "group": "B",
+   "add_v": [
+    "3.8678e7"
+   ],
+   "now": [
+    "3.9e7",
+    "3.86e7"
+   ],
+   "why": "only the rounded answer is listed"
+  },
+  "IG-PH-2P-2201-Q5c": {
+   "label": "5(c)",
+   "group": "B",
+   "add_v": [
+    "2.6992"
+   ],
+   "now": [
+    "2.7"
+   ],
+   "why": "only the rounded answer is listed"
+  },
+  "IG-PH-2P-2201-Q8aii": {
+   "label": "8(a)(ii)",
+   "group": "B",
+   "add_v": [
+    "7.006e-7",
+    "7.01e-7"
+   ],
+   "now": [
+    "7.0e-7"
+   ],
+   "why": "6.2 + 0.81 = 7.01"
+  },
+  "IG-PH-2P-2201-R-Q8aii": {
+   "label": "8(a)(ii)",
+   "group": "B",
+   "add_v": [
+    "2.7778e-7"
+   ],
+   "now": [
+    "2.8e-7",
+    "2.77e-7",
+    "2.7e-7"
+   ],
+   "why": "only the rounded answer is listed"
+  },
+  "IG-PH-2P-2206-Q3aii": {
+   "label": "3(a)(ii)",
+   "group": "B",
+   "add_v": [
+    "0.026087"
+   ],
+   "now": [
+    "0.026",
+    "0.03"
+   ],
+   "why": "only the rounded answer is listed"
+  },
+  "IG-PH-2P-2206-Q5cii": {
+   "label": "5(c)(ii)",
+   "group": "B",
+   "add_v": [
+    "3.1912e-11"
+   ],
+   "now": [
+    "3.2e-11",
+    "3.21e-11",
+    "9.6e-13"
+   ],
+   "why": "only the rounded answer is listed"
+  },
+  "IG-PH-2P-2306-Q4d": {
+   "label": "4(d)",
+   "group": "B",
+   "add_v": [
+    "9.39655"
+   ],
+   "now": [
+    "9.4",
+    "8.88",
+    "9.448",
+    "9.48"
+   ],
+   "why": "5.45 / 0.58"
+  },
+  "IG-PH-2P-2306-Q7bii": {
+   "label": "7(b)(ii)",
+   "group": "B",
+   "add_v": [
+    "7142857"
+   ],
+   "now": [
+    "7100000"
+   ],
+   "why": "only the rounded answer is listed"
+  },
+  "IG-PH-2P-2406-Q8biii": {
+   "label": "8(b)(iii)",
+   "group": "B",
+   "add_v": [
+    "4.9286",
+    "4.9206"
+   ],
+   "now": [
+    "4.9"
+   ],
+   "why": "931 500 or 930 000 J"
+  },
+  "IG-PH-2P-2406-R-Q7biv": {
+   "label": "7(b)(iv)",
+   "group": "B",
+   "add_v": [
+    "338.98"
+   ],
+   "now": [
+    "340",
+    "340.2",
+    "340.1"
+   ],
+   "why": "200 / 0.59, the working the scheme prints"
+  },
+  "IG-PH-2P-2101-R-Q7cii": {
+   "label": "7(c)(ii)",
+   "group": "B",
+   "add_v": [
+    "1.1957e-8"
+   ],
+   "now": [
+    "1.2e-8",
+    "1.195e-8"
+   ],
+   "why": "only the rounded answer is listed"
+  },
+  "IG-PH-1P-2011-R-Q11a": {
+   "label": "11(a)",
+   "group": "B",
+   "add_v": [],
+   "add_range": [
+    "7.75",
+    "7.955"
+   ],
+   "now": [
+    "7.9"
+   ],
+   "why": "the unrounded answer falls just outside the range"
+  },
+  "IG-PH-1P-2301-Q5e": {
+   "label": "5(e)",
+   "group": "B",
+   "add_v": [],
+   "add_range": [
+    "8.49",
+    "8.655"
+   ],
+   "now": [
+    "8.5"
+   ],
+   "why": "the unrounded answer falls just outside the range"
+  },
+  "IG-PH-1P-2411-Q2av": {
+   "label": "2(a)(v)",
+   "group": "B",
+   "add_v": [],
+   "add_range": [
+    "1.00",
+    "1.0335"
+   ],
+   "now": [
+    "1.0",
+    "1"
+   ],
+   "why": "the unrounded answer falls just outside the range"
+  },
+  "IG-PH-2P-2001-Q3bii": {
+   "label": "3(b)(ii)",
+   "group": "B",
+   "add_v": [],
+   "add_range": [
+    "1688",
+    "1730"
+   ],
+   "now": [
+    "1700"
+   ],
+   "why": "the unrounded answer falls just outside the range"
+  },
+  "IG-PH-1P-2101-R-Q7aiv": {
+   "label": "7(a)(iv)",
+   "group": "C",
+   "add_v": [
+    "103328",
+    "103331"
+   ],
+   "now": [
+    "103000",
+    "103400"
+   ],
+   "why": "part (iii) allows g = 9.8, 9.81"
+  },
+  "IG-PH-1P-2106-Q10bii": {
+   "label": "10(b)(ii)",
+   "group": "C",
+   "add_v": [
+    "196",
+    "196.2"
+   ],
+   "now": [
+    "200"
+   ],
+   "why": "part (i) allows 235.2, 235.44 N"
+  },
+  "IG-PH-1P-2106-Q10biii": {
+   "label": "10(b)(iii)",
+   "group": "C",
+   "add_v": [
+    "940.8",
+    "941.76"
+   ],
+   "now": [
+    "960"
+   ],
+   "why": "follows part (ii)"
+  },
+  "IG-PH-2P-2011-R-Q3bii": {
+   "label": "3(b)(ii)",
+   "group": "C",
+   "add_v": [
+    "0.735",
+    "0.7357",
+    "0.73575"
+   ],
+   "now": [
+    "0.75"
+   ],
+   "why": "weight part allows 1274, 1275.3 N"
+  },
+  "IG-PH-2P-2011-R-Q3biii": {
+   "label": "3(b)(iii)",
+   "group": "C",
+   "add_v": [
+    "1.47",
+    "1.4715"
+   ],
+   "now": [
+    "1.5"
+   ],
+   "why": "follows X"
+  },
+  "IG-PH-1P-1906-Q12a": {
+   "label": "12(a)",
+   "group": "D",
+   "add_v": [
+    "5.235"
+   ],
+   "now": [
+    "5.3",
+    "5.2",
+    "5.34",
+    "5.336",
+    "5.23"
+   ],
+   "why": "scheme cuts the number off; the properly rounded 4 or 5 figure answer is refused"
+  },
+  "IG-PH-1P-2206-Q9aii": {
+   "label": "9(a)(ii)",
+   "group": "D",
+   "add_v": [
+    "23.469",
+    "23.445"
+   ],
+   "now": [
+    "23",
+    "23.46",
+    "23.44"
+   ],
+   "why": "scheme cuts the number off; the properly rounded 4 or 5 figure answer is refused"
+  },
+  "IG-PH-1P-2306-R-Q2ci": {
+   "label": "2(c)(i)",
+   "group": "D",
+   "add_v": [
+    "7.6569"
+   ],
+   "now": [
+    "7.7",
+    "7.656"
+   ],
+   "why": "scheme cuts the number off; the properly rounded 4 or 5 figure answer is refused"
+  },
+  "IG-PH-2P-2111-Q2cii": {
+   "label": "2(c)(ii)",
+   "group": "D",
+   "add_v": [
+    "1.12269e10"
+   ],
+   "now": [
+    "1.1e10",
+    "1.1226e10"
+   ],
+   "why": "scheme cuts the number off; the properly rounded 4 or 5 figure answer is refused"
+  },
+  "IG-PH-2P-2201-R-Q6cii": {
+   "label": "6(c)(ii)",
+   "group": "D",
+   "add_v": [
+    "621525"
+   ],
+   "now": [
+    "620000",
+    "621524"
+   ],
+   "why": "scheme cuts the number off; the properly rounded 4 or 5 figure answer is refused"
+  },
+  "IG-PH-2P-2301-Q8aiii": {
+   "label": "8(a)(iii)",
+   "group": "D",
+   "add_v": [
+    "2.9583e9"
+   ],
+   "now": [
+    "3.0e9",
+    "2956255958"
+   ],
+   "why": "scheme cuts the number off; the properly rounded 4 or 5 figure answer is refused"
+  },
+  "IG-PH-1P-2206-R-Q12a": {
+   "label": "12(a)",
+   "group": "D",
+   "add_v": [
+    "161.245"
+   ],
+   "now": [
+    "160",
+    "161.2",
+    "159.7",
+    "159.6"
+   ],
+   "why": "scheme cuts the number off; the properly rounded 4 or 5 figure answer is refused"
+  },
+  "IG-PH-2P-2306-R-Q7cii": {
+   "label": "7(c)(ii)",
+   "group": "D",
+   "add_v": [
+    "0.0239543"
+   ],
+   "now": [
+    "0.024",
+    "0.02",
+    "0.0239"
+   ],
+   "why": "scheme cuts the number off; the properly rounded 4 or 5 figure answer is refused"
+  },
+  "IG-PH-2P-2306-Q7aiv": {
+   "label": "7(a)(iv)",
+   "group": "B",
+   "add_v": [
+    "1.48"
+   ],
+   "add_range": [
+    "1.45",
+    "1.54"
+   ],
+   "now": [
+    "1.5"
+   ],
+   "why": "student measures the angles; middle readings 44 and 28 degrees give 1.48. The range (rounds to 1.5) is my judgement"
+  },
+  "IG-PH-1P-2306-R-Q10aii": {
+   "label": "10(a)(ii)",
+   "group": "E",
+   "remove_v": [
+    "343"
+   ],
+   "remove_range": [],
+   "now": [
+    "450",
+    "443",
+    "343"
+   ],
+   "why": "343 kPa is the water pressure alone, worth 2 of 3; the total is 443"
+  },
+  "IG-PH-2P-2011-R-Q5bii": {
+   "label": "5(b)(ii)",
+   "group": "E",
+   "remove_v": [
+    "21.6",
+    "23.3"
+   ],
+   "remove_range": [],
+   "now": [
+    "42",
+    "23.3",
+    "21.6"
+   ],
+   "why": "these are the temperature rise, not the final temperature"
+  },
+  "IG-PH-1P-1906-R-Q6bii": {
+   "label": "6(b)(ii)",
+   "group": "E",
+   "remove_v": [],
+   "remove_range": [
+    [
+     "9.75",
+     "9.85"
+    ]
+   ],
+   "now": [
+    "56000"
+   ],
+   "why": "9.8 is g, not a pressure"
+  },
+  "IG-PH-2P-2411-Q3biv": {
+   "label": "3(b)(iv)",
+   "group": "E",
+   "remove_v": [],
+   "remove_range": [
+    [
+     "65",
+     "75"
+    ]
+   ],
+   "now": [
+    "70",
+    "69.6"
+   ],
+   "why": "65 to 75 is too wide for \"rounds to 70\"",
+   "add_range": [
+    "69.5",
+    "70.5"
+   ]
+  }
+ },
+ "unrounded_answer_locks_its_own_mark": {
+  "IG-PH-1P-2001-R-Q8bii": {
+   "label": "8(b)(ii)",
+   "typed": "2.67",
+   "scheme_rounds_to": "2.7"
+  },
+  "IG-PH-1P-2306-Q6c": {
+   "label": "6(c)",
+   "typed": "1.31",
+   "scheme_rounds_to": "1.3"
+  },
+  "IG-PH-1P-2411-Q1c": {
+   "label": "1(c)",
+   "typed": "2186.5",
+   "scheme_rounds_to": "2200"
+  },
+  "IG-PH-2P-2201-R-Q3bi": {
+   "label": "3(b)(i)",
+   "typed": "0.867",
+   "scheme_rounds_to": "0.87"
+  },
+  "IG-PH-2P-2311-Q6biv": {
+   "label": "6(b)(iv)",
+   "typed": "2.17e-3",
+   "scheme_rounds_to": "2.2e-3"
+  }
+ }
+}

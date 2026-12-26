@@ -300,8 +300,15 @@ function unitSplit(u){ var m = /^(.+?)(\^([23]))?$/.exec(u), b = m[1], pw = +(m[
 function unitFactor(p, t){ var ty = unitTyped(t), sc = unitNorm(p.ans.u); if (!ty) return 1; ty = unitNorm(ty);
   if (ty === "%") return sc === "%" ? 1 : sc === "" ? 0.01 : 0;
   if (unitSame(ty, sc)) return 1;
+  if (unitAlt(ty, sc)) return unitAlt(ty, sc);
   var a = unitSplit(ty), b = unitSplit(sc); return a[1] === b[1] && a[1] !== ty || a[1] === b[1] && b[1] !== sc ? a[0] / b[0] : 0; }
 function unitOk(p, t){ return unitFactor(p, t) > 0; }
+// the same quantity written another way: [typed, scheme's unit, factor] (second check of the answers, 26 Dec)
+var UALT = [["C", "°C", 1], ["degC", "°C", 1], ["oC", "°C", 1], ["J/kgC", "J/kg°C", 1], ["J/kg/C", "J/kg°C", 1], ["J/kg/°C", "J/kg°C", 1], ["J/kgK", "J/kg°C", 1],
+  ["N/m^2", "Pa", 1], ["kN/m^2", "kPa", 1], ["N/cm^2", "Pa", 1e4], ["kpa", "kPa", 1], ["Ns", "kgm/s", 1], ["ml", "cm^3", 1], ["mL", "cm^3", 1], ["gcm^-3", "g/cm^3", 1],
+  ["/s", "Hz", 1], ["s^-1", "Hz", 1], ["Nm", "Ncm", 100], ["Ncm", "Nm", 0.01], ["minutes", "s", 60], ["s", "minutes", 1 / 60], ["hours", "s", 3600], ["h", "s", 3600],
+  ["km/s", "m/s", 1e3], ["cm/s", "m/s", 1e-2], ["m/s", "km/s", 1e-3], ["cm/s", "km/s", 1e-5], ["km/h", "m/s", 1 / 3.6], ["cm/s^2", "m/s^2", 1e-2], ["m/s^2", "cm/s^2", 100]];
+function unitAlt(ty, sc){ for (var i = 0; i < UALT.length; i++) if (UALT[i][0] === ty && UALT[i][1] === sc) return UALT[i][2]; return 0; }
 // the student's answer as they wrote it, with the unit they typed or else the scheme's
 function finWithUnit(p, t, nice){ var u = unitTyped(t) || p.ans.u || ""; return (nice ? finalNice(t) : esc(stripUnit(t))) + (u ? " " + esc(u) : ""); }
 var SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
@@ -326,7 +333,7 @@ function roundSf(v, n){ return v === 0 ? 0 : +v.toPrecision(n); }
 function same(a, b){ return Math.abs(a - b) <= Math.abs(b) * 1e-9; }
 // right: exactly a listed value; or inside a stated range; or the same as a listed value of 3+ figures at whatever
 // precision the student wrote (0.91111 for 0.911; 0.91 is listed already), never below 2 figures
-function finalRight(p, t){
+function finalRight(p, t, loose){
   var v = parseNum(t), k = p.ans ? unitFactor(p, t) : 0; if (v == null || !k) return false; v *= k;
   if (p.ans.pos && /^\s*\(?\s*[-−–]/.test(String(t))) return false;   // a minus sign only counts against where the scheme says so
   var inR = function(r){ return v >= parseFloat(r[0]) * (1 - 1e-9) - 1e-12 && v <= parseFloat(r[1]) * (1 + 1e-9) + 1e-12; };
@@ -335,7 +342,12 @@ function finalRight(p, t){
   return p.ans.v.some(function(a){ var av = parseFloat(a), sa = sigFigs(a);
     if (same(v, av)) return true;
     if (sa < 3 || sv < 2) return false;
-    return sv > sa ? same(roundSf(v, sa), av) : same(roundSf(av, sv), v); });
+    return sv > sa ? p.ans.pt == null && same(roundSf(v, sa), av) : same(roundSf(av, sv), v); }) || !!loose && valueRight(p, v, sv);
+}
+/* Schemes with a separate mark for rounding (pt: the value point): an unrounded value is right, so it opens the value
+   mark, but it never takes full marks by itself (second check, 26 Dec: 2.67 locked the mark it had earned) */
+function valueRight(p, v, sv){ return p.ans.pt != null && sv >= 3 && p.ans.v.some(function(a){ var sa = sigFigs(a);
+  return sv > sa && same(roundSf(v, sa), parseFloat(a)); });
 }
 function finalLabel(p){ var m = /([^\n]*?)\s*=\s*_{2,}[^\n]*$/.exec(p.text.trim()); return m && m[1] && m[1].length < 40 ? delatex(m[1]).replace(/[\u0001-\u0004]/g, "") : "Final answer"; }
 function finalNice(t){ var v = parseNum(t); t = stripUnit(t); return v == null ? esc(t) : rich(String(t).replace(/\s*[x×*]\s*10\s*\^?\s*\(?([-−]?\d+)\)?/i, " × 10^{$1}").replace(/e([-+]?\d+)$/i, " × 10^{$1}").replace(/\^\{−/, "^{-")); }
@@ -390,7 +402,7 @@ function highlight(ans, p){
    form we don't read). Method marks stay theirs to judge (John, 21 Dec). */
 function ansPoint(p){ if (!p.ans) return -1; if (p.ans.pt != null) return p.ans.pt; var l = -1; p.ms.forEach(function(m, i){ if (isPoint(p, i)) l = i; }); return l; }   // pt: the evaluation point where it isn't the last (gen_exam)
 // nothing typed at all: no lock, Done asks whether it was answered on paper instead (fresh review, 26 Dec: two prompts were one too many)
-function ansLocked(p, st){ var i = ansPoint(p); return i >= 0 && !st.auto && !st.claim && !st.ticks[i] && !finalRight(p, st.fin) && !nothingTyped(p, st); }
+function ansLocked(p, st){ var i = ansPoint(p); return i >= 0 && !st.auto && !st.claim && !st.ticks[i] && !finalRight(p, st.fin, true) && !nothingTyped(p, st); }
 // nothing typed at all: ticks are fine if it was answered on paper, so Done asks once (same review)
 function nothingTyped(p, st){ return !p.opts.length && !p.join && !onPaper(p) && !String(st.ans || "").trim() && !String(st.fin || "").trim(); }
 function markAttrs(h, k){ return h.replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-recheck/g, 'data-brecheck="' + k + '"').replace(/data-claim/g, 'data-bclaim="' + k + '"').replace(/data-guided/g, "data-guided-r"); }
@@ -403,7 +415,9 @@ function markingHTML(p, st, after){
     (p.join ? '' : '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button>') + '</div>';
   if (p.ans && !st.auto && commaSlip(p, st.fin)) h += '<p class="hint">' + finWithUnit(p, st.fin) + ' uses a comma. Write decimals with a decimal point, then tick the marks you earned.</p>';
   else if (p.ans && !st.auto && st.claim) h += '';
-  else if (p.ans && !st.auto && String(st.fin || "").trim()) h += '<p class="hint">' + finWithUnit(p, st.fin, true) + ' isn\'t a final answer the scheme accepts, so tick the method marks you earned.</p>';
+  else if (p.ans && !st.auto && String(st.fin || "").trim()) h += '<p class="hint">' + finWithUnit(p, st.fin, true) + (finalRight(p, st.fin, true) ? ' is right before rounding, so tick the marks you earned.</p>' :
+    p.ans.ecf ? ' isn\'t the scheme\'s answer. If you used your own answer from an earlier part, it may still be right.</p>' :
+    ' isn\'t a final answer the scheme accepts, so tick the method marks you earned.</p>');
   else if (p.ans && !st.auto && !nothingTyped(p, st)) h += '<p class="hint">No final answer, so tick the method marks you earned.</p>';
   if (g && p.kw && !onPaper(p) && p.kw.some(function(k){ return k.some(function(forms){ return kwUsed(st.ans, forms); }); })) h += '<p class="hint">Underlined: key words your answer uses. A word on its own doesn\'t earn the mark; tick a point only if your answer says the whole idea correctly.</p>';
   h += '<ol class="ms">' + p.ms.map(function(m, i){

@@ -393,6 +393,23 @@ def ans_more(p, a):
         if ev: a["pt"] = ev[-1]
     return a
 
+
+ANS_CHECKED = json.load(open(P("data/exam/answers/_checked.json"), encoding="utf-8"))["parts"]
+
+
+def checked(pid, a):
+    """the second check's corrections (data/exam/answers/_checked.json): values and ranges added or taken away"""
+    c = ANS_CHECKED.get(pid)
+    if not a or not c: return a
+    a = dict(a); a["v"] = [v for v in a["v"] if v not in c.get("remove_v", [])] + [v for v in c.get("add_v", []) if v not in a["v"]]
+    bad = [[float(x) for x in r] for r in c.get("remove_range", [])]
+    rr = [r for r in a.get("rr", []) if [float(x) for x in r] not in bad]
+    if c.get("add_range"): rr.append(c["add_range"])
+    if a.get("r") and [float(x) for x in a["r"]] in bad: del a["r"]
+    if rr: a["rr"] = rr
+    elif "rr" in a: del a["rr"]
+    return a
+
 BLANK = re.compile(r"^[ \t]*(?:_{2,}|=[ \t]*_{2,}|\[answer lines\]|\d[ \t]+_{2,})[ \t]*$", re.M)
 ANSLINE = re.compile(r"^[^\n]{0,80}=[ \t]*_{2,}[^\n]*$", re.M)
 
@@ -569,7 +586,7 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
         "po": bool(STAR_BY_ID[star].get("route")),   # Physics-only star: 4PH1 route only
         # key words are written per line of the scheme as printed: a part whose lines were split keeps none
         "kw": kw_record(p, kw),
-        "ans": ans_more(p, (ans or {}).get(p["id"])),
+        "ans": checked(p["id"], ans_more(p, (ans or {}).get(p["id"]))),
         "sk": SKILLS.get(p["id"], []),
         **({"groups": GROUPS[p["id"]]} if p["id"] in GROUPS else {}),
         "cause": {L: c for L, c in CAUSES.get(p["id"], {}).items() if L != p["mcq_key"]},   # wrong option letter -> cause   # core skill points it tests (the other project's uncapped tags)
