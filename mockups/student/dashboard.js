@@ -83,7 +83,7 @@ window.Dash = (function () {
   }
   function underWay(g) {
     var s = g.steps[g.i], l = left(g), held = Run.held(), same = held && s.run && held.type === s.run.type && (held.star || '') === (s.run.star || '');
-    var skip = '<button class="edt d-lt" data-pl="skip">Skip</button>', btn = s.k === 'end' ? !ideas().length ? gold('Finish session', 'data-pl="go"') : gold('Start', 'data-dash="confidence"') + '<button class="edt d-lt" data-pl="go">Finish session</button>' : s.k === 'rest' ? gold('Carry on', 'data-pl="skip"') : s.opened ? gold('Done', 'data-pl="did"') + '<button class="edt d-lt" data-pl="go">Open again</button>' + skip : gold(same || g.i ? 'Carry on' : 'Start', 'data-pl="go"') + skip;
+    var skip = '<button class="edt d-lt" data-pl="skip">Skip</button>', btn = s.k === 'end' ? !ideas().length ? gold('Finish session', 'data-pl="close"') : gold('Start', 'data-pl="go"') + '<button class="edt d-lt" data-pl="close">Finish session</button>' : s.k === 'rest' ? gold('Carry on', 'data-pl="skip"') : s.opened ? gold('Done', 'data-pl="did"') + '<button class="edt d-lt" data-pl="go">Open again</button>' + skip : gold(same || g.i ? 'Carry on' : 'Start', 'data-pl="go"') + skip;
     return '<section class="d-ses" aria-label="Session"><div class="d-sh"><h1>' + heading() + '</h1>' + pausedBtn() + (s.k === 'end' ? '' : '<button class="edt" data-pl="stop">End session</button>') + '</div>' + path(l, g.steps, btn, Math.min(5, g.steps[g.steps.length - 1].m) || 2) + '</section>';
   }
   /** Do one stop on its own, or go on to it if the session has reached it. */
@@ -197,9 +197,10 @@ window.Dash = (function () {
   }
   /* ---- pop-ups ---- */
   function ratingKey() { return '<ol class="ky">' + Pages.LEVELS.map(function (w, i) { return '<li><b class="r' + (i < 2 ? 'low' : i === 2 ? 'mid' : 'high') + '">' + (i + 1) + '</b>' + w + '</li>'; }).join('') + '</ol>'; }
-  /** The key ideas in today's plan, or in the session under way; once it has ended, the ones it covered. */
+  /** The key ideas and core skills in today's plan, or in the session under way; once it has ended, the ones it covered. */
+  function starsIn(d) { var k = d.star || d.stars ? '' : Object.keys(CORE).filter(function (x) { return CORE[x].n === d.name; })[0]; return d.stars || d.run && d.run.stars || (d.star || k ? [d.star || k] : []); }
   function ideas() {
-    var g = Plan.live(), over = g && g.steps[g.i].k === 'end' && g.did.length, seen = {}, l = over ? g.did.map(function (d) { return d.stars || (d.star ? [d.star] : []); }) : work(g ? g.steps : Plan.plan()).map(function (s) { return s.run && s.run.stars || (s.star ? [s.star] : []); });
+    var g = Plan.live(), over = g && g.steps[g.i].k === 'end' && g.did.length, seen = {}, l = (over ? g.did : work(g ? g.steps : Plan.plan())).map(starsIn);
     return [].concat.apply([], l).filter(function (s) { return !seen[s] && (seen[s] = 1); });
   }
 

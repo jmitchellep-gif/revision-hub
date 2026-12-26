@@ -54,3 +54,8 @@ i.r-was{display:block;width:4px;height:24px;border-radius:2px;background:var(--l
 .r-ny{display:flex;align-items:center;gap:8px;min-height:48px;font-size:16px;line-height:20px;font-weight:600;white-space:nowrap;cursor:pointer}.r-ny input{width:24px;height:24px;margin:0;accent-color:var(--dash-now);cursor:pointer}.r-ny:hover span{text-decoration:underline}
 .r-off .rate{opacity:.4}.r-off .r-br{visibility:hidden}.r-off .r-nm b{color:var(--lt-soft)}
 @media(max-width:900px){.r-off .r-br{display:none}.r-ny{order:3}}
+
+/* the end of a session: a rating for each idea it covered, beside today's score */
+.r-end .r-top{position:sticky;top:var(--bar);z-index:3}.r-end .r-top .blue{margin-right:2px}.r-end .ky{margin:0 0 8px}.r-se{grid-template-columns:minmax(0,1fr) auto auto;gap:28px;min-height:66px}.r-se .rate.sm{grid-template-columns:repeat(5,50px);gap:7px}
+.r-td{display:grid;gap:2px}.r-td span{display:grid;grid-template-columns:18px 118px 58px;gap:8px;align-items:center;font-size:16px;line-height:22px;color:var(--lt-soft)}.r-td .d-sw{width:18px;height:10px}.r-td b{color:var(--lt-ink);font-weight:800;text-align:right;white-space:nowrap}
+@media(max-width:900px){.r-end .r-top .blue{width:100%}.r-se{grid-template-columns:minmax(0,1fr);gap:7px}.r-se .rate.sm{grid-template-columns:repeat(5,1fr)}.r-td{justify-content:start}.r-td:empty{display:none}}

@@ -125,7 +125,7 @@ window.Pages = (function () {
   function result() {
     var r = S.last; if (!r) try { r = S.last = JSON.parse(sessionStorage.getItem('cs-last-' + S.id)); } catch (e) {}
     if (!r) { location.replace('#home'); return ''; }
-    Plan.after(r); var on = Plan.next(), onGold = on && '<button class="gold" data-pl="go"><span>' + (on.k === 'end' ? 'Finish session' : on.k === 'rest' ? 'Take a break' : 'Carry on') + '</span>' + I('arrow') + '</button>';
+    Plan.after(r); var on = Plan.next(), onGold = on && '<button class="gold" data-pl="go"><span>' + (on.k === 'end' ? window.Dash && Dash.ideas().length ? 'Review confidence' : 'Finish session' : on.k === 'rest' ? 'Take a break' : 'Carry on') + '</span>' + I('arrow') + '</button>';
     var L = S.life(), one = r.star && r.type === 'check', lost = r.pts.filter(function (p) { return p.lost; }), next, side = '', big = '', isCheck = r.type === 'check' || r.type === 'mixed';
     var weak = isCheck ? lost.filter(function (p) { return S.mine.weak.some(function (w) { return w.pt === p.pt; }); }).slice(0, 3) : [];
     var name = r.type === 'mixed' ? Run.title(r) : r.type === 'improve' ? S.point(r.pt) : S.name(r.star);
