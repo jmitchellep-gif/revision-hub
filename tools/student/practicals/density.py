@@ -39,7 +39,7 @@ def liquid():
 P=dict(id='density',spec='5.4',star='S38',t=5,name='Density',title='Measuring density',formula='density = mass ÷ volume',skills=['K13','K14'],
  variables='Nothing is changed in this practical. You <b>measure</b> the mass and the volume, and <b>calculate</b> the density.',
  methods=[
-  dict(name='Regular solid',svg=svg('block',178,'A rectangular block with its length, width and height marked. A ruler lies along its length with zero at the edge of the block.',block(),y=-8),
+  dict(name='Regular solid',svg=svg('block',178,'A rectangular block with its length, width and height marked. A ruler lies along its length with zero at the edge of the block.',block(),w=352,y=-8),
    steps=['Put a balance on a level surface and zero it. Measure the <b>mass</b>.','Measure the length, width and height with a <b>ruler</b>. Use callipers for a small object.','Measure each side in several places, and find a mean.','Calculate the <b>volume</b>, then the <b>density</b>.'],
    eq='volume = length × width × height',
    also='Ball: measure the diameter with callipers in several directions, and find the mean. Halve it to find the radius, r.',alsoEq='volume = ⁴⁄₃ × π × r³'),
