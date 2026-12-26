@@ -1,6 +1,6 @@
-# Key ideas for students with a target of 5 or below (proposal, 26 Dec 2026)
+# Key ideas for students with a target of 5 or below (agreed 26 Dec 2026)
 
-**Status:** waiting for John to check the lists. Do not build yet. The version he reads, with reasons and limits: https://claude.ai/artifact/LqoZWC5vXvLjPjNA9UEGqP
+**Status:** John agreed both lists and the rule, 26 Dec 2026 ("conceptually this is good... Let's build this in"). The planner reads them from `mockups/student/idea-groups.js`. The version he reads, with reasons and limits: https://claude.ai/artifact/LqoZWC5vXvLjPjNA9UEGqP
 
 John, 26 Dec: some topics "a student needs to know very, very well", others "don't come up often enough for us to be concerned about".
 
@@ -10,7 +10,7 @@ John, 26 Dec: some topics "a student needs to know very, very well", others "don
 
 **How it was sorted:** `tools/student/plan-trial/groups.js`, released papers only. **Trial:** `compare-groups.js` in the same folder. First-group ideas known well by 25 May, agreed rules then three groups: 1 h a week 7 and 12, 2 h 9 and 17, Double Award 1 h 7 and 12, 2 h 9 and 15. Easier marks barely change (43% and 43%, 48% and 52%, 45% and 48%).
 
-**November 2025 papers (added to the site 26 Dec, after John was sent the lists):** counting them too would move only ideas sitting on a cut-off: Stopping distances up to Worth a go on both lists, and Fission down to Leave until last for Double Award. The lists below stay as John was sent them until he answers; `groups.js` now prints the newer count.
+**November 2025 papers (added to the site 26 Dec, after John was sent the lists):** counting them too would move only ideas sitting on a cut-off: Stopping distances up to Worth a go on both lists, and Fission down to Leave until last for Double Award. The lists below are the ones John agreed; `groups.js` now prints the newer count.
 
 ## Double Award (Paper 1P only)
 

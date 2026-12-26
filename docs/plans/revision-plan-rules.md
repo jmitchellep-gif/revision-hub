@@ -1,6 +1,6 @@
 # Rules for revision plans (agreed, 26 Dec 2026)
 
-**Status:** John agreed rules 1 to 12 on a card, 26 Dec 2026, with big ideas first, and rule 13 on a second card the same day. Rules 1 to 12 are built in `mockups/student/plan-rules.js` (figures at the top, `R`), except the question order in rule 5, which the exam pages own. Rule 13 is on hold. The figures in them are ours and easy to change. The version John read, with the trial's results and limits: https://claude.ai/artifact/XPi33KbBZyxaAdFzJy6fjS. The student website thread owns the planner and builds this.
+**Status:** John agreed rules 1 to 12 on a card, 26 Dec 2026, with big ideas first, and rule 13 on a second card the same day. Rules 1 to 12 are built in `mockups/student/plan-rules.js` (figures at the top, `R`), except the question order in rule 5, which the exam pages own. Rules 13 and 14 are agreed and being built. The figures in them are ours and easy to change. The version John read, with the trial's results and limits: https://claude.ai/artifact/XPi33KbBZyxaAdFzJy6fjS. The student website thread owns the planner and builds this.
 
 **Covered** (one key idea) = at least 5 out of 10 on its check, and at least 5 marks of exam questions tried. **Share of the marks** = the covered ideas' share of `exam-marks.js`. **Still remembered** = covered, strong and not due. **On pace** = the forecast at the student's hours a week.
 
@@ -20,7 +20,7 @@
     - Under an hour and a half a week, start with the biggest quarter of ideas in every topic, then the next quarter, instead of halves (changes rule 3).
     - Target grade 5 or below: within an idea, exam questions most students got right come first (`er.band`, or the type of question where there is no band). Harder ones wait. Rule 5 still applies: flagged or badly answered ones come back first.
 
-**On hold for targets of 5 or below:** rules 1, 3 and 13 may change for these students. John asked (26 Dec) for some ideas to be known "very, very well" and rare ones left. Proposal: [`lower-target-ideas.md`](lower-target-ideas.md).
+**14. Three groups for targets of 5 or below** (John, 26 Dec). It replaces rules 1 and 3, and the quarters in rule 13, for these students, whatever their weekly time. Know very well comes first and each idea comes back until 8 out of 10, no more than three part-learned at once, with reviews going to this group first. Worth a go gets one pass, moving on at 5. Leave until last waits until the rest is done, but is always open and counts in a school test. Lists and reasons: [`lower-target-ideas.md`](lower-target-ideas.md).
 
 **The aim (John, 26 Dec):** "how can we get the best grade possible with that amount of time", not everything to mastery. Big ideas first matters most for students looking at lower grades.
 
