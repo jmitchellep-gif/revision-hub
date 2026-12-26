@@ -7,6 +7,7 @@
 .gm-n{position:absolute;display:flex;flex-direction:column;gap:1px;padding:5px 10px 6px;border-radius:10px;background:var(--map-name);color:var(--map-ink);text-decoration:none;white-space:nowrap;line-height:1.2;text-align:center}
 
 .gm-n b{font:800 16px var(--font-head)}
+.gm-n:not(.gm-core) b{white-space:normal;max-width:200px;margin:0 auto} /* a long topic name takes two lines rather than a wide label */
 .gm-n span{font:700 14px var(--font-body);color:var(--map-mut)}
 .gm-n i{font:800 14px var(--font-body);font-style:normal;color:var(--map-due)}
 .gm-n:hover,.gm-n:focus-visible{box-shadow:0 0 0 2px var(--map-point);outline:0}

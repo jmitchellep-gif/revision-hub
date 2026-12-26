@@ -714,3 +714,5 @@ svg.flip{transform:scaleX(-1)}
 .tagnc{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--edge);font-weight:700}
 /* a single question's picture leaves room for the drawing frame, which sits outside it */
 .qsplit .dfig.qfig:not(.slotfig) img{max-width:calc(100% - 30px) !important;margin-inline:6px}
+/* story off: no list of stars beside the questions (the student dashboard's Map does that job) */
+body.nonav .wrap{grid-template-columns:minmax(0,1fr);max-width:1240px}body.nonav .wrap>#nav{display:none}

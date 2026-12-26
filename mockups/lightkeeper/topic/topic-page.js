@@ -87,14 +87,27 @@ function dayNo(t){ return Math.floor((t + MYT) / DAYMS); }
 var WHO = {name: "Demo student", target: 6}, DEMO = {};
 /* Opened from the student site: it passes who=<its own made-up student> beside the older demo student it maps to.
    That site's names live in ../../student/demo.js, loaded only then; kept for the tab while the demo student stays the same. */
+var SITE_OLD = (location.search.match(/[?&]student=(\w+)/) || [])[1] || null;   // the older demo student's name (student.js)
 var SITE_WHO = (function(){
-  var who = (location.search.match(/[?&]who=(\w+)/) || [])[1], old = null;
+  // who= (the student site) or as= (the story galaxy's links) name the made-up student of mockups/student/demo.js
+  var who = (location.search.match(/[?&](?:who|as)=(\w+)/) || [])[1], old = null;
   try { old = localStorage.getItem("lk-student"); } catch (e) {}
   try { if (who) sessionStorage.setItem("lk-who", JSON.stringify({who: who, old: old})); else { var k = JSON.parse(sessionStorage.getItem("lk-who")); if (k && k.old === old) who = k.who; } } catch (e) {}
-  if (who && !window.StudentDemo && document.readyState === "loading") document.write('<script src="../../student/demo.js"><\/script>');
+  // with the story off these pages are part of the student site: its made-up student, as chosen there (state.js "cs-who")
+  try { if (!who && localStorage.getItem("lk-game") === "off") who = JSON.parse(localStorage.getItem("cs-who") || '"chloe"'); } catch (e) {}
+  if ((who || SITE_OLD) && !window.StudentDemo && document.readyState === "loading") document.write('<script src="../../student/demo.js"><\/script>');
   return who;
 })();
-function siteWho(){ var D = window.StudentDemo && StudentDemo.WHO; if (SITE_WHO && D && D[SITE_WHO]) WHO = {name: D[SITE_WHO].name, target: D[SITE_WHO].target}; }
+/* The made-up student whose results these pages show: the one named, else the first whose older demo student is the
+   one in the address (student=ready is Maya). Their results are built exactly as the student dashboard builds them
+   (StudentDemo.build, plus what they did there, "cs-<who>"), so a star reads the same here as on Home and the Map. */
+function siteId(){ var D = window.StudentDemo && StudentDemo.WHO; if (!D) return null; if (SITE_WHO && D[SITE_WHO]) return SITE_WHO;
+  return SITE_OLD ? (StudentDemo.ORDER || Object.keys(D)).filter(function(k){ return D[k].old === SITE_OLD; })[0] || null : null; }
+function siteMine(id){ try { return JSON.parse(localStorage.getItem("cs-" + id)) || {}; } catch (e) { return {}; } }
+var SITE_BASE = {};
+function siteResults(id){ var b = SITE_BASE[id] || (SITE_BASE[id] = StudentDemo.build(id, window.LK_STARS || [], Date.now()));
+  return (b.results || []).concat(siteMine(id).results || []); }
+function siteWho(){ var D = window.StudentDemo && StudentDemo.WHO, id = siteId(); if (id){ var t = siteMine(id).target; WHO = {name: D[id].name, target: t === undefined ? D[id].target : t}; } }
 function buildState(){   // run on every view, so a result saved a moment ago shows at once
   var LS = window.LK_STUDENT, P = (window.LK && window.LK.points) || [];
   if (LS && LS.student) WHO = {name: LS.student.name, target: LS.student.target};
@@ -112,6 +125,13 @@ function buildState(){   // run on every view, so a result saved a moment ago sh
 buildState();
 window.COSMOS_STAR_NOW = function(id){ buildState(); var d = DEMO[id]; return d ? {word: stateWord(id), due: d.due, icon: stateIcon(id)} : null; };
 var STORY = true; try { STORY = localStorage.getItem("lk-game") !== "off"; } catch (e) {}
+/* Story off (the student view thread, 25 Dec): these pages are part of the student site. No list of stars beside the
+   questions, the topic map and star pages are the student dashboard's Map, and Home is the dashboard. With the story
+   on, the story Map uses these pages as they are. */
+var PLAINSITE = !STORY, DASH = "../../student/dashboard.html";
+function siteMap(h){ var m = /^(map|(S\d+)(?:\/(learn|exam))?)$/.exec(h || ""); if (!PLAINSITE || PAGE.whole || !m) return null;
+  return DASH + "#map/" + PAGE.t + (m[2] ? "/" + (window.LK_STAR ? LK_STAR(m[2]) : m[2]) : ""); }
+if (PLAINSITE) ["homeLink", "homeCrumb"].forEach(function(i){ var a = document.getElementById(i); if (a) a.setAttribute("href", DASH); });
 /* stage names (John, 17 Dec): Nebula, Protostar, Igniting star, Main-sequence star; plain words when the story is off */
 var STAGE = STORY ? ["Nebula", "Protostar", "Igniting star", "Main-sequence star"] : CosmosStars.PLAIN.slice();
 var STATE = {lit: ["star", "Lit"], fading: ["warn", STORY ? "Fading" : "Needs review"], dark: ["starO", STAGE[0]], tried: ["starO", STAGE[1]], rescue: ["fix", "Fixing"]};
@@ -121,7 +141,7 @@ function stateIcon(id){ var d = DEMO[id]; return d.state === "lit" ? ((d.stage |
 /* Opened from the student site (coordinator, 24 Dec): no star codes such as "S51", and with the story off the same
    progress marks as the student dashboard (mockups/student/art.js stage(): a ring that fills, a tick when strong, a
    dashed ring with an arrow when due for review). John's own review pages keep the codes and star icons. */
-var SITE = !!SITE_WHO;
+var SITE = !!(SITE_WHO || SITE_OLD);
 function stIcon(id){ if (!SITE || STORY) return ic(stateIcon(id)); var d = DEMO[id], st = d.state === "lit" ? (d.stage || 2) : d.state === "tried" ? 1 : 0;
   var body = d.state === "fading" ? '<circle cx="16" cy="16" r="13" stroke-dasharray="4.5 3.67"/><path d="M21.5 13a6.3 6.3 0 10.6 5M22 9v4.5h-4.5"/>'
     : st >= 3 ? '<circle class="f" cx="16" cy="16" r="12.5"/><path class="tk" d="M10.5 16.5l4 4 7.5-8.5"/>'
@@ -130,6 +150,7 @@ function stIcon(id){ if (!SITE || STORY) return ic(stateIcon(id)); var d = DEMO[
 function stateTag(id){ return '<span class="st ' + DEMO[id].state + '">' + stIcon(id) + stateWord(id) + '</span>'; }
 
 function renderNav(cur){
+  if (PLAINSITE && !PAGE.whole){ document.getElementById("nav").innerHTML = ""; document.body.classList.add("nonav"); return; }
   if (PAGE.whole){   // a whole past paper (paper.html) or a made test (test.html)
     var ico = function(n){ return ic(n, "").replace('<svg', '<svg style="width:20px;height:20px;color:var(--mut)"'); };
     var W = window.COSMOS_WHOLE, pr = !PAGE.test && W && !(W.missing || []).length;   // printable only when we hold every picture
@@ -235,11 +256,12 @@ function act(s, what){
    each drop flatter than the last. Every date comes from CosmosStars.star() (../star-rules.js): `passes` [{t, days}], `due`, `fading`.
    Nothing here works a date out. */
 function starResults(id){   // this star's results that carry a time: the demo student's (student.js), then those saved in this browser
-  var demo = window.LK_STUDENT && window.LK_STUDENT.results || [];
+  var sid = siteId(), demo = sid ? siteResults(sid) : window.LK_STUDENT && window.LK_STUDENT.results || [];
   return demo.concat(window.COSMOS_RESULTS ? window.COSMOS_RESULTS() : []).filter(function(r){ return r.star === id && r.t; });
 }
 function targetOf(){
-  var t = null; try { t = (JSON.parse(localStorage.getItem("lk-profile")) || {}).target; } catch (e) {}
+  var t = null; if (siteId()) return +WHO.target || 6;   // the made-up student's own target, as on the dashboard
+  try { t = (JSON.parse(localStorage.getItem("lk-profile")) || {}).target; } catch (e) {}
   return +t || +WHO.target || 6;
 }
 function starState(id, rows){
@@ -347,6 +369,7 @@ function route(){
   siteWho();
   var w = document.getElementById("who"); if (w) w.innerHTML = '<span>' + esc(WHO.name) + '</span>' + (WHO.target ? '<span>Target ' + WHO.target + '</span>' : '');
   var h = location.hash.slice(1) || "map", old = /^S\d+/.exec(h);
+  if (PLAINSITE && !PAGE.whole && /^(map|S\d+|S\d+\/learn)$/.test(h)){ location.replace(siteMap(h)); return; }
   if (old && LK_STAR(old[0]) !== old[0]){ h = h.replace(old[0], LK_STAR(old[0])); history.replaceState(null, "", "#" + h); }   // the star has joined another (stars.js)
   var un = /^(S\d+)\/(lab|learn)$/.exec(h), us = un && S.filter(function(x){ return x.id === un[1]; })[0];   // not built for this topic yet
   if (us && (un[2] === "lab" ? !hasLab(us) : !hasLearn(us))){ history.replaceState(null, "", "#" + us.id); h = us.id;

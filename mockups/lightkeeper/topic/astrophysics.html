@@ -33,7 +33,7 @@ window.COSMOS_PAGE = {slug: "astrophysics", name: "Astrophysics", t: 8, lab: COS
   /* made-up progress for the page's own sample student; a demo student chosen from the Demo tab replaces it */
   demo: null};
 </script>
-<script>try { if (/[?&]who=/.test(location.search) || sessionStorage.getItem("lk-who")) window.LK_DEMO_NOBAR = true; } catch (e) {}   // signed in on the student site: its own name shows, not a demo student</script>
+<script>try { if (/[?&]who=/.test(location.search) || sessionStorage.getItem("lk-who") || localStorage.getItem("lk-game") === "off") window.LK_DEMO_NOBAR = true; } catch (e) {}   // signed in on the student site: its own name shows, not a demo student</script>
 <script src="../data.js"></script><script src="../stars.js"></script><script src="../student.js"></script>
 <script src="astrophysics-learn.js"></script>
 <!-- astrophysics-stars.js (optional) goes here once the question bank strand writes it -->

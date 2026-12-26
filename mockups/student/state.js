@@ -53,8 +53,11 @@ window.Stu = (function () {
   function onStar(s) { return results().filter(function (r) { return r.star === s; }).sort(function (a, b) { return a.t - b.t; }); }
   function starsOf(t) { return STARS.filter(function (s) { return s.t === t; }); }
   var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  function date(t) { var x = new Date(t + 8 * 3600000); return WD[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MON[x.getUTCMonth()]; }
-  function when(t) { var d = CosmosStars.dayOf(Date.now()) - CosmosStars.dayOf(t); return d === 0 ? 'today' : d === 1 ? 'yesterday' : 'on ' + date(t); }
+  /* A moment, such as a finished quiz, shows the day on the student's own clock, as the planner does. A due date or a test is a whole school day,
+     kept as midnight (star-rules.js dayStart) or noon in Malaysia, and is the same day everywhere. */
+  function local(t) { var day = (t + 8 * 3600000) % DAY; return day === 0 || day === DAY / 2 ? new Date(t + 8 * 3600000) : new Date(t - new Date(t).getTimezoneOffset() * 60000); }
+  function date(t) { var x = local(t); return WD[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MON[x.getUTCMonth()]; }
+  function when(t) { var d = Math.floor(local(Date.now()) / DAY) - Math.floor(local(t) / DAY); return d === 0 ? 'today' : d === 1 ? 'yesterday' : 'on ' + date(t); }
 
   /** A star's newest checked result: its last piece, or its last few if one piece has fewer than five answers. */
   function latest(s) {

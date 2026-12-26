@@ -92,7 +92,7 @@ PICK = {
         "S82": "01 02 04 05 07 10 11 12 14 15 18 21 22 24 26 27 28 30 32 34 37 83 85",
     },
 }
-KEEP = ("id", "star", "spec", "type", "level", "stem", "unit", "options", "columns", "variants", "feedback", "graph", "not_with", "tol")
+KEEP = ("id", "star", "spec", "type", "level", "stem", "unit", "options", "columns", "variants", "feedback", "key_terms", "graph", "not_with", "tol")
 
 bank = {q["id"]: q for f in ("forces", "electricity", "astrophysics", "waves", "energy", "matter", "magnetism") for q in json.loads((ROOT / f"data/questions/{f}.json").read_text(encoding="utf-8"))["items"]}
 for lab, stars in PICK.items():

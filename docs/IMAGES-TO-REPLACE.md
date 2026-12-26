@@ -11,6 +11,21 @@ Done (16 Dec 2026, ChatGPT "Create Sci Fi Covers" chat): final covers for We Are
 template (`img/books/open/`, recoloured per book from `img/books/cloth/` swatches). Source images are in the project files
 (`revision-hub/books/`).
 
+## Placeholder pictures (26 Dec 2026)
+
+John, 26 Dec: put in placeholder pictures where final art is missing, "very obvious that they are placeholders... simple outlines, no details". Each one is a plain single-weight outline with a small "Placeholder" label, at the same size and file name as the picture that replaces it. All are made by `tools/art/make-placeholders.py` (colours `--ph-*` in `tokens.css`). The stand-ins they replaced are in git history (before this change). When final art arrives, save it over the file and delete its line here.
+
+| File | Page | Waits for |
+| --- | --- | --- |
+| `img/rocket/r1-starship-cutaway.jpg`, `r1-cut.png`, `r1-blueprint.png`, `r1-sil.png` | Rocket build page (`rocket.html`); part rectangles unchanged | ChatGPT's cutaway from the approved V4 model; then re-map the part rectangles |
+| `img/rocket/parts/*.png` (15) | Rocket part pop-ups | ChatGPT's part pictures |
+| `img/rocket/l1-pad-dusk.jpg`, `l2-ready.jpg`, `l3-liftoff.jpg`, `l4-staging.jpg`, `l5-booster-landing.jpg`, `l7-to-the-galaxy.jpg` | Launch sequence, "Rocket built" moment and its card, story Home before launch | ChatGPT's launch stills |
+| `img/observatory-room.png` | Home after launch (`home-7.html?launched=1`); the window stays see-through | ChatGPT's deck (`home/deck-open.jpg`, `deck-closed.jpg`) |
+| `img/moments/first-star.jpg`, `core.jpg`, `all-lit.jpg`, `all-main.jpg` | Big moments (`moment.html?m=...`), and the all-main card | ChatGPT's moment scenes (the real galaxy photos they used are kept for other pages) |
+| `img/artefacts/hammer-feather.png`, `galileo-telescope.png`, `depth-gauge.png` | Artefact close-up and plinths | ChatGPT's corrected artefacts (set 3) |
+
+Left as they are on purpose: the labs (a "Placeholder pictures" tag in the top bar, `sims/core/placeholder.js`, labs thread, 26 Dec), the Radioactivity Lab, real photos, finished ChatGPT art, exam pictures, Earth at night on the story Home (`home/earth-night-v1.jpg`), and rocketry card 4 (needs a real photo or John's choice; rewards thread).
+
 ## Book extracts still to paste in
 
 The repository is public, so in-copyright extracts are not stored in it. `mockups/lightkeeper/books.js`
@@ -322,22 +337,17 @@ Waves Lab (24 Dec) needs these, in the same style. The page draws every wave, ar
 | Two microphones on stands and an electronic timer | Sound and hearing | Stand-ins drawn in code (`haMics`) | Side view, separate pieces; the page moves microphone 2 and writes the reading | For ChatGPT, after 29 Dec |
 | Oscilloscope case, tuning fork, microphone | Oscilloscope traces | Stand-ins drawn in code (`ocScreen`, `ocBench`) | The case is a frame round an empty screen of 10 by 8 squares; the page draws the squares and the trace | For ChatGPT, after 29 Dec |
 
-## Reward paths: rocketry and space images (strand 5, 22 Dec 2026)
+## Reward cards: rocketry and space photos (strand 5, updated 25 Dec 2026)
 
-Proposal only (`docs/reward-paths.md`, draft 3). John (22 Dec): photos from his KS3 Space slides may be reused. Where the original can be found, use the agency's copy instead (sharper, and it can be credited). Drawings and renders go to ChatGPT. The slide file stays off the public repo.
+Done 25 Dec: 15 of the 16 cards now use the real photo from its agency, saved at most 1600 px in `mockups/lightkeeper/img/cards/`. The credit and source page for each are in `rewards.js` (`LK_SLOTS`), and `card.html?c=<id>` shows them. These are photos, not pictures to make: only the card's frame, wrapper and binder go to ChatGPT (brief `design-collaboration/briefs/2026-12-25-quote-cards-claude.md`).
 
-| Card | In John's slides | Use | Status |
+| Card | Photo | Source | Status |
 | --- | --- | --- | --- |
-| Rocketry 1: Goddard, 1926 | Photo of Goddard beside the rocket in its launch frame | NASA's copy ([NASA](https://www.nasa.gov/image-article/robert-h-goddard-his-rockets)); Clark University also holds it ([Clark](https://commons.clarku.edu/goddardlaunch/23)) | Traced; check the caption's date |
-| Rocketry 2: V-2, 1944 | A 3D render, not a photo | Find a real archive photo of a V-2 (Bundesarchiv or US Army, then check its licence). Don't generate one: this is a real weapon | To find |
-| Rocketry 3: Sputnik 1, 1957 | Photo of a Sputnik replica (National Air and Space Museum) | The NASA/NSSDC copy; say "replica" in the credit | Traced |
-| Rocketry 4: Gagarin and Tereshkova, 1961/63 | Two colourised portraits | Original photographer and licence unknown | **Couldn't trace** |
-| Rocketry 5: Apollo 11, 1969 | Buzz Aldrin on the Moon, AS11-40-5903 | NASA ([NSSDC](https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/a11_h_40_5903.html)). The photo shows Aldrin, taken by Armstrong | Traced |
-| Rocketry 6: Voyager 1 | NASA artist's painting of Voyager | NASA/JPL copy; credit it as an artist's impression | Traced (it's a painting, not a photo) |
-| Rocketry 7: Falcon 9 reflight, 2017 | Night photo of a Falcon 9 landing on land | **Doesn't show the card's event.** The 2017 reflight landed on a ship at sea. Find a SpaceX photo of the SES-10 booster (check its licence) | To find |
-| Rocketry 8: Artemis II, 2026 | Not in the slides | NASA's Artemis II launch or crew photo | To choose |
-| Rocketry slides' flags | Russian flags on the Soviet missions | Don't reuse: the missions were Soviet, not Russian, and flags are graphics | Dropped |
-| Space images 1 to 8 | Not taken from the slides | Blue Marble, Earthrise, Earthset (Artemis II), Pluto's heart (New Horizons), Pillars of Creation (Hubble 1995), Milky Way heart (Roman, Dec 2026), M87* (EHT), Webb's First Deep Field: the agencies' own full-size copies, each with its credit line checked | To download |
+| Rocketry 4: Gagarin and Tereshkova, 1961 and 1963 | None yet | The photos found are credited to Roscosmos with no licence; the slides' colourised portraits couldn't be traced | **To find**, or John's choice |
+| Rocketry 2: V-2 | A 1946 US Army launch at White Sands, not the 1944 flight | NASA image 9131496 | Done; the photo's caption says so |
+| Rocketry 3: Sputnik 1 | A full-size model at the Paris Air Show, 1975 | NASA image S76-22361 | Done; the caption says it's a model |
+| All the others | Goddard 1926, Apollo 11 AS11-40-5903, Voyager 1 launch PIA21747, Falcon 9 SES-10 (SpaceX, CC0), Artemis II launch; Blue Marble, Earthrise, Earthset, Pluto PIA19952, Pillars 1995 (opo9544a), Roman Milky Way heart, M87* (eso1907a, CC BY 4.0), Webb's First Deep Field | NASA, ESA/Hubble, ESO, SpaceX | Done |
+| Rocketry slides' flags | Russian flags on the Soviet missions | Don't reuse: the missions were Soviet, not Russian | Dropped |
 
 ## Radioactivity Lab (`mockups/lightkeeper/sims/radioactivity-lab.html`, version 39, 22 Dec 2026)
 
@@ -379,14 +389,6 @@ Both pictures are cut out of ChatGPT's small page designs, so they are soft on a
 |---|---|---|
 | `sims/trial/img/car.webp` | Blue hatchback, side view, 415 px wide | The same car on its own, clear background, wheels level, about 1200 px wide |
 | `sims/trial/img/road-view.webp` | Mountains, pines and the observatory at sunset, patched where the car and road were | The same view with no car or road, wide enough to slide past (about 3200 × 680) |
-
-## Teacher view: topic icons (23 Dec 2026)
-
-John: "I don't love these icons that we've got, but as a placeholder for now, yeah, I think it's fine."
-
-| Image | Used for | What it is now | What the final art should show |
-| --- | --- | --- | --- |
-| `mockups/teacher/art/forces.webp`, `electricity.webp`, `waves.webp`, `energy.webp`, `matter.webp`, `magnetism.webp`, `radioactivity.webp`, `astrophysics.webp` | One icon per topic: above the columns on the class page, on the topic heading and on a student's topic cards | ChatGPT's small engraved instruments: scales, circuit, prism, pendulum, particle boxes, magnet, nucleus, telescope | A new set of 8 in one style, clear at 36 px and good at 60 px, on a transparent background. The style is open: John hasn't said what he dislikes about these |
 
 ## Motion graphs lab (`mockups/lightkeeper/sims/motion-lab.html`, 23 Dec 2026)
 

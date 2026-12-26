@@ -2,7 +2,7 @@
 
 Written 16 Dec 2026. This repository, `jmitchellep-gif/revision-hub`, is the source of truth for the project. It is pushed after every change, so what is on `main` is always the latest version. If this file and an older doc disagree, this file wins. Where a doc in `docs/` is newer than this file (check `git log`), the newer doc wins.
 
-Live site (GitHub Pages, every mock-up linked from the front page): https://jmitchellep-gif.github.io/revision-hub/
+Live site (GitHub Pages, older mock-ups at mockups.html, not linked from the front page): https://jmitchellep-gif.github.io/revision-hub/
 
 ---
 
@@ -217,7 +217,7 @@ The status map (`docs/status-map/index.html`, live on Pages) gives % per area; l
 HANDOVER.md            this file
 README.md              short overview, points here
 CLAUDE.md              settings card + short rules for AI agents (points to both guides)
-index.html             front page on GitHub Pages: links every mock-up + "Try it as a student"
+index.html             front page on GitHub Pages: student website and teacher website
 docs/
   BUILD-STANDARDS.md   John's build standards v1.9: MASTER, never edit
   STYLE-GUIDE.md       John's style guide v4.8: MASTER, never edit

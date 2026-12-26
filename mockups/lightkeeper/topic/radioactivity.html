@@ -30,7 +30,7 @@
 /* This topic. Everything else is shared: topic.css, topic-page.js (map and star pages), topic-views.js (Learn, exam questions, topic review). */
 window.COSMOS_PAGE = {slug: "radioactivity", name: "Radioactivity", t: 7, lab: {file: "radioactivity-lab.html", name: "Radioactivity Lab"}};
 </script>
-<script>try { if (/[?&]who=/.test(location.search) || sessionStorage.getItem("lk-who")) window.LK_DEMO_NOBAR = true; } catch (e) {}   // signed in on the student site: its own name shows, not a demo student</script>
+<script>try { if (/[?&]who=/.test(location.search) || sessionStorage.getItem("lk-who") || localStorage.getItem("lk-game") === "off") window.LK_DEMO_NOBAR = true; } catch (e) {}   // signed in on the student site: its own name shows, not a demo student</script>
 <script src="../data.js"></script><script src="../stars.js"></script><script src="../student.js"></script>
 <script src="radioactivity-stars.js"></script><script src="radioactivity-learn.js"></script><script src="radioactivity-exam.js"></script>
 <script src="../questions/mark.js"></script><script src="../questions/radioactivity-data.js"></script>

@@ -80,6 +80,18 @@
   "IG-PH-1P-2311-Q1b": {
    "spec": "4PH1:1.18",
    "why": "unit of g: weight = mass x g; unit points have no star"
+  },
+  "IG-PH-1P-1906-Q6bi": {
+   "spec": "4PH1:2.14",
+   "why": "unit point (ours, 26 Dec): served on the key idea whose quantity it asks about, and listed under its Calculations core skill point; unit points themselves have no star (unit of current)"
+  },
+  "IG-PH-2P-2011-R-Q1aii": {
+   "spec": "4PH1:2.15",
+   "why": "unit point (ours, 26 Dec): served on the key idea whose quantity it asks about, and listed under its Calculations core skill point; unit points themselves have no star (charge in mC and C)"
+  },
+  "IG-PH-2P-2111-Q2ciii": {
+   "spec": "4PH1:4.16",
+   "why": "unit point (ours, 26 Dec): served on the key idea whose quantity it asks about, and listed under its Calculations core skill point; unit points themselves have no star (power in MW and J/s)"
   }
  },
  "confirmed": [

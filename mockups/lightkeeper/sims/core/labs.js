@@ -151,12 +151,16 @@ function resize(){ if(!app.sim) return;
 }
 function rr(x,y,w,h,r){ r = Math.max(0, Math.min(r, w/2, h/2)); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 let figMin = 15; /* no words on a picture are smaller than this */
+/* a number below zero gets a proper minus sign, and −0 is 0 */
+const minus = s => typeof s === 'string' && /[-−]/.test(s) ? s.replace(/(^|[ (])-(?=[\d.])/g, '$1−').replace(/(^|[ (])−0(\.0+)?(?![.\d])/g, '$10$2') : Object.is(s, -0) ? 0 : s;
 function txt(s, x, y, o={}){
+  s = minus(s);
   ctx.save(); ctx.font = `${o.w||600} ${Math.max(figMin, o.size||14)}px ${FONT}`; ctx.fillStyle = o.color||C.text; ctx.textAlign = o.align||'left'; ctx.textBaseline = o.base||'middle';
   if(o.alpha!=null) ctx.globalAlpha = o.alpha; ctx.fillText(s, x, y); const w = ctx.measureText(s).width; ctx.restore(); return w;
 }
 function tw(s, size=14, w=600){ ctx.save(); ctx.font = `${w} ${Math.max(figMin, size)}px ${FONT}`; const m = ctx.measureText(s).width; ctx.restore(); return m; }
 function pill(s, x, y, o={}){
+  s = minus(s);
   const size = Math.max(figMin, Math.round((o.size||13)*1.12)), pad = o.pad||9, // v18 (item 180): stage labels a little bigger
    w = tw(s, size, o.w||650) + pad*2, h = size + 12;
   const left = o.align==='center' ? x - w/2 : o.align==='right' ? x - w : x;
@@ -364,7 +368,7 @@ function tilesHTML(key, opts, cur, cls=''){
 }
 function sliderHTML(key, name, min, max, step, val, shown, fill){
   const p = (val-min)/(max-min)*100;
-  return `<div class="ctl"><div class="ctl-row"><span class="name">${name}</span><span class="val" id="val-${key}">${shown}</span></div>
+  return `<div class="ctl"><div class="ctl-row"><span class="name">${name}</span><span class="val" id="val-${key}">${minus(shown)}</span></div>
   <input type="range" data-k="${key}" min="${min}" max="${max}" step="${step}" value="${val}" style="--p:${p}%;--fill:${fill||C.sky}" aria-label="${name}"></div>`;
 }
 const ctlHTML = (name, inner, note) => `<div class="ctl"><span class="name solo">${name}</span>${inner}${note?`<div class="note">${note}</div>`:''}</div>`;
@@ -601,7 +605,7 @@ $('#panel').addEventListener('click', e => {
 $('#panel').addEventListener('input', e => { const nm = e.target.closest('input[data-num]'); if(nm){ app.sim.act(nm.dataset.num, nm); app.sim.draw(); return; }
   const r = e.target.closest('input[type=range]'); if(!r) return;
   const k = r.dataset.k, v = +r.value; r.style.setProperty('--p', (v-r.min)/(r.max-r.min)*100 + '%');
-  const shown = app.sim.set(k, v); const el = $('#val-'+k); if(el && shown != null) el.textContent = shown; app.sim.draw(); });
+  const shown = app.sim.set(k, v); const el = $('#val-'+k); if(el && shown != null) el.textContent = minus(shown); app.sim.draw(); });
 /* v17: controls on the stage work exactly like the ones that used to be in the side panel */
 $('#ovctl').addEventListener('click', e => {
   const b = e.target.closest('[data-set],[data-act]'); if(!b || b.disabled) return; audio();
@@ -611,7 +615,7 @@ $('#ovctl').addEventListener('change', e => { const sl = e.target.closest('selec
 $('#ovctl').addEventListener('input', e => { const nm = e.target.closest('input[data-num]'); if(nm){ app.sim.act(nm.dataset.num, nm); app.sim.draw(); return; }
   const r = e.target.closest('input[type=range]'); if(!r) return;
   const k = r.dataset.k, v = +r.value; r.style.setProperty('--p', (v-r.min)/(r.max-r.min)*100 + '%');
-  const shown = app.sim.set(k, v); const el = $('#val-'+k); if(el && shown != null) el.textContent = shown; app.sim.draw(); });
+  const shown = app.sim.set(k, v); const el = $('#val-'+k); if(el && shown != null) el.textContent = minus(shown); app.sim.draw(); });
 $('#ovctl').addEventListener('pointerdown', e => { if(e.target.closest('input[type=range]')) ovDrag = true; });
 document.addEventListener('pointerup', () => { if(ovDrag){ ovDrag = false; renderOv(); } });
 document.addEventListener('pointercancel', () => { ovDrag = false; });
@@ -754,6 +758,15 @@ function makeSet(templates, n=10, minSim=4){ const all = [], key = ((app.sim && 
 function mcqW(pairs){ const items = pairs.map(([t, w], i) => ({t, w, ok:!i})); shuffle(items); const w = {}; items.forEach((x, i) => { if(x.w) w[i] = x.w; }); return {type:'mc', o:items.map(x => x.t), c:items.findIndex(x => x.ok), w, sh:true}; }
 function mcq(o, correctIndex=0){ const items = o.map((t,i) => ({t, ok:i === correctIndex})); shuffle(items); return {type:'mc', o:items.map(x => x.t), c:items.findIndex(x => x.ok), sh:true}; }
 
+/* Key terms, only once a question has been answered (John, 16 Dec). A quiz question carries its own (q.terms).
+   For the lab's own questions they are the words the question or its reason uses: from this simulation's Key words, or else from the whole lab's words and its quiz questions' terms */
+const KT_CAPS = /^(Newton|Doppler|Hooke|Boyle|Celsius|Milky|Hubble|Big Bang|Fleming|Sun\b)/, KT_DULL = ['unit', 'units', 'rearranging', 'substitution', 'percentage', 'graph', 'direction', 'uses', 'answer'];
+function keyTerms(q){ let L = (q.terms || []).filter(w => !KT_DULL.includes(w)); if(!q.terms){ const t = String(q.q + ' ' + (q.why || '')).replace(/<[^>]+>/g, ' ').replace(/\u2060/g, '').toLowerCase(),
+      name = k => (typeof k === 'string' ? DEF9[k] : k)[0].replace(/<[^>]+>/g, '').replace(/ \(.*\)/, ''), used = l => [...new Set(l.map(w => /^[A-Z][a-z]/.test(w) && !KT_CAPS.test(w) ? w[0].toLowerCase() + w.slice(1) : w))].filter(w => w.length > 2 && !KT_DULL.includes(w) && new RegExp('(^|[^a-z])' + w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|es)?([^a-z]|$)').test(t));
+    L = used((KW9[app.sim.id] || []).map(name)); if(!L.length) L = used(Object.values(KW9).flat().map(name).concat(typeof STAR_BANK === 'undefined' ? [] : Object.values(STAR_BANK).flat().flatMap(x => x.key_terms || [])));
+    L = L.filter(w => !L.some(x => x !== w && x.toLowerCase().includes(w.toLowerCase()))).slice(0, 4); }
+  return L.length ? `<span class="kterms"><b>Key terms:</b> ${L.join(', ')}</span>` : ''; }
+
 function renderCheck(){
   const bar = $('#checkbar'), c = chk(), wasHidden = bar.classList.contains('hidden');
   if(!c){ bar.classList.add('hidden'); $('#progress').classList.add('hidden'); renderDDov(); $('#cpop').classList.add('hidden'); if(!wasHidden) setTimeout(resize, 0); return; }
@@ -781,7 +794,7 @@ function renderCheck(){
   const H = hintsOf(q), used = H.slice(0, c.stuck);
   const hintHTML = !c.solved && used.length ? `<div class="cb-hints">${used.map((h,k) => `<div class="cb-fb hint"><span><b>Hint${H.length > 1 ? ' ' + (k+1) : ''}:</b> ${h}</span></div>`).join('')}</div>` : '';
   const stuckBtn = !c.solved && c.stuck < H.length ? `<button class="btn stuck" data-cact="stuck">${c.stuck ? 'Another hint' : 'Stuck?'}</button>` : '';
-  const fb = c.solved ? `<div class="cb-fb ok${c.revealed ? ' told' : ''}"><span><b>${c.near != null ? `Very close! You typed ${fxn(c.near)}; the exact answer is ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.close != null ? `Close enough. You typed ${fxn(c.close)}; ${a.lo != null ? 'the expected answer is about' : 'the exact answer is'} ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.first ? 'Correct.' : (c.revealed ? 'The right answer.' : 'That’s it.')}</b>${q.why ? `<span class="howto"><b>How to get it:</b> ${whyHTML(q)}</span>` : ''}${q.watch ? `<span class="watch"><b>Watch out:</b> ${q.watch}</span>` : ''}</span></div>`
+  const fb = c.solved ? `<div class="cb-fb ok${c.revealed ? ' told' : ''}"><span><b>${c.near != null ? `Very close! You typed ${fxn(c.near)}; the exact answer is ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.close != null ? `Close enough. You typed ${fxn(c.close)}; ${a.lo != null ? 'the expected answer is about' : 'the exact answer is'} ${fxn(a.v)}${a.unit ? ' ' + a.unit : ''}.` : c.first ? 'Correct.' : (c.revealed ? 'The right answer.' : 'That’s it.')}</b>${q.why ? `<span class="howto"><b>How to get it:</b> ${whyHTML(q)}</span>` : ''}${q.watch ? `<span class="watch"><b>Watch out:</b> ${q.watch}</span>` : ''}${keyTerms(q)}</span></div>`
     : c.fb ? `<div class="cb-fb no"><span><b>Not quite.</b> ${c.fb}</span></div>`
     : c.hint ? `<div class="cb-fb hint"><span><b>First:</b> ${c.hint}</span></div>`
     : a.type === 'goal' ? `<div class="cb-fb goal" id="cbGoal">${a.prog ? a.prog(app.sim, c) : 'Use the controls to make it happen.'}</div>`
@@ -950,10 +963,10 @@ function renderCard(c, q){
         <div class="cbtns"><button class="btn" data-cc="keep">Keep going</button><button class="btn primary" data-cc="endyes">End round</button></div></div>`
     : ok
     ? `<div class="cc ok" role="alertdialog" aria-labelledby="ccT"><div class="cr"><div class="ci">${TICK}</div><div class="ct" id="ccT">${c.first ? 'Correct!' : 'That’s it!'}</div></div>
-        ${q.why ? `<div class="cx">${whyHTML(q)}</div>` : ''}${DDS.chk && DDS.chk.a === q.a && DDS.chk.spell && DDS.chk.spell.length ? `<div class="cx">Check the spelling: ${DDS.chk.spell.map(w => `<b>${w}</b>`).join(', ')}</div>` : ''}<div class="cs">${c.first ? (c.hinted && c.hinted[c.i] ? '+1 point, with a hint' : '+1 point') : 'No point this time, because it took more than one go'} · score ${c.score} of ${c.i+1}</div>
+        ${q.why ? `<div class="cx">${whyHTML(q)}</div>` : ''}${keyTerms(q)}${DDS.chk && DDS.chk.a === q.a && DDS.chk.spell && DDS.chk.spell.length ? `<div class="cx">Check the spelling: ${DDS.chk.spell.map(w => `<b>${w}</b>`).join(', ')}</div>` : ''}<div class="cs">${c.first ? (c.hinted && c.hinted[c.i] ? '+1 point, with a hint' : '+1 point') : 'No point this time, because it took more than one go'} · score ${c.score} of ${c.i+1}</div>
         <div class="cbtns hassug">${sugLink()}<button class="btn primary" data-cc="next">${c.i+1 < n ? 'Next question' : 'See my score'}</button></div></div>`
     : c.card === 'shown' ? `<div class="cc no" role="alertdialog" aria-labelledby="ccT"><div class="ci">${CROSS}</div><div class="ct" id="ccT">Here is the right answer</div>
-        <div class="cx">Look at where each one goes.${q.why ? ' ' + q.why : ''}</div><div class="cs">No point this time · score ${c.score}</div>
+        <div class="cx">Look at where each one goes.${q.why ? ' ' + q.why : ''}</div>${keyTerms(q)}<div class="cs">No point this time · score ${c.score}</div>
         <div class="cbtns hassug">${sugLink()}<button class="btn primary" data-cc="next">${c.i+1 < n ? 'Next question' : 'See my score'}</button></div></div>`
     : `<div class="cc no" role="alertdialog" aria-labelledby="ccT"><div class="ci">${CROSS}</div><div class="ct" id="ccT">Not quite</div>
         <div class="cx">${c.fb||''}</div>

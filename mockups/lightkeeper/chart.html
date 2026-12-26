@@ -40,7 +40,9 @@ const stage=s=>{if(HOST)return HOST.stageOf(s);const ts=s.pts.map(ptById).map(pt
 const fading=s=>stage(s)>=2&&s.pts.map(ptById).some(ptDue);
 let GAME=true;try{GAME=localStorage.getItem("lk-game")!=="off"}catch(e){}
 const STN=GAME?["Nebula","Protostar","Igniting star","Main-sequence star"]:(window.CosmosStars?CosmosStars.PLAIN:["Not started","Started","Getting there","Strong"]);
-const nav=h=>{const rs=String(h).match(/^#star-(S\d+)$/),tp=rs&&LK_TOPIC_PAGE(rs[1]);if(tp){const u=new URL(tp,location.href).href;try{top.location.href=u}catch(e){location.href=u}return}try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}/* opened on its own: a topic's name opens its topic page */if(window.top===window){const r=String(h).match(/^#realm-(\d)$/),pg=r&&window.LK_TOPIC_PAGES&&LK_TOPIC_PAGES[r[1]];if(pg){location.href="topic/"+pg+".html";return}}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
+/* the site's own top window: inside the school hub the site sits in a frame on Google's page, which must never be navigated */
+const SITE=()=>{let w=window;try{while(w.name!=="cosmos-frame"&&w.parent!==w&&w.parent.location.href)w=w.parent}catch(e){}return w};
+const nav=h=>{const rs=String(h).match(/^#star-(S\d+)$/),tp=rs&&LK_TOPIC_PAGE(rs[1]);if(tp){const u=new URL(tp,location.href).href;try{SITE().location.href=u}catch(e){location.href=u}return}try{if(HOST){HOST.Function("h","location.hash=h")(h);return}}catch(e){}/* opened on its own: a topic's name opens its topic page */if(SITE()===window){const r=String(h).match(/^#realm-(\d)$/),pg=r&&window.LK_TOPIC_PAGES&&LK_TOPIC_PAGES[r[1]];if(pg){location.href="topic/"+pg+".html";return}}try{parent.postMessage({lkNav:h},"*")}catch(e){}location.hash=h};
 /* two looks: NIGHT (default: white star points on black) and ?style=paper (ink on aged paper, Gemini plate + arms) */
 const NIGHT=!/[?&]style=paper/.test(location.search);if(NIGHT)document.documentElement.classList.add("night");
 const C=NIGHT?PAL.night:PAL.chart,cv=document.getElementById("cv"),ctx=cv.getContext("2d"),tip=document.getElementById("tip");

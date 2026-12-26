@@ -19,20 +19,21 @@ h1{margin:0;font:800 clamp(44px,6vw,72px)/1 var(--font-head);letter-spacing:.01e
 .lead+.lead{margin-top:6px;font-size:var(--fs-small);color:var(--mut)}
 h2{margin:0 0 10px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .stu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-a.c{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:var(--r);background:var(--panel);border:1px solid var(--edge);color:var(--ink);text-decoration:none;backdrop-filter:blur(6px);transition:border-color .15s}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:auto 0 0;padding-top:12px}.go a{display:grid;place-items:center;min-height:48px;border-radius:9px;border:1px solid var(--edge);color:var(--ink);font-weight:800;text-decoration:none}.go a:hover,.go a:focus-visible{border-color:var(--main);outline:none}.go a:focus-visible{box-shadow:0 0 0 3px var(--focus)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+a.c,div.c{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:var(--r);background:var(--panel);border:1px solid var(--edge);color:var(--ink);text-decoration:none;backdrop-filter:blur(6px);transition:border-color .15s}
 a.c:hover,a.c:focus-visible{border-color:var(--main);outline:none}
 a.c:focus-visible{box-shadow:0 0 0 3px var(--focus)}
-a.c .k{font:800 var(--fs-cap) var(--font-body);color:var(--main);letter-spacing:.02em}
-a.c b{font:800 24px/1.15 var(--font-head)}
-a.c span{color:var(--mut);font-size:var(--fs-small)}
-.stu a.c{min-height:168px}
-.two a.c{min-height:118px}
+.c .k{font:800 var(--fs-cap) var(--font-body);color:var(--main);letter-spacing:.02em}
+.c b{font:800 24px/1.15 var(--font-head)}
+.c span{color:var(--mut);font-size:var(--fs-small)}
+.stu .c{min-height:168px}
+.two a.c{min-height:0}
 footer{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:var(--fs-cap);margin-top:auto}
 footer a{color:var(--info)}
 @media (max-width:1000px){.stu{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.stu,.two{grid-template-columns:minmax(0,1fr)}.stu a.c,.two a.c{min-height:0}}
-@media (max-height:760px) and (min-width:1001px){.stu a.c{min-height:138px}.two a.c{min-height:96px}a.c{padding:14px 18px}}
+@media (max-width:600px){.stu,.two{grid-template-columns:minmax(0,1fr)}.stu .c,.two a.c{min-height:0}}
+@media (max-height:760px) and (min-width:1001px){.pg{padding-top:24px;padding-bottom:16px;gap:14px}h1{font-size:54px}.two a.c{min-height:0}.stu .c{min-height:138px}.two a.c{min-height:96px}.c{padding:14px 18px}}
 </style>
 </head>
 <body>
@@ -41,20 +42,24 @@ footer a{color:var(--info)}
  <header>
   <h1>Cosmos</h1>
   <p class="lead">A revision website for Pearson Edexcel International GCSE Physics, where every key idea in the course is a star you light by proving you know it.</p>
-  <p class="lead">Every student and every result here is made up.</p>
+  <p class="lead">The story turns those key ideas into a galaxy to explore from your own rocket. It can be switched on or off. Every student and result here is made up.</p>
  </header>
- <section aria-labelledby="sH"><h2 id="sH">Try it as a student</h2><div class="stu" id="stu"></div></section>
- <section aria-labelledby="tH"><h2 id="tH">Also</h2><div class="two">
-  <a class="c" href="mockups/student/dashboard.html?as=chloe"><span class="k">Story off</span><b>Student dashboard</b><span>Chloe’s revision on one page: a suggested session, every topic and her core skills.</span></a>
-  <a class="c" href="hub/demo.html"><span class="k">For teachers</span><b>Teacher view</b><span>A made-up class: each student’s progress by topic and who needs a look.</span></a>
-  <a class="c" href="mockups/lightkeeper/moment.html?m=closing"><span class="k">To finish</span><b>The whole galaxy</b><span>A finished galaxy in full colour, then Earth from 6 billion km.</span></a>
- </div></section>
- <footer><span>Choosing a student starts their demo again. Your changes stay in this browser until you choose a student again.</span><a href="mockups.html">Every mock-up</a></footer>
+ <section aria-labelledby="sH"><h2 id="sH">Student website</h2><div class="stu" id="stu"></div></section>
+ <section class="two"><div><h2>Teacher website</h2>
+  <a class="c" href="hub/demo.html"><b>Teacher view</b><span>Two made-up classes: every topic, core skill and exam.</span></a></div>
+  <div><h2>To finish</h2>
+  <a class="c" href="mockups/lightkeeper/moment.html?m=closing"><b>The whole galaxy</b><span>A finished galaxy in full colour, then Earth from 6 billion km.</span></a></div>
+ </section>
+ <footer><span>Your changes stay in this browser.</span></footer>
 </main>
 <script>window.LK_DEMO_NOBAR=true</script><script src="mockups/lightkeeper/student.js"></script>
 <script>
 {const D=window.LK_STUDENT,E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-document.getElementById("stu").innerHTML=D.order.map(k=>{const s=D.students[k];return `<a class="c" href="mockups/lightkeeper/home-7.html?student=${k}"><span class="k">${E(s.when)}</span><b>${E(s.name)}</b><span>${E(s.blurb)}</span></a>`}).join("")}
+const AS={new:"sam",discovering:"chloe",halfway:"leo",ready:"maya"};     // the same students on the dashboard
+const ABOUT={new:"Nothing done yet.",discovering:"Four topics started, one key idea to review.",halfway:"Three topics well under way, Forces the strongest.",ready:"Nearly every key idea strong, with a Forces test tomorrow."};
+const box=document.getElementById("stu");
+box.innerHTML=D.order.map(k=>{const s=D.students[k];return `<div class="c"><span class="k">${E(s.when)}</span><b>${E(s.name)}</b><span>${ABOUT[k]}</span><p class="go"><a data-story="on" href="mockups/lightkeeper/home-7.html?student=${k}&as=${AS[k]}" aria-label="${E(s.name)}, story on">Story on</a><a data-story="off" href="mockups/student/dashboard.html?as=${AS[k]}" aria-label="${E(s.name)}, story off">Story off</a></p></div>`}).join("");
+box.addEventListener("click",e=>{const a=e.target.closest("[data-story]");if(a)try{localStorage.setItem("lk-game",a.dataset.story)}catch(x){}});}
 </script>
 </body>
 </html>

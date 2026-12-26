@@ -2,6 +2,8 @@
 const { chromium } = require('playwright'), assert = require('assert'), { audit } = require('../../tools/check-page.js');
 (async () => {
   const OUT = process.argv[2], b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1280, height: 700 } }), p = await c.newPage(), errs = [], S = 'http://localhost:8123/hub/demo.html', W = t => p.waitForTimeout(t), ok = n => console.log('ok   ' + n);
+  /* story mode has its own test (story.test.js); here the website is as the school has it until that's turned on (STORY_LIVE in live.js) */
+  await p.context().route('**/lightkeeper/live.js*', async r => { const x = await r.fetch(), t = await x.text(), off = t.replace('(STORY_LIVE || m.origin === location.origin)', 'false'); assert.notEqual(off, t); await r.fulfill({ response: x, body: off }); });
   if (OUT) require('fs').mkdirSync(OUT, { recursive: true });
   p.setDefaultTimeout(8000); p.on('pageerror', e => errs.push(e.message)); p.on('response', r => { if (r.status() >= 400) errs.push('missing: ' + r.url()); });
   const table = () => p.waitForSelector('.t-nme'), text = q => p.innerText(q), tab = n => p.evaluate(n => { FakeGoogle.beforeCall(); const s = FakeGoogle.sheet(n); return s ? s.rows : []; }, n);
@@ -30,7 +32,7 @@ const { chromium } = require('playwright'), assert = require('assert'), { audit 
   await p.click('a.back'); await p.waitForSelector('.t-who'); assert.match(await text('h1'), /^Ben/); ok('open a student\'s website, save as a made-up student, and come back to them');
 
   await p.goto(S + '?as=ben.test@example.test'); await p.waitForSelector('#site'); await W(1500); assert.equal(await p.locator('.strip').count(), 0); await p.goto(S); await p.waitForSelector('.t-who,.t-nme'); if (await p.locator('.t-up').count()) await p.click('.t-up'); await table();
-  await p.click('.me >> text=Feedback'); await p.waitForSelector('.f-one'); await shot('feedback'); const k = await p.locator('.f-one').count(); assert.ok(k >= 4); assert.match(await p.getAttribute('.f-hd a >> nth=0', 'href'), /questions\/index\.html\?topic=radioactivity#S55\/try\/S55-19$/);
+  await p.click('.me >> text=Feedback'); await p.waitForSelector('.f-one'); await shot('feedback'); const k = await p.locator('.f-one').count(); assert.ok(k >= 4); assert.match(await p.getAttribute('.f-hd a >> nth=0', 'href'), /questions\/index\.html\?topic=radioactivity&back=[^#]+#S55\/one\/S55-19\/\d$/); await p.click('.f-hd a >> nth=0'); await p.waitForSelector('body.one .card'); assert.equal(await p.locator('.card').count(), 1); await shot('question'); await p.click('#main a.back'); await p.waitForSelector('.f-one');
   await p.click('[data-fb="0"]'); await W(400); assert.equal(await p.locator('.f-one').count(), k - 1); await p.click('[data-fbdone]'); assert.equal(await p.locator('.f-one').count(), 1); await p.click('[data-fb="0"]'); await W(400); await p.click('[data-fbdone]'); assert.equal(await p.locator('.f-one').count(), k); await p.click('.nav >> text=11A'); await table(); ok('Feedback: read, mark as done and undo, open the question');
 
   // names typed in the Sheet can't become part of the page

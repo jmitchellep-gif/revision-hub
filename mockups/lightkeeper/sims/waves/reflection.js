@@ -1,11 +1,11 @@
 /* ===== Waves Lab: Total internal reflection. Spec 3.20, 3.21, 3.22. Star S29.
-   Models (ours): critical angles are set to a whole degree (glass 42°, water 49°, diamond 24°), so the simulation can stop exactly on them; the refractive indices shown are 1 ÷ sin c, except diamond, whose book value 2.42 is shown. The shares of light come from the Fresnel equations for unpolarised light.
+   Models (ours): critical angles are set to a whole degree (glass 42°, water 49°, diamond 24°), so the simulation can stop exactly on them; below the critical angle, angles are worked out from the refractive index shown. The shares of light come from the Fresnel equations for unpolarised light.
    The semicircular block, fibre and prisms are stand-ins until ChatGPT draws them (docs/IMAGES-TO-REPLACE.md). ===== */
 I.tir = '<path d="M3 5h14a7 9 0 0 1-14 0z"/><path d="M5.500 15L10 5l4.500 10"/>';
 const TI = {c:{glass:42, water:49, dia:24}, n:{glass:'1.49', water:'1.33', dia:'2.42'}, name:{glass:'Glass', water:'Water', dia:'Diamond'}, fill:{glass:'#2f6f7e', water:'#1f5a86', dia:'#5a5f9e'}, ray:C.yellow};
-const tiR = (i, c) => i >= c ? (i === c ? 90 : null) : dpDeg(Math.asin(Math.sin(dpRad(i))/Math.sin(dpRad(c))));
+const tiN = c => ({42:1.49, 49:1.33, 24:2.42})[c] || 1/Math.sin(dpRad(c)), tiR = (i, c) => i >= c ? (i === c ? 90 : null) : dpDeg(Math.asin(Math.min(1, Math.sin(dpRad(i))*tiN(c))));
 /* the share of the light that is reflected at the surface with air */
-function tiShare(i, c){ if(i >= c) return 1; const n = 1/Math.sin(dpRad(c)), a = Math.cos(dpRad(i)), b = Math.cos(dpRad(tiR(i, c))), s = (n*a - b)/(n*a + b), p = (n*b - a)/(n*b + a); return (s*s + p*p)/2; }
+function tiShare(i, c){ if(i >= c) return 1; const n = tiN(c), a = Math.cos(dpRad(i)), b = Math.cos(dpRad(tiR(i, c))), s = (n*a - b)/(n*a + b), p = (n*b - a)/(n*b + a); return (s*s + p*p)/2; }
 const tiRay = (a, b, k, head = .58) => { ctx.save(); ctx.globalAlpha = k; wvLine([a, b], TI.ray, 3.8); if(head) fArrow(a[0], a[1], a[0] + (b[0] - a[0])*head, a[1] + (b[1] - a[1])*head, TI.ray, {lw:3.8, h:14}); ctx.restore(); };
 /* a semicircular block, flat side up. The ray enters through the curved side and meets the centre of the flat side. o: {c, i, k, lab, hide: 'r', name, over, only: no rays leave the surface, pro} */
 function tiBlock(r, o){ const x = r.x + r.w/2, y = r.y + r.h*.42, R = Math.min(r.big ? r.h*.58 - 42 : r.h*.5, r.w*.4), i = dpRad(o.i), a = tiR(o.i, o.c), up = Math.min(r.h*.36, r.w*.42), q = tiShare(o.i, o.c); ctx.save(); rr(r.x, r.y, r.w, r.h, 8); ctx.clip(); ctx.fillStyle = '#0d1d2c'; ctx.fillRect(r.x, r.y, r.w, r.h);

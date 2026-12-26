@@ -9,15 +9,15 @@
   const ST = () => window.LK_STUDENT || {};
   const C = () => ST().counts || { lit: 0, tot: 1, ms: 0 };
   const M = [
-    { id: 'opening', n: 'First visit', play: 'moment.html?m=opening', at: s => !!(s.student && (s.id !== 'new' || (s.mod && s.mod.opened))), earn: 'Your first visit' },
+    { id: 'opening', n: 'First visit', play: 'moment.html?m=opening', at: s => !!(s.live ? s.mod && s.mod.opened : s.student && (s.id !== 'new' || (s.mod && s.mod.opened))), earn: 'Your first visit' },
     { id: 'first-star', n: 'First star lit', play: 'moment.html?m=first-star', at: () => C().lit >= 1, earn: 'Light your first star' },
     { id: 'rocket-built', n: 'Rocket built', play: 'moment.html?m=rocket-built', pic: 'img/rocket/l1-pad-dusk.jpg', at: s => !!(s.rocket && s.rocket.p && s.rocket.p.length >= 15), earn: 'Build all 15 parts of the rocket' },
     { id: 'launch', n: 'Launch', play: 'rocket.html?watch=1', at: s => !!s.launched, earn: 'Launch the rocket' },
     { id: 'doors', n: 'The shutters open', play: 'moment.html?m=shutters', at: s => !!s.shutters, earn: 'After launch, light every star in one topic' },
-    /* core skill stars aren't in the demo students yet: the core counts as ignited when every core skill is at Mk III (stand-in) */
+    /* the core ignites when all 15 core skill stars are main-sequence (core.level 1 = 15 of 15) */
     { id: 'core', n: 'The core ignites', play: 'moment.html?m=core', at: s => !!(s.core && s.core.level >= 1), earn: 'Bring all 15 core skill stars to main-sequence' },
     { id: 'all-lit', n: 'Every star lit', play: 'moment.html?m=all-lit', at: () => C().tot > 0 && C().lit >= C().tot, earn: 'Light every star' },
-    { id: 'all-main', n: 'Every star at main-sequence', play: 'moment.html?m=all-main', pic: 'img/abell-3128.jpg', at: () => C().tot > 0 && C().ms >= C().tot, earn: 'Bring every star to main-sequence' }
+    { id: 'all-main', n: 'Every star at main-sequence', play: 'moment.html?m=all-main', pic: 'img/moments/all-main.jpg', at: () => C().tot > 0 && C().ms >= C().tot, earn: 'Bring every star to main-sequence' }
   ];
   /* Sagan's card quotes his own words from pale-blue-dot.js and plays his reading */
   function quote(id) {
@@ -30,7 +30,8 @@
   const today = () => new Date().toISOString().slice(0, 10);
   function rec() {
     const s = ST(), who = s.id || 'none'; let r = get();
-    if (!r || r.s !== who) { r = { s: who, seen: {} }; M.forEach(m => { if (reached(m.id)) r.seen[m.id] = today(); }); put(r); }
+    /* a signed-in student (LK_STUDENT.live, from the hub's story-live.js) keeps their own seen list, so nothing is marked seen for them here */
+    if (!r || r.s !== who) { r = { s: who, seen: {} }; if (!ST().live) M.forEach(m => { if (reached(m.id)) r.seen[m.id] = today(); }); put(r); }
     return r;
   }
   function reached(id) { const m = M.find(x => x.id === id); try { return !!(m && m.at(ST())); } catch (e) { return false; } }

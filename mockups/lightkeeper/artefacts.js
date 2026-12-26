@@ -4,7 +4,7 @@
    Every fact and quote here must be exact and sourced: src lists where each one was checked.
    Every artefact has its full close-up (17-22 Dec). */
 window.LK_ARTEFACTS=[
- {id:"hammer-feather",t:1,name:"Hammer and feather",
+ {id:"hammer-feather",placeholder:true,t:1,name:"Hammer and feather",
   made:"Apollo 15, Hadley Rille on the Moon, 2 August 1971",
   line:"Dave Scott dropped a hammer and a falcon feather side by side on the Moon. With no air to slow the feather, they landed together.",
   quote:{text:"Well, in my left hand, I have a feather; in my right hand, a hammer. And I guess one of the reasons we got here today was because of a gentleman named Galileo, a long time ago, who made a rather significant discovery about falling objects in gravity fields.",
@@ -38,7 +38,7 @@ window.LK_ARTEFACTS=[
    end:"Tesla's current completed about 20,000 times as many cycles each second as the mains."},
   src:[
    ["T. C. Martin, The Inventions, Researches and Writings of Nikola Tesla (1894), ch. XXVIII: Project Gutenberg eBook 39272","https://www.gutenberg.org/ebooks/39272"]]},
- {id:"galileo-telescope",t:3,name:"Galileo's telescope",
+ {id:"galileo-telescope",placeholder:true,t:3,name:"Galileo's telescope",
   made:"Made by Galileo in about 1610; kept at the Museo Galileo, Florence",
   line:"With a telescope he made himself, Galileo saw four moons going round Jupiter: proof that not everything in the sky goes round the Earth.",
   quote:{text:"…the planet Jupiter presented itself to my view, and as I had prepared for myself a very excellent instrument, I noticed a circumstance which I had never been able to notice before… namely, that three little stars, small but very bright, were near the planet…",
@@ -65,7 +65,7 @@ window.LK_ARTEFACTS=[
    ["Hot but not heated","The space the probe flies through is at millions of degrees, but it is so nearly empty that few particles hit the shield. Temperature and the energy transferred are not the same thing."]],
   src:[
    ["NASA: Traveling to the Sun: Why won't Parker Solar Probe melt?","https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"]]},
- {id:"depth-gauge",t:5,name:"The Trieste's depth gauge",
+ {id:"depth-gauge",placeholder:true,t:5,name:"The Trieste's depth gauge",
   made:"Bathyscaphe Trieste, Challenger Deep, 23 January 1960",
   line:"Don Walsh and Jacques Piccard took the Trieste to the deepest point of the oceans: 35,797 feet, about 10,900 m down.",
   facts:[

@@ -1025,6 +1025,7 @@ body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscal
 #learnbar .cb-sc{width:100%;display:block}.panel .learnbar .dots{flex-wrap:wrap;gap:7px}.panel .learnbar .dots i{width:14px;height:14px}
 .bigsym{font-size:1.5em;line-height:1}
 .ddsent .ddnw{white-space:nowrap}.ddsent .ddz.gap{width:var(--gw,auto);min-width:var(--gw,150px);justify-content:center;white-space:normal}
+.kterms{display:block;border-top:1px solid rgba(255,255,255,.28);margin-top:8px;padding-top:6px}.checkbar .kterms b{color:#fff}.cc .kterms{align-self:stretch;margin-top:2px}
 /* A right answer (John, 25 Dec): a solid green box with a white tick, never the pale blue used for buttons and readings. Wrong stays orange with a cross. */
 :root{--right:#0B7A3B;--right-edge:#35C46F}
 .fb.ok,.checkbar .cb-fb.ok:not(.told){background:var(--right);border:2px solid var(--right-edge);color:#fff}

@@ -67,7 +67,7 @@ var TeacherSource = (function () {
   /** The question on the review page, or the page itself. Only ever an address on the Cosmos website. */
   function place(r) {
     var id = r.item.split('#')[0];
-    if (r.about === 'question' && r.star && /^S\d+-[\w-]+$/.test(id)) return new URL('../mockups/lightkeeper/questions/index.html?topic=' + SHORT[r.star.t - 1] + '#' + r.star.id + '/try/' + id, ALL.site).href;
+    if (r.about === 'question' && r.star && /^S\d+-[\w-]+$/.test(id)) return new URL('../mockups/lightkeeper/questions/index.html?topic=' + SHORT[r.star.t - 1] + (ALL.url ? '&back=' + encodeURIComponent(ALL.url) : '') + '#' + r.star.id + '/one/' + id + '/' + (+r.item.split('#')[1] || 0), ALL.site).href;
     return r.about !== 'general' && /^\/[\w-][\w\-.\/#]*$/.test(r.page) && !/#run$/.test(r.page) ? new URL(ALL.site).origin + r.page : '';
   }
   function said(x) {
@@ -81,8 +81,8 @@ var TeacherSource = (function () {
     now.forEach(function (r) { var k = r.about === 'general' ? 'general' : r.about + ' ' + (r.item.split('#')[0] || r.page); if (!by[k]) l.push(by[k] = { r: r, all: [], i: l.length }); by[k].all.push(r); });
     l.sort(function (a, b) { return b.all.length - a.all.length || a.i - b.i; }); GROUPS = l;
     page.innerHTML = '<div class="f-top"><h1 tabindex="-1">Feedback<small>' + count(now.length, 'comment') + (DONE ? ' done' : '') + '</small></h1>' + (DONE || FB.some(function (r) { return r.done; }) ? '<button data-fbdone aria-pressed="' + DONE + '">Show done</button>' : '') + '</div><div class="f-all">' + (l.map(function (g, i) {
-      var r = g.r, url = place(r), id = r.item.split('#')[0], title = r.about === 'general' ? 'General' : r.about === 'question' ? (r.star ? 'Question ' + id + ': ' + r.star.n : r.name || 'Question ' + id) : r.name;
-      return '<section class="f-one"><div class="f-hd"><h2>' + esc(title).replace(/ = /g, '\u00a0=\u00a0') + '</h2>' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">Open the ' + (r.about === 'question' ? 'question' : 'page') + '</a>' : '') + '<button data-fb="' + i + '">' + (DONE ? 'Not done' : 'Done') + '</button></div><ul>' + g.all.map(said).join('') + '</ul></section>';
+      var r = g.r, url = place(r), id = r.item.split('#')[0], title = r.about === 'general' ? 'General' : r.about === 'question' ? (r.star ? r.star.n + ', question ' + id.replace(/^.*?-0*/, '') : r.name || 'Question') : r.name;
+      return '<section class="f-one"><div class="f-hd"><h2>' + esc(title).replace(/ = /g, '\u00a0=\u00a0') + '</h2>' + (url ? '<a href="' + esc(url) + '" ' + (r.about === 'question' && ALL.url ? 'target="_top"' : 'target="_blank" rel="noopener"') + '>Open the ' + (r.about === 'question' ? 'question' : 'page') + '</a>' : '') + '<button data-fb="' + i + '">' + (DONE ? 'Not done' : 'Done') + '</button></div><ul>' + g.all.map(said).join('') + '</ul></section>';
     }).join('') || '<div class="t-msg"><p>' + (DONE ? 'Nothing marked as done.' : 'No feedback to look at.') + '</p></div>') + '</div>';
     $('.f-all').scrollTop = y;
   }

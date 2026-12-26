@@ -147,6 +147,11 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 - Every lab except Radioactivity shows a dashed "Placeholder pictures" tag in the top bar, off the picture and the controls (`sims/core/placeholder.js`). It hides on a phone while a question is open. When a lab's final pictures are in, take that script line out of its page.
 - The code-drawn pictures stay as they are: nearly all show the physics or are read, moved or measured. What is only scenery (hills, the lab wall and bench) is already plain, and is on the picture brief for ChatGPT.
 
+## Key terms after an answer (25 Dec 2026)
+
+- One line at the end of the feedback in every Check, "Key terms: …", only once the question is answered (John, 16 Dec). The quiz player will use the same look. Not in the Radioactivity Lab, which has its own copy of the frame.
+- Quiz questions carry their own `key_terms`. For the labs' own questions, `keyTerms()` in `forces-lab.html` picks the words from the simulation's Key words, or from the lab's other words, that the question or its reason uses. About 1 in 30 has none (the new Motion graphs page about 1 in 3) and shows no line.
+
 ## On the preview, waiting for John
 
 - Fusion: the fast particles streaming past are gone (John, 24 Dec). The glass stripes are gone too (John, 24 Dec). The slider shows the temperature with no word such as "Low" beside it.
@@ -367,3 +372,10 @@ Density (S37), Measuring density (S38), Pressure (S39) and Pressure in liquids a
 - John, 25 Dec: it must be very visible that an answer is right. In every lab (Radioactivity too, with his yes the same evening: `sims/radioactivity/right.css`) a right answer is now a solid green box with a white tick: the result card, the chosen option, the feedback box, the Learn pop-up, the dragged cards and the score dots. Wrong stays orange with a cross.
 - An answer the student was shown, not got right, keeps the quiet blue box.
 - The styles are at the end of the first style block in `forces-lab.html`; `make_core.py` copies them to the other labs. The Radioactivity Lab has its own copy and is unchanged, awaiting John.
+
+## Second physics check (25 Dec)
+
+- Falling: "Weight = air resistance" and "Resultant: 0 N" only appear when the two forces read the same. The last 1% of the way to terminal velocity closes in about two seconds.
+- `minus()` in forces-lab.html gives every number drawn or shown on a slider a proper minus sign, and turns −0 into 0.
+- Total internal reflection: critical angles stay whole degrees, but below them the angles and shares come from the refractive index shown (`tiN`).
+- A Learn step with a number to type must not also have a `test`: the test finishing shows the answer. Four old Motion graphs steps did this. With light gates on, Learn and Check hide the car's speed.

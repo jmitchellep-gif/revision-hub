@@ -127,6 +127,7 @@ function getGuided(){ try { return localStorage.getItem("lk-guided") !== "off"; 
 function setGuided(v){ try { localStorage.setItem("lk-guided", v ? "on" : "off"); } catch (e) {} }
 function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function back(id, word){ if ((window.COSMOS_PAGE || {}).whole && id === "map") return '<a class="backlink" href="' + homeHref() + '">' + ic("left") + 'Back</a>';
+  var sm = window.siteMap && siteMap(id); if (sm) return '<a class="backlink" href="' + sm + '">' + ic("left") + esc(word === "Topic map" ? TOPIC : word) + '</a>';
   return '<a class="backlink" href="#' + id + '">' + ic("left") + esc(word) + '</a>'; }
 // where a whole paper's page goes back to: the page the student came from (the shell remembers it), else the student site's papers
 function homeHref(at){ var h = document.getElementById("homeLink"), u = h && !/home-plain\.html$/.test(h.getAttribute("href")) ? h.href : "";
@@ -398,7 +399,7 @@ function renderPart(s, pid){
   if (!p){ location.replace("#" + s.id + "/exam"); return; }
   var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1], run = runFor(pid);
   if (run) nx = run.next;
-  var re = run && runEnd(), h = '<div class="headrow parthead"><div class="grow">' + (re && re.href !== "#map" ? '<a class="backlink" href="' + re.href + '">' + ic("left") + 'Exams</a>' : '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>') +
+  var re = run && runEnd(), h = '<div class="headrow parthead"><div class="grow">' + (re && re.href !== "#map" ? '<a class="backlink" href="' + re.href + '">' + ic("left") + 'Exams</a>' : (window.siteMap && siteMap(s.id) ? back(s.id, s.name) : '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>')) +
     '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + (run ? run.at + ' of ' + run.of + ' · ' : '') + esc(p.spec) + ' · ' + esc(cap(p.cmd || p.type)) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
   // laptops (John, 22 Dec: no scrolling to answer): the set-up (stem, earlier parts, pictures, tables) on the left,
   // scrolling in its own column if it's long; the question being asked, the answer box and its button on the right.
@@ -1254,11 +1255,18 @@ function keepPaper(){ if (!RV || RV.viewOnly) return; if (RV.kind !== "paper"){ 
   if (!RV.started || RV.saved){ localStorage.removeItem(PKEY); sessionStorage.removeItem(PKEY); openList(function(l){ return l; }); return; }
   openList(function(l){ return [{key: PKEY, id: RV.id, name: RV.title, href: location.pathname + location.search + (location.hash || "#paper"), who: whoNow(), started: RV.started, paused: !!RV.paused, marking: !!RV.submitted}].concat(l); });
   localStorage.setItem(PKEY, JSON.stringify(paperRec())); } catch (e) {} }
-function paperRec(){ return {id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took, y: RV.y, early: RV.early, sit: RV.sit, flag: RV.flag, saved: RV.saved,
+function paperRec(){ return {id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took, y: RV.y, early: RV.early, sit: RV.sit, flag: RV.flag, saved: RV.saved, leftAt: RV.leftAt || null,
     b: RV.B.map(function(b){ return [b.ans, b.fin, b.pick, b.ticks, b.done, b.auto, b.why || "", !!b.wby, !!b.blank]; })}; }
 function resumePaper(key){ try { var k = JSON.parse(key ? localStorage.getItem(key) : localStorage.getItem(PKEY) || sessionStorage.getItem(PKEY)); if (!k || !paperDef() || k.id !== paperDef().id) return null;
   var r = buildPaper(); ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took", "y", "early", "sit", "flag", "saved"].forEach(function(f){ r[f] = k[f]; });
+  if (k.leftAt && !k.paused && !k.off && !k.submitted && Date.now() - k.leftAt > 60000){ r.paused = r.everPaused = true; r.pausedAt = k.leftAt; }   // left for more than a minute: the clock stopped when they went
   r.B.forEach(function(b, i){ var v = k.b[i] || []; b.ans = v[0] || ""; b.fin = v[1] || ""; b.pick = v[2] || null; b.ticks = v[3] || {}; b.done = !!v[4]; b.auto = !!v[5]; b.why = v[6] || ""; b.wby = !!v[7]; b.blank = !!v[8]; }); return r; } catch (e) { return null; } }
+/* A paper or test left part way (the tab closed, or put away on a phone) is kept with its answers and drawings, and its
+   clock stops from the moment the student went: on coming back after more than a minute it opens paused (John, 25 Dec:
+   students who "have to go off somewhere"). A reload or a quick look at another tab changes nothing. */
+function leaving(gone){ if (!RV || RV.kind !== "paper" || !RV.started || RV.submitted || RV.viewOnly) return; RV.leftAt = gone ? Date.now() : null; try { readReview(); } catch (e) {} keepPaper(); }
+window.addEventListener("pagehide", function(){ leaving(true); });
+document.addEventListener("visibilitychange", function(){ leaving(document.visibilityState === "hidden"); });
 window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0, y); keepPaper(); }
 window.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.matches && e.target.matches("[data-atext],[data-anum]")) e.preventDefault(); });

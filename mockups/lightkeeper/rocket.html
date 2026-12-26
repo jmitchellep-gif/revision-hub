@@ -76,6 +76,7 @@ h1{font-size:1.8rem}
 .pcard{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}
 .pimg{width:200px;height:169px;border-radius:12px;background:var(--black) center/contain no-repeat;border:1px solid var(--edge)}
 .pimg.bp{filter:grayscale(1) brightness(.85) sepia(1) hue-rotate(170deg) saturate(2.5)}
+@media (max-width:600px){.pcard{grid-template-columns:1fr;gap:12px}.pimg{width:100%;height:140px}} /* on a phone the picture sits above the words */
 .rungs{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
 .rungs li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:9px}
 .rungs li.now{background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.55)}
@@ -84,6 +85,8 @@ h1{font-size:1.8rem}
 /* launch sequence */
 .seq{position:fixed;inset:0;z-index:80;background:var(--black);display:none}
 .seq.open{display:block}
+body.live .rdemo{display:none} /* a signed-in student (LK_STUDENT.live) never gets the demo controls */
+body:has(.seq.open) .lkd-pill{display:none} /* the Demo tab stays off the full-screen launch */
 .seq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;transform:scale(1.02)}
 .seq img.on{opacity:1;animation:pan 4.2s linear forwards}
 @keyframes pan{from{transform:scale(1.02)}to{transform:scale(1.08)}}
@@ -154,6 +157,9 @@ const SK=[
 /* drawing order: things behind first */
 /* where each setup task is done */
 const GO={"1":"home-7.html#profile","2":"home-7.html#profile","3":"home-7.html#tool-2","4":"home-7.html#tool-2","5":"home-7.html#tool-1","6":"home-7.html#tool-0","7":"chart.html","8":"planner.html#exams","9":"sims/radioactivity-lab.html","10":"topic/radioactivity.html","11":"sims/radioactivity-lab.html","12":"skills/index.html","13":"questions/index.html","14":"chart.html","15":"planner.html#week"};
+/* a signed-in student plans on the dashboard's planner (LK_STUDENT.planURL, from the hub) */
+if(window.LK_STUDENT&&LK_STUDENT.planURL){GO["8"]=LK_STUDENT.planURL;GO["15"]=LK_STUDENT.planURL}
+if(window.LK_STUDENT&&LK_STUDENT.live)document.body.classList.add("live");
 const ORDER=["12","11","7","13","8","6","9","10","14","15","5","4","2","3","1"];
 const OVER=new Set(["3","13","9"]);
 const PAD={w:1344,h:756,mx:671,my:578},RS=473/1568,RL=671-378*RS,RT=578-1625*RS;
@@ -195,7 +201,8 @@ function drawScene(){const G=640,T=[756,90],rnd=(a=>()=>(a=(a*16807)%2147483647)
 function drawRocket(){const inner=$("#inner");inner.querySelectorAll(".pt,.hot").forEach(e=>e.remove());
  ORDER.forEach(id=>{const t=T[id],s=state(t);t.r.forEach(([x0,y0,x1,y1])=>{const d=document.createElement("div");d.className="pt "+s+(OVER.has(id)?" over":"");d.style.cssText=`left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px`;
   d.innerHTML=`<div class="b" style="inset:0;background-position:${-x0}px ${-y0}px"></div>${s==="wip"?scafSVG(x1-x0,y1-y0):""}`;inner.appendChild(d)})});
- ORDER.slice().reverse().forEach(id=>{const t=T[id];t.r.forEach(([x0,y0,x1,y1])=>{const b=document.createElement("button");b.className="hot";b.dataset.t=id;b.setAttribute("aria-label",`${t.part}: ${t.n}, ${WORD[state(t)]}`);b.style.cssText=`left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px`;inner.appendChild(b)})});
+ ORDER.slice().reverse().forEach(id=>{const t=T[id];t.r.forEach(([x0,y0,x1,y1])=>{const b=document.createElement("button");b.className="hot";b.dataset.t=id;b.setAttribute("aria-label",`${t.part}: ${t.n}, ${WORD[state(t)]}`);/* a smaller area sits on top, so a part drawn inside a bigger one (grid fins in the tanks) can still be pointed at */
+  b.style.cssText=`left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px;z-index:${1+Math.round(1e6/((x1-x0)*(y1-y0)))}`;inner.appendChild(b)})});
  layout()}
 
 let K=1,OX=0,OY=0;

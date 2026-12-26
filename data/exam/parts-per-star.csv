@@ -15,7 +15,7 @@ forces,S66,Momentum,37,37,0,0,0,0,0,0,0,0,37,1,20,0,74
 forces,S67,Momentum and safety,16,16,0,0,0,0,0,0,0,0,16,1,11,0,40
 forces,S68,Newton's third law,11,11,0,0,0,0,0,0,0,0,11,0,0,0,19
 forces,S69,Moments,51,51,0,0,0,0,0,0,0,0,51,1,17,0,101
-electricity,S13,"Charge, current, a.c. and d.c.",35,35,0,0,0,0,0,0,0,17,18,1,12,0,68
+electricity,S13,"Charge, current, a.c. and d.c.",37,37,0,0,0,0,0,0,0,18,19,2,12,0,70
 electricity,S14,Voltage and energy,16,16,0,0,0,0,0,0,0,11,5,3,8,0,32
 electricity,S15,Resistance and V = IR,36,36,0,0,0,0,0,0,0,33,3,0,18,0,78
 electricity,S16,I-V graphs,36,36,0,0,0,0,0,0,0,35,1,0,0,0,84
@@ -43,7 +43,7 @@ energy,S32,"Conduction, convection and radiation",40,40,0,0,0,0,0,0,0,35,5,3,0,0
 energy,S33,Radiation and insulation,27,27,0,0,0,0,0,0,0,14,13,0,0,0,62
 energy,S34,Work done,17,17,0,0,0,0,0,0,0,12,5,0,8,0,34
 energy,S35,GPE and KE,35,35,0,0,0,0,0,0,0,21,14,0,23,0,88
-energy,S36,Power,23,23,0,0,0,0,0,0,0,7,16,0,15,0,54
+energy,S36,Power,24,24,0,0,0,0,0,0,0,7,17,1,15,0,55
 energy,S75,Power stations,33,33,0,0,0,0,0,0,0,0,33,2,2,0,73
 matter,S37,Density,21,21,0,0,0,0,0,0,0,15,6,1,11,0,49
 matter,S38,Measuring density (practical),22,22,0,0,0,0,0,0,0,18,4,2,2,0,52

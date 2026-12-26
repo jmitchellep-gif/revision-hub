@@ -27,7 +27,7 @@
     if (e.origin !== location.origin && e.origin !== SCHOOL) { console.warn('Cosmos: start turned away from ' + e.origin); say('Cosmos isn\'t set up for this link', 'Its address is ' + e.origin.replace(/[^\w:/.-]/g, '')); return; }
     try { COSMOS_HUB.begin(e.data.data, e.origin); }
     catch (x) { console.error(x); say('Cosmos can\'t open here', 'This browser may be full. Close other tabs, then reload the page.'); return; }
-    location.replace('../mockups/student/dashboard.html');
+    location.replace(COSMOS_HUB.storyOn() ? '../mockups/lightkeeper/' + (COSMOS_HUB.facts().momentopening ? 'home-7.html' : 'moment.html?m=opening') : COSMOS_HUB.home);
   });
   window.parent.postMessage({ cosmos: 1, type: 'ready' }, '*');   // carries no information
   setTimeout(function () { if (!started) say('Still opening', 'This is taking longer than usual. Reload the page to try again.'); }, 20000);

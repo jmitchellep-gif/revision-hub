@@ -3,6 +3,8 @@
 const { chromium } = require('playwright'), assert = require('assert');
 (async () => {
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 700 } })).newPage(), errs = [];
+  /* story mode has its own test (story.test.js); here the website is as the school has it until that's turned on (STORY_LIVE in live.js) */
+  await p.context().route('**/lightkeeper/live.js*', async r => { const x = await r.fetch(), t = await x.text(), off = t.replace('(STORY_LIVE || m.origin === location.origin)', 'false'); assert.notEqual(off, t); await r.fulfill({ response: x, body: off }); });
   p.on('dialog', d => d.accept()); p.on('pageerror', e => errs.push(e.message + String(e.stack).split('\n').slice(1, 4).join('')));
   const S = 'http://localhost:8123/', D = S + 'mockups/student/dashboard.html', W = t => p.waitForTimeout(t), f = () => p.frame({ name: 'cosmos-frame' }), ev = (g, x) => f().evaluate(g, x), ok = n => console.log('ok   ' + n);
   let who = 'isla';
@@ -61,13 +63,13 @@ const { chromium } = require('playwright'), assert = require('assert');
     await ev(() => { window.open(Stu.examUrl('S51')); }); await f().waitForSelector('.prow'); await f().click('.prow >> nth=0'); await W(400);
     const k = await f().$('[data-pick]'); if (k) await k.click(); const a = await f().$('[data-ans]'); if (a) await a.fill('neutrons'); await f().click('[data-commit]'); await W(400);
     for (let i = 0; i < 3; i++) { const d = await f().$('[data-done]'); if (d) await d.click(); await W(200); }
-  }, 1); assert.equal(r[0].what, 'Exam question'); assert.ok(p.context().pages().length === 1);
+  }, 2); assert.equal(r[0].what, 'Exam question'); assert.equal(r[1].what, 'Lost marks'); assert.ok(p.context().pages().length === 1);
   await step('back to the student site', async () => { await f().click('#homeLink'); await home(); }, 0); assert.match(f().url(), /student\/dashboard/); assert.equal(await ev(() => Stu.exams().of > 0), true); await same('after an exam question'); ok('an exam question is saved once, opens in the same tab, and counts on the student site');
 
   /* a paper: its rows as topic-views.js saves them, one for the website's marks and one for the student's */
   const t0 = Date.now(); r = await step('paper', () => ev(t => { const l = JSON.parse(localStorage.getItem('lk-rad-results') || '[]'); l.push({ id: 'pp-' + t.toString(36) + '-S51a', t, star: 'S51', kind: 'Topic review', part: 'Paper RAD-1 timed', auto: true, got: 14, of: 16, parts: [['P7.1a', 8, 9], ['P7.1b', 6, 7]] }, { id: 'pp-' + t.toString(36) + '-S52s', t, star: 'S52', kind: 'Topic review', part: 'Paper RAD-1 timed', auto: false, got: 10, of: 16, parts: [['P7.2a', 10, 16]] });
     localStorage.setItem('lk-rad-results', JSON.stringify(l)); }, t0), 2);
-  await wipe(); await again(); assert.deepEqual(await ev(() => Dash.tests().filter(x => x.name === 'Radioactivity paper').map(x => [x.got, x.of, x.loose])), [[24, 32, false]]); assert.equal(await ev(() => Dash.average().n), 2); assert.deepEqual(await ev(() => Dash.tests().filter(x => /mock/.test(x.name)).map(x => x.of)), [40]);      // the paper and the made-up mock
+  await wipe(); await again(); assert.deepEqual(await ev(() => Dash.tests().filter(x => x.name === 'Radioactivity paper').map(x => [x.got, x.of, x.loose])), [[24, 32, false]]); assert.equal(await ev(() => Dash.average().n), 2); assert.deepEqual(await ev(() => Dash.tests().filter(x => /mock/.test(x.name)).map(x => x.of)), [88]);      // the paper and the made-up mock
   await same('after a paper'); await step('nothing sent twice', async () => { await f().goto(D); await home(); await ev(() => Stu.save()); }, 0); ok('a paper is one sitting with its name and grade after signing in again, and its stars match the hub');
 
   /* a paper the student hadn't finished (John, 25 Dec): set aside, put back, on this laptop and another */
