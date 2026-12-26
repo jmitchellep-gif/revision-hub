@@ -26,3 +26,6 @@
 .a-sk th{white-space:normal}.a-src{padding-top:6px}}
 /* just above the Menu's width the bar has no room for a name as well: the letter in the circle stays */
 @media(min-width:1101px) and (max-width:1179px){.dash .bar .wn{display:none}}
+/* Your rocket: the task's name is longer than a page's */
+.a-rk .a-go a{grid-template-columns:172px minmax(0,1fr) 20px;min-height:54px}.a-rk .a-go b{line-height:22px}.a-rk .a-go+h3{border-top:1px solid var(--lt-line);padding-top:9px;margin-top:0}
+@media(max-width:900px){.a-rk .a-go a{grid-template-columns:minmax(0,1fr) 20px;gap:2px 12px;padding:9px 10px}.a-rk .a-go b{grid-column:1}.a-rk .a-go span{grid-column:1}.a-rk .a-go .ic{grid-column:2;grid-row:1/3}}

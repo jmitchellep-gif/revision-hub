@@ -1,4 +1,4 @@
-/* About (dashboard.html#about, from the top bar): the one guide to the website (John, 26 Dec). Four parts: #about, #about/why/<1 to 10>, #how (how.js) and #about/teachers.
+/* About (dashboard.html#about, from the top bar): the one guide to the website (John, 26 Dec). Its parts: #about, #about/rocket (story mode on), #about/why/<1 to 10>, #how (how.js) and #about/teachers.
    Draft wording for John to edit. The research and past-paper figures behind each reason are listed in docs/welcome-and-why.md.
    Every number about how the website works comes from RULES in star-rules.js, as in how.js. */
 window.About = (function () {
@@ -80,13 +80,27 @@ window.About = (function () {
       '<h3>Students choose their own work</h3><p>Teachers don’t set work here. Students also mark their own written answers, to learn how mark schemes work.</p></section></div>';
   }
 
+  /* ---- your rocket, with story mode on: the same list as rocket.html (LK_PARTS). The story pages open About with story=on in the address,
+     because the dashboard itself is always drawn with the story off; a signed-in student's own setting is COSMOS_HUB.storyOn() ---- */
+  var HUB = window.COSMOS_HUB, FROM = !HUB && /[?&]story=on\b/.test(location.search);
+  function story() { return !!window.LK_PARTS && (HUB ? HUB.storyOn() : FROM); }
+  function rocket() {
+    return '<div class="h-two a-two a-rk">' + ['First steps', 'Revision'].map(function (g, i) {
+      return '<section class="h-card"><h2>' + g + '</h2><ul class="a-go">' + LK_PARTS.filter(function (p) { return p.group === g; }).map(function (p) { return '<li><a' + (p.key === 'profile' ? ' data-story-home href="../lightkeeper/home-7.html#profile"' : ' href="' + p.go + '"') + '><b>' + p.task + '</b><span>' + QText.esc(p.d) + '</span>' + I('go') + '</a></li>'; }).join('') + '</ul>' +
+        (i ? '<h3>Launch</h3><p>Each task builds one part, the first time you do it. Launch needs all ' + LK_PARTS.length + ' parts and 15 lit stars.</p>' : '') + '</section>';
+    }).join('') + '</div>';
+  }
+
+  /* the profile is on the story's own Home, which sends a demo student back here while the setting says off */
+  document.addEventListener('click', function (e) { if (FROM && e.target.closest('[data-story-home]')) try { localStorage.setItem('lk-game', 'on'); } catch (x) {} });
+
   /** at: ['about', part, n] or ['how', ...], from the address. */
   function page(at) {
-    var part = at[0] === 'how' ? 'how' : /^(why|teachers)$/.test(at[1]) ? at[1] : 'using', n = WHY[at[2] - 1] ? +at[2] : 1;
-    var tabs = [['using', '#about', 'Using Cosmos'], ['why', '#about/why', 'Why it’s built this way'], ['how', '#how', 'Marks and grades'], ['teachers', '#about/teachers', 'For teachers']];
-    return '<main class="dsh h-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1 tabindex="-1">About</h1></div><nav class="r-ms a-ms" aria-label="About">' +
+    var part = at[0] === 'how' ? 'how' : /^(why|teachers)$/.test(at[1]) || at[1] === 'rocket' && story() ? at[1] : 'using', n = WHY[at[2] - 1] ? +at[2] : 1;
+    var tabs = [['using', '#about', 'Using Cosmos']].concat(story() ? [['rocket', '#about/rocket', 'Your rocket']] : [], [['why', '#about/why', 'Why it’s built this way'], ['how', '#how', 'Marks and grades'], ['teachers', '#about/teachers', 'For teachers']]);
+    return '<main class="dsh h-pg" id="main"><div class="r-top"><div class="r-tt">' + (FROM ? '<button class="r-back" data-dash="story">' + I('back') + 'Home</button>' : '<a class="r-back" href="#home">' + I('back') + 'Home</a>') + '<h1 tabindex="-1">About</h1></div><nav class="r-ms a-ms" aria-label="About">' +
       tabs.map(function (t) { return '<a href="' + t[1] + '"' + (t[0] === part ? ' aria-current="page"' : '') + '><span>' + t[2] + '</span></a>'; }).join('') + '</nav></div>' +
-      { using: using, why: function () { return why(n); }, how: HowItWorks.body, teachers: teachers }[part]() + '</main>';
+      { using: using, rocket: rocket, why: function () { return why(n); }, how: HowItWorks.body, teachers: teachers }[part]() + '</main>';
   }
   /** A reason chosen from the list: its heading takes the focus, as the list is drawn afresh. */
   function show(at) { if (at[0] === 'how') { if (at[1]) HowItWorks.show(at[1]); return; } var h = at[2] && document.querySelector('.a-r.on h2'); if (!h) return; if (innerWidth <= 900) h.closest('.a-r').scrollIntoView(); h.focus({ preventScroll: true }); }
