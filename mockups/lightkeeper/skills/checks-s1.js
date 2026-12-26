@@ -668,7 +668,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     }
     // every skill point is asked at least once (when there are enough questions): swap in a question for a point that is missing, in place of one from the point asked most
     const ptOf = it => it.id.split('-')[0];
-    if (n >= points.length) points.forEach(p => {
+    if (n >= points.length && o.cover !== false) points.forEach(p => {   // cover: false (the diagnostic) keeps the level mix exact instead
       if (out.some(it => ptOf(it) === p)) return;
       const tally = {}; out.forEach(it => { tally[ptOf(it)] = (tally[ptOf(it)] || 0) + 1; });
       const most = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0], ks = Object.keys(C[p].T);

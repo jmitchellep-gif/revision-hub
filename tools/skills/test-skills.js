@@ -130,11 +130,11 @@ for (const id of builtQs) { const K = CK.STARS[id]; if (((K.o || {}).choice || 0
       seen[it.key || it.stem] = 1; n3++; const L = (o) => o.t.length, rt = L(it.opts.find((o) => o.k === it.answer)), others = it.opts.filter((o) => o.k !== it.answer).map(L);
       if (others.every((x) => x < rt)) lo++; if (others.every((x) => x > rt)) sh++; }
     if (n3 >= 4 && (lo > n3 / 2 || sh > n3 / 2)) bad.push(pt + '-' + k + ': the right answer is the ' + (lo > n3 / 2 ? 'longest in ' + lo : 'shortest in ' + sh) + ' of its ' + n3 + ' questions'); } }
-// the core skills diagnostic (skills.js DIAG): three questions on each star, from the middle and hard levels, never the same question twice in one sitting
+// the core skills diagnostic (skills.js DIAG): three questions on each star, one easy, one middle and one hard, never the same question twice in one sitting
 for (let s = 1; s <= 200; s++) { const r = rng(s * 104729), stems = {};
-  for (const id of builtQs) { const l = CK.STARS[id].items(r, [0, 2, 1]);
+  for (const id of builtQs) { const l = CK.mixed(r, CK.STARS[id].points, [1, 1, 1], Object.assign({}, CK.STARS[id].o, { cover: false, hardFirst: true })), lv = [1, 2, 3].map((v) => l.filter((it) => it.lv === v).length).join('/');
+    if (lv !== '1/1/1') bad.push('Diagnostic ' + id + ' seed ' + s + ' gives ' + lv + ' easy/middle/hard, not 1/1/1');
     if (l.length !== 3) bad.push('Diagnostic ' + id + ' seed ' + s + ' gives ' + l.length + ' questions, not 3');
-    if (l.filter((it) => it.lv === 1).length > 1) bad.push('Diagnostic ' + id + ' seed ' + s + ' has more than one easy question');
     l.forEach((it) => { const k = it.key || it.stem; if (stems[k]) bad.push('Diagnostic seed ' + s + ' asks the same question twice: ' + it.stem); stems[k] = 1; }); } }
 if (['A', 'B', 'C'].some((k) => (ckKeys[k] || 0) < 100)) bad.push('Skill checks: the right choice is not spread over the letters ' + JSON.stringify(ckKeys));
 const rt = ranks[0] + ranks[1] + ranks[2];
