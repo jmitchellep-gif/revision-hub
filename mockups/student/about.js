@@ -98,7 +98,7 @@ window.About = (function () {
   function page(at) {
     var part = at[0] === 'how' ? 'how' : /^(why|teachers)$/.test(at[1]) || at[1] === 'rocket' && story() ? at[1] : 'using', n = WHY[at[2] - 1] ? +at[2] : 1;
     var tabs = [['using', '#about', 'Using Cosmos']].concat(story() ? [['rocket', '#about/rocket', 'Your rocket']] : [], [['why', '#about/why', 'Why it’s built this way'], ['how', '#how', 'Marks and grades'], ['teachers', '#about/teachers', 'For teachers']]);
-    return '<main class="dsh h-pg" id="main"><div class="r-top"><div class="r-tt">' + (FROM ? '<button class="r-back" data-dash="story">' + I('back') + 'Home</button>' : '<a class="r-back" href="#home">' + I('back') + 'Home</a>') + '<h1 tabindex="-1">About</h1></div><nav class="r-ms a-ms" aria-label="About">' +
+    return '<main class="dsh h-pg" id="main"><div class="r-top"><div class="r-tt">' + (FROM ? '<a class="r-back" data-story-home href="' + Dash.storyHome() + '">' + I('back') + 'Home</a>' : '<a class="r-back" href="#home">' + I('back') + 'Home</a>') + '<h1 tabindex="-1">About</h1></div><nav class="r-ms a-ms" aria-label="About">' +
       tabs.map(function (t) { return '<a href="' + t[1] + '"' + (t[0] === part ? ' aria-current="page"' : '') + '><span>' + t[2] + '</span></a>'; }).join('') + '</nav></div>' +
       { using: using, rocket: rocket, why: function () { return why(n); }, how: HowItWorks.body, teachers: teachers }[part]() + '</main>';
   }

@@ -113,3 +113,11 @@ button.d-stop:hover b{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.open .d-kph{display:flex;flex-wrap:wrap;gap:4px 14px;padding-bottom:6px;font-size:16px;line-height:20px}.d-kph li{display:flex;align-items:center;gap:6px}.d-kph .d-sw{display:block;width:16px;height:10px;border-radius:3px}}
 .d-alt{grid-column:2/-1;padding:0 0 8px}.d-eds .d-alt li{display:block;min-height:0;border:0;padding:0}.d-alt.swp button{grid-template-columns:200px minmax(0,1fr) auto}
 @media(max-width:760px){.d-alt.swp button{grid-template-columns:minmax(0,1fr) auto}}
+
+/* the way back to Home, in the brand's place: the same words and size as on story mode's own pages (.btn.bk in ../lightkeeper/app.css) */
+.d-bk{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 16px 0 10px;border-radius:12px;background:var(--dash-face);color:var(--dash-now);font-size:17px;line-height:22px;font-weight:800;white-space:nowrap}.d-bk .ic{width:20px;height:20px}.d-bk:hover{background:var(--dash-stats-hover)}
+@media(max-width:1240px) and (min-width:1101px){.d-bk{font-size:16px;padding:0 10px 0 6px;gap:2px}}
+@media(max-width:760px){.d-bk{font-size:16px;min-height:44px;padding:0 12px 0 6px;gap:2px}}
+.st-on :is(.r-back[href="#home"],.r-back[data-story-home]){display:none}
+.sty[aria-pressed=true] i{background:var(--dash-now-dot)}.sty[aria-pressed=true] i:before{left:auto;right:3px;background:var(--dash-now)}
+@media(max-width:360px){.d-bk{padding:0 8px 0 2px}.sty{font-size:0;gap:0}}

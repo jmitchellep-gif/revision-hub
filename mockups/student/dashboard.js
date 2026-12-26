@@ -13,11 +13,15 @@ window.Dash = (function () {
   function dated(t) { return esc(t).replace(/on (\w{3}) (\d+) (\w{3})/g, '<span class="nw">on $1 $2 $3</span>'); }
 
   /* ---- the top bar ---- */
+  /** The student's own story setting. The dashboard is drawn with the story off either way; with it on, the way back is story mode's Home. */
+  function storyOn() { if (window.COSMOS_HUB) return COSMOS_HUB.storyOn(); try { return localStorage.getItem('lk-game') === 'on'; } catch (e) { return false; } }
+  function storyHome() { return '../lightkeeper/home-7.html' + (window.COSMOS_HUB ? '' : '?student=' + ({ sam: 'new', leo: 'halfway', maya: 'ready', ella: 'evidence' }[S.id] || 'discovering') + '&as=' + S.id + '&course=' + LK_ROUTE); }
   function bar(on) {
     var L = [['home', 'Home'], ['map', 'Map'], ['exams', 'Exams'], ['resources', 'Resources'], ['plan', 'Plan'], ['results/conf', 'Confidence'], ['results', 'My results']];
     if (/^(topics|skills)$/.test(on)) on = 'map'; if (/^#results\/conf/.test(location.hash)) on = 'results/conf';
-    return '<a class="brand" href="#home"><span class="gal" aria-hidden="true"></span>Cosmos</a><nav class="nav" aria-label="Main">' + L.map(function (x) { return '<a href="#' + x[0] + '"' + (on === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '<a class="navabt" href="#about"' + (on === 'about' ? ' aria-current="page"' : '') + '>About</a><button class="navtools" data-act="tools">Tools</button></nav>' +
-      '<div class="me"><a class="who abt" href="#about"' + (on === 'about' ? ' aria-current="page"' : '') + '>About</a><button class="who tl2" data-act="tools">Tools</button>' + (window.COSMOS_HUB && !COSMOS_HUB.canStory() ? '' : '<button class="sty" data-dash="story" aria-pressed="' + !!(window.COSMOS_HUB && COSMOS_HUB.storyOn()) + '">Story<i></i></button>') + '<button class="who" data-act="me" aria-expanded="false" aria-label="' + esc(S.who) + '"><span class="wn">' + esc(S.who) + '</span><span class="d-av" aria-hidden="true">' + esc(S.who.charAt(0)) + '</span></button><button class="who more" data-act="nav" aria-expanded="false">Menu</button></div>';
+    document.documentElement.classList.toggle('st-on', storyOn()); var back = storyOn() ? storyHome() : on === 'map' ? '#home' : '';     // one way back, in one place: on every page with the story on, and on the Map (John, 26 Dec)
+    return (back ? '<a class="d-bk" href="' + back + '">' + Art.icon('back') + 'Back to Home</a>' : '<a class="brand" href="#home"><span class="gal" aria-hidden="true"></span>Cosmos</a>') + '<nav class="nav" aria-label="Main">' + L.map(function (x) { return '<a href="' + (x[0] === 'home' && storyOn() ? storyHome() : '#' + x[0]) + '"' + (on === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '<a class="navabt" href="#about"' + (on === 'about' ? ' aria-current="page"' : '') + '>About</a><button class="navtools" data-act="tools">Tools</button></nav>' +
+      '<div class="me"><a class="who abt" href="#about"' + (on === 'about' ? ' aria-current="page"' : '') + '>About</a><button class="who tl2" data-act="tools">Tools</button>' + (window.COSMOS_HUB && !COSMOS_HUB.canStory() ? '' : '<button class="sty" data-dash="story" aria-pressed="' + storyOn() + '">Story<i></i></button>') + '<button class="who" data-act="me" aria-expanded="false" aria-label="' + esc(S.who) + '"><span class="wn">' + esc(S.who) + '</span><span class="d-av" aria-hidden="true">' + esc(S.who.charAt(0)) + '</span></button><button class="who more" data-act="nav" aria-expanded="false">Menu</button></div>';
   }
 
   /* ---- today's session ---- */
@@ -224,7 +228,10 @@ window.Dash = (function () {
     l.push({ k: 'end', m: Math.min(5, Math.max(0, balance())), name: '', title: 'Finish' }); setTimeout(function () { var b = document.querySelector('[data-dash=edit]'); if (b) b.focus({ preventScroll: true }); }); Plan.keep(l, sug ? 'Back to the suggested plan' : 'Changed your plan', onT);
   }
   var ACT = {
-    story: function () { if (window.COSMOS_HUB) { COSMOS_HUB.setStory(!COSMOS_HUB.storyOn()); return; } try { localStorage.setItem('lk-game', 'on'); } catch (e) {} location.href = '../lightkeeper/home-7.html?student=' + ({ sam: 'new', leo: 'halfway', maya: 'ready', ella: 'evidence' }[S.id] || 'discovering') + '&as=' + S.id + '&course=' + LK_ROUTE; },     // Home with the story on; its own switch comes back here
+    story: function () {     // on: Home with the story on, whose own switch comes back here. off: this page as it is, without the way back to it
+      if (window.COSMOS_HUB) { COSMOS_HUB.setStory(!COSMOS_HUB.storyOn()); return; } var on = !storyOn(); try { localStorage.setItem('lk-game', on ? 'on' : 'off'); } catch (e) {}
+      if (on) location.href = storyHome(); else Pages.draw();
+    },
     edit: function () { edit(); }, done: done, paused: pausedPop, carry: carry, skill: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'exam') + '/s' + d.n; }, lesson: openSkill, course: coursePop, how: function () { location.hash = 'how/grades'; }, rules: function () { location.hash = 'how/plan'; }, route: function (d) { setRoute(d.r); }, confidence: function () { location.hash = 'results/conf/session'; }, topic: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'quiz') + '/' + d.n; }, all: function (d) { location.hash = 'results/' + d.v; }, open: function (d) { open(+d.n); },
     reset: function () { step(); draft = Plan.build(Plan.length(), onT); redo('reset'); },
     less: function (d) { size(+d.n, -2, 'less'); }, more: function (d) { size(+d.n, 2, 'more'); },
@@ -255,5 +262,5 @@ window.Dash = (function () {
   }
   takeMarks();
   addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#plan.*|#results.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) Pages.draw(); });     // work finished in another tab
-  return { bar: bar, course: course, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, CORE: CORE, coreLife: coreLife, coreTest: coreTest, coreUrl: coreUrl, coreNext: coreNext, corePick: corePick, edit: edit, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
+  return { bar: bar, course: course, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, CORE: CORE, coreLife: coreLife, coreTest: coreTest, storyHome: storyHome, storyOn: storyOn, coreUrl: coreUrl, coreNext: coreNext, corePick: corePick, edit: edit, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
 })();
