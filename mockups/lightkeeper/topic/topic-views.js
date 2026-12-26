@@ -357,6 +357,15 @@ function highlight(ans, p){
   var keys = []; p.ms.forEach(function(m, i){ if (isPoint(p, i)) kwFor(p, i).forEach(function(forms){ forms.forEach(function(f){ if (!/=/.test(f) || kwUsed(ans, [f])) keys = keys.concat(toks(f)); }); }); });
   return esc(ans).split(/(\s+)/).map(function(tok){ var w = tok.toLowerCase().replace(/[^a-z0-9\-−]/g, ""); return w.length > 2 && keys.indexOf(stem(w)) >= 0 ? '<mark>' + tok + '</mark>' : tok; }).join("").replace(/\n/g, "<br>");
 }
+/* A calculation's answer mark (whole-site review, 26 Dec: wrong answers were taking full marks). Where the scheme gives
+   the final value, the last mark point is the answer mark: it can be ticked only if the typed final answer is one the
+   scheme accepts, or once the student says "I think I'm right" (an answer worked from their own earlier value, ECF, or a
+   form we don't read). Method marks stay theirs to judge (John, 21 Dec). */
+function ansPoint(p){ if (!p.ans) return -1; var l = -1; p.ms.forEach(function(m, i){ if (isPoint(p, i)) l = i; }); return l; }
+function ansLocked(p, st){ var i = ansPoint(p); return i >= 0 && !st.auto && !st.claim && !st.ticks[i] && !finalRight(p, st.fin); }
+// nothing typed at all: ticks are fine if it was answered on paper, so Done asks once (same review)
+function nothingTyped(p, st){ return !p.opts.length && !p.join && !onPaper(p) && !String(st.ans || "").trim() && !String(st.fin || "").trim(); }
+function markAttrs(h, k){ return h.replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-recheck/g, 'data-brecheck="' + k + '"').replace(/data-claim/g, 'data-bclaim="' + k + '"').replace(/data-guided/g, "data-guided-r"); }
 // one follow-up button where Check or Done was: Next question, or back to the star after the last one (the back link above stays)
 function afterBtns(s, nx, run){ return nx ? '<a class="btn main" href="#' + nx.star + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : run ? '<a class="btn main" href="' + runEnd().href + '">' + esc(runEnd().word) + '</a>' : '<a class="btn main" href="#' + s.id + '">Back to ' + esc(s.name) + '</a>'; }
 // after: the Next question / Back buttons, shown in the pinned bar where Done was once the part is finished
@@ -366,13 +375,15 @@ function markingHTML(p, st, after){
     (p.join ? '' : '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button>') + '</div>';
   if (p.ans && !st.auto && commaSlip(p, st.fin)) h += '<p class="hint">' + finWithUnit(p, st.fin) + ' uses a comma. Write decimals with a decimal point, then tick the marks you earned.</p>';
   else if (p.ans && !st.auto && String(st.fin || "").trim()) h += '<p class="hint">' + finWithUnit(p, st.fin, true) + ' isn\'t a final answer the scheme accepts, so tick the method marks you earned.</p>';
+  else if (p.ans && !st.auto) h += '<p class="hint">No final answer, so tick the method marks you earned.</p>';
   if (g && p.kw && !onPaper(p) && p.kw.some(function(k){ return k.some(function(forms){ return kwUsed(st.ans, forms); }); })) h += '<p class="hint">Underlined: key words your answer uses. A word on its own doesn\'t earn the mark; tick a point only if your answer says the whole idea correctly.</p>';
   h += '<ol class="ms">' + p.ms.map(function(m, i){
     if (!isPoint(p, i)) return '<li class="note"><span class="pt">' + glueOps(rich(m)) + '</span></li>';
-    var on = !!st.ticks[i], kw = g && !onPaper(p) ? kwFor(p, i) : [];
-    return '<li class="' + (on ? "on" : "") + '"><button class="tick" data-tick="' + i + '" aria-pressed="' + on + '" aria-label="I made this point"' + (st.done ? " disabled" : "") + '>' + (on ? ic("tick") : "") + '</button>' +
+    var on = !!st.ticks[i], kw = g && !onPaper(p) ? kwFor(p, i) : [], lk = i === ansPoint(p) && ansLocked(p, st) && !st.done;
+    return '<li class="' + (on ? "on" : "") + (lk ? " lockd" : "") + '"><button class="tick" data-tick="' + i + '" aria-pressed="' + on + '" aria-label="I made this point"' + (st.done || lk ? " disabled" : "") + '>' + (on ? ic("tick") : "") + '</button>' +
       '<div><span class="pt">' + (msName(p, i) ? '<span class="mut">' + esc(msName(p, i)) + ':</span> ' : '') + glueOps(rich(cleanPoint(m))) + '</span>' +
-      (kw.length ? '<span class="kw">' + kw.map(function(forms){ var y = kwUsed(st.ans, forms); return '<span class="chipw' + (y ? " y" : "") + '">' + rich(forms[0]) + '</span>'; }).join("") + '</span>' : '') + '</div></li>';
+      (kw.length ? '<span class="kw">' + kw.map(function(forms){ var y = kwUsed(st.ans, forms); return '<span class="chipw' + (y ? " y" : "") + '">' + rich(forms[0]) + '</span>'; }).join("") + '</span>' : '') +
+      (lk ? '<button class="btn sm claim" data-claim>I think I\'m right</button>' : '') + '</div></li>';
   }).join("") + '</ol>';
   if (g && (p.accepted.length || p.rejected.length)) h += '<div class="acc">' + (p.accepted.length ? '<p><b>Also accepted:</b> ' + p.accepted.map(rich).join("; ") + '</p>' : '') + (p.rejected.length ? '<p><b>Not accepted:</b> ' + p.rejected.map(rich).join("; ") + '</p>' : '') + '</div>';
   if (g && p.er.errors.length) h += '<div class="didyou"><div class="k">Did you…?</div><ul>' + p.er.errors.map(function(e){ return '<li>' + rich(e) + '</li>'; }).join("") + '</ul><p class="small">Common slips from the examiners\' report.</p></div>';
@@ -380,8 +391,8 @@ function markingHTML(p, st, after){
   h += '<div class="mfoot' + (st.sure && !st.done ? ' asking' : '') + (st.done && st.whyRow ? ' haswhy' : '') + '">' + (st.done && st.whyRow ? st.whyRow : '') + '<span class="score"><b>' + got + '</b> of ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</span>' +
     (st.done ? (after || '') : st.sure ? '' : '<button class="btn done" data-done>Done</button>') +
     // Full marks claimed on a calculation whose final answer didn't match: ask once (John, 21 Dec), inside the pinned bar so it's in view
-    (st.sure && !st.done ? '<div class="sure"><p>Give yourself full marks anyway?</p>' +
-      '<div class="acts"><button class="btn" data-recheck>Check again</button><button class="btn done" data-done data-sure>Yes, full marks</button></div></div>' : '') + '</div>';
+    (st.sure && !st.done ? '<div class="sure"><p>You didn\'t type an answer. Did you answer on paper?</p>' +
+      '<div class="acts"><button class="btn" data-recheck>Check again</button><button class="btn done" data-done data-sure>Yes, on paper</button></div></div>' : '') + '</div>';
   return h;
 }
 // How candidates did, in the examiners' own approximate terms (never a ranking or percentile)
@@ -772,9 +783,10 @@ function partClick(e, s, pid){
     renderPart(s, pid); return;
   }
   if (e.target.closest("[data-guided]")){ setGuided(!getGuided()); renderPart(s, pid); return; }
-  if ((t = e.target.closest("[data-tick]"))){ st.ticks[t.dataset.tick] = !st.ticks[t.dataset.tick]; st.sure = false; renderPart(s, pid); return; }
+  if (e.target.closest("[data-claim]")){ st.claim = true; renderPart(s, pid); return; }
+  if ((t = e.target.closest("[data-tick]"))){ if (+t.dataset.tick === ansPoint(p) && ansLocked(p, st)) return; st.ticks[t.dataset.tick] = !st.ticks[t.dataset.tick]; st.sure = false; renderPart(s, pid); return; }
   if (e.target.closest("[data-recheck]")){ st.sure = false; renderPart(s, pid); return; }
-  if ((t = e.target.closest("[data-done]")) && !t.hasAttribute("data-sure") && p.ans && marksFor(p, st.ticks) === p.marks){ st.sure = true; renderPart(s, pid); return; }
+  if ((t = e.target.closest("[data-done]")) && !t.hasAttribute("data-sure") && nothingTyped(p, st) && marksFor(p, st.ticks) > 0){ st.sure = true; renderPart(s, pid); return; }
   if (e.target.closest("[data-done]")){
     st.done = true; var got = marksFor(p, st.ticks);
     saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: got, of: p.marks, date: today(), auto: false, ans: ansOf(p, st.pick, st.fin)}); partWhy(p, s, st); renderPart(s, pid); return;
@@ -854,18 +866,18 @@ function bItemHTML(b, k, lock){
       if (lock){ if (o[0] === p.key){ cls += " right"; mk = ic("tick"); } else if (on){ cls += " wrong"; mk = ic("cross"); } }
       return '<button class="opt' + cls + '" data-bopt="' + o[0] + '"' + (lock ? " disabled" : "") + '><b>' + o[0] + '</b><span>' + rich(o[1]) + '</span>' + mk + '</button>'; }).join("") + '</div>';
   } else if (p.join){
-    if (lock) h += '<div class="marking">' + markingHTML(p, b).replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-recheck/g, 'data-brecheck="' + k + '"').replace(/data-guided/g, "data-guided-r") + '</div>';
+    if (lock) h += '<div class="marking">' + markAttrs(markingHTML(p, b), k) + '</div>';
   } else if (onPaper(p)){
     var dr = drawFor(p), line = dr && /=\s*_{2,}/.test(String((p.print || {}).text || ""));
     h += (dr ? drawHTML(p, dr, lock) + (line ? (lock ? (String(b.ans || "").trim() ? '<div class="ans locked">' + esc(b.ans) + '</div>' : '<p class="fb">Not answered</p>')
         : '<textarea class="ans" data-bans rows="2" aria-label="Your answer">' + esc(b.ans || "") + '</textarea>') : '') : '<div class="ans locked onpp"><span class="none">' + (lock ? 'Answered on paper' : 'Answer on paper') + '</span></div>') +
-      (lock ? '<div class="marking">' + markingHTML(p, b).replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-recheck/g, 'data-brecheck="' + k + '"').replace(/data-guided/g, "data-guided-r") + '</div>' : '');
+      (lock ? '<div class="marking">' + markAttrs(markingHTML(p, b), k) + '</div>' : '');
   } else if (!lock){
     h += '<textarea class="ans" data-bans rows="' + Math.min(8, 2 + p.marks * 2) + '" aria-label="' + (p.ans ? "Your working" : "Your answer") + '">' + esc(b.ans) + '</textarea>' + finalHTML(p, b, false).replace("data-fin", "data-bfin").replace('id="fin"', 'id="fin' + k + '"').replace('for="fin"', 'for="fin' + k + '"');
   } else {
     h += (String(b.ans || "").trim() || !String(b.fin || "").trim() ? '<div class="ans locked">' + highlight(b.ans, p) + '</div>' : '') + finalHTML(p, b, true) +
       (b.blank || (b.auto && !String(b.ans || "").trim() && !String(b.fin || "").trim()) ? '<p class="fb">Not answered</p>' : b.auto ? '<p class="fb ok">' + ic("tick") + 'Right: full marks</p>' : '') +
-      '<div class="marking">' + markingHTML(p, b).replace(/data-tick="/g, 'data-btick="' + k + ':').replace(/data-done/g, 'data-bdone="' + k + '"').replace(/data-recheck/g, 'data-brecheck="' + k + '"').replace(/data-guided/g, "data-guided-r") + '</div>';
+      '<div class="marking">' + markAttrs(markingHTML(p, b), k) + '</div>';
   }
   // a written part: shown while it is marked, so it is seen before Done moves on (the review, 24 Dec)
   if (lock && !b.blank && !b.auto && (p.opts.length ? bLost(b) : marksFor(p, b.ticks || {}) < p.marks)) h += whyHTML(p.id, bWhy(b), k, p.star);
@@ -884,7 +896,7 @@ function testBody(){
     '<h2 class="sec">Section B: exam questions</h2>' + RV.B.map(function(b, k){ return bItemHTML(b, k, false); }).join("");
 }
 // exam conditions while a paper is sat: calculator and equation sheet only; no specification, no star pages in the nav
-function examMode(on){ document.body.classList.toggle("paper-on", !!on);
+function examMode(on){ document.body.classList.toggle("paper-on", !!on); document.body.classList.toggle("scheme-held", !!PG.whole && schemeHeld());
   var d = document.getElementById("ltDrawer"), t = d && d.querySelector('[data-tool="2"][aria-selected=true]');
   if (on && t && window.LKT) LKT.close(); }
 function renderReviewTest(){
@@ -995,10 +1007,11 @@ function reviewClick(e){
     return;
   }
   if (RV && RV.viewOnly && e.target.closest("[data-btick],[data-brecheck],[data-bdone]")) return;   // a marked paper opened again is to look at
-  if ((t = e.target.closest("[data-btick]"))){ var kv = t.dataset.btick.split(":"), bb = RV.B[+kv[0]]; bb.ticks[kv[1]] = !bb.ticks[kv[1]]; bb.sure = false; keepScroll(renderReviewResults); return; }
+  if ((t = e.target.closest("[data-bclaim]"))){ RV.B[+t.dataset.bclaim].claim = true; keepScroll(renderReviewResults); return; }
+  if ((t = e.target.closest("[data-btick]"))){ var kv = t.dataset.btick.split(":"), bb = RV.B[+kv[0]]; if (+kv[1] === ansPoint(bb.part) && ansLocked(bb.part, bb)) return; bb.ticks[kv[1]] = !bb.ticks[kv[1]]; bb.sure = false; keepScroll(renderReviewResults); return; }
   if ((t = e.target.closest("[data-brecheck]"))){ RV.B[+t.dataset.brecheck].sure = false; keepScroll(renderReviewResults); return; }
   if ((t = e.target.closest("[data-bdone]"))){ var bd = RV.B[+t.dataset.bdone];
-    if (!t.hasAttribute("data-sure") && bd.part.ans && marksFor(bd.part, bd.ticks) === bd.part.marks){ bd.sure = true; keepScroll(renderReviewResults); return; }
+    if (!t.hasAttribute("data-sure") && nothingTyped(bd.part, bd) && marksFor(bd.part, bd.ticks) > 0){ bd.sure = true; keepScroll(renderReviewResults); return; }
     bd.done = true; keepScroll(renderReviewResults);
     // Done moves on to the next part to mark (the check, 24 Dec: marking was one long page); the last one brings the result into view
     var nx = nextToMark(+t.dataset.bdone);
@@ -1254,6 +1267,9 @@ function keepPaper(){ if (!RV || RV.viewOnly) return; if (RV.kind !== "paper"){ 
   if (!RV.started || RV.saved){ localStorage.removeItem(PKEY); sessionStorage.removeItem(PKEY); openList(function(l){ return l; }); return; }
   openList(function(l){ return [{key: PKEY, id: RV.id, name: RV.title, href: location.pathname + location.search + (location.hash || "#paper"), who: whoNow(), started: RV.started, paused: !!RV.paused, marking: !!RV.submitted}].concat(l); });
   localStorage.setItem(PKEY, JSON.stringify(paperRec())); } catch (e) {} }
+// the mark scheme stays shut while a paper is being sat, paused or not, until it is handed in (whole-site review, 26 Dec)
+function schemeHeld(){ if (RV && RV.kind === "paper" && !RV.viewOnly) return !!(RV.started && !RV.submitted);
+  try { var k = JSON.parse(localStorage.getItem(PKEY)); return !!(k && k.started && !k.submitted); } catch (e) { return false; } }
 function paperRec(){ return {id: RV.id, started: RV.started, endAt: RV.endAt, pauseMs: RV.pauseMs, paused: RV.paused, pausedAt: RV.pausedAt, everPaused: RV.everPaused, off: RV.off, everOff: RV.everOff, over: RV.over, inTime: RV.inTime, submitted: RV.submitted, took: RV.took, y: RV.y, early: RV.early, sit: RV.sit, flag: RV.flag, saved: RV.saved, leftAt: RV.leftAt || null,
     b: RV.B.map(function(b){ return [b.ans, b.fin, b.pick, b.ticks, b.done, b.auto, b.why || "", !!b.wby, !!b.blank]; })}; }
 function resumePaper(key){ try { var k = JSON.parse(key ? localStorage.getItem(key) : localStorage.getItem(PKEY) || sessionStorage.getItem(PKEY)); if (!k || !paperDef() || k.id !== paperDef().id) return null;
@@ -1562,7 +1578,7 @@ document.addEventListener("click", function(e){ if (e.target.closest("[data-prin
 window.COSMOS_VIEWS = {
   route: function(h){
     SOLO = null; examMode(false); pcase(false);
-    if (h === "print" || h === "scheme" || h === "sheet"){ if (!printable() || h === "sheet" && !sheetParts().length){ location.replace("#paper"); return true; }
+    if (h === "print" || h === "scheme" || h === "sheet"){ if (!printable() || h === "sheet" && !sheetParts().length || h === "scheme" && schemeHeld()){ location.replace("#paper"); return true; }
       renderNav(h); if (h === "sheet") renderSheet(); else renderPrint(h === "scheme"); return true; }
     var m = h.match(/^(S\d+)\/(learn|exam|spot)(?:\/(.+))?$/);
     if (h === "marked"){ if (!paperDef()) return false; var done = resumePaper(PKEY + "-done");   // the last marked sitting

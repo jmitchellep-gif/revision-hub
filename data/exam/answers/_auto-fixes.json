@@ -1,0 +1,755 @@
+{
+ "_about": "Corrections to tools/topic/extract_answers.py's reading of the schemes, from a fresh reviewer who checked all 328 script answers by hand against scheme and question (26 Dec). Applied by the script; hand-written topic files still win.",
+ "IG-PH-1P-1906-R-Q10biii": {
+  "v": [
+   "22"
+  ],
+  "u": "m",
+  "why": "Extractor took the '-1' penalty note; scheme answer is 324/(2 x 7.4) = 22 m."
+ },
+ "IG-PH-1P-2001-Q12b": {
+  "v": [
+   "15.6"
+  ],
+  "u": "",
+  "r": [
+   "15",
+   "16"
+  ],
+  "why": "Scheme allows range 15-16."
+ },
+ "IG-PH-1P-2001-Q4bi": {
+  "v": [
+   "156"
+  ],
+  "u": "cm^2",
+  "r": [
+   "148",
+   "168"
+  ],
+  "why": "Square count allowed 37-42 at 4 cm2 each, so area 148-168 cm2 (range derived from the stated count range)."
+ },
+ "IG-PH-1P-2001-R-Q11b": {
+  "v": [
+   "79000",
+   "79357.1",
+   "79400"
+  ],
+  "u": "Pa",
+  "why": "Answer line is in Pa; 79 is the kPa form and would be wrong typed against Pa."
+ },
+ "IG-PH-1P-2001-R-Q12bii": {
+  "v": [
+   "4.8",
+   "4.76",
+   "4.77",
+   "4.57"
+  ],
+  "u": "m/s^2",
+  "why": "Scheme allows 4.76(9) and 4.57 (g = 9.81)."
+ },
+ "IG-PH-1P-2001-R-Q8bii": {
+  "v": [
+   "2.7"
+  ],
+  "u": "g/cm^3",
+  "why": "'2' is from '2 significant figures', not an answer."
+ },
+ "IG-PH-1P-2011-Q8aii": {
+  "v": [
+   "1.0003"
+  ],
+  "u": "",
+  "why": "'5' is from '5 significant figures'; answer is 1/sin(88.500) = 1.0003."
+ },
+ "IG-PH-1P-2011-R-Q12ai": {
+  "v": [
+   "47"
+  ],
+  "u": "°",
+  "why": "Unit garbled."
+ },
+ "IG-PH-1P-2011-R-Q3cii": {
+  "v": [
+   "2.30e15"
+  ],
+  "u": "J",
+  "why": "Extractor took the '-1' penalty; answer is 2.30 x 10^15 J."
+ },
+ "IG-PH-1P-2011-R-Q5bii": {
+  "v": [
+   "12"
+  ],
+  "u": "A",
+  "why": "Extractor took the '-1' penalty; answer is 2800/230 = 12 A."
+ },
+ "IG-PH-1P-2111-Q8b": {
+  "v": [
+   "8.20"
+  ],
+  "u": "km/s",
+  "why": "'3' is from '3 significant figures'."
+ },
+ "IG-PH-1P-2201-Q7aiii": {
+  "v": [
+   "95",
+   "90.7",
+   "101.9"
+  ],
+  "u": "Ω",
+  "why": "Scheme says 90.7 or 101.9 gain full marks."
+ },
+ "IG-PH-1P-2201-R-Q10aiii": {
+  "v": [
+   "0.809"
+  ],
+  "u": "m",
+  "r": [
+   "0.78",
+   "0.81"
+  ],
+  "why": "Scheme allows range 0.78-0.81 m."
+ },
+ "IG-PH-1P-2201-R-Q2cii": {
+  "v": [
+   "1.1e-11",
+   "1.07e-11"
+  ],
+  "u": "m",
+  "why": "Scheme allows 1.07 x 10^-11."
+ },
+ "IG-PH-1P-2201-R-Q5b": {
+  "v": [
+   "6.7",
+   "6.67"
+  ],
+  "u": "kJ",
+  "why": "Any correctly rounded value of 6.666... allowed; 6.6 is 3 marks only."
+ },
+ "IG-PH-1P-2206-R-Q3bii": {
+  "v": [
+   "3.1",
+   "3.06"
+  ],
+  "u": "V",
+  "why": "Scheme answer is 3.1 V; 3.06 is the unrounded value."
+ },
+ "IG-PH-1P-2301-Q5dii": {
+  "v": [
+   "0.50"
+  ],
+  "u": "s",
+  "r": [
+   "0.40",
+   "0.60"
+  ],
+  "why": "Scheme accepts 0.40 to 0.60 s."
+ },
+ "IG-PH-1P-2301-R-Q10ai": {
+  "v": [
+   "26",
+   "26.4"
+  ],
+  "u": "N",
+  "why": "Scheme gives 26(.4) N."
+ },
+ "IG-PH-1P-2301-R-Q10aiii": {
+  "v": [
+   "165",
+   "160",
+   "170"
+  ],
+  "u": "m/s^2",
+  "why": "Scheme condones rounding to 160 or 170."
+ },
+ "IG-PH-1P-2301-R-Q1ciii": {
+  "v": [
+   "375000"
+  ],
+  "u": "km",
+  "why": "'2' is from 'division by 2'; answer is 375 000 km."
+ },
+ "IG-PH-1P-2301-R-Q3bii": {
+  "v": [
+   "250000",
+   "245000",
+   "245250"
+  ],
+  "u": "Pa",
+  "why": "Scheme accepts g = 9.8(1), giving 245 000 Pa (245 250 with 9.81)."
+ },
+ "IG-PH-1P-2301-R-Q3biv": {
+  "v": [
+   "0.13",
+   "0.1314"
+  ],
+  "u": "m^3",
+  "why": "Scheme gives 0.13(14); 0.13 is the main answer."
+ },
+ "IG-PH-1P-2301-R-Q9ci": {
+  "v": [
+   "1.5e-12",
+   "1.46e-12",
+   "1.4553e-12"
+  ],
+  "u": "J",
+  "why": "Extractor took the '-1' penalty; answer is 1.5 x 10^-12 J (1.4553e-12 unrounded)."
+ },
+ "IG-PH-1P-2306-Q2biii": {
+  "v": [
+   "3.0"
+  ],
+  "u": "Ω",
+  "r": [
+   "2.94",
+   "3.0"
+  ],
+  "why": "Current read as 2.40-2.45 A, so R = 2.94-3.0 ohm (range derived from the stated reading range)."
+ },
+ "IG-PH-1P-2306-Q9bii": {
+  "v": [
+   "235"
+  ],
+  "u": "cm/s^2",
+  "r": [
+   "230",
+   "240"
+  ],
+  "why": "230 and 240 are the ends of the accepted range, not two answers; 47/0.20 = 235."
+ },
+ "IG-PH-1P-2306-R-Q10aii": {
+  "v": [
+   "450",
+   "443"
+  ],
+  "u": "kPa",
+  "why": "9.8 is the value of g; 450000 is the Pa form and wrong against a kPa answer line."
+ },
+ "IG-PH-1P-2306-R-Q3aii": {
+  "v": [
+   "0.80",
+   "0.8",
+   "0.815",
+   "0.816",
+   "0.82"
+  ],
+  "u": "m",
+  "why": "'1' is from '1 sf'; 0.815, 0.816, 0.82 allowed for g = 9.8(1)."
+ },
+ "IG-PH-1P-2306-R-Q3ci": {
+  "v": [
+   "0.29",
+   "0.2909"
+  ],
+  "u": "",
+  "why": "No unit on the answer line and scheme says 29 without % is a power-of-ten error (2 marks), so only the decimal form is safe unless the student can type %."
+ },
+ "IG-PH-1P-2306-R-Q9aii": {
+  "v": [
+   "45",
+   "46"
+  ],
+  "u": "m",
+  "r": [
+   "45",
+   "46"
+  ],
+  "why": "Scheme answer is 45 m (expects 45-46; 46 accepted)."
+ },
+ "IG-PH-1P-2311-Q10aii": {
+  "v": [
+   "4.5e-4",
+   "4.46e-4",
+   "0.0004",
+   "0.00045",
+   "0.00044"
+  ],
+  "u": "A",
+  "why": "Extractor took the '-1' penalty; answer is 4.5 x 10^-4 A with listed allowed forms."
+ },
+ "IG-PH-1P-2311-Q11aii": {
+  "v": [
+   "0.772",
+   "0.8",
+   "0.77",
+   "0.79",
+   "0.787"
+  ],
+  "u": "m",
+  "why": "Extractor took the '-1' penalty; answer is 0.772 m with listed allowed values."
+ },
+ "IG-PH-1P-2311-Q11bii": {
+  "v": [
+   "13",
+   "12.6"
+  ],
+  "u": "kPa",
+  "why": "Scheme allows 12.6."
+ },
+ "IG-PH-1P-2311-Q4di": {
+  "v": [
+   "0.15",
+   "0.148"
+  ],
+  "u": "A",
+  "why": "Scheme allows 0.148..."
+ },
+ "IG-PH-1P-2311-Q6aiii": {
+  "v": [
+   "3.8",
+   "3.7",
+   "3.75"
+  ],
+  "u": "m",
+  "why": "Scheme allows 3.7 and 3.75."
+ },
+ "IG-PH-1P-2311-Q8bii": {
+  "v": [
+   "8.3e15",
+   "8.28e15",
+   "7.9e15",
+   "7.95e15"
+  ],
+  "u": "s",
+  "why": "Scheme allows 8.28... and 7.9(5) x 10^15."
+ },
+ "IG-PH-1P-2406-R-Q11b": {
+  "v": [
+   "170",
+   "168"
+  ],
+  "u": "kPa",
+  "r": [
+   "165",
+   "175"
+  ],
+  "why": "Any value rounding to 170 allowed (exact is 168)."
+ },
+ "IG-PH-1P-2406-R-Q6aiii": {
+  "v": [
+   "1.65",
+   "1.6"
+  ],
+  "u": "",
+  "why": "Scheme gives 1.6(5), so 1.6 is also accepted."
+ },
+ "IG-PH-1P-2411-Q1c": {
+  "v": [
+   "2200"
+  ],
+  "u": "m/s",
+  "why": "'2' is from '2 s.f.' and '2.2' is the mantissa of 2.2e3; answer is 2200 m/s."
+ },
+ "IG-PH-1P-2411-Q2aiii": {
+  "v": [
+   "860",
+   "861",
+   "860.6",
+   "860.625"
+  ],
+  "u": "J",
+  "why": "Identical answer to (ii), so the same allowed values."
+ },
+ "IG-PH-1P-2411-Q8c": {
+  "v": [
+   "5.6e14",
+   "6e14",
+   "5.55e14"
+  ],
+  "u": "Hz",
+  "why": "Powers of ten were lost: 5.6 x 10^14 Hz."
+ },
+ "IG-PH-1P-2506-R-Q10aiii": {
+  "v": [
+   "6.410"
+  ],
+  "u": "g",
+  "why": "'3' is from '3 decimal places'; answer is 6.410 g."
+ },
+ "IG-PH-1P-2506-R-Q11a": {
+  "v": [
+   "239"
+  ],
+  "u": "J",
+  "why": "'3' is from '3 s.f.'; answer is 239 J."
+ },
+ "IG-PH-2P-1906-Q2bii": {
+  "v": [
+   "58",
+   "58.2"
+  ],
+  "u": "",
+  "why": "Scheme gives 58(.2...)."
+ },
+ "IG-PH-2P-2001-Q3bii": {
+  "v": [
+   "1700"
+  ],
+  "u": "N",
+  "r": [
+   "1688",
+   "1728"
+  ],
+  "why": "Scheme allows range 1688-1728 N."
+ },
+ "IG-PH-2P-2001-Q7bi": {
+  "v": [
+   "1.2e25",
+   "1.2375e25"
+  ],
+  "u": "",
+  "why": "Main answer 1.2 x 10^25 missing."
+ },
+ "IG-PH-2P-2001-R-Q4ai": {
+  "v": [
+   "17",
+   "16.8",
+   "16.7",
+   "17.1"
+  ],
+  "u": "J",
+  "why": "Scheme allows 16.8, 16.7..., 17.1..."
+ },
+ "IG-PH-2P-2001-R-Q7biii": {
+  "v": [
+   "22000"
+  ],
+  "u": "m/s",
+  "r": [
+   "21000",
+   "22000"
+  ],
+  "why": "21 000-22 000 is a range, not two answers."
+ },
+ "IG-PH-2P-2011-Q6b": {
+  "v": [
+   "46"
+  ],
+  "u": "°C",
+  "why": "Unit garbled."
+ },
+ "IG-PH-2P-2011-R-Q4bii": {
+  "v": [
+   "60.0"
+  ],
+  "u": "°C",
+  "why": "'1' is from '1 decimal place'; mean of 59.8, 61.5, 58.6 = 59.97 = 60.0 (worked from the table; scheme gives no number)."
+ },
+ "IG-PH-2P-2101-Q4ci": {
+  "v": [
+   "7.1e9",
+   "7.14e9"
+  ],
+  "u": "W",
+  "why": "Scheme gives 7.1(4) x 10^9."
+ },
+ "IG-PH-2P-2101-Q4cii": {
+  "v": [
+   "1.90e9",
+   "1.904e9"
+  ],
+  "u": "m^2",
+  "why": "Scheme allows 1.904... x 10^9."
+ },
+ "IG-PH-2P-2101-Q5aiii": {
+  "v": [
+   "0.079",
+   "0.07945"
+  ],
+  "u": "A",
+  "why": "Scheme allows 0.07945..."
+ },
+ "IG-PH-2P-2101-Q7a": {
+  "v": [
+   "0.00062",
+   "0.000615"
+  ],
+  "u": "kg m/s",
+  "why": "Scheme allows 0.000615."
+ },
+ "IG-PH-2P-2101-Q7c": {
+  "v": [
+   "0.79",
+   "0.79268"
+  ],
+  "u": "m/s",
+  "why": "Scheme allows 0.79268..."
+ },
+ "IG-PH-2P-2101-Q8ci": {
+  "v": [
+   "7700",
+   "7727.27"
+  ],
+  "u": "m/s^2",
+  "why": "Scheme allows 7727.27..."
+ },
+ "IG-PH-2P-2101-Q8cii": {
+  "v": [
+   "0.99"
+  ],
+  "u": "mm",
+  "r": [
+   "0.98",
+   "0.99"
+  ],
+  "why": "Scheme allows 0.98-0.99 mm."
+ },
+ "IG-PH-2P-2106-Q2b": {
+  "v": [
+   "0.55"
+  ],
+  "u": "s",
+  "why": "'2' is from '2 sf'; mean 0.554 = 0.55 s."
+ },
+ "IG-PH-2P-2201-Q9bii": {
+  "v": [
+   "1300",
+   "1400"
+  ],
+  "u": "°C",
+  "why": "2898 and 3000 are the intermediate energies in J, not answers."
+ },
+ "IG-PH-2P-2201-R-Q3bi": {
+  "v": [
+   "0.87"
+  ],
+  "u": "s",
+  "why": "'2' is from '2 decimal places'; answer 0.87 s."
+ },
+ "IG-PH-2P-2206-Q2bii": {
+  "v": [
+   "2.4",
+   "2.42"
+  ],
+  "u": "m/s",
+  "why": "Scheme allows 2.42..."
+ },
+ "IG-PH-2P-2206-Q3aii": {
+  "v": [
+   "0.026",
+   "0.03"
+  ],
+  "u": "A",
+  "why": "Scheme allows 0.03."
+ },
+ "IG-PH-2P-2206-Q3bii": {
+  "v": [
+   "150",
+   "146",
+   "145.83"
+  ],
+  "u": "minutes",
+  "why": "Scheme allows 146 or 145.83 (145 is 2 marks)."
+ },
+ "IG-PH-2P-2206-Q4cii": {
+  "v": [
+   "3.3e4",
+   "33333",
+   "33300",
+   "30000"
+  ],
+  "u": "Hz",
+  "why": "Scheme lists 33 333, 33 300, 33 000, 30 000 as allowed."
+ },
+ "IG-PH-2P-2206-Q5ci": {
+  "v": [
+   "6.8e20",
+   "6.77e20"
+  ],
+  "u": "",
+  "why": "Extractor took the '-1' penalty; answer is 6.8 x 10^20."
+ },
+ "IG-PH-2P-2206-Q5cii": {
+  "v": [
+   "3.2e-11",
+   "3.21e-11"
+  ],
+  "u": "J",
+  "why": "Scheme allows 3.21 x 10^-11."
+ },
+ "IG-PH-2P-2206-Q7cii": {
+  "v": [
+   "18"
+  ],
+  "u": "°C",
+  "why": "Unit garbled."
+ },
+ "IG-PH-2P-2206-Q7ciii": {
+  "v": [
+   "4600",
+   "4589.37",
+   "4590"
+  ],
+  "u": "J/kg °C",
+  "why": "Unit garbled; scheme allows 4589.37 and 4590."
+ },
+ "IG-PH-2P-2301-Q5aii": {
+  "v": [
+   "81",
+   "81.25"
+  ],
+  "u": "N",
+  "why": "Scheme allows 81.25."
+ },
+ "IG-PH-2P-2301-Q7bii": {
+  "v": [
+   "340",
+   "337.5"
+  ],
+  "u": "m/s",
+  "why": "Scheme allows 337.5."
+ },
+ "IG-PH-2P-2301-Q8aiii": {
+  "v": [
+   "3.0e9",
+   "2956255958"
+  ],
+  "u": "km",
+  "why": "Scheme allows 2 956 255 958 km."
+ },
+ "IG-PH-2P-2301-R-Q2cii": {
+  "v": [
+   "20000000"
+  ],
+  "u": "Hz",
+  "why": "Thousands groups were split: answer is 20 000 000 Hz."
+ },
+ "IG-PH-2P-2301-R-Q5cii": {
+  "v": [
+   "33",
+   "32.6"
+  ],
+  "u": "",
+  "why": "'2' is from '2 s.f.'; answer 33 (2 s.f. or more, so 32.6; 32 is 2 marks)."
+ },
+ "IG-PH-2P-2301-R-Q6bi": {
+  "v": [
+   "15000000",
+   "15435000"
+  ],
+  "u": "J",
+  "why": "Thousands groups were split: answer is 15 000 000 J (15 435 000 unrounded)."
+ },
+ "IG-PH-2P-2306-Q1bi": {
+  "v": [
+   "0.59",
+   "0.592"
+  ],
+  "u": "N cm",
+  "why": "Scheme gives 0.59(2)."
+ },
+ "IG-PH-2P-2306-Q7bii": {
+  "v": [
+   "7100000"
+  ],
+  "u": "m/s",
+  "why": "Thousands groups were split: answer is 7 100 000 m/s."
+ },
+ "IG-PH-2P-2306-R-Q7cii": {
+  "v": [
+   "0.024",
+   "0.02",
+   "0.0239"
+  ],
+  "u": "m",
+  "why": "'2' is from '2 marks only'; answer 0.024 m, with 0.02 and 0.0239 allowed."
+ },
+ "IG-PH-2P-2311-Q3bi": {
+  "v": [
+   "4400"
+  ],
+  "u": "J/kg °C",
+  "why": "Unit garbled."
+ },
+ "IG-PH-2P-2311-Q6biv": {
+  "v": [
+   "2.2e-3"
+  ],
+  "u": "m/s^2",
+  "why": "'2' is from '2 s.f.'."
+ },
+ "IG-PH-2P-2311-Q7bii": {
+  "v": [
+   "91"
+  ],
+  "u": "Hz",
+  "why": "'1' is from f = 1/T."
+ },
+ "IG-PH-2P-2406-Q2cii": {
+  "v": [
+   "6.7",
+   "6.6"
+  ],
+  "u": "J",
+  "r": [
+   "6.55",
+   "6.75"
+  ],
+  "why": "Any answer rounding to 6.6 or 6.7 allowed."
+ },
+ "IG-PH-2P-2406-Q8bii": {
+  "v": [
+   "9.3e5",
+   "931500"
+  ],
+  "u": "J",
+  "why": "Scheme allows 931 500 J however rounded."
+ },
+ "IG-PH-2P-2406-R-Q7biii": {
+  "v": [
+   "11.76"
+  ],
+  "u": "s",
+  "why": "'2' is from '2 decimal places'; answer 11.76 s."
+ },
+ "IG-PH-2P-2411-Q3biv": {
+  "v": [
+   "70",
+   "69.6"
+  ],
+  "u": "N",
+  "why": "69.6 is the unrounded value shown in the scheme."
+ },
+ "IG-PH-2P-2411-Q4cii": {
+  "v": [
+   "6.5e-6",
+   "6.45e-6"
+  ],
+  "u": "Hz",
+  "why": "6.45 x 10^-6 is the unrounded value shown in the scheme."
+ },
+ "IG-PH-2P-2411-Q6aii": {
+  "v": [
+   "42",
+   "42.12"
+  ],
+  "u": "N cm",
+  "why": "42.12 is the unrounded value shown in the scheme."
+ },
+ "IG-PH-2P-2411-Q7bii": {
+  "v": [
+   "39",
+   "38.5",
+   "0.39",
+   "0.385"
+  ],
+  "u": "",
+  "why": "No unit on the answer line; scheme gives 39% (38.5...), so the decimal form 0.39 must be accepted too."
+ },
+ "IG-PH-2P-2506-Q4aiii": {
+  "v": [
+   "1.63",
+   "1.6",
+   "1.4"
+  ],
+  "u": "N",
+  "why": "1, 1.14 and 1.144 are the moments in N m from part (i), not answers."
+ },
+ "IG-PH-2P-2506-R-Q3cii": {
+  "v": [
+   "3000000"
+  ],
+  "u": "kg",
+  "why": "Thousands groups were split: answer is 3 000 000 kg."
+ }
+}

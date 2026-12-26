@@ -35,7 +35,7 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
   // a written answer in the answer box (not one typed in boxes on the question: gaps, equations, tables)
   const inPlace = p => /complete the (sentences?|passage|table|(nuclear )?equation)|blank spaces?|in each (space|gap)|fill in|in the boxes/i.test(String(p.text).replace(/\[\[fig:[^\]]*\]\]/g, ""));
   const star = data.stars.find(s => data.exam.some(p => p.star === s && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw" && !p.onpaper && !p.join && !inPlace(p)));
-  const written = data.exam.find(p => p.star === star && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw" && !p.onpaper && !p.join && !inPlace(p));
+  const written = data.exam.find(p => p.star === star && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw" && !p.onpaper && !p.join && !inPlace(p) && !p.ans) || data.exam.find(p => p.star === star && !p.opts.length && p.ms.length > 1 && p.type !== "sketch or draw" && !p.onpaper && !p.join && !inPlace(p));
   const mcq = data.exam.find(p => p.opts.length);
   for (const [w, h] of SIZES) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
@@ -85,15 +85,27 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
         if (want === "right" && (!r.ok || r.done)) bad(`${w}px: right final answer ${val} not given full marks (${calc.id})`);
         if (want === "wrong" && (r.ok || !r.done)) bad(`${w}px: wrong final answer not sent to method marking (${calc.id})`);
         await over("calculation " + want); await shot("5-calc-" + want);
-        if (want === "wrong") {   // claiming full marks after a wrong final answer asks once (John, 21 Dec)
-          const ticks = await page.$$eval("[data-tick]", bs => bs.map(b => b.dataset.tick));
+        if (want === "wrong") {   // a wrong final answer can't take the answer mark until "I think I'm right" (review, 26 Dec)
+          const ticks = await page.$$eval("[data-tick]:not([disabled])", bs => bs.map(b => b.dataset.tick));
           for (const k of ticks) await page.click(`[data-tick="${k}"]`);
+          if (!(await page.$("[data-tick][disabled]"))) bad(`${w}px: answer mark not held back after a wrong final answer (${calc.id})`);
+          if (!(await page.$("[data-claim]"))) bad(`${w}px: no "I think I'm right" after a wrong final answer`);
+          await over("answer mark held"); await shot("5-calc-held");
+          await page.click("[data-claim]"); await page.waitForTimeout(150);
+          const last = await page.$$eval("[data-tick]", bs => bs.filter(b => !b.disabled && b.getAttribute("aria-pressed") === "false").map(b => b.dataset.tick));
+          for (const k of last) await page.click(`[data-tick="${k}"]`);
           await page.click("[data-done]"); await page.waitForTimeout(150);
-          if (!(await page.$(".sure"))) bad(`${w}px: full marks after a wrong final answer didn't ask "are you sure"`);
-          await over("are you sure"); await shot("5-calc-sure");
-          await page.click("[data-sure]"); await page.waitForTimeout(150);
-          if (!(await page.$("[data-fix]"))) bad(`${w}px: "Yes, full marks" didn't finish marking`);
+          if (!(await page.$("[data-fix]"))) bad(`${w}px: Done after "I think I'm right" didn't finish marking`);
         }
+      }
+      // nothing typed, marks ticked: asks once whether it was answered on paper
+      await page.goto(BASE + "#" + calc.star); await page.goto(BASE + "#" + calc.star + "/exam/" + encodeURIComponent(calc.id)); await fresh(); await page.waitForSelector("[data-fin]");
+      await page.click("[data-commit]"); await page.waitForTimeout(200);
+      const t0 = await page.$("[data-tick]:not([disabled])"); if (t0) await t0.click();
+      await page.click("[data-done]"); await page.waitForTimeout(150);
+      if (!(await page.$(".sure"))) bad(`${w}px: marks for a blank answer didn't ask "Did you answer on paper?"`);
+      else { await over("on paper?"); await shot("5-calc-paper"); await page.click("[data-sure]"); await page.waitForTimeout(150); if (!(await page.$("[data-fix]"))) bad(`${w}px: "Yes, on paper" didn't finish marking`); }
+      {
       }
     }
     // topic review

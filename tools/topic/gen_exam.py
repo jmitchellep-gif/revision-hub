@@ -493,7 +493,8 @@ def main(topics):
                 "   exam part id -> the core skill points (S1.1 to S4.9) it tests. Results saved with a part id count towards these. */\n"
                 "window.COSMOS_PART_SKILLS=" + json.dumps({i: SKILLS[i] for i in sorted(SKILLS) if i in parts}, separators=(",", ":")) + ";\n")
     KW = {t: keywords(TOPICS[t]) for t in TOPICS}
-    ANS = {t: answers(TOPICS[t]) for t in TOPICS}
+    AUTO = {k: v for k, v in answers("_auto").items() if not k.startswith("_") and k in parts}   # read from the schemes by tools/topic/extract_answers.py
+    ANS = {t: {**AUTO, **answers(TOPICS[t])} for t in TOPICS}
     per = collections.defaultdict(collections.Counter)
     unmapped = collections.Counter()
     papers = collections.defaultdict(set)

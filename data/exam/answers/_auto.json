@@ -1,0 +1,2813 @@
+{
+ "_about": "Final answers for calculation parts, read from their own mark schemes (whole-site review, 26 Dec: \"the mark schemes\ncontain the value\"). Writes data/exam/answers/_auto.json in the same form as the hand-written files, which win where both\nhave a part. Only parts whose scheme states one final value plainly: no \"Show that\", no separate unit mark, no part\nwith two answers. Values are as the scheme prints them, plus any numbers it allows on the same line.\nDrafted by a script: listed for John to check like the hand-written ones; a student whose own answer is right can still\ntake the mark (\"I think I'm right\").",
+ "IG-PH-1P-1906-Q10a": {
+  "v": [
+   "6.3"
+  ],
+  "u": "V",
+  "by": "script"
+ },
+ "IG-PH-1P-1906-Q11a": {
+  "v": [
+   "4900"
+  ],
+  "u": "Pa",
+  "by": "script"
+ },
+ "IG-PH-1P-1906-Q11bii": {
+  "v": [
+   "1.1e5"
+  ],
+  "u": "Pa",
+  "by": "script"
+ },
+ "IG-PH-1P-1906-Q12a": {
+  "v": [
+   "5.3"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-1P-1906-Q4aii": {
+  "v": [
+   "37"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-1906-Q4aiii": {
+  "v": [
+   "4.8"
+  ],
+  "u": "m/s^2",
+  "by": "script"
+ },
+ "IG-PH-1P-1906-Q7ciii": {
+  "v": [
+   "50"
+  ],
+  "u": "°",
+  "by": "script"
+ },
+ "IG-PH-1P-1906-Q8b": {
+  "v": [
+   "3.7"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-1P-1906-R-Q10aii": {
+  "v": [
+   "1000"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-1P-1906-R-Q10biii": {
+  "v": [
+   "22"
+  ],
+  "u": "m",
+  "by": "script",
+  "checked": "Extractor took the '-1' penalty note; scheme answer is 324/(2 x 7.4) = 22 m."
+ },
+ "IG-PH-1P-1906-R-Q10c": {
+  "v": [
+   "3.2"
+  ],
+  "u": "s",
+  "by": "script"
+ },
+ "IG-PH-1P-1906-R-Q3ci": {
+  "v": [
+   "22"
+  ],
+  "u": "years",
+  "by": "script"
+ },
+ "IG-PH-1P-1906-R-Q5aii": {
+  "v": [
+   "12.6"
+  ],
+  "u": "cm^2",
+  "by": "script",
+  "r": [
+   "9.6",
+   "12.6"
+  ]
+ },
+ "IG-PH-1P-1906-R-Q6aii": {
+  "v": [
+   "8.3"
+  ],
+  "u": "cm^3",
+  "by": "script"
+ },
+ "IG-PH-1P-1906-R-Q6bii": {
+  "v": [
+   "56000"
+  ],
+  "u": "Pa",
+  "by": "script"
+ },
+ "IG-PH-1P-1906-R-Q9biii": {
+  "v": [
+   "39"
+  ],
+  "u": "degrees",
+  "by": "script"
+ },
+ "IG-PH-1P-2001-Q10aiv": {
+  "v": [
+   "39"
+  ],
+  "u": "°",
+  "by": "script"
+ },
+ "IG-PH-1P-2001-Q12b": {
+  "v": [
+   "15.6"
+  ],
+  "u": "",
+  "by": "script",
+  "r": [
+   "15",
+   "16"
+  ],
+  "checked": "Scheme allows range 15-16."
+ },
+ "IG-PH-1P-2001-Q3ciii": {
+  "v": [
+   "4.4"
+  ],
+  "u": "V",
+  "by": "script"
+ },
+ "IG-PH-1P-2001-Q4aii": {
+  "v": [
+   "52"
+  ],
+  "u": "kg",
+  "by": "script"
+ },
+ "IG-PH-1P-2001-Q4bi": {
+  "v": [
+   "156"
+  ],
+  "u": "cm^2",
+  "by": "script",
+  "r": [
+   "148",
+   "168"
+  ],
+  "checked": "Square count allowed 37-42 at 4 cm2 each, so area 148-168 cm2 (range derived from the stated count range)."
+ },
+ "IG-PH-1P-2001-Q5aii": {
+  "v": [
+   "22"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-1P-2001-Q8aii": {
+  "v": [
+   "7.5"
+  ],
+  "u": "s",
+  "by": "script"
+ },
+ "IG-PH-1P-2001-R-Q10aii": {
+  "v": [
+   "2.3",
+   "2.28"
+  ],
+  "u": "",
+  "by": "script"
+ },
+ "IG-PH-1P-2001-R-Q11b": {
+  "v": [
+   "79000",
+   "79357.1",
+   "79400"
+  ],
+  "u": "Pa",
+  "by": "script",
+  "checked": "Answer line is in Pa; 79 is the kPa form and would be wrong typed against Pa."
+ },
+ "IG-PH-1P-2001-R-Q12bi": {
+  "v": [
+   "65",
+   "63.7",
+   "63.8"
+  ],
+  "u": "mN",
+  "by": "script"
+ },
+ "IG-PH-1P-2001-R-Q12bii": {
+  "v": [
+   "4.8",
+   "4.76",
+   "4.77",
+   "4.57"
+  ],
+  "u": "m/s^2",
+  "by": "script",
+  "ecf": true,
+  "checked": "Scheme allows 4.76(9) and 4.57 (g = 9.81)."
+ },
+ "IG-PH-1P-2001-R-Q1d": {
+  "v": [
+   "0.37"
+  ],
+  "u": "Hz",
+  "by": "script"
+ },
+ "IG-PH-1P-2001-R-Q2a": {
+  "v": [
+   "9"
+  ],
+  "u": "kPa",
+  "by": "script"
+ },
+ "IG-PH-1P-2001-R-Q2c": {
+  "v": [
+   "0.94",
+   "0.937",
+   "0.96"
+  ],
+  "u": "m",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-1P-2001-R-Q3bii": {
+  "v": [
+   "13",
+   "12.8",
+   "12.83"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2001-R-Q6bii": {
+  "v": [
+   "0.57",
+   "0.5694"
+  ],
+  "u": "V",
+  "by": "script"
+ },
+ "IG-PH-1P-2001-R-Q6biii": {
+  "v": [
+   "0.93",
+   "0.9306"
+  ],
+  "u": "V",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-1P-2001-R-Q7aiii": {
+  "v": [
+   "2.4e-14"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-1P-2001-R-Q7bii": {
+  "v": [
+   "4.3e-5",
+   "4.265e-5"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-1P-2001-R-Q8bii": {
+  "v": [
+   "2.7"
+  ],
+  "u": "g/cm^3",
+  "by": "script",
+  "checked": "'2' is from '2 significant figures', not an answer."
+ },
+ "IG-PH-1P-2001-R-Q9bii": {
+  "v": [
+   "8.75",
+   "9"
+  ],
+  "u": "kBq",
+  "by": "script"
+ },
+ "IG-PH-1P-2011-Q11bi": {
+  "v": [
+   "36000"
+  ],
+  "u": "km",
+  "by": "script"
+ },
+ "IG-PH-1P-2011-Q2a": {
+  "v": [
+   "1.2"
+  ],
+  "u": "m/s^2",
+  "by": "script"
+ },
+ "IG-PH-1P-2011-Q2b": {
+  "v": [
+   "880"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2011-Q7a": {
+  "v": [
+   "580"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-1P-2011-Q7bii": {
+  "v": [
+   "11"
+  ],
+  "u": "kPa",
+  "by": "script"
+ },
+ "IG-PH-1P-2011-Q8aii": {
+  "v": [
+   "1.0003"
+  ],
+  "u": "",
+  "by": "script",
+  "checked": "'5' is from '5 significant figures'; answer is 1/sin(88.500) = 1.0003."
+ },
+ "IG-PH-1P-2011-Q9bii": {
+  "v": [
+   "3.2"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2011-R-Q11a": {
+  "v": [
+   "7.9"
+  ],
+  "u": "m/s^2",
+  "by": "script",
+  "r": [
+   "7.75",
+   "7.95"
+  ],
+  "ecf": true
+ },
+ "IG-PH-1P-2011-R-Q12ai": {
+  "v": [
+   "47"
+  ],
+  "u": "°",
+  "by": "script",
+  "checked": "Unit garbled."
+ },
+ "IG-PH-1P-2011-R-Q12aiii": {
+  "v": [
+   "1.4"
+  ],
+  "u": "",
+  "by": "script"
+ },
+ "IG-PH-1P-2011-R-Q13ai": {
+  "v": [
+   "358"
+  ],
+  "u": "K",
+  "by": "script"
+ },
+ "IG-PH-1P-2011-R-Q3aii": {
+  "v": [
+   "330"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-1P-2011-R-Q3cii": {
+  "v": [
+   "2.30e15"
+  ],
+  "u": "J",
+  "by": "script",
+  "checked": "Extractor took the '-1' penalty; answer is 2.30 x 10^15 J."
+ },
+ "IG-PH-1P-2011-R-Q5bii": {
+  "v": [
+   "12"
+  ],
+  "u": "A",
+  "by": "script",
+  "checked": "Extractor took the '-1' penalty; answer is 2800/230 = 12 A."
+ },
+ "IG-PH-1P-2011-R-Q5biii": {
+  "v": [
+   "0.25"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-1P-2011-R-Q8di": {
+  "v": [
+   "39.4"
+  ],
+  "u": "%",
+  "by": "script"
+ },
+ "IG-PH-1P-2011-R-Q9ci": {
+  "v": [
+   "9"
+  ],
+  "u": "V",
+  "by": "script"
+ },
+ "IG-PH-1P-2011-R-Q9cii": {
+  "v": [
+   "0.0020"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-Q11b": {
+  "v": [
+   "1.62"
+  ],
+  "u": "g/cm^3",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-1P-2101-Q2aii": {
+  "v": [
+   "26"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-Q2biii": {
+  "v": [
+   "0.32"
+  ],
+  "u": "m/s^2",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-Q3cii": {
+  "v": [
+   "0.085"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-Q3ciii": {
+  "v": [
+   "180000"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-Q7biv": {
+  "v": [
+   "0.0041"
+  ],
+  "u": "kg",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-Q8dii": {
+  "v": [
+   "7.2e-21"
+  ],
+  "u": "J",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-1P-2101-Q8diii": {
+  "v": [
+   "373"
+  ],
+  "u": "K",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-Q9aiv": {
+  "v": [
+   "1.68"
+  ],
+  "u": "",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-R-Q10a": {
+  "v": [
+   "4"
+  ],
+  "u": "",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-R-Q11aiii": {
+  "v": [
+   "1.43"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-R-Q3c": {
+  "v": [
+   "310000"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-R-Q4ci": {
+  "v": [
+   "220"
+  ],
+  "u": "kPa",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-R-Q5a": {
+  "v": [
+   "1.29"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-R-Q5bi": {
+  "v": [
+   "86"
+  ],
+  "u": "m/s^2",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-R-Q5biii": {
+  "v": [
+   "11"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-R-Q6c": {
+  "v": [
+   "1.7"
+  ],
+  "u": "",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-R-Q7aiii": {
+  "v": [
+   "2400"
+  ],
+  "u": "Pa",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-R-Q7aiv": {
+  "v": [
+   "103000"
+  ],
+  "u": "Pa",
+  "by": "script"
+ },
+ "IG-PH-1P-2101-R-Q7av": {
+  "v": [
+   "0.082"
+  ],
+  "u": "cm^3",
+  "by": "script"
+ },
+ "IG-PH-1P-2106-Q10a": {
+  "v": [
+   "4700"
+  ],
+  "u": "Pa",
+  "by": "script"
+ },
+ "IG-PH-1P-2106-Q10bii": {
+  "v": [
+   "200"
+  ],
+  "u": "Pa",
+  "by": "script"
+ },
+ "IG-PH-1P-2106-Q10biii": {
+  "v": [
+   "960"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-1P-2106-Q11avi": {
+  "v": [
+   "36"
+  ],
+  "u": "degrees",
+  "by": "script"
+ },
+ "IG-PH-1P-2106-Q4ai": {
+  "v": [
+   "4.8"
+  ],
+  "u": "m/s^2",
+  "by": "script"
+ },
+ "IG-PH-1P-2106-Q4aii": {
+  "v": [
+   "93"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2106-Q5bvi": {
+  "v": [
+   "4.7"
+  ],
+  "u": "V",
+  "by": "script"
+ },
+ "IG-PH-1P-2106-Q9a": {
+  "v": [
+   "6.6"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-1P-2106-Q9bii": {
+  "v": [
+   "4.4"
+  ],
+  "u": "m/s^2",
+  "by": "script"
+ },
+ "IG-PH-1P-2111-Q11aiii": {
+  "v": [
+   "630"
+  ],
+  "u": "Ω",
+  "by": "script"
+ },
+ "IG-PH-1P-2111-Q11bii": {
+  "v": [
+   "500"
+  ],
+  "u": "Ω",
+  "by": "script"
+ },
+ "IG-PH-1P-2111-Q2cii": {
+  "v": [
+   "6.1"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-1P-2111-Q4biv": {
+  "v": [
+   "16.8"
+  ],
+  "u": "years",
+  "by": "script"
+ },
+ "IG-PH-1P-2111-Q5cii": {
+  "v": [
+   "19.01"
+  ],
+  "u": "g",
+  "by": "script"
+ },
+ "IG-PH-1P-2111-Q6bv": {
+  "v": [
+   "1.6"
+  ],
+  "u": "",
+  "by": "script"
+ },
+ "IG-PH-1P-2111-Q8b": {
+  "v": [
+   "8.20"
+  ],
+  "u": "km/s",
+  "by": "script",
+  "checked": "'3' is from '3 significant figures'."
+ },
+ "IG-PH-1P-2111-Q8cii": {
+  "v": [
+   "44"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-1P-2111-Q9aii": {
+  "v": [
+   "1.16e6"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-1P-2201-Q10ai": {
+  "v": [
+   "36"
+  ],
+  "u": "degrees",
+  "by": "script"
+ },
+ "IG-PH-1P-2201-Q10aiii": {
+  "v": [
+   "1.5"
+  ],
+  "u": "",
+  "by": "script"
+ },
+ "IG-PH-1P-2201-Q11ai": {
+  "v": [
+   "170"
+  ],
+  "u": "m^3",
+  "by": "script"
+ },
+ "IG-PH-1P-2201-Q11bii": {
+  "v": [
+   "150"
+  ],
+  "u": "K",
+  "by": "script"
+ },
+ "IG-PH-1P-2201-Q12a": {
+  "v": [
+   "69"
+  ],
+  "u": "%",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-1P-2201-Q3bii": {
+  "v": [
+   "0.058"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2201-Q5aii": {
+  "v": [
+   "2.9"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2201-Q5bii": {
+  "v": [
+   "6.3"
+  ],
+  "u": "m / s^2",
+  "by": "script"
+ },
+ "IG-PH-1P-2201-Q5biii": {
+  "v": [
+   "35"
+  ],
+  "u": "m",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-1P-2201-Q6ai": {
+  "v": [
+   "9.3"
+  ],
+  "u": "m / s^2",
+  "by": "script"
+ },
+ "IG-PH-1P-2201-Q6aii": {
+  "v": [
+   "0.95"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2201-Q7ai": {
+  "v": [
+   "0.59"
+  ],
+  "u": "V",
+  "by": "script"
+ },
+ "IG-PH-1P-2201-Q7aiii": {
+  "v": [
+   "95",
+   "90.7",
+   "101.9"
+  ],
+  "u": "Ω",
+  "by": "script",
+  "ecf": true,
+  "checked": "Scheme says 90.7 or 101.9 gain full marks."
+ },
+ "IG-PH-1P-2201-Q8cii": {
+  "v": [
+   "7.7"
+  ],
+  "u": "km / s",
+  "by": "script"
+ },
+ "IG-PH-1P-2201-R-Q10aiii": {
+  "v": [
+   "0.809"
+  ],
+  "u": "m",
+  "by": "script",
+  "r": [
+   "0.78",
+   "0.81"
+  ],
+  "checked": "Scheme allows range 0.78-0.81 m."
+ },
+ "IG-PH-1P-2201-R-Q2cii": {
+  "v": [
+   "1.1e-11",
+   "1.07e-11"
+  ],
+  "u": "m",
+  "by": "script",
+  "checked": "Scheme allows 1.07 x 10^-11."
+ },
+ "IG-PH-1P-2201-R-Q5b": {
+  "v": [
+   "6.7",
+   "6.67"
+  ],
+  "u": "kJ",
+  "by": "script",
+  "ecf": true,
+  "checked": "Any correctly rounded value of 6.666... allowed; 6.6 is 3 marks only."
+ },
+ "IG-PH-1P-2201-R-Q9cii": {
+  "v": [
+   "0.91"
+  ],
+  "u": "C",
+  "by": "script"
+ },
+ "IG-PH-1P-2206-Q10a": {
+  "v": [
+   "19"
+  ],
+  "u": "m / s",
+  "by": "script"
+ },
+ "IG-PH-1P-2206-Q10bii": {
+  "v": [
+   "380000"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-1P-2206-Q3bii": {
+  "v": [
+   "8.6e-3"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2206-Q3biii": {
+  "v": [
+   "0.0136"
+  ],
+  "u": "s",
+  "by": "script"
+ },
+ "IG-PH-1P-2206-Q4d": {
+  "v": [
+   "7.68e6"
+  ],
+  "u": "s",
+  "by": "script"
+ },
+ "IG-PH-1P-2206-Q7ci": {
+  "v": [
+   "0.1"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-1P-2206-Q8cii": {
+  "v": [
+   "6.0"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-1P-2206-Q9aii": {
+  "v": [
+   "23"
+  ],
+  "u": "cm",
+  "by": "script"
+ },
+ "IG-PH-1P-2206-R-Q10bi": {
+  "v": [
+   "1.79e-4"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-1P-2206-R-Q10bii": {
+  "v": [
+   "1.64e-2"
+  ],
+  "u": "V",
+  "by": "script"
+ },
+ "IG-PH-1P-2206-R-Q12a": {
+  "v": [
+   "160",
+   "161.2"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-1P-2206-R-Q3bii": {
+  "v": [
+   "3.1",
+   "3.06"
+  ],
+  "u": "V",
+  "by": "script",
+  "checked": "Scheme answer is 3.1 V; 3.06 is the unrounded value."
+ },
+ "IG-PH-1P-2206-R-Q4biv": {
+  "v": [
+   "0.68"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-1P-2301-Q11b": {
+  "v": [
+   "0.63"
+  ],
+  "u": "K",
+  "by": "script",
+  "r": [
+   "0.61",
+   "0.64"
+  ],
+  "ecf": true
+ },
+ "IG-PH-1P-2301-Q3aii": {
+  "v": [
+   "2700"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-1P-2301-Q4bi": {
+  "v": [
+   "148"
+  ],
+  "u": "Bq",
+  "by": "script"
+ },
+ "IG-PH-1P-2301-Q5dii": {
+  "v": [
+   "0.50"
+  ],
+  "u": "s",
+  "by": "script",
+  "r": [
+   "0.40",
+   "0.60"
+  ],
+  "checked": "Scheme accepts 0.40 to 0.60 s."
+ },
+ "IG-PH-1P-2301-Q5e": {
+  "v": [
+   "8.5"
+  ],
+  "u": "m/s^2",
+  "by": "script",
+  "r": [
+   "8.49",
+   "8.65"
+  ]
+ },
+ "IG-PH-1P-2301-Q7biv": {
+  "v": [
+   "52",
+   "52.08"
+  ],
+  "u": "s",
+  "by": "script"
+ },
+ "IG-PH-1P-2301-Q9bii": {
+  "v": [
+   "1.1e10",
+   "1.11e10"
+  ],
+  "u": "Hz",
+  "by": "script"
+ },
+ "IG-PH-1P-2301-R-Q10ai": {
+  "v": [
+   "26",
+   "26.4"
+  ],
+  "u": "N",
+  "by": "script",
+  "checked": "Scheme gives 26(.4) N."
+ },
+ "IG-PH-1P-2301-R-Q10aiii": {
+  "v": [
+   "165",
+   "160",
+   "170"
+  ],
+  "u": "m/s^2",
+  "by": "script",
+  "ecf": true,
+  "checked": "Scheme condones rounding to 160 or 170."
+ },
+ "IG-PH-1P-2301-R-Q1ciii": {
+  "v": [
+   "375000"
+  ],
+  "u": "km",
+  "by": "script",
+  "ecf": true,
+  "checked": "'2' is from 'division by 2'; answer is 375 000 km."
+ },
+ "IG-PH-1P-2301-R-Q3bii": {
+  "v": [
+   "250000",
+   "245000",
+   "245250"
+  ],
+  "u": "Pa",
+  "by": "script",
+  "checked": "Scheme accepts g = 9.8(1), giving 245 000 Pa (245 250 with 9.81)."
+ },
+ "IG-PH-1P-2301-R-Q3biv": {
+  "v": [
+   "0.13",
+   "0.1314"
+  ],
+  "u": "m^3",
+  "by": "script",
+  "checked": "Scheme gives 0.13(14); 0.13 is the main answer."
+ },
+ "IG-PH-1P-2301-R-Q5c": {
+  "v": [
+   "7.5"
+  ],
+  "u": "kBq",
+  "by": "script"
+ },
+ "IG-PH-1P-2301-R-Q9ci": {
+  "v": [
+   "1.5e-12",
+   "1.46e-12",
+   "1.4553e-12"
+  ],
+  "u": "J",
+  "by": "script",
+  "checked": "Extractor took the '-1' penalty; answer is 1.5 x 10^-12 J (1.4553e-12 unrounded)."
+ },
+ "IG-PH-1P-2306-Q2biii": {
+  "v": [
+   "3.0"
+  ],
+  "u": "Ω",
+  "by": "script",
+  "r": [
+   "2.94",
+   "3.0"
+  ],
+  "checked": "Current read as 2.40-2.45 A, so R = 2.94-3.0 ohm (range derived from the stated reading range)."
+ },
+ "IG-PH-1P-2306-Q3a": {
+  "v": [
+   "12000"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-1P-2306-Q4aii": {
+  "v": [
+   "1.8"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2306-Q5b": {
+  "v": [
+   "5.1"
+  ],
+  "u": "N/cm^2",
+  "by": "script"
+ },
+ "IG-PH-1P-2306-Q6c": {
+  "v": [
+   "2",
+   "1.3"
+  ],
+  "u": "g/cm^3",
+  "by": "script"
+ },
+ "IG-PH-1P-2306-Q7d": {
+  "v": [
+   "83"
+  ],
+  "u": "%",
+  "by": "script"
+ },
+ "IG-PH-1P-2306-Q9a": {
+  "v": [
+   "13000"
+  ],
+  "u": "Pa",
+  "by": "script"
+ },
+ "IG-PH-1P-2306-Q9bii": {
+  "v": [
+   "235"
+  ],
+  "u": "cm/s^2",
+  "by": "script",
+  "r": [
+   "230",
+   "240"
+  ],
+  "checked": "230 and 240 are the ends of the accepted range, not two answers; 47/0.20 = 235."
+ },
+ "IG-PH-1P-2306-R-Q10aii": {
+  "v": [
+   "450",
+   "443"
+  ],
+  "u": "kPa",
+  "by": "script",
+  "ecf": true,
+  "checked": "9.8 is the value of g; 450000 is the Pa form and wrong against a kPa answer line."
+ },
+ "IG-PH-1P-2306-R-Q11b": {
+  "v": [
+   "3.67",
+   "3.7"
+  ],
+  "u": "N/kg",
+  "by": "script",
+  "r": [
+   "3.65",
+   "3.69"
+  ],
+  "ecf": true
+ },
+ "IG-PH-1P-2306-R-Q2ci": {
+  "v": [
+   "7.7",
+   "7.656"
+  ],
+  "u": "km/s",
+  "by": "script"
+ },
+ "IG-PH-1P-2306-R-Q3aii": {
+  "v": [
+   "0.80",
+   "0.8",
+   "0.815",
+   "0.816",
+   "0.82"
+  ],
+  "u": "m",
+  "by": "script",
+  "checked": "'1' is from '1 sf'; 0.815, 0.816, 0.82 allowed for g = 9.8(1)."
+ },
+ "IG-PH-1P-2306-R-Q3ci": {
+  "v": [
+   "0.29",
+   "0.2909"
+  ],
+  "u": "",
+  "by": "script",
+  "checked": "No unit on the answer line and scheme says 29 without % is a power-of-ten error (2 marks), so only the decimal form is safe unless the student can type %."
+ },
+ "IG-PH-1P-2306-R-Q8ai": {
+  "v": [
+   "3.1"
+  ],
+  "u": "cm",
+  "by": "script"
+ },
+ "IG-PH-1P-2306-R-Q9aii": {
+  "v": [
+   "45",
+   "46"
+  ],
+  "u": "m",
+  "by": "script",
+  "ecf": true,
+  "r": [
+   "45",
+   "46"
+  ],
+  "checked": "Scheme answer is 45 m (expects 45-46; 46 accepted)."
+ },
+ "IG-PH-1P-2311-Q10aii": {
+  "v": [
+   "4.5e-4",
+   "4.46e-4",
+   "0.0004",
+   "0.00045",
+   "0.00044"
+  ],
+  "u": "A",
+  "by": "script",
+  "checked": "Extractor took the '-1' penalty; answer is 4.5 x 10^-4 A with listed allowed forms."
+ },
+ "IG-PH-1P-2311-Q11aii": {
+  "v": [
+   "0.772",
+   "0.8",
+   "0.77",
+   "0.79",
+   "0.787"
+  ],
+  "u": "m",
+  "by": "script",
+  "ecf": true,
+  "checked": "Extractor took the '-1' penalty; answer is 0.772 m with listed allowed values."
+ },
+ "IG-PH-1P-2311-Q11bii": {
+  "v": [
+   "13",
+   "12.6"
+  ],
+  "u": "kPa",
+  "by": "script",
+  "ecf": true,
+  "checked": "Scheme allows 12.6."
+ },
+ "IG-PH-1P-2311-Q4di": {
+  "v": [
+   "0.15",
+   "0.148"
+  ],
+  "u": "A",
+  "by": "script",
+  "checked": "Scheme allows 0.148..."
+ },
+ "IG-PH-1P-2311-Q6ai": {
+  "v": [
+   "1.2"
+  ],
+  "u": "m/s^2",
+  "by": "script"
+ },
+ "IG-PH-1P-2311-Q6aiii": {
+  "v": [
+   "3.8",
+   "3.7",
+   "3.75"
+  ],
+  "u": "m",
+  "by": "script",
+  "ecf": true,
+  "checked": "Scheme allows 3.7 and 3.75."
+ },
+ "IG-PH-1P-2311-Q8bii": {
+  "v": [
+   "8.3e15",
+   "8.28e15",
+   "7.9e15",
+   "7.95e15"
+  ],
+  "u": "s",
+  "by": "script",
+  "checked": "Scheme allows 8.28... and 7.9(5) x 10^15."
+ },
+ "IG-PH-1P-2406-Q10a": {
+  "v": [
+   "2.5"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-1P-2406-Q11a": {
+  "v": [
+   "3600"
+  ],
+  "u": "C",
+  "by": "script"
+ },
+ "IG-PH-1P-2406-Q3c": {
+  "v": [
+   "5.0e-9"
+  ],
+  "u": "s",
+  "by": "script"
+ },
+ "IG-PH-1P-2406-Q5bii": {
+  "v": [
+   "6.0"
+  ],
+  "u": "m/s^2",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-1P-2406-Q7biii": {
+  "v": [
+   "150"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-1P-2406-Q7cii": {
+  "v": [
+   "39"
+  ],
+  "u": "mA",
+  "by": "script"
+ },
+ "IG-PH-1P-2406-R-Q10c": {
+  "v": [
+   "0.23",
+   "0.2"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-1P-2406-R-Q11b": {
+  "v": [
+   "170",
+   "168"
+  ],
+  "u": "kPa",
+  "by": "script",
+  "ecf": true,
+  "r": [
+   "165",
+   "175"
+  ],
+  "checked": "Any value rounding to 170 allowed (exact is 168)."
+ },
+ "IG-PH-1P-2406-R-Q12a": {
+  "v": [
+   "9500",
+   "9450"
+  ],
+  "u": "J",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-1P-2406-R-Q2bii": {
+  "v": [
+   "2.5",
+   "2.53"
+  ],
+  "u": "kW",
+  "by": "script"
+ },
+ "IG-PH-1P-2406-R-Q3ai": {
+  "v": [
+   "179",
+   "180"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-1P-2406-R-Q6aiii": {
+  "v": [
+   "1.65",
+   "1.6"
+  ],
+  "u": "",
+  "by": "script",
+  "ecf": true,
+  "checked": "Scheme gives 1.6(5), so 1.6 is also accepted."
+ },
+ "IG-PH-1P-2406-R-Q9ci": {
+  "v": [
+   "8.5"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2411-Q1c": {
+  "v": [
+   "2200"
+  ],
+  "u": "m/s",
+  "by": "script",
+  "checked": "'2' is from '2 s.f.' and '2.2' is the mantissa of 2.2e3; answer is 2200 m/s."
+ },
+ "IG-PH-1P-2411-Q2aii": {
+  "v": [
+   "860",
+   "861",
+   "860.6",
+   "860.625"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-1P-2411-Q2aiii": {
+  "v": [
+   "860",
+   "861",
+   "860.6",
+   "860.625"
+  ],
+  "u": "J",
+  "by": "script",
+  "ecf": true,
+  "checked": "Identical answer to (ii), so the same allowed values."
+ },
+ "IG-PH-1P-2411-Q2av": {
+  "v": [
+   "1.0",
+   "1"
+  ],
+  "u": "m",
+  "by": "script",
+  "r": [
+   "1.00",
+   "1.03"
+  ],
+  "ecf": true
+ },
+ "IG-PH-1P-2411-Q3bii": {
+  "v": [
+   "1.5",
+   "1.52"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-1P-2411-Q6bii": {
+  "v": [
+   "56",
+   "56.4"
+  ],
+  "u": "degrees",
+  "by": "script"
+ },
+ "IG-PH-1P-2411-Q7bii": {
+  "v": [
+   "390",
+   "391",
+   "380",
+   "383",
+   "384"
+  ],
+  "u": "kPa",
+  "by": "script"
+ },
+ "IG-PH-1P-2411-Q7cii": {
+  "v": [
+   "430",
+   "433.1",
+   "433.0"
+  ],
+  "u": "kPa",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-1P-2411-Q8c": {
+  "v": [
+   "5.6e14",
+   "6e14",
+   "5.55e14"
+  ],
+  "u": "Hz",
+  "by": "script",
+  "checked": "Powers of ten were lost: 5.6 x 10^14 Hz."
+ },
+ "IG-PH-1P-2411-Q9bi": {
+  "v": [
+   "0.38"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-1P-2411-Q9biii": {
+  "v": [
+   "19",
+   "19.3"
+  ],
+  "u": "Ω",
+  "by": "script"
+ },
+ "IG-PH-1P-2506-Q10b": {
+  "v": [
+   "0.0115"
+  ],
+  "u": "N",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-1P-2506-Q11aiii": {
+  "v": [
+   "1.5e7"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-1P-2506-Q1aii": {
+  "v": [
+   "9.8"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2506-Q3aii": {
+  "v": [
+   "0.0072"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-1P-2506-Q3aiv": {
+  "v": [
+   "540"
+  ],
+  "u": "Ω",
+  "by": "script"
+ },
+ "IG-PH-1P-2506-Q6biii": {
+  "v": [
+   "660"
+  ],
+  "u": "W",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-1P-2506-Q8bii": {
+  "v": [
+   "0.30"
+  ],
+  "u": "m/s",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-1P-2506-Q9ci": {
+  "v": [
+   "210"
+  ],
+  "u": "counts per second",
+  "by": "script"
+ },
+ "IG-PH-1P-2506-R-Q10aiii": {
+  "v": [
+   "6.410"
+  ],
+  "u": "g",
+  "by": "script",
+  "ecf": true,
+  "checked": "'3' is from '3 decimal places'; answer is 6.410 g."
+ },
+ "IG-PH-1P-2506-R-Q11a": {
+  "v": [
+   "239"
+  ],
+  "u": "J",
+  "by": "script",
+  "checked": "'3' is from '3 s.f.'; answer is 239 J."
+ },
+ "IG-PH-1P-2506-R-Q1a": {
+  "v": [
+   "0"
+  ],
+  "u": "kN",
+  "by": "script"
+ },
+ "IG-PH-1P-2506-R-Q1bi": {
+  "v": [
+   "27"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2506-R-Q3biii": {
+  "v": [
+   "0.11"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-1P-2506-R-Q6a": {
+  "v": [
+   "65"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-1P-2506-R-Q6b": {
+  "v": [
+   "160"
+  ],
+  "u": "m",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-1906-Q2bii": {
+  "v": [
+   "58",
+   "58.2"
+  ],
+  "u": "",
+  "by": "script",
+  "checked": "Scheme gives 58(.2...)."
+ },
+ "IG-PH-2P-1906-Q3bii": {
+  "v": [
+   "1000"
+  ],
+  "u": "Hz",
+  "by": "script"
+ },
+ "IG-PH-2P-1906-Q4c": {
+  "v": [
+   "5.5e26"
+  ],
+  "u": "m/s^2",
+  "by": "script"
+ },
+ "IG-PH-2P-1906-Q6ai": {
+  "v": [
+   "99000"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-2P-1906-Q8bii": {
+  "v": [
+   "18"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-2P-1906-Q9ai": {
+  "v": [
+   "140"
+  ],
+  "u": "Pa",
+  "by": "script"
+ },
+ "IG-PH-2P-1906-R-Q2cii": {
+  "v": [
+   "0.24"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-2P-1906-R-Q5b": {
+  "v": [
+   "1800"
+  ],
+  "u": "J/kg °C",
+  "by": "script"
+ },
+ "IG-PH-2P-1906-R-Q6d": {
+  "v": [
+   "15"
+  ],
+  "u": "V",
+  "by": "script"
+ },
+ "IG-PH-2P-1906-R-Q7aii": {
+  "v": [
+   "0.88"
+  ],
+  "u": "kg m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-1906-R-Q7bi": {
+  "v": [
+   "0.47"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-1906-R-Q8aii": {
+  "v": [
+   "0.61"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-2P-2001-Q3bi": {
+  "v": [
+   "2.3"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2001-Q3bii": {
+  "v": [
+   "1700"
+  ],
+  "u": "N",
+  "by": "script",
+  "ecf": true,
+  "r": [
+   "1688",
+   "1728"
+  ],
+  "checked": "Scheme allows range 1688-1728 N."
+ },
+ "IG-PH-2P-2001-Q4biii": {
+  "v": [
+   "7.83"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-2P-2001-Q5bii": {
+  "v": [
+   "34"
+  ],
+  "u": "Hz",
+  "by": "script"
+ },
+ "IG-PH-2P-2001-Q7bi": {
+  "v": [
+   "1.2e25",
+   "1.2375e25"
+  ],
+  "u": "",
+  "by": "script",
+  "checked": "Main answer 1.2 x 10^25 missing."
+ },
+ "IG-PH-2P-2001-R-Q2c": {
+  "v": [
+   "110"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-2P-2001-R-Q3d": {
+  "v": [
+   "19",
+   "19.1"
+  ],
+  "u": "m/s",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2001-R-Q4ai": {
+  "v": [
+   "17",
+   "16.8",
+   "16.7",
+   "17.1"
+  ],
+  "u": "J",
+  "by": "script",
+  "checked": "Scheme allows 16.8, 16.7..., 17.1..."
+ },
+ "IG-PH-2P-2001-R-Q4bi": {
+  "v": [
+   "4.8",
+   "4.83"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2001-R-Q4bii": {
+  "v": [
+   "72",
+   "72.5",
+   "72.45"
+  ],
+  "u": "N",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2001-R-Q5b": {
+  "v": [
+   "59",
+   "59.2",
+   "59.18"
+  ],
+  "u": "°C",
+  "by": "script"
+ },
+ "IG-PH-2P-2001-R-Q6aii": {
+  "v": [
+   "57000",
+   "57200"
+  ],
+  "u": "",
+  "by": "script"
+ },
+ "IG-PH-2P-2001-R-Q7biii": {
+  "v": [
+   "22000"
+  ],
+  "u": "m/s",
+  "by": "script",
+  "ecf": true,
+  "r": [
+   "21000",
+   "22000"
+  ],
+  "checked": "21 000-22 000 is a range, not two answers."
+ },
+ "IG-PH-2P-2001-R-Q8ci": {
+  "v": [
+   "10"
+  ],
+  "u": "nm",
+  "by": "script"
+ },
+ "IG-PH-2P-2011-Q1biii": {
+  "v": [
+   "74"
+  ],
+  "u": "g",
+  "by": "script"
+ },
+ "IG-PH-2P-2011-Q2cii": {
+  "v": [
+   "1.1e-5"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-2P-2011-Q3biii": {
+  "v": [
+   "87",
+   "86.8",
+   "86.84",
+   "86.83"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-2P-2011-Q5b": {
+  "v": [
+   "280",
+   "275"
+  ],
+  "u": "m/s",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2011-Q6b": {
+  "v": [
+   "46"
+  ],
+  "u": "°C",
+  "by": "script",
+  "ecf": true,
+  "checked": "Unit garbled."
+ },
+ "IG-PH-2P-2011-Q8ci": {
+  "v": [
+   "44"
+  ],
+  "u": "A",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2011-R-Q2a": {
+  "v": [
+   "8.00e-19"
+  ],
+  "u": "s",
+  "by": "script"
+ },
+ "IG-PH-2P-2011-R-Q2b": {
+  "v": [
+   "2.40e-10"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-2P-2011-R-Q3aiii": {
+  "v": [
+   "1300"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-2P-2011-R-Q3bii": {
+  "v": [
+   "0.75"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-2P-2011-R-Q3biii": {
+  "v": [
+   "1.5"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-2P-2011-R-Q4bii": {
+  "v": [
+   "60.0"
+  ],
+  "u": "°C",
+  "by": "script",
+  "checked": "'1' is from '1 decimal place'; mean of 59.8, 61.5, 58.6 = 59.97 = 60.0 (worked from the table; scheme gives no number)."
+ },
+ "IG-PH-2P-2011-R-Q5bii": {
+  "v": [
+   "42"
+  ],
+  "u": "°C",
+  "by": "script"
+ },
+ "IG-PH-2P-2101-Q2a": {
+  "v": [
+   "2"
+  ],
+  "u": "",
+  "by": "script"
+ },
+ "IG-PH-2P-2101-Q4ci": {
+  "v": [
+   "7.1e9",
+   "7.14e9"
+  ],
+  "u": "W",
+  "by": "script",
+  "checked": "Scheme gives 7.1(4) x 10^9."
+ },
+ "IG-PH-2P-2101-Q4cii": {
+  "v": [
+   "1.90e9",
+   "1.904e9"
+  ],
+  "u": "m^2",
+  "by": "script",
+  "checked": "Scheme allows 1.904... x 10^9."
+ },
+ "IG-PH-2P-2101-Q5aiii": {
+  "v": [
+   "0.079",
+   "0.07945"
+  ],
+  "u": "A",
+  "by": "script",
+  "checked": "Scheme allows 0.07945..."
+ },
+ "IG-PH-2P-2101-Q7a": {
+  "v": [
+   "0.00062",
+   "0.000615"
+  ],
+  "u": "kg m/s",
+  "by": "script",
+  "checked": "Scheme allows 0.000615."
+ },
+ "IG-PH-2P-2101-Q7c": {
+  "v": [
+   "0.79",
+   "0.79268"
+  ],
+  "u": "m/s",
+  "by": "script",
+  "checked": "Scheme allows 0.79268..."
+ },
+ "IG-PH-2P-2101-Q8ci": {
+  "v": [
+   "7700",
+   "7727.27"
+  ],
+  "u": "m/s^2",
+  "by": "script",
+  "checked": "Scheme allows 7727.27..."
+ },
+ "IG-PH-2P-2101-Q8cii": {
+  "v": [
+   "0.99"
+  ],
+  "u": "mm",
+  "by": "script",
+  "ecf": true,
+  "r": [
+   "0.98",
+   "0.99"
+  ],
+  "checked": "Scheme allows 0.98-0.99 mm."
+ },
+ "IG-PH-2P-2101-R-Q1c": {
+  "v": [
+   "27000"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-2P-2101-R-Q2biii": {
+  "v": [
+   "0.26"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-2P-2101-R-Q3bii": {
+  "v": [
+   "0.066"
+  ],
+  "u": "kg m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2101-R-Q3biii": {
+  "v": [
+   "0.35"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-2P-2101-R-Q4aii": {
+  "v": [
+   "350"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2101-R-Q5a": {
+  "v": [
+   "690"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-2P-2101-R-Q6b": {
+  "v": [
+   "3.9e7"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2101-R-Q7ci": {
+  "v": [
+   "4.5e-8"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-2P-2101-R-Q7cii": {
+  "v": [
+   "1.2e-8"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-2P-2101-R-Q7ciii": {
+  "v": [
+   "1.9e-7"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-2P-2101-R-Q8bii": {
+  "v": [
+   "3.4"
+  ],
+  "u": "V",
+  "by": "script"
+ },
+ "IG-PH-2P-2106-Q2a": {
+  "v": [
+   "300"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-2P-2106-Q2b": {
+  "v": [
+   "0.55"
+  ],
+  "u": "s",
+  "by": "script",
+  "checked": "'2' is from '2 sf'; mean 0.554 = 0.55 s."
+ },
+ "IG-PH-2P-2111-Q2cii": {
+  "v": [
+   "1.1e10"
+  ],
+  "u": "W",
+  "by": "script"
+ },
+ "IG-PH-2P-2111-Q3biv": {
+  "v": [
+   "78"
+  ],
+  "u": "kPa",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2111-Q6biii": {
+  "v": [
+   "6.9"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-2P-2201-Q1biii": {
+  "v": [
+   "3200"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-2P-2201-Q5c": {
+  "v": [
+   "2.7"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2201-Q6bii": {
+  "v": [
+   "500"
+  ],
+  "u": "Hz",
+  "by": "script"
+ },
+ "IG-PH-2P-2201-Q8ai": {
+  "v": [
+   "8.1e-8"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-2P-2201-Q8aii": {
+  "v": [
+   "7.0e-7"
+  ],
+  "u": "m",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2201-Q9bii": {
+  "v": [
+   "1300",
+   "1400"
+  ],
+  "u": "°C",
+  "by": "script",
+  "checked": "2898 and 3000 are the intermediate energies in J, not answers."
+ },
+ "IG-PH-2P-2201-R-Q3bi": {
+  "v": [
+   "0.87"
+  ],
+  "u": "s",
+  "by": "script",
+  "checked": "'2' is from '2 decimal places'; answer 0.87 s."
+ },
+ "IG-PH-2P-2201-R-Q4a": {
+  "v": [
+   "33"
+  ],
+  "u": "s",
+  "by": "script"
+ },
+ "IG-PH-2P-2201-R-Q6cii": {
+  "v": [
+   "620000"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2201-R-Q8aii": {
+  "v": [
+   "2.8e-7"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-2P-2206-Q2bii": {
+  "v": [
+   "2.4",
+   "2.42"
+  ],
+  "u": "m/s",
+  "by": "script",
+  "checked": "Scheme allows 2.42..."
+ },
+ "IG-PH-2P-2206-Q3ai": {
+  "v": [
+   "6.0"
+  ],
+  "u": "W",
+  "by": "script"
+ },
+ "IG-PH-2P-2206-Q3aii": {
+  "v": [
+   "0.026",
+   "0.03"
+  ],
+  "u": "A",
+  "by": "script",
+  "checked": "Scheme allows 0.03."
+ },
+ "IG-PH-2P-2206-Q3bii": {
+  "v": [
+   "150",
+   "146",
+   "145.83"
+  ],
+  "u": "minutes",
+  "by": "script",
+  "checked": "Scheme allows 146 or 145.83 (145 is 2 marks)."
+ },
+ "IG-PH-2P-2206-Q4cii": {
+  "v": [
+   "3.3e4",
+   "33333",
+   "33300",
+   "30000"
+  ],
+  "u": "Hz",
+  "by": "script",
+  "checked": "Scheme lists 33 333, 33 300, 33 000, 30 000 as allowed."
+ },
+ "IG-PH-2P-2206-Q5ci": {
+  "v": [
+   "6.8e20",
+   "6.77e20"
+  ],
+  "u": "",
+  "by": "script",
+  "ecf": true,
+  "checked": "Extractor took the '-1' penalty; answer is 6.8 x 10^20."
+ },
+ "IG-PH-2P-2206-Q5cii": {
+  "v": [
+   "3.2e-11",
+   "3.21e-11"
+  ],
+  "u": "J",
+  "by": "script",
+  "ecf": true,
+  "checked": "Scheme allows 3.21 x 10^-11."
+ },
+ "IG-PH-2P-2206-Q7cii": {
+  "v": [
+   "18"
+  ],
+  "u": "°C",
+  "by": "script",
+  "checked": "Unit garbled."
+ },
+ "IG-PH-2P-2206-Q7ciii": {
+  "v": [
+   "4600",
+   "4589.37",
+   "4590"
+  ],
+  "u": "J/kg °C",
+  "by": "script",
+  "checked": "Unit garbled; scheme allows 4589.37 and 4590."
+ },
+ "IG-PH-2P-2206-R-Q2bii": {
+  "v": [
+   "50"
+  ],
+  "u": "Hz",
+  "by": "script"
+ },
+ "IG-PH-2P-2206-R-Q3cii": {
+  "v": [
+   "2.4e-5"
+  ],
+  "u": "s",
+  "by": "script"
+ },
+ "IG-PH-2P-2206-R-Q4a": {
+  "v": [
+   "160000"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-2P-2206-R-Q4bii": {
+  "v": [
+   "580000"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-2P-2206-R-Q5bii": {
+  "v": [
+   "75000"
+  ],
+  "u": "",
+  "by": "script"
+ },
+ "IG-PH-2P-2206-R-Q6aii": {
+  "v": [
+   "23"
+  ],
+  "u": "degrees",
+  "by": "script"
+ },
+ "IG-PH-2P-2206-R-Q6bi": {
+  "v": [
+   "1.4"
+  ],
+  "u": "",
+  "by": "script"
+ },
+ "IG-PH-2P-2206-R-Q6biii": {
+  "v": [
+   "36"
+  ],
+  "u": "degrees",
+  "by": "script"
+ },
+ "IG-PH-2P-2206-R-Q7c": {
+  "v": [
+   "130"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-2P-2301-Q2c": {
+  "v": [
+   "1200"
+  ],
+  "u": "J",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2301-Q3cii": {
+  "v": [
+   "86400"
+  ],
+  "u": "s",
+  "by": "script"
+ },
+ "IG-PH-2P-2301-Q5aii": {
+  "v": [
+   "81",
+   "81.25"
+  ],
+  "u": "N",
+  "by": "script",
+  "checked": "Scheme allows 81.25."
+ },
+ "IG-PH-2P-2301-Q7bii": {
+  "v": [
+   "340",
+   "337.5"
+  ],
+  "u": "m/s",
+  "by": "script",
+  "ecf": true,
+  "checked": "Scheme allows 337.5."
+ },
+ "IG-PH-2P-2301-Q8aiii": {
+  "v": [
+   "3.0e9",
+   "2956255958"
+  ],
+  "u": "km",
+  "by": "script",
+  "ecf": true,
+  "checked": "Scheme allows 2 956 255 958 km."
+ },
+ "IG-PH-2P-2301-R-Q2cii": {
+  "v": [
+   "20000000"
+  ],
+  "u": "Hz",
+  "by": "script",
+  "checked": "Thousands groups were split: answer is 20 000 000 Hz."
+ },
+ "IG-PH-2P-2301-R-Q3dii": {
+  "v": [
+   "9.9e-9"
+  ],
+  "u": "C",
+  "by": "script"
+ },
+ "IG-PH-2P-2301-R-Q4aii": {
+  "v": [
+   "1.4"
+  ],
+  "u": "V",
+  "by": "script"
+ },
+ "IG-PH-2P-2301-R-Q4aiv": {
+  "v": [
+   "311"
+  ],
+  "u": "mA",
+  "by": "script"
+ },
+ "IG-PH-2P-2301-R-Q5cii": {
+  "v": [
+   "33",
+   "32.6"
+  ],
+  "u": "",
+  "by": "script",
+  "checked": "'2' is from '2 s.f.'; answer 33 (2 s.f. or more, so 32.6; 32 is 2 marks)."
+ },
+ "IG-PH-2P-2301-R-Q6bi": {
+  "v": [
+   "15000000",
+   "15435000"
+  ],
+  "u": "J",
+  "by": "script",
+  "checked": "Thousands groups were split: answer is 15 000 000 J (15 435 000 unrounded)."
+ },
+ "IG-PH-2P-2301-R-Q7a": {
+  "v": [
+   "0.089"
+  ],
+  "u": "s",
+  "by": "script"
+ },
+ "IG-PH-2P-2301-R-Q8biii": {
+  "v": [
+   "14"
+  ],
+  "u": "km/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2306-Q1bi": {
+  "v": [
+   "0.59",
+   "0.592"
+  ],
+  "u": "N cm",
+  "by": "script",
+  "checked": "Scheme gives 0.59(2)."
+ },
+ "IG-PH-2P-2306-Q3aiii": {
+  "v": [
+   "5.3e7"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2306-Q3cii": {
+  "v": [
+   "6.5"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2306-Q4b": {
+  "v": [
+   "5.15",
+   "5.45",
+   "5.48",
+   "5.5"
+  ],
+  "u": "kg m/s",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2306-Q4d": {
+  "v": [
+   "9.4"
+  ],
+  "u": "m/s",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2306-Q6aiii": {
+  "v": [
+   "32000"
+  ],
+  "u": "",
+  "by": "script"
+ },
+ "IG-PH-2P-2306-Q7aiv": {
+  "v": [
+   "1.5"
+  ],
+  "u": "",
+  "by": "script"
+ },
+ "IG-PH-2P-2306-Q7bi": {
+  "v": [
+   "15"
+  ],
+  "u": "nm",
+  "by": "script"
+ },
+ "IG-PH-2P-2306-Q7bii": {
+  "v": [
+   "7100000"
+  ],
+  "u": "m/s",
+  "by": "script",
+  "checked": "Thousands groups were split: answer is 7 100 000 m/s."
+ },
+ "IG-PH-2P-2306-R-Q6bii": {
+  "v": [
+   "1.83"
+  ],
+  "u": "A",
+  "by": "script"
+ },
+ "IG-PH-2P-2306-R-Q7ci": {
+  "v": [
+   "360",
+   "359",
+   "359.3"
+  ],
+  "u": "m/s",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2306-R-Q7cii": {
+  "v": [
+   "0.024",
+   "0.02",
+   "0.0239"
+  ],
+  "u": "m",
+  "by": "script",
+  "ecf": true,
+  "checked": "'2' is from '2 marks only'; answer 0.024 m, with 0.02 and 0.0239 allowed."
+ },
+ "IG-PH-2P-2311-Q2ai": {
+  "v": [
+   "35"
+  ],
+  "u": "N",
+  "by": "script"
+ },
+ "IG-PH-2P-2311-Q3bi": {
+  "v": [
+   "4400"
+  ],
+  "u": "J/kg °C",
+  "by": "script",
+  "checked": "Unit garbled."
+ },
+ "IG-PH-2P-2311-Q4a": {
+  "v": [
+   "140000"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-2P-2311-Q5a": {
+  "v": [
+   "423"
+  ],
+  "u": "K",
+  "by": "script"
+ },
+ "IG-PH-2P-2311-Q6bii": {
+  "v": [
+   "6.8e-4"
+  ],
+  "u": "kg m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2311-Q6biv": {
+  "v": [
+   "2.2e-3"
+  ],
+  "u": "m/s^2",
+  "by": "script",
+  "checked": "'2' is from '2 s.f.'."
+ },
+ "IG-PH-2P-2311-Q7bii": {
+  "v": [
+   "91"
+  ],
+  "u": "Hz",
+  "by": "script",
+  "ecf": true,
+  "checked": "'1' is from f = 1/T."
+ },
+ "IG-PH-2P-2311-Q7cii": {
+  "v": [
+   "4.5e-4"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-2P-2311-Q8b": {
+  "v": [
+   "6.0e6"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2406-Q2ci": {
+  "v": [
+   "24",
+   "23.5"
+  ],
+  "u": "cm",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2406-Q2cii": {
+  "v": [
+   "6.7",
+   "6.6"
+  ],
+  "u": "J",
+  "by": "script",
+  "ecf": true,
+  "r": [
+   "6.55",
+   "6.75"
+  ],
+  "checked": "Any answer rounding to 6.6 or 6.7 allowed."
+ },
+ "IG-PH-2P-2406-Q8a": {
+  "v": [
+   "288",
+   "288.15",
+   "288.16"
+  ],
+  "u": "K",
+  "by": "script"
+ },
+ "IG-PH-2P-2406-Q8bii": {
+  "v": [
+   "9.3e5",
+   "931500"
+  ],
+  "u": "J",
+  "by": "script",
+  "checked": "Scheme allows 931 500 J however rounded."
+ },
+ "IG-PH-2P-2406-Q8biii": {
+  "v": [
+   "4.9"
+  ],
+  "u": "kg",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2406-R-Q5b": {
+  "v": [
+   "0.088"
+  ],
+  "u": "kg m / s",
+  "by": "script"
+ },
+ "IG-PH-2P-2406-R-Q7biii": {
+  "v": [
+   "11.76"
+  ],
+  "u": "s",
+  "by": "script",
+  "ecf": true,
+  "checked": "'2' is from '2 decimal places'; answer 11.76 s."
+ },
+ "IG-PH-2P-2406-R-Q7biv": {
+  "v": [
+   "340"
+  ],
+  "u": "m / s",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2411-Q2biii": {
+  "v": [
+   "2.5e-8"
+  ],
+  "u": "C",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2411-Q3biii": {
+  "v": [
+   "4.814",
+   "4.8"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2411-Q3biv": {
+  "v": [
+   "70",
+   "69.6"
+  ],
+  "u": "N",
+  "by": "script",
+  "checked": "69.6 is the unrounded value shown in the scheme."
+ },
+ "IG-PH-2P-2411-Q4cii": {
+  "v": [
+   "6.5e-6",
+   "6.45e-6"
+  ],
+  "u": "Hz",
+  "by": "script",
+  "ecf": true,
+  "checked": "6.45 x 10^-6 is the unrounded value shown in the scheme."
+ },
+ "IG-PH-2P-2411-Q5biii": {
+  "v": [
+   "2328.8",
+   "2300"
+  ],
+  "u": "J/kg °C",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2411-Q6aii": {
+  "v": [
+   "42",
+   "42.12"
+  ],
+  "u": "N cm",
+  "by": "script",
+  "checked": "42.12 is the unrounded value shown in the scheme."
+ },
+ "IG-PH-2P-2411-Q7bii": {
+  "v": [
+   "39",
+   "38.5",
+   "0.39",
+   "0.385"
+  ],
+  "u": "",
+  "by": "script",
+  "ecf": true,
+  "checked": "No unit on the answer line; scheme gives 39% (38.5...), so the decimal form 0.39 must be accepted too."
+ },
+ "IG-PH-2P-2411-Q8b": {
+  "v": [
+   "371.4",
+   "370"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2506-Q3d": {
+  "v": [
+   "24000"
+  ],
+  "u": "s",
+  "by": "script"
+ },
+ "IG-PH-2P-2506-Q4aiii": {
+  "v": [
+   "1.63",
+   "1.6",
+   "1.4"
+  ],
+  "u": "N",
+  "by": "script",
+  "ecf": true,
+  "checked": "1, 1.14 and 1.144 are the moments in N m from part (i), not answers."
+ },
+ "IG-PH-2P-2506-Q7aii": {
+  "v": [
+   "69"
+  ],
+  "u": "V",
+  "by": "script"
+ },
+ "IG-PH-2P-2506-Q7aiii": {
+  "v": [
+   "92",
+   "92.3"
+  ],
+  "u": "%",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-2P-2506-Q8b": {
+  "v": [
+   "4.3426e-7"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-2P-2506-R-Q2ci": {
+  "v": [
+   "15"
+  ],
+  "u": "g",
+  "by": "script"
+ },
+ "IG-PH-2P-2506-R-Q3ci": {
+  "v": [
+   "80"
+  ],
+  "u": "J",
+  "by": "script"
+ },
+ "IG-PH-2P-2506-R-Q3cii": {
+  "v": [
+   "3000000"
+  ],
+  "u": "kg",
+  "by": "script",
+  "checked": "Thousands groups were split: answer is 3 000 000 kg."
+ },
+ "IG-PH-2P-2506-R-Q4bii": {
+  "v": [
+   "4900"
+  ],
+  "u": "V",
+  "by": "script"
+ }
+}
