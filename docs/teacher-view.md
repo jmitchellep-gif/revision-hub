@@ -73,3 +73,10 @@ On `mockups/teacher/class.html`, which has these students.
 1. Who scores lowest in Waves? 2. Which topic is 11B weakest in? 3. Has anyone stopped working? 4. A parent asks how Dina is doing in Electricity. 5. Has Beth improved since the mock? 6. Get back to the class. 7. Switch to 10A.
 
 **Where a mark came from (26 Dec, from the outside review).** The three bars on a student's page show website work only. When the percentage comes from a teacher's exam, the row names that exam: in place of the bars with its marks if all three are empty, or under them if they aren't.
+
+**Where and why marks are lost (John, 26 Dec: "I think it's a good idea for the teacher to be able to see where students are losing marks... we need to be really, really sensible and considerate about how we're going to use that data").** The rest is ours.
+- One student: a topic or skill's pop-up shows, for each key idea, the marks lost on the website's exam questions and how many were put down to Knowledge, Application or Exam technique.
+- A class: the Class average boxes open the same table for the whole class, with no names. It counts students, not marks, so that one who does far more questions doesn't outweigh the rest.
+- Counts, never a verdict. Above the table: how much of what was lost has a reason, and how much of that the students chose themselves (the website works out the rest).
+- The last try at each question counts, so a later right answer takes the lost marks away. School exams have no reasons, so they aren't in the table.
+- No individual answers, and no advice.

@@ -40,4 +40,10 @@ const g = w.TeacherData.group({ id: '11B', route: '4PH1', taught: [1] }, [{ id: 
 is('class averages', [g.cols.t1.pct, g.cols.t1.enough, g.cols.t1.tried, g.grade, g.target], [50, true, 2, '6', 6]);
 is('the class list carries no key ideas or work', ['ideas_' in g.students[0].cols.t1, 'latest' in g.students[0]], [false, false]);
 is('an empty class', w.TeacherData.group({ id: 'x', route: '4PH1', taught: [1] }, [], now, L).cols.t1.pct, null);
+const eq = (star, part, got, of, o) => q(star, got, of, Object.assign({ kind: 'Exam question', part }, o)), why = { a: { why: 'knowledge', by: 'student' }, b: { why: 'technique', by: 'site' }, c: { why: '', by: 'student' } };
+s = one({ results: [eq('S1', 'a', 1, 4), eq('S1', 'b', 1, 2), eq('S2', 'c', 0, 3)], lost: why });
+is('marks lost, the reasons, and how many the student chose', [s.cols.t1.lost, s.cols.t1.ideas_[1].lost, s.cols.t1.ideas_[2].lost], [[7, 9, 3, 0, 1, 3], [3, 3, 0, 0, 0, 0], null]);
+is('a later right answer takes the lost marks away', one({ results: [eq('S1', 'a', 1, 4), eq('S1', 'a', 4, 4, { t: now })], lost: why }).cols.t1.lost, [0, 4, 0, 0, 0, 0]);
+const st = (id, r) => ({ id, name: id, cls: '11B', route: '4PH1', target: 6, ratings: {}, results: r, core: [], exams: [], lost: why }), gl = w.TeacherData.group({ id: '11B', route: '4PH1', taught: [1] }, [st('a', [eq('S1', 'a', 1, 4)]), st('b', [eq('S1', 'a', 4, 4)]), st('c', [])], now, L);
+is('a class counts students, not marks', JSON.parse(JSON.stringify([gl.cols.t1.ideas[0].lost, gl.cols.t1.ideas[0].tried, gl.cols.t1.given])), [[1, 2, 1, 0, 0], 2, [3, 3, 3]]);
 console.log(n + ' checks passed; one student in a class list is ' + JSON.stringify(g.students[0]).length + ' characters');

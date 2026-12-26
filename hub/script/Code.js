@@ -858,7 +858,7 @@ function forTeacher_(s, name, u, rows, marks) {
     return r;
   });
   return { id: key_(s.email), name: name, cls: s.cls || 'No class', route: s.route, target: u.profile.target || null, exam: s.exam, ratings: u.ratings, results: results.concat(rows), core: u.core,
-    lessons: u.learned.map(function (l) { return l.t; }), exams: exams };
+    lessons: u.learned.map(function (l) { return l.t; }), exams: exams, lost: u.lost };
 }
 function marksOf_(marks) { var out = Object.create(null); marks.forEach(function (m) { (out[m.email] = out[m.email] || []).push(m); }); return out; }
 

@@ -42,7 +42,7 @@
   function averages(c, cols, many) {
     return '<div class="t-avs">' + row('<b>' + (many ? esc(c.id) : 'Class') + ' average</b>', '<b>' + (c.target || '–') + '</b>', '<b>' + (c.grade || '–') + '</b>', cols, function (x) {
       var a = c.cols[x.key]; if (!a) return '';
-      return a.enough ? box({ state: 'judged', pct: a.pct }) : a.pct !== null ? box({ state: 'early', pct: a.pct }) : box(null);
+      return box(a.pct === null ? null : { state: a.enough ? 'judged' : 'early', pct: a.pct }, c.id + ' average, ' + x.n, 'data-avg="' + x.key + '" data-cls="' + esc(c.id) + '"');
     }, 't-av') + row('<b>Average tried</b>', '', '', cols, function (x) {
       var a = c.cols[x.key]; return a ? '<span class="t-tri">' + a.tried + ' of ' + a.total + '<i><i style="width:' + 100 * a.tried / a.total + '%"></i></i></span>' : '';
     }, 't-dn') + '</div>';
@@ -146,8 +146,24 @@
   function facts(l) { return '<dl class="t-fx">' + l.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>'; }
   function conf(v) { return v ? (v % 1 ? v.toFixed(1) : v) + ' of 5' : '–'; }
   function score(b) { return b.pct + '% <small>' + (b.state === 'early' ? 'provisional, from ' + few(b) : 'of marks') + '</small>'; }
+  function named(col) { return (col.charAt(0) === 'k' ? SKILLS : TOPICS)[col.slice(1) - 1]; }
+  /** The key ideas in a topic or skill, then where marks were lost on the website's exam questions, and why. mid: the middle column; l: [name, box, middle, lost]; unit: what is counted, marks or students; first: the heading over the first count. */
+  function ideaTable(mid, unit, first, l) {
+    var top = Math.max.apply(null, [1].concat(l.map(function (x) { return x[3] ? Math.max(x[3][2], x[3][3], x[3][4]) : 0; })));
+    return '<div class="t-ox"><table class="t-dt t-ls"><thead><tr><td colspan="3"></td><th colspan="4" scope="colgroup">' + unit + ' on website exam questions</th></tr><tr><th>Key idea</th><th>Marks scored</th><th>' + mid + '</th><th><span class="t-wo">' + first + '</span><span class="t-po">' + unit + '</span></th><th>Knowledge</th><th>Application</th><th>Exam technique</th></tr></thead><tbody>' + l.map(function (x) {
+      var n = x[3]; return '<tr><th scope="row">' + idea(x[0]) + '</th><td>' + box(x[1]) + '</td><td>' + x[2] + '</td><td class="t-la">' + (n && n[1] ? n[0] + ' of ' + n[1] : '–') + '</td>' + [2, 3, 4].map(function (i) { return '<td>' + (n && n[1] ? '<span class="t-rz' + (n[i] ? '' : ' t-zr') + '"><i style="width:' + 72 * n[i] / top + 'px"></i><b>' + n[i] + '</b></span>' : '') + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</tbody></table></div>';
+  }
+  /** How much of what was lost has a reason, and who gave it. As percentages, since a question that tests two key ideas is on two rows below. */
+  function reasons(n, of, own, who) { var p = n ? Math.round(100 * own / n) : 0; return [['Lost marks with a reason', of ? Math.round(100 * n / of) + '%' : '–']].concat(n ? [['Reasons chosen by ' + who, p + '%' + (p < 100 ? ' <small>website ' + (100 - p) + '%</small>' : '')]] : []); }
+  function early(l) { return l.some(function (x) { return x[1] && x[1].state === 'early'; }) ? '<ul class="t-key">' + marks(false, true) + '</ul>' : ''; }
+  /** A class against one topic or skill: no names, so it can be on the board. */
+  function avgPop(id, col) {
+    var c = cls(id), a = c.cols[col], all = c.students.length, l = a.ideas.map(function (x) { return [x.n, x.pct === null ? null : { state: x.enough ? 'judged' : 'early', pct: x.pct }, x.tried + ' of ' + all, x.lost]; });
+    pop(c.id, named(col), facts([['Class average', a.pct === null ? '–' : a.pct + '% <small>' + (a.enough ? 'of marks' : 'provisional') + '</small>'], ['Students with a score', a.scores + ' of ' + all], ['Average tried', a.tried + ' of ' + a.total]].concat(reasons(a.given[0], a.given[1], a.given[2], 'students'))) + early(l) + ideaTable('Students tried', 'Students who lost marks', 'Of those tried', l), true);
+  }
   function boxPop(s, col) {
-    var b = s.cols[col], n = +col.slice(1), skill = col.charAt(0) === 'k', name = (skill ? SKILLS : TOPICS)[n - 1], f = [];
+    var b = s.cols[col], name = named(col), f = [];
     if (b.teacher) {
       f.push([esc(b.teacher.name) + (b.teacher.name.indexOf(name) < 0 ? ', ' + name + ' questions' : ''), b.teacher.got + ' of ' + b.teacher.of + ' <small>marks</small>'], ['Marked', date(b.teacher.t)]);
       f.push(['Website since then', b.since.state === 'none' ? 'No work yet' : score(b.since)]);
@@ -155,7 +171,9 @@
     if (b.at && b.from !== 'teacher') f.push(['Newest work', date(b.at)]);
     f.push(['Key ideas tried', b.tried + ' of ' + b.total], ['Confidence', conf(b.conf)]);
     if (b.stretch && b.stretch.of) f.push(['Stretch questions right', b.stretch.got + ' of ' + b.stretch.of]);
-    pop(s.name, name, facts(f) + (b.ideas_.some(function (x) { return x.box.state === 'early'; }) ? '<ul class="t-key">' + marks(false, true) + '</ul>' : '') + '<table class="t-dt"><thead><tr><th>Key idea</th><th>Marks scored</th><th>Confidence</th></tr></thead><tbody>' + b.ideas_.map(function (x) { return '<tr><th scope="row">' + idea(x.n) + '</th><td>' + box(x.box) + '</td><td>' + conf(x.conf) + '</td></tr>'; }).join('') + '</tbody></table>', true);
+    if (b.lost) f = f.concat(reasons(b.lost[2] + b.lost[3] + b.lost[4], b.lost[0], b.lost[5], 'student'));
+    var l = b.ideas_.map(function (x) { return [x.n, x.box, conf(x.conf), x.lost]; });
+    pop(s.name, name, facts(f) + early(l) + ideaTable('Confidence', 'Marks lost', 'All', l), true);
   }
   function openBox(id, col) { if (one && one.id === id) return boxPop(one, col); TeacherSource.student(id, function (s) { if (s) boxPop(s, col); }); }
   function quietPop() {
@@ -181,6 +199,7 @@
     var a = e.target.closest('a[href^="#"]'); if (a && $('.t-tb')) place[at().cls] = $('.t-tb').scrollTop;
     var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
     if (d.sort) { sort = { by: d.sort, up: sort.by === d.sort ? !sort.up : true }; classPage(at().cls); $('.t-tb').scrollTop = 0; $('[data-sort="' + d.sort + '"]').focus(); }
+    else if (d.avg) avgPop(d.cls, d.avg);
     else if (d.col) openBox(d.who, d.col);
     else if (d.act) ({ shut: shut, quiet: quietPop, taught: taughtPop })[d.act]();
   });

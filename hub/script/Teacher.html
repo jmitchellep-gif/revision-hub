@@ -716,12 +716,17 @@ button.t-bx{position:relative}button.t-bx:hover{outline:2px solid var(--dash-ink
 .t-wk li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-top:1px solid var(--dash-stats-line);padding:2px 0}.t-wk li:first-child{border:0}.t-wk b{font-weight:800}.t-wk>li>b{white-space:nowrap}.t-wk span b{display:block;line-height:20px}.t-wk small{display:block;font-size:14px;line-height:18px;color:var(--dash-stats-soft)}
 
 /* pop-ups */
-.pop.t-wd{width:min(780px,100%)}.pop h2{line-height:34px}.pop h2 small{font:700 17px/24px var(--font-body);color:var(--lt-soft);margin-left:12px;white-space:nowrap}
-.t-fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 20px;margin:0 0 14px;padding:12px 16px;border-radius:12px;background:var(--dash-stats);border:1px solid var(--dash-stats-line)}.t-fx dt{font-size:14px;line-height:19px;color:var(--dash-stats-soft)}.t-fx dd{margin:0;font-size:20px;line-height:26px;font-weight:800;color:var(--dash-stats-ink)}.t-fx small{font-size:14px;font-weight:600;color:var(--dash-stats-soft)}
+.pop.t-wd{width:min(940px,100%)}.pop h2{line-height:34px}.pop h2 small{font:700 17px/24px var(--font-body);color:var(--lt-soft);margin-left:12px;white-space:nowrap}
+.t-fx:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.t-fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px 20px;margin:0 0 14px;padding:12px 16px;border-radius:12px;background:var(--dash-stats);border:1px solid var(--dash-stats-line)}.t-fx dt{font-size:14px;line-height:19px;color:var(--dash-stats-soft)}.t-fx dd{margin:0;font-size:20px;line-height:26px;font-weight:800;color:var(--dash-stats-ink)}.t-fx small{font-size:14px;font-weight:600;color:var(--dash-stats-soft)}
 .t-dt{width:100%;border-collapse:collapse;font-size:16px;line-height:21px}.t-dt th,.t-dt td{padding:2px 8px;text-align:center;border-top:1px solid var(--lt-line);height:40px}.t-dt th:first-child{text-align:left;padding-left:0;font-weight:700}.t-dt thead th{border:0;font-size:14px;line-height:18px;color:var(--lt-soft);height:34px}.t-dt tbody+thead th{padding-top:18px}.t-dt .t-bx{width:92px;height:34px;margin:auto}
 .t-dt button{min-height:36px;font-weight:800;color:var(--lt-link)}.t-dt button:hover{text-decoration:underline;text-underline-offset:3px}
 .t-qt li+li{border-top:1px solid var(--lt-line)}.t-qt a{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:50px;padding:0 10px;border-radius:9px}.t-qt a:hover{background:var(--lt-mist)}.t-qt b{font-weight:800;font-size:18px}.t-qt span{color:var(--lt-soft);font-size:16px}
 .t-tk{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}.t-tk label{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 10px;border-radius:9px;cursor:pointer;font-size:18px;font-weight:700}.t-tk label:hover{background:var(--lt-mist)}.t-tk input{width:22px;height:22px;margin:0;accent-color:var(--lt-main)}
+
+/* where marks were lost, and why: one bar for each reason, in the exam question colour */
+.t-ls th:nth-child(n+4),.t-ls tbody td:nth-child(n+4),.t-ls thead tr:first-child th{background:var(--dash-stats)}.t-ls thead tr:first-child>*{height:26px;border:0;padding-top:6px}.t-ls thead tr:first-child th{text-align:center;font-weight:800;color:var(--dash-stats-ink);border-radius:9px 9px 0 0}.t-ls tbody th{min-width:190px}.t-ls td,.t-ls thead th{white-space:nowrap}.t-ls thead{position:sticky;top:0;z-index:2;background:var(--lt-white);box-shadow:0 1px 0 var(--lt-line)}.t-la{font-weight:800}.t-po{display:none}
+.t-rz{display:flex;gap:6px;align-items:center;width:100px;margin:auto}.t-rz i{flex:none;max-width:72px;height:12px;border-radius:3px;background:var(--dash-exam)}.t-rz b{font-weight:800}.t-zr{gap:0}.t-zr b{font-weight:600;color:var(--lt-soft)}.t-ls thead tr:last-child th:nth-child(n+5){text-align:left}
 
 /* narrower laptops: the same type, set a little narrower, so every heading stays whole and every box the same width */
 @media(max-width:1440px){.tch{padding-left:32px;padding-right:32px}.dash .bar{padding:0 32px}.tbl{--nm:88px;--gr:58px;font-stretch:78%}.t-hd{font-size:14px}.t-keys{font-stretch:75%;gap:2px 10px}}
@@ -732,6 +737,7 @@ button.t-bx{position:relative}button.t-bx:hover{outline:2px solid var(--dash-ink
 @media(max-width:760px){.t-pan .t-pts{grid-auto-flow:row;grid-template-rows:none}.t-ph{flex-wrap:wrap}.t-pt,.t-sk .t-pt{grid-template-columns:130px 62px minmax(0,1fr)}.t-ex{overflow-x:auto}}
 /* phones: the classes get a row of their own under the name and buttons */
 @media(max-width:760px){.dash .bar{height:auto;flex-wrap:wrap;padding:4px 8px 6px}.dash .bar nav.nav{display:flex;order:3;flex:1 0 100%}.dash .bar .nav a{flex:none;min-height:44px}.dash .me a.who,.dash .me .who{padding:0 6px}}
+@media(max-width:760px){.pop.t-wd{max-width:calc(100vw - 24px);min-width:0}.t-fx,.t-fx:has(>:nth-child(6):last-child){grid-template-columns:1fr 1fr;gap:8px 14px;padding:10px 12px}.t-ls,.t-ls tbody,.t-ls thead{display:block}.t-ls tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;border-top:1px solid var(--lt-line)}.t-ls thead tr:first-child{display:none}.t-ls thead tr{border:0;align-items:end}.t-ls tr>*{border:0;padding:4px 2px;height:auto!important}.t-ls tr>:first-child{grid-column:span 2}.t-ls tr>:nth-child(n+4){align-self:stretch;min-height:32px;text-align:left;padding-left:6px!important}.t-ls thead th{white-space:normal;font-stretch:80%}.t-ls thead tr>:nth-child(n+4){display:flex;align-items:flex-end}.t-ls tbody th{min-width:0}.t-ls .t-bx{width:72px}.t-rz{width:auto;margin:0}.t-rz i{max-width:44px}.t-wo{display:none}.t-po{display:inline}}
 
 /* What the hub adds to the teacher pages: messages, and the Feedback page */
 .t-msg{margin:auto;text-align:center;font-size:20px;line-height:28px;font-weight:700}.t-msg p{margin:0 0 12px}
@@ -905,7 +911,7 @@ var TeacherSource = (function () {
   function averages(c, cols, many) {
     return '<div class="t-avs">' + row('<b>' + (many ? esc(c.id) : 'Class') + ' average</b>', '<b>' + (c.target || '–') + '</b>', '<b>' + (c.grade || '–') + '</b>', cols, function (x) {
       var a = c.cols[x.key]; if (!a) return '';
-      return a.enough ? box({ state: 'judged', pct: a.pct }) : a.pct !== null ? box({ state: 'early', pct: a.pct }) : box(null);
+      return box(a.pct === null ? null : { state: a.enough ? 'judged' : 'early', pct: a.pct }, c.id + ' average, ' + x.n, 'data-avg="' + x.key + '" data-cls="' + esc(c.id) + '"');
     }, 't-av') + row('<b>Average tried</b>', '', '', cols, function (x) {
       var a = c.cols[x.key]; return a ? '<span class="t-tri">' + a.tried + ' of ' + a.total + '<i><i style="width:' + 100 * a.tried / a.total + '%"></i></i></span>' : '';
     }, 't-dn') + '</div>';
@@ -1009,8 +1015,24 @@ var TeacherSource = (function () {
   function facts(l) { return '<dl class="t-fx">' + l.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>'; }
   function conf(v) { return v ? (v % 1 ? v.toFixed(1) : v) + ' of 5' : '–'; }
   function score(b) { return b.pct + '% <small>' + (b.state === 'early' ? 'provisional, from ' + few(b) : 'of marks') + '</small>'; }
+  function named(col) { return (col.charAt(0) === 'k' ? SKILLS : TOPICS)[col.slice(1) - 1]; }
+  /** The key ideas in a topic or skill, then where marks were lost on the website's exam questions, and why. mid: the middle column; l: [name, box, middle, lost]; unit: what is counted, marks or students; first: the heading over the first count. */
+  function ideaTable(mid, unit, first, l) {
+    var top = Math.max.apply(null, [1].concat(l.map(function (x) { return x[3] ? Math.max(x[3][2], x[3][3], x[3][4]) : 0; })));
+    return '<div class="t-ox"><table class="t-dt t-ls"><thead><tr><td colspan="3"></td><th colspan="4" scope="colgroup">' + unit + ' on website exam questions</th></tr><tr><th>Key idea</th><th>Marks scored</th><th>' + mid + '</th><th><span class="t-wo">' + first + '</span><span class="t-po">' + unit + '</span></th><th>Knowledge</th><th>Application</th><th>Exam technique</th></tr></thead><tbody>' + l.map(function (x) {
+      var n = x[3]; return '<tr><th scope="row">' + idea(x[0]) + '</th><td>' + box(x[1]) + '</td><td>' + x[2] + '</td><td class="t-la">' + (n && n[1] ? n[0] + ' of ' + n[1] : '–') + '</td>' + [2, 3, 4].map(function (i) { return '<td>' + (n && n[1] ? '<span class="t-rz' + (n[i] ? '' : ' t-zr') + '"><i style="width:' + 72 * n[i] / top + 'px"></i><b>' + n[i] + '</b></span>' : '') + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</tbody></table></div>';
+  }
+  /** How much of what was lost has a reason, and who gave it. As percentages, since a question that tests two key ideas is on two rows below. */
+  function reasons(n, of, own, who) { var p = n ? Math.round(100 * own / n) : 0; return [['Lost marks with a reason', of ? Math.round(100 * n / of) + '%' : '–']].concat(n ? [['Reasons chosen by ' + who, p + '%' + (p < 100 ? ' <small>website ' + (100 - p) + '%</small>' : '')]] : []); }
+  function early(l) { return l.some(function (x) { return x[1] && x[1].state === 'early'; }) ? '<ul class="t-key">' + marks(false, true) + '</ul>' : ''; }
+  /** A class against one topic or skill: no names, so it can be on the board. */
+  function avgPop(id, col) {
+    var c = cls(id), a = c.cols[col], all = c.students.length, l = a.ideas.map(function (x) { return [x.n, x.pct === null ? null : { state: x.enough ? 'judged' : 'early', pct: x.pct }, x.tried + ' of ' + all, x.lost]; });
+    pop(c.id, named(col), facts([['Class average', a.pct === null ? '–' : a.pct + '% <small>' + (a.enough ? 'of marks' : 'provisional') + '</small>'], ['Students with a score', a.scores + ' of ' + all], ['Average tried', a.tried + ' of ' + a.total]].concat(reasons(a.given[0], a.given[1], a.given[2], 'students'))) + early(l) + ideaTable('Students tried', 'Students who lost marks', 'Of those tried', l), true);
+  }
   function boxPop(s, col) {
-    var b = s.cols[col], n = +col.slice(1), skill = col.charAt(0) === 'k', name = (skill ? SKILLS : TOPICS)[n - 1], f = [];
+    var b = s.cols[col], name = named(col), f = [];
     if (b.teacher) {
       f.push([esc(b.teacher.name) + (b.teacher.name.indexOf(name) < 0 ? ', ' + name + ' questions' : ''), b.teacher.got + ' of ' + b.teacher.of + ' <small>marks</small>'], ['Marked', date(b.teacher.t)]);
       f.push(['Website since then', b.since.state === 'none' ? 'No work yet' : score(b.since)]);
@@ -1018,7 +1040,9 @@ var TeacherSource = (function () {
     if (b.at && b.from !== 'teacher') f.push(['Newest work', date(b.at)]);
     f.push(['Key ideas tried', b.tried + ' of ' + b.total], ['Confidence', conf(b.conf)]);
     if (b.stretch && b.stretch.of) f.push(['Stretch questions right', b.stretch.got + ' of ' + b.stretch.of]);
-    pop(s.name, name, facts(f) + (b.ideas_.some(function (x) { return x.box.state === 'early'; }) ? '<ul class="t-key">' + marks(false, true) + '</ul>' : '') + '<table class="t-dt"><thead><tr><th>Key idea</th><th>Marks scored</th><th>Confidence</th></tr></thead><tbody>' + b.ideas_.map(function (x) { return '<tr><th scope="row">' + idea(x.n) + '</th><td>' + box(x.box) + '</td><td>' + conf(x.conf) + '</td></tr>'; }).join('') + '</tbody></table>', true);
+    if (b.lost) f = f.concat(reasons(b.lost[2] + b.lost[3] + b.lost[4], b.lost[0], b.lost[5], 'student'));
+    var l = b.ideas_.map(function (x) { return [x.n, x.box, conf(x.conf), x.lost]; });
+    pop(s.name, name, facts(f) + early(l) + ideaTable('Confidence', 'Marks lost', 'All', l), true);
   }
   function openBox(id, col) { if (one && one.id === id) return boxPop(one, col); TeacherSource.student(id, function (s) { if (s) boxPop(s, col); }); }
   function quietPop() {
@@ -1044,6 +1068,7 @@ var TeacherSource = (function () {
     var a = e.target.closest('a[href^="#"]'); if (a && $('.t-tb')) place[at().cls] = $('.t-tb').scrollTop;
     var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
     if (d.sort) { sort = { by: d.sort, up: sort.by === d.sort ? !sort.up : true }; classPage(at().cls); $('.t-tb').scrollTop = 0; $('[data-sort="' + d.sort + '"]').focus(); }
+    else if (d.avg) avgPop(d.cls, d.avg);
     else if (d.col) openBox(d.who, d.col);
     else if (d.act) ({ shut: shut, quiet: quietPop, taught: taughtPop })[d.act]();
   });

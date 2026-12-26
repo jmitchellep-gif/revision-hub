@@ -13,7 +13,7 @@
 <script src="script/Stars.js"></script><script src="script/StarList.js"></script><script src="script/TeacherData.js"></script><script src="script/Code.js"></script><script src="script/TestData.js"></script>
 <script>
 (function () {
-  var Q = new URLSearchParams(location.search), KEY = 'cosmos-hub-demo-5', MOCK = 'P1.4 P1.7 P1.11 P1.17 P2.9 P2.20 P2.8 P3.2 P3.5 P3.12 P4.2 P4.4 P4.11 P5.3 P5.5 P5.15 P6.2 P6.8 P6.12 P7.2 P7.7 P7.14'.split(' ');
+  var Q = new URLSearchParams(location.search), KEY = 'cosmos-hub-demo-6', MOCK = 'P1.4 P1.7 P1.11 P1.17 P2.9 P2.20 P2.8 P3.2 P3.5 P3.12 P4.2 P4.4 P4.11 P5.3 P5.5 P5.15 P6.2 P6.8 P6.12 P7.2 P7.7 P7.14'.split(' ');
   if (Q.has('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} Q.delete('reset'); history.replaceState(null, '', location.pathname + (Q.toString() ? '?' + Q : '')); }
   var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (document.referrer.split(/[?#]/)[0].replace(/index\.html$/, '') === new URL('../', location).href) try { sessionStorage.removeItem('hub-teacher-place'); } catch (e) {}      // from the front page it opens on the first class

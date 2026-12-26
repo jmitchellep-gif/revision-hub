@@ -25,6 +25,7 @@ var TeacherSource = (function () {
       if (r.kind === 'Exam question') { var a = part(), b = part(); r.part = r.got / r.of < .5 && !hard(a) ? b : a; }      // Practical and Exam technique come out a little lower
       else if (COSMOS_STRETCH[r.star]) r.asked = COSMOS_STRETCH[r.star].slice(0, 1 + Math.floor(rnd() * 2)).map(function (q) { return [q, rnd() < r.got / r.of - .15 ? 1 : 0]; });
     });
+    s.lost = {}; s.results.forEach(function (r) { if (r.kind === 'Exam question' && r.got < r.of && rnd() < .75) s.lost[r.part] = { why: ['knowledge', 'application', 'technique'][Math.floor(rnd() * 3)], by: rnd() < .7 ? 'student' : 'site' }; });
     s.exams = Object.keys(by).map(function (k) { return by[k]; });
     LK_SKILL_STARS.forEach(function (k) {
       if (!work.length) return;

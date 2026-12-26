@@ -56,6 +56,10 @@ function testEvents_(student, type, now) {
   });
   done.forEach(function (s) { if (rnd() < 0.7) push(type.away + rnd() * 40, { type: 'result', kind: 'Exam question', star: s.id, part: parts[Math.floor(rnd() * parts.length)], got: mark(3), of: 3, auto: true }); });
   if (type.reach > 0.3) { var when = type.away + 4 + rnd() * 10, at = now - when * D; done.slice(0, 7).forEach(function (s) { push(when, { type: 'result', kind: 'Topic review', star: s.id, part: 'Paper IG-PH-1P-2406 timed', got: mark(5), of: 5, auto: true }); out[out.length - 1].t = at; }); }
+  // why marks were lost, on most exam questions that lost any: chosen by the student, or worked out by the website
+  var lost = [], REASONS = ['knowledge', 'knowledge', 'application', 'application', 'application', 'technique']; rnd = testRandom_(student.email + ' reasons');
+  out.forEach(function (e) { if (e.kind === 'Exam question' && e.got < e.of && rnd() < 0.75) lost.push({ part: e.part, star: e.star, why: REASONS[Math.floor(rnd() * 6)], by: rnd() < 0.7 ? 'student' : 'site' }); });
+  for (var i = 0; i < lost.length; i += 60) push(type.away, { type: 'lost', list: lost.slice(i, i + 60) });
   rnd = far;
   return out.sort(function (a, b) { return a.t - b.t; });
 }

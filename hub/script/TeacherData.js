@@ -183,7 +183,7 @@ if (typeof module !== 'undefined') module.exports = TeacherRules;
    on the Google side and send only the answers. Uses CosmosStars (star-rules.js) and TeacherRules (rules.js).
    lists: {stars: every topic star, core: the 15 core skill stars, parts: exam part id -> skill points (part-skills.js), grades: COSMOS_GRADES, stretch: COSMOS_STRETCH}
    a student: {id, name, cls, route, target, exam: exam date or null, ratings: {point: 1 to 5}, results, core,
-               lessons: [times], exams: [{name, t, got, of, counts}]}   lessons: when each lesson was finished; exams: every school exam and paper, with the paper's real total; counts: false keeps it out of the average grade
+               lessons: [times], exams: [{name, t, got, of, counts}], lost: {exam part id: {why, by}}}   lessons: when each lesson was finished; exams: every school exam and paper, with the paper's real total; counts: false keeps it out of the average grade; lost: why marks were lost, as Code.js keeps it
    results and core are rows as the hub keeps them; a paper (Topic review) carries parts: [[part id, marks, out of]]. docs/teacher-view.md */
 var TeacherData = (function () {
   'use strict';
@@ -204,6 +204,17 @@ var TeacherData = (function () {
     rows.forEach(function (r) { if (QUIZ[r.kind] && r.of && !(last[r.star] && last[r.star].t > r.t)) last[r.star] = r; });
     var q = mean(Object.keys(last).map(function (k) { return 100 * last[k].got / last[k].of; })), c = mean(levels);
     return { conf: c === null ? null : Math.round(c * 20), quiz: q === null ? null : Math.round(q), exam: of < NEED ? null : Math.round(100 * got / of), marks: [got, of] };
+  }
+
+  /** Marks lost on the website's exam questions, from the last try at each: [marks lost, out of, for knowledge, for application, for exam technique, for a reason the student chose].
+      The rest have no reason. Null if no exam question was tried. A school exam has no reasons, so it isn't here. */
+  function lost(rows, said) {
+    var last = {}, out = [0, 0, 0, 0, 0, 0]; rows.forEach(function (r) { if (r.kind === 'Exam question' && r.of && r.part && !(last[r.part] && last[r.part].t > r.t)) last[r.part] = r; });
+    Object.keys(last).forEach(function (p) {
+      var n = last[p].of - last[p].got, x = said && said[p], i = n > 0 && x ? ['knowledge', 'application', 'technique'].indexOf(x.why) : -1;
+      out[0] += n; out[1] += last[p].of; if (i >= 0) { out[2 + i] += n; if (x.by === 'student') out[5] += n; }
+    });
+    return out[1] ? out : null;
   }
 
   /** A core skill's score, from the last three pieces of checked work on each of its key ideas, or more where that is under ten marks. each = key idea -> its rows, and a question on two of them is one row in both. */
@@ -229,8 +240,8 @@ var TeacherData = (function () {
     return out.sort(function (a, b) { return b.t - a.t; }).slice(0, 12);
   }
 
-  /** One student. full adds what the student's own page needs: each key idea, the bars and the latest work. */
-  function student(s, taught, now, lists, full) {
+  /** One student. full adds what the student's own page needs: each key idea, the bars and the latest work. each adds only the key ideas. */
+  function student(s, taught, now, lists, full, each) {
     var stars = lists.stars.filter(function (x) { return !x.route || x.route === s.route; }), res = apart(s.results), core = apart(s.core || []), G = lists.grades[s.route];
     var o = R.student({ id: s.id, name: s.name, cls: s.cls, target: s.target, ratings: s.ratings, results: res.concat(core) }, stars, taught, now), seen = {};
     res.concat(core).forEach(function (r) { seen[r.star] = 1; });      // tried = any result, a teacher's exam included, as on the student's own dashboard
@@ -241,30 +252,31 @@ var TeacherData = (function () {
     var out = { id: s.id, name: s.name, cls: s.cls, route: s.route, target: s.target || null, last: o.last, quiet: o.quiet, weeks: o.weeks, cols: {} };
     var ex = (s.exams || []).filter(function (e) { return e.counts !== false && e.of >= CosmosStars.RULES.graded; });
     out.pct = mean(ex.map(function (e) { return 100 * e.got / e.of; })); out.grade = out.pct === null ? null : grade(G, out.pct); out.graded = ex.length;
-    function col(key, b, ideas, rows, own) {
+    function col(key, b, ideas, rows, own, at) {      // at: key idea -> the rows on it
       b.total = ideas.length; b.tried = ideas.filter(function (x) { return x.tried; }).length; b.old = b.state === 'judged' && now - b.at > OLD * DAY;
       b.conf = mean(ideas.filter(function (x) { return x.conf; }).map(function (x) { return x.conf; }));
-      if (full) { b.ideas_ = ideas; b.bars = bars(rows, own, ideas.filter(function (x) { return x.conf; }).map(function (x) { return x.conf; })); }
+      if (full || each) { b.ideas_ = ideas; b.lost = lost(own, s.lost); ideas.forEach(function (x) { x.lost = lost(at(x.id), s.lost); }); }
+      if (full) { b.bars = bars(rows, own, ideas.filter(function (x) { return x.conf; }).map(function (x) { return x.conf; })); }
       out.cols[key] = b;
     }
     taught.forEach(function (t) {
       var mine = stars.filter(function (x) { return x.t === t; }), on = {}; mine.forEach(function (x) { on[x.id] = 1; });
       var rows = res.filter(function (r) { return on[r.star]; });
-      col('t' + t, o.topics[t], mine.map(function (x) { return { n: x.n, box: o.stars[x.id], conf: o.stars[x.id].level || 0, tried: !!seen[x.id] }; }), rows, rows);
+      col('t' + t, o.topics[t], mine.map(function (x) { return { id: x.id, n: x.n, box: o.stars[x.id], conf: o.stars[x.id].level || 0, tried: !!seen[x.id] }; }), rows, rows, function (id) { return rows.filter(function (r) { return r.star === id; }); });
       if (full) out.cols['t' + t].stretch = CosmosStars.stretch(rows, lists.stretch);
     });
     // A core skill: its own quizzes, and every exam question that tests it. A question counts once for the skill, and once for each of its key ideas that it tests.
     [1, 2, 3, 4].forEach(function (k) {
-      var mine = lists.core.filter(function (x) { return x.skill === k; }), each = {}, done = {}, own = core.filter(function (r) { return mine.some(function (x) { return x.id === r.star; }); });
-      own.forEach(function (r) { (each[r.star] = each[r.star] || []).push(r); });
+      var mine = lists.core.filter(function (x) { return x.skill === k; }), on = {}, done = {}, own = core.filter(function (r) { return mine.some(function (x) { return x.id === r.star; }); });
+      own.forEach(function (r) { (on[r.star] = on[r.star] || []).push(r); });
       res.forEach(function (r) {
         var pts = r.kind === 'Exam question' && lists.parts[r.part], key = r.t + '|' + r.part; if (!pts || done[key]) return; done[key] = 1;
         var hit = mine.filter(function (x) { return x.pts.some(function (p) { return pts.indexOf(p) >= 0; }); }); if (!hit.length) return;
-        own.push(r); hit.forEach(function (x) { (each[x.id] = each[x.id] || []).push(r); });
+        own.push(r); hit.forEach(function (x) { (on[x.id] = on[x.id] || []).push(r); });
       });
-      col('k' + k, skillBox(each, mine.length), mine.map(function (x) {
-        return { n: x.n, box: R.box(each[x.id] || [], false), conf: CosmosStars.rating(x.pts, s.ratings) || 0, tried: !!each[x.id] };
-      }), own, own);
+      col('k' + k, skillBox(on, mine.length), mine.map(function (x) {
+        return { id: x.id, n: x.n, box: R.box(on[x.id] || [], false), conf: CosmosStars.rating(x.pts, s.ratings) || 0, tried: !!on[x.id] };
+      }), own, own, function (id) { return on[id] || []; });
     });
     if (full) {
       var name = {}; lists.stars.concat(lists.core).forEach(function (x) { name[x.id] = x.n; });
@@ -274,15 +286,24 @@ var TeacherData = (function () {
     return out;
   }
 
+  function people(l) { return [0, 1, 2, 3, 4].map(function (i) { return l.filter(function (x) { return x.lost && x.lost[i] > 0; }).length; }); }
+
   /** One class: its students, and the class averages. An average needs at least half the class to have a score. */
   function group(c, students, now, lists) {
-    var l = students.map(function (s) { return student(s, c.taught, now, lists); }), G = lists.grades[c.route], cols = {};
+    var l = students.map(function (s) { return student(s, c.taught, now, lists, false, true); }), G = lists.grades[c.route], cols = {};
     c.taught.map(function (t) { return 't' + t; }).concat(['k1', 'k2', 'k3', 'k4']).forEach(function (k) {
       var b = l.map(function (s) { return s.cols[k]; }), j = b.filter(function (x) { return x.state === 'judged'; }), enough = j.length > 0 && j.length * 2 >= l.length;
       var m = mean((enough ? j : b.filter(function (x) { return x.state !== 'none'; })).map(function (x) { return x.pct; }));      // a provisional average takes in the provisional scores
       var full = b.filter(function (x, i) { return l[i].route === c.route; })[0];
-      cols[k] = { pct: m === null ? null : Math.round(m), scores: j.length, enough: enough, tried: Math.round(mean(b.map(function (x) { return x.tried; })) || 0), total: full ? full.total : 0 };
+      // Each key idea across the class. Lost marks are counted in students, so that one who does far more questions doesn't outweigh the rest: [lost any, tried any, for knowledge, for application, for exam technique]
+      var ideas = !full ? [] : full.ideas_.map(function (x) {
+        var on = b.map(function (y) { return y.ideas_.filter(function (z) { return z.id === x.id; })[0]; }).filter(Boolean), done = on.filter(function (y) { return y.box.state !== 'none'; }), judged = done.filter(function (y) { return y.box.state === 'judged'; });
+        var ok = judged.length > 0 && judged.length * 2 >= l.length, p = mean((ok ? judged : done).map(function (y) { return y.box.pct; }));
+        return { n: x.n, pct: p === null ? null : Math.round(p), enough: ok, tried: on.filter(function (y) { return y.tried; }).length, lost: people(on) };
+      }), any = people(b), given = [0, 0, 0]; b.forEach(function (x) { if (x.lost) { given[0] += x.lost[2] + x.lost[3] + x.lost[4]; given[1] += x.lost[0]; given[2] += x.lost[5]; } });
+      cols[k] = { ideas: ideas, lost: any, given: given, pct: m === null ? null : Math.round(m), scores: j.length, enough: enough, tried: Math.round(mean(b.map(function (x) { return x.tried; })) || 0), total: full ? full.total : 0 };
     });
+    l.forEach(function (s) { Object.keys(s.cols).forEach(function (k) { delete s.cols[k].ideas_; delete s.cols[k].lost; }); });      // the class list stays small
     var pct = mean(l.filter(function (s) { return s.pct !== null && s.route === c.route; }).map(function (s) { return s.pct; })), tg = mean(l.filter(function (s) { return s.target; }).map(function (s) { return s.target; }));
     return { id: c.id, route: c.route, taught: c.taught.slice(), students: l, cols: cols, grade: pct === null ? null : grade(G, pct), target: tg === null ? null : Math.round(tg) };
   }
