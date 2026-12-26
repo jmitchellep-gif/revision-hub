@@ -10,7 +10,7 @@ const { chromium } = require('playwright'), assert = require('assert');
   let who = 'isla';
   const rows = () => p.evaluate(w => (FakeGoogle.beforeCall(), FakeGoogle).sheet('CosmosLog').rows.slice(1).filter(r => r[2].startsWith(w)).map(r => ({ id: r[1], what: r[4], star: r[5] || r[6], part: r[7], got: r[8], of: r[9], level: r[11], more: r[12] })), who);
   const step = async (name, go, n) => { const had = (await rows()).length; await go(); await W(1300); const r = (await rows()).slice(had); console.log('     ' + name + ': ' + JSON.stringify(r.map(x => [x.what, x.star, x.got, x.of, x.level]))); if (n != null) assert.equal(r.length, n, name); return r; };
-  const home = () => f().waitForFunction(() => window.Stu && window.Dash && document.querySelector('#page main'));
+  const home = async () => { await f().waitForFunction(() => window.Stu && window.Dash && document.querySelector('#page main')); await W(150); if (await f().locator('.veil .xy').count()) { await p.keyboard.press('Escape'); await W(100); } };      // the first visit asks which year they're in: left unanswered here
   const enter = async w => { who = w || who; await p.goto(S + 'hub/demo.html?' + (w === 'isla' ? 'reset=1&' : '') + 'as=' + who + '.test@example.test'); await W(2200); await home(); };
   const again = () => enter();                 // the page is closed and opened afresh, so only what the Sheet has comes back
   const wipe = () => ev(() => sessionStorage.clear());
