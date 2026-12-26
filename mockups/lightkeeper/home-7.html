@@ -136,6 +136,9 @@ body{background:#07060a}
 iframe.pad{position:fixed;left:0;top:0;width:100vw;height:100vh;border:0;z-index:0;background:var(--rk-bg3)}
 body.pad .room{background:none}body.pad .room::before,body.pad .stage::before{display:none}
 body.pad-open iframe.pad{z-index:60}
+/* the plaques: long topic names take two lines rather than run into the next plinth */
+body.pad .pl .plq{min-width:0;max-width:60px;white-space:normal;hyphens:manual}
+@media (max-width:600px){iframe.pad{display:none}}
 body.pad .room,body.pad .stage{pointer-events:none}body.pad .stage .hot{pointer-events:auto}
 </style></head><body>
 <div class="room"><div class="stage" id="stage">
@@ -156,7 +159,7 @@ const {esc,ic}=HK;
 const LAUNCHED=/[?&]launched=1/.test(location.search),EARTH=!LAUNCHED&&!/[?&]scene=deck/.test(location.search),DRIVE=(location.search.match(/[?&]drive=(\d)/)||[])[1]||0;
 /* each plinth's own geometry in the scene image: x, top of the bell jar, top of the capital, plaque centre, foot, perspective scale */
 /* Earth (John, 26 Dec): the rocket pad is Home's picture (rocket.html?home=1 underneath, drawn to the same scale); the plinths stand in a row right of the tower */
-const GEO=EARTH?[0,1,2,3,4,5,6,7].map(i=>[830+53*i,540,578,600,628,.78])
+const GEO=EARTH?[0,1,2,3,4,5,6,7].map(i=>[832+62*i,540,578,600,628,1])
  :[[314,428,505,562,638,1.18],[409,428,497,553,618,1.09],[513,428,492,546,604,1.03],[618,428,490,543,597,1],[726,428,490,543,597,1],[832,428,492,546,604,1.03],[936,428,497,553,618,1.09],[1030,428,505,562,638,1.18]];
 const PX=GEO.map(g=>g[0]);
 /* launched but the shutters are still closed: no view through the window yet */
@@ -165,9 +168,9 @@ if(EARTH){document.querySelector(".rm").remove();const k=document.getElementById
  const st=document.getElementById("stage");st.querySelectorAll('[data-door="plan"],[data-door="galaxy"],[data-door="shelf"]').forEach(x=>x.remove());
  /* the pad picture: the rocket (click it for the task list), the tower, a small galaxy in the sky (not clickable), a telescope that opens the Map */
  document.body.insertAdjacentHTML("afterbegin",'<iframe class="pad" id="pad" src="rocket.html?home=1" title="Your rocket on the launch pad"></iframe>');
- st.insertAdjacentHTML("beforeend",`<button class="hot" data-door="galaxy" style="left:1226px;top:520px;width:104px;height:120px" aria-label="Telescope: open the Map"><span class="hl">Map</span></button>`);
+ st.insertAdjacentHTML("beforeend",`<button class="hot" data-door="galaxy" style="left:530px;top:534px;width:96px;height:108px" aria-label="Telescope: open the Map"><span class="hl">Map</span></button>`);
  /* #rocket (from a next step or a link) opens the task list in place */
- const padOpen=()=>{const f=document.getElementById("pad");f.contentWindow.postMessage({rocketOpen:true},location.origin);history.replaceState(null,"",location.pathname+location.search)};
+ const padOpen=()=>{if(innerWidth<=600){location.href="rocket.html";return}const f=document.getElementById("pad");f.contentWindow.postMessage({rocketOpen:true},location.origin);history.replaceState(null,"",location.pathname+location.search)};
  addEventListener("hashchange",()=>{if(location.hash==="#rocket")padOpen()});
  addEventListener("message",e=>{if(e.origin!==location.origin||!e.data)return;const d=e.data;
   if(d.rocketReady){padFit();if(location.hash==="#rocket")padOpen()}
@@ -193,7 +196,10 @@ function fit(){{const rm=document.querySelector(".rm");if(rm)document.querySelec
  if(!EARTH&&S<H/756){const S2=H/756,X2=Math.max(W-1344*S2,lw+24-262*S2);if(X2+1050*S2<=W-8){S=S2;X=X2}}
  /* when zoomed, keep the first plinth clear of the left column (the cabin side may crop) */
  /* Earth: the telescope ends just left of the Demo tab; the rocket then clears the left column */
- if(EARTH)X=W-60-1330*S;const Y=H-756*S;
+ let Y=H-756*S;
+ /* Earth: the ground line sits just above the bottom strip and the rocket's nose just below the top bar; the telescope ends left of the Demo tab */
+ if(EARTH){const sp=document.querySelector(".strip7"),gl=(sp?sp.getBoundingClientRect().top-r.getBoundingClientRect().top:H-128)-2;
+  S=Math.min(1.15,(gl-62)/535,(W-60-lw-40)/770);X=W-60-1300*S;Y=gl-640*S}
  document.getElementById("stage").style.transform=`translate(${X}px,${Y}px) scale(${S})`;STG=[S,X,Y+r.getBoundingClientRect().top];padFit();
  const ui=document.getElementById("ui");ui.style.setProperty("--lw",lw+"px");
  /* the strip sits on the floor between the left column and the lectern */
@@ -205,7 +211,7 @@ function plinths(){document.getElementById("plinths").innerHTML=HK.TOPICS.map((t
   ${full?`<img class="obj" src="img/artefacts/${ART[i]}.png" alt="">`:""}
   ${(()=>{const b=t.total?t.bright/t.total:0;return b?`<span class="glow" style="background:radial-gradient(circle closest-side,var(--plinth-light) 0%,transparent 100%);opacity:${(.3+.7*b).toFixed(2)};transform:translate(-50%,-50%) scale(${(.7+.8*b).toFixed(2)})"></span>`:""})()}
   <span class="ticks">${t.stars.map(s=>`<i style="${s.stage>=2?`background:${s.fading?"var(--fade)":t.hue}`:""}"></i>`).join("").replace(/(<i[^>]*><\/i>){7}/,m=>m+"</span><span class=\"ticks t2\">")}</span>
-  <span class="plq">${esc(t.short==="Radioactivity"?"Radioactivity":t.short)}<small>${t.lit+"/"+t.total}${fd?`<span class="fd" title="${fd} ${fd>1?"stars":"star"} fading"> ${HK.warn}${fd}</span>`:""}</small></span>
+  <span class="plq">${EARTH?esc(t.short).replace(/^(Electri|Magne|Radio|Astro)(.+)$/,"$1&shy;$2"):esc(t.short==="Radioactivity"?"Radioactivity":t.short)}<small>${t.lit+"/"+t.total}${fd?`<span class="fd" title="${fd} ${fd>1?"stars":"star"} fading"> ${HK.warn}${fd}</span>`:""}</small></span>
   ${gems(LABS[i])}
   <span class="hl">${esc(t.n)} · ${t.fog?"not started":t.lit+" of "+t.total+" lit"}${full?" · artefact found":""}${t.bright?" · "+t.bright+" main-sequence":""} · ${gemT(LABS[i])}</span></button>`}).join("")}
 let TAB="progress";try{TAB=localStorage.getItem("lk-home7-tab")||TAB}catch(e){}
@@ -261,7 +267,7 @@ function show(v,t){VIEW=v;const g=document.getElementById("gview"),c=document.ge
  if(v==="galaxy"){g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe src="${LAUNCHED?"map.html":"chart.html"}${t?"#topic-"+t:""}" title="${LAUNCHED?"Your galaxy":"Your star chart"}"></iframe>`}
  g.classList.toggle("open",v==="galaxy");g.classList.toggle("chart",!LAUNCHED);c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(!VIEW)g.innerHTML=""},600)}
 document.addEventListener("click",e=>{const d=e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;if(k==="scope")window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used("scope");
-  if(k==="close"){const f=document.querySelector("#gview iframe");try{if(d.closest("#gview")&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic"){if(EARTH){const i=+d.dataset.t-1,t=HK.TOPICS[i];if(t&&LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact))location.href="artefact.html?a="+ART[i]}else show("galaxy",d.dataset.t)}else if(k==="plan"){if(window.LK_STUDENT&&LK_STUDENT.planURL)location.href=LK_STUDENT.planURL;else HKP.open()}else if(k==="rocket"){if(EARTH)document.getElementById("pad").contentWindow.postMessage({rocketOpen:true},location.origin);else location.href="rocket.html"}return}
+  if(k==="close"){const f=document.querySelector("#gview iframe");try{if(d.closest("#gview")&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic"){if(EARTH){const i=+d.dataset.t-1,t=HK.TOPICS[i];if(t&&LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact))location.href="artefact.html?a="+ART[i]}else show("galaxy",d.dataset.t)}else if(k==="plan"){if(window.LK_STUDENT&&LK_STUDENT.planURL)location.href=LK_STUDENT.planURL;else HKP.open()}else if(k==="rocket"){if(EARTH&&innerWidth>600)document.getElementById("pad").contentWindow.postMessage({rocketOpen:true},location.origin);else location.href="rocket.html"}return}
  const to=e.target.closest("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
  const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-home7-tab",TAB)}catch(x){}render();return}
  const gl=e.target.closest("[data-go]");if(gl){location.href=gl.dataset.go;return}
