@@ -27,6 +27,12 @@ John found it hard to get back to the rocket after doing a check, because Home d
 
 > "if we don't want the galaxy to be clickable, let's just make it a bit smaller."
 
+> "clicking on the rocket itself should be kind of what then displays this kind of information on the side, and then clicking anywhere else removes that information again."
+
+> "clicking on the plinth does a very similar job to clicking on the telescope… Maybe the telescope's the only route to that map."
+
+On the back button: "you have this big image and you've got to find this like small button that's not visibly obvious."
+
 He wants the plinths and the telescope to stay, and the list of first steps not to be always on display.
 
 ## The page
@@ -35,19 +41,23 @@ He wants the plinths and the telescope to stay, and the list of first steps not 
 | --- | --- | --- |
 | Main subject | The rocket on its stand beside the tower. **Start from picture 1**, which John likes | John's direction |
 | Sky | A small galaxy, not clickable, in white and grey only. Before launch the galaxy is never in colour | *Settled* |
-| Telescope | The way to the Map. Its shape must be clear, and easy to point at | *Settled* |
-| Plinths | 8, one for each topic, each holding the artefact the student has found | He wants them. How they are arranged is open |
-| Rocket | Clicking it opens the 15 tasks. There is no separate rocket page | *Our proposal* |
+| Telescope | The only way from the picture to the Map. Its shape must be clear, and easy to point at | *Settled* |
+| Plinths | 8, one for each topic, each holding the artefact the student has found | He wants them. How they are arranged is open. They don't open the Map |
+| Clicking a plinth | An artefact the student has earned opens up close. An empty plinth does nothing | *Our proposal* |
+| Rocket | Clicking it opens the 15 tasks at the side. Clicking anywhere else closes them. The rocket stays in full view while they are open, so the picture needs room at one side | John's direction |
+| Rocket page | Goes, because Home now does its job | *Our proposal* |
 | Next step | One next step with a Start button | *Our proposal* |
 | Progress | Two lines: rocket parts out of 15, and stars lit out of 15 | *Our proposal* |
-| First steps list | Opens only when clicked | John's direction |
+| First steps list | Part of those tasks, so it is never always open | John's direction |
 | After launch | The same layout on board the ship: plinths on the deck, the galaxy through the window | *Our proposal* |
 
 The eight topics, in order: Forces, Electricity, Waves, Energy, Matter, Magnetism, Radioactivity, Astrophysics.
 
 ## What to send
 
-**First, one flat picture of the whole page** at 1280 × 700, with the next step and the progress lines in place, and a few lines on why it works. Stop there until John has seen it. Then the layers.
+**First, one flat picture of the whole page** at 1280 × 700, with the next step and the progress lines in place. **Second, the same page with the rocket clicked** and the 15 tasks open at the side. Add a few lines on why it works. Stop there until John has seen it. Then the layers.
+
+**The back button.** Design one clear back button for every page that is one full picture, such as the Map, the star chart, the ship's deck and an artefact up close. Students must find it at once, on a dark picture or a bright one. It has the same place, look and size everywhere, says where it goes, and works on a phone. Show it on two very different pictures. Today's is the small "Back to Earth" at the top left of picture 1. If your look and feel design (job 3) needs it to change, change it in both.
 
 **The layers.** The rocket is built one part at a time and its fuel tank fills, so one flat picture can't work. Our code puts these on top of each other:
 
