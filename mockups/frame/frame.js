@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var R = document.documentElement, $ = function (s) { return document.querySelector(s); }, dash = $('#dash'), work = $('#work'), rail = $('#rail');
-  var ROOT = new URL('../', location.href).href, DASH = ROOT + 'student/dashboard.html', q = new URLSearchParams(location.search).get('as');
+  var ROOT = new URL('../', location.href).href, DASH = ROOT + 'student/dashboard.html', QUICK = window.COSMOS_QUICK, OPEN = QUICK ? ROOT + QUICK.page : DASH, q = new URLSearchParams(location.search).get('as');
   var css = '', at = 'home', from = 'map', origin = null, shown = dash, timer = {}, eyes = new WeakMap();
   function I(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
   var MENU = [['home', 'Home', '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'], ['map', 'Map', '<path d="M12 12a2 2 0 1 0 .1 0M12 7c5-1 8 3 7 7M12 17c-5 1-8-3-7-7M8 5c4-3 10-2 13 3M16 19c-4 3-10 2-13-3"/>'], ['exams', 'Exams', '<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>'],
@@ -42,7 +42,7 @@
     var old = win(shown); if (old && old.LKT && old.LKT.close && old.document.body && old.document.body.classList.contains('lt-open')) old.LKT.close();
     if (old && old.document) hush(old); unover(); at = p;
     if (p[0] !== '~') {
-      var w = win(dash); if (w && w.location.href.indexOf(DASH) === 0) { if ((w.location.hash.slice(1) || 'home') !== p) w.location.replace(w.location.href.split('#')[0] + '#' + p); } else dash.src = DASH + (q ? '?as=' + q : '') + '#' + p;
+      var w = win(dash); if (w && w.location.href.indexOf(DASH) === 0) { if ((w.location.hash.slice(1) || 'home') !== p) w.location.replace(w.location.href.split('#')[0] + '#' + p); } else dash.src = OPEN + (q ? '?as=' + q : '') + '#' + p;
       front(dash);
     } else {
       var url = ROOT + p.slice(1), ww = win(work);
@@ -79,7 +79,7 @@
     if (f === work && w.location.href.indexOf(DASH) === 0) { var home = placeOf(w.location.href); w.location.replace('about:blank'); history.replaceState(null, '', '#' + home); return show(home); }      // a page in here sent itself to the dashboard, which is already open
     d.fr = true; var s = d.createElement('style'); s.textContent = css; d.head.appendChild(s); d.documentElement.classList.add('in-frame', 'fr-' + (f === dash ? 'dash' : (/\/(topic|skills|sims|questions)\//.exec(w.location.pathname) || [0, 'story'])[1]));
     function ready() {
-      story(); if (f === work && !dash.getAttribute('src')) { hunt(dash); dash.src = DASH + (q ? '?as=' + q : '') + '#home'; } if (f === work && at[0] === '~') { follow(placeOf(w.location.href) || at); front(work); } if (f === dash) mapKeys(d); mark(f); dim(f);
+      story(); if (f === work && !dash.getAttribute('src')) { hunt(dash); dash.src = OPEN + (q ? '?as=' + q : '') + '#home'; } if (f === work && at[0] === '~') { follow(placeOf(w.location.href) || at); front(work); } if (f === dash) mapKeys(d); mark(f); dim(f);
       if (d.body) { var o = new w.MutationObserver(function () { if (due) return; due = setTimeout(function () { due = 0; dim(f); }, 30); }), due = 0; o.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open', 'hidden'] }); eyes.set(d, o); }
     }
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
@@ -154,5 +154,21 @@
   addEventListener('popstate', function (e) { var p = here(); from = (e.state || {}).from || 'map'; origin = (e.state || {}).origin || null; if (p === 'home') story(false); else if (/home-7\.html/.test(p)) story(true); if (p !== at) show(p); });
 
   story();
-  fetch('inside.css').then(function (r) { return r.text(); }).then(function (t) { css = t; if (!story() && /home-7\.html/.test(here())) history.replaceState(null, '', '#home'); var p = here(); from = (history.state || {}).from || 'map'; origin = (history.state || {}).origin || null; if (p[0] !== '~') hunt(dash); at = ''; show(p); });
+  (QUICK ? { then: function (f) { f(QUICK.css); } } : fetch('inside.css').then(function (r) { return r.text(); })).then(function (t) { css = t; if (!story() && /home-7\.html/.test(here())) history.replaceState(null, '', '#home'); var p = here(); from = (history.state || {}).from || 'map'; origin = (history.state || {}).origin || null; if (p[0] !== '~') hunt(dash); at = ''; show(p); });
+
+  /* ---- files kept on this computer (tools/quick/worker.js): a new version is used at once if nothing has been touched yet, otherwise the next time the website opens ---- */
+  if (QUICK && 'serviceWorker' in navigator) (function () {
+    var sw = navigator.serviceWorker, had = sw.controller, asked = false, stale = false, KEY = 'cosmos-switched';
+    function untouched() { return !(navigator.userActivation && navigator.userActivation.hasBeenActive); }
+    function take(r) { if (!r.waiting || !had || !untouched() || Date.now() - (sessionStorage.getItem(KEY) || 0) < 15000) return; asked = true; r.waiting.postMessage('switch'); }
+    sw.addEventListener('controllerchange', function () { if (!had) return; if (asked && untouched()) { sessionStorage.setItem(KEY, Date.now()); location.reload(); } else stale = true; });
+    rail.addEventListener('click', function (e) { var a = e.target.closest('a[data-p]'); if (stale && a) { e.preventDefault(); e.stopImmediatePropagation(); location.hash = a.dataset.p; location.reload(); } }, true);      // another tab has moved on to a newer version
+    function begin() {
+      sw.register(new URL('../../sw.js', location.href), { updateViaCache: 'none' }).then(function (r) {
+        take(r); r.addEventListener('updatefound', function () { var n = r.installing; n.addEventListener('statechange', function () { if (n.state === 'installed') take(r); }); });
+        var net = navigator.connection || {}; if (!net.saveData && !/2g|3g/.test(net.effectiveType || '')) sw.ready.then(function (r) { setTimeout(function () { r.active.postMessage('soon'); }, 1500); });
+      }).catch(function () {});      // blocked here (a private window, or inside another website): everything works without it
+    }
+    if (had) begin(); else (function wait() { var w = win(dash); if (w && w.Later && w.Later.here()) begin(); else setTimeout(wait, 300); })();      // the first visit: only after the website itself has arrived
+  })();
 })();

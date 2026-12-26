@@ -1,0 +1,42 @@
+# After every push to main, makes the quick version of the one-menu site again (tools/quick/build.js) and commits it if anything changed,
+# so nobody has to remember to. The commit made here doesn't start this again.
+name: Quick build
+on:
+  push:
+    branches: [main, claude/quick-build]
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: quick-build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --prefix "$RUNNER_TEMP/es" --ignore-scripts --no-audit --no-fund esbuild@0.28.2
+      - name: Build, commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ESBUILD: ${{ runner.temp }}/es/node_modules/esbuild
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3 4; do
+            node tools/quick/build.js
+            git add -A sw.js quick-files.json mockups/frame/index.html mockups/student/fast*
+            if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+            git commit -qm "Quick version of the site made again"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
+              # a push made by a workflow doesn't start GitHub Pages by itself
+              if [ "$GITHUB_REF_NAME" = main ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
+              exit 0
+            fi
+            # somebody else pushed meanwhile: start again from their version
+            git fetch -q origin "$GITHUB_REF_NAME"; git reset -q --hard FETCH_HEAD
+          done
+          exit 1
