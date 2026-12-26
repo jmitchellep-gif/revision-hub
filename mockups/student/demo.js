@@ -52,7 +52,7 @@ window.StudentDemo = (function () {
   function weekday(t) { var d = new Date(t + 8 * 3600000).getUTCDay(); return t - (d === 0 ? 2 : d === 6 ? 1 : 0) * DAY; }
 
   function build(id, stars, now) {
-    var w = WHO[id], out = { id: id, name: w.name, target: w.target, results: [], ratings: {}, skillRatings: {}, test: null }, seen = {};
+    var w = WHO[id], out = { id: id, name: w.name, target: w.target, examYear: w.target ? 2027 : null, results: [], ratings: {}, skillRatings: {}, test: null }, seen = {};
     Object.keys(window.SKILL_POINTS || {}).forEach(function (p) { var l = (SKILL_RATINGS[id] || [])[p.charAt(1) - 1] || []; if (l.length) out.skillRatings[p] = l[(p.slice(3) - 1) % l.length]; });
     function add(star, ago, kind, got, of, more) {
       var r = { id: 'd' + out.results.length, star: star, t: now - ago * DAY, kind: kind, got: got, of: of, auto: kind !== 'Teacher exam' };

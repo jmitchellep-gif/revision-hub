@@ -150,9 +150,9 @@ window.Dash = (function () {
   /* The 15 core skill stars, K1 to K15 (LK_SKILL_STARS), follow the same rules as the key ideas (John, 24 Dec). Their checks are done on the skills pages,
      which save them for the browser, each with the student's id. COSMOS_SKILL_READY lists the ones with a check to do. */
   var CORE = {}; LK_SKILL_STARS.forEach(function (s) { CORE[s.id] = s; });
-  function coreRows() { var l = get('lk-skills-results'); return (S.base.core || []).concat(Array.isArray(l) ? l : []).filter(function (r) { return CORE[r.star] && r.kind === 'Star check' && r.who === S.id && r.of; }).sort(function (a, b) { return a.t - b.t; }); }
+  function coreRows() { var l = get('lk-skills-results'); return (S.base.core || []).concat(Array.isArray(l) ? l : []).filter(function (r) { return CORE[r.star] && (r.kind === 'Star check' || r.kind === CosmosStars.DIAGNOSTIC) && r.who === S.id && r.of; }).sort(function (a, b) { return a.t - b.t; }); }
   function skillChecks(k) { return coreRows().filter(function (r) { return r.star === k; }); }
-  function coreLife() { return CosmosStars.all(LK_SKILL_STARS, coreRows(), S.mine.skillRatings, S.target(), Date.now(), S.base.exam || null); }
+  function coreLife() { return CosmosStars.all(LK_SKILL_STARS, coreRows(), S.mine.skillRatings, S.target(), Date.now(), S.examDate()); }
   function coreUrl(k, check) { return (window.COSMOS_SKILL_READY || []).indexOf(k) < 0 ? '' : '../lightkeeper/skills/index.html?who=' + S.id + '#star/' + k + (check ? '/check' : ''); }
   /** The core skill to do next out of some: a review that is due, then the lowest check, then the first not tried, out of those with a check to do. learn: start with its lesson. */
   function corePick(ideas) {

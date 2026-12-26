@@ -191,6 +191,17 @@ window.Pages = (function () {
       (ask ? '<p class="tgq" role="alert"><b>' + (low ? 'Lower' : 'Raise') + ' your target from ' + now + ' to ' + to + '?</b> ' + (low ? 'Your questions will start easier, but the exam won\u2019t be any easier. Your teacher will see that you lowered it.' : 'Your questions will start harder.') + '</p>' : ''),
       ask ? '<button class="quiet" data-act="shut">Keep ' + now + '</button><button class="blue" data-act="target-set" data-g="' + to + '">' + (low ? 'Lower to ' : 'Raise to ') + to + '</button>' : '');
   }
+  /** The summer a student sits their exams (John, 26 Dec), kept as it is picked. first: asked on a new student's first visit, and the target grade follows. */
+  var first = false;
+  function yearPop() {
+    var now = S.mine.examYear, p = S.examPapers().filter(function (e) { return e.id === '1P'; })[0], w = S.examWait();
+    pop('What year are you in?', '<div class="grades xy" role="radiogroup" aria-label="Exam year">' + S.examYears().map(function (y) { return '<button role="radio" data-year="' + y + '" aria-checked="' + (y === now) + '"><b>' + S.yearGroup(y) + '</b><span>Exams in summer ' + y + '</span></button>'; }).join('') + '</div>' +
+      '<p class="xtl" role="status">' + (!now || !w ? '&nbsp;' : p ? 'Paper 1P is on ' + S.date(Date.parse(p.date + 'T12:00:00+08:00')) + ', ' + w + ' away' : w.charAt(0).toUpperCase() + w.slice(1) + ' away') + '</p>');
+  }
+  function welcome() {
+    if (!window.Dash || S.mine.examYear || S.mine.asked || window.COSMOS_HUB && (S.base.examYear === undefined || COSMOS_HUB.readOnly === true) || !/^#?(home)?$/.test(location.hash.replace('#', '')) || $('.veil')) return;
+    S.mine.asked = 1; S.save(); yearPop(); first = true;
+  }
   var EXTRA = [0, 25, 50];
   function extraLine(pct) { var m = (window.COSMOS_PAPERS || [{ marks: 36 }])[0].marks; return 'A ' + m + '-mark paper: ' + S.paperMins(m, pct) + ' minutes'; }
   function extraPop(other) {
@@ -210,7 +221,7 @@ window.Pages = (function () {
   }
   function menu(b, inner) { var was = b.getAttribute('aria-expanded') === 'true'; shut(); if (was) return; back = b; b.setAttribute('aria-expanded', 'true'); b.insertAdjacentHTML('afterend', '<div class="menu">' + inner + '</div>'); $('.menu a,.menu button').focus(); }
   function meMenu(b) {
-    menu(b, '<button data-act="target"><span>Target grade</span><b>' + (S.mine.target || '–') + '</b></button><button data-act="extra"><span>Extra time</span><b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button>' + (window.Dash ? Dash.course() : '<button data-act="story" role="switch" aria-checked="' + S.story() + '"><span>Story</span><span class="sw"></span></button>') + (window.StudentSchool ? '<a href="#school"><span>Covered in school</span></a>' : '') + (window.HowItWorks ? '<a href="#how"><span>How it works</span></a>' : '') + (window.COSMOS_HUB ? '' : '<p>Demo students</p>' +
+    menu(b, '<button data-act="target"><span>Target grade</span><b>' + (S.mine.target || '–') + '</b></button>' + (window.Dash ? '<button data-act="examyear"><span>Exams</span><b>' + (S.mine.examYear ? 'Summer ' + S.mine.examYear : '–') + '</b></button>' : '') + '<button data-act="extra"><span>Extra time</span><b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button>' + (window.Dash ? Dash.course() : '<button data-act="story" role="switch" aria-checked="' + S.story() + '"><span>Story</span><span class="sw"></span></button>') + (window.StudentSchool ? '<a href="#school"><span>Covered in school</span></a>' : '') + (window.HowItWorks ? '<a href="#how"><span>How it works</span></a>' : '') + (window.COSMOS_HUB ? '' : '<p>Demo students</p>' +
       StudentDemo.ORDER.map(function (k) { var w = StudentDemo.WHO[k]; return '<button data-who="' + k + '"' + (k === S.id ? ' aria-current="true"' : '') + '><span>' + w.name + '</span><small>' + w.label + '</small></button>'; }).join('') + '<button data-act="reset"><span>Start ' + S.who + ' again</span></button><a href="../../index.html"><span>Front page</span></a>'));
   }
 
@@ -252,6 +263,7 @@ window.Pages = (function () {
       b.closest('.rate').querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
     if (d.step) { S.mine.open = { star: d.star, step: b.getAttribute('aria-expanded') === 'true' ? '' : d.step }; S.save(); draw(); var f = document.querySelector('[data-step=' + d.step + ']'); if (f) f.focus({ preventScroll: true }); return; }
     if (d.grade) { if (S.mine.target) targetPop(+d.grade); else { S.mine.target = +d.grade; S.save(); targetPop(); } return; }
+    if (d.year) { var f1 = first; S.setExamYear(+d.year); if (window.Plan && Plan.newYear) Plan.newYear(); yearPop(); first = f1; return; }
     if (d.extra) { if (d.extra !== 'other') S.setExtra(+d.extra); extraPop(d.extra === 'other'); return; }
     if (d.who) { S.setWho(d.who); return again('#home'); }
     if (act === 'resume') { Run.resume(true, true); if (location.hash === '#run') draw(); else location.hash = '#run'; }
@@ -263,10 +275,12 @@ window.Pages = (function () {
     if (act === 'nav') menu(b, $('.nav').innerHTML);
     if (act === 'target') targetPop();
     if (act === 'target-set') { S.mine.target = +d.g; S.save(); shutDraw(); return; }
+    if (act === 'examyear') { first = false; yearPop(); }
     if (act === 'extra') extraPop();
     if (act === 'results') resultsPop(d.star);
     if (act === 'story') { S.setStory(!S.story()); again(location.hash); }
     if (act === 'reset') { S.reset(); again('#home'); }
+    if (act === 'shut' && first) { first = false; if (!S.mine.target) return targetPop(); }
     if (act === 'shut' && (!$('#xtp') || extraTyped(true))) shutDraw();
     if (act === 'fold') { var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.parentNode.classList.toggle('open', o); }
   });
@@ -284,6 +298,6 @@ window.Pages = (function () {
   addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
   addEventListener('storage', function (e) { if (e.key === 'lk-papers' && /^#exams/.test(location.hash) && !$('.veil,.menu')) draw(); });     // a paper finished in another tab
   addEventListener('hashchange', function () { shut(); draw(); var h = $('#page h1'); if (h && !/^#how\/./.test(location.hash)) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });
-  document.addEventListener('DOMContentLoaded', draw);
+  document.addEventListener('DOMContentLoaded', function () { draw(); welcome(); });
   return { draw: draw, lab: lab, pop: pop, shut: shut, rate: rate, scene: scene, head: head, LEVELS: LV };
 })();

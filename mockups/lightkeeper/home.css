@@ -161,6 +161,7 @@ svg text{font-family:var(--font-body)}
 .lkp-k{width:110px;flex:none;font-weight:700;color:var(--mut);font-size:14px}.lkp-v{font-size:15px}
 .lkp-in{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--edge2);background:rgba(255,255,255,.05);color:var(--ink);font:600 16px var(--font-body);padding:0 12px}
 .lkp-seg{display:flex}.lkp-seg button small{font-weight:600;opacity:.8}.lkp-seg button[aria-checked=true]{background:var(--sel);color:#fff}
+@media(max-width:560px){.lkp-row{flex-wrap:wrap;gap:4px 14px;flex-shrink:0;padding:8px 0}.lkp .lkp-b{overflow-y:auto}.lkp-row .lkp-k{flex:0 0 100%}.lkp-seg button{flex-wrap:wrap;column-gap:6px}}
 .lkp-cap{display:block;margin-top:4px}.lkp-tg{display:flex;flex-direction:column}.lkp-big{font:800 30px var(--font-head);line-height:1}
 .lkp-story{min-height:44px}
 .lkp-ex{display:flex;flex-direction:column;gap:4px}.lkp-lead{font-size:16px;line-height:1.45;margin:2px 0 6px}

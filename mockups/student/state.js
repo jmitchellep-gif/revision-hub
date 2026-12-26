@@ -33,11 +33,33 @@ window.Stu = (function () {
     mine.extra = pct; var p = profile(); p.extra = pct > 0; if (pct) p.extraPct = pct; else if (p.who !== id) delete p.extraPct; p.who = id;
     try { localStorage.setItem('lk-profile', JSON.stringify(p)); } catch (e) {}
   }
+  /* The year a student sits their exams, asked at sign-up and changed from their menu (John, 26 Dec: "it could also be year 10, year 9"). A summer, such
+     as 2028, or null. lk-profile keeps it as examYear, beside the target. Signed in while the hub can't keep it yet, it is as it was before: the
+     year of the Sheet's exam date, or 2027.
+     SUMMERS holds the science papers' dates, written down only here, from Pearson's final International GCSE summer 2027 timetable, checked 22 Dec 2026:
+     https://qualifications.pearson.com/content/dam/pdf/Support/Examination-timetables-for-Edexcel-International-GCSE/int-gcse-summer-2027-final.pdf
+     Add a year when its final timetable is out. */
+  var SUMMERS = { 2027: [['1B', '2027-05-11'], ['1C', '2027-05-18', 'Afternoon'], ['1P', '2027-05-25'], ['2B', '2027-06-10'], ['2C', '2027-06-15'], ['2P', '2027-06-18']] };
+  function examYear() { return mine.examYear || (window.COSMOS_HUB && base.examYear === undefined ? base.exam ? new Date(base.exam).getFullYear() : 2027 : null); }
+  function examYears() { var n = new Date(), y = n.getFullYear() + (n.getMonth() > 5 ? 1 : 0), l = [y, y + 1, y + 2]; if (mine.examYear && l.indexOf(mine.examYear) < 0) l.unshift(mine.examYear); return l; }
+  /** The school year someone sitting exams in the summer of y is in today: "Year 11" from the September before. Only y is kept, so it moves up by itself (John, 26 Dec). */
+  function yearGroup(y) { var n = new Date(); return 'Year ' + (11 - y + n.getFullYear() + (n.getMonth() > 7 ? 1 : 0)); }
+  /** That summer's science papers with their dates, or none if they aren't out yet. The second papers are for the separate sciences only. */
+  function examPapers() { return (SUMMERS[examYear()] || []).filter(function (e) { return e[0].charAt(0) === '1' || LK_ROUTE === '4PH1'; }).map(function (e) { return { id: e[0], date: e[1], at: e[2] || 'Morning' }; }); }
+  /** How long until Paper 1P, or until the middle of May when that year has no dates yet: "21 weeks". Nothing once it has gone or if there is no year. */
+  function examWait() {
+    var y = examYear(), p = examPapers().filter(function (e) { return e.id === '1P'; })[0], a = (p ? p.date : y + '-05-15').split('-'), n = new Date(), d = Math.round((Date.UTC(a[0], a[1] - 1, a[2]) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
+    return !y || d < 1 ? '' : d < 22 ? d + (d === 1 ? ' day' : ' days') : p && d < 365 ? Math.round(d / 7) + ' weeks' : 'about ' + Math.round(d / 30.44) + ' months';
+  }
+  function keepYear() { var p = profile(); if (p.who !== id) return; if (mine.examYear) p.examYear = mine.examYear; else delete p.examYear; try { localStorage.setItem('lk-profile', JSON.stringify(p)); } catch (e) {} }
+  /** The Sheet's exam date, unless the student sits their exams in another year. */
+  function examDate() { return base.exam && (!mine.examYear || new Date(base.exam).getFullYear() === mine.examYear) ? base.exam : null; }
   var before = profile().who || id;     // whose work the exam pages were last doing
   (function () {
     var p = profile(), pct = p.extra ? +p.extraPct || 25 : 0, o = p.who && p.who !== id && get('cs-' + p.who, null);
     if (o) { o.extra = pct; set('cs-' + p.who, o); }
-    setExtra(p.who === id ? pct : mine.extra || 0); set('cs-' + id, mine);
+    mine.examYear = p.who === id && p.examYear || mine.examYear || base.examYear || null;
+    setExtra(p.who === id ? pct : mine.extra || 0); keepYear(); set('cs-' + id, mine);
   })();
 
   var by = {}; STARS.forEach(function (s) { by[s.id] = s; });
@@ -48,7 +70,7 @@ window.Stu = (function () {
   function results() { var l = base.results.concat(mine.results); return LK_ROUTE === '4SD0' ? l.filter(function (r) { return !/-2P-/.test(r.part || ''); }) : l; }
   function target() { return mine.target || 6; }
   var fresh = null;
-  function life() { return fresh || (fresh = CosmosStars.all(STARS, results(), mine.ratings, target(), Date.now(), base.exam || null)); }
+  function life() { return fresh || (fresh = CosmosStars.all(STARS, results(), mine.ratings, target(), Date.now(), examDate())); }
   function sum(l) { var g = 0, o = 0; l.forEach(function (r) { g += r.got; o += r.of; }); return { got: g, of: o, pct: o ? Math.round(100 * g / o) : null }; }
   function onStar(s) { return results().filter(function (r) { return r.star === s; }).sort(function (a, b) { return a.t - b.t; }); }
   function starsOf(t) { return STARS.filter(function (s) { return s.t === t; }); }
@@ -225,7 +247,8 @@ window.Stu = (function () {
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
     save: save, life: life, latest: latest, lastCheck: lastCheck, lastQuiz: lastQuiz, lastTest: lastTest, offer: offer, then: then, stretch: stretch, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
+    examYear: examYear, examYears: examYears, yearGroup: yearGroup, examPapers: examPapers, examWait: examWait, examDate: examDate, setExamYear: function (y) { mine.examYear = y; keepYear(); save(); },
     learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, begin: begin, improve: improve, checkLength: checkLength, lab: lab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, sittings: sittings, minutes: minutes, paperMins: paperMins, load: load, LEARN: LEARN,
-    setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); localStorage.removeItem('cs-run-' + id); localStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
+    setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); mine.examYear = null; keepYear(); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); localStorage.removeItem('cs-run-' + id); localStorage.removeItem('cs-run-' + id + '-kept'); } catch (e) {} }
   };
 })();
