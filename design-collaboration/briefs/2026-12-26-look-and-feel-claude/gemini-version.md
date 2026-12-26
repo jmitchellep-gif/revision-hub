@@ -39,7 +39,7 @@ An outside reviewer said on 26 Dec that it "feels like three websites":
 | **D** | The same exam question, marking | The answer, circuit and mark scheme in view together |
 | **E** | One journey in six small frames | Home, a topic on the Map, a lesson, a quiz inside a lab, the quiz result, and Home in story mode. What stays still, what moves and what the student's eye follows |
 
-**Notes, one page at most:** the idea in one sentence; the menu's exact items, with story mode off and on; what each move between pages does; how A and C rearrange on a phone 390 wide; what you would remove; and where you disagree with us.
+**Notes, one page at most:** the idea in one sentence; the menu's exact items, with story mode off and on, and what opens under Exams; what each move between pages does; how A and C rearrange on a phone 390 wide; what you would remove; and where you disagree with us.
 
 If you can't make all five, send A, D and E first.
 
@@ -79,7 +79,16 @@ After John chooses, round 2 covers the phone pages, the other question types and
 
 **One quiz design** has to hold every question type the website has: choose one, choose several, one answer in each column, choose an answer and then its reason, type a number with a unit, type a word, put in order, spot the error in a worked solution, and nuclear equations. Some have a diagram or graph as wide as the question. Checks are 5, 10 or 15 questions long. In a lab the simulation's own picture is sometimes part of the question.
 
-**One menu** has to work on every page, labs and story mode included. Today's items: Home, Map, Exams, Resources, Plan, Confidence, My results, then Feedback, Tools, the Story switch and the student's name. Story mode also has Collection and the rocket. You may group or rename items, and say why. Two of John's decisions stand:
+**One menu** has to work on every page, labs and story mode included. It must fit on one line at 1280 wide, and at 1180.
+
+- **Today:** Home, Map, Exams, Resources, Plan, Confidence, My results, then Feedback, Tools, the Story switch and the student's name. Story mode also has Collection and the rocket.
+- **New (John, 26 Dec): exam information.** The dates of the student's exams, how many papers and marks there are, what to bring, what is given to them, what they do and don't need to know, and what is likely to come up. John would call the heading "Your exam" or just "Exams".
+- **New (John, 26 Dec): About.** A guide to using the website, and why it is built this way, for students and teachers. It doesn't open on arrival.
+- **John doesn't want too many buttons.** Today's list plus two is already too long, so group, rename or move items, and say why.
+
+Exam information and exam practice must not look like two rival "Exams" pages. Today's Exams page has three parts: Do questions, Make a test and Past papers. Show where the information goes, so that a student can find both "When is my exam?" and "Give me exam questions" without thinking.
+
+Two of John's decisions stand:
 
 - Quiz and Learn stay inside each topic, not in the menu (24 Dec).
 - The Story switch stays easy to reach.
@@ -117,6 +126,7 @@ After John chooses, round 2 covers the phone pages, the other question types and
 - Use the light quiz everywhere, labs included, and retire the older dark page.
 - Keep one slim menu bar on every page. Hide the topic list while an exam question is open, and give the question the full width.
 - Shrink the menu to a way out and the tools during a quiz or a paper.
+- One Exams heading with four parts: Your exam, Do questions, Make a test and Past papers. About goes in the menu under the student's name, or beside Feedback. Confidence could move inside My results, which leaves six main headings: Home, Map, Exams, Resources, Plan and My results.
 - Weakness we can see in our own quiz: it is tidy but plain, and it doesn't look as if it belongs to the same place as the Map.
 
 ## Sending back
