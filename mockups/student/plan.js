@@ -88,9 +88,9 @@ window.Plan = (function () {
   function kind(s) { return s.again ? 'Go back over' : NEW && s.k === 'lab' && s.star ? 'Simulation and quiz' : KIND[s.k][0]; }
   function tested(k) { return k === 'check' || k === 'review' || k === 'mixed'; }
   function item(t) {
-    var s = t.star, k = t.kind === 'confirm' ? 'check' : t.kind, n = t.name || (k === 'lab' && s ? t.title : k === 'improve' ? S.point(t.run.pt) : s ? S.name(s) : S.TOPICS[t.t]);
+    var s = t.star, k = t.kind === 'confirm' ? 'check' : t.kind, n = t.name || (k === 'lab' && s && !NEW ? t.title : k === 'improve' ? S.point(t.run.pt) : s ? S.name(s) : S.TOPICS[t.t]);
     var m = t.m || (k === 'check' || k === 'review' ? S.checkLength(s) : k === 'learn' ? 2 * S.by[s].pts.length + 1 : k === 'rate' ? 2 : k === 'exam' ? 10 : k === 'lab' ? 15 : 5);
-    return { k: k, star: s, t: s ? S.by[s].t : t.t || 0, m: m, title: k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : t.title, name: n, why: t.why, run: t.run, href: t.href, key: k + (k === 'improve' ? t.run.pt : s || t.t || '') };
+    return { k: k, star: s, t: s ? S.by[s].t : t.t || 0, m: m, title: k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : t.title, name: n, why: NEW && k === 'lab' && s ? t.title + ', with ' + S.RULES.check + ' questions under Check' : t.why, run: t.run, href: t.href, key: k + (k === 'improve' ? t.run.pt : s || t.t || '') };
   }
   function result(s) { var r = S.latest(s); return r.state === 'judged' ? 'Your latest result is ' + r.pct + '%' : r.state === 'early' ? r.answers + (r.answers === 1 ? ' answer' : ' answers') + ' so far' : 'No results yet'; }
   /* How a session is made: ChatGPT's session guidance, 23 Dec (design-collaboration/briefs/2026-12-23-session-guidance-chatgpt.md).
@@ -248,7 +248,7 @@ window.Plan = (function () {
   /** Keep a whole new version of today's plan, from the dashboard's Edit plan. */
   function keep(seq, say, t) { keep1(say); if (t != null && t !== topicNow()) putTopic(t); S.mine.own = { day: iso(midnight()), len: length(), n: S.mine.results.length, t: topicNow(), at: Date.now(), seq: tidy(seq) }; S.save(); redraw(); toast(say, true); }
   /** A step in words, for the one line that says what changed. */
-  function said(s) { return s.again ? 'going back over ' + s.name : s.k === 'rest' ? 'the break' : ({ check: 'the quiz on ', review: 'the review of ', mixed: 'the review of ', learn: 'the lesson on ', improve: 'work on ', paper: 'the timed test, ', practise: 'practice on ', rate: 'rating ', diagnostic: 'the diagnostic test on ', lab: 'the ', exam: 'exam questions on ' }[s.k] || '') + s.name; }
+  function said(s) { return s.again ? 'going back over ' + s.name : s.k === 'rest' ? 'the break' : ({ check: 'the quiz on ', review: 'the review of ', mixed: 'the review of ', learn: 'the lesson on ', improve: 'work on ', paper: 'the timed test, ', practise: 'practice on ', rate: 'rating ', diagnostic: 'the diagnostic test on ', lab: s.star ? 'the simulation and quiz on ' : 'the ', exam: 'exam questions on ' }[s.k] || '') + s.name; }
   function total(seq) { return seq.reduce(function (n, s) { return n + s.m; }, 0); }
   /** Change today's plan. Breaks that no longer sit between two steps go. */
   function edit(say, fn) {
@@ -341,7 +341,7 @@ window.Plan = (function () {
   /** The result page asks this once for each finished set: was it the session's step? */
   function after(r) {
     var g = live(), s = g && step(g); if (!s || g.seen === r.t || r.t < g.t0) return; g.seen = r.t;
-    if (s.run && r.type === s.run.type && (r.star || '') === (s.run.star || '') && (r.pt || '') === (s.run.pt || '') && (s.k !== 'diagnostic' || r.topic === s.run.t)) { g.did.push({ k: s.k, star: s.star, stars: s.run.stars, name: s.name, again: s.again, got: r.got, of: r.of }); g.i++; adapt(g, s, r); }
+    if (s.run && r.type === s.run.type && (r.star || '') === (s.run.star || '') && (r.pt || '') === (s.run.pt || '') && (s.k !== 'diagnostic' || r.topic === s.run.t)) { g.did.push({ k: s.k, star: s.star, stars: s.run.stars, name: s.name, again: s.again, got: r.got, of: r.of }); g.i++; if (s.k === 'diagnostic') replan(g); else adapt(g, s, r); }
     else g.did.push({ k: r.type, star: r.star, stars: r.stars, name: r.type === 'diagnostic' ? S.TOPICS[r.topic] : r.type === 'improve' ? S.point(r.pt) : r.star ? S.name(r.star) : '', got: r.got, of: r.of });     // extra work, such as an improving page, is listed too
     S.save();
   }
@@ -363,6 +363,11 @@ window.Plan = (function () {
     x.again = 1; x.title = 'Go back over ' + (pt ? S.point(pt).replace(/^[A-Z](?=[a-z])/, function (a) { return a.toLowerCase(); }) : S.name(s.star)); x.why = 'You got ' + r.got + '/' + r.of + ' on the quiz';
     g.steps = g.steps.filter(function (y, i) { return i < g.i || !(y.k === 'exam' && y.star === s.star); }); g.steps.splice(g.i, 0, x);
     g.steps = g.steps.filter(function (y, i) { return i <= g.i || y.k !== 'rest' || g.steps[i - 1].k !== 'rest' && g.steps[i + 1].k !== 'end'; });
+  }
+  /** The diagnostic test in a plan for a test is done: the rest of the session is planned again from what it showed. */
+  function replan(g) {
+    var T = following(), m = left(g); if (!T || isOwn() || m < MIN || step(g).k === 'end' && m < 20) return;
+    g.steps = g.steps.slice(0, g.i).concat(TestPlan.build(T, m)); g.steps.forEach(function (s, i) { if (s.k === 'rest' && g.steps[i + 1]) s.next = g.steps[i + 1].title; });
   }
   /** A check that went badly: the point that lost most marks comes before the exam questions on the same idea, inside the same time. */
   function adapt(g, s, r) {

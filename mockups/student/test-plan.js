@@ -97,7 +97,7 @@ window.TestPlan = (function () {
     function rest() { if (breaks && since >= 25 && room >= 15) { seq.push({ k: 'rest', m: 5, name: '', title: 'Break' }); room -= 5; since = 0; breaks--; } }
     function gap() {
       for (var j = 0; j < M.gaps.length; j++) { var b = M.gaps[j], s = b[0].star; if (st.used[s] || st.out[s]) continue; if (brief && s in brief) { b = brief[s]; if (!b) continue; } if (sum(b) > room) { if (brief) continue; if (now && b[0].m <= room && !seq.length) { rest(); st.used[s] = 1; put(b[0]); return s; } if (!M.L[s].stage && !M.L[s].tries) return null; continue; }
-        rest(); if (sum(b) > room) return null; b.forEach(put); st.used[s] = 1; st.met.unshift({ s: s, i: i }); return s; }
+        rest(); if (sum(b) > room) return null; b.forEach(put); st.used[s] = 1; if (sit >= 0 && i > sit) st.late++; st.met.unshift({ s: s, i: i }); return s; }
       return null;
     }
     function unused(s) { return Math.floor(K.marksOn(s) * K.perMark()) - (st.spent[s] || 0); }     // minutes of exam questions on this idea not planned yet
@@ -129,7 +129,7 @@ window.TestPlan = (function () {
     }
     function more() { var l = unseen().slice(0, Math.min(3, Math.floor(room / 5))); if (!l.length) return false; rest(); l = l.slice(0, Math.floor(room / 5)); if (!l.length) return false; put(review(l)); return true; }
     if (i === sit) { rest(); put(paper(T, marks)); if (st.cover) while (more()); while (room >= 8 && exams(weakest(), 15)); }
-    else if (!d || !now && room >= 8) {
+    else if (!d || room >= (now ? 20 : 8)) {     // after today's diagnostic test the first lessons are a forecast: the session is planned again from its result (Plan.after)
       if (i === fix) { var w = lost(T); if (sit >= 0) put({ k: 'fix', m: Math.min(10, room), name: 'Corrections' }); else if (w) exams(w.s, 15, 'You lost ' + w.lost + ' of ' + w.of + ' marks on this in your timed test'); }
       var s = len < FEW && rev && !brief || last && n > 1 && i ? null : gap();
       if (brief && last && i) exams(weakest(), 10); else if (!s || tight < 2) exams(s || weakest(), tight ? 8 : 15);
@@ -143,9 +143,9 @@ window.TestPlan = (function () {
   }
   /** Every session laid out, and the ideas none of them comes to: gaps first, then ones tried before. */
   function lay(T, M, l, sit, marks, out, tight, short, cover) {
-    var st = { used: {}, seen: {}, out: out, short: short, cover: cover, met: M.back.map(function (s) { return { s: s, i: -1 }; }), ex: {}, spent: {}, tight: tight }, fix = fixing(T, l, sit);
+    var st = { late: 0, used: {}, seen: {}, out: out, short: short, cover: cover, met: M.back.map(function (s) { return { s: s, i: -1 }; }), ex: {}, spent: {}, tight: tight }, fix = fixing(T, l, sit);
     l.forEach(function (x, i) { x.seq = session(T, M, st, x.m, i, l.length, sit, marks, fix); });
-    return M.gaps.map(function (b) { return b[0].star; }).filter(function (s) { return !st.used[s] && !(short && short[s] === null); }).concat(M.known.filter(function (s) { return !st.seen[s]; }));
+    M.late = st.late; return M.gaps.map(function (b) { return b[0].star; }).filter(function (s) { return !st.used[s] && !(short && short[s] === null); }).concat(M.known.filter(function (s) { return !st.seen[s]; }));
   }
   /** The whole plan: days = [{d, m, seq}], left = key ideas there is no time for, short = how many get a lesson but no quiz. len: minutes today, if
       not the ones kept. Every idea gets at least a short visit (coordinator, 26 Dec), and the time over goes to the weak ones first. */
@@ -158,7 +158,7 @@ window.TestPlan = (function () {
     l = l.filter(function (x) { return x.m && !x.done; }); if (!l.length && len != null) l = [{ d: k, m: len }];
     var M = material(T); M.time = l.reduce(function (n, x) { return n + x.m; }, 0); var marks = test ? marksOf(T, l) : 0, sit = sitting(T, l, marks), out = {}, short = null, tight = 0, cover = false, go = function () { return lay(T, M, l, sit, marks, out, tight, short, cover); }, left = l.length ? go() : M.gaps.map(function (b) { return b[0].star; });
     if (l.length && left.length) { cover = true; left = go(); }
-    if (l.length) while (left.length && tight < 2) { tight++; left = go(); }     // shorter exam questions, then learning before exam questions
+    if (l.length) while ((left.length || M.late) && tight < 2) { tight++; left = go(); }     // shorter exam questions, then learning before exam questions
     if (left.length && l.length) {
       var ids = M.gaps.map(function (b) { return b[0].star; }), gone = function () { return left.filter(function (s) { return ids.indexOf(s) >= 0 && !out[s]; }).length; };
       [1, .75, .5, 0].some(function (f) { short = {}; M.gaps.forEach(function (b) { short[b[0].star] = visit(b, f); }); left = go(); return !left.length; });

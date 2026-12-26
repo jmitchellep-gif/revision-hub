@@ -49,7 +49,7 @@ window.Results = (function () {
   function group(title, l, side) { return l.length ? '<div class="r-gp"><h3>' + title + '</h3>' + (side || '') + '</div><ul class="r-ls">' + l.join('') + '</ul>' : ''; }
   /** One result: its name, a line about it, its bar and its marks. was: the result before, as a mark on the bar. */
   function result(o) {
-    var h = '<span class="r-nm"><b>' + esc(o.name) + '</b>' + (o.note ? '<small>' + o.note + '</small>' : '') + '</span><span class="r-br">' + D.track(o.v || at.v, o.x ? pct(o.x) : null) + (o.was ? '<i class="r-was" style="left:' + pct(o.was) + '%"></i>' : '') + '</span><span class="r-sc">' + (o.x ? out(o.x) : '') + (o.grade ? '<small>' + o.grade + '</small>' : '') + '</span>';
+    var h = '<span class="r-nm"><b>' + esc(o.name) + '</b>' + (o.note ? '<small>' + o.note + '</small>' : '') + '</span><span class="r-br">' + (o.bare ? '' : D.track(o.v || at.v, o.x ? pct(o.x) : null)) + (o.was ? '<i class="r-was" style="left:' + pct(o.was) + '%"></i>' : '') + '</span><span class="r-sc">' + (o.x ? out(o.x) : '') + (o.grade ? '<small>' + o.grade + '</small>' : '') + '</span>';
     if (o.more) { var on = o.more === at.star && !opened; if (on) opened = true; return '<li><button class="r-rw" data-more="' + o.more + '" aria-expanded="' + on + '">' + h + I('down') + '</button>' + (on ? every(o.more) : '') + '</li>'; }
     return '<li>' + (o.href ? '<a class="r-rw" href="' + o.href + '"' + (o.away ? ' target="_blank" rel="noopener"' : '') + '>' + h + I('go') + '</a>' : '<div class="r-rw">' + h + '</div>') + '</li>';
   }
@@ -158,9 +158,10 @@ window.Results = (function () {
 
   var COURSE = {
     quiz: function () {
-      var l = [].concat.apply([], S.STARS.map(function (s) { var q = quizzes(s.id); return q.map(function (r, i) { return { r: r, was: q[i - 1], s: s }; }); })).sort(function (a, b) { return b.r.t - a.r.t; }).slice(0, 10);
+      var l = [].concat.apply([], S.STARS.map(function (s) { var q = quizzes(s.id); return q.map(function (r, i) { return { r: r, was: q[i - 1], s: s }; }); })).sort(function (a, b) { return b.r.t - a.r.t; }), seen = {};
+      l = l.filter(function (x) { if (x.r.kind !== CosmosStars.DIAGNOSTIC) return true; var k = x.s.t + '/' + x.r.t; x.test = 1; return !seen[k] && (seen[k] = 1); }).slice(0, 10);     // a diagnostic test is one row, which opens its result with every mark
       var all = whole().ideas;
-      return head('Most recent quizzes', '', TopicSpace.step() || next(all.filter(function (x) { return x.quiz; }).sort(low), all.filter(function (x) { return !x.quiz; }))) + (l.length ? key([['d-sw d-quiz', 'Score'], ['r-was', 'Quiz before']]) + '<ul class="r-ls">' + l.map(function (x) { return result({ name: S.name(x.s.id), note: S.TOPICS[x.s.t] + ' · ' + S.date(x.r.t), x: x.r, was: x.was, more: x.s.id }); }).join('') + '</ul>' : empty('No quizzes yet'));
+      return head('Most recent quizzes', '', TopicSpace.step() || next(all.filter(function (x) { return x.quiz; }).sort(low), all.filter(function (x) { return !x.quiz; }))) + (l.length ? key([['d-sw d-quiz', 'Score'], ['r-was', 'Quiz before']]) + '<ul class="r-ls">' + l.map(function (x) { return result(x.test ? { name: 'Diagnostic test', note: S.TOPICS[x.s.t] + ' · ' + S.date(x.r.t), bare: 1, href: '#diagnostic/' + x.s.t } : { name: S.name(x.s.id), note: S.TOPICS[x.s.t] + ' · ' + S.date(x.r.t), x: x.r, was: x.was, more: x.s.id }); }).join('') + '</ul>' : empty('No quizzes yet'));
     },
     conf: function () {
       var l = whole().ideas.filter(function (x) { return x.conf && x.quiz; }), over = l.filter(function (x) { return gap(x) >= SURE; }).sort(function (a, b) { return gap(b) - gap(a) || pct(a.quiz) - pct(b.quiz); }).slice(0, 5), under = l.filter(function (x) { return gap(x) <= -UNSURE; }).sort(function (a, b) { return gap(a) - gap(b); }).slice(0, 5);
