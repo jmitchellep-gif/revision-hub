@@ -405,3 +405,7 @@ Density (S37), Measuring density (S38), Pressure (S39) and Pressure in liquids a
 
 - Reactor: the core stays at 20 °C until nuclei split, instead of warming to 120 °C. It then warms with the fission rate as before (about 250 to 600 °C in a steady run, shutdown at 1000 °C). After a run it settles at up to 120 °C, because the used fuel's nuclei go on decaying.
 - A score of 4 or less: "Go back over it in Learn" is the main button, as in the other labs. Both changes are in the live page and the preview.
+
+## Phone layout try-out, second version (26 Dec, still preview only)
+
+John: "definitely looks like an improvement", needs more time. Changed: the lab's name, route, sound and way back sit at the foot of the page; Explore has the same one-line header as Learn and Check; the switches and Reset are under the controls. The whole picture, its readings and the first slider now fit on a 390 x 664 screen with no scrolling. In Check the fixed task line shows only once the question itself is off the screen. For a section with a Start button, the run bar will need a place near the picture.

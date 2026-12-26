@@ -81,7 +81,7 @@ SIMS.push({
     const B = enBoard(b), g = ivAxes(B, {vmax:6, imax:C0.imax, vstep:2, istep:C0.istep, neg:true});
     if(this.fit && this.pts.length >= 5){ const [m, n] = this.span(); ivCurve(g, ivPts(this.comp, m, n, this.R), C.orange); }
     this.pts.forEach(p => xMark(g.X(p[0]), g.Y(p[1]), 5.5, C.sky, 2.6)); dot(g.X(this.mV()), g.Y(this.mI()), 6, null, '#eef4f6', 2.2);
-    if(this.fit && this.pts.length < 5) pill('Take at least 5 readings', b.x + b.w/2, b.y + b.h - 18, {align:'center', size:15});
+    if(this.fit && this.pts.length < 5) pill('Take at least 5 readings', b.x + b.w/2, b.y + b.h - 66, {align:'center', size:15});
     this.drawFocus(); },
   CARDS:IV_CARDS.map(c => c[0]), cardNow(){ return this.card || this.autoCard || 1; },
   info(){ const n = this.cardNow(), c = IV_CARDS[n - 1]; return infoCardsHTML(this.CARDS, n, (c[1] ? [].concat(c[1]) : []).map(e => `<div class="eqd" style="font-size:1.05rem">${e}</div>`).join(''), c[2] + eNbS2(c[3]), eNbS2(c[4])); },
