@@ -45,6 +45,13 @@ window.StudentDemo = (function () {
       ['33333333', [88, 3], [87, 74], [5, 5, 4, 5, 5, 4, 5, 5]],
       ['333221100', [68, 2], null, [5, 4, 4, 3, 3, 2, 2, 0, 0]]]
   };
+  /* Days since the first check on a strong star, in the order the topics were taught, so that progress over time has a past. A star is seen again 1, 4, 11
+     and 41 days on: 34 to 41 is left out, or a review would be due about now */
+  var FIRST = { chloe: { 7: 45.4, 1: 26.4, 2: 21.4, 3: 14.4 }, maya: { 1: 106.4, 2: 93.4, 7: 81.4, 4: 69.4, 3: 57.4, 5: 46.4, 6: 25.4, 8: 14.4 } };
+  /* How average confidence got to where it is: days ago the ratings changed, and how far below today's average it was then. For a core skill, s1 to s4, the average itself */
+  var CONF = { chloe: { 7: [[48, 1.4], [40, .6], [21, .2], [9, 0]], 1: [[46, .9], [28, .5], [15, .1], [10, 0]], 2: [[45, .5], [24, .7], [12, 0]], 3: [[44, -.3], [20, .4], [6, 0]], 4: [[14, .7], [5, 0]], s1: [[32, 2.3], [12, 3.2]], s2: [[25, 2.5], [11, 3]], s3: [[11, 2]] },
+    leo: { 7: [[40, .9], [22, .3], [18, 0]], 1: [[39, .8], [30, .3], [16, 0]], 2: [[33, .2], [20, 0]], 4: [[21, .6], [9, 0]], s1: [[28, 2.9], [15, 3.5]], s2: [[15, 3]] }, ella: { 1: [[8, .5], [3, 0]], 2: [[3, 0]], s1: [[3, 2]] },
+    maya: { 1: [[112, 1.6], [96, .7], [62, .3], [24, 0]], 2: [[110, 1.2], [84, .5], [17, 0]], 7: [[109, 1.7], [74, .6], [30, 0]], 4: [[108, 1.1], [66, .8], [52, 0]], 3: [[70, .9], [52, 1.2], [38, 0]], s1: [[95, 2.9], [40, 3.5], [21, 4]], s2: [[70, 3.1], [19, 4]], s3: [[60, 2.2], [18, 3]], s4: [[45, 3.4], [16, 4]], 5: [[60, 1], [44, .3], [31, 0]], 6: [[50, 1.3], [22, .4], [12, 0]], 8: [[30, .8], [15, .3], [4, 0]] } };
   /* Ratings on the points of the four core skills, given out in turn. An empty list is a skill not rated yet. */
   var SKILL_RATINGS = { chloe: [[4, 4, 3, 4, 5, 3, 3], [4, 3, 3, 4], [3, 4, 2], []], leo: [[4, 5, 4, 3], [4, 4, 3], [], []], ella: [[2, 3, 2], [], [], []], maya: [[5, 4, 5, 4], [4, 5, 4], [4, 3, 4], [4, 5, 4]] };
   /** The same number every time for the same words. */
@@ -63,7 +70,7 @@ window.StudentDemo = (function () {
       var j = seen[s.t] = (seen[s.t] == null ? 0 : seen[s.t] + 1), T = DATA[id][s.t - 1], c = T[0][j], k = pick(id + s.id, 97), first, back = [1, 4, 11, 41], CK = (window.COSMOS_LAB_TESTS || []).indexOf(s.id) >= 0 ? 'Lab check' : 'Star check';     // where this star's check is
       if (c === '1') add(s.id, 3 + k % 12, CK, k % 2 ? 3 : 2, 10);
       if (c === '2') add(s.id, 6 + k % 30, CK, [5, 6, 6, 7, 8][k % 5], 10);
-      if (c === '3') { first = [12.4, 13.4, 16.4, 20.4, 24.4][k % 5]; add(s.id, first, CK, 9 + k % 2, 10); back.filter(function (d) { return d < first; }).forEach(function (d, i) { add(s.id, first - d, 'Star check', i % 2 ? 5 : 4, 5); }); }
+      if (c === '3') { first = (FIRST[id] || {})[s.t] ? FIRST[id][s.t] + k % 7 : [12.4, 13.4, 16.4, 20.4, 24.4][k % 5]; add(s.id, first, CK, 9 + k % 2, 10); back.filter(function (d) { return d < first; }).forEach(function (d, i) { add(s.id, first - d, 'Star check', i % 2 ? 5 : 4, 5); }); }
       if (c === 'F') {
         if (id === 'chloe') { add(s.id, 13.4, CK, 9, 10); add(s.id, 12.4, 'Star check', 4, 5); add(s.id, 4.2, 'Star check', 2, 5); }
         else { first = 20.4 + k % 3; add(s.id, first, CK, 9, 10); add(s.id, first - 1, 'Star check', 5, 5); add(s.id, first - 4, 'Star check', 4, 5); }     // the next review came round while they were away
@@ -88,6 +95,10 @@ window.StudentDemo = (function () {
       function iso(ago) { return new Date(weekday(now - ago * DAY) + 8 * 3600000).toISOString().slice(0, 10); }
       out.school[x[0]] = x[2] ? { from: iso(x[1]), to: iso(x[2]) } : { from: iso(x[1]), ideas: {} };
       if (!x[2]) { out.school[x[0]].not = {}; stars.filter(function (s) { return s.t === x[0]; }).forEach(function (s, i) { if (i < x[3]) out.school[x[0]].ideas[s.id] = iso(x[1] - 3 * i); else out.school[x[0]].not[s.id] = iso(0); }); }
+    });
+    out.confLog = {}; Object.keys(CONF[id] || {}).forEach(function (t) {
+      var l = t > 0 ? DATA[id][t - 1][3].filter(function (v) { return v; }) : [], m = l.reduce(function (a, b) { return a + b; }, 0) / l.length;
+      CONF[id][t].forEach(function (c) { var d = new Date(now - c[0] * DAY + 8 * 3600000).toISOString().slice(0, 10); (out.confLog[d] = out.confLog[d] || {})[t] = t > 0 ? Math.round((m - c[1]) * 10) / 10 : c[1]; });
     });
     if (id === 'maya') out.test = { topic: 1, t: now + DAY };
     out.labs = { chloe: { 7: [8, 10] }, sam: {}, leo: { 7: [9, 10], 1: [7, 10] }, ella: {}, maya: { 7: [10, 10], 1: [9, 10], 2: [9, 10] } }[id];

@@ -1,11 +1,11 @@
-/* My results (dashboard.html#results/<quiz|conf|exam>/<topic, or nothing for all>): the detail behind Home's three bars, one page for all three.
+/* My results (dashboard.html#results/<quiz|conf|exam|progress>/<topic, or nothing for all>; progress over time is drawn by progress.js): the detail behind Home's three bars, one page for all three.
    Its Confidence view is the one place ratings are changed: #results/conf/<topic>/<key idea> brings that idea's row up,
    the other two open every result for it under its row, without leaving the page (#results/quiz/<topic>/<key idea>); #results/conf/session has the ideas in today's session.
    Topics down the side with their result, the key ideas of the one chosen beside them, what needs work first. The figures come from Dash.facts. */
 window.Results = (function () {
   'use strict';
   var S = Stu, I = Art.icon, esc = function (t) { return QText.esc(t).replace(/\S+ = \S+/g, '<span class="nw">$&</span>'); }, D = Dash, ALL = [1, 2, 3, 4, 5, 6, 7, 8], BARS = D.BARS, at = { v: 'quiz', t: 0, ses: false, star: '' };
-  var SURE = 20, UNSURE = 10, SCALE = { quiz: 'Quizzes', conf: 'Confidence', exam: 'Exam questions' };
+  var SURE = 20, UNSURE = 10, SCALE = { quiz: 'Quizzes', conf: 'Confidence', exam: 'Exam questions', progress: 'Progress over time' };
   function pct(x) { return Math.round(100 * x.got / x.of); }
   function out(x) { return x.got + ' / ' + x.of; }
   function isQuiz(r) { return r.kind === 'Star check' || r.kind === 'Lab check' || r.kind === CosmosStars.DIAGNOSTIC; }
@@ -24,15 +24,17 @@ window.Results = (function () {
     return { ideas: ideas, of: ideas.length, tried: tried.length, marks: e, mean: mean, conf: mean == null ? null : Math.round(mean * 20), exam: e.of < D.NEED ? null : pct(e),
       quiz: tried.length ? Math.round(tried.reduce(function (n, x) { return n + 100 * x.quiz.got / x.quiz.of; }, 0) / tried.length) : null };
   }
-  function figure(m, v) { return v === 'quiz' ? m.quiz == null ? '–' : m.quiz + '%' : v === 'conf' ? m.mean == null ? '–' : m.mean.toFixed(1) + ' / 5' : m.exam == null ? m.marks.of ? out(m.marks) : '–' : m.exam + '%'; }
+  /** How many of its key ideas are strong, out of how many. */
+  function strong(m) { var L = S.life(), C = m.ideas.length && !S.by[m.ideas[0].id] ? D.coreLife() : L; return [m.ideas.filter(function (x) { return C[x.id].stage === 3; }).length, m.of]; }
+  function figure(m, v) { return v === 'progress' ? strong(m).join(' / ') : v === 'quiz' ? m.quiz == null ? '–' : m.quiz + '%' : v === 'conf' ? m.mean == null ? '–' : m.mean.toFixed(1) + ' / 5' : m.exam == null ? m.marks.of ? out(m.marks) : '–' : m.exam + '%'; }
 
   /* ---- the frame ---- */
   function measures() {
     var m = of(at.t);
-    return BARS.map(function (b) { return '<a href="' + to(b[0], at.t, at.star) + '"' + (b[0] === at.v ? ' aria-current="true"' : '') + '><span><i class="d-sw d-' + b[0] + '"></i>' + b[1] + '</span><b>' + figure(m, b[0]) + '</b></a>'; }).join('');
+    return BARS.map(function (b) { return '<a href="' + to(b[0], at.t, at.star) + '"' + (b[0] === at.v ? ' aria-current="true"' : '') + '><span><i class="d-sw d-' + b[0] + '"></i>' + b[1] + '</span><b>' + figure(m, b[0]) + '</b></a>'; }).join('') + '<a class="pg-tab" href="' + to('progress', at.t) + '"' + (at.v === 'progress' ? ' aria-current="true"' : '') + '>Progress over time</a>';
   }
   function topics() {
-    function link(t) { var m = of(t); return '<a href="' + to(at.v, t) + '"' + (t === at.t && !at.ses ? ' aria-current="true"' : '') + '><span>' + (t.charAt ? S.SKILLS[t.charAt(1) - 1] : t ? S.TOPICS[t] : 'All topics') + '</span><b>' + figure(m, at.v) + '</b>' + D.track(at.v, m[at.v]) + '</a>'; }
+    function link(t) { var m = of(t); return '<a href="' + to(at.v, t) + '"' + (t === at.t && !at.ses ? ' aria-current="true"' : '') + '><span>' + (t.charAt ? S.SKILLS[t.charAt(1) - 1] : t ? S.TOPICS[t] : 'All topics') + '</span><b>' + figure(m, at.v) + '</b>' + D.track(at.v, at.v === 'progress' ? Math.round(100 * strong(m)[0] / m.of) || null : m[at.v]) + '</a>'; }
     function pick(t) { return '<option value="' + (t || 0) + '"' + (t === at.t && !at.ses ? ' selected' : '') + '>' + (t.charAt ? S.SKILLS[t.charAt(1) - 1] : t ? S.TOPICS[t] : 'All topics') + '</option>'; }
     return '<label class="r-pk"><span class="sr">Topic or core skill</span><select data-results="pick">' + (at.ses ? '<option selected>Today\'s session</option>' : '') + [0].concat(ALL).map(pick).join('') + '<optgroup label="Core skills">' + ['s1', 's2', 's3', 's4'].map(pick).join('') + '</optgroup></select>' + I('down') + '</label>' +
       '<div>' + [0].concat(ALL).map(link).join('') + '</div><div class="r-sk"><h2>Core skills</h2>' + ['s1', 's2', 's3', 's4'].map(link).join('') + '</div>';
@@ -40,7 +42,7 @@ window.Results = (function () {
   function page(v, t, star) {
     opened = false;
     at = { v: SCALE[v] ? v : 'quiz', ses: v === 'conf' && t === 'session', star: star || '', t: /^s[1-4]$/.test(t) ? t : S.TOPICS[+t] ? +t : 0 };
-    return '<main class="dsh r-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1>' + (at.v === 'conf' ? 'Confidence' : 'My results') + '</h1></div><nav class="r-ms" aria-label="Results">' + measures() + '</nav></div><div class="r-two"><nav class="r-ts" aria-label="Topics">' + topics() + '</nav><section class="r-main r-' + at.v + '">' + (at.ses ? session() : (at.t.charAt ? SKILL : at.t ? TOPIC : COURSE)[at.v](at.t && of(at.t), at.t)) + '</section></div></main>';
+    return '<main class="dsh r-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1>' + (at.v === 'conf' ? 'Confidence' : 'My results') + '</h1></div><nav class="r-ms r-4" aria-label="Results">' + measures() + '</nav></div><div class="r-two"><nav class="r-ts" aria-label="Topics">' + topics() + '</nav><section class="r-main r-' + at.v + '">' + (at.v === 'progress' ? head(at.t ? at.t.charAt ? S.SKILLS[at.t.charAt(1) - 1] : S.TOPICS[at.t] : 'All topics') + Progress.body(at.t) : at.ses ? session() : (at.t.charAt ? SKILL : at.t ? TOPIC : COURSE)[at.v](at.t && of(at.t), at.t)) + '</section></div></main>';
   }
 
   /* ---- parts of the main panel ---- */

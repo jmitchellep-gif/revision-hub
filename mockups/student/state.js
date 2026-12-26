@@ -21,6 +21,7 @@ window.Stu = (function () {
   var mine = get('cs-' + id, {}), base = StudentDemo.build(id, STARS, Date.now());
   mine.results = mine.results || []; mine.weak = mine.weak || []; mine.seen = mine.seen || {}; mine.learned = mine.learned || {}; mine.rest = mine.rest || {};
   if (!mine.ratings) mine.ratings = base.ratings;
+  if (!mine.confLog) mine.confLog = base.confLog || {};     // each topic's average confidence on the days it changed (progress.js)
   if (!mine.skillRatings && window.SKILL_POINTS) mine.skillRatings = base.skillRatings;     // skill point: 1 to 5
   if (mine.target === undefined) mine.target = base.target;
   /* the tools drawer keeps ratings under its own name: give it this student's before it loads */

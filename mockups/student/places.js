@@ -8,6 +8,6 @@ window.COSMOS_PLACES = [
   { id: 'resources', name: 'Resources', go: '#resources', what: 'Simulations, topic notes, flashcards and videos.' },
   { id: 'plan', name: 'Plan', go: '#plan', what: 'Your week, your exam dates, and a plan for your next test.' },
   { id: 'confidence', name: 'Confidence', go: '#results/conf', what: 'Rate how sure you feel about each key idea.' },
-  { id: 'results', name: 'My results', go: '#results', what: 'Confidence, quizzes and exam questions, side by side.' },
+  { id: 'results', name: 'My results', go: '#results', what: 'Confidence, quizzes and exam questions, and your progress over time.' },
   { id: 'tools', name: 'Tools', act: 'tools', what: 'Calculator, equation sheet and specification, on any page.' }
 ];
