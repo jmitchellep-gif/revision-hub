@@ -238,7 +238,7 @@ function renderExamList(s){
 }
 
 /* ---------- Going straight through (student site, 24 Dec): #go/all = the whole topic, #go/S51 = one key idea,
-   #go/S1.3 = one core skill point (part-skills tags). Next question follows the run; it starts at the first part not done. */
+   #go/S1.3 = one core skill point (part-skills tags). Next question follows the run, in runOrder. */
 var RUNKEY = "lk-run-" + SLUG;
 function runParts(what){
   if (what === "all") return [].concat.apply([], S.map(function(s){ return partsOf(s.id); }));
@@ -246,10 +246,19 @@ function runParts(what){
   if (/^S\d+\.\d+$/.test(what)) return [].concat.apply([], S.map(function(s){ return partsOf(s.id); })).filter(function(p){ return (p.sk || []).indexOf(what) >= 0; });
   return [];
 }
+/* The order a run takes (revision plan rule 5, John's agreed plan rules, docs/plans/revision-plan-rules.md): flagged
+   or badly answered parts (under half marks) come first once due again, two days after the last try (as missed Check
+   questions return); then parts not yet tried; then the rest, the longest ago first; flagged parts not yet due last.
+   So nothing repeats until the others on the key idea are used. Paper order is kept within each group. */
+var COME_BACK_MS = 2 * 86400000;
+function runOrder(ps){ var now = Date.now();
+  return ps.map(function(p, i){ var l = lastFor(p.id), f = flagOf(p.id), want = (f && !f.done) || (l && l.got * 2 < l.of), due = !l || now - (l.t || 0) >= COME_BACK_MS;
+    return {p: p, i: i, g: want && l ? (due ? 0 : 3) : !l ? 1 : 2, t: l ? l.t || 0 : 0}; })
+    .sort(function(a, b){ return a.g - b.g || (a.g === 2 ? a.t - b.t : 0) || a.i - b.i; }).map(function(x){ return x.p; }); }
 function startRun(what){
-  var ps = runParts(what); if (!ps.length) return false;
+  var ps = runOrder(runParts(what)); if (!ps.length) return false;
   try { sessionStorage.setItem(RUNKEY, JSON.stringify({what: what, ids: ps.map(function(p){ return p.id; })})); } catch (e) {}
-  var p = ps.filter(function(q){ return !lastFor(q.id); })[0] || ps[0];
+  var p = ps[0];
   location.replace("#" + p.star + "/exam/" + encodeURIComponent(p.id)); return true;
 }
 function runFor(pid){
@@ -321,16 +330,20 @@ function finWithUnit(p, t, nice){ var u = unitTyped(t) || p.ans.u || ""; return 
 var SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 function numText(t){
   t = stripUnit(t).replace(/[−–]/g, "-").replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function(x){ return "^" + x.replace(/⁻/g, "-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function(c){ return SUP.indexOf(c); }); });
-  // "0,911" is a decimal comma, never a thousands group
-  if (/,/.test(t)){ if (/^\(?-?\)?0,/.test(t) || !/^\(?-?\)?\d{1,3}(,\d{3})+(\.\d+)?(\s*[x×*X]\s*10|\s*e|$)/i.test(t)) return null; t = t.replace(/,/g, ""); }
+  // a single comma that can't be a thousands group ("4,4", "0,911") is read as a decimal point; "1,234" stays a group
+  if (/,/.test(t)){ if (/^\(?-?\)?\d{1,3}(,\d{3})+(\.\d+)?(\s*[x×*X]\s*10|\s*e|$)/i.test(t) && !/^\(?-?\)?0,/.test(t)) t = t.replace(/,/g, "");
+    else if (/^[^,]*,[^,]*$/.test(t) && !/\./.test(t)) t = t.replace(",", "."); else return null; }
   // minus signs are ignored, as the mark schemes do (John, 21 Dec)
   return t.replace(/\s/g, "").replace(/[×*X]/g, "x").replace(/^\(?-?\)?/, "");
 }
 function parseNum(t){
   t = numText(t); if (t == null) return null;
+  var f = /^(\d*\.?\d+)\/(\d*\.?\d+)$/.exec(t);   // a fraction, "22/5", read as its value (coordinator, 26 Dec)
+  if (f) return +f[2] ? parseFloat(f[1]) / parseFloat(f[2]) : null;
   var m = /^(\d*\.?\d+)(?:x10\^?\(?([-+]?\d+)\)?|e([-+]?\d+))?$/i.exec(t);
   return m ? parseFloat(m[1]) * Math.pow(10, +(m[2] || m[3] || 0)) : null;
 }
+function isFrac(t){ var n = numText(t); return n != null && /\//.test(n); }
 // a comma in an answer that isn't right: the student most likely meant a decimal point ("860,465", "0,91")
 function commaSlip(p, t){ return /,/.test(String(t || "")) && !finalRight(p, t); }
 // significant figures written: "0.91111" has 5, "8.3e-7" has 2, "24000" has 2
@@ -347,6 +360,7 @@ function finalRight(p, t, loose){
   if (unitNorm(p.ans.u) === "%" && !unitTyped(t) && v <= 1 && v > 0){ v *= 100; }   // 0.69 for 69% (an efficiency as a fraction)
   if (p.ans.r && inR(p.ans.r) || (p.ans.rr || []).some(inR)) return true;   // rr: more ranges, from the scheme's "accept" lines
   var sv = sigFigs(numText(t)); if (k !== 1) sv = Math.max(sv, 2);
+  if (isFrac(t)){ if (/significant figure|decimal place|standard form/i.test(p.text || "")) return !!loose && valueRight(p, v, 9); sv = 9; }
   return p.ans.v.some(function(a){ var av = parseFloat(a), sa = sigFigs(a);
     if (same(v, av)) return true;
     if (sa < 3 || sv < 2) return false;
