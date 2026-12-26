@@ -171,7 +171,7 @@ const RADDOC='https://claude.ai/artifact/7c9b2FH5dgxGqMFsZA3o26';
 // What needs John: same numbers as the list in the project chat
 const GLANCE=[
  ['Finished today',['“Your exam” page: dates, what is in each paper, where the marks come from','14 practicals pages, linked from Resources and the Map','Make a test: fair paper, weak spots or reattempts, notes on or off','November 2025 papers added: 50 released papers','Diagnostics with an easy, medium and hard question per idea, and one for core skills','About guide, Progress over time, a faster website']],
- ['Being built now',['One menu round every page (your preview)','Quiet background behind every pop-up','Labs on phones and tablets','Tidier opened arms on the Map','Three groups of key ideas in the planner (ready, not live)','Saving written answers for a reattempt']],
+ ['Being built now',['One menu round every page (your preview)','Quiet background behind every pop-up','Labs on phones and tablets','Tidier opened arms on the Map','Three groups of key ideas in the planner (ready, not live)','Saving written answers for a reattempt','“Words that keep earning marks” in long-answer practice']],
  ['Waits for ChatGPT, Tue 29 Dec 13:21',['1. Rocket cutaway','2. Story Home before launch (needs no. 2)','3. Look and feel: one quiz, one menu, a roomier exam page','4 to 5. Deck and launch stills','6 to 14. Parts, artefacts, lab pictures, reward cards, big moments and the rest']]
 ];
 const NEEDS=[
@@ -179,13 +179,11 @@ const NEEDS=[
   {n:1,t:'Put the faster hub live: three clicks',r:'In the script editor: Deploy, then Manage deployments, then the pencil, then New version (version 10). Then open the hub twice.',h:'Holds up the planner, half-finished quizzes, covered in school and the teacher pages on Google.',l:L('Script editor','https://script.google.com/home/projects/14N5O3248M2r4wyORPipbEhqDjNwElqqsDa8Rxz9ynvhLO3U0s07TiQRE/edit'),l2:L('Hub thread',T.hub)},
   {n:2,t:'Settle what goes on story mode’s Home before launch',r:'The rocket pad: rocket, tower, telescope and the 8 plinths.',h:'Holds up ChatGPT’s job 2 on Tuesday.',l:L('Story Home brief',GH+'design-collaboration/briefs/2026-12-26-story-home-claude.md'),l2:L('Rocket thread',T.home)}
  ]},
- {g:'To look at, when you have time',items:[
-  {n:3,t:'Two idea mock-ups: words that keep earning marks, and getting ready for an exam',r:'Not linked from the site yet.',h:'Nothing waits on them.',l:L('Words',SITE+'mockups/ideas/words.html'),l2:L('Getting ready',SITE+'mockups/ideas/ready.html')},
-  {n:4,t:'Mark a written answer by highlighting the words that earned each point',r:'A preview, not on the site yet.',h:'Nothing waits on it.',l:L('Preview',LK+'topic/highlight-preview.html'),l2:L('Exam thread',T.exam)}
+ {g:'To say yes to',items:[
+  {n:3,t:'May the one-menu site replace the live menus?',r:'One menu round every page, story mode included, with a quiet background behind pop-ups.',h:'Ready for your yes once the Map’s opened arms are tidied.',l:L('One-menu preview',SITE+'mockups/frame/?as=leo'),l2:L('Thread',TH('Cact8E6tRnnqdT2jwq4zkY'))}
  ]}
 ];
-const COMING='One question on the labs’ phone and tablet layouts once both are reviewed; the tidier opened arms on the Map; the one-menu frame you are trying now.';
-const COMING_L=L('One-menu preview',SITE+'mockups/frame/?as=leo');
+const COMING='One question on the labs’ phone and tablet layouts once both are reviewed; the tidier opened arms on the Map.';
 
 const AHEAD=[
  'Unit spec points ("use these units") go in the Calculations core skill, not on a star.',
@@ -206,7 +204,7 @@ const LATER=[
  ['Rocket','The launch video storyboard, once the launch stills are in.'],
  ['After going live','AI marking of written answers; what counts as 100%; surprise rewards.']
 ];
-const SETTLED='Settled today: revision plan rules (big ideas first, easier marks first); three groups of key ideas for targets of 5 or below; marks earned with notes open never count; story Home before launch is the rocket pad; the phone layout for the labs; Motion graphs replaces the first draft; topic reviews 40 minutes.';
+const SETTLED='Settled today: revision plan rules (big ideas first, easier marks first); three groups of key ideas for targets of 5 or below; marks earned with notes open never count; words that keep earning marks go into long-answer practice; no last-minute exam prep page; no highlight-to-mark; story Home before launch is the rocket pad; the phone layout for the labs; Motion graphs replaces the first draft; topic reviews 40 minutes.';
 
 const lab=(n,why)=>({n,p:0,st:'plan',miss:[why||'Not started']});
 const B=[
@@ -284,7 +282,7 @@ const B=[
  {n:'Old rules to tidy',p:0,st:'doc'}
 ]},
 {n:'Going live with students',sum:'Staff demo Tue 5 Jan. Students only once you are confident it is complete and high quality, a few weeks later; no rush.',subs:[
- {n:'Staff demo (Tue 5 Jan)',p:90,st:'wip',done:['Demo route rehearsed; outside review fixes live'],miss:['One menu and the look and feel, if ready in time']},
+ {n:'Staff demo (Tue 5 Jan)',p:90,st:'wip',dec:['No. 3: the one-menu site'],done:['Demo route rehearsed; outside review fixes live'],miss:['One menu and the look and feel, if ready in time']},
  {n:'Complete and high quality',p:84,st:'wip',done:['Every lab, all core skill stars, practicals, 50 papers, diagnostics, About'],miss:['Real pictures (ChatGPT), one look across the site, the hub deploy']},
  {n:'Go live on Google',p:0,st:'plan',miss:['All resources up, then linked to real student data and exam grades (school permission: yes)']}
 ]}
@@ -302,7 +300,7 @@ document.getElementById('figs').innerHTML=[[NEEDS.reduce((t,g)=>t+g.items.length
 const lk=l=>l?`<a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)}</a>`:'';
 document.getElementById('glance').innerHTML=GLANCE.map(([h,xs],i)=>`<div class="gl g${i}"><h3>${esc(h)}</h3><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${i==2?lk(L('ChatGPT’s job list',GH+'design-collaboration/messages/2026-12-26-chatgpt-jobs-29-dec-claude.md')):''}</div>`).join('');
 document.getElementById('needs').innerHTML=NEEDS.map(g=>`<div class="ng"><h3>${esc(g.g)}${g.sub?` <span>${esc(g.sub)}</span>`:''}</h3><ol>${g.items.map(x=>`<li value="${x.n}"><b>${esc(x.t)}</b><span class="nr">${esc(x.r)} ${esc(x.h)}</span><span class="nl">${lk(x.l)}${lk(x.l2)}</span></li>`).join('')}</ol></div>`).join('');
-document.getElementById('coming').textContent=COMING+' ';if(typeof COMING_L!=='undefined')document.getElementById('coming').insertAdjacentHTML('beforeend',lk(COMING_L));
+document.getElementById('coming').textContent=COMING+' ';if(typeof COMING_L!=='undefined'&&COMING_L)document.getElementById('coming').insertAdjacentHTML('beforeend',lk(COMING_L));
 document.getElementById('ahead').innerHTML=AHEAD.map(x=>`<li>${esc(x)}</li>`).join('');
 document.getElementById('later').innerHTML=LATER.map(([a,b])=>`<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('');
 document.getElementById('settled').textContent=SETTLED;document.getElementById('aheadN').textContent=AHEAD.length;document.getElementById('laterN').textContent=LATER.length;
