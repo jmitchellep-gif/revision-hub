@@ -718,5 +718,125 @@
    "part": "IG-PH-1P-2101-R-Q12ai",
    "fig": "Q12-fig2"
   }
+ },
+ "IG-PH-1P-2511-Q6bi": {
+  "ms": [
+   "any one row correct (1)",
+   "two or three rows correct (1)",
+   "all four rows correct (1)",
+   "reject a row with more than one tick; other symbols allowed instead of ticks",
+   "current: control; length of wire in field: independent; force on wire: dependent; magnetic field strength: control"
+  ]
+ },
+ "IG-PH-1P-2511-Q7bii": {
+  "ms": [
+   "substitution, e.g. 1.9 = current x 800 OR I = V / R (1)",
+   "rearrangement, e.g. current = 1.9 / 800 (1)",
+   "evaluation in milliamps: 2.4 mA, marked independently (1)",
+   "0.002375, 0.00238, 0.00237, 0.0024 (in amps) score 2 marks"
+  ]
+ },
+ "IG-PH-1P-2511-Q8c": {
+  "ms": [
+   "evaluation of mass of liquid, e.g. 6.8 - 1.2 = 5.6 kg (1)",
+   "substitution into formula, e.g. 920 = 5.6 / volume, allow ecf from incorrect mass (1)",
+   "rearrangement, e.g. volume = 5.6 / 920 (1)",
+   "evaluation: 0.0061 m³ (1)",
+   "-1 for a power of ten error"
+  ]
+ },
+ "IG-PH-1P-2511-Q9d": {
+  "ms": [
+   "idea that distance = area (under line), allow distance = average speed x time (1)",
+   "attempt at calculating area of correct triangle, condone misreading speed e.g. 85, 88 (1)",
+   "correct evaluation: 180 m, no ecf from speed 85, 88 (1)",
+   "distance = 0.5 x 90 x 4.0 = 180 m"
+  ]
+ },
+ "IG-PH-1P-2511-Q10cii": {
+  "ms": [
+   "substitution, e.g. sin 49 = 1/n, allow ecf from (i) (1)",
+   "rearrangement, e.g. n = 1/sin 49 (1)",
+   "evaluation: 1.3 (1)"
+  ]
+ },
+ "IG-PH-1P-2511-Q12c": {
+  "ms": [
+   "conversion of initial temperature into kelvin: 16 °C = 289 K (1)",
+   "substitution, e.g. 232 / 289 = 249 / T2, allow ecf from incorrectly or non-converted temperature (1)",
+   "rearrangement, e.g. T2 = 249 x 289 / 232 (1)",
+   "correct evaluation in °C: 37 °C (T2 = 310 K) (1)",
+   "2 marks for not converting temperature units when supported by working = 17(.17...) °C"
+  ]
+ },
+ "IG-PH-2P-2511-Q3c": {
+  "ms": [
+   "one from: coal, gas, oil, petrol, diesel, kerosene, uranium, plutonium, nuclear, fossil fuels (1)",
+   "a second, different one from the list (1)"
+  ]
+ },
+ "IG-PH-2P-2511-Q2aii": {
+  "ms": [
+   "data from a single row selected (1)",
+   "constant calculated (1)",
+   "constant for a second row calculated (1)",
+   "valid conclusion consistent with comparison of at least two constant values (1)",
+   "the constants for the four rows are 1.6562 × 10⁹, 1.6524 × 10⁹, 1.6758 × 10⁹ and 1.6704 × 10⁹"
+  ]
+ },
+ "IG-PH-2P-2511-Q3b": {
+  "ms": [
+   "ignore references to electrical energy or sound energy",
+   "transferred mechanically (1); reject mechanical energy",
+   "the KE store of the turbine increases (1); reject mechanical energy",
+   "some energy is transferred to the thermal store of the surroundings/turbine (1)",
+   "or, as a second route: KE of water transfers to KE of turbine (1); not all (most) of the KE of the water goes to KE of the turbine (1); some of the KE of the water is lost as heat to the surroundings (1)",
+   "marks come from one route only, not from both"
+  ]
+ },
+ "IG-PH-2P-2511-Q5ai": {
+  "ms": [
+   "at least one field line, not crossing, consistent with the correct field pattern (1)",
+   "arrow head on at least one field line consistent with current direction (1)",
+   "reject field lines that start or finish on a wire"
+  ]
+ },
+ "IG-PH-2P-2511-Q5bii": {
+  "ms": [
+   "substitution (1)",
+   "rearrangement (1)",
+   "correct evaluation: 120 V (1)",
+   "substitution into an incorrectly arranged formula scores zero",
+   "e.g. 180 / 345 = Vp / 230, so Vp = 230 × 180 / 345 = 120 V"
+  ]
+ },
+ "IG-PH-2P-2511-Q6a": {
+  "ms": [
+   "substitution into given equation (1); allow Δλ for change in wavelength",
+   "rearrangement to find wavelength (1); POT error −1 here on either Δλ or λ",
+   "correct evaluation: 530 nm (534.7) (1); accept any value that rounds to 530 nm",
+   "e.g. (λ − 506) / 506 = 1.7 × 10⁴ / 3.0 × 10⁵, so λ = 506 × (1.7 × 10⁴ / 3.0 × 10⁵) + 506 = 534.7 nm",
+   "a change in wavelength of 29 nm, or 480 nm (change subtracted), scores 2 marks",
+   "a wrong change in wavelength added to 506 nm scores 1 mark"
+  ]
+ },
+ "IG-PH-2P-2511-Q7b": {
+  "ms": [
+   "temperature change of 405 degrees, e.g. 450 − 45 seen (1)",
+   "substitution into $\\Delta Q = mc\\Delta T$ or rearrangement (1)",
+   "correct evaluation: 1.2 kg (1.19) (1); any answer that rounds to 1.2 kg",
+   "e.g. mass = 440 000 / (910 × 405) = 1.2 kg",
+   "any POT error in an otherwise correct answer scores 2 marks",
+   "450, 45 or 495 used as the temperature change scores 1 mark only"
+  ]
+ },
+ "IG-PH-2P-2511-Q8eii": {
+  "ms": [
+   "original activity halved at least once (1)",
+   "60 years corresponds to 5 half-lives (1), e.g. 60 ÷ 12 = 5",
+   "correct evaluation: 2.25 kBq (1); accept 2.2 or 2.3",
+   "e.g. 72 → 36 → 18 → 9 → 4.5 → 2.25 kBq",
+   "36 kBq scores 1 mark only"
+  ]
  }
 }

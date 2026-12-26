@@ -8,7 +8,7 @@ Maps every student-bank part in data/exam (released papers only) to its star thr
 Served now = no picture in the part, its stem or an earlier part it uses (tables typed out in the text are fine),
 and any earlier answer it uses is written in data/exam/earlier-answers.json (shown with that earlier question).
 Also writes data/exam/figures-needed.csv: every picture still missing, and the parts waiting for it.
-Embargoed series (Nov 2025, June 2026) must never be in the repo: the script stops if it finds one.
+Embargoed series (June 2026) must never be in the repo: the script stops if it finds one.
 
 Run:  python3 tools/topic/gen_exam.py                      (report only)
       python3 tools/topic/gen_exam.py radioactivity electricity
@@ -18,7 +18,7 @@ import csv, json, os, re, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 P = lambda *a: os.path.join(ROOT, *a)
 MON = {"01": "Jan", "06": "Jun", "11": "Nov", "05": "May", "10": "Oct"}
-EMBARGO = re.compile(r"-(2511|2606)(-R)?$")
+EMBARGO = re.compile(r"-(2606)(-R)?$")
 TOPICS = {1: "forces", 2: "electricity", 3: "waves", 4: "energy", 5: "matter",
           6: "magnetism", 7: "radioactivity", 8: "astrophysics"}
 SLUG2T = {v: k for k, v in TOPICS.items()}
@@ -34,7 +34,7 @@ assert all(c in ("knowledge", "application", "technique") for v in CAUSES.values
 SKILL_NAMES = {r["Hub ID"]: r["Topic within skill"] for r in csv.DictReader(open(P("data/skill-spec-points.csv"), encoding="utf-8"))}
 SKILLS = {r["part_id"]: [c for c in r["skill_codes"].split(";") if c]
           for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data/exam/skill-tags/skill-tags.csv"), encoding="utf-8"))}
-assert not any(re.search(r"-(2511|2606)", i) for i in SKILLS), "embargoed paper in the skill tags"
+assert not any(re.search(r"-(2606)", i) for i in SKILLS), "embargoed paper in the skill tags"
 SPEC2STAR = {"4PH1:" + p[1:] + suf: s for s in STARS for p in s["pts"] for suf in ("", "P")}
 
 
@@ -546,7 +546,7 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
     if p["mcq_key"]:
         lines = text.rstrip().split("\n")
         while lines:   # the options are the last lines: "A alpha" or "- A alpha"
-            m = re.match(r"^(?:-\s*)?(?:\*\*)?([A-D])(?:\*\*)?\s+(.+)$", lines[-1].strip())
+            m = re.match(r"^(?:-\s*)?(?:\*\*)?([A-D])(?:\*\*)?\.?\s+(.+)$", lines[-1].strip())   # "A. alpha" in the Nov 2025 bank
             if m:
                 opts.insert(0, [m.group(1), "" if m.group(2).strip() == m.group(1) else m.group(2)]); lines.pop()   # "A A": a letter on the diagram
             elif not lines[-1].strip():

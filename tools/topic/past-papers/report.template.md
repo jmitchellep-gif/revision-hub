@@ -4,7 +4,7 @@ Dec 26, 2026 · @John
 
 ## Findings in one page
 
-This report covers every released Edexcel International GCSE Physics Paper 1P and Paper 2P from June 2019 to June 2025: 24 of each, main and R (other time zone) papers, {{parts}} marked parts and {{marks}} marks. It is the public copy. It leaves out any paper Pearson has not released, so nothing in it, including every count and average, comes from one. The November 2025 papers are not counted yet.
+This report covers every released Edexcel International GCSE Physics Paper 1P and Paper 2P from June 2019 to November 2025: 25 of each, main and R (other time zone) papers, {{parts}} marked parts and {{marks}} marks. It is the public copy. It leaves out any paper Pearson has not released, so nothing in it, including every count and average, comes from one. The November 2025 papers are not counted yet.
 
 None of this predicts the next paper. It shows where the marks have reliably gone, and where students lose them, so teaching time can go where it pays.
 
@@ -28,7 +28,7 @@ None of this predicts the next paper. It shows where the marks have reliably gon
 | Who sits it | Both routes: separate Physics (4PH1) and Double Award Science (4SD0 physics paper is the same paper) | Separate Physics (4PH1) only |
 | Length | 2 hours, 110 marks | 1 hour 15 minutes, 70 marks |
 | Content | Shared (non-bold) spec points only | About {{ponly}}% separate-only (bold, P) points; the rest re-tests shared content |
-| Papers analysed | 24, June 2019 to June 2025 | 24, June 2019 to June 2025 |
+| Papers analysed | 25, June 2019 to November 2025 | 25, June 2019 to November 2025 |
 | Calculations | {{calc1}}% of marks | {{calc2}}% of marks |
 | "Explain" command word | {{ex1}}% of marks | {{ex2}}% of marks |
 | Practical skill as main demand | {{prac1}}% | {{prac2}}% |
@@ -223,6 +223,6 @@ The spec tags are reliable enough for the frequency findings; the examiner evide
 
 ## Appendix: data and method
 
-**Data.** One file per released paper is in `data/exam/bank/`, 48 papers. Run `python3 tools/topic/past-papers/make.py` to make this report and the teacher summary again; it stops if it finds an unreleased paper.
+**Data.** One file per released paper is in `data/exam/bank/`, 50 papers. Run `python3 tools/topic/past-papers/make.py` to make this report and the teacher summary again; it stops if it finds an unreleased paper.
 
 **Method.** Each paper was read once (text, location, tags, mark scheme and examiner comments together), checked by script against the PDF text, and re-tagged independently for unsure parts and a random sample. Paper 1P and Paper 2P views count only that paper; "all papers" counts both. Topic shares by series add the main and regional papers together.

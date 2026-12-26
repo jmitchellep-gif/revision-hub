@@ -153,7 +153,7 @@ def practicals():
         q = [p for p in A[pp] if p["sp"] == k]
         rows.append((marks(q), [n, k, pp, r1(per(q, pp)), marks(q), len({p["s"] for p in q}), seen(last(q))]))
     rows = [r for m, r in sorted([x for x in rows if x[1][2] == "1P"], key=lambda x: -x[0]) + sorted([x for x in rows if x[1][2] == "2P"], key=lambda x: -x[0])]
-    return table(["Practical", "Point", "Paper", "#Marks per paper", "#Marks in all 24 papers", "#Series (of %d)" % len(SER), "Last seen"], rows)
+    return table(["Practical", "Point", "Paper", "#Marks per paper", "#Marks in all %d papers" % (len({p["paper"] for p in P}) // 2), "#Series (of %d)" % len(SER), "Last seen"], rows)
 
 
 def feedback():
@@ -220,7 +220,7 @@ def page():
     H = []
     a = H.append
     a('<p class="kick">Edexcel International GCSE Physics (4PH1) · teacher summary · December 2026</p><h1>Physics marks are lost in the writing, not the sums</h1>')
-    a("<p>Every released Edexcel International GCSE Physics Paper 1P and Paper 2P from June 2019 to June 2025: %d papers, %s sub-questions and %s marks, with the examiners' reports. Combined-science (Double Award, 4SD0) students sit Paper 1P only; separate Physics (4PH1) students sit Paper 1P and Paper 2P. No count or average here includes a paper Pearson has not released.</p>" % (sum(N.values()), V["parts"], V["marks"]))
+    a("<p>Every released Edexcel International GCSE Physics Paper 1P and Paper 2P from June 2019 to November 2025: %d papers, %s sub-questions and %s marks, with the examiners' reports. Combined-science (Double Award, 4SD0) students sit Paper 1P only; separate Physics (4PH1) students sit Paper 1P and Paper 2P. No count or average here includes a paper Pearson has not released.</p>" % (sum(N.values()), V["parts"], V["marks"]))
     a('<h3>In this summary</h3><ol class="toc"><li>Misconceptions and how to get the marks</li><li>Marks per topic</li><li>Command words and skills</li><li>Marks per practical</li><li>Examiner feedback</li><li>Revision advice</li></ol><p class="toc2">Reference: how the papers work, how often each idea comes up, reading the figures</p>')
     a('<h2>Key findings</h2><ol class="find">' + "".join("<li><b>%s</b> %s</li>" % f for f in find) + "</ol>")
     a('<h2 class="new">1. Misconceptions and how to get the marks</h2><p>The patterns that cost the most marks, each with a real example from the examiners\' reports and the answer that earns the marks.</p>')

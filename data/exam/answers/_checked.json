@@ -840,6 +840,22 @@
     "69.5",
     "70.5"
    ]
+  },
+  "IG-PH-2P-2511-Q3aiii": {
+   "remove_v": [
+    "20",
+    "10"
+   ]
+  },
+  "IG-PH-2P-2511-Q1bii": {
+   "remove_v": [
+    "0.024"
+   ]
+  },
+  "IG-PH-1P-2511-Q8c": {
+   "add_v": [
+    "0.00608"
+   ]
   }
  },
  "unrounded_answer_locks_its_own_mark": {

@@ -4,22 +4,22 @@ Dec 26, 2026 · @John
 
 ## Findings in one page
 
-This report covers every released Edexcel International GCSE Physics Paper 1P and Paper 2P from June 2019 to June 2025: 24 of each, main and R (other time zone) papers, 1,978 marked parts and 4,320 marks. It is the public copy. It leaves out any paper Pearson has not released, so nothing in it, including every count and average, comes from one. The November 2025 papers are not counted yet.
+This report covers every released Edexcel International GCSE Physics Paper 1P and Paper 2P from June 2019 to November 2025: 25 of each, main and R (other time zone) papers, 2,064 marked parts and 4,500 marks. It is the public copy. It leaves out any paper Pearson has not released, so nothing in it, including every count and average, comes from one. The November 2025 papers are not counted yet.
 
 None of this predicts the next paper. It shows where the marks have reliably gone, and where students lose them, so teaching time can go where it pays.
 
 1. **No topic is safe to drop.** Every topic appears in every series on Paper 1P, but its share swings: Forces and motion has been 6% to 26% of a series' Paper 1P marks, and 7 to 38 marks on a single paper. Paper 2P swings further; Magnetism took no marks at all in Nov 2024.
 2. **Calculations are about 30% of the marks every year, and the marks go on method.** Calculations are 28% of Paper 1P marks and 32% of Paper 2P, and between 23% and 35% in every year. Students usually get them right: examiners rated most calculation questions as answered with full marks by most students. When marks go, it is on units first, then rearranging and powers of ten.
-3. **Explanations are where students drop the most marks.** On the explanation questions examiners rated, most students fell short of full marks on 58%; on calculations it was 12%, and on recall 11%. "Explain" is the second biggest command word, about a fifth of the marks on both papers.
-4. **A short list of spec points comes up almost every time.** On Paper 1P: half-life calculations (17 of 24 papers), v² = u² + 2as (15), V = IR (15), energy stores and transfers (15), ray diagrams (14), pressure difference = h × ρ × g (14). On Paper 2P: oscilloscope and sound (15 of 24 papers), ΔQ = m c ΔT (15), forces between charges (14), charging by gain or loss of electrons (13), electricity generation methods, pros and cons (13), p = m v (12). "Coverage" lists the top 20 for each paper with when each was last seen in a released paper.
-5. **Practicals carry about one mark in seven.** 13% of Paper 1P marks and 15% of Paper 2P marks are on parts whose main demand is a practical skill. Practical-method questions leave most students short of full marks on 40% of those rated, and 16 examiner reports say the best answers come from students who did the practical.
+3. **Explanations are where students drop the most marks.** On the explanation questions examiners rated, most students fell short of full marks on 60%; on calculations it was 12%, and on recall 12%. "Explain" is the second biggest command word, about a fifth of the marks on both papers.
+4. **A short list of spec points comes up almost every time.** On Paper 1P: half-life calculations (17 of 25 papers), V = IR (16), v² = u² + 2as (15), ray diagrams (15), energy stores and transfers (15), pressure difference = h × ρ × g (15). On Paper 2P: oscilloscope and sound (16 of 25 papers), ΔQ = m c ΔT (16), charging by gain or loss of electrons (14), forces between charges (14), electricity generation methods, pros and cons (14), p = m v (13). "Coverage" lists the top 20 for each paper with when each was last seen in a released paper.
+5. **Practicals carry about one mark in seven.** 13% of Paper 1P marks and 14% of Paper 2P marks are on parts whose main demand is a practical skill. Practical-method questions leave most students short of full marks on 39% of those rated, and 16 examiner reports say the best answers come from students who did the practical.
 6. **The same confusions return year after year.** Motor effect against induction; moment against momentum; positive charge "moving" in static electricity; current "used up" in series circuits; gas particles hitting each other instead of the walls; a Sun-like star's life against a massive star's; dividing angles instead of their sines; contamination against irradiation. "Recurring misconceptions" gives each with the wording that earns the marks.
 7. **Quiet is not the same as gone.** Points not seen on a released paper since before June 2024 are listed under "Coverage". The board samples the specification rather than rotating it, so quiet points need brief coverage, not none.
 8. **Paper 2P is mostly separate-only content.** About two thirds of its marks (64%) are on separate-only (bold, P) points; the rest re-tests shared content. Paper 1P tests only shared content and is the same paper for both routes.
 
 **What this means for teaching.** Build explanation as a skill: linked steps, one idea per mark, and the precise words examiners insist on. Teach the required practicals hands-on and have students write methods from what they did. Give calculations a fixed routine: convert to SI, write the equation, substitute, then rearrange. Practise the top-20 points repeatedly, and cover quiet points briefly.
 
-**How students did** uses the examiners' own words about how many got full marks ("most", "about half", "few"). Examiners give such a figure for 637 of the 1,978 parts and choose which to comment on, so these are indications, not measured success rates.
+**How students did** uses the examiners' own words about how many got full marks ("most", "about half", "few"). Examiners give such a figure for 665 of the 2,064 parts and choose which to comment on, so these are indications, not measured success rates.
 
 ## How the papers work
 
@@ -28,10 +28,10 @@ None of this predicts the next paper. It shows where the marks have reliably gon
 | Who sits it | Both routes: separate Physics (4PH1) and Double Award Science (4SD0 physics paper is the same paper) | Separate Physics (4PH1) only |
 | Length | 2 hours, 110 marks | 1 hour 15 minutes, 70 marks |
 | Content | Shared (non-bold) spec points only | About 64% separate-only (bold, P) points; the rest re-tests shared content |
-| Papers analysed | 24, June 2019 to June 2025 | 24, June 2019 to June 2025 |
+| Papers analysed | 25, June 2019 to November 2025 | 25, June 2019 to November 2025 |
 | Calculations | 28% of marks | 32% of marks |
 | "Explain" command word | 20% of marks | 18% of marks |
-| Practical skill as main demand | 13% | 15% |
+| Practical skill as main demand | 13% | 14% |
 
 Things to know about the series: June 2020 was never sat, and the November 2020 papers reused it, so it is counted once, under November 2020. June 2021 was written but never sat, so it is counted but has no examiner report. Every paper since June 2022, apart from January 2023, came with an equation booklet, and Pearson has confirmed a formulae sheet for 2025 to 2027: calculation marks now reward choosing, rearranging and converting more than recall. A student sits either the main paper or the R paper in a series, not both.
 
@@ -59,7 +59,8 @@ Share of each series' Paper 1P marks; where a series had an R paper as well, the
 | Jun 2024 | 26% | 20% | 13% | 8% | 10% | 5% | 8% | 9% |
 | Nov 2024 | 6% | 17% | 19% | 16% | 9% | 7% | 11% | 14% |
 | Jun 2025 | 12% | 15% | 15% | 19% | 8% | 11% | 12% | 9% |
-| **Average** | **17%** | **16%** | **15%** | **12%** | **12%** | **8%** | **12%** | **8%** |
+| Nov 2025 | 11% | 16% | 10% | 10% | 23% | 15% | 9% | 6% |
+| **Average** | **17%** | **16%** | **15%** | **12%** | **13%** | **8%** | **12%** | **8%** |
 
 ### Topic share by series, Paper 2P
 
@@ -79,61 +80,62 @@ Share of each series' Paper 1P marks; where a series had an R paper as well, the
 | Jun 2024 | 12% | 9% | 19% | 26% | 12% | 11% | 4% | 7% |
 | Nov 2024 | 19% | 11% | 21% | 13% | 19% | 0% | 7% | 10% |
 | Jun 2025 | 17% | 15% | 11% | 21% | 5% | 11% | 9% | 10% |
-| **Average** | **18%** | **11%** | **15%** | **14%** | **13%** | **13%** | **6%** | **11%** |
+| Nov 2025 | 16% | 1% | 13% | 7% | 13% | 13% | 19% | 19% |
+| **Average** | **17%** | **11%** | **15%** | **13%** | **13%** | **13%** | **6%** | **11%** |
 
 Paper 1P leans on Radioactivity more than Paper 2P does; Paper 2P on Magnetism (transformers, induction) and Astrophysics (cosmology is separate-only). Paper 2P can almost drop a topic in a series, which Paper 1P has not done.
 
 ### The most-examined spec points, Paper 1P
 
-| Spec point | What it is | Marks | Papers (of 24) | Last seen | How students did (parts with an examiner figure) |
+| Spec point | What it is | Marks | Papers (of 25) | Last seen | How students did (parts with an examiner figure) |
 | --- | --- | --- | --- | --- | --- |
 | 2.9 | current-voltage graphs and the practical | 83 | 12 | Nov 2024 | Often short of full marks (7) |
-| 2.13 | V = IR | 62 | 15 | Jun 2025 | Usually full marks (10) |
-| 5.7 | pressure difference = h × ρ × g | 57 | 14 | Jun 2025 | Usually full marks (7) |
+| 2.13 | V = IR | 66 | 16 | Nov 2025 | Usually full marks (10) |
+| 5.7 | pressure difference = h × ρ × g | 62 | 15 | Nov 2025 | Usually full marks (7) |
 | 4.2 | energy stores and transfers | 54 | 15 | Jun 2025 | Mixed (6) |
 | 1.10 | v² = u² + 2as | 51 | 15 | Jun 2025 | too few figures |
+| 5.4 | density practical | 51 | 10 | Nov 2025 | Mixed (5) |
 | 7.13 | half-life calculations | 51 | 17 | Jun 2025 | Usually full marks (6) |
+| 2.19 | series circuit calculations | 47 | 13 | Nov 2025 | Mixed (5) |
 | 3.18 | n = sin i / sin r | 46 | 9 | Jun 2024 | Usually full marks (13) |
-| 5.4 | density practical | 46 | 9 | Jun 2025 | Often short of full marks (4) |
 | 1.21 | forces on falling objects, terminal velocity | 43 | 9 | Jun 2024 | Mixed (3) |
-| 2.19 | series circuit calculations | 43 | 12 | Jun 2025 | Mixed (4) |
+| 8.6 | orbital speed = 2πr / T | 43 | 12 | Nov 2025 | Usually full marks (4) |
 | 4.6 | conduction, convection and radiation | 42 | 11 | Jun 2025 | Mixed (5) |
 | 4.4 | efficiency | 41 | 8 | Jun 2025 | Mixed (5) |
+| 5.3 | density = m / V | 41 | 11 | Nov 2025 | Usually full marks (5) |
 | 3.8 | Doppler effect | 40 | 9 | Jun 2025 | too few figures |
-| 8.6 | orbital speed = 2πr / T | 40 | 11 | Jun 2025 | Usually full marks (4) |
+| 3.22 | sin c = 1 / n | 40 | 11 | Nov 2025 | too few figures |
+| 8.10 | life cycle of a massive star | 40 | 12 | Nov 2025 | Mixed (4) |
 | 6.15 | induced voltage | 39 | 9 | Jun 2025 | Mixed (5) |
-| 8.10 | life cycle of a massive star | 39 | 11 | Jun 2025 | Mixed (4) |
-| 3.22 | sin c = 1 / n | 37 | 10 | Jun 2025 | too few figures |
-| 5.3 | density = m / V | 37 | 10 | Jun 2025 | Usually full marks (5) |
+| 5.21 | p₁/T₁ = p₂/T₂ | 38 | 10 | Nov 2025 | Mixed (6) |
 | 5.5 | p = F / A | 37 | 8 | Jun 2025 | Usually full marks (5) |
-| 2.4 | P = IV and fuses | 36 | 9 | Nov 2024 | Usually full marks (9) |
 
 "Usually full marks": examiners said most students got full marks on over 80% of the rated parts. "Often short of full marks": half or fewer got full marks on at least half of them. "Mixed" is in between.
 
 ### The most-examined spec points, Paper 2P
 
-| Spec point | What it is | Marks | Papers (of 24) | Last seen | How students did (parts with an examiner figure) |
+| Spec point | What it is | Marks | Papers (of 25) | Last seen | How students did (parts with an examiner figure) |
 | --- | --- | --- | --- | --- | --- |
 | 3.25P | speed of sound practical | 63 | 8 | Nov 2024 | Mixed (7) |
-| 4.19P | electricity generation methods, pros and cons | 59 | 13 | Jun 2025 | Often short of full marks (6) |
-| 5.13P | ΔQ = m c ΔT | 54 | 15 | Nov 2024 | Usually full marks (11) |
-| 6.19P | transformer turns ratio | 50 | 11 | Jun 2025 | Usually full marks (18) |
-| 5.10P | particles in solids, liquids, gases | 40 | 12 | Nov 2024 | Mixed (5) |
+| 4.19P | electricity generation methods, pros and cons | 61 | 14 | Nov 2025 | Often short of full marks (7) |
+| 5.13P | ΔQ = m c ΔT | 57 | 16 | Nov 2025 | Usually full marks (11) |
+| 6.19P | transformer turns ratio | 54 | 12 | Nov 2025 | Usually full marks (19) |
+| 5.10P | particles in solids, liquids, gases | 42 | 13 | Nov 2025 | Mixed (5) |
+| 3.26P | oscilloscope and sound | 41 | 16 | Nov 2025 | Usually full marks (4) |
+| 1.25P | p = m v | 39 | 13 | Nov 2025 | Usually full marks (6) |
+| 1.30P | moment = F × d | 39 | 12 | Nov 2025 | Usually full marks (12) |
+| 1.32P | principle of moments | 39 | 11 | Nov 2025 | Usually full marks (6) |
 | 2.25P | forces between charges | 39 | 14 | Jun 2025 | Mixed (7) |
 | 1.27P | conservation of momentum | 38 | 10 | Nov 2024 | Mixed (6) |
-| 1.32P | principle of moments | 38 | 10 | Jun 2025 | Usually full marks (6) |
-| 3.26P | oscilloscope and sound | 38 | 15 | Jun 2025 | Usually full marks (4) |
-| 1.30P | moment = F × d | 37 | 11 | Jun 2025 | Usually full marks (11) |
-| 1.25P | p = m v | 36 | 12 | Jun 2025 | Usually full marks (4) |
-| 8.16P | red-shift Δλ/λ₀ = v/c | 33 | 9 | Jun 2025 | too few figures |
+| 8.16P | red-shift Δλ/λ₀ = v/c | 36 | 10 | Nov 2025 | too few figures |
+| 1.28P | F = Δp / t | 32 | 12 | Nov 2025 | Mixed (4) |
+| 5.14P | specific heat capacity practical | 31 | 8 | Nov 2025 | too few figures |
 | 8.12P | Hertzsprung-Russell diagram | 30 | 8 | Nov 2024 | Mixed (9) |
-| 1.28P | F = Δp / t | 29 | 11 | Jun 2025 | Mixed (3) |
-| 5.14P | specific heat capacity practical | 29 | 7 | Nov 2024 | too few figures |
+| 2.24P | charging by gain or loss of electrons | 28 | 14 | Nov 2025 | Mixed (6) |
 | 4.17 | P = W / t | 28 | 9 | Jun 2025 | too few figures |
+| 6.18P | transformers and power transmission | 28 | 8 | Nov 2025 | Mixed (3) |
 | 2.15 | Q = I t | 27 | 8 | Jun 2025 | too few figures |
-| 2.24P | charging by gain or loss of electrons | 27 | 13 | Jun 2025 | Mixed (5) |
-| 6.18P | transformers and power transmission | 27 | 7 | Jun 2025 | too few figures |
-| 3.5 | v = f λ | 26 | 9 | Jun 2025 | Usually full marks (4) |
+| 3.27P | frequency with an oscilloscope (practical) | 27 | 7 | Nov 2025 | too few figures |
 
 The oscilloscope is split between the practical (3.27P) and the sound content it shows (3.26P), and average speed (1.4) sits next to the motion practical (1.5). Read each pair as one area.
 
@@ -141,9 +143,9 @@ The oscilloscope is split between the practical (3.27P) and the sound content it
 
 Points a paper can test that have not been a main point on a released paper since before June 2024, with when last seen. Quiet is not a prediction.
 
-**Paper 1P.** Never: 1.1 Use the units for forces and motion (kg, m, m/s, m/s², N, s, N/kg); 1.14 Explain that force is a vector; 2.1 Use the units for electricity (A, C, J, Ω, s, V, W); 3.1 Use the units for waves (°, Hz, m, m/s, s); 3.23 Explain that sound is a longitudinal wave; 4.1 Use the units for energy (kg, J, m, m/s, m/s², N, s, W); 4.16 Define power as the rate of energy transfer; 5.1 Use the units for solids, liquids and gases (°C, K, J, kg/m³, Pa …); 6.1 Use the units A, V and W; 7.1 Use the units Bq, cm, h, min and s; 7.19 Describe the products of U-235 fission; 8.1 Use the units for astrophysics (kg, m, m/s, m/s², N, s, N/kg). **Last seen Jun 2019:** 3.17 Investigate refraction with glass blocks and prisms; 7.26 Explain why fusion needs high temperature and pressure. **Last seen Jan 2020:** 3.6 Select and use f = 1 / T. f is frequency and T is the time period; 3.14 Explain that light is a transverse wave that reflects and refracts. **Last seen Nov 2020:** 7.24 Describe nuclear fusion. **Last seen Jan 2021:** 5.17 Convert between kelvin and Celsius. **Last seen Jun 2021:** 3.21 Explain the critical angle; 7.20 Explain a chain reaction. **Last seen Nov 2021:** 5.16 Explain absolute zero (–273 °C). **Last seen Jan 2022:** 6.6 Plot magnetic field patterns for bar magnets. **Last seen Jun 2022:** 1.13 Explain the difference between vectors and scalars. **Last seen Jan 2023:** 3.4 Explain that waves transfer energy and information, not matter; 4.11 Select and use W = F × d. W is work done, F is force and d is distance moved; 5.18 Explain why molecules move faster when hotter; 5.19 Link kelvin temperature to the kinetic energy of molecules; 7.23 Compare fission and fusion. **Last seen Jun 2023:** 1.3 Plot and explain distance-time graphs; 1.5 Investigate the motion of everyday objects; 1.22 Investigate how springs, wires and rubber bands stretch; 3.9 Explain that all waves can be reflected and refracted; 4.3 Use conservation of energy; 4.5 Explain energy transfers in devices and draw Sankey diagrams; 4.7 Explain everyday examples of convection; 4.12 Explain that work done = energy transferred; 7.6 Investigate how penetrating different radiations are. **Last seen Nov 2023:** 2.8 Explain what affects current in a series circuit; 2.14 Define current as the rate of flow of charge; 2.18 Explain that parallel components have the same voltage; 5.20 Explain how gas pressure changes with volume and temperature; 6.8 Explain that a current makes a magnetic field; 7.14 Describe uses of radioactivity; 7.15 Explain contamination and irradiation; 7.18 Explain how U-235 undergoes fission.
+**Paper 1P.** Never: 1.1 Use the units for forces and motion (kg, m, m/s, m/s², N, s, N/kg); 1.14 Explain that force is a vector; 2.1 Use the units for electricity (A, C, J, Ω, s, V, W); 3.1 Use the units for waves (°, Hz, m, m/s, s); 3.23 Explain that sound is a longitudinal wave; 4.1 Use the units for energy (kg, J, m, m/s, m/s², N, s, W); 4.16 Define power as the rate of energy transfer; 5.1 Use the units for solids, liquids and gases (°C, K, J, kg/m³, Pa …); 6.1 Use the units A, V and W; 7.1 Use the units Bq, cm, h, min and s; 7.19 Describe the products of U-235 fission; 8.1 Use the units for astrophysics (kg, m, m/s, m/s², N, s, N/kg). **Last seen Jun 2019:** 3.17 Investigate refraction with glass blocks and prisms; 7.26 Explain why fusion needs high temperature and pressure. **Last seen Jan 2020:** 3.6 Select and use f = 1 / T. f is frequency and T is the time period; 3.14 Explain that light is a transverse wave that reflects and refracts. **Last seen Nov 2020:** 7.24 Describe nuclear fusion. **Last seen Jan 2021:** 5.17 Convert between kelvin and Celsius. **Last seen Jun 2021:** 7.20 Explain a chain reaction. **Last seen Nov 2021:** 5.16 Explain absolute zero (–273 °C). **Last seen Jun 2022:** 1.13 Explain the difference between vectors and scalars. **Last seen Jan 2023:** 5.18 Explain why molecules move faster when hotter; 5.19 Link kelvin temperature to the kinetic energy of molecules; 7.23 Compare fission and fusion. **Last seen Jun 2023:** 1.3 Plot and explain distance-time graphs; 1.5 Investigate the motion of everyday objects; 1.22 Investigate how springs, wires and rubber bands stretch; 3.9 Explain that all waves can be reflected and refracted; 4.5 Explain energy transfers in devices and draw Sankey diagrams; 4.12 Explain that work done = energy transferred; 7.6 Investigate how penetrating different radiations are. **Last seen Nov 2023:** 2.8 Explain what affects current in a series circuit; 2.14 Define current as the rate of flow of charge; 6.8 Explain that a current makes a magnetic field; 7.14 Describe uses of radioactivity; 7.18 Explain how U-235 undergoes fission.
 
-**Paper 2P (separate-only points).** Never: 1.2P Use the units N m and kg m/s; 5.2P Use the unit J/kg °C. **Last seen Nov 2021:** 2.28P Explain uses of static electricity. **Last seen Jun 2022:** 5.8P Explain how heating raises temperature or changes state; 8.13P Describe the Big Bang and the evidence for it. **Last seen Jan 2023:** 1.31P Explain that weight acts through the centre of gravity; 6.10P Draw fields around a wire, coil and solenoid. **Last seen Jun 2023:** 1.26P Use momentum to explain car safety features; 5.12P Define specific heat capacity; 8.18P Explain how red-shift shows the universe is expanding. **Last seen Nov 2023:** 1.33P Explain how support forces on a beam change as a load moves; 8.15P Explain how a moving source changes observed frequency and wavelength.
+**Paper 2P (separate-only points).** Never: 1.2P Use the units N m and kg m/s; 5.2P Use the unit J/kg °C. **Last seen Nov 2021:** 2.28P Explain uses of static electricity. **Last seen Jun 2022:** 5.8P Explain how heating raises temperature or changes state; 8.13P Describe the Big Bang and the evidence for it. **Last seen Jan 2023:** 1.31P Explain that weight acts through the centre of gravity. **Last seen Jun 2023:** 1.26P Use momentum to explain car safety features; 5.12P Define specific heat capacity; 8.18P Explain how red-shift shows the universe is expanding. **Last seen Nov 2023:** 1.33P Explain how support forces on a beam change as a load moves; 8.15P Explain how a moving source changes observed frequency and wavelength.
 
 ### Trends by sub-topic
 
@@ -159,7 +161,7 @@ The mix of question styles has not moved since 2019, and calculations are a stea
 | --- | --- | --- |
 | Calculation | 28% | 32% |
 | Explanation (1 to 4 marks) | 24% | 27% |
-| Recall or definition | 14% | 12% |
+| Recall or definition | 13% | 12% |
 | Sketch or draw | 12% | 7% |
 | Experimental method | 7% | 9% |
 | Graph or data reading | 4% | 4% |
@@ -167,51 +169,51 @@ The mix of question styles has not moved since 2019, and calculations are a stea
 | Extended response | 4% | 2% |
 | Multiple choice | 3% | 3% |
 
-Share of marks by command word, as printed: Paper 1P Calculate 23%, Explain 20%, Describe 11%, State 7%, Draw 7%, Complete 6%, Give 4%, Determine 3%, Which 3%, Discuss 2%. Paper 2P Calculate 28%, Explain 18%, Describe 13%, State 8%, Draw 5%, Give 3%, Determine 3%, Which 3%, Discuss 2%, Complete 2%.
+Share of marks by command word, as printed: Paper 1P Calculate 23%, Explain 20%, Describe 11%, State 7%, Draw 7%, Complete 6%, Give 4%, Which 3%, Determine 3%, Discuss 2%. Paper 2P Calculate 28%, Explain 18%, Describe 13%, State 8%, Draw 5%, Give 4%, Which 3%, Determine 3%, Discuss 2%, Complete 2%.
 
 | Calculation share of marks | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Paper 1P | 26% | 30% | 31% | 27% | 29% | 23% | 30% |
-| Paper 2P | 31% | 33% | 35% | 31% | 32% | 29% | 31% |
+| Paper 1P | 26% | 30% | 31% | 27% | 29% | 23% | 31% |
+| Paper 2P | 31% | 33% | 35% | 31% | 32% | 29% | 32% |
 
 ### Equations carrying the most calculation marks
 
 | Paper 1P equation | Spec | Calculation marks | Papers |  | Paper 2P equation | Spec | Calculation marks | Papers |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| v² = u² + 2as | 1.10 | 48 | 15 |  | ΔQ = m c ΔT | 5.13P | 52 | 15 |
-| V = IR | 2.13 | 48 | 15 |  | red-shift Δλ/λ₀ = v/c | 8.16P | 33 | 9 |
-| orbital speed = 2πr / T | 8.6 | 39 | 11 |  | principle of moments | 1.32P | 30 | 10 |
-| pressure difference = h × ρ × g | 5.7 | 37 | 14 |  | conservation of momentum | 1.27P | 29 | 10 |
-| sin c = 1 / n | 3.22 | 27 | 10 |  | F = Δp / t | 1.28P | 29 | 11 |
-| series circuit calculations | 2.19 | 26 | 12 |  | P = W / t | 4.17 | 27 | 9 |
-| v = f λ | 3.5 | 26 | 9 |  | transformer turns ratio | 6.19P | 27 | 11 |
-| efficiency | 4.4 | 25 | 8 |  | p = m v | 1.25P | 26 | 12 |
-| F = ma | 1.17 | 24 | 8 |  | VₚIₚ = VₛIₛ | 6.20P | 23 | 7 |
-| p = F / A | 5.5 | 24 | 8 |  | Q = I t | 2.15 | 19 | 8 |
-| distance from area under a v-t graph | 1.9 | 23 | 10 |  | v = f λ | 3.5 | 19 | 9 |
-| density = m / V | 5.3 | 23 | 10 |  | speed of sound practical | 3.25P | 17 | 8 |
+| V = IR | 2.13 | 51 | 16 |  | ΔQ = m c ΔT | 5.13P | 55 | 16 |
+| v² = u² + 2as | 1.10 | 48 | 15 |  | red-shift Δλ/λ₀ = v/c | 8.16P | 36 | 10 |
+| orbital speed = 2πr / T | 8.6 | 42 | 12 |  | F = Δp / t | 1.28P | 32 | 12 |
+| pressure difference = h × ρ × g | 5.7 | 40 | 15 |  | principle of moments | 1.32P | 31 | 11 |
+| sin c = 1 / n | 3.22 | 30 | 11 |  | transformer turns ratio | 6.19P | 30 | 12 |
+| density = m / V | 5.3 | 27 | 11 |  | conservation of momentum | 1.27P | 29 | 10 |
+| distance from area under a v-t graph | 1.9 | 26 | 11 |  | p = m v | 1.25P | 28 | 13 |
+| series circuit calculations | 2.19 | 26 | 13 |  | P = W / t | 4.17 | 27 | 9 |
+| v = f λ | 3.5 | 26 | 9 |  | VₚIₚ = VₛIₛ | 6.20P | 23 | 7 |
+| p₁/T₁ = p₂/T₂ | 5.21 | 26 | 10 |  | Q = I t | 2.15 | 19 | 8 |
+| balancing nuclear equations | 7.8 | 26 | 12 |  | v = f λ | 3.5 | 19 | 9 |
+| efficiency | 4.4 | 25 | 8 |  | moment = F × d | 1.30P | 18 | 12 |
 
 With the equation booklet supplied, these marks reward choosing the equation, converting units and rearranging. Examiners name unit and prefix slips as the commonest calculation error on both papers, then rearranging, especially rearranging before substituting.
 
 ## Where marks are lost
 
-Marks are lost on words, methods and drawings far more than on numbers. This section uses examiner evidence only. A part counts as "low-scoring" when the examiners' own words put the share of candidates with full marks at half or below (for example "about a third", "few", "most struggled"). Examiners gave such a figure for 637 of 1,978 parts. A further 176 parts have a figure only about partial marks, mostly long answers, so long answers are under-counted here.
+Marks are lost on words, methods and drawings far more than on numbers. This section uses examiner evidence only. A part counts as "low-scoring" when the examiners' own words put the share of candidates with full marks at half or below (for example "about a third", "few", "most struggled"). Examiners gave such a figure for 665 of 2,064 parts. A further 186 parts have a figure only about partial marks, mostly long answers, so long answers are under-counted here.
 
 ### By question type
 
 | Question type | Marks (all papers) | Share of marks | Parts with an examiner figure | Low-scoring (half or fewer got full marks) |
 | --- | --- | --- | --- | --- |
-| Explanation (1 to 4 marks) | 1,082 | 25% | 112 | 58% |
-| Experimental method | 331 | 8% | 40 | 40% |
-| Deduce and conclude | 175 | 4% | 18 | 39% |
-| Sketch or draw | 435 | 10% | 67 | 34% |
-| Graph or data reading | 182 | 4% | 32 | 19% |
-| Calculation | 1,279 | 30% | 142 | 12% |
-| Recall or definition | 562 | 13% | 183 | 11% |
-| Multiple choice | 140 | 3% | 41 | 7% |
-| Extended response | 134 | 3% | 2 | too few to say |
+| Explanation (1 to 4 marks) | 1,131 | 25% | 118 | 60% |
+| Experimental method | 344 | 8% | 41 | 39% |
+| Deduce and conclude | 179 | 4% | 18 | 39% |
+| Sketch or draw | 452 | 10% | 69 | 33% |
+| Graph or data reading | 186 | 4% | 32 | 19% |
+| Calculation | 1,337 | 30% | 149 | 12% |
+| Recall or definition | 578 | 13% | 191 | 12% |
+| Multiple choice | 149 | 3% | 44 | 7% |
+| Extended response | 144 | 3% | 3 | too few to say |
 
-The command word tells the same story: "Explain" parts are low-scoring 73% of the time (67 parts with a figure), against "Calculate" 12% (120), "State" 11% (133) and "Which" 8% (36). "Suggest" (43%) and "Complete" (39%) sit between. Marks per part matter too: 16% of 1-mark parts are low-scoring, 34% of 2-mark parts, 29% of 3-mark parts and 47% of 4-mark parts.
+The command word tells the same story: "Explain" parts are low-scoring 75% of the time (73 parts with a figure), against "Calculate" 12% (126), "State" 12% (138) and "Which" 8% (39). "Suggest" (43%) and "Complete" (38%) sit between. Marks per part matter too: 16% of 1-mark parts are low-scoring, 34% of 2-mark parts, 30% of 3-mark parts and 49% of 4-mark parts.
 
 Within calculations the trouble spots are not the substitution but the step before and after it. Parts tagged "compare values to conclude" are low-scoring 47% of the time, multi-step calculations 24% and single-equation substitution only 9%.
 
@@ -219,28 +221,28 @@ Within calculations the trouble spots are not the substitution but the step befo
 
 | Sub-topic | Parts with a figure | Low-scoring |
 | --- | --- | --- |
-| 6c Electromagnetism | 23 | 57% |
 | 8d Cosmology (separate only) | 9 | 56% |
-| 2d Electric charge (separate only) | 22 | 50% |
-| 4b Energy transfers | 33 | 45% |
-| 4d Energy resources and electricity generation (separate only) | 9 | 44% |
-| 7c Fission and fusion | 14 | 36% |
-| 1b Movement and position | 25 | 28% |
-| 5c Change of state (separate only) | 25 | 28% |
-| 2c Energy and voltage in circuits | 65 | 25% |
-| 3d Light and sound | 53 | 25% |
+| 6c Electromagnetism | 24 | 54% |
+| 4b Energy transfers | 35 | 49% |
+| 2d Electric charge (separate only) | 23 | 48% |
+| 4d Energy resources and electricity generation (separate only) | 10 | 40% |
+| 7c Fission and fusion | 15 | 40% |
+| 1b Movement and position | 26 | 27% |
+| 2b Mains electricity | 22 | 27% |
+| 5c Change of state (separate only) | 26 | 27% |
+| 3d Light and sound | 54 | 26% |
+| 2c Energy and voltage in circuits | 67 | 25% |
 | 4c Work and power | 24 | 25% |
+| 5d Ideal gas molecules | 24 | 25% |
 | 8c Stellar evolution | 20 | 25% |
-| 2b Mains electricity | 21 | 24% |
-| 7b Radioactivity | 51 | 24% |
-| 5d Ideal gas molecules | 23 | 22% |
-| 6b Magnetism | 16 | 19% |
+| 7b Radioactivity | 53 | 23% |
+| 6b Magnetism | 17 | 18% |
 | 3c The electromagnetic spectrum | 18 | 17% |
-| 6d Electromagnetic induction | 30 | 17% |
-| 1c Forces, movement, shape and momentum | 73 | 15% |
-| 3b Properties of waves | 25 | 12% |
-| 8b Motion in the universe | 31 | 10% |
-| 5b Density and pressure | 26 | 8% |
+| 3b Properties of waves | 26 | 15% |
+| 6d Electromagnetic induction | 33 | 15% |
+| 1c Forces, movement, shape and momentum | 78 | 14% |
+| 8b Motion in the universe | 33 | 12% |
+| 5b Density and pressure | 27 | 7% |
 
 Sub-topics with fewer than 9 parts with a figure are left out. The low-scoring sub-topics are the ones examined through explanation: the motor effect, charging by friction, energy transfer by conduction, convection and radiation, and the pros and cons of power stations. The strong ones are examined mainly through calculation (density, pressure, orbital speed, wave equations).
 
@@ -251,22 +253,22 @@ Spec points with at least four parts carrying a figure, low-scoring on 40% or mo
 | Spec point | What it is | Parts with a figure | Low-scoring | Errors examiners named |
 | --- | --- | --- | --- | --- |
 | 6.11P | force on a charged particle moving in a magnetic field | 6 | 83% | 8 |
-| 4.19P | electricity generation methods, pros and cons | 6 | 67% | 32 |
+| 7.23 | fission compared with fusion | 5 | 60% | 11 |
 | 2.23P | practical: charging insulators by friction | 5 | 60% | 7 |
+| 4.19P | electricity generation methods, pros and cons | 7 | 57% | 32 |
 | 4.9 | practical: conduction, convection and radiation | 7 | 57% | 13 |
 | 2.9 | current-voltage graphs and the practical | 8 | 50% | 31 |
 | 4.6 | conduction, convection and radiation | 6 | 50% | 19 |
 | 6.15 | induced voltage | 6 | 50% | 22 |
 | 8.17P | red-shift and distance of galaxies | 6 | 50% | 8 |
-| 7.23 | fission compared with fusion | 4 | 50% | 8 |
 | 6.13 | left-hand rule | 4 | 50% | 3 |
-| 3.16 | ray diagrams | 9 | 44% | 15 |
+| 3.16 | ray diagrams | 9 | 44% | 17 |
 | 2.25P | forces between charges | 7 | 43% | 21 |
-| 2.18 | voltage across parallel components is the same | 7 | 43% | 17 |
+| 2.2 | insulation, earthing, fuses and circuit breakers | 7 | 43% | 14 |
 | 4.4 | efficiency | 5 | 40% | 15 |
+| 2.19 | series circuit calculations | 5 | 40% | 19 |
 | 4.17 | P = W / t | 5 | 40% | 22 |
 | 7.6 | practical: penetration of radiation | 5 | 40% | 13 |
-| 2.24P | charging by gain or loss of electrons | 5 | 40% | 12 |
 
 6.12 (why a current-carrying wire feels a force) has only 3 parts with a figure, but all are low-scoring and examiners named 16 errors on it; it belongs with 6.11P and 6.15 as one problem area.
 
@@ -344,38 +346,38 @@ These are named again and again in the examiner reports, and they are worth addi
 
 ## Practical and maths skills
 
-About one mark in seven tests a practical skill, and about one part in three needs some maths. On our tags, 13% of Paper 1 marks and 15% of Paper 2 marks are on parts whose main demand is practical. Examiners put the figure at about 20%; the difference is graph and data work inside other questions, which we tag under its physics.
+About one mark in seven tests a practical skill, and about one part in three needs some maths. On our tags, 13% of Paper 1 marks and 14% of Paper 2 marks are on parts whose main demand is practical. Examiners put the figure at about 20%; the difference is graph and data work inside other questions, which we tag under its physics.
 
 ### Named practicals
 
-| Practical | Spec point | Route | Papers (of 48) | Marks | Last seen on either paper |
+| Practical | Spec point | Route | Papers (of 50) | Marks | Last seen on either paper |
 | --- | --- | --- | --- | --- | --- |
 | Speed of sound in air | 3.25P | separate | 8 | 63 | Nov 2024 |
-| Density by direct measurement | 5.4 | both | 11 | 52 | Jun 2025 |
+| Density by direct measurement | 5.4 | both | 12 | 57 | Nov 2025 |
 | Motion of everyday objects | 1.5 | both | 4 | 36 | Jun 2025 |
 | Refractive index of a glass block | 3.19 | both | 5 | 33 | Nov 2024 |
 | Penetration of radiation | 7.6 | both | 5 | 32 | Jun 2023 |
+| Specific heat capacity | 5.14P | separate | 8 | 31 | Nov 2025 |
 | Conduction, convection and radiation | 4.9 | both | 4 | 30 | Jun 2025 |
-| Specific heat capacity | 5.14P | separate | 7 | 29 | Nov 2024 |
-| Frequency of a sound wave with an oscilloscope | 3.27P | separate | 6 | 22 | Jun 2024 |
+| Frequency of a sound wave with an oscilloscope | 3.27P | separate | 7 | 27 | Nov 2025 |
 | Temperature-time graph through a change of state | 5.11P | separate | 9 | 20 | Jun 2024 |
+| Magnetic field patterns | 6.6 | both | 6 | 16 | Nov 2025 |
 | Force-extension (springs, rubber bands) | 1.22 | both | 3 | 14 | Jun 2023 |
 | Charging insulators by friction | 2.23P | separate | 3 | 14 | Jun 2025 |
-| Magnetic field patterns | 6.6 | both | 5 | 13 | Jan 2022 |
 | Refraction with rectangular, semi-circular and triangular blocks | 3.17 | both | 3 | 8 | Jun 2023 |
 
-The current-voltage practical is written into spec point 2.9 rather than listed as its own practical, and carries 84 marks in 13 papers, more than any named practical. Parts that test a practical skill are low-scoring on 37% of those with a figure, against 23% for everything else.
+The current-voltage practical is written into spec point 2.9 rather than listed as its own practical, and carries 84 marks in 13 papers, more than any named practical. Parts that test a practical skill are low-scoring on 37% of those with a figure, against 24% for everything else.
 
 ### Maths skills
 
 | Maths skill | Sub-questions | Low-scoring (where a figure exists) |
 | --- | --- | --- |
-| Substitute or rearrange one equation | 293 | 9% of 92 |
-| Multi-step calculation | 168 | 24% of 41 |
-| Units and standard form | 157 | 21% of 34 |
-| Ratio and proportion | 68 | 31% of 16 |
-| Compare values to conclude | 62 | 47% of 15 |
-| Gradient or area of a graph | 32 | 60% of 5 |
+| Substitute or rearrange one equation | 303 | 9% of 97 |
+| Multi-step calculation | 178 | 24% of 42 |
+| Units and standard form | 160 | 21% of 34 |
+| Ratio and proportion | 71 | 28% of 18 |
+| Compare values to conclude | 63 | 47% of 15 |
+| Gradient or area of a graph | 33 | 60% of 5 |
 | Trigonometry or vectors | 15 | 14% of 7 |
 
 Single-equation work is secure. The difficulty is in what surrounds it: carrying a value through two or three steps, converting units, and using a calculated value to reach a conclusion. Students can find a number but often do not say what it shows.
@@ -386,7 +388,7 @@ The spec tags are reliable enough for the frequency findings; the examiner evide
 
 | Check | Result |
 | --- | --- |
-| Sub-questions with a second spec point | 21 (rule: only when a third of the marks assess it) |
+| Sub-questions with a second spec point | 22 (rule: only when a third of the marks assess it) |
 | Spec tags corrected after a second check | 23 |
 
 **Limits of the examiner evidence.** Examiners give a figure for only 32% of parts, and they choose which parts to comment on: usually the hardest and the easiest. The bands are their approximate words ("about a third"), turned into four bands; they are not measured success rates and should not be averaged. The two June 2021 papers have no report.
@@ -399,6 +401,6 @@ The spec tags are reliable enough for the frequency findings; the examiner evide
 
 ## Appendix: data and method
 
-**Data.** One file per released paper is in `data/exam/bank/`, 48 papers. Run `python3 tools/topic/past-papers/make.py` to make this report and the teacher summary again; it stops if it finds an unreleased paper.
+**Data.** One file per released paper is in `data/exam/bank/`, 50 papers. Run `python3 tools/topic/past-papers/make.py` to make this report and the teacher summary again; it stops if it finds an unreleased paper.
 
 **Method.** Each paper was read once (text, location, tags, mark scheme and examiner comments together), checked by script against the PDF text, and re-tagged independently for unsure parts and a random sample. Paper 1P and Paper 2P views count only that paper; "all papers" counts both. Topic shares by series add the main and regional papers together.

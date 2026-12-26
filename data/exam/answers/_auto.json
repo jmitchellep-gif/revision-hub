@@ -1603,6 +1603,83 @@
   "by": "script",
   "ecf": true
  },
+ "IG-PH-1P-2511-Q10cii": {
+  "v": [
+   "1.3"
+  ],
+  "u": "",
+  "by": "script",
+  "ecf": true
+ },
+ "IG-PH-1P-2511-Q12bi": {
+  "v": [
+   "0.23"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2511-Q12c": {
+  "v": [
+   "37",
+   "37.2",
+   "37.18"
+  ],
+  "u": "°C",
+  "by": "script",
+  "ecf": true,
+  "checked": "Answer line is in °C: 37 °C (310 K); extractor took the kelvin value and a broken unit."
+ },
+ "IG-PH-1P-2511-Q1b": {
+  "v": [
+   "118"
+  ],
+  "u": "km/s",
+  "by": "script"
+ },
+ "IG-PH-1P-2511-Q2a": {
+  "v": [
+   "420"
+  ],
+  "u": "m",
+  "by": "script"
+ },
+ "IG-PH-1P-2511-Q4b": {
+  "v": [
+   "1.5"
+  ],
+  "u": "kg",
+  "by": "script"
+ },
+ "IG-PH-1P-2511-Q5ciii": {
+  "v": [
+   "55"
+  ],
+  "u": "counts per minute",
+  "by": "script"
+ },
+ "IG-PH-1P-2511-Q7bii": {
+  "v": [
+   "2.4",
+   "2.375",
+   "2.38",
+   "2.37"
+  ],
+  "u": "mA",
+  "by": "script",
+  "checked": "Extractor took the substitution numbers 1.9 and 800; answer 2.4 mA (2.375)."
+ },
+ "IG-PH-1P-2511-Q8c": {
+  "v": [
+   "0.0061",
+   "0.00609",
+   "0.006087",
+   "0.006"
+  ],
+  "u": "m^3",
+  "by": "script",
+  "ecf": true,
+  "checked": "Extractor took '1' from the mark count; 5.6 / 920 = 0.00609 m3, scheme 0.0061, accepts 0.006."
+ },
  "IG-PH-2P-1906-Q2bii": {
   "v": [
    "58",
@@ -2808,6 +2885,87 @@
    "4900"
   ],
   "u": "V",
+  "by": "script"
+ },
+ "IG-PH-2P-2511-Q1bii": {
+  "v": [
+   "2.4",
+   "2.39",
+   "2.394"
+  ],
+  "u": "N cm",
+  "by": "script",
+  "checked": "2, 2.3 and 0.024 were read from notes; answer 2.4 N cm (2.394)."
+ },
+ "IG-PH-2P-2511-Q3aii": {
+  "v": [
+   "8.6",
+   "8.57"
+  ],
+  "u": "m/s",
+  "by": "script"
+ },
+ "IG-PH-2P-2511-Q3aiii": {
+  "v": [
+   "9.3"
+  ],
+  "u": "s",
+  "by": "script",
+  "r": [
+   "9.25",
+   "9.35"
+  ],
+  "checked": "20 and 10 are 1-mark answers in the scheme, not right answers; any answer that rounds to 9.3."
+ },
+ "IG-PH-2P-2511-Q4bii": {
+  "v": [
+   "360",
+   "357",
+   "357.1"
+  ],
+  "u": "Hz",
+  "by": "script",
+  "checked": "'1' was the mark count; 1 / 2.8 ms = 357 Hz."
+ },
+ "IG-PH-2P-2511-Q5bii": {
+  "v": [
+   "120"
+  ],
+  "u": "V",
+  "by": "script"
+ },
+ "IG-PH-2P-2511-Q6a": {
+  "v": [
+   "530",
+   "534.7",
+   "535"
+  ],
+  "u": "nm",
+  "by": "script",
+  "r": [
+   "525",
+   "535"
+  ],
+  "checked": "Scheme: 530 nm (534.7); rounds to 530."
+ },
+ "IG-PH-2P-2511-Q7b": {
+  "v": [
+   "1.2",
+   "1.19"
+  ],
+  "u": "kg",
+  "by": "script",
+  "r": [
+   "1.15",
+   "1.25"
+  ],
+  "checked": "Any answer that rounds to 1.2 scores 3."
+ },
+ "IG-PH-2P-2511-Q8eii": {
+  "v": [
+   "2.25"
+  ],
+  "u": "kBq",
   "by": "script"
  }
 }

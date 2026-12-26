@@ -2,7 +2,7 @@
 stored as a webp data address) into mockups/lightkeeper/topic/fig/<paper>/<figure id>.webp, one small file per
 picture so a page only loads the pictures it shows. Also writes fig/sizes.json (width, height in pixels).
 
-Only papers in data/exam/bank are taken, and the script stops on an embargoed paper (Nov 2025, June 2026).
+Only papers in data/exam/bank are taken, and the script stops on an embargoed paper (June 2026).
 
 Run:  unzip 05_prototype_figures.zip -d /tmp/figzip
       python3 tools/topic/extract_figures.py /tmp/figzip
@@ -12,7 +12,7 @@ import base64, io, json, os, re, sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-EMBARGO = re.compile(r"-(2511|2606)(-R)?$")
+EMBARGO = re.compile(r"-(2606)(-R)?$")
 OUT = os.path.join(ROOT, "mockups/lightkeeper/topic/fig")
 
 

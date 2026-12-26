@@ -18,7 +18,7 @@ def load(folder=None, public=True):
     fixed = json.load(open(os.path.join(ROOT, "data", "exam", "tag-checks.json"), encoding="utf-8"))["changed"]   # corrected spec tags, as on the exam pages
     for f in sorted(glob.glob((folder or os.path.join(ROOT, "data", "exam", "bank")) + "/*.json")):
         d = json.load(open(f, encoding="utf-8"))
-        if public and (d["embargo"] != "public" or not d["in_student_bank"] or re.search(r"-(2511|2606)", d["paper_id"])):
+        if public and (d["embargo"] != "public" or not d["in_student_bank"] or re.search(r"-(2606)", d["paper_id"])):
             raise SystemExit(d["paper_id"] + " is not a released paper")
         m = re.match(r"IG-PH-(\dP)-(\d{4})(-R)?$", d["paper_id"])
         for p in d["parts"]:

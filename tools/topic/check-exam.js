@@ -1,7 +1,7 @@
 // Self-check for exam practice (strand 4): run before every push that touches the marking screen.
 // Run: node tools/topic/check-exam.js [topic]   (with a server on :8765 serving mockups/lightkeeper)
 //   e.g. (cd mockups/lightkeeper && python3 -m http.server 8765) &
-// 1. No embargoed series (Nov 2025 "2511", June 2026 "2606") in any exam data file.
+// 1. No embargoed series (June 2026 "2606"; Nov 2025 released by Pearson and added 26 Dec, John) in any exam data file.
 // 2. At every settings-card width and a phone: no sideways scroll, no console errors, on the exam list,
 //    a written part (commit, tick, Guided on and off, Done), a multiple-choice part and the topic review.
 // 3. Guided off = tick boxes and Done only; Done stays one tap; the scheme never shows before commit.
@@ -22,7 +22,7 @@ const bad = (m) => { fail++; console.log("FAIL", m); };
 const dir = path.join(__dirname, "../../mockups/lightkeeper/topic");
 for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
   const t = fs.readFileSync(path.join(dir, f), "utf8");
-  if (/IG-PH-\dP-(2511|2606)/.test(t)) bad("embargoed paper in " + f);
+  if (/IG-PH-\dP-(2606)/.test(t)) bad("embargoed paper in " + f);
 }
 
 (async () => {

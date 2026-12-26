@@ -30,7 +30,7 @@
 /* One whole released past paper (John, 24 Dec: "entire past papers"), sat against the timer like the topic papers.
    topic/paper.html?id=IG-PH-1P-2306 loads papers/<id>.js (written by tools/topic/gen_exam.py). Never an embargoed series. */
 var PAPER_ID = (location.search.match(/[?&]id=(IG-PH-[12]P-\d{4}(?:-R)?)(?:&|$)/) || [])[1];
-if (PAPER_ID && /-(2511|2606)(-R)?$/.test(PAPER_ID)) PAPER_ID = null;
+if (PAPER_ID && /-2606(-R)?$/.test(PAPER_ID)) PAPER_ID = null;
 // Double Award students sit Paper 1P only
 var ROUTE_NOW = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1]; try { ROUTE_NOW = ROUTE_NOW || localStorage.getItem("lk-route"); } catch (e) {}
 if (PAPER_ID && ROUTE_NOW === "4SD0" && /-2P-/.test(PAPER_ID)) PAPER_ID = null;

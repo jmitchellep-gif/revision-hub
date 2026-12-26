@@ -40,5 +40,13 @@
    "2"
   ],
   "u": ""
+ },
+ "IG-PH-1P-2511-Q5ciii": {
+  "v": [
+   "55"
+  ],
+  "u": "counts per minute",
+  "ecf": true,
+  "note": "51 (anomaly included) scores 2: error carried forward"
  }
 }

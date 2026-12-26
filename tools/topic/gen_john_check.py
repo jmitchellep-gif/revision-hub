@@ -60,7 +60,7 @@ def main():
         r["head"] = "Mark points we worked out" if "worked out" in f["check"] or "order from" in f["check"] else "Mark scheme (the words we added are in the question)"
         done.append(r)
     for r in asked + done:
-        assert not re.search(r"-(2511|2606)", r["id"])
+        assert not re.search(r"-(2606)", r["id"])
     src = open(G.P("mockups/lightkeeper/topic/topic-views.js"), encoding="utf-8").read()
     a, b = src.index("var SUP0 ="), src.index("// the stem, then any earlier part")
     page = open(G.P("tools/topic/check-answers.template.html"), encoding="utf-8").read()

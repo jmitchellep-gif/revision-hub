@@ -1,0 +1,17 @@
+{
+ "_about": "Final answers for waves calculation parts, by hand from the scheme (26 Dec).",
+ "IG-PH-2P-2511-Q4bii": {
+  "v": [
+   "360",
+   "357",
+   "357.1"
+  ],
+  "u": "Hz",
+  "r": [
+   "345",
+   "370"
+  ],
+  "ecf": true,
+  "note": "uses (i): 2.7 to 2.9 ms gives 345 to 370 Hz"
+ }
+}

@@ -7,7 +7,7 @@ take the mark ("I think I'm right")."""
 import glob, json, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-EMBARGO = re.compile(r"-(2511|2606)(-R)?$")
+EMBARGO = re.compile(r"-(2606)(-R)?$")
 NUM = re.compile(r"(?<![\w.^])(\d+(?:\.\d+)?(?:\(\d+\))?)(\.\.\.|…)?\s*(?:(?:x|×|\\times)\s*10\s*\^?\s*\{?\(?\s*([-−–]?\d+)\)?\}?)?")
 PT = re.compile(r"\s\((\d)\)(?=\s*(?:$|[;,(]|allow|accept|condone|reject|ignore|e\.g|ecf|mark))", re.I)   # a mark point: " (1)" at the end or before "; allow ..."
 
