@@ -1,0 +1,3541 @@
+[
+ {
+  "key": "gas",
+  "star": "S41",
+  "q": "How a gas exerts a pressure",
+  "rows": [
+   {
+    "t": "Particles move at **random**"
+   },
+   {
+    "t": "Particles **collide with the walls**"
+   },
+   {
+    "t": "The collisions exert a **force on the walls**"
+   },
+   {
+    "t": "Pressure is the **force on an area**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2011-Q7bi": [
+    null,
+    "collide with walls",
+    "force on walls",
+    "force over area"
+   ],
+   "IG-PH-1P-2206-R-Q9a": [
+    null,
+    "collide with walls",
+    "force on walls",
+    "force per unit area"
+   ],
+   "IG-PH-1P-2301-Q11ai": [
+    null,
+    "collide with (all) walls",
+    "force is exerted on walls",
+    "force on an area"
+   ],
+   "IG-PH-1P-2406-Q9c": [
+    "random",
+    "collide with the (bottle) surface",
+    "exert a force",
+    "force on an area"
+   ],
+   "IG-PH-1P-2411-Q7ci": [
+    null,
+    "collisions between particles and the walls",
+    "exerting a force on the walls",
+    "force exerted over an area"
+   ],
+   "IG-PH-1P-2511-Q12aii": [
+    null,
+    null,
+    "force is produced (on the walls)",
+    "force on an area"
+   ]
+  },
+  "slips": [
+   [
+    "Particles colliding with each other",
+    "It has to be the walls"
+   ],
+   [
+    "Collisions cause the pressure",
+    "The force is missing"
+   ]
+  ]
+ },
+ {
+  "key": "convection",
+  "star": "S32",
+  "q": "How a convection current forms",
+  "rows": [
+   {
+    "t": "The air or water is **heated**"
+   },
+   {
+    "t": "It **expands**"
+   },
+   {
+    "t": "Its **density decreases**"
+   },
+   {
+    "t": "The warm air or water **rises**"
+   },
+   {
+    "t": "Cooler air or water sinks and **replaces it**"
+   },
+   {
+    "t": "The process **repeats**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2101-Q10b": [
+    "temperature of air increases",
+    "expands",
+    "density of air decreases",
+    "rises",
+    "cool air replaces warmed air",
+    "repeats"
+   ],
+   "IG-PH-1P-2106-Q6a": [
+    "heated",
+    "expands",
+    "density of (heated) water decreases",
+    "rises",
+    "cooler / denser water sinks",
+    "repeats"
+   ],
+   "IG-PH-1P-2111-Q12b": [
+    "heated",
+    "expands",
+    "decreases in density",
+    null,
+    null,
+    null
+   ],
+   "IG-PH-1P-2206-R-Q8b": [
+    null,
+    "expands",
+    "less dense",
+    "rises",
+    null,
+    null
+   ],
+   "IG-PH-1P-2511-Q11": [
+    "air is heated",
+    "expands",
+    "density of (heated) air decreases",
+    "rises",
+    "cool air is drawn in",
+    "repeats"
+   ]
+  },
+  "slips": [
+   [
+    "The particles expand",
+    "The air expands. Its particles move further apart"
+   ],
+   [
+    "The particles become less dense",
+    "The air becomes less dense"
+   ]
+  ]
+ },
+ {
+  "key": "grid",
+  "star": "S79",
+  "q": "Why the National Grid uses transformers",
+  "rows": [
+   {
+    "t": "Step-up transformers **raise the voltage**"
+   },
+   {
+    "t": "This **reduces the current** in the cables"
+   },
+   {
+    "t": "Current heats the cables, so there is **less heating**"
+   },
+   {
+    "t": "**Less energy is wasted**"
+   },
+   {
+    "t": "Step-down transformers lower the voltage **for safety**"
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-2001-R-Q6b": [
+    "step-up transformer increases voltage",
+    "transmission current is reduced",
+    "current causes heating in transmission cables",
+    "energy losses are reduced",
+    "reduce voltage to safe level"
+   ],
+   "IG-PH-2P-2101-Q5b": [
+    "voltage is increased",
+    "current is reduced",
+    "less heating",
+    "less energy wasted",
+    "for safety"
+   ],
+   "IG-PH-2P-2206-R-Q5a": [
+    "step-up transformer increases voltage",
+    "reduces current",
+    "lower heating/energy losses",
+    "lower heating/energy losses",
+    "for safety"
+   ],
+   "IG-PH-2P-2306-Q6ai": [
+    null,
+    "reduces current",
+    "reduces heating",
+    "less energy loss",
+    null
+   ],
+   "IG-PH-2P-2406-R-Q4b": [
+    null,
+    "less current",
+    "current causes wires/cables to heat up",
+    "reduces energy loss",
+    null
+   ],
+   "IG-PH-2P-2506-Q7b": [
+    "voltage is increased",
+    "current is reduced",
+    "less heating",
+    "less energy wasted",
+    "for safety"
+   ]
+  },
+  "slips": [
+   [
+    "How the coils and core work",
+    "That answers a different question"
+   ],
+   [
+    "It is more efficient",
+    "Say why: a lower current means less heating"
+   ]
+  ]
+ },
+ {
+  "key": "works",
+  "star": "S79",
+  "q": "How a transformer works",
+  "rows": [
+   {
+    "t": "It **changes the voltage**, up or down"
+   },
+   {
+    "t": "The current in the primary coil produces a **magnetic field**"
+   },
+   {
+    "t": "The current is **alternating**"
+   },
+   {
+    "t": "So there is a **changing magnetic field in the core**"
+   },
+   {
+    "t": "The core **strengthens** the field"
+   },
+   {
+    "t": "The changing field **cuts the secondary coil**"
+   },
+   {
+    "t": "This **induces a voltage in the secondary coil**"
+   },
+   {
+    "t": "A steady d.c. **doesn’t work**"
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-2101-R-Q8a": [
+    "secondary voltage is less than primary voltage",
+    "magnetic field",
+    "alternating",
+    "changing magnetic field in the core",
+    "strengthens",
+    "secondary coil experiences a changing magnetic field",
+    "induces a voltage in the secondary coil",
+    null
+   ],
+   "IG-PH-2P-2206-Q3c": [
+    "decreases voltage",
+    "magnetic field",
+    "alternating",
+    "(changing) magnetic field in the core",
+    "strengthens",
+    "cut secondary coil",
+    "induces a voltage (or current) in the secondary coil",
+    "with (constant) d.c."
+   ],
+   "IG-PH-2P-2311-Q4b": [
+    "steps up or steps down the voltage",
+    "magnetic field",
+    "alternating",
+    "(changing) magnetic field in the core",
+    "strengthens",
+    "field lines interact with (secondary) coil",
+    "induces a voltage in the secondary coil",
+    "will not work with steady d.c."
+   ]
+  },
+  "slips": [
+   [
+    "Current passes through the core",
+    "The coils are not connected. The changing field links them"
+   ],
+   [
+    "How the National Grid uses transformers",
+    "That answers a different question"
+   ]
+  ]
+ },
+ {
+  "key": "sunlike",
+  "star": "S65",
+  "q": "The life of a star like the Sun",
+  "rows": [
+   {
+    "t": "It starts as a **nebula**"
+   },
+   {
+    "t": "It becomes a **protostar**"
+   },
+   {
+    "t": "It becomes a **main sequence** star"
+   },
+   {
+    "t": "It becomes a **red giant**"
+   },
+   {
+    "t": "It ends as a **white dwarf**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2011-Q3a": [
+    "nebula",
+    "protostar",
+    "main sequence",
+    "red giant",
+    "white dwarf"
+   ],
+   "IG-PH-1P-2301-R-Q2d": [
+    "nebula",
+    "protostar",
+    "main sequence",
+    "red (super) giant",
+    "white dwarf"
+   ],
+   "IG-PH-2P-1906-R-Q4": [
+    "nebula",
+    "protostar",
+    "main sequence",
+    "red giant",
+    "white dwarf"
+   ],
+   "IG-PH-1P-2301-Q8b": [
+    "nebula",
+    "protostars",
+    "main sequence",
+    "red giant",
+    "white dwarf"
+   ]
+  },
+  "slips": [
+   [
+    "Supernova, neutron star or black hole",
+    "Those are for stars much more massive than the Sun"
+   ],
+   [
+    "Missing out the protostar",
+    "It is a stage of its own"
+   ]
+  ]
+ },
+ {
+  "key": "massive",
+  "star": "S65",
+  "q": "What happens to a star much more massive than the Sun",
+  "rows": [
+   {
+    "t": "It becomes a **red supergiant**"
+   },
+   {
+    "t": "It explodes as a **supernova**"
+   },
+   {
+    "t": "It leaves a **neutron star or black hole**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-R-Q1d": [
+    "red (super) giant",
+    "supernova",
+    "neutron star / black hole"
+   ],
+   "IG-PH-1P-2001-R-Q4": [
+    null,
+    "supernova",
+    "neutron star / black hole"
+   ],
+   "IG-PH-1P-2011-R-Q4dii": [
+    "red supergiant",
+    null,
+    "neutron star"
+   ],
+   "IG-PH-1P-2206-R-Q5b": [
+    "red supergiant",
+    "supernova",
+    "neutron star"
+   ],
+   "IG-PH-1P-2301-Q8b": [
+    "supergiant",
+    "supernova",
+    "neutron star"
+   ],
+   "IG-PH-1P-2506-Q2biii": [
+    null,
+    "supernova",
+    "neutron star"
+   ]
+  },
+  "slips": [
+   [
+    "It ends as a white dwarf",
+    "That is a star like the Sun"
+   ]
+  ]
+ },
+ {
+  "key": "starbirth",
+  "star": "S65",
+  "q": "How a star forms from a nebula",
+  "rows": [
+   {
+    "t": "**Gravity pulls the gas together**, so the nebula collapses"
+   },
+   {
+    "t": "Its **temperature increases**"
+   },
+   {
+    "t": "A **protostar** forms"
+   },
+   {
+    "t": "**Fusion starts** and it is a main sequence star"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2201-R-Q6b": [
+    "gravity causes cloud to collapse",
+    "temperature of cloud increases",
+    "protostar",
+    "fusion starts"
+   ],
+   "IG-PH-1P-2011-R-Q4b": [
+    "gas collapses",
+    "temperature (of the gas) increases",
+    null,
+    "fusion starts"
+   ],
+   "IG-PH-2P-1906-R-Q4": [
+    "nebula collapses",
+    "temperature / brightness of nebula / protostar increases",
+    "protostar",
+    "fusion starts"
+   ]
+  },
+  "slips": [
+   [
+    "Only describing fusion",
+    "Start with the gas being pulled together"
+   ]
+  ]
+ },
+ {
+  "key": "starcolour",
+  "star": "S64",
+  "q": "What the colour of a star tells you",
+  "rows": [
+   {
+    "t": "Colour depends on **surface temperature**"
+   },
+   {
+    "t": "**Blue is hotter, red is cooler**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2301-Q8a": [
+    "colour depends on surface temperature",
+    null
+   ],
+   "IG-PH-1P-2406-R-Q4b": [
+    null,
+    "Sun is hotter than Betelgeuse"
+   ],
+   "IG-PH-1P-2411-Q1d": [
+    null,
+    "blue star is hotter"
+   ],
+   "IG-PH-1P-2506-Q2bii": [
+    "colour depends on temperature",
+    "red is coolest"
+   ],
+   "IG-PH-2P-2301-R-Q1c": [
+    null,
+    "blue/white stars are hottest"
+   ]
+  },
+  "slips": [
+   [
+    "Red is hot and blue is cold",
+    "For stars it is the other way round"
+   ]
+  ]
+ },
+ {
+  "key": "absmag",
+  "star": "S80",
+  "q": "What absolute magnitude means",
+  "rows": [
+   {
+    "t": "How **bright** the star is"
+   },
+   {
+    "t": "At a **standard distance**"
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-2001-Q6a": [
+    "brightness",
+    "standard distance"
+   ],
+   "IG-PH-2P-2106-Q1aiv": [
+    "brightness",
+    "standard distance"
+   ],
+   "IG-PH-2P-2111-Q1c": [
+    "brightness",
+    "standard distance"
+   ],
+   "IG-PH-2P-2206-R-Q1b": [
+    "brightness",
+    "distance"
+   ],
+   "IG-PH-2P-2406-Q1b": [
+    "brightness",
+    "distance"
+   ]
+  },
+  "slips": [
+   [
+    "Leaving out the distance",
+    "Half the marks are for “at a standard distance”"
+   ]
+  ]
+ },
+ {
+  "key": "cmbr",
+  "star": "S82",
+  "q": "How CMBR supports the Big Bang theory",
+  "rows": [
+   {
+    "t": "CMBR is **the same in all directions**"
+   },
+   {
+    "t": "So the Universe was once **all together**, at a single point"
+   },
+   {
+    "t": "Its **wavelength has increased** as the Universe expanded"
+   },
+   {
+    "t": "The Universe was **much hotter in the past**"
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-1906-Q7b": [
+    "same in all directions",
+    "in contact a long time ago",
+    "wavelength has increased",
+    "hotter long ago"
+   ],
+   "IG-PH-2P-2011-R-Q8b": [
+    "comes from all directions",
+    null,
+    "wavelength increased",
+    null
+   ],
+   "IG-PH-2P-2101-R-Q6a": [
+    "same in all directions",
+    "in contact a long time ago",
+    "wavelength has increased",
+    "hotter long ago"
+   ],
+   "IG-PH-2P-2206-Q6b": [
+    "same in all directions",
+    "in contact a long time ago",
+    "wavelength has increased",
+    "hotter long ago"
+   ],
+   "IG-PH-2P-2506-R-Q6b": [
+    null,
+    null,
+    "wavelength has increased",
+    null
+   ],
+   "IG-PH-2P-2511-Q6c": [
+    null,
+    null,
+    "wavelength of CMB has increased",
+    "hotter in the past"
+   ]
+  },
+  "slips": [
+   [
+    "Writing about background radiation on Earth",
+    "CMBR is microwaves from space"
+   ]
+  ]
+ },
+ {
+  "key": "redshift",
+  "star": "S82",
+  "q": "How red-shift supports the Big Bang theory",
+  "rows": [
+   {
+    "t": "**Further galaxies have a greater red-shift**"
+   },
+   {
+    "t": "**Further galaxies move away faster**"
+   },
+   {
+    "t": "Galaxies are moving apart, so the **Universe is expanding**"
+   },
+   {
+    "t": "So everything was once at a **single point**"
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-1906-Q7b": [
+    "the further the galaxy is from Earth, the greater the red-shift",
+    "speed of galaxies increases",
+    "implies expansion",
+    "single point"
+   ],
+   "IG-PH-2P-2001-R-Q8civ": [
+    "further / faster galaxy (Q) shows greater red shift",
+    "further galaxy (Q) is travelling faster",
+    "universe is expanding",
+    "single point"
+   ],
+   "IG-PH-2P-2011-R-Q8b": [
+    "further/faster galaxies show a greater red-shift",
+    null,
+    "galaxies are moving away from each other",
+    null
+   ],
+   "IG-PH-2P-2201-Q8b": [
+    "the further the galaxy from Earth, the greater the red-shift",
+    "speed of galaxies increases with distance",
+    "implies expansion",
+    "single point"
+   ],
+   "IG-PH-2P-2206-Q6b": [
+    "the further the galaxy, the greater the red-shift",
+    "the further away, the faster the galaxy moves away",
+    "implies expansion",
+    "expansion from a single point"
+   ],
+   "IG-PH-2P-2301-Q8b": [
+    null,
+    null,
+    "universe is expanding",
+    "single point"
+   ],
+   "IG-PH-2P-2301-R-Q8biv": [
+    "red-shift increases with distance",
+    "velocity increases with distance",
+    "moving away from each other",
+    null
+   ],
+   "IG-PH-2P-2306-Q7biii": [
+    null,
+    "larger speed and larger distance",
+    "galaxies moving apart",
+    null
+   ],
+   "IG-PH-2P-2306-R-Q8cii": [
+    "nearby galaxies show smaller {red-shift",
+    "nearby galaxies are travelling slower than further galaxies",
+    "universe is expanding",
+    "single point"
+   ],
+   "IG-PH-2P-2506-R-Q6c": [
+    "further galaxies show a greater red-shift",
+    "further galaxies are travelling (away from Earth) faster",
+    "moving away",
+    "single point"
+   ]
+  },
+  "slips": [
+   [
+    "Only saying what red-shift is",
+    "Say what it shows: further means faster, so the Universe is expanding"
+   ],
+   [
+    "Galaxies move away from Earth",
+    "Say they move away from each other"
+   ]
+  ]
+ },
+ {
+  "key": "doppler",
+  "star": "S24",
+  "q": "How the Doppler effect changes the frequency",
+  "rows": [
+   {
+    "t": "Name the **Doppler effect**"
+   },
+   {
+    "t": "The **wavefronts are closer together**, or further apart"
+   },
+   {
+    "t": "So the **wavelength changes**"
+   },
+   {
+    "t": "The **wave speed stays the same**"
+   },
+   {
+    "t": "**Wave speed = frequency × wavelength**"
+   },
+   {
+    "t": "So the **frequency increases or decreases**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2001-Q8b": [
+    "Doppler effect",
+    "wavefronts closer together",
+    "wavelength decreased",
+    "speed (of waves) stays constant",
+    null,
+    "frequency increases"
+   ],
+   "IG-PH-1P-2011-Q11bii": [
+    null,
+    "wavefronts spread out",
+    "wavelength increases",
+    "speed of waves constant",
+    "speed = frequency x wavelength",
+    "lower frequency"
+   ],
+   "IG-PH-1P-2101-R-Q9": [
+    "Doppler effect",
+    "further apart",
+    "wavelength has increased",
+    "speed of waves is constant",
+    "speed = frequency x wavelength",
+    "frequency must decrease"
+   ],
+   "IG-PH-1P-2206-R-Q11bii": [
+    null,
+    "distance between wavefronts smaller",
+    "wavelength",
+    "speed of waves is constant",
+    "v = f lambda",
+    null
+   ],
+   "IG-PH-1P-2301-R-Q10b": [
+    null,
+    "spread out",
+    "increased wavelength",
+    "speed of waves constant",
+    "f = speed / wavelength",
+    "frequency decreases"
+   ],
+   "IG-PH-1P-2306-R-Q5": [
+    "Doppler effect",
+    "wavefronts become closer together",
+    "wavelength decreases",
+    "speed of sound remains constant",
+    "v = f x lambda",
+    "frequency is higher"
+   ],
+   "IG-PH-1P-2411-Q8b": [
+    null,
+    "wavefronts (at whale B) are compressed",
+    "wavelength (at whale B) is smaller",
+    "speed of sound is constant",
+    "frequency = speed of sound / wavelength",
+    "frequency increases"
+   ],
+   "IG-PH-1P-2506-Q8c": [
+    null,
+    "closer together",
+    "wavelength decreases",
+    "wave speed does not change",
+    null,
+    "frequency is greater"
+   ],
+   "IG-PH-1P-2506-R-Q11bii": [
+    null,
+    null,
+    "wavelength increases",
+    "speed of (radio) waves stays the same",
+    null,
+    "frequency (of radio waves) decreases"
+   ],
+   "IG-PH-2P-1906-Q5b": [
+    null,
+    "Wavefronts closer together",
+    "wavelength smaller",
+    "Same speed",
+    "v = f x lambda",
+    "frequency larger"
+   ],
+   "IG-PH-2P-2001-R-Q8aii": [
+    "Doppler effect",
+    "more spread out",
+    "increased wavelength",
+    null,
+    null,
+    "frequency decreases"
+   ]
+  },
+  "slips": [
+   [
+    "The waves speed up",
+    "The wave speed stays the same. Say so"
+   ],
+   [
+    "The source is close or far away",
+    "It has to be moving towards or away from the observer"
+   ]
+  ]
+ },
+ {
+  "key": "transverse",
+  "star": "S22",
+  "q": "Transverse and longitudinal waves",
+  "rows": [
+   {
+    "t": "Use the word **vibrations** or oscillations"
+   },
+   {
+    "t": "Transverse: **at right angles** to the direction the wave travels",
+    "asked": [
+     "IG-PH-1P-2201-Q3cii",
+     "IG-PH-1P-2206-R-Q11bi",
+     "IG-PH-1P-2306-Q6aiii",
+     "IG-PH-1P-2411-Q8a",
+     "IG-PH-1P-2506-Q8a",
+     "IG-PH-1P-2506-R-Q7a"
+    ]
+   },
+   {
+    "t": "Longitudinal: **parallel** to the direction the wave travels",
+    "asked": [
+     "IG-PH-1P-2201-Q3cii",
+     "IG-PH-1P-2206-R-Q11bi",
+     "IG-PH-1P-2306-Q6aiii",
+     "IG-PH-1P-2411-Q8a",
+     "IG-PH-1P-2011-R-Q3b"
+    ]
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2011-R-Q3b": [
+    "vibrations",
+    null,
+    "parallel"
+   ],
+   "IG-PH-1P-2201-Q3cii": [
+    "vibrations",
+    "direction of vibration for both transverse",
+    "longitudinal waves"
+   ],
+   "IG-PH-1P-2206-R-Q11bi": [
+    "vibrate",
+    "at right angles to the direction of travel",
+    "along the line of direction of travel"
+   ],
+   "IG-PH-1P-2306-Q6aiii": [
+    "vibrations",
+    "perpendicular to direction of wave travel",
+    "parallel to direction of wave travel"
+   ],
+   "IG-PH-1P-2411-Q8a": [
+    "vibrations",
+    "perpendicular to direction of wave/energy transfer",
+    "parallel to direction of wave/energy transfer"
+   ],
+   "IG-PH-1P-2506-Q8a": [
+    "vibrations",
+    "perpendicular",
+    null
+   ],
+   "IG-PH-1P-2506-R-Q7a": [
+    "vibrations",
+    "at right angles",
+    null
+   ]
+  },
+  "slips": [
+   [
+    "At right angles to the motion",
+    "Say “to the direction the wave travels”"
+   ]
+  ]
+ },
+ {
+  "key": "tir",
+  "star": "S29",
+  "q": "Why light stays inside an optical fibre",
+  "rows": [
+   {
+    "t": "Name **total internal reflection**"
+   },
+   {
+    "t": "The light is going from a **higher to a lower refractive index**"
+   },
+   {
+    "t": "The angle of incidence is **greater than the critical angle**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-R-Q9biv": [
+    "total internal reflection",
+    "high to low refractive index",
+    "greater than the critical angle"
+   ],
+   "IG-PH-1P-2106-Q11b": [
+    "total internal reflection",
+    "more (optically) dense to less (optically) dense",
+    "above the critical angle"
+   ],
+   "IG-PH-1P-2301-Q6c": [
+    "reflection",
+    "core has higher refractive index than air",
+    "greater than critical angle"
+   ],
+   "IG-PH-1P-2411-Q6biii": [
+    null,
+    "higher refractive index to a lower refractive index",
+    "greater than critical angle"
+   ],
+   "IG-PH-1P-2506-R-Q7bii": [
+    "total internal reflection",
+    "refractive index of air is less",
+    "greater than critical angle"
+   ],
+   "IG-PH-2P-2206-R-Q6c": [
+    "TIR",
+    null,
+    "greater than critical angle"
+   ]
+  },
+  "slips": [
+   [
+    "Total internal refraction, or just reflection",
+    "Use all three words: total internal reflection"
+   ],
+   [
+    "Describing the path of the ray",
+    "Explain it, using the critical angle"
+   ]
+  ]
+ },
+ {
+  "key": "refractive",
+  "star": "S28",
+  "q": "How to measure the refractive index of a block",
+  "rows": [
+   {
+    "t": "**Draw round the block**"
+   },
+   {
+    "t": "**Mark the rays** going in and coming out"
+   },
+   {
+    "t": "Draw the **normal**"
+   },
+   {
+    "t": "Measure the angles with a **protractor**"
+   },
+   {
+    "t": "Use **several different angles** of incidence"
+   },
+   {
+    "t": "Plot sin(i) against sin(r). The **gradient** is n"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2001-R-Q10bi": [
+    null,
+    "incident ray",
+    "normal lines drawn",
+    "protractor",
+    "range of angles of incidence",
+    null
+   ],
+   "IG-PH-1P-2111-Q6c": [
+    null,
+    null,
+    null,
+    null,
+    "multiple angles",
+    "gradient of graph"
+   ],
+   "IG-PH-1P-2201-R-Q7a": [
+    "draw round the block",
+    "mark incident and refracted rays",
+    "from the normal",
+    "protractor",
+    "different angles of incidence",
+    "gradient"
+   ],
+   "IG-PH-1P-2411-Q6a": [
+    "recording position of block",
+    "recording rays",
+    "mark normal",
+    "measurement of angles",
+    "range of angles of incidence",
+    "use of gradient"
+   ]
+  },
+  "slips": [
+   [
+    "Saying what to measure, but not how",
+    "Name the protractor, and say how you mark the rays"
+   ],
+   [
+    "Using a torch",
+    "Use a ray box or a laser, for a thin beam"
+   ]
+  ]
+ },
+ {
+  "key": "soundspeed",
+  "star": "S73",
+  "q": "How to measure the speed of sound in air",
+  "rows": [
+   {
+    "t": "**Measure the time** over a set distance"
+   },
+   {
+    "t": "Use a **realistic distance**: at least 100 m for a clap you see and hear"
+   },
+   {
+    "t": "**Name the instruments**, such as a stopwatch and a tape measure"
+   },
+   {
+    "t": "**Start timing when you see it**, stop when you hear it"
+   },
+   {
+    "t": "**Repeat and find the mean**"
+   },
+   {
+    "t": "**Speed = distance ÷ time**"
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-1906-Q3a": [
+    "measure time for a set distance",
+    "at least 100 m for seeing and hearing a clap",
+    "stopwatch",
+    "start timing when seeing clap",
+    "repeats AND average",
+    "speed = distance / time"
+   ],
+   "IG-PH-2P-2201-R-Q3a": [
+    null,
+    "50 m or greater",
+    "tape measure",
+    "start timing when see blocks hit together",
+    "take repeats and determine mean",
+    "speed = distance / time"
+   ],
+   "IG-PH-2P-2206-R-Q2a": [
+    "measuring time for a known distance",
+    "at least 100 m for seeing and hearing a clap",
+    "stopwatch",
+    "start timing when see a clap",
+    "repeats AND average",
+    "speed = distance / time"
+   ],
+   "IG-PH-2P-2011-R-Q4ai": [
+    "measure the distance",
+    null,
+    "tape measure",
+    null,
+    null,
+    "speed = distance"
+   ]
+  },
+  "slips": [
+   [
+    "A distance that is too short",
+    "You can’t time sound over a few metres with a stopwatch"
+   ],
+   [
+    "Repeating without a mean",
+    "Say both: repeat, and find the mean"
+   ]
+  ]
+ },
+ {
+  "key": "scope",
+  "star": "S74",
+  "q": "How to use an oscilloscope to find the period or frequency",
+  "rows": [
+   {
+    "t": "Connect a **microphone**"
+   },
+   {
+    "t": "Get a **steady trace**"
+   },
+   {
+    "t": "Adjust the time base to show **at least one full cycle**"
+   },
+   {
+    "t": "**Count the squares** for a full cycle"
+   },
+   {
+    "t": "**Multiply by the time base** to find the period"
+   },
+   {
+    "t": "**f = 1 ÷ T**",
+    "asked": [
+     "IG-PH-2P-2001-Q5a",
+     "IG-PH-2P-2511-Q4a"
+    ]
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-2001-Q5a": [
+    "microphone",
+    "steady trace",
+    "at least 1 complete cycle",
+    "measure number of squares",
+    "multiply number of squares by the time base",
+    "f = 1/T"
+   ],
+   "IG-PH-2P-2111-Q8aii": [
+    null,
+    null,
+    null,
+    "measure number of squares",
+    "multiply number of squares for one cycle by the time base",
+    null
+   ],
+   "IG-PH-2P-2206-Q4bii": [
+    null,
+    "steady trace",
+    "one cycle on screen",
+    "evaluate number of squares",
+    "multiply number of squares (for full cycle) by time base",
+    null
+   ],
+   "IG-PH-2P-2511-Q4a": [
+    "microphone",
+    "steady trace",
+    null,
+    "counting the squares",
+    "multiplying number of squares by the time base",
+    "f = 1/T"
+   ]
+  },
+  "slips": [
+   [
+    "Only giving the equation",
+    "Say how you use the screen: count the squares, then multiply by the time base"
+   ]
+  ]
+ },
+ {
+  "key": "gastemp",
+  "star": "S44",
+  "q": "Why the pressure of a gas changes with temperature",
+  "rows": [
+   {
+    "t": "Hotter particles **move faster**. Cooler ones move slower"
+   },
+   {
+    "t": "They hit the walls **more often**, or less often"
+   },
+   {
+    "t": "They hit the walls **harder**, or less hard"
+   },
+   {
+    "t": "So there is a bigger or smaller **force on the walls**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-Q11bi": [
+    "particles speed up",
+    "more frequent collisions with the walls",
+    "harder",
+    "increasing the force"
+   ],
+   "IG-PH-1P-2001-Q7cii": [
+    null,
+    "collide with walls less often",
+    "less force",
+    null
+   ],
+   "IG-PH-1P-2011-Q7biii": [
+    "move faster",
+    "collide with walls more frequently",
+    "harder",
+    "(average) force increases"
+   ],
+   "IG-PH-1P-2101-R-Q4biii": [
+    "increases speed",
+    "more frequent",
+    "harder",
+    "force (between wall and particle) is increased"
+   ],
+   "IG-PH-1P-2201-Q11bi": [
+    "reduces speed",
+    "fewer collisions with walls per unit time",
+    "less hard",
+    "force (per unit area) on the container decreases"
+   ],
+   "IG-PH-1P-2201-R-Q11bi": [
+    "move more slowly",
+    "collide with walls less often",
+    "collide with walls with less force",
+    null
+   ],
+   "IG-PH-1P-2301-Q11aii": [
+    "move slower",
+    "collide with walls less frequently",
+    "collide less hard",
+    "force on container decreases"
+   ],
+   "IG-PH-1P-2306-Q9c": [
+    "speeding up",
+    "more frequent collisions",
+    "harder collisions",
+    null
+   ],
+   "IG-PH-1P-2311-Q11bi": [
+    "speed/KE of particles increases",
+    "more frequently",
+    "more force/harder",
+    null
+   ],
+   "IG-PH-2P-2111-Q3bii": [
+    null,
+    "more frequently",
+    "more force / harder",
+    null
+   ]
+  },
+  "slips": [
+   [
+    "Particles hit each other more",
+    "It has to be the walls"
+   ],
+   [
+    "Stopping at “the particles move faster”",
+    "Say what that does: they hit the walls more often and harder"
+   ]
+  ]
+ },
+ {
+  "key": "gasvolume",
+  "star": "S44",
+  "q": "Why the pressure of a gas changes with volume",
+  "rows": [
+   {
+    "t": "They hit the walls **more often**, or less often"
+   },
+   {
+    "t": "So there is a bigger or smaller **force on the walls**"
+   },
+   {
+    "t": "So the **pressure increases or decreases**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2001-Q7b": [
+    "collide with walls more often",
+    null,
+    "pressure increases"
+   ],
+   "IG-PH-1P-2001-R-Q11a": [
+    "lower frequency of collisions",
+    "force on walls lower",
+    "lower pressure"
+   ],
+   "IG-PH-1P-2511-Q12aiii": [
+    "collide less frequently",
+    "decrease in (average) force",
+    "pressure decreases"
+   ]
+  },
+  "slips": [
+   [
+    "The particles hit the walls less",
+    "Say “less often”, or “fewer times each second”"
+   ],
+   [
+    "The particles move faster",
+    "The temperature is the same, so their average speed is too"
+   ]
+  ]
+ },
+ {
+  "key": "irregular",
+  "star": "S38",
+  "q": "How to measure the volume of an irregular object",
+  "rows": [
+   {
+    "t": "Use the water it **displaces**"
+   },
+   {
+    "t": "Use a **measuring cylinder**"
+   },
+   {
+    "t": "The object is **fully under the water**"
+   },
+   {
+    "t": "**No splashing**"
+   },
+   {
+    "t": "Read it at **eye level**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2001-R-Q8a": [
+    "displacement method",
+    "measuring cylinder",
+    "completely submerged",
+    "no water splashes out",
+    "eye-level"
+   ],
+   "IG-PH-1P-2306-Q6b": [
+    "displacement method",
+    "measuring cylinder",
+    "totally submerged",
+    "not splashing",
+    "read at eye level"
+   ],
+   "IG-PH-1P-2301-R-Q8c": [
+    "displacement method",
+    null,
+    "submerge",
+    null,
+    null
+   ],
+   "IG-PH-1P-2406-R-Q5a": [
+    "difference in volume of water",
+    "measuring cylinder",
+    "fully submerged",
+    "no water is spilt",
+    "at eye level"
+   ],
+   "IG-PH-1P-2511-Q8a": [
+    "displacement method",
+    "measuring cylinder",
+    "fully submerged",
+    "lack of splashing",
+    "eye level"
+   ]
+  },
+  "slips": [
+   [
+    "Using a beaker to measure",
+    "Name the measuring cylinder"
+   ],
+   [
+    "Avoid parallax",
+    "Say how: read it at eye level"
+   ]
+  ]
+ },
+ {
+  "key": "mass",
+  "star": "S38",
+  "q": "How to measure mass accurately",
+  "rows": [
+   {
+    "t": "Use a **balance**"
+   },
+   {
+    "t": "**Zero it** first"
+   },
+   {
+    "t": "Put it on a **level surface**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2001-R-Q8a": [
+    "use a balance",
+    null,
+    null
+   ],
+   "IG-PH-1P-2011-R-Q6a": [
+    "using a balance",
+    null,
+    null
+   ],
+   "IG-PH-1P-2206-R-Q8ai": [
+    "balance",
+    null,
+    null
+   ],
+   "IG-PH-1P-2306-Q6b": [
+    "balance",
+    "zeroed",
+    "balance on flat surface"
+   ],
+   "IG-PH-1P-2406-R-Q5a": [
+    "use balance",
+    "reads zero",
+    "level surface"
+   ],
+   "IG-PH-1P-2506-R-Q10ai": [
+    "use of a balance",
+    "zeroed",
+    "level"
+   ],
+   "IG-PH-2P-2506-Q1a": [
+    "use of a balance",
+    "zeroed",
+    "level"
+   ]
+  },
+  "slips": [
+   [
+    "A scale",
+    "The word they want is balance"
+   ]
+  ]
+ },
+ {
+  "key": "shc",
+  "star": "S77",
+  "q": "How to measure specific heat capacity",
+  "rows": [
+   {
+    "t": "Measure the **mass with a balance**"
+   },
+   {
+    "t": "Find the **temperature change**: final minus initial"
+   },
+   {
+    "t": "Measure the **time** the heater is on"
+   },
+   {
+    "t": "**Energy = voltage × current × time**"
+   },
+   {
+    "t": "After switching off, wait for the **maximum temperature**"
+   },
+   {
+    "t": "**Energy = mass × c × temperature change**, rearranged for c"
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-2106-Q5a": [
+    "use a balance",
+    "measure temperature increase",
+    "time taken",
+    "E = VIt",
+    null,
+    "rearrange to give c"
+   ],
+   "IG-PH-2P-2301-R-Q6a": [
+    null,
+    "measure temperature increase",
+    "measure time taken",
+    "E = P × t",
+    "temperature to rise to maximum after heater switched off",
+    "use of E = m × c × Δθ"
+   ],
+   "IG-PH-2P-2306-Q8a": [
+    "mass found on balance",
+    "temperature change = final temperature - initial temperature",
+    "time measured on timer",
+    "voltmeter reading x ammeter reading x time",
+    "after heater switched off for maximum temperature",
+    "rearrangement of formula"
+   ],
+   "IG-PH-2P-2311-Q3a": [
+    "mass found on a balance",
+    "finding temperature change",
+    "time measured on timer",
+    "voltmeter reading $\\times$ ammeter reading $\\times$ time",
+    "after heater switched off for maximum temperature",
+    "rearrangement of formula"
+   ],
+   "IG-PH-2P-2411-Q5a": [
+    "mass found on balance",
+    "temperature change determined",
+    "time determined using timer",
+    "voltmeter reading x ammeter reading x time",
+    "after heater switched off for max temperature",
+    "rearrangement of formula"
+   ]
+  },
+  "slips": [
+   [
+    "Measure the mass",
+    "Say how: with a balance, taking away the mass of the empty container"
+   ],
+   [
+    "Only quoting the equation from the sheet",
+    "Rearrange it so that c is on its own"
+   ]
+  ]
+ },
+ {
+  "key": "particles",
+  "star": "S76",
+  "q": "How particles are arranged and how they move",
+  "rows": [
+   {
+    "t": "Solid: a **regular, fixed** arrangement",
+    "asked": [
+     "IG-PH-2P-2201-Q2a",
+     "IG-PH-2P-2301-Q2a",
+     "IG-PH-2P-2306-Q2a",
+     "IG-PH-2P-2311-Q5bii"
+    ]
+   },
+   {
+    "t": "Solid: they **vibrate** in place",
+    "asked": [
+     "IG-PH-2P-2201-Q2a",
+     "IG-PH-2P-2301-Q2b",
+     "IG-PH-2P-2306-Q2a",
+     "IG-PH-2P-2011-R-Q6a"
+    ]
+   },
+   {
+    "t": "Liquid: **close together**",
+    "asked": [
+     "IG-PH-2P-2301-Q2a",
+     "IG-PH-2P-2411-Q6b",
+     "IG-PH-2P-2206-R-Q4d",
+     "IG-PH-2P-1906-R-Q2bi"
+    ]
+   },
+   {
+    "t": "Liquid: **no regular pattern**",
+    "asked": [
+     "IG-PH-2P-2301-Q2a",
+     "IG-PH-2P-2411-Q6b",
+     "IG-PH-2P-2206-R-Q4d",
+     "IG-PH-2P-1906-R-Q2bi"
+    ]
+   },
+   {
+    "t": "Liquid: they **move around**, sliding over each other",
+    "asked": [
+     "IG-PH-2P-2301-Q2b",
+     "IG-PH-2P-2411-Q6b",
+     "IG-PH-2P-2206-R-Q4d",
+     "IG-PH-2P-2011-R-Q6a",
+     "IG-PH-2P-2306-Q2bi"
+    ]
+   },
+   {
+    "t": "Gas: **far apart**",
+    "asked": [
+     "IG-PH-2P-2406-Q8ci",
+     "IG-PH-2P-1906-R-Q2bi",
+     "IG-PH-2P-2206-R-Q4d",
+     "IG-PH-2P-2311-Q5bii",
+     "IG-PH-2P-2011-Q1c"
+    ]
+   },
+   {
+    "t": "Gas: they move **fast**, in **random** directions",
+    "asked": [
+     "IG-PH-2P-2011-R-Q6a",
+     "IG-PH-2P-2206-R-Q4d",
+     "IG-PH-2P-2511-Q7c",
+     "IG-PH-2P-2011-Q1c"
+    ]
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-1906-R-Q2bi": [
+    null,
+    null,
+    null,
+    "arranged randomly",
+    null,
+    "further apart in gas",
+    null
+   ],
+   "IG-PH-2P-2011-Q1c": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "far apart",
+    "randomly"
+   ],
+   "IG-PH-2P-2011-R-Q6a": [
+    null,
+    "vibrate",
+    null,
+    null,
+    "slide over each other",
+    null,
+    "randomly"
+   ],
+   "IG-PH-2P-2201-Q2a": [
+    "regular pattern",
+    "vibrating",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "IG-PH-2P-2206-R-Q4d": [
+    null,
+    null,
+    "close together",
+    null,
+    "slide past each other",
+    "spaced molecules",
+    "randomly"
+   ],
+   "IG-PH-2P-2301-Q2a": [
+    "regular arrangement",
+    null,
+    "closely packed",
+    "irregular arrangement",
+    null,
+    null,
+    null
+   ],
+   "IG-PH-2P-2301-Q2b": [
+    null,
+    "vibrate",
+    null,
+    null,
+    "slide over each other",
+    null,
+    null
+   ],
+   "IG-PH-2P-2306-Q2a": [
+    "fixed",
+    "vibrating",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "IG-PH-2P-2306-Q2bi": [
+    null,
+    null,
+    null,
+    null,
+    "no longer in fixed position",
+    null,
+    null
+   ],
+   "IG-PH-2P-2311-Q5bii": [
+    "regular arrangement in solid",
+    null,
+    null,
+    null,
+    null,
+    "closer together in solid",
+    null
+   ],
+   "IG-PH-2P-2406-Q8ci": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "widely spaced",
+    null
+   ],
+   "IG-PH-2P-2411-Q6b": [
+    null,
+    null,
+    "closely packed",
+    "irregular",
+    "slide over each other",
+    null,
+    null
+   ],
+   "IG-PH-2P-2511-Q7c": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "randomness"
+   ]
+  },
+  "slips": [
+   [
+    "Liquid particles are spread out",
+    "They are still close together"
+   ],
+   [
+    "Giving the arrangement when it asks about motion",
+    "Read which one it asks for"
+   ]
+  ]
+ },
+ {
+  "key": "melting",
+  "star": "S76",
+  "q": "What happens to the particles when a solid melts",
+  "rows": [
+   {
+    "t": "The bonds between particles are **weakened or broken**"
+   },
+   {
+    "t": "They go from a regular pattern to **no regular pattern**"
+   },
+   {
+    "t": "They stop vibrating in place and **slide past each other**"
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-1906-Q9c": [
+    "weakened or broken",
+    "regular to irregularly packed",
+    "sliding past each other"
+   ],
+   "IG-PH-2P-2106-Q5bii": [
+    "weakened or broken",
+    "regular to irregularly packed",
+    "sliding past each other"
+   ],
+   "IG-PH-2P-2111-Q3a": [
+    "broken or weakened",
+    null,
+    "slide over each other"
+   ]
+  },
+  "slips": [
+   [
+    "The particles move faster",
+    "The temperature stays the same while it melts, so their average speed does too"
+   ]
+  ]
+ },
+ {
+  "key": "parachute",
+  "star": "S10",
+  "q": "Why a parachutist slows down when the parachute opens",
+  "rows": [
+   {
+    "t": "**Air resistance increases**"
+   },
+   {
+    "t": "It is now **greater than the weight**"
+   },
+   {
+    "t": "The resultant force and acceleration are **upwards**"
+   },
+   {
+    "t": "Air resistance **decreases as they slow down**"
+   },
+   {
+    "t": "The **resultant force becomes zero**"
+   },
+   {
+    "t": "They fall at a **constant speed**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-Q8aii": [
+    "air resistance increases",
+    "greater than weight",
+    "resultant force is upwards",
+    "air resistance decreases",
+    "resultant force (eventually) becomes zero",
+    "constant speed"
+   ],
+   "IG-PH-1P-1906-R-Q8b": [
+    "air resistance increases",
+    "greater than the weight",
+    "upwards acceleration",
+    "air resistance decreases with speed",
+    "resultant force (eventually) becomes zero",
+    "constant speed"
+   ],
+   "IG-PH-1P-2206-R-Q12bi": [
+    null,
+    "air resistance larger than weight",
+    "acceleration is upwards",
+    "air resistance decreases",
+    null,
+    null
+   ]
+  },
+  "slips": [
+   [
+    "Only explaining terminal velocity",
+    "Start with the parachute opening and the forces changing"
+   ],
+   [
+    "Repeating “it slows down”",
+    "Say why: the air resistance is greater than the weight"
+   ]
+  ]
+ },
+ {
+  "key": "falling",
+  "star": "S10",
+  "q": "Why the acceleration of a falling object changes",
+  "rows": [
+   {
+    "t": "At first **weight is greater than drag**, so the resultant force is downwards"
+   },
+   {
+    "t": "So it **accelerates**"
+   },
+   {
+    "t": "**Drag increases** as it speeds up"
+   },
+   {
+    "t": "So the **resultant force decreases**"
+   },
+   {
+    "t": "So the **acceleration decreases**"
+   },
+   {
+    "t": "At terminal velocity, **weight equals drag**",
+    "asked": [
+     "IG-PH-1P-2201-Q6biii",
+     "IG-PH-1P-2301-R-Q3aii"
+    ]
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2201-Q6biii": [
+    "downward force greater than upward force",
+    "accelerating",
+    "drag increases as speed increases",
+    "resultant force decreases",
+    "acceleration decreasing",
+    "downward force = upward force"
+   ],
+   "IG-PH-1P-2301-R-Q3aii": [
+    "weight greater than drag",
+    "resultant force causes acceleration",
+    "drag increases with speed",
+    null,
+    null,
+    "weight = drag at terminal velocity"
+   ],
+   "IG-PH-1P-2406-R-Q9cii": [
+    "resultant force is downwards",
+    "accelerates",
+    "drag increases",
+    "resultant force decreases",
+    "acceleration decreases",
+    null
+   ]
+  },
+  "slips": [
+   [
+    "Writing “gravity” for the force",
+    "Call it weight"
+   ],
+   [
+    "Using energy when it asks for forces",
+    "Use weight, drag and resultant force"
+   ]
+  ]
+ },
+ {
+  "key": "braking",
+  "star": "S11",
+  "q": "What affects the braking distance of a vehicle",
+  "rows": [
+   {
+    "t": "Its **speed**",
+    "asked": [
+     "IG-PH-1P-1906-R-Q10biv",
+     "IG-PH-1P-2506-R-Q1bii"
+    ]
+   },
+   {
+    "t": "Its **mass**"
+   },
+   {
+    "t": "The condition of the **brakes**"
+   },
+   {
+    "t": "The condition of the **tyres**"
+   },
+   {
+    "t": "The **road**, such as wet or icy"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-Q4b": [
+    null,
+    "mass / weight of car",
+    "condition of brakes",
+    "condition of tyres",
+    "condition of road"
+   ],
+   "IG-PH-1P-1906-R-Q10biv": [
+    "increased speed",
+    "increased mass",
+    "brakes",
+    "tyres",
+    "friction on the road"
+   ],
+   "IG-PH-1P-2506-R-Q1bii": [
+    "speed of truck",
+    "mass or weight of truck",
+    "condition of brakes",
+    "condition of tyres",
+    "condition of road"
+   ]
+  },
+  "slips": [
+   [
+    "Tiredness or alcohol",
+    "Those change the thinking distance"
+   ],
+   [
+    "Naming a factor without saying which way",
+    "If it asks what increases it, say “worn brakes”, not “brakes”"
+   ]
+  ]
+ },
+ {
+  "key": "safety",
+  "star": "S67",
+  "q": "How padding, carpets and airbags reduce the force",
+  "rows": [
+   {
+    "t": "They **increase the time** taken to stop"
+   },
+   {
+    "t": "This reduces the **rate of change of momentum**"
+   },
+   {
+    "t": "So the **force is smaller**"
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-2201-R-Q2b": [
+    "increases (impact) time",
+    "decreases rate of change of momentum",
+    "decreases force"
+   ],
+   "IG-PH-2P-2206-Q2c": [
+    "increases impact time",
+    "reduces rate of change of momentum",
+    "reduces force"
+   ],
+   "IG-PH-2P-2301-R-Q7c": [
+    "increases the time",
+    null,
+    null
+   ],
+   "IG-PH-2P-2306-R-Q4c": [
+    "increases the (collision) time",
+    "reduces the rate of change of momentum",
+    null
+   ]
+  },
+  "slips": [
+   [
+    "The change in momentum is smaller",
+    "The change is the same. It takes longer, so the rate of change is smaller"
+   ],
+   [
+    "It absorbs the force",
+    "Use time and momentum"
+   ]
+  ]
+ },
+ {
+  "key": "speedtest",
+  "star": "S2",
+  "q": "How to measure an average speed",
+  "rows": [
+   {
+    "t": "Measure the **distance**"
+   },
+   {
+    "t": "Measure the **time**, with a stopwatch or light gates"
+   },
+   {
+    "t": "**Speed = distance ÷ time**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-R-Q7a": [
+    "tape measure",
+    "stopwatch",
+    "distance travelled / time"
+   ],
+   "IG-PH-1P-2311-Q12bi": [
+    "known distance",
+    "measure time taken",
+    "speed = distance / time"
+   ],
+   "IG-PH-1P-2406-R-Q3aii": [
+    null,
+    "measuring time taken",
+    "speed = distance / time"
+   ]
+  },
+  "slips": [
+   [
+    "Not naming what you time with",
+    "Say stopwatch or light gates"
+   ]
+  ]
+ },
+ {
+  "key": "thermistor",
+  "star": "S17",
+  "q": "How a thermistor or LDR changes a circuit",
+  "rows": [
+   {
+    "t": "The **resistance** of the thermistor or LDR changes"
+   },
+   {
+    "t": "So the **current** changes the opposite way"
+   },
+   {
+    "t": "So the **voltage across the fixed resistor** changes the same way as the current",
+    "asked": [
+     "IG-PH-1P-2011-Q6b",
+     "IG-PH-1P-2201-Q7bii",
+     "IG-PH-1P-2506-Q3bi",
+     "IG-PH-1P-2511-Q7c"
+    ]
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2001-Q3d": [
+    "resistance (of thermistor) changes",
+    "current increases",
+    null
+   ],
+   "IG-PH-1P-2011-Q6b": [
+    "resistance of thermistor increases",
+    "current through circuit decreases",
+    "voltage (across fixed resistor) decreases"
+   ],
+   "IG-PH-1P-2201-Q7bii": [
+    "resistance of thermistor increases",
+    "current in circuit / thermistor decreases",
+    "voltmeter reading decreases"
+   ],
+   "IG-PH-1P-2206-R-Q3biii": [
+    "resistance (of circuit) increases",
+    "current in circuit decreases",
+    null
+   ],
+   "IG-PH-1P-2506-Q3bi": [
+    "thermistor/circuit resistance decreases",
+    "current increases",
+    null
+   ],
+   "IG-PH-1P-2511-Q7c": [
+    "resistance (of LDR / circuit) decreases",
+    "current increases",
+    "voltage of fixed resistor increases"
+   ]
+  },
+  "slips": [
+   [
+    "The resistance changes",
+    "Say whose: the thermistor’s or the LDR’s"
+   ],
+   [
+    "Assuming the current stays the same",
+    "When one resistance changes, the current changes too"
+   ]
+  ]
+ },
+ {
+  "key": "ivtest",
+  "star": "S16",
+  "q": "How to investigate current and voltage for a component",
+  "rows": [
+   {
+    "t": "Measure with an **ammeter and a voltmeter**"
+   },
+   {
+    "t": "**Change the voltage**, for example with a variable resistor"
+   },
+   {
+    "t": "**Repeat and find the mean**",
+    "asked": [
+     "IG-PH-1P-1906-Q6aii",
+     "IG-PH-1P-2306-R-Q6b"
+    ]
+   },
+   {
+    "t": "**Switch off between readings**",
+    "asked": [
+     "IG-PH-1P-1906-Q6aii",
+     "IG-PH-1P-2306-R-Q6b"
+    ]
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-Q6aii": [
+    "ammeter and voltmeter",
+    "changing the voltage",
+    "repeat readings",
+    "switch off"
+   ],
+   "IG-PH-1P-2201-R-Q9ciii": [
+    "voltmeter is needed",
+    "variable resistor",
+    null,
+    null
+   ],
+   "IG-PH-1P-2306-R-Q6b": [
+    "measure voltage and current",
+    "varying voltage",
+    "take repeat readings and average",
+    "switch off circuit in between readings"
+   ]
+  },
+  "slips": [
+   [
+    "Reading the voltage from the power supply",
+    "Measure it with a voltmeter across the component"
+   ]
+  ]
+ },
+ {
+  "key": "acdc",
+  "star": "S13",
+  "q": "The difference between d.c. and a.c.",
+  "rows": [
+   {
+    "t": "d.c. flows in **one direction only**"
+   },
+   {
+    "t": "a.c. **keeps changing direction**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2306-Q12bi": [
+    "one direction only",
+    "continuously changing direction"
+   ],
+   "IG-PH-1P-2311-Q9biii": [
+    "one direction",
+    "changes direction continuously"
+   ],
+   "IG-PH-2P-2011-Q4b": [
+    "one direction only",
+    "changes direction"
+   ]
+  },
+  "slips": [
+   [
+    "a.c. changes direction",
+    "Add “continuously”"
+   ]
+  ]
+ },
+ {
+  "key": "charging",
+  "star": "S70",
+  "q": "How an object becomes positively charged",
+  "rows": [
+   {
+    "t": "**Electrons** move"
+   },
+   {
+    "t": "They are **lost** from the object"
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-2011-Q2a": [
+    "electrons",
+    "loses"
+   ],
+   "IG-PH-2P-2106-Q3b": [
+    "electron transfer",
+    "loss"
+   ],
+   "IG-PH-2P-2306-Q3ai": [
+    "transfer of electrons",
+    "lost electrons"
+   ],
+   "IG-PH-2P-2411-Q2a": [
+    "negative charge transfer",
+    "loses electrons"
+   ],
+   "IG-PH-2P-2506-Q5b": [
+    "transfer of electrons",
+    "electrons are lost"
+   ]
+  },
+  "slips": [
+   [
+    "Positive charges, or protons, move",
+    "Only electrons move. Saying this can lose every mark"
+   ]
+  ]
+ },
+ {
+  "key": "sparks",
+  "star": "S72",
+  "q": "Why static charge is dangerous near fuel or dust",
+  "rows": [
+   {
+    "t": "There could be a **spark**"
+   },
+   {
+    "t": "That could cause a **fire or explosion**",
+    "asked": [
+     "IG-PH-2P-2001-Q4c",
+     "IG-PH-2P-2011-R-Q1bii"
+    ]
+   },
+   {
+    "t": "**Earthing** stops the charge building up",
+    "asked": [
+     "IG-PH-2P-2001-Q4c",
+     "IG-PH-2P-2506-R-Q1b"
+    ]
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-2001-Q4c": [
+    "spark",
+    "explosion",
+    "no charge will build up"
+   ],
+   "IG-PH-2P-2011-R-Q1bii": [
+    "spark",
+    "explosion",
+    null
+   ],
+   "IG-PH-2P-2506-R-Q1b": [
+    "spark",
+    null,
+    "earthing prevents"
+   ]
+  },
+  "slips": [
+   [
+    "It could give an electric shock",
+    "The danger they want is a spark"
+   ]
+  ]
+ },
+ {
+  "key": "black",
+  "star": "S33",
+  "q": "Why a black surface warms up faster",
+  "rows": [
+   {
+    "t": "Black is a **good absorber**"
+   },
+   {
+    "t": "Of **infrared radiation**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2101-Q10a": [
+    "good absorber",
+    "radiation"
+   ],
+   "IG-PH-1P-2101-R-Q2b": [
+    "good absorber",
+    null
+   ],
+   "IG-PH-1P-2111-Q12d": [
+    "good absorbers",
+    "absorbers of radiation"
+   ],
+   "IG-PH-1P-2406-Q3d": [
+    "good absorber",
+    "infrared radiation"
+   ],
+   "IG-PH-2P-2506-Q3c": [
+    "good absorber",
+    "of radiation"
+   ]
+  },
+  "slips": [
+   [
+    "It attracts or absorbs heat",
+    "Write “infrared radiation”"
+   ],
+   [
+    "It conducts better",
+    "This is about radiation, not conduction"
+   ]
+  ]
+ },
+ {
+  "key": "white",
+  "star": "S33",
+  "q": "Why a white or shiny surface keeps heat out",
+  "rows": [
+   {
+    "t": "It is a **poor absorber**, or a good reflector"
+   },
+   {
+    "t": "Of **infrared radiation**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2306-Q8a": [
+    "poor absorbers or good reflectors",
+    null
+   ],
+   "IG-PH-1P-2406-R-Q4cii": [
+    "poor absorber",
+    "radiation"
+   ],
+   "IG-PH-2P-2011-Q6ai": [
+    "good reflector / poor absorber",
+    null
+   ],
+   "IG-PH-2P-2506-R-Q7a": [
+    "poor absorber",
+    "infrared (radiation)"
+   ]
+  },
+  "slips": [
+   [
+    "Writing about emission",
+    "When energy is arriving at the surface, write about absorbing and reflecting"
+   ]
+  ]
+ },
+ {
+  "key": "trappedair",
+  "star": "S33",
+  "q": "How trapped air reduces energy transfer",
+  "rows": [
+   {
+    "t": "It **traps air**"
+   },
+   {
+    "t": "Air is a **poor conductor**"
+   },
+   {
+    "t": "**Convection is reduced**, because the air can’t circulate"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-R-Q4bii": [
+    "traps air",
+    "air is a poor conductor",
+    "convection reduced"
+   ],
+   "IG-PH-1P-2201-R-Q12b": [
+    null,
+    "poor conductor",
+    null
+   ],
+   "IG-PH-1P-2306-R-Q9c": [
+    "trap air",
+    "air itself is a poor conductor",
+    null
+   ],
+   "IG-PH-2P-2011-Q6aii": [
+    null,
+    "air is a (good) insulator",
+    "reduction in convection"
+   ],
+   "IG-PH-2P-2506-R-Q7b": [
+    "traps air",
+    null,
+    "reduces/stops convection"
+   ]
+  },
+  "slips": [
+   [
+    "It traps heat",
+    "It traps air"
+   ]
+  ]
+ },
+ {
+  "key": "solar",
+  "star": "S75",
+  "q": "Advantages and disadvantages of solar power",
+  "rows": [
+   {
+    "t": "Good: **no greenhouse gases** or carbon dioxide"
+   },
+   {
+    "t": "Good: it is **renewable**"
+   },
+   {
+    "t": "Bad: it **doesn’t work at night**, or without enough sunlight"
+   },
+   {
+    "t": "Bad: it needs a **large area**"
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-1906-R-Q1b": [
+    "greenhouse gases",
+    "renewable",
+    "Sun does not shine all the time",
+    "large open spaces"
+   ],
+   "IG-PH-2P-2011-Q4a": [
+    "no carbon (dioxide) emissions",
+    "renewable",
+    "does not work at night",
+    "needs a lot of space"
+   ],
+   "IG-PH-2P-2406-R-Q6a": [
+    "no greenhouse",
+    null,
+    "not at night",
+    "needs large area of panels"
+   ]
+  },
+  "slips": [
+   [
+    "It is cheap, or expensive",
+    "Cost doesn’t score"
+   ],
+   [
+    "No pollution",
+    "Say which: no carbon dioxide"
+   ]
+  ]
+ },
+ {
+  "key": "fieldshape",
+  "star": "S46",
+  "q": "How to find the shape of a magnetic field",
+  "rows": [
+   {
+    "t": "Use a **plotting compass or iron filings**"
+   },
+   {
+    "t": "**Move the compass** to new positions, or use several"
+   },
+   {
+    "t": "**Tap the card** if you use iron filings"
+   },
+   {
+    "t": "A **compass shows the direction**",
+    "asked": [
+     "IG-PH-1P-1906-Q2a",
+     "IG-PH-1P-1906-R-Q11a",
+     "IG-PH-1P-2011-R-Q10a",
+     "IG-PH-1P-2511-Q6aii"
+    ]
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-Q2a": [
+    "plotting compass",
+    "move compass",
+    "tap card",
+    "plotting compass to show direction"
+   ],
+   "IG-PH-1P-1906-R-Q11a": [
+    "iron filings",
+    "move compass",
+    "tap card",
+    "plotting compass to show direction"
+   ],
+   "IG-PH-1P-2011-R-Q10a": [
+    "iron filings",
+    "move compass",
+    "tap card",
+    "plotting compass to show direction"
+   ],
+   "IG-PH-1P-2201-Q1d": [
+    "compass used",
+    "multiple compasses",
+    "card tapped",
+    null
+   ],
+   "IG-PH-1P-2511-Q6aii": [
+    "(plotting) compass",
+    "movement of compass",
+    "tapping",
+    "compass to show direction"
+   ],
+   "IG-PH-2P-2011-Q7a": [
+    "plotting compass",
+    "multiple compasses",
+    "card tapped",
+    null
+   ],
+   "IG-PH-2P-2301-Q6aii": [
+    "iron filings",
+    "multiple compasses",
+    "tap card",
+    null
+   ]
+  },
+  "slips": [
+   [
+    "Iron filings show the direction",
+    "They only show the shape. Use a compass for the direction"
+   ]
+  ]
+ },
+ {
+  "key": "loudspeaker",
+  "star": "S48",
+  "q": "How a loudspeaker makes a sound",
+  "rows": [
+   {
+    "t": "The current in the coil makes a **magnetic field**"
+   },
+   {
+    "t": "It **interacts with the magnet’s field**"
+   },
+   {
+    "t": "This puts a **force on the coil**"
+   },
+   {
+    "t": "The current is alternating, so the **force keeps changing direction**"
+   },
+   {
+    "t": "So the cone **vibrates**"
+   },
+   {
+    "t": "The cone makes the **air vibrate**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2011-Q9ci": [
+    "magnetic field",
+    "interaction between magnetic fields",
+    "causes a force",
+    "force on speaker (cone) changes direction",
+    "vibrate",
+    null
+   ],
+   "IG-PH-1P-2111-Q7": [
+    "current in coil produces magnetic field",
+    "interacts with field of magnet",
+    "force on coil",
+    "direction of the force changes",
+    "vibrates",
+    "air particles"
+   ],
+   "IG-PH-1P-2206-R-Q6a": [
+    "magnetic field around coil",
+    "interaction between fields",
+    "force on coil",
+    "alternating force",
+    "cone vibrates",
+    "forces air to vibrate"
+   ],
+   "IG-PH-1P-2306-Q12c": [
+    null,
+    "magnetic fields interact",
+    "causing a force",
+    "changing force direction",
+    "vibrates",
+    null
+   ],
+   "IG-PH-2P-2106-Q4bii": [
+    null,
+    null,
+    "force on coil",
+    "alternating force",
+    "card vibrates",
+    "forces air to vibrate"
+   ]
+  },
+  "slips": [
+   [
+    "Field lines are cut",
+    "That is electromagnetic induction. Here the two fields interact"
+   ]
+  ]
+ },
+ {
+  "key": "motor",
+  "star": "S48",
+  "q": "Why a coil turns when it has a current in it",
+  "rows": [
+   {
+    "t": "The coil has its own **magnetic field**"
+   },
+   {
+    "t": "It **interacts with the magnet’s field**"
+   },
+   {
+    "t": "This puts a **force** on the coil"
+   },
+   {
+    "t": "The two sides are pushed in **opposite directions**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-Q10bi": [
+    "coil produces a magnetic field",
+    "interacts with the magnetic field",
+    "force acting on the coil",
+    "opposite forces on either side"
+   ],
+   "IG-PH-1P-2201-Q12bi": [
+    "current / coil has a magnetic field",
+    "interaction between fields",
+    "force",
+    "in opposite directions"
+   ],
+   "IG-PH-1P-2411-Q5c": [
+    "has a magnetic field",
+    "interacts with field of magnet",
+    "there being a force",
+    "forces are in opposite"
+   ],
+   "IG-PH-1P-2506-Q5": [
+    "has magnetic field",
+    "interaction between (magnetic) fields",
+    "force on coil",
+    null
+   ]
+  },
+  "slips": [
+   [
+    "Field lines are cut",
+    "That is electromagnetic induction. Here the two fields interact"
+   ],
+   [
+    "Poles attract and repel",
+    "Write about the fields interacting"
+   ]
+  ]
+ },
+ {
+  "key": "generator",
+  "star": "S49",
+  "q": "How moving a magnet or a coil induces a voltage",
+  "rows": [
+   {
+    "t": "The **magnet or the coil moves**"
+   },
+   {
+    "t": "The coil **cuts the magnetic field lines**"
+   },
+   {
+    "t": "This **induces a voltage**"
+   },
+   {
+    "t": "In a complete circuit, the voltage gives a **current**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2011-Q9a": [
+    "turn / rotate",
+    "cuts through",
+    null,
+    null
+   ],
+   "IG-PH-1P-2011-R-Q10bi": [
+    null,
+    "field lines cut by wire",
+    "voltage induced",
+    "current in the wire"
+   ],
+   "IG-PH-1P-2101-R-Q8b": [
+    null,
+    "cutting field lines",
+    "induced voltage",
+    null
+   ],
+   "IG-PH-1P-2111-Q3a": [
+    "magnet moves through",
+    "field lines of magnet are cut by coil",
+    "voltage is induced",
+    null
+   ],
+   "IG-PH-1P-2301-R-Q11cii": [
+    null,
+    "cutting field lines",
+    "induces a voltage",
+    "voltage gives a current"
+   ],
+   "IG-PH-1P-2311-Q9bi": [
+    "rotate",
+    "cut magnetic field",
+    "voltage is induced",
+    null
+   ],
+   "IG-PH-1P-2406-R-Q10a": [
+    null,
+    "cutting field lines",
+    "voltage is induced",
+    null
+   ],
+   "IG-PH-1P-2506-R-Q9bii": [
+    "move through coil",
+    "cutting magnetic field lines",
+    "inducing a voltage",
+    null
+   ]
+  },
+  "slips": [
+   [
+    "A current is induced",
+    "Say a voltage is induced. Some mark schemes ignore “current”"
+   ],
+   [
+    "The two fields interact",
+    "That is the motor effect. Here the field lines are cut"
+   ]
+  ]
+ },
+ {
+  "key": "changingfield",
+  "star": "S49",
+  "q": "How a changing magnetic field induces a voltage",
+  "rows": [
+   {
+    "t": "The magnetic field is **changing**"
+   },
+   {
+    "t": "The field lines **cut the other coil** or conductor"
+   },
+   {
+    "t": "This **induces a voltage** in it"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2306-Q12bii": [
+    "changing magnetic field",
+    "cutting field lines",
+    "induced voltage"
+   ],
+   "IG-PH-2P-2001-Q8ci": [
+    "alternating/changing magnetic field",
+    "field is cut by coil",
+    "voltage induced"
+   ],
+   "IG-PH-2P-2206-R-Q5cii": [
+    null,
+    "field lines cut by core",
+    "induced voltage"
+   ]
+  },
+  "slips": [
+   [
+    "A current is induced",
+    "Say a voltage is induced first"
+   ],
+   [
+    "Leaving out “changing”",
+    "A steady field induces nothing"
+   ]
+  ]
+ },
+ {
+  "key": "electromagnet",
+  "star": "S78",
+  "q": "How to make an electromagnet",
+  "rows": [
+   {
+    "t": "A **coil** of wire"
+   },
+   {
+    "t": "With a **current** in it"
+   },
+   {
+    "t": "Round an **iron core**"
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-2011-R-Q7a": [
+    "coil of wire",
+    "current in the wire",
+    "iron core"
+   ],
+   "IG-PH-2P-2201-Q6a": [
+    "coil",
+    "current",
+    "iron"
+   ],
+   "IG-PH-2P-2406-Q6a": [
+    "coil",
+    "current",
+    "iron core"
+   ]
+  },
+  "slips": [
+   [
+    "Leaving out the core",
+    "Say “iron core”, not just “core”"
+   ]
+  ]
+ },
+ {
+  "key": "isotope",
+  "star": "S51",
+  "q": "What an isotope is",
+  "rows": [
+   {
+    "t": "The **same number of protons**"
+   },
+   {
+    "t": "A **different number of neutrons**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-Q9bi": [
+    "same number of protons",
+    "different number of neutrons"
+   ],
+   "IG-PH-1P-1906-R-Q3a": [
+    "same number of protons",
+    "different number of neutrons"
+   ],
+   "IG-PH-1P-2106-Q7bi": [
+    "same numbers of protons",
+    "different numbers of neutrons"
+   ],
+   "IG-PH-2P-2506-R-Q2a": [
+    "same number of protons",
+    "different number of neutrons"
+   ]
+  },
+  "slips": [
+   [
+    "The same element",
+    "Say “the same number of protons”"
+   ],
+   [
+    "A different number of electrons",
+    "Isotopes are about the nucleus"
+   ]
+  ]
+ },
+ {
+  "key": "betadecay",
+  "star": "S53",
+  "q": "What happens to a nucleus in beta decay",
+  "rows": [
+   {
+    "t": "It has **one fewer neutron**"
+   },
+   {
+    "t": "It has **one more proton**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2111-Q4d": [
+    "loses a neutron",
+    "gains a proton"
+   ],
+   "IG-PH-1P-2311-Q7aii": [
+    "neutrons decrease by 1",
+    "protons increase by 1"
+   ],
+   "IG-PH-1P-2511-Q5b": [
+    "number of neutrons decreases by 1",
+    "number of protons increases by 1"
+   ]
+  },
+  "slips": [
+   [
+    "Describing the beta particle",
+    "Say what changes in the nucleus"
+   ]
+  ]
+ },
+ {
+  "key": "halflife",
+  "star": "S55",
+  "q": "What half-life means",
+  "rows": [
+   {
+    "t": "The **time taken**"
+   },
+   {
+    "t": "For the **activity to halve**, or half of the nuclei to decay"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2001-R-Q9bi": [
+    "time taken",
+    "to half"
+   ],
+   "IG-PH-1P-2101-Q5di": [
+    "time taken",
+    "activity to halve"
+   ],
+   "IG-PH-1P-2201-Q2bi": [
+    "time taken",
+    "activity to halve"
+   ],
+   "IG-PH-1P-2206-R-Q7bi": [
+    "time taken",
+    "activity to halve"
+   ],
+   "IG-PH-1P-2406-R-Q8aii": [
+    "time taken",
+    "activity to halve"
+   ],
+   "IG-PH-1P-2411-Q4ci": [
+    "time",
+    "halving of"
+   ],
+   "IG-PH-2P-2011-R-Q7ci": [
+    "time taken",
+    "to halve"
+   ]
+  },
+  "slips": [
+   [
+    "Half the time it takes to decay",
+    "It is the time for the activity to halve"
+   ],
+   [
+    "Not saying what halves",
+    "Say the activity, or the number of nuclei"
+   ]
+  ]
+ },
+ {
+  "key": "background",
+  "star": "S52",
+  "q": "What background radiation is",
+  "rows": [
+   {
+    "t": "It is **always present**, all around us"
+   },
+   {
+    "t": "**Name a source**, such as rocks, radon or cosmic rays"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2206-R-Q7a": [
+    "ever present / all around",
+    "radiation from sources in the environment"
+   ],
+   "IG-PH-1P-2411-Q4b": [
+    "always present",
+    "source of background radiation"
+   ],
+   "IG-PH-2P-2101-R-Q5bi": [
+    "always present",
+    "any valid source"
+   ]
+  },
+  "slips": [
+   [
+    "Natural radiation",
+    "That isn’t enough. Say it is always there, and name a source"
+   ],
+   [
+    "CMBR",
+    "That is evidence for the Big Bang"
+   ]
+  ]
+ },
+ {
+  "key": "chain",
+  "star": "S58",
+  "q": "How a chain reaction happens",
+  "rows": [
+   {
+    "t": "A nucleus splits and **releases neutrons**"
+   },
+   {
+    "t": "They are **absorbed by other nuclei**"
+   },
+   {
+    "t": "**Those nuclei split too**, and it repeats"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2101-R-Q10b": [
+    "releases neutrons",
+    "captured by other uranium nuclei",
+    "then undergo fission"
+   ],
+   "IG-PH-1P-2106-Q3aiii": [
+    "neutrons released",
+    "absorbed by other (uranium) nuclei",
+    "causing fission/splitting in other"
+   ],
+   "IG-PH-2P-2101-Q2c": [
+    "releasing more neutrons",
+    "absorbed by another nucleus",
+    "nucleus splits"
+   ],
+   "IG-PH-2P-2306-Q5a": [
+    "releasing (further) neutron(s)",
+    "absorbed by",
+    "cause further fissions"
+   ],
+   "IG-PH-2P-2511-Q8a": [
+    "(some) neutrons",
+    "absorbed by other (uranium) nuclei",
+    null
+   ]
+  },
+  "slips": [
+   [
+    "Neutrons hit an atom",
+    "They are absorbed by a nucleus"
+   ]
+  ]
+ },
+ {
+  "key": "fissionfusion",
+  "star": "S59",
+  "q": "The difference between fission and fusion",
+  "rows": [
+   {
+    "t": "Fission is the **splitting of a nucleus**"
+   },
+   {
+    "t": "Fusion is the **joining of nuclei**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-Q9bii": [
+    "splitting of a nucleus",
+    "joining of two nuclei"
+   ],
+   "IG-PH-1P-2011-Q3b": [
+    "splitting of nuclei",
+    "joining of nuclei"
+   ],
+   "IG-PH-1P-2301-R-Q5a": [
+    "splitting of a nucleus",
+    "joining of (two) nuclei"
+   ],
+   "IG-PH-2P-2111-Q4b": [
+    "splitting of a nucleus",
+    "joining of two nuclei"
+   ],
+   "IG-PH-2P-2306-Q5c": [
+    "splitting of a nucleus",
+    "combining of nuclei"
+   ]
+  },
+  "slips": [
+   [
+    "Atoms split or join",
+    "Say nucleus or nuclei. “Atom” can lose the mark"
+   ]
+  ]
+ },
+ {
+  "key": "fusion",
+  "star": "S59",
+  "q": "What happens in nuclear fusion",
+  "rows": [
+   {
+    "t": "Small **nuclei join** to make a larger nucleus"
+   },
+   {
+    "t": "**Energy is released**"
+   },
+   {
+    "t": "There is a **loss of mass**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-R-Q2bi": [
+    "creation of a (large) nucleus from small nuclei",
+    "release of energy",
+    "loss of mass"
+   ],
+   "IG-PH-1P-2011-R-Q4c": [
+    "join together",
+    "releasing energy",
+    null
+   ],
+   "IG-PH-2P-2106-Q6a": [
+    "creation of a (large) nucleus from small nuclei",
+    "release of energy",
+    "loss of mass"
+   ]
+  },
+  "slips": [
+   [
+    "Atoms or particles join",
+    "Say nuclei"
+   ]
+  ]
+ },
+ {
+  "key": "fusionconditions",
+  "star": "S59",
+  "q": "Why fusion needs a high temperature and pressure",
+  "rows": [
+   {
+    "t": "Nuclei are positive, so they **repel each other**"
+   },
+   {
+    "t": "At a high temperature they **move faster**, with more kinetic energy"
+   },
+   {
+    "t": "So they can **get close enough** to fuse"
+   },
+   {
+    "t": "**High temperature**",
+    "asked": [
+     "IG-PH-1P-1906-R-Q2biii",
+     "IG-PH-2P-2201-Q3c",
+     "IG-PH-2P-2311-Q1b"
+    ]
+   },
+   {
+    "t": "**High pressure**",
+    "asked": [
+     "IG-PH-1P-1906-R-Q2biii",
+     "IG-PH-2P-2201-Q3c",
+     "IG-PH-2P-2311-Q1b"
+    ]
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-Q9biv": [
+    "repel each other",
+    "move (too) slowly at low temperature",
+    "cannot get close enough",
+    null,
+    null
+   ],
+   "IG-PH-1P-1906-R-Q2biii": [
+    "repel each other",
+    "increase kinetic energy",
+    "close enough to collide",
+    "high temperature",
+    "high pressure"
+   ],
+   "IG-PH-2P-2201-Q3c": [
+    null,
+    null,
+    null,
+    "high temperature",
+    "high pressure"
+   ],
+   "IG-PH-2P-2201-R-Q5aiii": [
+    "repel each other",
+    "move (too) slowly at low temperature",
+    "cannot get close enough",
+    null,
+    null
+   ],
+   "IG-PH-2P-2311-Q1b": [
+    null,
+    "high(er) speed",
+    "nuclei are closer together",
+    "High temperature",
+    "High pressure"
+   ],
+   "IG-PH-2P-2511-Q8d": [
+    "repel",
+    "high temperature means high KE",
+    "get close enough to fuse",
+    null,
+    null
+   ]
+  },
+  "slips": [
+   [
+    "High energy",
+    "Say kinetic energy, or that they move faster"
+   ]
+  ]
+ },
+ {
+  "key": "repel",
+  "star": "S71",
+  "q": "Why charged objects move apart",
+  "rows": [
+   {
+    "t": "They have the **same charge**"
+   },
+   {
+    "t": "Like charges **repel**"
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-1906-Q4biii": [
+    "same (type of) charge",
+    "repulsive"
+   ],
+   "IG-PH-2P-2001-Q4a": [
+    "have the same charge",
+    "repel"
+   ],
+   "IG-PH-2P-2011-Q2bi": [
+    "same (sign) charge",
+    "repulsive force"
+   ],
+   "IG-PH-2P-2101-R-Q7b": [
+    "like/same charge",
+    "repel"
+   ],
+   "IG-PH-2P-2201-R-Q8bi": [
+    "same charge",
+    "repulsion"
+   ],
+   "IG-PH-2P-2306-Q3b": [
+    "like charged",
+    "repel"
+   ]
+  },
+  "slips": [
+   [
+    "Poles repel",
+    "Write about charges. Poles are for magnets"
+   ]
+  ]
+ },
+ {
+  "key": "showcharge",
+  "star": "S71",
+  "q": "How to show that a rod is charged",
+  "rows": [
+   {
+    "t": "Bring it **near small pieces of paper**, hair or a stream of water"
+   },
+   {
+    "t": "Say **what you would see**: the paper moves towards it"
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-1906-R-Q3aii": [
+    "a named demonstration",
+    "a relevant observation"
+   ],
+   "IG-PH-2P-2011-R-Q1aiv": [
+    "above small pieces of paper",
+    "moves towards rod"
+   ],
+   "IG-PH-2P-2306-R-Q3bii": [
+    "small pieces of paper",
+    "attraction"
+   ]
+  },
+  "slips": [
+   [
+    "The water is repelled",
+    "Uncharged objects are attracted"
+   ],
+   [
+    "Not saying what you would see",
+    "One of the marks is for what happens"
+   ]
+  ]
+ },
+ {
+  "key": "hearing",
+  "star": "S73",
+  "q": "Whether humans can hear a sound",
+  "rows": [
+   {
+    "t": "Humans hear from **20 Hz to 20 000 Hz**",
+    "asked": [
+     "IG-PH-2P-2001-Q5bvi",
+     "IG-PH-2P-2106-Q4biii",
+     "IG-PH-2P-2201-Q6biii",
+     "IG-PH-2P-2206-Q4a",
+     "IG-PH-2P-2406-Q5b"
+    ]
+   },
+   {
+    "t": "**Compare the frequency** with that limit",
+    "asked": [
+     "IG-PH-2P-2001-Q5bvi",
+     "IG-PH-2P-2106-Q4biii",
+     "IG-PH-2P-2201-Q6biii",
+     "IG-PH-2P-2406-Q5b",
+     "IG-PH-2P-2506-R-Q8b"
+    ]
+   }
+  ],
+  "parts": {
+   "IG-PH-2P-2001-Q5bvi": [
+    "lower than 20 Hz",
+    "both 120 cm and 140 cm strings"
+   ],
+   "IG-PH-2P-2106-Q4biii": [
+    "20 kHz",
+    "outside the range of human hearing"
+   ],
+   "IG-PH-2P-2201-Q6biii": [
+    "frequency boundary of human hearing",
+    "valid comparison"
+   ],
+   "IG-PH-2P-2206-Q4a": [
+    "20 000 (Hz)",
+    null
+   ],
+   "IG-PH-2P-2406-Q5b": [
+    "20 000 Hz",
+    "C chosen"
+   ],
+   "IG-PH-2P-2506-R-Q8b": [
+    null,
+    "comparing the calculated frequency"
+   ]
+  },
+  "slips": [
+   [
+    "Only answering yes or no",
+    "Quote the limit: 20 Hz or 20 000 Hz"
+   ]
+  ]
+ },
+ {
+  "key": "collapse",
+  "star": "S44",
+  "q": "Why a container collapses, or something is pushed into it",
+  "rows": [
+   {
+    "t": "The **pressure outside is greater** than the pressure inside"
+   },
+   {
+    "t": "This gives a **resultant force** inwards"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2011-R-Q13b": [
+    "pressure outside flask greater than inside",
+    "resultant force"
+   ],
+   "IG-PH-1P-2206-R-Q9c": [
+    "pressure outside container is larger",
+    "causes a force"
+   ],
+   "IG-PH-1P-2406-Q9b": [
+    "pressure outside bottle greater than inside",
+    "(resultant) force"
+   ]
+  },
+  "slips": [
+   [
+    "It is crushed",
+    "That repeats the question. Say there is a resultant force"
+   ]
+  ]
+ },
+ {
+  "key": "biggervoltage",
+  "star": "S49",
+  "q": "How a generator gives a bigger voltage or current",
+  "rows": [
+   {
+    "t": "**Move it faster**"
+   },
+   {
+    "t": "So a **bigger voltage** is induced",
+    "asked": [
+     "IG-PH-1P-2106-Q8bii",
+     "IG-PH-1P-2406-R-Q10bii",
+     "IG-PH-1P-2506-R-Q9biii"
+    ]
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-2106-Q8bii": [
+    "moving quicker",
+    "larger induced voltage"
+   ],
+   "IG-PH-1P-2111-Q3b": [
+    "faster",
+    null
+   ],
+   "IG-PH-1P-2301-Q2dii": [
+    "move wire faster",
+    null
+   ],
+   "IG-PH-1P-2406-R-Q10bii": [
+    "higher speed",
+    "higher voltage"
+   ],
+   "IG-PH-1P-2506-R-Q9biii": [
+    null,
+    "induced voltage is larger"
+   ]
+  },
+  "slips": [
+   [
+    "A bigger magnet or a bigger coil",
+    "Say a stronger magnet, or more turns on the coil"
+   ]
+  ]
+ },
+ {
+  "key": "constant",
+  "star": null,
+  "q": "Using data to test a relationship",
+  "rows": [
+   {
+    "t": "Use one pair of readings to **calculate the constant**"
+   },
+   {
+    "t": "**Do it again** with a second pair of readings"
+   },
+   {
+    "t": "**Compare the two constants**, then say if the data supports the relationship"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-R-Q11c": [
+    "substitution into formula to find constant",
+    "different pair of readings",
+    "results agree"
+   ],
+   "IG-PH-1P-2011-Q10c": [
+    "1:evaluation of distance^2 x count rate",
+    "second evaluation",
+    "conclusion reached"
+   ],
+   "IG-PH-1P-2206-R-Q5c": [
+    "substitution into the formula to find the constant",
+    "different pair of readings",
+    "results agree"
+   ],
+   "IG-PH-1P-2301-Q9cii": [
+    "one pair of readings",
+    "second pair of readings",
+    "is not constant"
+   ],
+   "IG-PH-1P-2306-Q10biii": [
+    "one row of table",
+    "another row of table",
+    "comparing constants"
+   ],
+   "IG-PH-1P-2306-R-Q11a": [
+    "1:evaluation of constant",
+    "second set of data",
+    "conclusion consistent"
+   ],
+   "IG-PH-1P-2311-Q6b": [
+    "evaluation of either",
+    "second constant",
+    "comparison of the two values"
+   ],
+   "IG-PH-1P-2411-Q4d": [
+    "constant correctly calculated using data point",
+    "second data point",
+    "comparison of the constants"
+   ],
+   "IG-PH-2P-2201-Q4b": [
+    "constant found",
+    "different pair of readings",
+    "results do not agree"
+   ],
+   "IG-PH-2P-2406-R-Q9c": [
+    "single use of data",
+    "second use of data",
+    "clear comparison of constants"
+   ],
+   "IG-PH-2P-2506-Q6bii": [
+    "calculation of one constant",
+    "second constant",
+    "comparison of the constants"
+   ],
+   "IG-PH-2P-2511-Q2aii": [
+    "constant calculated",
+    "second row",
+    "comparison of at least two constant values"
+   ]
+  },
+  "slips": [
+   [
+    "Describing the graph in words",
+    "Use numbers from the graph or the table"
+   ],
+   [
+    "The constants must be exactly equal",
+    "Nearly equal is enough. Readings are never perfect"
+   ]
+  ]
+ },
+ {
+  "key": "planning",
+  "star": null,
+  "q": "Planning an investigation",
+  "rows": [
+   {
+    "t": "Say what you **keep the same**"
+   },
+   {
+    "t": "Test **several different values**"
+   },
+   {
+    "t": "**Repeat and find the mean**"
+   },
+   {
+    "t": "Measure at **eye level**"
+   },
+   {
+    "t": "Say what you **change** and what you **measure**"
+   }
+  ],
+  "parts": {
+   "IG-PH-1P-1906-R-Q7a": [
+    "any one control variable",
+    null,
+    null,
+    null,
+    "independent variable"
+   ],
+   "IG-PH-1P-2101-Q6": [
+    "height the ball is dropped from",
+    "five different temperatures",
+    "repeats and average",
+    "eye level",
+    null
+   ],
+   "IG-PH-1P-2206-Q11a": [
+    "one control variable",
+    "five different heights",
+    "find mean",
+    null,
+    "independent variable"
+   ],
+   "IG-PH-2P-2301-Q4c": [
+    "height ball is dropped from",
+    "range of temperatures",
+    "mean found",
+    "measured at eye level",
+    null
+   ],
+   "IG-PH-2P-2506-R-Q5c": [
+    "any named control variable",
+    null,
+    "calculate mean values",
+    "measure at eye level",
+    "independent variable"
+   ]
+  },
+  "slips": [
+   [
+    "Avoid parallax",
+    "Say how: read it at eye level"
+   ],
+   [
+    "Repeat it",
+    "Say you find the mean as well"
+   ]
+  ]
+ }
+]
