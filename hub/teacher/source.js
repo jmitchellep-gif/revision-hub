@@ -101,6 +101,6 @@ var TeacherSource = (function () {
   return {
     classes: classes, student: student, taught: taught, pages: { feedback: feedback },
     /** Extra buttons for the top bar. s = the student whose page is open. */
-    extra: function (s) { return (s && ALL.url ? '<a class="who" target="_top" href="' + esc(ALL.url + (ALL.url.indexOf('?') < 0 ? '?' : '&') + 'student=' + encodeURIComponent(s.id)) + '">Open their website</a>' : '') + (s ? '' : '<a class="who" href="#feedback"' + (location.hash === '#feedback' ? ' aria-current="page"' : '') + '>Feedback</a>'); }
+    extra: function (s) { return (s && ALL.url ? '<a class="who" target="_top" href="' + esc(ALL.url + (ALL.url.indexOf('?') < 0 ? '?' : '&') + 'student=' + encodeURIComponent(s.id)) + '">Open their website</a>' : '') + (s ? '' : '<a class="who" href="#feedback"' + (location.hash === '#feedback' ? ' aria-current="page"' : '') + '>Feedback</a><a class="who" target="_blank" rel="noopener" href="' + esc(new URL('../mockups/student/dashboard.html#about/teachers', ALL.site).href) + '">About</a>'); }
   };
 })();
