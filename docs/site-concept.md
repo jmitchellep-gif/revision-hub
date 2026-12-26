@@ -32,12 +32,12 @@ Four principles sit behind everything:
 
 | Step | What the student does | Needed? |
 | --- | --- | --- |
-| Learn | Teaching, activities and worked examples, in the simulation | Optional |
+| Learn | Short teaching cards, or the steps in the simulation | Optional |
 | **Star check** | 10 questions at the end of the simulation, on this star only | Yes: this sets the star's stage |
 | Exam questions | Real past paper questions on this star | The student's choice |
 | **Quick check** | 5 questions, once the Star check has reached 5 out of 10 (the 5 is *suggested*) | When it needs a review, or to move up |
 
-Learning and checking happen in one place, the simulation. A star with no simulation has the same kind of page with the questions and no experiment, so every star works the same way.
+Every topic star has a simulation, and its Star check is there. A check always runs to its last question. Questions a student got wrong come back in a later check, with changed numbers.
 
 **Core skill stars follow the same rules.** Learn is the skill's own lessons, with no simulation. Then comes a 10-question Star check, and quick checks after it. The 48 smaller skill points stay underneath, for lessons and questions. *Suggested:* one confidence rating covers all of a star's points, and an exam question counts for every core star it is tagged with.
 
@@ -52,7 +52,7 @@ Learning and checking happen in one place, the simulation. A star with no simula
 
 The marks are the same for every target grade. *Suggested:* with story mode off there are three stages, not four, so Protostar and Igniting both show as Started (question 9). This matches the dashboard design John approved. A star counts as **lit** from Igniting upwards.
 
-**Then it fades.** A main-sequence star is due for review after 1 day (longer if the diagnostic test finished it, below), then 3 days, 1 week, 1 month, 3 months, 6 months and 1 year. Each passed review moves it to the next gap. Reviewing late doesn't skip a gap. Fading only means "review me": the stage and any rewards are kept.
+**Then it fades.** A main-sequence star is due for review after 1 day (longer if the diagnostic test finished it, below), then 3 days, 1 week, 1 month, 3 months, 6 months and 1 year. Each passed review moves it to the next gap, and a failed one repeats the gap (*suggested*). Reviewing late doesn't skip a gap. Fading only means "review me": the stage and any rewards are kept.
 
 **The quick check:**
 
@@ -82,24 +82,33 @@ The marks are the same for every target grade. *Suggested:* with story mode off 
 | Page | What it's for |
 | --- | --- |
 | Home | "Tell me what to do": one recommended session, which can be edited, with progress below |
-| Map | "I know my topic": the 8 topics and the core |
+| Map | "I know my topic": the galaxy, with a panel beside it for the whole course, one topic or one star. On a phone, the panel is the Map |
 | Exams | Do questions, Make a test, Past papers |
-| Resources (*suggested*: one tab for all of this) | Every simulation, and revision materials for every topic: flashcards and topic notes (the mind map). Links to other sites and videos go here too, from a short list for each topic that John approves first |
+| Resources (*suggested*: one tab for all of this) | For every topic: the simulations, topic notes with a mind map, flashcards, and two videos on other sites that John approved |
 | Plan | Today's session, the week, exam dates, upcoming tests |
-| Confidence | The student's own ratings, in one place |
-| My results | Quizzes, confidence and exam questions for each topic and skill |
+| Confidence | The student's own ratings, in one place, with what each star covers |
+| My results | Confidence, quizzes and exam questions for each topic and skill |
+| Covered in school | Which topics the student has started or finished in class, with dates. It never changes a star. Make a test can use only what has been covered |
+| How it works | The marks, review gaps and grade rules, in the student's menu |
 | Tools | Calculator, equation sheet and specification, opening beside the work |
 
-**Inside a topic on the Map** the student picks the whole topic or one star, then what to do:
+A small Feedback button on the student pages, simulations and skill lessons sends a comment, and can name the exact question.
 
-- **One star:** Learn (the simulation), Check (its Star check or quick check), Exam questions.
-- **Whole topic:** quick quiz, topic review, make a test, topic notes (the mind map), flashcards.
+**Teachers** have their own website: a page for each class and one for each student, showing every topic, core skill and exam. They don't set work there.
 
-The three whole-topic tests do different jobs. *Suggested:* each button shows how many questions or marks it has and how long it takes.
+**Inside a topic on the Map** the student picks the whole topic or one star, then Learn, Quiz, Exam questions or Simulation:
+
+- **One star:** Learn, Quiz (its Star check, which opens in the simulation, or its quick check), Exam questions, and the simulation by itself.
+- **Whole topic:** Learn (the next star to learn, topic notes, flashcards), Quiz (mixed check, topic review, diagnostic test), Exam questions (all of them, or make a test), and the simulations.
+
+One suggested step is always marked.
+
+The whole-topic tests do different jobs. *Suggested:* each button shows how many questions or marks it has, or how long it takes.
 
 | Test | What it is |
 | --- | --- |
-| Quick quiz | Five questions on each of the three stars that most need it, from those already checked (*suggested*). In a topic nobody has started, it becomes the diagnostic test |
+| Mixed check | A quick check on up to three stars together, five questions on each, chosen from those that most need it (*suggested*) |
+| Diagnostic test | Three questions on each star, to find where to start. Offered on every topic until it has been taken (*suggested*) |
 | Topic review | Every star in the topic, with exam questions, against a timer |
 | Make a test | The student picks one topic or several, the marks, and timed or untimed. The site picks the questions |
 
@@ -114,7 +123,7 @@ The six reasons for arriving are *suggested*. We haven't asked any students yet.
 | "Just tell me what to do" | Home, press Start. They can change the time, topic or tasks first |
 | "I've got a test on Electricity" | **Revise for a test**, from Home or Plan. Or Map, Electricity, and choose for themselves |
 | "I don't get this" | Map, topic, star, Learn |
-| "Quiz me" | Map, topic, quick quiz. Or one star's check |
+| "Quiz me" | Map, topic, Quiz. Or one star's check |
 | "Give me exam questions" | Exams. Or a topic on the Map, with that topic already chosen |
 | "How am I doing?" | My results, then straight to the star that needs work |
 
@@ -136,6 +145,7 @@ The six reasons for arriving are *suggested*. We haven't asked any students yet.
 | Flashcards and topic notes | Resources, a topic |
 | Confidence | Its own page, a topic, My results |
 | An upcoming test | Home, Edit plan, Plan |
+| A test on what school has covered | Covered in school, Make a test |
 | Past mistakes | My results, the end of a quiz or test |
 
 **After each piece of work** the site makes one suggestion and gives the reason (*suggested*):
@@ -143,17 +153,18 @@ The six reasons for arriving are *suggested*. We haven't asked any students yet.
 - No Star check yet: do the simulation and its check.
 - Low score: learn the point that went wrong.
 - High score: try exam questions on it.
-- Lost exam marks: it depends why. Knowledge goes to Learn, application to another question, exam technique to a core skill. The site works out the reason where it can, and asks where it can't.
+- Lost exam marks: it depends why. Knowledge leads to Learn. Application leads to different exam questions on that star, from the next day. Exam technique, three times in four weeks, leads to an Exam technique lesson. The site works out the reason where it can, and the student can add it where it can't.
 
 ## 5. Exam questions and grades
 
-- **Do questions:** by topic, star or core skill. No timer and no grade.
+- **Do questions:** choose a topic, then all of it, one star or one core skill point. No timer and no grade.
 - **Past papers:** done on the site or printed. On the site, the timer gives the real exam time.
 - **Time on our own tests:** the same ratio as the real papers, about 1.1 minutes a mark (Paper 1P is 2 hours for 110 marks, Paper 2P is 1 hour 15 minutes for 70). A student's extra time is added on top.
 - **Marking** teaches. The student sees the mark scheme and the examiners' comments. Guidance can be switched off.
 - **Estimated grade:** only on timed papers of 30 marks or more, always labelled as an estimate. This includes tests students make themselves.
-- **Average exam grade:** school exams, and timed papers and tests of 30 marks or more. Practice questions don't count.
-- **Target grade:** one grade, entered by the student or imported. It sets how hard the questions start, and never changes a score.
+- **Average exam grade:** school exams, and timed papers and tests of 30 marks or more. Practice questions, topic reviews, and untimed or paused papers don't count.
+- **Unfinished papers:** a student can leave a paper and carry on later, and the clock stops while they are away. *Suggested:* handing one in with under half the marks answered gives marks but no grade, and the student can choose not to count it.
+- **Target grade:** one grade, 1 to 9, entered by the student or imported. It sets how hard the questions start, and never changes a score. Lowering it shows a warning, and raising it asks first.
 
 ## 6. Story mode on and off
 
@@ -210,26 +221,44 @@ Story mode starts on. New students are offered the option to turn it off, and th
 
 - **When one is earned:** *suggested:* it is revealed at the end of that piece of work, never in the middle of a question. Several earned together are shown together, and so is anything waiting when story mode is switched on.
 - **The collection:** all 32 slots, plus a Moments shelf with each moment's quote and "Watch again", in one place that opens at any time. An empty slot says in a few words what earns it.
-- **In the scene:** artefacts stand on plinths, books on a shelf and cards in an album. They start on Earth and travel on the ship after launch.
+- **In the scene:** artefacts stand on plinths, and books on a shelf. John's idea (25 Dec) is that every space image, rocketry reward and quote is a card with a wrapper to open, kept in a binder beside the books. Artefacts have no card. Everything starts on Earth and travels on the ship after launch.
 - **How to reach it:** *suggested:* one Collection link on Home and in the student's menu, shown only with story mode on. The objects in the scene are doors into the same collection.
 
 ## 9. What exists today
 
-| Part | State on 26 Dec 2026 |
+Checked against the live site on Sat 26 Dec 2026. Every student on it is made up.
+
+**Working now**
+
+| Part | What is there |
 | --- | --- |
-| Home, My results, Confidence (story mode off) | [Live](https://jmitchellep-gif.github.io/revision-hub/mockups/student/dashboard.html?as=chloe). It replaced the old page on 24 Dec |
-| The Map's picture and topic page | The side panel is live (24 Dec): whole course, topic, key idea and what to review. The new galaxy picture beside it, the same for story on and off, is being finished for John to see; the simpler drawing stays until then |
-| Exams, Resources, Revise for a test | Live. Plan has the same frame since 26 Dec; ChatGPT may still redesign it |
-| Star check in the simulation, then quick checks | In the prototype since 24 Dec, using the suggestion in question 2. 5 out of 5 on a quick check makes a star Main-sequence. Quick checks open at 5 out of 10. Where a simulation's test still covers several stars, the star has its own 10 questions for now |
-| Diagnostic test's new marks, three ways to leave a quiz, real exam timing | In the prototype since 24 Dec |
-| Simulations | All eight topics, with a 10-question test for every key idea. Motion graphs is still in the old layout |
-| Learn, topic notes, flashcards | All eight topics |
-| Core skills | The 15 stars are on the Map, My results, Confidence and How it works. All 15 stars open their lessons and checks (25 Dec) |
-| Star chart, galaxy, rocket, launch | Built earlier as separate pages. The rocket's design is changing |
-| Artefacts, books | All 8 artefacts have a page; books open |
-| Quotes, rocketry, space images | Rules settled 25 Dec; data in `rewards.js`; the Collection shelves are being built |
-| Home with story mode on, in the new design | **Not designed** |
-| Saving to real student accounts | Connected on a test copy; waits for John to put the next version live |
+| [Front page](https://jmitchellep-gif.github.io/revision-hub/) | Four made-up students, each with story mode on or off, and the teacher website |
+| [Student website, story mode off](https://jmitchellep-gif.github.io/revision-hub/mockups/student/dashboard.html?as=chloe) | Every page in section 3. It replaced the old Home on 24 Dec |
+| Map | One galaxy picture with the panel beside it. A topic's arm turns and names its stars; the core opens the same way |
+| Simulations | Every star in all 8 topics has one, with its own 10-question check. The pictures are stand-ins, except in Radioactivity. Motion graphs still has its old layout, and its new version waits for John |
+| Topic notes, mind maps, flashcards, diagnostic tests | All 8 topics |
+| Core skills | Lessons and checks for all 15 stars |
+| Exams | All 1,974 released question parts, whole past papers to sit or print, Make a test, and one ready-made topic paper (Radioactivity) |
+| Revise for a test, Covered in school, three ways to leave a quiz, reasons for lost marks | Built |
+| Story mode: opening, rocket, launch, shutters, Collection | Built and playable. The rocket's parts are earned by doing the real tasks |
+| Rewards | All 8 artefacts have a page, all 8 books open at John's chosen passages, and the Collection has its five shelves. The 16 space and rocketry cards are a plain first draft |
+
+**Built, but not what this page describes yet**
+
+| Part | Difference |
+| --- | --- |
+| Home with story mode on | An earlier design: the night scene or the ship's deck, one suggested check, and links to Galaxy, Collection, Plan and Tools. It has no Exams, Resources, Confidence or My results in its top bar (question 5) |
+| Map with story mode on | Still the older star chart and colour galaxy. The new Map is drawn for both modes but only opens with story mode off |
+| Core skill stars | Exam marks show in a core star's results but don't change its stage, and they don't count towards the 15 stars for launch (question 3) |
+
+**Not built or not finished**
+
+| Part | State |
+| --- | --- |
+| Visits to real places after launch | No visit pages. The engines follow the suggestion in question 4 |
+| Cards with a wrapper, and the binder | Waiting for ChatGPT's design |
+| Final pictures | Ship, launch, deck, big moments and simulations use stand-ins. ChatGPT's list is in [`IMAGES-TO-REPLACE.md`](IMAGES-TO-REPLACE.md) |
+| Saving to real student accounts | Works on a test copy with made-up students, and most work is saved. The planner, paused quizzes, Covered in school and the new teacher pages wait for John to put the next version live. Story mode works on the try-it page and is switched off at the school. Not ready for real students yet |
 
 ## 10. Open questions for John
 
@@ -237,15 +266,15 @@ Suggestions updated after [ChatGPT's review](../design-collaboration/reviews/202
 
 | # | Question | Suggestion |
 | --- | --- | --- |
-| 1 | What Star check score opens the quick check? John has decided there is a threshold | 5 out of 10, the score that lights the star. So the rule is: light a star first, then quick checks can finish it |
-| 2 | Can exam marks and teachers' exams only take a star as far as Igniting? | Yes, so Main-sequence always comes from questions chosen to cover that star. An exam often has only a mark or two on it |
-| 3 | Do core skill stars count towards the 15 for launch, and do the Mk I, II and III levels go? John agreed to the plan without mentioning either | Yes to both. One kind of star with one set of rules is easier to follow |
-| 4 | What earns each engine after launch, now that the Mk levels go? | Ion drive: all 6 Calculations stars lit. Solar sail: all 4 Data and graphs stars lit. Fusion drive: all 5 Practical skills and Exam technique stars lit. Warp drive: the core ignites |
+| 1 | What Star check score opens the quick check? John has decided there is a threshold | 5 out of 10, the score that lights the star (built this way). So the rule is: light a star first, then quick checks can finish it |
+| 2 | Can exam marks and teachers' exams only take a star as far as Igniting? | Yes (built this way), so Main-sequence always comes from questions chosen to cover that star. An exam often has only a mark or two on it |
+| 3 | Do core skill stars count towards the 15 for launch, and do the Mk I, II and III levels go? John agreed to the plan without mentioning either | Yes to both. One kind of star with one set of rules is easier to follow. The levels have gone, but the rocket counts topic stars only so far |
+| 4 | What earns each engine after launch, now that the Mk levels go? | Ion drive: all 6 Calculations stars lit. Solar sail: all 4 Data and graphs stars lit. Fusion drive: all 5 Practical skills and Exam technique stars lit. Warp drive: the core ignites. (Built this way as a draft) |
 | 5 | What does Home look like with story mode on? Two decisions pull apart here: the same layout for both modes, and a full scene with the rocket or the ship's deck | The dashboard comes first, with the scene in one part of it. It opens full screen only when the student chooses. ChatGPT agrees |
 | 6 | ~~Are the milestones for quotes, rocketry and space images right?~~ | Settled by John, 25 Dec (`reward-paths.md`) |
 | 7 | ~~What ignites the core?~~ | Settled 25 Dec: the 15 core stars, all Main-sequence (the coordinator's proposal, which John agreed) |
-| 8 | With story mode off, is the galaxy in full colour from the start? With it on, colour waits until the shutters open after launch | Yes, because there is no launch to save it for |
-| 9 | With story mode off, do students see three stages (Not started, Started, Strong) instead of four? An earlier decision had a fourth, Getting there, for 5 to 8 out of 10 | Yes, three everywhere, as on the dashboard you approved. The next step still changes at 5 out of 10, from the Star check to a quick check |
+| 8 | With story mode off, is the galaxy in full colour from the start? With it on, colour waits until the shutters open after launch | Yes, because there is no launch to save it for. The Map is built this way, in softer colours so the stars show |
+| 9 | With story mode off, do students see three stages (Not started, Started, Strong) instead of four? An earlier decision had a fourth, Getting there, for 5 to 8 out of 10 | Yes, three everywhere, as on the dashboard John approved (built this way). The next step still changes at 5 out of 10, from the Star check to a quick check |
 
 ## 11. Keeping this up to date
 
