@@ -66,12 +66,15 @@
 
   /* ---- the rocket's 15 parts (rocket-parts.js: John, 26 Dec): shown by saved work, or by what a page said was done (LK_STUDENT.used) ---- */
   var PART = {}; (window.LK_PARTS || []).forEach(function (p) { PART[p.key] = p.id; }); var ALL = Object.keys(PART).map(function (k) { return PART[k]; });
-  var mine = Object.assign({}, H.json('cs-hub', {}), H.json('cs-kept', {})), unrated = D.stars.filter(function (s) { return D.state[s.id].level == null; }).length, waits = {};
-  D.stars.forEach(function (s) { waits[s.t] = waits[s.t] || D.state[s.id].level == null; });
+  var mine = Object.assign({}, H.json('cs-hub', {}), H.json('cs-kept', {})), SCHOOL = mine.school || {}, waits = {};
+  /* what is still to rate: nothing in a topic school hasn't started, and only what school has done in one it has (as StudentSchool.rated); every key idea where the student hasn't said */
+  function toRate(s) { var e = SCHOOL[s.t]; return D.state[s.id].level == null && !(e && (e.none || e.to === undefined && !(e.ideas || {})[s.id])); }
+  var unrated = D.stars.filter(toRate).length;
+  D.stars.forEach(function (s) { var e = SCHOOL[s.t]; waits[s.t] = waits[s.t] || toRate(s) || !!e && !e.none && e.to === undefined && !Object.keys(e.ideas || {}).length; });
   function some(l, f) { return l.some(f); }
   var done = { profile: D.target, rate1: some(Object.keys(waits), function (t) { return !waits[t]; }), learn: H.json('lk-learned', []).length, star: C.lit, skill: D.core.results.length, exam: exam.length,
     long: some(own, function (r) { return r.kind === 'Exam question' ? r.of >= 5 : some(r.parts || [], function (p) { return p[2] >= 5; }); }), fix: some(H.json('lk-lost', []), function (x) { return x.fix === 'done'; }),
-    diag: some(own.concat(D.core.results), function (r) { return r.kind === 'Diagnostic test'; }), rateall: !unrated, main: some(D.stars, function (s) { return D.state[s.id].stage === 3 || (D.state[s.id].passes || []).length; }),
+    diag: some(own.concat(D.core.results), function (r) { return r.kind === 'Diagnostic test'; }), rateall: !some(Object.keys(waits), function (t) { return waits[t]; }), main: some(D.stars, function (s) { return D.state[s.id].stage === 3 || (D.state[s.id].passes || []).length; }),
     marks30: exam.reduce(function (a, r) { return a + r.got; }, 0) >= 30, paper: some(own, function (r) { return r.kind === 'Topic review'; }) };      // flashcards and blurting leave nothing else behind, so only used() shows those
   function parts() { return F.launched ? ALL.slice() : Object.keys(PART).filter(function (k) { return done[k] || F['use' + k]; }).map(function (k) { return PART[k]; }); }
 
@@ -89,7 +92,7 @@
   var steps = D.steps.map(step), low = [0, 1, 2, 3].sort(function (a, b) { return tried[a] - tried[b] || sk[a] - sk[b] || a - b; })[0], SKILL = ['Calculations', 'Data and graphs', 'Practical skills', 'Exam technique'];
   function other(kind, mins, btn, title, sub, why, more) { return Object.assign({ rule: 4, t: 0, art: 'img/disc/comet.png', mins: mins, kind: kind, btn: btn, story: [title, sub], plain: [title, sub], why: why, res: '', resS: '', resP: '' }, more); }
   steps.splice(Math.min(3, steps.length), 0, other('Core skill builder', 10, 'Open core skills', 'Core skills: ' + SKILL[low].toLowerCase(), tried[low] ? 'Your lowest at ' + sk[low] + '%' : 'Not started yet', tried[low] ? 'Your lowest core skill, at ' + sk[low] + '%.' : 'No checks on it yet.', { skill: ['calc', 'graph', 'prac', 'exam'][low] }));
-  if (unrated) steps.push(other('Confidence rating', 2, 'Rate them', 'Rate your confidence', plural(unrated, 'star') + ' not rated yet', plural(unrated, 'star') + ' not rated yet.', { rule: 5, t: (D.stars.filter(function (s) { return D.state[s.id].level == null; })[0] || {}).t || 0 }));
+  if (unrated) steps.push(other('Confidence rating', 2, 'Rate them', 'Rate your confidence', plural(unrated, 'star') + ' not rated yet', plural(unrated, 'star') + ' not rated yet.', { rule: 5, t: (D.stars.filter(toRate)[0] || {}).t || 0 }));
   while (steps.length < 3) steps.push(other('Set-up', 3, 'Open it', 'Your equation sheet', 'The same list you get in the exam', 'The same list you get in the exam.', {}));
 
   var left = 15 - parts().length, fade = lists.fade.sort(function (a, b) { return D.state[a.id].due - D.state[b.id].due; }).slice(0, CosmosStars.RULES.reviewsADay), needs = [];
@@ -99,7 +102,7 @@
   else if (!F.launched) needs.push({ ic: 'skills', col: 'var(--info)', t: 'Your rocket is built', d: C.lit < 15 ? C.lit + ' of 15 stars of fuel' : 'The tanks are full', btn: 'Open', or: 3, go: { kind: 'Rocket' } });
   if (tried[low] && needs.length < 3) needs.push({ ic: 'skills', col: 'var(--notyet)', t: SKILL[low] + ' is your lowest core skill', d: sk[low] + '%', btn: 'Practise', or: 4, go: { kind: 'Core skill builder' } });
 
-  var SCHOOL = mine.school || {}, inClass = Object.keys(SCHOOL).filter(function (t) { return SCHOOL[t] && SCHOOL[t].from && SCHOOL[t].to === undefined; }).sort(function (a, b) { return SCHOOL[a].from < SCHOOL[b].from ? 1 : -1; })[0];
+  var inClass = Object.keys(SCHOOL).filter(function (t) { return SCHOOL[t] && SCHOOL[t].from && SCHOOL[t].to === undefined; }).sort(function (a, b) { return SCHOOL[a].from < SCHOOL[b].from ? 1 : -1; })[0];
   var API = window.LK_STUDENT = {
     live: true, id: 'hub', students: {}, order: [], mod: { opened: !!F.momentopening }, moment: null,
     student: { name: D.student.name, cls: D.student.cls, target: D.target, stars: rows, mk: mk, rated: !unrated },

@@ -44,6 +44,10 @@ const { chromium } = require('playwright'), assert = require('assert');
   for (const [w, h] of [[1470, 760], [1180, 700], [390, 800]]) { await p.setViewportSize({ width: w, height: h }); await W(900); await shot('on-board-' + w); console.log('     ' + w + ' wide, sideways overflow: ' + await ev(() => document.documentElement.scrollWidth - innerWidth)); }
   await p.setViewportSize({ width: 1280, height: 700 });
 
+  /* a topic school hasn't started needs no rating, and counts as rated */
+  await enter('ben'); await moments(); const u = () => ev(() => [LK_STUDENT.home.needs.filter(x => /not rated/.test(x.t)).map(x => parseInt(x.t))[0], LK_STUDENT.rocket.p.includes('4')]), u0 = await u();
+  await ev(() => COSMOS_HUB.keepPlan({ school: { 5: { none: '2026-12-26' } } })); await W(1500); await ev(() => sessionStorage.clear()); await enter('ben'); const u1 = await u(); assert.ok(u1[0] < u0[0], u0 + ' ' + u1); await ev(() => { const s = {}; for (let t = 1; t < 9; t++) s[t] = { none: '2026-12-26' }; COSMOS_HUB.keepPlan({ school: s }); }); await W(1500); await ev(() => sessionStorage.clear()); await enter('ben'); assert.deepEqual(await u(), [null, true].map(x => x === null ? undefined : x)); ok('a topic school hasn\'t started needs no rating');
+
   await enter('isla'); await moments(); assert.ok(!(await ev(() => LK_STUDENT.launched))); assert.equal(await ev(() => LK_STUDENT.home.glance.quiz + LK_STUDENT.home.glance.exam), 0); await shot('new-student'); ok('the next student on the same laptop has none of it');
 
   /* a script from before the Planner tab, or the school's until story mode is turned on */
