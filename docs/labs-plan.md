@@ -411,3 +411,9 @@ Density (S37), Measuring density (S38), Pressure (S39) and Pressure in liquids a
 John: "definitely looks like an improvement", needs more time. Changed: the lab's name, route, sound and way back sit at the foot of the page; Explore has the same one-line header as Learn and Check; the switches and Reset are under the controls. The whole picture, its readings and the first slider now fit on a 390 x 664 screen with no scrolling. In Check the fixed task line shows only once the question itself is off the screen. For a section with a Start button, the run bar will need a place near the picture.
 
 - Fresh review of that version: nothing blocking, 12 points, all acted on. The picture is now about 42% of the screen height; the components are one short row above the sliders; Record sits right under them; in Learn, controls locked for a step are put away and the step opens with its slider on the screen; in Check the answer and Submit stay at the bottom of the screen; the task line stays while plotting. Buttons are at least 44 px. These corrections were tested by script, not reviewed again. Not tried on a real phone, in Safari or sideways.
+
+## Upright tablets (26 Dec 2026)
+
+- `core/tablet.css` (loaded last, after `phone.css`) covers 761 to 1100 px wide when the screen is upright. The three columns left the picture about 330 px, so its controls overlapped. Now the list is on top, the picture has the full width, and the cards are underneath in two columns. In Learn and Check the picture shrinks (never under 440 px) so the question and its answers share the screen, and the list moves below.
+- Checked at 768 x 954, 768 x 1024 and 820 x 1180, and in the menu bar preview. Laptops and phones are unchanged.
+- The Radioactivity Lab has the same fault and needs John's yes first.

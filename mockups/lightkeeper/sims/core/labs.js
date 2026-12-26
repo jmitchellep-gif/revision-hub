@@ -142,7 +142,7 @@ function store(k, v){ if(v === undefined) return Storage.get(k); Storage.set(k, 
 const cv = $('#stage'); let ctx = cv.getContext('2d');
 let W = 800, H = 520, DPR = 1;
 function resize(){ if(!app.sim) return;
-  const r = $('#wrap').getBoundingClientRect(); DPR = window.devicePixelRatio || 1;
+  const r = $('#wrap').getBoundingClientRect(); if(r.width < 90 || r.height < 90) return; /* the page is still being laid out; the observer calls again */ DPR = window.devicePixelRatio || 1;
   cv.width = Math.max(1, Math.round(r.width*DPR)); cv.height = Math.max(1, Math.round(r.height*DPR));
   W = r.width; H = r.height; ctx.setTransform(DPR,0,0,DPR,0,0);
   if(app.sim && app.sim.resize) app.sim.resize();
@@ -169,7 +169,7 @@ function pill(s, x, y, o={}){
   if(o.bar){ ctx.fillStyle = o.bar; rr(left+4, y-h/2+5, 3, h-10, 1.5); ctx.fill(); }
   ctx.restore(); txt(s, left + pad + (o.bar?4:0), y+.5, {size, w:o.w||650, color:o.color||C.text}); return w;
 }
-function dot(x,y,r,fill,stroke,lw=1.5){ ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); if(fill){ ctx.fillStyle = fill; ctx.fill(); } if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } }
+function dot(x,y,r,fill,stroke,lw=1.5){ ctx.beginPath(); ctx.arc(x,y,Math.max(0,r),0,Math.PI*2); if(fill){ ctx.fillStyle = fill; ctx.fill(); } if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } }
 function ball(x,y,r,c){ // shaded sphere
   const g = ctx.createRadialGradient(x-r*.35, y-r*.4, r*.1, x, y, r);
   g.addColorStop(0, '#ffffff'); g.addColorStop(.25, c); g.addColorStop(1, shade(c, -.45));
