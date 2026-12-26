@@ -683,9 +683,9 @@ numeric("S23-09", "P3.6", 1, "A wave has a time period of {ts} {tu}. Calculate i
         ["frequency", "time period"], wrong_from=["1/t", "t", "T", "1/(T*1000)", "1000/T"])
 split("S23-09", lambda v: v["band"], notes=("time period in s", "time period in ms", "time period in µs"))
 work("S23-09", {"a": "f = 1 ÷ T\nf = 1 ÷ {ts}\nf = {xA} Hz",
-                "b": "For f in Hz, T must be in seconds: 1 ms is 0.001 s, so divide by 1000.\nT = {ts} ÷ 1000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ {xT}\nf = {xA} Hz",
-                "c": "For f in Hz, T must be in seconds: 1 µs is 0.000 001 s, so divide by 1 000 000.\nT = {ts} ÷ 1 000 000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ ({xT})\nf = {xA} Hz"},
-     lambda v: {"xT": wn(v["T"])})
+                "b": "For f in Hz, T must be in seconds: 1 ms is 0.001 s, so divide by 1000.\nT = {ts} ÷ 1000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ {xTb}\nf = {xA} Hz",
+                "c": "For f in Hz, T must be in seconds: 1 µs is 0.000 001 s, so divide by 1 000 000.\nT = {ts} ÷ 1 000 000\nT = {xT} s\nf = 1 ÷ T\nf = 1 ÷ {xTb}\nf = {xA} Hz"},
+     lambda v: {"xT": wn(v["T"]), "xTb": "(%s)" % wn(v["T"]) if "×" in wn(v["T"]) else wn(v["T"])})
 
 v = []
 for band, f, fu, u in [(0, 4, "Hz", "s"), (0, 0.5, "Hz", "s"), (0, 20, "Hz", "s"), (0, 2.5, "Hz", "s"), (0, 0.2, "Hz", "s"), (0, 0.4, "Hz", "s"),

@@ -99,6 +99,11 @@ def main():
                             found.append((topic, "question", it["id"], where, "one step per line: " + ln[:90]))
                 for hit in unbracketed(str(t)):
                     found.append((topic, "question", it["id"], where, "needs brackets: " + hit))
+            # dividing by a number in standard form needs brackets once the numbers are filled in: 1 ÷ (5 × 10⁻⁴), not 1 ÷ 5 × 10⁻⁴
+            for k, v in enumerate(it.get("variants") or []):
+                ft = re.sub(r"\{(\w+)\}", lambda m: str(v.get(m.group(1), m.group(0))), str(it.get("feedback", "")))
+                for m in re.finditer(r"÷\s*-?\d+(?:\.\d+)?\s*×\s*10[%s]+" % SUP, ft):
+                    found.append((topic, "question", "%s#%d" % (it["id"], k), "feedback", "needs brackets: " + m.group(0)))
     for f in sorted(glob.glob("tools/questions/topics/*/learn_*.json")):
         topic = f.split("/")[-2]
         for p, c in json.load(open(f)).items():
