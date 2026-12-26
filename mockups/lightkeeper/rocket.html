@@ -232,7 +232,7 @@ function openModal(title,body,foot){MFROM=document.activeElement;$("#mTitle").in
 function closeModal(){$("#modal").classList.remove("open");MFROM&&MFROM.focus&&MFROM.focus()}
 function openTopic(id){const t=T[id],s=state(t);
  openModal(esc(t.part),`<div class="pcard"><div class="pimg ${s==="built"?"":"bp"}" style="background-image:url(img/rocket/parts/${t.img}.png)" role="img" aria-label="${esc(t.part)}"></div><div><div class="kick">${esc(t.sk.n)} · ${esc(t.sk.sys)}</div><h3 style="font-size:1.3rem;margin:6px 0 10px">${esc(t.d||t.n)}</h3><p class="mut" style="margin:0">${s==="built"?"Built. This part is on your rocket.":"Do this once and the part is built."}</p></div></div>`,
- `${s==="built"?`<button class="done" data-close>Done</button>`:`<button class="quiet" data-close>Close</button><button class="main" data-build="${t.id}">Go to ${esc(t.go)}</button>`}`)}
+ `${s==="built"?`<button class="quiet" data-build="${t.id}">Go to ${esc(t.go)}</button><button class="done" data-close>Done</button>`:`<button class="quiet" data-close>Close</button><button class="main" data-build="${t.id}">Go to ${esc(t.go)}</button>`}`)}
 /* launch sequence: 4 stills, the Pale Blue Dot, then on board (the shutters open later, as their own achievement) */
 const SEQ=[["l2-ready","Fuelled and ready"],["l3-liftoff","Lift-off"],["l4-staging","Stage separation"],["l5-booster-landing","The booster comes home"],["l7-to-the-galaxy","On your way"]];
 let TM=[];
