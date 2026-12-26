@@ -48,7 +48,7 @@
   function starRows(id) { return (BASE && BASE.core || []).concat(load('lk-skills-results', [])).filter(x => x.star === id && x.kind === 'Star check' && x.of && (x.who || null) === (WHO || null)).sort((a, b) => a.t - b.t); }
   const STORY = (() => { try { return localStorage.getItem('lk-game') !== 'off'; } catch (e) { return true; } })();
   const stageWord = st => CS ? CS.word(st, STORY) : '';
-  const CHECK = STORY ? 'Star check' : 'Check';
+  const CHECK = STORY ? 'Star check' : 'Quiz';   // story off: the student site's word (its Map and Home say Quiz)
   function target() { if (DEMO) { const own = load('cs-' + WHO, {}); return +own.target || DEMO.target || 6; } const st = window.LK_STUDENT && window.LK_STUDENT.student; return (st && +st.target) || 6; }
   function starNow(id) { return CS ? CS.star(starRows(id), target(), Date.now()) : { stage: 0 }; }
   const rowId = (k, t) => k + '-' + t.toString(36) + Math.floor(Math.random() * 1296).toString(36);
@@ -410,7 +410,7 @@
     return '<section class="box lbox">' + b + '</section>';
   }
   function starCheck(k) {
-    const kind = starKind(k), name = kind.quick ? 'quick check' : CHECK;
+    const kind = starKind(k), name = kind.quick ? 'quick check' : STORY ? CHECK : 'quiz';
     if (!S.items) {
       const prev = starRows(k.id).slice(-3).reverse();
       return '<section class="box tbox"><div class="stats"><div class="stat"><b>' + kind.n + '</b><span>questions</span></div></div>' +
