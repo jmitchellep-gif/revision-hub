@@ -8,6 +8,8 @@ John, 26 Dec: some topics "a student needs to know very, very well", others "don
 
 **How it was sorted:** `tools/student/plan-trial/groups.js`, released papers only. **Trial:** `compare-groups.js` in the same folder. First-group ideas known well by 25 May, agreed rules then three groups: 1 h a week 7 and 12, 2 h 9 and 17, Double Award 1 h 7 and 12. Easier marks barely change (43% and 43%, 48% and 52%, 45% and 48%).
 
+**November 2025 papers (added to the site 26 Dec, after John was sent the lists):** counting them too would move only ideas sitting on a cut-off: Stopping distances up to Worth a go on both lists, and Fission down to Leave until last for Double Award. The lists below stay as John was sent them until he answers; `groups.js` now prints the newer count.
+
 ## Separate physics
 
 **Know very well:** S2 Speed; S4 Acceleration; S5 Velocity-time graphs; S8 Force, mass and acceleration (F = ma); S66 Momentum; S69 Moments; S13 Charge, current, a.c. and d.c.; S15 Resistance and V = IR; S20 Heating effect, power and energy; S22 Wave basics; S23 Wave equations; S28 Refraction and refractive index; S29 Total internal reflection; S30 Energy stores and conservation; S35 GPE and KE; S36 Power; S40 Pressure in liquids and gases; S77 Specific heat capacity; S79 Transformers; S51 Atoms and isotopes; S52 Alpha, beta, gamma and detection; S55 Activity and half-life
