@@ -152,6 +152,10 @@ window.Dash = (function () {
   var CORE = {}; LK_SKILL_STARS.forEach(function (s) { CORE[s.id] = s; });
   function coreRows() { var l = get('lk-skills-results'); return (S.base.core || []).concat(Array.isArray(l) ? l : []).filter(function (r) { return CORE[r.star] && (r.kind === 'Star check' || r.kind === CosmosStars.DIAGNOSTIC) && r.who === S.id && r.of; }).sort(function (a, b) { return a.t - b.t; }); }
   function skillChecks(k) { return coreRows().filter(function (r) { return r.star === k; }); }
+  /** The core skills diagnostic test, while a skill that isn't strong hasn't been in it: each is tested once, and a test stopped early leaves the rest on offer. '' when there is nothing left to test. */
+  function coreTest() {
+    var L = coreLife(); return LK_SKILL_STARS.some(function (x) { var l = L[x.id]; return !(l.stage === 3 && !l.fading) && !skillChecks(x.id).some(function (r) { return r.kind === CosmosStars.DIAGNOSTIC; }); }) ? '../lightkeeper/skills/index.html?who=' + S.id + '#diagnostic' : '';
+  }
   function coreLife() { return CosmosStars.all(LK_SKILL_STARS, coreRows(), S.mine.skillRatings, S.target(), Date.now(), S.examDate()); }
   function coreUrl(k, check) { return (window.COSMOS_SKILL_READY || []).indexOf(k) < 0 ? '' : '../lightkeeper/skills/index.html?who=' + S.id + '#star/' + k + (check ? '/check' : ''); }
   /** The core skill to do next out of some: a review that is due, then the lowest check, then the first not tried, out of those with a check to do. learn: start with its lesson. */
@@ -251,5 +255,5 @@ window.Dash = (function () {
   }
   takeMarks();
   addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#plan.*|#results.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) Pages.draw(); });     // work finished in another tab
-  return { bar: bar, course: course, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, CORE: CORE, coreLife: coreLife, coreUrl: coreUrl, coreNext: coreNext, corePick: corePick, edit: edit, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
+  return { bar: bar, course: course, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, CORE: CORE, coreLife: coreLife, coreTest: coreTest, coreUrl: coreUrl, coreNext: coreNext, corePick: corePick, edit: edit, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
 })();

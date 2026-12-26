@@ -105,7 +105,7 @@ window.TopicSpace = (function () {
   /* ---- core skills ---- */
   function skill(g) {
     var k = +g.t.charAt(1);
-    return back('map', 'Whole course') + head('', g.name, '<a class="tp-res" href="#results/quiz/' + g.t + '">Results</a>') + bar(g) + review(g) + (D.coreNext(D.skill(k)) || item('Lessons', '', { href: D.coreUrl(g.ideas[0].id) })) + list(g);
+    return back('map', 'Whole course') + head('', g.name, '<a class="tp-res" href="#results/quiz/' + g.t + '">Results</a>') + bar(g) + review(g) + (D.coreNext(D.skill(k)) || item('Lessons', '', { href: D.coreUrl(g.ideas[0].id) })) + (D.coreTest() ? item('Diagnostic test', 'All the core skills', { href: D.coreTest() }) : '') + list(g);
   }
   function core(g, x) {
     var L = D.coreLife()[x.id], ex = Results.coreExams(x.id), c = D.skillChecks(x.id).pop(), url = D.coreUrl(x.id), learn = !x.due && (!c || c.got / c.of < .5);
