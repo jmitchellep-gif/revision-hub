@@ -118,7 +118,10 @@ if(S){
  const FOUND=(()=>{const f=[];try{const pr=getJ("lk-profile",{}),rt=getJ("lk-rate5",{});if(pr.target)f.push("1");if(pr.board&&get("lk-route"))f.push("2");if(window.LK_STARS&&LK_STARS.length&&LK_STARS.every(x=>rt[x.id]))f.push("3");
   Object.keys(localStorage).filter(k=>/^lk-.+-results$/.test(k)).forEach(k=>{const rows=getJ(k,[]);if(!Array.isArray(rows)||!rows.length)return;if(k==="lk-skills-results")f.push("12");
    rows.forEach(r=>{if(r.kind==="Lab check")f.push("9");if(r.kind==="Star check"||r.kind==="Lab check")f.push("11");if(r.kind==="Exam question")f.push("10")})})}catch(e){}return f})();
- API.rocket=API.launched?{p:ALLPARTS,lit:Math.max(c.lit,15)}:{p:[...new Set(S.parts.concat(MOD.parts||[],FOUND))],lit:c.lit};
+ /* the rocket's learning parts agree with what this student has done: every star rated (3), a lab tried (9), an exam question marked (10),
+    a Star check taken, so a star lit (11), a core skill started (12). Labs and exam questions as in LABBEST and exam below. */
+ const DID=[S.rated&&"3",{discovering:1,halfway:1,ready:1}[ID]&&"9",{evidence:1,discovering:1,halfway:1,ready:1}[ID]&&"10",c.lit>0&&"11",(S.mk.some(m=>m>0)||/[1-3]/.test(S.core||""))&&"12"].filter(Boolean);
+ API.rocket=API.launched?{p:ALLPARTS,lit:Math.max(c.lit,15)}:{p:[...new Set(S.parts.concat(MOD.parts||[],FOUND,DID))],lit:c.lit};
  API.addPart=id=>{(MOD.parts=MOD.parts||[]).includes(id)||MOD.parts.push(id);saveMod()};
  API.used=k=>{const id=USE_PART[k];if(id)API.addPart(id)};
  API.setLaunched=()=>{MOD.launched=true;saveMod()};
