@@ -14,7 +14,7 @@ const held = Object.assign({star:{}, cur:{}, round:{}, last:{}}, store('tests') 
 const testOf = id => { const L = TEST[id]; return !L ? null : L.includes(held.star[id]) ? held.star[id] : L[0]; };
 
 /* ---- quiz questions, drawn the lab's way ---- */
-const fillIn = (t, v) => String(t).replace(/\{(\w+)\}/g, (m, k) => v[k] == null ? m : v[k]).replace(/(distance|velocity|speed)-time/gi, '$1–time').replace(/([\d⁰¹²³⁴-⁹]) (?=(?:[a-zA-ZΩµ°]{1,3}(?:\/[a-z]+²?)?|minutes|seconds|hours|days)(?![a-z]))/g, '$1\u00a0'); /* a number stays with its unit */
+const fillIn = (t, v) => String(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\{(\w+)\}/g, (m, k) => v[k] == null ? m : v[k]).replace(/(distance|velocity|speed)-time/gi, '$1–time').replace(/([\d⁰¹²³⁴-⁹]) (?=(?:[a-zA-ZΩµ°]{1,3}(?:\/[a-z]+²?)?|minutes|seconds|hours|days)(?![a-z]))/g, '$1\u00a0'); /* a number stays with its unit */
 /* feedback comes one line at a time: a line of working, or a sentence (which can lead into one: "Current in B: V = I × R") */
 const steps = t => t.split('\n').flatMap(l => { const m = /^([^=]*[:.]) ([^=:]+ = [^=:]+)$/.exec(l); return m && !/, /.test(m[2]) ? [m[1], m[2]] : [l]; });
 const isEq = l => /^[^,:;]{1,40}? = /.test(l) && !/[.:;,] ?[A-Za-z]/.test(l), axis = t => t.replace(/^(.)(.*) in (.+)$/, (_, a, b, u) => `${a.toUpperCase()}${b} (${u})`);
