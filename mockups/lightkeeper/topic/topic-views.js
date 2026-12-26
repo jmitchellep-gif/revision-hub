@@ -279,7 +279,7 @@ window.addEventListener("pagehide", keepEx); document.addEventListener("visibili
 var UNITRE = /([\d.)⁰¹²³⁴⁵⁶⁷⁸⁹])\s*((?![xX×]\s*10)(?![eE][-+]?\d)[A-Za-zΩμµ°%][A-Za-zΩμµ°%\/\s\^²³·\-]*\d?)$/;
 // "= 4.4 V", "V = 4.4", "+4.4" and "4.4 V." are the same answer (recheck, 26 Dec); units in words become symbols
 var UPHRASE = [[/\bmetres? per second squared\b/gi, "m/s^2"], [/\bmetres? per second\b/gi, "m/s"], [/\bkilometres?\b|\bkilometers?\b/gi, "km"], [/\bcentimetres?\b/gi, "cm"],
-  [/\bmillimetres?\b/gi, "mm"], [/\bkilopascals?\b/gi, "kPa"], [/\bkilojoules?\b/gi, "kJ"], [/\bkilowatts?\b/gi, "kW"], [/\bdegrees? (celsius|centigrade)\b/gi, "°C"],
+  [/\bmillimetres?\b/gi, "mm"], [/\bmilliamps?\b|\bmilliamperes?\b/gi, "mA"], [/\bmillinewtons?\b/gi, "mN"], [/\bnanometres?\b|\bnanometers?\b/gi, "nm"], [/\bmillivolts?\b/gi, "mV"], [/\bkilopascals?\b/gi, "kPa"], [/\bkilojoules?\b/gi, "kJ"], [/\bkilowatts?\b/gi, "kW"], [/\bdegrees? (celsius|centigrade)\b/gi, "°C"],
   [/\bper ?cent\b/gi, "%"], [/º/g, "°"], [/^\s*per second\b/gi, "s^-1"], [/(\d\s*)per second\b/gi, "$1s^-1"], [/\bcounts? ?(\/|per) ?s(ec(ond)?)?\b/gi, "counts per second"], [/\bcps\b/gi, "counts per second"],
   [/\bJ ?kg\^?-1 ?°C\^?-1\b|J ?kg\^?-1 ?°C\^?-1/g, "J/kg °C"], [/\bN ?kg\^?-1/g, "N/kg"], [/\bkg ?m\^?-3/g, "kg/m^3"], [/\bg ?cm\^?-3/g, "g/cm^3"]];
 function finClean(t){ t = String(t || "").trim().replace(/^[A-Za-zΩλθ_\s]{0,14}=\s*/, "").replace(/^=\s*/, "").replace(/^\+\s*/, "").replace(/\s*\.\s*$/, "");
