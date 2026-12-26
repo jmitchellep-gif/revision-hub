@@ -148,7 +148,7 @@ twotier("S4-08", "P1.6", 2,
          o("It gains more velocity altogether.", why="The car gains 20 m/s and the motorbike only 12 m/s, but the car takes longer. Acceleration is the change each second.", sup="The car"),
          o("It reaches the higher final velocity.", why="A final velocity doesn't decide the acceleration. What matters is how fast the velocity changes.", sup="The car"),
          o("Both speed up steadily, so the rates match.", why="Steady means each acceleration is constant, not that they are equal: 2 m/s² and 3 m/s².", sup="They have the same acceleration")],
-        "Acceleration is the change in velocity each second.\nCar: (30 − 10) ÷ 10 = 2 m/s²\nMotorbike: 12 ÷ 4 = 3 m/s²",
+        "Acceleration is the change in velocity each second. The motorbike starts from rest, so its velocity at the start is 0 m/s.\na = (v − u) ÷ t\nCar:\na = (30 − 10) ÷ 10\na = 2 m/s²\nMotorbike:\na = (12 − 0) ÷ 4\na = 3 m/s²",
         ["acceleration", "change in velocity"])
 
 spot("S4-09", "P1.6", 2, "A train speeds up from 15 m/s to 35 m/s in 25 s. A student calculates its acceleration.",

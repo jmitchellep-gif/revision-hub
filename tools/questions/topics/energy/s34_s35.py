@@ -795,7 +795,7 @@ spot("S35-23", "P4.15", 3,
       o("Work against friction = 7.2 − 8.0", why="That gives a negative answer. The GPE lost (8.0 J) is shared between KE (7.2 J) and work against friction, so 8.0 − 7.2."),
       o("Work against friction = 8.0 ÷ 7.2", why="Dividing gives a ratio, with no unit, not an amount of energy. The work against friction is what is left of the GPE lost: 8.0 − 7.2."),
       o("Work against friction = 7.2 ÷ 8.0", why="That is the fraction of the GPE that became KE, not an amount of energy. The work against friction is the rest: 8.0 − 7.2.")],
-     "The GPE lost becomes KE plus work done against friction, so subtract the KE from the GPE.\nWork against friction = 8.0 − 7.2\n= 0.8 J\nAdding the KE to the GPE instead of subtracting is a common exam mistake.",
+     "The block starts from rest, so its kinetic energy at the start is 0 J and the KE gained is 7.2 J. The GPE lost becomes KE plus work done against friction, so subtract the KE from the GPE.\nKE gained = 7.2 − 0\n= 7.2 J\nWork against friction = 8.0 − 7.2\n= 0.8 J\nAdding the KE to the GPE instead of subtracting is a common exam mistake.",
      ["conservation of energy", "work done", "friction"], carried=[7])
 
 twotier("S35-24", "P4.15", 3, "A 0.10 kg ball and a 1.0 kg ball are dropped from rest from the same height. Air resistance can be ignored.",
@@ -845,7 +845,7 @@ spot("S35-64", "P4.15", 2, "A 50 g egg falls from rest from a height of 5.0 m. A
       o("= 0.50 × 10 × 5.0", why="That divides by 100. There are 1000 g in 1 kg, so 50 g = 0.050 kg."),
       o("= 0.050 × 5.0", why="Right mass in kg, but GPE = m × g × h needs g (10 N/kg) too."),
       o("= 0.50 × 5.0", why="Two slips: 50 g is 0.050 kg, and g = 10 N/kg must be in the equation.")],
-     "Lines 1 and 2 are right: with no air resistance, the KE gained equals the GPE lost. But the mass must be in kg.\n50 g = 0.050 kg\nGPE = m × g × h\n= 0.050 × 10 × 5.0\n= 2.5 J\nSo the KE gained is 2.5 J.",
+     "Lines 1 and 2 are right: the egg falls from rest, so its kinetic energy at the start is 0 J, and with no air resistance the KE gained equals the GPE lost. But the mass must be in kg.\n50 g = 0.050 kg\nGPE = m × g × h\n= 0.050 × 10 × 5.0\n= 2.5 J\nKE just before it lands = 0 + 2.5\n= 2.5 J",
      ["conservation of energy", "unit conversion"], carried=[3], practice=True)
 
 
@@ -939,13 +939,13 @@ def _f16(v):
     return d
 
 
-_KG = ("With no air resistance, the kinetic energy gained equals the gravitational potential energy lost.\n"
-       "GPE = m × g × h\nGPE = {mkg} × 10 × {hd}\nGPE = {xA} J\nSo it has {xA} J of kinetic energy just before it lands.")
+_KG = ("It falls from rest, so its kinetic energy at the start is 0 J. With no air resistance, the kinetic energy gained equals the gravitational potential energy lost.\n"
+       "GPE = m × g × h\nGPE = {mkg} × 10 × {hd}\nGPE = {xA} J\nKE just before it lands = 0 + {xA}\nKE just before it lands = {xA} J")
 _wk("S35-16", {"a": _KG, "b": "{mgr} g is {mkg} kg.\n" + _KG,
                "c": "It falls from {h1s} m down to {h2s} m.\nHeight fallen = {h1s} − {h2s}\nHeight fallen = {hd} m\n" + _KG}, _f16)
 
 _wk("S35-17",
-    "GPE lost = KE gained\nm × g × h = ½ × m × v²\n{mkg} × 10 × {hm} = ½ × {mkg} × v²\n{Ep} = {hm_} × v²\nv² = {Ep} ÷ {hm_}\nv² = {v2} m²/s²\n"
+    "It is dropped from rest, so its kinetic energy at the start is 0 J. All the kinetic energy it has at the end is gained as it falls.\nGPE lost = KE gained\nm × g × h = ½ × m × v²\n{mkg} × 10 × {hm} = ½ × {mkg} × v²\n{Ep} = {hm_} × v²\nv² = {Ep} ÷ {hm_}\nv² = {v2} m²/s²\n"
     "Take the square root to find v.\nv = √{v2}\nv = {xA} m/s\nThe mass cancels, so any mass dropped from this height gives the same speed.",
     lambda v: {"mkg": _n0(v["ms"]), "hm": _n0(v["hs"]), "Ep": gp(r6(v["m"] * 10 * v["h"])), "hm_": gp(r6(v["m"] / 2)), "v2": gp(r6(20 * v["h"]))})
 
@@ -955,7 +955,7 @@ _wk("S35-18",
     lambda v: {"mkg": _n0(v["ms"]), "vm": _n0(v["vs"]), "Ek_": gp(r6(0.5 * v["m"] * v["v"] ** 2)), "mg": gp(r6(v["m"] * 10))})
 
 _FR = ("GPE lost = KE gained + work done against friction\nFirst the GPE lost:\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Ep} J\n"
-       "Then the KE gained:\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = {Ek_} J\n"
+       "It starts from rest, so its kinetic energy at the start is 0 J. The KE gained is its KE at the bottom:\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = {Ek_} J\nKE gained = {Ek_} − 0\nKE gained = {Ek_} J\n"
        "{Ep} = {Ek_} + work against friction\nWork against friction = {Ep} − {Ek_}\nWork against friction = {xA} J")
 _wk("S35-19", {"a": _FR, "b": "{ms} is {mkg} kg.\n" + _FR, "c": "{ms} is {mkg} kg and {hs} is {hm} m.\n" + _FR},
     lambda v: {"mkg": _n0(v["ms"]) if v["mk"] == 1 else gp(v["m"] * v["mk"]), "hm": _n0(v["hs"]) if v["hk"] == 1 else gp(r6(v["h"] * v["hk"])),

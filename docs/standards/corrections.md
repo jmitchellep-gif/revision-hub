@@ -72,6 +72,7 @@
 | Q16 | A student knows what to do after one read: a short set-up, the ask in plain words, no "passenger A" and "passenger B" when the options are lettered A, B, C. Name things by what they are ("really unclear... way too wordy, and talking about passenger A, passenger B, la di da") | 23 Dec |
 | Q17 | Definitions use the mark schemes' own words, one taught wording per term, from the shared bank data/definitions.json (isotopes: "same number of protons, different number of neutrons"; half-life: the activity version only, "point students in one direction"). Other wordings the schemes credit still mark right | 23 Dec |
 | Q18 | In a two-part question the reasons appear as soon as the first part is answered, with no "Next part" button, and the first answer can be changed until the question is checked; its reason is then chosen again ("It should just populate after clicking the first part"). Spot the error has no locked step either: the line is marked first, then corrected ("Maybe we just need to rethink how the spot the error question works then") | 24 Dec |
+| Q19 | A value of 0 is never assumed: when something starts from rest, comes to rest or is stationary, the working says so and shows the 0 ("Momentum after = 0, as the car ends at rest", then "5000 − 0"). Applies to momentum, acceleration and energy working, spot the error lines and Learn worked examples. | 26 Dec |
 
 ## Pages and controls
 

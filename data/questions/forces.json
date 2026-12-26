@@ -13344,7 +13344,7 @@
      }
     ]
    },
-   "feedback": "Acceleration is the change in velocity each second.\nCar: (30 − 10) ÷ 10 = 2 m/s²\nMotorbike: 12 ÷ 4 = 3 m/s²",
+   "feedback": "Acceleration is the change in velocity each second. The motorbike starts from rest, so its velocity at the start is 0 m/s.\na = (v − u) ÷ t\nCar:\na = (30 − 10) ÷ 10\na = 2 m/s²\nMotorbike:\na = (12 − 0) ÷ 4\na = 3 m/s²",
    "key_terms": [
     "acceleration",
     "change in velocity"
@@ -45540,7 +45540,7 @@
      "ans": "4.5"
     }
    ],
-   "feedback": "Momentum is conserved: the total before equals the total after. Before, only the moving object has momentum.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s",
+   "feedback": "Momentum is conserved: the total before equals the total after. Before the collision, the one at rest has 0 kg m/s of momentum.\np = m × v\nMomentum before = ({mAs} × {uA}) + 0\nMomentum before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -46304,7 +46304,7 @@
      "pAa": "40 000"
     }
    ],
-   "feedback": "Momentum is conserved: the total before equals the total after. Before, only the first object moves. After, both do.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nFirst object after = {mAs} × {vA}\nFirst object after = {pa} kg m/s\nSecond object after = {pb} − {pa}\nSecond object after = {pBa} kg m/s\n{pBa} = {mBs} × v\nv = {pBa} ÷ {mBs}\nv = {ans} m/s",
+   "feedback": "Momentum is conserved: the total before equals the total after. Before the collision, the one at rest has 0 kg m/s of momentum. After, both move.\np = m × v\nMomentum before = ({mAs} × {uA}) + 0\nMomentum before = {pb} kg m/s\nFirst object after = {mAs} × {vA}\nFirst object after = {pa} kg m/s\nSecond object after = {pb} − {pa}\nSecond object after = {pBa} kg m/s\n{pBa} = {mBs} × v\nv = {pBa} ÷ {mBs}\nv = {ans} m/s",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -46446,7 +46446,7 @@
      "pAa": "30 000"
     }
    ],
-   "feedback": "Momentum is conserved: the total before equals the total after. Before, only the first object moves. After, both do.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nSecond object after = {mBs} × {vB}\nSecond object after = {pB} kg m/s\nFirst object after = {pb} − {pB}\nFirst object after = {pAa} kg m/s\n{pAa} = {mAs} × v\nv = {pAa} ÷ {mAs}\nv = {ans} m/s",
+   "feedback": "Momentum is conserved: the total before equals the total after. Before the collision, the one at rest has 0 kg m/s of momentum. After, both move.\np = m × v\nMomentum before = ({mAs} × {uA}) + 0\nMomentum before = {pb} kg m/s\nSecond object after = {mBs} × {vB}\nSecond object after = {pB} kg m/s\nFirst object after = {pb} − {pB}\nFirst object after = {pAa} kg m/s\n{pAa} = {mAs} × v\nv = {pAa} ÷ {mAs}\nv = {ans} m/s",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -46589,7 +46589,7 @@
      "pAa": "2.4"
     }
    ],
-   "feedback": "Momentum is conserved: the total before equals the total after. Right is positive, so A's velocity after is −{vA} m/s.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nA after = {mAs} × −{vA}\nA after = −{pa} kg m/s\nB after = {pb} − (−{pa})\nB after = {pBa} kg m/s\n{pBa} = {mBs} × v\nv = {pBa} ÷ {mBs}\nv = {ans} m/s\nB gains more momentum than A had, because A's momentum reverses.",
+   "feedback": "Momentum is conserved: the total before equals the total after. Right is positive, so A's velocity after is −{vA} m/s. B is at rest, so its momentum before is 0 kg m/s.\np = m × v\nMomentum before = ({mAs} × {uA}) + 0\nMomentum before = {pb} kg m/s\nA after = {mAs} × −{vA}\nA after = −{pa} kg m/s\nB after = {pb} − (−{pa})\nB after = {pBa} kg m/s\n{pBa} = {mBs} × v\nv = {pBa} ÷ {mBs}\nv = {ans} m/s\nB gains more momentum than A had, because A's momentum reverses.",
    "key_terms": [
     "conservation of momentum",
     "momentum"
@@ -46866,7 +46866,7 @@
    "stem": "Spot the error. Ball P (mass 0.2 kg) moves to the right at 3 m/s and hits ball Q (mass 0.4 kg), which is at rest. P bounces back to the left at 1 m/s. Velocities to the right are positive. A student calculates Q's velocity after the collision.",
    "lines": [
     "p = m × v",
-    "Momentum before = 0.2 × 3",
+    "Momentum before = (0.2 × 3) + 0",
     "= 0.6 kg m/s",
     "Momentum of P after = 0.2 × (+1)",
     "= +0.2 kg m/s",
@@ -46901,7 +46901,7 @@
      }
     ]
    },
-   "feedback": "P bounces back to the left, so its velocity after is −1 m/s.\nMomentum of P after = 0.2 × (−1)\n= −0.2 kg m/s\nMomentum of Q after = 0.6 − (−0.2)\n= 0.8 kg m/s\nVelocity of Q = 0.8 ÷ 0.4\n= 2 m/s",
+   "feedback": "Q is at rest before the collision, so its momentum before is 0. P bounces back to the left, so its velocity after is −1 m/s.\nMomentum of P after = 0.2 × (−1)\n= −0.2 kg m/s\nMomentum of Q after = 0.6 − (−0.2)\n= 0.8 kg m/s\nVelocity of Q = 0.8 ÷ 0.4\n= 2 m/s",
    "key_terms": [
     "conservation of momentum",
     "vector",
@@ -46933,7 +46933,7 @@
    "stem": "Spot the error. A car of mass 1500 kg moves at 12 m/s and hits a stationary car of mass 1000 kg. They lock together. A student calculates their velocity just after the collision.",
    "lines": [
     "p = m × v",
-    "Momentum before = 1500 × 12",
+    "Momentum before = (1500 × 12) + 0",
     "= 18 000 kg m/s",
     "Momentum after = 18 000 kg m/s",
     "Velocity after = 18 000 ÷ 1000",
@@ -46965,7 +46965,7 @@
      }
     ]
    },
-   "feedback": "Locked together, both cars move.\nTotal mass = 1500 + 1000\n= 2500 kg\nVelocity after = 18 000 ÷ 2500\n= 7.2 m/s\nA sense check: they can't move faster than the first car did.",
+   "feedback": "The second car is stationary, so its momentum before is 0. Locked together, both cars move.\nTotal mass = 1500 + 1000\n= 2500 kg\nVelocity after = 18 000 ÷ 2500\n= 7.2 m/s\nA sense check: they can't move faster than the first car did.",
    "key_terms": [
     "conservation of momentum"
    ],
@@ -47066,7 +47066,7 @@
      "ans": "0.75"
     }
    ],
-   "feedback": "Momentum is conserved: the total before equals the total after. Before, only the first object moves.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nAfter, both move together at {v} m/s.\n{pb} = total mass × {v}\nTotal mass = {pb} ÷ {v}\nTotal mass = {mt} kg\nTake away the first object's mass.\nMass = {mt} − {mAs}\nMass = {ans} kg",
+   "feedback": "Momentum is conserved: the total before equals the total after. Before the collision, the one at rest has 0 kg m/s of momentum.\np = m × v\nMomentum before = ({mAs} × {uA}) + 0\nMomentum before = {pb} kg m/s\nAfter, both move together at {v} m/s.\n{pb} = total mass × {v}\nTotal mass = {pb} ÷ {v}\nTotal mass = {mt} kg\nTake away the first object's mass.\nMass = {mt} − {mAs}\nMass = {ans} kg",
    "key_terms": [
     "conservation of momentum",
     "mass"
@@ -47317,7 +47317,7 @@
      }
     ]
    },
-   "feedback": "Momentum is conserved: the total before equals the total after. With m for each trolley:\nm × 4 = 2m × v\nv = 4 ÷ 2\nv = 2 m/s",
+   "feedback": "Momentum is conserved: the total before equals the total after. The second trolley is at rest, so its momentum before is 0. With m for each trolley:\n(m × 4) + 0 = 2m × v\nv = 4 ÷ 2\nv = 2 m/s",
    "key_terms": [
     "conservation of momentum"
    ],
@@ -48002,7 +48002,7 @@
      "ans": "210"
     }
    ],
-   "feedback": "The change in momentum is the same both times.\nChange in momentum = {ms} × {u}\nChange in momentum = {dp} kg m/s\nForce = change in momentum ÷ time. Without a crumple zone:\nF = {dp} ÷ {t1}\nF = {F1s} N\nWith a crumple zone:\nF = {dp} ÷ {t2}\nF = {F2s} N\nReduction = {F1s} − {F2s}\nReduction = {dN} N\n= {ans} kN",
+   "feedback": "The change in momentum is the same both times. The car stops, so its momentum after is 0 kg m/s. Its momentum decreases, so use the size of the change.\np = m × v\nMomentum before = {ms} × {u}\nMomentum before = {dp} kg m/s\nSize of the change in momentum = {dp} − 0\nSize of the change in momentum = {dp} kg m/s\nForce = change in momentum ÷ time. Without a crumple zone:\nF = {dp} ÷ {t1}\nF = {F1s} N\nWith a crumple zone:\nF = {dp} ÷ {t2}\nF = {F2s} N\nReduction = {F1s} − {F2s}\nReduction = {dN} N\n= {ans} kN",
    "key_terms": [
     "crumple zone",
     "force",
@@ -48595,7 +48595,13 @@
      "ts_": "1.5",
      "dvv": "3",
      "dp": "6",
-     "ans": "4"
+     "ans": "4",
+     "pu": "0",
+     "pv": "6",
+     "hi": "6",
+     "lo": "0",
+     "rest": "The trolley starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A car of mass 1200 kg speeds up from rest to 15 m/s in 6 s.",
@@ -48610,7 +48616,13 @@
      "ts_": "6",
      "dvv": "15",
      "dp": "18 000",
-     "ans": "3000"
+     "ans": "3000",
+     "pu": "0",
+     "pv": "18 000",
+     "hi": "18 000",
+     "lo": "0",
+     "rest": "The car starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A sprinter of mass 60 kg speeds up from rest to 9 m/s in 1.8 s.",
@@ -48625,7 +48637,13 @@
      "ts_": "1.8",
      "dvv": "9",
      "dp": "540",
-     "ans": "300"
+     "ans": "300",
+     "pu": "0",
+     "pv": "540",
+     "hi": "540",
+     "lo": "0",
+     "rest": "The sprinter starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A rowing boat of mass 300 kg speeds up from rest to 2 m/s in 4 s.",
@@ -48640,7 +48658,13 @@
      "ts_": "4",
      "dvv": "2",
      "dp": "600",
-     "ans": "150"
+     "ans": "150",
+     "pu": "0",
+     "pv": "600",
+     "hi": "600",
+     "lo": "0",
+     "rest": "The boat starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A sledge of mass 25 kg is pulled from rest to 4 m/s in 2 s.",
@@ -48655,7 +48679,13 @@
      "ts_": "2",
      "dvv": "4",
      "dp": "100",
-     "ans": "50"
+     "ans": "50",
+     "pu": "0",
+     "pv": "100",
+     "hi": "100",
+     "lo": "0",
+     "rest": "The sledge starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A motorbike of mass 250 kg speeds up from rest to 24 m/s in 8 s.",
@@ -48670,10 +48700,16 @@
      "ts_": "8",
      "dvv": "24",
      "dp": "6000",
-     "ans": "750"
+     "ans": "750",
+     "pu": "0",
+     "pv": "6000",
+     "hi": "6000",
+     "lo": "0",
+     "rest": "The motorbike starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     }
    ],
-   "feedback": "Force = change in momentum ÷ time. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {v}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\nF = {dp} ÷ {t}\nF = {ans} N",
+   "feedback": "Force = change in momentum ÷ time. {rest}\nF = (mv − mu) ÷ t\np = m × v\nMomentum before = {Ms} × {u}\nMomentum before = {pu} kg m/s\nMomentum after = {Ms} × {v}\nMomentum after = {pv} kg m/s\n{lab} = {hi} − {lo}\n{lab} = {dp} kg m/s\nF = {dp} ÷ {t}\nF = {ans} N",
    "key_terms": [
     "force",
     "change in momentum",
@@ -48719,7 +48755,13 @@
      "ts_": "5",
      "dvv": "15",
      "dp": "15 000",
-     "ans": "3000"
+     "ans": "3000",
+     "pu": "10 000",
+     "pv": "25 000",
+     "hi": "25 000",
+     "lo": "10 000",
+     "rest": "",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A lorry of mass 8000 kg slows down from 20 m/s to 5 m/s in 10 s.",
@@ -48734,7 +48776,13 @@
      "ts_": "10",
      "dvv": "15",
      "dp": "120 000",
-     "ans": "12 000"
+     "ans": "12 000",
+     "pu": "160 000",
+     "pv": "40 000",
+     "hi": "160 000",
+     "lo": "40 000",
+     "rest": "",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A cyclist and bike, of total mass 80 kg, speed up from 4 m/s to 10 m/s in 6 s.",
@@ -48749,7 +48797,13 @@
      "ts_": "6",
      "dvv": "6",
      "dp": "480",
-     "ans": "80"
+     "ans": "80",
+     "pu": "320",
+     "pv": "800",
+     "hi": "800",
+     "lo": "320",
+     "rest": "",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A bus of mass 9000 kg slows down from 15 m/s to 6 m/s in 9 s.",
@@ -48764,7 +48818,13 @@
      "ts_": "9",
      "dvv": "9",
      "dp": "81 000",
-     "ans": "9000"
+     "ans": "9000",
+     "pu": "135 000",
+     "pv": "54 000",
+     "hi": "135 000",
+     "lo": "54 000",
+     "rest": "",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A train of mass 40 000 kg speeds up from 5 m/s to 15 m/s in 20 s.",
@@ -48779,7 +48839,13 @@
      "ts_": "20",
      "dvv": "10",
      "dp": "400 000",
-     "ans": "20 000"
+     "ans": "20 000",
+     "pu": "200 000",
+     "pv": "600 000",
+     "hi": "600 000",
+     "lo": "200 000",
+     "rest": "",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A van of mass 2000 kg slows down from 25 m/s to 10 m/s in 5 s.",
@@ -48794,7 +48860,13 @@
      "ts_": "5",
      "dvv": "15",
      "dp": "30 000",
-     "ans": "6000"
+     "ans": "6000",
+     "pu": "50 000",
+     "pv": "20 000",
+     "hi": "50 000",
+     "lo": "20 000",
+     "rest": "",
+     "lab": "Change in momentum"
     }
    ],
    "feedback": "Force = change in momentum ÷ time. The speed changes from {u} m/s to {v} m/s, by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\nF = {dp} ÷ {t}\nF = {ans} N",
@@ -48845,7 +48917,13 @@
      "ts_": "0.015",
      "dvv": "20",
      "dp": "9",
-     "ans": "600"
+     "ans": "600",
+     "pu": "0",
+     "pv": "9",
+     "hi": "9",
+     "lo": "0",
+     "rest": "The ball starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A tennis ball of mass 0.06 kg is served from rest to 45 m/s. The racket is in contact with the ball for 4 ms.",
@@ -48860,7 +48938,13 @@
      "ts_": "0.004",
      "dvv": "45",
      "dp": "2.7",
-     "ans": "675"
+     "ans": "675",
+     "pu": "0",
+     "pv": "2.7",
+     "hi": "2.7",
+     "lo": "0",
+     "rest": "The ball starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A hockey ball of mass 0.16 kg is hit from rest to 25 m/s. The stick is in contact with the ball for 8 ms.",
@@ -48875,7 +48959,13 @@
      "ts_": "0.008",
      "dvv": "25",
      "dp": "4",
-     "ans": "500"
+     "ans": "500",
+     "pu": "0",
+     "pv": "4",
+     "hi": "4",
+     "lo": "0",
+     "rest": "The ball starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A fielder catches a cricket ball of mass 0.16 kg moving at 30 m/s. The ball takes 120 ms to stop.",
@@ -48890,7 +48980,13 @@
      "ts_": "0.12",
      "dvv": "30",
      "dp": "4.8",
-     "ans": "40"
+     "ans": "40",
+     "pu": "4.8",
+     "pv": "0",
+     "hi": "4.8",
+     "lo": "0",
+     "rest": "The ball comes to rest, so the velocity after is 0 m/s. The momentum decreases, so use the size of the change.",
+     "lab": "Size of the change in momentum"
     },
     {
      "desc": "In a crash test, a car of mass 1000 kg moving at 15 m/s hits a wall and stops in 75 ms.",
@@ -48905,7 +49001,13 @@
      "ts_": "0.075",
      "dvv": "15",
      "dp": "15 000",
-     "ans": "200 000"
+     "ans": "200 000",
+     "pu": "15 000",
+     "pv": "0",
+     "hi": "15 000",
+     "lo": "0",
+     "rest": "The car comes to rest, so the velocity after is 0 m/s. The momentum decreases, so use the size of the change.",
+     "lab": "Size of the change in momentum"
     },
     {
      "desc": "A golf ball of mass 0.045 kg is hit from rest to 60 m/s. The club is in contact with the ball for 0.5 ms.",
@@ -48920,10 +49022,16 @@
      "ts_": "0.0005",
      "dvv": "60",
      "dp": "2.7",
-     "ans": "5400"
+     "ans": "5400",
+     "pu": "0",
+     "pv": "2.7",
+     "hi": "2.7",
+     "lo": "0",
+     "rest": "The ball starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     }
    ],
-   "feedback": "Force = change in momentum ÷ time. Change ms to s first: {tr} ms is {ts_} s. The speed changes by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\nF = {dp} ÷ {ts_}\nF = {ans} N",
+   "feedback": "Force = change in momentum ÷ time. Change ms to s first: {tr} ms is {ts_} s. {rest}\nF = (mv − mu) ÷ t\np = m × v\nMomentum before = {Ms} × {u}\nMomentum before = {pu} kg m/s\nMomentum after = {Ms} × {v}\nMomentum after = {pv} kg m/s\n{lab} = {hi} − {lo}\n{lab} = {dp} kg m/s\nF = {dp} ÷ {ts_}\nF = {ans} N",
    "key_terms": [
     "force",
     "change in momentum",
@@ -48972,7 +49080,15 @@
      "dp": "6",
      "tS": "0.03",
      "ans": "0.03",
-     "cv": ""
+     "cv": "",
+     "ub": 0,
+     "va": 15,
+     "pu": 0,
+     "pv": "6",
+     "hi": "6",
+     "lo": 0,
+     "rest": "It starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A car of mass 1200 kg speeds up from rest to 20 m/s. The resultant force on it is 4000 N.",
@@ -48989,7 +49105,15 @@
      "dp": "24 000",
      "tS": "6",
      "ans": "6",
-     "cv": ""
+     "cv": "",
+     "ub": 0,
+     "va": 20,
+     "pu": 0,
+     "pv": "24 000",
+     "hi": "24 000",
+     "lo": 0,
+     "rest": "It starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A trolley of mass 1.5 kg is pushed from rest to 2 m/s by a resultant force of 0.6 N.",
@@ -49006,7 +49130,15 @@
      "dp": "3",
      "tS": "5",
      "ans": "5",
-     "cv": ""
+     "cv": "",
+     "ub": 0,
+     "va": 2,
+     "pu": 0,
+     "pv": "3",
+     "hi": "3",
+     "lo": 0,
+     "rest": "It starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A boat of mass 500 kg speeds up from rest to 3 m/s. The resultant force on it is 300 N.",
@@ -49023,7 +49155,15 @@
      "dp": "1500",
      "tS": "5",
      "ans": "5",
-     "cv": ""
+     "cv": "",
+     "ub": 0,
+     "va": 3,
+     "pu": 0,
+     "pv": "1500",
+     "hi": "1500",
+     "lo": 0,
+     "rest": "It starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A cyclist and bike, of total mass 75 kg, speed up from rest to 8 m/s. The resultant force on them is 150 N.",
@@ -49040,7 +49180,15 @@
      "dp": "600",
      "tS": "4",
      "ans": "4",
-     "cv": ""
+     "cv": "",
+     "ub": 0,
+     "va": 8,
+     "pu": 0,
+     "pv": "600",
+     "hi": "600",
+     "lo": 0,
+     "rest": "The cyclist and bike start from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A lorry of mass 10 000 kg speeds up from rest to 12 m/s. The resultant force on it is 8000 N.",
@@ -49057,10 +49205,18 @@
      "dp": "120 000",
      "tS": "15",
      "ans": "15",
-     "cv": ""
+     "cv": "",
+     "ub": 0,
+     "va": 12,
+     "pu": 0,
+     "pv": "120 000",
+     "hi": "120 000",
+     "lo": 0,
+     "rest": "It starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     }
    ],
-   "feedback": "Force = change in momentum ÷ time. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
+   "feedback": "Force = change in momentum ÷ time. {rest}\nF = (mv − mu) ÷ t\np = m × v\nMomentum before = {Ms} × {ub}\nMomentum before = {pu} kg m/s\nMomentum after = {Ms} × {va}\nMomentum after = {pv} kg m/s\n{lab} = {hi} − {lo}\n{lab} = {dp} kg m/s\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
    "key_terms": [
     "force",
     "change in momentum",
@@ -49107,7 +49263,15 @@
      "dp": "30 000",
      "tS": "5",
      "ans": "5",
-     "cv": "6 kN is 6000 N. "
+     "cv": "6 kN is 6000 N. ",
+     "ub": 20,
+     "va": 0,
+     "pu": "30 000",
+     "pv": 0,
+     "hi": "30 000",
+     "lo": 0,
+     "rest": "It comes to rest, so the velocity after is 0 m/s. The momentum decreases, so use the size of the change.",
+     "lab": "Size of the change in momentum"
     },
     {
      "desc": "A lorry of mass 12 000 kg is moving at 15 m/s. A braking force of 9 kN brings it to rest.",
@@ -49124,7 +49288,15 @@
      "dp": "180 000",
      "tS": "20",
      "ans": "20",
-     "cv": "9 kN is 9000 N. "
+     "cv": "9 kN is 9000 N. ",
+     "ub": 15,
+     "va": 0,
+     "pu": "180 000",
+     "pv": 0,
+     "hi": "180 000",
+     "lo": 0,
+     "rest": "It comes to rest, so the velocity after is 0 m/s. The momentum decreases, so use the size of the change.",
+     "lab": "Size of the change in momentum"
     },
     {
      "desc": "A van of mass 2500 kg is moving at 18 m/s. A braking force of 7.5 kN brings it to rest.",
@@ -49141,7 +49313,15 @@
      "dp": "45 000",
      "tS": "6",
      "ans": "6",
-     "cv": "7.5 kN is 7500 N. "
+     "cv": "7.5 kN is 7500 N. ",
+     "ub": 18,
+     "va": 0,
+     "pu": "45 000",
+     "pv": 0,
+     "hi": "45 000",
+     "lo": 0,
+     "rest": "It comes to rest, so the velocity after is 0 m/s. The momentum decreases, so use the size of the change.",
+     "lab": "Size of the change in momentum"
     },
     {
      "desc": "A bus of mass 10 000 kg is moving at 12 m/s. A braking force of 24 kN brings it to rest.",
@@ -49158,7 +49338,15 @@
      "dp": "120 000",
      "tS": "5",
      "ans": "5",
-     "cv": "24 kN is 24 000 N. "
+     "cv": "24 kN is 24 000 N. ",
+     "ub": 12,
+     "va": 0,
+     "pu": "120 000",
+     "pv": 0,
+     "hi": "120 000",
+     "lo": 0,
+     "rest": "It comes to rest, so the velocity after is 0 m/s. The momentum decreases, so use the size of the change.",
+     "lab": "Size of the change in momentum"
     },
     {
      "desc": "A train of mass 30 000 kg is moving at 20 m/s. A braking force of 40 kN brings it to rest.",
@@ -49175,7 +49363,15 @@
      "dp": "600 000",
      "tS": "15",
      "ans": "15",
-     "cv": "40 kN is 40 000 N. "
+     "cv": "40 kN is 40 000 N. ",
+     "ub": 20,
+     "va": 0,
+     "pu": "600 000",
+     "pv": 0,
+     "hi": "600 000",
+     "lo": 0,
+     "rest": "It comes to rest, so the velocity after is 0 m/s. The momentum decreases, so use the size of the change.",
+     "lab": "Size of the change in momentum"
     },
     {
      "desc": "A motorbike of mass 300 kg is moving at 25 m/s. A braking force of 2.5 kN brings it to rest.",
@@ -49192,10 +49388,18 @@
      "dp": "7500",
      "tS": "3",
      "ans": "3",
-     "cv": "2.5 kN is 2500 N. "
+     "cv": "2.5 kN is 2500 N. ",
+     "ub": 25,
+     "va": 0,
+     "pu": "7500",
+     "pv": 0,
+     "hi": "7500",
+     "lo": 0,
+     "rest": "It comes to rest, so the velocity after is 0 m/s. The momentum decreases, so use the size of the change.",
+     "lab": "Size of the change in momentum"
     }
    ],
-   "feedback": "Force = change in momentum ÷ time. Change kN to N first: {cv}It comes to rest, so the size of the change in momentum is m × u.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
+   "feedback": "Force = change in momentum ÷ time. Change kN to N first: {cv}{rest}\nF = (mv − mu) ÷ t\np = m × v\nMomentum before = {Ms} × {ub}\nMomentum before = {pu} kg m/s\nMomentum after = {Ms} × {va}\nMomentum after = {pv} kg m/s\n{lab} = {hi} − {lo}\n{lab} = {dp} kg m/s\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
    "key_terms": [
     "force",
     "change in momentum",
@@ -49243,7 +49447,15 @@
      "dp": "12 000",
      "tS": "0.08",
      "ans": "80",
-     "cv": "150 kN is 150 000 N. "
+     "cv": "150 kN is 150 000 N. ",
+     "ub": 12,
+     "va": 0,
+     "pu": "12 000",
+     "pv": 0,
+     "hi": "12 000",
+     "lo": 0,
+     "rest": "It comes to rest, so the velocity after is 0 m/s. The momentum decreases, so use the size of the change.",
+     "lab": "Size of the change in momentum"
     },
     {
      "desc": "A football of mass 0.45 kg is kicked from rest to 24 m/s by an average force of 1.2 kN.",
@@ -49260,7 +49472,15 @@
      "dp": "10.8",
      "tS": "0.009",
      "ans": "9",
-     "cv": "1.2 kN is 1200 N. "
+     "cv": "1.2 kN is 1200 N. ",
+     "ub": 0,
+     "va": 24,
+     "pu": 0,
+     "pv": "10.8",
+     "hi": "10.8",
+     "lo": 0,
+     "rest": "It starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "A tennis ball of mass 0.06 kg is hit from rest to 40 m/s by an average force of 400 N.",
@@ -49277,7 +49497,15 @@
      "dp": "2.4",
      "tS": "0.006",
      "ans": "6",
-     "cv": ""
+     "cv": "",
+     "ub": 0,
+     "va": 40,
+     "pu": 0,
+     "pv": "2.4",
+     "hi": "2.4",
+     "lo": 0,
+     "rest": "It starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     },
     {
      "desc": "In a crash test, a car of mass 1200 kg moving at 15 m/s hits a wall. The average force on the car is 300 kN, and the car stops.",
@@ -49294,7 +49522,15 @@
      "dp": "18 000",
      "tS": "0.06",
      "ans": "60",
-     "cv": "300 kN is 300 000 N. "
+     "cv": "300 kN is 300 000 N. ",
+     "ub": 15,
+     "va": 0,
+     "pu": "18 000",
+     "pv": 0,
+     "hi": "18 000",
+     "lo": 0,
+     "rest": "It comes to rest, so the velocity after is 0 m/s. The momentum decreases, so use the size of the change.",
+     "lab": "Size of the change in momentum"
     },
     {
      "desc": "A cricket ball of mass 0.16 kg moving at 25 m/s is caught. The average force on the ball is 32 N.",
@@ -49311,7 +49547,15 @@
      "dp": "4",
      "tS": "0.125",
      "ans": "125",
-     "cv": ""
+     "cv": "",
+     "ub": 25,
+     "va": 0,
+     "pu": "4",
+     "pv": 0,
+     "hi": "4",
+     "lo": 0,
+     "rest": "It comes to rest, so the velocity after is 0 m/s. The momentum decreases, so use the size of the change.",
+     "lab": "Size of the change in momentum"
     },
     {
      "desc": "A golf ball of mass 0.045 kg is hit from rest to 70 m/s by an average force of 7 kN.",
@@ -49328,10 +49572,18 @@
      "dp": "3.15",
      "tS": "0.00045",
      "ans": "0.45",
-     "cv": "7 kN is 7000 N. "
+     "cv": "7 kN is 7000 N. ",
+     "ub": 0,
+     "va": 70,
+     "pu": 0,
+     "pv": "3.15",
+     "hi": "3.15",
+     "lo": 0,
+     "rest": "It starts from rest, so the velocity before is 0 m/s.",
+     "lab": "Change in momentum"
     }
    ],
-   "feedback": "Force = change in momentum ÷ time. Use the force in N. {cv}The speed changes by {dv} m/s, so the size of the change in momentum is m × {dv}.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {tS} s\n= {ans} ms\n1 s is 1000 ms.",
+   "feedback": "Force = change in momentum ÷ time. Use the force in N. {cv}{rest}\nF = (mv − mu) ÷ t\np = m × v\nMomentum before = {Ms} × {ub}\nMomentum before = {pu} kg m/s\nMomentum after = {Ms} × {va}\nMomentum after = {pv} kg m/s\n{lab} = {hi} − {lo}\n{lab} = {dp} kg m/s\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {tS} s\n= {ans} ms\n1 s is 1000 ms.",
    "key_terms": [
     "force",
     "change in momentum",
@@ -49561,7 +49813,7 @@
      "ans": "30"
     }
    ],
-   "feedback": "Work in kg and s: {mg} g is {Ms} kg and {tms} ms is {tS} s.\nF = (mv − mu) ÷ t\n{F} = change in momentum ÷ {tS}\nChange in momentum = {F} × {tS}\nChange in momentum = {dp} kg m/s\nThe ball started at rest, so this is its momentum just after it is hit.\np = m × v\n{dp} = {Ms} × v\nv = {dp} ÷ {Ms}\nv = {ans} m/s",
+   "feedback": "Work in kg and s: {mg} g is {Ms} kg and {tms} ms is {tS} s.\nF = (mv − mu) ÷ t\n{F} = change in momentum ÷ {tS}\nChange in momentum = {F} × {tS}\nChange in momentum = {dp} kg m/s\nThe {thing} starts at rest, so its momentum before is 0 kg m/s.\nMomentum after = 0 + {dp}\nMomentum after = {dp} kg m/s\np = m × v\n{dp} = {Ms} × v\nv = {dp} ÷ {Ms}\nv = {ans} m/s",
    "key_terms": [
     "force",
     "change in momentum",
@@ -49716,13 +49968,17 @@
    "level": 2,
    "stem": "Spot the error. A hockey ball of mass 0.16 kg is hit from rest to 30 m/s. The stick is in contact with the ball for 6 ms. A student calculates the average force on the ball.",
    "lines": [
-    "F = (mv − mu) ÷ t",
-    "Change in momentum = 0.16 × 30",
-    "= 4.8 kg m/s",
+    "p = m × v",
+    "Momentum before = 0, as the ball starts at rest",
+    "Momentum after = 0.16 × 30",
+    "Momentum after = 4.8 kg m/s",
+    "Change in momentum = 4.8 − 0",
+    "Change in momentum = 4.8 kg m/s",
+    "F = change in momentum ÷ t",
     "F = 4.8 ÷ 6",
-    "= 0.8 N"
+    "F = 0.8 N"
    ],
-   "wrong": 3,
+   "wrong": 7,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -49755,7 +50011,7 @@
     "millisecond"
    ],
    "carried": [
-    4
+    8
    ],
    "use": [
     "check",
@@ -50710,7 +50966,7 @@
      }
     ]
    },
-   "feedback": "Force = change in momentum ÷ time.\nBasketball:\nF = 0.60 × 10 ÷ 0.2\nF = 30 N\nTennis ball:\nF = 0.06 × 10 ÷ 0.2\nF = 3 N",
+   "feedback": "Each ball starts from rest, so its momentum before is 0 kg m/s.\nF = (mv − mu) ÷ t\nBasketball:\nF = ((0.60 × 10) − 0) ÷ 0.2\nF = 30 N\nTennis ball:\nF = ((0.06 × 10) − 0) ÷ 0.2\nF = 3 N",
    "key_terms": [
     "force",
     "change in momentum",
@@ -51013,14 +51269,18 @@
    "level": 2,
    "stem": "Spot the error. A braking force of 2.5 kN brings a car of mass 1000 kg moving at 5 m/s to rest. A student calculates how long it takes.",
    "lines": [
-    "Size of the change in momentum = 1000 × 5",
-    "= 5000 kg m/s",
+    "p = m × v",
+    "Momentum before = 1000 × 5",
+    "Momentum before = 5000 kg m/s",
+    "Momentum after = 0, as the car ends at rest",
+    "Size of the change in momentum = 5000 − 0",
+    "Size of the change in momentum = 5000 kg m/s",
     "Force = change in momentum ÷ time",
     "2.5 = 5000 ÷ time",
     "Time = 5000 ÷ 2.5",
     "Time = 2000 s"
    ],
-   "wrong": 3,
+   "wrong": 7,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -51032,7 +51292,7 @@
      {
       "t": "5000 = 2500 ÷ time",
       "ok": false,
-      "why": "That swaps the force and the change in momentum. The force, 2500 N, is on its own, as in line 3."
+      "why": "That swaps the force and the change in momentum. The force, 2500 N, is on its own, as in line 7."
      },
      {
       "t": "250 = 5000 ÷ time",
@@ -51042,11 +51302,11 @@
      {
       "t": "5000 = 250 ÷ time",
       "ok": false,
-      "why": "Two slips: the force goes on its own, as in line 3, and 2.5 kN = 2500 N."
+      "why": "Two slips: the force goes on its own, as in line 7, and 2.5 kN = 2500 N."
      }
     ]
    },
-   "feedback": "Force in N: 2.5 kN = 2500 N.\n2500 = 5000 ÷ time\nTime = 5000 ÷ 2500\nTime = 2 s\nA sense check: 2000 s is over half an hour.",
+   "feedback": "The car ends at rest, so its momentum after is 0 and the size of the change in momentum is 5000 − 0 = 5000 kg m/s. Force in N: 2.5 kN = 2500 N.\n2500 = 5000 ÷ time\nTime = 5000 ÷ 2500\nTime = 2 s\nA sense check: 2000 s is over half an hour.",
    "key_terms": [
     "change in momentum",
     "force",
@@ -51058,8 +51318,8 @@
     "practice"
    ],
    "carried": [
-    4,
-    5
+    8,
+    9
    ],
    "source": "original",
    "route": "4PH1"
@@ -51076,12 +51336,13 @@
     "600 = (mv − mu) ÷ 0.002",
     "mv − mu = 600 × 0.002",
     "mv − mu = 1.2 kg m/s",
-    "p = m × v",
+    "mu = 0, as the ball starts at rest",
+    "mv = 1.2 kg m/s",
     "1.2 = 0.024 × v",
     "v = 1.2 × 0.024",
     "v = 0.0288 m/s"
    ],
-   "wrong": 6,
+   "wrong": 7,
    "fix": {
     "q": "What should that line say?",
     "options": [
@@ -51098,7 +51359,7 @@
      {
       "t": "v = 1.2 ÷ 24",
       "ok": false,
-      "why": "24 g = 0.024 kg, as in line 6. Use the mass in kg."
+      "why": "24 g = 0.024 kg, as in line 7. Use the mass in kg."
      },
      {
       "t": "v = 24 ÷ 1.2",
@@ -51107,7 +51368,7 @@
      }
     ]
    },
-   "feedback": "The ball starts at rest, so its momentum after is 1.2 kg m/s.\n1.2 = 0.024 × v\nv = 1.2 ÷ 0.024\nv = 50 m/s",
+   "feedback": "The ball starts at rest, so mu = 0 and its momentum after, mv, is 1.2 kg m/s.\n1.2 = 0.024 × v\nv = 1.2 ÷ 0.024\nv = 50 m/s",
    "key_terms": [
     "change in momentum",
     "velocity"
@@ -51118,7 +51379,7 @@
     "practice"
    ],
    "carried": [
-    7
+    8
    ],
    "not_with": [
     "S67-04"
