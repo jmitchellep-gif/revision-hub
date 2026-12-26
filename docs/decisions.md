@@ -151,7 +151,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | The exam figures file (`05_prototype_figures.zip`) | Every exam part that needs a diagram |
 | A check of the 20-keyword Electricity sample (`data/exam/keywords/electricity-sample-for-John.md`) | Key words for the other topics |
 | The recording of Sagan's Pale Blue Dot | The shutters moment |
-| Edits to the Welcome and "Why it's built this way" cards | Building that page |
+| Edits to the Welcome card, and to the About page's wording (built 26 Dec, `mockups/student/about.js`) | Final wording |
 | A check of the three draft quote sets (`docs/quote-sets.md`) | Building the sets |
 | Page numbers for excerpts marked Check or Located | Reward books |
 | Sheet access, pilot class and dates, mark sheet headings | The working website |

@@ -89,7 +89,7 @@ The marks are the same for every target grade. *Suggested:* with story mode off 
 | Confidence | The student's own ratings, in one place, with what each star covers |
 | My results | Confidence, quizzes and exam questions for each topic and skill |
 | Covered in school | Which topics the student has started or finished in class, with dates. It never changes a star. Make a test can use only what has been covered |
-| How it works | The marks, review gaps and grade rules, in the student's menu |
+| About | The one guide (John, 26 Dec), from the top bar: using the site and where everything is, why it's built this way, marks and grades (the old How it works page), and for teachers |
 | Tools | Calculator, equation sheet and specification, opening beside the work |
 
 A small Feedback button on the student pages, simulations and skill lessons sends a comment, and can name the exact question.

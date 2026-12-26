@@ -2,7 +2,7 @@
    Laptops: in the top bar, beside Tools. Phones have no room there, so it is in the Menu and the last line of the page. */
 (function () {
   'use strict';
-  var S = Stu, NAMES = { home: 'Home', topics: 'Topics', exams: 'Exam questions', labs: 'Labs', resources: 'Resources', how: 'How it works', skills: 'Skills', plan: 'Plan', galaxy: 'Galaxy', result: 'Your result', results: 'My results', map: 'Map', notes: 'Topic notes', cards: 'Flashcards', rate: 'Rate your confidence', diagnostic: 'Diagnostic test result' };
+  var S = Stu, NAMES = { home: 'Home', topics: 'Topics', exams: 'Exam questions', labs: 'Labs', resources: 'Resources', about: 'About', how: 'About: marks and grades', skills: 'Skills', plan: 'Plan', galaxy: 'Galaxy', result: 'Your result', results: 'My results', map: 'Map', notes: 'Topic notes', cards: 'Flashcards', rate: 'Rate your confidence', diagnostic: 'Diagnostic test result' };
   /** Which set of numbers is on screen, for a question that has several. */
   function version(s) {
     var it = LK_QUESTIONS[S.SLUGS[S.by[s.star].t]].items.filter(function (i) { return i.id === s.id; })[0], n = it && it.variants ? it.variants.length : 0;
@@ -28,9 +28,10 @@
   /** The bar is drawn afresh with every page. If a long name leaves no room for the word, the picture stays and the word shows on hover. */
   function place() {
     var me = document.querySelector('#bar .me'), nav = document.querySelector('#bar .nav'); if (!me || me.querySelector('[data-feedback]')) return;
-    me.insertAdjacentHTML('afterbegin', '<button class="who fbtop" data-feedback title="Feedback" aria-label="Feedback">' + ICON + '<span>Feedback</span></button>');
+    var ab = me.querySelector('.abt');
+    (ab || me).insertAdjacentHTML(ab ? 'afterend' : 'afterbegin', '<button class="who fbtop" data-feedback title="Feedback" aria-label="Feedback">' + ICON + '<span>Feedback</span></button>');
     if (nav) nav.insertAdjacentHTML('beforeend', '<button class="fbnav" data-feedback>Feedback</button>');     // the phone's Menu is a copy of this list
-    var b = me.firstChild; if (nav && nav.getBoundingClientRect().right + 8 > b.getBoundingClientRect().left) b.classList.add('tight');
+    var b = me.querySelector('.fbtop'); if (nav && nav.getBoundingClientRect().right + 8 > me.firstChild.getBoundingClientRect().left) b.classList.add('tight');
   }
   new MutationObserver(place).observe(document.getElementById('bar'), { childList: true }); place();
   addEventListener('resize', function () { var b = document.querySelector('.fbtop'); if (b) { b.remove(); var n = document.querySelector('.nav .fbnav'); if (n) n.remove(); place(); } });

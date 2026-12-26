@@ -45,7 +45,7 @@ const { chromium } = require('playwright'), assert = require('assert');
   r = await step('skill rating', () => ev(() => { const k = Object.keys(Dash.CORE)[0]; Dash.CORE[k].pts.forEach(q => { Stu.mine.skillRatings[q] = 2; }); Stu.save(); }), 1); assert.match(r[0].star, /^S1\./);
   r = await step('target grade', async () => { await f().click('[data-act=me]'); await f().click('.menu [data-act=target]'); await f().click('[data-grade="7"]'); await p.keyboard.press('Escape'); }, 1); assert.equal(r[0].what, 'Profile');
   r = await step('extra time', () => ev(() => Stu.setExtra(50)), 1);
-  await step('going round the site', async () => { for (const h of ['map', 'map/7', 'results', 'results/conf', 'results/exam', 'plan', 'plan/week', 'plan/goals', 'exams', 'resources', 'how', 'home']) { await ev(x => { location.hash = x; }, h); await W(250); } await f().goto(D); await home(); }, 0);
+  await step('going round the site', async () => { for (const h of ['map', 'map/7', 'results', 'results/conf', 'results/exam', 'plan', 'plan/week', 'plan/goals', 'exams', 'resources', 'about', 'about/why/6', 'how', 'about/teachers', 'home']) { await ev(x => { location.hash = x; }, h); await W(250); } await f().goto(D); await home(); }, 0);
   await wipe(); await again(); assert.deepEqual(await ev(() => [Stu.life().S52.level, Object.values(Stu.mine.skillRatings).every(x => x === 2), Stu.mine.target, Stu.extra()]), [4, true, 7, 50]); await same('after ratings'); ok('ratings, skill ratings, target grade and extra time are saved once and come back; looking round saves nothing');
 
   r = await step('lesson', () => ev(() => { Stu.mine.learned.S55 = Date.now(); Stu.save(); Stu.save(); }), 1); assert.deepEqual([r[0].what, r[0].star], ['Lesson', 'S55']);
