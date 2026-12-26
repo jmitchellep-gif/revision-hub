@@ -205,8 +205,8 @@ function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p
  else row=`<div class="skb">${HK.SK.map(k=>`<div><b>${k.v<50?HK.warn+" ":""}${k.v}%</b>${esc(k.n)}${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</div>`).join("")}</div>`;
  return tabs+`<div class="srow">${row}</div>`}
 function render(){const st=HK.story;if(!st){location.replace(LK_STUDENT.offURL());return}
- /* About (26 Dec): the dashboard's guide page, for the same student */
- const ABOUT=((window.LK_STUDENT&&(LK_STUDENT.planURL||LK_STUDENT.offURL&&LK_STUDENT.offURL()))||"../student/dashboard.html").replace(/#.*$/,"")+"#about";
+ /* About (26 Dec): the dashboard's guide page, for the same student; story=on shows its "Your rocket" part and a Home button back here */
+ const ABOUT=((window.LK_STUDENT&&(LK_STUDENT.planURL||LK_STUDENT.offURL&&LK_STUDENT.offURL()))||"../student/dashboard.html").replace(/#.*$/,"").replace(/^([^?]*)(\?|$)/,(m,a,q)=>a+"?story=on"+(q?"&":""))+"#about";
  document.getElementById("top").innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`${st?`<button class="pill" data-door="galaxy">${ic("map")}Galaxy</button><button class="pill" data-door="shelf">${ic("book")}Collection</button>`:`<button class="pill" data-hk="go" data-d="map">${ic("map")}${esc(HK.W("map"))}</button>`}<button class="pill" data-hkp-open>${ic("clock")}Plan</button><a class="pill ab" href="${esc(ABOUT)}" title="About" aria-label="About">${ic("info")}<span class="w">About</span></a><button class="pill" data-hk="tools">`);
  /* simpler Home (John 22 Dec, from the visual audit): progress first, one next step with its other options folded away,
     and at most two "Needs you" items that don't repeat the next step */
