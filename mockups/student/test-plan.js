@@ -50,13 +50,18 @@ window.TestPlan = (function () {
     var gaps = all.filter(function (b) { return b.length > 1 || !(L[b[0].star].stage || L[b[0].star].tries || L[b[0].star].tested); });
     var secure = all.filter(function (b) { return gaps.indexOf(b) < 0; }), at = {}, weak = {}; S.STARS.forEach(function (x, i) { at[x.id] = i; }); gaps.forEach(function (b) { weak[b[0].star] = 1; });
     /* ideas already tried and found weak first, then new ones in the order they are taught, because later ones build on earlier ones */
-    var isNew = function (b) { return !L[b[0].star].stage && !L[b[0].star].tries && !L[b[0].star].tested; }; gaps = gaps.filter(function (b) { return !isNew(b); }).concat(gaps.filter(isNew).sort(function (a, b) { return at[a[0].star] - at[b[0].star]; }));
+    var isNew = function (b) { return !L[b[0].star].stage && !L[b[0].star].tries && !L[b[0].star].tested; }; var round = function (b) { return T.topic ? 0 : PlanRules.group(b[0].star); };     // the whole course: big ideas first in every topic (rule 3)
+    gaps = gaps.filter(function (b) { return !isNew(b); }).concat(gaps.filter(isNew).sort(function (a, b) { return round(a) - round(b) || at[a[0].star] - at[b[0].star]; }));
     /* ideas to come back to: ones met once first, then the longest ago */
     var back = S.STARS.filter(function (x) { var l = L[x.id]; return (!T.topic || x.t === T.topic) && ok(x.id) && !weak[x.id] && l.tries && !l.full && !S.resting(x.id) && l.last < +K.midnight(); }).map(function (x) { return x.id; }).sort(function (a, b) { return (L[a].tries > 1) - (L[b].tries > 1) || L[a].last - L[b].last; });
     /* ideas tried before that aren't strong yet, or are due: each needs at least a review, a quiz or exam questions before the test */
     var known = S.STARS.filter(function (x) { var l = L[x.id]; return (!T.topic || x.t === T.topic) && ok(x.id) && !weak[x.id] && (l.stage || l.tries || l.tested) && (l.stage < 3 || l.fading) && !S.resting(x.id) && !(l.last >= +K.midnight()); }).map(function (x) { return x.id; });
     back = back.concat(known.filter(function (s) { return back.indexOf(s) < 0; }));
-    return { gaps: gaps, secure: secure, back: back, known: known, exam: K.examStars(T.topic).filter(ok), ok: ok, L: L,
+    /* exam questions go to ideas already tried, and to ones whose lesson is done. X.left: marks not tried yet; asked: when each idea last had exam questions */
+    var X = PlanRules.look(), exam = K.examStars(T.topic), asked = {}; S.STARS.forEach(function (x) { asked[x.id] = S.onStar(x.id).reduce(function (t, r) { return r.kind === 'Exam question' || r.kind === 'Topic review' ? Math.max(t, r.t) : t; }, 0); });
+    exam = exam.concat(S.STARS.filter(function (x) { return (!T.topic || x.t === T.topic) && S.mine.learned[x.id] && exam.indexOf(x.id) < 0 && !L[x.id].fading && !S.resting(x.id) && asked[x.id] < +K.midnight(); }).map(function (x) { return x.id; }));
+    var done = T.from ? PlanRules.spent(+K.fromIso(T.from), T.topic) : { all: 0, exam: 0 };
+    return { X: X, asked: asked, spent: done, gaps: gaps, secure: secure, back: back, known: known, exam: exam.filter(ok), ok: ok, L: L,
       tried: S.STARS.filter(function (x) { return (!T.topic || x.t === T.topic) && ok(x.id) && (L[x.id].stage || L[x.id].tries || L[x.id].tested); }).length, of: S.STARS.filter(function (x) { return (!T.topic || x.t === T.topic) && ok(x.id); }).length };
   }
   function sum(l) { return l.reduce(function (n, x) { return n + x.m; }, 0); }
@@ -94,8 +99,8 @@ window.TestPlan = (function () {
   function session(T, M, st, len, i, n, sit, marks, fix) {
     var end = len < FEW ? 0 : 3, room = len - end, seq = [], since = 0, breaks = len < 60 ? 0 : 1 + Math.floor((len - 60) / 40), now = !i, last = i === n - 1, brief = st.short, tight = last && !brief ? 0 : st.tight === 2 && i % 3 === 2 && !brief ? 1 : st.tight;
     function put(x) { seq.push(x); room -= x.m; since += x.m; if (/^(exam|paper)$/.test(x.k)) st.exam += x.m; (x.run && x.run.stars || x.ids || [x.star]).forEach(function (s) { if (s) st.seen[s] = 1; }); }
-    /* at least a quarter of the time so far goes on exam questions (rule 8, John, 26 Dec): these are the minutes still owed. The timed test counts. Today's session keeps the share by itself */
-    st.time = (st.time || 0) + len; st.exam = st.exam || 0;
+    /* at least a quarter of the time so far goes on exam questions (rule 8, John, 26 Dec): these are the minutes still owed. The timed test counts. What has been done since the plan began counts too */
+    st.time += len;
     function owed() { return Math.max(0, Math.ceil(PlanRules.R.examTest * st.time - st.exam)); }
     function hold() { var n = owed(); return n < 8 || !weakest() ? 0 : Math.min(n, room); }
     function unseen() { return st.cover ? M.known.filter(function (s) { return !st.seen[s]; }) : []; }
@@ -105,9 +110,9 @@ window.TestPlan = (function () {
         rest(); if (sum(b) > room) return null; b.forEach(put); st.used[s] = 1; if (sit >= 0 && i > sit) st.late++; st.met.unshift({ s: s, i: i }); return s; }
       return null;
     }
-    function unused(s) { return Math.floor(K.marksOn(s) * K.perMark()) - (st.spent[s] || 0); }     // minutes of exam questions on this idea not planned yet
+    function unused(s) { return Math.floor(M.X[s].left * K.perMark()) - (st.spent[s] || 0); }     // minutes of exam questions on this idea not planned yet
     function exams(s, most, why) { if (!s || room < 8 || unused(s) < 4 || st.ex[s] === i) return false; rest(); if (room < 8) return false; var x = K.exam(s, Math.min(most, room, 15, unused(s))); if (why) { x.why = why; x.fix = 1; } put(x); st.ex[s] = i; st.spent[s] = (st.spent[s] || 0) + x.m; return true; }
-    function weakest() { var l = M.exam.concat(Object.keys(st.used)).filter(function (s, j, a) { return a.indexOf(s) === j && unused(s) >= 4 && st.ex[s] !== i; }); return l.sort(function (a, b) { return (st.ex[a] == null ? -1 : st.ex[a]) - (st.ex[b] == null ? -1 : st.ex[b]); })[0]; }
+    function weakest() { var l = M.exam.concat(Object.keys(st.used)).filter(function (s, j, a) { return a.indexOf(s) === j && unused(s) >= 4 && st.ex[s] !== i; }); return l.sort(function (a, b) { return (st.ex[a] == null ? -1 : st.ex[a]) - (st.ex[b] == null ? -1 : st.ex[b]) || M.asked[a] - M.asked[b]; })[0]; }
     function checks() { for (var j = 0; j < M.secure.length; j++) { var b = M.secure[j]; if (!st.used[b[0].star] && sum(b) <= room) { rest(); if (sum(b) > room) return false; put(b[0]); st.used[b[0].star] = 1; return true; } } return false; }
 
     /* nothing known about the topic yet: its diagnostic test finds the gaps */
@@ -149,7 +154,7 @@ window.TestPlan = (function () {
   }
   /** Every session laid out, and the ideas none of them comes to: gaps first, then ones tried before. */
   function lay(T, M, l, sit, marks, out, tight, short, cover) {
-    var st = { late: 0, used: {}, seen: {}, out: out, short: short, cover: cover, met: M.back.map(function (s) { return { s: s, i: -1 }; }), ex: {}, spent: {}, tight: tight }, fix = fixing(T, l, sit);
+    var st = { time: PlanRules.R.real * M.spent.all, exam: M.spent.exam, late: 0, used: {}, seen: {}, out: out, short: short, cover: cover, met: M.back.map(function (s) { return { s: s, i: -1 }; }), ex: {}, spent: {}, tight: tight }, fix = fixing(T, l, sit);
     l.forEach(function (x, i) { x.seq = session(T, M, st, x.m, i, l.length, sit, marks, fix); });
     M.late = st.late; return M.gaps.map(function (b) { return b[0].star; }).filter(function (s) { return !st.used[s] && !(short && short[s] === null); }).concat(M.known.filter(function (s) { return !st.seen[s]; }));
   }
