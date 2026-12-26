@@ -43,7 +43,7 @@ window.TopicSpace = (function () {
   function exams(t, k) { var c = ((window.COSMOS_EXAM_INDEX || {})[t] || {})[k]; return c ? c[LK_ROUTE === '4SD0' ? 1 : 0] : 0; }
   function paper(t, what) { return { href: S.examUrl(S.starsOf(t)[0].id).replace(/#.*$/, '#go/' + what), away: true }; }
   /** The timed topic review: one question on each specification point, then about as many exam marks, at the real exam's rate. */
-  function reviewMins(t) { return Math.round(S.paperMins(2 * S.starsOf(t).reduce(function (n, s) { return n + s.pts.length; }, 0)) / 5) * 5; }
+  function reviewMins() { return Math.round(S.paperMins(36) / 5) * 5; }     // every topic review is 36 marks (the exam pages' COSMOS_REVIEW_MARKS)
 
   /** A quick check, five questions on each of up to three key ideas that have had their check (John, 24 Dec): due ones first, then the weakest. Every one of
       them can change (his rule: everything has an outcome). On a topic not started it is the diagnostic test. but: a key idea already offered on its own. */
@@ -74,7 +74,7 @@ window.TopicSpace = (function () {
     var notes = window.COSMOS_NOTES && COSMOS_NOTES[t], lab = S.LABS.filter(function (l) { return l.t === t; })[0], done = Diagnostic.button(t);
     return (n.tile === k ? item(n.name, n.note, n.go, 'gold') : '') + ({
       learn: function () { return notes ? item('Topic notes', 'With a mind map', { href: '#notes/' + t }) + item('Flashcards', '', { href: '#cards/' + t }) : ''; },
-      quiz: function () { var q = quick(t, n.star); return q + item('Topic review', 'Timed, ' + reviewMins(t) + ' min', { href: S.reviewUrl(t), away: true }) + (/#diagnostic/.test(done) ? item('Diagnostic result', '', { href: '#diagnostic/' + t }) : /data-act="diagnostic/.test(q) ? '' : placed(t)); },
+      quiz: function () { var q = quick(t, n.star); return q + item('Topic review', 'Timed, ' + reviewMins() + ' min', { href: S.reviewUrl(t), away: true }) + (/#diagnostic/.test(done) ? item('Diagnostic result', '', { href: '#diagnostic/' + t }) : /data-act="diagnostic/.test(q) ? '' : placed(t)); },
       exam: function () { return (n.tile === 'exam' ? '' : item('All questions', count(all(t), 'question'), paper(t, 'all'))) + item('Make a test', '15 to 60 marks', { href: '#exams/test/' + t }); },
       lab: function () { return lab ? item(lab.n, '', { href: '../lightkeeper/sims/' + lab.f + '?route=' + LK_ROUTE }) : item('Under construction', '', 'none'); }
     })[k]();

@@ -15,3 +15,4 @@
 @media(min-width:901px){.h-card:first-child{display:flex;flex-direction:column}.h-card:first-child .h-sc i{height:40px}.h-card:first-child h3{margin-top:auto}.h-card:first-child h2+h3{margin-top:4px}.h-card:first-child .h-no{margin-top:auto}}
 @media(max-width:900px){.h-two{grid-template-columns:minmax(0,1fr)}.h-card{padding:12px 14px 16px}.h-gp{grid-template-columns:repeat(4,1fr);row-gap:10px}.h-gp:before{display:none}.h-sc{gap:3px}.h-ot{grid-template-columns:1fr!important;gap:6px}.h-card h3 span{display:block;margin:0;line-height:22px}}
 @media(max-width:500px){.h-cts{grid-template-columns:1fr}}
+.h-wide{grid-column:1/-1;padding-bottom:16px}.h-3{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:26px}@media(max-width:900px){.h-3{grid-template-columns:minmax(0,1fr);gap:6px}}

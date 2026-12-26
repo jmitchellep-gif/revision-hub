@@ -83,8 +83,8 @@ window.Plan = (function () {
   }
 
   /* ---- today's session ---- */
-  var KIND = { check: ['Check'], review: ['Review'], mixed: ['Review'], learn: ['Learn'], improve: ['Improve'], practise: ['Practise'], diagnostic: ['Diagnostic'], rate: ['Rate'], exam: ['Exam questions'], lab: [window.Resources || window.COSMOS_DASHBOARD ? 'Simulation' : 'Lab'], rest: ['Break'], end: ['Finish'], paper: ['Timed test'] };
-  if (window.COSMOS_DASHBOARD) { KIND.exam = ['Exam questions and review']; KIND.end = ['Review confidence']; KIND.diagnostic = ['Diagnostic test']; KIND.check = ['Quiz']; }     // the same words as Home
+  var KIND = { check: ['Check'], review: ['Review'], mixed: ['Review'], learn: ['Learn'], improve: ['Improve'], practise: ['Practise'], diagnostic: ['Diagnostic'], rate: ['Rate'], exam: ['Exam questions'], lab: [window.Resources || window.COSMOS_DASHBOARD ? 'Simulation' : 'Lab'], rest: ['Break'], end: ['Finish'], paper: ['Timed test'], set: ['Exam questions'] };
+  if (window.COSMOS_DASHBOARD) { KIND.exam = KIND.set = ['Exam questions and review']; KIND.end = ['Review confidence']; KIND.diagnostic = ['Diagnostic test']; KIND.check = ['Quiz']; }     // the same words as Home
   /** A step's kind in words. A simulation on one key idea ends with that idea's quiz, so it says so; and a lesson done again after a low score is not a new one. */
   function kind(s) { return s.again ? 'Go back over' : NEW && s.k === 'lab' && s.star ? 'Simulation and quiz' : KIND[s.k][0]; }
   function tested(k) { return k === 'check' || k === 'review' || k === 'mixed'; }
@@ -193,6 +193,7 @@ window.Plan = (function () {
   /** t: a topic to plan for, if not the one kept. */
   function build(len, t) {
     if (t == null) t = topicNow(); var T = NEW && window.TestPlan && TestPlan.current(); if (T && T.topic === t && (t || following())) return TestPlan.build(T, len);
+    if (window.PlanRules) return PlanRules.build(len, t);     // the rules of 26 Dec: what follows is the older planner page's
     var near = soon(), end = NEW ? (len < 30 ? 0 : 3) : len < 30 ? 2 : len < 50 ? 3 : 4, room = len - end, seq = [], used = {}, since = 0, breaks = NEW ? (len < 60 ? 0 : 1 + Math.floor((len - 60) / 40)) : len < 50 ? 0 : Math.floor(len / 40);
     if (near && near.t && !t) t = near.t; else if (near && near.t && near.t !== t) near = null; if (near && examStars(t).length < 2) near = null;     // nothing much started here: learn it first; a test on another topic doesn't change a topic the student has picked
     function put(x) { seq.push(x); room -= x.m; since += x.m; (x.run && x.run.stars || [x.star]).forEach(function (s) { if (s) used[s] = 1; }); }
@@ -249,7 +250,7 @@ window.Plan = (function () {
   /** Keep a whole new version of today's plan, from the dashboard's Edit plan. */
   function keep(seq, say, t) { keep1(say); if (t != null && t !== topicNow()) putTopic(t); S.mine.own = { day: iso(midnight()), len: length(), n: S.mine.results.length, t: topicNow(), at: Date.now(), seq: tidy(seq) }; S.save(); redraw(); toast(say, true); }
   /** A step in words, for the one line that says what changed. */
-  function said(s) { return s.again ? 'going back over ' + s.name : s.k === 'rest' ? 'the break' : ({ check: 'the quiz on ', review: 'the review of ', mixed: 'the review of ', learn: 'the lesson on ', improve: 'work on ', paper: 'the timed test, ', practise: 'practice on ', rate: 'rating ', diagnostic: 'the diagnostic test on ', lab: s.star ? 'the simulation and quiz on ' : 'the ', exam: 'exam questions on ' }[s.k] || '') + s.name; }
+  function said(s) { return s.again ? 'going back over ' + s.name : s.k === 'rest' ? 'the break' : ({ check: 'the quiz on ', review: 'the review of ', mixed: 'the review of ', learn: 'the lesson on ', improve: 'work on ', paper: 'the timed test, ', set: 'the ', practise: 'practice on ', rate: 'rating ', diagnostic: 'the diagnostic test on ', lab: s.star ? 'the simulation and quiz on ' : 'the ', exam: 'exam questions on ' }[s.k] || '') + s.name; }
   function total(seq) { return seq.reduce(function (n, s) { return n + s.m; }, 0); }
   /** Change today's plan. Breaks that no longer sit between two steps go. */
   function edit(say, fn) {
@@ -278,12 +279,13 @@ window.Plan = (function () {
   }
   /** Why this order, saying only what is true of this session. */
   function reasons(seq) {
-    var out = [], near = soon(), ex = seq.filter(function (s) { return s.k === 'exam'; }), T = topicNow();
+    var out = [], near = soon(), ex = seq.filter(function (s) { return s.k === 'exam' || NEW && /^(set|paper)$/.test(s.k); }), T = topicNow();
     function pair(k) { return seq.some(function (s, i) { return s.k === k && (seq[i + 1].k === 'check' || seq[i + 1].k === 'lab') && seq[i + 1].star === s.star; }); }
     if (near && 2 * total(ex) > total(seq) && (!near.t || !T || T === near.t)) out.push('Your ' + near.name + ' is on ' + day(fromIso(near.d)) + ', so exam questions get the most time.');
     if (/mixed|review/.test(seq[0].k)) out.push('Remembering something from before is a good way to start, and it keeps it in your memory.');
     if (pair('learn')) out.push('A quiz straight after a lesson shows what you understood.');
-    if (ex.some(function (e) { return seq.slice(0, seq.indexOf(e)).some(function (s) { return s.star === e.star; }); })) out.push('Exam questions on the same idea show whether you can use it.');
+    if (window.PlanRules && !T && !following()) { if (seq.some(function (s) { return s.k === 'learn' && s.star && !s.lost && PlanRules.group(s.star) === 1; })) out.push('New key ideas start with the ones worth most exam marks.'); if (PlanRules.taught().length) out.push('Key ideas you haven\'t covered in school yet are left until later.'); }
+    if (ex.some(function (e) { return e.star && seq.slice(0, seq.indexOf(e)).some(function (s) { return s.star === e.star; }); })) out.push('Exam questions on the same idea show whether you can use it.');
     if (seq.some(function (s) { return s.k === 'rest'; })) out.push('A short break helps you concentrate.');
     return out.length ? out : [isOwn() ? 'You chose this order.' : 'The step that helps you most comes first.'];
   }
@@ -474,12 +476,18 @@ window.Plan = (function () {
   }
 
   /* ---- exams and goals ---- */
+  function share(n) { return n < 95 ? 'about <b>' + n + '%</b>' : '<b>almost all</b>'; }
+  /** What the weekly physics goal would cover by the exam, and what another hour would do (rule 12). An estimate, and it says so. */
+  function outlook(m) {
+    var a = NEW && window.PlanRules && PlanRules.forecast(m); if (!a) return ''; var b = PlanRules.forecast(m + 60), e = S.examPapers().filter(function (x) { return /P$/.test(x.id) && x.date >= iso(midnight()); })[0];
+    return '<p class="why otl">' + dur(m) + ' of physics a week should cover key ideas worth ' + share(a.pct) + ' of the exam marks by ' + day(fromIso(e.date)) + (a.pct < 95 && b.pct > a.pct ? '. Another hour a week: ' + share(b.pct) : '') + '</p>';
+  }
   function goals() {
     var p = P(), ts = NEW && window.TestPlan ? S.tests().filter(function (T) { return T.days >= 0; }) : [], ex = p.exams.concat(ts.map(function (T) { return { id: T.id, d: T.date, test: T }; })).sort(byDate), pages = Math.max(1, Math.ceil(ex.length / EXAMS)); exPage = Math.min(exPage, pages - 1);
     var sum = 0, free = 0; Object.keys(p.goals).forEach(function (k) { sum += p.goals[k]; }); p.free.forEach(function (l) { l.forEach(function (r) { free += r[1] - r[0]; }); });
     var more = sum - free, rest = SUBJ.filter(function (s) { return p.goals[s[0]] == null; });
     return '<div class="al"><div><h1><b>' + dur(sum) + '</b> of goals, ' + dur(free) + ' free</h1><span class="trk"><i style="width:' + Math.min(100, free ? 100 * sum / free : sum ? 100 : 0) + '%"></i></span></div><p' + (more > 0 ? ' class="over"' : '') + '>' + (more > 0 ? dur(more) + ' more than your free time' : dur(-more) + ' to spare') + '</p>' + backs() + '</div>' +
-      '<div class="g3"><section><div class="gh"><h2>My exams</h2>' + (NEW && window.TestPlan ? '<button class="line" data-test="open">' + I('plus') + 'Test</button>' : '<span>' + ex.length + (ex.length === 1 ? ' paper' : ' papers') + '</span>') + '<button class="line" data-pl="exam">' + I('plus') + (NEW && window.TestPlan ? 'Exam' : 'Add') + '</button></div>' + (ex.length ? '<ul>' + ex.slice(exPage * EXAMS, (exPage + 1) * EXAMS).map(function (e) { if (e.test) return '<li><button class="grw" data-test="open" data-id="' + e.id + '"><b>' + esc(TestPlan.name(e.test)) + '</b><span>' + day(fromIso(e.d)) + '</span></button></li>'; return '<li><button class="grw" data-pl="exam" data-id="' + e.id + '"><b>' + esc(paper(e)) + '</b><span>' + day(fromIso(e.d)) + '</span></button></li>'; }).join('') + '</ul>' : '<p class="why">' + (S.examYear() ? 'No dates added for summer ' + S.examYear() + ' yet' : 'No exams added') + '</p>') +
+      '<div class="g3"><section><div class="gh"><h2>My exams</h2>' + (NEW && window.TestPlan ? '<button class="line" data-test="open">' + I('plus') + 'Test</button>' : '<span>' + ex.length + (ex.length === 1 ? ' paper' : ' papers') + '</span>') + '<button class="line" data-pl="exam">' + I('plus') + (NEW && window.TestPlan ? 'Exam' : 'Add') + '</button></div>' + (ex.length ? '<ul>' + ex.slice(exPage * EXAMS, (exPage + 1) * EXAMS).map(function (e) { if (e.test) return '<li><button class="grw" data-test="open" data-id="' + e.id + '"><b>' + esc(TestPlan.name(e.test)) + '</b><span>' + day(fromIso(e.d)) + '</span></button></li>'; return '<li><button class="grw" data-pl="exam" data-id="' + e.id + '"><b>' + esc(paper(e)) + '</b><span>' + day(fromIso(e.d)) + '</span></button></li>'; }).join('') + '</ul>' : '<p class="why">' + (S.examYear() ? 'No dates added for summer ' + S.examYear() + ' yet' : 'No exams added') + '</p>') + outlook(p.goals.phys) +
         '<div class="gf">' + (pages > 1 ? pager('expage', exPage, pages, exPage * EXAMS + 1 + '–' + Math.min(ex.length, (exPage + 1) * EXAMS) + ' of ' + ex.length) : '<span></span>') + (NEW && !firstExam() ? '<button class="quiet" data-act="examyear">' + (S.examYear() ? 'Summer ' + S.examYear() : 'Exam year') + '</button>' : '') + (firstExam() ? '<button class="quiet" data-pl="stages">Revision stages' + I('go') + '</button>' : '') + '</div></section>' +
       '<section><div class="gh"><h2>When I\'m free</h2></div><ul>' + DAYS.map(function (d, i) { return '<li class="grw"><b>' + d + '</b><span class="tms">' + p.free[i].map(function (r, j) { return '<button class="ed" data-pl="free" data-d="' + i + '" data-n="' + j + '">' + hm(r[0]) + '–' + hm(r[1]) + '</button>'; }).join('') + '<button class="pl" data-pl="free" data-d="' + i + '" aria-label="Add a time on ' + d + '">' + I('plus') + '</button></span></li>'; }).join('') + '</ul></section>' +
       '<section><div class="gh"><h2>Weekly goals</h2></div><ul>' + SUBJ.filter(function (s) { return p.goals[s[0]] != null; }).map(function (s) { var g = p.goals[s[0]]; return '<li class="grw"><b>' + s[1] + '</b><span class="stp"><button data-pl="goal" data-k="' + s[0] + '" data-n="-15" aria-label="15 minutes less ' + s[1] + '"' + (g ? '' : ' disabled') + '>' + I('minus') + '</button><input data-goal="' + s[0] + '" value="' + dur(g) + '" aria-label="' + s[1] + ' hours a week"><button data-pl="goal" data-k="' + s[0] + '" data-n="15" aria-label="15 minutes more ' + s[1] + '">' + I('plus') + '</button></span></li>'; }).join('') + '</ul>' + (rest.length ? '<div class="gf"><button class="quiet" data-pl="subject">' + I('plus') + 'Add subject</button></div>' : '') + '</section></div>';
@@ -625,6 +633,6 @@ window.Plan = (function () {
     fn(P()); S.mine.away = null; S.mine.own = null; if (topic !== undefined && !following()) S.mine.topic = topic; else if (following() && S.mine.topic) S.mine.topic = 0;
     TestPlan.tell(); S.save(); redraw(); toast(say, true);
   }
-  var kit = { item: item, perMark: perMark, DAYS: DAYS, P: P, iso: iso, fromIso: fromIso, midnight: midnight, plus: plus, day: day, dur: dur, blocksFor: blocksFor, examStars: examStars, exam: exam, reviews: reviews, diagnostic: diagnostic, marksOn: marksOn, changeTests: changeTests, remember: remember };     // for test-plan.js
+  var kit = { lost: lost, technique: technique, coreStep: coreStep, item: item, perMark: perMark, DAYS: DAYS, P: P, iso: iso, fromIso: fromIso, midnight: midnight, plus: plus, day: day, dur: dur, blocksFor: blocksFor, examStars: examStars, exam: exam, reviews: reviews, diagnostic: diagnostic, marksOn: marksOn, changeTests: changeTests, remember: remember };     // for test-plan.js
   return { kind: kind, labScore: labScore, kit: kit, following: following, lately: lately, rated: rated, draw: draw, after: after, stopped: stopped, next: next, go: go, skipTest: skipTest, newYear: newYear, live: live, choosing: choosing, build: build, plan: plan, isOwn: isOwn, keep: keep, length: length, blank: blank, topic: topicNow, setTopic: setTopic, size: size, marksOn: marksOn, perMark: perMark, others: others, swapIn: swapIn };
 })();

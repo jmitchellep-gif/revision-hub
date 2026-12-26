@@ -262,7 +262,7 @@ window.Pages = (function () {
     if (d.rate) { var k = S.by[d.key]; if (k) k.pts.forEach(function (p) { S.mine.ratings[p] = +d.rate; }); else (window.Dash ? Dash.CORE[d.key].pts : [d.key]).forEach(function (p) { S.mine.skillRatings[p] = +d.rate; }); S.save(); if (k) try { localStorage.setItem('lk-rate5', JSON.stringify(S.mine.ratings)); } catch (z) {}
       b.closest('.rate').querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-checked', o === b); }); return; }
     if (d.step) { S.mine.open = { star: d.star, step: b.getAttribute('aria-expanded') === 'true' ? '' : d.step }; S.save(); draw(); var f = document.querySelector('[data-step=' + d.step + ']'); if (f) f.focus({ preventScroll: true }); return; }
-    if (d.grade) { if (S.mine.target) targetPop(+d.grade); else { S.mine.target = +d.grade; S.save(); targetPop(); } return; }
+    if (d.grade) { var f2 = first; if (S.mine.target) targetPop(+d.grade); else { S.mine.target = +d.grade; S.save(); targetPop(); } first = f2; return; }
     if (d.year) { var f1 = first; S.setExamYear(+d.year); if (window.Plan && Plan.newYear) Plan.newYear(); yearPop(); first = f1; return; }
     if (d.extra) { if (d.extra !== 'other') S.setExtra(+d.extra); extraPop(d.extra === 'other'); return; }
     if (d.who) { S.setWho(d.who); return again('#home'); }
@@ -273,14 +273,17 @@ window.Pages = (function () {
     if (act === 'diagnostic') Diagnostic.ask(+d.t);
     if (act === 'diagnostic-go') Run.start({ type: 'diagnostic', t: +d.t });
     if (act === 'nav') menu(b, $('.nav').innerHTML);
-    if (act === 'target') targetPop();
+    if (act === 'target') { first = false; targetPop(); }
     if (act === 'target-set') { S.mine.target = +d.g; S.save(); shutDraw(); return; }
     if (act === 'examyear') { first = false; yearPop(); }
     if (act === 'extra') extraPop();
     if (act === 'results') resultsPop(d.star);
     if (act === 'story') { S.setStory(!S.story()); again(location.hash); }
     if (act === 'reset') { S.reset(); again('#home'); }
-    if (act === 'shut' && first) { first = false; if (!S.mine.target) return targetPop(); }
+    if (act === 'shut' && first) {     // the target grade next, then what has been covered in school, which decides the new ideas in a plan (rule 9)
+      if (first === true && !S.mine.target) { targetPop(); first = 2; return; } first = false;
+      if (window.StudentSchool && !StudentSchool.covered().topics.length) { shut(); location.hash = '#school'; return; }
+    }
     if (act === 'shut' && (!$('#xtp') || extraTyped(true))) shutDraw();
     if (act === 'fold') { var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.parentNode.classList.toggle('open', o); }
   });
