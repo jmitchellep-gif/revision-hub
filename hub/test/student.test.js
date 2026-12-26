@@ -69,7 +69,7 @@ const { chromium } = require('playwright'), assert = require('assert');
   /* questions to come back to: sent when something changes, not each time the list is written */
   const F0 = { part: 'IG-PH-1P-2001-Q3ciii', star: 'S51', by: 'student', t: Date.now(), who: 'hub', got: 1, of: 4, done: null }, fl = l => ev(x => localStorage.setItem('lk-flags', JSON.stringify(x)), l);
   r = await step('flagged', () => fl([F0]), 1); assert.equal(r[0].what, 'Come back to'); await step('written again', () => fl([F0]), 0); await step('cleared', () => fl([{ ...F0, done: F0.t + 5 }]), 1);
-  await ev(() => { Stu.mine.noTest = { 2: 5 }; Stu.save(); }); await f().goto(D); await home(); await W(1500); await wipe(); await again(); assert.deepEqual(await ev(() => JSON.parse(localStorage.getItem('lk-flags')).filter(x => x.part === 'IG-PH-1P-2001-Q3ciii')), [{ ...F0, done: F0.t + 5 }]); assert.deepEqual(await ev(() => Stu.mine.noTest), { 2: 5 }); ok('questions to come back to, and a skipped diagnostic test, come back');
+  await ev(() => { Stu.mine.noTest = { 2: 5 }; Stu.mine.confLog = { '2026-12-26': { 3: 3.4, 7: 2 } }; Stu.save(); }); await f().goto(D); await home(); await W(1500); await wipe(); await again(); assert.deepEqual(await ev(() => JSON.parse(localStorage.getItem('lk-flags')).filter(x => x.part === 'IG-PH-1P-2001-Q3ciii')), [{ ...F0, done: F0.t + 5 }]); assert.deepEqual(await ev(() => [Stu.mine.noTest, Stu.mine.confLog]), [{ 2: 5 }, { '2026-12-26': { 3: 3.4, 7: 2 } }]); ok('questions to come back to, and a skipped diagnostic test, come back');
   /* the year of their exams: an exam date in the Sheet that is in another year isn't theirs */
   const yr = y => ev(y => { const p = JSON.parse(localStorage.getItem('lk-profile')); p.examYear = y; localStorage.setItem('lk-profile', JSON.stringify(p)); return COSMOS_HUB.read().student; }, y), due = Date.UTC(2027, 4, 25);
   assert.equal(await ev(() => Stu.base.examYear), null); r = await step('exam year', () => yr(2029), 1); assert.equal(r[0].what, 'Profile'); await wipe(); await again(); assert.equal(await ev(() => Stu.base.examYear), 2029);
@@ -108,7 +108,7 @@ const { chromium } = require('playwright'), assert = require('assert');
   await ev(() => Run.start({ type: 'check', star: 'S57' })); await f().waitForSelector('.card .act'); await take(true); await W(300); assert.equal(await ev(() => Stu.onStar('S57').pop().of), half[2]); assert.equal((await kept()).length, 1); ok('the planner and a half-finished quiz come back, and the quiz can be finished');
 
   /* covered in school (John, 25 Dec): kept with the planner; a date or key idea that can't be right is not taken */
-  const school = { 2: { from: '2026-09-01', to: '2026-10-20' }, 3: { from: '2026-11-03', ideas: { S22: '2026-11-05' } }, 5: { none: '2026-12-26' } };
+  const school = { 2: { from: '2026-09-01', to: '2026-10-20' }, 3: { from: '2026-11-03', ideas: { S22: '2026-11-05' }, not: { S24: '2026-12-26' } }, 5: { none: '2026-12-26' } };
   await step('covered in school', async () => { await ev(x => { Stu.mine.school = x; Stu.save(); }, school); await f().goto(S + 'hub/start.html'); await W(1500); }, 0);
   await wipe(); await again(); assert.deepEqual(await ev(() => Stu.mine.school), school); assert.deepEqual(await ev(() => StudentSchool.covered().topics), [2, 3]); await same('after covered in school'); assert.equal((await kept()).length, 1); ok('what has been covered in school comes back, and changes no star');
 

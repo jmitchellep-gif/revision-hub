@@ -67,10 +67,10 @@
   /* ---- the rocket's 15 parts (rocket-parts.js: John, 26 Dec): shown by saved work, or by what a page said was done (LK_STUDENT.used) ---- */
   var PART = {}; (window.LK_PARTS || []).forEach(function (p) { PART[p.key] = p.id; }); var ALL = Object.keys(PART).map(function (k) { return PART[k]; });
   var mine = Object.assign({}, H.json('cs-hub', {}), H.json('cs-kept', {})), SCHOOL = mine.school || {}, waits = {};
-  /* what is still to rate: nothing in a topic school hasn't started, and only what school has done in one it has (as StudentSchool.rated); every key idea where the student hasn't said */
-  function toRate(s) { var e = SCHOOL[s.t]; return D.state[s.id].level == null && !(e && (e.none || e.to === undefined && !(e.ideas || {})[s.id])); }
+  /* what is still to rate: nothing in a topic school hasn't started, and in one under way nothing the student has ticked as not learnt yet (as StudentSchool.rated) */
+  function toRate(s) { var e = SCHOOL[s.t]; return D.state[s.id].level == null && !(e && (e.none || e.to === undefined && (e.not || {})[s.id])); }
   var unrated = D.stars.filter(toRate).length;
-  D.stars.forEach(function (s) { var e = SCHOOL[s.t]; waits[s.t] = waits[s.t] || toRate(s) || !!e && !e.none && e.to === undefined && !Object.keys(e.ideas || {}).length; });
+  D.stars.forEach(function (s) { waits[s.t] = waits[s.t] || toRate(s); });
   function some(l, f) { return l.some(f); }
   var done = { profile: D.target, rate1: some(Object.keys(waits), function (t) { return !waits[t]; }), learn: H.json('lk-learned', []).length, star: C.lit, skill: D.core.results.length, exam: exam.length,
     long: some(own, function (r) { return r.kind === 'Exam question' ? r.of >= 5 : some(r.parts || [], function (p) { return p[2] >= 5; }); }), fix: some(H.json('lk-lost', []), function (x) { return x.fix === 'done'; }),
