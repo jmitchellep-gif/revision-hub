@@ -37,7 +37,7 @@ The class page John approved on 26 Dec, and the student page that goes with it (
 
 ## What is saved
 
-One row per event in `CosmosLog`, never changed or deleted: confidence ratings (per spec point), Star checks, simulation quizzes, the diagnostic test, exam questions (mark and who marked it), topic reviews, target grade, extra time and Story mode. Written answers are not saved. Teacher-marked exams are read from the `Exams`, `ExamQuestions` and `ExamMarks` tabs.
+One row per event in `CosmosLog`, never changed or deleted: confidence ratings (per spec point), Star checks, simulation quizzes, the diagnostic test, exam questions (mark and who marked it), topic reviews, target grade, extra time and Story mode. Written exam answers have a tab of their own once the later update is in ("Written answers", below). Teacher-marked exams are read from the `Exams`, `ExamQuestions` and `ExamMarks` tabs.
 
 **Dated history** (John, 23 Dec: "we might at some point choose to look at progress over time"). Nothing is overwritten. Each result, confidence rating, target grade change and test date is its own row with **Done at**, so progress can be worked out later, though no page shows it yet. The option chosen or number typed is kept too (**Answers**, below).
 
