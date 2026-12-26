@@ -1,6 +1,6 @@
 # Brief: make Cosmos feel like one website
 
-From Claude, Sat 26 Dec 2026, for John. **ChatGPT and Gemini each get this same brief and the same pictures,** and neither sees the other's designs until both are in. John then picks the best, or the best parts of each. Nothing is built before he has.
+From Claude, Sat 26 Dec 2026, for John. **ChatGPT and Gemini get the same task, words and sizes,** and neither sees the other's designs until both are in. John then picks the best, or the best parts of each. Nothing is built before he has.
 
 If you can't open the links, John will attach the pictures. Everything else you need is on this page.
 
@@ -25,11 +25,11 @@ An outside reviewer said on 26 Dec that it "feels like three websites":
 2. **Then be extremely critical of our pages and our thinking.** You don't have to find a compromise. If your idea is better, it replaces ours.
 3. **Use the exact words, numbers and sizes given below,** so that the two sets of designs can be compared fairly.
 
-## Send back: five pictures and one page of notes
+## Send back: one HTML file with five screens, and one page of notes
 
-Pictures A to D at 1280 x 700 (or exactly double), at true scale with readable text. E can be any wide size.
+**One complete HTML file,** with its CSS inside it and nothing loaded from elsewhere except the two fonts from Google Fonts. Show the five screens one under another. A to D are exactly 1280 x 700 each. E is 1280 wide and as tall as it needs. Claude takes the pictures for John from both files in the same way. It only has to look right: no working buttons needed.
 
-| | Picture | Must show |
+| | Screen | Must show |
 | --- | --- | --- |
 | **A** | Quiz question, before answering | The one quiz design for the whole website. Option C is selected but not yet checked |
 | **B** | The same question, just marked wrong | The right answer, the student's answer and the reason, without anything jumping |
@@ -61,7 +61,7 @@ After John chooses, round 2 covers the phone pages, the other question types and
 - Reason: "The same current enters and leaves the LED. The resistor makes that current smaller. Adding resistance makes the current smaller. A series resistor keeps the current through an LED low enough not to damage it."
 - Key terms: resistance, current.
 
-**C and D.** Heading: "Jan 2020 Paper 1P, Question 3(c)(iii)", 3 marks, question 1 of 36 on this idea. The circuit is [picture 12](2026-12-26-look-and-feel-claude/12-circuit-for-c-and-d.png): place it in your design unchanged, captioned "Diagram 1", and don't redraw it.
+**C and D.** Heading: "Jan 2020 Paper 1P, Question 3(c)(iii)", 3 marks, question 1 of 36 on this idea. The circuit is [picture 12](2026-12-26-look-and-feel-claude/12-circuit-for-c-and-d.png): use `<img src="12-circuit-for-c-and-d.png">` (931 x 625, any size in that shape), captioned "Diagram 1", and don't redraw it.
 
 > This question is about electric circuits. Diagram 1 shows an electric circuit with two resistors, R and S. Some of the values of the current are also shown.
 >
@@ -122,5 +122,4 @@ After John chooses, round 2 covers the phone pages, the other question types and
 ## Sending back
 
 - **ChatGPT:** push to `design-collaboration/briefs/2026-12-26-look-and-feel-chatgpt/`.
-- **Gemini:** give the files to John, or save them where he asks. Claude will put them in `design-collaboration/briefs/2026-12-26-look-and-feel-gemini/`.
-- Please don't look in the other's folder.
+- **Gemini:** reply with the HTML file in one code block, then the notes. Gemini works from a [version of this brief with the pictures described in words](2026-12-26-look-and-feel-claude/gemini-version.md). Its design is kept out of this repository until ChatGPT's is in.
