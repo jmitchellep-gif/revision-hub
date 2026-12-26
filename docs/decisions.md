@@ -36,6 +36,7 @@ The split between sections 1, 2 and 3 is Claude's suggestion.
 | Ref | Question | Recommendation |
 | --- | --- | --- |
 | Activities 4 | Learning activities never light stars; they pay off through rescues? | Yes |
+| Revision plans | The rules that make a plan cover enough content (`docs/plans/revision-plan-rules.md`, 26 Dec), and whether new ideas come big ideas first or topic by topic | The rules as written, big ideas first |
 | Activities 5 | Add the new set (Key idea card, Worked then faded, Spot the error, Which is right?, Explain it, Plan the practical, Blank page, Draw it)? | Yes, Spot the error and worked examples first |
 | Activities 6 | Labs as repair with their own lab stars, not routine review? | Yes. Since 22 Dec a finished lab Check also counts as evidence on a star, so this needs re-reading |
 | Activities 7 | Weekly expedition: optional, once per arm, counts as a review? | Yes |
