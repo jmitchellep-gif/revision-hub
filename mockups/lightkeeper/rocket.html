@@ -130,37 +130,38 @@ body:has(.seq.open) .lkd-pill{display:none} /* the Demo tab stays off the full-s
  <div class="fin" id="fin"><div class="kick">Lift-off complete</div><h2 style="font-size:2rem;margin:6px 0 10px">You're on board</h2><p class="mut" style="margin:0 0 18px">The ship is clear of Earth. The blast shutters are still closed.</p><button class="done" id="finDone">Done</button></div>
 </div>
 
-<script src="student.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script>
+<script src="rocket-parts.js"></script><script src="student.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* 4 skills = 4 ship systems; each topic builds one part. Rects are in the cutaway image's pixels (756 x 1344).
    Rungs: [code, name, Mk]. A part is built when every Mk I rung of its topic is passed (the topic reaches Young). */
 const SK=[
- {id:"A",n:"Propulsion",sys:"Get set up",t:[
+ {id:"A",n:"Propulsion",sys:"Engines and fuel",t:[
   {id:"1",n:"Profile and target grade",d:"Your profile and target grade",part:"Booster engines",img:"booster-engines",r:[[300,1530,458,1628]],go:"your profile"},
   {id:"2",n:"Light your first star",d:"Light your first star",part:"Booster tanks",img:"booster-tanks",r:[[308,780,450,1530]],go:"the Radioactivity lab",fuel:1},
   {id:"3",n:"Rate every star",d:"Rate every star for confidence",part:"Grid fins",img:"grid-fins-legs",r:[[300,785,346,864],[411,785,457,864]],go:"the specification"},
   {id:"4",n:"Find a spec point",d:"Find a point in the specification",part:"Staging ring",img:"staging-ring",r:[[310,714,446,782]],go:"the specification"},
   {id:"5",n:"Use the equation sheet",d:"Use the equation sheet in a question",part:"Vacuum engines",img:"vacuum-engines",r:[[322,640,436,714]],go:"the equation sheet"},
   {id:"6",n:"Use the calculator",d:"Use the calculator in a question",part:"Upper-stage tanks",img:"upper-tanks",r:[[310,420,446,640]],go:"the calculator"}]},
- {id:"B",n:"Flight systems",sys:"Find your way around",t:[
+ {id:"B",n:"Flight systems",sys:"Guidance, crew and power",t:[
   {id:"7",n:"Explore a topic arm",d:"Explore a topic arm on the galaxy map",part:"Star tracker",img:"star-tracker-wheels",r:[[330,58,428,125]],go:"the star chart"},
   {id:"8",n:"Add your exam dates",d:"Add your exam dates to the planner",part:"Life support",img:"life-support",r:[[320,258,438,346]],go:"your planner"},
   {id:"9",n:"Open a simulation",part:"Power system",img:"power-system",r:[[322,348,357,412],[400,348,436,412],[308,444,448,510]],go:"the Radioactivity lab"},
   {id:"10",n:"Mark an exam question",d:"Try an exam question and mark it",part:"Flight computer",img:"flight-computer",r:[[357,348,400,412]],go:"Radioactivity exam questions"}]},
- {id:"C",n:"Science deck",sys:"Try the tools",t:[
+ {id:"C",n:"Science deck",sys:"Telescope and camera",t:[
   {id:"13",n:"Try a Spot the error",part:"Camera and spectrometer",img:"camera-spectrometer",r:[[395,188,434,252]],go:"Spot the error"},
   {id:"14",n:"Use the telescope",d:"Look at the galaxy through the telescope",part:"Main telescope",img:"gold-mirror",r:[[345,160,395,250]],go:"the telescope"}]},
- {id:"D",n:"Hull and comms",sys:"Make it yours",t:[
+ {id:"D",n:"Hull and comms",sys:"Shielding, shutters and comms",t:[
   {id:"12",n:"Try a core skill",d:"Try a core skill check",part:"Radiation shielding",img:"radiation-shielding",r:[[307,128,322,420],[434,128,449,420]],go:"core skills"},
   {id:"11",n:"Try a Star check",d:"Try your first Star check",part:"Window blast shutters",short:"Shutters",img:"window-shutters",r:[[315,125,442,256]],go:"the Radioactivity lab"},
   {id:"15",n:"Set your revision times",d:"Set your weekly revision times",part:"Comms panels",img:"solar-dish",r:[[322,412,436,444]],go:"your planner"}]}];
 /* drawing order: things behind first */
-/* where each setup task is done */
-const GO={"1":"home-7.html#profile","2":"sims/radioactivity-lab.html","3":"home-7.html#tool-2","4":"home-7.html#tool-2","5":"home-7.html#tool-1","6":"home-7.html#tool-0","7":"chart.html","8":"planner.html#exams","9":"sims/radioactivity-lab.html","10":"topic/radioactivity.html","11":"sims/radioactivity-lab.html","12":"skills/index.html","13":"questions/index.html","14":"chart.html","15":"planner.html#week"};
-/* a signed-in student plans on the dashboard's planner (LK_STUDENT.planURL, from the hub) */
-if(window.LK_STUDENT&&LK_STUDENT.planURL){GO["8"]=LK_STUDENT.planURL;GO["15"]=LK_STUDENT.planURL}
+/* what earns each part, and where (rocket-parts.js, John 26 Dec): the task's words replace the drawing's placeholders */
+const TASKS=window.LK_PARTS||[];TASKS.forEach(k=>{const t=SK.flatMap(x=>x.t).find(t=>t.id===k.id);if(t){t.n=k.task;t.d=k.d;t.go=k.word;t.key=k.key;t.group=k.group;t.fuel=!!k.fuel}});
+/* each part's place is on the dashboard, for the same student (a signed-in student's comes from the hub) */
+const DASH=((window.LK_STUDENT&&(LK_STUDENT.planURL||LK_STUDENT.offURL&&LK_STUDENT.offURL()))||"../student/dashboard.html").replace(/#.*$/,"");
+const GO={};TASKS.forEach(k=>GO[k.id]=k.key==="profile"?"home-7.html#profile":DASH+k.go);
 if(window.LK_STUDENT&&LK_STUDENT.live)document.body.classList.add("live");
 const ORDER=["12","11","7","13","8","6","9","10","14","15","5","4","2","3","1"];
 const OVER=new Set(["3","13","9"]);
@@ -175,7 +176,7 @@ const LKS=window.LK_STUDENT&&LK_STUDENT.student?LK_STUDENT:null;
 let D=LKS?LKS.rocket:DEMO.mid,P=new Set(D.p);
 /* the tanks come with the first lit star */
 const TANK=()=>{if(D.lit>0)P.add("2");else P.delete("2")};TANK();
-const NEXT=()=>ORDER.slice().reverse().map(id=>T[id]).find(t=>!P.has(t.id));
+const NEXT=()=>TASKS.map(k=>T[k.id]).find(t=>t&&!P.has(t.id));
 const state=t=>P.has(t.id)?"built":NEXT()===t?"wip":"plan";
 const ICON={built:'<svg class="ico built" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="var(--rk-bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  wip:'<svg class="ico wip" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20L20 4M4 12l8-8M12 20l8-8" stroke="currentColor" stroke-width="1.8"/></svg>',
@@ -221,7 +222,7 @@ function showTip(t){const tip=$("#tip");if(!tip)return;if(!t){tip.style.display=
  tip.style.left=x+12+"px";tip.style.top=yy+"px";tip.innerHTML=`<b>${esc(t.part)}</b><span>${esc(t.n)} · ${stTxt(t)}</span>`;tip.style.display="block"}
 function hi(id,on){document.querySelectorAll(`[data-t="${id}"]`).forEach(e=>e.classList.toggle("hi",on));showTip(on?T[id]:null)}
 
-function drawSkills(){$("#skills").innerHTML=SK.map(s=>`<div class="rsk"><div class="rskh"><b>${esc(s.n)}</b><span>${esc(s.sys)}</span></div>${s.t.map(t=>`<button class="tp" data-t="${t.id}">${ICON[state(t)]}<span class="nm">${esc(t.n)}</span><span class="st">${stTxt(t)}</span></button>`).join("")}</div>`).join("")}
+function drawSkills(){const G=[...new Set(TASKS.map(k=>k.group))].map(g=>({n:g,t:TASKS.filter(k=>k.group===g).map(k=>T[k.id])}));$("#skills").innerHTML=G.map(s=>`<div class="rsk"><div class="rskh"><b>${esc(s.n)}</b></div>${s.t.map(t=>`<button class="tp" data-t="${t.id}">${ICON[state(t)]}<span class="nm">${esc(t.n)}</span><span class="st">${stTxt(t)}</span></button>`).join("")}</div>`).join("")}
 
 function drawTower(){const left=ALLID.filter(id=>!P.has(id)).length,built=!left,fuel=Math.min(100,Math.round(100*D.lit/NEED)),fuelOK=D.lit>=NEED,ready=built&&fuelOK;
  $("#tower").innerHTML=`<div class="kick">Launch tower</div>${SK.map(s=>{const b=s.t.filter(t=>P.has(t.id)).length,done=b===s.t.length;return `<button class="plq" data-sk="${s.id}"><div class="t"><span>${esc(s.n)}</span>${done?`<span class="mk">Ready ✓</span>`:""}</div><div class="s">${esc(s.sys)}</div><div class="pips">${s.t.map(t=>`<i class="${state(t)}"></i>`).join("")}<em>${b} of ${s.t.length} parts</em></div></button>`}).join("")}
@@ -256,8 +257,8 @@ document.addEventListener("click",e=>{const tEl=e.target.closest("[data-t]");if(
  const sk=e.target.closest("[data-sk]");if(sk){const s=SK.find(x=>x.id===sk.dataset.sk);const t=s.t.find(t=>!P.has(t.id))||s.t[0];openTopic(t.id);return}
  const d=e.target.closest("[data-demo]");if(d){D=DEMO[d.dataset.demo];P=new Set(D.p);draw();return}
  const bd=e.target.closest("[data-build]");if(bd){const id=bd.dataset.build,u=GO[id];
-  /* opening a simulation or Spot the error is the task itself; every other part is built when the task is done in its own place */
-  if(id==="9"||id==="13"){P.add(id);if(LKS)LKS.addPart(id)}if(u){location.href=u;return}closeModal();draw();return}
+  /* a part is built when its task is done in its own place (opening a page never builds one, John 26 Dec) */
+  if(u){location.href=u;return}closeModal();draw();return}
  if(e.target.closest("#launch")){if(e.target.closest("#launch").getAttribute("aria-disabled")){$("#why").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:260});return}launch();return}
  if(e.target.closest("#skip")){lookBack();return}
  if(e.target.closest("#finDone")){if(WATCH){location.href="home-7.html#collection";return}if(LKS){LKS.setLaunched();location.href="home-7.html";return}$("#seq").classList.remove("open");$("#launch").focus()}});

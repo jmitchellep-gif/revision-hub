@@ -374,3 +374,4 @@ Nothing here has been changed. Each stays as it is until John says so.
 | Electricity as the first complete topic | Radioactivity, then all eight |
 | Star chart layer buttons (arms, stars, topics, star names, spec points) | Arms, stars and topic names always show; a star's name and spec points show on hover, or on a first tap on a phone (John, 22 Dec) |
 | Which arm each topic sits on | The biggest topics take the longest arms: Forces on the long right-hand arm, Matter on the long left-hand one, clockwise order kept; topic colours follow their arms (John, 26 Dec) |
+| What earns each rocket part | One task, one part, the first time it is done: 8 first steps round the website, then 7 revision tasks; opening a page never counts; the first lit star brings the fuel tank (John, 26 Dec). List: mockups/lightkeeper/rocket-parts.js |
