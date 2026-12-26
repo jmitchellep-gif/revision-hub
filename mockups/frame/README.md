@@ -1,0 +1,26 @@
+# One frame for every page (preview)
+
+John, 26 Dec 2026: one frame for every page is "the right direction". It must stay in the same place on every page, and may look a little different in places such as the galaxy. This folder is a preview of that. No live page is changed by it.
+
+Open: `mockups/frame/?as=leo` (or `sam`, `chloe`, `maya`, `ella`).
+
+| File | What it does |
+| --- | --- |
+| `index.html` | The outer page: the menu, and two inner frames. Keep it tiny. |
+| `frame.css` | **Where the menu sits and how it looks.** Restyle it here only: the `--fr-*` values at the top, then one block each for the side, top or bottom, and phones. |
+| `frame.js` | The menu, the address, the browser's Back button, and which inner frame shows. |
+| `inside.css` | What each page leaves out inside the frame (its own top bar, extra Home links) and the one style of back button. Added to each page as it opens. |
+
+## How it works
+
+- The student dashboard stays loaded in the first inner frame. The menu moves it by its own address (`#home`, `#map/2/S15`).
+- The second inner frame loads only when it is needed: exam questions, core skills, simulations and story mode.
+- The outer address says where you are, so Back, reload and links work: `#map/2/S15`, or `#~lightkeeper/topic/electricity.html?…#S15/exam` for a page of its own.
+- `data-side` on `<html>` is `left`, `top` or `bottom`. `data-tone` is set for each page: ordinary, `galaxy` (the Map and story mode) or `quiet` (a question is on screen, so nothing sits behind it). `data-theme="dark"` is room for a light and dark choice; nothing sets it yet.
+- Phones always have the menu at the bottom: Home, Map, Exams, My results and More.
+
+## Before it goes live
+
+- `live.js` must save straight to the school page, and only one inner page may send the queue. The hub thread will do this once John has approved the preview.
+- The "Menu position" choice in the name menu is for John to compare. Take it out once he has picked.
+- The dashboard's addresses, `#bar` with its `data-act` names, and `--bar` are what the frame relies on.

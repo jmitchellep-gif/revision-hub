@@ -1,0 +1,72 @@
+/* The frame: the one menu, on every page. Everything about WHERE it sits and HOW it looks is in this file.
+   Where: <html data-side="left | top | bottom">. How: the --fr-* values below. Phones always have it at the bottom.
+   data-tone is set by frame.js for the page inside: "" ordinary, "galaxy" on the Map and in story mode, "quiet" while a question is on screen.
+   data-theme="dark" is room for a light and dark choice later; nothing sets it yet. */
+:root{
+ --fr-size:96px;                       /* its width at the side */
+ --fr-high:60px;                       /* its height along the top or bottom */
+ --fr-sky:url(../student/img/dash-sky.webp);
+ --fr-back:color-mix(in srgb,var(--dash-night) 78%,transparent);
+ --fr-flat:var(--dash-night);
+ --fr-ink:var(--dash-arm);
+ --fr-on:var(--lt-white); --fr-on-ink:var(--lt-ink);
+ --fr-over:color-mix(in srgb,var(--lt-white) 13%,transparent);
+ --fr-page:var(--lt-page);
+ --fr-menu:var(--lt-card); --fr-menu-ink:var(--lt-ink); --fr-menu-over:var(--lt-mist);
+}
+:root[data-tone=galaxy]{--fr-back:color-mix(in srgb,var(--bg) 72%,transparent);--fr-flat:var(--bg);--fr-on:var(--dash-bar-on);--fr-on-ink:var(--lt-white);--fr-page:var(--bg)}
+:root[data-tone=quiet]{--fr-sky:none;--fr-back:var(--fr-flat)}
+:root[data-theme=dark]{--fr-page:var(--bg);--fr-menu:var(--panel-solid);--fr-menu-ink:var(--ink);--fr-menu-over:var(--dash-night)}
+
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{display:grid;grid-template:minmax(0,1fr)/auto minmax(0,1fr);height:100dvh;overflow:hidden;background:var(--fr-page);font:600 16px/1.2 var(--font-body)}
+.stage{position:relative;grid-area:1/2;min-width:0;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--fr-page)}iframe[hidden]{display:block;visibility:hidden;pointer-events:none}
+.rail{grid-area:1/1;position:relative;z-index:2;width:var(--fr-size);display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0 10px;color:var(--fr-ink);background:linear-gradient(var(--fr-back),var(--fr-back)),var(--fr-sky) 30% 40%/auto 900px,var(--fr-flat)}
+.rail a,.rail button{font:inherit;font-size:14px;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;width:82px;min-height:56px;padding:5px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.rail a:hover,.rail button:hover{background:var(--fr-over)}
+.rail [aria-current],.rail [aria-current]:hover{background:var(--fr-on);color:var(--fr-on-ink);font-weight:800}
+.rail :focus-visible,.fmenu :focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.rail svg{width:23px;height:23px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rail .logo{min-height:50px;margin-bottom:6px;width:60px;height:46px;background:none}
+.rail .logo svg{width:52px;height:44px}
+.gap{flex:1}
+.sw{width:36px;height:20px;border-radius:10px;background:var(--dash-switch);position:relative;flex:none}.sw:after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--lt-white)}
+[aria-pressed=true] .sw{background:var(--done)}[aria-pressed=true] .sw:after{left:19px}
+.av{width:28px;height:28px;border-radius:50%;background:var(--dash-arm);color:var(--lt-ink);display:grid;place-items:center;font-weight:800}
+.more{display:none!important}
+/* a pop-up inside the page dims the menu with it */
+.rail:after{content:"";position:absolute;inset:0;background:var(--stu-veil);opacity:0;pointer-events:none}
+.dim .rail:after{opacity:1;pointer-events:auto}
+
+/* the student's menu */
+.fback{position:fixed;inset:0;z-index:3}
+.fmenu{position:fixed;z-index:4;left:calc(var(--fr-size) + 8px);bottom:10px;width:272px;max-height:calc(100dvh - 20px);overflow:auto;padding:8px;border-radius:16px;background:var(--fr-menu);color:var(--fr-menu-ink);box-shadow:var(--lt-shadow-menu)}
+.fmenu>button,.fmenu>a{font:inherit;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;width:100%;min-height:44px;padding:4px 12px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.fmenu>button:hover,.fmenu>a:hover{background:var(--fr-menu-over)}.fmenu b{font-weight:800}.fmenu hr{border:0;border-top:1px solid var(--lt-line);margin:6px 12px}
+.fmenu p{margin:8px 12px 6px;font-weight:700}.fseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 8px 8px;padding:4px;border-radius:12px;background:var(--lt-mist)}
+.fseg button{font:inherit;font-weight:700;border:0;background:none;color:var(--lt-ink);min-height:44px;border-radius:9px;cursor:pointer}.fseg [aria-pressed=true]{background:var(--lt-main-press);color:var(--lt-white)}
+.fmenu .only{display:none}
+
+@media(max-width:1200px) and (min-width:761px){:root{--fr-size:84px}.rail a,.rail button{width:76px}}
+@media(max-height:690px) and (min-width:761px){:root[data-side=left] :is(.rail a,.rail button){min-height:50px;gap:2px;padding:3px 2px}:root[data-side=left] .rail .logo{min-height:42px;margin-bottom:0}}
+
+/* along the top or bottom */
+@media(min-width:761px){
+ :root:is([data-side=top],[data-side=bottom]) body{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
+ :root:is([data-side=top],[data-side=bottom]) .rail{grid-area:1/1;width:auto;height:var(--fr-high);flex-direction:row;padding:0 20px;gap:4px;background-size:auto,1500px auto,auto}
+ :root:is([data-side=top],[data-side=bottom]) .stage{grid-area:2/1}
+ :root[data-side=bottom] body{grid-template-rows:minmax(0,1fr) auto}:root[data-side=bottom] .rail{grid-area:2/1}:root[data-side=bottom] .stage{grid-area:1/1}
+ :root:is([data-side=top],[data-side=bottom]) :is(.rail a,.rail button){flex-direction:row;width:auto;min-height:48px;padding:0 13px;gap:8px;font-size:16px}
+ :root:is([data-side=top],[data-side=bottom]) .rail .logo{margin:0 8px 0 0;min-height:48px;padding:0}
+ :root:is([data-side=top],[data-side=bottom]) .fmenu{left:auto;right:12px}
+ :root[data-side=top] .fmenu{bottom:auto;top:calc(var(--fr-high) + 8px)}:root[data-side=bottom] .fmenu{bottom:calc(var(--fr-high) + 8px)}
+}
+
+/* phones: at the bottom, where a thumb reaches. Four pages and More */
+@media(max-width:760px){
+ body{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}.stage{grid-area:1/1}
+ .rail{grid-area:2/1;width:auto;flex-direction:row;justify-content:space-around;gap:0;padding:4px 6px calc(4px + env(safe-area-inset-bottom));background-size:auto,700px auto,auto}
+ .rail a,.rail button{flex:1;width:auto;min-height:52px}.rail .logo,.rail .gap,.rail .off{display:none!important}.more{display:flex!important}.rail .more.on{background:var(--fr-on);color:var(--fr-on-ink);font-weight:800}
+ .fmenu{left:10px;right:10px;width:auto;bottom:70px}.fmenu .only{display:flex}.fmenu .desk{display:none}
+}

@@ -1,0 +1,33 @@
+/* What each page leaves out, or lays out differently, when it is inside the frame. frame.js adds this to every page it opens. */
+/* the dashboard */
+html.fr-dash body{--bar:0px!important}
+html.fr-dash #bar{display:none!important}
+html.fr-dash .fbend{display:none!important}
+/* exam questions and core skills */
+html:is(.fr-topic,.fr-skills)>body>.top{display:none!important}
+html:is(.fr-topic,.fr-skills) .fbend{display:none!important}
+html:is(.fr-topic,.fr-skills) .toolrail{display:none!important}
+html:is(.fr-topic,.fr-skills) body.has-toolrail:not(.lt-open){padding-right:0!important}
+html.fr-topic[data-quiet=on] .wrap>nav{display:none!important}
+html.fr-topic[data-quiet=on] .wrap{grid-template-columns:minmax(0,1fr)!important}
+/* simulations: the menu has Home, so the lab's own goes */
+html.fr-sims #homeLink{display:none!important}
+html.fr-sims .top #backStar{order:-1}
+/* questions: nothing behind them */
+html[data-quiet=on] body{background:var(--lt-page)!important}
+
+/* one way back, looking the same and in the same place on every page: top left. The menu already goes Home, so a plain "Home" link goes */
+html.fr-dash .r-back[href="#home"]{display:none!important}
+html.fr-dash .r-tt{padding-left:10px}
+html.in-frame :is(.r-back,.tp-b,.backlink){display:inline-flex!important;align-self:flex-start!important;flex:none!important;align-items:center;gap:8px;width:auto!important;height:48px!important;min-height:48px!important;padding:0 18px 0 12px!important;margin:0;border:0!important;border-radius:12px!important;background:var(--lt-white,#fff)!important;color:var(--lt-ink,#14243d)!important;box-shadow:0 1px 2px #14243d14,0 4px 14px #14243d1a!important;font:700 16px/1.2 var(--font-body,"Nunito Sans",sans-serif)!important;text-decoration:none;white-space:nowrap}
+html.in-frame :is(.r-back,.tp-b,.backlink):hover{background:var(--lt-mist,#eaf1fc)!important}
+html.in-frame .backlink{margin:0 0 12px!important}
+@media(min-width:761px){
+ html.fr-dash .dsh{padding-left:24px!important;padding-right:24px!important}
+ html.fr-dash .p-map .dsh{padding-right:14px!important;padding-left:14px!important}
+ html.fr-dash .p-map .tp-b{position:fixed;left:28px;top:22px;z-index:5}
+ html.fr-dash .p-map:has(.tp-b) .gm-core{top:70px!important}
+ html:is(.fr-topic,.fr-skills) .wrap>nav{top:16px!important;max-height:calc(100vh - 32px)!important}
+}
+/* story mode's Home: the menu has these */
+html.fr-story #top :is(.brand,.hk-story,.ab,[data-hkp-open],[data-hk=tools],[data-lkp-open]){display:none!important}

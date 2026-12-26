@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-side="left">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmos</title>
+<!-- PREVIEW: one frame round the real pages. The menu lives here and never reloads. frame.css = where it sits and how it looks; inside.css = what the pages leave out when they are in the frame; frame.js = how they are opened. Notes: README.md -->
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lightkeeper/tokens.css"><link rel="stylesheet" href="frame.css">
+<script>try { var s = localStorage.getItem('cs-frame-side'); if (/^(left|top|bottom)$/.test(s)) document.documentElement.dataset.side = s; } catch (e) {}</script>
+</head>
+<body>
+<nav class="rail" id="rail" aria-label="Main"></nav>
+<main class="stage" id="stage"><iframe id="dash" title="Cosmos" referrerpolicy="no-referrer"></iframe><iframe id="work" title="Cosmos" referrerpolicy="no-referrer" hidden></iframe></main>
+<script src="frame.js"></script>
+</body>
+</html>
