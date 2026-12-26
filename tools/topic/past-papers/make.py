@@ -125,7 +125,14 @@ practicals = sorted([(n, k, "separate" if k.endswith("P") else "both", papers(sp
 years = sorted({p["s"][:2] for p in P})
 six12 = sp("6.12")
 
+ERR = lambda ps=P: collections.Counter(k for p in ps for k, _ in p["err"]).most_common()
+NAME = {"extended writing structure": "extended-writing structure"}
+say = lambda l: (", ".join("%s (%d)" % (NAME.get(k, k), n) for k, n in l[:-1]) + " and " if len(l) > 1 else "") + "%s (%d)" % (NAME.get(l[-1][0], l[-1][0]), l[-1][1])
+NREP = len({p["paper"] for p in P if p["err"]})     # papers with an examiner report that names errors
+
 V = {
+    "nseries": len(SER), "nerr": "{:,}".format(sum(n for _, n in ERR())), "nrep": NREP, "err4": say(ERR()[:4]), "errrest": say(ERR()[4:]),
+    "err_ex": say(ERR(of("qt", "explanation (1 to 4 marks)"))[:2]), "err_calc": say(ERR(of("qt", "calculation"))[:1]), "err_meth": say(ERR(of("qt", "experimental method"))[:1]), "err_sk": say(ERR(of("qt", "sketch or draw"))[:2]),
     "parts": "{:,}".format(len(P)), "marks": "{:,}".format(marks(P)), "rated": sum(p["rated"] for p in P), "ratedpc": pct(sum(p["rated"] for p in P), len(P)), "partial": sum(p["partial"] for p in P),
     "f_series": "%d%% to %d%%" % (round(100 * min(F)), round(100 * max(F))), "f_paper": "%d to %d" % (min(FP), max(FP)),
     "calc1": pct(marks(calc["1P"]), ALL["1P"]), "calc2": pct(marks(calc["2P"]), ALL["2P"]),

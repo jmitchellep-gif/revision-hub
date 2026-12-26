@@ -15,7 +15,7 @@ for (const paper of ['1P', '2P']) {
   const files = fs.readdirSync(BANK).filter(f => f.includes('-' + paper + '-')).sort(), tops = {}, stars = {}, kinds = {}; let all = 0;
   files.forEach(f => {
     const d = JSON.parse(fs.readFileSync(path.join(BANK, f), 'utf8'));
-    if (d.embargo !== 'public' || !d.in_student_bank || /-(2511|2606)\b/.test(f)) throw new Error(f + ' is not a released paper');
+    if (d.embargo !== 'public' || !d.in_student_bank || /-(2606)\b/.test(f)) throw new Error(f + ' is not a released paper');
     series.add(f.match(/-(\d{4})/)[1]);
     const t = [0, 0, 0, 0, 0, 0, 0, 0, 0], here = {};
     d.parts.forEach(p => {

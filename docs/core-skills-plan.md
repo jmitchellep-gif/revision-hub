@@ -179,5 +179,5 @@ The builder teaches the KS3 version first, then a Spot the error item shows wher
 ## Where the plan comes from
 
 - **John's KS3 graph lessons**, for approach only: one rule then numbered steps, worked answers that show the method, recognise before doing, spot the error in every lesson, easier to harder. No slides, questions or images are reused.
-- **John's past-papers report** (48 released papers): units are the biggest maths error, so conversions get the most practice; multi-step calculations, gradient and area, and concluding from data score low; describe questions are marked direction, shape, then values.
+- **John's past-papers report** (50 released papers): units are the biggest maths error, so conversions get the most practice; multi-step calculations, gradient and area, and concluding from data score low; describe questions are marked direction, shape, then values.
 - **The tagged question bank**: how often each skill spec point is examined, which sets the weights and the Mk I proposal. See the Skill spec points tab.

@@ -1,6 +1,6 @@
 # Welcome and "Why it works"
 
-Two pieces of student-facing text: a short welcome that says what Cosmos is, and "Why it's built this way", a part of the About page. Draft wording for John to edit; numbers come from our analysis of 48 released past papers (June 2019 to June 2025) and from published research, linked at the end.
+Two pieces of student-facing text: a short welcome that says what Cosmos is, and "Why it's built this way", a part of the About page. Draft wording for John to edit; numbers come from our analysis of 50 released past papers (June 2019 to November 2025) and from published research, linked at the end.
 
 ## 1. Welcome (first screen after the opening quote)
 
@@ -30,4 +30,4 @@ Changed from that draft: "Short checks and long checks" has gone (it had no sour
 - Roediger, H. L. and Karpicke, J. D. (2006). [Test-enhanced learning](https://doi.org/10.1111/j.1467-9280.2006.01693.x). *Psychological Science* 17(3).
 - Rohrer, D. and Taylor, K. (2007). [The shuffling of mathematics problems improves learning](https://doi.org/10.1007/s11251-007-9015-8). *Instructional Science* 35.
 - Wieman, C. E., Adams, W. K. and Perkins, K. K. (2008). [PhET: Simulations that enhance learning](https://doi.org/10.1126/science.1161948). *Science* 322.
-- Our own analysis: *iGCSE Physics past papers: full report* (48 released papers, June 2019 to June 2025, with Pearson examiner reports).
+- Our own analysis: *iGCSE Physics past papers: full report* (50 released papers, June 2019 to November 2025, with Pearson examiner reports).

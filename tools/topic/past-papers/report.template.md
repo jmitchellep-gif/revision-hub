@@ -4,7 +4,7 @@ Dec 26, 2026 · @John
 
 ## Findings in one page
 
-This report covers every released Edexcel International GCSE Physics Paper 1P and Paper 2P from June 2019 to November 2025: 25 of each, main and R (other time zone) papers, {{parts}} marked parts and {{marks}} marks. It is the public copy. It leaves out any paper Pearson has not released, so nothing in it, including every count and average, comes from one. The November 2025 papers are not counted yet.
+This report covers every released Edexcel International GCSE Physics Paper 1P and Paper 2P from June 2019 to November 2025: 25 of each, main and R (other time zone) papers, {{parts}} marked parts and {{marks}} marks. It is the public copy. It leaves out any paper Pearson has not released, so nothing in it, including every count and average, comes from one.
 
 None of this predicts the next paper. It shows where the marks have reliably gone, and where students lose them, so teaching time can go where it pays.
 
@@ -73,7 +73,7 @@ Points a paper can test that have not been a main point on a released paper sinc
 
 ### Trends by sub-topic
 
-There is no clear trend across the 14 series. Each series has only one or two papers per route, so a topic can rise or fall by 10 marks from one series to the next by chance.
+There is no clear trend across the {{nseries}} series. Each series has only one or two papers per route, so a topic can rise or fall by 10 marks from one series to the next by chance.
 
 Seven sub-topics have had marks in every Paper 1P series: Movement and position, Forces, movement, shape and momentum, Energy and voltage in circuits, Light and sound, Energy transfers, Radioactivity and Motion in the universe. Energy and voltage in circuits is the steadiest, at 10 to 17.5 marks per paper; almost every other sub-topic has had at least one near-empty series.
 
@@ -121,11 +121,11 @@ Spec points with at least four parts carrying a figure, low-scoring on 40% or mo
 
 ### What kind of error
 
-Examiners named 1,694 specific errors across the 46 reports. They split almost evenly between misconception (319), precise wording (318), maths (304) and knowledge (303), then exam technique (222), practical understanding (94), command word (92) and extended-writing structure (42). The mix depends on the question type: in explanations precise wording (162) and misconception (128) lead; in calculations maths (268) dominates; in experimental method it is practical understanding (68); in sketches, knowledge (56) and exam technique (55), such as unlabelled axes or missing arrows. "Recurring misconceptions" lists the errors themselves.
+Examiners named {{nerr}} specific errors across the {{nrep}} reports. They split almost evenly between {{err4}}, then {{errrest}}. The mix depends on the question type: in explanations {{err_ex}} lead; in calculations {{err_calc}} dominates; in experimental method it is {{err_meth}}; in sketches, {{err_sk}}, such as unlabelled axes or missing arrows. "Recurring misconceptions" lists the errors themselves.
 
 ## Examiner themes by question type
 
-The general advice in the reports is remarkably stable: the same eight or nine messages appear series after series, often word for word. 42 of the 46 reports carry general comments (149 statements in all). The table ranks each theme by how many reports repeat it.
+The general advice in the reports is remarkably stable: the same eight or nine messages appear series after series, often word for word. 42 of the reports carry general comments that we collected (149 statements in all; the November 2025 reports are not in this part). The table ranks each theme by how many reports repeat it.
 
 | Theme | Reports repeating it (of 42) | What the examiners say | Where it bites (examples) |
 | --- | --- | --- | --- |
@@ -172,7 +172,7 @@ A small set of confusions accounts for many of the misconception errors, and eac
 
 ### Precise wording examiners insist on
 
-The precise-wording errors (318) show which words carry the mark. The ones that recur: "weight", not "gravity"; "nucleus", not "atom", in fission, fusion and decay; "induced voltage", not "generated current"; "activity (or number of nuclei) halves" in the half-life definition; "collisions with the walls" plus "more frequent" for gas pressure; "oscillations perpendicular (or parallel) to the direction of energy transfer" for wave types; "balance", not "scale"; a named store and the object that holds it; a comparison word (hotter, greater) where two things are compared; and the unit in a table heading, not in its cells.
+The precise-wording errors show which words carry the mark. The ones that recur: "weight", not "gravity"; "nucleus", not "atom", in fission, fusion and decay; "induced voltage", not "generated current"; "activity (or number of nuclei) halves" in the half-life definition; "collisions with the walls" plus "more frequent" for gas pressure; "oscillations perpendicular (or parallel) to the direction of energy transfer" for wave types; "balance", not "scale"; a named store and the object that holds it; a comparison word (hotter, greater) where two things are compared; and the unit in a table heading, not in its cells.
 
 ### More slips worth teaching
 
@@ -215,7 +215,7 @@ The spec tags are reliable enough for the frequency findings; the examiner evide
 
 **Limits of the examiner evidence.** Examiners give a figure for only {{ratedpc}}% of parts, and they choose which parts to comment on: usually the hardest and the easiest. The bands are their approximate words ("about a third"), turned into four bands; they are not measured success rates and should not be averaged. The two June 2021 papers have no report.
 
-**Limits of the frequency counts.** Each part has one primary spec point, so a question that touches three ideas counts once. Topic shares are robust (thousands of marks); individual spec-point counts are small (a point in 13 of 24 papers could easily be 10 or 16 next time).
+**Limits of the frequency counts.** Each part has one primary spec point, so a question that touches three ideas counts once. Topic shares are robust (thousands of marks); individual spec-point counts are small (a point in 13 of 25 papers could easily be 10 or 16 next time).
 
 **Known source problems.** The June 2019 Paper 1 is a scanned PDF with no text layer; its text was written from page images and fully re-read.
 
