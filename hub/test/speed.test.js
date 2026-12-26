@@ -4,7 +4,11 @@
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const ROOT = path.join(__dirname, '../..'), S = 'mockups/student/', L = 'mockups/lightkeeper/';
 // Targets sit a little above what each page did on 26 Dec 2026: lower them whenever a page gets quicker.
+// frame: look inside the one-menu site's page. Its third time is a visit more than 10 minutes after the last, when only the files kept by sw.js are left (tools/quick/worker.js). Its files are made by tools/quick/build.js.
+const FRAME = 'mockups/frame/index.html?built&as=leo';
 const PAGES = [
+  { name: 'One menu: Home\'s boxes', frame: true, url: FRAME, drawn: '#page .d-phy', kb: 360, laptop: [.4, .2, .2], phone: [1.5, .5, .5] },
+  { name: 'One menu: Home', frame: true, url: FRAME, drawn: '#page .d-first .d-dot', kb: 360, laptop: [.5, .3, .3], phone: [2.6, .7, .7] },
   { name: 'Opening page', url: 'hub/start.html', drawn: 'main h1', kb: 30, laptop: [.4, .2], phone: [1, .4] },
   { name: 'Home', url: S + 'dashboard.html?who=chloe', drawn: '#page main', kb: 800, laptop: [.8, .2], phone: [3.3, .5] },
   { name: 'Map', url: S + 'dashboard.html?who=chloe#map', drawn: '#page main.m-pg', kb: 900, laptop: [1.4, .4], phone: [6, .9] },
@@ -25,13 +29,14 @@ const server = http.createServer((q, r) => {
   });
 });
 /** Seconds until something that fits `sel` is on the page and painted. */
-const seen = ([sel, whole]) => { const see = () => { const e = document.querySelector(sel); if (e && (!whole || document.readyState === 'complete') && e.getClientRects().length) requestAnimationFrame(() => setTimeout(() => { window.DRAWN = performance.now() / 1000; })); else setTimeout(see, 20); }; see(); };
+const seen = ([sel, whole, frame]) => { if (frame && window !== top) return; const see = () => { const f = frame && document.querySelector('#dash'), d = frame ? f && f.contentDocument : document, e = d && d.querySelector(sel); if (e && (!whole || document.readyState === 'complete') && e.getClientRects().length) requestAnimationFrame(() => setTimeout(() => { window.DRAWN = performance.now() / 1000; })); else setTimeout(see, 20); }; see(); };
 async function time(b, page, kind) {
   const l = LINE[kind], c = await b.newContext({ viewport: l.size }), p = await c.newPage(), s = await c.newCDPSession(p), out = [];
   await s.send('Network.enable'); await s.send('Network.emulateNetworkConditions', { offline: false, latency: l.latency, downloadThroughput: l.mbps * 125000, uploadThroughput: l.mbps * 125000 }); await s.send('Emulation.setCPUThrottlingRate', { rate: l.slower });
-  await p.addInitScript(seen, [page.drawn, !!page.whole]);
-  for (let i = 0; i < 2; i++) {
-    if (i) await p.goto('about:blank'); sent = 0;
+  await p.addInitScript(seen, [page.drawn, !!page.whole, !!page.frame]);
+  for (let i = 0; i < (page.frame ? 3 : 2); i++) {
+    if (i === 1 && page.frame) await p.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 60000 });
+    if (i) await p.goto('about:blank'); if (i === 2) await s.send('Network.clearBrowserCache'); sent = 0;
     await p.goto('http://localhost:' + server.address().port + '/' + page.url, { waitUntil: 'load', timeout: 60000 });
     if (!i) out.kb = sent / 1024;
     await p.waitForFunction(() => window.DRAWN, null, { timeout: 30000 }); out.push(await p.evaluate(() => window.DRAWN));

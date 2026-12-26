@@ -6,7 +6,8 @@ Open: `mockups/frame/?as=leo` (or `sam`, `chloe`, `maya`, `ella`).
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The outer page: the menu, and two inner frames. Keep it tiny. |
+| `source.html` | The outer page: the menu, and two inner frames. Keep it tiny. |
+| `index.html` | Made from it by `tools/quick/build.js`. Never edit it. |
 | `frame.css` | **Where the menu sits and how it looks.** Restyle it here only: the `--fr-*` values at the top, then one block each for the side, top or bottom, and phones. |
 | `frame.js` | The menu, the address, the browser's Back button, and which inner frame shows. |
 | `inside.css` | What each page leaves out inside the frame (its own top bar, extra Home links) and the one style of back button. Added to each page as it opens. |
@@ -18,7 +19,7 @@ Open: `mockups/frame/?as=leo` (or `sam`, `chloe`, `maya`, `ella`).
 - The outer address says where you are, so Back, reload and links work: `#map/2/S15`, or `#~lightkeeper/topic/electricity.html?…#S15/exam` for a page of its own.
 - `data-tone` is set for each page: ordinary, `galaxy` (the Map and story mode) or `quiet` (a question is on screen, so nothing sits behind it). `data-theme="dark"` is room for a light and dark choice; nothing sets it yet.
 - Where it sits (John, 26 Dec 2026): left on laptops and on a tablet held sideways, bottom on a tablet held upright and on phones. Phones show Home, Map, Exams, My results and More. The top of each page is then free for that page's own controls.
-- To change the laptop position, set `data-side` in `index.html`.
+- To change the laptop position, set `data-side` in `source.html` and in `tools/quick/build.js`.
 
 ## Before it goes live
 
@@ -32,3 +33,16 @@ From 901 px of page width the galaxy fills the page and the side panel is hidden
 ## Behind a pop-up
 
 The quiet background is one rule at the end of `../lightkeeper/tokens.css` (copy for the simulations, which don't load it: `../lightkeeper/sims/core/quiet.css`). The frame quietens the menu, and a page a menu pop-up is shown over, with the class `dim`; it also sets `fr-quiet` on that page so a simulation holds still.
+
+## Why it opens quickly
+
+- `node tools/quick/build.js` joins the ordinary files into a few small ones: `index.html` here, `student/fast*` for the dashboard, and `sw.js` with `quick-files.json` in the repo's top folder. Edit the ordinary files, never these. Run it before a push that changes the student website and commit what it changes; `node tools/quick/build.js check` says whether that is needed. Until it is run, this preview shows the dashboard as it was at the last build.
+- On your own computer `index.html` opens `source.html`, so changes show at once. Add `&built` to the address to see the quick version.
+- `tools/quick/shell.html` is the outline of Home that shows before any script has arrived. Change it when Home's layout changes.
+- `sw.js` (from `tools/quick/worker.js`) keeps the site's own files on the student's computer, only for pages inside the one menu. It never keeps anything a student has done, and never touches `hub/`. A new version arrives as a complete set, and is used at once if nothing has been clicked, otherwise the next time the site opens.
+- To switch that off for everyone: add an empty file `tools/quick/OFF`, run the build and push.
+- Targets are in `hub/test/speed.test.js`, the "One menu" rows.
+
+## Simulations on a phone held sideways
+
+Their sideways layout asks for a page 740 wide with a viewport tag, which does nothing inside a frame. `fit()` in `frame.js` makes the frame 740 wide and scales it instead.
