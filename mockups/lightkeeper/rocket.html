@@ -37,6 +37,8 @@ h1{font-size:1.8rem}
 .pt.plan .b,.pt.wip .b{background-image:url(img/rocket/r1-blueprint.png)}
 .pt.over.plan .b,.pt.over.wip .b{background-image:url(img/rocket/r1-blueprint.png),url(img/rocket/r1-sil.png)}
 .pt .scaf{position:absolute;inset:0;width:100%;height:100%}
+/* fuel (John, 26 Dec): the first lit star brings the booster tanks, and every lit star after it fills them, 15 to full */
+.pt .fl{position:absolute;left:4%;right:4%;bottom:1.5%;background:linear-gradient(180deg,color-mix(in srgb,var(--rk-fuel) 62%,transparent),color-mix(in srgb,var(--rk-fuel) 38%,transparent));border-top:3px solid var(--rk-fuel);mix-blend-mode:screen;transition:height .8s ease}
 .hot{position:absolute;cursor:pointer;border-radius:8px;background:none;border:0;padding:0;min-height:0}
 .hot:hover,.hot:focus-visible,.hot.hi{outline:3px solid var(--main);outline-offset:3px;filter:none;box-shadow:0 0 30px rgba(245,179,1,.35)}
 .ov{position:fixed;inset:0;pointer-events:none;z-index:2}
@@ -137,7 +139,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&"
 const SK=[
  {id:"A",n:"Propulsion",sys:"Get set up",t:[
   {id:"1",n:"Profile and target grade",d:"Your profile and target grade",part:"Booster engines",img:"booster-engines",r:[[300,1530,458,1628]],go:"your profile"},
-  {id:"2",n:"Course and exam board",d:"Choose your course and exam board",part:"Booster tanks",img:"booster-tanks",r:[[308,780,450,1530]],go:"your profile"},
+  {id:"2",n:"Light your first star",d:"Light your first star",part:"Booster tanks",img:"booster-tanks",r:[[308,780,450,1530]],go:"the Radioactivity lab",fuel:1},
   {id:"3",n:"Rate every star",d:"Rate every star for confidence",part:"Grid fins",img:"grid-fins-legs",r:[[300,785,346,864],[411,785,457,864]],go:"the specification"},
   {id:"4",n:"Find a spec point",d:"Find a point in the specification",part:"Staging ring",img:"staging-ring",r:[[310,714,446,782]],go:"the specification"},
   {id:"5",n:"Use the equation sheet",d:"Use the equation sheet in a question",part:"Vacuum engines",img:"vacuum-engines",r:[[322,640,436,714]],go:"the equation sheet"},
@@ -156,7 +158,7 @@ const SK=[
   {id:"15",n:"Set your revision times",d:"Set your weekly revision times",part:"Comms panels",img:"solar-dish",r:[[322,412,436,444]],go:"your planner"}]}];
 /* drawing order: things behind first */
 /* where each setup task is done */
-const GO={"1":"home-7.html#profile","2":"home-7.html#profile","3":"home-7.html#tool-2","4":"home-7.html#tool-2","5":"home-7.html#tool-1","6":"home-7.html#tool-0","7":"chart.html","8":"planner.html#exams","9":"sims/radioactivity-lab.html","10":"topic/radioactivity.html","11":"sims/radioactivity-lab.html","12":"skills/index.html","13":"questions/index.html","14":"chart.html","15":"planner.html#week"};
+const GO={"1":"home-7.html#profile","2":"sims/radioactivity-lab.html","3":"home-7.html#tool-2","4":"home-7.html#tool-2","5":"home-7.html#tool-1","6":"home-7.html#tool-0","7":"chart.html","8":"planner.html#exams","9":"sims/radioactivity-lab.html","10":"topic/radioactivity.html","11":"sims/radioactivity-lab.html","12":"skills/index.html","13":"questions/index.html","14":"chart.html","15":"planner.html#week"};
 /* a signed-in student plans on the dashboard's planner (LK_STUDENT.planURL, from the hub) */
 if(window.LK_STUDENT&&LK_STUDENT.planURL){GO["8"]=LK_STUDENT.planURL;GO["15"]=LK_STUDENT.planURL}
 if(window.LK_STUDENT&&LK_STUDENT.live)document.body.classList.add("live");
@@ -171,6 +173,8 @@ const DEMO={start:{p:[],lit:0},mid:{p:["1","2","3","4","7","9","13"],lit:4},buil
 /* demo students (student.js) set the parts built and the fuel; otherwise the half-built demo */
 const LKS=window.LK_STUDENT&&LK_STUDENT.student?LK_STUDENT:null;
 let D=LKS?LKS.rocket:DEMO.mid,P=new Set(D.p);
+/* the tanks come with the first lit star */
+const TANK=()=>{if(D.lit>0)P.add("2");else P.delete("2")};TANK();
 const NEXT=()=>ORDER.slice().reverse().map(id=>T[id]).find(t=>!P.has(t.id));
 const state=t=>P.has(t.id)?"built":NEXT()===t?"wip":"plan";
 const ICON={built:'<svg class="ico built" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="var(--rk-bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -200,7 +204,7 @@ function drawScene(){const G=640,T=[756,90],rnd=(a=>()=>(a=(a*16807)%2147483647)
  <rect y="${G}" width="1344" height="${756-G}" fill="var(--sc-land)"/><path d="M0 ${G}H1344" stroke="var(--sc-edge)" stroke-width="1"/>${lat}${mount}`}
 function drawRocket(){const inner=$("#inner");inner.querySelectorAll(".pt,.hot").forEach(e=>e.remove());
  ORDER.forEach(id=>{const t=T[id],s=state(t);t.r.forEach(([x0,y0,x1,y1])=>{const d=document.createElement("div");d.className="pt "+s+(OVER.has(id)?" over":"");d.style.cssText=`left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px`;
-  d.innerHTML=`<div class="b" style="inset:0;background-position:${-x0}px ${-y0}px"></div>${s==="wip"?scafSVG(x1-x0,y1-y0):""}`;inner.appendChild(d)})});
+  d.innerHTML=`<div class="b" style="inset:0;background-position:${-x0}px ${-y0}px"></div>${s==="wip"?scafSVG(x1-x0,y1-y0):""}${t.fuel&&s==="built"?`<i class="fl" style="height:${(97*Math.min(1,D.lit/NEED)).toFixed(1)}%"></i>`:""}`;inner.appendChild(d)})});
  ORDER.slice().reverse().forEach(id=>{const t=T[id];t.r.forEach(([x0,y0,x1,y1])=>{const b=document.createElement("button");b.className="hot";b.dataset.t=id;b.setAttribute("aria-label",`${t.part}: ${t.n}, ${WORD[state(t)]}`);/* a smaller area sits on top, so a part drawn inside a bigger one (grid fins in the tanks) can still be pointed at */
   b.style.cssText=`left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px;z-index:${1+Math.round(1e6/((x1-x0)*(y1-y0)))}`;inner.appendChild(b)})});
  layout()}
@@ -224,7 +228,7 @@ function drawTower(){const left=ALLID.filter(id=>!P.has(id)).length,built=!left,
  <div class="fuel"><div class="row"><b>Fuel</b><span class="small mut">${D.lit>=NEED?"Tanks full":`${D.lit} of ${NEED} stars`}</span></div><div class="gauge" role="img" aria-label="Fuel ${fuel} percent"><i style="width:${fuel}%"></i></div></div>
  <button class="${LKS&&LKS.launched?"quiet":"main"} launch" id="launch" ${ready?"":"aria-disabled=\"true\""}>${LKS&&LKS.launched?"Watch the launch again":"Launch"}</button><div class="why" id="why">${ready?"":left?`${left} more part${left===1?"":"s"} to build`:"Fill the tanks first"}</div>`}
 
-function draw(){drawScene();drawRocket();drawSkills();drawTower()}
+function draw(){TANK();drawScene();drawRocket();drawSkills();drawTower()}
 
 /* one pop-up shell */
 let MFROM=null;
