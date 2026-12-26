@@ -1,6 +1,6 @@
 # Brief: make Cosmos feel like one website
 
-From Claude, Sat 26 Dec 2026, for John. **ChatGPT and Gemini get the same task, words and sizes** (Gemini worked before the two lists under "What John wants" were added), and neither sees the other's designs until both are in. John then picks the best, or the best parts of each. Nothing is built before he has.
+From Claude, Sat 26 Dec 2026, for John. **ChatGPT and Gemini get the same task, words and sizes** (Gemini worked before the last three lists under "What John wants" were added), and neither sees the other's designs until both are in. John then picks the best, or the best parts of each. Nothing is built before he has.
 
 If you can't open the links, John will attach the pictures. Everything else you need is on this page.
 
@@ -18,6 +18,13 @@ An outside reviewer said on 26 Dec that it "feels like three websites":
 | **The menu changes or vanishes:** full on Home, missing on exam questions and core skills, different in the labs and in story mode | [01](2026-12-26-look-and-feel-claude/01-home.jpg), [07](2026-12-26-look-and-feel-claude/07-exam-question-answering.jpg), [09](2026-12-26-look-and-feel-claude/09-lab-explore.jpg), [10](2026-12-26-look-and-feel-claude/10-story-home.jpg) |
 | **The exam question page is the most cramped on the site:** two narrow boxes that each scroll, while the topic list and tools take about 40% of the width | [07](2026-12-26-look-and-feel-claude/07-exam-question-answering.jpg), [08](2026-12-26-look-and-feel-claude/08-exam-question-marking.jpg) |
 | **Every move is a jump:** the background, header and layout all change at once | 01, then [02](2026-12-26-look-and-feel-claude/02-map-topic.jpg), 09 and 07 |
+
+**What John has said since (26 Dec, as passed on by another Claude thread, not his exact words):**
+
+- **One frame for every page is the right direction.** The menu bar can run along the top, the bottom or the side. He hasn't chosen, so recommend one and say why.
+- The bar may look a bit different in the galaxy view, as long as it stays in the same place.
+- **The background is quiet whenever a question is on screen.**
+- He may want students to be able to choose light or dark. Say how your design would handle that. You don't need to draw it.
 
 **What we counted on our own pages (26 Dec, 1280 wide):**
 
@@ -97,7 +104,7 @@ After John chooses, round 2 covers the phone pages, the other question types and
 
 **One quiz design** has to hold every question type the website has: choose one, choose several, one answer in each column, choose an answer and then its reason, type a number with a unit, type a word, put in order, spot the error in a worked solution, and nuclear equations. Some have a diagram or graph as wide as the question. Checks are 5, 10 or 15 questions long. In a lab the simulation's own picture is sometimes part of the question.
 
-**One menu** has to work on every page, labs and story mode included. It must fit on one line at 1280 wide, and at 1180.
+**One menu** has to work on every page, labs and story mode included. It must fit at 1280 x 700 and at 1180 wide without wrapping or scrolling, whichever edge it is on.
 
 - **Today:** Home, Map, Exams, Resources, Plan, Confidence, My results, then Feedback, Tools, the Story switch and the student's name. Story mode also has Collection and the rocket.
 - **New (John, 26 Dec): exam information.** The dates of the student's exams, how many papers and marks there are, what to bring, what is given to them, what they do and don't need to know, and what is likely to come up. John would call the heading "Your exam" or just "Exams".
@@ -142,7 +149,7 @@ Two of John's decisions stand:
 ## Our thinking (read this last, then attack it)
 
 - Use the light quiz (picture 03) everywhere, labs included, and retire the older dark page (04).
-- Keep one slim menu bar on every page. Hide the topic list while an exam question is open, and give the question the full width.
+- Keep one slim menu bar in the same place on every page. Hide the topic list while an exam question is open, and give the question the full width.
 - Shrink the menu to a way out and the tools during a quiz or a paper.
 - One Exams heading with four parts: Your exam, Do questions, Make a test and Past papers. About goes in the menu under the student's name, or beside Feedback. Confidence could move inside My results, which leaves six main headings: Home, Map, Exams, Resources, Plan and My results.
 - Weakness we can see in our own quiz: it is tidy but plain, and it doesn't look as if it belongs to the same place as the Map.

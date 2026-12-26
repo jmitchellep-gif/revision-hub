@@ -76,7 +76,7 @@ The eight topics, in order: Forces, Electricity, Waves, Energy, Matter, Magnetis
 - **The booster tank must read as empty in layer 5,** with a clear, straight-sided inside. Our code draws the fuel level, from 0 to 15 stars.
 - **The finished rocket should be your cutaway from job 1,** so the 15 parts look the same everywhere. If a cutaway looks wrong standing on a pad at night, say so and suggest something better.
 
-**Screens.** Laptops come first: 1470 × 956, 1280 × 700 and 1180 × 700. The rocket, telescope and plinths must be whole in all three. On a phone (390 wide) our code places the same layers differently, so nothing may depend on touching its neighbour. Keep quiet areas where the next step, the progress lines and the menu sit, so that words are easy to read there.
+**Screens.** Laptops come first: 1470 × 956, 1280 × 700 and 1180 × 700. The rocket, telescope and plinths must be whole in all three. On a phone (390 wide) our code places the same layers differently, so nothing may depend on touching its neighbour. The menu bar stays in the same place as on every other page, and your look and feel design (job 3) decides which edge that is. Keep quiet areas where the next step, the progress lines and the menu sit, so that words are easy to read there.
 
 ## Fixed rules
 
