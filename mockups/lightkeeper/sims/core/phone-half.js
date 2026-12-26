@@ -2,6 +2,10 @@
    Every section: Explore, Learn and Check along the top, one button that opens the list of simulations, and the lab's name at the foot of the page.
    A section with `half: true` keeps its one picture at the top, about half the screen high; `half: ['Circuit', 'Graph']` (or a function that gives the two names) has two pictures and shows one at a time, with a switch.
    Load after core/phone.js and core/phone-check.js. Does nothing above 760 px. */
+/* a phone on its side is wider than 760: the page is laid out 740 wide and scaled up to fill it, so it gets the phone layout, never the laptop one */
+{ const meta = document.querySelector('meta[name=viewport]'), base = meta && meta.content, turned = matchMedia('(orientation:landscape)');
+  const fit = () => { const a = Math.max(screen.width, screen.height), b = Math.min(screen.width, screen.height); meta.content = turned.matches && b <= 500 && a > 760 ? 'width=740' : base; };
+  if(meta && matchMedia('(pointer:coarse)').matches){ fit(); turned.addEventListener('change', fit); } }
 { const phone = () => innerWidth <= 760, wrap = $('#wrap'), body = document.body, SEG = () => seg.classList.contains('bare') ? 0 : 58, plain = t => String(t || '').replace(/<[^>]+>/g, '');
   const css = document.createElement('style'); css.textContent = `@media(max-width:760px){
 .half1 .rail{display:none}.half1.simopen .rail,.half1.simopen .rail:not(:has(.tile:nth-child(4))){display:grid;grid-template-columns:1fr 1fr;gap:6px;position:absolute;z-index:40;top:var(--simtop,60px);left:8px;right:8px;width:auto;padding:8px;box-shadow:0 14px 40px rgba(0,0,0,.6);background:#0d1a21}
@@ -34,7 +38,7 @@
 .half1.phq:not(.phb) #checkbar>.cb-row:has(#cbIn,#cbGoal,[data-cact=submit]){position:sticky;bottom:0;z-index:6;margin:0 -8px;padding:8px;background:var(--card);box-shadow:0 -1px 0 rgba(159,195,208,.3)}.half1.phq:not(.phb) #checkbar>:is(.cb-fb,.cb-row:has(.cb-fb):not(:has(#cbGoal,.btn))){background:var(--card);position:sticky;bottom:var(--ans,0px);z-index:6;margin:0}
 .half1.phq:not(.phb) #checkbar>.cb-row:has(#cbIn,#cbGoal),.half1.half1 #checkbar>.cb-row .cb-num{display:flex;flex-flow:row nowrap;align-items:center;gap:8px;width:auto}.half1.half1 #checkbar>.cb-row .cb-num{flex:1;padding:0;margin:0}.half1.half1 #checkbar>.cb-row .cb-num label{flex:none}.half1.half1 #checkbar>.cb-row #cbIn{flex:0 1 96px;width:96px;min-width:0;min-height:44px;height:44px}.half1.half1 #checkbar>.cb-row .btn.primary{flex:1 1 90px;width:auto;min-height:44px;margin:0}.half.half1 #checkbar>.cb-row #cbGoal{margin:0;flex:3 1 0;min-width:0}
 .half1.half1 #checkbar>.cb-row.two.two,.half1.half1 #checkbar>.cb-row.two.two .cb-num{flex-wrap:wrap}.half1.half1 #checkbar>.cb-row.two.two .cb-num{flex:1 1 100%}.half1.half1 #checkbar>.cb-row.two.two .cb-num label{flex:0 1 auto;white-space:normal}.half1.half1 #checkbar>.cb-row.two.two input{flex:0 0 96px;width:96px;min-width:0;min-height:44px}
-.half1 #ovctl .tiles .tile{min-height:44px}
+.half1 #ovctl .tiles .tile{min-height:44px}/* Half-life with its buttons on the picture: they keep the height the picture leaves for them */.half1:not(.half) #ovctl>.sel~.tiles .tile{min-height:34px}
 .half1 #ovctl .ovrow3.mv{grid-template-columns:minmax(0,1fr)}.half1 #ovctl .ovrow3.mv>*{grid-column:1/-1}.half1 #ovctl .ovrow3.mv .tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 /* explanations use the whole width */
 .half1 .pop.note.side .pbox,.half1 .pop.note .pbox{width:100%;max-width:none}
@@ -51,7 +55,7 @@
 .halfsay{position:fixed;top:0;left:0;right:0;z-index:6;padding:8px 12px 6px;background:var(--card);color:#fff7c2;font-size:1rem;font-weight:700;line-height:1.3}
 /* a phone on its side: the controls sit beside the picture */
 @media(max-width:760px) and (min-width:520px) and (max-height:500px){
-.half #wrap{width:56%;min-height:var(--crop)}.half #stage{top:var(--say,0px);margin-bottom:calc(-1*var(--sh))}.half #ovctl.ovctl.multi{margin-left:100%;width:78.5% !important;padding:0 8px 8px}.half .halfseg{position:static}
+.half #wrap{width:56%;min-height:var(--crop)}.half #stage{top:var(--say,0px);margin-bottom:calc(-1*var(--sh))}.half.halfcut #stage{top:calc(var(--say,0px) - var(--w0));margin-bottom:calc(var(--w0) - var(--sh))}.half #ovctl.ovctl.multi{margin-left:100%;width:78.5% !important;padding:0 8px 8px}.half .halfseg{position:static}
 /* Start at the bottom right and the answer at the bottom left, on one line */
 .half1.half1 .stage-bar.stage-bar:has(#playBtn:not(.hidden)){bottom:0;margin-left:62%}.half1.phq:not(.phb) #checkbar>.cb-row:has(#cbIn,#cbGoal,[data-cact=submit]){margin-right:40%}
 }
