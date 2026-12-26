@@ -197,6 +197,13 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --map-glow:#7FB7E8; --map-point:#8FD3FF; --map-none:#7F99AF; --map-due:#FFD25C; --map-name:#12273CE6; --map-core-glow:#BFE9D666; --map-due-light:#B78529;     /* the student Map: points full, half full, outlined */
 }
 
+/* THE QUIET BACKGROUND (John, 26 Dec 2026: "in the same format again as you'll see in school tool"). Everything behind an open pop-up is dimmed and slightly blurred,
+   the same way on every page. It is here because every page loads this file; pages don't set their own. Full-screen moments and quote cards keep their dark screens.
+   mockups/frame/frame.css does the same to the menu, and the simulations hold still (frame() in the labs). */
+:root{--quiet:#14263B8C}
+html body:not(#_) :is(.veil,.modal,.hkp-back,#bey,.cpop,#lqpop):not(#op *),html body:not(#_) dialog::backdrop{background:var(--quiet)!important;-webkit-backdrop-filter:blur(3px) brightness(.9)!important;backdrop-filter:blur(3px) brightness(.9)!important}
+body:has(:is(.veil,.hkp-back,.modal.open,dialog[open])) .lkd-foot{visibility:hidden}      /* the demo tab floats above everything, so it goes while a pop-up is open */
+
 /* Student view. Look: ChatGPT's Observatory at sunrise, 22 Dec. Every colour is in ../lightkeeper/tokens.css (--lt-, --res-, --stu-). */
 *{box-sizing:border-box}
 :root{color-scheme:light}

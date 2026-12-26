@@ -59,3 +59,4 @@ i.r-was{display:block;width:4px;height:24px;border-radius:2px;background:var(--l
 .r-end .r-top{position:sticky;top:var(--bar);z-index:3}.r-end .r-top .blue{margin-right:2px}.r-end .ky{margin:0 0 8px}.r-se{grid-template-columns:minmax(0,1fr) auto auto;gap:28px;min-height:66px}.r-se .rate.sm{grid-template-columns:repeat(5,50px);gap:7px}
 .r-td{display:grid;gap:2px}.r-td span{display:grid;grid-template-columns:18px 118px 58px;gap:8px;align-items:center;font-size:16px;line-height:22px;color:var(--lt-soft)}.r-td .d-sw{width:18px;height:10px}.r-td b{color:var(--lt-ink);font-weight:800;text-align:right;white-space:nowrap}
 @media(max-width:900px){.r-end .r-top .blue{width:100%}.r-se{grid-template-columns:minmax(0,1fr);gap:7px}.r-se .rate.sm{grid-template-columns:repeat(5,1fr)}.r-td{justify-content:start}.r-td:empty{display:none}}
+@media(min-width:901px) and (max-width:1060px){.r-top:has(.r-4){display:block}.r-top:has(.r-4) .r-tt{padding-bottom:7px}.r-ms.r-4{width:auto}}
