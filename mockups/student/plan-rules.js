@@ -8,6 +8,9 @@ window.PlanRules = (function () {
     pass: 5,          // out of 10 on its check: enough to move on (rule 1)
     marks: 5,         // marks of exam questions tried before an idea counts as covered
     halves: 2,        // each topic's ideas are taken in this many rounds, most exam marks first (rule 3)
+    little: 90, quarters: 4,      // minutes of physics a week below which there are this many rounds instead (rule 13)
+    lower: 5,         // target grades up to this one follow the three groups of idea-groups.js instead (rule 14)
+    well: 8, wellBack: 2, open3: 3,     // rule 14: a group 1 idea comes back until this score out of 10, no sooner than so many days later, and before anything new once so many are waiting
     low: 2, park: 7,  // low checks in a row, and the days the idea is then left alone (rule 2)
     share: 0.25,      // of the time, on reviews (rule 4)
     real: 1.3,        // a session takes about this many times the minutes its saved results stand for: reading, breaks and marking
@@ -22,10 +25,15 @@ window.PlanRules = (function () {
   function ago(t) { return t ? (Date.now() - t) / DAY : 999; }
 
   /* ---- each key idea: these two are looked up one idea at a time, so that a list can take their place ---- */
-  var rounds = null;
-  /** The round an idea belongs to: 1 for the half of its topic with most exam marks, then 2. */
+  var rounds = null, cut = 0;
+  /** The student's three groups of key ideas, if their target grade is 5 or below: 1 to know very well, 2 worth a go, 3 to leave until last. */
+  function groups() { return S.mine.target && S.mine.target <= R.lower && window.STUDENT_IDEA_GROUPS && STUDENT_IDEA_GROUPS[LK_ROUTE] || null; }
+  /** Is there very little time for physics each week? No if they haven't said. */
+  function little() { var m = K.weekly(); return m > 0 && m < R.little; }
+  /** The round an idea belongs to: its group above, or 1 for the half (with little time, the quarter) of its topic with most exam marks, then 2 and so on. */
   function group(s) {
-    if (!rounds) { rounds = {}; Object.keys(S.TOPICS).forEach(function (t) { var l = S.starsOf(+t).slice().sort(function (a, b) { return K.marksOn(b.id) - K.marksOn(a.id); }), n = Math.ceil(l.length / R.halves); l.forEach(function (x, i) { rounds[x.id] = 1 + Math.floor(i / n); }); }); }
+    var g = groups(), n = little() ? R.quarters : R.halves; if (g) return g[s] || 2;
+    if (!rounds || cut !== n) { cut = n; rounds = {}; Object.keys(S.TOPICS).forEach(function (t) { var l = S.starsOf(+t).slice().sort(function (a, b) { return K.marksOn(b.id) - K.marksOn(a.id); }); l.forEach(function (x, i) { rounds[x.id] = 1 + Math.floor(i * n / l.length); }); }); }
     return rounds[s];
   }
   /** The score out of 10 to move on at. */
@@ -42,6 +50,8 @@ window.PlanRules = (function () {
       ex.forEach(function (r, i) { tried += r.of; got += r.got; var k = r.kind === 'Exam question' && r.part || r.kind + r.t + i; if (!parts[k]) { parts[k] = 1; used += r.of; } });
       var y = out[s] = { s: s, t: x.t, L: L[s], ok: L[s].stage === 3 || L[s].stage === 2 && (!big.length || best >= pass(s)), strong: L[s].stage === 3 && !L[s].fading, due: L[s].fading, tried: tried, left: Math.max(0, K.marksOn(s) - used), ex: tried ? got / tried : null,
         last: l.length ? l[l.length - 1].t : 0, checked: ch.length ? ch[ch.length - 1].t : 0, low: low, quicks: ch.filter(function (r) { return r.of < S.RULES.check; }).length, met: !!(l.length || S.mine.learned[s]) };
+      var quick = ch.filter(function (r) { return r.of < S.RULES.check; }).pop(), full = big[big.length - 1];
+      y.well = y.strong || [quick, full].some(function (r) { return r && 10 * r.got >= R.well * r.of; });
       y.covered = y.ok && tried >= Math.min(R.marks, K.marksOn(s)); y.taught = y.met || no.indexOf(s) < 0;
     });
     return out;
@@ -86,9 +96,10 @@ window.PlanRules = (function () {
     var seq = pick(len, t, false); return seq.length > 1 ? seq : pick(len, t, true);     // with nothing left to do on what school has covered, new ideas are better than an empty session
   }
   function pick(len, t, any) {
-    var X = look(), all = values(X), L = S.life(), left = daysLeft(), late = left != null && left <= R.last, end = len < 30 ? 0 : 3, room = len - end, seq = [], used = {}, since = 0, breaks = len < 60 ? 0 : 1 + Math.floor((len - 60) / 40), at = {}, now = {};
+    var X = look(), key = groups(), all = values(X), L = S.life(), left = daysLeft(), late = left != null && left <= R.last, end = len < 30 ? 0 : 3, room = len - end, seq = [], used = {}, since = 0, breaks = len < 60 ? 0 : 1 + Math.floor((len - 60) / 40), at = {}, now = {};
     all.forEach(function (x, i) { at[x.s] = i; if (S.onStar(x.s).some(function (r) { return r.kind === 'Exam question' && r.t >= +K.midnight(); })) now[x.s] = 1; });
     function here(x) { return (!t || x.t === t) && !S.resting(x.s); }
+    function first1(x) { return key[x.s] === 1; }
     function put(x) { seq.push(x); room -= x.m; since += x.m; (x.run && x.run.stars || [x.star]).forEach(function (s) { if (s) used[s] = 1; }); }
     function rest() { if (breaks && since >= 25 && room >= 15) { seq.push({ k: 'rest', m: 5, name: '', title: 'Break' }); room -= 5; since = 0; breaks--; } }
 
@@ -101,7 +112,9 @@ window.PlanRules = (function () {
     var owed = all.filter(function (x) { return here(x) && x.ok && !x.covered && !now[x.s]; }).sort(function (a, b) { return a.last - b.last; });
     var poor = all.filter(function (x) { return here(x) && x.covered && x.left >= 4 && !now[x.s]; }).sort(function (a, b) { return a.ex - b.ex; });
     /* due first, then passed but not strong yet; the ones worth most marks first */
-    var revs = all.filter(function (x) { return here(x) && x.ok && (x.due || !x.strong && L[x.s].quick && ago(x.checked) >= R.again * Math.pow(2, Math.max(0, x.quicks - 1))); }).sort(function (a, b) { return b.due - a.due || K.marksOn(b.s) - K.marksOn(a.s); });
+    var revs = all.filter(function (x) { return here(x) && x.ok && (x.due || !x.strong && L[x.s].quick && ago(x.checked) >= R.again * Math.pow(2, Math.max(0, x.quicks - 1))); }).sort(function (a, b) { return (key ? first1(b) - first1(a) : 0) || b.due - a.due || K.marksOn(b.s) - K.marksOn(a.s); });
+    /* rule 14: ideas to know very well that aren't yet, longest ago first */
+    var again = !key ? [] : all.filter(function (x) { return here(x) && x.ok && !x.well && first1(x) && ago(x.last) >= R.wellBack; }).sort(function (a, b) { return a.last - b.last; });
     var budget = Math.max(1, Math.round(R.share * len / S.RULES.quick)), given = 0;
 
     function review(n) {
@@ -121,6 +134,12 @@ window.PlanRules = (function () {
       if (know && !(S.mine.learned[s] > lost.t)) { var a = K.item(S.task('learn', s)); a.why = lost.say; a.lost = 1; return [a, quiz]; }
       return done || sure ? [quiz] : [w ? K.item(S.improve(w)) : K.item(S.task('learn', s)), quiz];
     }
+    /** One idea to know very well, again: the page on what was missed, if there is one, then five questions. */
+    function back() {
+      var x = again.filter(function (x) { return !used[x.s]; })[0]; if (!x) return false;
+      var l = [K.item(S.task(x.due ? 'review' : 'check', x.s))]; if (weak[x.s]) l.unshift(K.item(S.improve(weak[x.s])));
+      if (sum(l) > room) l = l.slice(-1); if (sum(l) > room) return false; rest(); if (sum(l) > room) return false; l.forEach(put); return true;
+    }
     var half = false;
     function visit(more) {
       for (var i = 0; i < fresh.length; i++) {
@@ -137,6 +156,7 @@ window.PlanRules = (function () {
     function set() { if (now.set || room < Math.ceil(R.set * K.perMark())) return false; var x = test(t, R.set, X); if (!x) return false; rest(); if (x.m > room) return false; put(x); now.set = 1; return true; }
     function paper() { if (now.paper || ago(lastPaper()) < R.paperEvery || room < S.paperMins(R.paper) + 10) return false; var x = test(t, R.paper, X, true); if (!x || x.m > room) return false; put(x); now.paper = 1; return true; }
 
+    var came = again.length >= R.open3 && back();
     var i, big = fresh.some(function (x) { return group(x.s) === 1; }), use = lost && !lost.know && !now[lost.star] && X[lost.star];
     if (late) {
       /* a big idea that isn't covered yet takes turns with the mixed questions, day by day */
@@ -148,8 +168,8 @@ window.PlanRules = (function () {
         if (use && !fresh.length) exam([use], lost.say);
         if (!core()) { if (!(fresh.length && owed.length < 2 && visit())) { some(1); if (!exam(owed)) exam(poor); some(1); exam(owed); } }
       } else {
-        if (revs.length >= 3 && month.rev < R.share * R.real * month.all - 5) review(3); else some(len >= 50 ? 2 : 1);
-        mend(); if (use) exam([use], lost.say); core(); visit(); exam(owed);     // the core skill before the lesson, or it never fits in 40 minutes
+        if (revs.length >= 3 && month.rev < R.share * R.real * month.all - 5) review(3); else if (!came) some(len >= 50 ? 2 : 1);
+        if (!fresh.length) mend(); if (use) exam([use], lost.say); core(); visit(); exam(owed);     // the core skill before the lesson, or it never fits in 40 minutes
       }
       for (i = 0; i < 12 && room >= 5; i++) if (!(visit() || exam(owed) || some(3) || !fresh.length && exam(poor) || review(3) || exam(poor) || mend() || visit(true))) break;
     }
@@ -167,5 +187,5 @@ window.PlanRules = (function () {
     l.filter(function (x) { return !x.covered; }).sort(function (a, b) { return b.ok - a.ok || group(a.s) - group(b.s); }).some(function (x) { min -= (x.ok ? 0 : S.learnMins(x.s) + 15) + 10; if (min < 0) return true; c.push(x); n++; });
     return { n: n, of: l.length, pct: Math.round(100 * marks(c) / marks(l)) };
   }
-  return { R: R, build: build, look: look, group: group, pass: pass, covered: covered, forecast: forecast, daysLeft: daysLeft, taught: taught, test: test, spent: spent };
+  return { R: R, build: build, look: look, group: group, groups: groups, little: little, pass: pass, covered: covered, forecast: forecast, daysLeft: daysLeft, taught: taught, test: test, spent: spent };
 })();

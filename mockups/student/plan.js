@@ -284,7 +284,7 @@ window.Plan = (function () {
     if (near && 2 * total(ex) > total(seq) && (!near.t || !T || T === near.t)) out.push('Your ' + near.name + ' is on ' + day(fromIso(near.d)) + ', so exam questions get the most time.');
     if (/mixed|review/.test(seq[0].k)) out.push('Remembering something from before is a good way to start, and it keeps it in your memory.');
     if (pair('learn')) out.push('A quiz straight after a lesson shows what you understood.');
-    if (window.PlanRules && !T && !following()) { if (seq.some(function (s) { return s.k === 'learn' && s.star && !s.lost && PlanRules.group(s.star) === 1; })) out.push('New key ideas start with the ones worth most exam marks.'); if (PlanRules.taught().length) out.push('Key ideas you haven\'t covered in school yet are left until later.'); }
+    if (window.PlanRules && !T && !following()) { if (seq.some(function (s) { return s.k === 'learn' && s.star && !s.lost && PlanRules.group(s.star) === 1; })) out.push(PlanRules.groups() ? 'New key ideas start with the ones that earn you the most marks.' : 'New key ideas start with the ones worth most exam marks.'); if (PlanRules.taught().length) out.push('Key ideas you haven\'t covered in school yet are left until later.'); }
     if (ex.some(function (e) { return e.star && seq.slice(0, seq.indexOf(e)).some(function (s) { return s.star === e.star; }); })) out.push('Exam questions on the same idea show whether you can use it.');
     if (seq.some(function (s) { return s.k === 'rest'; })) out.push('A short break helps you concentrate.');
     return out.length ? out : [isOwn() ? 'You chose this order.' : 'The step that helps you most comes first.'];
@@ -639,7 +639,7 @@ window.Plan = (function () {
     fn(P()); S.mine.away = null; S.mine.own = null; if (topic !== undefined && !following()) S.mine.topic = topic; else if (following() && S.mine.topic) S.mine.topic = 0;
     TestPlan.tell(); S.save(); redraw(); toast(say, true);
   }
-  var kit = { lost: lost, technique: technique, coreStep: coreStep, item: item, perMark: perMark, DAYS: DAYS, P: P, iso: iso, fromIso: fromIso, midnight: midnight, plus: plus, day: day, dur: dur, blocksFor: blocksFor, examStars: examStars, exam: exam, reviews: reviews, diagnostic: diagnostic, marksOn: marksOn, changeTests: changeTests, remember: remember };     // for test-plan.js
+  var kit = { weekly: function () { return P().goals.phys || planned('phys', 0); }, lost: lost, technique: technique, coreStep: coreStep, item: item, perMark: perMark, DAYS: DAYS, P: P, iso: iso, fromIso: fromIso, midnight: midnight, plus: plus, day: day, dur: dur, blocksFor: blocksFor, examStars: examStars, exam: exam, reviews: reviews, diagnostic: diagnostic, marksOn: marksOn, changeTests: changeTests, remember: remember };     // for test-plan.js
   return { kind: kind, labScore: labScore, kit: kit, following: following, lately: lately, rated: rated, draw: draw, after: after, stopped: stopped, next: next, go: go, skipTest: skipTest, newYear: newYear, live: live, choosing: choosing, build: build, plan: plan, isOwn: isOwn, keep: keep, length: length, blank: blank, topic: topicNow, setTopic: setTopic, size: size, marksOn: marksOn, perMark: perMark, others: others, swapIn: swapIn };
 })();
 
