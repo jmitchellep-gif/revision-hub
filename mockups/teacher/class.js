@@ -106,10 +106,16 @@
     var n = b.bars[v]; if (n === null && v === 'exam' && b.bars.marks[1]) return '<span class="t-few"><span class="t-bar"><i class="t-exam" style="width:' + 100 * b.bars.marks[0] / b.bars.marks[1] + '%"></i></span>' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') + '</span>'; if (n === 0) return '<span class="t-bar t-no t-txt">0%</span>';
     return '<span class="t-bar' + (n === null ? ' t-no' : '') + '">' + (n === null ? '' : '<i class="t-' + v + '" style="width:' + n + '%"></i>') + '</span>';
   }
-  function say(b) { return (b.state === 'none' ? '' : b.pct + '% of marks' + (b.state === 'early' ? ', provisional' : '') + '. ') + BARS.map(function (x) { var n = b.bars[x[0]]; return x[1] + (n === null && x[0] === 'exam' && b.bars.marks[1] ? ' ' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') : n === null ? ' none yet' : x[0] === 'conf' ? ' ' + conf(b.conf) : ' ' + n + '%'); }).join('. '); }
+  function say(b) { return (b.state === 'none' ? '' : b.pct + '% of marks' + (b.state === 'early' ? ', provisional' : '') + (b.from === 'teacher' ? ', from ' + b.teacher.name : '') + '. ') + BARS.map(function (x) { var n = b.bars[x[0]]; return x[1] + (n === null && x[0] === 'exam' && b.bars.marks[1] ? ' ' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') : n === null ? ' none yet' : x[0] === 'conf' ? ' ' + conf(b.conf) : ' ' + n + '%'); }).join('. '); }
+  /** The bars show website work only, so a mark that comes from a teacher's exam names the exam: under the bars, or in place of three empty ones. */
+  function bars(b) {
+    var empty = BARS.every(function (x) { return b.bars[x[0]] === null; }) && !b.bars.marks[1], got = b.teacher && b.teacher.got + ' of ' + count(b.teacher.of, 'mark');
+    if (b.from === 'teacher' && empty) return '<span class="t-src"><b>' + esc(b.teacher.name) + '</b><small>' + got + '</small></span>';
+    return '<span class="t-brs">' + BARS.map(function (x) { return bar(b, x[0]); }).join('') + (b.from === 'teacher' ? '<small class="t-src">' + esc(b.teacher.name) + '</small>' : '') + '</span>';
+  }
   function part(s, key, name) {
     var b = s.cols[key];
-    return '<button class="t-pt" data-who="' + esc(s.id) + '" data-col="' + key + '" aria-label="' + name + '. ' + esc(say(b)) + '"><span class="t-pn"><b>' + name + '</b><small>' + b.tried + ' of ' + b.total + ' tried</small></span>' + box(b) + '<span class="t-brs">' + BARS.map(function (x) { return bar(b, x[0]); }).join('') + '</span></button>';
+    return '<button class="t-pt" data-who="' + esc(s.id) + '" data-col="' + key + '" aria-label="' + name + '. ' + esc(say(b)) + '"><span class="t-pn"><b>' + name + '</b><small>' + b.tried + ' of ' + b.total + ' tried</small></span>' + box(b) + bars(b) + '</button>';
   }
   function studentPage(s) {
     function has(fn) { return Object.keys(s.cols).some(function (k) { return fn(s.cols[k]); }); }

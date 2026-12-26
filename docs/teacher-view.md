@@ -71,3 +71,5 @@ For the design to allow for (ours, from the scoring change of 23 Dec): the targe
 ## Tasks for the reviewer, with no guidance
 On `mockups/teacher/class.html`, which has these students.
 1. Who scores lowest in Waves? 2. Which topic is 11B weakest in? 3. Has anyone stopped working? 4. A parent asks how Dina is doing in Electricity. 5. Has Beth improved since the mock? 6. Get back to the class. 7. Switch to 10A.
+
+**Where a mark came from (26 Dec, from the outside review).** The three bars on a student's page show website work only. When the percentage comes from a teacher's exam, the row names that exam: in place of the bars with its marks if all three are empty, or under them if they aren't.

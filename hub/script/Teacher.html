@@ -704,6 +704,7 @@ button.t-bx{position:relative}button.t-bx:hover{outline:2px solid var(--dash-ink
 .t-pt{display:grid;grid-template-columns:100px 66px minmax(0,1fr);gap:10px;align-items:center;min-height:56px;padding:3px 4px;border-top:1px solid var(--dash-know-rule);border-radius:0}.t-sk .t-pt{grid-template-columns:130px 66px minmax(0,1fr);border-color:var(--dash-skill-rule)}.t-pt:hover{background:var(--dash-know-hover)}.t-sk .t-pt:hover{background:var(--dash-skill-hover)}.t-pt:focus-visible{outline-offset:-3px}
 .t-pn b{display:block;font-size:16px;line-height:20px;font-weight:800;white-space:nowrap}.t-pn small{display:block;font-size:14px;line-height:18px;color:var(--dash-know-soft)}.t-sk .t-pn small{color:var(--dash-skill-soft)}
 .t-pt .t-bx{height:36px;font-size:17px}.t-few{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;line-height:11px;font-weight:700;font-stretch:80%;white-space:nowrap}
+.t-src{min-width:0;font-size:14px;line-height:16px;color:var(--dash-know-soft)}.t-src b,.t-src small,small.t-src{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t-src b{font-weight:700;line-height:18px}.t-src small{font-size:14px;line-height:18px}.t-sk .t-src{color:var(--dash-skill-soft)}
 .t-brs{display:grid;gap:4px}.t-bar{display:block;height:11px;border-radius:3px;background:var(--dash-track);overflow:hidden}.t-sk .t-bar{background:var(--dash-skill-track)}.t-bar i{display:block;height:100%}.t-pan .t-bar.t-no{background:none;box-shadow:inset 0 0 0 1px var(--dash-empty-line)}.t-pan .t-bar.t-no.t-txt{padding-left:4px}.t-pan .t-bar.t-txt{background:none;overflow:visible;font-size:14px;line-height:11px;font-weight:700;white-space:nowrap}
 .t-conf{background:var(--dash-conf)}.t-quiz{background:var(--dash-quiz)}.t-exam{background:var(--dash-exam)}
 .t-ex,.t-lt{background:var(--dash-stats);overflow:auto;scrollbar-width:thin}.t-ex h2,.t-lt h2{color:var(--dash-stats-ink)}.t-pan p{margin:0;padding:8px 0;color:var(--dash-stats-soft)}
@@ -964,10 +965,16 @@ var TeacherSource = (function () {
     var n = b.bars[v]; if (n === null && v === 'exam' && b.bars.marks[1]) return '<span class="t-few"><span class="t-bar"><i class="t-exam" style="width:' + 100 * b.bars.marks[0] / b.bars.marks[1] + '%"></i></span>' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') + '</span>'; if (n === 0) return '<span class="t-bar t-no t-txt">0%</span>';
     return '<span class="t-bar' + (n === null ? ' t-no' : '') + '">' + (n === null ? '' : '<i class="t-' + v + '" style="width:' + n + '%"></i>') + '</span>';
   }
-  function say(b) { return (b.state === 'none' ? '' : b.pct + '% of marks' + (b.state === 'early' ? ', provisional' : '') + '. ') + BARS.map(function (x) { var n = b.bars[x[0]]; return x[1] + (n === null && x[0] === 'exam' && b.bars.marks[1] ? ' ' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') : n === null ? ' none yet' : x[0] === 'conf' ? ' ' + conf(b.conf) : ' ' + n + '%'); }).join('. '); }
+  function say(b) { return (b.state === 'none' ? '' : b.pct + '% of marks' + (b.state === 'early' ? ', provisional' : '') + (b.from === 'teacher' ? ', from ' + b.teacher.name : '') + '. ') + BARS.map(function (x) { var n = b.bars[x[0]]; return x[1] + (n === null && x[0] === 'exam' && b.bars.marks[1] ? ' ' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') : n === null ? ' none yet' : x[0] === 'conf' ? ' ' + conf(b.conf) : ' ' + n + '%'); }).join('. '); }
+  /** The bars show website work only, so a mark that comes from a teacher's exam names the exam: under the bars, or in place of three empty ones. */
+  function bars(b) {
+    var empty = BARS.every(function (x) { return b.bars[x[0]] === null; }) && !b.bars.marks[1], got = b.teacher && b.teacher.got + ' of ' + count(b.teacher.of, 'mark');
+    if (b.from === 'teacher' && empty) return '<span class="t-src"><b>' + esc(b.teacher.name) + '</b><small>' + got + '</small></span>';
+    return '<span class="t-brs">' + BARS.map(function (x) { return bar(b, x[0]); }).join('') + (b.from === 'teacher' ? '<small class="t-src">' + esc(b.teacher.name) + '</small>' : '') + '</span>';
+  }
   function part(s, key, name) {
     var b = s.cols[key];
-    return '<button class="t-pt" data-who="' + esc(s.id) + '" data-col="' + key + '" aria-label="' + name + '. ' + esc(say(b)) + '"><span class="t-pn"><b>' + name + '</b><small>' + b.tried + ' of ' + b.total + ' tried</small></span>' + box(b) + '<span class="t-brs">' + BARS.map(function (x) { return bar(b, x[0]); }).join('') + '</span></button>';
+    return '<button class="t-pt" data-who="' + esc(s.id) + '" data-col="' + key + '" aria-label="' + name + '. ' + esc(say(b)) + '"><span class="t-pn"><b>' + name + '</b><small>' + b.tried + ' of ' + b.total + ' tried</small></span>' + box(b) + bars(b) + '</button>';
   }
   function studentPage(s) {
     function has(fn) { return Object.keys(s.cols).some(function (k) { return fn(s.cols[k]); }); }
