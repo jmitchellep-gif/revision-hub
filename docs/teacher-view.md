@@ -80,3 +80,5 @@ On `mockups/teacher/class.html`, which has these students.
 - Counts, never a verdict. Above the table: how much of what was lost has a reason, and how much of that the students chose themselves (the website works out the rest).
 - The last try at each question counts, so a later right answer takes the lost marks away. School exams have no reasons, so they aren't in the table.
 - No individual answers, and no advice.
+
+**Clean-up after John's first look inside Google (26 Dec).** A plain light background, no galaxy picture (John: "the teacher version, we don't need the background"). The names' column widens to fit the longest name, up to a limit, then uses two lines. A class's "tried" counts only its own course's key ideas; All classes shows a percentage instead, because the two courses differ. Google drops empty values on the way to the page, so the page treats a missing value and an empty one alike, and hub/test/fake-google.js does the same. The page opens from a kept copy of the classes if Google sends one, then swaps in newer work without moving anything. Test thin classes as well as full ones: hub/test/teacher.test.js does.

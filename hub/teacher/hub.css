@@ -11,4 +11,3 @@
 .f-hd button,.f-top button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--dash-stats-line);background:var(--lt-white);color:var(--dash-ink);font:inherit;font-weight:800;cursor:pointer}.f-hd button:hover,.f-top button:hover{background:var(--dash-stats-hover)}.f-top button[aria-pressed=true]{background:var(--dash-ink);color:var(--lt-white)}
 .f-one ul{list-style:none;margin:6px 0 0;padding:0}.f-one li{padding:8px 0;border-top:1px solid var(--dash-stats-line)}.f-one li p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:75ch}.f-one li>b{display:block}.f-one li small{display:block;font-size:14px;line-height:20px;color:var(--dash-stats-soft)}
 .dash .bar .nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--dash-bar-line) transparent}.dash .bar .nav a{flex:none;white-space:nowrap}.dash .bar .me{flex:none}
-.d-vl:has(.nw+.nw){max-height:46px;overflow-y:auto;scrollbar-width:thin}

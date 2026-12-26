@@ -113,18 +113,19 @@ var TeacherData = (function () {
     c.taught.map(function (t) { return 't' + t; }).concat(['k1', 'k2', 'k3', 'k4']).forEach(function (k) {
       var b = l.map(function (s) { return s.cols[k]; }), j = b.filter(function (x) { return x.state === 'judged'; }), enough = j.length > 0 && j.length * 2 >= l.length;
       var m = mean((enough ? j : b.filter(function (x) { return x.state !== 'none'; })).map(function (x) { return x.pct; }));      // a provisional average takes in the provisional scores
-      var full = b.filter(function (x, i) { return l[i].route === c.route; })[0];
+      var full = b.filter(function (x, i) { return l[i].route === c.route; })[0], has = {}; if (full) full.ideas_.forEach(function (x) { has[x.id] = 1; });
+      var tried = mean(b.map(function (x) { return x.ideas_.filter(function (y) { return y.tried && has[y.id]; }).length; })) || 0;      // only the class's own course: a student on the other one may have more key ideas
       // Each key idea across the class. Lost marks are counted in students, so that one who does far more questions doesn't outweigh the rest: [lost any, tried any, for knowledge, for application, for exam technique]
       var ideas = !full ? [] : full.ideas_.map(function (x) {
         var on = b.map(function (y) { return y.ideas_.filter(function (z) { return z.id === x.id; })[0]; }).filter(Boolean), done = on.filter(function (y) { return y.box.state !== 'none'; }), judged = done.filter(function (y) { return y.box.state === 'judged'; });
         var ok = judged.length > 0 && judged.length * 2 >= l.length, p = mean((ok ? judged : done).map(function (y) { return y.box.pct; }));
         return { n: x.n, pct: p === null ? null : Math.round(p), enough: ok, tried: on.filter(function (y) { return y.tried; }).length, lost: people(on) };
       }), any = people(b), given = [0, 0, 0]; b.forEach(function (x) { if (x.lost) { given[0] += x.lost[2] + x.lost[3] + x.lost[4]; given[1] += x.lost[0]; given[2] += x.lost[5]; } });
-      cols[k] = { ideas: ideas, lost: any, given: given, pct: m === null ? null : Math.round(m), scores: j.length, enough: enough, tried: Math.round(mean(b.map(function (x) { return x.tried; })) || 0), total: full ? full.total : 0 };
+      cols[k] = { ideas: ideas, lost: any, given: given, pct: m === null ? null : Math.round(m), scores: b.filter(function (x) { return x.state !== 'none'; }).length, enough: enough, tried: Math.round(tried), mean: tried, total: full ? full.total : 0 };
     });
     l.forEach(function (s) { Object.keys(s.cols).forEach(function (k) { delete s.cols[k].ideas_; delete s.cols[k].lost; }); });      // the class list stays small
     var pct = mean(l.filter(function (s) { return s.pct !== null && s.route === c.route; }).map(function (s) { return s.pct; })), tg = mean(l.filter(function (s) { return s.target; }).map(function (s) { return s.target; }));
-    return { id: c.id, route: c.route, taught: c.taught.slice(), students: l, cols: cols, grade: pct === null ? null : grade(G, pct), target: tg === null ? null : Math.round(tg) };
+    return { id: c.id, route: c.route, mixed: l.some(function (s) { return s.route !== c.route; }), taught: c.taught.slice(), students: l, cols: cols, grade: pct === null ? null : grade(G, pct), target: tg === null ? null : Math.round(tg) };
   }
   return { student: student, group: group };
 })();

@@ -40,6 +40,29 @@ const { chromium } = require('playwright'), assert = require('assert'), { audit 
   await p.evaluate(() => { const r = FakeGoogle.sheet('Students').rows; for (let i = 1; i <= 11; i++) r.push(['c' + i + '@example.test', 'Al ' + i, i % 2 ? 'Year 11 Physics ' + i : '9' + i, 'Physics', 'Y']); FakeGoogle.onWrite(); location.hash = 'all'; }); await p.reload(); await table(); await shot('many'); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector('.d-sts').offsetHeight < 90 && document.querySelector('.me').getBoundingClientRect().right <= innerWidth)); ok('many classes with long names fit');
   await p.evaluate(() => { FakeGoogle.sheet('Students').rows.splice(1); FakeGoogle.onWrite(); location.hash = 'feedback'; }); await p.reload(); await W(1500); assert.match(await text('#page'), /No students yet/); ok('no students');
   await p.goto(S + '?reset=1'); await p.evaluate(() => sessionStorage.clear()); await p.goto(S); await table();
+  // thin classes (John's screen, 26 Dec): four students on both courses with three topics done, thirty with long names and nothing done, and one on their own
+  await p.evaluate(() => {
+    const s = FakeGoogle.sheet('Students').rows, cut = (n, f) => { const r = FakeGoogle.sheet(n).rows; for (let i = r.length - 1; i > 0; i--) if (f(r[i])) r.splice(i, 1); }, few = s.slice(1, 5).map(r => r[0]);
+    s.slice(1, 5).forEach((r, i) => { r[1] = 'Student ' + ['Alpha', 'Bravo', 'Charlie', 'Delta'][i]; r[2] = '10A (test)'; r[3] = i < 3 ? 'Double Award' : 'Physics'; }); cut('ExamMarks', r => few.includes(r[1])); cut('CosmosLog', r => few.includes(r[2]) && (!/^Star check$/.test(r[4]) || !/^S([1-9]|[12]\d|5\d)$/.test(r[5])));
+    for (let i = 0; i < 30; i++) s.push(['big' + i + '@example.test', ['Bartholomew-James', 'Li', 'Annabelle Rose', 'Oluwaseun-Emmanuel'][i % 4] + ' ' + String.fromCharCode(65 + i % 26) + 'x' + i, '9X', 'Physics', 'Y']); s.push(['new@example.test', 'Nur', '12N', 'Double Award', 'Y']); FakeGoogle.onWrite();
+  });
+  const clean = async n => { const t = await text('body'); assert.doesNotMatch(t, /undefined|NaN|null/, n); for (const m of t.matchAll(/(\d+) of (\d+)/g)) assert.ok(+m[1] <= +m[2], n + ': ' + m[0]); };
+  for (const [w, h] of [[1470, 840], [1180, 640]]) {
+    await p.setViewportSize({ width: w, height: h });
+    for (const q of ['10A (test)', '9X', '12N', 'all']) {
+      await p.goto(S + '#' + encodeURIComponent(q)); await p.reload(); await table(); await W(300); await clean(q); await shot('thin-' + w + '-' + q.slice(0, 3)); assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('.t-nme')].filter(a => a.title || a.scrollWidth > a.clientWidth || a.firstChild.scrollHeight > a.firstChild.clientHeight + 1).map(a => a.textContent)), [], 'names in full');
+      for (const k of ['t1', 't5', 'k2']) { await p.click('[data-avg=' + k + '] >> nth=0'); await clean(q + ' ' + k); await p.keyboard.press('Escape'); }
+      if (q !== 'all') { await p.click('.t-nme >> nth=0'); await p.waitForSelector('.t-who'); await clean(q + ' student'); for (const k of [0, 4]) { await p.click('.t-pt >> nth=' + k); await clean(q + ' student pop-up'); await p.keyboard.press('Escape'); } }
+    }
+  }
+  ok('thin classes: nothing undefined, no "13 of 12", and every name in full');
+
+  // the classes come as text from a kept copy, and newer work is swapped in without moving anything
+  await p.route('**/script/Code.js', async r => { const x = await r.fetch(); await r.fulfill({ response: x, body: await x.text() + ';(function () { var f = api_classes, g = api_studentPage; api_studentPage = function (i) { window.READS = (window.READS || 0) + 1; var s = g(i); return typeof s === "string" ? s : JSON.stringify(s); }; api_classes = function (fresh) { if (fresh && window.SAME) return "same"; var d = f(fresh); if (d === "same") return d; d = typeof d === "string" ? JSON.parse(d) : d; if (fresh) { var t = Date.now(); while (Date.now() - t < 900); d.classes.forEach(function (c) { c.students.forEach(function (s) { s.target = 1; }); }); } return JSON.stringify(d); }; })();' }); });
+  await p.goto(S + '#9X'); await p.reload(); await table(); assert.equal(await text('.t-cl .t-gr >> nth=0'), '–'); await p.evaluate(() => { document.querySelector('.t-tb').scrollTop = 200; const a = document.querySelector('[data-avg=t2]'); a.focus({ preventScroll: true }); a.click(); });
+  await p.waitForFunction(() => document.querySelector('.t-cl .t-gr').textContent === '1'); assert.equal(await p.evaluate(() => document.querySelector('.t-tb').scrollTop), 200); assert.equal(await p.locator('.veil').count(), 1); await p.keyboard.press('Escape'); assert.equal(await p.evaluate(() => document.activeElement.dataset.avg), 't2');
+  await p.hover('.t-nme >> nth=8'); await W(500); assert.equal(await p.evaluate(() => window.READS), 1); await p.click('.t-nme >> nth=8'); await p.waitForSelector('.t-who', { timeout: 300 }); assert.equal(await p.evaluate(() => window.READS), 1); await p.unroute('**/script/Code.js');
+  ok('newer work is swapped in where the teacher is, and a student is read before the click'); await p.goto(S + '?reset=1'); await table();
   const bad = []; for (const [w, h] of [[1470, 840], [1280, 700], [1180, 700], [390, 844]]) { await p.setViewportSize({ width: w, height: h }); for (const q of ['#11A', '#feedback']) { await p.evaluate(q => { location.hash = q; }, q); await W(500); bad.push(...(await p.evaluate(audit)).bad.map(x => w + q + ' ' + x)); await shot(q.slice(1) + '-' + w); } } if (bad.length) console.log('     layout, for whoever changes the look: ' + bad.join('\n     '));
   assert.deepEqual(errs, []); ok('no page errors'); await b.close();
 })().catch(e => { console.error(e); process.exit(1); });

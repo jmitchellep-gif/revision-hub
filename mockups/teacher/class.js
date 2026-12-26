@@ -31,7 +31,7 @@
   var SPLIT = '<div class="t-kn"></div><div></div><div class="t-sk"></div>';      // the space between the two panels
   /** What the boxes mean. old, early = is there an older or a provisional result on this page? No key for the bands, since each box says its percentage (John, 26 Dec, on the student page). */
   function marks(old, early) { return (early ? '<li><i class="t-early"></i>Provisional</li>' : '') + (old ? '<li>' + CLOCK + 'Over 4 weeks old</li>' : ''); }
-  function key(old) { return '<ul class="t-key"><li><b>Marks scored</b></li><li><span>–</span>No work</li>' + marks(old, true) + '</ul>'; }
+  function key(old, early) { return '<ul class="t-key"><li><b>Marks scored</b></li><li><span>–</span>No work</li>' + marks(old, early) + '</ul>'; }
   function cell(html, k) { return '<div class="t-c ' + k + '">' + html + '</div>'; }
   function columns(taught) { return taught.map(function (t) { return { key: 't' + t, n: TOPICS[t - 1], k: 't-kn' }; }).concat(SKILLS.map(function (n, i) { return { key: 'k' + (i + 1), n: n, k: 't-sk' }; })); }
   function row(first, target, exam, cols, fn, c) {
@@ -42,7 +42,7 @@
   function averages(c, cols, many) {
     return '<div class="t-avs">' + row('<b>' + (many ? esc(c.id) : 'Class') + ' average</b>', '<b>' + (c.target || '–') + '</b>', '<b>' + (c.grade || '–') + '</b>', cols, function (x) {
       var a = c.cols[x.key]; if (!a) return '';
-      return box(a.pct === null ? null : { state: a.enough ? 'judged' : 'early', pct: a.pct }, c.id + ' average, ' + x.n, 'data-avg="' + x.key + '" data-cls="' + esc(c.id) + '"');
+      return box(a.pct == null ? null : { state: a.enough ? 'judged' : 'early', pct: a.pct }, c.id + ' average, ' + x.n, 'data-avg="' + x.key + '" data-cls="' + esc(c.id) + '"');
     }, 't-av') + row('<b>Average tried</b>', '', '', cols, function (x) {
       var a = c.cols[x.key]; return a ? '<span class="t-tri">' + a.tried + ' of ' + a.total + '<i><i style="width:' + 100 * a.tried / a.total + '%"></i></i></span>' : '';
     }, 't-dn') + '</div>';
@@ -56,14 +56,14 @@
     }
     return c.students.slice().sort(function (a, b) {
       var name = a.name < b.name ? -1 : 1; if (by === 'name') return name * dir;
-      var x = v(a), y = v(b); if (x === null || y === null) return x === y ? name : x === null ? 1 : -1;
+      var x = v(a), y = v(b); if (x == null || y == null) return x == null && y == null ? name : x == null ? 1 : -1;
       return (x - y) * dir || name;
     });
   }
   function rows(c, cols) {
     return order(c).map(function (s) {
       var who = 'data-who="' + esc(s.id) + '"';
-      return row('<a class="t-nme" href="' + link(at().cls, s.id) + '">' + esc(s.name) + '</a>', '<span class="t-gr">' + (s.target || '–') + '</span>', '<span class="t-gr">' + (s.grade || '–') + '</span>', cols, function (x) {
+      return row('<a class="t-nme" href="' + link(at().cls, s.id) + '"><span>' + esc(s.name) + '</span></a>', '<span class="t-gr">' + (s.target || '–') + '</span>', '<span class="t-gr">' + (s.grade || '–') + '</span>', cols, function (x) {
         return s.cols[x.key] ? box(s.cols[x.key], s.name + ', ' + x.n, who + ' data-col="' + x.key + '"') : '';
       });
     }).join('');
@@ -85,31 +85,43 @@
     var old = list.some(function (s) { return cols.some(function (x) { return s.cols[x.key] && s.cols[x.key].old; }); });
     var tried = shown.map(function (c) {
       function all(o, k) { return c.taught.reduce(function (n, t) { return n + (o.cols['t' + t] ? o.cols['t' + t][k] : 0); }, 0); }
-      return '<span class="nw">' + (many ? '<small>' + esc(c.id) + '</small> ' : '') + Math.round(c.students.reduce(function (n, s) { return n + all(s, 'tried'); }, 0) / (c.students.length || 1)) + ' of ' + all(c, 'total') + '</span>';
-    }).join(' ');
+      return [all(c, 'mean'), all(c, 'total'), c.students.length];
+    });
+    // one class: how many of its key ideas. All classes: a percentage, as the two courses have different numbers of them; each class's own figures are in its rows
+    tried = many ? Math.round(100 * tried.reduce(function (n, x) { return n + x[0] / (x[1] || 1) * x[2]; }, 0) / (list.length || 1)) + '%' : Math.round(tried[0][0]) + ' of ' + tried[0][1];
+    function faded(o) { return cols.some(function (x) { var b = o.cols[x.key]; return b && (b.state ? b.state === 'early' : b.pct != null && !b.enough); }); }
+    var early = list.some(faded) || shown.some(faded);
     document.title = 'Cosmos · ' + (many ? 'All classes' : id); top(id);
     var y = $('.t-tb') ? $('.t-tb').scrollTop : 0;
-    $('#page').innerHTML = '<section class="d-sts" aria-label="Class"><div class="d-st"><h1 tabindex="-1">' + (many ? 'All classes' : esc(id)) + '</h1><span class="d-lb">' + (many ? '' : COURSE[shown[0].route] + ' · ') + count(list.length, 'student') + '</span></div>' +
+    $('#page').innerHTML = '<section class="d-sts" aria-label="Class"><div class="d-st"><h1 tabindex="-1">' + (many ? 'All classes' : esc(id)) + '</h1><span class="d-lb">' + (many ? '' : (shown[0].mixed ? '4PH1 and 4SD0' : COURSE[shown[0].route]) + ' · ') + count(list.length, 'student') + '</span></div>' +
       stat('Worked in the last 7 days', worked[0] + ' of ' + list.length, worked[1] + ' the week before') + stat('No work for 2 weeks', quiet, quiet === 1 ? 'student' : 'students', quiet ? 'quiet' : '') +
-      stat('Key ideas tried', tried, many ? '' : 'on average') + '</section>' +
-      '<section class="tbl" style="--t:' + taught.length + '" aria-label="Students"><div class="t-th"><div class="t-tr t-tt"><div class="t-kn t-ttl"><h2>Topics</h2>' + key(old) + '</div><div></div><div class="t-sk t-ttl"><h2>Core skills</h2></div></div>' +
+      stat('Key ideas tried', tried, 'on average') + '</section>' +
+      '<section class="tbl" style="--t:' + taught.length + '" aria-label="Students"><div class="t-th"><div class="t-tr t-tt"><div class="t-kn t-ttl"><h2>Topics</h2>' + key(old, early) + '</div><div></div><div class="t-sk t-ttl"><h2>Core skills</h2></div></div>' +
       row(head('name', 'Student', 't-lf'), head('target', 'Target grade', ''), head('exam', 'Average exam grade', ''), cols, function (x) { return head(x.key, x.n.replace(/ (?=\w+$)/, '<br>'), ''); }, 't-hr') +
       (many ? '' : averages(shown[0], cols)) + '</div><div class="t-tb" tabindex="-1">' + shown.map(function (c) { return '<div class="t-cl">' + (many ? averages(c, cols, true) : '') + rows(c, cols) + '</div>'; }).join('') + '</div></section>';
     fit(); $('.t-tb').scrollTop = y;
   }
-  /** The headings stay put above the scrolling list, so leave room for its scroll bar. */
-  function fit() { var b = $('.t-tb'); if (b) $('.t-th').style.paddingRight = b.offsetWidth - b.clientWidth + 'px'; }
+  /** The names' column is as wide as the longest name, up to a limit; a longer one takes two lines. The headings stay put above the scrolling list, so leave room for its scroll bar. */
+  function fit() {
+    var b = $('.t-tb'), t = $('.tbl'), wide = 0, l, most = innerWidth > 1440 ? 150 : innerWidth > 1240 ? 134 : 118; if (!b) return;
+    l = [].slice.call(t.querySelectorAll('.t-nme')); l.forEach(function (a) { a.classList.remove('t-two-l'); a.removeAttribute('title'); });
+    t.style.removeProperty('--nm'); l.forEach(function (a) { var w = a.firstChild.offsetWidth + 24; if (w > most) a.classList.add('t-two-l'); wide = Math.max(wide, Math.min(w, most)); });
+    t.classList.toggle('t-long', !!t.querySelector('.t-two-l'));
+    if (wide > parseFloat(getComputedStyle(t).getPropertyValue('--nm'))) t.style.setProperty('--nm', wide + 'px');
+    l.forEach(function (a) { var n = a.firstChild; if (n.scrollHeight > n.clientHeight + 1 && a.classList.contains('t-two-l')) a.title = a.textContent; });
+    $('.t-th').style.paddingRight = b.offsetWidth - b.clientWidth + 'px';
+  }
 
   /* ---- one student: what their own dashboard shows, with the class page's marks ---- */
   function lastWork(s) { return s.last ? 'Last worked ' + date(s.last) : 'No website work yet'; }
   function bar(b, v) {
-    var n = b.bars[v]; if (n === null && v === 'exam' && b.bars.marks[1]) return '<span class="t-few"><span class="t-bar"><i class="t-exam" style="width:' + 100 * b.bars.marks[0] / b.bars.marks[1] + '%"></i></span>' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') + '</span>'; if (n === 0) return '<span class="t-bar t-no t-txt">0%</span>';
-    return '<span class="t-bar' + (n === null ? ' t-no' : '') + '">' + (n === null ? '' : '<i class="t-' + v + '" style="width:' + n + '%"></i>') + '</span>';
+    var n = b.bars[v]; if (n == null && v === 'exam' && b.bars.marks[1]) return '<span class="t-few"><span class="t-bar"><i class="t-exam" style="width:' + 100 * b.bars.marks[0] / b.bars.marks[1] + '%"></i></span>' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') + '</span>'; if (n === 0) return '<span class="t-bar t-no t-txt">0%</span>';
+    return '<span class="t-bar' + (n == null ? ' t-no' : '') + '">' + (n == null ? '' : '<i class="t-' + v + '" style="width:' + n + '%"></i>') + '</span>';
   }
-  function say(b) { return (b.state === 'none' ? '' : b.pct + '% of marks' + (b.state === 'early' ? ', provisional' : '') + (b.from === 'teacher' ? ', from ' + b.teacher.name : '') + '. ') + BARS.map(function (x) { var n = b.bars[x[0]]; return x[1] + (n === null && x[0] === 'exam' && b.bars.marks[1] ? ' ' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') : n === null ? ' none yet' : x[0] === 'conf' ? ' ' + conf(b.conf) : ' ' + n + '%'); }).join('. '); }
+  function say(b) { return (b.state === 'none' ? '' : b.pct + '% of marks' + (b.state === 'early' ? ', provisional' : '') + (b.from === 'teacher' ? ', from ' + b.teacher.name : '') + '. ') + BARS.map(function (x) { var n = b.bars[x[0]]; return x[1] + (n == null && x[0] === 'exam' && b.bars.marks[1] ? ' ' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') : n == null ? ' none yet' : x[0] === 'conf' ? ' ' + conf(b.conf) : ' ' + n + '%'); }).join('. '); }
   /** The bars show website work only, so a mark that comes from a teacher's exam names the exam: under the bars, or in place of three empty ones. */
   function bars(b) {
-    var empty = BARS.every(function (x) { return b.bars[x[0]] === null; }) && !b.bars.marks[1], got = b.teacher && b.teacher.got + ' of ' + count(b.teacher.of, 'mark');
+    var empty = BARS.every(function (x) { return b.bars[x[0]] == null; }) && !b.bars.marks[1], got = b.teacher && b.teacher.got + ' of ' + count(b.teacher.of, 'mark');
     if (b.from === 'teacher' && empty) return '<span class="t-src"><b>' + esc(b.teacher.name) + '</b><small>' + got + '</small></span>';
     return '<span class="t-brs">' + BARS.map(function (x) { return bar(b, x[0]); }).join('') + (b.from === 'teacher' ? '<small class="t-src">' + esc(b.teacher.name) + '</small>' : '') + '</span>';
   }
@@ -122,8 +134,8 @@
     var c = cls(s.cls), n = c.taught.length, half = Math.ceil(n / 2), tried = c.taught.reduce(function (a, t) { return [a[0] + s.cols['t' + t].tried, a[1] + s.cols['t' + t].total]; }, [0, 0]);
     document.title = 'Cosmos · ' + s.name; top(at().cls, s);
     $('#page').innerHTML = '<section class="d-sts" aria-label="Student"><div class="d-st t-who"><a class="t-up" href="' + link(at().cls) + '" aria-label="Back to ' + (at().cls === 'all' ? 'all classes' : esc(at().cls)) + '"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5 1.5 8l6 6.5"/></svg></a><div><h1 tabindex="-1">' + esc(s.name) + '</h1><span class="d-lb">' + esc(s.cls) + ' · ' + lastWork(s) + '</span></div></div>' +
-      stat('Target grade', s.target || '–', s.target ? '' : 'Not set') + stat('Average exam grade', s.grade || '–', s.grade ? 'estimated · ' + count(s.graded, 'exam') : 'No exams yet') + stat('Key ideas tried', tried[0] + ' of ' + tried[1]) + '</section>' +
-      '<div class="t-two"><section class="t-pan t-kn" aria-label="Topics"><div class="t-ph"><h2>Topics</h2><div class="t-keys"><ul class="t-key">' + marks(has(function (b) { return b.old; }), has(function (b) { return b.state === 'early' || b.bars.exam === null && b.bars.marks[1]; })) + BARS.map(function (x) { return '<li><i class="t-' + x[0] + '"></i>' + x[1] + '</li>'; }).join('') + '</ul></div></div><div class="t-pts" style="--rows:' + half + '">' + c.taught.map(function (t) { return part(s, 't' + t, TOPICS[t - 1]); }).join('') + '</div></section>' +
+      stat('Target grade', s.target || '–', s.target ? '' : 'Not set') + stat('Average exam grade', s.grade || '–', s.grade ? 'estimated · ' + count(s.graded, 'exam') : s.exams.length ? 'None of 30 marks yet' : 'No exams yet') + stat('Key ideas tried', tried[0] + ' of ' + tried[1]) + '</section>' +
+      '<div class="t-two"><section class="t-pan t-kn" aria-label="Topics"><div class="t-ph"><h2>Topics</h2><div class="t-keys"><ul class="t-key">' + marks(has(function (b) { return b.old; }), has(function (b) { return b.state === 'early' || b.bars.exam == null && b.bars.marks[1]; })) + BARS.map(function (x) { return '<li><i class="t-' + x[0] + '"></i>' + x[1] + '</li>'; }).join('') + '</ul></div></div><div class="t-pts" style="--rows:' + half + '">' + c.taught.map(function (t) { return part(s, 't' + t, TOPICS[t - 1]); }).join('') + '</div></section>' +
       '<section class="t-pan t-sk" aria-label="Core skills"><div class="t-ph"><h2>Core skills</h2></div><div class="t-pts" style="--rows:4">' + SKILLS.map(function (x, i) { return part(s, 'k' + (i + 1), x); }).join('') + '</div></section></div>' +
       '<div class="t-two t-low"><section class="t-pan t-ex"><h2>Exams</h2>' + (s.exams.length ? '<table class="t-dt"><thead><tr><th>Exam</th><th>Date</th><th>Marks</th><th>Percentage</th><th>Grade</th></tr></thead><tbody>' + s.exams.map(function (e) { var p = Math.round(100 * e.got / e.of); return '<tr><th scope="row">' + esc(e.name) + '</th><td>' + date(e.t) + '</td><td>' + e.got + ' of ' + e.of + '</td><td>' + box({ state: 'judged', pct: p }) + '</td><td><b>' + (e.grade || '–') + '</b></td></tr>'; }).join('') + '</tbody></table>' : '<p>No exams yet</p>') + '</section>' +
       '<section class="t-pan t-lt"><h2>Latest website work</h2>' + (s.latest.length ? '<ul class="t-wk">' + s.latest.map(function (r) { return '<li><span><b>' + idea(r.n || r.kind) + '</b><small>' + (r.n ? r.kind + ' · ' : '') + date(r.t) + '</small></span><b>' + r.got + ' of ' + r.of + '</b></li>'; }).join('') + '</ul>' : '<p>No website work yet</p>') + '</section></div>';
@@ -159,8 +171,8 @@
   function early(l) { return l.some(function (x) { return x[1] && x[1].state === 'early'; }) ? '<ul class="t-key">' + marks(false, true) + '</ul>' : ''; }
   /** A class against one topic or skill: no names, so it can be on the board. */
   function avgPop(id, col) {
-    var c = cls(id), a = c.cols[col], all = c.students.length, l = a.ideas.map(function (x) { return [x.n, x.pct === null ? null : { state: x.enough ? 'judged' : 'early', pct: x.pct }, x.tried + ' of ' + all, x.lost]; });
-    pop(c.id, named(col), facts([['Class average', a.pct === null ? '–' : a.pct + '% <small>' + (a.enough ? 'of marks' : 'provisional') + '</small>'], ['Students with a score', a.scores + ' of ' + all], ['Average tried', a.tried + ' of ' + a.total]].concat(reasons(a.given[0], a.given[1], a.given[2], 'students'))) + early(l) + ideaTable('Students tried', 'Students who lost marks', 'Of those tried', l), true);
+    var c = cls(id), a = c.cols[col], all = c.students.length, l = a.ideas.map(function (x) { return [x.n, x.pct == null ? null : { state: x.enough ? 'judged' : 'early', pct: x.pct }, x.tried + ' of ' + all, x.lost]; });
+    pop(c.id, named(col), facts([['Class average', a.pct == null ? '–' : a.pct + '% <small>' + (a.enough ? 'of marks' : 'provisional') + '</small>'], ['Students with a score', a.scores + ' of ' + all], ['Average tried', a.tried + ' of ' + a.total]].concat(reasons(a.given[0], a.given[1], a.given[2], 'students'))) + early(l) + ideaTable('Students tried', 'Students who lost marks', 'Of those tried', l), true);
   }
   function boxPop(s, col) {
     var b = s.cols[col], name = named(col), f = [];
@@ -177,7 +189,7 @@
   }
   function openBox(id, col) { if (one && one.id === id) return boxPop(one, col); TeacherSource.student(id, function (s) { if (s) boxPop(s, col); }); }
   function quietPop() {
-    var id = at().cls, l = [].concat.apply([], (id === 'all' ? CLASSES : [cls(id)]).map(function (c) { return c.students; })).filter(function (s) { return s.quiet; }).sort(function (a, b) { return (a.last || 0) - (b.last || 0); });
+    var id = at().cls, l = [].concat.apply([], (id === 'all' ? CLASSES : [cls(id)]).map(function (c) { return c.students; })).filter(function (s) { return s.quiet; }).sort(function (a, b) { return (a.last || 0) - (b.last || 0) || a.name.localeCompare(b.name); });
     pop('No work for 2 weeks', '', '<ul class="t-qt">' + l.map(function (s) { return '<li><a href="' + link(id, s.id) + '"><b>' + esc(s.name) + (id === 'all' ? ' · ' + esc(s.cls) : '') + '</b><span>' + lastWork(s) + '</span></a></li>'; }).join('') + '</ul>');
   }
   function taughtPop() {
@@ -193,7 +205,16 @@
     if (!w.student) { one = null; classPage(w.cls); if (moved) { $('.t-tb').scrollTop = y; var a = place.who && $('.t-nme[href$="' + CSS.escape(encodeURIComponent(place.who)) + '"]'); (a || $('h1')).focus({ preventScroll: true }); place.who = ''; } return; }
     TeacherSource.student(w.student, function (s) { if (at().student !== w.student) return; if (!s || w.cls !== 'all' && w.cls !== s.cls) { location.replace(link(s ? s.cls : w.cls, s && s.id)); return; } one = s; place.who = s.id; studentPage(s); whole(); if (moved) $('h1').focus({ preventScroll: true }); });
   }
-  function got(d) { CLASSES = d.classes; }
+  /** Classes in the order a teacher would list them: 7E, 9X, 10A. Students with no class come last. */
+  function got(d) { CLASSES = d.classes.slice().sort(function (a, b) { return (a.id === 'No class') - (b.id === 'No class') || a.id.localeCompare(b.id, 'en', { numeric: true }); }); }
+  /** Newer work arrived: the same page with the new figures, where the teacher left it. An open pop-up stays as it was opened. */
+  function redraw() {
+    var w = at(), y = scrollY; if (w.page) return top(w.page);
+    function find(a) { return !a || !a.closest || !a.closest('#page,#bar') ? null : a.dataset.avg ? '[data-avg="' + a.dataset.avg + '"][data-cls="' + CSS.escape(a.dataset.cls) + '"]' : a.dataset.col ? '[data-who="' + CSS.escape(a.dataset.who) + '"][data-col="' + a.dataset.col + '"]' : a.dataset.sort ? '[data-sort="' + a.dataset.sort + '"]' : a.dataset.act ? '[data-act="' + a.dataset.act + '"]' : a.getAttribute('href') ? '[href="' + CSS.escape(a.getAttribute('href')) + '"]' : a.tagName === 'H1' ? 'h1' : null; }
+    function put() { var f = find(document.activeElement), b = find(back); return function () { scrollTo(0, y); if (f && $(f)) $(f).focus({ preventScroll: true }); if (b) back = $(b); }; }
+    if (!w.student) { var p = put(); classPage(w.cls); p(); return; }
+    TeacherSource.student(w.student, function (s) { if (!s || at().student !== w.student) return; var p = put(); one = s; studentPage(s); whole(); p(); });
+  }
   document.addEventListener('click', function (e) {
     if (e.target.classList.contains('veil')) return shut();
     var a = e.target.closest('a[href^="#"]'); if (a && $('.t-tb')) place[at().cls] = $('.t-tb').scrollTop;
@@ -213,5 +234,5 @@
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   });
   addEventListener('hashchange', function () { back = null; shut(); draw(true); }); addEventListener('resize', function () { fit(); whole(); });
-  TeacherSource.classes(function (d) { got(d); draw(); });
+  TeacherSource.classes(function (d, again) { got(d); if (again) redraw(); else draw(); });
 })();

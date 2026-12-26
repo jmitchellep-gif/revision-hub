@@ -531,7 +531,7 @@ ul.big .d2{display:block}
 @media(max-width:760px){.card .lines .ln.ln:has(em){padding-bottom:20px!important}}     /* room for the tag on the line's lower edge */
 .tgq{border-left:4px solid var(--lt-main);background:var(--lt-mist);border-radius:4px 14px 14px 4px;padding:10px 16px;font-size:17px;line-height:25px}.grades:not(.xt4) button{padding:9px 6px}
 /* a diagnostic test's result in words, above the next step */
-.diag .dsum h2{font-size:26px;line-height:32px;margin-top:0}.dsum{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--lt-line)}.dsum p{font-size:19px;line-height:28px;margin:0 0 14px}.dlv{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 14px;padding:0;list-style:none;font-size:18px;line-height:26px}.dlv b{margin-left:8px;font-weight:800}@media(max-width:760px){.dlv{gap:6px 16px;font-size:17px}.dlv b{margin-left:5px}}.dsum [aria-expanded=true] .ic{transform:rotate(180deg)}.diag .dn.solo{grid-template-columns:1fr}.diag .dn.solo .mn{border-left:0;padding-left:0}
+.diag .dsum h2{font-size:26px;line-height:32px;margin-top:0}.dsum{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--lt-line)}.dsum p{font-size:19px;line-height:28px;margin:0 0 14px}.dlv{display:grid;gap:2px;margin:0 0 14px;padding:0;list-style:none;font-size:18px;line-height:26px}.dlv b{font-weight:800}.dsum [aria-expanded=true] .ic{transform:rotate(180deg)}.diag .dn.solo{grid-template-columns:1fr}.diag .dn.solo .mn{border-left:0;padding-left:0}
 @media(max-width:760px){.diag .dn{display:flex;flex-direction:column}.diag .mn{order:-1;border-top:0}}
 @media(max-width:760px){.pfoot:has([data-pl=skiptest]){flex-wrap:wrap}.pfoot [data-pl=skiptest]{order:3;flex:0 0 100%;justify-content:center}}
 .grades.xy b{font-size:26px;line-height:34px}@media(max-width:760px){.grades.xy{gap:8px}.grades.xy b{font-size:21px}}
@@ -662,13 +662,15 @@ button.d-stop:hover b{text-decoration:underline;text-underline-offset:3px}
 
 /* The teacher's class page. The top bar, background, panels and pop-ups are the student dashboard's (student.css, dashboard.css); colours are in ../lightkeeper/tokens.css. */
 .p-home{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+/* a plain, light background: no sky on the teacher's pages (John, 26 Dec) */
+.dash body.p-home{background:var(--lt-page)}.dash .bar{background:var(--dash-night)}.tch>.d-sts,.t-pan{box-shadow:0 0 0 1px var(--dash-stats-line)}
 .dash .bar{flex:none}.dash .bar .nav{display:flex}.dash .nav a{padding:0 16px}
 .tch{flex:1;min-height:0;width:100%;max-width:1600px;margin:auto;padding:9px 48px;display:flex;flex-direction:column;gap:9px;color:var(--dash-ink);font-size:16px;line-height:22px}
 .tch .d-sts{flex:none;grid-template-columns:1.05fr 1.15fr .95fr 1fr}.tch h1{font-size:25px;line-height:28px;font-weight:800;color:var(--dash-stats-ink)}
 button.d-st{text-align:left}button.d-st:hover{background:var(--dash-stats-hover)}button.d-st:focus-visible{outline-offset:-3px}button.d-st .t-v{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--dash-stats-line)}button.d-st:hover .t-v{text-decoration-color:currentColor}.d-vl small{display:inline-block}
 
 /* two panels that share their rows: topics in blue, core skills in green */
-.tbl{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;--nm:96px;--gr:62px;font-stretch:86%}
+.tbl{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;--nm:106px;--gr:62px;font-stretch:86%}
 .t-tr{display:grid;grid-template-columns:var(--nm) var(--gr) var(--gr) repeat(var(--t),minmax(0,1fr)) 6px 10px 6px repeat(4,minmax(0,1fr)) 6px}
 .t-c{min-width:0;display:flex;align-items:center;justify-content:center;padding:2px;min-height:42px}
 .t-kn{background:var(--dash-know)}.t-sk{background:var(--dash-skill)}
@@ -692,6 +694,8 @@ button.d-st{text-align:left}button.d-st:hover{background:var(--dash-stats-hover)
 .t-dn .t-c{min-height:36px;padding-bottom:5px}
 .t-tri{width:100%;text-align:center;font-size:14px;line-height:18px;font-weight:700;padding:0 3px;white-space:nowrap}.t-tri>i{display:block;height:6px;margin-top:3px;border-radius:3px;background:var(--dash-empty);overflow:hidden}.t-tri i i{display:block;height:100%;background:var(--dash-now)}
 .t-cl+.t-cl{margin-top:10px}
+/* the panels end with rounded corners on both sides of the gap */
+.t-cl:last-child>.t-tr:last-child .t-sk+.t-sk,.t-cl:last-child>.t-tr:last-child>*{padding-bottom:6px}.t-cl:last-child>.t-tr:last-child>div:not(.t-c).t-kn{border-radius:0 0 13px 0}.t-cl:last-child>.t-tr:last-child>div:not(.t-c).t-kn+div+.t-sk{border-radius:0 0 0 13px}.t-tb{background:linear-gradient(var(--lt-page),var(--lt-page))}
 
 .t-bx{width:100%;height:38px;border-radius:7px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:18px;line-height:22px;font-weight:800;color:var(--lt-ink);white-space:nowrap}
 .t-r0{background:var(--res-0)}.t-bx.t-r0{color:var(--lt-white)}.t-r1{background:var(--res-1)}.t-r2{background:var(--res-2)}.t-r3{background:var(--res-3)}.t-bx.t-r2,.t-key .t-r2{box-shadow:inset 0 0 0 1px var(--dash-started-line)}
@@ -702,20 +706,21 @@ button.d-st{text-align:left}button.d-st:hover{background:var(--dash-stats-hover)
 button.t-bx{position:relative}button.t-bx:hover{outline:2px solid var(--dash-ink);outline-offset:0}button.t-bx:focus-visible{outline:3px solid var(--lt-main);outline-offset:1px;z-index:1}
 .t-bx .t-ck{margin-right:-3px}
 .t-nme{display:block;line-height:38px;width:100%;height:38px;padding:0 6px;border-radius:7px;font-size:17px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.t-nme:hover{background:var(--dash-know-hover);text-decoration:underline;text-underline-offset:3px}
+.t-two-l{display:flex;align-items:center;font-size:15px;line-height:19px;white-space:normal}.t-two-l span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.t-long .t-nme{font-size:15px}
 .t-gr{font-size:17px;font-weight:700}
 
 .t-hd:focus-visible{outline-width:2px;outline-offset:-1px}.t-nme:focus-visible,.pb:focus-visible{outline-offset:-3px}
 
-.d-vl .nw+.nw{margin-left:8px}.d-vl:has(.nw+.nw){font-size:18px;letter-spacing:-.01em}.d-vl:has(.nw+.nw) small{margin:0}
 
 /* one student: their own dashboard's panels and bars, with the class page's marks */
 .t-who{flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;padding-left:4px}.t-up{width:44px;height:48px;border-radius:10px;display:grid;place-items:center;flex:none}.t-up:hover{background:var(--dash-stats-hover)}.t-up svg{width:11px;height:19px;fill:none;stroke:var(--dash-stats-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.t-two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;flex:none}.t-low{flex:0 1 auto;min-height:0;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.t-two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;flex:none}.t-low{flex:0 1 auto;min-height:170px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 .t-pan{border-radius:13px;padding:6px 12px 8px;min-width:0;display:flex;flex-direction:column}.t-pan h2{font-size:24px;line-height:30px;font-weight:800;color:var(--dash-know-head)}.t-pan.t-sk h2{color:var(--dash-skill-head)}
 .t-ph{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:36px}
 .t-keys{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 13px;font-stretch:88%}
 .t-wk li[hidden]{display:none}
-.t-pts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:repeat(var(--rows),minmax(56px,130px));column-gap:18px;flex:1}
+.t-pts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:repeat(var(--rows),clamp(56px,calc((100vh - 412px)/var(--rows)),130px));column-gap:18px;flex:1}
 .t-pt{display:grid;grid-template-columns:100px 66px minmax(0,1fr);gap:10px;align-items:center;min-height:56px;padding:3px 4px;border-top:1px solid var(--dash-know-rule);border-radius:0}.t-sk .t-pt{grid-template-columns:130px 66px minmax(0,1fr);border-color:var(--dash-skill-rule)}.t-pt:hover{background:var(--dash-know-hover)}.t-sk .t-pt:hover{background:var(--dash-skill-hover)}.t-pt:focus-visible{outline-offset:-3px}
 .t-pn b{display:block;font-size:16px;line-height:20px;font-weight:800;white-space:nowrap}.t-pn small{display:block;font-size:14px;line-height:18px;color:var(--dash-know-soft)}.t-sk .t-pn small{color:var(--dash-skill-soft)}
 .t-pt .t-bx{height:36px;font-size:17px}.t-few{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;line-height:11px;font-weight:700;font-stretch:80%;white-space:nowrap}
@@ -748,7 +753,7 @@ button.t-bx{position:relative}button.t-bx:hover{outline:2px solid var(--dash-ink
 @media(max-width:760px){.t-pan .t-pts{grid-auto-flow:row;grid-template-rows:none}.t-ph{flex-wrap:wrap}.t-pt,.t-sk .t-pt{grid-template-columns:130px 62px minmax(0,1fr)}.t-ex{overflow-x:auto}}
 /* phones: the classes get a row of their own under the name and buttons */
 @media(max-width:760px){.dash .bar{height:auto;flex-wrap:wrap;padding:4px 8px 6px}.dash .bar nav.nav{display:flex;order:3;flex:1 0 100%}.dash .bar .nav a{flex:none;min-height:44px}.dash .me{gap:0}.dash .bar .me a.who,.dash .bar .me .who{padding:0 5px;font-size:15px;font-stretch:88%}}
-@media(max-width:760px){.pop.t-wd{max-width:calc(100vw - 24px);min-width:0}.t-fx,.t-fx:has(>:nth-child(6):last-child){grid-template-columns:1fr 1fr;gap:8px 14px;padding:10px 12px}.t-ls,.t-ls tbody,.t-ls thead{display:block}.t-ls tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;border-top:1px solid var(--lt-line)}.t-ls thead tr:first-child{display:none}.t-ls thead tr{border:0;align-items:end}.t-ls tr>*{border:0;padding:4px 2px;height:auto!important}.t-ls tr>:first-child{grid-column:span 2}.t-ls tr>:nth-child(n+4){align-self:stretch;min-height:32px;text-align:left;padding-left:6px!important}.t-ls thead th{white-space:normal;font-stretch:80%}.t-ls thead tr>:nth-child(n+4){display:flex;align-items:flex-end}.t-ls tbody th{min-width:0}.t-ls .t-bx{width:72px}.t-rz{width:auto;margin:0}.t-rz i{max-width:44px}.t-wo{display:none}.t-po{display:inline}}
+@media(max-width:760px){.pop{max-width:calc(100vw - 24px);min-width:0;box-sizing:border-box}.t-tk{grid-template-columns:1fr}.t-ex td:nth-child(2){white-space:nowrap}.t-fx,.t-fx:has(>:nth-child(6):last-child){grid-template-columns:1fr 1fr;gap:8px 14px;padding:10px 12px}.t-ls,.t-ls tbody,.t-ls thead{display:block}.t-ls tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;border-top:1px solid var(--lt-line)}.t-ls thead tr:first-child{display:none}.t-ls thead tr{border:0;align-items:end}.t-ls tr>*{border:0;padding:4px 2px;height:auto!important}.t-ls tr>:first-child{grid-column:span 2}.t-ls tr>:nth-child(n+4){align-self:stretch;min-height:32px;text-align:left;padding-left:6px!important}.t-ls thead th{white-space:normal;font-stretch:80%}.t-ls thead tr>:nth-child(n+4){display:flex;align-items:flex-end}.t-ls tbody th{min-width:0}.t-ls .t-bx{width:72px}.t-rz{width:auto;margin:0}.t-rz i{max-width:44px}.t-wo{display:none}.t-po{display:inline}}
 
 /* What the hub adds to the teacher pages: messages, and the Feedback page */
 .t-msg{margin:auto;text-align:center;font-size:20px;line-height:28px;font-weight:700}.t-msg p{margin:0 0 12px}
@@ -763,7 +768,6 @@ button.t-bx{position:relative}button.t-bx:hover{outline:2px solid var(--dash-ink
 .f-hd button,.f-top button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--dash-stats-line);background:var(--lt-white);color:var(--dash-ink);font:inherit;font-weight:800;cursor:pointer}.f-hd button:hover,.f-top button:hover{background:var(--dash-stats-hover)}.f-top button[aria-pressed=true]{background:var(--dash-ink);color:var(--lt-white)}
 .f-one ul{list-style:none;margin:6px 0 0;padding:0}.f-one li{padding:8px 0;border-top:1px solid var(--dash-stats-line)}.f-one li p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:75ch}.f-one li>b{display:block}.f-one li small{display:block;font-size:14px;line-height:20px;color:var(--dash-stats-soft)}
 .dash .bar .nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--dash-bar-line) transparent}.dash .bar .nav a{flex:none;white-space:nowrap}.dash .bar .me{flex:none}
-.d-vl:has(.nw+.nw){max-height:46px;overflow-y:auto;scrollbar-width:thin}
 </style>
 </head>
 <body class="p-home">
@@ -778,13 +782,16 @@ var TeacherRules = { band: function(pct) { return pct == null ? -1 : [40, 60, 80
 var TeacherSource = (function () {
   'use strict';
   document.documentElement.className = 'dash'; document.body.className = 'p-home';      // Google may drop them from the tags
-  var ALL = null, ONE = {}, FB = null, DONE = false, GROUPS = [], WAIT = 0, $ = function (q) { return document.querySelector(q); };
+  var HAVE = /*CLASSES*/null;      // doGet in Code.js can put the classes here, so that the page opens with them
+  var ALL = null, ONE = {}, ASKED = {}, TICKED = {}, FB = null, DONE = false, GROUPS = [], WAIT = 0, $ = function (q) { return document.querySelector(q); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function wait(n) { WAIT += n; document.documentElement.classList.toggle('t-wait', WAIT > 0); }
-  function call(name, args, ok, bad) {
-    wait(1);
-    google.script.run.withSuccessHandler(function (r) { wait(-1); ok(r); }).withFailureHandler(function (e) { wait(-1); bad(String(e && e.message || e)); })[name].apply(null, args);
+  function call(name, args, ok, bad, quietly) {
+    var n = quietly ? 0 : 1; wait(n);
+    google.script.run.withSuccessHandler(function (r) { wait(-n); ok(r); }).withFailureHandler(function (e) { wait(-n); bad(String(e && e.message || e)); })[name].apply(null, args);
   }
+  /** Google sends the classes and a student as text, which is quicker and keeps the empty values. */
+  function read(r) { return typeof r === 'string' ? JSON.parse(r) : r; }
   /** The page stays as it is when Google can't be reached: one line says so. */
   function trouble(text, again) {
     var n = $('.t-bad'); if (n) n.remove(); if (!text) return;
@@ -803,24 +810,45 @@ var TeacherSource = (function () {
   function some(s, taught) { var o = Object.assign({}, s, { cols: {} }); Object.keys(s.cols).forEach(function (k) { if (k.charAt(0) !== 't' || taught.indexOf(+k.slice(1)) >= 0) o.cols[k] = s.cols[k]; }); return o; }
   function view() { return { now: ALL.now, classes: ALL.classes.map(function (c) { return Object.assign(some(c, c.taught), { taught: c.taught.slice(), students: c.students.map(function (s) { return some(s, c.taught); }) }); }) }; }
   function mine(s) { return ALL.classes.filter(function (c) { return c.id === s.cls; })[0]; }
+  /** The classes, from the copy Google keeps ready, then again behind the page in case there is newer work than that copy (made: when it was worked out; the answer is 'same' if not): fn(classes, true) if there is. */
   function classes(fn) {
-    call('api_classes', [], function (d) {
-      ALL = d; if (!d.classes.length) return message('No students yet.');
-      fn(view()); note();
-    }, function (e) { message(e, function () { message('Reading the classes…'); classes(fn); }); });
+    if (HAVE) { var d = read(HAVE); HAVE = null; return first(d, fn); }
+    call('api_classes', [], function (r) { first(read(r), fn); }, function (e) { message(e, function () { message('Reading the classes…'); classes(fn); }); });
+  }
+  function first(d, fn) {
+    ALL = d; var none = !d.classes.length; if (none) message('No students yet.'); else { fn(view()); note(); }
+    var asked = Date.now();
+    call('api_classes', [d.made || true], function (r) {
+      if (r === 'same') return; d = read(r); if (!d || !d.classes || !d.classes.length) return;
+      // a topic ticked here since, or not saved yet, stays as the teacher left it
+      d.classes.forEach(function (c) { var t = TICKED[c.id] || {}; Object.keys(t).forEach(function (n) { var i = c.taught.indexOf(+n); if (t[n].saved && t[n].saved < asked) return; if (t[n].on && i < 0) c.taught.push(+n); if (!t[n].on && i >= 0) c.taught.splice(i, 1); }); c.taught.sort(); });
+      ALL = d; ONE = {}; fn(view(), !none); if (none) note();
+    }, function () {}, true);      // the page already shows a copy, so a failure here changes nothing
   }
   function student(id, fn) {
     if (ONE[id]) return fn(some(ONE[id], mine(ONE[id]).taught));
     if (!ALL.classes.some(function (c) { return c.students.some(function (s) { return s.id === id; }); })) return fn(null);
-    var at = location.hash;
-    call('api_studentPage', [id], function (s) { if (s && mine(s)) ONE[id] = s; if (location.hash === at) fn(s && mine(s) ? some(s, mine(s).taught) : null); }, function (e) { if (location.hash === at) trouble(e, function () { student(id, fn); }); });
+    var at = location.hash; wait(1);
+    ask(id, function (s, e) { wait(-1); if (location.hash !== at) return; if (e) trouble(e, function () { student(id, fn); }); else fn(s && mine(s) ? some(s, mine(s).taught) : null); });
   }
+  /** One question to Google for each student at a time, however many are waiting for the answer. */
+  function ask(id, fn) {
+    if (ASKED[id]) return ASKED[id].push(fn); var l = ASKED[id] = [fn], from = ALL;
+    function done(s, e) { delete ASKED[id]; if (s && mine(s) && from === ALL) ONE[id] = s; l.forEach(function (f) { f(s, e); }); }
+    call('api_studentPage', [id], function (r) { done(read(r)); }, function (e) { done(null, e); }, true);
+  }
+  // resting on a student starts reading their page, so that it is there when they are clicked
+  var rest = 0;
+  document.addEventListener('pointerover', function (e) {
+    clearTimeout(rest); var a = e.target.closest && e.target.closest('.t-nme,[data-who]'), id = a && (a.dataset.who || decodeURIComponent(a.hash.split('/')[1] || ''));
+    if (id && !ONE[id] && !Object.keys(ASKED).length) rest = setTimeout(function () { ask(id, function () {}); }, 120);
+  });
 
   // Ticks are saved behind the page, one class at a time, and kept until they are: {class: {topic: true or false}}
   var ticks = {}, saving = false;
   function save() {
-    var id = Object.keys(ticks)[0]; if (saving || id === undefined) return; var change = ticks[id]; delete ticks[id]; saving = true;
-    call('api_taught', [id, change], function () { saving = false; if (!Object.keys(ticks).length) trouble(''); save(); }, function (e) {
+    var id = Object.keys(ticks)[0]; if (saving || id === undefined) return; var change = ticks[id]; delete ticks[id]; saving = true; Object.keys(change).forEach(function (t) { delete TICKED[id][t].saved; });
+    call('api_taught', [id, change], function () { saving = false; Object.keys(change).forEach(function (t) { TICKED[id][t].saved = Date.now(); }); if (!Object.keys(ticks).length) trouble(''); save(); }, function (e) {
       saving = false;
       if (/not in the Students tab|at least one topic/.test(e)) { trouble('Topics taught not saved for ' + id + ': ' + e, function () { location.reload(); }); return save(); }      // trying again can't help
       ticks[id] = Object.assign(change, ticks[id]); trouble('Topics taught not saved: ' + e, save);
@@ -829,7 +857,7 @@ var TeacherSource = (function () {
   addEventListener('online', save);
   function taught(id, list, fn) {
     var c = ALL.classes.filter(function (c) { return c.id === id; })[0], t = [1, 2, 3, 4, 5, 6, 7, 8].filter(function (t) { return (c.taught.indexOf(t) >= 0) !== (list.indexOf(t) >= 0); });
-    ticks[id] = ticks[id] || {}; t.forEach(function (x) { ticks[id][x] = list.indexOf(x) >= 0; });
+    ticks[id] = ticks[id] || {}; TICKED[id] = TICKED[id] || {}; t.forEach(function (x) { ticks[id][x] = list.indexOf(x) >= 0; TICKED[id][x] = { on: ticks[id][x] }; });
     c.taught = list.slice(); save(); fn(view());
   }
   addEventListener('beforeunload', function (e) { if (saving || Object.keys(ticks).length) e.preventDefault(); });
@@ -911,7 +939,7 @@ var TeacherSource = (function () {
   var SPLIT = '<div class="t-kn"></div><div></div><div class="t-sk"></div>';      // the space between the two panels
   /** What the boxes mean. old, early = is there an older or a provisional result on this page? No key for the bands, since each box says its percentage (John, 26 Dec, on the student page). */
   function marks(old, early) { return (early ? '<li><i class="t-early"></i>Provisional</li>' : '') + (old ? '<li>' + CLOCK + 'Over 4 weeks old</li>' : ''); }
-  function key(old) { return '<ul class="t-key"><li><b>Marks scored</b></li><li><span>–</span>No work</li>' + marks(old, true) + '</ul>'; }
+  function key(old, early) { return '<ul class="t-key"><li><b>Marks scored</b></li><li><span>–</span>No work</li>' + marks(old, early) + '</ul>'; }
   function cell(html, k) { return '<div class="t-c ' + k + '">' + html + '</div>'; }
   function columns(taught) { return taught.map(function (t) { return { key: 't' + t, n: TOPICS[t - 1], k: 't-kn' }; }).concat(SKILLS.map(function (n, i) { return { key: 'k' + (i + 1), n: n, k: 't-sk' }; })); }
   function row(first, target, exam, cols, fn, c) {
@@ -922,7 +950,7 @@ var TeacherSource = (function () {
   function averages(c, cols, many) {
     return '<div class="t-avs">' + row('<b>' + (many ? esc(c.id) : 'Class') + ' average</b>', '<b>' + (c.target || '–') + '</b>', '<b>' + (c.grade || '–') + '</b>', cols, function (x) {
       var a = c.cols[x.key]; if (!a) return '';
-      return box(a.pct === null ? null : { state: a.enough ? 'judged' : 'early', pct: a.pct }, c.id + ' average, ' + x.n, 'data-avg="' + x.key + '" data-cls="' + esc(c.id) + '"');
+      return box(a.pct == null ? null : { state: a.enough ? 'judged' : 'early', pct: a.pct }, c.id + ' average, ' + x.n, 'data-avg="' + x.key + '" data-cls="' + esc(c.id) + '"');
     }, 't-av') + row('<b>Average tried</b>', '', '', cols, function (x) {
       var a = c.cols[x.key]; return a ? '<span class="t-tri">' + a.tried + ' of ' + a.total + '<i><i style="width:' + 100 * a.tried / a.total + '%"></i></i></span>' : '';
     }, 't-dn') + '</div>';
@@ -936,14 +964,14 @@ var TeacherSource = (function () {
     }
     return c.students.slice().sort(function (a, b) {
       var name = a.name < b.name ? -1 : 1; if (by === 'name') return name * dir;
-      var x = v(a), y = v(b); if (x === null || y === null) return x === y ? name : x === null ? 1 : -1;
+      var x = v(a), y = v(b); if (x == null || y == null) return x == null && y == null ? name : x == null ? 1 : -1;
       return (x - y) * dir || name;
     });
   }
   function rows(c, cols) {
     return order(c).map(function (s) {
       var who = 'data-who="' + esc(s.id) + '"';
-      return row('<a class="t-nme" href="' + link(at().cls, s.id) + '">' + esc(s.name) + '</a>', '<span class="t-gr">' + (s.target || '–') + '</span>', '<span class="t-gr">' + (s.grade || '–') + '</span>', cols, function (x) {
+      return row('<a class="t-nme" href="' + link(at().cls, s.id) + '"><span>' + esc(s.name) + '</span></a>', '<span class="t-gr">' + (s.target || '–') + '</span>', '<span class="t-gr">' + (s.grade || '–') + '</span>', cols, function (x) {
         return s.cols[x.key] ? box(s.cols[x.key], s.name + ', ' + x.n, who + ' data-col="' + x.key + '"') : '';
       });
     }).join('');
@@ -965,31 +993,43 @@ var TeacherSource = (function () {
     var old = list.some(function (s) { return cols.some(function (x) { return s.cols[x.key] && s.cols[x.key].old; }); });
     var tried = shown.map(function (c) {
       function all(o, k) { return c.taught.reduce(function (n, t) { return n + (o.cols['t' + t] ? o.cols['t' + t][k] : 0); }, 0); }
-      return '<span class="nw">' + (many ? '<small>' + esc(c.id) + '</small> ' : '') + Math.round(c.students.reduce(function (n, s) { return n + all(s, 'tried'); }, 0) / (c.students.length || 1)) + ' of ' + all(c, 'total') + '</span>';
-    }).join(' ');
+      return [all(c, 'mean'), all(c, 'total'), c.students.length];
+    });
+    // one class: how many of its key ideas. All classes: a percentage, as the two courses have different numbers of them; each class's own figures are in its rows
+    tried = many ? Math.round(100 * tried.reduce(function (n, x) { return n + x[0] / (x[1] || 1) * x[2]; }, 0) / (list.length || 1)) + '%' : Math.round(tried[0][0]) + ' of ' + tried[0][1];
+    function faded(o) { return cols.some(function (x) { var b = o.cols[x.key]; return b && (b.state ? b.state === 'early' : b.pct != null && !b.enough); }); }
+    var early = list.some(faded) || shown.some(faded);
     document.title = 'Cosmos · ' + (many ? 'All classes' : id); top(id);
     var y = $('.t-tb') ? $('.t-tb').scrollTop : 0;
-    $('#page').innerHTML = '<section class="d-sts" aria-label="Class"><div class="d-st"><h1 tabindex="-1">' + (many ? 'All classes' : esc(id)) + '</h1><span class="d-lb">' + (many ? '' : COURSE[shown[0].route] + ' · ') + count(list.length, 'student') + '</span></div>' +
+    $('#page').innerHTML = '<section class="d-sts" aria-label="Class"><div class="d-st"><h1 tabindex="-1">' + (many ? 'All classes' : esc(id)) + '</h1><span class="d-lb">' + (many ? '' : (shown[0].mixed ? '4PH1 and 4SD0' : COURSE[shown[0].route]) + ' · ') + count(list.length, 'student') + '</span></div>' +
       stat('Worked in the last 7 days', worked[0] + ' of ' + list.length, worked[1] + ' the week before') + stat('No work for 2 weeks', quiet, quiet === 1 ? 'student' : 'students', quiet ? 'quiet' : '') +
-      stat('Key ideas tried', tried, many ? '' : 'on average') + '</section>' +
-      '<section class="tbl" style="--t:' + taught.length + '" aria-label="Students"><div class="t-th"><div class="t-tr t-tt"><div class="t-kn t-ttl"><h2>Topics</h2>' + key(old) + '</div><div></div><div class="t-sk t-ttl"><h2>Core skills</h2></div></div>' +
+      stat('Key ideas tried', tried, 'on average') + '</section>' +
+      '<section class="tbl" style="--t:' + taught.length + '" aria-label="Students"><div class="t-th"><div class="t-tr t-tt"><div class="t-kn t-ttl"><h2>Topics</h2>' + key(old, early) + '</div><div></div><div class="t-sk t-ttl"><h2>Core skills</h2></div></div>' +
       row(head('name', 'Student', 't-lf'), head('target', 'Target grade', ''), head('exam', 'Average exam grade', ''), cols, function (x) { return head(x.key, x.n.replace(/ (?=\w+$)/, '<br>'), ''); }, 't-hr') +
       (many ? '' : averages(shown[0], cols)) + '</div><div class="t-tb" tabindex="-1">' + shown.map(function (c) { return '<div class="t-cl">' + (many ? averages(c, cols, true) : '') + rows(c, cols) + '</div>'; }).join('') + '</div></section>';
     fit(); $('.t-tb').scrollTop = y;
   }
-  /** The headings stay put above the scrolling list, so leave room for its scroll bar. */
-  function fit() { var b = $('.t-tb'); if (b) $('.t-th').style.paddingRight = b.offsetWidth - b.clientWidth + 'px'; }
+  /** The names' column is as wide as the longest name, up to a limit; a longer one takes two lines. The headings stay put above the scrolling list, so leave room for its scroll bar. */
+  function fit() {
+    var b = $('.t-tb'), t = $('.tbl'), wide = 0, l, most = innerWidth > 1440 ? 150 : innerWidth > 1240 ? 134 : 118; if (!b) return;
+    l = [].slice.call(t.querySelectorAll('.t-nme')); l.forEach(function (a) { a.classList.remove('t-two-l'); a.removeAttribute('title'); });
+    t.style.removeProperty('--nm'); l.forEach(function (a) { var w = a.firstChild.offsetWidth + 24; if (w > most) a.classList.add('t-two-l'); wide = Math.max(wide, Math.min(w, most)); });
+    t.classList.toggle('t-long', !!t.querySelector('.t-two-l'));
+    if (wide > parseFloat(getComputedStyle(t).getPropertyValue('--nm'))) t.style.setProperty('--nm', wide + 'px');
+    l.forEach(function (a) { var n = a.firstChild; if (n.scrollHeight > n.clientHeight + 1 && a.classList.contains('t-two-l')) a.title = a.textContent; });
+    $('.t-th').style.paddingRight = b.offsetWidth - b.clientWidth + 'px';
+  }
 
   /* ---- one student: what their own dashboard shows, with the class page's marks ---- */
   function lastWork(s) { return s.last ? 'Last worked ' + date(s.last) : 'No website work yet'; }
   function bar(b, v) {
-    var n = b.bars[v]; if (n === null && v === 'exam' && b.bars.marks[1]) return '<span class="t-few"><span class="t-bar"><i class="t-exam" style="width:' + 100 * b.bars.marks[0] / b.bars.marks[1] + '%"></i></span>' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') + '</span>'; if (n === 0) return '<span class="t-bar t-no t-txt">0%</span>';
-    return '<span class="t-bar' + (n === null ? ' t-no' : '') + '">' + (n === null ? '' : '<i class="t-' + v + '" style="width:' + n + '%"></i>') + '</span>';
+    var n = b.bars[v]; if (n == null && v === 'exam' && b.bars.marks[1]) return '<span class="t-few"><span class="t-bar"><i class="t-exam" style="width:' + 100 * b.bars.marks[0] / b.bars.marks[1] + '%"></i></span>' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') + '</span>'; if (n === 0) return '<span class="t-bar t-no t-txt">0%</span>';
+    return '<span class="t-bar' + (n == null ? ' t-no' : '') + '">' + (n == null ? '' : '<i class="t-' + v + '" style="width:' + n + '%"></i>') + '</span>';
   }
-  function say(b) { return (b.state === 'none' ? '' : b.pct + '% of marks' + (b.state === 'early' ? ', provisional' : '') + (b.from === 'teacher' ? ', from ' + b.teacher.name : '') + '. ') + BARS.map(function (x) { var n = b.bars[x[0]]; return x[1] + (n === null && x[0] === 'exam' && b.bars.marks[1] ? ' ' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') : n === null ? ' none yet' : x[0] === 'conf' ? ' ' + conf(b.conf) : ' ' + n + '%'); }).join('. '); }
+  function say(b) { return (b.state === 'none' ? '' : b.pct + '% of marks' + (b.state === 'early' ? ', provisional' : '') + (b.from === 'teacher' ? ', from ' + b.teacher.name : '') + '. ') + BARS.map(function (x) { var n = b.bars[x[0]]; return x[1] + (n == null && x[0] === 'exam' && b.bars.marks[1] ? ' ' + b.bars.marks[0] + ' of ' + count(b.bars.marks[1], 'mark') : n == null ? ' none yet' : x[0] === 'conf' ? ' ' + conf(b.conf) : ' ' + n + '%'); }).join('. '); }
   /** The bars show website work only, so a mark that comes from a teacher's exam names the exam: under the bars, or in place of three empty ones. */
   function bars(b) {
-    var empty = BARS.every(function (x) { return b.bars[x[0]] === null; }) && !b.bars.marks[1], got = b.teacher && b.teacher.got + ' of ' + count(b.teacher.of, 'mark');
+    var empty = BARS.every(function (x) { return b.bars[x[0]] == null; }) && !b.bars.marks[1], got = b.teacher && b.teacher.got + ' of ' + count(b.teacher.of, 'mark');
     if (b.from === 'teacher' && empty) return '<span class="t-src"><b>' + esc(b.teacher.name) + '</b><small>' + got + '</small></span>';
     return '<span class="t-brs">' + BARS.map(function (x) { return bar(b, x[0]); }).join('') + (b.from === 'teacher' ? '<small class="t-src">' + esc(b.teacher.name) + '</small>' : '') + '</span>';
   }
@@ -1002,8 +1042,8 @@ var TeacherSource = (function () {
     var c = cls(s.cls), n = c.taught.length, half = Math.ceil(n / 2), tried = c.taught.reduce(function (a, t) { return [a[0] + s.cols['t' + t].tried, a[1] + s.cols['t' + t].total]; }, [0, 0]);
     document.title = 'Cosmos · ' + s.name; top(at().cls, s);
     $('#page').innerHTML = '<section class="d-sts" aria-label="Student"><div class="d-st t-who"><a class="t-up" href="' + link(at().cls) + '" aria-label="Back to ' + (at().cls === 'all' ? 'all classes' : esc(at().cls)) + '"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5 1.5 8l6 6.5"/></svg></a><div><h1 tabindex="-1">' + esc(s.name) + '</h1><span class="d-lb">' + esc(s.cls) + ' · ' + lastWork(s) + '</span></div></div>' +
-      stat('Target grade', s.target || '–', s.target ? '' : 'Not set') + stat('Average exam grade', s.grade || '–', s.grade ? 'estimated · ' + count(s.graded, 'exam') : 'No exams yet') + stat('Key ideas tried', tried[0] + ' of ' + tried[1]) + '</section>' +
-      '<div class="t-two"><section class="t-pan t-kn" aria-label="Topics"><div class="t-ph"><h2>Topics</h2><div class="t-keys"><ul class="t-key">' + marks(has(function (b) { return b.old; }), has(function (b) { return b.state === 'early' || b.bars.exam === null && b.bars.marks[1]; })) + BARS.map(function (x) { return '<li><i class="t-' + x[0] + '"></i>' + x[1] + '</li>'; }).join('') + '</ul></div></div><div class="t-pts" style="--rows:' + half + '">' + c.taught.map(function (t) { return part(s, 't' + t, TOPICS[t - 1]); }).join('') + '</div></section>' +
+      stat('Target grade', s.target || '–', s.target ? '' : 'Not set') + stat('Average exam grade', s.grade || '–', s.grade ? 'estimated · ' + count(s.graded, 'exam') : s.exams.length ? 'None of 30 marks yet' : 'No exams yet') + stat('Key ideas tried', tried[0] + ' of ' + tried[1]) + '</section>' +
+      '<div class="t-two"><section class="t-pan t-kn" aria-label="Topics"><div class="t-ph"><h2>Topics</h2><div class="t-keys"><ul class="t-key">' + marks(has(function (b) { return b.old; }), has(function (b) { return b.state === 'early' || b.bars.exam == null && b.bars.marks[1]; })) + BARS.map(function (x) { return '<li><i class="t-' + x[0] + '"></i>' + x[1] + '</li>'; }).join('') + '</ul></div></div><div class="t-pts" style="--rows:' + half + '">' + c.taught.map(function (t) { return part(s, 't' + t, TOPICS[t - 1]); }).join('') + '</div></section>' +
       '<section class="t-pan t-sk" aria-label="Core skills"><div class="t-ph"><h2>Core skills</h2></div><div class="t-pts" style="--rows:4">' + SKILLS.map(function (x, i) { return part(s, 'k' + (i + 1), x); }).join('') + '</div></section></div>' +
       '<div class="t-two t-low"><section class="t-pan t-ex"><h2>Exams</h2>' + (s.exams.length ? '<table class="t-dt"><thead><tr><th>Exam</th><th>Date</th><th>Marks</th><th>Percentage</th><th>Grade</th></tr></thead><tbody>' + s.exams.map(function (e) { var p = Math.round(100 * e.got / e.of); return '<tr><th scope="row">' + esc(e.name) + '</th><td>' + date(e.t) + '</td><td>' + e.got + ' of ' + e.of + '</td><td>' + box({ state: 'judged', pct: p }) + '</td><td><b>' + (e.grade || '–') + '</b></td></tr>'; }).join('') + '</tbody></table>' : '<p>No exams yet</p>') + '</section>' +
       '<section class="t-pan t-lt"><h2>Latest website work</h2>' + (s.latest.length ? '<ul class="t-wk">' + s.latest.map(function (r) { return '<li><span><b>' + idea(r.n || r.kind) + '</b><small>' + (r.n ? r.kind + ' · ' : '') + date(r.t) + '</small></span><b>' + r.got + ' of ' + r.of + '</b></li>'; }).join('') + '</ul>' : '<p>No website work yet</p>') + '</section></div>';
@@ -1039,8 +1079,8 @@ var TeacherSource = (function () {
   function early(l) { return l.some(function (x) { return x[1] && x[1].state === 'early'; }) ? '<ul class="t-key">' + marks(false, true) + '</ul>' : ''; }
   /** A class against one topic or skill: no names, so it can be on the board. */
   function avgPop(id, col) {
-    var c = cls(id), a = c.cols[col], all = c.students.length, l = a.ideas.map(function (x) { return [x.n, x.pct === null ? null : { state: x.enough ? 'judged' : 'early', pct: x.pct }, x.tried + ' of ' + all, x.lost]; });
-    pop(c.id, named(col), facts([['Class average', a.pct === null ? '–' : a.pct + '% <small>' + (a.enough ? 'of marks' : 'provisional') + '</small>'], ['Students with a score', a.scores + ' of ' + all], ['Average tried', a.tried + ' of ' + a.total]].concat(reasons(a.given[0], a.given[1], a.given[2], 'students'))) + early(l) + ideaTable('Students tried', 'Students who lost marks', 'Of those tried', l), true);
+    var c = cls(id), a = c.cols[col], all = c.students.length, l = a.ideas.map(function (x) { return [x.n, x.pct == null ? null : { state: x.enough ? 'judged' : 'early', pct: x.pct }, x.tried + ' of ' + all, x.lost]; });
+    pop(c.id, named(col), facts([['Class average', a.pct == null ? '–' : a.pct + '% <small>' + (a.enough ? 'of marks' : 'provisional') + '</small>'], ['Students with a score', a.scores + ' of ' + all], ['Average tried', a.tried + ' of ' + a.total]].concat(reasons(a.given[0], a.given[1], a.given[2], 'students'))) + early(l) + ideaTable('Students tried', 'Students who lost marks', 'Of those tried', l), true);
   }
   function boxPop(s, col) {
     var b = s.cols[col], name = named(col), f = [];
@@ -1057,7 +1097,7 @@ var TeacherSource = (function () {
   }
   function openBox(id, col) { if (one && one.id === id) return boxPop(one, col); TeacherSource.student(id, function (s) { if (s) boxPop(s, col); }); }
   function quietPop() {
-    var id = at().cls, l = [].concat.apply([], (id === 'all' ? CLASSES : [cls(id)]).map(function (c) { return c.students; })).filter(function (s) { return s.quiet; }).sort(function (a, b) { return (a.last || 0) - (b.last || 0); });
+    var id = at().cls, l = [].concat.apply([], (id === 'all' ? CLASSES : [cls(id)]).map(function (c) { return c.students; })).filter(function (s) { return s.quiet; }).sort(function (a, b) { return (a.last || 0) - (b.last || 0) || a.name.localeCompare(b.name); });
     pop('No work for 2 weeks', '', '<ul class="t-qt">' + l.map(function (s) { return '<li><a href="' + link(id, s.id) + '"><b>' + esc(s.name) + (id === 'all' ? ' · ' + esc(s.cls) : '') + '</b><span>' + lastWork(s) + '</span></a></li>'; }).join('') + '</ul>');
   }
   function taughtPop() {
@@ -1073,7 +1113,16 @@ var TeacherSource = (function () {
     if (!w.student) { one = null; classPage(w.cls); if (moved) { $('.t-tb').scrollTop = y; var a = place.who && $('.t-nme[href$="' + CSS.escape(encodeURIComponent(place.who)) + '"]'); (a || $('h1')).focus({ preventScroll: true }); place.who = ''; } return; }
     TeacherSource.student(w.student, function (s) { if (at().student !== w.student) return; if (!s || w.cls !== 'all' && w.cls !== s.cls) { location.replace(link(s ? s.cls : w.cls, s && s.id)); return; } one = s; place.who = s.id; studentPage(s); whole(); if (moved) $('h1').focus({ preventScroll: true }); });
   }
-  function got(d) { CLASSES = d.classes; }
+  /** Classes in the order a teacher would list them: 7E, 9X, 10A. Students with no class come last. */
+  function got(d) { CLASSES = d.classes.slice().sort(function (a, b) { return (a.id === 'No class') - (b.id === 'No class') || a.id.localeCompare(b.id, 'en', { numeric: true }); }); }
+  /** Newer work arrived: the same page with the new figures, where the teacher left it. An open pop-up stays as it was opened. */
+  function redraw() {
+    var w = at(), y = scrollY; if (w.page) return top(w.page);
+    function find(a) { return !a || !a.closest || !a.closest('#page,#bar') ? null : a.dataset.avg ? '[data-avg="' + a.dataset.avg + '"][data-cls="' + CSS.escape(a.dataset.cls) + '"]' : a.dataset.col ? '[data-who="' + CSS.escape(a.dataset.who) + '"][data-col="' + a.dataset.col + '"]' : a.dataset.sort ? '[data-sort="' + a.dataset.sort + '"]' : a.dataset.act ? '[data-act="' + a.dataset.act + '"]' : a.getAttribute('href') ? '[href="' + CSS.escape(a.getAttribute('href')) + '"]' : a.tagName === 'H1' ? 'h1' : null; }
+    function put() { var f = find(document.activeElement), b = find(back); return function () { scrollTo(0, y); if (f && $(f)) $(f).focus({ preventScroll: true }); if (b) back = $(b); }; }
+    if (!w.student) { var p = put(); classPage(w.cls); p(); return; }
+    TeacherSource.student(w.student, function (s) { if (!s || at().student !== w.student) return; var p = put(); one = s; studentPage(s); whole(); p(); });
+  }
   document.addEventListener('click', function (e) {
     if (e.target.classList.contains('veil')) return shut();
     var a = e.target.closest('a[href^="#"]'); if (a && $('.t-tb')) place[at().cls] = $('.t-tb').scrollTop;
@@ -1093,7 +1142,7 @@ var TeacherSource = (function () {
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   });
   addEventListener('hashchange', function () { back = null; shut(); draw(true); }); addEventListener('resize', function () { fit(); whole(); });
-  TeacherSource.classes(function (d) { got(d); draw(); });
+  TeacherSource.classes(function (d, again) { got(d); if (again) redraw(); else draw(); });
 })();
 </script>
 </body>

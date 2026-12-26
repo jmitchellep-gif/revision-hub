@@ -44,11 +44,11 @@
     g.ScriptApp = { getService: function () { return { getUrl: function () { return g.location ? g.location.origin + g.location.pathname : ''; } }; } };
     g.Logger = { log: function (m) { F.logged = m; } };
     g.HtmlService = { createHtmlOutputFromFile: function (n) { return { getContent: function () { return F.files ? F.files[n] : ''; } }; }, createHtmlOutput: function (h) { var o = { html: h, setTitle: function () { return o; }, addMetaTag: function () { return o; } }; return o; } };
-    // google.script.run: values are copied through JSON, as Google does
+    // google.script.run: values are copied through JSON, as Google does; a field that is null doesn't arrive at all (John's screen, 26 Dec)
     function runner(ok, bad) { return new Proxy({}, { get: function (_, k) {
       if (k === 'withSuccessHandler') return function (f) { return runner(f, bad); };
       if (k === 'withFailureHandler') return function (f) { return runner(ok, f); };
-      return function () { var a = JSON.parse(JSON.stringify([].slice.call(arguments))); setTimeout(function () { var r; try { if (F.offline) throw new Error('No connection'); if (F.beforeCall) F.beforeCall(); r = g[k].apply(null, a); r = r === undefined ? r : JSON.parse(JSON.stringify(r)); } catch (e) { if (bad) bad(e); return; } if (ok) ok(r); }, F.delay || 60); };
+      return function () { var a = JSON.parse(JSON.stringify([].slice.call(arguments))); setTimeout(function () { var r; try { if (F.offline) throw new Error('No connection'); if (F.beforeCall) F.beforeCall(); r = g[k].apply(null, a); r = r === undefined ? r : JSON.parse(JSON.stringify(r, function (k, v) { return v === null && !Array.isArray(this) && k ? undefined : v; })); } catch (e) { if (bad) bad(e); return; } if (ok) ok(r); }, F.delay || 60); };
     } }); }
     g.google = { script: { run: runner() } };
   };
