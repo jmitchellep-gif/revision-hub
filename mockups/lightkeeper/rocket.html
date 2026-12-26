@@ -33,9 +33,9 @@ h1{font-size:1.8rem}
 .pt{position:absolute;pointer-events:none}
 .pt .b{position:absolute;background-repeat:no-repeat;background-size:756px 1673px}
 .pt.built{filter:brightness(.86) saturate(.95)}
-.pt.built .b{background-image:url(img/rocket/r1-cut.png)}
-.pt.plan .b,.pt.wip .b{background-image:url(img/rocket/r1-blueprint.png)}
-.pt.over.plan .b,.pt.over.wip .b{background-image:url(img/rocket/r1-blueprint.png),url(img/rocket/r1-sil.png)}
+.pt.built .b{background-image:url(img/rocket/r1-cut.webp)}
+.pt.plan .b,.pt.wip .b{background-image:url(img/rocket/r1-blueprint.webp)}
+.pt.over.plan .b,.pt.over.wip .b{background-image:url(img/rocket/r1-blueprint.webp),url(img/rocket/r1-sil.webp)}
 .pt .scaf{position:absolute;inset:0;width:100%;height:100%}
 /* fuel (John, 26 Dec): the first lit star brings the booster tanks, and every lit star after it fills them, 15 to full */
 .pt .fl{position:absolute;left:4%;right:4%;bottom:1.5%;background:linear-gradient(180deg,color-mix(in srgb,var(--rk-fuel) 62%,transparent),color-mix(in srgb,var(--rk-fuel) 38%,transparent));border-top:3px solid var(--rk-fuel);mix-blend-mode:screen;transition:height .8s ease}
@@ -213,7 +213,7 @@ function drawScene(){if(HOME){const sc=$("#scene");sc.setAttribute("viewBox","-1
  <radialGradient id="glow" cx=".18" cy="1" r=".6"><stop offset="0" stop-color="var(--sc-dawn)" stop-opacity=".28"/><stop offset="1" stop-color="var(--sc-dawn)" stop-opacity="0"/></radialGradient>
  <clipPath id="gx"><ellipse cx="975" cy="240" rx="70" ry="29"/></clipPath><radialGradient id="lampg"><stop offset="0" stop-color="var(--sc-lamp)" stop-opacity=".45"/><stop offset="1" stop-color="var(--sc-lamp)" stop-opacity="0"/></radialGradient></defs>
  <rect x="-1500" y="-800" width="4344" height="${G+800}" fill="url(#sky)"/><rect x="${HOME?-1500:0}" y="300" width="${HOME?4344:1344}" height="${G-300}" fill="url(#glow)"/>${st}
- ${HOME?`<image href="img/plate-lit.jpg" x="905" y="200" width="140" height="79" preserveAspectRatio="xMidYMid slice" opacity=".5" style="filter:grayscale(1) blur(.6px)" clip-path="url(#gx)" transform="rotate(-14 975 240)"/>`:""}
+ ${HOME?`<image href="img/thumb/plate-lit.webp" x="905" y="200" width="140" height="79" preserveAspectRatio="xMidYMid slice" opacity=".5" style="filter:grayscale(1) blur(.6px)" clip-path="url(#gx)" transform="rotate(-14 975 240)"/>`:""}
  <rect x="-1500" y="${G}" width="4344" height="${756-G+800}" fill="var(--sc-land)"/><path d="M-1500 ${G}H2844" stroke="var(--sc-edge)" stroke-width="1"/>${lat}${mount}${HOME?scope():""}`}
 /* placeholder telescope on its tripod, just left of the launch mount (Home's "Map"); final art comes from ChatGPT */
 function scope(){return `<g transform="translate(60 0)" fill="none" stroke="var(--ph-line)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M504 590L476 640M504 590L532 640M504 590V640"/><path d="M470 584L540 548l6 12-70 36z"/><path d="M540 548l18-9 6 12-18 9"/><circle cx="504" cy="586" r="5"/></g>`}

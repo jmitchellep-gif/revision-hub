@@ -70,7 +70,7 @@ let ST={};const sig=()=>NODES.map(n=>stage(n.s)+(fading(n.s)?"f":"")).join("");
 function snap(){NODES.forEach(n=>{n.st=stage(n.s);n.fd=fading(n.s);if(LK_LAYOUT.forced(n)){n.st=3;n.fd=false}});TOP.forEach(T=>{T.L=-1;T.nodes.forEach(n=>{if(n.st>=1)T.L=n.j});T.lit=T.nodes.filter(n=>n.st>=2).length});TOP.forEach(T=>T.done=LK_LAYOUT.done(T));
  SUBS.forEach(sb=>{sb.done=sb.stars.every(s=>stage(s)>=2)})}
 /* --- plates: dark nebula, with the lit galaxy showing through only where explored --- */
-const LIT=new Image(),DARK=new Image(),AMAP=new Image();let ready=0,nload=0;LIT.onload=DARK.onload=AMAP.onload=()=>{if(++nload===3){readArmMap();ready=2;bakeVeil();bakeMask();compose();bakeBG();dirty=1}};LIT.src="img/plate-lit-4k.jpg";DARK.src="img/plate-dark-4k.jpg";AMAP.src="img/arm-map.png";
+const LIT=new Image(),DARK=new Image(),AMAP=new Image();let ready=0,nload=0;LIT.onload=DARK.onload=AMAP.onload=()=>{if(++nload===3){readArmMap();ready=2;bakeVeil();bakeMask();compose();bakeBG();dirty=1}};/* the 4K painting only where it can be zoomed into; the Home backdrop uses a 1600 px copy */LIT.src=BG?"img/thumb/plate-lit-1600.webp":"img/plate-lit-4k.jpg";DARK.src=BG?"img/thumb/plate-dark-1600.webp":"img/plate-dark-4k.jpg";AMAP.src="img/arm-map.webp";
 /* the arm map (traced from the painting): for every pixel, which arm it belongs to, how far out along that arm it is (0 core .. 1 tip), and how fully it is inside the arm.
    Light spreads through these true shapes, never as round blobs (John, 16 Dec). A soft noise makes a spreading edge look like light moving through gas. */
 let AM=null;

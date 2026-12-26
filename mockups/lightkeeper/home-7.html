@@ -10,7 +10,7 @@ body{background:#07060a}
 .hello{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:1400px){.hello span{display:none}}
 .room{position:fixed;left:0;top:var(--nav);width:100vw;height:calc(100vh - var(--nav));overflow:hidden;z-index:0;background:#0a0807}
 .stage{position:absolute;left:0;top:0;width:1344px;height:756px;transform-origin:0 0}
-.stage .sky{position:absolute;left:250px;top:-130px;width:844px;height:530px;border:0;pointer-events:none;clip-path:ellipse(415px 255px at 422px 265px)}
+.stage .sky{position:absolute;left:250px;top:-130px;width:844px;height:530px;border:0;pointer-events:none;clip-path:ellipse(415px 255px at 422px 265px);background:none}
 .stage img.rm{position:absolute;inset:0;width:1344px;height:756px;pointer-events:none;user-select:none}
 .stage::before{content:"";position:absolute;right:100%;top:0;bottom:0;width:600px;background:linear-gradient(90deg,#0a0807,#1a120c)}
 .hot{position:absolute;border:0;background:none;cursor:pointer;border-radius:18px;padding:0;color:#fff;font-size:18px}
@@ -142,8 +142,8 @@ body.pad .pl .plq{min-width:0;max-width:60px;white-space:normal;hyphens:manual}
 body.pad .room,body.pad .stage{pointer-events:none}body.pad .stage .hot{pointer-events:auto}
 </style></head><body>
 <div class="room"><div class="stage" id="stage">
- <iframe class="sky" id="sky" src="map.html?bg=1&amp;win=1" tabindex="-1" title=""></iframe>
- <img class="rm" src="img/observatory-room.png" alt="">
+ <iframe class="sky" id="sky" tabindex="-1" title=""></iframe>
+ <img class="rm" alt="">
  <button class="hot win" data-door="galaxy" style="left:262px;top:-115px;width:820px;height:500px" aria-label="Your galaxy: open the map"><span class="hl">Your galaxy · open the map</span></button>
  <div id="plinths"></div>
  <button class="hot" data-door="shelf" style="left:1232px;top:130px;width:112px;height:560px" aria-label="Bookshelf: collection and tools"><span class="hl" style="left:auto;right:0;transform:none">Collection and tools</span></button>
@@ -176,7 +176,7 @@ if(EARTH){document.querySelector(".rm").remove();const k=document.getElementById
   if(d.rocketReady){padFit();if(location.hash==="#rocket")padOpen()}
   if(d.rocketOpen!==undefined)document.body.classList.toggle("pad-open",!!d.rocketOpen);
   if(d.rocketHome==="galaxy")show("galaxy")})}
-else document.getElementById("sky").src="map.html?bg=1&win=1"+(LAUNCHED?"&drive="+DRIVE:"&see=1");
+else{document.querySelector(".rm").src="img/observatory-room.png";document.getElementById("sky").src="map.html?bg=1&win=1"+(LAUNCHED?"&drive="+DRIVE:"&see=1")}
 /* plinths (John 16 Dec, mock for review): artefact = topic content complete; the light above = share of the topic's stars that are Bright, one colour;
    gems along the front = the topic's sim labs, one gem per lab: dark = not started, half-lit = started, glowing = 10/10. No sim = no gems. Demo data (best score of 10, null = not started). */
 let LABS=[[10,8,null],[7,null,null],[6],[],[],[],[10,10,10],[]];
@@ -208,7 +208,7 @@ function fit(){{const rm=document.querySelector(".rm");if(rm)document.querySelec
  if(EARTH){ui.style.setProperty("--sx","0px");ui.style.setProperty("--sw",Math.min(W-lw-90,760)+"px")}}
 function plinths(){document.getElementById("plinths").innerHTML=HK.TOPICS.map((t,i)=>{const f=t.total?t.lit/t.total:0,full=LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact),fd=t.stars.filter(s=>s.fading).length;
  return `<button class="hot pl" data-door="topic" data-t="${t.i}" style="left:${GEO[i][0]-42}px;top:${GEO[i][1]-10}px;height:${GEO[i][4]-GEO[i][1]+10}px;--s:${GEO[i][5]};--cap:${GEO[i][2]-GEO[i][1]+10}px;--mid:${GEO[i][3]-GEO[i][1]+10}px" aria-label="${esc(t.n)}: ${t.lit} of ${t.total} lit">
-  ${full?`<img class="obj" src="img/artefacts/${ART[i]}.png" alt="">`:""}
+  ${full?`<img class="obj" src="img/artefacts/thumb/${ART[i]}.webp" width="54" height="54" alt="">`:""}
   ${(()=>{const b=t.total?t.bright/t.total:0;return b?`<span class="glow" style="background:radial-gradient(circle closest-side,var(--plinth-light) 0%,transparent 100%);opacity:${(.3+.7*b).toFixed(2)};transform:translate(-50%,-50%) scale(${(.7+.8*b).toFixed(2)})"></span>`:""})()}
   <span class="ticks">${t.stars.map(s=>`<i style="${s.stage>=2?`background:${s.fading?"var(--fade)":t.hue}`:""}"></i>`).join("").replace(/(<i[^>]*><\/i>){7}/,m=>m+"</span><span class=\"ticks t2\">")}</span>
   <span class="plq">${EARTH?esc(t.short).replace(/^(Electri|Magne|Radio|Astro)(.+)$/,"$1&shy;$2"):esc(t.short==="Radioactivity"?"Radioactivity":t.short)}<small>${t.lit+"/"+t.total}${fd?`<span class="fd" title="${fd} ${fd>1?"stars":"star"} fading"> ${HK.warn}${fd}</span>`:""}</small></span>
@@ -252,8 +252,8 @@ function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Bui
  const need=x=>{const m=String(x.need||"").match(/^(.*) in (\d+) topics$/);return m&&dn[x.set]!=null?`${m[1]} in ${+m[2]===TT.length?"all "+TT.length:m[2]+" of "+TT.length} topics (${dn[x.set]} done)`:x.need};
  const slot=(x,first)=>{if(has(x)){
    if(x.set==="book"){const [f,t]=BOOKN[x.n];return `<button class="it" data-go="${x.href}" title="${esc(t)}"><img src="img/books/${f}.png" alt="${esc(t)}"></button>`}
-   if(x.set==="artefact")return `<button class="it art" data-go="${x.href}" title="${esc(HK.TOPICS[x.t-1].short)}"><img src="${x.img}" alt="${esc(HK.TOPICS[x.t-1].short)} artefact"></button>`;
-   return `<button class="it got" data-go="card.html?c=${encodeURIComponent(x.id)}" title="${esc(x.name)}">${x.img?`<img src="${x.img}" alt="${esc(x.name)}">`:ic(x.set==="rocketry"?"skills":"map",22)}</button>`}
+   if(x.set==="artefact")return `<button class="it art" data-go="${x.href}" title="${esc(HK.TOPICS[x.t-1].short)}"><img src="${x.img}" loading="lazy" decoding="async" alt="${esc(HK.TOPICS[x.t-1].short)} artefact"></button>`;
+   return `<button class="it got" data-go="card.html?c=${encodeURIComponent(x.id)}" title="${esc(x.name)}">${x.img?`<img src="${x.img}" loading="lazy" decoding="async" alt="${esc(x.name)}">`:ic(x.set==="rocketry"?"skills":"map",22)}</button>`}
   return `<span class="it lock" title="${esc(need(x))}">?</span>`};
  const shelf=(set,name)=>{const xs=SL.filter(x=>x.set===set);let nx=true;const n=xs.filter(has).length,nx1=xs.find(x=>!has(x));
   return `<div class="shelf7"><h3>${name} <span>${n} of ${xs.length}${nx1?" · Next: "+esc(need(nx1)):""}</span></h3><div class="row">${xs.map(x=>{const g=has(x),f=!g&&nx;if(f)nx=false;return slot(x,f)}).join("")}</div></div>`};

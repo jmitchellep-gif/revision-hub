@@ -76,7 +76,7 @@ const LKH=window.LK_STUDENT&&LK_STUDENT.home;if(LKH){STEPS.length=0;STEPS.push(.
 let Q=STEPS.map((_,i)=>i);
 const step=i=>{const s=STEPS[Q[i]];const tp=s.t?TOPICS[s.t-1]:null;return Object.assign({},s,{
  title:(STORY?s.story:s.plain)[0],sub:(STORY?s.story:s.plain)[1],topic:tp?tp.short:"Core skills",hue:tp?tp.hue:"var(--info)",
- kind:STORY?s.kind:s.kind.replace("Star check","Check"),img:tp?`img/${tp.img}.jpg`:"img/plate-lit.jpg",result:STORY?s.resS:s.resP})};
+ kind:STORY?s.kind:s.kind.replace("Star check","Check"),img:tp?`img/thumb/${tp.img}.webp`:"img/thumb/plate-lit.webp",result:STORY?s.resS:s.resP})};
 const ors=()=>[step(1),step(2)];
 function pick(i){const x=Q.splice(i,1)[0];Q.unshift(x);fire()}
 /* the main button opens the real task (full check, 22 Dec: no made-up results on Home) */

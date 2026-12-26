@@ -2,7 +2,7 @@
 *{box-sizing:border-box;min-width:0}
 html{font-size:var(--fs)}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:1rem/1.5 var(--font-body)}
-.sky{position:fixed;inset:-12%;z-index:-1;background:var(--bg) url(img/milky-way-core.jpg) 30% 50%/cover no-repeat;filter:brightness(.32) saturate(1.1)}
+.sky{position:fixed;inset:-12%;z-index:-1;background:var(--bg) url(img/thumb/milky-way-core-bg.webp) 30% 50%/cover no-repeat;filter:brightness(.32) saturate(1.1)}
 .plain .sky{display:none}
 a{color:var(--info)}
 h1,h2,h3{font-family:var(--font-head);margin:0;line-height:1.15}
