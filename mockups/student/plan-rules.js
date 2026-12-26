@@ -10,6 +10,7 @@ window.PlanRules = (function () {
     halves: 2,        // each topic's ideas are taken in this many rounds, most exam marks first (rule 3)
     low: 2, park: 7,  // low checks in a row, and the days the idea is then left alone (rule 2)
     share: 0.25,      // of the time, on reviews (rule 4)
+    real: 1.3,        // a session takes about this many times the minutes its saved results stand for: reading, breaks and marking
     again: 3,         // days before an idea that isn't strong yet is reviewed. It doubles after each review
     examTest: 0.25,   // of the time before a school test, on exam questions (rule 8, test-plan.js)
     last: 28,         // days before the exam when mixed exam questions take over (rule 6)
@@ -54,12 +55,12 @@ window.PlanRules = (function () {
   function daysLeft() {
     var a = K.iso(K.midnight()), p = S.examPapers().filter(function (e) { return /P$/.test(e.id) && e.date >= a; })[0]; return p ? Math.round((K.fromIso(p.date) - K.midnight()) / DAY) : null;
   }
-  /** Minutes of revision the saved work stands for, since a time: all of it, and the part that was reviews. */
-  function spent(from) {
-    var all = 0, rev = 0, had = {};
-    S.STARS.forEach(function (x) { S.onStar(x.id).forEach(function (r) { if (r.kind === 'Teacher exam') return; var m = isExam(r) ? r.of * K.perMark() : r.of, again = isCheck(r) && had[x.id]; if (isCheck(r) && 10 * r.got >= pass(x.id) * r.of) had[x.id] = 1; if (r.t < from) return; all += m; if (again) rev += m; }); });
-    Object.keys(S.mine.learned).forEach(function (s) { if (S.by[s] && S.mine.learned[s] >= from) all += S.learnMins(s); });
-    return { all: all, rev: rev };
+  /** Minutes of revision the saved work stands for, since a time and on topic t (0 or nothing for all of them): all of it, the part that was reviews and the part that was exam questions. */
+  function spent(from, t) {
+    var all = 0, rev = 0, exam = 0, had = {};
+    S.STARS.forEach(function (x) { if (t && x.t !== t) return; S.onStar(x.id).forEach(function (r) { if (r.kind === 'Teacher exam') return; var m = isExam(r) ? r.of * K.perMark() : r.of, again = isCheck(r) && had[x.id]; if (isCheck(r) && 10 * r.got >= pass(x.id) * r.of) had[x.id] = 1; if (r.t < from) return; all += m; if (isExam(r)) exam += m; if (again) rev += m; }); });
+    Object.keys(S.mine.learned).forEach(function (s) { if (S.by[s] && (!t || S.by[s].t === t) && S.mine.learned[s] >= from) all += S.learnMins(s); });
+    return { all: all, rev: rev, exam: exam };
   }
   function cores() { return window.Dash ? [].concat.apply([], Object.keys(Dash.CORE).map(function (k) { return Dash.skillChecks(k); })) : []; }
   /** Is a core skill due: three hours of revision since the last one, however long each session is? */
@@ -147,8 +148,8 @@ window.PlanRules = (function () {
         if (use && !fresh.length) exam([use], lost.say);
         if (!core()) { if (!(fresh.length && owed.length < 2 && visit())) { some(1); if (!exam(owed)) exam(poor); some(1); exam(owed); } }
       } else {
-        if (revs.length >= 3 && month.rev < R.share * month.all - 5) review(3); else some(len >= 50 ? 2 : 1);
-        mend(); if (use) exam([use], lost.say); visit(); exam(owed); core();
+        if (revs.length >= 3 && month.rev < R.share * R.real * month.all - 5) review(3); else some(len >= 50 ? 2 : 1);
+        mend(); if (use) exam([use], lost.say); core(); visit(); exam(owed);     // the core skill before the lesson, or it never fits in 40 minutes
       }
       for (i = 0; i < 12 && room >= 5; i++) if (!(visit() || exam(owed) || some(3) || !fresh.length && exam(poor) || review(3) || exam(poor) || mend() || visit(true))) break;
     }
@@ -166,5 +167,5 @@ window.PlanRules = (function () {
     l.filter(function (x) { return !x.covered; }).sort(function (a, b) { return b.ok - a.ok || group(a.s) - group(b.s); }).some(function (x) { min -= (x.ok ? 0 : S.learnMins(x.s) + 15) + 10; if (min < 0) return true; c.push(x); n++; });
     return { n: n, of: l.length, pct: Math.round(100 * marks(c) / marks(l)) };
   }
-  return { R: R, build: build, look: look, group: group, pass: pass, covered: covered, forecast: forecast, daysLeft: daysLeft, taught: taught, test: test };
+  return { R: R, build: build, look: look, group: group, pass: pass, covered: covered, forecast: forecast, daysLeft: daysLeft, taught: taught, test: test, spent: spent };
 })();
