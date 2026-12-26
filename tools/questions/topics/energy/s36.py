@@ -373,7 +373,7 @@ spot("S36-61", "P4.17", 2, "An 800 kg car speeds up from rest to 15 m/s in 10 s.
       o("KE = m × v²", why="Squaring v is now right, but kinetic energy has a ½: KE = ½ × m × v²."),
       o("KE = ½ × m² × v", why="It is the speed that is squared, not the mass."),
       o("KE = m² × v", why="Two slips: keep the ½, and square the speed, not the mass.")],
-     "KE = ½ × m × v²\n= ½ × 800 × 15²\n= 90 000 J\nP = W ÷ t\n= 90 000 ÷ 10\n= 9000 W\nForgetting to square the speed is a common exam mistake.",
+     "The car starts from rest, so its kinetic energy at the start is 0 J. The energy transferred is its kinetic energy at the end.\nKE = ½ × m × v²\n= ½ × 800 × 15²\n= 90 000 J\nEnergy transferred = 90 000 − 0\n= 90 000 J\nP = W ÷ t\n= 90 000 ÷ 10\n= 9000 W\nForgetting to square the speed is a common exam mistake.",
      ["power", "kinetic energy"], carried=[1, 2, 4, 5], practice=True)
 
 spot("S36-62", "P4.17", 2, "A 60 W lamp is switched on for 2.5 hours. A student calculates the energy it transfers.",
@@ -511,7 +511,7 @@ _wk("S36-13",
     lambda v: {"cv": _cv((v["P"], v["Pw"], "W")), "Pws": sp(v["Pw"]), "Wd": sp(r6(v["m"] * 10 * v["h"]))})
 
 _wk("S36-14",
-    "First the energy transferred to the kinetic store.\nKE = ½ × m × v²\nKE = ½ × {m} × {v}²\nKE = {Ek_} J\nP = W ÷ t\nP = {Ek_} ÷ {t}\nP = {xA} W",
+    "It starts from rest, so its kinetic energy at the start is 0 J. The energy transferred to the kinetic store is its kinetic energy at the end.\nKE = ½ × m × v²\nKE = ½ × {m} × {v}²\nKE = {Ek_} J\nEnergy transferred = {Ek_} − 0\nEnergy transferred = {Ek_} J\nP = W ÷ t\nP = {Ek_} ÷ {t}\nP = {xA} W",
     lambda v: {"Ek_": sp(r6(0.5 * v["mm"] * v["v"] ** 2))})
 
 _wk("S36-16",

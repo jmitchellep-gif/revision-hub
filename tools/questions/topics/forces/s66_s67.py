@@ -319,7 +319,7 @@ for _v in v:
     _v.update(mAs=nf(_v["mA"]), mBs=nf(_v["mB"]), pA=nf(_v["mA"] * _v["uA"]), pB=nf(_v["mB"] * _v["uB"]), mt=nf(_v["mA"] + _v["mB"]),
               pb=nf(_v["mA"] * _v["uA"] + (-1 if _v["_b"] == 2 else 1) * _v["mB"] * _v["uB"]), ans=nf(_v["answer"]))
 _split_by("S66-14", notes=("one object at rest", "both moving the same way", "moving towards each other"), levels=(2, 3, 3))
-setfb("S66-14a", "Momentum is conserved: the total before equals the total after. Before, only the moving object has momentum.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s")
+setfb("S66-14a", "Momentum is conserved: the total before equals the total after. Before the collision, the one at rest has 0 kg m/s of momentum.\np = m × v\nMomentum before = ({mAs} × {uA}) + 0\nMomentum before = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s")
 setfb("S66-14b", "Momentum is conserved: the total before equals the total after. Both objects move the same way before, so add their momenta.\np = m × v\nMomentum before:\np = ({mAs} × {uA}) + ({mBs} × {uB})\np = {pA} + {pB}\np = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s")
 _item("S66-14b")["tests"]["wrong_from"] = ["mA*uA/(mA+mB)", "(mA*uA-mB*uB)/(mA+mB)", "(mA*uA+mB*uB)/mA", "(uA+uB)/2"]
 setfb("S66-14c", "Momentum is conserved: the total before equals the total after. Right is positive, so the object moving left has a velocity of −{uB} m/s.\np = m × v\nMomentum before:\np = ({mAs} × {uA}) + ({mBs} × −{uB})\np = {pA} − {pB}\np = {pb} kg m/s\nAfter, they move together with a total mass of {mt} kg.\n{pb} = {mt} × v\nv = {pb} ÷ {mt}\nv = {ans} m/s\nA negative answer means they move to the left.")
@@ -407,10 +407,10 @@ for _v in v:
               pBa=nf(_pb - _pa if _v["_b"] == 0 else _pb + _pa), pAa=nf(_pb - _pB))
 _split_by("S66-16", notes=("find B: A carries on", "find A after the collision", "find B: A bounces back"), levels=(2, 3, 3))
 _item("S66-16a")["tests"]["wrong_from"] = ["mA*uA/mB", "(mA*uA+mA*vA)/mB", "uA", "vA", "mA*(uA+vA)/mB"]
-setfb("S66-16a", "Momentum is conserved: the total before equals the total after. Before, only the first object moves. After, both do.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nFirst object after = {mAs} × {vA}\nFirst object after = {pa} kg m/s\nSecond object after = {pb} − {pa}\nSecond object after = {pBa} kg m/s\n{pBa} = {mBs} × v\nv = {pBa} ÷ {mBs}\nv = {ans} m/s")
-setfb("S66-16b", "Momentum is conserved: the total before equals the total after. Before, only the first object moves. After, both do.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nSecond object after = {mBs} × {vB}\nSecond object after = {pB} kg m/s\nFirst object after = {pb} − {pB}\nFirst object after = {pAa} kg m/s\n{pAa} = {mAs} × v\nv = {pAa} ÷ {mAs}\nv = {ans} m/s")
+setfb("S66-16a", "Momentum is conserved: the total before equals the total after. Before the collision, the one at rest has 0 kg m/s of momentum. After, both move.\np = m × v\nMomentum before = ({mAs} × {uA}) + 0\nMomentum before = {pb} kg m/s\nFirst object after = {mAs} × {vA}\nFirst object after = {pa} kg m/s\nSecond object after = {pb} − {pa}\nSecond object after = {pBa} kg m/s\n{pBa} = {mBs} × v\nv = {pBa} ÷ {mBs}\nv = {ans} m/s")
+setfb("S66-16b", "Momentum is conserved: the total before equals the total after. Before the collision, the one at rest has 0 kg m/s of momentum. After, both move.\np = m × v\nMomentum before = ({mAs} × {uA}) + 0\nMomentum before = {pb} kg m/s\nSecond object after = {mBs} × {vB}\nSecond object after = {pB} kg m/s\nFirst object after = {pb} − {pB}\nFirst object after = {pAa} kg m/s\n{pAa} = {mAs} × v\nv = {pAa} ÷ {mAs}\nv = {ans} m/s")
 _item("S66-16b")["tests"]["wrong_from"] = ["mB*vB/mA", "uA-vB", "(mA*uA+mB*vB)/mA", "(mA*uA-mB*vB)/mB", "vB", "uA"]
-setfb("S66-16c", "Momentum is conserved: the total before equals the total after. Right is positive, so A's velocity after is −{vA} m/s.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nA after = {mAs} × −{vA}\nA after = −{pa} kg m/s\nB after = {pb} − (−{pa})\nB after = {pBa} kg m/s\n{pBa} = {mBs} × v\nv = {pBa} ÷ {mBs}\nv = {ans} m/s\nB gains more momentum than A had, because A's momentum reverses.")
+setfb("S66-16c", "Momentum is conserved: the total before equals the total after. Right is positive, so A's velocity after is −{vA} m/s. B is at rest, so its momentum before is 0 kg m/s.\np = m × v\nMomentum before = ({mAs} × {uA}) + 0\nMomentum before = {pb} kg m/s\nA after = {mAs} × −{vA}\nA after = −{pa} kg m/s\nB after = {pb} − (−{pa})\nB after = {pBa} kg m/s\n{pBa} = {mBs} × v\nv = {pBa} ÷ {mBs}\nv = {ans} m/s\nB gains more momentum than A had, because A's momentum reverses.")
 _item("S66-16c")["tests"]["wrong_from"] = ["(mA*uA-mA*vA)/mB", "mA*uA/mB", "mA*uA/(mA+mB)", "vA", "uA"]
 
 twotier("S66-17", "P1.27", 2,
@@ -455,23 +455,23 @@ cols("S66-19", "P1.27", 2,
 
 spot("S66-20", "P1.27", 3,
      "Ball P (mass 0.2 kg) moves to the right at 3 m/s and hits ball Q (mass 0.4 kg), which is at rest. P bounces back to the left at 1 m/s. Velocities to the right are positive. A student calculates Q's velocity after the collision.",
-     ["p = m × v", "Momentum before = 0.2 × 3", "= 0.6 kg m/s", "Momentum of P after = 0.2 × (+1)", "= +0.2 kg m/s", "Momentum of Q after = 0.6 − (+0.2)",
+     ["p = m × v", "Momentum before = (0.2 × 3) + 0", "= 0.6 kg m/s", "Momentum of P after = 0.2 × (+1)", "= +0.2 kg m/s", "Momentum of Q after = 0.6 − (+0.2)",
       "= 0.4 kg m/s", "Velocity of Q = 0.4 ÷ 0.4", "= 1 m/s"], 3,
      [o("Momentum of P after = 0.2 × (−1)", True),
       o("Momentum of P after = 0.4 × (−1)", why="0.4 kg is Q's mass. P's momentum uses P's mass, 0.2 kg."),
       o("Momentum of P after = 0.2 × (−3)", why="3 m/s was P's speed before the collision. After it, P moves at 1 m/s to the left: −1 m/s."),
       o("Momentum of P after = 0.4 × (−3)", why="Two slips: use P's mass (0.2 kg), and P's velocity after the collision (1 m/s to the left: −1 m/s).")],
-     "P bounces back to the left, so its velocity after is −1 m/s.\nMomentum of P after = 0.2 × (−1)\n= −0.2 kg m/s\nMomentum of Q after = 0.6 − (−0.2)\n= 0.8 kg m/s\nVelocity of Q = 0.8 ÷ 0.4\n= 2 m/s",
+     "Q is at rest before the collision, so its momentum before is 0. P bounces back to the left, so its velocity after is −1 m/s.\nMomentum of P after = 0.2 × (−1)\n= −0.2 kg m/s\nMomentum of Q after = 0.6 − (−0.2)\n= 0.8 kg m/s\nVelocity of Q = 0.8 ÷ 0.4\n= 2 m/s",
      ["conservation of momentum", "vector", "direction"], carried=[4, 5, 6, 7, 8], not_with=["S66-16"])
 
 spot("S66-21", "P1.27", 2,
      "A car of mass 1500 kg moves at 12 m/s and hits a stationary car of mass 1000 kg. They lock together. A student calculates their velocity just after the collision.",
-     ["p = m × v", "Momentum before = 1500 × 12", "= 18 000 kg m/s", "Momentum after = 18 000 kg m/s", "Velocity after = 18 000 ÷ 1000", "= 18 m/s"], 4,
+     ["p = m × v", "Momentum before = (1500 × 12) + 0", "= 18 000 kg m/s", "Momentum after = 18 000 kg m/s", "Velocity after = 18 000 ÷ 1000", "= 18 m/s"], 4,
      [o("Velocity after = 18 000 ÷ 2500", True),
       o("Velocity after = 18 000 × 2500", why="18 000 = 2500 × velocity, so divide by the mass, don't multiply."),
       o("Velocity after = 18 000 ÷ 1500", why="That uses only the first car's mass. The cars move together, so use their total mass: 2500 kg."),
       o("Velocity after = 18 000 × 1500", why="Two slips: divide momentum by mass, and use the total mass of both cars, 2500 kg.")],
-     "Locked together, both cars move.\nTotal mass = 1500 + 1000\n= 2500 kg\nVelocity after = 18 000 ÷ 2500\n= 7.2 m/s\nA sense check: they can't move faster than the first car did.",
+     "The second car is stationary, so its momentum before is 0. Locked together, both cars move.\nTotal mass = 1500 + 1000\n= 2500 kg\nVelocity after = 18 000 ÷ 2500\n= 7.2 m/s\nA sense check: they can't move faster than the first car did.",
      ["conservation of momentum"], carried=[5], not_with=["S66-14"])
 
 v = []
@@ -485,7 +485,7 @@ for desc, mA, uA, vv in [
     q = "the van" if "van" in desc else "the second skater" if "skater" in desc else "the second wagon" if "wagon" in desc else "trolley B"
     v.append({"desc": desc, "q": q, "mA": mA, "uA": uA, "v": vv, "answer": _r(mA * (uA - vv) / vv), "mAs": nf(mA), "pb": nf(mA * uA), "mt": nf(mA * uA / vv), "ans": nf(mA * (uA - vv) / vv)})
 numeric("S66-22", "P1.27", 3, "{desc} What is the mass of {q}?", "kg", v,
-        "Momentum is conserved: the total before equals the total after. Before, only the first object moves.\np = m × v\nMomentum before = {mAs} × {uA}\nMomentum before = {pb} kg m/s\nAfter, both move together at {v} m/s.\n{pb} = total mass × {v}\nTotal mass = {pb} ÷ {v}\nTotal mass = {mt} kg\nTake away the first object's mass.\nMass = {mt} − {mAs}\nMass = {ans} kg",
+        "Momentum is conserved: the total before equals the total after. Before the collision, the one at rest has 0 kg m/s of momentum.\np = m × v\nMomentum before = ({mAs} × {uA}) + 0\nMomentum before = {pb} kg m/s\nAfter, both move together at {v} m/s.\n{pb} = total mass × {v}\nTotal mass = {pb} ÷ {v}\nTotal mass = {mt} kg\nTake away the first object's mass.\nMass = {mt} − {mAs}\nMass = {ans} kg",
         ["conservation of momentum", "mass"], wrong_from=["mA*uA/v", "mA*v/uA", "mA*uA*v"], not_with=["S66-14"])
 
 # =====================================================================
@@ -493,6 +493,17 @@ numeric("S66-22", "P1.27", 3, "{desc} What is the mass of {q}?", "kg", v,
 # =====================================================================
 
 # ---- S67-01 F = change in momentum ÷ time: from rest / between two speeds / time in ms ----
+def _restf(it, start, stop):
+    """Say where a 0 comes from: starting from rest, or coming to rest."""
+    S, pl = it[0].upper() + it[1:], " and " in it
+    if start:
+        return {"rest": "%s %s from rest, so the velocity before is 0 m/s." % (S, "start" if pl else "starts"), "lab": "Change in momentum"}
+    if stop:
+        return {"rest": "%s %s to rest, so the velocity after is 0 m/s. The momentum decreases, so use the size of the change." % (S, "come" if pl else "comes"),
+                "lab": "Size of the change in momentum"}
+    return {"rest": "", "lab": "Change in momentum"}
+
+
 v = []
 for b, desc, it, m, u, vv, t, tu in [
         (0, "A trolley of mass 2 kg is pushed from rest to 3 m/s in 1.5 s.", "the trolley", 2, 0, 3, 1.5, "s"),
@@ -515,15 +526,17 @@ for b, desc, it, m, u, vv, t, tu in [
         (2, "A golf ball of mass 0.045 kg is hit from rest to 60 m/s. The club is in contact with the ball for 0.5 ms.", "the ball", 0.045, 0, 60, 0.5, "ms")]:
     ts = t / 1000 if tu == "ms" else t
     v.append({"_b": b, "desc": desc, "it": it, "m": m, "u": u, "v": vv, "t": ts, "tr": t, "answer": _r(m * abs(vv - u) / ts),
-              "Ms": nf(m), "ts_": nf(ts), "dvv": nf(abs(vv - u)), "dp": nf(m * abs(vv - u)), "ans": nf(m * abs(vv - u) / ts)})
+              "Ms": nf(m), "ts_": nf(ts), "dvv": nf(abs(vv - u)), "dp": nf(m * abs(vv - u)), "ans": nf(m * abs(vv - u) / ts),
+              "pu": nf(m * u), "pv": nf(m * vv), "hi": nf(m * max(u, vv)), "lo": nf(m * min(u, vv)),
+              **_restf(it, u == 0, vv == 0)})
 numeric("S67-01", "P1.28", 1, "{desc} What is the size of the average resultant force on {it}?", "N", v,
         "Force = change in momentum ÷ time: F = (mv − mu) ÷ t.",
         ["force", "change in momentum", "rate of change of momentum"], wrong_from=["v/t", "m*v*t", "m*v"], either_sign=True)
 _split_by("S67-01", notes=("from rest", "between two speeds", "time in ms"), levels=(1, 2, 3))
-setfb("S67-01a", "Force = change in momentum ÷ time. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {v}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\nF = {dp} ÷ {t}\nF = {ans} N")
+setfb("S67-01a", "Force = change in momentum ÷ time. {rest}\nF = (mv − mu) ÷ t\np = m × v\nMomentum before = {Ms} × {u}\nMomentum before = {pu} kg m/s\nMomentum after = {Ms} × {v}\nMomentum after = {pv} kg m/s\n{lab} = {hi} − {lo}\n{lab} = {dp} kg m/s\nF = {dp} ÷ {t}\nF = {ans} N")
 setfb("S67-01b", "Force = change in momentum ÷ time. The speed changes from {u} m/s to {v} m/s, by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\nF = {dp} ÷ {t}\nF = {ans} N")
 _item("S67-01b")["tests"]["wrong_from"] = ["m*v/t", "m*u/t", "m*(v+u)/t", "(v-u)/t", "m*(v-u)*t"]
-setfb("S67-01c", "Force = change in momentum ÷ time. Change ms to s first: {tr} ms is {ts_} s. The speed changes by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\nF = {dp} ÷ {ts_}\nF = {ans} N")
+setfb("S67-01c", "Force = change in momentum ÷ time. Change ms to s first: {tr} ms is {ts_} s. {rest}\nF = (mv − mu) ÷ t\np = m × v\nMomentum before = {Ms} × {u}\nMomentum before = {pu} kg m/s\nMomentum after = {Ms} × {v}\nMomentum after = {pv} kg m/s\n{lab} = {hi} − {lo}\n{lab} = {dp} kg m/s\nF = {dp} ÷ {ts_}\nF = {ans} N")
 _item("S67-01c")["tests"]["wrong_from"] = ["m*(v-u)/tr", "(v-u)/t", "m*(v-u)*t", "m*(v-u)/(tr/100)"]
 
 # ---- S67-02 t = change in momentum ÷ F: force in N / force in kN / answer in ms ----
@@ -550,14 +563,17 @@ for b, desc, m, dv, F, Fr, u in [
     t = m * dv / F
     v.append({"_b": b, "desc": desc, "m": m, "dv": dv, "F": F, "Fr": Fr, "u": u, "ts": _r(t), "answer": _r(t * 1000 if u == "ms" else t),
               "gw": " Give your answer in ms." if u == "ms" else "", "Ms": nf(m), "FN": nf(F), "dp": nf(m * dv), "tS": nf(t), "ans": nf(t * 1000 if u == "ms" else t),
-              "cv": "%s kN is %s N. " % (_nf(Fr), nf(F)) if Fr != F else ""})
+              "cv": "%s kN is %s N. " % (_nf(Fr), nf(F)) if Fr != F else "",
+              "ub": 0 if "from rest" in desc else dv, "va": dv if "from rest" in desc else 0,
+              "pu": 0 if "from rest" in desc else nf(m * dv), "pv": nf(m * dv) if "from rest" in desc else 0,
+              "hi": nf(m * dv), "lo": 0, **_restf("the cyclist and bike" if "cyclist and bike" in desc else "it", "from rest" in desc, "from rest" not in desc)})
 numeric("S67-02", "P1.28", 2, "{desc} For how long does the force act?{gw}", "{u}", v,
-        "Force = change in momentum ÷ time. Starting from rest, the change in momentum is m × v.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
+        "Force = change in momentum ÷ time. {rest}\nF = (mv − mu) ÷ t\np = m × v\nMomentum before = {Ms} × {ub}\nMomentum before = {pu} kg m/s\nMomentum after = {Ms} × {va}\nMomentum after = {pv} kg m/s\n{lab} = {hi} − {lo}\n{lab} = {dp} kg m/s\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s",
         ["force", "change in momentum", "rearranging"], wrong_from=["F/(m*dv)", "m*dv*F", "dv/F"])
 _split_by("S67-02", notes=("force in N", "force in kN", "answer in ms"), levels=(2, 2, 3))
-setfb("S67-02b", "Force = change in momentum ÷ time. Change kN to N first: {cv}It comes to rest, so the size of the change in momentum is m × u.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s")
+setfb("S67-02b", "Force = change in momentum ÷ time. Change kN to N first: {cv}{rest}\nF = (mv − mu) ÷ t\np = m × v\nMomentum before = {Ms} × {ub}\nMomentum before = {pu} kg m/s\nMomentum after = {Ms} × {va}\nMomentum after = {pv} kg m/s\n{lab} = {hi} − {lo}\n{lab} = {dp} kg m/s\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {ans} s")
 _item("S67-02b")["tests"]["wrong_from"] = ["m*dv/Fr", "F/(m*dv)", "dv/F", "m*dv/(Fr*100)"]
-setfb("S67-02c", "Force = change in momentum ÷ time. Use the force in N. {cv}The speed changes by {dv} m/s, so the size of the change in momentum is m × {dv}.\nChange in momentum = {Ms} × {dv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {tS} s\n= {ans} ms\n1 s is 1000 ms.")
+setfb("S67-02c", "Force = change in momentum ÷ time. Use the force in N. {cv}{rest}\nF = (mv − mu) ÷ t\np = m × v\nMomentum before = {Ms} × {ub}\nMomentum before = {pu} kg m/s\nMomentum after = {Ms} × {va}\nMomentum after = {pv} kg m/s\n{lab} = {hi} − {lo}\n{lab} = {dp} kg m/s\n{FN} = {dp} ÷ t\nt = {dp} ÷ {FN}\nt = {tS} s\n= {ans} ms\n1 s is 1000 ms.")
 _item("S67-02c")["tests"]["wrong_from"] = ["ts", "m*dv/Fr", "F/(m*dv)", "dv/F*1000"]
 
 v = []
@@ -579,7 +595,7 @@ for th, mg, F, tms in [("golf ball", 45, 4500, 0.5), ("tennis ball", 60, 300, 8)
 numeric("S67-04", "P1.28", 3,
         "A {thing} of mass {mg} g is at rest. It is hit with an average force of {F} N for {tms} ms. What is its speed just after it is hit?",
         "m/s", v,
-        "Work in kg and s: {mg} g is {Ms} kg and {tms} ms is {tS} s.\nF = (mv − mu) ÷ t\n{F} = change in momentum ÷ {tS}\nChange in momentum = {F} × {tS}\nChange in momentum = {dp} kg m/s\nThe ball started at rest, so this is its momentum just after it is hit.\np = m × v\n{dp} = {Ms} × v\nv = {dp} ÷ {Ms}\nv = {ans} m/s",
+        "Work in kg and s: {mg} g is {Ms} kg and {tms} ms is {tS} s.\nF = (mv − mu) ÷ t\n{F} = change in momentum ÷ {tS}\nChange in momentum = {F} × {tS}\nChange in momentum = {dp} kg m/s\nThe {thing} starts at rest, so its momentum before is 0 kg m/s.\nMomentum after = 0 + {dp}\nMomentum after = {dp} kg m/s\np = m × v\n{dp} = {Ms} × v\nv = {dp} ÷ {Ms}\nv = {ans} m/s",
         ["force", "change in momentum", "rearranging"], wrong_from=["Fn*t", "Fn*t/mg", "Fn*tms/m", "Fn*t*m", "m/(Fn*t)"], not_with=["S67-64"])
 
 mcq("S67-05", "P1.28", 1, "Which equation links force, F, with mass, m, starting velocity, u, final velocity, v, and time taken, t?",
@@ -605,13 +621,13 @@ cols("S67-06", "P1.28", 2, "How does the average force on an object change in ea
 
 spot("S67-08", "P1.28", 2,
      "A hockey ball of mass 0.16 kg is hit from rest to 30 m/s. The stick is in contact with the ball for 6 ms. A student calculates the average force on the ball.",
-     ["F = (mv − mu) ÷ t", "Change in momentum = 0.16 × 30", "= 4.8 kg m/s", "F = 4.8 ÷ 6", "= 0.8 N"], 3,
+     ["p = m × v", "Momentum before = 0, as the ball starts at rest", "Momentum after = 0.16 × 30", "Momentum after = 4.8 kg m/s", "Change in momentum = 4.8 − 0", "Change in momentum = 4.8 kg m/s", "F = change in momentum ÷ t", "F = 4.8 ÷ 6", "F = 0.8 N"], 7,
      [o("F = 4.8 ÷ 0.006", True),
       o("F = 4.8 ÷ 0.06", why="6 ms is 6 ÷ 1000 = 0.006 s, not 0.06 s."),
       o("F = 4.8 × 0.006", why="The time in s is right. Force = change in momentum ÷ time: divide, not multiply."),
       o("F = 4.8 × 0.06", why="Two slips: divide by the time, and 6 ms = 0.006 s.")],
      "Time in s: 6 ms = 0.006 s.\nF = 4.8 ÷ 0.006\nF = 800 N\nA sense check: a hit is a large force over a very short time.",
-     ["force", "change in momentum", "millisecond"], carried=[4])
+     ["force", "change in momentum", "millisecond"], carried=[8])
 
 spot("S67-09", "P1.28", 3,
      "A ball of mass 0.2 kg hits a wall at 15 m/s and bounces straight back at 10 m/s. It is in contact with the wall for 0.05 s. Take the direction away from the wall as positive. A student calculates the average force on the ball.",
@@ -773,7 +789,7 @@ for m, u, t1, t2 in [(1000, 15, 0.05, 0.15), (1200, 10, 0.06, 0.15), (800, 20, 0
 numeric("S67-18", "P1.26", 3,
         "A car of mass {ms} kg hits a wall at {u} m/s and stops. Without a crumple zone it would stop in {t1} s. With a crumple zone it stops in {t2} s. By how much does the crumple zone reduce the average force on the car? Give your answer in kN.",
         "kN", v,
-        "The change in momentum is the same both times.\nChange in momentum = {ms} × {u}\nChange in momentum = {dp} kg m/s\nForce = change in momentum ÷ time. Without a crumple zone:\nF = {dp} ÷ {t1}\nF = {F1s} N\nWith a crumple zone:\nF = {dp} ÷ {t2}\nF = {F2s} N\nReduction = {F1s} − {F2s}\nReduction = {dN} N\n= {ans} kN",
+        "The change in momentum is the same both times. The car stops, so its momentum after is 0 kg m/s. Its momentum decreases, so use the size of the change.\np = m × v\nMomentum before = {ms} × {u}\nMomentum before = {dp} kg m/s\nSize of the change in momentum = {dp} − 0\nSize of the change in momentum = {dp} kg m/s\nForce = change in momentum ÷ time. Without a crumple zone:\nF = {dp} ÷ {t1}\nF = {F1s} N\nWith a crumple zone:\nF = {dp} ÷ {t2}\nF = {F2s} N\nReduction = {F1s} − {F2s}\nReduction = {dN} N\n= {ans} kN",
         ["crumple zone", "force", "change in momentum"], wrong_from=["F1-F2", "F2/1000", "F1/1000", "m*u/(t2-t1)/1000"])
 
 mcq("S67-19", "P1.26", 2, "A gymnast lands on a thick, soft mat instead of a hard floor. She reaches either surface at the same speed and comes to rest. Why is she less likely to be injured?",
@@ -849,13 +865,13 @@ spot("S67-61", "P1.28", 2,
 
 spot("S67-62", "P1.28", 2,
      "A braking force of 2.5 kN brings a car of mass 1000 kg moving at 5 m/s to rest. A student calculates how long it takes.",
-     ["Size of the change in momentum = 1000 × 5", "= 5000 kg m/s", "Force = change in momentum ÷ time", "2.5 = 5000 ÷ time", "Time = 5000 ÷ 2.5", "Time = 2000 s"], 3,
+     ["p = m × v", "Momentum before = 1000 × 5", "Momentum before = 5000 kg m/s", "Momentum after = 0, as the car ends at rest", "Size of the change in momentum = 5000 − 0", "Size of the change in momentum = 5000 kg m/s", "Force = change in momentum ÷ time", "2.5 = 5000 ÷ time", "Time = 5000 ÷ 2.5", "Time = 2000 s"], 7,
      [o("2500 = 5000 ÷ time", True),
-      o("5000 = 2500 ÷ time", why="That swaps the force and the change in momentum. The force, 2500 N, is on its own, as in line 3."),
+      o("5000 = 2500 ÷ time", why="That swaps the force and the change in momentum. The force, 2500 N, is on its own, as in line 7."),
       o("250 = 5000 ÷ time", why="2.5 kN is 2.5 × 1000 = 2500 N, not 250 N."),
-      o("5000 = 250 ÷ time", why="Two slips: the force goes on its own, as in line 3, and 2.5 kN = 2500 N.")],
-     "Force in N: 2.5 kN = 2500 N.\n2500 = 5000 ÷ time\nTime = 5000 ÷ 2500\nTime = 2 s\nA sense check: 2000 s is over half an hour.",
-     ["change in momentum", "force", "kilonewton"], carried=[4, 5], practice=True)
+      o("5000 = 250 ÷ time", why="Two slips: the force goes on its own, as in line 7, and 2.5 kN = 2500 N.")],
+     "The car ends at rest, so its momentum after is 0 and the size of the change in momentum is 5000 − 0 = 5000 kg m/s. Force in N: 2.5 kN = 2500 N.\n2500 = 5000 ÷ time\nTime = 5000 ÷ 2500\nTime = 2 s\nA sense check: 2000 s is over half an hour.",
+     ["change in momentum", "force", "kilonewton"], carried=[8, 9], practice=True)
 
 spot("S67-63", "P1.26", 2, "A student explains how a crumple zone protects the passengers in a crash.",
      ["The crumple zone crushes during the crash.", "This increases the time taken for the car to stop.",
@@ -869,10 +885,10 @@ spot("S67-63", "P1.26", 2, "A student explains how a crumple zone protects the p
 
 spot("S67-64", "P1.28", 3,
      "A squash ball of mass 24 g is at rest. A racket hits it with an average force of 600 N for 2 ms. A student calculates the ball's speed just after it is hit.",
-     ["F = (mv − mu) ÷ t", "600 = (mv − mu) ÷ 0.002", "mv − mu = 600 × 0.002", "mv − mu = 1.2 kg m/s", "p = m × v", "1.2 = 0.024 × v", "v = 1.2 × 0.024", "v = 0.0288 m/s"], 6,
+     ["F = (mv − mu) ÷ t", "600 = (mv − mu) ÷ 0.002", "mv − mu = 600 × 0.002", "mv − mu = 1.2 kg m/s", "mu = 0, as the ball starts at rest", "mv = 1.2 kg m/s", "1.2 = 0.024 × v", "v = 1.2 × 0.024", "v = 0.0288 m/s"], 7,
      [o("v = 1.2 ÷ 0.024", True),
       o("v = 0.024 ÷ 1.2", why="That is mass ÷ momentum, upside down. Divide both sides of 1.2 = 0.024 × v by 0.024."),
-      o("v = 1.2 ÷ 24", why="24 g = 0.024 kg, as in line 6. Use the mass in kg."),
+      o("v = 1.2 ÷ 24", why="24 g = 0.024 kg, as in line 7. Use the mass in kg."),
       o("v = 24 ÷ 1.2", why="Two slips: divide the momentum by the mass, and 24 g = 0.024 kg.")],
-     "The ball starts at rest, so its momentum after is 1.2 kg m/s.\n1.2 = 0.024 × v\nv = 1.2 ÷ 0.024\nv = 50 m/s",
-     ["change in momentum", "velocity"], carried=[7], practice=True, not_with=["S67-04"])
+     "The ball starts at rest, so mu = 0 and its momentum after, mv, is 1.2 kg m/s.\n1.2 = 0.024 × v\nv = 1.2 ÷ 0.024\nv = 50 m/s",
+     ["change in momentum", "velocity"], carried=[8], practice=True, not_with=["S67-04"])

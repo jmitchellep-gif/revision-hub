@@ -137,6 +137,19 @@
       var r0 = parse(old, {}), r1 = parse(v, {});
       if (!setsAside()) return old == null ? '{}' : old;
       Object.keys(Object.assign({}, r0, r1)).forEach(function (s) { if (/^pp-[a-z0-9]{6,9}$/.test(s) && !!r0[s] !== !!r1[s]) ev.push({ id: uid(), t: t, type: 'off', sit: s + 'rec', off: !r1[s] }); });
+    } else if (k === 'lk-answers') {
+      // written exam answers: {exam part: [{t, who, sit, text}], newest last}. What is new is sent, one event a sitting; the last two of each stay here. A script too old to keep them leaves them for this visit
+      var w0 = parse(old, {}), w1 = parse(v, {}), sits = {};
+      Object.keys(w1).forEach(function (p) {
+        var held = {}; (w0[p] || []).forEach(function (x) { held[x.t] = 1; });
+        w1[p] = (Array.isArray(w1[p]) ? w1[p] : []).filter(function (x) { return x && x.t > 0 && String(x.text || '').trim(); }).sort(function (a, b) { return a.t - b.t; }).slice(-2);
+        w1[p].forEach(function (x) { x.text = String(x.text).slice(0, 1500); if (held[x.t]) return; var g = (x.sit || '') + '|' + x.t; (sits[g] = sits[g] || { sit: x.sit || '', t: Math.min(t, x.t + skew), list: [] }).list.push([p, x.text]); });
+      });
+      if ((meta() || { student: {} }).student.answers) Object.keys(sits).forEach(function (g) {
+        var part = [], size = 0, S = sits[g], go = function () { if (part.length) ev.push({ id: uid(), t: S.t, type: 'answers', sit: S.sit, list: part }); part = []; size = 0; };
+        S.list.forEach(function (x) { var n = JSON.stringify(x).length; if (part.length >= 40 || size + n > 40000) go(); part.push(x); size += n; }); go();
+      });
+      v = JSON.stringify(w1);
     } else if (k === 'lk-tests') {
       // [{id, topic: 1 to 8 or 0 for the whole course, date: "2027-01-12"}]. A test the student deletes: leave it out,
       // or for a past one mark it gone: true, because past ones a page drops from its list are kept
@@ -224,6 +237,24 @@
     put({ id: uid(), t: t, type: 'kept', keep: JSON.stringify(parts) }); show(); top_.postMessage({ cosmos: 1, type: 'queued' }, location.origin);
   }
 
+  /** Fetch the student's own last answers to these exam parts, from before a time (ms), into lk-answers. They don't come with the rest of their work, which would slow every opening.
+      done(true) once they are there, done(false) if they can't be had: no connection, a script too old to keep them, or a teacher looking at a real student. */
+  var asks = {};
+  function answers(parts, before, done) {
+    if (window !== top_) return top_.COSMOS_HUB.answers(parts, before, done);
+    var m = meta(), id = uid(), end = function (ok) { if (!asks[id]) return; delete asks[id]; done(ok); }; asks[id] = end;
+    if (!m || !m.student.answers || m.student.readOnly || !parts.length) return void setTimeout(end, 0, false);
+    window.parent.postMessage({ cosmos: 1, type: 'answers', who: m.student.key, ask: id, parts: parts.slice(0, 80), before: before + (m.skew || 0) }, m.origin); setTimeout(end, 15000, false);
+  }
+  function gotAnswers(d, skew) {
+    var A = raw.json('hub:lk-answers', {});
+    (Array.isArray(d.list) ? d.list : []).forEach(function (x) {
+      var p = String(x.part), t = Number(x.t) - skew, l = A[p] || []; if (!/^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,60}$/.test(p) || !(t > 0) || l.some(function (y) { return Math.abs(y.t - t) < 1000; })) return;
+      A[p] = l.concat({ t: t, who: 'hub', sit: /^pp-[a-z0-9]+$/.test(x.sit) ? x.sit : '', text: String(x.text).slice(0, 1500) }).sort(function (a, b) { return a.t - b.t; }).slice(-2);
+    });
+    raw.set('hub:lk-answers', JSON.stringify(A)); if (asks[d.ask]) asks[d.ask](true);
+  }
+
   /* ---- story mode: the story pages (story-live.js) on this student's own work, once the script can keep what they need ---- */
   /** false = only on the try-it page, whose Sheet is made up. Set to true to let it start at the school. */
   var STORY_LIVE = false, STORY = /\/lightkeeper\/(home-7|rocket|moment|map|chart|artefact|book-open)\.html$/, MOMENTS = ['opening', 'first-star', 'rocket-built', 'launch', 'doors', 'core', 'all-lit', 'all-main'];
@@ -263,6 +294,7 @@
       if (e.data.type === 'queued' && e.origin === location.origin) { if (e.data.event) mem.push(e.data.event); if (!problem) send(); return; }
       var m = meta();
       if (e.source !== window.parent || !m || e.origin !== m.origin || e.data.who !== m.student.key) return;
+      if (e.data.type === 'answers') return gotAnswers(e.data, m.skew || 0);
       if (e.data.type === 'saved') {
         var q = {}; list('queue').forEach(function (x) { q[x.id] = x; });
         problem = ''; wait = 0; flying = null;
@@ -311,7 +343,7 @@
       learned: (Array.isArray(d.learned) ? d.learned : []).map(function (x) { return { id: txt(x.id), star: starNow(txt(x.star)), t: Number(x.t) }; }).filter(function (x) { return /^[SK]\d+$/.test(x.star) && x.t > 0; }),
       lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), by: x.by === 'site' ? 'site' : 'student', fix: txt(x.fix), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
       flags: Array.isArray(d.flags) ? d.flags.map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), by: x.by === 'site' ? 'site' : 'student', t: Number(x.t) || 0, got: x.got == null ? null : Number(x.got), of: x.of == null ? null : Number(x.of), done: Number(x.done) || null, at: Number(x.at) || 0 }; }).filter(function (x) { return x.part; }) : null,
-      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, box: Number(s.box) || undefined, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false, examYear: s.examYear === undefined ? undefined : examYear(s.examYear) } };      // undefined: a script too old to keep it, so the student isn't asked each time
+      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, box: Number(s.box) || undefined, answers: s.answers === true || undefined, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false, examYear: s.examYear === undefined ? undefined : examYear(s.examYear) } };      // undefined: a script too old to keep it, so the student isn't asked each time
   }
 
   function begin(d, origin) {
@@ -515,7 +547,7 @@
     return { WHO: who, ORDER: [], build: function () { return null; } };
   } });
 
-  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, canStory: canStory, storyOn: storyOn, setStory: setStory, facts: facts, note: note, json: function (k, d) { return raw.json('hub:' + k, d); }, top: window === top_, home: HOME, warm: warm, readOnly: !!(meta() && meta().student.readOnly), status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
+  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, answers: answers, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, canStory: canStory, storyOn: storyOn, setStory: setStory, facts: facts, note: note, json: function (k, d) { return raw.json('hub:' + k, d); }, top: window === top_, home: HOME, warm: warm, readOnly: !!(meta() && meta().student.readOnly), status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
   if (STORY.test(location.pathname)) document.write((window.LK_STARS_ALL ? '' : '<script src="' + HERE + 'stars.js"><\/script>') + '<script src="' + HERE + 'skill-stars.js"><\/script><script src="' + HERE + 'rocket-parts.js"><\/script>');
   document.write('<script src="' + HERE + 'star-rules.js"><\/script><script>COSMOS_HUB.boot()<\/script>');
 })();

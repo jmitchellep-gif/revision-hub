@@ -26,7 +26,8 @@
   "ex": {
    "q": "A ball is dropped from rest. Its gravitational store decreases by 30 J as it falls. Air resistance transfers 2 J to the thermal store of the air. How much energy is in its kinetic store just before it lands?",
    "steps": [
-    "Energy in kinetic store = 30 − 2",
+    "Kinetic store at the start = 0 J, as it is dropped from rest",
+    "Energy in kinetic store = 0 + 30 − 2",
     " = 28 J"
    ]
   },

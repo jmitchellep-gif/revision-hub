@@ -3,7 +3,8 @@
    Dates and the exam year come from state.js (Stu.examPapers, Stu.examYear). Marks per topic come from exam-weights.js, made from released papers only.
    Checked 26 Dec 2026 against Pearson: 4PH1 specification issue 4 (papers, marks, weightings, calculators); 4SD0, 4BI1 and 4CH1 specifications
    (papers and marks); front pages of 4PH1 1P Nov 2024, 4PH1 2P Jun 2025 and 4SD0 1P May 2024 (what to bring, how to answer, g = 10 m/s²);
-   the June 2025 equation list; International Science Qualification News, March 2025 (equation sheet in all physics exams in 2025, 2026 and 2027). */
+   the June 2025 equation list; International Science Qualification News, March 2025 (equation sheet in all physics exams in 2025, 2026 and 2027);
+   JCQ Information for candidates, written examinations, from 1 September 2026 ("Any pencil cases taken into the exam room must be see-through"). */
 window.YourExam = (function () {
   'use strict';
   var S = Stu, I = Art.icon, W = window.COSMOS_EXAM_WEIGHTS, DA = window.LK_ROUTE === '4SD0', shown = '1P';

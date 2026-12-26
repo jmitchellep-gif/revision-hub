@@ -2102,7 +2102,7 @@
      "ans": "224"
     }
    ],
-   "feedback": "Energy is conserved. The energy from the gravitational store goes partly to the kinetic store and partly to the thermal store of the air.\nKinetic energy = {G} − {T}\nKinetic energy = {ans} J",
+   "feedback": "Energy is conserved. It falls from rest, so its kinetic store starts at 0 J. The energy from the gravitational store goes partly to the kinetic store and partly to the thermal store of the air.\nKinetic energy = 0 + {G} − {T}\nKinetic energy = {ans} J",
    "key_terms": [
     "conservation of energy",
     "gravitational store",
@@ -16604,7 +16604,7 @@
      "xA": "1500"
     }
    ],
-   "feedback": "With no air resistance, the kinetic energy gained equals the gravitational potential energy lost.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hd}\nGPE = {xA} J\nSo it has {xA} J of kinetic energy just before it lands.",
+   "feedback": "It falls from rest, so its kinetic energy at the start is 0 J. With no air resistance, the kinetic energy gained equals the gravitational potential energy lost.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hd}\nGPE = {xA} J\nKE just before it lands = 0 + {xA}\nKE just before it lands = {xA} J",
    "key_terms": [
     "conservation of energy",
     "gravitational potential energy",
@@ -16724,7 +16724,7 @@
      "xA": "1"
     }
    ],
-   "feedback": "{mgr} g is {mkg} kg.\nWith no air resistance, the kinetic energy gained equals the gravitational potential energy lost.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hd}\nGPE = {xA} J\nSo it has {xA} J of kinetic energy just before it lands.",
+   "feedback": "{mgr} g is {mkg} kg.\nIt falls from rest, so its kinetic energy at the start is 0 J. With no air resistance, the kinetic energy gained equals the gravitational potential energy lost.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hd}\nGPE = {xA} J\nKE just before it lands = 0 + {xA}\nKE just before it lands = {xA} J",
    "key_terms": [
     "conservation of energy",
     "gravitational potential energy",
@@ -16844,7 +16844,7 @@
      "xA": "19"
     }
    ],
-   "feedback": "It falls from {h1s} m down to {h2s} m.\nHeight fallen = {h1s} − {h2s}\nHeight fallen = {hd} m\nWith no air resistance, the kinetic energy gained equals the gravitational potential energy lost.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hd}\nGPE = {xA} J\nSo it has {xA} J of kinetic energy just before it lands.",
+   "feedback": "It falls from {h1s} m down to {h2s} m.\nHeight fallen = {h1s} − {h2s}\nHeight fallen = {hd} m\nIt falls from rest, so its kinetic energy at the start is 0 J. With no air resistance, the kinetic energy gained equals the gravitational potential energy lost.\nGPE = m × g × h\nGPE = {mkg} × 10 × {hd}\nGPE = {xA} J\nKE just before it lands = 0 + {xA}\nKE just before it lands = {xA} J",
    "key_terms": [
     "conservation of energy",
     "gravitational potential energy",
@@ -16971,7 +16971,7 @@
      "xA": "3"
     }
    ],
-   "feedback": "GPE lost = KE gained\nm × g × h = ½ × m × v²\n{mkg} × 10 × {hm} = ½ × {mkg} × v²\n{Ep} = {hm_} × v²\nv² = {Ep} ÷ {hm_}\nv² = {v2} m²/s²\nTake the square root to find v.\nv = √{v2}\nv = {xA} m/s\nThe mass cancels, so any mass dropped from this height gives the same speed.",
+   "feedback": "It is dropped from rest, so its kinetic energy at the start is 0 J. All the kinetic energy it has at the end is gained as it falls.\nGPE lost = KE gained\nm × g × h = ½ × m × v²\n{mkg} × 10 × {hm} = ½ × {mkg} × v²\n{Ep} = {hm_} × v²\nv² = {Ep} ÷ {hm_}\nv² = {v2} m²/s²\nTake the square root to find v.\nv = √{v2}\nv = {xA} m/s\nThe mass cancels, so any mass dropped from this height gives the same speed.",
    "key_terms": [
     "conservation of energy",
     "gravitational potential energy",
@@ -17238,7 +17238,7 @@
      "xA": "6125"
     }
    ],
-   "feedback": "GPE lost = KE gained + work done against friction\nFirst the GPE lost:\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Ep} J\nThen the KE gained:\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = {Ek_} J\n{Ep} = {Ek_} + work against friction\nWork against friction = {Ep} − {Ek_}\nWork against friction = {xA} J",
+   "feedback": "GPE lost = KE gained + work done against friction\nFirst the GPE lost:\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Ep} J\nIt starts from rest, so its kinetic energy at the start is 0 J. The KE gained is its KE at the bottom:\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = {Ek_} J\nKE gained = {Ek_} − 0\nKE gained = {Ek_} J\n{Ep} = {Ek_} + work against friction\nWork against friction = {Ep} − {Ek_}\nWork against friction = {xA} J",
    "key_terms": [
     "conservation of energy",
     "work done",
@@ -17383,7 +17383,7 @@
      "xA": "0.6"
     }
    ],
-   "feedback": "{ms} is {mkg} kg.\nGPE lost = KE gained + work done against friction\nFirst the GPE lost:\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Ep} J\nThen the KE gained:\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = {Ek_} J\n{Ep} = {Ek_} + work against friction\nWork against friction = {Ep} − {Ek_}\nWork against friction = {xA} J",
+   "feedback": "{ms} is {mkg} kg.\nGPE lost = KE gained + work done against friction\nFirst the GPE lost:\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Ep} J\nIt starts from rest, so its kinetic energy at the start is 0 J. The KE gained is its KE at the bottom:\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = {Ek_} J\nKE gained = {Ek_} − 0\nKE gained = {Ek_} J\n{Ep} = {Ek_} + work against friction\nWork against friction = {Ep} − {Ek_}\nWork against friction = {xA} J",
    "key_terms": [
     "conservation of energy",
     "work done",
@@ -17510,7 +17510,7 @@
      "xA": "0.9"
     }
    ],
-   "feedback": "{ms} is {mkg} kg and {hs} is {hm} m.\nGPE lost = KE gained + work done against friction\nFirst the GPE lost:\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Ep} J\nThen the KE gained:\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = {Ek_} J\n{Ep} = {Ek_} + work against friction\nWork against friction = {Ep} − {Ek_}\nWork against friction = {xA} J",
+   "feedback": "{ms} is {mkg} kg and {hs} is {hm} m.\nGPE lost = KE gained + work done against friction\nFirst the GPE lost:\nGPE = m × g × h\nGPE = {mkg} × 10 × {hm}\nGPE = {Ep} J\nIt starts from rest, so its kinetic energy at the start is 0 J. The KE gained is its KE at the bottom:\nKE = ½ × m × v²\nKE = ½ × {mkg} × {vm}²\nKE = {Ek_} J\nKE gained = {Ek_} − 0\nKE gained = {Ek_} J\n{Ep} = {Ek_} + work against friction\nWork against friction = {Ep} − {Ek_}\nWork against friction = {xA} J",
    "key_terms": [
     "conservation of energy",
     "work done",
@@ -17855,7 +17855,7 @@
      }
     ]
    },
-   "feedback": "The GPE lost becomes KE plus work done against friction, so subtract the KE from the GPE.\nWork against friction = 8.0 − 7.2\n= 0.8 J\nAdding the KE to the GPE instead of subtracting is a common exam mistake.",
+   "feedback": "The block starts from rest, so its kinetic energy at the start is 0 J and the KE gained is 7.2 J. The GPE lost becomes KE plus work done against friction, so subtract the KE from the GPE.\nKE gained = 7.2 − 0\n= 7.2 J\nWork against friction = 8.0 − 7.2\n= 0.8 J\nAdding the KE to the GPE instead of subtracting is a common exam mistake.",
    "key_terms": [
     "conservation of energy",
     "work done",
@@ -18040,7 +18040,7 @@
      }
     ]
    },
-   "feedback": "Lines 1 and 2 are right: with no air resistance, the KE gained equals the GPE lost. But the mass must be in kg.\n50 g = 0.050 kg\nGPE = m × g × h\n= 0.050 × 10 × 5.0\n= 2.5 J\nSo the KE gained is 2.5 J.",
+   "feedback": "Lines 1 and 2 are right: the egg falls from rest, so its kinetic energy at the start is 0 J, and with no air resistance the KE gained equals the GPE lost. But the mass must be in kg.\n50 g = 0.050 kg\nGPE = m × g × h\n= 0.050 × 10 × 5.0\n= 2.5 J\nKE just before it lands = 0 + 2.5\n= 2.5 J",
    "key_terms": [
     "conservation of energy",
     "unit conversion"
@@ -20927,7 +20927,7 @@
      "xA": "180"
     }
    ],
-   "feedback": "First the energy transferred to the kinetic store.\nKE = ½ × m × v²\nKE = ½ × {m} × {v}²\nKE = {Ek_} J\nP = W ÷ t\nP = {Ek_} ÷ {t}\nP = {xA} W",
+   "feedback": "It starts from rest, so its kinetic energy at the start is 0 J. The energy transferred to the kinetic store is its kinetic energy at the end.\nKE = ½ × m × v²\nKE = ½ × {m} × {v}²\nKE = {Ek_} J\nEnergy transferred = {Ek_} − 0\nEnergy transferred = {Ek_} J\nP = W ÷ t\nP = {Ek_} ÷ {t}\nP = {xA} W",
    "key_terms": [
     "power",
     "kinetic energy",
@@ -21523,7 +21523,7 @@
      }
     ]
    },
-   "feedback": "KE = ½ × m × v²\n= ½ × 800 × 15²\n= 90 000 J\nP = W ÷ t\n= 90 000 ÷ 10\n= 9000 W\nForgetting to square the speed is a common exam mistake.",
+   "feedback": "The car starts from rest, so its kinetic energy at the start is 0 J. The energy transferred is its kinetic energy at the end.\nKE = ½ × m × v²\n= ½ × 800 × 15²\n= 90 000 J\nEnergy transferred = 90 000 − 0\n= 90 000 J\nP = W ÷ t\n= 90 000 ÷ 10\n= 9000 W\nForgetting to square the speed is a common exam mistake.",
    "key_terms": [
     "power",
     "kinetic energy"

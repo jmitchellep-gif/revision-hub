@@ -27,6 +27,7 @@
    "q": "A stone is dropped from rest. Ignoring air resistance, calculate its speed after it has fallen 20 m. Take g = 10 m/s².",
    "steps": [
     "v² = u² + 2as",
+    "u = 0 m/s, as it is dropped from rest",
     "v² = 0² + 2 × 10 × 20",
     " = 400",
     "v = √400",

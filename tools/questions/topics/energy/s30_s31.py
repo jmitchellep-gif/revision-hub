@@ -425,7 +425,7 @@ for obj, G, T in [("A ball", 12, 1.5), ("A stone", 45, 3), ("A parcel dropped fr
 numeric("S30-23", "P4.3", 2,
         "{obj} falls from rest. As it falls, its gravitational store decreases by {G} J. Air resistance transfers {T} J to the thermal store of the air. How much energy is in its kinetic store just before it lands?",
         "J", v,
-        "Energy is conserved. The energy from the gravitational store goes partly to the kinetic store and partly to the thermal store of the air.\nKinetic energy = {G} − {T}\nKinetic energy = {ans} J",
+        "Energy is conserved. It falls from rest, so its kinetic store starts at 0 J. The energy from the gravitational store goes partly to the kinetic store and partly to the thermal store of the air.\nKinetic energy = 0 + {G} − {T}\nKinetic energy = {ans} J",
         ["conservation of energy", "gravitational store", "kinetic store"], wrong_from=["g+t", "g"])
 
 v = []

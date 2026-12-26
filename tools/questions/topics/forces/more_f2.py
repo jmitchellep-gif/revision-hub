@@ -220,7 +220,7 @@ twotier("S67-27", "P1.28", 2,
            why="Each ball has an external force on it from the hand, so its own momentum changes. F = change in momentum ÷ time, and the basketball's change is bigger.", sup="The same on both"),
          o("The tennis ball is lighter, so its momentum changes faster.",
            why="The tennis ball's momentum changes by less (0.6 kg m/s, not 6 kg m/s) in the same time, so its momentum changes more slowly.", sup="Larger on the tennis ball")],
-        "Force = change in momentum ÷ time.\nBasketball:\nF = 0.60 × 10 ÷ 0.2\nF = 30 N\nTennis ball:\nF = 0.06 × 10 ÷ 0.2\nF = 3 N",
+        "Each ball starts from rest, so its momentum before is 0 kg m/s.\nF = (mv − mu) ÷ t\nBasketball:\nF = ((0.60 × 10) − 0) ÷ 0.2\nF = 30 N\nTennis ball:\nF = ((0.06 × 10) − 0) ÷ 0.2\nF = 3 N",
         ["force", "change in momentum", "mass"])
 
 mcq("S67-28", "P1.26", 2,
