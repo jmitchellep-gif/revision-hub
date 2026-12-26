@@ -27,35 +27,41 @@
     var u = new URL(url, location.href); if (u.origin + u.pathname === DASH) return u.hash.slice(1) || 'home';
     return u.href.indexOf(ROOT) === 0 && !/^frame\//.test(u.href.slice(ROOT.length)) ? '~' + u.href.slice(ROOT.length) : null;
   }
+  /** Keep the outer address in step with a page that has moved by itself. */
+  function follow(p) { at = p; history.replaceState({ from: from }, '', '#' + p); }
   function here() { return decodeURI(location.hash.slice(1)) || 'home'; }
   /** Go to a place, as a new step for the browser's Back button. */
-  function go(p) { if (p === 'home' && story()) p = storyHome(); if (p === at) return show(p); history.pushState(null, '', '#' + p); show(p); }
+  function go(p) { if (p === 'home' && story()) p = storyHome(); if (p === at) return show(p); if (at !== 'run') from = section(at); history.pushState({ from: from }, '', '#' + p); show(p); }
   function show(p) {
-    var before = at; at = p;
+    if (!story() && /home-7\.html/.test(p)) { p = 'home'; history.replaceState(null, '', '#home'); }      // an old step back to story mode after it was turned off
+    var old = win(shown); if (old && old.LKT && old.LKT.close && old.document.body && old.document.body.classList.contains('lt-open')) old.LKT.close();
+    unover(); at = p;
     if (p[0] !== '~') {
       var w = win(dash); if (w && w.location.href.indexOf(DASH) === 0) { if ((w.location.hash.slice(1) || 'home') !== p) w.location.replace(w.location.href.split('#')[0] + '#' + p); } else dash.src = DASH + (q ? '?as=' + q : '') + '#' + p;
       front(dash);
     } else {
-      if (before[0] !== '~') from = section(before); var url = ROOT + p.slice(1), ww = win(work);
+      var url = ROOT + p.slice(1), ww = win(work);
       if (ww && ww.location.href === url) front(work);
       else if (ww && ww.location.href.split('#')[0] === url.split('#')[0]) { ww.location.replace(url); front(work); }
-      else { try { sessionStorage.setItem('cosmos-home', DASH); } catch (e) {} hunt(work); (ww || work.contentWindow).location.replace(url); }      // the page before stays on screen until this one is ready
+      else { try { sessionStorage.setItem('cosmos-home', DASH); } catch (e) {} hunt(work); open(url); }      // the page before stays on screen until this one is ready
     }
     paint();
   }
+  /** Pages work out their way back from the page that opened them, so the dashboard opens them, as it does without the frame. */
+  function open(url) { var d = win(dash), w = work.contentWindow; if (d && d.Stu) new d.Function('w', 'u', 'w.location.replace(u)')(w, url); else w.location.replace(url); }
   function front(f) { shown = f; dash.hidden = f !== dash; work.hidden = f !== work; look(f); }
 
   /* ---- the menu ---- */
   function section(p) {
-    if (p[0] === '~') return /home-7|moment|rocket|artefact|card\.html|chart/.test(p) ? 'home' : /\/topic\/|\/test\.html|paper/.test(p) ? 'exams' : from;
-    var s = p.split('/')[0]; return s === 'run' ? from : /^(star|topic|topics|skills)$/.test(s) ? 'map' : s;
+    if (p[0] === '~') return /home-7|\/questions\/|moment|rocket|artefact|card\.html|chart/.test(p) ? 'home' : /\/topic\/\w+\.html[^#]*(#(map|S\d+(\/learn)?))?$/.test(p) && !/\/(test|paper)\.html/.test(p) ? 'map': /\/topic\/|\/test\.html|paper/.test(p) ? 'exams' : from;
+    var s = p.split('/')[0]; return /^(star|topic|topics|skills)$/.test(s) ? 'map' : /^(notes|cards)$/.test(s) ? 'resources' : s === 'run' ? from : s;
   }
   function tone(p) {
-    if (p === 'run' || /\/topic\/.*#(.*\/exam\/.|go\/|paper|review)|\/topic\/(test|paper)\.html/.test(p) || /#diagnostic/.test(p)) return 'quiet';
+    if (p === 'run' || /^~lightkeeper\/(skills|questions)\//.test(p) || /\/topic\/.*#(.*\/exam\/.|go\/|paper|review)|\/topic\/(test|paper)\.html/.test(p) || /#diagnostic/.test(p)) return 'quiet';
     return /^map/.test(p) || /home-7|moment|rocket|artefact|card\.html|chart/.test(p) ? 'galaxy' : '';
   }
   function paint() {
-    var s = section(at); if (at !== 'run' && at[0] !== '~') from = s; R.dataset.tone = tone(at);
+    var s = section(at), w0 = win(shown); R.dataset.tone = w0 && w0.document.body && /\/sims\//.test(at) && w0.document.body.classList.contains('m-check') ? 'quiet' : tone(at);
     rail.querySelectorAll('[data-p]').forEach(function (a) { if (a.dataset.p === s) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); rail.querySelector('.more').classList.toggle('on', s === 'resources' || s === 'plan');
     var st = rail.querySelector('[data-do=story]'), w = win(dash), who = w && w.Stu && w.Stu.who || ''; st.setAttribute('aria-pressed', story());
     rail.querySelector('.nm').textContent = who; rail.querySelector('.av').textContent = who.charAt(0);
@@ -65,13 +71,15 @@
   /** A new page is arriving in this frame: dress it as soon as its head is there, before anything is drawn. */
   function hunt(f) { clearInterval(timer[f.id]); var old = win(f) && win(f).document; timer[f.id] = setInterval(function () { var w = win(f), d = w && w.document; if (!d || d === old && d.fr || !d.head || w.location.href === 'about:blank' || d.fr) return; clearInterval(timer[f.id]); dress(f, w, d); }, 4); }
   function dress(f, w, d) {
-    d.fr = true; var s = d.createElement('style'); s.textContent = css; d.head.appendChild(s); d.documentElement.classList.add('in-frame', 'fr-' + (f === dash ? 'dash' : (/\/(topic|skills|sims)\//.exec(w.location.pathname) || [0, 'story'])[1]));
+    if (f === work && w.location.href.indexOf(DASH) === 0) { var home = placeOf(w.location.href); w.location.replace('about:blank'); history.replaceState(null, '', '#' + home); return show(home); }      // a page in here sent itself to the dashboard, which is already open
+    d.fr = true; var s = d.createElement('style'); s.textContent = css; d.head.appendChild(s); d.documentElement.classList.add('in-frame', 'fr-' + (f === dash ? 'dash' : (/\/(topic|skills|sims|questions)\//.exec(w.location.pathname) || [0, 'story'])[1]));
     function ready() {
-      story(); if (f === work && !dash.getAttribute('src')) { hunt(dash); dash.src = DASH + (q ? '?as=' + q : '') + '#home'; } if (f === work && at[0] === '~') { at = placeOf(w.location.href) || at; front(work); } mark(f); paint(); dim(f);
-      if (d.body) { var o = new MutationObserver(function () { dim(f); }); o.observe(d.body, { childList: true }); eyes.set(d, o); }
+      story(); if (f === work && !dash.getAttribute('src')) { hunt(dash); dash.src = DASH + (q ? '?as=' + q : '') + '#home'; } if (f === work && at[0] === '~') { follow(placeOf(w.location.href) || at); front(work); } mark(f); paint(); dim(f);
+      if (d.body) { var o = new w.MutationObserver(function () { if (due) return; due = setTimeout(function () { due = 0; dim(f); }, 30); }), due = 0; o.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open', 'hidden'] }); eyes.set(d, o); }
     }
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
-    w.addEventListener('hashchange', function () { if (f !== shown) return; var p = placeOf(w.location.href); if (p && p !== at) { at = p; history.replaceState(null, '', '#' + p); paint(); } mark(f); });
+    function moved() { if (f !== shown) return; var p = placeOf(w.location.href); if (p && p !== at) { follow(p); paint(); } mark(f); }
+    w.addEventListener('hashchange', moved); var set = w.history.replaceState; w.history.replaceState = function () { set.apply(this, arguments); moved(); };
     w.addEventListener('pagehide', function () { hunt(f); });
     if (w.navigation) w.navigation.addEventListener('navigate', function (e) { if (e.cancelable && !e.hashChange && e.navigationType !== 'reload' && e.navigationType !== 'traverse' && send(f, e.destination.url)) e.preventDefault(); });
     d.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || a.getAttribute('href')[0] === '#') return; if (send(f, a.href)) e.preventDefault(); else if (a.target === '_blank' && placeOf(a.href)) { e.preventDefault(); w.location.href = a.href; } });      // our own pages never open a second tab from here
@@ -83,19 +91,24 @@
     if (p[0] !== '~' && f === work || p[0] === '~' && f === dash) { go(p); return true; } return false;
   }
   function mark(f) { var w = win(f); if (w) { w.document.documentElement.dataset.quiet = tone(placeOf(w.location.href) || '') === 'quiet' ? 'on' : ''; } }
-  function dim(f) { if (f === shown) look(f); }
-  function look(f) { var w = win(f); R.classList.toggle('dim', !!(w && w.document.querySelector('body>.veil,body>.lkp-veil'))); }
+  function dim(f) { if (f === shown) { look(f); paint(); } if (f === dash && R.classList.contains('over') && !pop(win(dash).document) && !win(dash).document.body.classList.contains('lt-open')) unover(); }
+  /** The pop-up open on a page, if there is one. */
+  function pop(d) { return [].filter.call(d.querySelectorAll('.veil,.lkp-veil,dialog[open],[role=dialog]:not(#gview,#cview)'), function (x) { return x.offsetWidth && getComputedStyle(x).visibility !== 'hidden' && getComputedStyle(x).pointerEvents !== 'none'; })[0]; }
+  function look(f) { var w = win(f); R.classList.toggle('dim', !!(w && w.document.body && pop(w.document))); }
+  /** Show one of the dashboard's own pop-ups or its tools over the page that is open, without leaving that page. */
+  function over() { if (shown === dash) return; R.classList.add('over'); win(dash).document.documentElement.classList.add('fr-over'); dash.hidden = false; }
+  function unover() { if (!R.classList.contains('over')) return; R.classList.remove('over'); win(dash).document.documentElement.classList.remove('fr-over'); dash.hidden = shown !== dash; if (shown !== dash) look(shown); }
 
   /* ---- buttons ---- */
   function press(sel) { var b = win(dash).document.querySelector(sel); if (b) b.click(); }
-  function inDash(sel) { if (at[0] === '~') go('results'); press('#bar [data-act=me]'); press('.menu ' + sel); }
-  function closeMenu() { var m = $('.fmenu'); if (!m) return; m.remove(); $('.fback').remove(); rail.querySelectorAll('[data-do=me]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); }
+  function inDash(sel) { over(); press('#bar [data-act=me]'); press('.menu ' + sel); if (R.classList.contains('over')) { if (pop(win(dash).document)) R.classList.add('dim'); else unover(); } }
+  function closeMenu(e) { var m = $('.fmenu'); if (!m) return; var b = $('[data-do=me][aria-expanded=true]'); if (e && b) b.focus(); m.remove(); $('.fback').remove(); rail.querySelectorAll('[data-do=me]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); }
   function openMenu(b) {
-    var S = win(dash).Stu, m = document.createElement('div'), k = document.createElement('div'), yr = S.mine.examYear; m.className = 'fmenu'; k.className = 'fback'; k.onclick = closeMenu; b.setAttribute('aria-expanded', 'true');
+    var S = win(dash).Stu, m = document.createElement('div'), k = document.createElement('div'), yr = S.mine.examYear; m.className = 'fmenu'; k.className = 'fback'; k.onclick = function () { closeMenu(); }; b.setAttribute('aria-expanded', 'true');
     m.innerHTML = '<a class="only" href="#resources">Resources</a><a class="only" href="#plan">Plan</a><button class="only" data-do="tools">Tools</button><button class="only" data-do="story">Story<b>' + (story() ? 'On' : 'Off') + '</b></button><hr class="only">' +
       '<button data-in="[data-act=target]">Target grade<b>' + (S.mine.target || '–') + '</b></button><button data-in="[data-act=examyear]">Exams<b>' + (yr ? 'Summer ' + yr : '–') + '</b></button><button data-in="[data-act=extra]">Extra time<b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button><a href="#school">Covered in school</a><hr>' +
       '<a href="#about">About</a><button data-do="feedback">Feedback</button><hr class="desk"><p class="desk">Menu position</p><div class="fseg desk" role="group" aria-label="Menu position">' + ['left', 'top', 'bottom'].map(function (x) { return '<button data-side="' + x + '" aria-pressed="' + (R.dataset.side === x) + '">' + x[0].toUpperCase() + x.slice(1) + '</button>'; }).join('') + '</div>';
-    document.body.append(k, m); m.querySelector('a,button').focus();
+    rail.after(k, m); [].filter.call(m.querySelectorAll('a,button'), function (x) { return x.offsetWidth; })[0].focus();
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('a,button'); if (!b) return; var d = b.dataset, was = !!$('.fmenu');
@@ -103,14 +116,14 @@
     closeMenu(); if (b.tagName === 'A') { e.preventDefault(); return go(b.getAttribute('href').slice(1)); }
     if (d.do === 'me') { if (!was) openMenu(b); }
     if (d.in) inDash(d.in);
-    if (d.do === 'tools') { var w = win(shown); if (w.LKT) w.LKT.open(0); else { var t = w.document.querySelector('[data-act=tools],[data-tool]'); if (t) t.click(); } }
-    if (d.do === 'feedback') { var x = win(shown).document.querySelector('[data-feedback]'); if (x) x.click(); else press('[data-feedback]'); }
+    if (d.do === 'tools') { var w = win(shown); if (w.LKT) { if (w.document.body.classList.contains('lt-open')) w.LKT.close(); else w.LKT.open(0); } else { over(); win(dash).LKT.open(0); } }
+    if (d.do === 'feedback') { var x = win(shown); if (!x.CosmosFeedback) { over(); x = win(dash); } x.CosmosFeedback.open(); }
     if (d.do === 'story') { story(!story()); go('home'); }
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
-  $('.rail').addEventListener('click', function () { if (R.classList.contains('dim')) { var v = win(shown).document.querySelector('body>.veil'); if (v) v.click(); } }, true);
-  addEventListener('popstate', function () { var p = here(); if (p !== at) show(p); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(e); });
+  $('.rail').addEventListener('click', function () { if (R.classList.contains('dim')) { var w = win(R.classList.contains('over') ? dash : shown), v = pop(w.document); if (!v) return; if (v.close) v.close(); else if (v.classList.contains('veil')) v.click(); else v.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); } }, true);
+  addEventListener('popstate', function (e) { var p = here(); from = (e.state || {}).from || 'map'; if (p !== at) show(p); });
 
   story();
-  fetch('inside.css').then(function (r) { return r.text(); }).then(function (t) { css = t; var p = here(); if (p[0] !== '~') hunt(dash); at = ''; show(p); });
+  fetch('inside.css').then(function (r) { return r.text(); }).then(function (t) { css = t; var p = here(); from = (history.state || {}).from || 'map'; if (p[0] !== '~') hunt(dash); at = ''; show(p); });
 })();
