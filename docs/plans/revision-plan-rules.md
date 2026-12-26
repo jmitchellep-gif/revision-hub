@@ -1,6 +1,6 @@
 # Rules for revision plans (agreed, 26 Dec 2026)
 
-**Status:** John agreed all 12 rules on a card, 26 Dec 2026, with big ideas first. Not built yet. The figures in them are ours and easy to change. The version John read, with the trial's results and limits: https://claude.ai/artifact/XPi33KbBZyxaAdFzJy6fjS. The student website thread owns the planner and builds this.
+**Status:** John agreed rules 1 to 12 on a card, 26 Dec 2026, with big ideas first, and rule 13 on a second card the same day. Not built yet. The figures in them are ours and easy to change. The version John read, with the trial's results and limits: https://claude.ai/artifact/XPi33KbBZyxaAdFzJy6fjS. The student website thread owns the planner and builds this.
 
 **Covered** (one key idea) = at least 5 out of 10 on its check, and at least 5 marks of exam questions tried. **Share of the marks** = the covered ideas' share of `exam-marks.js`. **Still remembered** = covered, strong and not due. **On pace** = the forecast at the student's hours a week.
 
@@ -16,14 +16,13 @@
 10. Exams over a year away: cover what has been taught, then use spare time to make ideas strong. Rule 6 waits for the exam year.
 11. No exam year given: no forecast and no final four weeks.
 12. Worked out again after every session. It says what won't fit and what more time would do. No blame for missed days.
+13. Easier marks first when time is short or the target is lower (John, second card):
+    - Under an hour and a half a week, start with the biggest quarter of ideas in every topic, then the next quarter, instead of halves (changes rule 3).
+    - Target grade 5 or below: within an idea, exam questions most students got right come first (`er.band`, or the type of question where there is no band). Harder ones wait. Rule 5 still applies: flagged or badly answered ones come back first.
 
 **The aim (John, 26 Dec):** "how can we get the best grade possible with that amount of time", not everything to mastery. Big ideas first matters most for students looking at lower grades.
 
-**Proposed rule 13, waiting for John (card, 26 Dec), don't build yet:**
-- Under an hour and a half a week, start with the biggest quarter of ideas in every topic, then the next quarter, instead of halves.
-- Target grade 5 or below: within an idea, exam questions most students got right come first (`er.band`, or the type of question where there is no band). Harder ones wait.
-
-Why: a weaker made-up student with an hour a week covers 33% of the marks and opens about 4 of 8 topics by 25 May; with quarters, 41% and nearly all 8. At two hours a week quarters do worse (48% against 57%), so it is only for little time. Ranking ideas by their easier marks was tried and gains too little. The second part is not in the trial. To try quarters: `R: {tiers: 4}` in `run.js`.
+**Why rule 13:** a weaker made-up student with an hour a week covers 33% of the marks and opens about 4 of 8 topics by 25 May; with quarters, 41% and nearly all 8. At two hours a week quarters do worse (48% against 57%), so it is only for little time. Ranking ideas by their easier marks was tried and gains too little. The second part, on exam questions, is not in the trial. To try quarters: `R: {tiers: 4}` in `run.js`.
 
 **In the trial:** rules 1 to 4, 6, 7 and 9, and 5 without flagged questions. Rule 8 was tried separately (`test()` in `rules.js`). Rules 10 to 12 are not in it.
 
