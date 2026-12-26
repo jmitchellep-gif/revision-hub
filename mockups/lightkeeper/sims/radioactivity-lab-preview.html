@@ -2521,7 +2521,7 @@ let LVASK = false;
 function lvlAsk(){ openModal(`${modalHead('Which questions would you like?')}
   <div class="lvpick"><button class="lvbox std" data-lvp="std"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L10 9l4 5 6-9"/></svg><b>Standard</b><span>The questions in full.</span></button>
   <button class="lvbox easy" data-lvp="easy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg><b>Easier</b><span>The same physics, in smaller steps, with worked examples.</span></button></div>
-  <p class="note">You can change this any time, under the title.</p>`, 'lvask'); }
+  <p class="note">You can change this any time.</p>`, 'lvask'); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-lv],[data-lvp]'); if(!b) return; const v = b.dataset.lv || b.dataset.lvp; if(b.dataset.lvp) closeModal(); audio(); lvlSet(v); });
 { const rl = renderLearn, rc = renderCheck;
   renderLearn = function(){ rl(); lvlDecorate($('#learnbar')); };
@@ -8591,7 +8591,7 @@ function cosmosLinks(){
 <script>var miniGraph = window.miniGraph || function(){}, roBox = window.roBox || function(){ return 0; };</script>
 <script src="radioactivity/phone.js"></script>
 <script src="core/phone.js"></script>
-<script>for(const s of SIMS) if(!['decay', 'chain'].includes(s.id)){ s.half = true; s.halfNat = true; }</script>
+<script>for(const s of SIMS) { s.half = s.id === 'decay' ? ['Sample', 'Graph'] : s.id === 'chain' ? ['Core', 'Readings'] : true; s.halfNat = true; s.natMin = s.id === 'atom' ? 1 : .85; if(s.half !== true) s.cutY = s.id === 'decay' ? 354 : 325; }</script>
 <script src="core/phone-half.js"></script>
 <script src="core/equations.js"></script>
 <script src="../feedback.js"></script><script src="core/feedback-here.js"></script>

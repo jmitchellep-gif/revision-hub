@@ -49,7 +49,7 @@ const GEN_CARDS = [
   ['Nuclear fuel', '', wbS(92, nRect(50, 20, 34, 60, '#d6a0ff') + wbT(67, 56, 'U', '#24323b') + wbA(94, 50, 146, 50, '#dbe7ec') + nBox(160, 34, 110, 'Steam', '#dbe7ec')), '<p>It releases <b>no carbon dioxide</b> while generating and works in any weather.</p><p>The <b>radioactive waste</b> must be stored for many years.</p>', 'Choose Nuclear. Compare it with Fossil fuel.', ['st']]];
 
 eSec({
-  phys:true, id:'gen', half(){ return this.v === 'day' ? ['Demand', 'Share'] : ['Power station', this.v === 'for' ? 'For and against' : 'Energy']; }, name:'Power stations', icon:'gen', grp:'Energy', noPlay:true,
+  phys:true, id:'gen', short:'Power stations', half(){ return this.v === 'day' ? ['Demand', 'Share'] : ['Power station', this.v === 'for' ? 'For and against' : 'Energy']; }, name:'Power stations', icon:'gen', grp:'Energy', noPlay:true,
   base:{v:'path', st:'fos', wt:0, sf:0, lk:'off', mask:''}, units:{wt:v => String(v), sf:v => v + ' MW'},
   cards:GEN_CARDS.map(c => [c[0], c[1], c[2] + nUn(c[3]), nUn(c[4]), c[5]]),
   day(){ return pgDay(this.wt, this.sf, this.lk === 'on'); }, fresh(){}, onSet(k){ this.vis = Object.assign({}, this.vis, {[this.st]:1}); this.auto(this.v === 'day' ? 4 : this.v === 'for' ? 3 : ['hyd', 'win', 'cel'].includes(this.st) ? 2 : 1); }, anim(dt){ this.ph = (this.ph || 0) + dt; }, next(){ return app.mode === 'check' ? null : undefined; }, tallOn(){ return this.v === 'day' ? 760 : 800; },

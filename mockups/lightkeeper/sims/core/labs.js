@@ -1196,7 +1196,7 @@ function applyLock(){ const L = lrn(), st = curStep(); const on = !!(L && (L.ph 
   let sel = ''; if(on && L.ph === 'do'){ let g = st.glow; if(typeof g === 'function'){ try{ g = g(app.sim, L); }catch(e){ g = null; } } sel = [g, st.allow].filter(Boolean).join(', '); }
   for(const el of document.querySelectorAll('#controlsCard button, #controlsCard input, #controlsCard select, #ovctl button, #ovctl select, #ovctl input, #toggles .tool, #toggles .tddmenu button, #playBtn')){
     let ok = !on || (el.id === 'playBtn' && app.sim.learnRestart); if(on && sel && !ok){ try{ ok = el.matches(sel) || !!el.closest(sel) || !!el.querySelector(sel) || (el.classList.contains('tddcur') && !!el.parentNode.querySelector(sel)); }catch(e){ ok = true; } }
-    el.classList.toggle('lk', !ok); } }
+    el.classList.toggle('lk', !ok); el.classList.toggle('may', !!(on && sel && ok)); /* a control this step uses is never dimmed */ } }
 function explainStep(){ const L = lrn(); if(!L) return; const st = curStep(), prev = L.i > 0 ? L.steps[L.i - 1] : null, s = app.sim;
   let h = '';
   if(st){ const hint = L.ph === 'name' ? (st.nameHint ? lstr(st.nameHint, s, L) : 'Look at what changed on the card: the top number, the bottom number, or the charge?') : st.hint ? lstr(st.hint, s, L) : st.pred && lbAsk(L) ? 'Press Look again to see the lab, then answer.' : '';
@@ -1429,7 +1429,7 @@ let LVASK = false;
 function lvlAsk(){ openModal(`${modalHead('Which questions would you like?')}
   <div class="lvpick"><button class="lvbox std" data-lvp="std"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L10 9l4 5 6-9"/></svg><b>Standard</b><span>The questions in full.</span></button>
   <button class="lvbox easy" data-lvp="easy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg><b>Easier</b><span>The same physics, in smaller steps, with worked examples.</span></button></div>
-  <p class="note">You can change this any time, under the title.</p>`, 'lvask'); }
+  <p class="note">You can change this any time.</p>`, 'lvask'); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-lv],[data-lvp]'); if(!b) return; const v = b.dataset.lv || b.dataset.lvp; if(b.dataset.lvp) closeModal(); audio(); lvlSet(v); });
 { const rl = renderLearn, rc = renderCheck;
   renderLearn = function(){ rl(); lvlDecorate($('#learnbar')); };

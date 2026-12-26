@@ -50,7 +50,7 @@ const DP_CARDS = [
   ['All waves', wbS(100, wbW(10, 86, 26, 16, 34, '#E69F00', 4) + wbT(48, 88, 'Light') + '<g transform="translate(100,0)">' + Array.from({length:44}, (_, i) => `<circle cx="${(6 + (i % 11)*7.4 + 4*Math.sin((i % 11)*1.5)).toFixed(1)}" cy="${18 + Math.floor(i/11)*11}" r="2.4" fill="#dbe9ef"/>`).join('') + wbT(42, 88, 'Sound') + '</g><rect x="200" y="12" width="74" height="46" rx="5" fill="#2f7ea6"/><path d="M214 12V58M232 12V58M250 12V58" stroke="#effaff" stroke-width="3"/>' + wbT(237, 88, 'Water')), '<p><b>All waves</b> can be reflected and refracted: water waves, sound, light and every other electromagnetic wave.</p>', '', []]];
 
 wvSec({
-  id:'dop', half(){ return ['Waves', this.k === 'move' ? 'Graphs' : 'Values']; }, name:'Doppler, reflection and refraction', icon:'dop',
+  id:'dop', short:'Doppler and waves', half(){ return ['Waves', this.k === 'move' ? 'Graphs' : 'Values']; }, name:'Doppler, reflection and refraction', icon:'dop',
   base:{k:'move', view:'off', u:0, dir:'r', i:40, ord:'ds', lab:true, ms:false, p:52, q:70, mask:'', t0:0},
   units:{u:v => v + ' cm/s', i:v => v + '°'},
   cards:DP_CARDS.map(c => [c[0], '', c[1] + c[2], c[3], c[4]]),

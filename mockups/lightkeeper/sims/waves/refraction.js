@@ -50,7 +50,7 @@ const RX_CARDS = [
   ['The graph', 'n = sin i ÷ sin r', wbS(124, '<path d="M44 8V92H250" fill="none" stroke="#eef4f6" stroke-width="2.4"/><path d="M44 92L206 14" stroke="#E69F00" stroke-width="4"/>' + [[76, 77], [104, 63], [132, 50], [160, 36], [188, 23]].map(([x, y]) => `<path d="M${x - 5} ${y - 5}l10 10M${x + 5} ${y - 5}l-10 10" stroke="#fff" stroke-width="2"/>`).join('') + wbT(147, 114, 'sin r') + `<g transform="translate(26,52) rotate(-90)">${wbT(0, 0, 'sin i')}</g>`), '<p>The points lie on a straight line through the origin.</p><p>The <b>gradient is the refractive index</b>.</p>', 'Record six readings for block X and find its refractive index.', ['vw', 'set']]];
 
 eSec({
-  id:'rix', half:['Ray', 'Readings'], name:'Refraction and refractive index', icon:'rix', grp:'Waves', backTo:'Back to the readings', max:9,
+  id:'rix', short:'Refraction', half:['Ray', 'Readings'], name:'Refraction and refractive index', icon:'rix', grp:'Waves', backTo:'Back to the readings', max:9,
   base:{sh:'rect', k:'glass', view:'off', i:40, lab:true, pro:true, mask:''}, units:{i:v => v + '°'},
   cards:RX_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   low(){ return this.sh === 'tri' ? 10 : 0; }, high(){ return this.sh === 'tri' ? 50 : 80; }, n(){ return RX.n[this.k]; }, r(){ return Math.round(rxR(this.i, this.n())); },

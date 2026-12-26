@@ -32,7 +32,7 @@ const INS_CARDS = [
   ['A vacuum flask', '', wbS(112, nRect(104, 14, 72, 92, 'none', '#eef4f6') + nRect(116, 24, 48, 72, '#c0793a', '#eef4f6') + nRect(116, 4, 48, 14, '#5d6b74') + wbT(218, 42, 'Vacuum') + nLine(184, 42, 172, 54) + wbT(52, 42, 'Shiny') + nLine(80, 42, 112, 54) + wbT(220, 14, 'Stopper')), '<p>The <b>vacuum</b> stops conduction and convection. The <b>shiny</b> walls reduce radiation. The <b>stopper</b> reduces convection and evaporation.</p>', 'Add everything to the beaker.', ['ad']]];
 
 eSec(Object.assign({}, enRun, {
-  id:'ins', half(){ return ['Picture', this.v === 'cup' ? 'Readings' : 'Graph']; }, name:'Radiation and insulation', icon:'ins', grp:'Energy', noPlay:true, max:7, backTo:'Back to the beaker',
+  id:'ins', short:'Insulation', half(){ return ['Picture', this.v === 'cup' ? 'Readings' : 'Graph']; }, name:'Radiation and insulation', icon:'ins', grp:'Energy', noPlay:true, max:7, backTo:'Back to the beaker',
   base:{v:'abs', k:'bl', T:80, u:0, tm:0, lid:'off', wool:'off', foil:'off', mask:''}, units:{T:v => v + ' °C', tm:v => v + ' min'},
   cards:INS_CARDS.map(c => [c[0], c[1], c[2] + nUn(c[3]), nUn(c[4]), c[5]]),
   tt(){ return this.u/2; }, opt(){ return {lid:this.lid === 'on', wool:this.wool === 'on', foil:this.foil === 'on'}; },

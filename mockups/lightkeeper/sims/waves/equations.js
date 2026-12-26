@@ -40,7 +40,7 @@ const WE_CARDS = [
   ['Radio waves', 'v = f × λ', wbS(108, wbM(52) + '<path d="M30 30L42 100H18Z" fill="none" stroke="#dfe7ea" stroke-width="3"/><path d="M23 72H37M26 52H34" stroke="#dfe7ea" stroke-width="2"/><circle cx="30" cy="24" r="5" fill="#E69F00"/>' + wbW(52, 270, 72, 26, 52, '#E69F00', 4)), '<p>All electromagnetic waves travel at <b>3.0 × 10⁸ m/s</b> in a vacuum.</p><p>1 MHz = 1 × 10⁶ Hz.</p>', 'Choose Radio. Find the wavelength at 100 MHz.', ['kd', 'set']]];
 
 wvSec({
-  id:'weq', half(){ return ['Waves', this.view === 'tab' ? 'Readings' : 'Graph']; }, name:'Wave equations', icon:'weq', backTo:'Back to the readings', max:12,
+  id:'weq', short:'Wave equations', half(){ return ['Waves', this.view === 'tab' ? 'Readings' : 'Graph']; }, name:'Wave equations', icon:'weq', backTo:'Back to the readings', max:12,
   base:{k:'tank', view:'off', F:10, lab:true, ms:false, p:3, q:9, xm:9, mask:'', t0:0},
   units:{F(v){ return `${v} ${WE[this.k || 'tank'].f.unit}`; }},
   cards:WE_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
