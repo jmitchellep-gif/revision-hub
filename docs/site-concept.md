@@ -83,7 +83,7 @@ The marks are the same for every target grade. *Suggested:* with story mode off 
 | --- | --- |
 | Home | "Tell me what to do": one recommended session, which can be edited, with progress below |
 | Map | "I know my topic": the galaxy, with a panel beside it for the whole course, one topic or one star. On a phone, the panel is the Map |
-| Exams | Do questions, Make a test, Past papers |
+| Exams | Your exam (dates for the student's exam year, what is in each paper, what is given, marks per topic from released papers, marks for each grade), Do questions, Make a test, Past papers |
 | Resources (*suggested*: one tab for all of this) | For every topic: the simulations, topic notes with a mind map, flashcards, and two videos on other sites that John approved |
 | Plan | Today's session, the week, exam dates, upcoming tests |
 | Confidence | The student's own ratings, in one place, with what each star covers |

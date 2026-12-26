@@ -1,5 +1,6 @@
 /* Exams (dashboard.html#exams...): released exam questions, papers to sit on the website, and past papers to print.
    #exams                 choose a topic (John, 24 Dec: "just go through and just do questions on a topic")
+   #exams/yours           the dates, what is in each paper and where the marks come from (your-exam.js; John, 26 Dec)
    #exams/<1 to 8>        that topic: go through all of it, one key idea, or one core skill point
    #exams/test[/<topics>/<marks>[/untimed][/school]]   make a test, on everything or only what has been covered in school (school.js; John, 25 Dec): one topic or several, how many marks, timed or not (John, 24 Dec);
                           the doors elsewhere open #exams/test/<topic>. Ready-made topic papers sit under it.
@@ -19,7 +20,7 @@ window.StudentExams = (function () {
   function onTopic(t) { return [].concat.apply([], S.starsOf(t).map(function (s) { return S.onStar(s.id); })); }
 
   function top(v) {
-    var tabs = [['', 'Do questions'], ['test', 'Make a test'], ['papers', 'Past papers']];
+    var tabs = [['yours', 'Your exam'], ['', 'Do questions'], ['test', 'Make a test'], ['papers', 'Past papers']];
     return '<div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1>Exams</h1></div><nav class="r-ms x-ms" aria-label="Exams">' +
       tabs.map(function (x) { return '<a href="#exams' + (x[0] ? '/' + x[0] : '') + '"' + (x[0] === v ? ' aria-current="true"' : '') + '><span>' + x[1] + '</span></a>'; }).join('') + '</nav></div>';
   }
@@ -130,8 +131,8 @@ window.StudentExams = (function () {
   }
 
   function page(parts) {
-    var a = (parts || [])[0] || '', v = a === 'papers' || a === 'test' ? a : '';
-    var body = v === 'papers' ? papers() : v === 'test' ? test(parts) : questions(+a);
+    var a = (parts || [])[0] || '', v = a === 'papers' || a === 'test' || a === 'yours' && window.YourExam ? a : '';
+    var body = v === 'yours' ? YourExam.page() : v === 'papers' ? papers() : v === 'test' ? test(parts) : questions(+a);
     return '<main class="dsh r-pg x-pg" id="main">' + top(v) + '<div class="' + (v || !S.TOPICS[+a] ? 'x-one' : 'r-two') + '">' + body + '</div></main>';
   }
   return { page: page, testUrl: testUrl, open: openPapers };
