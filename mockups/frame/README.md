@@ -24,3 +24,7 @@ Open: `mockups/frame/?as=leo` (or `sam`, `chloe`, `maya`, `ella`).
 
 - `live.js` must save straight to the school page, and only one inner page may send the queue. The hub thread will do this once John has approved the preview.
 - The dashboard's addresses, `#bar` with its `data-act` names, and `--bar` are what the frame relies on.
+
+## The Map inside the frame
+
+From 901 px of page width the galaxy fills the page and the side panel is hidden until a topic, key idea, core skill group, "3 to review" or "All topics" is chosen (John, 26 Dec). Empty sky or Esc closes it. "All topics" (the plain list) is ours, added by `mapButton()` in `frame.js`. The Map's own files are unchanged; the layout is in `inside.css`.
