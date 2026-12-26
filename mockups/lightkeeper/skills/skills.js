@@ -463,7 +463,7 @@
       m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-stop-cancel]')) m.classList.remove('open'); }); }
     m.innerHTML = '<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="stopT"><div class="mbody"><h2 id="stopT">Stop here?</h2><div class="stws">' +
       row('pause', 'Pause and leave', 'Carry on from question ' + Math.min(n, a.length + 1)) +
-      (a.length ? S.star.diag ? (fin => row('submit', 'Submit now', fin ? 'Save ' + fin + (fin === 1 ? ' skill' : ' skills') + ' with all ' + DIAG_EACH + ' questions answered' + (a.length > fin * DIAG_EACH ? '; ' + (a.length - fin * DIAG_EACH) + ' other answers are not kept' : '') : 'No skill has all ' + DIAG_EACH + ' questions answered, so nothing is saved'))(diagFinished(a.map(j => S.items[j])).length)
+      (a.length ? S.star.diag ? (fin => row('submit', 'Submit now', fin ? 'Save ' + fin + (fin === 1 ? ' skill' : ' skills') + ' with all ' + DIAG_EACH + ' questions answered' + (a.length > fin * DIAG_EACH ? '; ' + (a.length - fin * DIAG_EACH) + (a.length - fin * DIAG_EACH === 1 ? ' other answer is' : ' other answers are') + ' not kept' : '') : 'No skill has all ' + DIAG_EACH + ' questions answered, so nothing is saved'))(diagFinished(a.map(j => S.items[j])).length)
         : row('submit', 'Submit now', 'Mark ' + a.length + ' answered' + (left ? ', ' + left + ' not answered' : '')) : '') +
       (sure ? row('reset', 'Reset and lose ' + a.length + (a.length === 1 ? ' answer' : ' answers'), 'Nothing is saved', ' red') : row(a.length ? 'sure' : 'reset', 'Reset', 'Start again with new questions')) +
       '</div></div><div class="mfoot"><button class="btn" data-stop-cancel>Cancel</button><span></span></div></div>';
