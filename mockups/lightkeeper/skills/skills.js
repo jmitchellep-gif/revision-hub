@@ -45,18 +45,39 @@
   const DEMO = WHO && window.StudentDemo && Object.prototype.hasOwnProperty.call(window.StudentDemo.WHO, WHO) && window.StudentDemo.WHO[WHO];
   // a made-up student's earlier checks come from the same record the dashboard reads (StudentDemo.build(id).core), then this browser's own rows for them
   const BASE = DEMO ? window.StudentDemo.build(WHO, window.LK_STARS || [], Date.now()) : null;
-  function starRows(id) { return (BASE && BASE.core || []).concat(load('lk-skills-results', [])).filter(x => x.star === id && x.kind === 'Star check' && x.of && (x.who || null) === (WHO || null)).sort((a, b) => a.t - b.t); }
+  const DIAG_KIND = CS ? CS.DIAGNOSTIC : 'Diagnostic test';
+  function starRows(id) { return (BASE && BASE.core || []).concat(load('lk-skills-results', [])).filter(x => x.star === id && (x.kind === 'Star check' || x.kind === DIAG_KIND) && x.of && (x.who || null) === (WHO || null)).sort((a, b) => a.t - b.t); }
   const STORY = (() => { try { return localStorage.getItem('lk-game') !== 'off'; } catch (e) { return true; } })();
   const stageWord = st => CS ? CS.word(st, STORY) : '';
   const CHECK = STORY ? 'Star check' : 'Quiz';   // story off: the student site's word (its Map and Home say Quiz)
+  const DIAG_EACH = CS && CS.RULES.diagnostic ? CS.RULES.diagnostic.each : 3;
+  /** the stars it can still raise: not main-sequence, or fading (as a topic's diagnostic) */
+  const diagStars = () => SKS.filter(k => KSTARS[k.id]).filter(k => { const st = starNow(k.id); return st.stage < 3 || st.fading; }).map(k => k.id);
+  const diagTaken = () => (BASE && BASE.core || []).concat(load('lk-skills-results', [])).some(x => x.kind === DIAG_KIND && KSTARS[x.star] && (x.who || null) === (WHO || null));
+  // its questions: three on each star, from the middle and hard levels, so a pass means something (John: "hard enough"); all mixed together
+  const DIAG = { id: 'diag', name: 'Diagnostic test', diag: true, skill: 'All core skills',
+    items(r, stars) { return shuffle(r, [].concat(...stars.map(kid => KSTARS[kid].items(r, [0, 2, 1]).map(it => Object.assign(it, { k: kid }))))); } };
+  function shuffle(r, a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function target() { if (DEMO) { const own = load('cs-' + WHO, {}); return +own.target || DEMO.target || 6; } const st = window.LK_STUDENT && window.LK_STUDENT.student; return (st && +st.target) || 6; }
   function starNow(id) { return CS ? CS.star(starRows(id), target(), Date.now()) : { stage: 0 }; }
   const rowId = (k, t) => k + '-' + t.toString(36) + Math.floor(Math.random() * 1296).toString(36);
   /** a Star check (10 questions) or quick check (5): asked = [question id#seed, 1 or 0, the answer given: a typed number, or a choice's place in its template's list, 0 = right] */
   function recordStar(k, items, ans, n) {   // n: the check's length, when it was submitted part-way with only the answered questions
+    if (k.diag) return recordDiag(items, ans);
    
     const list = load('lk-skills-results', []), t = Date.now(), asked = items.map((it, j) => { const o = it.type === 'choice' && it.opts.find(x => x.k === ans[j]); return [it.id + (it.seed != null ? '#' + it.seed : ''), right(it, ans[j]) ? 1 : 0, o ? String(o.n != null ? o.n : 'ABCD'.indexOf(o.k)) : ans[j] == null ? '' : String(ans[j])]; });   // a choice is saved as its place in the template's own list (0 = right), since the letters are shuffled; #seed makes the same version again
     list.push({ id: rowId(k.id, t), star: k.id, kind: 'Star check', part: k.id, got: asked.filter(a => a[1]).length, of: n || items.length, auto: true, date: CS ? myDay(CS.dayOf(t)) : today(), t, who: WHO, asked });
+    save('lk-skills-results', list);
+  }
+  /** The core skills diagnostic test (John, 26 Dec): one row for each star it asked about, out of all its questions on that star, so a question left unanswered scores nothing.
+      3 out of 3 makes the star main-sequence; anything less changes nothing (star-rules.js, as for a topic's diagnostic). */
+  function recordDiag(items, ans) {
+    const list = load('lk-skills-results', []), t = Date.now(), date = CS ? myDay(CS.dayOf(t)) : today();
+    (S.counts || []).forEach(kid => {
+      const mine = items.map((it, j) => [it, j]).filter(([it]) => it.k === kid);
+      const asked = mine.map(([it, j]) => { const o = it.type === 'choice' && it.opts.find(x => x.k === ans[j]); return [it.id + (it.seed != null ? '#' + it.seed : ''), right(it, ans[j]) ? 1 : 0, o ? String(o.n != null ? o.n : 'ABCD'.indexOf(o.k)) : ans[j] == null ? '' : String(ans[j])]; });
+      list.push({ id: rowId(kid, t), star: kid, kind: DIAG_KIND, part: 'diagnostic', got: asked.filter(a => a[1]).length, of: DIAG_EACH, auto: true, date, t, who: WHO, asked });
+    });
     save('lk-skills-results', list);
   }
   /** a finished Learn set: it never changes the star's stage */
@@ -146,7 +167,7 @@
   /* ---- nav ---- */
   function nav(cur) {
     const n = document.getElementById('nav');
-    const noCodes = S.mode === 'star';   // the star pages are the students' own: like the dashboard, they show no K and S codes
+    const noCodes = S.mode === 'star', dg = noCodes && (cur === 'diag' || !diagTaken() && diagStars().length) ? '<a class="item' + (cur === 'diag' ? ' on' : '') + '" href="#diagnostic"><span class="nm">' + DIAG.name + '</span></a>' : '';   // the star pages are the students' own: like the dashboard, they show no K and S codes
     const kItem = k => { const built = !!KSTARS[k.id], st = built ? starNow(k.id) : null;
       return '<a class="item' + (k.id === cur ? ' on' : '') + '" href="#star/' + k.id + '"' + (built ? '' : ' data-uc="' + esc(k.n) + '"') + '>' + (noCodes ? '' : '<span class="id">' + k.id + '</span>') + '<span class="nm">' + esc(k.n) + '</span>' +
         (st && st.stage ? '<span class="mk">' + esc(stageWord(st).replace(' star', '')) + '</span>' : '') + '</a>'; };
@@ -163,7 +184,7 @@
     const curSk = /^K/.test(cur) ? (SKS.find(k => k.id === cur) || {}).skill || 2 : 2;
     // the group the student is in comes first, so on a phone its strip starts with it
     const order = [curSk].concat([1, 2, 3, 4].filter(g => g !== curSk));
-    n.innerHTML = order.map((g, i) => (i ? groups[g].replace('<h2>', '<h2 class="other">') : groups[g]).replace(noCodes ? /(<h2[^>]*>)S\d /g : /^$/, '$1')).join('') + (groups[3] && groups[4] ? '' : '<h2 class="other">Other skills</h2>' +
+    n.innerHTML = dg + order.map((g, i) => (i ? groups[g].replace('<h2>', '<h2 class="other">') : groups[g]).replace(noCodes ? /(<h2[^>]*>)S\d /g : /^$/, '$1')).join('') + (groups[3] && groups[4] ? '' : '<h2 class="other">Other skills</h2>' +
       OTHER.filter(o => o[0] === 'S3' && !groups[3] || o[0] === 'S4' && !groups[4]).map(o =>
       '<a class="item" href="#" data-uc="' + esc(o[1]) + '"><span class="id">' + o[0] + '</span><span class="nm">' + esc(o[1]) + '</span></a>').join(''));
   }
@@ -193,7 +214,7 @@
       const k = S.mode === 'star' ? SKS.find(x => x.id === S.star.id) : null, dash = DEMO ? '../../student/dashboard.html?as=' + encodeURIComponent(WHO) : '';
       if (dash) cr.href = dash;
       const last = S.mode === 'star' ? (S.star || {}).skill || 'Calculations' : 'Drawing graphs';
-      cr.insertAdjacentHTML('afterend', ' › ' + (dash ? '<a href="' + dash + '#map/s' + (k ? k.skill : 2) + '">Core skills</a>' : 'Core skills') + ' › ' + esc(last));
+      cr.insertAdjacentHTML('afterend', ' › ' + (dash ? '<a href="' + dash + (S.star && S.star.diag ? '#map' : '#map/s' + (k ? k.skill : 2)) + '">Core skills</a>' : 'Core skills') + ' › ' + esc(last));
     }
     m.innerHTML = S.mode === 'star' ? starHead(S.star) + (S.sub === 'learn' ? starLearn(S.star) : starCheck(S.star)) : head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
     fitFigs(); capFigs(); fitWork();
@@ -378,6 +399,7 @@
 
   /* ---- a core skill star: Learn (practice with feedback after each answer), then its Star check of 10, then quick checks of 5 ---- */
   function starHead(k) {
+    if (k.diag) return '<div class="headrow"><div class="grow"><h1 class="title">' + esc(k.name) + '</h1></div></div>';
     const st = starNow(k.id), word = CS && st.stage ? stageWord(st) + (st.fading ? ', fading' : '') : '';
     return '<div class="headrow"><div class="grow"><h1 class="title">' + esc(k.name) + '</h1></div>' +
       (word ? '<span class="chip passed">' + esc(word) + '</span>' : '') +
@@ -386,6 +408,7 @@
   }
   /** what the next check is: a Star check until the star is lit, then quick checks (star-rules.js says when one counts) */
   function starKind(k) {
+    if (k.diag) return { quick: false, n: diagStars().length * DIAG_EACH, lock: null, diag: true };
     const st = starNow(k.id), R = CS ? CS.RULES : { check: 10, quick: 5 };
     const next = CS ? myDay(CS.dayOf(Date.now()) + 1) : tomorrow();
     if (st.stage < 2 || !st.checked) return { quick: false, n: R.check, lock: st.full ? next : null };   // lit some other way: it still needs its Star check
@@ -393,7 +416,7 @@
   }
   const myDay = d => new Date(d * 86400000).toISOString().slice(0, 10);   // star-rules.js day number -> that date in Malaysia
   function isoOf(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function counts(k, n) { return CS ? CS.mixOf(CS.mix(starRows(k.id), target()), n) : [Math.round(n * 0.3), n - Math.round(n * 0.3) - Math.round(n * 0.2), Math.round(n * 0.2)]; }
+  function counts(k, n) { if (k.diag) return diagStars(); return CS ? CS.mixOf(CS.mix(starRows(k.id), target()), n) : [Math.round(n * 0.3), n - Math.round(n * 0.3) - Math.round(n * 0.2), Math.round(n * 0.2)]; }
   function starLearn(k) {
     if (!S.items) { S.items = k.items(rng(), counts(k, 5)); S.ans = {}; S.done = {}; S.i = 0; }
     let b;
@@ -410,7 +433,8 @@
     return '<section class="box lbox">' + b + '</section>';
   }
   function starCheck(k) {
-    const kind = starKind(k), name = kind.quick ? 'quick check' : STORY ? CHECK : 'quiz';
+    const kind = starKind(k), name = kind.diag ? 'diagnostic test' : kind.quick ? 'quick check' : STORY ? CHECK : 'quiz';
+    if (!S.items && kind.diag && (diagTaken() || !kind.n)) return diagDone();
     if (!S.items) {
       const prev = starRows(k.id).slice(-3).reverse();
       return '<section class="box tbox"><div class="stats"><div class="stat"><b>' + kind.n + '</b><span>questions</span></div></div>' +
@@ -463,8 +487,15 @@
     render(); window.scrollTo(0, 0);
   }
 
+  /** the diagnostic once taken: each star it asked about, with its mark and what it is now */
+  function diagLines() {
+    const rows = (BASE && BASE.core || []).concat(load('lk-skills-results', [])).filter(x => x.kind === DIAG_KIND && KSTARS[x.star] && (x.who || null) === (WHO || null));
+    const last = {}; rows.forEach(x => { if (!last[x.star] || x.t > last[x.star].t) last[x.star] = x; });
+    return SKS.filter(k => last[k.id]).map(k => { const st = starNow(k.id); return '<a class="dgr" href="#star/' + k.id + '"><span class="nm">' + esc(k.n) + (CS && st.stage ? '<span class="st">' + esc(stageWord(st)) + '</span>' : '') + '</span><span class="sc">' + last[k.id].got + ' out of ' + last[k.id].of + '</span></a>'; }).join('');
+  }
+  function diagDone() { const l = diagLines(); return '<section class="box tbox">' + (l ? '<div class="dg">' + l + '</div>' : '<div class="stats"><div class="stat"><b>0</b><span>questions</span></div></div>') + '</section>'; }
   /** under a check's score: what the star is now */
-  function starAfter() { const st = starNow(S.star.id); return CS ? '<p class="small">' + esc(S.star.name) + ': ' + esc(stageWord(st).toLowerCase()) + (st.fading ? ', fading' : '') + '</p>' : ''; }
+  function starAfter() { if (S.star.diag) return '<div class="dg">' + diagLines() + '</div>'; const st = starNow(S.star.id); return CS ? '<p class="small">' + esc(S.star.name) + ': ' + esc(stageWord(st).toLowerCase()) + (st.fading ? ', fading' : '') + '</p>' : ''; }
   function testResult(rung) {
     const got = S.items.filter((it, j) => right(it, S.ans[j])).length, chk = S.mode === 'star', ok = !chk && got >= PASS_TEST;
     S.review = true;
@@ -586,6 +617,12 @@
 
   function route() {
     const h = decodeURIComponent(location.hash.slice(1)) || '8.3', m = /^(\d+\.\d+)(\/test)?$/.exec(h), ks = /^star\/(K\d+)(\/check)?$/.exec(h);
+    if (h === 'diagnostic') {   // the core skills diagnostic test: one sitting across all the stars, kept part-done like a check
+      if (!S || S.star !== DIAG || S.i >= (S.items || []).length) S = { mode: 'star', star: DIAG, sub: 'check', rung: null, items: null, i: 0, ans: {}, done: {} };
+      const op0 = prog(openKey('diag')).open, op = op0 && (op0.who || '') === (WHO || '') ? op0 : null;
+      if (!S.items && op) { nav('diag'); startStar(op); navShow(); return; }
+      nav('diag'); render(); navShow(); window.scrollTo(0, 0); return;
+    }
     if (ks && KSTARS[ks[1]]) {   // #star/K3 its Learn, #star/K3/check its Star check or quick check
       const sub = ks[2] ? 'check' : 'learn';
       if (!S || S.mode !== 'star' || S.star.id !== ks[1] || S.sub !== sub || sub === 'check' && S.i >= (S.items || []).length) S = { mode: 'star', star: KSTARS[ks[1]], sub, rung: null, items: null, i: 0, ans: {}, done: {} };
@@ -613,7 +650,7 @@
     CosmosFeedback.here(() => {
       const it = S && S.items && S.items[S.i], of = it && S.items.length > 1 ? 'Question ' + (S.i + 1) + ' of ' + S.items.length + ', ' : '';
       if (S && S.mode === 'star') {
-        const k = S.star, part = S.sub === 'learn' ? 'Learn' : 'Star check';
+        const k = S.star, part = k.diag ? 'All core skills' : S.sub === 'learn' ? 'Learn' : 'Star check';
         if (it) return { about: 'question', item: it.id + '#n' + it.seed, name: of + k.id + ' ' + k.name + ', ' + part };
         return { about: 'page', item: k.id + '/' + (S.sub === 'learn' ? 'learn' : 'check'), name: k.id + ' ' + k.name + ', ' + part };
       }
