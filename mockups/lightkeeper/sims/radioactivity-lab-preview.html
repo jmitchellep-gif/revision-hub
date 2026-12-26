@@ -8591,6 +8591,8 @@ function cosmosLinks(){
 <script>var miniGraph = window.miniGraph || function(){}, roBox = window.roBox || function(){ return 0; };</script>
 <script src="radioactivity/phone.js"></script>
 <script src="core/phone.js"></script>
+<script>for(const s of SIMS) if(!['decay', 'chain'].includes(s.id)){ s.half = true; s.halfNat = true; }</script>
+<script src="core/phone-half.js"></script>
 <script src="core/equations.js"></script>
 <script src="../feedback.js"></script><script src="core/feedback-here.js"></script>
 <script src="core/back.js" data-topic="radioactivity" data-name="Radioactivity"></script>
