@@ -85,7 +85,7 @@ window.TestPlan = (function () {
   function lost(T) {
     if (!T.sat) return null; var by = {}, from = +K.fromIso(T.sat);
     Object.keys(S.SLUGS).forEach(function (t) { var g = S.SLUGS[t], l; try { l = JSON.parse(LK_JOIN(localStorage.getItem(g === 'radioactivity' ? 'lk-rad-results' : 'lk-' + g + '-results'))) || []; } catch (e) { l = []; }
-      l.forEach(function (r) { if (r.kind === 'Topic review' && r.t >= from && S.by[r.star]) { var x = by[r.star] = by[r.star] || { s: r.star, lost: 0, of: 0 }; x.lost += r.of - r.got; x.of += r.of; } }); });
+      l.forEach(function (r) { if (r.kind === 'Topic review' && r.t >= from && S.by[r.star] && !S.noted(r)) { var x = by[r.star] = by[r.star] || { s: r.star, lost: 0, of: 0 }; x.lost += r.of - r.got; x.of += r.of; } }); });
     return Object.keys(by).map(function (s) { return by[s]; }).filter(function (x) { return x.lost && K.marksOn(x.s); }).sort(function (a, b) { return b.lost - a.lost; })[0] || null;
   }
   /** The session with the corrections: the one after the timed test. */
