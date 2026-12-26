@@ -216,6 +216,8 @@
   /* ---- story mode: the story pages (story-live.js) on this student's own work, once the script can keep what they need ---- */
   /** false = only on the try-it page, whose Sheet is made up. Set to true to let it start at the school. */
   var STORY_LIVE = false, STORY = /\/lightkeeper\/(home-7|rocket|moment|map|chart|artefact|book-open)\.html$/, MOMENTS = ['opening', 'first-star', 'rocket-built', 'launch', 'doors', 'core', 'all-lit', 'all-main'];
+  /** The rocket parts' keys (rocket-parts.js), which a page may pass to LK_STUDENT.used. */
+  var USES = ['profile', 'rate1', 'learn', 'star', 'skill', 'exam', 'flash', 'blurt', 'long', 'fix', 'diag', 'rateall', 'main', 'marks30', 'paper'];
   function canStory() { var m = meta(); return !!m && !!m.keeps && (STORY_LIVE || m.origin === location.origin); }
   function storyOn() { return canStory() && raw.get('hub:lk-game') !== 'off'; }
   /** Story on or off, from the dashboard's switch: saved, then the Home that goes with it. The story Home's own switch writes lk-game. */
@@ -224,9 +226,9 @@
     if (!m.student.readOnly) { put({ id: uid(), t: Date.now() + (m.skew || 0), type: 'profile', story: !!on }); show(); top_.postMessage({ cosmos: 1, type: 'queued' }, location.origin); }
     location.href = on ? HERE + 'home-7.html' : HOME;
   }
-  /** Things that happen once: the launch, the shutters, a tool used, a moment seen. Each is a part of its own in the Planner tab (story and its name), so two laptops never undo each other's. */
+  /** Things that happen once: the launch, the shutters, a tool used, a moment seen. Kept with the story off too, so nothing has to be done twice. Each is a part of its own in the Planner tab (story and its name), so two laptops never undo each other's. */
   function facts() { return raw.json('hub:lk-story', {}); }
-  function note(name) { var f = facts(), p = {}; if (!canStory() || f[name] || !/^[a-z]{1,15}$/.test(name)) return; f[name] = p['story' + name] = Date.now() + (meta().skew || 0); raw.set('hub:lk-story', JSON.stringify(f)); keepPlan(p); }
+  function note(name) { var f = facts(), p = {}; if (!(meta() || {}).keeps || f[name] || !/^[a-z]{1,15}$/.test(name)) return; f[name] = p['story' + name] = Date.now() + (meta().skew || 0); raw.set('hub:lk-story', JSON.stringify(f)); keepPlan(p); }
 
   /** One save at a time: whatever is added meanwhile goes together in the next. Another tab's work is left to that tab unless it's been waiting a minute. */
   function send() {
@@ -423,7 +425,7 @@
     if (!window.LK_STARS_ALL) return;
     var d = read();
     window.LK_ROUTE = d.student.route; window.LK_STARS = d.stars;
-    window.LK_STUDENT = { id: 'hub', students: {}, order: [], mod: {}, student: { name: d.student.name, cls: d.student.cls, target: d.target == null ? '–' : d.target }, launched: false, shutters: false, core: { mk: [0, 0, 0, 0], level: 0 }, used: function (k) { note('use' + k); } };
+    window.LK_STUDENT = { id: 'hub', students: {}, order: [], mod: {}, student: { name: d.student.name, cls: d.student.cls, target: d.target == null ? '–' : d.target }, launched: false, shutters: false, core: { mk: [0, 0, 0, 0], level: 0 }, used: function (k) { if (USES.indexOf(k) >= 0) note('use' + k); } };
     if (window.LK && LK.points) {
       if (d.student.route === '4SD0') LK.points = LK.points.filter(function (p) { return !p.route; });
       var starOf = {}, now = Date.now();
@@ -502,6 +504,6 @@
   } });
 
   window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, canStory: canStory, storyOn: storyOn, setStory: setStory, facts: facts, note: note, json: function (k, d) { return raw.json('hub:' + k, d); }, top: window === top_, home: HOME, readOnly: !!(meta() && meta().student.readOnly), status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
-  if (STORY.test(location.pathname)) document.write((window.LK_STARS_ALL ? '' : '<script src="' + HERE + 'stars.js"><\/script>') + '<script src="' + HERE + 'skill-stars.js"><\/script>');
+  if (STORY.test(location.pathname)) document.write((window.LK_STARS_ALL ? '' : '<script src="' + HERE + 'stars.js"><\/script>') + '<script src="' + HERE + 'skill-stars.js"><\/script><script src="' + HERE + 'rocket-parts.js"><\/script>');
   document.write('<script src="' + HERE + 'star-rules.js"><\/script><script>COSMOS_HUB.boot()<\/script>');
 })();

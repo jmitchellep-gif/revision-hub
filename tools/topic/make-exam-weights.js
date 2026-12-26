@@ -5,6 +5,8 @@
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '../..'), BANK = path.join(ROOT, 'data/exam/bank');
 global.window = {}; global.location = { search: '?route=4PH1' };     // every key idea, the Physics-only ones too
 eval(fs.readFileSync(path.join(ROOT, 'mockups/lightkeeper/stars.js'), 'utf8'));
+// corrections to the bank's spec tags, the same ones the exam pages use
+const FIXED = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/exam/tag-checks.json'), 'utf8')).changed;
 const starOf = {}; window.LK_STARS.forEach(s => s.pts.forEach(p => { starOf[p.replace(/^P|P$/g, '')] = s; }));
 // the bank's question types, grouped into five kinds a student would recognise
 const KIND = { 'calculation': 'calc', 'explanation': 'explain', 'explanation (1 to 4 marks)': 'explain', 'extended response': 'explain', 'recall or definition': 'recall', 'multiple choice': 'recall', 'experimental method': 'practical', 'sketch or draw': 'graph', 'graph or data reading': 'graph', 'deduce and conclude': 'graph' };
@@ -17,7 +19,7 @@ for (const paper of ['1P', '2P']) {
     series.add(f.match(/-(\d{4})/)[1]);
     const t = [0, 0, 0, 0, 0, 0, 0, 0, 0], here = {};
     d.parts.forEach(p => {
-      const pt = p.tags.spec_primary.replace(/^4PH1:|P$/g, ''), s = starOf[pt], k = KIND[p.tags.question_type];
+      const pt = (FIXED[p.id] || { spec: p.tags.spec_primary }).spec.replace(/^4PH1:|P$/g, ''), s = starOf[pt], k = KIND[p.tags.question_type];
       if (!k) throw new Error('No kind for ' + p.tags.question_type);
       t[+pt.split('.')[0]] += p.marks;
       // marks for writing an equation from memory: hardly any since the equation booklet, so they are left out of the kinds of question

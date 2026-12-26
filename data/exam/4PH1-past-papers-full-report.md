@@ -47,18 +47,18 @@ Share of each series' Paper 1P marks; where a series had an R paper as well, the
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Jun 2019 | 25% | 14% | 15% | 8% | 8% | 10% | 15% | 5% |
 | Jan 2020 | 17% | 16% | 16% | 5% | 21% | 5% | 14% | 5% |
-| Nov 2020 | 14% | 16% | 16% | 13% | 11% | 7% | 11% | 11% |
+| Nov 2020 | 13% | 16% | 17% | 13% | 11% | 7% | 11% | 11% |
 | Jan 2021 | 18% | 19% | 12% | 13% | 19% | 5% | 9% | 5% |
-| Jun 2021 | 20% | 13% | 11% | 10% | 9% | 14% | 19% | 5% |
+| Jun 2021 | 20% | 13% | 11% | 12% | 7% | 14% | 19% | 5% |
 | Nov 2021 | 12% | 18% | 12% | 13% | 16% | 9% | 14% | 6% |
 | Jan 2022 | 26% | 10% | 21% | 11% | 9% | 9% | 7% | 6% |
 | Jun 2022 | 14% | 15% | 14% | 11% | 14% | 6% | 12% | 13% |
 | Jan 2023 | 14% | 12% | 17% | 15% | 11% | 8% | 14% | 9% |
 | Jun 2023 | 14% | 19% | 13% | 15% | 14% | 8% | 10% | 6% |
-| Nov 2023 | 14% | 18% | 10% | 19% | 11% | 5% | 15% | 8% |
+| Nov 2023 | 15% | 18% | 10% | 19% | 11% | 5% | 15% | 7% |
 | Jun 2024 | 26% | 20% | 13% | 8% | 10% | 5% | 8% | 9% |
 | Nov 2024 | 6% | 17% | 19% | 16% | 9% | 7% | 11% | 14% |
-| Jun 2025 | 12% | 15% | 13% | 19% | 8% | 11% | 12% | 10% |
+| Jun 2025 | 12% | 15% | 15% | 19% | 8% | 11% | 12% | 9% |
 | **Average** | **17%** | **16%** | **15%** | **12%** | **12%** | **8%** | **12%** | **8%** |
 
 ### Topic share by series, Paper 2P
@@ -88,9 +88,9 @@ Paper 1P leans on Radioactivity more than Paper 2P does; Paper 2P on Magnetism (
 | Spec point | What it is | Marks | Papers (of 24) | Last seen | How students did (parts with an examiner figure) |
 | --- | --- | --- | --- | --- | --- |
 | 2.9 | current-voltage graphs and the practical | 83 | 12 | Nov 2024 | Often short of full marks (7) |
-| 2.13 | V = IR | 66 | 15 | Jun 2025 | Usually full marks (10) |
-| 4.2 | energy stores and transfers | 57 | 15 | Jun 2025 | Mixed (6) |
+| 2.13 | V = IR | 62 | 15 | Jun 2025 | Usually full marks (10) |
 | 5.7 | pressure difference = h × ρ × g | 57 | 14 | Jun 2025 | Usually full marks (7) |
+| 4.2 | energy stores and transfers | 54 | 15 | Jun 2025 | Mixed (6) |
 | 1.10 | v² = u² + 2as | 51 | 15 | Jun 2025 | too few figures |
 | 7.13 | half-life calculations | 51 | 17 | Jun 2025 | Usually full marks (6) |
 | 3.18 | n = sin i / sin r | 46 | 9 | Jun 2024 | Usually full marks (13) |
@@ -99,13 +99,13 @@ Paper 1P leans on Radioactivity more than Paper 2P does; Paper 2P on Magnetism (
 | 2.19 | series circuit calculations | 43 | 12 | Jun 2025 | Mixed (4) |
 | 4.6 | conduction, convection and radiation | 42 | 11 | Jun 2025 | Mixed (5) |
 | 4.4 | efficiency | 41 | 8 | Jun 2025 | Mixed (5) |
-| 5.5 | p = F / A | 40 | 9 | Jun 2025 | Usually full marks (5) |
+| 3.8 | Doppler effect | 40 | 9 | Jun 2025 | too few figures |
 | 8.6 | orbital speed = 2πr / T | 40 | 11 | Jun 2025 | Usually full marks (4) |
 | 6.15 | induced voltage | 39 | 9 | Jun 2025 | Mixed (5) |
 | 8.10 | life cycle of a massive star | 39 | 11 | Jun 2025 | Mixed (4) |
-| 3.8 | Doppler effect | 37 | 9 | Jun 2025 | too few figures |
 | 3.22 | sin c = 1 / n | 37 | 10 | Jun 2025 | too few figures |
 | 5.3 | density = m / V | 37 | 10 | Jun 2025 | Usually full marks (5) |
+| 5.5 | p = F / A | 37 | 8 | Jun 2025 | Usually full marks (5) |
 | 2.4 | P = IV and fuses | 36 | 9 | Nov 2024 | Usually full marks (9) |
 
 "Usually full marks": examiners said most students got full marks on over 80% of the rated parts. "Often short of full marks": half or fewer got full marks on at least half of them. "Mixed" is in between.
@@ -118,21 +118,21 @@ Paper 1P leans on Radioactivity more than Paper 2P does; Paper 2P on Magnetism (
 | 4.19P | electricity generation methods, pros and cons | 59 | 13 | Jun 2025 | Often short of full marks (6) |
 | 5.13P | ΔQ = m c ΔT | 54 | 15 | Nov 2024 | Usually full marks (11) |
 | 6.19P | transformer turns ratio | 50 | 11 | Jun 2025 | Usually full marks (18) |
-| 3.26P | oscilloscope and sound | 40 | 15 | Jun 2025 | Usually full marks (4) |
 | 5.10P | particles in solids, liquids, gases | 40 | 12 | Nov 2024 | Mixed (5) |
 | 2.25P | forces between charges | 39 | 14 | Jun 2025 | Mixed (7) |
 | 1.27P | conservation of momentum | 38 | 10 | Nov 2024 | Mixed (6) |
 | 1.32P | principle of moments | 38 | 10 | Jun 2025 | Usually full marks (6) |
+| 3.26P | oscilloscope and sound | 38 | 15 | Jun 2025 | Usually full marks (4) |
 | 1.30P | moment = F × d | 37 | 11 | Jun 2025 | Usually full marks (11) |
 | 1.25P | p = m v | 36 | 12 | Jun 2025 | Usually full marks (4) |
 | 8.16P | red-shift Δλ/λ₀ = v/c | 33 | 9 | Jun 2025 | too few figures |
-| 5.14P | specific heat capacity practical | 30 | 8 | Nov 2024 | too few figures |
 | 8.12P | Hertzsprung-Russell diagram | 30 | 8 | Nov 2024 | Mixed (9) |
 | 1.28P | F = Δp / t | 29 | 11 | Jun 2025 | Mixed (3) |
+| 5.14P | specific heat capacity practical | 29 | 7 | Nov 2024 | too few figures |
 | 4.17 | P = W / t | 28 | 9 | Jun 2025 | too few figures |
+| 2.15 | Q = I t | 27 | 8 | Jun 2025 | too few figures |
 | 2.24P | charging by gain or loss of electrons | 27 | 13 | Jun 2025 | Mixed (5) |
 | 6.18P | transformers and power transmission | 27 | 7 | Jun 2025 | too few figures |
-| 2.15 | Q = I t | 26 | 7 | Jun 2025 | too few figures |
 | 3.5 | v = f λ | 26 | 9 | Jun 2025 | Usually full marks (4) |
 
 The oscilloscope is split between the practical (3.27P) and the sound content it shows (3.26P), and average speed (1.4) sits next to the motion practical (1.5). Read each pair as one area.
@@ -141,7 +141,7 @@ The oscilloscope is split between the practical (3.27P) and the sound content it
 
 Points a paper can test that have not been a main point on a released paper since before June 2024, with when last seen. Quiet is not a prediction.
 
-**Paper 1P.** Never: 1.1 Use the units for forces and motion (kg, m, m/s, m/s², N, s, N/kg); 1.14 Explain that force is a vector; 3.1 Use the units for waves (°, Hz, m, m/s, s); 4.1 Use the units for energy (kg, J, m, m/s, m/s², N, s, W); 4.16 Define power as the rate of energy transfer; 5.1 Use the units for solids, liquids and gases (°C, K, J, kg/m³, Pa …); 6.1 Use the units A, V and W; 7.1 Use the units Bq, cm, h, min and s; 7.19 Describe the products of U-235 fission. **Last seen Jun 2019:** 2.1 Use the units for electricity (A, C, J, Ω, s, V, W); 3.17 Investigate refraction with glass blocks and prisms; 7.26 Explain why fusion needs high temperature and pressure. **Last seen Jan 2020:** 3.6 Select and use f = 1 / T. f is frequency and T is the time period; 3.14 Explain that light is a transverse wave that reflects and refracts. **Last seen Nov 2020:** 7.24 Describe nuclear fusion. **Last seen Jan 2021:** 5.17 Convert between kelvin and Celsius. **Last seen Jun 2021:** 3.21 Explain the critical angle; 7.20 Explain a chain reaction. **Last seen Nov 2021:** 5.16 Explain absolute zero (–273 °C). **Last seen Jan 2022:** 6.6 Plot magnetic field patterns for bar magnets. **Last seen Jun 2022:** 1.13 Explain the difference between vectors and scalars; 3.23 Explain that sound is a longitudinal wave. **Last seen Jan 2023:** 3.4 Explain that waves transfer energy and information, not matter; 4.11 Select and use W = F × d. W is work done, F is force and d is distance moved; 5.18 Explain why molecules move faster when hotter; 5.19 Link kelvin temperature to the kinetic energy of molecules; 7.23 Compare fission and fusion. **Last seen Jun 2023:** 1.3 Plot and explain distance-time graphs; 1.5 Investigate the motion of everyday objects; 1.22 Investigate how springs, wires and rubber bands stretch; 3.9 Explain that all waves can be reflected and refracted; 4.3 Use conservation of energy; 4.5 Explain energy transfers in devices and draw Sankey diagrams; 4.7 Explain everyday examples of convection; 4.12 Explain that work done = energy transferred; 7.6 Investigate how penetrating different radiations are. **Last seen Nov 2023:** 2.8 Explain what affects current in a series circuit; 2.14 Define current as the rate of flow of charge; 2.18 Explain that parallel components have the same voltage; 5.20 Explain how gas pressure changes with volume and temperature; 6.8 Explain that a current makes a magnetic field; 7.14 Describe uses of radioactivity; 7.15 Explain contamination and irradiation; 7.18 Explain how U-235 undergoes fission; 8.1 Use the units for astrophysics (kg, m, m/s, m/s², N, s, N/kg).
+**Paper 1P.** Never: 1.1 Use the units for forces and motion (kg, m, m/s, m/s², N, s, N/kg); 1.14 Explain that force is a vector; 2.1 Use the units for electricity (A, C, J, Ω, s, V, W); 3.1 Use the units for waves (°, Hz, m, m/s, s); 3.23 Explain that sound is a longitudinal wave; 4.1 Use the units for energy (kg, J, m, m/s, m/s², N, s, W); 4.16 Define power as the rate of energy transfer; 5.1 Use the units for solids, liquids and gases (°C, K, J, kg/m³, Pa …); 6.1 Use the units A, V and W; 7.1 Use the units Bq, cm, h, min and s; 7.19 Describe the products of U-235 fission; 8.1 Use the units for astrophysics (kg, m, m/s, m/s², N, s, N/kg). **Last seen Jun 2019:** 3.17 Investigate refraction with glass blocks and prisms; 7.26 Explain why fusion needs high temperature and pressure. **Last seen Jan 2020:** 3.6 Select and use f = 1 / T. f is frequency and T is the time period; 3.14 Explain that light is a transverse wave that reflects and refracts. **Last seen Nov 2020:** 7.24 Describe nuclear fusion. **Last seen Jan 2021:** 5.17 Convert between kelvin and Celsius. **Last seen Jun 2021:** 3.21 Explain the critical angle; 7.20 Explain a chain reaction. **Last seen Nov 2021:** 5.16 Explain absolute zero (–273 °C). **Last seen Jan 2022:** 6.6 Plot magnetic field patterns for bar magnets. **Last seen Jun 2022:** 1.13 Explain the difference between vectors and scalars. **Last seen Jan 2023:** 3.4 Explain that waves transfer energy and information, not matter; 4.11 Select and use W = F × d. W is work done, F is force and d is distance moved; 5.18 Explain why molecules move faster when hotter; 5.19 Link kelvin temperature to the kinetic energy of molecules; 7.23 Compare fission and fusion. **Last seen Jun 2023:** 1.3 Plot and explain distance-time graphs; 1.5 Investigate the motion of everyday objects; 1.22 Investigate how springs, wires and rubber bands stretch; 3.9 Explain that all waves can be reflected and refracted; 4.3 Use conservation of energy; 4.5 Explain energy transfers in devices and draw Sankey diagrams; 4.7 Explain everyday examples of convection; 4.12 Explain that work done = energy transferred; 7.6 Investigate how penetrating different radiations are. **Last seen Nov 2023:** 2.8 Explain what affects current in a series circuit; 2.14 Define current as the rate of flow of charge; 2.18 Explain that parallel components have the same voltage; 5.20 Explain how gas pressure changes with volume and temperature; 6.8 Explain that a current makes a magnetic field; 7.14 Describe uses of radioactivity; 7.15 Explain contamination and irradiation; 7.18 Explain how U-235 undergoes fission.
 
 **Paper 2P (separate-only points).** Never: 1.2P Use the units N m and kg m/s; 5.2P Use the unit J/kg °C. **Last seen Nov 2021:** 2.28P Explain uses of static electricity. **Last seen Jun 2022:** 5.8P Explain how heating raises temperature or changes state; 8.13P Describe the Big Bang and the evidence for it. **Last seen Jan 2023:** 1.31P Explain that weight acts through the centre of gravity; 6.10P Draw fields around a wire, coil and solenoid. **Last seen Jun 2023:** 1.26P Use momentum to explain car safety features; 5.12P Define specific heat capacity; 8.18P Explain how red-shift shows the universe is expanding. **Last seen Nov 2023:** 1.33P Explain how support forces on a beam change as a load moves; 8.15P Explain how a moving source changes observed frequency and wavelength.
 
@@ -149,7 +149,7 @@ Points a paper can test that have not been a main point on a released paper sinc
 
 There is no clear trend across the 14 series. Each series has only one or two papers per route, so a topic can rise or fall by 10 marks from one series to the next by chance.
 
-Six sub-topics have had marks in every Paper 1P series: Movement and position, Energy and voltage in circuits, Light and sound, Energy transfers, Radioactivity and Motion in the universe. Energy and voltage in circuits is the steadiest, at 10 to 17.5 marks per paper; almost every other sub-topic has had at least one near-empty series.
+Seven sub-topics have had marks in every Paper 1P series: Movement and position, Forces, movement, shape and momentum, Energy and voltage in circuits, Light and sound, Energy transfers, Radioactivity and Motion in the universe. Energy and voltage in circuits is the steadiest, at 10 to 17.5 marks per paper; almost every other sub-topic has had at least one near-empty series.
 
 ## Question styles, command words and equations
 
@@ -187,7 +187,7 @@ Share of marks by command word, as printed: Paper 1P Calculate 23%, Explain 20%,
 | v = f λ | 3.5 | 26 | 9 |  | transformer turns ratio | 6.19P | 27 | 11 |
 | efficiency | 4.4 | 25 | 8 |  | p = m v | 1.25P | 26 | 12 |
 | F = ma | 1.17 | 24 | 8 |  | VₚIₚ = VₛIₛ | 6.20P | 23 | 7 |
-| p = F / A | 5.5 | 24 | 9 |  | Q = I t | 2.15 | 19 | 7 |
+| p = F / A | 5.5 | 24 | 8 |  | Q = I t | 2.15 | 19 | 8 |
 | distance from area under a v-t graph | 1.9 | 23 | 10 |  | v = f λ | 3.5 | 19 | 9 |
 | density = m / V | 5.3 | 23 | 10 |  | speed of sound practical | 3.25P | 17 | 8 |
 
@@ -219,26 +219,26 @@ Within calculations the trouble spots are not the substitution but the step befo
 
 | Sub-topic | Parts with a figure | Low-scoring |
 | --- | --- | --- |
-| 6c Electromagnetism | 22 | 59% |
+| 6c Electromagnetism | 23 | 57% |
 | 8d Cosmology (separate only) | 9 | 56% |
 | 2d Electric charge (separate only) | 22 | 50% |
 | 4b Energy transfers | 33 | 45% |
 | 4d Energy resources and electricity generation (separate only) | 9 | 44% |
 | 7c Fission and fusion | 14 | 36% |
-| 1b Movement and position | 26 | 27% |
-| 5c Change of state (separate only) | 26 | 27% |
-| 4c Work and power | 23 | 26% |
+| 1b Movement and position | 25 | 28% |
+| 5c Change of state (separate only) | 25 | 28% |
 | 2c Energy and voltage in circuits | 65 | 25% |
 | 3d Light and sound | 53 | 25% |
+| 4c Work and power | 24 | 25% |
 | 8c Stellar evolution | 20 | 25% |
 | 2b Mains electricity | 21 | 24% |
 | 7b Radioactivity | 51 | 24% |
-| 5d Ideal gas molecules | 22 | 23% |
-| 6b Magnetism | 17 | 18% |
+| 5d Ideal gas molecules | 23 | 22% |
+| 6b Magnetism | 16 | 19% |
 | 3c The electromagnetic spectrum | 18 | 17% |
 | 6d Electromagnetic induction | 30 | 17% |
-| 1c Forces, movement, shape and momentum | 72 | 15% |
-| 3b Properties of waves | 24 | 12% |
+| 1c Forces, movement, shape and momentum | 73 | 15% |
+| 3b Properties of waves | 25 | 12% |
 | 8b Motion in the universe | 31 | 10% |
 | 5b Density and pressure | 26 | 8% |
 
@@ -259,11 +259,10 @@ Spec points with at least four parts carrying a figure, low-scoring on 40% or mo
 | 6.15 | induced voltage | 6 | 50% | 22 |
 | 8.17P | red-shift and distance of galaxies | 6 | 50% | 8 |
 | 7.23 | fission compared with fusion | 4 | 50% | 8 |
-| 2.10 | effect of changing resistance on current | 4 | 50% | 9 |
 | 6.13 | left-hand rule | 4 | 50% | 3 |
 | 3.16 | ray diagrams | 9 | 44% | 15 |
 | 2.25P | forces between charges | 7 | 43% | 21 |
-| 2.18 | voltage across parallel components is the same | 7 | 43% | 16 |
+| 2.18 | voltage across parallel components is the same | 7 | 43% | 17 |
 | 4.4 | efficiency | 5 | 40% | 15 |
 | 4.17 | P = W / t | 5 | 40% | 22 |
 | 7.6 | practical: penetration of radiation | 5 | 40% | 13 |
@@ -356,13 +355,13 @@ About one mark in seven tests a practical skill, and about one part in three nee
 | Motion of everyday objects | 1.5 | both | 4 | 36 | Jun 2025 |
 | Refractive index of a glass block | 3.19 | both | 5 | 33 | Nov 2024 |
 | Penetration of radiation | 7.6 | both | 5 | 32 | Jun 2023 |
-| Specific heat capacity | 5.14P | separate | 8 | 30 | Nov 2024 |
 | Conduction, convection and radiation | 4.9 | both | 4 | 30 | Jun 2025 |
+| Specific heat capacity | 5.14P | separate | 7 | 29 | Nov 2024 |
 | Frequency of a sound wave with an oscilloscope | 3.27P | separate | 6 | 22 | Jun 2024 |
-| Temperature-time graph through a change of state | 5.11P | separate | 7 | 18 | Jun 2024 |
-| Magnetic field patterns | 6.6 | both | 6 | 16 | Jan 2022 |
+| Temperature-time graph through a change of state | 5.11P | separate | 9 | 20 | Jun 2024 |
 | Force-extension (springs, rubber bands) | 1.22 | both | 3 | 14 | Jun 2023 |
 | Charging insulators by friction | 2.23P | separate | 3 | 14 | Jun 2025 |
+| Magnetic field patterns | 6.6 | both | 5 | 13 | Jan 2022 |
 | Refraction with rectangular, semi-circular and triangular blocks | 3.17 | both | 3 | 8 | Jun 2023 |
 
 The current-voltage practical is written into spec point 2.9 rather than listed as its own practical, and carries 84 marks in 13 papers, more than any named practical. Parts that test a practical skill are low-scoring on 37% of those with a figure, against 23% for everything else.
@@ -388,7 +387,7 @@ The spec tags are reliable enough for the frequency findings; the examiner evide
 | Check | Result |
 | --- | --- |
 | Sub-questions with a second spec point | 21 (rule: only when a third of the marks assess it) |
-| Paper 1P parts tagged to separate-only points | 4; almost certainly tag slips |
+| Spec tags corrected after a second check | 23 |
 
 **Limits of the examiner evidence.** Examiners give a figure for only 32% of parts, and they choose which parts to comment on: usually the hardest and the easiest. The bands are their approximate words ("about a third"), turned into four bands; they are not measured success rates and should not be averaged. The two June 2021 papers have no report.
 

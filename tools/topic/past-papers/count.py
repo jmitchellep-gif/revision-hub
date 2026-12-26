@@ -15,6 +15,7 @@ def series_name(s):
 
 def load(folder=None, public=True):
     out = []
+    fixed = json.load(open(os.path.join(ROOT, "data", "exam", "tag-checks.json"), encoding="utf-8"))["changed"]   # corrected spec tags, as on the exam pages
     for f in sorted(glob.glob((folder or os.path.join(ROOT, "data", "exam", "bank")) + "/*.json")):
         d = json.load(open(f, encoding="utf-8"))
         if public and (d["embargo"] != "public" or not d["in_student_bank"] or re.search(r"-(2511|2606)", d["paper_id"])):
@@ -24,7 +25,7 @@ def load(folder=None, public=True):
             t = p["tags"]
             qt = "explanation (1 to 4 marks)" if t["question_type"] == "explanation" else t["question_type"]
             out.append({"id": p["id"], "pp": m[1], "s": m[2], "paper": d["paper_id"], "q": p["q"], "m": p["marks"],
-                        "sp": t["spec_primary"].split(":")[-1], "sec": t["spec_secondary"].split(":")[-1], "qt": qt, "cw": t["command_word"].capitalize(),
+                        "sp": fixed.get(p["id"], {}).get("spec", t["spec_primary"]).split(":")[-1], "sec": t["spec_secondary"].split(":")[-1], "qt": qt, "cw": t["command_word"].capitalize(),
                         "maths": ["substitute or rearrange one equation" if x.startswith("substitut") else x for x in t["maths_skill"]],
                         "prac": t["practical_skill"], "rated": p["er"]["band"] in RATED, "low": p["er"]["band"] in RATED[:2],
                         "partial": p["er"]["band"] == "partial only", "err": [(e["type"], e["text"]) for e in p["er"]["errors"]]})

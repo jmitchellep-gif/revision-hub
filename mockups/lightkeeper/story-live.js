@@ -64,11 +64,15 @@
     LK.sims = LAB.map(function (n, i) { return { n: n + ' Lab', t: i + 1, real: 1, href: 'sims/' + n.toLowerCase() + '-lab.html', best: best[i].best, tries: best[i].tries, last: best[i].last }; }); LK.sims.fixed = 1;
   }
 
-  /* ---- the rocket's 15 parts (rocket.html): done for real, or found in what is saved ---- */
-  var PART = { target: '1', board: '2', rated: '3', spec: '4', eq: '5', calc: '6', arm: '7', dates: '8', sim: '9', exam: '10', check: '11', skill: '12', spot: '13', scope: '14', times: '15' }, ALL = Object.keys(PART).map(function (k) { return PART[k]; });
-  var mine = Object.assign({}, H.json('cs-hub', {}), H.json('cs-kept', {})), plan = mine.plan || {}, unrated = D.stars.filter(function (s) { return D.state[s.id].level == null; }).length;
-  var done = { target: D.target, board: true, rated: !unrated, dates: H.json('lk-tests', []).length || (plan.exams || []).length, times: (plan.free || []).some(function (l) { return l && l.length; }), sim: labs.length, exam: exam.length,
-    check: quiz.length || labs.length, skill: D.core.results.length };      // the course and board come from the school's list
+  /* ---- the rocket's 15 parts (rocket-parts.js: John, 26 Dec): shown by saved work, or by what a page said was done (LK_STUDENT.used) ---- */
+  var PART = {}; (window.LK_PARTS || []).forEach(function (p) { PART[p.key] = p.id; }); var ALL = Object.keys(PART).map(function (k) { return PART[k]; });
+  var mine = Object.assign({}, H.json('cs-hub', {}), H.json('cs-kept', {})), unrated = D.stars.filter(function (s) { return D.state[s.id].level == null; }).length, waits = {};
+  D.stars.forEach(function (s) { waits[s.t] = waits[s.t] || D.state[s.id].level == null; });
+  function some(l, f) { return l.some(f); }
+  var done = { profile: D.target, rate1: some(Object.keys(waits), function (t) { return !waits[t]; }), learn: H.json('lk-learned', []).length, star: C.lit, skill: D.core.results.length, exam: exam.length,
+    long: some(own, function (r) { return r.kind === 'Exam question' ? r.of >= 5 : some(r.parts || [], function (p) { return p[2] >= 5; }); }), fix: some(H.json('lk-lost', []), function (x) { return x.fix === 'done'; }),
+    diag: some(own.concat(D.core.results), function (r) { return r.kind === 'Diagnostic test'; }), rateall: !unrated, main: some(D.stars, function (s) { return D.state[s.id].stage === 3 || (D.state[s.id].passes || []).length; }),
+    marks30: exam.reduce(function (a, r) { return a + r.got; }, 0) >= 30, paper: some(own, function (r) { return r.kind === 'Topic review'; }) };      // flashcards and blurting leave nothing else behind, so only used() shows those
   function parts() { return F.launched ? ALL.slice() : Object.keys(PART).filter(function (k) { return done[k] || F['use' + k]; }).map(function (k) { return PART[k]; }); }
 
   /* ---- Home's next steps: the star rules choose them (CosmosStars.nextSteps), this puts them into Home's words ---- */

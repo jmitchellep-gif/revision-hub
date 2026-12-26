@@ -3,7 +3,7 @@ const { chromium } = require('playwright'), assert = require('assert'), { audit 
 (async () => {
   const OUT = process.argv[2], b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1280, height: 700 } }), p = await c.newPage(), errs = [], S = 'http://localhost:8123/hub/demo.html', W = t => p.waitForTimeout(t), ok = n => console.log('ok   ' + n);
   /* story mode has its own test (story.test.js); here the website is as the school has it until that's turned on (STORY_LIVE in live.js) */
-  await p.context().route('**/lightkeeper/live.js*', async r => { const { 'if-modified-since': _, ...headers } = r.request().headers(), x = await r.fetch({ headers }), t = await x.text(), off = t.replace('(STORY_LIVE || m.origin === location.origin)', 'false'); assert.notEqual(off, t); await r.fulfill({ response: x, body: off }); });
+  await p.context().route('**/lightkeeper/live.js*', async r => { try { const { 'if-modified-since': _, ...headers } = r.request().headers(), x = await r.fetch({ headers }), t = await x.text(), off = t.replace('(STORY_LIVE || m.origin === location.origin)', 'false'); assert.notEqual(off, t); await r.fulfill({ response: x, body: off }); } catch (e) { if (!/closed|disposed/.test(e.message)) throw e; } });
   if (OUT) require('fs').mkdirSync(OUT, { recursive: true });
   p.setDefaultTimeout(8000); p.on('pageerror', e => errs.push(e.message)); p.on('response', r => { if (r.status() >= 400) errs.push('missing: ' + r.url()); });
   const table = () => p.waitForSelector('.t-nme'), text = q => p.innerText(q), tab = n => p.evaluate(n => { FakeGoogle.beforeCall(); const s = FakeGoogle.sheet(n); return s ? s.rows : []; }, n);

@@ -75,7 +75,7 @@ Points a paper can test that have not been a main point on a released paper sinc
 
 There is no clear trend across the 14 series. Each series has only one or two papers per route, so a topic can rise or fall by 10 marks from one series to the next by chance.
 
-Six sub-topics have had marks in every Paper 1P series: Movement and position, Energy and voltage in circuits, Light and sound, Energy transfers, Radioactivity and Motion in the universe. Energy and voltage in circuits is the steadiest, at 10 to 17.5 marks per paper; almost every other sub-topic has had at least one near-empty series.
+Seven sub-topics have had marks in every Paper 1P series: Movement and position, Forces, movement, shape and momentum, Energy and voltage in circuits, Light and sound, Energy transfers, Radioactivity and Motion in the universe. Energy and voltage in circuits is the steadiest, at 10 to 17.5 marks per paper; almost every other sub-topic has had at least one near-empty series.
 
 ## Question styles, command words and equations
 

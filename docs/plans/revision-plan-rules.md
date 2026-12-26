@@ -1,6 +1,6 @@
 # Rules for revision plans (agreed, 26 Dec 2026)
 
-**Status:** John agreed rules 1 to 12 on a card, 26 Dec 2026, with big ideas first, and rule 13 on a second card the same day. Not built yet. The figures in them are ours and easy to change. The version John read, with the trial's results and limits: https://claude.ai/artifact/XPi33KbBZyxaAdFzJy6fjS. The student website thread owns the planner and builds this.
+**Status:** John agreed rules 1 to 12 on a card, 26 Dec 2026, with big ideas first, and rule 13 on a second card the same day. Rules 1 to 12 are built in `mockups/student/plan-rules.js` (figures at the top, `R`), except the question order in rule 5, which the exam pages own. Rule 13 is on hold. The figures in them are ours and easy to change. The version John read, with the trial's results and limits: https://claude.ai/artifact/XPi33KbBZyxaAdFzJy6fjS. The student website thread owns the planner and builds this.
 
 **Covered** (one key idea) = at least 5 out of 10 on its check, and at least 5 marks of exam questions tried. **Share of the marks** = the covered ideas' share of `exam-marks.js`. **Still remembered** = covered, strong and not due. **On pace** = the forecast at the student's hours a week.
 
