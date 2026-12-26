@@ -420,7 +420,8 @@ function start_(s, u, exams, site, readOnly, plan) {
     key: key_(s.email),
     name: firstName_(s.name),
     cls: s.cls, route: s.route, exam: s.exam, readOnly: readOnly,
-    target: u.profile.target || null, extra: !!u.profile.extra, extraPct: u.profile.extraPct || 25, story: u.profile.story !== false
+    target: u.profile.target || null, extra: !!u.profile.extra, extraPct: u.profile.extraPct || 25, story: u.profile.story !== false,
+    examYear: u.profile.examYear || null      // the summer they sit their exams (John, 26 Dec). The website leaves out an exam date from another year
   };
   out.ratings = u.ratings;
   out.rated = u.rated;      // when: a laptop with older unsent work must not show it over newer work
@@ -711,6 +712,7 @@ function row_(e, student, now) {
     if ([1, 2, 3, 4, 5, 6, 7, 8, 9].indexOf(e.target) >= 0) p.target = e.target;
     if (typeof e.extra === 'boolean') p.extra = e.extra;
     if (typeof e.extraPct === 'number' && e.extraPct % 1 === 0 && e.extraPct >= 1 && e.extraPct <= 100) p.extraPct = e.extraPct;     // how much extra time, 25% unless they set another amount
+    if (typeof e.examYear === 'number' && e.examYear % 1 === 0 && e.examYear >= 2026 && e.examYear <= 2040) p.examYear = e.examYear;     // sits their exams in the summer of this year
     if (typeof e.story === 'boolean') p.story = e.story;
     if (!Object.keys(p).length) return null;
     row[4] = 'Profile'; row[12] = JSON.stringify(p);
@@ -874,7 +876,7 @@ function forTeacher_(s, name, u, rows, marks) {
     if (two && r.parts && r.parts.some(function (x) { return paper2.test(x[0]); })) { r.parts = r.parts.filter(function (x) { return !paper2.test(x[0]); }); r.got = r.of = 0; r.parts.forEach(function (x) { r.got += x[1]; r.of += x[2]; }); }
     return r;
   });
-  return { id: key_(s.email), name: name, cls: s.cls || 'No class', route: s.route, target: u.profile.target || null, exam: s.exam, ratings: u.ratings, results: results.concat(rows), core: u.core,
+  return { id: key_(s.email), name: name, cls: s.cls || 'No class', route: s.route, target: u.profile.target || null, exam: s.exam && u.profile.examYear && new Date(s.exam).getFullYear() !== u.profile.examYear ? null : s.exam, examYear: u.profile.examYear || null, ratings: u.ratings, results: results.concat(rows), core: u.core,
     lessons: u.learned.map(function (l) { return l.t; }), exams: exams, lost: u.lost };
 }
 function marksOf_(marks) { var out = Object.create(null); marks.forEach(function (m) { (out[m.email] = out[m.email] || []).push(m); }); return out; }

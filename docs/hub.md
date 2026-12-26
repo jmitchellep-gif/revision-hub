@@ -88,6 +88,8 @@ Switched on, 25 Dec 2026 (`KEEP_REASONS` in `live.js`).
 
 **Questions to come back to** (John, 26 Dec: "we flag an exam question they've done poorly on ... or even where a student chooses to flag a question they want to revisit later"): `lk-flags` is a list with one entry for each exam part, `{part, star, by: "site" or "student", t, who, got, of, done}`. `t` is when it was flagged and `done` when it was cleared, or null. `got` and `of` are null for a question not answered yet. Write the whole list each time: only what changed is sent, as one `Come back to` row with part ids and marks, never answers. The newest counts for each part, and nothing is deleted. It changes no marks or stages. `COSMOS_HUB` keeps it only for that visit with a script older than 26 Dec.
 
+**The year of their exams** (John, 26 Dec: "it might not only be year 11 using this"): `examYear` in `lk-profile`, a whole year from 2026 to 2040, meaning that summer. Saved like the target grade. `Exam date` in the Sheet stays, but for a student whose year is different it is left out of the star rule, the website and the teacher view.
+
 **Exam parts inside a paper:** a `Paper ...` row may carry `parts: [[part id, marks, out of], ...]`, up to 40, so those marks can count towards the core skills each part tests (`part-skills.js`). Ids and marks only.
 
 To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to its topic's results list in localStorage, as the Star check page does. `kind` must be in `KINDS` in `Code.js`; the labs use `Lab check`, through `sims/lab-results.js`.

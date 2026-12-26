@@ -55,6 +55,9 @@
   function dayName(t) { return new Date(t + 8 * 3600000).toISOString().slice(0, 10); }
 
   /** Extra time as a whole percentage, 25 unless the student set another amount. */
+  /** The summer a student sits their exams, or null. An exam date from the Sheet that is in another year isn't theirs. */
+  function examYear(v) { v = Number(v); return v >= 2026 && v <= 2040 && v % 1 === 0 ? v : null; }
+  function examDate(date, year) { return date && year && new Date(date).getFullYear() !== year ? null : date || null; }
   function extraPct(v) { v = Number(v); return v >= 1 && v <= 100 && v % 1 === 0 ? v : 25; }
 
   /** Why marks were lost on exam parts, and corrections still to do: John said yes to keeping it, 24 Dec. On since version 8 of the script went live, 25 Dec. */
@@ -92,6 +95,7 @@
       if (q.target !== p.target && q.target) c.target = q.target;
       if (!!q.extra !== !!p.extra) c.extra = !!q.extra;
       if (extraPct(q.extraPct) !== extraPct(p.extraPct)) c.extraPct = extraPct(q.extraPct);
+      if (examYear(q.examYear) && examYear(q.examYear) !== examYear(p.examYear)) c.examYear = examYear(q.examYear);
       if (Object.keys(c).length) { c.id = uid(); c.t = t; c.type = 'profile'; ev.push(c); }
     } else if (k === 'lk-learned') {
       // finished Learn lessons, one entry each time: [{id, star, t}]. Only added to
@@ -294,7 +298,7 @@
       learned: (Array.isArray(d.learned) ? d.learned : []).map(function (x) { return { id: txt(x.id), star: starNow(txt(x.star)), t: Number(x.t) }; }).filter(function (x) { return /^[SK]\d+$/.test(x.star) && x.t > 0; }),
       lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), by: x.by === 'site' ? 'site' : 'student', fix: txt(x.fix), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
       flags: Array.isArray(d.flags) ? d.flags.map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), by: x.by === 'site' ? 'site' : 'student', t: Number(x.t) || 0, got: x.got == null ? null : Number(x.got), of: x.of == null ? null : Number(x.of), done: Number(x.done) || null, at: Number(x.at) || 0 }; }).filter(function (x) { return x.part; }) : null,
-      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false } };
+      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false, examYear: examYear(s.examYear) } };
   }
 
   function begin(d, origin) {
@@ -331,7 +335,7 @@
       else if (e.type === 'lost') (e.list || []).forEach(function (x) { if (!lost[x.part] || !(lost[x.part].t > e.t)) lost[x.part] = { part: x.part, star: starNow(x.star), why: x.why, by: x.by, fix: x.fix, t: e.t }; });
       else if (e.type === 'off') { if (!off[e.sit] || !(off[e.sit].t > e.t)) off[e.sit] = { t: e.t, off: e.off === true }; }
       else if (e.type === 'test') { if (!tests[e.test] || !(tests[e.test].t > e.t)) tests[e.test] = { id: e.test, topic: e.topic, date: e.date, t: e.t, gone: e.gone === true }; }
-      else if (e.type === 'profile') ['target', 'extra', 'extraPct', 'story'].forEach(function (k) { if (e[k] !== undefined && !(d.set[k] > e.t)) st[k] = e[k]; });
+      else if (e.type === 'profile') ['target', 'extra', 'extraPct', 'story', 'examYear'].forEach(function (k) { if (e[k] !== undefined && !(d.set[k] > e.t)) st[k] = e[k]; });
     });
     var isOff = function (r) { var s = sitting(r); return !!s && flagged(r) && !!off[s] && off[s].off; }, every = res, not = {};
     res = every.filter(function (r) { return !isOff(r); });
@@ -352,7 +356,7 @@
     raw.set('hub:lk-lost', JSON.stringify(Object.keys(lost).map(function (p) { lost[p].who = 'hub'; return lost[p]; })));
     raw.set('hub:lk-tests', JSON.stringify(Object.keys(tests).filter(function (i) { return !tests[i].gone; }).map(function (i) { return { id: i, topic: tests[i].topic, date: tests[i].date }; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })));
     raw.set('hub:lk-rate5', JSON.stringify(rate));
-    raw.set('hub:lk-profile', JSON.stringify({ who: 'hub', name: st.name, cls: st.cls, board: 'edexcel', target: st.target, extra: st.extra, extraPct: st.extraPct }));
+    raw.set('hub:lk-profile', JSON.stringify({ who: 'hub', name: st.name, cls: st.cls, board: 'edexcel', target: st.target, extra: st.extra, extraPct: st.extraPct, examYear: st.examYear || null }));
     raw.set('hub:lk-route', st.route);
     raw.set('hub:lk-papers', JSON.stringify(papers(every, not)));
     raw.set('hub:cs-who', '"hub"');
@@ -399,6 +403,7 @@
   function read() {
     var m = meta(), p = raw.json('hub:lk-profile', {}), R = raw.json('hub:lk-rate5', {}), res = results().concat(m.exams || []), now = Date.now() + (m.skew || 0);
     var stars = (window.LK_STARS_ALL || []).filter(function (s) { return !s.route || s.route === m.student.route; });
+    m.student.examYear = examYear(p.examYear); m.student.exam = examDate(m.student.exam, m.student.examYear);      // m is this call's own copy
     var state = CosmosStars.all(stars, res, R, p.target, now, m.student.exam);
     var core = window.LK_SKILL_STARS || [], done = raw.json('hub:lk-skills-results', []).filter(function (r) { return isCore(r.star); });
     return { core: { stars: core, results: done, state: CosmosStars.all(core, done, R, p.target, now, m.student.exam) }, student: m.student, target: p.target || null, stars: stars, ratings: R, results: res, state: state, steps: CosmosStars.nextSteps(stars, state, now), skew: m.skew || 0 };

@@ -4,7 +4,7 @@ const { chromium } = require('playwright'), assert = require('assert');
 (async () => {
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 700 } })).newPage(), errs = [];
   /* story mode has its own test (story.test.js); here the website is as the school has it until that's turned on (STORY_LIVE in live.js) */
-  await p.context().route('**/lightkeeper/live.js*', async r => { const x = await r.fetch(), t = await x.text(), off = t.replace('(STORY_LIVE || m.origin === location.origin)', 'false'); assert.notEqual(off, t); await r.fulfill({ response: x, body: off }); });
+  await p.context().route('**/lightkeeper/live.js*', async r => { const { 'if-modified-since': _, ...headers } = r.request().headers(), x = await r.fetch({ headers }), t = await x.text(), off = t.replace('(STORY_LIVE || m.origin === location.origin)', 'false'); assert.notEqual(off, t); await r.fulfill({ response: x, body: off }); });
   p.on('dialog', d => d.accept());
   p.on('pageerror', e => errs.push(e.message));
   const S = 'http://localhost:8123/', L = S + 'mockups/lightkeeper/', f = () => p.frame({ name: 'cosmos-frame' }), W = t => p.waitForTimeout(t);

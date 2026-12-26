@@ -13,7 +13,7 @@
   function here(t) { return t - skew; }     // the hub's times, by this laptop's clock
 
   /* ---- results: one list, with each exam part of a paper or topic review as its own exam question, as takeMarks() in dashboard.js makes them ---- */
-  var all = [], school = [], whole = {}, base = { id: ID, name: d.student.name, target: d.target, results: [], ratings: {}, skillRatings: {}, test: null, tests: [], exams: [], labs: {}, skills: [0, 0, 0, 0], exam: d.student.exam };
+  var all = [], school = [], whole = {}, base = { id: ID, name: d.student.name, target: d.target, results: [], ratings: {}, skillRatings: {}, test: null, tests: [], exams: [], labs: {}, skills: [0, 0, 0, 0], exam: d.student.exam, examYear: d.student.examYear || null };
   d.results.forEach(function (r) {
     var o = Object.assign({}, r, { t: here(r.t) }); delete o.date;
     if (r.kind === 'Teacher exam') school.push(o);

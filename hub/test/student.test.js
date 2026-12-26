@@ -4,7 +4,7 @@ const { chromium } = require('playwright'), assert = require('assert');
 (async () => {
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 700 } })).newPage(), errs = [];
   /* story mode has its own test (story.test.js); here the website is as the school has it until that's turned on (STORY_LIVE in live.js) */
-  await p.context().route('**/lightkeeper/live.js*', async r => { const x = await r.fetch(), t = await x.text(), off = t.replace('(STORY_LIVE || m.origin === location.origin)', 'false'); assert.notEqual(off, t); await r.fulfill({ response: x, body: off }); });
+  await p.context().route('**/lightkeeper/live.js*', async r => { const { 'if-modified-since': _, ...headers } = r.request().headers(), x = await r.fetch({ headers }), t = await x.text(), off = t.replace('(STORY_LIVE || m.origin === location.origin)', 'false'); assert.notEqual(off, t); await r.fulfill({ response: x, body: off }); });
   p.on('dialog', d => d.accept()); p.on('pageerror', e => errs.push(e.message + String(e.stack).split('\n').slice(1, 4).join('')));
   const S = 'http://localhost:8123/', D = S + 'mockups/student/dashboard.html', W = t => p.waitForTimeout(t), f = () => p.frame({ name: 'cosmos-frame' }), ev = (g, x) => f().evaluate(g, x), ok = n => console.log('ok   ' + n);
   let who = 'isla';
@@ -70,6 +70,10 @@ const { chromium } = require('playwright'), assert = require('assert');
   const F0 = { part: 'IG-PH-1P-2001-Q3ciii', star: 'S51', by: 'student', t: Date.now(), who: 'hub', got: 1, of: 4, done: null }, fl = l => ev(x => localStorage.setItem('lk-flags', JSON.stringify(x)), l);
   r = await step('flagged', () => fl([F0]), 1); assert.equal(r[0].what, 'Come back to'); await step('written again', () => fl([F0]), 0); await step('cleared', () => fl([{ ...F0, done: F0.t + 5 }]), 1);
   await ev(() => { Stu.mine.noTest = { 2: 5 }; Stu.save(); }); await f().goto(D); await home(); await W(1500); await wipe(); await again(); assert.deepEqual(await ev(() => JSON.parse(localStorage.getItem('lk-flags'))), [{ ...F0, done: F0.t + 5 }]); assert.deepEqual(await ev(() => Stu.mine.noTest), { 2: 5 }); ok('questions to come back to, and a skipped diagnostic test, come back');
+  /* the year of their exams: an exam date in the Sheet that is in another year isn't theirs */
+  const yr = y => ev(y => { const p = JSON.parse(localStorage.getItem('lk-profile')); p.examYear = y; localStorage.setItem('lk-profile', JSON.stringify(p)); return COSMOS_HUB.read().student; }, y), due = await ev(() => COSMOS_HUB.read().student.exam);
+  assert.ok(due); r = await step('exam year', () => yr(2029), 1); assert.equal(r[0].what, 'Profile'); await wipe(); await again(); assert.deepEqual(await ev(() => { const s = COSMOS_HUB.read().student; return [s.examYear, s.exam, Stu.base.examYear, Stu.base.exam]; }), [2029, null, 2029, null]);
+  assert.equal((await yr(new Date(due).getFullYear())).exam, due); await W(1300); await f().goto(D); await home(); ok('the year of a student\'s exams is kept, and an exam date from another year is left out');
   /* a paper: its rows as topic-views.js saves them, one for the website's marks and one for the student's */
   const t0 = Date.now(); r = await step('paper', () => ev(t => { const l = JSON.parse(localStorage.getItem('lk-rad-results') || '[]'); l.push({ id: 'pp-' + t.toString(36) + '-S51a', t, star: 'S51', kind: 'Topic review', part: 'Paper RAD-1 timed', auto: true, got: 14, of: 16, parts: [['P7.1a', 8, 9], ['P7.1b', 6, 7]] }, { id: 'pp-' + t.toString(36) + '-S52s', t, star: 'S52', kind: 'Topic review', part: 'Paper RAD-1 timed', auto: false, got: 10, of: 16, parts: [['P7.2a', 10, 16]] });
     localStorage.setItem('lk-rad-results', JSON.stringify(l)); }, t0), 2);
