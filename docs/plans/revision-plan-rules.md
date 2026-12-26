@@ -20,6 +20,8 @@
     - Under an hour and a half a week, start with the biggest quarter of ideas in every topic, then the next quarter, instead of halves (changes rule 3).
     - Target grade 5 or below: within an idea, exam questions most students got right come first (`er.band`, or the type of question where there is no band). Harder ones wait. Rule 5 still applies: flagged or badly answered ones come back first.
 
+**On hold for targets of 5 or below:** rules 1, 3 and 13 may change for these students. John asked (26 Dec) for some ideas to be known "very, very well" and rare ones left. Proposal: [`lower-target-ideas.md`](lower-target-ideas.md).
+
 **The aim (John, 26 Dec):** "how can we get the best grade possible with that amount of time", not everything to mastery. Big ideas first matters most for students looking at lower grades.
 
 **Why rule 13:** a weaker made-up student with an hour a week covers 33% of the marks and opens about 4 of 8 topics by 25 May; with quarters, 41% and nearly all 8. At two hours a week quarters do worse (48% against 57%), so it is only for little time. Ranking ideas by their easier marks was tried and gains too little. The second part, on exam questions, is not in the trial. To try quarters: `R: {tiers: 4}` in `run.js`.

@@ -10,7 +10,7 @@ window.Rules = (function () {
     return out;
   }
   /** Which half of its topic's marks an idea is in: 1 = the ideas that together carry most of the topic's marks. */
-  let rounds = null; function round(s) { if (!rounds) { rounds = {}; for (let t = 1; t <= 8; t++) { const l = S.starsOf(t).slice().sort((a, b) => M(b.id) - M(a.id)); l.forEach((x, i) => rounds[x.id] = R.tiers ? Math.floor(i * R.tiers / l.length) + 1 : i < Math.ceil(l.length / 2) ? 1 : 2); } } return rounds[s]; }
+  let rounds = null; function round(s) { if (R.group) return R.group[s] || 2; if (!rounds) { rounds = {}; for (let t = 1; t <= 8; t++) { const l = S.starsOf(t).slice().sort((a, b) => M(b.id) - M(a.id)); l.forEach((x, i) => rounds[x.id] = R.tiers ? Math.floor(i * R.tiers / l.length) + 1 : i < Math.ceil(l.length / 2) ? 1 : 2); } } return rounds[s]; }
   function order(X, o) { const at = {}; S.STARS.forEach((x, i) => at[x.id] = i); const first = o.topics || [1, 2, 3, 4, 5, 6, 7, 8];
     return Object.values(X).filter(x => !x.ok).sort((a, b) => (o.rounds === false ? 0 : round(a.s) - round(b.s)) || first.indexOf(a.t) - first.indexOf(b.t) || at[a.s] - at[b.s]); }
   function build(len, o, mem) {
@@ -20,6 +20,11 @@ window.Rules = (function () {
     const fresh = order(X, o).filter(x => (!o.taught || (now - o.from) / DAY >= o.taught[x.t]) && !(x.fails >= 2 && ago(x.lastCheck) < R.park) && ago(x.lastCheck) >= .6), left = Object.values(X).filter(x => !x.covered);
     /* reviews: due ones first, then ones passed but not strong, no sooner than R.back days after the last look; worth most marks first */
     const revs = Object.values(X).filter(x => x.ok && !S.resting(x.s) && (x.due || !x.strong && ago(x.lastCheck) >= R.back * Math.pow(2, Math.max(0, S.onStar(x.s).filter(r => r.of === 5 && !/Exam/.test(r.kind)).length - 1)))).sort((a, b) => b.due - a.due || b.marks - a.marks);
+    /* ideas to know very well: another check until it reaches R.sec percent, a few days apart */
+    const g1 = s => R.group && R.group[s] === 1, lastBig = s => { const l = S.onStar(s).filter(r => r.of >= 10 && !/Exam|Topic/.test(r.kind)), r = l[l.length - 1]; return r ? 100 * r.got / r.of : 0; };
+    const sec = !R.sec ? [] : Object.values(X).filter(x => x.ok && g1(x.s) && Math.max(lastBig(x.s), S.onStar(x.s).filter(r => r.of === 5 && !/Exam/.test(r.kind)).slice(-1).map(r => 20 * r.got)[0] || 0) < R.sec && ago(x.last) >= (R.gap || 2)).sort((a, b) => a.last - b.last);
+    if (R.keep) revs.sort((a, b) => g1(b.s) - g1(a.s) || b.due - a.due || b.marks - a.marks);
+    const secure = () => { const x = sec.filter(x => !used[x.s])[0]; if (!x || room < 15) return false; rest(); const a = K.item(S.task('improve', x.s)); a.k = 'improve'; a.star = x.s; a.m = Math.min(a.m || 8, 8); put(a); put({ k: 'mixed', m: 5, name: '', run: { stars: [x.s] } }); return true; };
     const owed = Object.values(X).filter(x => x.ok && !x.covered).sort((a, b) => a.last - b.last);
     const unused = s => M(s) - X[s].tried;
     const poor = Object.values(X).filter(x => x.ok && x.covered && x.ex != null && unused(x.s) >= 4).sort((a, b) => a.ex - b.ex);
@@ -33,13 +38,14 @@ window.Rules = (function () {
     const set = () => { if (room < 20 || mem.set && ago(mem.set) < .9) return false; const ok = Object.values(X).filter(x => x.met && unused(x.s) >= 2).sort((a, b) => a.tried - b.tried || a.ex - b.ex); if (ok.length < 4) return false; rest(); const m = Math.min(30, room); put({ k: 'set', m, name: 'Mixed exam questions', ids: ok.slice(0, Math.floor(m / 4)).map(x => x.s) }); mem.set = now; return true; };
     const budget = Math.max(1, Math.round(R.review * len / 5)); let given = 0; const rev = n => { n = Math.min(n, budget - given); if (n < 1) return false; const a = seq.length; if (!review(n)) return false; given += seq[seq.length - 1].run.stars.length; return true; };
     const minsLeft = o.perDay ? o.perDay * Math.max(0, daysLeft - span) : 0, need = fresh.length * 22 + owed.length * 10 + fresh.length * 10;
+    if (sec.length >= (R.cap || 1)) secure();
     if (!late) {
       if ((mem.since || 0) >= R.core && (mem.k || 0) < 15) { core(); if (len >= 30) visit(); rev(1); exam(owed, 10); }
       else if (len < 30) { const v = fresh.length && !(owed.length >= 2) && visit(); if (!v) { rev(1); exam(owed, 10) || exam(poor, 10); rev(1); exam(owed, 10); } }
       else if (R.share && revs.length >= 3 && (mem.rev || 0) < R.share * (mem.tot || 0) - 5) { review(3); exam(owed, 10) || exam(poor, 10); if (len >= 50) visit(); exam(owed, 10); core(); } else { rev(R.first || (room >= 38 && len >= 50 ? 2 : 1)); if (fresh.length) visit(); if (owed.length) exam(owed, 10); core(); }
       for (let i = 0; i < 12 && room >= 5; i++) if (!(visit() || exam(owed, 10) || rev(3) || !fresh.length && exam(poor, 10) || review(3) || exam(poor, 10))) break;
     } else {
-      const big = fresh.filter(x => round(x.s) <= (R.tiers || 2) / 2).length;
+      const big = fresh.filter(x => round(x.s) <= (R.group ? 1 : (R.tiers || 2) / 2)).length;
       if (!paper()) { rev(len < 30 ? 1 : 2); if (big && len >= 30) visit(); exam(owed, 10); set(); }
       for (let i = 0; i < 12 && room >= 5; i++) if (!(exam(owed, 10) || set() || exam(poor, 10) || rev(3) || visit() || review(3))) break;
     }
