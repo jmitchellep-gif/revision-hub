@@ -37,8 +37,10 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 [aria-pressed=true] .sw{background:var(--done)}[aria-pressed=true] .sw:after{left:19px}
 .av{width:28px;height:28px;border-radius:50%;background:var(--dash-arm);color:var(--lt-ink);display:grid;place-items:center;font-weight:800}
 .more{display:none!important}
-/* a pop-up inside the page dims the menu with it */
-.rail:after{content:"";position:absolute;inset:0;background:var(--stu-veil);opacity:0;pointer-events:none}
+.dim,.dim body{background:var(--dash-night)}
+/* a pop-up quietens the menu, and a page it is shown over, exactly as it does what is behind it (tokens.css, --quiet) */
+.dim .rail,.over.dim #work{filter:blur(3px) brightness(.9)}
+.rail:after{content:"";position:absolute;inset:0;background:var(--quiet);opacity:0;pointer-events:none}
 .dim .rail:after{opacity:1;pointer-events:auto}
 
 /* the student's menu */

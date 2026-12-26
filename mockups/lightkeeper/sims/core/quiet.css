@@ -1,0 +1,6 @@
+/* The quiet background in the simulations (John, 26 Dec 2026): whatever is behind a pop-up is dimmed and slightly blurred, as on every other page.
+   The same values as the end of ../../tokens.css, which a lab doesn't load: change both together. frame() holds the simulation still meanwhile. */
+:root{--quiet:#14263B8C}
+html body:not(#_) :is(.modal,#bey,.cpop,#lqpop),html body:not(#_) dialog::backdrop{background:var(--quiet)!important;-webkit-backdrop-filter:blur(3px) brightness(.9)!important;backdrop-filter:blur(3px) brightness(.9)!important}
+/* a Learn card or question covers only the picture, so the top and the list of simulations are quietened with it; the step it belongs to stays clear */
+.app:has(:is(.cpop,#lqpop):not(.hidden)) :is(.top,.rail){filter:blur(3px) brightness(.5)}
