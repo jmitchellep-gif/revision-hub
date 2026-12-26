@@ -40,7 +40,7 @@
     if (p === 'home' && story()) { p = storyHome(); history.replaceState(null, '', '#' + p); }
     if (!story() && /home-7\.html/.test(p)) { p = 'home'; history.replaceState(null, '', '#home'); }      // an old step back to story mode after it was turned off
     var old = win(shown); if (old && old.LKT && old.LKT.close && old.document.body && old.document.body.classList.contains('lt-open')) old.LKT.close();
-    unover(); at = p;
+    if (old && old.document) hush(old); unover(); at = p;
     if (p[0] !== '~') {
       var w = win(dash); if (w && w.location.href.indexOf(DASH) === 0) { if ((w.location.hash.slice(1) || 'home') !== p) w.location.replace(w.location.href.split('#')[0] + '#' + p); } else dash.src = DASH + (q ? '?as=' + q : '') + '#' + p;
       front(dash);
@@ -59,7 +59,7 @@
   /* ---- the menu ---- */
   function section(p) {
     if (p[0] === '~') return /home-7|\/questions\/|moment|rocket|artefact|card\.html|chart/.test(p) ? 'home' : /\/topic\/\w+\.html[^#]*(#(map|S\d+(\/learn)?))?$/.test(p) && !/\/(test|paper)\.html/.test(p) ? 'map': /\/topic\/|\/test\.html|paper/.test(p) ? origin ? 'map' : 'exams' : from;
-    var s = p.split('/')[0]; return /^(star|topic|topics|skills)$/.test(s) ? 'map' : /^(notes|cards)$/.test(s) ? 'resources' : /^(home|exams|resources|plan|results|about|how|school)$/.test(s) ? s : from;
+    var s = p.split('/')[0]; return /^(star|topic|topics|skills)$/.test(s) ? 'map' : /^(notes|cards)$/.test(s) ? 'resources' : /^(home|map|exams|resources|plan|results|about|how|school)$/.test(s) ? s : from;
   }
   function tone(p) {
     if (p === 'run' || /^~lightkeeper\/(skills|questions)\//.test(p) || /\/topic\/.*#(.*\/exam\/.|go\/|paper|review)|\/topic\/(test|paper)\.html/.test(p) || /#diagnostic/.test(p)) return 'quiet';
@@ -83,7 +83,7 @@
       if (d.body) { var o = new w.MutationObserver(function () { if (due) return; due = setTimeout(function () { due = 0; dim(f); }, 30); }), due = 0; o.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open', 'hidden'] }); eyes.set(d, o); }
     }
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
-    function moved() { if (f !== shown) return; var p = placeOf(w.location.href); if (p === 'home' && story()) return show(p); if (p && p !== at) { follow(p); paint(); } mark(f); }
+    function moved() { if (f !== shown) return; var p = placeOf(w.location.href); if (p === 'home' && story()) return show(p); if (p && p !== at) { hush(w); follow(p); paint(); } mark(f); }
     w.addEventListener('hashchange', moved); var set = w.history.replaceState; w.history.replaceState = function () { set.apply(this, arguments); moved(); };
     w.addEventListener('pagehide', function () { hunt(f); });
     if (w.navigation) w.navigation.addEventListener('navigate', function (e) { if (e.cancelable && !e.hashChange && e.navigationType !== 'reload' && e.navigationType !== 'traverse' && send(f, e.destination.url)) e.preventDefault(); });
@@ -98,6 +98,8 @@
   function mark(f) { var w = win(f); if (w) { w.document.documentElement.dataset.quiet = tone(placeOf(w.location.href) || '') === 'quiet' ? 'on' : ''; } }
   /** Exam questions opened from the Map lead back to the key idea they were opened from. */
   function wayBack() { if (!origin) return; win(work).document.querySelectorAll('.parthead .backlink[href*="#exams/"]').forEach(function (a) { a.href = DASH + '#' + origin.p; a.lastChild.textContent = origin.name; }); }
+  /** A Feedback box never stays open over another page or question: it would name the wrong one. */
+  function hush(w) { var b = w.document.querySelector('dialog.cfb[open]'); if (b) b.close(); }
   function dim(f) { if (f === shown) { look(f); paint(); if (f === work) wayBack(); } if (f === dash && R.classList.contains('over') && !pop(win(dash).document) && !win(dash).document.body.classList.contains('lt-open')) unover(); }
   /** The pop-up open on a page, if there is one. */
   function pop(d) { return [].filter.call(d.querySelectorAll('.veil,.lkp-veil,dialog[open],[role=dialog]:not(#gview,#cview)'), function (x) { return x.offsetWidth && getComputedStyle(x).visibility !== 'hidden' && getComputedStyle(x).pointerEvents !== 'none'; })[0]; }
