@@ -32,7 +32,7 @@ Four principles sit behind everything:
 
 | Step | What the student does | Needed? |
 | --- | --- | --- |
-| Learn | Short teaching cards, or the steps in the simulation | Optional |
+| Learn | Teaching, activities and worked examples, in the simulation. The site also has a short lesson for each topic star (notes, flashcards and an activity) | Optional |
 | **Star check** | 10 questions at the end of the simulation, on this star only | Yes: this sets the star's stage |
 | Exam questions | Real past paper questions on this star | The student's choice |
 | **Quick check** | 5 questions, once the Star check has reached 5 out of 10 (the 5 is *suggested*) | When it needs a review, or to move up |
@@ -249,6 +249,7 @@ Checked against the live site on Sat 26 Dec 2026. Every student on it is made up
 | --- | --- |
 | Home with story mode on | An earlier design: the night scene or the ship's deck, one suggested check, and links to Galaxy, Collection, Plan and Tools. It has no Exams, Resources, Confidence or My results in its top bar (question 5) |
 | Map with story mode on | Still the older star chart and colour galaxy. The new Map is drawn for both modes but only opens with story mode off |
+| Learn on a topic star | John said Learn is the simulation (24 Dec). In the Map panel he approved later that day, Learn and Simulation are two buttons, and Learn opens the short lesson |
 | Core skill stars | Exam marks show in a core star's results but don't change its stage, and they don't count towards the 15 stars for launch (question 3) |
 
 **Not built or not finished**
