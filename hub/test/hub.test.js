@@ -366,7 +366,7 @@ test('feedback: its own tab, once each, never a formula, never holding work up, 
   for (const bad of [f({ why: [], text: ' ' }), f({ about: 'x' }), f({ id: '<b>' }), f({ t: 'x' })]) assert.equal(J(save([bad], null)).refused.length, 1);
   assert.equal(F.sheet('Feedback').rows.length, 3); assert.throws(() => g.api_feedback(), /teachers/); assert.throws(() => g.api_feedbackDone([a.id], true), /teachers/);
   F.as('teacher@example.test'); assert.throws(() => g.api_save([a], 'nobody@example.test'));
-  let l = J(g.api_feedback()); assert.deepEqual(l.map(x => [x.id, x.why, x.done]), [[b.id, '', false], [a.id, 'Confusing', false]]); assert.equal(l[0].text, 'more\nlabs'); assert.ok(l[1].text[0] !== '=');
+  let l = J(g.api_feedback()); assert.deepEqual(l.map(x => [x.id, x.why, x.done]), [[b.id, '', false], [a.id, 'Unclear', false]]); assert.equal(l[0].text, 'more\nlabs'); assert.ok(l[1].text[0] !== '=');
   g.api_feedbackDone([a.id], true); assert.deepEqual(J(g.api_feedback()).map(x => x.done), [false, true]); g.api_feedbackDone([a.id], false); assert.deepEqual(J(g.api_feedback()).map(x => x.done), [false, false]);
   // the tab can't be written: the work is still saved, and the note is kept by the website
   const s = g.saveFeedback_, real = g.FEEDBACK_HEAD; g.FEEDBACK_HEAD = null; F.as(A); const r2 = { ...r, id: id() }, c = f(); assert.deepEqual(J(save([c, r2], null)), { saved: [r2.id], refused: [c.id] }); g.FEEDBACK_HEAD = real;
@@ -375,12 +375,23 @@ test('answers: numbers with their units stay, anything with words in it goes', (
   for (const x of ['2', '0,3', '-,1', 'L2 F1', '4/2', '0.25 m/s', '1.6 × 10⁻¹⁹ C', '4200 J/kg °C', '7800 kg m⁻³', '2.4 × 10⁴ kg m/s', '4.2 × 10⁴ J/kg °C', '6.0 × 10⁻⁴ kg/m³', '5 Ω']) assert.equal(g.answer_(x), x);
   for (const x of ['my mum is 40 Jo Smith', 'call me 07700 900123', 'alpha', '', null, { a: 1 }, '1'.repeat(25)]) assert.equal(g.answer_(x), '');
 });
+test('feedback: a difficulty and a spot, in columns to the right of any the teacher added, and nothing else', () => {
+  F.as(A); assert.equal(g.api_start(null).student.box, 2); const tab = F.sheet('Feedback').rows; tab[0][12] = 'My notes'; tab[1][12] = 'keep me';
+  const f = o => Object.assign({ id: id(), t: Date.now(), type: 'feedback', about: 'question', item: 'S51-03#2', name: 'Question 3', why: [], text: '', page: '/x/#run', screen: '1280 × 700' }, o), n = tab.length;
+  const l = [f({ rating: 4 }), f({ why: ['hard'], rating: 9, spot: 'option|f:one:2|30|50' }), f({ about: 'page', item: 'plan', text: 'x', rating: 3, spot: 'text|main/2/1|0|100' }), f({ about: 'general', text: 'y', spot: 'stem|stem|1|1' }), f({ text: 'z', spot: 'text|<b>|1|1' })], bad = [f(), f({ rating: 6 }), f({ spot: 'stem|stem|1|1' })];
+  const r = J(save(l.concat(bad), null)); assert.deepEqual([r.saved.length, r.refused.length], [5, 3]);
+  assert.deepEqual(J(tab[0].slice(11)), ['Done', 'My notes', 'Difficulty', 'Spot']); assert.equal(tab[1][12], 'keep me'); assert.deepEqual(tab.slice(n).map(x => x[12] || ''), ['', '', '', '', '']);
+  F.as('teacher@example.test'); const by = i => J(g.api_feedback()).find(x => x.id === l[i].id), two = i => [by(i).rating, by(i).spot];
+  assert.deepEqual([0, 1, 2, 3, 4].map(two), [[4, ''], [0, 'option|f:one:2|30|50'], [0, 'text|main/2/1|0|100'], [0, ''], [0, '']]); assert.equal(by(1).why, 'Too hard');
+  F.as(A); save([f({ anon: true, text: 'no name q', rating: 2, spot: 'stem|stem|5|5' }), f({ anon: true, about: 'page', item: 'plan', text: 'no name p', spot: 'text|main/2|5|5' })], null); F.as('teacher@example.test');
+  const no = t => J(g.api_feedback()).find(x => x.text === t); assert.deepEqual([no('no name q').rating, no('no name q').spot, no('no name p').spot], [2, 'stem|stem|5|5', '']); F.as(A);
+});
 test('feedback without a name: nothing in the Sheet, the cache or the store says who, when, or which numbers they saw', () => {
   F.as(A); const key = g.api_start(null).student.key, name = F.sheet('Students').rows.find(r => r.includes(A))[1], tab = F.sheet('Feedback').rows.length, log = F.sheet('CosmosLog').rows.length;
   const e = { id: id(), t: Date.now(), type: 'feedback', anon: true, about: 'question', item: 'S51-03#2', name: 'Question 3 of 10, Atoms and isotopes', why: ['wrong'], text: 'Is B right?', page: '/revision-hub/mockups/student/#run', screen: '1283 × 701', tab: 'x' };
   assert.deepEqual(J(save([e, e], null)).saved, [e.id, e.id]); assert.deepEqual([F.sheet('Feedback').rows.length, F.sheet('CosmosLog').rows.length], [tab, log]);      // waits, so the Sheet's history can't time it
   const waiting = JSON.stringify(F.props); F.as('teacher@example.test'); const x = J(g.api_feedback()).find(r => r.text === e.text), row = JSON.stringify(F.sheet('Feedback').rows.find(r => r[1] === x.id));
-  assert.deepEqual([x.who, x.named, x.item, x.name, x.why, x.text, x.screen, new Date(x.t).getUTCDate()], ['', false, 'S51-03', 'Atoms and isotopes', 'Looks wrong', 'Is B right?', 'Laptop', 1]);
+  assert.deepEqual([x.who, x.named, x.item, x.name, x.why, x.text, x.screen, new Date(x.t).getUTCDate()], ['', false, 'S51-03', 'Atoms and isotopes', 'Wrong', 'Is B right?', 'Laptop', 1]);
   for (const s of [waiting, row]) for (const no of [A, key, name, String(e.t).slice(0, 7), '#2', '3 of 10', '1283', e.id]) assert.ok(!s.includes(no), no);
   assert.equal(Object.keys(F.props).length, 0); F.as(A); save([e], null); F.as('teacher@example.test'); assert.equal(J(g.api_feedback()).filter(r => r.text === e.text).length, 1);
   F.as(A); save([{ ...e, id: id(), name: 'Question 7, Atoms', text: 'seven' }, { ...e, id: id(), about: 'page', item: 'S51/check/3', name: 'Check: Atoms', text: 'step' }], null); F.as('teacher@example.test'); assert.equal(J(g.api_feedback()).find(r => r.text === 'seven').name, 'Atoms'); assert.equal(J(g.api_feedback()).find(r => r.text === 'step').item, 'S51/check');

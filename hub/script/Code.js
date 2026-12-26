@@ -25,7 +25,8 @@ var SKILL_KINDS = ['Skill learn', 'Skill test'];   // core skills before 24 Dec:
 var SKILL_ID = /^S[1-4]\.[1-9][0-9]?$/;            // S2.6 is a skill point; S26 is a star
 var FEEDBACK = 'Feedback';      // what students send from the Feedback box, one row each. Made by the first one that arrives
 var FEEDBACK_HEAD = ['Saved at', 'Event ID', 'Student email', 'Sent at', 'About', 'Question or page ID', 'Where, in words', 'Reasons', 'What they said', 'Page', 'Screen', 'Done'];
-var FEEDBACK_WHY = { confusing: 'Confusing', wrong: 'Looks wrong', display: 'Not displaying properly' };
+var FEEDBACK_MORE = ['Difficulty', 'Spot'];      // added 26 Dec: 1 to 5, and the place on the page (feedback.js). To the right of whatever the tab has
+var FEEDBACK_WHY = { hard: 'Too hard', confusing: 'Unclear', wrong: 'Wrong', display: 'Not displaying properly' };
 var KEPT = 'Planner';           // each student's planner and half-finished quizzes, as the website keeps them. Made by the first one that arrives
 var KEPT_HEAD = ['Student email', 'Saved at', 'Kept by the website'];
 var KEPT_MOST = 30000, KEPT_CELL = 48000;      // characters in one save, and in a cell, which holds 50,000
@@ -451,6 +452,7 @@ function start_(s, u, exams, site, readOnly, plan) {
   out.student = {
     key: key_(s.email),
     name: firstName_(s.name),
+    box: 2,      // tells the website that this script can keep a difficulty and a spot from the Feedback box
     cls: s.cls, route: s.route, exam: s.exam, readOnly: readOnly,
     target: u.profile.target || null, extra: !!u.profile.extra, extraPct: u.profile.extraPct || 25, story: u.profile.story !== false,
     examYear: u.profile.examYear || null      // the summer they sit their exams (John, 26 Dec). The website leaves out an exam date from another year
@@ -565,12 +567,13 @@ function saveKept_(plans, email, now) {
 function typed_(s, max) { s = String(s == null ? '' : s).replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max); return /^[=+\-@']/.test(s) ? "'" + s : s; }
 
 /** Feedback goes in after the student's work, and a fault here never holds that work up: the website keeps the note and tries again at the next sign-in. */
+var SPOT = /^[a-z]{3,8}\|[\w\/:-]{1,90}\|\d{1,3}\|\d{1,3}$/;      // what, the way to it, how far across and down. No words from the page
 function saveFeedback_(notes, email, now) {
   var rows = [], unnamed = [], refused = [], ids = function (l) { return l.map(function (r) { return r[1]; }); };
   notes.forEach(function (e) {
-    var why = (Array.isArray(e.why) ? e.why : []).filter(function (x) { return FEEDBACK_WHY.hasOwnProperty(x); }), text = typed_(e.text, 600), general = e.about === 'general';
-    if (!/^[A-Za-z0-9][A-Za-z0-9-]{7,39}$/.test(String(e.id)) || !(Number(e.t) > 0) || !general && e.about !== 'question' && e.about !== 'page' || !text && !why.length) { refused.push(String(e.id)); return; }
-    var row = [new Date(now), String(e.id), email, new Date(Math.min(Number(e.t), now)), e.about, typed_(e.item, 120), typed_(e.name, 160), why.map(function (x) { return FEEDBACK_WHY[x]; }).join(', '), text, typed_(e.page, 160), typed_(e.screen, 20), ''];
+    var why = (Array.isArray(e.why) ? e.why : []).filter(function (x) { return FEEDBACK_WHY.hasOwnProperty(x); }), text = typed_(e.text, 600), general = e.about === 'general', rating = e.about === 'question' && [1, 2, 3, 4, 5].indexOf(e.rating) >= 0 ? e.rating : '', spot = !general && SPOT.test(e.spot || '') ? e.spot : '';
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]{7,39}$/.test(String(e.id)) || !(Number(e.t) > 0) || !general && e.about !== 'question' && e.about !== 'page' || !text && !why.length && !rating) { refused.push(String(e.id)); return; }
+    var row = [new Date(now), String(e.id), email, new Date(Math.min(Number(e.t), now)), e.about, typed_(e.item, 120), typed_(e.name, 160), why.map(function (x) { return FEEDBACK_WHY[x]; }).join(', '), text, typed_(e.page, 160), typed_(e.screen, 20), '', rating, spot];
     if (e.anon !== true) { rows.push(row); return; }
     try { keepUnnamed_(row, now); unnamed.push(String(e.id)); } catch (x) { Logger.log('Feedback not kept: ' + x); refused.push(row[1]); }
   });
@@ -588,7 +591,7 @@ function keepUnnamed_(row, now) {
   var store = PropertiesService.getScriptProperties(), id = 'n' + key_('note ' + row[1]);      // an id of its own, the same each time it's sent: some browsers make ids from the time
   if (Object.keys(store.getProperties()).length > 300) throw new Error('Too many waiting for a teacher to open Feedback.');      // the website keeps it and tries again
   var d = new Date(now + 8 * 3600000), wide = parseInt(row[10], 10);      // Malaysia
-  row = ['', id, '', Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1, 4), row[4], row[4] === 'page' ? row[5].split('#')[0].replace(/^((?:S\d+|run)\/\w+)\/\d+$/, '$1') : row[5].split('#')[0], row[6].replace(/^(Question|Step) \d+( of \d+)?,? ?/, ''), row[7], row[8], row[9], wide ? wide < 760 ? 'Phone' : 'Laptop' : '', ''];
+  row = ['', id, '', Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1, 4), row[4], row[4] === 'page' ? row[5].split('#')[0].replace(/^((?:S\d+|run)\/\w+)\/\d+$/, '$1') : row[5].split('#')[0], row[6].replace(/^(Question|Step) \d+( of \d+)?,? ?/, ''), row[7], row[8], row[9], wide ? wide < 760 ? 'Phone' : 'Laptop' : '', '', row[12], row[4] === 'question' ? row[13] : ''];      // a spot on a page that is different for each student could point to one: only questions are the same for everyone
   store.setProperty(UNNAMED + id, JSON.stringify(row));      // sent twice: the same one
 }
 
@@ -615,7 +618,12 @@ function addFeedback_(rows) {
       var max = sh.getMaxRows(); if (last + add.length > max) sh.insertRowsAfter(max, last + add.length - max + 200);
       sh.getRange(last + 1, 5, add.length, 7).setNumberFormat('@');
       if (!add[0][2]) sh.getRange(last + 1, 4, add.length, 1).setNumberFormat('mmm yyyy');      // without names: only the month is known, and they always come on their own
-      sh.getRange(last + 1, 1, add.length, all).setValues(add);
+      sh.getRange(last + 1, 1, add.length, all).setValues(add.map(function (r) { return r.slice(0, all); }));
+      if (add.some(function (r) { return r[all] || r[all + 1]; })) FEEDBACK_MORE.forEach(function (name, i) {
+        var wide = sh.getLastColumn(), at = sh.getRange(1, 1, 1, wide).getValues()[0].map(function (h) { return String(h).trim(); }).indexOf(name) + 1;
+        if (!at) { at = wide + 1; if (at > sh.getMaxColumns()) sh.insertColumnsAfter(wide, 1); sh.getRange(1, at).setValues([[name]]); }
+        sh.getRange(last + 1, at, add.length, 1).setValues(add.map(function (r) { return [r[all + i] || '']; }));
+      });
       SpreadsheetApp.flush();
     }
   } finally { lock.releaseLock(); }
@@ -842,7 +850,7 @@ function api_feedback() {
   var names = {}; students_(w.cfg).forEach(function (s) { names[s.email] = s.name; });
   return readTab_(FEEDBACK).filter(function (r) { return r['Event ID']; }).map(function (r) {
     var mail = low_(r['Student email']), on = starNow_(String(r['Question or page ID']).split(/[-\/#]/)[0]), star = COSMOS_STARS.filter(function (s) { return s.id === on; })[0];
-    return { id: String(r['Event ID']), star: star ? { id: star.id, t: star.t, n: star.n } : null, who: names[mail] || mail, named: !!mail, t: ms_(r['Sent at']) || 0, about: String(r.About), item: String(r['Question or page ID']), name: String(r['Where, in words']), why: String(r.Reasons), text: String(r['What they said']), page: String(r.Page), screen: String(r.Screen), done: !!r.Done };
+    return { id: String(r['Event ID']), star: star ? { id: star.id, t: star.t, n: star.n } : null, who: names[mail] || mail, named: !!mail, t: ms_(r['Sent at']) || 0, about: String(r.About), item: String(r['Question or page ID']), name: String(r['Where, in words']), why: String(r.Reasons), text: String(r['What they said']), page: String(r.Page), screen: String(r.Screen), rating: Number(r.Difficulty) || 0, spot: SPOT.test(String(r.Spot || '')) ? String(r.Spot) : '', done: !!r.Done };
   }).reverse();
 }
 
