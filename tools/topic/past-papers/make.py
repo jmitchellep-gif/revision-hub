@@ -155,7 +155,7 @@ V = {
     "mathst": md(["Maths skill", "Sub-questions", "Low-scoring (where a figure exists)"], [[k.capitalize(), n, "%s of %d" % (rate(v), lowp(v)[0]) if lowp(v)[0] >= 5 else "too few to say"] for k, n, v in
                  sorted(((m, sum(m in p["maths"] for p in P), [p for p in P if m in p["maths"]]) for m in {m for p in P for m in p["maths"]} - {"none"}), key=lambda r: -r[1])]),
     "qual": md(["Check", "Result"], [["Sub-questions with a second spec point", "%d (rule: only when a third of the marks assess it)" % sum(bool(p["sec"]) for p in P)],
-                                     ["Paper 1P parts tagged to separate-only points", "%d; almost certainly tag slips" % len([p for p in A["1P"] if p["sp"].endswith("P")])]]),
+                                     ["Spec tags corrected after a second check", "%d" % len(json.load(open(os.path.join(ROOT, "data", "exam", "tag-checks.json"), encoding="utf-8"))["changed"])]]),
 }
 for pp in A:
     V["top" + pp[0]] = md(["Spec point", "What it is", "Marks", "Papers (of %d)" % N[pp], "Last seen", "How students did (parts with an examiner figure)"],
