@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electricity Lab, phone layout preview</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="core/labs.css">
+<link rel="stylesheet" href="core/text.css">
+<link rel="stylesheet" href="core/phone.css">
+<link rel="stylesheet" href="core/phone-check.css">
+<style>/* the new Wave basics uses the Radioactivity Lab's wider text */@media (min-width:761px){.main{grid-template-columns:122px minmax(0,1fr) 316px}#rail .tile span{font-size:.92rem !important;line-height:1.08 !important}#rail .tile{min-height:47px !important;gap:1px !important;padding:3px !important}#rail .tile svg{display:block !important;width:18px;height:18px}.xrow{display:grid !important;grid-template-columns:.8fr 1.1fr .8fr;gap:6px}.xrow .xb{white-space:normal !important;min-width:0;padding:4px 5px;line-height:1.15}}@media (max-width:760px){#rail{grid-template-columns:repeat(3,minmax(0,1fr)) !important}#pop .pbox{zoom:1 !important}.stage-bar #playBtn{min-width:0;flex:1 1 112px;padding-left:6px;padding-right:6px}.stage-bar .sb-sp{display:none}.stage-bar #resetBtn{padding-left:9px;padding-right:9px}}.ovbox .tiles.w4 .tile{font-size:.9rem;letter-spacing:-.025em;padding:3px 1px}.wbpic svg{display:block;width:100%;max-width:280px;height:auto;margin:2px auto 8px}</style>
+<style>.wrow .ecbtn.two{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wrow .btn{grid-column:auto!important;width:auto;min-width:0;padding-left:6px;padding-right:6px}.wrow{margin-top:8px}</style>
+<style>@media (min-width:761px) and (max-height:760px){#rail{gap:3px;padding:7px 8px}#rail .tile{padding:2px 3px !important;min-height:0 !important}#rail .tile svg{width:15px !important;height:15px !important}#rail .tile span{line-height:1.02 !important;font-size:.88rem !important}}@media (max-width:760px){.ovbox .tiles.one3 .tile{padding:4px 4px !important;gap:4px !important;font-size:15px !important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 26 26" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2.5L5 15h6.5L10 23.5 21 10.5h-7z" fill="#F0E442" stroke="#F0E442" stroke-width="1.5"/></svg>
+
+      <div class="brandt"><span>Electricity Lab</span>
+        <div class="awdd" id="dblBtn"><button class="awcur" id="awCur" aria-haspopup="true" aria-expanded="false" title="Double Award or Physics"><span id="awLab">Physics</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5L5 6.5 8 3.5"/></svg></button>
+          <div class="awmenu hidden" id="awMenu" role="menu"><button data-aw="dbl" role="menuitemradio" aria-pressed="false">Double Award</button><button data-aw="phys" role="menuitemradio" aria-pressed="true">Physics</button></div></div>
+        <div class="awdd" id="lvDd"><button class="awcur" id="lvCur" aria-haspopup="true" aria-expanded="false" title="Standard or Easier"><span id="lvLab">Standard</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5L5 6.5 8 3.5"/></svg></button>
+          <div class="awmenu hidden" id="lvMenu" role="menu"><button data-lvm="std" role="menuitemradio" aria-pressed="true">Standard</button><button data-lvm="easy" role="menuitemradio" aria-pressed="false">Easier</button><p class="lvnote hidden" id="lvNote">Starts with your next Learn or Check.</p></div></div></div>
+    </div>
+    <a class="tool backstar hidden" id="backStar" href="#"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg><span></span></a>
+    <div class="seg" id="modeSeg" role="group" aria-label="Mode"></div>
+    <button class="tool" id="soundBtn" aria-pressed="true" title="Sound on or off"></button>
+  </header>
+  <main class="main">
+    <nav class="card rail" id="rail" aria-label="Simulations"></nav>
+    <section class="card stage">
+      <div class="stage-bar">
+        <div class="sb-l"><div class="toggles" id="toggles"></div><div class="bartime hidden" id="barTime"></div></div>
+        <span class="sb-sp"></span>
+        <button class="btn primary main" id="playBtn" title="Space bar also does this"></button>
+        <span class="sb-sp"></span>
+        <button class="btn sb-reset" id="resetBtn" title="Reset (R)" aria-label="Reset"><svg viewBox="0 0 16 16"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4"/><path d="M2.5 2.5v3h3"/></svg><span>Reset</span></button>
+        <button class="btn sb-newtab hidden" id="newTabBtn" title="Show in new tab" aria-label="Show in new tab"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5L7.5 8.5"/><path d="M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></button>
+      </div>
+      <div class="donow hidden" id="doNow" aria-live="polite"></div>
+      <div class="canvas-wrap" id="wrap"><canvas id="stage"></canvas><div class="ovctl hidden" id="ovctl"></div><div class="pop hidden" id="pop" role="dialog" aria-live="polite"></div><div class="cpop hidden" id="cpop"></div></div>
+    </section>
+    <aside class="panel" id="panel">
+      <div class="checkbar hidden" id="checkbar"></div>
+      <div class="checkbar learnbar hidden" id="learnbar"></div>
+      <div class="card task hidden" id="task"></div>
+      <div class="card progress hidden" id="progress"></div>
+      <div class="card" id="controlsCard"><div id="controls"></div></div>
+      <div class="card" id="readoutCard"><div class="readouts" id="readouts"></div></div>
+      <div class="card why" id="why"></div>
+    </aside>
+  </main>
+</div>
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
+<script src="../live.js"></script><script src="lab-results.js"></script><script src="../stars.js"></script><script src="lab-map.js"></script>
+<script>
+/* A new demo student starts clean, and the route picked on the website sets Physics or Double Award */
+if(window.COSMOS_LAB){ COSMOS_LAB.fresh('physlabs.electricity.'); COSMOS_LAB.fresh('physlabs.results'); }
+try{ const r = (location.search.match(/[?&]route=(4PH1|4SD0)/) || [])[1] || localStorage.getItem('lk-route'); if(r) localStorage.setItem('physlabs.shared.dbl', JSON.stringify(r === '4SD0')); }catch(e){}
+window.LAB_DEF = {id:'electricity', title:'Electricity Lab', version:1, topic:'electricity', letters:{iv:'I', sp:'P', ce:'C', ts:'T', rub:'U', chf:'A', use:'D', safe:'N'}, starsOf:{}, physicsOnly:['S70', 'S71', 'S72']};
+</script>
+<script src="core/labs.js"></script>
+<script src="core/plot.js"></script>
+<script src="electricity/circuits.js"></script>
+<script src="waves/common.js"></script>
+<script src="core/cards.js"></script>
+<script src="energy/common.js"></script>
+<script src="electricity/bench.js"></script>
+<script src="electricity/current-voltage.js"></script>
+<script src="electricity/series-parallel.js"></script>
+<script src="electricity/charge-energy.js"></script>
+<script src="electricity/ldr-thermistor.js"></script>
+<script src="electricity/charging.js"></script>
+<script src="electricity/charges.js"></script>
+<script src="electricity/static-uses.js"></script>
+<script src="electricity/mains-safety.js"></script>
+<script src="electricity/star-bank.js"></script>
+<script src="core/star-tests.js"></script>
+<script src="core/learned.js"></script>
+<script src="core/phone.js"></script>
+<script src="core/phone-check.js"></script>
+<script>SIMS.find(s => s.id === 'iv').half = function(){ return ['Circuit', this.hand ? 'Table' : 'Graph']; };</script>
+<script src="core/phone-half.js"></script>
+<script src="core/equations.js"></script>
+<script>labStart(['iv', 'ts', 'sp', 'ce', 'safe', 'rub', 'chf', 'use']);</script>
+<script src="../feedback.js"></script><script src="core/feedback-here.js"></script>
+<script src="core/placeholder.js"></script>
+<script src="core/back.js" data-topic="electricity" data-name="Electricity"></script>
+</body>
+</html>

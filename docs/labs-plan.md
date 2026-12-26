@@ -386,3 +386,9 @@ Density (S37), Measuring density (S38), Pressure (S39) and Pressure in liquids a
 - A score of 4 or less: "Go back over it in Learn" is the main button and starts Learn from step 1 (`data-cact="relearn"`).
 - Explore, Learn and Check are written the same way in every lab.
 - Phones: pinning the picture above the sliders was tried and doesn't fit, because most pictures are 530 to 730 px tall. It needs a phone layout with the picture at about half the screen, and the graph or table under a switch.
+
+## Phone layout try-out (26 Dec, preview only)
+
+- `sims/electricity-lab-phone-preview.html` with `core/phone-half.js`; `sims/phone-compare.html` shows it beside the present page. Only Current and voltage uses it (`half` names its two pictures). The live labs don't load it.
+- The picture takes half the screen and stays at the top, with a switch between circuit and graph (or table). The sliders, then the readings, sit under it. The sections are one row that slides. In Learn and Check the task shows above the picture once its panel is scrolled away.
+- Fresh review: better than the present page; its three main points are corrected. Not tried on a real phone. Waiting for John before it is copied to other sections.
