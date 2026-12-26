@@ -329,7 +329,7 @@
     "white dwarf"
    ],
    "IG-PH-2P-1906-R-Q4": [
-    "nebula",
+    "nebula collapses",
     "protostar",
     "main sequence",
     "red giant",
@@ -345,7 +345,7 @@
   },
   "slips": [
    [
-    "Supernova, neutron star or black hole",
+    "Supernova, neutron star or black hole, for a star like the Sun",
     "Those are for stars much more massive than the Sun"
    ],
    [
@@ -403,8 +403,8 @@
   },
   "slips": [
    [
-    "It ends as a white dwarf",
-    "That is a star like the Sun"
+    "White dwarf, for a much more massive star",
+    "Only a star like the Sun ends as a white dwarf"
    ]
   ]
  },
@@ -645,7 +645,7 @@
     "the further the galaxy, the greater the red-shift",
     "the further away, the faster the galaxy moves away",
     "implies expansion",
-    "expansion from a single point"
+    "11:single point"
    ],
    "IG-PH-2P-2301-Q8b": [
     null,
@@ -666,7 +666,7 @@
     null
    ],
    "IG-PH-2P-2306-R-Q8cii": [
-    "nearby galaxies show smaller {red-shift",
+    "nearby galaxies show smaller",
     "nearby galaxies are travelling slower than further galaxies",
     "universe is expanding",
     "single point"
@@ -1468,7 +1468,7 @@
     "mass found on a balance",
     "finding temperature change",
     "time measured on timer",
-    "voltmeter reading $\\times$ ammeter reading $\\times$ time",
+    "energy supplied = voltmeter reading",
     "after heater switched off for maximum temperature",
     "rearrangement of formula"
    ],
@@ -2265,7 +2265,7 @@
    ],
    "IG-PH-1P-2111-Q12d": [
     "good absorbers",
-    "absorbers of radiation"
+    "of radiation"
    ],
    "IG-PH-1P-2406-Q3d": [
     "good absorber",

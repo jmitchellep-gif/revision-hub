@@ -28,3 +28,7 @@ Open: `mockups/frame/?as=leo` (or `sam`, `chloe`, `maya`, `ella`).
 ## The Map inside the frame
 
 From 901 px of page width the galaxy fills the page and the side panel is hidden until a topic, key idea, core skill group, "3 to review" or "All topics" is chosen (John, 26 Dec). Empty sky or Esc closes it. "All topics" (the plain list) is ours, added by `mapButton()` in `frame.js`. The Map's own files are unchanged; the layout is in `inside.css`.
+
+## Behind a pop-up
+
+The quiet background is one rule at the end of `../lightkeeper/tokens.css` (copy for the simulations, which don't load it: `../lightkeeper/sims/core/quiet.css`). The frame quietens the menu, and a page a menu pop-up is shown over, with the class `dim`; it also sets `fr-quiet` on that page so a simulation holds still.

@@ -36,7 +36,7 @@ const CHF_CARDS = [
   ['Testing for charge', '', '', '<p>Two objects <b>repel</b>: both are charged, with the <b>same</b> type of charge.</p><p>Two objects <b>attract</b>: they have unlike charges, or <b>one is uncharged</b>.</p><p>So only <b>repulsion</b> proves that both objects are charged.</p>', 'Find two ways to make the ball attract.', ['chg']]];
 
 eSec({
-  id:'chf', name:'Forces between charges', icon:'chf', phys:true, grp:'Static',
+  id:'chf', half:true, name:'Forces between charges', icon:'chf', phys:true, grp:'Static',
   base:{view:'ball', r:-1, b:-1, d:20, lf:0, tch:'off', ew:'off', mask:'', g:''},
   units:{d:v => v + ' cm'},
   cards:CHF_CARDS.map(c => [c[0], c[1], c[2] + eNbS2(c[3]), eNbS2(c[4]), c[5]]),

@@ -10,6 +10,8 @@ John, 26 Dec: some topics "a student needs to know very, very well", others "don
 
 **How it was sorted:** `tools/student/plan-trial/groups.js`, released papers only. **Trial:** `compare-groups.js` in the same folder. First-group ideas known well by 25 May, agreed rules then three groups: 1 h a week 7 and 12, 2 h 9 and 17, Double Award 1 h 7 and 12, 2 h 9 and 15. Easier marks barely change (43% and 43%, 48% and 52%, 45% and 48%).
 
+**The live planner** (70ef111, 26 Dec, weak student, 6 runs, now with weak points recorded): first-group ideas known well, then ideas covered. Double Award 1 h 12 of 18 and 16, 2 h 10 of 18 and 35. Separate physics 1 h 12 of 22 and 16, 2 h 11 of 22 and 34. At 2 h the trial rules give 15 and 26, and 17 and 23, because they spend more time on quizzes and open fewer second-group ideas. Average knowledge of the first group is 67 to 69% against 74 to 75%, close to the 70% line, and the easier marks are the same (55% and 51%). Coming back sooner, holding back second-group ideas, or always starting with a lesson didn't help.
+
 **November 2025 papers (added to the site 26 Dec, after John was sent the lists):** counting them too would move only ideas sitting on a cut-off: Stopping distances up to Worth a go on both lists, and Fission down to Leave until last for Double Award. The lists below are the ones John agreed; `groups.js` now prints the newer count.
 
 ## Double Award (Paper 1P only)

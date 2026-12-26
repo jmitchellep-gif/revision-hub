@@ -41,7 +41,7 @@ const RUB_CARDS = [
   ['Example', '', '', '<p>A cloth and a rod are uncharged. Rubbing moves 6 electrons from the cloth to the rod.</p><p>The rod has 6 extra electrons, so it is <b>negative</b>.</p><p>The cloth has 6 more protons than electrons, so it is <b>positive</b>, with a charge of the <b>same size</b>.</p>', 'Rub acetate. Which way do the electrons move?', ['rod', 'set']]];
 
 eSec({
-  id:'rub', name:'Charging by friction', icon:'rub', phys:true, grp:'Static', backTo:'Back to the readings',
+  id:'rub', half(){ return ['Rod', this.view === 'met' ? 'Readings' : this.view === 'pap' ? 'Paper' : 'Charges']; }, name:'Charging by friction', icon:'rub', phys:true, grp:'Static', backTo:'Back to the readings',
   base:{m:'poly', view:'el', n:0, mask:''},
   units:{n:v => String(v)},
   cards:RUB_CARDS.map(c => [c[0], c[1], c[2] + eNbS2(c[3]), eNbS2(c[4]), c[5]]),

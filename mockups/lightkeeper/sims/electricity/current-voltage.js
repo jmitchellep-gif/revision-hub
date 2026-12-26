@@ -30,7 +30,7 @@ const IV_CARDS = [
   ['The investigation', '', '', '<p>Change the voltage in steps. Record the current and the voltage each time. Then reverse the supply for negative values.</p><p><b>Switch off between readings</b> so the component does not heat up. Repeat each reading and find the mean.</p>', 'Take at least 5 readings, then turn on Best-fit line.', ['sup', 'rd']],
   ['Example', 'V = I × R', '', '<p>A lamp has a voltage of 6.0 V across it and a current of 0.25 A. Find its resistance.</p>' + eW('6.0 = 0.25 × R|R = 6.0 ÷ 0.25|R = 24 Ω') + '<p>For a curve, use the two values at <b>one point</b>.</p>', 'Choose Resistor. Work out one resistance.', ['comp', 'sup']]];
 SIMS.push({
-  id:'iv', name:'Current and voltage', grp:'Circuits', icon:'iv', noPlay:true,
+  id:'iv', half(){ return ['Circuit', this.hand ? 'Table' : 'Graph']; }, name:'Current and voltage', grp:'Circuits', icon:'iv', noPlay:true,
   init(){ this.hand = false; this.comp = 'resistor'; this.R = 20; this.num = true; this.fit = false; this.fresh(); },
   fresh(){ this.S = 0; this.pts = []; this.plot = this.was = null; this.given = this.marked = false; },
   reset(){ if(this.plot){ const P = this.plot; P.at = P.at.map(a => P.pickOdd != null ? a : null); P.bad = []; P.odd = null; P.cur = 0; P.done = false; P.msg = ''; return; } this.fresh(); this.fit = false; this.card = null; this.autoCard = null; },

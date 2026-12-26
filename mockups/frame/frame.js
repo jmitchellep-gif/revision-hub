@@ -115,7 +115,9 @@
   function dim(f) { if (f === shown) { look(f); paint(); if (f === work) wayBack(); else mapButton(); } if (f === dash && R.classList.contains('over') && !pop(win(dash).document) && !win(dash).document.body.classList.contains('lt-open')) unover(); }
   /** The pop-up open on a page, if there is one. */
   function pop(d) { return [].filter.call(d.querySelectorAll('.veil,.lkp-veil,dialog[open],[role=dialog]:not(#gview,#cview)'), function (x) { return x.offsetWidth && getComputedStyle(x).visibility !== 'hidden' && getComputedStyle(x).pointerEvents !== 'none'; })[0]; }
-  function look(f) { var w = win(f); R.classList.toggle('dim', !!(w && w.document.body && pop(w.document))); }
+  /* a simulation behind one of the dashboard's pop-ups holds still */
+  new MutationObserver(function () { var w = win(work), H = w && w.document && w.document.documentElement; if (H) H.classList.toggle('fr-quiet', R.classList.contains('over') && R.classList.contains('dim')); }).observe(R, { attributes: true, attributeFilter: ['class'] });
+  function look(f) { if (R.classList.contains('over')) f = dash; var w = win(f); R.classList.toggle('dim', !!(w && w.document.body && pop(w.document))); }
   /** Show one of the dashboard's own pop-ups or its tools over the page that is open, without leaving that page. */
   function over() { if (shown === dash) return; R.classList.add('over'); win(dash).document.documentElement.classList.add('fr-over'); dash.hidden = false; }
   function unover() { if (!R.classList.contains('over')) return; var D = win(dash); if (D.document.body.classList.contains('lt-open')) D.LKT.close(); R.classList.remove('over'); win(dash).document.documentElement.classList.remove('fr-over'); dash.hidden = shown !== dash; if (shown !== dash) look(shown); }
@@ -152,5 +154,5 @@
   addEventListener('popstate', function (e) { var p = here(); from = (e.state || {}).from || 'map'; origin = (e.state || {}).origin || null; if (p === 'home') story(false); else if (/home-7\.html/.test(p)) story(true); if (p !== at) show(p); });
 
   story();
-  fetch('inside.css').then(function (r) { return r.text(); }).then(function (t) { css = t; var p = here(); from = (history.state || {}).from || 'map'; origin = (history.state || {}).origin || null; if (p[0] !== '~') hunt(dash); at = ''; show(p); });
+  fetch('inside.css').then(function (r) { return r.text(); }).then(function (t) { css = t; if (!story() && /home-7\.html/.test(here())) history.replaceState(null, '', '#home'); var p = here(); from = (history.state || {}).from || 'map'; origin = (history.state || {}).origin || null; if (p[0] !== '~') hunt(dash); at = ''; show(p); });
 })();
