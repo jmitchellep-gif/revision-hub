@@ -243,7 +243,7 @@ window.GalaxyMap = (function () {
     var set = function (m) { sy.classList.toggle('sm', m > 0); n.classList.toggle('wrap', m > 1); n.style.width = ''; if (m > 1) n.style.width = Math.ceil(Math.max(w0, n.getBoundingClientRect().width / 2 + 24)) + 'px'; };
     /* one line, one line a little smaller, then two lines; each tried in place first, then moved as little as it takes */
     [0, 1, 2].some(function (m) { set(m); var R = n.getBoundingClientRect(), dw = Math.max(0, R.width - w0), dh = Math.max(0, R.height - h0);
-      for (var dy = -dh - 60; dy <= 60; dy += 6) for (var dx = -dw - 96; dx <= 96; dx += 6) {
+      for (var dy = -dh - 108; dy <= 108; dy += 6) for (var dx = -dw - 144; dx <= 144; dx += 6) {
         var c = cost({ left: R.left, right: R.right, top: R.top + dy, bottom: R.bottom + dy }, dx), d = Math.hypot(Math.max(0, -dx - dw, dx), Math.max(0, -dy - dh, dy)), sc = c * 1000 + d + m * 30;
         if (!best || sc < best[0]) best = [sc, dx, dy, m]; }
       return best[0] < 1000; });
