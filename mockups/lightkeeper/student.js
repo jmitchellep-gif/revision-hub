@@ -112,16 +112,21 @@ if(S){
     row(s.id,first,"Star check",5,5);rv.forEach((d,i)=>row(s.id,first-d,"Star check",i%2?5:4,5))}});
   API.results=R}
 
- /* rocket parts are built by doing the setup tasks for real (each page calls LK_STUDENT.used(key) at the moment it is done), or found in
-    what the student has saved: a profile target, every star rated, a lab check, a Star check, an exam question, a core skill result */
- const USE_PART={target:"1",board:"2",rated:"3",spec:"4",eq:"5",calc:"6",arm:"7",dates:"8",sim:"9",exam:"10",check:"11",skill:"12",spot:"13",scope:"14",times:"15"};
- const FOUND=(()=>{const f=[];try{const pr=getJ("lk-profile",{}),rt=getJ("lk-rate5",{});if(pr.target)f.push("1");if(pr.board&&get("lk-route"))f.push("2");if(window.LK_STARS&&LK_STARS.length&&LK_STARS.every(x=>rt[x.id]))f.push("3");
-  Object.keys(localStorage).filter(k=>/^lk-.+-results$/.test(k)).forEach(k=>{const rows=getJ(k,[]);if(!Array.isArray(rows)||!rows.length)return;if(k==="lk-skills-results")f.push("12");
-   rows.forEach(r=>{if(r.kind==="Lab check")f.push("9");if(r.kind==="Star check"||r.kind==="Lab check")f.push("11");if(r.kind==="Exam question")f.push("10")})})}catch(e){}return f})();
- /* the rocket's learning parts agree with what this student has done: every star rated (3), a lab tried (9), an exam question marked (10),
-    a Star check taken, so a star lit (11), a core skill started (12). Labs and exam questions as in LABBEST and exam below. */
- const DID=[S.rated&&"3",{discovering:1,halfway:1,ready:1}[ID]&&"9",{evidence:1,discovering:1,halfway:1,ready:1}[ID]&&"10",c.lit>0&&"11",(S.mk.some(m=>m>0)||/[1-3]/.test(S.core||""))&&"12"].filter(Boolean);
- API.rocket=API.launched?{p:ALLPARTS,lit:Math.max(c.lit,15)}:{p:[...new Set(S.parts.concat(MOD.parts||[],FOUND,DID))],lit:c.lit};
+ /* rocket parts (John, 26 Dec): one task builds one part, the first time it is done. The list is rocket-parts.js (LK_PARTS);
+    the same key to part pairs are kept here for pages that don't load it. A page calls LK_STUDENT.used(key) when its task is done,
+    or the work is found in what the student has saved. Opening a page never builds a part. */
+ const USE_PART=window.LK_PARTS?Object.fromEntries(LK_PARTS.map(k=>[k.key,k.id])):{profile:"10",rate1:"7",learn:"8",star:"2",skill:"1",exam:"3",flash:"9",blurt:"13",long:"15",fix:"12",diag:"14",rateall:"4",main:"5",marks30:"6",paper:"11"};
+ const FOUND=(()=>{const f=[];try{const pr=getJ("lk-profile",{}),rt=getJ("lk-rate5",{}),ST=window.LK_STARS||[];if(pr.target)f.push("profile");
+  if(ST.length&&ST.every(x=>rt[x.id]))f.push("rateall");if([1,2,3,4,5,6,7,8].some(t=>{const a=ST.filter(x=>x.t===t);return a.length&&a.every(x=>rt[x.id])}))f.push("rate1");
+  let marks=0;Object.keys(localStorage).filter(k=>/^lk-.+-results$/.test(k)).forEach(k=>{const rows=getJ(k,[]);if(!Array.isArray(rows)||!rows.length)return;if(k==="lk-skills-results")f.push("skill");
+   rows.forEach(r=>{if((r.kind==="Star check"||r.kind==="Lab check")&&r.got>0)f.push("star");if((r.kind==="Star check"||r.kind==="Lab check")&&r.of===10&&r.got>=9)f.push("main");
+    if(r.kind==="Exam question"){f.push("exam");marks+=+r.got||0;if(r.of>=5)f.push("long")}if(r.kind==="Topic review")f.push("paper")})});if(marks>=30)f.push("marks30")}catch(e){}return f.map(k=>USE_PART[k])})();
+ /* the made-up students' parts agree with what each has done (stars, ratings, labs and exam work as in LABBEST and exam below):
+    Ella 4, Chloe 13 (no mind map and blurt, no topic review yet, so the demo can finish her rocket), Leo and Maya launched */
+ const ON=(...ids)=>ids.includes(ID),LATER=ON("discovering","halfway","ready");
+ const DID=Object.entries({profile:!!S.target,rate1:S.rated,learn:LATER||ON("evidence"),star:c.lit>0,skill:S.mk.some(m=>m>0)||/[1-3]/.test(S.core||""),exam:LATER||ON("evidence"),
+  flash:LATER,blurt:ON("halfway","ready"),long:LATER,fix:LATER,diag:LATER,rateall:S.rated,main:/[3fF]/.test(S.stars.join("")),marks30:LATER,paper:ON("halfway","ready")}).filter(e=>e[1]).map(e=>USE_PART[e[0]]);
+ API.rocket=API.launched?{p:ALLPARTS,lit:Math.max(c.lit,15)}:{p:[...new Set((MOD.parts||[]).concat(FOUND,DID))].filter(Boolean),lit:c.lit};
  API.addPart=id=>{(MOD.parts=MOD.parts||[]).includes(id)||MOD.parts.push(id);saveMod()};
  API.used=k=>{const id=USE_PART[k];if(id)API.addPart(id)};
  API.setLaunched=()=>{MOD.launched=true;saveMod()};

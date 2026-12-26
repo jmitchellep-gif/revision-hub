@@ -1,4 +1,4 @@
-/* How it works (dashboard.html#how, from the student menu; #how/grades opens at the grades): the marks and dates that decide what a student sees (John, 24 Dec).
+/* Marks and grades, one part of About (dashboard.html#how; about.js draws the page round it; #how/grades opens at the grades): the marks and dates that decide what a student sees (John, 24 Dec).
    Every number comes from RULES in star-rules.js or from the dashboard, so the page can't disagree with what the site does. A suggested rule John hasn't
    agreed yet is left out: how far exam marks can take a key idea. */
 window.HowItWorks = (function () {
@@ -14,9 +14,9 @@ window.HowItWorks = (function () {
   }
   function gap(d) { var x = d >= 365 ? [d / 365, 'year'] : d >= 30 ? [d / 30, 'month'] : d >= 7 ? [d / 7, 'week'] : [d, 'day'], n = Math.round(x[0]); return n + ' ' + x[1] + (n === 1 ? '' : 's'); }
   function list(title, l, ic) { return '<div class="h-ct"><h3>' + title + '</h3><ul>' + l.map(function (x) { return '<li>' + I(ic) + '<span>' + x + '</span></li>'; }).join('') + '</ul></div>'; }
-  function page() {
+  function body() {
     var started = Art.stage({ stage: 1 }), strong = Art.stage({ stage: 3 }), due = Art.stage({ stage: 3, fading: true }), g = R.graded;
-    return '<main class="dsh h-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1 tabindex="-1">How it works</h1></div></div><div class="h-two">' +
+    return '<div class="h-two">' +
       '<section class="h-card"><h2>Key ideas</h2>' +
         '<h3>Check<span>' + R.check + ' questions, in a simulation or a quiz</span></h3>' + check(R.check, from(R.check, R.open), from(R.check, R.strong), started, strong) +
         '<h3>Diagnostic test<span>optional, skip it at any time; all ' + R.diagnostic.each + ' right on a key idea makes it strong, first review after a week or more; any wrong and it stays as it was</span></h3>' +
@@ -30,9 +30,9 @@ window.HowItWorks = (function () {
         '<h3>Exam time</h3><p>' + R.paper.mins + ' minutes for ' + R.paper.marks + ' marks, plus ' + (S.extra() ? 'your ' + S.extra() + '%' : 'any') + ' extra time' + '</p>' +
         '<h3>Exam questions on Home</h3><p>A bar appears from ' + Dash.NEED + ' marks.</p>' +
         '<h3>Reasons for lost marks</h3><p>Knowledge: Home suggests learning that key idea. Application: Home suggests different exam questions on it, from the next day. Exam technique, three times in four weeks: Home suggests an Exam technique lesson. Your marks don’t change.</p>' +
-        '<h3>Core skills in a session</h3><p>A session of an hour on any topic includes one core skill: one due for review, then your lowest quiz, then one with no quiz yet.</p></section></div></main>';
+        '<h3>Core skills in a session</h3><p>A session of an hour on any topic includes one core skill: one due for review, then your lowest quiz, then one with no quiz yet.</p></section></div>';
   }
   /** Bring one part into view on a phone, where the two are one above the other. */
   function show(part) { var e = document.getElementById('how-' + part); if (!e) return; if (innerWidth <= 900) e.scrollIntoView(); e.querySelector('h2').focus({ preventScroll: true }); }
-  return { page: page, show: show };
+  return { body: body, show: show };
 })();

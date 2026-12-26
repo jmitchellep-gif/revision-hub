@@ -110,6 +110,7 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --rk-steel:#cfd8e6;       /* a built part */
  --scaf:#e0a53c;           /* scaffolding: a part being built (always with the hatched icon) */
  --worklight:#fff2c0;
+ --rk-fuel:#56B4E9;        /* fuel in the booster tanks (John, 26 Dec: the first star brings the tank, every star fills it) */
  --brass1:#e9c77b; --brass2:#a87a2c; --brass3:#c89b48; --brass-hi:#fff6d8; --brass-lo:#7a5418; --brass-ink:#2a1a05;
 }
 :root{
@@ -557,7 +558,7 @@ ul.big .d2{display:block}
 .dash .bar .menu{color:var(--lt-ink)}
 
 /* Home */
-.dash body.p-home,.dash body.p-results,.dash body.p-map,.dash body.p-exams,.dash body.p-plan,.dash body.p-how,.dash body.p-resources{background:var(--dash-veil),url(https://jmitchellep-gif.github.io/revision-hub/mockups/student/img/dash-sky.webp) center/cover fixed var(--dash-night)}
+.dash body.p-home,.dash body.p-results,.dash body.p-map,.dash body.p-exams,.dash body.p-plan,.dash body.p-how,.dash body.p-about,.dash body.p-resources{background:var(--dash-veil),url(https://jmitchellep-gif.github.io/revision-hub/mockups/student/img/dash-sky.webp) center/cover fixed var(--dash-night)}
 .dsh{min-height:calc(100vh - var(--bar));padding:9px 48px;display:flex;flex-direction:column;gap:8px;color:var(--dash-ink);font-size:16px;line-height:23px;max-width:1600px;margin:auto}
 .dsh button{min-height:48px}.dsh h1,.dsh h2{font-weight:800}
 .dsh .ic{width:20px;height:20px}
@@ -631,7 +632,7 @@ button.d-stop:hover b{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1240px) and (min-width:1101px){.dsh{padding-left:32px;padding-right:32px}.dash .bar{padding:0 22px;gap:9px}.dash .nav a{padding:0 7px}.dash .nav{gap:0}}
 
 /* the menu button, and phones */
-@media(max-width:1100px){.dash .bar .nav{display:none}.dash .bar .more{display:flex}.dash .bar .tl2{display:none}.menu .navtools{display:flex}.dash :is(.p-home,.p-results,.p-map,.p-exams,.p-plan,.p-how,.p-resources,.p-school) .fbend .quiet{color:var(--dash-bar-ink)}.dash :is(.p-home,.p-results,.p-map,.p-exams,.p-plan,.p-how,.p-resources) .fbend .quiet:hover{background:var(--dash-bar-on)}.dsh{padding-left:24px;padding-right:24px}}
+@media(max-width:1100px){.dash .bar .nav{display:none}.dash .bar .more{display:flex}.dash .bar .tl2{display:none}.menu .navtools{display:flex}.dash :is(.p-home,.p-results,.p-map,.p-exams,.p-plan,.p-how,.p-about,.p-resources,.p-school) .fbend .quiet{color:var(--dash-bar-ink)}.dash :is(.p-home,.p-results,.p-map,.p-exams,.p-plan,.p-how,.p-about,.p-resources) .fbend .quiet:hover{background:var(--dash-bar-on)}.dsh{padding-left:24px;padding-right:24px}}
 @media(max-width:900px){
 .dash body{--bar:56px}.dash .bar{padding:0 14px}.dash .brand{font-size:23px}.wn{display:none}.dash .me{gap:0}.h-sv{min-width:0}.sty{padding:0 4px;gap:6px}.dash .bar .menu{width:min(360px,100vw - 28px)}.menu:has(.navtools){display:grid;grid-template-columns:1fr 1fr}
 .dsh{padding:12px 14px;gap:9px;min-height:0}.d-ses{padding:12px}.d-sh{flex-wrap:wrap;gap:7px}.d-sh h1{flex-basis:100%;font-size:27px;line-height:33px}.d-seg{flex:1 0 100%}.d-seg button{flex:1;min-width:0;padding:0 7px}.edt{padding:0 6px}
@@ -738,7 +739,7 @@ button.t-bx{position:relative}button.t-bx:hover{outline:2px solid var(--dash-ink
 @media(max-width:900px){.p-home{height:auto;min-height:100vh;overflow:auto}.t-two,.t-low{grid-template-columns:minmax(0,1fr)}.t-pan .t-key{flex-wrap:wrap}}
 @media(max-width:760px){.t-pan .t-pts{grid-auto-flow:row;grid-template-rows:none}.t-ph{flex-wrap:wrap}.t-pt,.t-sk .t-pt{grid-template-columns:130px 62px minmax(0,1fr)}.t-ex{overflow-x:auto}}
 /* phones: the classes get a row of their own under the name and buttons */
-@media(max-width:760px){.dash .bar{height:auto;flex-wrap:wrap;padding:4px 8px 6px}.dash .bar nav.nav{display:flex;order:3;flex:1 0 100%}.dash .bar .nav a{flex:none;min-height:44px}.dash .me a.who,.dash .me .who{padding:0 6px}}
+@media(max-width:760px){.dash .bar{height:auto;flex-wrap:wrap;padding:4px 8px 6px}.dash .bar nav.nav{display:flex;order:3;flex:1 0 100%}.dash .bar .nav a{flex:none;min-height:44px}.dash .me{gap:0}.dash .bar .me a.who,.dash .bar .me .who{padding:0 5px;font-size:15px;font-stretch:88%}}
 @media(max-width:760px){.pop.t-wd{max-width:calc(100vw - 24px);min-width:0}.t-fx,.t-fx:has(>:nth-child(6):last-child){grid-template-columns:1fr 1fr;gap:8px 14px;padding:10px 12px}.t-ls,.t-ls tbody,.t-ls thead{display:block}.t-ls tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;border-top:1px solid var(--lt-line)}.t-ls thead tr:first-child{display:none}.t-ls thead tr{border:0;align-items:end}.t-ls tr>*{border:0;padding:4px 2px;height:auto!important}.t-ls tr>:first-child{grid-column:span 2}.t-ls tr>:nth-child(n+4){align-self:stretch;min-height:32px;text-align:left;padding-left:6px!important}.t-ls thead th{white-space:normal;font-stretch:80%}.t-ls thead tr>:nth-child(n+4){display:flex;align-items:flex-end}.t-ls tbody th{min-width:0}.t-ls .t-bx{width:72px}.t-rz{width:auto;margin:0}.t-rz i{max-width:44px}.t-wo{display:none}.t-po{display:inline}}
 
 /* What the hub adds to the teacher pages: messages, and the Feedback page */
@@ -866,7 +867,7 @@ var TeacherSource = (function () {
   return {
     classes: classes, student: student, taught: taught, pages: { feedback: feedback },
     /** Extra buttons for the top bar. s = the student whose page is open. */
-    extra: function (s) { return (s && ALL.url ? '<a class="who" target="_top" href="' + esc(ALL.url + (ALL.url.indexOf('?') < 0 ? '?' : '&') + 'student=' + encodeURIComponent(s.id)) + '">Open their website</a>' : '') + (s ? '' : '<a class="who" href="#feedback"' + (location.hash === '#feedback' ? ' aria-current="page"' : '') + '>Feedback</a>'); }
+    extra: function (s) { return (s && ALL.url ? '<a class="who" target="_top" href="' + esc(ALL.url + (ALL.url.indexOf('?') < 0 ? '?' : '&') + 'student=' + encodeURIComponent(s.id)) + '">Open their website</a>' : '') + (s ? '' : '<a class="who" href="#feedback"' + (location.hash === '#feedback' ? ' aria-current="page"' : '') + '>Feedback</a><a class="who" target="_blank" rel="noopener" href="' + esc(new URL('../mockups/student/dashboard.html#about/teachers', ALL.site).href) + '">About</a>'); }
   };
 })();
 /* The teacher pages: a class (#11B) and one student (#11B/11b-dina), from ChatGPT's draft (design-collaboration/briefs/teacher-dashboard-chatgpt-draft.html).

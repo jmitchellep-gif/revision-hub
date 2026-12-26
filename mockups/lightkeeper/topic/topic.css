@@ -716,7 +716,12 @@ svg.flip{transform:scaleX(-1)}
 .qsplit .dfig.qfig:not(.slotfig) img{max-width:calc(100% - 30px) !important;margin-inline:6px}
 /* story off: no list of stars beside the questions (the student dashboard's Map does that job) */
 body.nonav .wrap{grid-template-columns:minmax(0,1fr);max-width:1240px}body.nonav .wrap>#nav{display:none}
-/* a calculation's answer mark waits for a final answer the scheme accepts, or for "I think I'm right" */
-.ms li.lockd .tick{opacity:.45;cursor:not-allowed}.ms .claim{margin-top:8px;min-height:48px}
+/* a calculation's answer mark waits for a final answer the scheme accepts, or, where the scheme carries an error forward, for "I carried an error forward" */
+.ms li.lockd .tick{opacity:.45;cursor:not-allowed}.ms .claim{margin-top:8px;min-height:48px;max-width:100%;white-space:normal;text-align:left}
 /* no mark scheme while a paper is sat (topic-views.js schemeHeld) */
 body.scheme-held #nav a[href="#scheme"]{display:none}
+/* "Come back to this" (lk-flags): a flag toggle beside the score, solid navy with a filled flag when on */
+.btn.flagb{width:48px;min-width:48px;height:48px;padding:0;flex:none}.btn.flagb svg{width:22px;height:22px}
+.mfoot .score + .flagb{margin-left:auto}
+.flagrow{margin:10px 0 0;display:flex;justify-content:flex-end}
+.btn.flagb[aria-pressed=true]{background:var(--sel);border-color:var(--sel-edge);color:var(--ink)}.btn.flagb[aria-pressed=true] svg path{fill:currentColor}

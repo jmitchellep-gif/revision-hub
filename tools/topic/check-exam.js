@@ -89,13 +89,14 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
           const ticks = await page.$$eval("[data-tick]:not([disabled])", bs => bs.map(b => b.dataset.tick));
           for (const k of ticks) await page.click(`[data-tick="${k}"]`);
           if (!(await page.$("[data-tick][disabled]"))) bad(`${w}px: answer mark not held back after a wrong final answer (${calc.id})`);
-          if (!(await page.$("[data-claim]"))) bad(`${w}px: no "I think I'm right" after a wrong final answer`);
+          // John, 26 Dec: working marks only; an error carried forward (ans.ecf) is the student's to claim
+          if (!!(await page.$("[data-claim]")) !== !!calc.ans.ecf) bad(`${w}px: carried-forward button ${calc.ans.ecf ? "missing" : "shown"} after a wrong final answer (${calc.id})`);
           await over("answer mark held"); await shot("5-calc-held");
-          await page.click("[data-claim]"); await page.waitForTimeout(150);
+          if (calc.ans.ecf) { await page.click("[data-claim]"); await page.waitForTimeout(150); }
           const last = await page.$$eval("[data-tick]", bs => bs.filter(b => !b.disabled && b.getAttribute("aria-pressed") === "false").map(b => b.dataset.tick));
           for (const k of last) await page.click(`[data-tick="${k}"]`);
           await page.click("[data-done]"); await page.waitForTimeout(150);
-          if (!(await page.$("[data-fix]"))) bad(`${w}px: Done after "I think I'm right" didn't finish marking`);
+          if (!(await page.$("[data-fix]"))) bad(`${w}px: Done after a wrong final answer didn't finish marking`);
         }
       }
       // nothing typed, marks ticked: asks once whether it was answered on paper
@@ -103,6 +104,7 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
       await page.click("[data-commit]"); await page.waitForTimeout(200);
       const t0 = await page.$("[data-tick]:not([disabled])"); if (t0) await t0.click();
       await page.click("[data-done]"); await page.waitForTimeout(150);
+      if (!(await page.$("[data-tick][disabled]"))) bad(`${w}px: the answer mark isn't held back when no final answer is typed`);
       if (!(await page.$(".sure"))) bad(`${w}px: marks for a blank answer didn't ask "Did you answer on paper?"`);
       else { await over("on paper?"); await shot("5-calc-paper"); await page.click("[data-sure]"); await page.waitForTimeout(150); if (!(await page.$("[data-fix]"))) bad(`${w}px: "Yes, on paper" didn't finish marking`); }
       {

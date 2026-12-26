@@ -1,0 +1,21 @@
+/* Practicals (practicals.js): light cards like How it works (how.css), with the strip and rows of Exams (results.css, exams.css). Colours in tokens.css. */
+.pr-pg{gap:10px}.pr-pg .h-card{padding:16px 22px 18px;flex:none}.pr-pg .h-card h2{font-size:24px;line-height:30px;margin-bottom:8px}.pr-pg .h-card h3{font:800 19px/25px var(--font-body);margin:0 0 6px}
+.pr-go{display:flex;gap:6px}.pr-b{padding:0 18px!important}
+.pr-ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 56px}.pr-n2{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-n1{grid-template-columns:minmax(0,760px)}
+.pr-m{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:10px;align-content:start}.pr-m{position:relative}.pr-m+.pr-m:before{content:"";position:absolute;left:-28px;top:0;bottom:0;border-left:1px solid var(--lt-line)}
+.pr-m>svg{width:100%;height:auto;max-height:200px;align-self:end}.pr-m ol{list-style:decimal;margin:0;padding-left:22px;display:grid;gap:7px;align-content:start}.pr-m li{padding-left:3px}
+.h-card .pr-eq{font-weight:800;white-space:nowrap;text-wrap:nowrap;color:var(--lt-main);font-size:18px;line-height:26px}.pr-also{background:var(--lt-mist);border-radius:10px;padding:10px 14px}
+.pr-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pr-res{display:flex;gap:30px;align-items:center;margin:12px 0 16px;background:var(--lt-mist);border-radius:10px;padding:12px 18px}
+.pr-res table{border-collapse:collapse}.pr-res th{text-align:left;font-size:16px;color:var(--lt-soft);white-space:nowrap;padding:0 0 4px}.pr-res td{border-top:1px solid var(--lt-line);padding:4px 0;white-space:nowrap}.pr-res small{font-size:16px;margin-left:10px;color:var(--lt-soft)}.pr-odd b{text-decoration:line-through;text-decoration-thickness:2px}
+.pr-pg .work{display:grid;grid-template-columns:max-content max-content 1fr;gap:3px 9px;white-space:nowrap;font-size:18px;line-height:26px}
+.pr-v{margin-bottom:10px}.pr-bt{list-style:disc;padding-left:20px;margin:0;display:grid;gap:6px}
+.pr-x{list-style:none;margin:0;padding:0;display:grid;gap:12px}.pr-x p{position:relative;padding-left:28px}.pr-x svg{position:absolute;left:0;top:4px;width:17px;height:17px}.pr-x .no{color:var(--lt-soft)}
+.pr-hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}.pr-hd h2{margin:0!important}.pr-hd .gold{display:inline-flex;align-items:center;white-space:nowrap}
+.pr-q{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}.pr-q li{border-top:1px solid var(--lt-line)}
+.pr-sk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid var(--lt-line);padding-top:14px}.pr-sk h3{margin:0 10px 0 0!important}.pr-sk a{display:flex;align-items:center;min-height:48px;padding:5px 14px;border-radius:10px;background:var(--dash-know);color:var(--dash-know-head);font-weight:800}.pr-sk a:hover{background:var(--dash-know-hover)}
+.pr-l .rs-t{grid-template-columns:170px minmax(0,1fr)}.pr-l .rs-t:first-child{border-top:0}.pr-l h2{display:flex;align-items:center;gap:9px;min-height:48px;margin:0!important;font:800 17px/24px var(--font-body)!important}.pr-l h2 :is(svg,img){width:28px;height:28px;flex:none}
+.pr-no{display:flex;align-items:center;gap:9px;min-height:48px;padding:5px 13px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--lt-line);color:var(--lt-soft);font-weight:700}.pr-l .pr-no small{color:var(--lt-soft)}
+@media(max-width:900px){.pr-ms,.pr-two,.pr-q{grid-template-columns:minmax(0,1fr)}.pr-m{display:block}.pr-m>*,.pr-m ol{margin-bottom:10px}.pr-m+.pr-m:before{content:none}.pr-m+.pr-m{border-top:1px solid var(--lt-line);padding-top:16px;margin-top:8px}.pr-m>svg{max-width:420px;display:block}.pr-pg .h-card{padding:14px 14px 16px}
+ .pr-pg .r-top,.pr-pg .r-tt{flex-wrap:wrap;gap:6px 10px}.pr-pg .r-top h1{font-size:25px;line-height:31px}.pr-l .rs-t{display:block}}
+@media(max-width:600px){.pr-res{flex-direction:column;align-items:stretch;gap:14px;padding:12px}.pr-hd{flex-wrap:wrap}.pr-pg .work{font-size:16px;column-gap:6px}}

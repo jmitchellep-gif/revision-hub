@@ -1,0 +1,3 @@
+// NODE_PATH=/opt/node-tools/node_modules node tools/topic/past-papers/pdf.js <page.html> <out.pdf>: prints the teacher summary that make.py wrote
+const { chromium } = require('playwright'), path = require('path');
+(async () => { const b = await chromium.launch(), p = await b.newPage(); await p.goto('file://' + path.resolve(process.argv[2])); await p.pdf({ path: process.argv[3], preferCSSPageSize: true, printBackground: true, displayHeaderFooter: true, headerTemplate: '<i></i>', footerTemplate: '<div style="font:7pt Arial;color:#555;width:100%;text-align:right;padding-right:14mm"><span class="pageNumber"></span></div>' }); await b.close(); })();

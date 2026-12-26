@@ -1,0 +1,49 @@
+/* Mark it by highlighting (preview). Colours only from tokens.css. The highlighter is the one used on key words
+   (--key-mark); each highlight also carries its point's number, so colour is never the only signal. */
+#hl{max-width:1240px;margin:0 auto;padding:24px 28px 40px}
+.hwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:start}
+.hq .qfig{margin:8px 0}.hq .qfig img{max-width:100%;height:auto;border-radius:8px}
+.hq .qtext p{font-weight:700;font-size:var(--fs-lead,19px)}
+.ha h2{margin:0;font:700 20px/1.3 var(--font-head)}
+.ha .ans{width:100%;box-sizing:border-box;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--lt-edge);background:var(--lt-card);color:var(--lt-ink);resize:vertical}
+.hans{overflow-wrap:anywhere;padding:14px 16px;border-radius:12px;border:1px solid var(--lt-line);background:var(--lt-card);line-height:2.1;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.hans.picking .w{cursor:text}
+.hans .w{padding:2px 1px;border-radius:4px}
+.hans .w.on{background:var(--key-mark);box-shadow:0 0 0 1px var(--key-mark)}
+.hans .w.cur{box-shadow:0 0 0 1px var(--key-mark),0 2px 0 0 var(--lt-main)}
+.hans .w.live{background:var(--lt-select);box-shadow:0 0 0 1px var(--lt-main)}
+.hans .hn,.pn{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:11px;background:var(--lt-main);color:var(--lt-white);font:800 15px/1 var(--font-body);vertical-align:super;margin-right:2px}
+.pn{vertical-align:middle;margin:0;flex:none;min-width:30px;height:30px;border-radius:15px;font-size:16px}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.mhead .any{color:var(--lt-soft);font-weight:700}
+.hpts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hpts li{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 12px;border:1px solid var(--lt-line);border-radius:12px;background:var(--lt-card)}
+.hpts .pb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.yq{display:block;background:var(--key-mark);border-radius:6px;padding:2px 8px;width:fit-content;max-width:100%;overflow-wrap:break-word}
+.hb{width:48px;min-width:48px;height:48px;padding:0;flex:none}.hb svg,.hfoot .ur svg{width:22px;height:22px}
+.hb[aria-pressed=true]{background:var(--lt-main);border-color:var(--lt-main);color:var(--lt-white)}
+.hfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
+.hfoot .ur{display:flex;gap:8px}.hfoot .ur .btn{width:48px;padding:0}
+.hfoot .score{margin-left:auto}.hfoot .score b,.score.big b{font-size:24px}
+.score.big{margin:0;font-size:18px}
+.cmp{display:flex;flex-direction:column;border:1px solid var(--lt-line);border-radius:12px;overflow:hidden;background:var(--lt-card)}
+.cmp .ch,.cmp .cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:10px 14px}
+.cmp .ch{background:var(--lt-mist);font-weight:800}
+.cmp .cr{border-top:1px solid var(--lt-line)}
+.cmp .cs{display:flex;gap:10px;align-items:flex-start}.cmp .cs>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cmp .nota{color:var(--lt-soft)}
+.cmp .nc{color:var(--lt-soft)}
+.ha .acts{display:flex;gap:12px;justify-content:flex-end}
+@media (max-width:900px){ #hl{padding:16px} .hwrap{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:520px){ .cmp .ch{display:none} .cmp .cr{grid-template-columns:minmax(0,1fr);gap:8px} }
+/* the answer stays in view while the points are marked (laptops: pinned under the top bar, its own scroll if long) */
+.hstick{display:flex;flex-direction:column;gap:12px}
+@media (min-width:901px){ .hstick{position:sticky;top:51px;z-index:2;background:var(--lt-card);padding:12px 0 8px;margin-top:-12px} .hstick .hans{max-height:34vh;overflow:auto} }
+@media (max-width:900px){ .hstick{position:sticky;top:79px;z-index:4;background:var(--lt-card);padding:8px 0} .hstick .hans{max-height:30vh;overflow:auto} }
+.hpts li{cursor:pointer}.hpts li.act{border-color:var(--lt-main);box-shadow:inset 0 0 0 1px var(--lt-main)}
+.hstick .mhead{margin-top:0}
+.didyou .k{font-size:16px}
+.seg{display:inline-flex;margin-top:8px;border:1px solid var(--lt-edge);border-radius:12px;overflow:hidden;max-width:100%;flex-wrap:wrap}
+.seg button{min-height:48px;padding:0 14px;font:700 16px/1.2 var(--font-body);background:var(--lt-card);color:var(--lt-ink);border:0}
+.seg button+button{border-left:1px solid var(--lt-edge)}
+.seg button[aria-pressed=true]{background:var(--lt-main);color:var(--lt-white)}

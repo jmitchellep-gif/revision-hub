@@ -1,0 +1,23 @@
+/* The rocket's 15 parts and what earns each (John, 26 Dec 2026). One task builds one part, each the first time it is done.
+   First steps show a student round the website; the rest are real revision. Launch needs all 15 parts and 15 lit stars.
+   id   = the drawn part in rocket.html (its picture and place on the cutaway); never changes.
+   key  = what the student did. Pages call LK_STUDENT.used(key) at that moment; saved work can also show it (student.js, story-live.js).
+   place, go = where it is done: a place id from mockups/student/places.js, and the dashboard address after dashboard.html.
+   The About page reads this list for "Your rocket"; rocket.html reads it for its task list and "Go to" buttons. */
+window.LK_PARTS = [
+  { n: 1,  key: 'profile', id: '10', task: 'Profile and target grade', d: 'Set up your profile and target grade', place: 'home', go: '#profile', word: 'your profile', group: 'First steps' },
+  { n: 2,  key: 'rate1',   id: '7',  task: 'Rate one topic',            d: 'Rate every key idea in one topic for confidence', place: 'confidence', go: '#results/conf/1', word: 'Confidence', group: 'First steps' },
+  { n: 3,  key: 'learn',   id: '8',  task: 'A Learn activity',          d: 'Finish a Learn activity in any topic', place: 'map', go: '#map', word: 'the Map', group: 'First steps' },
+  { n: 4,  key: 'star',    id: '2',  task: 'Light your first star',     d: 'Light your first star, with a simulation check or a Star check', place: 'map', go: '#map', word: 'the Map', group: 'First steps', fuel: true },
+  { n: 5,  key: 'skill',   id: '1',  task: 'A core skill check',        d: 'Do your first core skill check', place: 'map', go: '#map/s1', word: 'core skills', group: 'First steps' },
+  { n: 6,  key: 'exam',    id: '3',  task: 'Mark an exam question',     d: 'Try an exam question and mark it', place: 'exams', go: '#exams', word: 'Exams', group: 'First steps' },
+  { n: 7,  key: 'flash',   id: '9',  task: 'A round of flashcards',     d: 'Finish a round of flashcards', place: 'resources', go: '#resources', word: 'Resources', group: 'First steps' },
+  { n: 8,  key: 'blurt',   id: '13', task: 'Mind map and blurt',        d: "Open a topic's mind map and blurt one part", place: 'resources', go: '#resources', word: 'Resources', group: 'First steps' },
+  { n: 9,  key: 'long',    id: '15', task: 'Mark a longer answer',      d: 'Mark an answer worth 5 marks or more against its mark scheme', place: 'exams', go: '#exams', word: 'Exams', group: 'Revision' },
+  { n: 10, key: 'fix',     id: '12', task: 'Put a lost mark right',     d: 'Go back to a question you lost marks on and put it right', place: 'results', go: '#results', word: 'My results', group: 'Revision' },
+  { n: 11, key: 'diag',    id: '14', task: 'A diagnostic test',         d: 'Finish a diagnostic test in any topic or the core skills', place: 'map', go: '#map', word: 'the Map', group: 'Revision' },
+  { n: 12, key: 'rateall', id: '4',  task: 'Rate every topic',          d: 'Rate every topic for confidence. “Not started yet” counts for a whole topic', place: 'confidence', go: '#results/conf/1', word: 'Confidence', group: 'Revision' },
+  { n: 13, key: 'main',    id: '5',  task: 'A main-sequence star',      d: 'Score 9 or 10 on a Star check or simulation check', place: 'map', go: '#map', word: 'the Map', group: 'Revision' },
+  { n: 14, key: 'marks30', id: '6',  task: '30 exam marks',             d: 'Earn 30 marks on exam questions', place: 'exams', go: '#exams', word: 'Exams', group: 'Revision' },
+  { n: 15, key: 'paper',   id: '11', task: 'Topic review or paper', d: 'Finish a topic review or a timed paper', place: 'exams', go: '#exams', word: 'Exams', group: 'Revision' }
+];
