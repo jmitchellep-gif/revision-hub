@@ -11,16 +11,25 @@
 .cfb :focus-visible{outline:3px solid var(--f-focus);outline-offset:2px}
 .cfb-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1.5px solid var(--f-line);border-radius:16px}
 .cfb .cfb-seg [aria-checked=true]{background:var(--f-on);color:var(--f-on-ink)}
-.cfb .cfb-name{margin:10px 0 14px;color:var(--f-soft)}
+.cfb-at{margin:8px 0 10px}.cfb .cfb-name{color:var(--f-soft)}
+.cfb-spot{display:flex;gap:4px;margin-top:6px}.cfb-spot[hidden],.cfb-rate[hidden]{display:none}.cfb .cfb-point{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 12px;border:1.5px solid var(--f-line)}
+.cfb-point svg,.cfb-pin svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;flex:none}.cfb .cfb-clear{color:var(--f-soft);font-weight:700;padding:8px 14px}
+.cfb-rate{display:flex;align-items:center;gap:8px;margin-bottom:14px}.cfb-rate b{font-weight:800;margin-right:8px}.cfb-rate span{color:var(--f-soft)}
+.cfb .cfb-rate button{width:48px;padding:8px 0;border:1.5px solid var(--f-line)}.cfb .cfb-rate [aria-pressed=true]{background:var(--f-on);border-color:var(--f-on);color:var(--f-on-ink)}
+/* choosing the spot, and the pin a teacher sees */
+.cfb-picking,.cfb-picking *{cursor:crosshair!important}.cfb-picking{-webkit-user-select:none;user-select:none}
+.cfb.cfb-ring{position:fixed;z-index:2147483001;width:auto;max-height:none;border:3px solid var(--f-focus);border-radius:12px;background:none;box-shadow:0 0 0 2px var(--lt-white);pointer-events:none}.cfb-ring[hidden]{display:none}
+.cfb.cfb-bar{position:fixed;z-index:2147483002;left:50%;top:10px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 22px;border:1.5px solid var(--f-line);border-radius:16px}
+.cfb-pin{position:fixed;z-index:2147483000;width:52px;height:52px;margin:-52px 0 0 -26px;color:var(--stu-gold-ink,#151107);pointer-events:none}.cfb-pin svg{width:52px;height:52px;fill:var(--stu-gold,#F5B301);stroke-width:1.5}.cfb-pin circle{fill:currentColor}
 .cfb-why{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.cfb-why[hidden]{display:none}
 .cfb .cfb-why button{border:1.5px solid var(--f-line);font-weight:700}
 .cfb .cfb-why [aria-pressed=true]{background:var(--f-on);border-color:var(--f-on);color:var(--f-on-ink)}
 .cfb label{display:block}.cfb label span{display:block;margin-bottom:4px;font-weight:800}
-.cfb textarea{display:block;width:100%;min-height:92px;padding:10px 14px;border:1.5px solid var(--f-line);border-radius:12px;background:var(--f-card);color:inherit;font:600 17px/26px var(--font-body);resize:vertical}
+.cfb textarea{display:block;width:100%;min-height:76px;padding:10px 14px;border:1.5px solid var(--f-line);border-radius:12px;background:var(--f-card);color:inherit;font:600 17px/26px var(--font-body);resize:vertical}
 .cfb .cfb-anon{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;width:max-content;max-width:100%;cursor:pointer}.cfb-anon input{width:22px;height:22px;margin:0;accent-color:var(--f-on)}
 .cfb .cfb-fate{margin:0 0 14px;font-size:16px;line-height:24px;color:var(--f-soft)}
 .cfb-foot{display:flex;justify-content:space-between;gap:12px}.cfb-done .cfb-foot{margin-top:18px}
 .cfb .cfb-send{min-width:120px;background:var(--stu-gold);color:var(--stu-gold-ink)}.cfb .cfb-send:hover{background:var(--stu-gold-hover)}
 .cfb .cfb-send:disabled{background:var(--stu-off);color:var(--lt-soft);cursor:default}
 .cfb .cfb-ok{min-width:110px;background:var(--lt-main);color:var(--lt-white)}.cfb .cfb-ok:hover{background:var(--lt-main-hover)}
-@media(max-width:760px){.cfb form,.cfb-done{padding:18px 18px 18px}.cfb-seg button{padding:8px 6px}}
+@media(max-width:760px){.cfb-rate{gap:6px;display:grid;grid-template-columns:repeat(5,1fr)}.cfb-rate[hidden]{display:none}.cfb-rate b{grid-area:1/1/2/3;margin:0}.cfb-rate span{grid-row:3;line-height:20px}.cfb-rate b+span{grid-column:1}.cfb-rate span:last-child{grid-column:5;text-align:right}.cfb .cfb-rate button{grid-row:2;width:auto}.cfb form,.cfb-done{padding:18px 18px 18px}.cfb-seg button{padding:8px 6px}}

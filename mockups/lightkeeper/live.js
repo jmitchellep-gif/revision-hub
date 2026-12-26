@@ -147,7 +147,11 @@
       v = JSON.stringify(now.filter(function (x) { return !x.gone; }));
     } else if (k === 'lk-feedback') {
       // from the Feedback box (feedback.js). Only the queue keeps it, until the Sheet has it
-      parse(v, []).forEach(function (x) { ev.push({ id: uid(), t: t, type: 'feedback', about: x.about, item: x.item, name: x.name, why: x.why, text: x.text, page: x.page, screen: x.screen, anon: x.anon === true || undefined }); });
+      parse(v, []).forEach(function (x) {
+        var text = x.text, m = meta(), can = m && m.student.box >= 2;      // a script from before 26 Dec has no place for Too hard, the difficulty or the spot: they go at the front of the comment
+        if (!can) { var say = [x.why.indexOf('hard') >= 0 && 'Too hard', x.rating && 'Difficulty ' + x.rating + ' of 5', x.spot && 'Spot: ' + x.spot.split('|')[0]].filter(Boolean).join(', '); if (say) text = say + '. ' + text; }
+        ev.push({ id: uid(), t: t, type: 'feedback', about: x.about, item: x.item, name: x.name, why: x.why, rating: can ? x.rating : undefined, spot: can ? x.spot : undefined, text: text, page: x.page, screen: x.screen, anon: x.anon === true || undefined });
+      });
       v = '[]';
     } else if (k === 'lk-game' && old !== null && old !== v) {
       ev.push({ id: uid(), t: t, type: 'profile', story: v !== 'off' });
@@ -300,7 +304,7 @@
       learned: (Array.isArray(d.learned) ? d.learned : []).map(function (x) { return { id: txt(x.id), star: starNow(txt(x.star)), t: Number(x.t) }; }).filter(function (x) { return /^[SK]\d+$/.test(x.star) && x.t > 0; }),
       lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), by: x.by === 'site' ? 'site' : 'student', fix: txt(x.fix), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
       flags: Array.isArray(d.flags) ? d.flags.map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), by: x.by === 'site' ? 'site' : 'student', t: Number(x.t) || 0, got: x.got == null ? null : Number(x.got), of: x.of == null ? null : Number(x.of), done: Number(x.done) || null, at: Number(x.at) || 0 }; }).filter(function (x) { return x.part; }) : null,
-      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false, examYear: s.examYear === undefined ? undefined : examYear(s.examYear) } };      // undefined: a script too old to keep it, so the student isn't asked each time
+      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, box: Number(s.box) || undefined, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false, examYear: s.examYear === undefined ? undefined : examYear(s.examYear) } };      // undefined: a script too old to keep it, so the student isn't asked each time
   }
 
   function begin(d, origin) {
