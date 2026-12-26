@@ -59,7 +59,7 @@
   const IDK = 'I don\'t know';
   /** the stars whose three questions are all among these */
   const diagFinished = items => (S.counts || []).filter(kid => items.filter(it => it.k === kid).length >= DIAG_EACH);   // as in the topic diagnostic: it scores wrong, so a guess never has to be made
-  // its questions: one easy, one middle and one hard on each star, so the marks spread out and a less confident student still scores (John, 26 Dec).
+  // its questions: one easy, one medium and one hard on each star, so the marks spread out and a less confident student still scores (John, 26 Dec).
   // An easy one comes first; after that they are mixed, with never three hard ones running and never one star twice running.
   const DIAG = { id: 'diag', name: 'Diagnostic test', diag: true, skill: 'All core skills',
     items(r, stars) { return CHECKS.diagOrder(r, [].concat(...stars.map(kid => CHECKS.mixed(r, KSTARS[kid].points, [1, 1, 1], Object.assign({}, KSTARS[kid].o, { cover: false, hardFirst: true })).map(it => Object.assign(it, { k: kid }))))); } };
@@ -503,7 +503,7 @@
     const last = {}; rows.forEach(x => { if (!last[x.star] || x.t > last[x.star].t) last[x.star] = x; });
     return SKS.filter(k => last[k.id]).map(k => { const st = starNow(k.id); return '<div class="dgr"><span class="nm">' + esc(k.n) + (CS && st.stage ? '<span class="st">' + esc(stageWord(st)) + '</span>' : '') + '</span><span class="sc">' + last[k.id].got + ' out of ' + last[k.id].of + '</span></div>'; }).join('');
   }
-  /** where the student stands: their marks on the easy, middle and hard questions */
+  /** where the student stands: their marks on the easy, medium and hard questions */
   function diagLevels() {
     const t = [1, 2, 3].map(l => { const at = S.items.map((it, j) => [it, j]).filter(([it]) => (it.lv || 2) === l); return [at.filter(([it, j]) => right(it, S.ans[j])).length, at.length]; });
     return '<p class="small dgl">' + ['Easy', 'Medium', 'Hard'].map((w, i) => t[i][1] ? '<span>' + w + ' questions: ' + t[i][0] + ' out of ' + t[i][1] + '</span>' : '').filter(Boolean).join('<span class="sep"> · </span>') + '</p>';
