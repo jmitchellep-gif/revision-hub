@@ -1208,7 +1208,7 @@ function redoFocus(){ var M = pastMarks(), f = function(g){ return g.parts.reduc
   f.only = true; f.last = M.last; return f; }
 function paperDef(){
   if (TEST){ if (!TESTDEF){ var TK = "lk-test-" + TEST.key, kept = null; try { kept = JSON.parse(localStorage.getItem(TK)); } catch (e) {}
-      var b = kept && kept.qs ? kept : CosmosTest.build(testParts(), TEST.marks, TEST.seed, onPaper, doneBefore(), TEST.not, TEST.kind === "weak" ? weakFocus() : TEST.kind === "redo" ? redoFocus() : null);
+      var b = kept && kept.qs ? kept : CosmosTest.build(testParts(), TEST.marks, TEST.seed, onPaper, doneBefore(), TEST.not, TEST.kind === "weak" ? weakFocus() : TEST.kind === "redo" ? redoFocus() : null, TEST.type || "");
       // reattempt: last time's marks for each part, kept with the test, so they are still last time's once this one is saved
       if (!kept && TEST.kind === "redo"){ var L = pastMarks().last; b.prev = {}; b.qs.forEach(function(q){ Object.keys(L).forEach(function(id){ if (id.replace(/(Q\d+).*/, "$1") === q) b.prev[id] = L[id].slice(0, 2); }); }); }
       if (!kept && b.qs.length) try { localStorage.setItem(TK, JSON.stringify({qs: b.qs, skip: b.skip, marks: b.marks, aimed: b.aimed, prev: b.prev})); } catch (e) {}   // the same address reopens the same test
@@ -1278,14 +1278,15 @@ function readyCard(){
    30 marks or more; a fair paper without notes is recorded, a weak spots paper without notes only if the student adds it,
    and a paper with notes, or of questions reattempted, never. */
 function testIntro(){
-  var k = TEST.kind || "fair", gr = CosmosTest.grade() && RV.total >= GRADED && (k === "fair" && !TEST.notes || !TEST.untimed), aim = TESTDEF && TESTDEF.aimed * 2 < RV.total;
+  var k = TEST.kind || "fair", ty = TEST.type, plain = k === "fair" && !TEST.notes && !ty, gr = CosmosTest.grade() && RV.total >= GRADED && (plain || !TEST.untimed), aim = TESTDEF && TESTDEF.aimed * 2 < RV.total;
   var what = k === "weak" ? 'Built from the questions and key ideas where you have lost the most marks' + (aim ? '. You haven\u2019t answered enough questions yet for it to aim well, so some of it is a fair mix.' : '.')
     : k === "redo" ? 'Questions you lost marks on before, or flagged to come back to. After marking, each part shows last time\u2019s marks beside this time\u2019s.' : '';
   var notes = TEST.notes ? 'Each question has its notes, which open above it if you want them.' : '';
-  var end = !gr ? 'It ends with your marks and percentage' + (k === "fair" && !TEST.notes ? '.' : ', and doesn\u2019t count in your average exam grade.')
-    : k === "fair" && !TEST.notes ? 'A test of ' + GRADED + ' marks or more ends with an estimated grade as well as your marks and percentage.'
+  var end = !gr ? 'It ends with your marks and percentage' + (plain ? '.' : ', and doesn\u2019t count in your average exam grade.')
+    : plain ? 'A test of ' + GRADED + ' marks or more ends with an estimated grade as well as your marks and percentage.'
     : TEST.notes ? 'It ends with your marks, percentage and an estimated grade. Your marks are saved; the grade isn\u2019t, because you have the notes.'
     : k === "redo" ? 'It ends with your marks, percentage and an estimated grade. Your marks are saved; the grade isn\u2019t, because you have seen these mark schemes.'
+    : ty ? 'It ends with your marks, percentage and an estimated grade. Your marks are saved; the grade isn\u2019t, because a real paper has every type of question.'
     : 'It ends with your marks, percentage and an estimated grade, which you can add to your record.';
   return (what || notes ? '<p>' + [what, notes].filter(Boolean).join(" ") + '</p>' : '') + '<p>' + end + '</p>';
 }
@@ -1364,7 +1365,7 @@ function renderPaperResults(got, of, open){
   var none = !triedMarks(), few = !none && tooFew(of);
   // my weak spots, reattempt questions or notes on (John, 26 Dec): the grade shows on screen, when timed, and isn't recorded,
   // except a weak spots paper without notes that the student adds to their record (onRecord)
-  var kind = RV.test && TEST ? TEST.kind || "fair" : "fair", notes = !!(RV.test && TEST && TEST.notes), unrec = kind !== "fair" || notes;
+  var kind = RV.test && TEST ? TEST.kind || "fair" : "fair", notes = !!(RV.test && TEST && TEST.notes), ty = RV.test && TEST && TEST.type || "", unrec = kind !== "fair" || notes || !!ty;
   var nog = RV.test && !(window.CosmosTest && CosmosTest.grade()) || unrec && RV.everOff || of < GRADED || (!open && (none || few));   // a grade only from GRADED marks (John, 23 Dec)
   var gr = open || nog ? '' : gradeFor(got, of);
   var gbox = nog ? '' : open ? '<div class="stat"><b>–</b><span>grade, once you have marked your answers</span></div>'
@@ -1377,9 +1378,10 @@ function renderPaperResults(got, of, open){
           : few ? '<p>Fewer than half the marks were answered, so this paper has no grade and doesn\u2019t count in your average exam grade.</p><p class="saved">' + ic("tick") + 'Saved</p>'
           : nog ? (unrec ? '<p>' + (RV.everOff ? 'There is no grade because the timer was off. ' : '') + 'This test doesn\u2019t count in your average exam grade.</p>' : '') + '<p class="saved">' + ic("tick") + 'Saved</p>' : '<p class="gnote">' + (unrec ? (kind === "weak" ? 'This test was built from your weakest areas, so a fair paper would probably go better. ' : '') +
       (notes ? 'You had the notes beside you, so this grade isn\u2019t recorded and doesn\u2019t count in your average exam grade. '
+        : ty ? 'This test has only ' + (ty === "long" ? 'long answers' : 'calculations') + ', unlike a real paper, so this grade isn\u2019t recorded and doesn\u2019t count in your average exam grade. '
         : kind === "redo" ? 'You have seen the mark schemes for these questions before, so this grade isn\u2019t recorded and doesn\u2019t count in your average exam grade. '
         : onRecord(RV.sit) ? 'It is on your record and counts in your average exam grade. ' : canAside() ? 'It isn\u2019t on your record unless you add it. ' : 'It isn\u2019t on your record. ') : '') + 'This grade is an estimate, based on an average of past grade boundaries. ' + (RV.whole ? 'Your real grade depends on both papers and on that year\'s boundaries.' : 'Your real grade depends on whole papers.') + ' <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
-            (unrec && kind === "weak" && !notes && RV.sit && canAside() ? '<div class="acts"><button class="btn recb" data-onrec aria-pressed="' + onRecord(RV.sit) + '">' + (onRecord(RV.sit) ? ic("tick") + 'On my record' : 'Add to my record') + '</button></div>' : '') +
+            (unrec && kind === "weak" && !notes && !ty && RV.sit && canAside() ? '<div class="acts"><button class="btn recb" data-onrec aria-pressed="' + onRecord(RV.sit) + '">' + (onRecord(RV.sit) ? ic("tick") + 'On my record' : 'Add to my record') + '</button></div>' : '') +
             '<p class="saved">' + ic("tick") + 'Saved</p>') +
     (open || none ? '' : marksByType()) + asideHTML() + '</section>' + paperBody(true) + endBox(open, none ? 'Nothing answered' : '<b>' + got + ' / ' + of + '</b> marks · ' + pc + '%' + (gr ? ' · estimated grade ' + esc(gr) : ''));
   $("#main").innerHTML = h;
@@ -1482,7 +1484,7 @@ function savePaper(){
   Object.keys(by).forEach(function(star){ [["a", true], ["s", false]].forEach(function(k){ var x = by[star][k[0]]; if (!x[1]) return;
     saveResult({id: "pp-" + t.toString(36) + "-" + star + (k[1] ? "a" : "s"), t: t, star: star, kind: "Topic review", part: part, auto: k[1], got: x[0], of: x[1], parts: x[2].slice(0, 40), date: today(), notes: notesOn() || undefined}); }); });   // parts: [id, got, of], for the core skills
   // a copy for the demo pages, which list a paper's latest result (the hub works it out from the rows above)
-  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, name: RV.title, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: RV.test && !(window.CosmosTest && CosmosTest.grade(TEST && (TEST.notes ? "notes" : TEST.kind))) || of < GRADED || tooFew(of) ? null : gradeFor(got, of), counts: !tooFew(of) && !(RV.test && TEST && (TEST.kind !== "fair" || TEST.notes)), screen: RV.test && TEST && TEST.kind === "weak" && !TEST.notes && !RV.everOff && of >= GRADED && !tooFew(of) ? gradeFor(got, of) : undefined, few: tooFew(of), sit: RV.sit, route: route(), part: part, self: selfMarked(), href: RV.test ? location.pathname.replace(/^.*\/lightkeeper\//, "") + location.search : undefined}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
+  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, name: RV.title, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: RV.test && !(window.CosmosTest && CosmosTest.grade(TEST && (TEST.notes || TEST.type ? "notes" : TEST.kind))) || of < GRADED || tooFew(of) ? null : gradeFor(got, of), counts: !tooFew(of) && !(RV.test && TEST && (TEST.kind !== "fair" || TEST.notes || TEST.type)), screen: RV.test && TEST && TEST.kind === "weak" && !TEST.notes && !TEST.type && !RV.everOff && of >= GRADED && !tooFew(of) ? gradeFor(got, of) : undefined, few: tooFew(of), sit: RV.sit, route: route(), part: part, self: selfMarked(), href: RV.test ? location.pathname.replace(/^.*\/lightkeeper\//, "") + location.search : undefined}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
 }
 document.addEventListener("input", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a],[data-b]")){ readReview(); keepPaper(); } });
 document.addEventListener("change", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a]")){ readReview(); keepPaper(); } });
@@ -1995,8 +1997,8 @@ function finishCard(left, tm, of){
    (its rows count only then); for the made-up students the lk-papers copy takes its grade and counts. */
 /** whether a saved sitting (an lk-papers entry) counts in the average exam grade: not mostly blank, not set aside, and a
     fair paper without notes, or a weak spots paper without notes that the student added to their record */
-function paperCounts(x){ var m = /(?:-(weak|redo))?(-notes)?$/.exec(x.id || ""), kind = m && m[1] || "fair", notes = !!(m && m[2]);
-  return !x.few && !x.aside && !notes && (kind === "fair" || kind === "weak" && onRecord(x.sit)); }
+function paperCounts(x){ var m = /(?:-(weak|redo))?(-long|-calc)?(-notes)?$/.exec(x.id || ""), kind = m && m[1] || "fair", one = !!(m && m[2]), notes = !!(m && m[3]);
+  return !x.few && !x.aside && !notes && !one && (kind === "fair" || kind === "weak" && onRecord(x.sit)); }
 function onRecord(sit){ try { return !!(JSON.parse(localStorage.getItem("lk-on-record")) || {})[sit]; } catch (e) { return false; } }
 function setRecord(sit, on){ try { var r = JSON.parse(localStorage.getItem("lk-on-record")) || {}; if (on) r[sit] = true; else delete r[sit]; localStorage.setItem("lk-on-record", JSON.stringify(r));
   var ps = JSON.parse(localStorage.getItem("lk-papers")) || []; ps.forEach(function(x){ if (x.sit === sit){ x.counts = paperCounts(x); x.grade = x.counts ? x.screen || null : null; } }); localStorage.setItem("lk-papers", JSON.stringify(ps));
@@ -2016,7 +2018,7 @@ function setAside(sit, on){ try {
     var ps = JSON.parse(localStorage.getItem("lk-papers")) || []; ps.forEach(function(x){ if (x.sit === sit){ x.aside = on; x.counts = paperCounts(x); } }); localStorage.setItem("lk-papers", JSON.stringify(ps));
   }
   sessionStorage.setItem("lk-show-done", PKEY); location.reload(); } catch (e) {} }
-function asideHTML(){ if (!RV.saved || !RV.sit || !RV.flag || !canAside() || RV.test && TEST && (TEST.kind !== "fair" || TEST.notes)) return "";   // a made test that never counts, or counts only when added to the record, has no second control
+function asideHTML(){ if (!RV.saved || !RV.sit || !RV.flag || !canAside() || RV.test && TEST && (TEST.kind !== "fair" || TEST.notes || TEST.type)) return "";   // a made test that never counts, or counts only when added to the record, has no second control
   return asideOf(RV.sit) ? '<div class="aside-row"><span class="tagnc">Not counted</span><button class="btn" data-recount>Count it</button></div>'
     : '<div class="aside-row"><button class="btn" data-setaside>Don\'t count it</button></div>'; }
 document.addEventListener("click", function(e){ if (!RV || !RV.sit) return;
