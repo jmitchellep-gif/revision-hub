@@ -46,6 +46,7 @@ window.TestPlan = (function () {
   function material(T) {
     var L = S.life(), ok = function (s) { return !(T.skip || []).length || T.skip.indexOf(s) < 0; }, all = K.blocksFor(T.topic).filter(function (b) { return ok(b[0].star); });
     all = all.map(function (b) { var s = b[0].star; return b.length > 1 && b[0].k === 'learn' && !b[0].lost && S.mine.learned[s] && !L[s].tries ? b.slice(1) : b; });     // the lesson is done: only its quiz is left
+    all = all.filter(function (b) { return !(b.length > 1 && b[0].k === 'learn' && !b[0].lost && L[b[0].star].stage >= 2); });     // passed already: straight to exam questions (rule 8)
     var gaps = all.filter(function (b) { return b.length > 1 || !(L[b[0].star].stage || L[b[0].star].tries || L[b[0].star].tested); });
     var secure = all.filter(function (b) { return gaps.indexOf(b) < 0; }), at = {}, weak = {}; S.STARS.forEach(function (x, i) { at[x.id] = i; }); gaps.forEach(function (b) { weak[b[0].star] = 1; });
     /* ideas already tried and found weak first, then new ones in the order they are taught, because later ones build on earlier ones */
@@ -92,11 +93,15 @@ window.TestPlan = (function () {
       st.cover: ideas tried before that no session so far comes back to are put in as reviews, ahead of more exam questions. */
   function session(T, M, st, len, i, n, sit, marks, fix) {
     var end = len < FEW ? 0 : 3, room = len - end, seq = [], since = 0, breaks = len < 60 ? 0 : 1 + Math.floor((len - 60) / 40), now = !i, last = i === n - 1, brief = st.short, tight = last && !brief ? 0 : st.tight === 2 && i % 3 === 2 && !brief ? 1 : st.tight;
-    function put(x) { seq.push(x); room -= x.m; since += x.m; (x.run && x.run.stars || x.ids || [x.star]).forEach(function (s) { if (s) st.seen[s] = 1; }); }
+    function put(x) { seq.push(x); room -= x.m; since += x.m; if (/^(exam|paper)$/.test(x.k)) st.exam += x.m; (x.run && x.run.stars || x.ids || [x.star]).forEach(function (s) { if (s) st.seen[s] = 1; }); }
+    /* at least a quarter of the time so far goes on exam questions (rule 8, John, 26 Dec): these are the minutes still owed. The timed test counts. Today's session keeps the share by itself */
+    st.time = (st.time || 0) + len; st.exam = st.exam || 0;
+    function owed() { return Math.max(0, Math.ceil(PlanRules.R.examTest * st.time - st.exam)); }
+    function hold() { var n = owed(); return n < 8 || !weakest() ? 0 : Math.min(n, room); }
     function unseen() { return st.cover ? M.known.filter(function (s) { return !st.seen[s]; }) : []; }
     function rest() { if (breaks && since >= 25 && room >= 15) { seq.push({ k: 'rest', m: 5, name: '', title: 'Break' }); room -= 5; since = 0; breaks--; } }
     function gap() {
-      for (var j = 0; j < M.gaps.length; j++) { var b = M.gaps[j], s = b[0].star; if (st.used[s] || st.out[s]) continue; if (brief && s in brief) { b = brief[s]; if (!b) continue; } if (sum(b) > room) { if (brief) continue; if (now && b[0].m <= room && !seq.length) { rest(); st.used[s] = 1; put(b[0]); return s; } if (!M.L[s].stage && !M.L[s].tries) return null; continue; }
+      for (var j = 0; j < M.gaps.length; j++) { var b = M.gaps[j], s = b[0].star; if (st.used[s] || st.out[s]) continue; if (brief && s in brief) { b = brief[s]; if (!b) continue; } if (sum(b) > room - (seq.some(function (y) { return y.k !== 'mixed' && y.k !== 'review'; }) || brief ? hold() : 0)) { if (brief) continue; if (now && b[0].m <= room && !seq.length) { rest(); st.used[s] = 1; put(b[0]); return s; } if (!M.L[s].stage && !M.L[s].tries) return null; continue; }
         rest(); if (sum(b) > room) return null; b.forEach(put); st.used[s] = 1; if (sit >= 0 && i > sit) st.late++; st.met.unshift({ s: s, i: i }); return s; }
       return null;
     }
@@ -133,6 +138,7 @@ window.TestPlan = (function () {
       if (i === fix) { var w = lost(T); if (sit >= 0) put({ k: 'fix', m: Math.min(10, room), name: 'Corrections' }); else if (w) exams(w.s, 15, 'You lost ' + w.lost + ' of ' + w.of + ' marks on this in your timed test'); }
       var s = len < FEW && rev && !brief || last && n > 1 && i ? null : gap();
       if (brief && last && i) exams(weakest(), 10); else if (!s || tight < 2) exams(s || weakest(), tight ? 8 : 15);
+      while (owed() >= 8 && room >= 8 && exams(weakest(), 15));     // before any more new ideas
       if (brief) while (gap());
       if (st.cover) while (more());
       for (var j = 0; j < 12 && room >= 8; j++) if (!(last && exams(weakest(), 15) ? true : !(last && i) && (s = gap()) ? (tight > 1 || exams(s, tight ? 8 : 15), true) : exams(weakest(), 15) || checks())) break;

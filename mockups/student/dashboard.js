@@ -4,7 +4,7 @@
 window.Dash = (function () {
   'use strict';
   var S = Stu, I = Art.icon, esc = QText.esc, LENS = [20, 40, 60], SKILL_STEPS = 27;     // steps planned for Data and graphs (draft ladder)
-  var KIND = { review: 'Review', mixed: 'Review', check: 'Quiz', learn: 'Learn', improve: 'Improve', exam: 'Exam questions and review', lab: 'Simulation', diagnostic: 'Diagnostic test', practise: 'Practise', rate: 'Rate', rest: 'Break', end: 'Review confidence', paper: 'Timed test' };
+  var KIND = { review: 'Review', mixed: 'Review', check: 'Quiz', learn: 'Learn', improve: 'Improve', exam: 'Exam questions and review', lab: 'Simulation', diagnostic: 'Diagnostic test', practise: 'Practise', rate: 'Rate', rest: 'Break', end: 'Review confidence', paper: 'Timed test', set: 'Exam questions and review' };
   var PAUSE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7v10M15 7v10"/></svg>', UP = '<span class="d-up">' + I('down') + '</span>';
   function count(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
   function min(n) { return '<span class="nw">' + n + ' min</span>'; }
@@ -108,9 +108,9 @@ window.Dash = (function () {
   function coursePop() { Pages.pop('Course', '<div class="d-cs" role="radiogroup" aria-label="Course">' + Object.keys(COURSES).map(function (k) { return '<button role="radio" data-dash="route" data-r="' + k + '" aria-checked="' + (k === LK_ROUTE) + '"><b>' + COURSES[k] + '</b><span>' + k + '</span></button>'; }).join('') + '</div>'); }
   function setRoute(r) { if (r === LK_ROUTE) return Pages.shut(); try { localStorage.setItem('lk-route', r); } catch (e) {} location.href = location.pathname + '#home'; if (!location.search) location.reload(); }
   function stats() {
-    var a = average(), n = S.STARS.filter(function (s) { return level(s.id); }).length;
+    var a = average(), cov = PlanRules.covered();
     function stat(label, value, note, act, ic) { var h = '<span class="d-lb">' + label + '</span><span class="d-vl">' + value + (note ? ' <small>' + note + '</small>' : '') + '</span>'; return act ? '<button class="d-st ed2" ' + act + '>' + h + I(ic || 'pen') + '</button>' : '<div class="d-st">' + h + '</div>'; }
-    return '<section class="d-sts" aria-label="Grades and totals">' + stat('Target grade', S.mine.target || '–', S.mine.target ? '' : 'Not set', 'data-act="target"') + stat('Average exam grade', a ? a.grade : '–', a ? 'estimated · ' + count(a.n, 'exam') + ' of ' + S.RULES.graded + '+\u00a0marks' : 'Needs an exam of ' + S.RULES.graded + '+\u00a0marks', 'data-dash="how"', 'go') + stat('Key ideas tried', n + ' of ' + S.STARS.length) + '</section>';
+    return '<section class="d-sts" aria-label="Grades and totals">' + stat('Target grade', S.mine.target || '–', S.mine.target ? '' : 'Not set', 'data-act="target"') + stat('Average exam grade', a ? a.grade : '–', a ? 'estimated · ' + count(a.n, 'exam') + ' of ' + S.RULES.graded + '+\u00a0marks' : 'Needs an exam of ' + S.RULES.graded + '+\u00a0marks', 'data-dash="how"', 'go') + stat('Exam marks covered', cov.pct + '%', cov.n + ' of ' + cov.of + ' key ideas', 'data-dash="rules"', 'go') + '</section>';
   }
 
   /* ---- physics knowledge and core skills ---- */
@@ -221,7 +221,7 @@ window.Dash = (function () {
   }
   var ACT = {
     story: function () { if (window.COSMOS_HUB) { COSMOS_HUB.setStory(!COSMOS_HUB.storyOn()); return; } try { localStorage.setItem('lk-game', 'on'); } catch (e) {} location.href = '../lightkeeper/home-7.html?student=' + ({ sam: 'new', leo: 'halfway', maya: 'ready', ella: 'evidence' }[S.id] || 'discovering') + '&as=' + S.id + '&course=' + LK_ROUTE; },     // Home with the story on; its own switch comes back here
-    edit: function () { edit(); }, done: done, paused: pausedPop, carry: carry, skill: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'exam') + '/s' + d.n; }, lesson: openSkill, course: coursePop, how: function () { location.hash = 'how/grades'; }, route: function (d) { setRoute(d.r); }, confidence: function () { location.hash = 'results/conf/session'; }, topic: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'quiz') + '/' + d.n; }, all: function (d) { location.hash = 'results/' + d.v; }, open: function (d) { open(+d.n); },
+    edit: function () { edit(); }, done: done, paused: pausedPop, carry: carry, skill: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'exam') + '/s' + d.n; }, lesson: openSkill, course: coursePop, how: function () { location.hash = 'how/grades'; }, rules: function () { location.hash = 'how/plan'; }, route: function (d) { setRoute(d.r); }, confidence: function () { location.hash = 'results/conf/session'; }, topic: function (d, b, e) { var x = e.target.closest('[data-v]'); location.hash = 'results/' + (x ? x.dataset.v : 'quiz') + '/' + d.n; }, all: function (d) { location.hash = 'results/' + d.v; }, open: function (d) { open(+d.n); },
     reset: function () { step(); draft = Plan.build(Plan.length(), onT); redo('reset'); },
     less: function (d) { size(+d.n, -2, 'less'); }, more: function (d) { size(+d.n, 2, 'more'); },
     up: function (d) { step(); var i = +d.n; draft.splice(i - 1, 0, draft.splice(i, 1)[0]); redo('up', i - 1); }, drop: function (d) { step(); draft.splice(+d.n, 1); redo('drop', d.n); },
