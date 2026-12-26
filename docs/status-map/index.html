@@ -155,7 +155,7 @@ details ul{margin:0 0 12px;padding-left:20px}details li{margin:0 0 6px;font-size
 <div class="card"><p>Each ring shows how complete a part is; the yellow stretch is what was added since Tue 22 Dec. A number in orange is how many of the items above sit on that part. Each part also has a shape for where it stands: live and reviewed, built but not reviewed, waiting, and so on (key above the map). Percentages marked ~ are estimates; "measured" ones are counted.</p></div>
 </section>
 </div>
-<p class="foot">Updated Sat 26 Dec, 07:20 (your time), from the repo, the project notes and every thread. Yellow on each ring and bar is progress since the map of Tue 22 Dec, 19:40 (about two and a half days; the nearest earlier map to 48 hours). Parts that are new since then count from zero. Percentages marked ~ are estimates; "measured" ones are counted.</p>
+<p class="foot">Updated Sat 26 Dec, 08:25 (your time), from the repo, the project notes and every thread. Yellow on each ring and bar is progress since the map of Tue 22 Dec, 19:40 (about two and a half days; the nearest earlier map to 48 hours). Parts that are new since then count from zero. Percentages marked ~ are estimates; "measured" ones are counted.</p>
 
 <script>
 {
@@ -201,7 +201,7 @@ const LATER=[
  ['Rocket','One of ChatGPT\'s future Starship designs, then the launch video storyboard.'],
  ['After going live','AI marking of written answers; what counts as 100%; surprise rewards.']
 ];
-const SETTLED='Settled since the last version: the green box for right answers in the Radioactivity Lab (your yes); rewards (a book for a topic mastered, a space image for a topic finished, rocketry for core skills, a quote for each big moment); the teacher class page (you are happy with it); four exam answers you settled; weight as the one term.';
+const SETTLED='Settled since the last version: the green box for right answers in the Radioactivity Lab (your yes); rewards (a book for a topic mastered, a space image for a topic finished, rocketry for core skills, a quote for each big moment); the teacher class page (you are happy with it); four exam answers you settled; weight as the one term. The outside review of 26 Dec: its first fixes are live; three design jobs it raised wait for your yes on ChatGPT’s list.';
 
 const lab=(n,why)=>({n,p:0,st:'plan',miss:[why||'Not started']});
 const B=[
@@ -217,7 +217,7 @@ const B=[
  {n:'Map',p:80,st:'live',done:['One galaxy map for story on and off; core as a tight spiral (you)','A topic or core group zooms in and names its stars; keyboard works','In the dashboard; reviewed and fixed'],miss:['Being polished']},
  {n:'My results and Confidence',p:90,st:'live',done:['Confidence comes first and says what each key idea covers; exam questions have their own colour']},
  {n:'Exams page',p:90,st:'live',done:['All 48 released papers; Make a test; print a paper','Mark topics covered in school, with dates, and make a test on only that']},
- {n:'Plan and Revise for a test',p:90,st:'live',done:['Every part you agreed is built (Plan and Revise for a test)'],miss:['ChatGPT may redesign Plan after Tue 29 Dec']},
+ {n:'Plan and Revise for a test',p:92,st:'live',done:['Every part you agreed is built','A test plan covers every key idea and shows in My week','Sessions show their quiz score and go back over a weak idea'],miss:['ChatGPT may redesign Plan after Tue 29 Dec']},
  {n:'Resources',p:80,st:'live',done:['Every simulation, notes and flashcards by topic; two videos a topic (to approve later)']},
  {n:'How it works',p:90,st:'live',done:['The rules students can see: stages, quick checks, the 30-mark grade rule','Target grades 1 to 9 with the agreed warnings','Front page split into a student website and a teacher website']},
  {n:'Teacher pages',p:75,st:'built',done:['Class page and a page for one student, in the dashboard’s look (you are happy with the class page)','Feedback opens the question on its own','Joined to the hub, waiting for the deploy (no. 1)'],links:[L('Open',SITE+'mockups/teacher/class.html')]}
@@ -225,7 +225,7 @@ const B=[
 {n:'Quizzes and diagnostics',sum:'Every key idea has a 5-question quiz; stars with a simulation have a 10-question test in it.',subs:[
  {n:'Questions for every star',p:97,st:'live',done:['3,458 questions, every kind mixed, matched to the target grade','Key terms shown after quiz answers','Independent check of every question, the labs and core skills: 193 changed'],links:[L('List of changes',GH+'docs/reviews/2026-12-25-question-check.md')]},
  {n:'Quick checks',p:95,st:'live',done:['5 questions; pause and leave, submit now or reset; answers kept']},
- {n:'Diagnostic tests',p:95,st:'live',done:['On every topic of the Map; 3 questions a key idea; all three right makes it strong']},
+ {n:'Diagnostic tests',p:96,st:'live',done:['On every topic of the Map; 3 questions a key idea','A kinder result with one next step']},
  {n:'Nine nuclear questions',p:100,st:'live',done:['Checked by you; in the Radioactivity Lab']}
 ]},
 {n:'Learn and revision notes',sum:'Our own notes, notes maps, flashcards and Write what you remember for every topic.',subs:[
@@ -235,7 +235,7 @@ const B=[
  {n:'Star-lab page',p:40,st:'wip',done:['Learn and Check in one place for stars with no simulation; Wave equations as the first example']}
 ]},
 {n:'Exam questions',sum:'Real past-paper parts, answered and marked against the mark scheme.',subs:[
- {n:'Marking and Guided',p:95,st:'live',done:['Mark scheme notes read as Pearson writes them','Click to circle, cross or tick; type on pictures and tables']},
+ {n:'Marking and Guided',p:97,st:'live',done:['Mark scheme notes read as Pearson writes them','Wrong final answers no longer take full marks; answers the scheme also accepts now count','The mark scheme stays shut during a timed paper','Signed-in students can open exam questions again']},
  {n:'Parts ready',p:100,est:false,st:'live',done:['1,973 of 1,974 released parts ready, including join-the-boxes parts marked by the website']},
  {n:'Pencil case',p:90,st:'live',done:['Pen, straight line, point, ruler and protractor while a paper or test is sat']},
  {n:'Reasons for lost marks',p:90,st:'live',done:['On every exam part that lost marks: Knowledge, Application or Exam technique','The website works it out where it can; the student picks otherwise','They guide Home’s next session']},
@@ -276,7 +276,7 @@ const B=[
 ]},
 {n:'Quality checks',sum:'How work is checked before you see it.',subs:[
  {n:'Gate before you see it',p:100,st:'live',done:['Fresh reviewer, layout check on every page (now catches split equations), your corrections list']},
- {n:'Whole-site checks',p:100,st:'live',done:['Two physics checks of the labs (8, then 11 points corrected)','Independent question check of the whole bank','Outside review running now (26 Dec)']},
+ {n:'Whole-site checks',p:100,st:'live',done:['Two physics checks of the labs (8, then 11 points corrected)','Independent question check of the whole bank; second check of all 352 calculation answers','Outside review 26 Dec: its first fixes are live']},
  {n:'Old rules to tidy',p:0,st:'doc'}
 ]},
 {n:'Going live with students',sum:'Staff demo Tue 5 Jan. Students only once you are confident it is complete and high quality, a few weeks later; no rush.',subs:[

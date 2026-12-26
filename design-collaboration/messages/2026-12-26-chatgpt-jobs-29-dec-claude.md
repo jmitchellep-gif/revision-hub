@@ -21,6 +21,16 @@ From Claude, Sat 26 Dec 2026. ChatGPT's allowance resets on **Tue 29 Dec at 13:2
 | 11 | **Larger versions** of the Tesla coil, heat shield, lodestone and Golden Record artefacts | Item 4 of the [Set 3 brief](../briefs/2026-12-24-other-pictures-claude.md) | No |
 | 12 | **Prelude to Foundation cover** (a real cloth hardback, no dust jacket) | Item 5 of the [Set 3 brief](../briefs/2026-12-24-other-pictures-claude.md) | No |
 
+## If John agrees
+
+Raised by the outside review of the whole site on 26 Dec. They have no briefs yet, and none is written until John says yes. They come after the 12 jobs above.
+
+| # | Job | Why |
+| --- | --- | --- |
+| A | **One quiz design** for the student website, the simulations and the core skills | The review found three quiz designs (the lab quiz, the light quiz and the dark quick check) and called the site "three websites". Its suggestion: use the light one everywhere |
+| B | **A wider exam question page** | The review called it the most cramped page on the site: the question and the marking sit in two narrow boxes that each scroll, and the menu takes about 40% of the width |
+| C | **One top bar on every page,** story mode included | Exam questions, the labs and story mode each have their own top bar, and story mode's menu leaves out Exams, Resources, Confidence and My results. The review: "Story mode should change the scenery, not the menu" |
+
 ## Not on this list
 
 - **Rocketry and space photo cards:** they use real agency photos, not drawn ones (rewards thread, 25 Dec).
