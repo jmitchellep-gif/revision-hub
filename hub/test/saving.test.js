@@ -48,7 +48,7 @@ const { chromium } = require('playwright'), assert = require('assert');
   await f().goto(L + 'topic/radioactivity.html#S51/exam'); await W(600); await f().addStyleTag({ url: L + 'feedback.css' }); await f().addScriptTag({ url: L + 'feedback.js' });
   await f().evaluate(() => { document.documentElement.dataset.feedbackTheme = 'dark'; CosmosFeedback.here(() => ({ about: 'question', item: 'S51-03#2', name: 'Question 3 of 10, Atoms and isotopes' })); CosmosFeedback.open(); });
   await f().click('[data-why=wrong]'); await f().fill('.cfb textarea', '=1+1 looks odd'); await p.screenshot({ path: '/tmp/feedback-dark.png' });
-  r = await step('feedback', () => f().click('.cfb-send')); assert.equal(r.length, 0); const n1 = await notes(); assert.equal(n1.length, 1); assert.deepEqual(n1[0].slice(0, 4), ['question', 'S51-03#2', 'Question 3 of 10, Atoms and isotopes', 'Looks wrong']); assert.equal((await saved()).waiting, 0);
+  r = await step('feedback', () => f().click('.cfb-send')); assert.equal(r.length, 0); const n1 = await notes(); assert.equal(n1.length, 1); assert.deepEqual(n1[0].slice(0, 4), ['question', 'S51-03#2', 'Question 3 of 10, Atoms and isotopes', 'Wrong']); assert.equal((await saved()).waiting, 0);
   assert.equal(await f().evaluate(() => localStorage.getItem('lk-feedback')), '[]'); ok('feedback is saved once in its own tab, and not kept in the browser');
 
   await p.evaluate(() => { FakeGoogle.offline = true; }); await add('rad', 'S53', 'Star check', {}); await W(800);
