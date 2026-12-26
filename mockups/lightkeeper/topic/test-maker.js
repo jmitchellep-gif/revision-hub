@@ -6,7 +6,10 @@
    unless the marks can't be reached without.
    The same seed always gives the same test. tools/topic/gen_exam.py counts the marks available the same way
    (exam-index.js "_test"; questions of 3 marks or more), so the student site can tell when a choice can't be filled.
-   GRADE (John, 24 Dec): true = a test of 30 marks or more ends with an estimated grade; under 30, marks and % only. */
+   GRADE (John, 24 Dec): true = a test of 30 marks or more ends with an estimated grade; under 30, marks and % only.
+   KINDS (John, 26 Dec: "choose the right kind of test"): a fair paper (balanced like the real thing, as above) or my weak spots
+   (whole questions on what this student has lost marks on, flagged or done badly first) or reattempt questions (only
+   questions they lost marks on before, or flagged), each with the notes for every question beside it or not. John: with notes on, or on my weak spots, the grade shows on screen but isn't recorded; only a fair paper without notes counts. */
 window.CosmosTest = (function () {
   "use strict";
   var GRADE = true;   // John, 24 Dec (card): a made test of 30 marks or more shows an estimated grade, like every timed paper
@@ -34,34 +37,35 @@ window.CosmosTest = (function () {
   function rnd(seed) { var x = 0; for (var i = 0; i < seed.length; i++) x = (x * 31 + seed.charCodeAt(i)) >>> 0; return function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; }
   /** pick whole questions to about `target` marks. done(id) says whether a part was answered before. not: key ideas that haven't been covered in
       school; a question with a part that needs one of them (its star, or also) is left out whole. gen_exam.py counts these the same way (exam-index.js "_sets"). */
-  function build(parts, target, seed, onPaper, done, not) {
+  function build(parts, target, seed, onPaper, done, not, focus) {
     var best = null;
     for (var i = 0; i < 12; i++) {   // big questions picked first can leave a gap nothing fits: start again in another order (the same seed still gives the same test)
-      var t = attempt(parts, target, i ? seed + "~" + i : seed, onPaper, done, not, i === 11);   // last of all, two questions may ask for the same formula
+      var t = attempt(parts, target, i ? seed + "~" + i : seed, onPaper, done, not, i === 11, focus);   // last of all, two questions may ask for the same formula
       if (!best || t.marks > best.marks) best = t;
       if (best.marks >= least(target) || best.available < target) break;
     }
     return best;
   }
   function least(target) { return target >= (((window.CosmosStars || {}).RULES || {}).graded || 30) ? target : target - 1; }   // from 30 marks never short, so the grade rule is kept
-  function attempt(parts, target, seed, onPaper, done, not, repeats) {
-    var r = rnd(seed), gs = groups(parts, onPaper).filter(function (g) { return g.marks >= 3 && !g.parts.some(function (p) { return [p.star].concat(p.also || []).some(function (s) { return (not || []).indexOf(s) >= 0; }); }); }), all = gs.reduce(function (a, g) { return a + g.marks; }, 0);
+  /** focus (weak spots): a question's score, 0 for nothing to work on; the highest come first and the mix of calculations matters less */
+  function attempt(parts, target, seed, onPaper, done, not, repeats, focus) {
+    var r = rnd(seed), gs = groups(parts, onPaper).filter(function (g) { return !(focus && focus.only) || focus(g) > 0; }).filter(function (g) { return g.marks >= 3 && !g.parts.some(function (p) { return [p.star].concat(p.also || []).some(function (s) { return (not || []).indexOf(s) >= 0; }); }); }), all = gs.reduce(function (a, g) { return a + g.marks; }, 0);
     var share = all ? gs.reduce(function (a, g) { return a + g.calc; }, 0) / all : 0;
-    gs.forEach(function (g) { g.fresh = !g.parts.some(function (p) { return done(p.id); }); g.r = r(); g.rc = recall(g); });
+    gs.forEach(function (g) { g.fresh = !g.parts.some(function (p) { return done(p.id); }); g.r = r(); g.rc = recall(g); g.f = focus ? focus(g) : 0; });
     var pick = [], got = 0, calc = 0, seen = [], over = 2;
     while (got < least(target)) {
       var best = null, bs = 1e9;
       gs.forEach(function (g) {
         if (g.used || got + g.marks > target + over) return;
         if (!repeats && g.rc.some(function (a) { return seen.some(function (b) { return alike(a, b) > 0.5; }); })) return;
-        var sh = (calc + g.calc) / (got + g.marks), s = Math.abs(sh - share) + (g.fresh ? 0 : 1) + g.r * 0.6;
+        var sh = (calc + g.calc) / (got + g.marks), s = focus ? (g.f > 0 ? -g.f : 3) + 0.3 * Math.abs(sh - share) + g.r * 1.2 : Math.abs(sh - share) + (g.fresh ? 0 : 1) + g.r * 0.6;
         if (s < bs) { bs = s; best = g; }
       });
       if (!best) { if (over > 2) break; over = 10; continue; }   // few questions to choose from: a longer one rather than a test that falls short
       best.used = true; pick.push(best); got += best.marks; calc += best.calc; seen = seen.concat(best.rc);
     }
     pick.sort(function (a, b) { return a.marks - b.marks || (a.q < b.q ? -1 : 1); });   // short questions first, as on a real paper
-    return { qs: pick.map(function (g) { return g.q; }), skip: [].concat.apply([], pick.map(function (g) { return g.skip; })), marks: got, available: all };
+    return { qs: pick.map(function (g) { return g.q; }), skip: [].concat.apply([], pick.map(function (g) { return g.skip; })), marks: got, available: all, aimed: pick.filter(function (g) { return g.f > 0; }).reduce(function (a, g) { return a + g.marks; }, 0) };
   }
-  return { groups: groups, build: build, grade: function () { return GRADE; } };
+  return { groups: groups, build: build, grade: function (kind) { return GRADE && (!kind || kind === "fair"); } };
 })();

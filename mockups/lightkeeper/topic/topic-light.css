@@ -48,3 +48,6 @@ body{background:var(--lt-page);color:var(--lt-ink)}
 
 /* "Come back to this" on: solid navy with a filled flag, as a selected tab */
 .btn.flagb[aria-pressed=true]{background:var(--lt-main);border-color:var(--lt-main);color:var(--lt-white)}.btn.flagb[aria-pressed=true] svg path{fill:currentColor}
+
+h2.sec .pnbtn[aria-expanded="true"]{background:var(--lt-main);border-color:var(--lt-main);color:var(--lt-white)}
+.btn.recb[aria-pressed=true]{background:var(--lt-main);border-color:var(--lt-main);color:var(--lt-white)}

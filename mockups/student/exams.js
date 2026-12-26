@@ -2,7 +2,7 @@
    #exams                 choose a topic (John, 24 Dec: "just go through and just do questions on a topic")
    #exams/yours           the dates, what is in each paper and where the marks come from (your-exam.js; John, 26 Dec)
    #exams/<1 to 8>        that topic: go through all of it, one key idea, or one core skill point
-   #exams/test[/<topics>/<marks>[/untimed][/school]]   make a test, on everything or only what has been covered in school (school.js; John, 25 Dec): one topic or several, how many marks, timed or not (John, 24 Dec);
+   #exams/test[/<topics>/<marks>[/untimed][/school][/weak|/redo][/notes]]   make a test, on everything or only what has been covered in school (school.js; John, 25 Dec): one topic or several, how many marks, timed or not (John, 24 Dec);
                           the doors elsewhere open #exams/test/<topic>. Ready-made topic papers sit under it.
    #exams/papers          whole released past papers, sat on the website against a timer
    Questions open on the topic pages (topic/<topic>.html#go/all, #go/S51, #go/S1.3), which go straight through them;
@@ -49,16 +49,20 @@ window.StudentExams = (function () {
   }
   function canTest(ts, m, not) { return ts.length > 0 && ts.reduce(function (a, t) { return a + room(t, not); }, 0) >= (not && not.length ? 1.6 * m + 5 : m + 10); }     // with key ideas left out there are fewer questions to fit together
   /** the address of a made test, or null while these topics can't fill it */
-  function testUrl(ts, m, untimed, school) {
+  /** kind (John, 26 Dec): 'weak' = my weak spots, else a fair paper; notes: the notes for each question beside it */
+  function testUrl(ts, m, untimed, school, kind, notes) {
     var not = school ? school.not : [];     // from every topic: a Matter question can need Weight
     ts = [].concat(ts).map(Number).filter(function (t) { return S.TOPICS[t]; });
     if (!canTest(ts, m, not)) return null;
-    return S.examUrl(S.starsOf(ts[0])[0].id).replace(/[^\/]+\.html\?/, 'test.html?t=' + ts.join(',') + '&marks=' + m + '&').replace(/#.*$/, '') + (untimed ? '&timer=0' : '') + (school ? '&school=1' : '') + (not.length ? '&not=' + not.join(',') : '') + '#paper';
+    return S.examUrl(S.starsOf(ts[0])[0].id).replace(/[^\/]+\.html\?/, 'test.html?t=' + ts.join(',') + '&marks=' + m + '&').replace(/#.*$/, '') + (untimed ? '&timer=0' : '') + (school ? '&school=1' : '') + (not.length ? '&not=' + not.join(',') : '') + (kind === 'weak' || kind === 'redo' ? '&kind=' + kind : '') + (notes ? '&notes=1' : '') + '#paper';
   }
-  function testHash(ts, m, untimed, school) { return '#exams/test/' + (ts.length ? ts.join(',') : 'none') + '/' + m + (untimed ? '/untimed' : '') + (school ? '/school' : ''); }
+  var KW = 'fair', NT = false;   // the kind of test and notes on or off, kept by every link on the page
+  function testHash(ts, m, untimed, school, kind, notes) { kind = kind === undefined ? KW : kind; notes = notes === undefined ? NT : notes;
+    return '#exams/test/' + (ts.length ? ts.join(',') : 'none') + '/' + m + (untimed ? '/untimed' : '') + (school ? '/school' : '') + (kind === 'fair' ? '' : '/' + kind) + (notes ? '/notes' : ''); }
   function test(a) {
     var ts = a[1] === 'none' ? [] : a[1] ? a[1].split(',').map(Number).filter(function (t) { return S.TOPICS[t]; }) : [1, 2, 3, 4, 5, 6, 7, 8];
     ts = ts.filter(function (t, i) { return ts.indexOf(t) === i; }).sort();
+    KW = a.indexOf('weak') > 2 ? 'weak' : a.indexOf('redo') > 2 ? 'redo' : 'fair'; NT = a.indexOf('notes') > 2;
     var m = LENGTHS.indexOf(+a[2]) >= 0 ? +a[2] : 30, un = a.indexOf('untimed') > 2, C = window.StudentSchool ? StudentSchool.covered() : { topics: [], not: [] };
     // covered in school is the starting choice once it can fill a test; a door to one topic starts with everything on it
     var sch = !!C.topics.length && (a.indexOf('school') > 2 || !a[1] && canTest(C.topics, LENGTHS[0], C.not)), not = sch ? C.not : [];
@@ -75,8 +79,10 @@ window.StudentExams = (function () {
     // the other choice keeps the topics picked, or takes all of them if all were picked
     var some = ts.filter(function (t) { return C.topics.indexOf(t) >= 0; }), kind = [[false, 'Everything', testHash(all ? [1, 2, 3, 4, 5, 6, 7, 8] : ts, m, un)], [true, 'Covered in school', C.topics.length ? testHash(some.length ? some : C.topics, m, un, true) : '#school']]
       .map(function (x) { return '<a href="' + x[2] + '"' + (x[0] === sch ? ' aria-current="true"' : '') + '><span>' + x[1] + '</span></a>'; }).join('');
-    var url = testUrl(ts, m, un, sch && C);
-    var what = !ts.length ? '' : (all && !sch ? 'All eight topics' : ts.length === 1 ? S.TOPICS[ts[0]] : count(ts.length, 'topic')) + (sch ? ', covered in school' : '') + ' · about ' + m + '\u00a0marks' + (un ? ' · untimed' : ' · about ' + S.minutes(Math.ceil(m * 120 / 110 - 1e-9)) + '\u00a0minutes');
+    var url = testUrl(ts, m, un, sch && C, KW, NT);
+    var qk = [['fair', 'Fair paper'], ['weak', 'My weak spots'], ['redo', 'Reattempt questions']].map(function (x) { return '<a href="' + testHash(ts, m, un, sch, x[0]) + '"' + (x[0] === KW ? ' aria-current="true"' : '') + '><span>' + x[1] + '</span></a>'; }).join('');
+    var nk = [[false, 'Off'], [true, 'On']].map(function (x) { return '<a href="' + testHash(ts, m, un, sch, KW, x[0]) + '"' + (x[0] === NT ? ' aria-current="true"' : '') + '><span>' + x[1] + '</span></a>'; }).join('');
+    var what = !ts.length ? '' : (all && !sch ? 'All eight topics' : ts.length === 1 ? S.TOPICS[ts[0]] : count(ts.length, 'topic')) + (sch ? ', covered in school' : '') + (KW === 'weak' ? ' · my weak spots' : KW === 'redo' ? ' · questions to reattempt' : '') + (NT ? ' · with notes' : '') + ' · about ' + m + '\u00a0marks' + (un ? ' · untimed' : ' · about ' + S.minutes(Math.ceil(m * 120 / 110 - 1e-9)) + '\u00a0minutes');
     // ready-made topic papers: the quick choice
     var l = []; for (var t = 1; t <= 8; t++) if ((!a[1] && !sch || ts.indexOf(t) >= 0) && (!sch || StudentSchool.state(t) === 'finished')) l = l.concat(S.papers(t).map(function (p) {
       var x = p.last, how = x && (/ untimed/.test(x.part) ? ', untimed' : / paused/.test(x.part) ? ', paused' : '') + (/ late\b/.test(x.part) && !/ untimed/.test(x.part) ? ', over time' : '');
@@ -84,8 +90,8 @@ window.StudentExams = (function () {
     }));
     return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Make a test</h2></div>' +
       (url ? '<a class="gold" href="' + url + '">Start</a>' : '') + '</div>' +
-      '<div class="x-mk">' + (window.StudentSchool ? '<h3>Content' + (C.topics.length ? '<a href="#school">Change what you\'ve covered</a>' : '') + '</h3><div class="r-ms x-sg x-sg2 x-sg3">' + kind + '</div>' : '') + '<h3>Topics</h3><div class="x-chs">' + chips + '<a class="x-ch x-all" href="' + testHash(all ? [] : full, m, un, sch) + '"><span>' + (all ? 'Clear' : 'All topics') + '</span></a></div>' +
-      '<h3>Length<a href="#how/grades">' + ((CosmosStars.RULES || {}).graded || 30) + ' marks or more gives an estimated grade</a></h3><div class="r-ms x-sg">' + lens + '</div><h3>Timer<span>Only timed tests count in your average grade</span></h3><div class="r-ms x-sg x-sg2">' + tim + '</div>' +
+      '<div class="x-mk">' + (window.StudentSchool ? '<h3>Content' + (C.topics.length ? '<a href="#school">Change what you\'ve covered</a>' : '') + '</h3><div class="r-ms x-sg x-sg2 x-sg3">' + kind + '</div>' : '') + '<h3>Questions</h3><div class="r-ms x-sg x-q3">' + qk + '</div><h3>Notes</h3><div class="r-ms x-sg x-sg2 x-sg3">' + nk + '</div><h3>Topics</h3><div class="x-chs">' + chips + '<a class="x-ch x-all" href="' + testHash(all ? [] : full, m, un, sch) + '"><span>' + (all ? 'Clear' : 'All topics') + '</span></a></div>' +
+      '<h3>Length<a href="#how/grades">' + ((CosmosStars.RULES || {}).graded || 30) + ' marks or more gives an estimated grade</a></h3><div class="r-ms x-sg">' + lens + '</div><h3>Timer<span>A timed fair paper without notes counts in your average grade</span></h3><div class="r-ms x-sg x-sg2">' + tim + '</div>' +
       (url ? '<p class="x-what">' + what + '</p>' : ts.length ? '<p class="x-what">' + (canTest(ts, LENGTHS[0], not) ? 'Not enough exam questions for ' + m + '\u00a0marks' : 'Not enough exam questions on this yet') + '</p>' : '') + '</div>' +
       (l.length ? '<div class="r-gp"><h3>Ready-made topic papers</h3></div><ul class="r-ls">' + l.join('') + '</ul>' : '') + '</section>';
   }
