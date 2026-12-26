@@ -5,7 +5,7 @@ PRIVATE: built on Pearson question-bank data. Never copy to the public GitHub re
 John is giving the skill tagging to another project. These notes are what this project learned.
 
 ## Files here
-- DRAFT-dry-run-skill-tags-NOT-FINAL.csv: rule-based tags for all 2,212 parts, against the DRAFT skill list (core-skills/skill-spec-points.csv, S1.1 to S15.3). Columns: part, paper, marks, spec point, question type, command word, skill tags, and the rule that fired for each tag. Not reviewed, not final.
+- DRAFT-dry-run-skill-tags-NOT-FINAL.csv: rule-based tags for the 1,978 released parts, against the DRAFT skill list (core-skills/skill-spec-points.csv, S1.1 to S15.3). Columns: part, paper, marks, spec point, question type, command word, skill tags, and the rule that fired for each tag. Not reviewed, not final.
 - skill_tag_draft.py: the rules. Run: python3 -I skill_tag_draft.py <question-bank folder> <output.csv>
 
 ## How the rules work

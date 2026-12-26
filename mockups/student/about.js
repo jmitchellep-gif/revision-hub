@@ -7,7 +7,7 @@ window.About = (function () {
   function from(n, pct) { return Math.ceil(n * pct / 100); }
   function src(url, words) { return '<a href="' + url + '" target="_blank" rel="noopener">' + words + '</a>'; }
   var DUNLOSKY = src('https://doi.org/10.1177/1529100612453266', 'Dunlosky and others, 2013'), ROEDIGER = src('https://doi.org/10.1111/j.1467-9280.2006.01693.x', 'Roediger and Karpicke, 2006'),
-    REPORT = '<span>Our analysis of 54 past papers, 2019 to 2026</span>';
+    REPORT = '<span>Our analysis of 48 past papers, 2019 to 2025</span>';
 
   /* ---- why it's built this way: the evidence, how Cosmos uses it, what you do, sources ---- */
   var SKILLS = '<table class="a-sk"><tbody>' + [
@@ -32,7 +32,7 @@ window.About = (function () {
       [src('https://doi.org/10.1007/s11251-007-9015-8', 'Rohrer and Taylor, 2007')]],
     ['Four skills in every topic', 'Whatever the topic, you need the same four skills.' + SKILLS, 'Each skill is split into smaller parts, ' + LK_SKILL_STARS.length + ' in all, each with its own lessons and checks.',
       'You get the equation sheet in the exam, so practise choosing equations and rearranging them.', [REPORT]],
-    ['Where the marks are', 'Every topic appears in every exam series, so none is safe to skip. Some questions keep coming back: half-life calculations were on 18 of 27 Paper 1Ps.',
+    ['Where the marks are', 'Every topic appears in every exam series, so none is safe to skip. Some questions keep coming back: half-life calculations were on 17 of 24 Paper 1Ps.',
       'Every released exam question is sorted by key idea, so you can practise any part of the course.', 'Practise exam questions on every topic, even your least favourite.', [REPORT, '<a href="#exams/yours">Where the marks come from</a>']],
     ['See it, then explain it', 'Simulations help you understand what you can’t see, such as particles and fields. You learn by changing things and working out why, not by watching.',
       'Every key idea has a simulation, with ' + R.check + ' questions at the end.', 'Predict what will happen before you change something.',
