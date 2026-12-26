@@ -1,12 +1,12 @@
-# Rules for revision plans (proposal, 26 Dec 2026)
+# Rules for revision plans (agreed, 26 Dec 2026)
 
-**Status:** suggested, waiting for John. Nothing in `plan.js` or `test-plan.js` has changed. The version John reads, with the trial's results and limits: https://claude.ai/artifact/XPi33KbBZyxaAdFzJy6fjS. The student website thread owns the planner and builds this once John agrees.
+**Status:** John agreed all 12 rules on a card, 26 Dec 2026, with big ideas first. Not built yet. The figures in them are ours and easy to change. The version John read, with the trial's results and limits: https://claude.ai/artifact/XPi33KbBZyxaAdFzJy6fjS. The student website thread owns the planner and builds this.
 
 **Covered** (one key idea) = at least 5 out of 10 on its check, and at least 5 marks of exam questions tried. **Share of the marks** = the covered ideas' share of `exam-marks.js`. **Still remembered** = covered, strong and not due. **On pace** = the forecast at the student's hours a week.
 
 1. Move on at 5 out of 10. Exam questions come in a later session, Strong comes through reviews.
 2. Two low scores in a row: leave the idea for a week.
-3. Big ideas first: the half of each topic's ideas with most exam marks, across all topics, then the rest. A chosen topic wins. (John's choice: this, or one topic at a time.)
+3. Big ideas first: the half of each topic's ideas with most exam marks, across all topics, then the rest. A chosen topic wins. (John chose this over one topic at a time.)
 4. About a quarter of the time on reviews.
 5. No exam question again until the others on that idea are used. Flagged or badly answered ones come back first.
 6. Last four weeks: mostly mixed exam questions, a timed paper in a week with a long enough session, and big ideas not yet covered.
@@ -21,4 +21,4 @@
 
 **Run it:** `tools/student/plan-trial/compare.js`. `run.js` follows the live planner or the trial rules day by day with a made-up student (`student.js`). Its quiz scores and forgetting are assumptions.
 
-**Faults it found in today's planner, whatever John decides:** exam questions on an idea can be planned beyond the number of released marks it has; an idea at 5 to 8 out of 10 holds up new ideas until a quick check is 5 out of 5; one-week test plans can have no exam questions.
+**Faults it found in today's planner:** exam questions on an idea can be planned beyond the number of released marks it has; an idea at 5 to 8 out of 10 holds up new ideas until a quick check is 5 out of 5; one-week test plans can have no exam questions.

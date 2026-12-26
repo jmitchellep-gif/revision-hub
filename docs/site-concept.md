@@ -135,6 +135,8 @@ The six reasons for arriving are *suggested*. We haven't asked any students yet.
 
 (The three plans are *suggested*, and they are how it is built now.)
 
+**A plan over weeks or months** (John agreed the rules, 26 Dec; not built yet). An idea is *covered* after 5 out of 10 on its check and 5 marks of exam questions. The student then moves on, and reviews make it Strong. New ideas start with those worth most marks in every topic, unless the student chooses a topic, and come only from what school has taught. About a quarter of the time is review, and the last four weeks are mostly exam questions. The plan says how much will be covered by the exam. Rules: [`plans/revision-plan-rules.md`](plans/revision-plan-rules.md).
+
 **Doors into the same places:**
 
 | Place | Ways in |
