@@ -56,7 +56,9 @@
   // each star is tested once: a star already in a sitting is not asked again, so one built later, or left when a test was stopped early, is still offered
   const diagStars = () => { const done = {}; diagRows().forEach(x => { done[x.star] = 1; }); return SKS.filter(k => KSTARS[k.id] && !done[k.id]).filter(k => { const st = starNow(k.id); return st.stage < 3 || st.fading; }).map(k => k.id); };
   const diagTaken = () => !diagStars().length && diagRows().length > 0;
-  const IDK = 'I don\'t know';   // as in the topic diagnostic: it scores wrong, so a guess never has to be made
+  const IDK = 'I don\'t know';
+  /** the stars whose three questions are all among these */
+  const diagFinished = items => (S.counts || []).filter(kid => items.filter(it => it.k === kid).length >= DIAG_EACH);   // as in the topic diagnostic: it scores wrong, so a guess never has to be made
   // its questions: three on each star, from the middle and hard levels, so a pass means something (John: "hard enough"); all mixed together
   const DIAG = { id: 'diag', name: 'Diagnostic test', diag: true, skill: 'All core skills',
     items(r, stars) { return shuffle(r, [].concat(...stars.map(kid => KSTARS[kid].items(r, [0, 2, 1]).map(it => Object.assign(it, { k: kid }))))); } };
@@ -461,7 +463,8 @@
       m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-stop-cancel]')) m.classList.remove('open'); }); }
     m.innerHTML = '<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="stopT"><div class="mbody"><h2 id="stopT">Stop here?</h2><div class="stws">' +
       row('pause', 'Pause and leave', 'Carry on from question ' + Math.min(n, a.length + 1)) +
-      (a.length ? row('submit', 'Submit now', 'Mark ' + a.length + ' answered' + (left ? ', ' + left + ' not answered' : '')) : '') +
+      (a.length ? S.star.diag ? (fin => row('submit', 'Submit now', fin ? 'Save ' + fin + (fin === 1 ? ' skill' : ' skills') + ' with all ' + DIAG_EACH + ' questions answered' + (a.length > fin * DIAG_EACH ? '; ' + (a.length - fin * DIAG_EACH) + ' other answers are not kept' : '') : 'No skill has all ' + DIAG_EACH + ' questions answered, so nothing is saved'))(diagFinished(a.map(j => S.items[j])).length)
+        : row('submit', 'Submit now', 'Mark ' + a.length + ' answered' + (left ? ', ' + left + ' not answered' : '')) : '') +
       (sure ? row('reset', 'Reset and lose ' + a.length + (a.length === 1 ? ' answer' : ' answers'), 'Nothing is saved', ' red') : row(a.length ? 'sure' : 'reset', 'Reset', 'Start again with new questions')) +
       '</div></div><div class="mfoot"><button class="btn" data-stop-cancel>Cancel</button><span></span></div></div>';
     m.classList.add('open'); m.querySelector(sure ? '[data-stop=reset]' : '[data-stop]').focus();
@@ -478,6 +481,8 @@
     if (act === 'submit') {
       const a = answered(), n = S.items.length;
       S.items = a.map(j => S.items[j]); S.ans = a.map(j => S.ans[j]); S.done = {}; S.i = S.items.length; S.of = n;
+      if (k.diag) { const fin = diagFinished(S.items), keep = S.items.map((it, j) => j).filter(j => fin.indexOf(S.items[j].k) >= 0);   // only what is saved is marked and shown
+        S.items = keep.map(j => S.items[j]); S.ans = keep.map(j => S.ans[j]); S.i = S.items.length; S.of = S.items.length; S.sitting = fin; }
       recordStar(k, S.items, S.ans, n); nav(k.id); render(); window.scrollTo(0, 0); return;
     }
     if (act === 'reset') startStar();
@@ -492,18 +497,18 @@
   }
 
   /** the diagnostic once taken: each star it asked about, with its mark and what it is now */
-  function diagLines() {
-    const rows = diagRows();
+  function diagLines(only) {
+    const rows = diagRows().filter(x => !only || only.indexOf(x.star) >= 0);
     const last = {}; rows.forEach(x => { if (!last[x.star] || x.t > last[x.star].t) last[x.star] = x; });
     return SKS.filter(k => last[k.id]).map(k => { const st = starNow(k.id); return '<div class="dgr"><span class="nm">' + esc(k.n) + (CS && st.stage ? '<span class="st">' + esc(stageWord(st)) + '</span>' : '') + '</span><span class="sc">' + last[k.id].got + ' out of ' + last[k.id].of + '</span></div>'; }).join('');
   }
   function diagDone() { const l = diagLines(); return '<section class="box tbox">' + (l ? '<div class="dg">' + l + '</div>' : '<p class="small">Every core skill star is already ' + (STORY ? 'main-sequence' : 'strong') + '.</p>') + '</section>'; }
   /** under a check's score: what the star is now */
-  function starAfter() { if (S.star.diag) return '<div class="dg">' + diagLines() + '</div>'; const st = starNow(S.star.id); return CS ? '<p class="small">' + esc(S.star.name) + ': ' + esc(stageWord(st).toLowerCase()) + (st.fading ? ', fading' : '') + '</p>' : ''; }
+  function starAfter() { if (S.star.diag) return S.items.length ? '<div class="dg">' + diagLines(S.sitting) + '</div>' : '<p class="small">No skill had all ' + DIAG_EACH + ' questions answered, so nothing was saved.</p>'; const st = starNow(S.star.id); return CS ? '<p class="small">' + esc(S.star.name) + ': ' + esc(stageWord(st).toLowerCase()) + (st.fading ? ', fading' : '') + '</p>' : ''; }
   function testResult(rung) {
     const got = S.items.filter((it, j) => right(it, S.ans[j])).length, chk = S.mode === 'star', ok = !chk && got >= PASS_TEST;
     S.review = true;
-    const out = '<section class="box tbox"><div class="result ' + (chk ? 'sc' : ok ? 'ok' : 'no') + '"><h2>' + (chk ? '' : ok ? I.ok : I.no) + got + ' out of ' + (S.of || S.items.length) + (ok ? ': passed' : '') + '</h2>' +
+    const out = '<section class="box tbox"><div class="result ' + (chk ? 'sc' : ok ? 'ok' : 'no') + '">' + (chk && S.star.diag && !S.items.length ? '' : '<h2>' + (chk ? '' : ok ? I.ok : I.no) + got + ' out of ' + (S.of || S.items.length) + (ok ? ': passed' : '') + '</h2>') +
       (chk ? starAfter() : ok ? '' : '<p class="small">Next try ' + esc(fmtDay(tomorrow())) + ', with new questions</p>') + '</div>' +
       S.items.map((it, j) => {
         const a = S.ans[j], g = right(it, a);
@@ -576,7 +581,7 @@
       else { if (S.items[S.i].type === 'num') grab();
         if (!ready(S.items[S.i], S.ans[S.i])) return; }
       S.done[S.i] = true; S.i++;
-      if (S.mode === 'star') { if (S.i >= S.items.length) { recordStar(S.star, S.items, S.ans); setProg(openKey(S.star.id), p => { delete p.open; return p; }); nav(S.star.id); } else setProg(openKey(S.star.id), p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; }); render(); window.scrollTo(0, 0); return; }
+      if (S.mode === 'star') { if (S.i >= S.items.length) { S.sitting = S.counts; recordStar(S.star, S.items, S.ans); setProg(openKey(S.star.id), p => { delete p.open; return p; }); nav(S.star.id); } else setProg(openKey(S.star.id), p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; }); render(); window.scrollTo(0, 0); return; }
       setProg(S.rung.id, p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; });
       if (S.i >= S.items.length) {
         const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
