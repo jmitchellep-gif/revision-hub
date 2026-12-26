@@ -33,23 +33,28 @@ window.Diagnostic = (function () {
   /** These questions and their easier or harder versions, so the next day's review doesn't bring one back in another form. */
   function sisters(pool, ids) { var f = {}, o = {}; ids.forEach(function (i) { f[fam(i)] = 1; }); pool.forEach(function (x) { if (f[fam(x.id)]) o[x.id] = true; }); return o; }
   function clash(a, b) { return (a.not_with || []).indexOf(fam(b.id)) >= 0 || (b.not_with || []).indexOf(fam(a.id)) >= 0; }
-  /** One star's questions, easiest first, none giving away an answer in `others`: the best of several draws, so every spec point is covered and they aren't all easy. */
+  function level(x) { return Math.min(3, Math.max(1, x.item.level || 2)); }
+  /** One star's questions, easiest first, none giving away an answer in `others`: the best of several draws. Every spec point is covered, then one easy,
+      one middle and one hard question, so a test shows where a student really is (John, 26 Dec: a range, not all hard or all easy). */
   function pick(pool, s, seen, others) {
     var free = pool.filter(function (x) { return x.star === s && !others.some(function (o) { return clash(o, x); }); }), best = null, top = -1;
-    for (var k = 0; k < 30; k++) {
-      var l = LKMark.buildCheck(free, s, S.by[s].pts, { length: D.each, seen: seen }), pts = {}, kinds = {}, hard = 0;
-      l.forEach(function (x) { pts[x.item.spec] = 1; kinds[x.item.type] = 1; if (x.item.level > 1) hard++; });
-      var score = 100 * l.length + 10 * Object.keys(pts).length + 5 * Object.keys(kinds).length + Math.min(hard, 3);     // a mix of kinds, not five calculations
+    for (var k = 0; k < 40; k++) {
+      var l = LKMark.buildCheck(free, s, S.by[s].pts, { length: D.each, seen: seen, mix: [1, 1, 1] }), pts = {}, kinds = {}, levels = {};
+      l.forEach(function (x) { pts[x.item.spec] = 1; kinds[x.item.type] = 1; levels[level(x)] = 1; });
+      var score = 1000 * l.length + 100 * Object.keys(pts).length + 10 * (Object.keys(levels).length + (levels[1] ? 1 : 0)) + Object.keys(kinds).length;     // a mix of kinds, not five calculations
       if (score > top) { top = score; best = l; }
     }
-    return best.sort(function (a, b) { return a.item.level - b.item.level; });
+    return best.sort(function (a, b) { return level(a) - level(b); });
   }
-  /** Every star's questions, in rounds of one a star, so no star comes twice running. */
+  /** Every star's questions, in rounds of one a star, so no star comes twice running. The first question is an easy one. After that each round has all
+      three levels: a star's questions are dealt out from a different one each time, so no part of the test is all hard. */
   function build(t, pool, seen) {
     var ids = stars(t), all = [], sets = {}, out = [];
     LKMark.shuffle(ids.slice()).forEach(function (s) { sets[s] = pick(pool, s, seen(s), all); all = all.concat(sets[s].map(function (x) { return x.item; })); });
+    LKMark.shuffle(ids.slice()).forEach(function (s, i) { var l = sets[s], n = i % l.length || 0; sets[s] = l.slice(n).concat(l.slice(0, n)); });
     for (var r = 0; r < D.each; r++) {
       var round = LKMark.shuffle(ids.filter(function (s) { return sets[s][r]; }));
+      if (!r) { var easy = round.filter(function (s) { return level(sets[s][0]) === 1; })[0]; if (easy) round = [easy].concat(round.filter(function (s) { return s !== easy; })); }
       if (out.length && round.length > 1 && out[out.length - 1].item.star === round[0]) round.push(round.shift());
       round.forEach(function (s) { out.push(sets[s][r]); });
     }
@@ -102,6 +107,14 @@ window.Diagnostic = (function () {
     return all ? ['You already know ' + all + ' of the ' + n + ' ' + w + ' tested', (some ? (some === 1 ? 'You know part of one more. ' : 'You know part of ' + some + ' more. ') : '') + (all + some < n || !some ? 'The rest is what to learn next.' : 'Build on ' + (some === 1 ? 'that.' : 'those.')) + rest]
       : ['You know something about ' + some + ' of the ' + n + ' ' + w + ' tested', 'You can build on that.' + rest];
   }
+  /** Right answers at each level of difficulty, out of the questions answered. Left out when none were right, or until the questions have loaded. */
+  function levels(t, l) {
+    var bank = window.LK_QUESTIONS && LK_QUESTIONS[S.SLUGS[t]], n = [[0, 0], [0, 0], [0, 0]], by = {}; if (!l.some(function (r) { return r.got; })) return '';
+    if (!bank) { S.load(t).then(function () { if (/^#diagnostic\/\d$/.test(location.hash)) Pages.draw(); }).catch(function () {}); return ''; }
+    bank.items.forEach(function (i) { by[i.id] = i; });
+    l.forEach(function (r) { r.asked.forEach(function (a) { var i = by[a[0].split('#')[0]], c = i && n[level({ item: i }) - 1]; if (c) { c[1]++; if (a[1]) c[0]++; } }); });
+    return '<ul class="dlv">' + ['Easy', 'Middle', 'Hard'].map(function (w, k) { return n[k][1] ? '<li>' + w + '<b>' + n[k][0] + '/' + n[k][1] + '</b></li>' : ''; }).join('') + '</ul>';
+  }
   var shown = {};     // the topics whose list the student has opened or closed
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-dg]'); if (!b) return; shown[b.dataset.dg] = b.getAttribute('aria-expanded') !== 'true'; Pages.draw(); b = document.querySelector('[data-dg]'); if (b) b.focus(); });
   /** What the test showed in words and where to start, with every star tested beside it, best first: its score and its stage. Nothing is hidden (John,
@@ -112,8 +125,8 @@ window.Diagnostic = (function () {
     var L = S.life(), n = next(t), a = n[0], on = Plan.next(), lit = l.some(function (r) { return L[r.star].stage > 1; });
     l = l.map(function (r, i) { return { r: r, i: i }; }).sort(function (x, y) { return y.r.got / y.r.of - x.r.got / x.r.of || x.i - y.i; });
     var missed = stars(t).filter(function (s) { return !L[s].fading && !l.some(function (x) { return x.r.star === s; }); });     // a test submitted before these came up
-    var list = shown[t] != null ? shown[t] : 2 * l.filter(function (x) { return x.r.got; }).length >= l.length, say = summary(l.map(function (x) { return x.r; }), missed.length);
-    var main = '<div class="dsum"><h2>' + say[0] + '</h2><p>' + say[1] + '</p><button class="line" data-dg="' + t + '" aria-expanded="' + list + '">' + (list ? 'Hide' : 'See') + ' the ' + S.W.star(2) + I('down') + '</button></div><p class="lab">' + (S.start(t) ? 'Start here' : 'Next') + '</p><h2>' + esc(a.title) + '</h2><p class="why">' + [a.kind === 'learn' ? '' : a.why, a.len, a.pass].filter(Boolean).map(esc).join('<br>') + '</p>' + parts.gold(a);
+    var list = shown[t] != null ? shown[t] : 2 * l.filter(function (x) { return x.r.got; }).length >= l.length, rs = l.map(function (x) { return x.r; }), say = summary(rs, missed.length);
+    var main = '<div class="dsum"><h2>' + say[0] + '</h2><p>' + say[1] + '</p>' + levels(t, rs) + '<button class="line" data-dg="' + t + '" aria-expanded="' + list + '">' + (list ? 'Hide' : 'See') + ' the ' + S.W.star(2) + I('down') + '</button></div><p class="lab">' + (S.start(t) ? 'Start here' : 'Next') + '</p><h2>' + esc(a.title) + '</h2><p class="why">' + [a.kind === 'learn' ? '' : a.why, a.len, a.pass].filter(Boolean).map(esc).join('<br>') + '</p>' + parts.gold(a);
     var side = '<h2 class="hl">Your ' + S.W.star(2) + '</h2><ul class="pts' + (l.length + missed.length > 4 ? ' two' : '') + '">' + l.map(function (x) {
       var s = x.r.star; return '<li><a href="#diagnostic/' + t + '/' + s + '">' + Art.stage(L[s]) + '<span><b>' + named(S.name(s)) + '</b><span>' + (L[s].stage || !S.story() ? [S.W.stage(L[s])] : []).concat(x.r.asked.length && x.r.asked.length < x.r.of ? '<span class="nw">' + (x.r.of - x.r.asked.length) + ' not answered</span>' : []).join(' · ') + '</span></span><b class="sc">' + x.r.got + '/' + x.r.of + '</b>' + I('go') + '</a></li>'; }).concat(missed.map(function (s) {
       return '<li><a href="#star/' + s + '">' + Art.stage(L[s]) + '<span><b>' + named(S.name(s)) + '</b><span>Not answered</span></span><b class="sc"></b>' + I('go') + '</a></li>'; })).join('') + '</ul>';

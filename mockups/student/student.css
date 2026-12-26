@@ -332,7 +332,7 @@ ul.big .d2{display:block}
 @media(max-width:760px){.card .lines .ln.ln:has(em){padding-bottom:20px!important}}     /* room for the tag on the line's lower edge */
 .tgq{border-left:4px solid var(--lt-main);background:var(--lt-mist);border-radius:4px 14px 14px 4px;padding:10px 16px;font-size:17px;line-height:25px}.grades:not(.xt4) button{padding:9px 6px}
 /* a diagnostic test's result in words, above the next step */
-.diag .dsum h2{font-size:26px;line-height:32px;margin-top:0}.dsum{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--lt-line)}.dsum p{font-size:19px;line-height:28px;margin:0 0 14px}.dsum [aria-expanded=true] .ic{transform:rotate(180deg)}.diag .dn.solo{grid-template-columns:1fr}.diag .dn.solo .mn{border-left:0;padding-left:0}
+.diag .dsum h2{font-size:26px;line-height:32px;margin-top:0}.dsum{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--lt-line)}.dsum p{font-size:19px;line-height:28px;margin:0 0 14px}.dlv{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 14px;padding:0;list-style:none;font-size:18px;line-height:26px}.dlv b{margin-left:8px;font-weight:800}@media(max-width:760px){.dlv{gap:6px 16px;font-size:17px}.dlv b{margin-left:5px}}.dsum [aria-expanded=true] .ic{transform:rotate(180deg)}.diag .dn.solo{grid-template-columns:1fr}.diag .dn.solo .mn{border-left:0;padding-left:0}
 @media(max-width:760px){.diag .dn{display:flex;flex-direction:column}.diag .mn{order:-1;border-top:0}}
 @media(max-width:760px){.pfoot:has([data-pl=skiptest]){flex-wrap:wrap}.pfoot [data-pl=skiptest]{order:3;flex:0 0 100%;justify-content:center}}
 .grades.xy b{font-size:26px;line-height:34px}@media(max-width:760px){.grades.xy{gap:8px}.grades.xy b{font-size:21px}}
