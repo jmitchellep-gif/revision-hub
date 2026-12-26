@@ -9,7 +9,7 @@ const J = x => JSON.parse(JSON.stringify(x)), D = 86400000, id = () => 'ev-' + M
 const T0 = Date.UTC(2026, 11, 1, 2), R = (day, got, of, o) => Object.assign({ id: id(), t: T0 + day * D, star: 'S1', kind: 'Star check', got, of, auto: true }, o);
 const at = (l, day, target) => g.CosmosStars.star(l, target || 6, T0 + day * D);
 // the teacher view: every class, and one student's page (opened with their code, as the page does)
-const classes = () => J(g.api_classes()).classes, kids = () => classes().flatMap(c => c.students), page = e => J(g.api_studentPage(g.key_(e)));
+const classes = () => JSON.parse(g.api_classes(-1)).classes, kids = () => classes().flatMap(c => c.students), page = e => JSON.parse(g.api_studentPage(g.key_(e)));
 // as the page does it: with the key of whoever the page was opened for
 const save = (ev, as) => { let k; try { k = g.api_start(as).student.key; } catch (e) {} return g.api_save(ev, as, k); };
 g.setupCosmos();
@@ -417,7 +417,7 @@ test('teacher view: which page opens, and nothing in it but first names, scores 
   F.sheet('Config').rows[1][1] = 'second@example.test'; F.as('second@example.test'); assert.equal(g.page_({}).file, 'Teacher'); assert.equal(classes().length, 2); F.sheet('Config').rows[1][1] = ''; assert.throws(() => g.api_classes()); F.as('teacher@example.test');
 });
 test('teacher view: the class page and the student page give the same scores', () => {
-  classes().forEach(c => c.students.forEach(s => { const u = J(g.api_studentPage(s.id)); assert.deepEqual([u.target, u.grade, u.last, u.quiet], [s.target, s.grade, s.last, s.quiet]); Object.keys(s.cols).forEach(k => ['state', 'pct', 'answers', 'tried', 'total', 'conf'].forEach(x => assert.deepEqual(u.cols[k][x], s.cols[k][x], s.name + k + x))); }));
+  classes().forEach(c => c.students.forEach(s => { const u = JSON.parse(g.api_studentPage(s.id)); assert.deepEqual([u.target, u.grade, u.last, u.quiet], [s.target, s.grade, s.last, s.quiet]); Object.keys(s.cols).forEach(k => ['state', 'pct', 'answers', 'tried', 'total', 'conf'].forEach(x => assert.deepEqual(u.cols[k][x], s.cols[k][x], s.name + k + x))); }));
 });
 test('teacher view: papers sat on the website have their names, and only a timed one that was tried counts for a grade', () => {
   F.as(A); const t = Date.now() + 1, row = (part, star, got, dt) => ({ id: id(), t: t - dt, type: 'result', kind: 'Topic review', star, part, got, of: 16, auto: true, parts: [['q' + star, got, 16]] }), L = F.sheet('CosmosLog').rows, n = L.length; F.as('teacher@example.test'); const was = page(A).exams.length; F.as(A);
@@ -458,5 +458,24 @@ test('teacher view: two students with one first name, a class on both courses, a
 });
 test('teacher view: the files Google serves are up to date with mockups/teacher', () => {
   const now = ['Teacher.html', 'TeacherData.js'].map(f => fs.readFileSync(dir + f, 'utf8')); require('child_process').execFileSync('node', [path.join(__dirname, '../tools/make-teacher-page.js')]); assert.ok(now.every((t, i) => t === fs.readFileSync(dir + ['Teacher.html', 'TeacherData.js'][i], 'utf8')), 'run hub/tools/make-teacher-page.js');
+});
+test('ready pages for teachers: the same as from the Sheet, only for teachers, and never behind a save', () => {
+  const T = 'teacher@example.test', kid = 'ben.test@example.test', code = g.key_(kid), url = { student: code };
+  F.as(T); F.dropCache(); const slow = { site: J(g.api_start(code)), page: page(kid), all: JSON.parse(g.api_classes(-1)) };
+  F.dropCache(); assert.equal(g.page_(url).have, undefined); assert.ok(!g.page_({}).classes); g.keepReady();
+  const read = g.SpreadsheetApp.getActiveSpreadsheet; g.SpreadsheetApp.getActiveSpreadsheet = () => { throw new Error('read the Sheet'); };
+  const still = o => { o = J(o); delete o.now; delete o.made; return o; };
+  try {
+    assert.deepEqual(still(g.page_(url).have), still(slow.site)); assert.deepEqual(still(g.api_start(code)), still(slow.site)); assert.deepEqual(page(kid), slow.page);
+    assert.deepEqual(still(g.page_({}).classes), still(slow.all)); assert.deepEqual(still(JSON.parse(g.api_classes())), still(slow.all));
+  } finally { g.SpreadsheetApp.getActiveSpreadsheet = read; }
+  assert.equal(g.page_(url).have.teacher, true); assert.equal(g.readyFor_('constructor'), null);
+  const made = g.page_({}).classes.made; assert.equal(g.api_classes(made), 'same'); assert.notEqual(g.api_classes(1), 'same');
+  const x = R(20, 7, 10, { star: 'S20', type: 'result' }); g.api_save([x], code, code); assert.ok(J(g.page_(url).have || g.api_start(code)).results.some(r => r.id === x.id));
+  const next = JSON.parse(g.api_classes(made)); assert.ok(next.made >= made); assert.equal(g.api_classes(next.made), 'same');
+  g.api_taught('11B', { 3: false }); assert.ok(!g.page_({}).classes.classes.find(c => c.id === '11B').taught.includes(3)); g.api_taught('11B', { 3: true });
+  F.as(kid); assert.equal(g.page_({ student: g.key_('aisha.test@example.test') }).have, undefined); assert.ok(!g.page_({}).classes);
+  for (const f of [() => g.api_classes(), () => g.api_studentPage(code), () => g.api_start(g.key_('aisha.test@example.test'))]) assert.throws(f, /teachers/);
+  F.as(T); g.forgetCopies(); assert.ok(!g.page_({}).classes); assert.equal(g.page_(url).have, undefined);
 });
 console.log(n + ' passed');
