@@ -489,4 +489,10 @@ test('ready pages for teachers: the same as from the Sheet, only for teachers, a
   for (const f of [() => g.api_classes(), () => g.api_studentPage(code), () => g.api_start(g.key_('aisha.test@example.test'))]) assert.throws(f, /teachers/);
   F.as(T); g.forgetCopies(); assert.ok(!g.page_({}).classes); assert.equal(g.page_(url).have, undefined);
 });
+test('teacher view: weak spots tests count only when on the record; notes on and reattempts never', () => {
+  const u = g.empty_(), s = { email: A, name: 'Aisha', cls: 'x', route: '4PH1' }, ids = ['TEST-7-32-ab1', 'TEST-7-32-ab2-weak', 'TEST-7-32-ab3-weak', 'TEST-7-32-ab4-redo', 'TEST-7-32-ab5-notes', 'TEST-1-2-32-ab6-weak-notes', 'IG-PH-1P-2001'];
+  ids.forEach((x, i) => { u.results.push({ id: 'pp-mabcdef' + i + '-S51a', t: 1000 + i, star: 'S51', kind: 'Topic review', part: 'Paper ' + x + ' timed', got: 20, of: 32 }); u.off['pp-mabcdef' + i + 'rec'] = { t: 1, off: i === 2 }; });
+  const e = J(g.forTeacher_(s, 'Aisha', u, [], []).exams); assert.deepEqual(e.map(x => x.counts), [true, true, false, false, false, false, true]);
+  assert.deepEqual(e.slice(1, 6).map(x => x.name.replace(/^.*? test/, '')), [', weak spots', ', weak spots', ', reattempt', ', notes on', ', weak spots, notes on']);
+});
 console.log(n + ' passed');
