@@ -84,9 +84,9 @@ window.Results = (function () {
   /** How far their confidence is above their latest quiz (or, with v 'exam', their exam marks), in whole points out of 100. */
   function gap(x, v) { return x.conf * 20 - pct(x[v || 'quiz']); }
   /** One rating to change, beside what it is compared with: the latest quiz, or with v 'exam' the exam marks. */
-  function rating(x, topic, v) {
+  function rating(x, topic, v, learn) {     // learn: the topic is part-way in school, and this key idea is learnt ('now') or not yet ('later')
     var c = x[v || 'quiz']; c = c && c.of ? c : null; var name = '<b>' + esc(called(x.id)) + '</b><small>' + (topic ? S.TOPICS[S.by[x.id].t] : c ? (v === 'exam' ? 'Exam ' : 'Quiz ') + out(c) : 'Not tried') + '</small>';
-    return '<li class="r-rw r-rt" data-id="' + x.id + (x.id === at.star ? '" aria-current="true' : '') + '"><span class="r-nm">' + '<button data-more="' + x.id + '" aria-expanded="false"><span>' + name + '</span>' + I('down') + '</button></span><span class="r-br r-2">' + D.track('conf', x.conf ? x.conf * 20 : null) + D.track(v || 'quiz', c ? pct(c) : null) + '</span>' + Pages.rate(x.conf, x.id, true) + '</li>';
+    return '<li class="r-rw r-rt' + (learn ? ' r-lt' : '') + (learn === 'later' ? ' r-off' : '') + '" data-id="' + x.id + (x.id === at.star ? '" aria-current="true' : '') + '"><span class="r-nm">' + '<button data-more="' + x.id + '" aria-expanded="false"><span>' + name + '</span>' + I('down') + '</button></span><span class="r-br r-2">' + D.track('conf', x.conf ? x.conf * 20 : null) + D.track(v || 'quiz', c ? pct(c) : null) + '</span>' + (learn === 'later' ? Pages.rate(0, x.id, true).replace('<div ', '<div inert ') : Pages.rate(x.conf, x.id, true)) + (learn ? '<label class="r-ny"><input type="checkbox" data-sc="later" data-t="' + S.by[x.id].t + '" data-k="' + x.id + '"' + (learn === 'later' ? ' checked' : '') + '><span>Not learnt yet</span></label>' : '') + '</li>';
   }
   /** When rating this topic is the step a session has reached, Done takes the session on. */
   function step(t) { var g = Plan.live(), s = g && g.steps[g.i]; return s && s.k === 'rate' && s.t === t ? '<button class="blue" data-pl="rated" data-t="' + t + '">Done</button>' : ''; }
@@ -116,10 +116,10 @@ window.Results = (function () {
     conf: function (m, t) {     // surest compared with the quiz first; on a tie, the lower quiz
       function order(x) { return x.conf ? x.quiz ? gap(x) : -200 : -300; }
       var l = m.ideas.slice().sort(function (a, b) { return order(b) - order(a) || (a.quiz && b.quiz ? share(a.quiz) - share(b.quiz) : 0); }), sure = awake(l).filter(function (x) { return x.conf && x.quiz && gap(x) >= SURE; })[0];
-      /* where school is with this topic decides what there is to rate (John, 26 Dec): nothing yet, the key ideas ticked so far, or all of them. In a topic not started, ones already worked on stay in view */
-      var C = StudentSchool, on = C.state(t), did = C.done(t), r = C.rated(t), none = C.asked(t) && on === 'none', now = l.filter(function (x) { return x.id === at.star || (none ? x.conf || x.quiz || x.exam.of : on !== 'started' || did.indexOf(x.id) >= 0); });
-      return head(S.TOPICS[t], (none ? '' : r.n + ' of ' + r.of + ' rated · ') + open(t), step(t) || (sure ? start('check', sure.id) : '')) + '<div class="r-in"><b>In school:</b>' + C.choice(t) + '</div>' + C.ticks(t) +
-        (now.length ? D.ratingKey() + key(RATED) + '<ul class="r-ls">' + now.map(function (x) { return rating(x); }).join('') + '</ul>' : '');
+      /* where school is with this topic decides what there is to rate (John, 26 Dec): nothing yet, all but the ones marked not learnt yet, or all of them. In a topic not started, ones already worked on stay in view */
+      var C = StudentSchool, on = C.state(t), no = C.later(t), r = C.rated(t), none = C.asked(t) && on === 'none', now = on === 'started' ? m.ideas : l.filter(function (x) { return !none || x.id === at.star || x.conf || x.quiz || x.exam.of; });     // part-way, the rows stay in the order they are taught, so a tick never moves one
+      return head(S.TOPICS[t], (none ? '' : r.n + ' of ' + r.of + ' rated · ') + open(t), step(t) || (sure ? start('check', sure.id) : '')) + '<div class="r-in"><b>In school:</b>' + C.choice(t) + '</div>' +
+        (now.length ? D.ratingKey() + key(RATED) + '<ul class="r-ls">' + now.map(function (x) { return rating(x, false, '', on === 'started' ? no.indexOf(x.id) >= 0 ? 'later' : 'now' : ''); }).join('') + '</ul>' : '');
     },
     exam: function (m, t) {
       var tried = m.ideas.filter(function (x) { return x.exam.of; }).sort(function (a, b) { return share(a.exam) - share(b.exam); }), rest = m.ideas.filter(function (x) { return !x.exam.of; }), next = tried.filter(function (x) { return share(x.exam) < .9; })[0] || rest[0];

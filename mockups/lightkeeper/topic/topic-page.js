@@ -216,7 +216,7 @@ function renderBuild(){
     '<table class="map"><thead><tr><th style="width:34%">Star and spec points</th><th>Learn</th><th>Star check</th><th>Exam questions</th><th>Lab</th></tr></thead><tbody>' + rows + '</tbody></table>';
 }
 
-var LEVELS = ["Not learnt yet", "Seen it but can't do it yet", "Can do it with notes or help", "Can do it from memory", "Exam-ready"];
+var LEVELS = ["Can't do it yet", "Can do parts of it", "Can do it with notes or help", "Can do it from memory", "Exam-ready"];
 function nextStep(s){
   var n = nextStep0(s);
   if (!hasLab(s)){   // no lab for this topic yet: point at what exists instead

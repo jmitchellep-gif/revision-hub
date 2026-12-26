@@ -177,8 +177,8 @@ There is one confidence scale everywhere students rate (decided by John, Wed 16 
 
 | Level | Meaning | Band |
 | --- | --- | --- |
-| 1 | Not learnt yet | Red |
-| 2 | Seen it but can't do it yet | Red |
+| 1 | Can't do it yet | Red |
+| 2 | Can do parts of it | Red |
 | 3 | Can do it with notes or help | Amber |
 | 4 | Can do it from memory | Green |
 | 5 | Exam-ready | Green |

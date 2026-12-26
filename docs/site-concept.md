@@ -75,7 +75,7 @@ The marks are the same for every target grade. *Suggested:* with story mode off 
 
 **Leaving a quiz.** There are three ways, and each button says what it does: **Pause and leave** (come back to it later), **Submit now** (finish early) and **Reset** (start again). *Suggested:* the score is out of the full number of questions, so unanswered ones get no marks, and one Paused button on Home lists everything paused.
 
-**Confidence** is separate. Students rate themselves from 1 (Not learnt yet) to 5 (Exam-ready) and update it as they go. It sits beside their results, so they can see where the two disagree, and it never changes a star.
+**Confidence** is separate. Students rate themselves from 1 (Can't do it yet) to 5 (Exam-ready) and update it as they go. It sits beside their results, so they can see where the two disagree, and it never changes a star.
 
 ## 3. Where everything is
 

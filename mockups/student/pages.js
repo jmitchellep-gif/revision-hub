@@ -2,7 +2,7 @@
 window.Pages = (function () {
   'use strict';
   var esc = QText.esc, I = Art.icon, S = Stu, $ = function (q) { return document.querySelector(q); };
-  var LV = ['Not learnt yet', "Seen it but can't do it yet", 'Can do it with notes or help', 'Can do it from memory', 'Exam-ready'];
+  var LV = ["Can't do it yet", 'Can do parts of it', 'Can do it with notes or help', 'Can do it from memory', 'Exam-ready'];
   function link(go, inner, cls) { return '<a class="' + (cls || '') + '" href="' + go + '">' + inner + '</a>'; }
   function count(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 

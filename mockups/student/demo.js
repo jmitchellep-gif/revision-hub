@@ -87,7 +87,7 @@ window.StudentDemo = (function () {
     out.school = {}; ({ chloe: [[1, 330, 260], [2, 255, 190], [7, 120, 60], [3, 58, 18], [4, 16, 0, 3]], leo: [[1, 330, 250], [2, 240, 165], [7, 110, 40], [4, 30, 0, 4]], ella: [[1, 40, 0, 4]], maya: [[1, 420, 350], [2, 345, 270], [7, 265, 210], [4, 200, 170], [3, 165, 120], [5, 115, 80], [6, 75, 40], [8, 35, 0, 7]] }[id] || []).forEach(function (x) {
       function iso(ago) { return new Date(weekday(now - ago * DAY) + 8 * 3600000).toISOString().slice(0, 10); }
       out.school[x[0]] = x[2] ? { from: iso(x[1]), to: iso(x[2]) } : { from: iso(x[1]), ideas: {} };
-      stars.filter(function (s) { return s.t === x[0]; }).slice(0, x[3] || 0).forEach(function (s, i) { out.school[x[0]].ideas[s.id] = iso(x[1] - 3 * i); });
+      if (!x[2]) { out.school[x[0]].not = {}; stars.filter(function (s) { return s.t === x[0]; }).forEach(function (s, i) { if (i < x[3]) out.school[x[0]].ideas[s.id] = iso(x[1] - 3 * i); else out.school[x[0]].not[s.id] = iso(0); }); }
     });
     if (id === 'maya') out.test = { topic: 1, t: now + DAY };
     out.labs = { chloe: { 7: [8, 10] }, sam: {}, leo: { 7: [9, 10], 1: [7, 10] }, ella: {}, maya: { 7: [10, 10], 1: [9, 10], 2: [9, 10] } }[id];

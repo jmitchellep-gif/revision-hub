@@ -126,7 +126,7 @@ window.Dash = (function () {
   function mean(l, f) { return l.length ? l.reduce(function (n, x) { return n + f(x); }, 0) / l.length : null; }
   /** What the bars and My results show for a topic. tried: how many have had a quiz; begun: how many have any result, as on the Map. ideas: each key idea with its latest quiz, rating and exam marks. */
   function facts(t) {
-    var L = S.life(), ideas = S.starsOf(t).map(function (s) { return { id: s.id, quiz: S.lastCheck(s.id), conf: L[s.id].level || 0, exam: marks(s.id), due: L[s.id].fading }; });
+    var L = S.life(), no = window.StudentSchool ? StudentSchool.later(t) : [], ideas = S.starsOf(t).map(function (s) { return { id: s.id, quiz: S.lastCheck(s.id), conf: no.indexOf(s.id) < 0 && L[s.id].level || 0, exam: marks(s.id), due: L[s.id].fading }; });
     var tried = ideas.filter(function (x) { return x.quiz; }), rated = ideas.filter(function (x) { return x.conf; }), papers = S.papers(t).filter(function (p) { return p.last; });
     var e = ideas.map(function (x) { return x.exam; }).concat(papers.filter(function (p) { return !S.mine.results.some(function (r) { return r.sat === p.last.t; }); }).map(function (p) { return p.last; })).reduce(function (o, x) { return { got: o.got + x.got, of: o.of + x.of }; }, { got: 0, of: 0 });
     var quiz = mean(tried, function (x) { return 100 * x.quiz.got / x.quiz.of; }), conf = mean(rated, function (x) { return x.conf; });

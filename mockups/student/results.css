@@ -48,3 +48,9 @@ i.r-was{display:block;width:4px;height:24px;border-radius:2px;background:var(--l
 
 @media(max-width:900px){.r-rt .rate:not(:has([aria-checked=true])) button{background:color-mix(in srgb,var(--rc) 55%,var(--lt-card));box-shadow:none}.r-rt .rate:has([aria-checked=true]) button:not([aria-checked=true]){background:color-mix(in srgb,var(--rc) 22%,var(--lt-card))!important}}
 @media(max-width:760px){.r-ms span:has(.d-sw){align-items:flex-start}.r-ms .d-sw{margin-top:5px}.r-nm button{width:100%;justify-content:space-between}.r-nm button .ic{align-self:flex-start;margin-top:5px}}
+
+/* a topic part-way in school: a tick box after each rating */
+@media(min-width:901px){.r-rt.r-lt{grid-template-columns:minmax(0,1fr) minmax(0,.5fr) auto auto;gap:14px}}
+.r-ny{display:flex;align-items:center;gap:8px;min-height:48px;font-size:16px;line-height:20px;font-weight:600;white-space:nowrap;cursor:pointer}.r-ny input{width:24px;height:24px;margin:0;accent-color:var(--dash-now);cursor:pointer}.r-ny:hover span{text-decoration:underline}
+.r-off .rate{opacity:.4}.r-off .r-br{visibility:hidden}.r-off .r-nm b{color:var(--lt-soft)}
+@media(max-width:900px){.r-off .r-br{display:none}.r-ny{order:3}}

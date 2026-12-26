@@ -65,7 +65,7 @@ try{const v=JSON.parse(localStorage.getItem("lk-tools")||"null");if(v){TOOL=v.t;
 const save=()=>{try{localStorage.setItem("lk-tools",JSON.stringify({t:TOOL,v:VIEW,p:TOPIC}))}catch(e){}};
 /* ratings: one 5-level scale everywhere (John, 16 Dec). RAG bands: red 1-2, amber 3, green 4-5.
    Per star by default; amber (3) or "Not sure, show me the points" opens per-point ratings; the star takes its weakest point. */
-const LV5=["Not learnt yet","Seen it but can't do it yet","Can do it with notes or help","Can do it from memory","Exam-ready"];
+const LV5=["Can't do it yet","Can do parts of it","Can do it with notes or help","Can do it from memory","Exam-ready"];
 const band=n=>n==null?null:n<=2?"r":n===3?"a":"g";
 let RS={};try{RS=JSON.parse(localStorage.getItem("lk-rate5")||"{}")}catch(e){}
 const rp=p=>RS[p.id]!==undefined?RS[p.id]:({r:2,a:3,g:4})[p.r]||null;

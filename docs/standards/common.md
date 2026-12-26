@@ -95,7 +95,7 @@ The full set of quiz questions, the full set of exam questions, the new simulati
 - Star stages: Nebula, Protostar, Igniting star, Main-sequence star. "Fading" means due for review.
 - With story mode off: Not started, Started, Secure, Strong, Needs review.
 - "Star check" is the only name for a check on one star. "Topic review" is the timed one. "Guided" is the only label on the marking switch.
-- Confidence, one scale everywhere: 1 Not learnt yet, 2 Seen it but can't do it yet, 3 Can do it with notes or help, 4 Can do it from memory, 5 Exam-ready.
+- Confidence, one scale everywhere: 1 Can't do it yet, 2 Can do parts of it, 3 Can do it with notes or help, 4 Can do it from memory, 5 Exam-ready.
 - Dates like "Fri 11 Dec"; 24-hour times.
 
 **On screen**

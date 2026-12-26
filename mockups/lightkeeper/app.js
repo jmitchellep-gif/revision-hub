@@ -75,7 +75,7 @@ const IC={home:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',map:'<circle cx="12" c
 const ic=(n,sz=22)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 
 /* ---------- confidence: John's 5-level scale in red/amber/green bands ---------- */
-const LV={1:["Not learnt yet","r"],2:["Seen it but can't do it yet","r"],3:["Can do it with notes or help","a"],4:["Can do it from memory","g"],5:["Exam-ready","g"]};
+const LV={1:["Can't do it yet","r"],2:["Can do parts of it","r"],3:["Can do it with notes or help","a"],4:["Can do it from memory","g"],5:["Exam-ready","g"]};
 const evBand=e=>e==null?null:e>=70?"g":e>=40?"a":"r";
 function mismatch(s){if(!s.lv)return null;const e=evBand(evOfStar(s));if(!e)return null;const b=LV[s.lv][1];if(b===e)return null;const o={g:2,a:1,r:0};return o[b]>o[e]?"over":"under"}
 S.forEach(s=>{const l=ptsOf(s).map(p=>p.lv).filter(Boolean);s.lv=l.length?Math.round(l.reduce((a,b)=>a+b,0)/l.length):null;if(s.t===4)s.lv=null});

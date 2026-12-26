@@ -2,6 +2,7 @@
    so that a test can be built on only what they have covered, kept apart from what they have covered on the website.
    Kept in Stu.mine.school as {"3": {from: "2026-11-03", to: "2026-12-10", ideas: {"S22": "2026-11-05"}}}: to = finished, "" when they don't know the day;
    ideas = the key ideas done so far, while it is part-way, each with the day it was ticked. {none: "2026-12-26"} = they said it hasn't been started, that day; a topic with no entry hasn't been asked about.
+   not = the key ideas they ticked "Not learnt yet" on Confidence, also with the day. While a topic is part-way, a key idea counts as covered when it is ticked or rated, unless it is in not.
    The same question is at the top of every topic on the Confidence page (results.js), and an answer in either place is the answer in both (John, 26 Dec).
    It never changes a star, a mark or a rating. Make a test (exams.js) reads covered(). The website column is worked out from results and can't be changed here. */
 window.StudentSchool = (function () {
@@ -15,25 +16,27 @@ window.StudentSchool = (function () {
   function all() { return S.mine.school || S.base.school || {}; }
   function of(t) { return all()[t] || null; }
   function state(t) { var o = of(t); return !o || o.none ? 'none' : o.to != null ? 'finished' : 'started'; }
-  function ideas(t) { var l = (of(t) || {}).ideas || {}; return S.starsOf(t).filter(function (s) { return l[s.id]; }).map(function (s) { return s.id; }); }
+  function ideas(t, L) { var o = of(t) || {}, l = o.ideas || {}, no = o.not || {}; L = L || S.life(); return S.starsOf(t).filter(function (s) { return !no[s.id] && (l[s.id] || L[s.id].level); }).map(function (s) { return s.id; }); }
   function keep(t, o) { var a = JSON.parse(JSON.stringify(all())); if (o) a[t] = o; else delete a[t]; S.mine.school = a; S.save(); }
 
   /** Has the student said where school is with this topic? With no topic: with any of them. */
   function asked(t) { return t ? !!of(t) : Object.keys(all()).length > 0; }
-  /** The key ideas school has done. */
-  function done(t) { return state(t) === 'finished' ? S.starsOf(t).map(function (s) { return s.id; }) : state(t) === 'started' ? ideas(t) : []; }
-  /** Confidence on a topic, for the Confidence page and the rocket: n of the `of` key ideas done in school are rated. all = nothing left to rate: every one of them,
-      or a topic school hasn't started. A topic they haven't been asked about counts all its key ideas. */
+  /** While a topic is part-way: the key ideas they haven't learnt yet. They keep any rating they had, but it doesn't count (dashboard.js, facts). */
+  function later(t) { var l = state(t) === 'started' && of(t).not || {}; return S.starsOf(t).filter(function (s) { return l[s.id]; }).map(function (s) { return s.id; }); }
+  /** One key idea learnt (yes) or not learnt yet. */
+  function learnt(o, s, yes) { o.ideas = Object.assign({}, o.ideas); o.not = Object.assign({}, o.not); delete o.ideas[s]; delete o.not[s]; (yes ? o.ideas : o.not)[s] = today(); return o; }
+  /** Confidence on a topic, for the Confidence page and the rocket: n of the `of` key ideas to rate are rated. All of a topic's key ideas are to be rated, less the ones marked
+      not learnt yet. all = they have said where school is with it and nothing is left to rate, as in a topic school hasn't started. */
   function rated(t) {
-    var L = S.life(), on = state(t), l = asked(t) ? done(t) : S.starsOf(t).map(function (s) { return s.id; }), n = l.filter(function (s) { return L[s].level; }).length;
-    return { n: n, of: l.length, all: asked(t) && (on === 'none' || l.length > 0 && n === l.length) };
+    var L = S.life(), on = state(t), no = later(t), l = asked(t) && on === 'none' ? [] : S.starsOf(t).map(function (s) { return s.id; }).filter(function (s) { return no.indexOf(s) < 0; }), n = l.filter(function (s) { return L[s].level; }).length;
+    return { n: n, of: l.length, all: asked(t) && n === l.length };
   }
 
   /** What a test can be built on: the topics with something covered, and every key idea that hasn't been, in any topic. */
   function covered() {
-    var out = { topics: [], not: [] };
+    var out = { topics: [], not: [] }, L = S.life();
     for (var t = 1; t <= 8; t++) {
-      var on = state(t), l = on === 'started' ? ideas(t) : []; if (on === 'finished') { out.topics.push(t); continue; }
+      var on = state(t), l = on === 'started' ? ideas(t, L) : []; if (on === 'finished') { out.topics.push(t); continue; }
       if (l.length) out.topics.push(t); S.starsOf(t).forEach(function (s) { if (l.indexOf(s.id) < 0) out.not.push(s.id); });
     }
     return out;
@@ -83,7 +86,7 @@ window.StudentSchool = (function () {
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-sc]'); if (!b) return; var t = +b.dataset.t, k = b.dataset.k;
     if (b.dataset.sc === 'set') { if (k !== state(t) || !asked(t)) set(t, k); }
-    else { var o = Object.assign({}, of(t)); o.ideas = Object.assign({}, o.ideas); if (o.ideas[k]) delete o.ideas[k]; else o.ideas[k] = today(); keep(t, o); }
+    else { var had = ideas(t), o = learnt(Object.assign({}, of(t)), k, had.indexOf(k) < 0); S.starsOf(t).forEach(function (s) { if (s.id !== k && had.indexOf(s.id) < 0) learnt(o, s.id, false); }); keep(t, o); }     // the ones left unticked here are not learnt yet, so Confidence doesn't ask again
     again('button[data-sc="' + b.dataset.sc + '"][data-t="' + t + '"][data-k="' + k + '"]');
   });
   document.addEventListener('keydown', function (e) {
@@ -101,9 +104,12 @@ window.StudentSchool = (function () {
     if (!w) { if (f.value) o.from = f.value; else delete o.from; if (g) o.to = g.value; if (JSON.stringify(o) !== JSON.stringify(of(t))) keep(t, o); }
     if (!w || say) { e.textContent = w; [f, g].forEach(function (x) { if (x) x.setAttribute('aria-invalid', !!w); }); }
   }
-  document.addEventListener('change', function (e) { if (e.target.matches && e.target.matches('input[data-sc]')) dates(e.target); });
-  document.addEventListener('focusout', function (e) { if (e.target.matches && e.target.matches('input[data-sc]') && document.contains(e.target)) dates(e.target, true); });
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches) return; if (e.target.matches('input[type=date][data-sc]')) dates(e.target);
+    if (e.target.matches('input[data-sc=later]')) { var b = e.target, t = +b.dataset.t; keep(t, learnt(Object.assign({}, of(t)), b.dataset.k, !b.checked)); again('input[data-sc=later][data-k="' + b.dataset.k + '"]'); }
+  });
+  document.addEventListener('focusout', function (e) { if (e.target.matches && e.target.matches('input[type=date][data-sc]') && document.contains(e.target)) dates(e.target, true); });
   function came() { if (!/^#school/.test(location.hash)) from = location.hash; }     // where Back goes: the page before this one
   addEventListener('hashchange', came); came();
-  return { page: page, line: line, covered: covered, state: state, asked: asked, done: done, rated: rated, choice: choice, ticks: ticks };
+  return { page: page, line: line, covered: covered, state: state, asked: asked, later: later, rated: rated, choice: choice };
 })();
