@@ -12,7 +12,7 @@ window.LK_PARTS = [
   { n: 5,  key: 'skill',   id: '1',  task: 'A core skill check',        d: 'Do your first core skill check', place: 'map', go: '#map/s1', word: 'core skills', group: 'First steps' },
   { n: 6,  key: 'exam',    id: '3',  task: 'Mark an exam question',     d: 'Try an exam question and mark it', place: 'exams', go: '#exams', word: 'Exams', group: 'First steps' },
   { n: 7,  key: 'flash',   id: '9',  task: 'A round of flashcards',     d: 'Finish a round of flashcards', place: 'resources', go: '#resources', word: 'Resources', group: 'First steps' },
-  { n: 8,  key: 'blurt',   id: '13', task: 'Mind map and blurt',        d: "Open a topic's mind map and blurt one part", place: 'resources', go: '#resources', word: 'Resources', group: 'First steps' },
+  { n: 8,  key: 'blurt',   id: '13', task: 'Write what you remember',   d: 'Write what you remember about part of a topic, in Learn or from its mind map', place: 'resources', go: '#resources', word: 'Resources', group: 'First steps' },
   { n: 9,  key: 'long',    id: '15', task: 'Mark a longer answer',      d: 'Mark an answer worth 5 marks or more against its mark scheme', place: 'exams', go: '#exams', word: 'Exams', group: 'Revision' },
   { n: 10, key: 'fix',     id: '12', task: 'Put a lost mark right',     d: 'Go back to a question you lost marks on and put it right', place: 'results', go: '#results', word: 'My results', group: 'Revision' },
   { n: 11, key: 'diag',    id: '14', task: 'A diagnostic test',         d: 'Finish a diagnostic test in any topic or the core skills', place: 'map', go: '#map', word: 'the Map', group: 'Revision' },
@@ -21,3 +21,10 @@ window.LK_PARTS = [
   { n: 14, key: 'marks30', id: '6',  task: '30 exam marks',             d: 'Earn 30 marks on exam questions', place: 'exams', go: '#exams', word: 'Exams', group: 'Revision' },
   { n: 15, key: 'paper',   id: '11', task: 'Topic review or paper', d: 'Finish a topic review or a timed paper', place: 'exams', go: '#exams', word: 'Exams', group: 'Revision' }
 ];
+
+/* Any page calls LK_PART_DONE(key) when a task is done. It is kept in lk-used (read by student.js for the made-up students, also from the
+   dashboard, where student.js isn't loaded) and passed to LK_STUDENT.used where that exists (signed in, the hub keeps it). */
+window.LK_PART_DONE = function (key) {
+  try { var a = JSON.parse(localStorage.getItem('lk-used') || '[]'); if (a.indexOf(key) < 0) { a.push(key); localStorage.setItem('lk-used', JSON.stringify(a)); } } catch (e) {}
+  if (window.LK_STUDENT && LK_STUDENT.used) LK_STUDENT.used(key);
+};

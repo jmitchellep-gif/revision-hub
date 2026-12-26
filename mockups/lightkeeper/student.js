@@ -58,6 +58,8 @@ if(qs&&(STUDENTS[qs]||qs==="none")){if(qs==="none"){wipe()}else if(qs!==ID)choos
 
  if(TOP)history.replaceState(null,"",location.pathname+Q.replace(/([?&])student=\w+&?/,"$1").replace(/[?&]$/,"")+location.hash)}
 const S=STUDENTS[ID]||null,MOD=getJ("lk-student-mod",{});
+/* a made-up student's name is always their own (a browser kept "Priya" from before 25 Dec while Home said Chloe, John 26 Dec) */
+if(S&&!window.COSMOS_HUB){const pr=getJ("lk-profile",null);if(pr&&pr.name!==S.name){pr.name=S.name;set("lk-profile",JSON.stringify(pr))}}
 const saveMod=()=>set("lk-student-mod",JSON.stringify(MOD));
 const moment=(Q.match(/[?&]moment=(\w+)/)||[])[1]||null;
 
@@ -120,7 +122,16 @@ if(S){
   if(ST.length&&ST.every(x=>rt[x.id]))f.push("rateall");if([1,2,3,4,5,6,7,8].some(t=>{const a=ST.filter(x=>x.t===t);return a.length&&a.every(x=>rt[x.id])}))f.push("rate1");
   let marks=0;Object.keys(localStorage).filter(k=>/^lk-.+-results$/.test(k)).forEach(k=>{const rows=getJ(k,[]);if(!Array.isArray(rows)||!rows.length)return;if(k==="lk-skills-results")f.push("skill");
    rows.forEach(r=>{if((r.kind==="Star check"||r.kind==="Lab check")&&r.got>0)f.push("star");if((r.kind==="Star check"||r.kind==="Lab check")&&r.of===10&&r.got>=9)f.push("main");
-    if(r.kind==="Exam question"){f.push("exam");marks+=+r.got||0;if(r.of>=5)f.push("long")}if(r.kind==="Topic review")f.push("paper")})});if(marks>=30)f.push("marks30")}catch(e){}return f.map(k=>USE_PART[k])})();
+    if(r.kind==="Exam question"){f.push("exam");marks+=+r.got||0;if(r.of>=5)f.push("long")}if(r.kind==="Topic review")f.push("paper")})});if(marks>=30)f.push("marks30");
+  /* tasks a page reported (LK_PART_DONE in rocket-parts.js) */
+  f.push(...getJ("lk-used",[]));
+  /* work done on the dashboard as this same student (its own save, cs-<name>) */
+  const as=get("lk-as"),me=as&&{sam:"new",chloe:"discovering",ella:"evidence",leo:"halfway",maya:"ready"}[as]===ID?getJ("cs-"+as,null):null;
+  if(me){let m=0;(me.results||[]).forEach(r=>{const k=r.kind||"";if(/check$/i.test(k)&&r.got>0)f.push("star");if(/check$/i.test(k)&&r.of===10&&r.got>=9)f.push("main");
+    if(k==="Exam question"){f.push("exam");m+=+r.got||0;if(r.of>=5)f.push("long")}if(/review|paper/i.test(k))f.push("paper");if(/diagnostic/i.test(k))f.push("diag")});if(m>=30)f.push("marks30");
+   if(Object.keys(me.learned||{}).length)f.push("learn");
+   const rt=me.ratings||{};if(ST.length&&ST.every(x=>rt[x.id]))f.push("rateall");if([1,2,3,4,5,6,7,8].some(t=>{const a=ST.filter(x=>x.t===t);return a.length&&a.every(x=>rt[x.id])}))f.push("rate1")}
+  }catch(e){}return f.map(k=>USE_PART[k])})();
  /* the made-up students' parts agree with what each has done (stars, ratings, labs and exam work as in LABBEST and exam below):
     Ella 4, Chloe 13 (no mind map and blurt, no topic review yet, so the demo can finish her rocket), Leo and Maya launched */
  const ON=(...ids)=>ids.includes(ID),LATER=ON("discovering","halfway","ready");
