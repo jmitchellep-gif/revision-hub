@@ -136,8 +136,9 @@ body{background:#07060a}
 iframe.pad{position:fixed;left:0;top:0;width:100vw;height:100vh;border:0;z-index:0;background:var(--rk-bg3)}
 body.pad .room{background:none}body.pad .room::before,body.pad .stage::before{display:none}
 body.pad-open iframe.pad{z-index:60}
-/* the plaques: long topic names take two lines rather than run into the next plinth */
-body.pad .pl .plq{min-width:0;max-width:60px;white-space:normal;hyphens:manual}
+/* the plaques: each topic name on one line (the plinths stand in two staggered rows so long names have room) */
+body.pad .pl .plq{max-width:none;padding:3px 7px}
+body.pad .pl .ticks{top:calc(var(--cap) - 1px)}body.pad .pl .ticks.t2{top:calc(var(--cap) + 7px)}
 @media (max-width:600px){iframe.pad{display:none}}
 body.pad .room,body.pad .stage{pointer-events:none}body.pad .stage .hot{pointer-events:auto}
 </style></head><body>
@@ -159,7 +160,7 @@ const {esc,ic}=HK;
 const LAUNCHED=/[?&]launched=1/.test(location.search),EARTH=!LAUNCHED&&!/[?&]scene=deck/.test(location.search),DRIVE=(location.search.match(/[?&]drive=(\d)/)||[])[1]||0;
 /* each plinth's own geometry in the scene image: x, top of the bell jar, top of the capital, plaque centre, foot, perspective scale */
 /* Earth (John, 26 Dec): the rocket pad is Home's picture (rocket.html?home=1 underneath, drawn to the same scale); the plinths stand in a row right of the tower */
-const GEO=EARTH?[0,1,2,3,4,5,6,7].map(i=>[832+62*i,540,578,600,628,1])
+const GEO=EARTH?[0,1,2,3,4,5,6,7].map(i=>{const b=i%2?66:0;return[830+60*i,540-b,578-b,606-b,628-b,1]})
  :[[314,428,505,562,638,1.18],[409,428,497,553,618,1.09],[513,428,492,546,604,1.03],[618,428,490,543,597,1],[726,428,490,543,597,1],[832,428,492,546,604,1.03],[936,428,497,553,618,1.09],[1030,428,505,562,638,1.18]];
 const PX=GEO.map(g=>g[0]);
 /* launched but the shutters are still closed: no view through the window yet */
@@ -211,7 +212,7 @@ function plinths(){document.getElementById("plinths").innerHTML=HK.TOPICS.map((t
   ${full?`<img class="obj" src="img/artefacts/thumb/${ART[i]}.webp" width="54" height="54" alt="">`:""}
   ${(()=>{const b=t.total?t.bright/t.total:0;return b?`<span class="glow" style="background:radial-gradient(circle closest-side,var(--plinth-light) 0%,transparent 100%);opacity:${(.3+.7*b).toFixed(2)};transform:translate(-50%,-50%) scale(${(.7+.8*b).toFixed(2)})"></span>`:""})()}
   <span class="ticks">${t.stars.map(s=>`<i style="${s.stage>=2?`background:${s.fading?"var(--fade)":t.hue}`:""}"></i>`).join("").replace(/(<i[^>]*><\/i>){7}/,m=>m+"</span><span class=\"ticks t2\">")}</span>
-  <span class="plq">${EARTH?esc(t.short).replace(/^(Electri|Magne|Radio|Astro)(.+)$/,"$1&shy;$2"):esc(t.short==="Radioactivity"?"Radioactivity":t.short)}<small>${t.lit+"/"+t.total}${fd?`<span class="fd" title="${fd} ${fd>1?"stars":"star"} fading"> ${HK.warn}${fd}</span>`:""}</small></span>
+  <span class="plq">${esc(t.short)}</span>
   ${gems(LABS[i])}
   <span class="hl">${esc(t.n)} · ${t.fog?"not started":t.lit+" of "+t.total+" lit"}${full?" · artefact found":""}${t.bright?" · "+t.bright+" main-sequence":""} · ${gemT(LABS[i])}</span></button>`}).join("")}
 let TAB="progress";try{TAB=localStorage.getItem("lk-home7-tab")||TAB}catch(e){}
