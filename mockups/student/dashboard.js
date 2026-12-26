@@ -254,14 +254,14 @@ window.Dash = (function () {
      the one signed in are added to their results, once each; what was there before they came is somebody else's. */
   function marksNow() { var o = {}; Object.keys(S.SLUGS).map(function (t) { return S.SLUGS[t]; }).forEach(function (g) { var k = g === 'radioactivity' ? 'lk-rad-results' : 'lk-' + g + '-results', l; try { l = JSON.parse(LK_JOIN(localStorage.getItem(k))) || []; } catch (e) { l = []; } l.forEach(function (r) { if (S.noted(r)) return;
     if (r.kind === 'Exam question' && r.part) o[r.star + '/' + r.part + '/' + r.got + '/' + r.date] = r;
-    else if (r.kind === 'Topic review' && r.parts) r.parts.forEach(function (x) { o[r.id + '/' + x[0]] = { star: r.star, kind: 'Exam question', part: x[0], got: x[1], of: x[2], auto: r.auto, sat: r.t }; });     // a paper or a test counts as the exam questions in it
+    else if (r.kind === 'Topic review' && r.parts) r.parts.forEach(function (x) { o[r.id + '/' + x[0]] = { star: r.star, kind: 'Exam question', part: x[0], got: x[1], of: x[2], auto: r.auto, sat: r.t, notes: CosmosStars.noted(r) || undefined }; });     // a paper or a test counts as the exam questions in it
     else if (r.kind === 'Lab check' && r.id) o['lab/' + r.id] = { star: r.star, kind: r.kind, got: r.got, of: r.of, auto: true, sat: r.t, miss: r.miss };     // a simulation's quiz counts like any other
     else if (r.kind === 'Topic review') o['review/' + r.star + '/' + r.got + '/' + r.of + '/' + r.date] = r; }); }); return o; }
   function takeMarks() {
     var o = get('cs-exam-who'), now = marksNow(), new1 = 0;
     if (o.who !== S.id) { try { localStorage.setItem('cs-exam-who', JSON.stringify({ who: S.id, had: Object.keys(now) })); } catch (e) {} return; }
     Object.keys(now).forEach(function (k) { var r = now[k], id = 'exam/' + k; if (o.had.indexOf(k) >= 0 || !S.by[r.star] || S.mine.results.some(function (x) { return x.id === id; })) return;
-      S.mine.results.push({ id: id, star: r.star, t: r.sat || Date.now(), kind: r.kind, got: r.got, of: r.of, auto: !!r.auto, part: r.part, sat: r.sat, miss: r.miss }); new1 = 1; });
+      S.mine.results.push({ id: id, star: r.star, t: r.sat || Date.now(), kind: r.kind, got: r.got, of: r.of, auto: !!r.auto, part: r.part, sat: r.sat, miss: r.miss, notes: r.notes || undefined }); new1 = 1; });
     if (new1) S.save();
   }
   takeMarks();

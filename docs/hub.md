@@ -104,7 +104,9 @@ To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to
 
 ## Tests made another way
 
-A made test's id ends with its kind: `TEST-7-32-ab1`, then `-weak` (my weak spots) or `-redo` (reattempt), then `-notes` (John, 26 Dec). A fair test counts towards the average grade. A weak spots test counts only once the student presses **Add to my record**, and can be taken off again. One with notes on, or a reattempt, never counts. The rule is in three places: `paperCounts` (`topic-views.js`), `countable` (`live.js`) and `counts_` (`Code.js`, on the branch `claude/hub-feedback-box` until the update after the one waiting; before that the teacher view counts them all).
+A made test's id ends with its kind: `TEST-7-32-ab1`, then `-weak` (my weak spots) or `-redo` (reattempt), then `-long` (long answers only) or `-calc` (calculations only), then `-notes` (John, 26 Dec). A fair test counts towards the average grade. A weak spots test counts only once the student presses **Add to my record**, and can be taken off again. One with notes on, of one type of question, or a reattempt never counts. The rule is in three places: `paperCounts` (`topic-views.js`), `countable` (`live.js`) and `counts_` (`Code.js`, on the branch `claude/hub-feedback-box` until the update after the one waiting; before that the teacher view counts them all).
+
+Marks earned with the notes open count nowhere but in the list of papers: not on stars, topic percentages, the exam question bar or lost marks (`CosmosStars.noted` in `star-rules.js`; `noted` in `teacher-data.js` on that branch). They still count as work done that day.
 
 **Add to my record** (`lk-on-record`) is saved as a `Not counted` row for the sitting with `rec` after it: `off: false` = on the record, `off: true` = taken off. That way version 9 keeps it with no update.
 

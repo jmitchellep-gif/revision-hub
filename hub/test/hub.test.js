@@ -478,4 +478,8 @@ test('ready pages for teachers: the same as from the Sheet, only for teachers, a
   for (const f of [() => g.api_classes(), () => g.api_studentPage(code), () => g.api_start(g.key_('aisha.test@example.test'))]) assert.throws(f, /teachers/);
   F.as(T); g.forgetCopies(); assert.ok(!g.page_({}).classes); assert.equal(g.page_(url).have, undefined);
 });
+test('marks earned with the notes open light no star', () => {
+  const now = Date.now(), P = id => ({ id: 'pp-m' + id + '-S51a', t: now - 86400000, star: 'S51', kind: 'Topic review', part: 'Paper TEST-7-32-ab1' + id + ' timed', auto: true, got: 30, of: 32, parts: [['P7.1a', 30, 32]] });
+  assert.equal(g.CosmosStars.star([P('-notes')], 6, now).tries, 0); assert.equal(g.CosmosStars.star([Object.assign(P(''), { notes: true })], 6, now).stage, 0); assert.equal(g.CosmosStars.star([P('')], 6, now).stage, 2); assert.equal(g.CosmosStars.star([P('-weak')], 6, now).stage, 2);
+});
 console.log(n + ' passed');
