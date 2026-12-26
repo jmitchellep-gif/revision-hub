@@ -370,3 +370,5 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 
 .dg .dgr .sc{white-space:nowrap;font-variant-numeric:tabular-nums}
 .dg .dgr .st{display:block;color:var(--dim);font-size:var(--fs-cap)}
+.dgl span{white-space:nowrap}
+@media (max-width:1240px){.dgl .sep{display:none}.dgl span{display:block}}

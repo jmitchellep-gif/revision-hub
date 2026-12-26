@@ -59,9 +59,10 @@
   const IDK = 'I don\'t know';
   /** the stars whose three questions are all among these */
   const diagFinished = items => (S.counts || []).filter(kid => items.filter(it => it.k === kid).length >= DIAG_EACH);   // as in the topic diagnostic: it scores wrong, so a guess never has to be made
-  // its questions: three on each star, from the middle and hard levels, so a pass means something (John: "hard enough"); all mixed together
+  // its questions: one easy, one medium and one hard on each star, so the marks spread out and a less confident student still scores (John, 26 Dec).
+  // An easy one comes first; after that they are mixed, with never three hard ones running and never one star twice running.
   const DIAG = { id: 'diag', name: 'Diagnostic test', diag: true, skill: 'All core skills',
-    items(r, stars) { return shuffle(r, [].concat(...stars.map(kid => KSTARS[kid].items(r, [0, 2, 1]).map(it => Object.assign(it, { k: kid }))))); } };
+    items(r, stars) { return CHECKS.diagOrder(r, [].concat(...stars.map(kid => CHECKS.mixed(r, KSTARS[kid].points, [1, 1, 1], Object.assign({}, KSTARS[kid].o, { cover: false, hardFirst: true })).map(it => Object.assign(it, { k: kid }))))); } };
   function shuffle(r, a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function target() { if (DEMO) { const own = load('cs-' + WHO, {}); return +own.target || DEMO.target || 6; } const st = window.LK_STUDENT && window.LK_STUDENT.student; return (st && +st.target) || 6; }
   function starNow(id) { return CS ? CS.star(starRows(id), target(), Date.now()) : { stage: 0 }; }
@@ -502,9 +503,14 @@
     const last = {}; rows.forEach(x => { if (!last[x.star] || x.t > last[x.star].t) last[x.star] = x; });
     return SKS.filter(k => last[k.id]).map(k => { const st = starNow(k.id); return '<div class="dgr"><span class="nm">' + esc(k.n) + (CS && st.stage ? '<span class="st">' + esc(stageWord(st)) + '</span>' : '') + '</span><span class="sc">' + last[k.id].got + ' out of ' + last[k.id].of + '</span></div>'; }).join('');
   }
+  /** where the student stands: their marks on the easy, medium and hard questions */
+  function diagLevels() {
+    const t = [1, 2, 3].map(l => { const at = S.items.map((it, j) => [it, j]).filter(([it]) => (it.lv || 2) === l); return [at.filter(([it, j]) => right(it, S.ans[j])).length, at.length]; });
+    return '<p class="small dgl">' + ['Easy', 'Medium', 'Hard'].map((w, i) => t[i][1] ? '<span>' + w + ' questions: ' + t[i][0] + ' out of ' + t[i][1] + '</span>' : '').filter(Boolean).join('<span class="sep"> · </span>') + '</p>';
+  }
   function diagDone() { const l = diagLines(); return '<section class="box tbox">' + (l ? '<div class="dg">' + l + '</div>' : '<p class="small">Every core skill star is already ' + (STORY ? 'main-sequence' : 'strong') + '.</p>') + '</section>'; }
   /** under a check's score: what the star is now */
-  function starAfter() { if (S.star.diag) return S.items.length ? '<div class="dg">' + diagLines(S.sitting) + '</div>' : '<p class="small">No skill had all ' + DIAG_EACH + ' questions answered, so nothing was saved.</p>'; const st = starNow(S.star.id); return CS ? '<p class="small">' + esc(S.star.name) + ': ' + esc(stageWord(st).toLowerCase()) + (st.fading ? ', fading' : '') + '</p>' : ''; }
+  function starAfter() { if (S.star.diag) return S.items.length ? diagLevels() + '<div class="dg">' + diagLines(S.sitting) + '</div>' : '<p class="small">No skill had all ' + DIAG_EACH + ' questions answered, so nothing was saved.</p>'; const st = starNow(S.star.id); return CS ? '<p class="small">' + esc(S.star.name) + ': ' + esc(stageWord(st).toLowerCase()) + (st.fading ? ', fading' : '') + '</p>' : ''; }
   function testResult(rung) {
     const got = S.items.filter((it, j) => right(it, S.ans[j])).length, chk = S.mode === 'star', ok = !chk && got >= PASS_TEST;
     S.review = true;

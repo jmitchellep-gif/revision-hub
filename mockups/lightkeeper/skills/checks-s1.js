@@ -668,7 +668,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     }
     // every skill point is asked at least once (when there are enough questions): swap in a question for a point that is missing, in place of one from the point asked most
     const ptOf = it => it.id.split('-')[0];
-    if (n >= points.length) points.forEach(p => {
+    if (n >= points.length && o.cover !== false) points.forEach(p => {   // cover: false (the diagnostic) keeps the level mix exact instead
       if (out.some(it => ptOf(it) === p)) return;
       const tally = {}; out.forEach(it => { tally[ptOf(it)] = (tally[ptOf(it)] || 0) + 1; });
       const most = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0], ks = Object.keys(C[p].T);
@@ -689,7 +689,21 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
   }
   // shared parts for the other skills' question files (checks-s2.js …)
   C.lib = { pick, shuffle, num, sf, sfText, choice, typed, fixed, esc, neg, dp2, typable, pow10 };
-  C.LEVEL = LEVEL; C.mixed = mixed;
+  /** the diagnostic's order: an easy question first, then mixed, never three hard ones running and never one star twice running (one star left: only the hard rule).
+   *  One pass takes the first question that fits; it is tried again on a fresh shuffle until the whole order keeps the rules. */
+  function diagOrder(r, items) {
+    const one = new Set(items.map(it => it.k)).size < 2, hard = it => it.lv === 3;
+    const ok = o => o.length && o[0].lv === 1 ? o.every((it, i) => (one || !i || o[i - 1].k !== it.k) && !(i > 1 && hard(it) && hard(o[i - 1]) && hard(o[i - 2]))) : false;
+    const once = pool => { const out = []; const first = pool.findIndex(it => it.lv === 1); if (first >= 0) out.push(pool.splice(first, 1)[0]);
+      while (pool.length) { const prev = out[out.length - 1], run = out.length >= 2 && hard(out[out.length - 1]) && hard(out[out.length - 2]);
+        let j = pool.findIndex(it => (one || !prev || it.k !== prev.k) && !(run && hard(it))); if (j < 0) j = 0; out.push(pool.splice(j, 1)[0]); }
+      return out; };
+    let o = [];
+    for (let t = 0; t < 200; t++) { o = once(shuffle(r, items.slice())); if (ok(o)) break; }
+    return o;
+  }
+  C.diagOrderOk = (o) => { const one = new Set(o.map(it => it.k)).size < 2, hard = it => it.lv === 3; return !o.length || (o[0].lv === 1 && o.every((it, i) => (one || !i || o[i - 1].k !== it.k) && !(i > 1 && hard(it) && hard(o[i - 1]) && hard(o[i - 2])))); };
+  C.LEVEL = LEVEL; C.mixed = mixed; C.diagOrder = diagOrder;
   // the six Calculations stars; choice = the most of a check that may be choice questions, idCap = the most of one kind of question
   const star = C.star = (id, name, points, o, skill) => ({ id, name, skill: skill || 'Calculations', points, o: o || {}, items(r, counts) { return mixed(r, this.points, counts, this.o); } });
   C.STARS = {
