@@ -3,11 +3,11 @@
    Times are to the page being drawn (whole: to everything in it having arrived, where the page's frame shows before what is in it), in seconds: [first visit, later visit]. kb = everything a first visit downloads from this site. Each time is the best of up to three tries, so a busy computer doesn't fail it. */
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const ROOT = path.join(__dirname, '../..'), S = 'mockups/student/', L = 'mockups/lightkeeper/';
-// Targets sit a little above what each page did on 26 Dec 2026: lower them whenever a page gets quicker. Aim still to reach: Home drawn from 250 KB.
+// Targets sit a little above what each page did on 26 Dec 2026: lower them whenever a page gets quicker.
 const PAGES = [
   { name: 'Opening page', url: 'hub/start.html', drawn: 'main h1', kb: 30, laptop: [.4, .2], phone: [1, .4] },
-  { name: 'Home', url: S + 'dashboard.html?who=chloe', drawn: '#page main', kb: 1300, laptop: [1.4, .3], phone: [6, .9] },
-  { name: 'Map', url: S + 'dashboard.html?who=chloe#map', drawn: '#page main', kb: 1300, laptop: [1.5, .4], phone: [6, 1] },
+  { name: 'Home', url: S + 'dashboard.html?who=chloe', drawn: '#page main', kb: 800, laptop: [.8, .2], phone: [3.3, .5] },
+  { name: 'Map', url: S + 'dashboard.html?who=chloe#map', drawn: '#page main.m-pg', kb: 900, laptop: [1.4, .4], phone: [6, .9] },
   { name: 'Story Home', whole: true, url: L + 'home-7.html?student=halfway', drawn: '#top *', kb: 700, laptop: [1.4, .9], phone: [6.5, 2.6] },
   { name: 'Exam questions', whole: true, url: L + 'topic/electricity.html', drawn: 'main', kb: 600, laptop: [1, .3], phone: [4.5, .6] },
   { name: 'Teacher: a class', url: 'mockups/teacher/class.html', drawn: '#page *', kb: 300, laptop: [.6, .3], phone: [2.2, .7] },
