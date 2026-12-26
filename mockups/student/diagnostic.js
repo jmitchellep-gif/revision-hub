@@ -35,7 +35,7 @@ window.Diagnostic = (function () {
   function clash(a, b) { return (a.not_with || []).indexOf(fam(b.id)) >= 0 || (b.not_with || []).indexOf(fam(a.id)) >= 0; }
   function level(x) { return Math.min(3, Math.max(1, x.item.level || 2)); }
   /** One star's questions, easiest first, none giving away an answer in `others`: the best of several draws. Every spec point is covered, then one easy,
-      one middle and one hard question, so a test shows where a student really is (John, 26 Dec: a range, not all hard or all easy). */
+      one medium and one hard question, so a test shows where a student really is (John, 26 Dec: a range, not all hard or all easy). */
   function pick(pool, s, seen, others) {
     var free = pool.filter(function (x) { return x.star === s && !others.some(function (o) { return clash(o, x); }); }), best = null, top = -1;
     for (var k = 0; k < 40; k++) {
@@ -49,15 +49,16 @@ window.Diagnostic = (function () {
   /** Every star's questions, in rounds of one a star, so no star comes twice running. The first question is an easy one. After that each round has all
       three levels: a star's questions are dealt out from a different one each time, so no part of the test is all hard. */
   function build(t, pool, seen) {
-    var ids = stars(t), all = [], sets = {}, out = [];
+    var ids = stars(t), all = [], sets = {}, out = [], tries = 0;
     LKMark.shuffle(ids.slice()).forEach(function (s) { sets[s] = pick(pool, s, seen(s), all); all = all.concat(sets[s].map(function (x) { return x.item; })); });
     LKMark.shuffle(ids.slice()).forEach(function (s, i) { var l = sets[s], n = i % l.length || 0; sets[s] = l.slice(n).concat(l.slice(0, n)); });
+    do { out = [];
     for (var r = 0; r < D.each; r++) {
       var round = LKMark.shuffle(ids.filter(function (s) { return sets[s][r]; }));
       if (!r) { var easy = round.filter(function (s) { return level(sets[s][0]) === 1; })[0]; if (easy) round = [easy].concat(round.filter(function (s) { return s !== easy; })); }
       if (out.length && round.length > 1 && out[out.length - 1].item.star === round[0]) round.push(round.shift());
       round.forEach(function (s) { out.push(sets[s][r]); });
-    }
+    } } while (++tries < 200 && out.some(function (x, i) { return i > 1 && level(x) + level(out[i - 1]) + level(out[i - 2]) === 9; }));     // never three hard ones in a row, as in the core skills diagnostic
     return out;
   }
 
@@ -113,7 +114,7 @@ window.Diagnostic = (function () {
     if (!bank) { S.load(t).then(function () { if (/^#diagnostic\/\d$/.test(location.hash)) Pages.draw(); }).catch(function () {}); return ''; }
     bank.items.forEach(function (i) { by[i.id] = i; });
     l.forEach(function (r) { r.asked.forEach(function (a) { var i = by[a[0].split('#')[0]], c = i && n[level({ item: i }) - 1]; if (c) { c[1]++; if (a[1]) c[0]++; } }); });
-    return '<ul class="dlv">' + ['Easy', 'Middle', 'Hard'].map(function (w, k) { return n[k][1] ? '<li>' + w + '<b>' + n[k][0] + '/' + n[k][1] + '</b></li>' : ''; }).join('') + '</ul>';
+    return '<ul class="dlv">' + ['Easy', 'Medium', 'Hard'].map(function (w, k) { return n[k][1] ? '<li>' + w + ' questions: <b>' + n[k][0] + ' out of ' + n[k][1] + '</b></li>' : ''; }).join('') + '</ul>';
   }
   var shown = {};     // the topics whose list the student has opened or closed
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-dg]'); if (!b) return; shown[b.dataset.dg] = b.getAttribute('aria-expanded') !== 'true'; Pages.draw(); b = document.querySelector('[data-dg]'); if (b) b.focus(); });

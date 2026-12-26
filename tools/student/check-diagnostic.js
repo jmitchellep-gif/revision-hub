@@ -41,11 +41,11 @@ if (OUT) fs.mkdirSync(OUT, { recursive: true });
     await Stu.load(7); const d = LK_QUESTIONS.radioactivity, pool = d.items.filter(i => String(i.use) !== 'sample'), fam = x => x.replace(/[abc]$/, ''), out = { bad: [], again: 0, runs: 0 };
     for (let k = 0; k < 60; k++) {
       const l = Diagnostic.build(7, pool, () => ({})), ids = Stu.starsOf(7);
-      if (l[0].item.level !== 1) out.bad.push('first question not easy'); if (l.slice(-8).every(x => x.item.level === 3)) out.bad.push('all hard at the end');
+      if (l[0].item.level !== 1) out.bad.push('first question not easy'); if (l.some((x, i) => i > 1 && [x, l[i - 1], l[i - 2]].every(y => y.item.level === 3))) out.bad.push('three hard in a row');
       if (l.length !== 24 || new Set(l.map(x => fam(x.item.id))).size !== 24) out.bad.push('length or repeat');
       l.forEach((x, i) => { if (i && l[i - 1].item.star === x.item.star) out.bad.push('same star twice running'); if (x.item.use.indexOf('check') < 0) out.bad.push('practice question'); });
       l.forEach((x, i) => l.slice(i + 1).forEach(y => { if ((x.item.not_with || []).includes(fam(y.item.id)) || (y.item.not_with || []).includes(fam(x.item.id))) out.bad.push('giveaway ' + x.item.id + ' ' + y.item.id); }));
-      ids.forEach(s => { const m = l.filter(x => x.item.star === s.id); if (new Set(m.map(x => x.item.spec)).size !== Math.min(3, s.pts.length)) out.bad.push(s.id + ' spec points'); if (new Set(m.map(x => x.item.level)).size !== 3) out.bad.push(s.id + ' not one easy, one middle, one hard'); out.runs++;
+      ids.forEach(s => { const m = l.filter(x => x.item.star === s.id); if (new Set(m.map(x => x.item.spec)).size !== Math.min(3, s.pts.length)) out.bad.push(s.id + ' spec points'); if (new Set(m.map(x => x.item.level)).size !== 3) out.bad.push(s.id + ' not one easy, one medium, one hard'); out.runs++;
         let had = m.map(x => x.item.id); [1, 3].forEach(() => { const seen = Diagnostic.sisters(pool, had), r = LKMark.buildCheck(pool, s.id, s.pts, { length: 5, seen }); if (r.length !== 5) out.bad.push(s.id + ' short review'); r.forEach(x => { if (seen[x.item.id]) out.again++; }); had = had.concat(r.map(x => x.item.id)); }); });
     }
     return out;
