@@ -58,7 +58,7 @@ const USE_CARDS = [
   ['Paint sprayer', '', wbS(92, nRect(8, 34, 40, 22, LT.amber) + [[74, 45], [104, 32], [104, 58], [138, 20], [138, 45], [138, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="#3d4fae" stroke="#cfe0e6" stroke-width="1.5"/>` + qQ(x, y, 1, 6)).join('') + wbA(160, 45, 194, 45, C.yellow) + nRect(206, 6, 16, 74, '#7d8792') + wbT(232, 48, 'Metal', '#eef4f6', 'start')), '<p>Every paint drop has the <b>same charge</b>, so the drops <b>repel</b> and spread into a fine spray.</p><p>The object is earthed or given the opposite charge, so it <b>attracts</b> the paint, even round the back.</p>', 'Choose Paint sprayer. Compare it with the inkjet printer.', ['vw']]];
 
 eSec({
-  id:'use', name:'Static: dangers and uses', icon:'use', phys:true, grp:'Static',
+  id:'use', half:['Copier', 'Drum'], name:'Static: dangers and uses', icon:'use', phys:true, grp:'Static',
   base:{view:'fuel', L:0, wire:'off', q:-2, v:0, n:1, mask:''},
   units:{L:v => v + ' litres', q:v => suS(v), v:v => stN(v) + ' kV', n:v => SU_ST[v - 1]},
   cards:USE_CARDS.map(c => [c[0], c[1], c[2] + eNbS2(c[3]), eNbS2(c[4]), c[5]]),

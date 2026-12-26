@@ -42,7 +42,7 @@ function msScene(r, o){ const PW = o.person === false ? 372 : 470, k = Math.min(
   if(a.metal){ const E = [[x0, yE], [216, yE]]; if(o.ew === 'on') msPath(E, MS.earth, 6); else { msPath([[x0, yE], [106, yE], [112, yE + 9]], MS.earth, 6); msPath([[136, yE - 8], [143, yE], [216, yE]], MS.earth, 6); } dot(216, yE, 6, '#dfe8ec', ST.ink, 1.8); }
   if(bad){ msPath([[242, yL], [242, top + (o.ap === 'dry' ? 12 : 3)]], '#e8a35c', 5); dot(242, top + (o.ap === 'dry' ? 12 : 3), 5, '#ffd9a0', ST.ink, 1.4); }
   /* supply: earth goes to the ground */
-  if(o.ew !== 'none'){ msPath([[40, 196], [40, 296]], MS.earth, 6); for(const [w, y] of [[20, 0], [13, 7], [6, 14]]) msPath([[40 - w, 284 + y - 14], [40 + w, 284 + y - 14]], MS.earth, 3.4); } rr(0, 66, 82, 134, 9); stShape(LT.cream, 2.4); T('230 V', 42, 52, {align:'center'}); if(o.names !== false){ T('Live', 42, yL, {align:'center', color:LT.ink}); T('Neutral', 42, yN, {align:'center', color:LT.ink}); T('Earth', 42, yE, {align:'center', color:LT.ink}); }
+  if(o.ew !== 'none'){ msPath([[40, 196], [40, 296]], MS.earth, 6); for(const [w, y] of [[20, 0], [13, 7], [6, 14]]) msPath([[40 - w, 284 + y - 14], [40 + w, 284 + y - 14]], MS.earth, 3.4); } rr(k < .75 ? -14 : 0, 66, k < .75 ? 96 : 82, 134, 9); stShape(LT.cream, 2.4); T('230 V', 42, 52, {align:'center'}); if(o.names !== false){ const nx = k < .75 ? 34 : 42; T('Live', nx, yL, {align:'center', color:LT.ink}); T('Neutral', nx, yN, {align:'center', color:LT.ink}); T('Earth', nx, yE, {align:'center', color:LT.ink}); }
   /* the fuse or breaker, in the live wire */
   if(!o.noDev){ const cb = MS.dev[o.dev].cb; if(cb){ rr(110, yL - 21, 34, 42, 5); stShape(LT.cream, 2); rr(118, o.cut ? yL + 1 : yL - 15, 18, 13, 3); stShape(LT.amber, 1.6); } else { rr(100, yL - 9, 52, 18, 4); ctx.fillStyle = '#e1f0f6'; ctx.fill(); ctx.strokeStyle = LT.ink; ctx.lineWidth = 1.8; ctx.stroke(); for(const x of [98, 142]){ rr(x, yL - 11, 13, 22, 3); stShape(LT.metal, 1.6); } if(o.cut){ msPath([[112, yL], [119, yL]], '#5b4a3c', 3); msPath([[133, yL], [140, yL]], '#5b4a3c', 3); } else msPath([[112, yL], [140, yL]], s.trips && !o.plain ? C.verm : '#5b4a3c', 3); } T(cb ? 'Breaker' : 'Fuse', 127, yL - 33, {align:'center'}); }
   /* a person, standing on the ground */
@@ -68,7 +68,7 @@ const SAFE_CARDS = [
   ['Choosing a fuse', 'P = I × V', '', '<p>Choose the rating <b>just above</b> the normal current.</p><p>A 460 W heater uses the 230 V mains.</p>' + eW('460 = I × 230|I = 460 ÷ 230|I = 2.0 A') + '<p>Of 3 A, 5 A and 13 A, choose the <b>3 A</b> fuse.</p>', 'Which fuse suits the toaster?', ['ap', 'dv']]];
 
 eSec({
-  id:'safe', name:'Mains safety', icon:'safe',
+  id:'safe', half(){ return ['Circuit', this.dev === 'cb' ? 'Breaker' : 'Fuse']; }, name:'Mains safety', icon:'safe',
   base:{ap:'toa', flt:'ok', ew:'on', dev:'f5', tch:'off', cut:false, mask:''},
   cards:SAFE_CARDS.map(c => [c[0], c[1], c[2] + eNbS2(c[3]), eNbS2(c[4]), c[5]]),
   fresh(){ this.cl = 0; this.go = 0; this.temp = 20; if(this.cut) this.go = 9; this.big = this.st().earth > 0; /* big: the fault that was cut off had flowed to earth */ },
@@ -83,7 +83,7 @@ eSec({
   /* where the close-up of the fuse goes: the same box that enBench gives */
   panels(){ const h = labDrawn() - 72; if(ePhone()){ const q = Math.round(h*.6); return {x:8, y:q + 6, w:W - 16, h:h - q - 8}; } const w = Math.round(W*.68); return {x:w, y:10, w:W - w - 10, h:h - 20}; },
   up(B){ const k = Math.max(.9, Math.min(ePhone() ? 1.1 : 1.5, B.w/225)); return {k, y:B.y + B.h*(ePhone() ? .34 : .4)}; },
-  drawn:labDrawn, draw(){ const [A, , v] = enBench(.68, .6, true), B = this.panels(), a = MS.app[this.ap], d = MS.dev[this.dev], s = this.st(), hide = k => this.mask.includes(k), I = this.cut ? 0 : s.I, live = s.live && !this.cut; elBack(A);
+  drawn:labDrawn, draw(){ const [A, B2, v] = enBench(.68, .6, true), B = window.halfOn && halfOn() ? B2 : this.panels(), a = MS.app[this.ap], d = MS.dev[this.dev], s = this.st(), hide = k => this.mask.includes(k), I = this.cut ? 0 : s.I, live = s.live && !this.cut; elBack(A);
     msScene({x:A.x, y:A.y + 6, w:A.w, h:A.h - 4}, {ap:this.ap, flt:this.flt, ew:a.metal ? this.ew : 'none', dev:this.dev, tch:this.tch, cut:this.cut, cable:this.temp, t:this.cl, path:!hide('P')});
     if(!this.cut && !hide('S') && (s.shock || s.earth && this.tch === 'on')) pill(s.shock ? 'Electric shock: 0.10 A' : 'Very short shock', A.x + A.w - 4, A.y + 12, {size:15, w:800, align:'right', bar:C.yellow});
     enBoard(B, d.name); const u = this.up(B); msDevice(B.x + B.w/2, u.y, {dev:this.dev, cut:this.cut, glow:!this.cut && s.trips, k:u.k});

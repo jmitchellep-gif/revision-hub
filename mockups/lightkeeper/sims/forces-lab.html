@@ -1051,6 +1051,7 @@ body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscal
 </style>
 <link rel="stylesheet" href="core/text.css">
 <link rel="stylesheet" href="core/phone.css">
+<link rel="stylesheet" href="core/quiet.css">
 <link rel="stylesheet" href="core/tablet.css">
 <link rel="stylesheet" href="core/phone-check.css">
 </head>
@@ -1740,23 +1741,25 @@ function renderTop(){
   $('#soundBtn').setAttribute('aria-pressed', app.sound); $('#soundBtn').innerHTML = ic(app.sound?'sound':'mute'); $('#soundBtn').setAttribute('aria-label', app.sound ? 'Sound on' : 'Sound off'); $('#soundBtn').title = app.sound ? 'Sound on' : 'Sound off';
 }
 document.addEventListener('keydown', e => {
-  if(e.target.closest('input,textarea')) return;
-  if(e.key === 'Escape'){ if(!$('#modal').classList.contains('hidden')) closeModal(); return; }
+  if(e.key === 'Escape' && !$('#modal').classList.contains('hidden')){ closeModal(); return; } /* also while an answer box has the focus */
+  if(e.target.closest('input,textarea') || e.key === 'Escape') return;
   if(!$('#modal').classList.contains('hidden')) return;
   if(e.code === 'Space'){ e.preventDefault(); if(WALK) return; if(app.popOpen){ const ok = $('#popOk'); if(ok) ok.click(); } else $('#playBtn').click(); }
   if(e.key === 'r' || e.key === 'R') resetSim();
 });
 
 /* ----- main loop ----- */
-let last = 0, roT = 0;
+let last = 0, roT = 0, drawn = '';
 /* v20 (item 211): a board figure draws inside a scaled frame, so it fills the board */
 function drawFig(q){ ctx.save(); try{ q.fig(); } finally { ctx.restore(); } }
 function frame(t){
   const dt = Math.min(.05, (t - last)/1000 || 0); last = t;
   const s = app.sim;
   if(s){ const q = curQ(), board = q && q.kind === 'board';
+    /* behind a pop-up the simulation holds still (John, 26 Dec 2026); fr-quiet: one opened from the website's menu */
+    const still = !!document.querySelector('#modal:not(.hidden),dialog[open],html.fr-quiet'), now = s.id + ctx.canvas.width + 'x' + ctx.canvas.height, same = now === drawn; drawn = now;
     if(board){ drawFig(q); }
-    else { if(app.playing && !app.popOpen) s.step(dt); if(s.anim && (!app.popOpen || WALK)) s.anim(dt); s.draw(); if(!app.popOpen){ checkTick(dt); learnTick(dt); } }
+    else { if(!still && app.playing && !app.popOpen) s.step(dt); if(!still && s.anim && (!app.popOpen || WALK)) s.anim(dt); if(!still || !same) s.draw(); if(!still && !app.popOpen){ checkTick(dt); learnTick(dt); } }
     roT += dt; if(roT > .12){ roT = 0; renderReadouts(); renderDoNow(); renderGlow(); renderBarTime(); renderInfo(); renderOv(); if(app.mode === 'learn' && !app.popOpen && !WALK && lrn()) renderLearn(); } }
   clickBudget = Math.min(clickBudget + dt*40, 6);
   requestAnimationFrame(frame);
@@ -5351,7 +5354,7 @@ function x9Open(kind){ const s = app.sim; if(!s) return; let body = '', title = 
   if(kind === 'en'){ title = 'Exam notes: ' + s.name;
     if(s.id === 'fall'){ const L = stgList(s), cur = s.stg9 ? s.stg9.cur : -1; body = `<p class="ent">The exam answer, stage by stage. The letters match the graph. ${cur >= 0 ? 'The stage you are at is outlined.' : ''}</p><ol class="en">` + L.map(([t, x], i) => `<li class="${i === cur ? 'now' : ''}"><b class="L">${'ABCDEF'[i]}</b><span><b>${t}.</b> ${x}</span></li>`).join('') + '</ol>'; }
     else { const cur = s.id === 'lift' && (s.t > 0 || app.playing) ? liftStage(s) : -1; body = '<p class="ent">What the mark scheme looks for.</p><ol class="en">' + (EN9[s.id] || []).map((x, i) => `<li class="${i === cur || (cur === 3 && i === 2) ? 'now' : ''}"><b class="L">${i + 1}</b><span>${x}</span></li>`).join('') + '</ol>'; } }
-  app.playing = false; renderPlay(); openModal(modalHead(title) + body, 'x9'); }
+  openModal(modalHead(title) + body, 'x9'); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-x9]'); if(b){ blip(700, .05, .04); x9Open(b.dataset.x9); } });
 const XROW9 = '<div class="xrow"><button class="xb" data-x9="kw">Key words</button><button class="xb" data-x9="cm">Common mistakes</button><button class="xb" data-x9="en">Exam notes</button></div>';
 /* Newton's law tags on the cards (item 470) */

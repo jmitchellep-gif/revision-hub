@@ -26,7 +26,7 @@ const SP_CARDS = [
   ['Example', 'V = I × R', '', '<p>A 10 Ω and a 30 Ω resistor are in series with a 12 V supply. Find the current.</p>' + eW('R = 10 + 30 = 40 Ω') + eW('12 = I × 40|I = 12 ÷ 40|I = 0.30 A') + '<p>The voltage across the 30 Ω resistor is 0.30 × 30 = 9 V.</p>', 'Choose Series. Set 10 Ω and 30 Ω.', ['lay', 'res']]];
 
 eSec({
-  id:'sp', name:'Series and parallel', icon:'sp',
+  id:'sp', half:true, name:'Series and parallel', icon:'sp',
   base:{view:'res', par:'ser', V:12, R1:20, R2:20, s2:true, n:2, out:false, num:true},
   units:{V:v => v + ' V', R1:v => v + ' Ω', R2:v => v + ' Ω', n:v => String(v)},
   cards:SP_CARDS.map(c => [c[0], c[1], c[2] + eNbS2(c[3]), eNbS2(c[4]), c[5]]),
@@ -44,7 +44,7 @@ eSec({
   drawn:labDrawn, draw(){ const [b] = enBench(1, 1, false); elBack(b); if(this.view === 'lamp') this.drawLamps(b); else this.drawRes(b); this.drawFocus(); },
   drawRes(b){ const m = this.M(), q = (v, u) => this.num ? `${fmt(v, u === 'A' ? this.dp() : 2)} ${u}` : '?', cx = b.x + b.w/2, w = Math.min(480, b.w*(ePhone() ? .74 : .64)), x0 = cx - w/2, x1 = cx + w/2, y0 = b.y + b.h*(this.par === 'ser' ? .2 : .15), nm = (t, x, y) => txt(t, x, y, {size:15, w:750, align:'center'});
     txt(`${this.V} V supply`, cx, y0 - 26, {size:15, w:750, align:'center', color:EC.V});
-    if(this.par === 'ser'){ const y1 = b.y + b.h*.58, d = b.h*.23, a = cx - w*.23, c = cx + w*.23; eLine([x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]); eSym('battery', cx, y0); const ay = (y0 + y1)/2; eMeter('A', x0, ay, q(m.I, 'A'), 'l'); eMeter('A', x1, ay, q(m.I, 'A'));
+    if(this.par === 'ser'){ const y1 = b.y + b.h*.58, d = b.h*.23, e = ePhone() ? .2 : .23, a = cx - w*e, c = cx + w*e; eLine([x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]); eSym('battery', cx, y0); const ay = (y0 + y1)/2; eMeter('A', x0, ay, q(m.I, 'A'), 'l'); eMeter('A', x1, ay, q(m.I, 'A'));
       [[a, 'R₁', this.R1, m.V1, 'l'], [c, 'R₂', this.R2, m.V2, 'r']].forEach(([x, n, R, V, side]) => { eVolt(x - 46, x + 46, y1, d, null); pill(q(V, 'V'), side === 'l' ? x - 54 : x + 54, y1 + d, {align:side === 'l' ? 'right' : 'left', size:15, w:800, bar:EC.V}); eSym('resistor', x, y1); nm(`${n} = ${R} Ω`, x, y1 - 25); }); return; }
     const ya = b.y + b.h*.42, yb = b.y + b.h*.77, vd = Math.max(36, b.h*.13); eLine([x0, yb], [x0, y0], [x1, y0], [x1, yb]); eLine([x0, ya], [x1, ya]); eLine([x0, yb], [x1, yb]); dot(x0, ya, 5, EC.wire); dot(x1, ya, 5, EC.wire); eSym('battery', cx, y0); eMeter('A', x1, (y0 + ya)/2, q(m.I, 'A'));
     [[ya, 'R₁', this.R1, m.I1, true], [yb, 'R₂', this.R2, m.I2, this.s2]].forEach(([y, n, R, I, on]) => { eSym('A', cx - w*.3, y); pill(q(I, 'A'), cx - w*.3 - (ePhone() ? 9 : 0), y + 34, {align:'center', size:15, w:800, bar:EC.I}); eSym('resistor', cx, y); nm(`${n} = ${R} Ω`, cx, y - 24); eVolt(cx - 44, cx + 44, y, vd, q(on ? this.V : 0, 'V')); eSym('resistor', cx, y); if(n === 'R₂') this.sw(cx + w*.3, y, on); }); },
