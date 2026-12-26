@@ -52,8 +52,11 @@
   const CHECK = STORY ? 'Star check' : 'Quiz';   // story off: the student site's word (its Map and Home say Quiz)
   const DIAG_EACH = CS && CS.RULES.diagnostic ? CS.RULES.diagnostic.each : 3;
   /** the stars it can still raise: not main-sequence, or fading (as a topic's diagnostic) */
-  const diagStars = () => SKS.filter(k => KSTARS[k.id]).filter(k => { const st = starNow(k.id); return st.stage < 3 || st.fading; }).map(k => k.id);
-  const diagTaken = () => (BASE && BASE.core || []).concat(load('lk-skills-results', [])).some(x => x.kind === DIAG_KIND && KSTARS[x.star] && (x.who || null) === (WHO || null));
+  const diagRows = () => (BASE && BASE.core || []).concat(load('lk-skills-results', [])).filter(x => x.kind === DIAG_KIND && KSTARS[x.star] && (x.who || null) === (WHO || null));
+  // each star is tested once: a star already in a sitting is not asked again, so one built later, or left when a test was stopped early, is still offered
+  const diagStars = () => { const done = {}; diagRows().forEach(x => { done[x.star] = 1; }); return SKS.filter(k => KSTARS[k.id] && !done[k.id]).filter(k => { const st = starNow(k.id); return st.stage < 3 || st.fading; }).map(k => k.id); };
+  const diagTaken = () => !diagStars().length && diagRows().length > 0;
+  const IDK = 'I don\'t know';   // as in the topic diagnostic: it scores wrong, so a guess never has to be made
   // its questions: three on each star, from the middle and hard levels, so a pass means something (John: "hard enough"); all mixed together
   const DIAG = { id: 'diag', name: 'Diagnostic test', diag: true, skill: 'All core skills',
     items(r, stars) { return shuffle(r, [].concat(...stars.map(kid => KSTARS[kid].items(r, [0, 2, 1]).map(it => Object.assign(it, { k: kid }))))); } };
@@ -75,6 +78,7 @@
     const list = load('lk-skills-results', []), t = Date.now(), date = CS ? myDay(CS.dayOf(t)) : today();
     (S.counts || []).forEach(kid => {
       const mine = items.map((it, j) => [it, j]).filter(([it]) => it.k === kid);
+      if (mine.length < DIAG_EACH) return;   // stopped before all of this star's questions: it saves nothing, and the star is offered next time
       const asked = mine.map(([it, j]) => { const o = it.type === 'choice' && it.opts.find(x => x.k === ans[j]); return [it.id + (it.seed != null ? '#' + it.seed : ''), right(it, ans[j]) ? 1 : 0, o ? String(o.n != null ? o.n : 'ABCD'.indexOf(o.k)) : ans[j] == null ? '' : String(ans[j])]; });
       list.push({ id: rowId(kid, t), star: kid, kind: DIAG_KIND, part: 'diagnostic', got: asked.filter(a => a[1]).length, of: DIAG_EACH, auto: true, date, t, who: WHO, asked });
     });
@@ -213,7 +217,7 @@
       while (cr.nextSibling) cr.nextSibling.remove();
       const k = S.mode === 'star' ? SKS.find(x => x.id === S.star.id) : null, dash = DEMO ? '../../student/dashboard.html?as=' + encodeURIComponent(WHO) : '';
       if (dash) cr.href = dash;
-      const last = S.mode === 'star' ? (S.star || {}).skill || 'Calculations' : 'Drawing graphs';
+      const last = S.mode === 'star' ? S.star.diag ? S.star.name : (S.star || {}).skill || 'Calculations' : 'Drawing graphs';
       cr.insertAdjacentHTML('afterend', ' › ' + (dash ? '<a href="' + dash + (S.star && S.star.diag ? '#map' : '#map/s' + (k ? k.skill : 2)) + '">Core skills</a>' : 'Core skills') + ' › ' + esc(last));
     }
     m.innerHTML = S.mode === 'star' ? starHead(S.star) + (S.sub === 'learn' ? starLearn(S.star) : starCheck(S.star)) : head(rung) + (S.mode === 'learn' ? learn(rung) : test(rung));
@@ -345,7 +349,7 @@
   function fbOf(it, a) {
     if (!a && a !== 0) return '';
     const ok = right(it, a), say = it.type === 'choice' && !it.spot ? it.opts.find(o => o.k === it.answer).why || (ok ? it.say : '') : it.say;
-    const slip = it.type === 'choice' && !it.spot ? (ok ? say : it.opts.find(o => o.k === a).why) : '';   // a wrong pick's slip, or why the right one is right, sits in the same box, so the page still fits
+    const slip = it.type === 'choice' && !it.spot ? (ok ? say : (it.opts.find(o => o.k === a) || {}).why || '') : '';   // a wrong pick's slip, or why the right one is right, sits in the same box, so the page still fits
     return fb(ok, ok ? 'Right' : 'Not yet' + (it.type === 'num' ? ': ' + ans(it) : ''), slip) +
       (it.type === 'num' && it.unit !== ': 1' && wrongUnit(it, a) ? '<p class="say">' + (it.unit ? 'The unit is ' + sup(esc(it.unit)) + ', not ' + sup(esc(readAns(a, it.unit).typed)) + '.' : 'This answer has no unit: type the number only.') + '</p>' : '') +
       (it.type === 'choice' && !it.spot || !say ? '' : '<p class="say">' + nb(say) + '</p>') +
@@ -436,7 +440,7 @@
     const kind = starKind(k), name = kind.diag ? 'diagnostic test' : kind.quick ? 'quick check' : STORY ? CHECK : 'quiz';
     if (!S.items && kind.diag && (diagTaken() || !kind.n)) return diagDone();
     if (!S.items) {
-      const prev = starRows(k.id).slice(-3).reverse();
+      const prev = starRows(k.id).filter(x => x.kind === 'Star check').slice(-3).reverse();
       return '<section class="box tbox"><div class="stats"><div class="stat"><b>' + kind.n + '</b><span>questions</span></div></div>' +
         (prev.length ? '<div class="hist">' + prev.map(t => '<span class="h">' + esc(fmtDay(CS ? myDay(CS.dayOf(t.t)) : isoOf(t.t))) + ' · ' + t.got + ' out of ' + t.of + '</span>').join('') + '</div>' : '') +
         '<div class="after">' + (kind.lock ? '<button class="btn main" disabled>' + I.lock + 'Next ' + name + ' ' + esc(fmtDay(kind.lock)) + '</button>'
@@ -444,7 +448,7 @@
     }
     if (S.i >= S.items.length) return testResult(null);
     const it = S.items[S.i], j = S.i, last = j + 1 >= S.items.length;
-    const foot = '<div class="after"><button class="btn ' + (last ? 'done' : 'main') + '" data-act="tnext"' + (ready(it, S.ans[j]) ? '' : ' disabled') + '>' + (last ? 'Finish' : 'Next') + '</button></div>';
+    const foot = '<div class="after">' + (k.diag ? '<button class="btn" data-act="idk">' + IDK + '</button>' : '') + '<button class="btn ' + (last ? 'done' : 'main') + '" data-act="tnext"' + (ready(it, S.ans[j]) ? '' : ' disabled') + '>' + (last ? 'Finish' : 'Next') + '</button></div>';
     return '<section class="box tbox"><button class="btn stop" data-act="stop">Stop</button>' + qitem(it, j, itemBody(it, j, false), foot, false) + '</section>';
   }
   /* leaving a check part-way (John, 24 Dec), with the student site's choices and words: pause and leave, submit now, or reset */
@@ -489,11 +493,11 @@
 
   /** the diagnostic once taken: each star it asked about, with its mark and what it is now */
   function diagLines() {
-    const rows = (BASE && BASE.core || []).concat(load('lk-skills-results', [])).filter(x => x.kind === DIAG_KIND && KSTARS[x.star] && (x.who || null) === (WHO || null));
+    const rows = diagRows();
     const last = {}; rows.forEach(x => { if (!last[x.star] || x.t > last[x.star].t) last[x.star] = x; });
-    return SKS.filter(k => last[k.id]).map(k => { const st = starNow(k.id); return '<a class="dgr" href="#star/' + k.id + '"><span class="nm">' + esc(k.n) + (CS && st.stage ? '<span class="st">' + esc(stageWord(st)) + '</span>' : '') + '</span><span class="sc">' + last[k.id].got + ' out of ' + last[k.id].of + '</span></a>'; }).join('');
+    return SKS.filter(k => last[k.id]).map(k => { const st = starNow(k.id); return '<div class="dgr"><span class="nm">' + esc(k.n) + (CS && st.stage ? '<span class="st">' + esc(stageWord(st)) + '</span>' : '') + '</span><span class="sc">' + last[k.id].got + ' out of ' + last[k.id].of + '</span></div>'; }).join('');
   }
-  function diagDone() { const l = diagLines(); return '<section class="box tbox">' + (l ? '<div class="dg">' + l + '</div>' : '<div class="stats"><div class="stat"><b>0</b><span>questions</span></div></div>') + '</section>'; }
+  function diagDone() { const l = diagLines(); return '<section class="box tbox">' + (l ? '<div class="dg">' + l + '</div>' : '<p class="small">Every core skill star is already ' + (STORY ? 'main-sequence' : 'strong') + '.</p>') + '</section>'; }
   /** under a check's score: what the star is now */
   function starAfter() { if (S.star.diag) return '<div class="dg">' + diagLines() + '</div>'; const st = starNow(S.star.id); return CS ? '<p class="small">' + esc(S.star.name) + ': ' + esc(stageWord(st).toLowerCase()) + (st.fading ? ', fading' : '') + '</p>' : ''; }
   function testResult(rung) {
@@ -567,9 +571,10 @@
       const seed = newSeed(); S.items = S.rung.test(rng(seed)); S.ans = {}; S.done = {}; S.i = 0;
       setProg(S.rung.id, p => { p.open = { d: today(), seed, ans: {}, i: 0 }; return p; }); render();
     }
-    else if (act === 'tnext') {
-      if (S.items[S.i].type === 'num') grab();
-      if (!ready(S.items[S.i], S.ans[S.i])) return;
+    else if (act === 'tnext' || act === 'idk') {
+      if (act === 'idk') S.ans[S.i] = IDK;
+      else { if (S.items[S.i].type === 'num') grab();
+        if (!ready(S.items[S.i], S.ans[S.i])) return; }
       S.done[S.i] = true; S.i++;
       if (S.mode === 'star') { if (S.i >= S.items.length) { recordStar(S.star, S.items, S.ans); setProg(openKey(S.star.id), p => { delete p.open; return p; }); nav(S.star.id); } else setProg(openKey(S.star.id), p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; }); render(); window.scrollTo(0, 0); return; }
       setProg(S.rung.id, p => { if (p.open) { p.open.ans = S.ans; p.open.i = S.i; } return p; });
@@ -651,8 +656,8 @@
       const it = S && S.items && S.items[S.i], of = it && S.items.length > 1 ? 'Question ' + (S.i + 1) + ' of ' + S.items.length + ', ' : '';
       if (S && S.mode === 'star') {
         const k = S.star, part = k.diag ? 'All core skills' : S.sub === 'learn' ? 'Learn' : 'Star check';
-        if (it) return { about: 'question', item: it.id + '#n' + it.seed, name: of + k.id + ' ' + k.name + ', ' + part };
-        return { about: 'page', item: k.id + '/' + (S.sub === 'learn' ? 'learn' : 'check'), name: k.id + ' ' + k.name + ', ' + part };
+        if (it) return { about: 'question', item: it.id + '#n' + it.seed, name: of + (k.diag ? '' : k.id + ' ') + k.name + ', ' + part };
+        return { about: 'page', item: k.id + '/' + (S.sub === 'learn' ? 'learn' : 'check'), name: (k.diag ? '' : k.id + ' ') + k.name + ', ' + part };
       }
       if (!S || !S.rung) return null;
       const r = S.rung, part = S.mode === 'test' ? 'Test' : STEPS[S.step], at = r.id + '/' + (S.mode === 'test' ? 'test' : 'learn/' + (S.step + 1));
