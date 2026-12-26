@@ -54,7 +54,7 @@ const EU_CARDS = [
   ['Protection', '', wbS(92, '<rect x="120" y="6" width="26" height="80" rx="4" fill="#4a555e" stroke="#8fabb6"/>' + wbA(12, 22, 116, 22, wbY1) + wbA(12, 46, 116, 46, wbY1) + wbA(12, 70, 116, 70, wbY1) + '<g opacity=".4">' + wbA(150, 46, 206, 46, wbY1) + '</g><circle cx="240" cy="24" r="12" fill="#f0c9a4"/><rect x="224" y="38" width="32" height="46" rx="8" fill="#5f8fb8"/>'), '<p>Use a <b>shield</b>, spend <b>less time</b> near the source, or move <b>further away</b>.</p>', 'Find a shield that stops microwaves.', ['gr']]];
 
 eSec({
-  id:'emu', name:'Uses and dangers of EM waves', icon:'emu', grp:'Waves', noPlay:true,
+  id:'emu', half:true, halfH:() => 380, name:'Uses and dangers of EM waves', icon:'emu', grp:'Waves', noPlay:true,
   base:{v:'use', j:0, w:3, e:0, s:0, lab:true, hide:false, tried:{}}, units:{w:v => EUN[v], e:v => EUX[v]},
   cards:EU_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ if(!this.kept || !this.kept.tried) this.tried = {}; this.look(); }, look(){ if(this.v === 'use') this.tried[this.j + '-' + this.w] = true; }, risk(){ return euRisk(this.w, this.e, this.s); },

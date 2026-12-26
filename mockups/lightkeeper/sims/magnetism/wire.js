@@ -24,7 +24,7 @@ const MGW_CARDS = [
   ['Not a magnetic metal', '', wbS(82, mgcBox(20, 20, 104, 40, MG.cu, 'Copper') + wbT(196, 34, 'Not magnetic') + wbT(196, 58, 'Conducts')), '<p>Copper is <b>not</b> a magnetic material. The wire has a magnetic field only because there is a <b>current</b> in it.</p>', 'Switch the current off.', ['pl']]];
 
 eSec({
-  noPlay:false, id:'mgw', name:'Magnetic field of a current', icon:'mgw', grp:'Magnetism', t:0, max:11, backTo:'Back to the wire',
+  noPlay:false, id:'mgw', half:true, name:'Magnetic field of a current', icon:'mgw', grp:'Magnetism', t:0, max:11, backTo:'Back to the wire',
   base:{on:0, I:8, d:1, s:'comp', u:26, w:26, lab:true, mask:''}, units:{},
   cards:MGW_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.seen = {}; this.note(); }, r(){ return Math.hypot(this.u, this.w); }, note(){ const q = this.seen, r = this.r(); if(this.on) q[(this.w > 0 ? 'f' : 'b') + (this.u > 0 ? 'r' : 'l')] = true; if(this.on) q['r' + Math.round(r/10)*10] = true; q['on' + this.on] = true; },

@@ -1009,6 +1009,7 @@ table.rtab2.srct{font-size:.9rem}table.rtab2.srct td{padding:3px 4px}table.rtab2
 .glow:not(.btn.primary):not(#playBtn){outline:2px solid var(--next)!important;outline-offset:3px!important}
 body.quiet :is(#controls,#ovctl,#toggles,#rail,#modeSeg,#resetBtn,#soundBtn,#awCur,#wrap) :is(button,input,select,.tdd,.seg,label):not(.glow):not(:has(.glow)):not(.lk),
 body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscale(.75) brightness(.9);transition:opacity .3s,filter .3s}
+body.quiet .tiles.glow button.tile.tile{opacity:1 !important;filter:none !important}
 /* v26 (item 356): the box a question uses: bigger numbers, thin yellow outline */
 .ovbox.look{outline:2px solid var(--next);outline-offset:1px}
 .ovbox.look table.rtab2{font-size:1.02rem}.ovbox.look table.rtab2 th{font-size:.8rem}.ovbox.look table.rtab2 td{padding-top:3px;padding-bottom:3px}
@@ -1620,7 +1621,11 @@ function nextTarget(){ const s = app.sim, q = curQ();
   if(s.next){ const n = s.next(); if(n !== undefined) return n; }
   const b = $('#playBtn'); return !app.playing && !b.disabled && !b.classList.contains('hidden') ? '#playBtn' : null; }
 let glowEl = null;
-function renderGlow(){ const sel = nextTarget(); let el = sel ? document.querySelector(sel) : null; if(el && el.closest('.tddmenu.hidden')) el = el.closest('.tdd').querySelector('.tddcur');
+/* a step that names a row of choices rings the choice its words ask for, or the whole row when they name none that is still to press */
+function glowChoice(el, sel){ if(!el || !el.matches('.tiles [data-set]') || /data-v/.test(sel)) return el; const row = [...el.closest('.tiles').querySelectorAll(`[data-set="${el.dataset.set}"]`)]; if(row.length < 2) return el;
+  const plain = t => t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase(), st = app.mode === 'learn' && curStep(), q = curQ(), said = String((st ? lstr(st.do, app.sim, lrn()) : q && q.q) || ''), bold = [...said.matchAll(/<b>(.*?)<\/b>/g)].map(m => plain(m[1]));
+  const free = row.filter(b => b.getAttribute('aria-pressed') !== 'true' && !b.disabled), name = b => plain(b.textContent); return free.find(b => bold.includes(name(b))) || (free.length === 1 ? free[0] : el.closest('.tiles')); }
+function renderGlow(){ const sel = nextTarget(); let el = sel ? document.querySelector(sel) : null; if(el && el.closest('.tddmenu.hidden')) el = el.closest('.tdd').querySelector('.tddcur'); el = glowChoice(el, sel);
   /* v14 (John): while a pop-up is open, the run button looks switched off, so OK is clearly next */
   $('#playBtn').classList.toggle('popwait', !!app.popOpen);
   if(el === glowEl && el && el.classList.contains('glow')) return;
@@ -2139,7 +2144,7 @@ function showScores(id){ const all = Storage.results(), mine = roundsFor(id);
     ${n ? `<p class="note">Right first time in each finished round, out of 10.${mine.some(r => r.lvl === 'easy') ? ' Hollow dots are Easier rounds.' : ''}</p>${svg}
     <div class="sctable"><table class="res"><thead><tr><th>Round</th><th>When</th><th>Right first time</th><th>On a retry</th><th>Not yet</th></tr></thead><tbody>${rows}</tbody></table></div>`
     : `<p>No finished rounds yet. Finish a round of Check, or end it early, and your score is saved here.</p>`}
-    <p class="note">Scores are saved in this browser on this computer.</p>
+    <p class="note">Scores are saved in this browser on this device.</p>
     <div class="acts">${sugLink()}<span style="flex:1"></span>${all.length ? '<button class="btn" id="scCsv">' + ic('download') + 'Export all labs (CSV)</button>' : ''}<button class="btn primary" data-close>Close</button></div>`, 'scores');
 }
 /* v36: exporting asks once for the student's school ID or initials and class (never a full name); nothing else leaves the browser */
@@ -2147,7 +2152,7 @@ function whoAsk(title, go, cb){ const w = Storage.who(), esc = t => String(t).re
   openModal(`${modalHead(title)}
     <div class="whoform"><label><span>School ID or initials</span><input id="whoId" maxlength="40" autocomplete="off" value="${esc(w.studentOrId)}"></label>
     <label><span>Class</span><input id="whoClass" maxlength="40" autocomplete="off" value="${esc(w.class)}"></label></div>
-    <p class="note">Not your full name. This stays on this computer and goes only into files you download.</p>
+    <p class="note">Not your full name. This stays on this device and goes only into files you download.</p>
     <div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" id="whoGo">${go}</button></div>`, 'who');
   setTimeout(() => { const i = $('#whoId'); if(i) i.focus(); }, 0);
   $('#whoGo').onclick = () => { Storage.setWho($('#whoId').value, $('#whoClass').value); closeModal(); cb(); }; }
@@ -5450,7 +5455,7 @@ function g9Info(){ const g = G9, bk = g.best[g.on + (g.on === 'catch' ? g.lvl : 
   const T = {catch:['Fly it: catch the booster', `<p>The Super Heavy booster is falling towards the tower. Fire the engines so that the <b>yellow catch pins</b> reach the <b>yellow pads on the arms</b> at <b>2 m/s or slower</b>.</p><p>While <b>thrust is greater than weight</b>, the resultant force is <b>upward</b>, so the downward velocity <b>decreases</b>.</p>${CL[g.lvl - 1].eMax > 3 ? '<p>Like the real booster: start with <b>13 engines</b> to decrease the speed quickly, then switch to <b>3</b> for the gentle last part.</p>' : '<p>Levels 2 and 3 start 1 km up, much faster, with less fuel.</p>'}`, 'Watch the resultant force arrow. Which way does it point while the booster slows down?'],
     hover:['Hold the hover', '<p>Keep Starship’s base in the <b>hover zone</b> (45 m to 55 m) for <b>20 seconds</b>.</p><p>To stay still, the resultant force must be <b>zero</b>: thrust = weight.</p><p>The engines burn fuel, so the <b>mass and the weight decrease</b>. You must keep easing the thrust down.</p>', 'Watch the weight number fall as the fuel burns.'],
     launch:['Reach 1000 m', '<p>Launch Starship and pass <b>1000 m</b> at <b>90 m/s or more</b>, using as little fuel as you can.</p><p>It only leaves the pad when <b>thrust is greater than weight</b>. Until then the engines burn fuel and the resultant force is zero.</p><p>A bigger resultant force gives a bigger acceleration (a = F ÷ m).</p>', 'Try a gentle launch, then a hard one. Compare the fuel used.']}[g.on];
-  return `<span class="lawtag">${g.on === 'hover' ? LAWN[1] : LAWN[2]}</span><h3>${T[0]}</h3>${T[1]}${bk != null ? `<p>Best so far on this computer: <b>${fmt(Math.round(bk/100)*100)} kg</b> of fuel.</p>` : ''}<div class="try"><b>Try:</b> ${T[2]}</div>${XROW9}`; }
+  return `<span class="lawtag">${g.on === 'hover' ? LAWN[1] : LAWN[2]}</span><h3>${T[0]}</h3>${T[1]}${bk != null ? `<p>Best so far on this device: <b>${fmt(Math.round(bk/100)*100)} kg</b> of fuel.</p>` : ''}<div class="try"><b>Try:</b> ${T[2]}</div>${XROW9}`; }
 function g9Draw(){ if(G9.on === 'catch') return g9DrawCatch(); const g = G9, c = g.c, Tm = performance.now()/1000, top = 12, bot = H - 112, mode = g.on, cx = Math.round(W*.62), gY = bot - 8;
   const armH = mode === 'catch' ? 85 : 0, pxm = (gY - top - 14)/(c.top + armH), yOf = h => gY - (h + armH)*pxm;
   /* dusk sky, stars, ground */
@@ -5681,6 +5686,7 @@ function cosmosLinks(){
 <script src="core/learned.js"></script>
 <script src="core/phone.js"></script>
 <script src="core/phone-check.js"></script>
+<script src="core/phone-half.js"></script>
 <script src="core/equations.js"></script>
 <script src="../feedback.js"></script><script src="core/feedback-here.js"></script>
 <script src="core/placeholder.js"></script>

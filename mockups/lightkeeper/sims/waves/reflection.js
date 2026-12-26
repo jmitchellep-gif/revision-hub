@@ -40,7 +40,7 @@ const TI_CARDS = [
   ['Periscope', '', wbS(124, '<path d="M196 5H98V82H48M196 46H140V122H48" fill="none" stroke="#8fabb6" stroke-width="2"/><path d="M132 40V12L104 40Z" fill="#2f6f7e" stroke="#cfe6ee" stroke-width="1.6"/><path d="M104 88H132L104 116Z" fill="#2f6f7e" stroke="#cfe6ee" stroke-width="1.6"/>' + wbA(262, 26, 170, 26, wbY1) + '<path d="M176 26H118V102H70" fill="none" stroke="#F0E442" stroke-width="3"/>' + wbA(76, 102, 16, 102, wbY1)), '<p>Two prisms turn the light by 90° twice, so you can see over a wall.</p><p>One prism can turn it by 180°: the light is reflected at both short faces.</p>', 'Choose Prism, then turn the light by 180°.', ['vw', 'set']]];
 
 eSec({
-  id:'tir', name:'Total internal reflection', icon:'tir', grp:'Waves',
+  id:'tir', half:true, name:'Total internal reflection', icon:'tir', grp:'Waves',
   base:{v:'semi', k:'glass', view:'off', i:20, turn:'90', lab:true, mask:''}, units:{i:v => v + '°'},
   cards:TI_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   c(){ return TI.c[this.k]; }, lo(){ return this.v === 'fib' ? 20 : 0; }, onSet(k){ if(k === 'v' && this.v === 'fib' && this.i < 20) this.i = 20; this.auto(this.v === 'fib' ? 6 : this.v === 'pri' ? (+this.turn === 180 ? 8 : 7) : k === 'k' ? 5 : this.i > this.c() ? 3 : this.i === this.c() ? 2 : 1); }, tallOn(){ return this.v === 'semi' && this.view === 'num' ? 740 : 660; }, drawn(){ return H - (ePhone() ? 156 : 190); },

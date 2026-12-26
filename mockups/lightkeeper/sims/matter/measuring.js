@@ -34,7 +34,7 @@ const MEA_CARDS = [
   ['Better readings', '', '', '<p>Dry the solid before you find its mass.</p><p>Lower it in gently on a thread, so that no water <b>splashes</b> out.</p><p><b>Repeat</b> each measurement and find a mean. Leave out any anomalous reading.</p>', 'Choose Stone or bolt. Find the volume from two starting levels.', ['vw']]];
 
 eSec(Object.assign({}, enRun, {
-  id:'mea', name:'Measuring density', icon:'mea', grp:'Matter', noPlay:true,
+  id:'mea', half(){ return this.v === 'reg' ? ['Balance', 'Ruler'] : ['Balance', 'Cylinder']; }, name:'Measuring density', icon:'mea', grp:'Matter', noPlay:true,
   base:{v:'reg', bk:'a', dm:0, ob:'st', w:50, eye:'lev', lq:'oi', lv:0, tare:0, u:0, mask:'', seen:{}}, units:{w:() => '', lv:() => '', dm:v => v},
   cards:MEA_CARDS.map(c => [c[0], c[1], c[2] + nUn(c[3]), nUn(c[4]), c[5]]),
   rate:14, tt(){ return this.u/24; }, fresh(){ this.acc = 0; this.noPlay = this.v !== 'irr'; this.see(); }, see(){ this.seen = Object.assign({}, this.seen, {[this.v === 'reg' ? this.bk + this.dm : this.v === 'irr' ? 'e' + this.eye : 'l']:1}); },

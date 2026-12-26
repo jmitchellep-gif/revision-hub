@@ -21,7 +21,7 @@ const MGF_CARDS = [
   ['Uniform field', '', wbS(100, `<rect x="6" y="10" width="70" height="80" fill="${MG.S}"/><rect x="46" y="10" width="40" height="80" fill="${MG.N}"/><rect x="194" y="10" width="40" height="80" fill="${MG.S}"/><rect x="234" y="10" width="40" height="80" fill="${MG.N}"/>` + wbT(66, 56, 'N') + wbT(214, 56, 'S') + [20, 40, 60, 80].map(y => mgcL(`M88 ${y}H192`) + mgcH(144, y, 0)).join('')), '<p>A <b>uniform</b> field has the same strength and direction everywhere. The lines are <b>straight, parallel</b> and <b>equally spaced</b>.</p><p>Put two large opposite poles facing each other, close together.</p>', 'Choose Flat poles. Make the gap small.', ['ar', 'gp']]];
 
 eSec({
-  noPlay:false, id:'mgf', name:'Magnetic field patterns', icon:'mgf', grp:'Magnetism', t:0, max:12, backTo:'Back to the field',
+  noPlay:false, id:'mgf', half:true, name:'Magnetic field patterns', icon:'mgf', grp:'Magnetism', t:0, max:12, backTo:'Back to the field',
   base:{a:'one', s:'comp', gap:70, cx:300, cy:60, lab:true, mask:''}, units:{},
   cards:MGF_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.plots = []; this.run = null; this.seen = {}; this.push(); this.note(); }, M(){ return MF[this.a](this.gap); }, note(){ const M = this.M(), q = this.seen; for(const [x, y, w, h, n] of M) for(const s of [-1, 1]) if(Math.hypot(this.cx - x - s*w/2, this.cy - y) < 40 + (this.a === 'uni' ? 30 : 0)) q[s*n > 0 ? 'N' : 'S'] = true; if(this.a === 'uni' && Math.abs(this.cx - 210) < this.gap/2){ const y = this.cy; q[y > 66 && y < 92 ? 'top' : y > 138 && y < 164 ? 'bot' : y > 100 && y < 130 ? 'mid' : 'x'] = true; } q[this.a + this.s] = true; },

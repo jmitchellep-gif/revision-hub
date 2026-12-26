@@ -23,7 +23,7 @@ const RED_CARDS = [
   ['It does not look red', '', wbS(82, RSG + rscB(20, 18) + wbT(140, 66, 'The change is usually small')), '<p>Red-shift does <b>not</b> mean that the galaxy is red. It means that every wavelength has <b>increased</b>.</p>', 'Look at all three dark lines.', ['sp']]];
 
 eSec({
-  id:'red', name:'Red-shift', icon:'red', grp:'Astrophysics', phys:true, noPlay:true, t:0, max:1e6, backTo:'Back to the galaxy',
+  id:'red', half:true, name:'Red-shift', icon:'red', grp:'Astrophysics', phys:true, noPlay:true, t:0, max:1e6, backTo:'Back to the galaxy',
   base:{v:'one', V:0, c:0, lab:true, mask:''}, units:{},
   cards:RED_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.look = {}; this.tk = 0; }, sp(){ return this.v === 'one' ? +this.V : RS.G[+this.c][2]; }, ob(){ return Math.round(RS.ob(656, this.sp())); },

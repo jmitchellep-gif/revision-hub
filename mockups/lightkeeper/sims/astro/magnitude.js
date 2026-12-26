@@ -29,7 +29,7 @@ const MAG_CARDS = [
   ['Stars move on the diagram', '', wbS(104, hrcD(104, `<path d="M194 52L209 43M212 30C160 12 92 26 104 66" stroke="#fff" stroke-width="2.600" fill="none"/><path d="M216 39l-11 1l6 8zM107 76l-9 -9l12 -3z" fill="#fff"/><circle cx="188" cy="56" r="5" fill="${asCol(5800)}" stroke="#fff" stroke-width="2"/>` + wbT(180, 78, 'Sun'))), '<p>The Sun is on the main sequence. It will become a <b>red giant</b> and then a <b>white dwarf</b>. Its place on the diagram will change.</p>', 'Follow the life of the Sun.', ['tp', 'am']]];
 
 eSec({
-  id:'mag', name:'Absolute magnitude and the HR diagram', icon:'mag', grp:'Astrophysics', phys:true, noPlay:true, t:0, max:10, backTo:'Back to the stars',
+  id:'mag', half:true, name:'Absolute magnitude and the HR diagram', icon:'mag', grp:'Astrophysics', phys:true, noPlay:true, t:0, max:10, backTo:'Back to the stars',
   base:{v:'dist', std:0, c:0, i:9, M:5, nm:1, lab:true, mask:''}, units:{},
   cards:MAG_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){}, T(){ return HR.T[this.i]; }, gr(){ return HR.g(this.T(), +this.M); },

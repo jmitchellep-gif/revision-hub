@@ -59,7 +59,7 @@ const RY_CARDS = [
   ['Echo', wbS(112, '<circle cx="28" cy="36" r="11" fill="#f8e8d0"/><path d="M12 88Q12 52 28 52T44 88Z" fill="#E69F00"/><rect x="236" y="10" width="26" height="82" fill="#b9c3ca" stroke="#dfe7ea" stroke-width="2"/>' + wbA(56, 36, 228, 36, wbB1) + wbA(228, 66, 56, 66, wbY1) + wbT(142, 26, 'Sound', wbB1) + wbT(142, 88, 'Echo', wbY1)), '<p>A reflected sound is an <b>echo</b>.</p><p>Distance = speed × time gives the path there <b>and back</b>, so halve it.</p>', 'Choose Sound, then press Clap. Drag the building further away.', ['kd', 'set']]];
 
 eSec({
-  id:'ray', name:'Light, sound and ray diagrams', icon:'ray', grp:'Waves', noPlay:true, t:0,
+  id:'ray', half:true, name:'Light, sound and ray diagrams', icon:'ray', grp:'Waves', noPlay:true, t:0,
   base:{k:'mirror', dirn:'in', i:40, D:100, pro:true, wf:false, lab:true, pen:false, mine:0, mask:''},
   units:{i:v => v + '°', D:v => v + ' m', mine:v => Math.abs(v) + '°'},
   cards:RY_CARDS.map(c => [c[0], '', c[1] + c[2], c[3], c[4]]),

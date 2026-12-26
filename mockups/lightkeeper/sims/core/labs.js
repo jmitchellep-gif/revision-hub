@@ -513,7 +513,11 @@ function nextTarget(){ const s = app.sim, q = curQ();
   if(s.next){ const n = s.next(); if(n !== undefined) return n; }
   const b = $('#playBtn'); return !app.playing && !b.disabled && !b.classList.contains('hidden') ? '#playBtn' : null; }
 let glowEl = null;
-function renderGlow(){ const sel = nextTarget(); let el = sel ? document.querySelector(sel) : null; if(el && el.closest('.tddmenu.hidden')) el = el.closest('.tdd').querySelector('.tddcur');
+/* a step that names a row of choices rings the choice its words ask for, or the whole row when they name none that is still to press */
+function glowChoice(el, sel){ if(!el || !el.matches('.tiles [data-set]') || /data-v/.test(sel)) return el; const row = [...el.closest('.tiles').querySelectorAll(`[data-set="${el.dataset.set}"]`)]; if(row.length < 2) return el;
+  const plain = t => t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase(), st = app.mode === 'learn' && curStep(), q = curQ(), said = String((st ? lstr(st.do, app.sim, lrn()) : q && q.q) || ''), bold = [...said.matchAll(/<b>(.*?)<\/b>/g)].map(m => plain(m[1]));
+  const free = row.filter(b => b.getAttribute('aria-pressed') !== 'true' && !b.disabled), name = b => plain(b.textContent); return free.find(b => bold.includes(name(b))) || (free.length === 1 ? free[0] : el.closest('.tiles')); }
+function renderGlow(){ const sel = nextTarget(); let el = sel ? document.querySelector(sel) : null; if(el && el.closest('.tddmenu.hidden')) el = el.closest('.tdd').querySelector('.tddcur'); el = glowChoice(el, sel);
   /* v14 (John): while a pop-up is open, the run button looks switched off, so OK is clearly next */
   $('#playBtn').classList.toggle('popwait', !!app.popOpen);
   if(el === glowEl && el && el.classList.contains('glow')) return;
@@ -1024,7 +1028,7 @@ function showScores(id){ const all = Storage.results(), mine = roundsFor(id);
     ${n ? `<p class="note">Right first time in each finished round, out of 10.${mine.some(r => r.lvl === 'easy') ? ' Hollow dots are Easier rounds.' : ''}</p>${svg}
     <div class="sctable"><table class="res"><thead><tr><th>Round</th><th>When</th><th>Right first time</th><th>On a retry</th><th>Not yet</th></tr></thead><tbody>${rows}</tbody></table></div>`
     : `<p>No finished rounds yet. Finish a round of Check, or end it early, and your score is saved here.</p>`}
-    <p class="note">Scores are saved in this browser on this computer.</p>
+    <p class="note">Scores are saved in this browser on this device.</p>
     <div class="acts">${sugLink()}<span style="flex:1"></span>${all.length ? '<button class="btn" id="scCsv">' + ic('download') + 'Export all labs (CSV)</button>' : ''}<button class="btn primary" data-close>Close</button></div>`, 'scores');
 }
 /* v36: exporting asks once for the student's school ID or initials and class (never a full name); nothing else leaves the browser */
@@ -1032,7 +1036,7 @@ function whoAsk(title, go, cb){ const w = Storage.who(), esc = t => String(t).re
   openModal(`${modalHead(title)}
     <div class="whoform"><label><span>School ID or initials</span><input id="whoId" maxlength="40" autocomplete="off" value="${esc(w.studentOrId)}"></label>
     <label><span>Class</span><input id="whoClass" maxlength="40" autocomplete="off" value="${esc(w.class)}"></label></div>
-    <p class="note">Not your full name. This stays on this computer and goes only into files you download.</p>
+    <p class="note">Not your full name. This stays on this device and goes only into files you download.</p>
     <div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" id="whoGo">${go}</button></div>`, 'who');
   setTimeout(() => { const i = $('#whoId'); if(i) i.focus(); }, 0);
   $('#whoGo').onclick = () => { Storage.setWho($('#whoId').value, $('#whoClass').value); closeModal(); cb(); }; }

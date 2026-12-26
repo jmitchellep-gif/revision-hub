@@ -53,7 +53,7 @@ function labPlot(o){
     if(d){ const k = P.kb || (P.at[P.cur] || [Math.max(0, P.x.lo), Math.max(0, P.y.lo)]).slice(), q = (v, s) => Math.round(v/s)*s; P.kb = [Math.max(P.x.lo, Math.min(P.x.hi, q(k[0] + d[0]*sx, sx))), Math.max(P.y.lo, Math.min(P.y.hi, q(k[1] + d[1]*sy, sy)))]; P.hov = null; return true; }
     if(e.key === 'Enter' && P.kb){ P.place(P.cur, P.kb); P.cur = P.left() ? next() : P.cur; blip(520, .05, .05); return true; } return false; };
   P.check = () => {
-    if(P.pickOdd != null){ if(P.odd != null) P.tries++; P.done = P.odd === P.pickOdd; P.msg = P.done ? '' : P.odd == null ? 'Click a point on the graph.' : 'That one fits the pattern of the others.'; return P.done; }
+    if(P.pickOdd != null){ if(P.odd != null) P.tries++; P.done = P.odd === P.pickOdd; P.msg = P.done ? '' : P.odd == null ? (innerWidth > 760 ? 'Click' : 'Tap') + ' a point on the graph.' : 'That one fits the pattern of the others.'; return P.done; }
     const n = P.left(); if(n){ P.msg = n === 1 ? '1 reading still to plot.' : `${n} readings still to plot.`; P.cur = P.at[P.cur] ? next() : P.cur; return false; }
     P.tries++; const reach = [5/g().px, 5/g().py]; P.bad = P.rows.map((r, i) => plotMark(P, r, P.at[i], reach)); const i = P.bad.findIndex(Boolean);
     if(i >= 0){ P.cur = i; P.msg = `Reading ${i + 1}. ${P.bad[i]}`; return false; }
@@ -82,7 +82,7 @@ function labPlot(o){
   return P; }
 
 /* the table on its own: also used while readings are being recorded */
-function labTable(b, o){ const n = Math.max(o.rows.length, o.min || 0), num = Math.min(34, b.w*.16), cw = (b.w - num)/2, nm = a => a.short && tw(a.name, 15, 750) > cw - 8 ? a.short : a.name /* a narrow table uses the short name, if there is one */, zh = Math.min(15, 15*(cw - 8)/Math.max(...[o.x, o.y].map(a => tw(nm(a), 15, 750)))), head = 40, rh = Math.min(28, Math.floor((b.h - head)/Math.max(n, 1))), y0 = b.y + head, dp = a => a.dp == null ? 2 : a.dp;
+function labTable(b, o){ const n = Math.max(o.rows.length, Math.min(o.min || 0, Math.max(1, Math.floor((b.h - 40)/22)))) /* fewer empty rows where the table is short, so the numbers never overlap */, num = Math.min(34, b.w*.16), cw = (b.w - num)/2, nm = a => a.short && tw(a.name, 15, 750) > cw - 8 ? a.short : a.name /* a narrow table uses the short name, if there is one */, zh = Math.min(15, 15*(cw - 8)/Math.max(...[o.x, o.y].map(a => tw(nm(a), 15, 750)))), head = 40, rh = Math.min(28, Math.floor((b.h - head)/Math.max(n, 1))), y0 = b.y + head, dp = a => a.dp == null ? 2 : a.dp;
   [[o.x, o.colX], [o.y, o.colY]].forEach(([a, c], k) => { const x = b.x + num + cw*(k + .5); txt(nm(a), x, b.y + 10, {size:zh, w:750, align:'center', color:c}); if(a.unit) txt(`(${a.unit})`, x, b.y + 27, {size:15, w:650, align:'center', color:c}); });
   for(let i = 0; i < n; i++){ const y = y0 + i*rh, r = o.rows[i], st = o.state && r ? o.state(i) : ''; if(i === o.cur){ rr(b.x, y + 1, b.w, rh - 2, 5); ctx.fillStyle = 'rgba(86,180,233,.24)'; ctx.fill(); ctx.strokeStyle = C.sky; ctx.lineWidth = 1.6; ctx.stroke(); }
     ctx.strokeStyle = 'rgba(159,195,208,.25)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(b.x, y + .5); ctx.lineTo(b.x + b.w, y + .5); if(i === n - 1){ ctx.moveTo(b.x, y + rh + .5); ctx.lineTo(b.x + b.w, y + rh + .5); } ctx.stroke();

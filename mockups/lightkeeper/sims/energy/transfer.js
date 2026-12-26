@@ -38,7 +38,7 @@ const CON_CARDS = [
   ['When it stops', '', wbS(104, nBar(60, 80, 66, 40, '#ff9d2e') + nBar(112, 80, 18, 40, '#5f9bd8') + wbT(86, 100, 'Fast') + nBar(180, 80, 42, 40, '#c98a6a') + nBar(232, 80, 42, 40, '#c98a6a') + wbT(206, 100, 'Stops') + nLine(20, 80, 264, 80)), '<p>A bigger <b>temperature difference</b> gives a faster transfer.</p><p>It stops when both objects are at the <b>same temperature</b>.</p>', 'Choose Hot ball. Compare the start with the end.', ['set']]];
 
 eSec(Object.assign({}, enRun, {
-  id:'con', name:'Conduction, convection and radiation', icon:'con', grp:'Energy', noPlay:false,
+  id:'con', half(){ return ['Picture', this.v === 'ball' ? 'Temperature' : 'Particles']; }, name:'Conduction, convection and radiation', icon:'con', grp:'Energy', noPlay:false,
   base:{v:'rod', m:'cu', h:'L', air:'air', u:0, mask:''}, units:{},
   cards:CON_CARDS.map(c => [c[0], c[1], c[2] + nUn(c[3]), nUn(c[4]), c[5]]),
   tt(){ return this.u/24*COT; }, fresh(){ this.acc = 0; this.rate = this.v === 'rod' ? 3 : 4; },

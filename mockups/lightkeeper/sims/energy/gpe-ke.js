@@ -34,7 +34,7 @@ const GPE_CARDS = [
   ['Finding the speed', '', '', '<p>A ball falls 5 m from rest, so its KE at the start = 0 J. No energy is transferred to the air: KE gained = GPE lost.</p>' + eW('½ × m × v² = m × g × h') + eW('v² = 2 × g × h') + eW('v² = 2 × 10 × 5 = 100') + eW('v = 10 m/s') + '<p>The <b>mass</b> cancels, so it does not matter.</p>', 'Choose Track. Change the starting height.', ['ht']]];
 
 eSec(Object.assign({}, enRun, {
-  id:'gpe', name:'GPE and KE', icon:'gpe', grp:'Energy', noPlay:true, max:7, rate:8, backTo:'Back to the track',
+  id:'gpe', half:['Picture', 'Graph'], name:'GPE and KE', icon:'gpe', grp:'Energy', noPlay:true, max:7, rate:8, backTo:'Back to the track',
   base:{v:'lift', lm:5, lh:2, pl:'earth', cm:1000, cs:10, th:1, fr:'smooth', u:0, mask:''}, units:{lm:v => v + ' kg', lh:v => v.toFixed(1) + ' m', cm:v => wkN(v) + ' kg', cs:v => v + ' m/s', th:v => v.toFixed(1) + ' m'},
   cards:GPE_CARDS.map(c => [c[0], c[1], c[2] + nUn(c[3]), nUn(c[4]), c[5]]),
   E(){ return this.v === 'lift' ? this.lm*GK.g[this.pl]*this.lh : gkKE(this.cm, this.cs)/1000; }, step(dt){ if(this.u === 12 && (this.hold || 0) < .9){ this.hold = (this.hold || 0) + dt; this.acc = 0; return; } if(this.u !== 12) this.hold = 0; enRun.step.call(this, dt); }, fresh(){ this.acc = 0; this.noPlay = this.v !== 'track'; }, passed(){ return this.u >= 12; }, sp(){ return +gkV(this.th, this.fr).toFixed(1); },

@@ -40,7 +40,7 @@ const WE_CARDS = [
   ['Radio waves', 'v = f × λ', wbS(108, wbM(52) + '<path d="M30 30L42 100H18Z" fill="none" stroke="#dfe7ea" stroke-width="3"/><path d="M23 72H37M26 52H34" stroke="#dfe7ea" stroke-width="2"/><circle cx="30" cy="24" r="5" fill="#E69F00"/>' + wbW(52, 270, 72, 26, 52, '#E69F00', 4)), '<p>All electromagnetic waves travel at <b>3.0 × 10⁸ m/s</b> in a vacuum.</p><p>1 MHz = 1 × 10⁶ Hz.</p>', 'Choose Radio. Find the wavelength at 100 MHz.', ['kd', 'set']]];
 
 wvSec({
-  id:'weq', name:'Wave equations', icon:'weq', backTo:'Back to the readings', max:12,
+  id:'weq', half(){ return ['Waves', this.view === 'tab' ? 'Readings' : 'Graph']; }, name:'Wave equations', icon:'weq', backTo:'Back to the readings', max:12,
   base:{k:'tank', view:'off', F:10, lab:true, ms:false, p:3, q:9, xm:9, mask:'', t0:0},
   units:{F(v){ return `${v} ${WE[this.k || 'tank'].f.unit}`; }},
   cards:WE_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
@@ -62,7 +62,7 @@ wvSec({
   eqLine(y){ const K = WE[this.k], m = this.mask, u = v => { if(v < 1e6) return wvN(v); const e = Math.floor(Math.log10(v)); return `${fmt(v/10**e, v/10**e*10 % 1 ? 2 : 1)} × 10${{7:'⁷', 8:'⁸'}[e]}`; }, a = [[m.includes('v') ? '? m/s' : K.vt, WC.wave], ['=', '#fff'], [`${u(this.F*K.hz)} Hz`, WC.per], ['×', '#fff'], [m.includes('L') ? '? m' : `${(this.L3()*K.len.u).toPrecision(3)} m`, WC.len]]; let z = 20; const gap = () => z*.6, wd = () => a.reduce((n, p) => n + tw(p[0], z, 800) + gap(), -gap()); while(z > 15 && wd() > W - 44) z--; let x = W/2 - wd()/2; rr(x - 14, y - 17, wd() + 28, 34, 9); ctx.fillStyle = 'rgba(8,16,22,.86)'; ctx.fill(); for(const [t, c] of a){ txt(t, x, y, {size:z, w:800, color:c === WC.per ? '#e2a3c6' : c}); x += tw(t, z, 800) + gap(); } },
   draw(){ const B = this.drawn(), off = this.view === 'off', time = this.view === 'time', K = WE[this.k], hide = k => this.mask.includes(k), eq = this.lab && off && !hide('L') && !hide('v'), row = ePhone() ? 128 : 112; drawLab(B, {deco:[], lamps:[]});
     const h = off ? B : time ? Math.round(B*.47) : B - row - 14, o = {k:this.k, f:this.F, t:this.t, lab:this.lab && !time, val:hide('L') ? '' : off ? `${this.L3().toPrecision(3)} ${K.len.unit}` : this.lenT(), top:(eq ? 44 : 0) + (time ? 12 : this.lab ? 58 : this.ms ? 44 : 14)}; if(time) o.xm = this.xm;
-    const g = this.g = weScene({x:0, y:0, w:W, h:h - 4}, o); this.ym = o.ym; if(eq) this.eqLine(24); this.mz = {X:g.X, inv:g.inv, y0:2, y1:g.by};
+    this.cutY = off ? 0 : h + 4; const g = this.g = weScene({x:0, y:0, w:W, h:h - 4}, o); this.ym = o.ym; if(eq) this.eqLine(24); this.mz = {X:g.X, inv:g.inv, y0:2, y1:g.by};
     if(!off) { rr(0, h, W, 7, 0); ctx.fillStyle = '#8a6645'; ctx.fill(); }
     if(this.view === 'tab') this.readRow({x:8, y:h + 12, w:W - 16, h:row});
     if(time){ const y0 = h + 12, q = K.T, T = this.T(); panelBox(8, y0, W - 16, B - y0 - 6, ''); const G = wvAxes({x:8, y:y0 + 4, w:W - 26, h:B - y0 - 12}, {xmax:q.max, xbig:q.big, xn:5, xdp:0, ymax:1, ybig:.5, yn:5, noY:true, yl:{tank:'Water height', sound:'Air pressure', radio:'Electric field'}[this.k], xl:`Time (${q.unit})`}), P = Math.floor(q.max/T + 1e-6), u = ((g.ph - this.xm/g.lam + (this.k === 'sound' ? .25 : 0)) % P + P) % P;

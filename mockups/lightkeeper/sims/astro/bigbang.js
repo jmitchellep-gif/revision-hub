@@ -30,7 +30,7 @@ const BBG_CARDS = [
   ['From every direction', '', wbS(90, `<circle cx="140" cy="45" r="10" fill="#2f7fc4"/>` + [0, 60, 120, 180, 240, 300].map(a => `<g transform="rotate(${a} 140 45)">${wbA(140 + 62, 45, 140 + 18, 45, '#f0a93a')}</g>`).join('')), '<p>CMB radiation comes from <b>all directions</b> and is almost the same everywhere. This shows that the whole universe was once <b>together</b> and hot.</p>', 'Choose CMB. Turn the dish.', ['vw', 'an']]];
 
 eSec({
-  noPlay:false, id:'bbg', name:'The Big Bang', icon:'bbg', grp:'Astrophysics', phys:true, t:0, max:1e6, backTo:'Back to the universe',
+  noPlay:false, id:'bbg', half:true, name:'The Big Bang', icon:'bbg', grp:'Astrophysics', phys:true, t:0, max:1e6, backTo:'Back to the universe',
   base:{v:'time', i:8, h:0, ang:0, lab:true, mask:''}, units:{},
   cards:BBG_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.p = this.tt = +this.i; this.been = {[this.i]:1}; this.look = {[this.h]:1}; this.turn = {}; this.noPlay = this.v !== 'time'; },

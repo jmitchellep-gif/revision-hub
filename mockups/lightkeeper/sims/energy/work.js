@@ -30,7 +30,7 @@ const WRK_CARDS = [
   ['Finding the force', 'work done = force × distance', '', '<p>A load moves 4 m. The work done is 720 J.</p>' + eW('720 = force × 4') + eW('force = 720 ÷ 4 = 180 N') + '<p>Change kJ to J and cm to m first.</p>', 'Set the force and the distance. Compare the work done.', ['set']]];
 
 eSec({
-  id:'wrk', name:'Work done', icon:'wrk', grp:'Energy', noPlay:true, max:7, backTo:'Back to the ramp',
+  id:'wrk', half(){ return ['Picture', this.v === 'ramp' ? 'Readings' : 'Energy']; }, name:'Work done', icon:'wrk', grp:'Energy', noPlay:true, max:7, backTo:'Back to the ramp',
   base:{v:'pull', F:100, d:4, fl:'rough', way:'lift', L:2, mask:''}, units:{F:v => v + ' N', d:v => v + ' m', L:v => v.toFixed(1) + ' m'},
   cards:WRK_CARDS.map(c => [c[0], c[1], c[2] + nUn(c[3]), nUn(c[4]), c[5]]),
   W(){ return this.F*this.d; }, heat(){ return Math.min(this.F, WK.fr[this.fl])*this.d; }, fresh(){ this.p = 0; this.px = null; },

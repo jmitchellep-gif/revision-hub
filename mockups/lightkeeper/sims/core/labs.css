@@ -1004,6 +1004,7 @@ table.rtab2.srct{font-size:.9rem}table.rtab2.srct td{padding:3px 4px}table.rtab2
 .glow:not(.btn.primary):not(#playBtn){outline:2px solid var(--next)!important;outline-offset:3px!important}
 body.quiet :is(#controls,#ovctl,#toggles,#rail,#modeSeg,#resetBtn,#soundBtn,#awCur,#wrap) :is(button,input,select,.tdd,.seg,label):not(.glow):not(:has(.glow)):not(.lk),
 body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscale(.75) brightness(.9);transition:opacity .3s,filter .3s}
+body.quiet .tiles.glow button.tile.tile{opacity:1 !important;filter:none !important}
 /* v26 (item 356): the box a question uses: bigger numbers, thin yellow outline */
 .ovbox.look{outline:2px solid var(--next);outline-offset:1px}
 .ovbox.look table.rtab2{font-size:1.02rem}.ovbox.look table.rtab2 th{font-size:.8rem}.ovbox.look table.rtab2 td{padding-top:3px;padding-bottom:3px}

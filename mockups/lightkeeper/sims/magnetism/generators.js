@@ -22,7 +22,7 @@ const GTR_CARDS = [
   ['A magnet that turns', '', wbS(98, `<path d="M60 14H82V66H198V14H220V88H60Z" fill="${MG.fe}"/>` + [0, 1, 2, 3, 4, 5].map(i => `<path d="M${112 + i*10} 92L${118 + i*10} 62" stroke="${MG.cu}" stroke-width="6"/>`).join('') + `<g transform="rotate(-28 140 36)">${mgcBar(100, 24, 80, 24, 1)}</g>`), '<p>A magnet can turn beside a coil that is at rest. The magnetic field through the coil keeps <b>changing</b>, so a voltage is induced.</p>', 'Choose Magnet turns.', ['vw']]];
 
 eSec({
-  noPlay:false, id:'gtr', name:'Generators', icon:'gtr', grp:'Magnetism', t:0, max:12, backTo:'Back to the generator',
+  noPlay:false, id:'gtr', half:['Generator', 'Graph'], name:'Generators', icon:'gtr', grp:'Magnetism', t:0, max:12, backTo:'Back to the generator',
   base:{v:'coil', f:1, N:200, S:1, lab:true, mask:''}, units:{},
   cards:GTR_CARDS.map(c => [c[0], c[1], c[2] + c[3], c[4], c[5]]),
   fresh(){ this.a = Math.PI/2; this.tt = 0; this.P = []; this.old = []; this.ran = {}; this.run = 0; }, top(){ return GT.top(this.N, this.f, this.S); }, V(){ return this.top()*(this.v === 'coil' ? -Math.cos(this.a) : -Math.sin(this.a)); },
@@ -33,7 +33,7 @@ eSec({
   tallOn(){ return 780; }, drawn:labDrawn, tools(){ return app.mode === 'explore' && !this.plot ? [{id:'lab', label:'Labels', pressed:this.lab}] : []; },
   overlay(){ return eBoxes([['vw', .24, eHead('Show', eTiles('v', [['coil', 'Coil turns'], ['mag', 'Magnet turns']], this.v, 'one1'))], ['sz', .44, `<div class="oneS">${sliderHTML('f', 'Turns each second', .5, 2.5, .5, this.f, this.mask.includes('f') ? '' : fmt(this.f, 1), C.yellow)}${sliderHTML('N', 'Turns on the coil', 100, 300, 100, this.N, String(this.N), MG.cu)}</div>`], ['mg', .22, eHead('Magnet', eTiles('S', [[1, 'Weak'], [2, 'Strong']], this.S, 'one1'))]]); },
   pointer(e, x, y){ return this.plot ? this.plot.pointer(e, x, y) : false; },
-  draw(){ const B = this.drawn(), hd = this.mask.includes('V'), ph = ePhone(), low = 62, h = B - low - 10, b = {x:8, y:h + 4, w:W - 16, h:low}, me = this, sc = ph ? {x:0, y:0, w:W, h:h*.52} : {x:0, y:0, w:W*.52, h}, g = ph ? {x:8, y:h*.52 + 4, w:W - 16, h:h*.48 - 8} : {x:W*.52 + 4, y:8, w:W*.48 - 12, h:h - 12}, V = app.playing ? this.V() : 0; labBench(B);
+  draw(){ const B = this.drawn(), hd = this.mask.includes('V'), ph = ePhone(), low = 62, h = B - low - 10, b = {x:8, y:h + 4, w:W - 16, h:low}, me = this, sc = ph ? {x:0, y:0, w:W, h:h*.52} : {x:0, y:0, w:W*.52, h}, g = ph ? {x:8, y:h*.52 + 4, w:W - 16, h:h*.48 - 8} : {x:W*.52 + 4, y:8, w:W*.48 - 12, h:h - 12}, V = app.playing ? this.V() : 0; labBench(B); this.cutY = Math.round(h*.52);
     enFit(sc, 330, 234, mgPaper, z => (me.v === 'coil' ? gtCoil : gtMag)({a:me.a, S:+me.S, V:hd ? null : V, z, lab:me.lab})); panelBox(g.x, g.y, g.w, g.h, ''); gtTrace({x:g.x + 6, y:g.y + 6, w:g.w - 12, h:g.h - 10}, hd ? [] : [[this.old, 'rgba(191,227,247,.6)', true], [this.P, C.sky]]);
     wvVals(b, [['Voltage', 'Voltage', hd ? '? V' : gtN(V), C.sky], ['Largest voltage', 'Largest', hd ? '? V' : this.P.length || this.old.length ? gtN(this.top()) : '0 V', C.yellow], ['Frequency', 'Frequency', hd || this.mask.includes('f') ? '? Hz' : app.playing ? fmt(this.f, 1) + ' Hz' : '0 Hz', '#fff']]); this.drawFocus(); },
 
