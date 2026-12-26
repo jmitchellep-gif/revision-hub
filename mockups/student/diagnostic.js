@@ -63,7 +63,7 @@ window.Diagnostic = (function () {
 
   /* ---- the end: saved as question ids with right or wrong, and the option chosen or number typed, never words (docs/hub.md, "Answers") ---- */
   function save(run) {
-    var o = tally(run), now = Date.now();
+    var o = tally(run), now = Date.now(); if (!coming(run).length && window.LK_PART_DONE) LK_PART_DONE('diag');     // a rocket part (lightkeeper/rocket-parts.js)
     Object.keys(o).forEach(function (s, n) {
       var mine = run.steps.map(function (x, i) { return { x: x, d: run.done[i] }; }).filter(function (z) { return z.x.star === s && z.d; });
       if (!mine.length) return;     // submitted before this star came up

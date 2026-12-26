@@ -98,7 +98,7 @@ window.Results = (function () {
   var RATED = [['d-sw d-conf', 'Confidence'], ['d-sw d-quiz', 'Latest quiz']];
 
   /** Nothing to compare yet: rate the topic they are on, or once that is rated, take a quiz on it. */
-  function begin() { var t = TopicMap.first(), m = D.facts(t); return m.rated < m.of ? '<a class="gold" href="' + to('conf', t) + '">Rate ' + S.TOPICS[t] + '</a>' : TopicSpace.next(t); }
+  function begin() { var t = TopicMap.first(); return !StudentSchool.rated(t).all ? '<a class="gold" href="' + to('conf', t) + '">Rate ' + S.TOPICS[t] + '</a>' : TopicSpace.next(t); }
   /** The quiz to do next: one due for review, then where the diagnostic test says to start, then the lowest score, then the first not tried. */
   function next(tried, rest) {
     var l = awake(tried), weak = l[0] && S.start(S.by[l[0].id].t), x = l.filter(function (x) { return x.due; })[0] || l.filter(function (x) { return x.id === weak; })[0] || l.filter(function (x) { return share(x.quiz) < .9; })[0], y = awake(rest)[0];
@@ -116,7 +116,10 @@ window.Results = (function () {
     conf: function (m, t) {     // surest compared with the quiz first; on a tie, the lower quiz
       function order(x) { return x.conf ? x.quiz ? gap(x) : -200 : -300; }
       var l = m.ideas.slice().sort(function (a, b) { return order(b) - order(a) || (a.quiz && b.quiz ? share(a.quiz) - share(b.quiz) : 0); }), sure = awake(l).filter(function (x) { return x.conf && x.quiz && gap(x) >= SURE; })[0];
-      return head(S.TOPICS[t], m.rated + ' of ' + m.of + ' rated · ' + open(t), step(t) || (sure ? start('check', sure.id) : '')) + D.ratingKey() + key(RATED) + '<ul class="r-ls">' + l.map(function (x) { return rating(x); }).join('') + '</ul>';
+      /* where school is with this topic decides what there is to rate (John, 26 Dec): nothing yet, the key ideas ticked so far, or all of them. In a topic not started, ones already worked on stay in view */
+      var C = StudentSchool, on = C.state(t), did = C.done(t), r = C.rated(t), none = C.asked(t) && on === 'none', now = l.filter(function (x) { return x.id === at.star || (none ? x.conf || x.quiz || x.exam.of : on !== 'started' || did.indexOf(x.id) >= 0); });
+      return head(S.TOPICS[t], (none ? '' : r.n + ' of ' + r.of + ' rated · ') + open(t), step(t) || (sure ? start('check', sure.id) : '')) + '<div class="r-in"><b>In school:</b>' + C.choice(t) + '</div>' + C.ticks(t) +
+        (now.length ? D.ratingKey() + key(RATED) + '<ul class="r-ls">' + now.map(function (x) { return rating(x); }).join('') + '</ul>' : '');
     },
     exam: function (m, t) {
       var tried = m.ideas.filter(function (x) { return x.exam.of; }).sort(function (a, b) { return share(a.exam) - share(b.exam); }), rest = m.ideas.filter(function (x) { return !x.exam.of; }), next = tried.filter(function (x) { return share(x.exam) < .9; })[0] || rest[0];
@@ -164,7 +167,7 @@ window.Results = (function () {
       return head('Most recent quizzes', '', TopicSpace.step() || next(all.filter(function (x) { return x.quiz; }).sort(low), all.filter(function (x) { return !x.quiz; }))) + (l.length ? key([['d-sw d-quiz', 'Score'], ['r-was', 'Quiz before']]) + '<ul class="r-ls">' + l.map(function (x) { return result(x.test ? { name: 'Diagnostic test', note: S.TOPICS[x.s.t] + ' · ' + S.date(x.r.t), bare: 1, href: '#diagnostic/' + x.s.t } : { name: S.name(x.s.id), note: S.TOPICS[x.s.t] + ' · ' + S.date(x.r.t), x: x.r, was: x.was, more: x.s.id }); }).join('') + '</ul>' : empty('No quizzes yet'));
     },
     conf: function () {
-      var l = whole().ideas.filter(function (x) { return x.conf && x.quiz; }), over = l.filter(function (x) { return gap(x) >= SURE; }).sort(function (a, b) { return gap(b) - gap(a) || pct(a.quiz) - pct(b.quiz); }).slice(0, 5), under = l.filter(function (x) { return gap(x) <= -UNSURE; }).sort(function (a, b) { return gap(a) - gap(b); }).slice(0, 5);
+      var l = whole().ideas.filter(function (x) { return x.conf && x.quiz && !(StudentSchool.asked(S.by[x.id].t) && StudentSchool.state(S.by[x.id].t) === 'none'); }), over = l.filter(function (x) { return gap(x) >= SURE; }).sort(function (a, b) { return gap(b) - gap(a) || pct(a.quiz) - pct(b.quiz); }).slice(0, 5), under = l.filter(function (x) { return gap(x) <= -UNSURE; }).sort(function (a, b) { return gap(a) - gap(b); }).slice(0, 5);
       function rows(a) { return a.map(function (x) { return rating(x, true); }); }
       var sure = awake(over)[0]; return head('Confidence and quizzes', '', sure ? start('check', sure.id) : l.length ? '' : begin()) + (l.length ? D.ratingKey() + key(RATED) + group('Worth checking again', rows(over)) + group('Better than you think', rows(under)) + (over.length || under.length ? '' : empty('Your confidence matches your quizzes')) : empty('Nothing to compare yet'));
     },

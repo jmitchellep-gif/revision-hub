@@ -282,7 +282,7 @@ window.Pages = (function () {
     if (act === 'reset') { S.reset(); again('#home'); }
     if (act === 'shut' && first) {     // the target grade next, then what has been covered in school, which decides the new ideas in a plan (rule 9)
       if (first === true && !S.mine.target) { targetPop(); first = 2; return; } first = false;
-      if (window.StudentSchool && !StudentSchool.covered().topics.length) { shut(); location.hash = '#school'; return; }
+      if (window.StudentSchool && !StudentSchool.asked()) { shut(); location.hash = '#school'; return; }
     }
     if (act === 'shut' && (!$('#xtp') || extraTyped(true))) shutDraw();
     if (act === 'fold') { var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.parentNode.classList.toggle('open', o); }

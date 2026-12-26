@@ -1,11 +1,12 @@
 /* Covered in school (dashboard.html#school; #school/3 brings that topic up). John, 25 Dec: students say when a topic was started and finished in school,
    so that a test can be built on only what they have covered, kept apart from what they have covered on the website.
    Kept in Stu.mine.school as {"3": {from: "2026-11-03", to: "2026-12-10", ideas: {"S22": "2026-11-05"}}}: to = finished, "" when they don't know the day;
-   ideas = the key ideas done so far, while it is part-way, each with the day it was ticked.
+   ideas = the key ideas done so far, while it is part-way, each with the day it was ticked. {none: "2026-12-26"} = they said it hasn't been started, that day; a topic with no entry hasn't been asked about.
+   The same question is at the top of every topic on the Confidence page (results.js), and an answer in either place is the answer in both (John, 26 Dec).
    It never changes a star, a mark or a rating. Make a test (exams.js) reads covered(). The website column is worked out from results and can't be changed here. */
 window.StudentSchool = (function () {
   'use strict';
-  var S = Stu, I = Art.icon, WORD = { none: 'Not started', started: 'Started', finished: 'Finished' }, put = {}, from = '';
+  var S = Stu, I = Art.icon, WORD = { none: 'Topic not started', started: 'Learning it now', finished: 'Topic completed' }, put = {}, from = '';
   function esc(t) { return QText.esc(String(t)); }
   function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function today() { return iso(new Date()); }
@@ -13,9 +14,20 @@ window.StudentSchool = (function () {
   function day(x) { return S.date(+new Date(x + 'T12:00')); }
   function all() { return S.mine.school || S.base.school || {}; }
   function of(t) { return all()[t] || null; }
-  function state(t) { var o = of(t); return !o ? 'none' : o.to != null ? 'finished' : 'started'; }
+  function state(t) { var o = of(t); return !o || o.none ? 'none' : o.to != null ? 'finished' : 'started'; }
   function ideas(t) { var l = (of(t) || {}).ideas || {}; return S.starsOf(t).filter(function (s) { return l[s.id]; }).map(function (s) { return s.id; }); }
   function keep(t, o) { var a = JSON.parse(JSON.stringify(all())); if (o) a[t] = o; else delete a[t]; S.mine.school = a; S.save(); }
+
+  /** Has the student said where school is with this topic? With no topic: with any of them. */
+  function asked(t) { return t ? !!of(t) : Object.keys(all()).length > 0; }
+  /** The key ideas school has done. */
+  function done(t) { return state(t) === 'finished' ? S.starsOf(t).map(function (s) { return s.id; }) : state(t) === 'started' ? ideas(t) : []; }
+  /** Confidence on a topic, for the Confidence page and the rocket: n of the `of` key ideas done in school are rated. all = nothing left to rate: every one of them,
+      or a topic school hasn't started. A topic they haven't been asked about counts all its key ideas. */
+  function rated(t) {
+    var L = S.life(), on = state(t), l = asked(t) ? done(t) : S.starsOf(t).map(function (s) { return s.id; }), n = l.filter(function (s) { return L[s].level; }).length;
+    return { n: n, of: l.length, all: asked(t) && (on === 'none' || l.length > 0 && n === l.length) };
+  }
 
   /** What a test can be built on: the topics with something covered, and every key idea that hasn't been, in any topic. */
   function covered() {
@@ -29,23 +41,29 @@ window.StudentSchool = (function () {
 
   /** Changing the state keeps what was there for the rest of the visit, so a wrong press is put right by pressing the old one again. */
   function set(t, to) {
-    var o = Object.assign({}, put[t], of(t)); if (of(t)) put[t] = Object.assign({}, put[t], of(t));
-    if (to === 'none') return keep(t, null);
+    var o = Object.assign({}, put[t], of(t)); if (of(t) && !of(t).none) put[t] = Object.assign({}, put[t], of(t));
+    delete o.none; if (to === 'none') return keep(t, { none: today() });
     if (to === 'started') { delete o.to; if (!o.from && !put[t]) o.from = today(); } else if (o.to == null) o.to = today();
     keep(t, o);
   }
   /* ---- the page ---- */
+  function choice(t) { return '<div class="sc-sg" role="radiogroup" aria-label="' + S.TOPICS[t] + ' in school">' + Object.keys(WORD).map(function (k) { return '<button role="radio" data-sc="set" data-t="' + t + '" data-k="' + k + '" aria-checked="' + (asked(t) && k === state(t)) + '">' + WORD[k] + '</button>'; }).join('') + '</div>'; }
+  /** The key ideas to tick while a topic is part-way. */
+  function ticks(t) {
+    var l = ideas(t); if (state(t) !== 'started') return '';
+    return '<div class="sc-ks"><h3>Key ideas covered<span>' + l.length + ' of ' + S.starsOf(t).length + '</span></h3><div class="x-chs">' + S.starsOf(t).map(function (s) { var y = l.indexOf(s.id) >= 0; return '<button class="x-ch" data-sc="idea" data-t="' + t + '" data-k="' + s.id + '" aria-pressed="' + y + '">' + (y ? I('tick') : '') + '<span>' + esc(S.name(s.id)) + '</span></button>'; }).join('') + '</div></div>';
+  }
   function box(t, k, name) {
     var o = of(t) || {}, on = state(t), show = k === 'from' ? on !== 'none' : on === 'finished';
     return '<div class="sc-d sc-' + k + '">' + (show ? '<label><span>' + name + '</span><input type="date" data-sc="' + k + '" data-t="' + t + '" value="' + (o[k] || '') + '" max="' + today() + '" aria-label="' + S.TOPICS[t] + ', ' + name.toLowerCase() + '"></label>' : '') + '</div>';
   }
   function row(t, site) {
-    var on = state(t), l = ideas(t), done = site.of - site.none;
+    var done = site.of - site.none;
     return '<li class="sc-rw" id="sc-' + t + '"><b class="sc-n">' + esc(S.TOPICS[t]) + '</b>' +
-      '<div class="sc-sg" role="radiogroup" aria-label="' + S.TOPICS[t] + ' in school">' + Object.keys(WORD).map(function (k) { return '<button role="radio" data-sc="set" data-t="' + t + '" data-k="' + k + '" aria-checked="' + (k === on) + '">' + WORD[k] + '</button>'; }).join('') + '</div>' +
+      choice(t) +
       box(t, 'from', 'Started on') + box(t, 'to', 'Finished on') +
       '<a class="sc-w" href="#map/' + t + '"><span class="sc-wl">On this website</span><b>' + (done ? done + ' of ' + site.of + ' started' : 'Not started') + '</b>' + (site.strong ? '<small>' + site.strong + ' strong</small>' : '') + '</a><p class="sc-e" role="alert"></p>' +
-      (on === 'started' ? '<div class="sc-ks"><h3>Key ideas covered<span>' + l.length + ' of ' + S.starsOf(t).length + '</span></h3><div class="x-chs">' + S.starsOf(t).map(function (s) { var y = l.indexOf(s.id) >= 0; return '<button class="x-ch" data-sc="idea" data-t="' + t + '" data-k="' + s.id + '" aria-pressed="' + y + '">' + (y ? I('tick') : '') + '<span>' + esc(S.name(s.id)) + '</span></button>'; }).join('') + '</div></div>' : '') + '</li>';
+      ticks(t) + '</li>';
   }
   function page(t) {
     var M = TopicMap.data().topics, back = /^#exams/.test(from) ? ['Exams', '#exams/test'] : /^#map/.test(from) ? ['Map', from] : ['Home', '#home'];
@@ -57,14 +75,14 @@ window.StudentSchool = (function () {
   /** The line on a topic's panel beside the Map. */
   function line(t) {
     var o = of(t), on = state(t), l = ideas(t);
-    return '<a class="sc-ln" href="#school/' + t + '"><span>In school</span><b>' + WORD[on] + (on === 'finished' ? o.to ? ' ' + day(o.to) : '' : on === 'started' && l.length ? ' · ' + l.length + ' of ' + S.starsOf(t).length + ' key ideas' : '') + '</b>' + I('go') + '</a>';
+    return '<a class="sc-ln" href="#school/' + t + '"><span>In school:</span><b>' + (asked(t) ? WORD[on] : '–') + (on === 'finished' ? o.to ? ' ' + day(o.to) : '' : on === 'started' && l.length ? ' · ' + l.length + ' of ' + S.starsOf(t).length + ' key ideas' : '') + '</b>' + I('go') + '</a>';
   }
 
   /* ---- using it ---- */
   function again(q) { var y = scrollY; Pages.draw(); scrollTo(0, y); var f = document.querySelector(q); if (f) f.focus({ preventScroll: true }); }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-sc]'); if (!b) return; var t = +b.dataset.t, k = b.dataset.k;
-    if (b.dataset.sc === 'set') { if (k !== state(t)) set(t, k); }
+    if (b.dataset.sc === 'set') { if (k !== state(t) || !asked(t)) set(t, k); }
     else { var o = Object.assign({}, of(t)); o.ideas = Object.assign({}, o.ideas); if (o.ideas[k]) delete o.ideas[k]; else o.ideas[k] = today(); keep(t, o); }
     again('button[data-sc="' + b.dataset.sc + '"][data-t="' + t + '"][data-k="' + k + '"]');
   });
@@ -87,5 +105,5 @@ window.StudentSchool = (function () {
   document.addEventListener('focusout', function (e) { if (e.target.matches && e.target.matches('input[data-sc]') && document.contains(e.target)) dates(e.target, true); });
   function came() { if (!/^#school/.test(location.hash)) from = location.hash; }     // where Back goes: the page before this one
   addEventListener('hashchange', came); came();
-  return { page: page, line: line, covered: covered, state: state };
+  return { page: page, line: line, covered: covered, state: state, asked: asked, done: done, rated: rated, choice: choice, ticks: ticks };
 })();

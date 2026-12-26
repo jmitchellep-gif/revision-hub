@@ -78,7 +78,7 @@ body.lt-open .toolrail button[aria-current]{background:var(--sel)}
 #ltDrawer .mhead .btn{min-height:44px}
 .pbook{font-size:16px}.ps{font-size:17.5px}.pbk-note{font-size:16px}
 /* equation sheet: words wrap in their own column; symbols in one left-aligned column, "=" lined up, never broken (John, 22 Dec) */
-.pbk td.pw,.pbk td[colspan]{white-space:normal}
+.pbk td.pw,.pbk td[colspan]{white-space:nowrap;overflow-x:auto;overflow-y:hidden}
 /* laptops: word equations stay on one line (corrections T4), so the drawer widens while the equation list is open (John, 22 Dec) */
 @media (min-width:961px){#ltDrawer.drawer.lt:has(.pbk){width:min(950px,100%)}.pbk td.pw{white-space:nowrap}}
 .pbk td.pq{width:13.5em;white-space:nowrap;text-align:left}
@@ -143,11 +143,11 @@ body.lt-open .toolrail button[aria-current]{background:var(--sel)}
 /* pages that add the rail with LKT.rail() get body.has-toolrail: room on the right for the rail on laptops (clear of the Demo tab),
    a bar along the bottom on phones. The drawer has its own tabs, so the rail hides while it is open. */
 body.has-toolrail{padding-right:156px}
-/* laptops: the drawer opens beside the question, which moves left to stay readable; word equations wrap at their operators */
+/* laptops: the drawer opens beside the question, which moves left to stay readable; word equations stay on one line */
 @media (min-width:601px){body.has-toolrail #ltDrawer.drawer.lt,body.has-toolrail #ltDrawer.drawer.lt:has(.pbk){width:min(520px,45vw)}
  body.lt-open.has-toolrail{padding-right:min(520px,45vw)}
  /* the narrower drawer stacks each equation: words, then symbols, as on phones */
- body.has-toolrail .pbk tr:not(.wide) td{display:block;width:auto!important;border-bottom:0;padding:6px 6px 2px} body.has-toolrail .pbk tr:not(.wide) td+td{padding:0 6px 9px;border-bottom:1px solid #a6a6a6} body.has-toolrail .pbk .pws{text-align:left} body.has-toolrail .pbook table.pbk,body.has-toolrail .pbk tbody,body.has-toolrail .pbk tr{display:block} body.has-toolrail .pbk th,body.has-toolrail .pbk tr.wide td,body.has-toolrail .pbk td[colspan]{display:block;overflow-x:auto} body.has-toolrail .pbk tr:not(.wide) td{overflow-x:auto;overflow-y:hidden} body.has-toolrail .pbk td.pw{white-space:normal}}
+ body.has-toolrail .pbk tr:not(.wide) td{display:block;width:auto!important;border-bottom:0;padding:6px 6px 2px} body.has-toolrail .pbk tr:not(.wide) td+td{padding:0 6px 9px;border-bottom:1px solid #a6a6a6} body.has-toolrail .pbk .pws{text-align:left} body.has-toolrail .pbook table.pbk,body.has-toolrail .pbk tbody,body.has-toolrail .pbk tr{display:block} body.has-toolrail .pbk th,body.has-toolrail .pbk tr.wide td,body.has-toolrail .pbk td[colspan]{display:block;overflow-x:auto} body.has-toolrail .pbk tr:not(.wide) td{overflow-x:auto;overflow-y:hidden}}
 body.lt-open .lkd-pill{display:none}body.has-toolrail .toolrail{right:46px}body.lt-open.has-toolrail .toolrail{display:none}
 @media (max-width:600px){body.has-toolrail{padding-right:0;padding-bottom:72px}
  body.has-toolrail .toolrail{top:auto;bottom:0;left:0;right:0!important;transform:none;flex-direction:row;gap:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--panel-solid);border-top:1px solid var(--edge2)}

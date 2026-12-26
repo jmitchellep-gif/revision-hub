@@ -498,6 +498,7 @@ window.Run = (function () {
     else sc.forEach(function (x) { var l = Stu.mine.seen[x.s.star] = Stu.mine.seen[x.s.star] || []; if (l.indexOf(x.s.id) < 0) l.push(x.s.id); });
     if (run.type === 'learn') Stu.mine.learned[run.star] = now;
     if (run.type === 'improve') Stu.mine.weak = Stu.mine.weak.filter(function (w) { return w.pt !== run.pt; });
+    if (run.type === 'improve' && res.got && window.LK_PART_DONE) LK_PART_DONE('fix');     // a rocket part in story mode (lightkeeper/rocket-parts.js), kept with the story off too
     run.over = true; keep(); run = null; Stu.save(); Stu.last = res;
     try { sessionStorage.setItem('cs-last-' + Stu.id, JSON.stringify(res)); } catch (e) {}
     location.replace('#result'); show();

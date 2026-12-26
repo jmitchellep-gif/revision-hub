@@ -88,7 +88,7 @@ The marks are the same for every target grade. *Suggested:* with story mode off 
 | Plan | Today's session, the week, exam dates, upcoming tests |
 | Confidence | The student's own ratings, in one place, with what each star covers |
 | My results | Confidence, quizzes and exam questions for each topic and skill |
-| Covered in school | Which topics the student has started or finished in class, with dates. It never changes a star. Make a test can use only what has been covered |
+| Covered in school | Which topics the student has started or finished in class, with dates. The same question is at the top of each topic on Confidence. It never changes a star. Make a test can use only what has been covered |
 | About | The one guide (John, 26 Dec), from the top bar: using the site and where everything is, why it's built this way, marks and grades (the old How it works page), and for teachers. With story mode on it also has "Your rocket", the 15 tasks that build the parts |
 | Tools | Calculator, equation sheet and specification, opening beside the work |
 

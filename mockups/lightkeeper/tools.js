@@ -9,7 +9,7 @@ const HK=window.HK||(()=>{const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=
   book:'<path d="M4 4h7a3 3 0 013 3v14a2 2 0 00-2-2H4zM20 4h-5a1 1 0 00-1 1"/>',calc:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/>'};
  const ic=(n,sz=22)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||""}</svg>`;
  const NAMES=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"];
- let story=true;try{story=localStorage.getItem("lk-game")!=="off"}catch(e){}
+ let story=!window.COSMOS_DASHBOARD;try{story=story&&localStorage.getItem("lk-game")!=="off"}catch(e){}
  return {esc,ic,story,TOPICS:NAMES.map((n,i)=>({i:i+1,short:n,n,hue:`var(--arm${i+1})`})),S:(window.LK_STARS||[]).map(s=>({id:s.id,n:s.n,t:s.t,pts:s.pts}))}})();
 const {esc,ic}=HK,P=window.LK.points,pt=id=>P.find(x=>x.id===id),$=s=>document.querySelector(s);
 const UNITS=[["Forces and motion",[["mass","kilogram","kg"],["distance","metre","m"],["time","second","s"],["speed, velocity","metre/second","m/s"],["acceleration","metre/second²","m/s²"],["force, weight","newton","N"],["gravitational field strength","newton/kilogram","N/kg"],["moment","newton metre","N m",1],["momentum","kilogram metre/second","kg m/s",1]]],
@@ -48,7 +48,7 @@ const BK2=[["1. Forces and Motion",[["momentum = mass × velocity",ps("p = m × 
 /* symbol equations sit in one column with their equals signs lined up (John, 22 Dec): the part before the first "=" is right-aligned in a fixed width */
 const PSO='<span class="ps">';
 const eqAlign=s=>{const n=s.match(/<span class="pbk-note">.*$/);if(n)return eqAlign(s.slice(0,n.index))+n[0];if(!s.startsWith(PSO))return s;const i=s.indexOf(" = ",PSO.length);if(i<0)return s;return `<span class="ps peq"><span class="peq-l">${s.slice(PSO.length,i)}</span><span class="peq-e">=</span><span class="peq-r">${s.slice(i+3)}</span>`};
-/* a word equation may only wrap at an operator (=, ×, +), never inside a quantity's name (corrections T4) */
+/* a quantity's name is never broken (corrections T4) */
 const opWrap=w=>w.replace(/(^|>)([^<]*)/g,(m,a,t)=>a+t.replace(/([^\s=×+−]) (?=[^\s=×+−])/g,"$1\u00a0"));
 const bkT=B=>`<table class="pbk">${B.map(([h,R])=>`<tr><th colspan="2">${h}</th></tr>`+R.map(([w,s,wide])=>wide===2?`<tr><td colspan="2">${opWrap(w)}</td></tr>`:wide===3?`<tr class="wide t3"><td colspan="2">${w}<div class="pws">${s}</div></td></tr>`:`<tr><td class="pw">${opWrap(w)}</td><td class="pq">${eqAlign(s)}</td></tr>`).join("")).join("")}</table>`;
 /* Student's route (John, 16 Dec): "4PH1" separate Physics (default) or "4SD0" Double Award. Double Award never sees Physics-only
@@ -180,7 +180,10 @@ function html(){const tabs=[["calc","Calculator"],["paper","Equations"],["book",
  ${TOOL===0?calcHTML()
  :TOOL===1?`<div class="ltseg"><button data-eqv="eq" aria-pressed="${EQV==="eq"}">Exam equation list</button><button data-eqv="units" aria-pressed="${EQV==="units"}">Units and prefixes</button></div>${EQV==="units"?`<div class="ltlist"><p class="cap" style="margin:0 0 8px">Not part of the exam booklet.</p>${UNITS.map(([g,L])=>`<h3 class="eqh">${g}</h3><table class="units">${L.filter(r=>!r[3]||ROUTE()==="4PH1").map(([q,n,sy,po])=>`<tr${po?' class="po"':""}><td>${q}${po?' <span class="cap">Physics only</span>':""}</td><td>${n}</td><td class="sym">${sy}</td></tr>`).join("")}</table>`).join("")}<h3 class="eqh">Prefixes</h3><table class="units">${PREF.map(([n,sy,v])=>`<tr><td>${n}</td><td class="sym">${sy}</td><td class="sym">${v}</td></tr>`).join("")}</table></div>`:bookletHTML()}`
  :specHTML()}</div>`}
-function render(){const d=$("#ltDrawer");if(d){d.innerHTML=html();if(TOOL===0)cShow()}}
+function render(){const d=$("#ltDrawer");if(d){d.innerHTML=html();if(TOOL===0)cShow();oneLine()}}
+/* word equations are never broken over two lines (John): one a little too long for its sheet gets smaller, down to 14px, and a longer one keeps its size and its row moves sideways */
+function oneLine(){document.querySelectorAll("#ltDrawer .pbk tr:not(.wide) td:first-child").forEach(td=>{td.style.fontSize="";for(let f=parseFloat(getComputedStyle(td).fontSize);f>14&&td.scrollWidth>td.clientWidth+1;)td.style.fontSize=(f-=.5)+"px";if(td.scrollWidth>td.clientWidth+1)td.style.fontSize=""})}
+addEventListener("resize",oneLine);
 /* open(tool, topic): a topic (1-8) opens the Specification on that topic */
 function open(i,tp){readR();if(i!=null)TOOL=i;window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used(["calc","eq","spec"][TOOL]);/* a rocket part: first use of each tool */if(tp>=1&&tp<=8)TOPIC=tp;save();let d=$("#ltDrawer");if(!d){d=document.createElement("aside");d.id="ltDrawer";d.className="drawer lt";d.setAttribute("aria-label","Tools");document.body.appendChild(d)}
  if(!d.classList.contains("open"))BACK=document.activeElement;render();requestAnimationFrame(()=>{d.classList.add("open");document.body.classList.add("lt-open");const f=d.querySelector("[data-tool][aria-selected=true]")||d.querySelector("button");if(f)f.focus()})}

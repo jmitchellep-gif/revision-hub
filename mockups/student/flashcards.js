@@ -28,7 +28,7 @@ function draw(r,o){
   $('#go').onclick=()=>start(picked());o.wire();return}
 
  /* the end of the pack */
- if(r.n>=r.q.length){const m=last(),no=Object.keys(m).filter(id=>m[id]==='no').map(id=>by[id]),q=o.quiz(no.map(x=>x.c[0]));
+ if(r.n>=r.q.length){if(window.LK_PART_DONE)LK_PART_DONE('flash');/* a rocket part (lightkeeper/rocket-parts.js) */const m=last(),no=Object.keys(m).filter(id=>m[id]==='no').map(id=>by[id]),q=o.quiz(no.map(x=>x.c[0]));
   $('#lrn').innerHTML=o.head('')+`<div class="fc-end"><div class="fc-piles">${[['no','See it again'],['yes','Got it']].map(([k,w])=>`<div class="fc-pile fc-${k}"><span class="fc-deck"><i></i><i></i><b>${pile(k)}</b></span><span>${w}</span></div>`).join('')}</div><div class="l-acts l-end">${q}<button id="set">Choose cards</button>${no.length?`<button class="l-main" id="more">Practise ${no.length===1?'this one':'these '+no.length}${o.go()}</button>`:''}</div>${no.length?`<ul>${no.map(x=>`<li style="${colour(x.s)}">${x.k==='long'?x.c[2]:x.c[1]}</li>`).join('')}</ul>`:''}</div>`;
   $('#set').onclick=()=>{r.q=null;again('#go')};if(no.length)$('#more').onclick=()=>start(no);o.quizGo();o.wire();return}
 
