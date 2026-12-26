@@ -91,7 +91,7 @@ window.Plan = (function () {
   function item(t) {
     var s = t.star, k = t.kind === 'confirm' ? 'check' : t.kind, n = t.name || (k === 'lab' && s && !NEW ? t.title : k === 'improve' ? S.point(t.run.pt) : s ? S.name(s) : S.TOPICS[t.t]);
     var m = t.m || (k === 'check' || k === 'review' ? S.checkLength(s) : k === 'learn' ? 2 * S.by[s].pts.length + 1 : k === 'rate' ? 2 : k === 'exam' ? 10 : k === 'lab' ? 15 : 5);
-    return { k: k, star: s, t: s ? S.by[s].t : t.t || 0, m: m, title: k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : t.title, name: n, why: NEW && k === 'lab' && s ? t.title + ', with ' + S.RULES.check + ' questions under Check' : t.why, run: t.run, href: t.href, key: k + (k === 'improve' ? t.run.pt : s || t.t || '') };
+    return { k: k, star: s, t: s ? S.by[s].t : t.t || 0, m: m, title: k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : t.title, name: n, why: NEW && k === 'lab' && s ? (t.title === n + ' simulation' ? '' : t.title + ', with ') + S.RULES.check + ' questions under Check' : t.why, run: t.run, href: t.href, key: k + (k === 'improve' ? t.run.pt : s || t.t || '') };
   }
   function result(s) { var r = S.latest(s); return r.state === 'judged' ? 'Your latest result is ' + r.pct + '%' : r.state === 'early' ? r.answers + (r.answers === 1 ? ' answer' : ' answers') + ' so far' : 'No results yet'; }
   /* How a session is made: ChatGPT's session guidance, 23 Dec (design-collaboration/briefs/2026-12-23-session-guidance-chatgpt.md).
@@ -339,6 +339,7 @@ window.Plan = (function () {
     var out = s.href || s.k === 'learn' && Learn.lab(s.star); if (s.run && !out) return Run.start(s.run);
     if (out) { s.opened = 1; S.save(); window.open(out, '_blank'); if (location.hash === '#plan' || NEW && /^(#home)?$/.test(location.hash)) redraw(); else location.hash = '#plan'; return; }     // exam questions and labs are pages of their own: they open in a new tab, and Done here moves on
     if (s.k === 'rate') { location.hash = '#rate/' + s.t; return; }
+    if (NEW && s.k === 'end') { if (Dash.ideas().length) location.hash = '#results/conf/session'; else close(); return; }     // the last step: how confident are you now, on what this session was about (John, 26 Dec)
     if (location.hash === '#plan') redraw(); else location.hash = '#plan';
   }
   /** The result page asks this once for each finished set: was it the session's step? */
@@ -401,12 +402,17 @@ window.Plan = (function () {
     var d = new Date(g.t0), n = (d.getDay() + 6) % 7, m = d.getHours() * 60 + d.getMinutes(), w = Math.round((plus(new Date(d.getFullYear(), d.getMonth(), d.getDate()), -n) - monday(0)) / 604800000);
     var b = blocks(w).filter(function (b) { return b.sj === 'phys' && b.d === n && m >= b.s - 30 && m < b.s + b.len; })[0]; S.mine.done = S.mine.done || {}; var k = b && series(b) + '@' + iso(monday(w)); if (b && !S.mine.done[k]) { g.kept = k; S.mine.done[k] = 'done'; } S.save();
   }
-  function over(g) {
+  /** Count the session as done, once. */
+  function count(g) {
     if (!g.kept) { g.kept = 1; finished(g); if (NEW) { var k = iso(new Date(g.t0)), l = S.mine.sessions = S.mine.sessions || []; if (l.indexOf(k) < 0) { l.push(k); S.save(); } } }
-    if (NEW) g.did.forEach(function (d) { if (d.k === 'exam') S.onStar(d.star).forEach(function (r) { if (r.kind === 'Exam question' && r.t >= g.t0) { d.sum = d.sum || [0, 0]; d.sum[0] += r.got; d.sum[1] += r.of; } }); if (d.sum) { d.got = d.sum[0]; d.of = d.sum[1]; delete d.sum; } });
+  }
+  function close() { var g = live(), o = $('.toast'); if (o) o.remove(); if (g && g.did.length) count(g); S.mine.session = null; S.save(); if (/^(#home)?$/.test(location.hash)) redraw(); else location.replace('#home'); }     // replace: Back must not reopen a finished session
+  function over(g) {
+    count(g);
+    if (NEW) { var some = Dash.ideas().length; return '<h1 class="sr">Today\'s session</h1><div class="now1"><div class="pp"><span class="cup">' + I('tick') + '</span></div><div class="pwh"><p class="lab">' + (g.ended ? 'Session ended' : 'That was the last step') + '</p>' + (some ? '<h2>Review confidence</h2><p class="why">How confident are you now?</p>' + gold('go', 'Start') + '<button class="quiet" data-pl="close">Finish session</button>' : gold('close', 'Finish session')) + '</div></div>'; }
     var L = S.life(), seen = {}, did = g.did, st = [].concat.apply([], did.map(function (d) { return d.stars || (d.star ? [d.star] : []); })).filter(function (s) { return !seen[s] && (seen[s] = 1); });
-    return '<div class="fin"><h1>' + (g.ended ? 'Session ended' : NEW ? 'Today\'s session' : 'Session finished') + '</h1><div class="fg"><ul class="didl">' + did.map(function (d) { return '<li>' + (low(d) || d.none ? '<i class="todo"></i>' : I('tick')) + '<b>' + kind(d) + '</b><span>' + esc(d.name) + '</span><span class="m">' + (d.of ? d.got + '/' + d.of : d.none ? 'No quiz' : '') + '</span></li>'; }).join('') + '</ul>' +
-      (st.length && !window.Dash ? '<div><h2>How confident are you now?</h2>' + st.slice(0, 6).map(function (x) { return '<div class="rr"><b>' + esc(S.name(x)) + '</b>' + Pages.rate(L[x].level, x, true) + '</div>'; }).join('') + '</div>' : '') + '</div><div class="end">' + (st.length && window.Dash ? '<button class="line" data-dash="confidence">Review confidence</button>' : '') + '<button class="blue" data-pl="close">' + (NEW ? 'Finish session' : 'Done') + '</button></div></div>';
+    return '<div class="fin"><h1>' + (g.ended ? 'Session ended' : 'Session finished') + '</h1><div class="fg"><ul class="didl">' + did.map(function (d) { return '<li>' + (low(d) ? '<i class="todo"></i>' : I('tick')) + '<b>' + kind(d) + '</b><span>' + esc(d.name) + '</span><span class="m">' + (d.of ? d.got + '/' + d.of : '') + '</span></li>'; }).join('') + '</ul>' +
+      (st.length ? '<div><h2>How confident are you now?</h2>' + st.slice(0, 6).map(function (x) { return '<div class="rr"><b>' + esc(S.name(x)) + '</b>' + Pages.rate(L[x].level, x, true) + '</div>'; }).join('') + '</div>' : '') + '</div><div class="end">' + '<button class="blue" data-pl="close">Done</button></div></div>';
   }
 
   /* ---- my week ---- */
@@ -575,7 +581,7 @@ window.Plan = (function () {
     topic: function (d) { setTopic(+d.n); },
     start: begin, go: go, rated: function (d) { rated(+d.t); },
     skiptest: function (d) { Pages.shut(); skipTest(+d.t, true); }, skip: function () { var g = live(), s = step(g), o = $('.toast'); if (s.k === 'diagnostic') return skipTest(s.t, true); keptTest = null; if (o) o.remove(); kept = JSON.stringify(g); g.i++; S.save(); redraw(); if (s.k !== 'rest') { toast('Skipped ' + (NEW ? said(s) : s.title)); back('unskip'); } }, stop: function () { var g = live(); keptTest = null; kept = JSON.stringify(g); g.i = g.steps.length - 1; g.ended = 1; S.save(); redraw(); toast('Session ended'); back('unskip'); },
-    unskip: function () { if (keptTest) Diagnostic.unskip(keptTest[0], keptTest[1]); keptTest = null; var g = S.mine.session; if (g && g.kept && S.mine.done) delete S.mine.done[g.kept]; S.mine.session = kept && JSON.parse(kept); S.save(); redraw(); toast('Undone'); }, close: function () { S.mine.session = null; S.save(); location.hash = '#home'; },
+    unskip: function () { if (keptTest) Diagnostic.unskip(keptTest[0], keptTest[1]); keptTest = null; var g = S.mine.session; if (g && g.kept && S.mine.done) delete S.mine.done[g.kept]; S.mine.session = kept && JSON.parse(kept); S.save(); redraw(); toast('Undone'); }, close: close,
     why: function () { Pages.pop('Why this order?', '<ul class="plain why3">' + reasons(plan()).map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>'); },
     past: function () { var g = live(); g.i++; S.save(); go(); },
     did: function () { var o = $('.toast'); if (o) o.remove(); var g = live(), s = step(g); g.did.push({ k: s.k, star: s.star, name: s.name, again: s.again }); if (s.k === 'paper') TestPlan.sat(); g.i++; var d = g.did[g.did.length - 1], r = labScore(g, s); if (r) { d.got = r.got; d.of = r.of; if (low(d)) backOver(g, s, r); } else if (NEW && s.k === 'lab' && s.star) d.none = 1; S.save(); redraw(); },

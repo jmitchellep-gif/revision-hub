@@ -102,6 +102,12 @@ To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to
 - They come back in their own list, so they never mix with the 81 topic stars or the Star check percentage. `COSMOS_HUB.read().core` gives `{stars, results, state}` on a page that loads `skill-stars.js`. The teacher view counts them under Core skills.
 - Rows from before 24 Dec (`Skill learn`, `Skill test`) stay in the Sheet and light nothing.
 
+## Tests made another way
+
+A made test's id ends with its kind: `TEST-7-32-ab1`, then `-weak` (my weak spots) or `-redo` (reattempt), then `-notes` (John, 26 Dec). A fair test counts towards the average grade. A weak spots test counts only once the student presses **Add to my record**, and can be taken off again. One with notes on, or a reattempt, never counts. The rule is in three places: `paperCounts` (`topic-views.js`), `countable` (`live.js`) and `counts_` (`Code.js`, on the branch `claude/hub-feedback-box` until the update after the one waiting; before that the teacher view counts them all).
+
+**Add to my record** (`lk-on-record`) is saved as a `Not counted` row for the sitting with `rec` after it: `off: false` = on the record, `off: true` = taken off. That way version 9 keeps it with no update.
+
 ## Feedback
 
 One small box for the whole website (John, 23 Dec: "general feedback or feedback specific to whatever they're looking at the time. So if they are on a question, then we should link it to that question"). On the student pages now, as a mock-up.

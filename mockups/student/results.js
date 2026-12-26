@@ -34,15 +34,16 @@ window.Results = (function () {
     return BARS.map(function (b) { return '<a href="' + to(b[0], at.t, at.star) + '"' + (b[0] === at.v ? ' aria-current="true"' : '') + '><span><i class="d-sw d-' + b[0] + '"></i>' + b[1] + '</span><b>' + figure(m, b[0]) + '</b></a>'; }).join('') + '<a class="pg-tab" href="' + to('progress', at.t) + '"' + (at.v === 'progress' ? ' aria-current="true"' : '') + '>Progress over time</a>';
   }
   function topics() {
-    function link(t) { var m = of(t); return '<a href="' + to(at.v, t) + '"' + (t === at.t && !at.ses ? ' aria-current="true"' : '') + '><span>' + (t.charAt ? S.SKILLS[t.charAt(1) - 1] : t ? S.TOPICS[t] : 'All topics') + '</span><b>' + figure(m, at.v) + '</b>' + D.track(at.v, at.v === 'progress' ? Math.round(100 * strong(m)[0] / m.of) || null : m[at.v]) + '</a>'; }
-    function pick(t) { return '<option value="' + (t || 0) + '"' + (t === at.t && !at.ses ? ' selected' : '') + '>' + (t.charAt ? S.SKILLS[t.charAt(1) - 1] : t ? S.TOPICS[t] : 'All topics') + '</option>'; }
-    return '<label class="r-pk"><span class="sr">Topic or core skill</span><select data-results="pick">' + (at.ses ? '<option selected>Today\'s session</option>' : '') + [0].concat(ALL).map(pick).join('') + '<optgroup label="Core skills">' + ['s1', 's2', 's3', 's4'].map(pick).join('') + '</optgroup></select>' + I('down') + '</label>' +
+    function link(t) { var m = of(t); return '<a href="' + to(at.v, t) + '"' + (t === at.t ? ' aria-current="true"' : '') + '><span>' + (t.charAt ? S.SKILLS[t.charAt(1) - 1] : t ? S.TOPICS[t] : 'All topics') + '</span><b>' + figure(m, at.v) + '</b>' + D.track(at.v, at.v === 'progress' ? Math.round(100 * strong(m)[0] / m.of) || null : m[at.v]) + '</a>'; }
+    function pick(t) { return '<option value="' + (t || 0) + '"' + (t === at.t ? ' selected' : '') + '>' + (t.charAt ? S.SKILLS[t.charAt(1) - 1] : t ? S.TOPICS[t] : 'All topics') + '</option>'; }
+    return '<label class="r-pk"><span class="sr">Topic or core skill</span><select data-results="pick">' + [0].concat(ALL).map(pick).join('') + '<optgroup label="Core skills">' + ['s1', 's2', 's3', 's4'].map(pick).join('') + '</optgroup></select>' + I('down') + '</label>' +
       '<div>' + [0].concat(ALL).map(link).join('') + '</div><div class="r-sk"><h2>Core skills</h2>' + ['s1', 's2', 's3', 's4'].map(link).join('') + '</div>';
   }
   function page(v, t, star) {
     opened = false;
     at = { v: SCALE[v] ? v : 'quiz', ses: v === 'conf' && t === 'session', star: star || '', t: /^s[1-4]$/.test(t) ? t : S.TOPICS[+t] ? +t : 0 };
-    return '<main class="dsh r-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1>' + (at.v === 'conf' ? 'Confidence' : 'My results') + '</h1></div><nav class="r-ms r-4" aria-label="Results">' + measures() + '</nav></div><div class="r-two"><nav class="r-ts" aria-label="Topics">' + topics() + '</nav><section class="r-main r-' + at.v + '">' + (at.v === 'progress' ? head(at.t ? at.t.charAt ? S.SKILLS[at.t.charAt(1) - 1] : S.TOPICS[at.t] : 'All topics') + Progress.body(at.t) : at.ses ? session() : (at.t.charAt ? SKILL : at.t ? TOPIC : COURSE)[at.v](at.t && of(at.t), at.t)) + '</section></div></main>';
+    if (at.ses) return session();
+    return '<main class="dsh r-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1>' + (at.v === 'conf' ? 'Confidence' : 'My results') + '</h1></div><nav class="r-ms r-4" aria-label="Results">' + measures() + '</nav></div><div class="r-two"><nav class="r-ts" aria-label="Topics">' + topics() + '</nav><section class="r-main r-' + at.v + '">' + (at.v === 'progress' ? head(at.t ? at.t.charAt ? S.SKILLS[at.t.charAt(1) - 1] : S.TOPICS[at.t] : 'All topics') + Progress.body(at.t) : (at.t.charAt ? SKILL : at.t ? TOPIC : COURSE)[at.v](at.t && of(at.t), at.t)) + '</section></div></main>';
   }
 
   /* ---- parts of the main panel ---- */
@@ -92,10 +93,19 @@ window.Results = (function () {
   }
   /** When rating this topic is the step a session has reached, Done takes the session on. */
   function step(t) { var g = Plan.live(), s = g && g.steps[g.i]; return s && s.k === 'rate' && s.t === t ? '<button class="blue" data-pl="rated" data-t="' + t + '">Done</button>' : ''; }
-  /** The key ideas in today's session, or the ones done once it has ended. */
+  /** What an idea or core skill scored in the session: its latest quiz, and all its exam questions together. */
+  function scored(id, g) {
+    function today(r) { return r.t >= g.t0; }
+    var q = quizzes(id).filter(today).sort(newest)[0] || g.did.filter(function (d) { return d.star === id && d.of; }).pop(), e = !S.by[id] ? [] : S.onStar(id).filter(function (r) { return r.kind === 'Exam question' && today(r); });
+    function one(v, name, x) { return '<span><i class="d-sw d-' + v + '"></i>' + name + '<b>' + out(x) + '</b></span>'; }
+    return (q ? one('quiz', 'Quiz', q) : '') + (e.length ? one('exam', 'Exam questions', e.reduce(function (o, r) { return { got: o.got + r.got, of: o.of + r.of }; }, { got: 0, of: 0 })) : '');
+  }
+  /** The last minute of a session (John, 26 Dec): the confidence ratings for what it covered and nothing else, each beside today's score. Before the end, the same page for what the session will cover. */
   function session() {
-    var ids = D.ideas(), l = whole().ideas.filter(function (x) { return ids.indexOf(x.id) >= 0; }).sort(function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); });
-    return head('Today\'s session', l.filter(function (x) { return x.conf; }).length + ' of ' + l.length + ' rated') + D.ratingKey() + key(RATED) + '<ul class="r-ls">' + l.map(function (x) { return rating(x, true); }).join('') + '</ul>';
+    var g = Plan.live(), end = g && g.steps[g.i].k === 'end' && g.did.length;
+    return '<main class="dsh r-pg r-end" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1>Review confidence</h1></div>' + (end ? '<button class="blue" data-pl="close">Finish session</button>' : '') + '</div><section class="r-main">' + D.ratingKey() + '<ul class="r-ls">' + D.ideas().map(function (id) {
+      var k = !S.by[id], x = k ? D.coreLife()[id] : S.life()[id];
+      return '<li class="r-rw r-se" data-id="' + id + '"><span class="r-nm"><b>' + esc(called(id)) + '</b><small>' + (k ? S.SKILLS[D.CORE[id].skill - 1] : S.TOPICS[S.by[id].t]) + '</small></span><span class="r-td">' + (g ? scored(id, g) : '') + '</span>' + Pages.rate(x.level || 0, id, true) + '</li>'; }).join('') + '</ul></section></main>';
   }
   var RATED = [['d-sw d-conf', 'Confidence'], ['d-sw d-quiz', 'Latest quiz']];
 
@@ -187,13 +197,12 @@ window.Results = (function () {
     went = b.closest('.r-ms') ? '.r-ms' : b.closest('.r-ts') ? '.r-ts' : '';
     if (b.dataset.results === 'start') S.begin(S.task(b.dataset.k, b.dataset.s));
     if (b.dataset.more) more(b);
-    if (b.dataset.rate) setTimeout(function () { var fresh = document.createElement('div'); fresh.innerHTML = page(at.v, at.ses ? 'session' : at.t, at.star); document.querySelector('.r-ms').innerHTML = measures(); document.querySelector('.r-ts').innerHTML = topics(); b.closest('.r-rt').querySelector('.d-conf').outerHTML = D.track('conf', b.dataset.rate * 20); document.querySelector('.r-hd').outerHTML = fresh.querySelector('.r-hd').outerHTML; });
+    if (b.dataset.rate && !at.ses) setTimeout(function () { var fresh = document.createElement('div'); fresh.innerHTML = page(at.v, at.t, at.star); document.querySelector('.r-ms').innerHTML = measures(); document.querySelector('.r-ts').innerHTML = topics(); b.closest('.r-rt').querySelector('.d-conf').outerHTML = D.track('conf', b.dataset.rate * 20); document.querySelector('.r-hd').outerHTML = fresh.querySelector('.r-hd').outerHTML; });
   });
   /** Open or close the results behind a row. The address keeps the one opened last, so Back and the other two measures come back to it. */
   function more(b) {
     var li = b.closest('li'), on = b.getAttribute('aria-expanded') !== 'true', id = b.dataset.more, all = li.querySelector('.r-all');
     b.setAttribute('aria-expanded', on); if (all) all.remove(); if (on) { li.insertAdjacentHTML('beforeend', every(id)); li.scrollIntoView({ block: 'nearest' }); }
-    if (at.ses) return;
     at.star = on ? id : ''; history.replaceState(null, '', to(at.v, at.t, at.star)); document.querySelector('.r-ms').innerHTML = measures();
   }
   document.addEventListener('change', function (e) { if (e.target.dataset.results === 'pick') { went = '.r-pk'; location.hash = to(at.v, /^s/.test(e.target.value) ? e.target.value : +e.target.value); } });

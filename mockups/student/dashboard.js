@@ -18,7 +18,7 @@ window.Dash = (function () {
   function storyHome() { return '../lightkeeper/home-7.html' + (window.COSMOS_HUB ? '' : '?student=' + ({ sam: 'new', leo: 'halfway', maya: 'ready', ella: 'evidence' }[S.id] || 'discovering') + '&as=' + S.id + '&course=' + LK_ROUTE); }
   function bar(on) {
     var L = [['home', 'Home'], ['map', 'Map'], ['exams', 'Exams'], ['resources', 'Resources'], ['plan', 'Plan'], ['results/conf', 'Confidence'], ['results', 'My results']];
-    if (/^(topics|skills)$/.test(on)) on = 'map'; if (/^#results\/conf/.test(location.hash)) on = 'results/conf';
+    if (/^(topics|skills)$/.test(on)) on = 'map'; if (/^#(notes|cards)\b/.test(location.hash)) on = 'resources'; if (/^#results\/conf/.test(location.hash)) on = 'results/conf';
     document.documentElement.classList.toggle('st-on', storyOn()); var back = storyOn() ? storyHome() : on === 'map' ? '#home' : '';     // one way back, in one place: on every page with the story on, and on the Map (John, 26 Dec)
     return (back ? '<a class="d-bk" href="' + back + '">' + Art.icon('back') + 'Back to Home</a>' : '<a class="brand" href="#home"><span class="gal" aria-hidden="true"></span>Cosmos</a>') + '<nav class="nav" aria-label="Main">' + L.map(function (x) { return '<a href="' + (x[0] === 'home' && storyOn() ? storyHome() : '#' + x[0]) + '"' + (on === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '<a class="navabt" href="#about"' + (on === 'about' ? ' aria-current="page"' : '') + '>About</a><button class="navtools" data-act="tools">Tools</button></nav>' +
       '<div class="me"><a class="who abt" href="#about"' + (on === 'about' ? ' aria-current="page"' : '') + '>About</a><button class="who tl2" data-act="tools">Tools</button>' + (window.COSMOS_HUB && !COSMOS_HUB.canStory() ? '' : '<button class="sty" data-dash="story" aria-pressed="' + storyOn() + '">Story<i></i></button>') + '<button class="who" data-act="me" aria-expanded="false" aria-label="' + esc(S.who) + '"><span class="wn">' + esc(S.who) + '</span><span class="d-av" aria-hidden="true">' + esc(S.who.charAt(0)) + '</span></button><button class="who more" data-act="nav" aria-expanded="false">Menu</button></div>';
@@ -37,19 +37,22 @@ window.Dash = (function () {
   }
   function total(seq) { return seq.reduce(function (n, s) { return n + s.m; }, 0); }
   function work(seq) { return seq.filter(function (s) { return s.k !== 'end'; }); }
-  function doing(g) { return g.s.k === 'exam' || g.s.k === 'lab' ? Plan.kind(g.s) + ' <span class="d-own">' + min(g.s.m) + '</span>' : g.parts.map(function (s) { return '<span class="nw">' + Plan.kind(s) + ' ' + s.m + ' min</span>'; }).join(' · '); }
-  /** Minutes for the last stop, and any left over, from the time chosen. A session under way has no spare time to show. */
-  function last(seq, left) { var m = left == null ? seq[seq.length - 1].m : left; return '<span class="nw">' + min(Math.min(5, m)) + ' ·</span> optional' + (m > 5 ? ' <span class="d-own nw">' + (m - 5) + ' min spare</span>' : ''); }
+  /** What a stop is ("Learn and quiz") and how long it takes. */
+  function doing(g) { return g.s.k === 'rest' ? KIND.rest : g.s.k === 'end' ? 'Optional' : g.parts.map(function (s, i) { var k = Plan.kind(s); return i ? k.charAt(0).toLowerCase() + k.slice(1) : k; }).join(' and '); }
+  function takes(g, seq, left) { return g.s.k === 'end' ? Math.min(5, left == null ? g.s.m : left) : total(g.parts); }
   function name(s) { return s.name || (s.k === 'end' ? KIND.end : s.title); }
+  /** Where the longest words may break, with a hyphen, when a step is narrower than the word. */
+  function soft(t) { return t.replace(/(electro)(magnet)|(trans)(former)|(gravi)(tation)|(conser)(vation)|(temper)(ature)|(oscillo)(scope)|(acceler)(ation)|(ther)(mistor)/gi, function (w) { return [].slice.call(arguments, 1, 17).filter(Boolean).join('&shy;'); }); }
+  /** One stop after the first. Every stop is the same width and has the same rows, so the row reads straight across: number and minutes, what it is, the key idea, and a note if it has one. */
   function stop(g, seq, left) {
-    var s = g.s, end = s.k === 'end', b = '<span class="d-dot">' + (s.k === 'rest' ? PAUSE : g.n) + '</span><span class="d-tx">' + (isPause(s) ? '<b>' + KIND[s.k] + '</b><span class="d-ty">' + (end ? last(seq, left) : min(s.m)) + '</span>' : '<span class="d-ty">' + doing(g) + '</span><b>' + esc(name(s)) + '</b>' + (s.k === 'exam' || s.lost ? '<span class="d-nt">' + dated(s.why) + '</span>' : '')) + '</span>';
-    return end ? '<button class="d-stop d-end" data-dash="confidence">' + b + '</button>' : s.k === 'rest' ? '<div class="d-stop d-rest">' + b + '</div>' : '<button class="d-stop" data-dash="open" data-n="' + g.at + '">' + b + '</button>';
+    var s = g.s, end = s.k === 'end', rest = s.k === 'rest', spare = end && left == null && s.m > 5 ? s.m - 5 + ' min spare' : '', note = s.k === 'exam' || s.lost ? dated(s.why) : spare;     // a session under way has no spare time to show
+    var b = '<span class="d-dot">' + (rest ? PAUSE : g.n) + '</span><span class="d-mn">' + takes(g, seq, left) + ' min</span><span class="d-tx"><span class="d-ty">' + doing(g) + '</span>' + (rest ? '' : '<span class="d-nm"><b>' + soft(esc(name(s))) + '</b>' + (note ? '<span class="d-nt">' + note + '</span>' : '') + '</span>') + '</span>';
+    return end ? '<button class="d-stop d-end" data-dash="confidence">' + b + '</button>' : rest ? '<div class="d-stop d-rest">' + b + '</div>' : '<button class="d-stop" data-dash="open" data-n="' + g.at + '">' + b + '</button>';
   }
-  function widths(l) { return l.map(function (g) { return g.s.k === 'end' ? 'minmax(112px,.7fr)' : g.s.k === 'rest' ? 'minmax(56px,.4fr)' : 'minmax(0,1.3fr)'; }).join(' '); }
   function path(l, seq, btn, left) {
     var a = l[0], s = a.s, g = Plan.live(), q = g && s.opened && Plan.labScore(g, s), why = q ? 'Quiz: ' + q.got + '/' + q.of : s.k === 'rest' ? '' : s.k === 'end' ? ideas().length ? 'How confident are you now?' : '' : s.k === 'mixed' && s.run.stars.length > 1 ? s.run.stars.map(S.name).join(' · ') : s.why || '';
-    return '<div class="d-path' + (s.k === 'mixed' || s.k === 'diagnostic' && !g || name(s).length > 24 ? ' d-wide' : '') + '"><div class="d-first"><p class="d-ty"><span class="d-dot">' + (s.k === 'rest' ? PAUSE : a.n) + '</span><span>' + (isPause(s) ? '<span class="nw">' + Math.min(5, s.m) + ' min</span>' : doing(a)) + '</span></p><h2>' + esc(isPause(s) ? KIND[s.k] : name(s)) + '</h2>' + (why ? '<p class="d-rs">' + dated(why) + '</p>' : '') + '<div class="d-go2">' + btn + '</div></div>' +
-      (l.length > 1 ? '<div class="d-route" style="--cols:' + widths(l.slice(1)) + '">' + l.slice(1).map(function (g) { return stop(g, seq, left); }).join('') + '</div>' : '') + '</div>';
+    return '<div class="d-path"><div class="d-first"><p class="d-hr"><span class="d-dot">' + (s.k === 'rest' ? PAUSE : a.n) + '</span>' + '<span class="d-go1">' + (g ? 'Now' : 'Start here') + '</span><span class="d-ty">' + (isPause(s) ? '' : doing(a) + ' · ') + min(takes(a, seq, left)) + '</span></p><h2>' + esc(isPause(s) ? KIND[s.k] : name(s)) + '</h2>' + (why ? '<p class="d-rs">' + dated(why) + '</p>' : '') + '<div class="d-go2">' + btn + '</div></div>' +
+      (l.length > 1 ? '<div class="d-route' + (l.length > 7 ? ' d-many' : '') + '" style="--n:' + (l.length - 1) + '">' + l.slice(1).map(function (g) { return stop(g, seq, left); }).join('') + '</div>' : '') + '</div>';
   }
   function gold(words, act) { return '<button class="gold" ' + act + '>' + words + '</button>'; }
   function heading() {
@@ -80,7 +83,7 @@ window.Dash = (function () {
   }
   function underWay(g) {
     var s = g.steps[g.i], l = left(g), held = Run.held(), same = held && s.run && held.type === s.run.type && (held.star || '') === (s.run.star || '');
-    var skip = '<button class="edt d-lt" data-pl="skip">Skip</button>', btn = s.k === 'end' ? !ideas().length ? gold('Finish session', 'data-pl="go"') : gold('Start', 'data-dash="confidence"') + '<button class="edt d-lt" data-pl="go">Finish session</button>' : s.k === 'rest' ? gold('Carry on', 'data-pl="skip"') : s.opened ? gold('Done', 'data-pl="did"') + '<button class="edt d-lt" data-pl="go">Open again</button>' + skip : gold(same || g.i ? 'Carry on' : 'Start', 'data-pl="go"') + skip;
+    var skip = '<button class="edt d-lt" data-pl="skip">Skip</button>', btn = s.k === 'end' ? !ideas().length ? gold('Finish session', 'data-pl="close"') : gold('Start', 'data-pl="go"') + '<button class="edt d-lt" data-pl="close">Finish session</button>' : s.k === 'rest' ? gold('Carry on', 'data-pl="skip"') : s.opened ? gold('Done', 'data-pl="did"') + '<button class="edt d-lt" data-pl="go">Open again</button>' + skip : gold(same || g.i ? 'Carry on' : 'Start', 'data-pl="go"') + skip;
     return '<section class="d-ses" aria-label="Session"><div class="d-sh"><h1>' + heading() + '</h1>' + pausedBtn() + (s.k === 'end' ? '' : '<button class="edt" data-pl="stop">End session</button>') + '</div>' + path(l, g.steps, btn, Math.min(5, g.steps[g.steps.length - 1].m) || 2) + '</section>';
   }
   /** Do one stop on its own, or go on to it if the session has reached it. */
@@ -194,9 +197,10 @@ window.Dash = (function () {
   }
   /* ---- pop-ups ---- */
   function ratingKey() { return '<ol class="ky">' + Pages.LEVELS.map(function (w, i) { return '<li><b class="r' + (i < 2 ? 'low' : i === 2 ? 'mid' : 'high') + '">' + (i + 1) + '</b>' + w + '</li>'; }).join('') + '</ol>'; }
-  /** The key ideas in today's plan, or in the session under way; once it has ended, the ones it covered. */
+  /** The key ideas and core skills in today's plan, or in the session under way; once it has ended, the ones it covered. */
+  function starsIn(d) { var k = d.star || d.stars ? '' : Object.keys(CORE).filter(function (x) { return CORE[x].n === d.name; })[0]; return d.stars || d.run && d.run.stars || (d.star || k ? [d.star || k] : []); }
   function ideas() {
-    var g = Plan.live(), over = g && g.steps[g.i].k === 'end' && g.did.length, seen = {}, l = over ? g.did.map(function (d) { return d.stars || (d.star ? [d.star] : []); }) : work(g ? g.steps : Plan.plan()).map(function (s) { return s.run && s.run.stars || (s.star ? [s.star] : []); });
+    var g = Plan.live(), over = g && g.steps[g.i].k === 'end' && g.did.length, seen = {}, l = (over ? g.did : work(g ? g.steps : Plan.plan())).map(starsIn);
     return [].concat.apply([], l).filter(function (s) { return !seen[s] && (seen[s] = 1); });
   }
 

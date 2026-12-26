@@ -1,7 +1,7 @@
 /* The three groups against the agreed rules, for weaker made-up students. Server on the repo root, port 8123.
    Run: node tools/student/plan-trial/compare-groups.js */
 const T = require('./run.js'), { ideas } = require('./groups.js');
-const CASES = [['1 h', '4PH1', [0, 2, 4], 20], ['1 h 20', '4PH1', [2, 5], 40], ['2 h', '4PH1', [0, 2, 5], 40], ['Double Award, 1 h', '4SD0', [0, 2, 4], 20]];
+const CASES = [['1 h', '4PH1', [0, 2, 4], 20], ['1 h 20', '4PH1', [2, 5], 40], ['2 h', '4PH1', [0, 2, 5], 40], ['Double Award, 1 h', '4SD0', [0, 2, 4], 20], ['Double Award, 2 h', '4SD0', [0, 2, 5], 40]];
 (async () => { await Promise.all(CASES.map(async ([name, route, days, len]) => {
   const l = ideas(route), group = Object.fromEntries(l.map(o => [o.id, o.group])), E = l.reduce((n, o) => n + o.easy, 0), out = [];
   for (const [rule, R] of [['agreed rules', days.length * len < 90 ? { tiers: 4 } : {}], ['three groups', { group, sec: 80, keep: 1, cap: 3 }]]) {

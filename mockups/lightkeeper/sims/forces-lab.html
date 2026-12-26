@@ -1051,6 +1051,7 @@ body.quiet :is(#resetBtn,#soundBtn,#awCur):not(.glow){opacity:.5;filter:grayscal
 </style>
 <link rel="stylesheet" href="core/text.css">
 <link rel="stylesheet" href="core/phone.css">
+<link rel="stylesheet" href="core/tablet.css">
 <link rel="stylesheet" href="core/phone-check.css">
 </head>
 <body>
@@ -1247,7 +1248,7 @@ function store(k, v){ if(v === undefined) return Storage.get(k); Storage.set(k, 
 const cv = $('#stage'); let ctx = cv.getContext('2d');
 let W = 800, H = 520, DPR = 1;
 function resize(){ if(!app.sim) return;
-  const r = $('#wrap').getBoundingClientRect(); DPR = window.devicePixelRatio || 1;
+  const r = $('#wrap').getBoundingClientRect(); if(r.width < 90 || r.height < 90) return; /* the page is still being laid out; the observer calls again */ DPR = window.devicePixelRatio || 1;
   cv.width = Math.max(1, Math.round(r.width*DPR)); cv.height = Math.max(1, Math.round(r.height*DPR));
   W = r.width; H = r.height; ctx.setTransform(DPR,0,0,DPR,0,0);
   if(app.sim && app.sim.resize) app.sim.resize();
@@ -1274,7 +1275,7 @@ function pill(s, x, y, o={}){
   if(o.bar){ ctx.fillStyle = o.bar; rr(left+4, y-h/2+5, 3, h-10, 1.5); ctx.fill(); }
   ctx.restore(); txt(s, left + pad + (o.bar?4:0), y+.5, {size, w:o.w||650, color:o.color||C.text}); return w;
 }
-function dot(x,y,r,fill,stroke,lw=1.5){ ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); if(fill){ ctx.fillStyle = fill; ctx.fill(); } if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } }
+function dot(x,y,r,fill,stroke,lw=1.5){ ctx.beginPath(); ctx.arc(x,y,Math.max(0,r),0,Math.PI*2); if(fill){ ctx.fillStyle = fill; ctx.fill(); } if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } }
 function ball(x,y,r,c){ // shaded sphere
   const g = ctx.createRadialGradient(x-r*.35, y-r*.4, r*.1, x, y, r);
   g.addColorStop(0, '#ffffff'); g.addColorStop(.25, c); g.addColorStop(1, shade(c, -.45));
@@ -1955,7 +1956,7 @@ function checkAct(a, el){
   if(a === 'num'){ const v = readNum('cbIn'); if(isNaN(v)){ c.hint = numAsk('cbIn'); renderCheck(); return; }
     if(q.a.type === 'own'){ const r = q.a.check(v, app.sim); /* v26 (item 361, review R3): a step not done yet is not a wrong answer: a calm "First:" line */ if(r && typeof r === 'object' && r.first){ c.hint = r.first; renderCheck(); return; } ok = r === true; if(typeof r === 'string') msg = r; } else ok = ansOk(v, q.a);
     /* v24 (item 345): feedback for a typed answer that shows a known mistake */
-    if(!ok && q.a.wv){ const k = Object.keys(q.a.wv).find(x => Math.abs(+x - v) < 1e-9); if(k != null) msg = q.a.wv[k]; }
+    if(!ok && q.a.wv){ const k = Object.keys(q.a.wv).find(x => Math.abs(+x - v) < 1e-9); if(k != null) msg = q.a.wv[k]; else msg = tenOut(v, q.a) || msg; } else if(!ok) msg = tenOut(v, q.a) || msg;
     /* v20 (item 253, John): a range is accepted only where it makes sense, and then the exact answer is always given */
     if(ok && q.a.type === 'num' && q.a.v != null && Math.abs(v - q.a.v) > 1e-9 && ((q.a.tol || 0) > .06 || q.a.lo != null)) c.close = v;
     /* v15 (item 156): very close to a calculated answer: say so, give the exact answer, count it as a retry */
@@ -1963,6 +1964,10 @@ function checkAct(a, el){
   if(a === 'nums'){ const vals = q.a.f.map((f,i) => readNum('cbIn'+i)); if(vals.some(isNaN)){ c.hint = numAsk(...vals.map((_, i) => 'cbIn' + i)); renderCheck(); return; } ok = q.a.ratio ? vals[1] > 0 && Math.abs(vals[0]*q.a.f[1].v - vals[1]*q.a.f[0].v) < 1e-9 : q.a.f.every((f,i) => numOk(vals[i], f.v, f.tol||0)); }
   c.hint = null; if(ok) solveQ(); else { c.first = false; c.fb = msg; c.card = 'no'; blip(260,.15,.05,'triangle'); renderCheck(); }
 }
+/* John, 26 Dec: a typed answer that is right apart from a power of ten says so; the mark doesn't change. Same rule and words as mark.js (powerOfTen, tenMsg). Not for a count, which has no unit */
+function tenOut(v, a){ if(a.type !== 'num' || !a.unit || !v || !a.v) return ''; const k = Math.round(Math.log10(Math.abs(v/a.v))); if(!k || Math.abs(k) > 12 || !ansOk(v/10**k, a)) return '';
+  const n = 10**Math.abs(k), by = n >= 1e6 ? '10<sup>' + Math.abs(k) + '</sup>' : n < 1e4 ? n : String(n).replace(/000$/, '\u00a0000');
+  return `Your digits are right, but your answer is ${by} times too ${k > 0 ? 'big' : 'small'}. ${k % 3 ? 'Check where the decimal point goes, and any powers of ten.' : 'Check the units: a prefix such as milli or kilo may need converting.'}`; }
 /* ---- working: one step per line, every = in one column. 'a = b = c|next line'; a rearranged formula (a = F ÷ m) first shows the formula as given, then the numbers in it ---- */
 const FORMULA = {F:['m', 'a'], W:['m', 'g'], V:['I', 'R'], Q:['I', 't'], E:['Q', 'V'], P:['I', 'V'], M:['F', 'd'], p:['m', 'v']};
 function workHTML(t){ const rows = [], br = x => /[^(] [+−] /.test(x) && !/\(/.test(x) ? x.replace(/[\w.,½]+²?(?: [×÷] [\w.,½]+)+/g, '($&)') : x, row = (l, r) => rows.push(`<span class="wl">${br(l)}</span><span>=</span><span>${br(r)}</span>`); /* a product inside a sum has brackets round it */

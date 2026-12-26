@@ -725,3 +725,14 @@ body.scheme-held #nav a[href="#scheme"]{display:none}
 .mfoot .score + .flagb{margin-left:auto}
 .flagrow{margin:10px 0 0;display:flex;justify-content:flex-end}
 .btn.flagb[aria-pressed=true]{background:var(--sel);border-color:var(--sel-edge);color:var(--ink)}.btn.flagb[aria-pressed=true] svg path{fill:currentColor}
+/* notes beside each question (Make a test, notes on; John, 26 Dec): a button at the end of the question's heading, the notes
+   in their own scrolling frame so the question stays near */
+h2.sec:has(.pnbtn){display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}h2.sec:has(.pnbtn) .qfrom{margin-left:0}
+h2.sec .pnbtn{margin-left:auto;min-height:48px;font-size:var(--fs-small)}h2.sec .pnbtn svg{width:18px;height:18px}
+h2.sec .pnbtn[aria-expanded="true"]{background:var(--sel);border-color:var(--sel-edge);color:var(--ink)}
+.pnotes{max-height:min(460px,40vh);overflow:auto;border:1px solid var(--edge);border-radius:14px;margin:0 0 14px;overscroll-behavior:contain}
+@media (max-width:600px){h2.sec .pnbtn{margin-left:0}}
+/* reattempt questions: last time's marks beside this time's, once marked */
+.lastmk{margin:10px 0 0;font-weight:700;color:var(--ink)}
+/* Add to my record (a weak spots paper): solid navy with a tick once added */
+.btn.recb[aria-pressed=true]{background:var(--sel);border-color:var(--sel-edge);color:var(--ink)}.btn.recb svg{width:18px;height:18px}

@@ -211,7 +211,23 @@
       res.unitOk = ul.some(function (a) { return unitSame(a, u); });
     }
     res.ok = res.numberOk && res.unitOk && res.sfOk;
+    if (!res.numberOk && !isCount(item, v)) { res.tenPower = powerOfTen(x, v.answer, tolerance(item, v)); if (res.tenPower) res.tenWhy = tenMsg(res.tenPower, item.unit && item.unit.show != null ? String(fill(item.unit.show, v)) : (unitList(item, v) || [])[0]); }
     return res;
+  }
+  /** A typed number that is right apart from a power of ten (a missed ms to s, kJ to J...): the power, such as 3 or -3, else 0.
+      Feedback only: it never changes the mark (24 Dec, John: say when an answer is out by a factor of ten). */
+  function powerOfTen(x, want, tol) {
+    if (!isFinite(x) || !x || !want) return 0;
+    var k = Math.round(Math.log10(Math.abs(x / want)));
+    if (!k || Math.abs(k) > 12) return 0;
+    var back = x / Math.pow(10, k), t = tol != null ? tol : Math.abs(want) * 0.005;
+    return Math.abs(back - want) <= t + Math.abs(want) * 1e-9 ? k : 0;
+  }
+  /** unit, if given, is the answer's unit: the prefix advice only fits a unit that can take a prefix (not °C, % or counts per minute) */
+  function tenMsg(k, unit) {
+    var pre = !(k % 3) && (unit == null || /^\s*(?:[kMGTmµμunpc]?)(?:m|g|J|W|V|A|Ω|s|Hz|N|Pa|C|eV|Wh|t|l|L)(?![a-zA-Z])/.test(String(unit)));
+    var n = Math.pow(10, Math.abs(k)), times = n >= 1e6 ? "10" + String(Math.abs(k)).replace(/./g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]; }) : n.toLocaleString("en-GB").replace(/,/g, " ");
+    return "Your digits are right, but your answer is " + times + " times too " + (k > 0 ? "big" : "small") + (pre ? ". Check the units: a prefix such as milli or kilo may need converting." : ". Check where the decimal point goes, and any powers of ten.");
   }
 
   // ---------- choices ----------
@@ -491,6 +507,6 @@
 
   var api = { savedAnswer: savedAnswer, soundKey: soundKey, phraseKey: phraseKey, soundSuggest: soundSuggest, CONFUSABLE: CONFUSABLE, NOT_A_SLIP: NOT_A_SLIP, fill: fill, variantOf: variantOf, normText: normText, lev: lev, markTyped: markTyped,
               parseNumber: parseNumber, sigFigs: sigFigs, markNumeric: markNumeric, markItem: markItem, markOrder: markOrder, MISS_WAIT_DAYS: MISS_WAIT_DAYS, kindOf: kindOf, history: history, missedDue: missedDue, comeback: comeback, comebacks: comebacks, improveSet: improveSet,
-              buildCheck: buildCheck, shuffle: shuffle, shouldStop: shouldStop };
+              buildCheck: buildCheck, shuffle: shuffle, shouldStop: shouldStop, powerOfTen: powerOfTen, tenMsg: tenMsg };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LKMark = api;
 })(this);

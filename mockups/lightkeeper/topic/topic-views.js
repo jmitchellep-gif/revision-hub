@@ -373,12 +373,25 @@ function valueRight(p, v, sv){ return p.ans.pt != null && sv >= 3 && p.ans.v.som
 }
 function finalLabel(p){ var m = /([^\n]*?)\s*=\s*_{2,}[^\n]*$/.exec(p.text.trim()); return m && m[1] && m[1].length < 40 ? delatex(m[1]).replace(/[\u0001-\u0004]/g, "") : "Final answer"; }
 function finalNice(t){ var v = parseNum(t); t = stripUnit(t); return v == null ? esc(t) : rich(String(t).replace(/\s*[x×*]\s*10\s*\^?\s*\(?([-−]?\d+)\)?/i, " × 10^{$1}").replace(/e([-+]?\d+)$/i, " × 10^{$1}").replace(/\^\{−/, "^{-")); }
+/* A typed final answer whose digits are right but out by a power of ten (John, 26 Dec, shortlist idea 1): said in the
+   feedback, never a change to the marks. LKMark.powerOfTen and tenMsg in questions/mark.js (the question bank thread). Not
+   for answers whose sign matters, whole-number counts, or ranges. */
+function tenOff(p, t){
+  if (!p.ans || p.ans.pos || !window.LKMark || !LKMark.powerOfTen || !String(t || "").trim() || finalRight(p, t, true)) return "";
+  if (!p.ans.u && p.ans.v.every(function(a){ return /^\d+$/.test(a); })) return "";
+  var v = parseNum(t), k = unitFactor(p, t); if (v == null || !k) return "";
+  if (unitNorm(p.ans.u) === "%" && !unitTyped(t) && v <= 1 && v > 0) v *= 100;
+  for (var i = 0; i < p.ans.v.length; i++){ var n = LKMark.powerOfTen(v * k, parseFloat(p.ans.v[i])); if (n) return LKMark.tenMsg(n); }
+  return "";
+}
 function finalHTML(p, st, lock){
   if (!p.ans) return "";
+  var ten = lock ? tenOff(p, st.fin) : "";
   var uu = lock && unitTyped(st.fin) || p.ans.u, u = uu ? '<span class="unit">' + esc(uu) + '</span>' : '';
   return '<div class="inrow fin"><label for="fin">' + esc(finalLabel(p)) + ' =</label>' +
     (lock ? '<b>' + (String(st.fin || "").trim() ? finalNice(st.fin) : '<span class="none">no final answer</span>') + '</b>' + u
-          : '<input class="tx num" id="fin" data-fin inputmode="decimal" autocomplete="off" value="' + esc(st.fin || "") + '">' + u) + '</div>';
+          : '<input class="tx num" id="fin" data-fin inputmode="decimal" autocomplete="off" value="' + esc(st.fin || "") + '">' + u) + '</div>' +
+    (ten ? '<p class="hint ten">' + esc(ten) + '</p>' : '');
 }
 
 // the question side (set-up, earlier parts, the question) and the answer side (options, or the answer box)
@@ -992,7 +1005,12 @@ function bItemHTML(b, k, lock){
       '<div class="marking">' + mk() + '</div>';
   }
   // a written part: shown while it is marked, so it is seen before Done moves on (the review, 24 Dec)
-  if (lock && !b.blank && !b.auto && (p.opts.length ? bLost(b) : marksFor(p, b.ticks || {}) < p.marks)) h += whyHTML(p.id, bWhy(b), k, p.star);
+  // no "Reason for lost marks" row in papers, tests or topic reviews (John, 26 Dec: it only makes sense question by question,
+  // and at the end of a paper it is a chore); the website still keeps the reasons it can work out itself (lostSaveAll), and
+  // the marked results say where the marks went by type of question (marksByType)
+  // reattempt questions (John, 26 Dec): once marked, last time's marks beside this time's
+  var pv = lock && RV.test && TESTDEF && TESTDEF.prev && TESTDEF.prev[p.id];
+  if (pv && (b.done || b.auto || b.blank || p.opts.length && b.pick)) h += '<p class="lastmk">Last time ' + pv[0] + ' out of ' + pv[1] + ', now ' + (p.opts.length ? (b.pick === p.key ? p.marks : 0) : marksFor(p, b.ticks || {})) + ' out of ' + p.marks + '</p>';
   if (fl) h += '<div class="flagrow">' + fl + '</div>';
   return h + '</div></div>';
 }
@@ -1071,6 +1089,22 @@ function reviewScore(){
     else r.open += 1; });
   return by;
 }
+/* Where the marks went (John, 26 Dec: after a paper the website says where the marks went by type of question, so the
+   student needn't work it out). The bank's question types in plain words (our groups), the most marks lost first. */
+var TYPE_WORD = {"calculation": "Calculations", "recall or definition": "Recall and definitions", "explanation (1 to 4 marks)": "Explanations", "explanation": "Explanations",
+  "extended response": "Long answers", "experimental method": "Practical work", "graph or data reading": "Graphs and data", "deduce and conclude": "Graphs and data",
+  "sketch or draw": "Drawing and diagrams", "multiple choice": "Multiple choice"};
+function marksByType(){
+  var by = {}, add = function(w, got, of){ var r = by[w] = by[w] || [0, 0]; r[0] += got; r[1] += of; };
+  (RV.A || []).forEach(function(a){ add("Quick questions", a.res && a.res.ok ? 1 : 0, 1); });
+  RV.B.forEach(function(b){ var p = b.part; add(TYPE_WORD[p.type] || "Other questions", p.opts.length ? (b.pick === p.key ? p.marks : 0) : marksFor(p, b.ticks || {}), p.marks); });
+  var l = Object.keys(by).map(function(w){ return [w, by[w][0], by[w][1]]; }).sort(function(a, b){ return (b[2] - b[1]) - (a[2] - a[1]) || b[2] - a[2]; });
+  if (l.length < 2) return "";
+  var lost = l.filter(function(x){ return x[2] > x[1]; }), most = lost.slice(0, 2).map(function(x){ return x[0].toLowerCase(); });
+  return '<h2 class="rsub">Where the marks went</h2>' + (most.length ? '<p>You lost the most marks on ' + most.join(" and ") + '.</p>' : '<p>Full marks on every type of question.</p>') +
+    '<table class="rtab"><thead><tr><th>Type of question</th><th>Marks</th><th>Score</th></tr></thead><tbody>' + l.map(function(x){ var pc = Math.round(100 * x[1] / x[2]);
+      return '<tr><td>' + esc(x[0]) + '</td><td><b>' + x[1] + '</b> of ' + x[2] + '</td><td><span class="bar"><i style="width:' + pc + '%"></i></span>' + pc + '%</td></tr>'; }).join("") + '</tbody></table>';
+}
 function renderReviewResults(){
   examMode(false); pcase(false);
   var by = reviewScore(), got = 0, of = 0, open = 0;
@@ -1081,7 +1115,7 @@ function renderReviewResults(){
   var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">Topic review: your results</h1><div class="pts">' + timeLine() + '</div></div></div>' +
     '<section class="box"><div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks' + (open ? ' so far' : '') + '</span></div>' + (open ? '<div class="stat"><b>' + open + '</b><span>written answers to mark</span></div>' : '<div class="stat"><b>' + (of ? Math.round(100 * got / of) : 0) + '%</b><span>of the marks</span></div>') + '</div>' +
     (open ? '<p>The clock has stopped.</p><div class="acts"><button class="btn main" data-firstmark>Start marking</button></div>' : '') +
-    '<table class="rtab"><thead><tr><th>Star</th><th>Marks</th><th>Score</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<table class="rtab"><thead><tr><th>Star</th><th>Marks</th><th>Score</th></tr></thead><tbody>' + rows + '</tbody></table>' + (open ? '' : marksByType()) +
     (open ? '' : '<div class="acts"><button class="btn done" data-rsave' + (RV.saved ? " disabled" : "") + '>' + (RV.saved ? "Saved to your stars" : "Save to your stars") + '</button></div>') + '</section>' +
     '<h2 class="sec">Section A: quick questions</h2>' + RV.A.map(function(a, k){ return aItemHTML(a, k, true); }).join("") +
     '<h2 class="sec">Section B: exam questions</h2>' + RV.B.map(function(b, k){ return bItemHTML(b, k, true); }).join("") +
@@ -1148,11 +1182,36 @@ function testParts(){ var da = route() === "4SD0"; return EXAM.filter(function(p
 function doneBefore(){ var ids = {}; try { Object.keys(localStorage).forEach(function(k){ if (!/^lk-[a-z]+-results$/.test(k)) return;
   (JSON.parse(LK_JOIN(localStorage.getItem(k))) || []).forEach(function(r){ if (r.part) ids[r.part] = 1; (r.parts || []).forEach(function(x){ ids[x[0]] = 1; }); }); }); } catch (e) {}
   return function(id){ return !!ids[id]; }; }
+/* What this student has done before, for My weak spots and Reattempt questions (John, 26 Dec): per exam part its worst
+   share of marks and its latest marks [got, of, t]; per key idea the marks lost and available (exam questions and Star
+   checks); and the parts flagged "Come back to this" and not yet cleared. */
+function pastMarks(){
+  var rows = [], star = {}, worst = {}, last = {}, w = whoNow() || "";
+  try { Object.keys(localStorage).forEach(function(k){ if (/^lk-[a-z]+-results$/.test(k)) rows = rows.concat(JSON.parse(LK_JOIN(localStorage.getItem(k))) || []); }); } catch (e) {}
+  try { var sid = typeof siteId === "function" && siteId(); if (sid) rows = rows.concat(siteResults(sid)); } catch (e) {}
+  function add(id, st, got, of, t){ if (!of) return; if (st){ var x = star[st] = star[st] || [0, 0]; x[0] += of - got; x[1] += of; }
+    if (id && /^IG-PH-/.test(id)){ if (worst[id] == null || got / of < worst[id]) worst[id] = got / of;
+      var l = last[id]; if (!l || (t || 0) >= l[2]) last[id] = l && l[2] === t ? [l[0] + got, l[1] + of, t] : [got, of, t || 0]; } }   // a paper saves a part in its website-marked or self-marked row, never both
+  rows.forEach(function(r){ if (r.parts && r.parts.length) r.parts.forEach(function(x){ add(x[0], r.star, x[1], x[2], r.t); });
+    else if (/^IG-PH-/.test(r.part || "")) add(r.part, r.star, r.got, r.of, r.t); else if (/Star check|Quick check/.test(r.kind || "")) add(null, r.star, r.got, r.of); });
+  var flag = {}; flagAll().forEach(function(x){ if ((x.who || "") === w && !x.done) flag[x.part] = 1; });
+  return {star: star, worst: worst, last: last, flag: flag};
+}
+/* My weak spots: a part flagged or answered under half marks counts most, then the share of marks lost on its key idea. A
+   question with nothing to go on scores 0 and comes last. Reattempt questions: only questions with a part that lost marks
+   before, or is flagged (focus.only). (Our weights.) */
+function weakFocus(){ var M = pastMarks();
+  return function(g){ return g.parts.reduce(function(a, p){ var st = M.star[p.star];
+    return a + (M.flag[p.id] ? 3 : 0) + (M.worst[p.id] != null && M.worst[p.id] < 0.5 ? 2 : 0) + (st ? p.marks * st[0] / st[1] / 2 : 0); }, 0); }; }
+function redoFocus(){ var M = pastMarks(), f = function(g){ return g.parts.reduce(function(a, p){ var l = M.last[p.id]; return a + (M.flag[p.id] ? 2 : 0) + (l && l[0] < l[1] ? 1 + (l[1] - l[0]) / l[1] : 0); }, 0); };
+  f.only = true; f.last = M.last; return f; }
 function paperDef(){
   if (TEST){ if (!TESTDEF){ var TK = "lk-test-" + TEST.key, kept = null; try { kept = JSON.parse(localStorage.getItem(TK)); } catch (e) {}
-      var b = kept && kept.qs ? kept : CosmosTest.build(testParts(), TEST.marks, TEST.seed, onPaper, doneBefore(), TEST.not);
-      if (!kept && b.qs.length) try { localStorage.setItem(TK, JSON.stringify({qs: b.qs, skip: b.skip, marks: b.marks})); } catch (e) {}   // the same address reopens the same test
-      TESTDEF = {id: "TEST-" + TEST.key, name: PG.name, qs: b.qs, skip: b.skip, marks: b.marks, whole: true, test: true}; }
+      var b = kept && kept.qs ? kept : CosmosTest.build(testParts(), TEST.marks, TEST.seed, onPaper, doneBefore(), TEST.not, TEST.kind === "weak" ? weakFocus() : TEST.kind === "redo" ? redoFocus() : null);
+      // reattempt: last time's marks for each part, kept with the test, so they are still last time's once this one is saved
+      if (!kept && TEST.kind === "redo"){ var L = pastMarks().last; b.prev = {}; b.qs.forEach(function(q){ Object.keys(L).forEach(function(id){ if (id.replace(/(Q\d+).*/, "$1") === q) b.prev[id] = L[id].slice(0, 2); }); }); }
+      if (!kept && b.qs.length) try { localStorage.setItem(TK, JSON.stringify({qs: b.qs, skip: b.skip, marks: b.marks, aimed: b.aimed, prev: b.prev})); } catch (e) {}   // the same address reopens the same test
+      TESTDEF = {id: "TEST-" + TEST.key, name: PG.name, qs: b.qs, skip: b.skip, marks: b.marks, aimed: b.aimed || 0, prev: b.prev || {}, whole: true, test: true}; }
     return TESTDEF.qs.length ? TESTDEF : null; }
   if (WHOLE) return {id: WHOLE.id, name: WHOLE.name, qs: WHOLE.qs, skip: [], marks: WHOLE.marks, whole: true};
   return (window.COSMOS_PAPERS || []).filter(function(d){ return d.slug === SLUG; })[0]; }
@@ -1214,6 +1273,21 @@ function readyCard(){
     '<div class="mfoot"><button class="btn" data-kit-cancel>Cancel</button><button class="btn main" data-start>' + (RV.test ? 'Start the test' : 'Start the paper') + '</button></div></div>';
   m.classList.add("open"); m.querySelector("[data-start]").focus();
 }
+/* What a made test is and what its grade does (John, 26 Dec): every kind shows an estimated grade on screen when timed and
+   30 marks or more; a fair paper without notes is recorded, a weak spots paper without notes only if the student adds it,
+   and a paper with notes, or of questions reattempted, never. */
+function testIntro(){
+  var k = TEST.kind || "fair", gr = CosmosTest.grade() && RV.total >= GRADED && (k === "fair" && !TEST.notes || !TEST.untimed), aim = TESTDEF && TESTDEF.aimed * 2 < RV.total;
+  var what = k === "weak" ? 'Built from the questions and key ideas where you have lost the most marks' + (aim ? '. You haven\u2019t answered enough questions yet for it to aim well, so some of it is a fair mix.' : '.')
+    : k === "redo" ? 'Questions you lost marks on before, or flagged to come back to. After marking, each part shows last time\u2019s marks beside this time\u2019s.' : '';
+  var notes = TEST.notes ? 'Each question has its notes, which open above it if you want them.' : '';
+  var end = !gr ? 'It ends with your marks and percentage' + (k === "fair" && !TEST.notes ? '.' : ', and doesn\u2019t count in your average exam grade.')
+    : k === "fair" && !TEST.notes ? 'A test of ' + GRADED + ' marks or more ends with an estimated grade as well as your marks and percentage.'
+    : TEST.notes ? 'It ends with your marks, percentage and an estimated grade. Your marks are saved; the grade isn\u2019t, because you have the notes.'
+    : k === "redo" ? 'It ends with your marks, percentage and an estimated grade. Your marks are saved; the grade isn\u2019t, because you have seen these mark schemes.'
+    : 'It ends with your marks, percentage and an estimated grade, which you can add to your record.';
+  return (what || notes ? '<p>' + [what, notes].filter(Boolean).join(" ") + '</p>' : '') + '<p>' + end + '</p>';
+}
 function renderPaperIntro(){
   examMode(false); pcase(false);
   if (!RV || RV.submitted) RV = RVS.paper = buildPaper();
@@ -1223,7 +1297,7 @@ function renderPaperIntro(){
     '' + '</div>' +   // parts done on paper are named in "You will need" (the check, 24 Dec: a count here was hard to follow)
     (RV.test && TEST.untimed ? '<p>No clock. You mark the written answers yourself afterwards.</p>'
       : '<p>' + (RV.whole && !RV.test ? 'Timed as in the real exam.' : 'Timed at the real papers\u2019 rate.') + ' You can pause the timer or turn it off. Afterwards you mark your written answers, with no clock.</p>') +
-    (RV.test ? (CosmosTest.grade() && RV.total >= GRADED ? '<p>A test of ' + GRADED + ' marks or more ends with an estimated grade as well as your marks and percentage.</p>' : '<p>It ends with your marks and percentage.</p>')
+    (RV.test ? testIntro()
       : '<p>A paper of ' + GRADED + ' marks or more ends with an estimated grade as well as your marks and percentage.</p>') +
     (RV.test && TEST.untimed ? '' : xtLabel(x)) + '<div class="acts"><button class="btn main" data-ready>' + (RV.test ? 'Start the test' : 'Start the paper') + '</button></div></section>';
 }
@@ -1240,10 +1314,29 @@ function toMark(k){ var it = k < 0 ? null : document.querySelector('.ritem[data-
   ["wheel", "touchstart", "keydown"].forEach(function(ev){ addEventListener(ev, stop, {passive: true}); }); }
 function paperBody(lock){
   return RV.qs.map(function(q){
-    var h = '<h2 class="sec">Question ' + q.n + '<span class="qfrom">' + esc(q.from) + ' · ' + q.marks + (q.marks === 1 ? ' mark' : ' marks') + '</span></h2>';
+    var nt = openNotes(q.n - 1), on = nt && (RV.notes || {})[q.n];
+    var h = '<h2 class="sec">Question ' + q.n + '<span class="qfrom">' + esc(q.from) + ' · ' + q.marks + (q.marks === 1 ? ' mark' : ' marks') + '</span>' +
+      (nt ? '<button class="btn sm pnbtn" data-pnotes="' + q.n + '" aria-expanded="' + !!on + '">' + ic("book") + '<span>Notes</span></button>' : '') + '</h2>' +
+      (nt ? '<div class="pnotes" id="pnotes' + q.n + '" data-stars="' + esc(nt.join(" ")) + '"' + (on ? '' : ' hidden') + '></div>' : '');
     RV.B.forEach(function(b, k){ if (b.q === q.n - 1) h += bItemHTML(b, k, lock); });
     return h; }).join("");
 }
+/* Notes on (John, 26 Dec, "open paper", on a fair paper or my weak spots): the notes for a question beside it, if the student wants them. The key ideas its parts use, found in
+   our topic notes (mockups/student/notes, drawn by notes-page.js), each section as it is on the notes page. */
+function openNotes(i){ if (!(RV.test && TEST && TEST.notes && window.NotesPage && window.COSMOS_TOPIC_NOTES)) return null;
+  var want = []; RV.B.forEach(function(b){ if (b.q === i) [b.part.star].concat(b.part.also || []).forEach(function(x){ if (x && want.indexOf(x) < 0 && noteTopic(x)) want.push(x); }); });
+  return want.length ? want : null; }
+function noteTopic(star){ var N = window.COSMOS_TOPIC_NOTES || {}; for (var t in N) if (N[t].sections.some(function(s){ return s.star === star; })) return +t; return 0; }
+var NOTE_HTML = {};
+function noteSection(star){ var t = noteTopic(star); if (!t) return "";
+  if (!NOTE_HTML[t]){ var d = document.createElement("div"); d.innerHTML = NotesPage.page(t, route()).html; NOTE_HTML[t] = d; }
+  var s = NOTE_HTML[t].querySelector('section[id="' + star + '"]'); return s ? s.outerHTML : ""; }
+function fillNotes(box){ if (box.shadowRoot) return;
+  box.attachShadow({mode: "open"}).innerHTML = '<link rel="stylesheet" href="' + new URL("../../student/notes/notes.css", document.baseURI).href + '"><div class="inside"><main>' + box.dataset.stars.split(" ").map(noteSection).join("") + '</main></div>'; }
+document.addEventListener("click", function(e){ var bt = e.target.closest && e.target.closest("[data-pnotes]"); if (!bt) return;
+  var n = +bt.dataset.pnotes, box = document.getElementById("pnotes" + n), on = bt.getAttribute("aria-expanded") !== "true";
+  RV.notes = RV.notes || {}; RV.notes[n] = on; bt.setAttribute("aria-expanded", on); if (box){ box.hidden = !on; if (on) fillNotes(box); } });
+new MutationObserver(function(){ document.querySelectorAll(".pnotes:not([hidden])").forEach(fillNotes); }).observe(document.getElementById("main") || document.body, {childList: true, subtree: true});
 // the estimated grade: the student's percentage against Pearson's boundaries averaged as percentages (grade-boundaries.js)
 function gradeTable(){ var G = window.COSMOS_GRADES || {}; return route() === "4SD0" ? G["4SD0"] : G["4PH1"]; }
 // each grade's lowest mark on this paper: the averaged percentage of its total, rounded up
@@ -1268,7 +1361,10 @@ function renderPaperResults(got, of, open){
   if (RV.everOff) flags.push("Untimed"); else if (RV.everPaused) flags.push("Paused");
   if (RV.over && !RV.everOff) flags.push("Over time");
   var none = !triedMarks(), few = !none && tooFew(of);
-  var nog = RV.test && !(window.CosmosTest && CosmosTest.grade()) || of < GRADED || (!open && (none || few));   // a grade only from GRADED marks (John, 23 Dec)
+  // my weak spots, reattempt questions or notes on (John, 26 Dec): the grade shows on screen, when timed, and isn't recorded,
+  // except a weak spots paper without notes that the student adds to their record (onRecord)
+  var kind = RV.test && TEST ? TEST.kind || "fair" : "fair", notes = !!(RV.test && TEST && TEST.notes), unrec = kind !== "fair" || notes;
+  var nog = RV.test && !(window.CosmosTest && CosmosTest.grade()) || unrec && RV.everOff || of < GRADED || (!open && (none || few));   // a grade only from GRADED marks (John, 23 Dec)
   var gr = open || nog ? '' : gradeFor(got, of);
   var gbox = nog ? '' : open ? '<div class="stat"><b>–</b><span>grade, once you have marked your answers</span></div>'
     : '<div class="stat grade"><b>' + esc(gr) + '</b><span>estimated grade</span>' + (flags.length || sm ? '<span class="gflags">' + flags.concat(sm ? ['you marked ' + sm + ' of ' + RV.B.length + ' parts yourself'] : []).map(function(f){ return '<span>' + esc(f) + '</span>'; }).join("") + '</span>' : '') + '</div>';
@@ -1278,9 +1374,13 @@ function renderPaperResults(got, of, open){
     (open ? '<p>' + open + (open === 1 ? ' answer' : ' answers') + ' to mark. The clock has stopped.</p><div class="acts"><button class="btn main" data-firstmark>Start marking</button></div>'
           : none ? '<p>Nothing was answered, so this paper has no marks or grade and was not saved.</p>'
           : few ? '<p>Fewer than half the marks were answered, so this paper has no grade and doesn\u2019t count in your average exam grade.</p><p class="saved">' + ic("tick") + 'Saved</p>'
-          : nog ? '<p class="saved">' + ic("tick") + 'Saved</p>' : '<p class="gnote">This grade is an estimate, based on an average of past grade boundaries. ' + (RV.whole ? 'Your real grade depends on both papers and on that year\'s boundaries.' : 'Your real grade depends on whole papers.') + ' <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
+          : nog ? (unrec ? '<p>' + (RV.everOff ? 'There is no grade because the timer was off. ' : '') + 'This test doesn\u2019t count in your average exam grade.</p>' : '') + '<p class="saved">' + ic("tick") + 'Saved</p>' : '<p class="gnote">' + (unrec ? (kind === "weak" ? 'This test was built from your weakest areas, so a fair paper would probably go better. ' : '') +
+      (notes ? 'You had the notes beside you, so this grade isn\u2019t recorded and doesn\u2019t count in your average exam grade. '
+        : kind === "redo" ? 'You have seen the mark schemes for these questions before, so this grade isn\u2019t recorded and doesn\u2019t count in your average exam grade. '
+        : onRecord(RV.sit) ? 'It is on your record and counts in your average exam grade. ' : 'It isn\u2019t on your record unless you add it. ') : '') + 'This grade is an estimate, based on an average of past grade boundaries. ' + (RV.whole ? 'Your real grade depends on both papers and on that year\'s boundaries.' : 'Your real grade depends on whole papers.') + ' <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
+            (unrec && kind === "weak" && !notes && RV.sit ? '<div class="acts"><button class="btn recb" data-onrec aria-pressed="' + onRecord(RV.sit) + '">' + (onRecord(RV.sit) ? ic("tick") + 'On my record' : 'Add to my record') + '</button></div>' : '') +
             '<p class="saved">' + ic("tick") + 'Saved</p>') +
-    asideHTML() + '</section>' + paperBody(true) + endBox(open, none ? 'Nothing answered' : '<b>' + got + ' / ' + of + '</b> marks · ' + pc + '%' + (gr ? ' · estimated grade ' + esc(gr) : ''));
+    (open || none ? '' : marksByType()) + asideHTML() + '</section>' + paperBody(true) + endBox(open, none ? 'Nothing answered' : '<b>' + got + ' / ' + of + '</b> marks · ' + pc + '%' + (gr ? ' · estimated grade ' + esc(gr) : ''));
   $("#main").innerHTML = h;
 }
 // a finished paper, saved as the hub reads it (agreed with the hub thread, 23 Dec): ordinary "Topic review" rows, one
@@ -1378,7 +1478,7 @@ function savePaper(){
   Object.keys(by).forEach(function(star){ [["a", true], ["s", false]].forEach(function(k){ var x = by[star][k[0]]; if (!x[1]) return;
     saveResult({id: "pp-" + t.toString(36) + "-" + star + (k[1] ? "a" : "s"), t: t, star: star, kind: "Topic review", part: part, auto: k[1], got: x[0], of: x[1], parts: x[2].slice(0, 40), date: today()}); }); });   // parts: [id, got, of], for the core skills
   // a copy for the demo pages, which list a paper's latest result (the hub works it out from the rows above)
-  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, name: RV.title, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: RV.test && !(window.CosmosTest && CosmosTest.grade()) || of < GRADED || tooFew(of) ? null : gradeFor(got, of), counts: !tooFew(of), few: tooFew(of), sit: RV.sit, route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
+  try { var a = JSON.parse(localStorage.getItem("lk-papers")) || []; a.push({id: RV.id, name: RV.title, who: (location.search.match(/[?&]who=(\w+)/) || [])[1], t: t, date: today(), got: got, of: of, grade: RV.test && !(window.CosmosTest && CosmosTest.grade(TEST && (TEST.notes ? "notes" : TEST.kind))) || of < GRADED || tooFew(of) ? null : gradeFor(got, of), counts: !tooFew(of) && !(RV.test && TEST && (TEST.kind !== "fair" || TEST.notes)), screen: RV.test && TEST && TEST.kind === "weak" && !TEST.notes && !RV.everOff && of >= GRADED && !tooFew(of) ? gradeFor(got, of) : undefined, few: tooFew(of), sit: RV.sit, route: route(), part: part, self: selfMarked()}); localStorage.setItem("lk-papers", JSON.stringify(a)); } catch (e) {}
 }
 document.addEventListener("input", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a],[data-b]")){ readReview(); keepPaper(); } });
 document.addEventListener("change", function(e){ if (RV && RV.started && !RV.submitted && e.target.closest && e.target.closest("[data-a]")){ readReview(); keepPaper(); } });
@@ -1886,6 +1986,19 @@ function finishCard(left, tm, of){
 }
 // a flagged sitting set aside as Not finished, or counted again: signed in, the hub moves its rows (live.js); for the
 // made-up students this page moves them itself, the same way, so every other page leaves them out too
+/* A weak spots paper added to the record (John, 26 Dec: "the option of whether they want to add to their record"): off until
+   the student presses Add to my record, and can be taken off again. lk-on-record {sit: true}; signed in, the hub reads it
+   (its rows count only then); for the made-up students the lk-papers copy takes its grade and counts. */
+/** whether a saved sitting (an lk-papers entry) counts in the average exam grade: not mostly blank, not set aside, and a
+    fair paper without notes, or a weak spots paper without notes that the student added to their record */
+function paperCounts(x){ var m = /(?:-(weak|redo))?(-notes)?$/.exec(x.id || ""), kind = m && m[1] || "fair", notes = !!(m && m[2]);
+  return !x.few && !x.aside && !notes && (kind === "fair" || kind === "weak" && onRecord(x.sit)); }
+function onRecord(sit){ try { return !!(JSON.parse(localStorage.getItem("lk-on-record")) || {})[sit]; } catch (e) { return false; } }
+function setRecord(sit, on){ try { var r = JSON.parse(localStorage.getItem("lk-on-record")) || {}; if (on) r[sit] = true; else delete r[sit]; localStorage.setItem("lk-on-record", JSON.stringify(r));
+  var ps = JSON.parse(localStorage.getItem("lk-papers")) || []; ps.forEach(function(x){ if (x.sit === sit){ x.counts = paperCounts(x); x.grade = x.counts ? x.screen || null : null; } }); localStorage.setItem("lk-papers", JSON.stringify(ps));
+  if (window.COSMOS_HUB && COSMOS_HUB.onRecord) COSMOS_HUB.onRecord(sit, on); } catch (e) {} }
+document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("[data-onrec]"); if (!b || !RV || !RV.sit) return;
+  setRecord(RV.sit, !onRecord(RV.sit)); keepScroll(renderReviewResults); });
 function asideOf(sit){ try { return !!(JSON.parse(localStorage.getItem("lk-not-counted")) || {})[sit]; } catch (e) { return false; } }
 function canAside(){ return !window.COSMOS_HUB || (COSMOS_HUB.setsAside && COSMOS_HUB.setsAside()); }
 function setAside(sit, on){ try {
@@ -1896,10 +2009,10 @@ function setAside(sit, on){ try {
       a.filter(mine).forEach(function(r){ r._from = k; away.push(r); }); localStorage.setItem(k, JSON.stringify(a.filter(function(r){ return !mine(r); }))); });
     else { away.filter(mine).forEach(function(r){ var k = r._from; delete r._from; var a = JSON.parse(localStorage.getItem(k)) || []; a.push(r); localStorage.setItem(k, JSON.stringify(a)); }); away = away.filter(function(r){ return !mine(r); }); }
     localStorage.setItem("lk-set-aside", JSON.stringify(away));
-    var ps = JSON.parse(localStorage.getItem("lk-papers")) || []; ps.forEach(function(x){ if (x.sit === sit){ x.aside = on; x.counts = !on && !x.few; } }); localStorage.setItem("lk-papers", JSON.stringify(ps));
+    var ps = JSON.parse(localStorage.getItem("lk-papers")) || []; ps.forEach(function(x){ if (x.sit === sit){ x.aside = on; x.counts = paperCounts(x); } }); localStorage.setItem("lk-papers", JSON.stringify(ps));
   }
   sessionStorage.setItem("lk-show-done", PKEY); location.reload(); } catch (e) {} }
-function asideHTML(){ if (!RV.saved || !RV.sit || !RV.flag || !canAside()) return "";
+function asideHTML(){ if (!RV.saved || !RV.sit || !RV.flag || !canAside() || RV.test && TEST && (TEST.kind !== "fair" || TEST.notes)) return "";   // a made test that never counts, or counts only when added to the record, has no second control
   return asideOf(RV.sit) ? '<div class="aside-row"><span class="tagnc">Not counted</span><button class="btn" data-recount>Count it</button></div>'
     : '<div class="aside-row"><button class="btn" data-setaside>Don\'t count it</button></div>'; }
 document.addEventListener("click", function(e){ if (!RV || !RV.sit) return;
