@@ -194,7 +194,12 @@ function maxMarks(p){ return p.marks; }
 // A scheme line ending "(1)" is a mark point. Other lines ("any two from:", "ignore ...", "e.g. ...") are the
 // examiners' notes: shown, never ticked. A part with no "(1)" lines at all keeps every line tickable.
 function weight(m){ var w = /(?:^|[^\d.])\(([1-9])\)\s*$/.exec(m); return w ? +w[1] : 1; }
-function marksFor(p, ticks){ var n = 0; Object.keys(ticks).forEach(function(k){ if (ticks[k] && isPoint(p, +k)) n += weight(p.ms[k]); }); return Math.min(p.marks, n); }
+// a scheme's "max N from" groups (data/exam/mark-groups.json): each group counts at most its cap
+function marksFor(p, ticks){ var n = 0, g = (p.groups || []).map(function(){ return 0; });
+  Object.keys(ticks).forEach(function(k){ if (!ticks[k] || !isPoint(p, +k)) return; var w = weight(p.ms[k]), j = -1;
+    (p.groups || []).forEach(function(r, x){ if (+k >= r[0] && +k <= r[1]) j = x; });
+    if (j < 0) n += w; else g[j] += w; });
+  (p.groups || []).forEach(function(r, x){ n += Math.min(r[2], g[x]); }); return Math.min(p.marks, n); }
 var PTRE = /(?:^|[^\d.])\([1-9]\)\s*$/;   // "(1)" after a space, never "0.59(2)"
 function isPoint(p, i){ var pts = p.ms.filter(function(m){ return PTRE.test(m); }).length; return !pts || PTRE.test(p.ms[i]); }
 
@@ -344,7 +349,7 @@ function answerHTML(p, st, lock){
       if (lock){ if (o[0] === p.key){ cls += " right"; mark = ic("tick"); } else if (st.pick === o[0]){ cls += " wrong"; mark = ic("cross"); } }
       return '<button class="opt' + cls + '" data-pick="' + o[0] + '"' + (lock ? ' disabled' : '') + '><b>' + o[0] + '</b><span>' + rich(o[1]) + '</span>' + mark + '</button>'; }).join("") + '</div>';
   } else {
-    h += onPaper(p) ? (lock ? '<div class="ans locked"><span class="none">' + (soloTools(p) ? 'Drawn on the diagram.' : 'Drawn on paper.') + '</span></div>' : '')
+    h += onPaper(p) ? (lock ? '<div class="ans locked"><span class="none">' + (!soloTools(p) ? 'Drawn on paper.' : soloInked(p) ? 'Drawn on the diagram.' : 'Nothing drawn on the diagram.') + '</span></div>' : '')
        : lock ? '<div class="ans locked">' + (getGuided() ? highlight(st.ans, p) : (String(st.ans).trim() ? esc(st.ans).replace(/\n/g, "<br>") : '<span class="none">No answer written.</span>')) + '</div>'
               : '<textarea class="ans" data-ans' + (p.marks >= 4 ? ' data-long' : '') + ' rows="' + Math.min(10, 2 + p.marks * 2) + '" aria-label="' + (p.ans ? "Your working" : "Your answer") + '" spellcheck="true">' + esc(st.ans) + '</textarea>';
     h += finalHTML(p, st, lock);
@@ -496,6 +501,9 @@ var PART_KEY = "", RENDERS = 0, SOLO = null;
 // a picture given the paper's width but held to a height by its column would be squashed: it keeps its shape instead
 function keepShape(){ document.querySelectorAll(".qsplit .qfig img").forEach(function(im){ if (!im.naturalWidth || !im.style.width || im.style.width === "auto") return;
   if (Math.abs(im.clientWidth / im.clientHeight - im.naturalWidth / im.naturalHeight) > 0.03) im.style.width = "auto"; }); }
+// anything drawn on this question's pictures (single questions keep one drawing per question and picture: "solo/<Q>/<src>")
+function soloInked(p){ try { var a = JSON.parse(localStorage.getItem("lk-draw")) || {}, k = "solo/" + p.id.replace(/(Q\d+).*/, "$1") + "/";
+  return Object.keys(a).some(function(x){ return x.indexOf(k) === 0 && (a[x] || []).length; }); } catch (e) { return false; } }
 function soloTools(p){ return !!(p.meas || p.draws || onPaper(p)) && /\[\[fig:/.test([p.stem, p.text].concat((p.prev || []).map(function(q){ return q.text; })).join(" ")); }
 // a formula on its own line shrinks to fit a narrow column rather than break (never below 14px; then it may scroll)
 /* ---------- answers written in place: on a picture, in a sentence's gap, in an empty table cell or a nuclear equation's box ----------

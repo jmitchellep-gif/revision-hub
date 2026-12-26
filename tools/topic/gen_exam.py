@@ -28,6 +28,7 @@ STARS = json.loads(re.search(r"window\.LK_STARS=(\[.*?\]);", open(P("mockups/lig
 STAR_BY_ID = {s["id"]: s for s in STARS}
 # core skill points per part (data/exam/skill-tags/skill-tags.csv, from the other project's tagging; released papers only)
 # why each wrong option loses the mark, decided in advance (data/exam/causes.json; John 24 Dec: the website works it out)
+GROUPS = {k: v for k, v in json.load(open(P("data/exam/mark-groups.json"), encoding="utf-8")).items() if not k.startswith("_")}   # most marks per group of points
 CAUSES = {k: v for k, v in json.load(open(P("data/exam/causes.json"), encoding="utf-8")).items() if not k.startswith("_")}
 assert all(c in ("knowledge", "application", "technique") for v in CAUSES.values() for c in v.values())
 SKILLS = {r["part_id"]: [c for c in r["skill_codes"].split(";") if c]
@@ -479,6 +480,7 @@ def part_record(p, r, blocks, star, kw=None, ans=None, parts=None):
         "kw": kw_record(p, kw),
         "ans": (ans or {}).get(p["id"]),
         "sk": SKILLS.get(p["id"], []),
+        **({"groups": GROUPS[p["id"]]} if p["id"] in GROUPS else {}),
         "cause": {L: c for L, c in CAUSES.get(p["id"], {}).items() if L != p["mcq_key"]},   # wrong option letter -> cause   # core skill points it tests (the other project's uncapped tags)
         "er": {"comment": er.get("comment", ""), "band": er.get("band", ""), "errors": [e["text"] for e in er.get("errors", [])]},
         **also(p, star),

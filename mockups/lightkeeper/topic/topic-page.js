@@ -352,8 +352,9 @@ function renderStar(id){
         '<ul class="ex">' + ex + '</ul>' +
         '<div class="acts">' + (xp.length ? '<a class="btn" href="#' + s.id + '/exam">All ' + xp.length + ' exam questions</a>' : bs("todo", "Under construction")) + '</div></section>' +
       '<section class="box wide fcbox"><h2>Forgetting curve</h2><div id="fc"></div></section>' +
-      '<div class="split' + (STORY ? '' : ' one') + '"><section class="box"><h2>Your evidence</h2><div class="hist">' + hist + '</div></section>' +
-      (STORY ? '<section class="box"><h2>When it lights' + bs("todo", "Under construction") + '</h2><div class="reward"><div class="card">Quote card</div><p>Lighting a star can earn a quote card: a real photo with a quote on it.</p></div></section>' : '') + '</div>' +
+      '<div class="split one"><section class="box"><h2>Your evidence</h2><div class="hist">' + hist + '</div></section>' +
+      // (a "When it lights: quote card" box stood here; rewards changed on 25 Dec and live on the dashboard, so it went: whole-site review, 26 Dec)
+      '</div>' +
     '</div>';
 }
 
