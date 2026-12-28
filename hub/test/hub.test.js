@@ -143,6 +143,21 @@ test('test dates: saved with the topic, changed and removed without losing the o
   for (const o of [{ topic: 9 }, { topic: '7' }, { date: '2027-02-30' }, { date: '12 Jan' }, { date: '=NOW()' }, { test: '=1' }, { test: '' }]) assert.equal(put(o), 0);
   assert.equal(J(g.api_start(null)).results.filter(r => !r.star).length, 0); F.as(B); assert.deepEqual(mine(), []);
 });
+test('exam results a student adds: kept, changed, deleted, shown to the teacher, and never counted twice', () => {
+  F.as(A); const now = Date.now(), day = n => { const d = new Date(now - n * 86400000); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  const put = (o, t) => save([{ id: id(), t: t || now, type: 'exam', exam: 'ADD-abcdef1', name: 'Waves mock', paper: '', topic: 3, day: day(20), got: 24.5, of: 40, by: 'school', full: true, ...o }], null).saved.length, mine = () => J(g.api_start(null)).added.map(x => [x.id, x.name, x.got, x.of, x.by, x.gone]);
+  const last = J(g.api_start(null)).results.length; assert.deepEqual(mine(), []); assert.equal(J(g.api_start(null)).student.added, true);
+  assert.equal(put({}, now - 9000), 1); assert.equal(put({ got: 30 }, now - 5000), 1); put({ got: 1 }, now - 8000); put({ exam: 'ADD-abcdef2', name: '=Paper <b>1</b>', paper: 'IG-PH-1P-1906', by: 'self', topic: 0 });
+  const want = [['ADD-abcdef1', 'Waves mock', 30, 40, 'school', false], ['ADD-abcdef2', '=Paper b1/b', 24.5, 40, 'self', false]]; assert.deepEqual(mine(), want); F.dropCache(); assert.deepEqual(mine(), want); assert.equal(J(g.api_start(null)).results.length, last);
+  put({ exam: 'ADD-abcdef2', gone: true, by: 'self' }); assert.equal(mine()[1][5], true);
+  for (const o of [{ got: 41 }, { of: 0 }, { of: 301 }, { got: '30' }, { got: 1.3 }, { day: day(-3) }, { day: '2026-02-30' }, { day: '2019-05-01' }, { name: '' }, { name: { a: 1 } }, { by: 'me' }, { exam: 'x' }, { topic: 9 }, { paper: '../x' }, { full: 1 }]) assert.equal(put(o), 0, JSON.stringify(o));
+  put({ gone: true }); F.as(B); assert.deepEqual(mine(), []);
+  const u = g.empty_(), s = { email: A, name: 'Aisha', cls: 'x', route: '4PH1' }, x = (k, d, o) => { u.added[k] = { at: 1, name: k, paper: '', topic: 0, day: day(d), got: 20, of: 40, by: 'self', full: true, gone: false, ...o }; };
+  x('self', 21); x('school', 24, { by: 'school' }); x('far', 40); x('notes', 60, { full: false }); x('short', 60, { of: 29 }); x('gone', 60, { gone: true });
+  const e = J(g.forTeacher_(s, 'Aisha', u, [], [{ id: 'E1', name: 'Mock', t: now - 20 * 86400000, got: 20, of: 25 }, { id: 'E1', name: 'Mock', t: now - 20 * 86400000, got: 5, of: 15 }]).exams);
+  assert.deepEqual(e.map(x => [x.name, x.counts]), [['Mock', true], ['self (added by the student, self-marked)', true], ['school (added by the student, marked at school)', false], ['far (added by the student, self-marked)', true], ['notes (added by the student, self-marked)', false], ['short (added by the student, self-marked)', false]]);
+  const old = g.empty_(); delete old.added; assert.deepEqual(J(g.start_(s, old, [], '', false, null)).added, []); assert.equal(g.forTeacher_(s, 'Aisha', old, [], []).exams.length, 0);      // a copy made before the update
+});
 test('finished lessons: star and date only, each time kept, never a result or a stage', () => {
   F.as(A); const L = F.sheet('CosmosLog').rows, t = Date.now(), put = (star, at, o) => save([{ id: id(), t: at, type: 'lesson', star, ...o }], null).saved.length, d = () => J(g.api_start(null)), n = d().results.length;
   assert.equal(put('S55', t - 9000, { answers: ['x'] }), 1); assert.equal(put('S55', t), 1); assert.equal(put('S54', t), 1); assert.equal(put('S999', t), 0); assert.ok(!JSON.stringify(L.slice(-3)).includes('answers'));

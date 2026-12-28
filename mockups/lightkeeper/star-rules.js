@@ -241,6 +241,21 @@ var CosmosStars = (function () {
     return steps;
   }
 
-  return { DAY: DAY, DIAGNOSTIC: DIAGNOSTIC, noted: noted, passedDiagnostic: passedDiagnostic, labTest: labTest, isCheck: isCheck, STAGES: STAGES, PLAIN: PLAIN, word: word, lightMark: lightMark, reaches: reaches, mix: mix, mixOf: mixOf, stretch: stretch, RULES: RULES, dayOf: dayOf, star: star, rating: rating, flag: flag, all: all, nextSteps: nextSteps };
+  /** Exam results a student added themselves (John, 28 Dec): which count in the average exam grade? list: [{id, day: "2026-12-20", of, full, by, gone}]; exams: the teacher's own, [{t, of}].
+      -> {id: ''} if it counts, or why not: 'teacher' (the teacher has it too: the same total within 7 days), 'untimed' (not timed, or with notes) or 'short' (under RULES.graded marks).
+      One teacher's exam stands for one added result only: one marked at school first, then the nearest in time. */
+  function added(list, exams) {
+    var out = {}, used = {}, pairs = [];
+    list = list.filter(function (a) { return !a.gone; });
+    list.forEach(function (a) {
+      out[a.id] = !a.full ? 'untimed' : a.of < RULES.graded ? 'short' : '';
+      var d = a.day.split('-'), t = new Date(d[0], d[1] - 1, d[2], 12).getTime();
+      exams.forEach(function (e, i) { var far = Math.abs(e.t - t); if (Number(e.of) === Number(a.of) && far <= 7 * DAY) pairs.push({ a: a.id, e: i, own: a.by === 'school' ? 0 : 1, far: far }); });
+    });
+    var done = {}; pairs.sort(function (x, y) { return x.own - y.own || x.far - y.far; }).forEach(function (p) { if (done[p.a] || used[p.e]) return; done[p.a] = used[p.e] = true; out[p.a] = 'teacher'; });
+    return out;
+  }
+
+  return { added: added, DAY: DAY, DIAGNOSTIC: DIAGNOSTIC, noted: noted, passedDiagnostic: passedDiagnostic, labTest: labTest, isCheck: isCheck, STAGES: STAGES, PLAIN: PLAIN, word: word, lightMark: lightMark, reaches: reaches, mix: mix, mixOf: mixOf, stretch: stretch, RULES: RULES, dayOf: dayOf, star: star, rating: rating, flag: flag, all: all, nextSteps: nextSteps };
 })();
 if (typeof module !== 'undefined') module.exports = CosmosStars;

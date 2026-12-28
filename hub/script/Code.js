@@ -149,7 +149,7 @@ function examResults_(withParts, marks) {
   return out;
 }
 
-function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], core: [], profile: {}, set: {}, targets: [], tests: {}, learned: [], lost: {}, off: {}, flags: {}, last: 0, end: '' }; }
+function empty_() { return { ratings: {}, rated: {}, results: [], skills: [], core: [], profile: {}, set: {}, targets: [], tests: {}, learned: [], lost: {}, off: {}, flags: {}, added: {}, last: 0, end: '' }; }
 
 /** The star an old id belongs to now: S54 became part of S52. */
 function starNow_(id) { return COSMOS_JOINED[id] || id; }
@@ -164,7 +164,7 @@ function starFor_(id, student) { id = starNow_(String(id)); return COSMOS_STARS.
 function apply_(u, r) {
   var t = ms_(r[3]), what = String(r[4]), extra = {};
   if (r[12]) try { extra = JSON.parse(r[12]); } catch (e) { extra = {}; }
-  if (t > u.last && what !== 'Test date' && what !== 'Lost marks' && what !== 'Not counted' && what !== 'Come back to') u.last = t;     // noting a test, a reason or a flag isn't work
+  if (t > u.last && what !== 'Test date' && what !== 'Lost marks' && what !== 'Not counted' && what !== 'Come back to' && what !== 'Added exam') u.last = t;     // noting a test, a reason or a flag isn't work
   if (what === 'Rating') {
     list_(r[6]).forEach(function (p) {
       if (u.rated[p] > t) return;
@@ -180,6 +180,10 @@ function apply_(u, r) {
   } else if (what === 'Test date') {
     var was = u.tests[extra.test];
     if (!was || !(was.t > t)) u.tests[extra.test] = { t: t, topic: extra.topic, date: extra.date, gone: extra.gone === true };
+  } else if (what === 'Added exam') {
+    u.added = u.added || {};      // a copy made before this could be kept has none
+    var a0 = u.added[extra.exam];
+    if (!a0 || !(a0.at > t)) u.added[extra.exam] = { at: t, name: extra.name, paper: extra.paper, topic: extra.topic, day: extra.day, got: Number(r[8]), of: Number(r[9]), by: extra.by, full: extra.full === true, gone: extra.gone === true };
   } else if (what === 'Lesson') {
     u.learned.push({ id: String(r[1]), t: t, star: starNow_(String(r[5])) });
   } else if (what === 'Lost marks') {
@@ -456,6 +460,7 @@ function start_(s, u, exams, site, readOnly, plan) {
   out.student = {
     key: key_(s.email),
     name: firstName_(s.name),
+    added: true,      // tells the website that this script can keep exam results the student adds
     answers: true,      // tells the website that this script can keep written answers
     box: 2,      // tells the website that this script can keep a difficulty and a spot from the Feedback box
     cls: s.cls, route: s.route, exam: s.exam, readOnly: readOnly,
@@ -474,6 +479,7 @@ function start_(s, u, exams, site, readOnly, plan) {
   out.flags = Object.keys(u.flags).map(function (k) { var x = u.flags[k]; return { part: k, star: x.star, by: x.by, t: x.t, got: x.got, of: x.of, done: x.done, at: x.at }; });     // its being here also tells the website this script can keep them
   out.lost = Object.keys(u.lost).map(function (k) { var x = u.lost[k]; return { part: k, star: x.star, why: x.why, by: x.by, fix: x.fix, t: x.t }; });
   out.tests = Object.keys(u.tests).map(function (k) { var x = u.tests[k]; return { id: k, topic: x.topic, date: x.date, t: x.t, gone: x.gone }; });     // past ones too
+  out.added = added_(u, true);
   out.exams = exams;
   out.kept = plan;     // {t, s}: when, and the website's own text. Its being here also tells the website this script can keep one
   return out;
@@ -863,6 +869,17 @@ function row_(e, student, now) {
     row[4] = 'Test date'; row[12] = JSON.stringify(test);
     return row;
   }
+  // an exam result the student adds: one marked at school that isn't in ExamMarks, or one they marked themselves (John, 28 Dec). Changing or deleting one adds a row, so the newest wins
+  if (e.type === 'exam') {
+    var on = String(e.day), at = Date.parse(on + 'T00:00:00Z'), g = e.got, o = e.of, name = typeof e.name === 'string' ? e.name.replace(/[<>"`\u0000-\u001f\u007f]/g, '').trim().slice(0, 60) : '';
+    if (!/^ADD-[a-z0-9]{6,20}$/.test(String(e.exam)) || !name || [0, 1, 2, 3, 4, 5, 6, 7, 8].indexOf(e.topic) < 0 || ['school', 'self'].indexOf(e.by) < 0 || typeof e.full !== 'boolean') return null;
+    if (!/^20[2-9][0-9]-[0-9]{2}-[0-9]{2}$/.test(on) || !(at > 0) || new Date(at).toISOString().slice(0, 10) !== on || at > now + 86400000) return null;
+    if (typeof g !== 'number' || typeof o !== 'number' || !(o > 0 && o <= 300 && g >= 0 && g <= o) || g * 2 % 1 || o * 2 % 1) return null;
+    if (e.paper && !/^IG-PH-[12]P-[0-9]{4}(-R)?$/.test(String(e.paper))) return null;
+    row[4] = 'Added exam'; row[8] = g; row[9] = o; row[10] = 'student';
+    row[12] = JSON.stringify({ exam: String(e.exam), name: name, paper: e.paper ? String(e.paper) : '', topic: e.topic, day: on, by: e.by, full: e.full, gone: e.gone === true });
+    return row;
+  }
   if (e.type === 'result' && SKILL_KINDS.indexOf(e.kind) >= 0) {
     var sg = Number(e.got), so = Number(e.of), rung = String(e.part || '');
     if (!SKILL_ID.test(String(e.star)) || !/^[0-9]{1,2}\.[0-9]{1,2}$/.test(rung) || !(so > 0 && so <= 200) || !(sg >= 0 && sg <= so)) return null;
@@ -922,7 +939,7 @@ function api_feedbackDone(ids, done) {
 }
 
 /* The classes and one student, worked out by TeacherData.js (the same files the pages in mockups/teacher use). The page gets first names, scores and a code for each
-   student: no address, no answer, nothing they typed. All eight topics are worked out; the page shows the ones taught. */
+   student: no address, no answer, and nothing they typed but the name of an exam result they added. All eight topics are worked out; the page shows the ones taught. */
 var CLASSES = 'Classes', CLASSES_HEAD = ['Class', 'Topics taught'];      // made the first time a teacher ticks or unticks a topic
 var TOPIC_NAMES = ['Forces', 'Electricity', 'Waves', 'Energy', 'Matter', 'Magnetism', 'Radioactivity', 'Astrophysics'], EVERY = [1, 2, 3, 4, 5, 6, 7, 8];
 
@@ -962,11 +979,21 @@ function counts_(u, id, rowId) {
   return !m || !m[2] && !m[3] && (!m[1] || m[1] === 'weak' && !!rec && !rec.off);
 }
 
+/** The exam results a student added themselves, as a list. The time is noon on the day they sat it. gone: the deleted ones too, so a laptop with older work doesn't bring one back. */
+function added_(u, gone) {
+  return Object.keys(u.added || {}).map(function (k) {
+    var x = u.added[k], d = x.day.split('-');
+    return { id: k, name: x.name, paper: x.paper, topic: x.topic, day: x.day, t: new Date(d[0], d[1] - 1, d[2], 12).getTime(), got: x.got, of: x.of, by: x.by, full: x.full, gone: x.gone, at: x.at };
+  }).filter(function (x) { return gone || !x.gone; });
+}
+
 /** One student as TeacherData.js wants them. exams: every school exam with its real total, and every paper sat on the website; one that was untimed, paused or mostly blank doesn't count towards the average grade, and one set aside as not finished is left out. */
 function forTeacher_(s, name, u, rows, marks) {
   var by = {}, exams = [];
   function add(k, name, t, m, counts) { var e = by[k]; if (!e) exams.push(e = by[k] = { name: name, t: t, got: 0, of: 0, counts: counts }); e.got += m.got; e.of += m.of; }
   marks.forEach(function (m) { add('exam ' + m.id, m.name, m.t, m, true); });
+  var own = added_(u), why = CosmosStars.added(own, exams.slice());      // against the teacher's own exams only
+  own.forEach(function (x) { add('added ' + x.id, x.name + ' (added by the student, ' + (x.by === 'school' ? 'marked at school' : 'self-marked') + ')', x.t, x, why[x.id] === ''); });
   var paper2 = /-2P-/, two = s.route === '4SD0';      // Double Award: their website leaves out Paper 2P questions (mockups/student/state.js), so this does too
   var results = u.results.filter(function (r) { return !aside_(u, r); }).filter(function (r) { return !two || r.kind === 'Topic review' || !paper2.test(r.part || ''); }).map(function (r) {
     if (r.kind !== 'Topic review') return r;

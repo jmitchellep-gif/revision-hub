@@ -166,6 +166,11 @@
       });
       Object.keys(before).forEach(function (i) { if (!still[i] && before[i].date >= dayName(t)) ev.push({ id: uid(), t: t, type: 'test', test: i, topic: before[i].topic, date: before[i].date, gone: true }); });
       v = JSON.stringify(now.filter(function (x) { return !x.gone; }));
+    } else if (k === 'lk-added') {
+      // exam results the student adds: [{id: "ADD-...", name, paper, topic, day: "2026-12-20", got, of, by: 'school' or 'self', full, gone}]. One left out isn't deleted: that is gone: true. A script too old to keep them leaves them for this visit
+      var x0 = {}, exam = function (x) { return { exam: String(x.id), name: String(x.name || '').replace(/'/g, '\u2019').replace(/[<>"`]/g, '').trim().slice(0, 60), paper: x.paper || '', topic: Number(x.topic) || 0, day: String(x.day), got: Number(x.got), of: Number(x.of), by: x.by === 'school' ? 'school' : 'self', full: x.full === true, gone: x.gone === true }; };
+      parse(old, []).forEach(function (x) { x0[x.id] = JSON.stringify(exam(x)); });
+      if (canAdd()) parse(v, []).forEach(function (x) { if (x0[x.id] !== JSON.stringify(exam(x)) && (x0[x.id] || !x.gone)) ev.push(Object.assign({ id: uid(), t: t, type: 'exam' }, exam(x))); });
     } else if (k === 'lk-feedback') {
       // from the Feedback box (feedback.js). Only the queue keeps it, until the Sheet has it
       parse(v, []).forEach(function (x) {
@@ -191,6 +196,8 @@
   function countable(id, sit, rec) { var m = /^TEST-.*?(?:-(weak|redo|challenge))?(-long|-calc)?(-notes)?$/.exec(id); return !m || !m[2] && !m[3] && (!m[1] || m[1] === 'weak' && !!rec[sit]); }
   /** Can papers be set aside? Not with a script too old to keep it, or while looking at a real student. */
   function setsAside() { var m = meta(); return !!m && !!m.aside && !m.student.readOnly; }
+  /** Can the student add an exam result of their own? Not with a script too old to keep it, or while looking at a real student. */
+  function canAdd() { var m = meta(); return !!m && !!m.student.added && !m.student.readOnly; }
   /** Move a sitting's rows out of the lists of results, or back, so that no page has to leave them out itself. False if there are none that can move. */
   function setAside(sit, off) {
     var far = raw.json('hub:lk-set-aside', []), moved = [], is = function (r) { return sitting(r) === sit && flagged(r); }, not = function (r) { return !is(r); };
@@ -349,7 +356,8 @@
       learned: (Array.isArray(d.learned) ? d.learned : []).map(function (x) { return { id: txt(x.id), star: starNow(txt(x.star)), t: Number(x.t) }; }).filter(function (x) { return /^[SK]\d+$/.test(x.star) && x.t > 0; }),
       lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), by: x.by === 'site' ? 'site' : 'student', fix: txt(x.fix), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
       flags: Array.isArray(d.flags) ? d.flags.map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), by: x.by === 'site' ? 'site' : 'student', t: Number(x.t) || 0, got: x.got == null ? null : Number(x.got), of: x.of == null ? null : Number(x.of), done: Number(x.done) || null, at: Number(x.at) || 0 }; }).filter(function (x) { return x.part; }) : null,
-      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, box: Number(s.box) || undefined, answers: s.answers === true || undefined, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false, examYear: s.examYear === undefined ? undefined : examYear(s.examYear) } };      // undefined: a script too old to keep it, so the student isn't asked each time
+      added: (Array.isArray(d.added) ? d.added : []).map(function (x) { return { id: txt(x.id), name: txt(x.name), paper: txt(x.paper), topic: Number(x.topic) || 0, day: txt(x.day), got: Number(x.got), of: Number(x.of), by: x.by === 'school' ? 'school' : 'self', full: x.full === true, gone: x.gone === true, at: Number(x.at) || 0 }; }).filter(function (x) { return x.id && /^\d{4}-\d{2}-\d{2}$/.test(x.day) && x.of > 0; }),
+      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, box: Number(s.box) || undefined, answers: s.answers === true || undefined, added: s.added === true || undefined, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false, examYear: s.examYear === undefined ? undefined : examYear(s.examYear) } };      // undefined: a script too old to keep it, so the student isn't asked each time
   }
 
   function begin(d, origin) {
@@ -376,6 +384,7 @@
     var rate = d.ratings, res = d.results.concat(d.aside), off = d.off || {}, skills = (d.skills || []).slice(), core = d.core.slice(), st = d.student, have = {}, tests = {};
     d.tests.forEach(function (x) { tests[x.id] = x; });
     var lost = {}, flags = {}; d.lost.forEach(function (x) { lost[x.part] = x; }); (d.flags || []).forEach(function (x) { flags[x.part] = x; });
+    var own = {}; d.added.forEach(function (x) { own[x.id] = x; });
     var learned = d.learned.slice(); learned.forEach(function (x) { have[x.id] = 1; });
     res.concat(skills, core).forEach(function (r) { have[r.id] = 1; });
     list('queue').forEach(function (e) {           // work not yet in the Sheet still counts on this screen, unless the Sheet has newer
@@ -386,6 +395,7 @@
       else if (e.type === 'lost') (e.list || []).forEach(function (x) { if (!lost[x.part] || !(lost[x.part].t > e.t)) lost[x.part] = { part: x.part, star: starNow(x.star), why: x.why, by: x.by, fix: x.fix, t: e.t }; });
       else if (e.type === 'off') { if (!off[e.sit] || !(off[e.sit].t > e.t)) off[e.sit] = { t: e.t, off: e.off === true }; }
       else if (e.type === 'test') { if (!tests[e.test] || !(tests[e.test].t > e.t)) tests[e.test] = { id: e.test, topic: e.topic, date: e.date, t: e.t, gone: e.gone === true }; }
+      else if (e.type === 'exam') { if (!own[e.exam] || !(own[e.exam].at > e.t)) own[e.exam] = Object.assign({}, e, { id: e.exam, at: e.t }); }
       else if (e.type === 'profile') ['target', 'extra', 'extraPct', 'story', 'examYear'].forEach(function (k) { if (e[k] !== undefined && !(d.set[k] > e.t)) st[k] = e[k]; });
     });
     var isOff = function (r) { var s = sitting(r); return !!s && flagged(r) && !!off[s] && off[s].off; }, every = res, not = {}, rec = {};
@@ -405,6 +415,7 @@
     if (core.length) raw.set('hub:lk-skills-results', JSON.stringify(skills.concat(core).sort(function (a, b) { return a.t - b.t; })));
     raw.set('hub:lk-learned', JSON.stringify(learned.sort(function (a, b) { return a.t - b.t; })));
     if (d.flags) raw.set('hub:lk-flags', JSON.stringify(Object.keys(flags).map(function (p) { var x = flags[p]; return { part: p, star: x.star, by: x.by, t: x.t, who: 'hub', got: x.got, of: x.of, done: x.done }; })));
+    raw.set('hub:lk-added', JSON.stringify(Object.keys(own).sort().map(function (k) { var x = own[k]; return { id: k, who: 'hub', name: x.name, paper: x.paper, topic: x.topic, day: x.day, got: x.got, of: x.of, by: x.by, full: x.full, gone: x.gone }; })));
     raw.set('hub:lk-lost', JSON.stringify(Object.keys(lost).map(function (p) { lost[p].who = 'hub'; return lost[p]; })));
     raw.set('hub:lk-tests', JSON.stringify(Object.keys(tests).filter(function (i) { return !tests[i].gone; }).map(function (i) { return { id: i, topic: tests[i].topic, date: tests[i].date }; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })));
     raw.set('hub:lk-rate5', JSON.stringify(rate));
@@ -554,7 +565,7 @@
     return { WHO: who, ORDER: [], build: function () { return null; } };
   } });
 
-  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, answers: answers, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, canStory: canStory, storyOn: storyOn, setStory: setStory, facts: facts, note: note, json: function (k, d) { return raw.json('hub:' + k, d); }, top: window === top_, home: FRAME, warm: warm, readOnly: !!(meta() && meta().student.readOnly), status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
+  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, answers: answers, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, canAdd: canAdd, canStory: canStory, storyOn: storyOn, setStory: setStory, facts: facts, note: note, json: function (k, d) { return raw.json('hub:' + k, d); }, top: window === top_, home: FRAME, warm: warm, readOnly: !!(meta() && meta().student.readOnly), status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
   if (STORY.test(location.pathname)) document.write((window.LK_STARS_ALL ? '' : '<script src="' + HERE + 'stars.js"><\/script>') + '<script src="' + HERE + 'skill-stars.js"><\/script><script src="' + HERE + 'rocket-parts.js"><\/script>');
   if (!JOINED) document.write('<script src="' + HERE + 'star-rules.js"><\/script><script>COSMOS_HUB.boot()<\/script>');
 })();

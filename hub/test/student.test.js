@@ -57,6 +57,13 @@ const { chromium } = require('playwright'), assert = require('assert'), { outer,
   r = await step('lesson', () => ev(() => { Stu.mine.learned.S55 = Date.now(); Stu.save(); Stu.save(); }), 1); assert.deepEqual([r[0].what, r[0].star], ['Lesson', 'S55']);
   await wipe(); await again(); assert.ok(await ev(() => Stu.mine.learned.S55 > 0)); await step('saving again', () => ev(() => Stu.save()), 0); ok('a finished lesson is saved once and comes back');
 
+  /* an exam result the student adds: each change is a row, a deleted one stays deleted, and a script too old to keep them is sent none */
+  const add = l => ev(l => localStorage.setItem('lk-added', JSON.stringify(l)), l), added = () => ev(() => JSON.parse(localStorage.getItem('lk-added')).filter(x => !x.gone).map(x => [x.id, x.name, x.day, x.got, x.of, x.by, x.full])), mock = { id: 'ADD-abcdef1', who: 'hub', name: "Year 10's mock", paper: '', topic: 0, day: '2026-11-20', got: 41, of: 70, by: 'school', full: true, made: Date.now() }, other = { ...mock, id: 'ADD-abcdef2', name: 'Jun 2019 Paper 1P', paper: 'IG-PH-1P-1906', by: 'self' };
+  assert.equal(await ev(() => COSMOS_HUB.canAdd()), true); r = await step('two exam results added', () => add([mock, other]), 2); assert.deepEqual([r[0].what, r[0].got, r[0].of], ['Added exam', 41, 70]);
+  await wipe(); await again(); assert.deepEqual(await added(), [['ADD-abcdef1', 'Year 10\u2019s mock', '2026-11-20', 41, 70, 'school', true], ['ADD-abcdef2', 'Jun 2019 Paper 1P', '2026-11-20', 41, 70, 'self', true]]);
+  await step('one changed, one deleted', () => ev(() => { const l = JSON.parse(localStorage.getItem('lk-added')); l[0].got = 45; l[1].gone = true; localStorage.setItem('lk-added', JSON.stringify(l)); }), 2); await wipe(); await again(); assert.deepEqual((await added()).map(x => x[3]), [45]);
+  await ev(() => { const m = JSON.parse(sessionStorage.getItem('hub:meta')); delete m.student.added; sessionStorage.setItem('hub:meta', JSON.stringify(m)); }); await step('an older script', () => add([{ ...mock, got: 1 }]), 0); assert.equal(await ev(() => COSMOS_HUB.canAdd()), false); await wipe(); await again(); assert.deepEqual((await added()).map(x => x[3]), [45]); ok('exam results a student adds are saved, changed and deleted, and come back');
+
   /* a test: added, changed and deleted in its own pop-up */
   const day = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10), dates = () => ev(() => Stu.tests().map(x => [x.topic, x.date]));
   r = await step('test date', async () => { await ev(() => TestPlan.open()); await f().selectOption('[data-t=topic]', '7'); await f().fill('#td', day(12)); await f().click('[data-test=save]'); }, 1); assert.equal(r[0].what, 'Test date');
