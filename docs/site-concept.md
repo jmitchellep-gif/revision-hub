@@ -205,11 +205,11 @@ Story mode starts on. New students are offered the option to turn it off, and th
 - No leaderboards, and no comparison with other students.
 - Students can always see what each reward needs.
 
-**The rewards** (John, 25 Dec): four sets of 8, plus a quote for each of the 8 big moments.
+**The rewards** (John, 25 Dec): four sets of 8, plus a quote for each of the 8 big moments. On 28 Dec John added a ninth artefact for the core skills, the silicon-28 sphere.
 
 | Set | What it marks | How it's earned | What the student gets |
 | --- | --- | --- | --- |
-| **Artefacts** | Starting a topic | The topic's first star is lit | A famous object, such as Marie Curie's notebook. Its light grows as more of the topic's stars reach Main-sequence |
+| **Artefacts** | Starting a topic, or the core skills | The topic's first star is lit; for the core skills, the first core skill star (ours) | A famous object, such as Marie Curie's notebook. Its light grows as more of the topic's stars reach Main-sequence |
 | **Space images** | Finishing a topic | Every star in the topic is lit | A famous space photograph, each further from home |
 | **Books** | Mastering a topic | Every star in the topic is Main-sequence | A real book that opens at a passage chosen to make them want to read it |
 | **Rocketry** | Core skills | Finishing, then mastering, each of the 4 core skills | A card from the history of rockets, Goddard to Artemis II |
@@ -243,7 +243,7 @@ Checked against the live site on Sat 26 Dec 2026. Every student on it is made up
 | Exams | All 1,974 released question parts, whole past papers to sit or print, Make a test, and one ready-made topic paper (Radioactivity) |
 | Revise for a test, Covered in school, three ways to leave a quiz, reasons for lost marks | Built |
 | Story mode: opening, rocket, launch, shutters, Collection | Built and playable. The rocket's parts are earned by doing the real tasks |
-| Rewards | All 8 artefacts have a page, all 8 books open at John's chosen passages, and the Collection has its five shelves. The 16 space and rocketry cards are a plain first draft |
+| Rewards | All 9 artefacts have a page, all 8 books open at John's chosen passages, and the Collection has its five shelves. The 16 space and rocketry cards are a plain first draft |
 
 **Built, but not what this page describes yet**
 

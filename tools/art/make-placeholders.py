@@ -334,6 +334,12 @@ def main():
     pc.ellipse(w / 2, 215, 100, 100)
     pc.line([(w / 2, 215), (w / 2 + 60, 160)])
     pc.save("artefacts/depth-gauge.png", at=lab)
+    pc = Pic(w, h, bg=BLACK, line_px=3)          # core skills: the silicon-28 sphere, a plain circle on a small stand
+    pc.ellipse(w / 2, 200, 110, 110)
+    pc.line([(w / 2 - 50, 330), (w / 2 + 50, 330)])
+    pc.line([(w / 2 - 24, 330), (w / 2 - 14, 306)])
+    pc.line([(w / 2 + 24, 330), (w / 2 + 14, 306)])
+    pc.save("artefacts/silicon-sphere.png", at=lab)
 
 
 if __name__ == "__main__":

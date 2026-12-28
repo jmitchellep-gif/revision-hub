@@ -6,7 +6,8 @@ Settled by John on Fri 25 Dec 2026, replacing draft 3 (22 Dec). Marked **John** 
 
 | Reward | Earned by | Who |
 | --- | --- | --- |
-| 8 artefacts | A topic's first star lit ("when they kind of complete their first star on that topic") | John |
+| 9 artefacts | A topic's first star lit ("when they kind of complete their first star on that topic") | John |
+| (the ninth, for the core skills) | The first core skill star lit | John asked for a core plinth and chose the silicon-28 sphere (28 Dec); the trigger is ours |
 | 8 space images | A topic finished: every star in it lit (Igniting or better) | John (agreed the proposal) |
 | 8 books | A topic mastered: every star in it at Main-sequence. No extra tracking: a 9 or 10 out of 10 is already what makes a star Main-sequence | John (agreed the proposal) |
 | 8 rocketry cards | Finishing, then mastering, each of the 4 core skills (every star in the skill lit, then every star Main-sequence) | John (agreed the proposal) |
@@ -15,7 +16,7 @@ Settled by John on Fri 25 Dec 2026, replacing draft 3 (22 Dec). Marked **John** 
 - **Order (ours):** space images and rocketry cards come in a fixed order, whichever topic or skill earns them, so the photos travel further from home and the rocketry cards run in date order. Books already work this way.
 - **Fading (ours, as before):** a star that has reached a stage keeps counting after it fades, so nothing earned is taken back.
 - **Double Award:** students only need the stars on their own course.
-- **Demo students (ours):** they hold core skills as levels 0 to 3; level 2 counts as the skill finished and level 3 as mastered. Since the story students changed on 25 Dec: Maya has 8 artefacts, 7 space images, 5 books and 7 rocketry cards; Chloe (was Priya) 5, 4, 0 and 1; Leo 4, 2, 0 and 1; Sam none.
+- **Demo students (ours):** they hold core skills as levels 0 to 3; level 2 counts as the skill finished and level 3 as mastered. Since the story students changed on 25 Dec: Maya has 9 artefacts, 7 space images, 5 books and 7 rocketry cards; Chloe (was Priya) 6, 4, 0 and 1; Leo 5, 2, 0 and 1 (each counts the core skills artefact, as they have a core skill started); Sam none.
 - **Dropped (John rejected them, 25 Dec):** the eight exam and review benchmarks for quotes (first fading star back, 1-week and 1-month reviews, first topic review, full marks on a 6-mark question, first full paper, beating your own paper mark, correcting every lost mark). Exam practice and reviews earn no card; grades and bright stars show that progress instead (ours).
 - **Gone:** the picture card for every 3 lit stars on the old Collection shelf.
 
@@ -46,9 +47,9 @@ Each big moment leaves something behind for good (John: "something should stay")
 - **Videos (John):** the launch and the doors opening can be skipped at the time and watched again later. The launch shows leaving Earth and then the solar system, then the Pale Blue Dot quote card, which is itself playable: a faint scene with Sagan's voice. "Finish the rocket and launch for the demo" builds the replay and the playable card.
 - **Where the quotes are kept (ours, for ChatGPT to design):** engraved on the ship's deck, and on a Moments shelf in the Collection with "Watch again" for each moment reached.
 
-## Artefacts (8)
+## Artefacts (9)
 
-1 Forces: Apollo 15 hammer. 2 Electricity: Tesla coil. 3 Waves: Galileo's telescope. 4 Energy: Parker heat shield. 5 Matter: Trieste depth gauge. 6 Magnetism: lodestone compass. 7 Radioactivity: Curie notebook. 8 Astrophysics: Golden Record. All built (`artefact.html`).
+1 Forces: Apollo 15 hammer. 2 Electricity: Tesla coil. 3 Waves: Galileo's telescope. 4 Energy: Parker heat shield. 5 Matter: Trieste depth gauge. 6 Magnetism: lodestone compass. 7 Radioactivity: Curie notebook. 8 Astrophysics: Golden Record. 9 Core skills (John, 28 Dec): the silicon-28 sphere AVO28-S5 from the Avogadro project, with a placeholder picture until ChatGPT's is approved. All built (`artefact.html`). The core's plinth sits in the middle of the row, the same size as the others (John, 28 Dec), and clicking any plinth opens its topic (John).
 
 ## Books (8)
 
@@ -117,7 +118,7 @@ The most famous space photos mixed with the newest (John, 22 Dec), none repeated
 
 ## Where they're kept (John, 22 Dec; the Moments shelf is ours, 25 Dec)
 
-All rewards live in one Collection that students can open at any time: artefacts, space images, books and rocketry, 8 slots each, plus the 8 moments. An empty slot says in a few plain words what earns it (`need` in `rewards.js`), for example "Light your first Forces star" or "Light every star in 3 topics". The Collection is drawn by "Finish the rocket and launch for the demo" (`home-7.html`); this strand supplies the slots.
+All rewards live in one Collection that students can open at any time: 9 artefacts, and space images, books and rocketry with 8 slots each, plus the 8 moments. An empty slot says in a few plain words what earns it (`need` in `rewards.js`), for example "Light your first Forces star" or "Light every star in 3 topics". The Collection is drawn by "Finish the rocket and launch for the demo" (`home-7.html`); this strand supplies the slots.
 
 ## Still to settle
 

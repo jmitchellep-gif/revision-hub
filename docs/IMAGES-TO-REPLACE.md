@@ -22,7 +22,7 @@ John, 26 Dec: put in placeholder pictures where final art is missing, "very obvi
 | `img/rocket/l1-pad-dusk.jpg`, `l2-ready.jpg`, `l3-liftoff.jpg`, `l4-staging.jpg`, `l5-booster-landing.jpg`, `l7-to-the-galaxy.jpg` | Launch sequence, "Rocket built" moment and its card, story Home before launch | ChatGPT's launch stills |
 | `img/observatory-room.png` | Home after launch (`home-7.html?launched=1`); the window stays see-through | ChatGPT's deck (`home/deck-open.jpg`, `deck-closed.jpg`) |
 | `img/moments/first-star.jpg`, `core.jpg`, `all-lit.jpg`, `all-main.jpg` | Big moments (`moment.html?m=...`), and the all-main card | ChatGPT's moment scenes (the real galaxy photos they used are kept for other pages) |
-| `img/artefacts/hammer-feather.png`, `galileo-telescope.png`, `depth-gauge.png` | Artefact close-up and plinths | ChatGPT's corrected artefacts (set 3) |
+| `img/artefacts/hammer-feather.png`, `galileo-telescope.png`, `depth-gauge.png`, `silicon-sphere.png` | Artefact close-up and plinths | ChatGPT's corrected artefacts (set 3), and the new silicon sphere |
 
 Left as they are on purpose: the labs (a "Placeholder pictures" tag in the top bar, `sims/core/placeholder.js`, labs thread, 26 Dec), the Radioactivity Lab, real photos, finished ChatGPT art, exam pictures, Earth at night on the story Home (`home/earth-night-v1.jpg`), and rocketry card 4 (needs a real photo or John's choice; rewards thread).
 
@@ -37,7 +37,7 @@ ChatGPT is drafting images from this list and John chooses (22 Dec). It has crea
 
 ### Plinth artefacts (`mockups/lightkeeper/img/artefacts/`, shown in `artefact.html` and on the Home plinths)
 
-All 8: object alone on a **pure black background** (the page blends black away), centred, lit from above, realistic museum-object photo style, matching the current set. Current files are 418 × 471 px but the close-up shows them up to 600 px wide, so the finals need **at least 1,250 × 1,410 px** (same shape). No labels, captions or text on the object.
+All 9: object alone on a **pure black background** (the page blends black away), centred, lit from above, realistic museum-object photo style, matching the current set. Current files are 418 × 471 px but the close-up shows them up to 600 px wide, so the finals need **at least 1,250 × 1,410 px** (same shape). No labels, captions or text on the object.
 
 | File | Must show | Facts it must get right | Change from the current image |
 | --- | --- | --- | --- |
@@ -48,6 +48,7 @@ All 8: object alone on a **pure black background** (the page blends black away),
 | `heat-shield.png` | Parker Solar Probe's heat shield, one face scorched | Carbon-foam core between carbon plates; Sun-facing side painted white | No change to what it shows; a larger version only |
 | `depth-gauge.png` | Trieste's brass pressure/depth gauge | The dial must not contradict the dive: it read 37,800 feet at the bottom | Current dial runs 0 to 5,000: use an unnumbered dial, or one reaching 40,000 feet |
 | `lodestone-compass.png` | A lodestone and an old brass compass | Lodestone is a dark, rough, naturally magnetic rock | No change to what it shows; a larger version only |
+| `silicon-sphere.png` (new 28 Dec, placeholder outline now) | The Avogadro project's silicon-28 sphere AVO28-S5, the core skills artefact | A plain, mirror-polished grey ball of single-crystal silicon, about 94 mm across (fits in a hand), perfectly round, with no markings or text. Silicon is dark grey and shiny like metal, not clear like glass. It is usually shown resting on a small three-point holder | New: none yet |
 | `golden-record.png` | Gold record half out of its engraved cover | 12-inch gold-plated copper disc; cover engraved with playing instructions | No change to what it shows; a larger version only |
 
 ### Quote cards (`mockups/lightkeeper/quote-cards.html`)
