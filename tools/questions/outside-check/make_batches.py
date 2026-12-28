@@ -1,6 +1,6 @@
 """Write every text-only question (bank, labs' own, core) as Markdown batches for outside checking."""
 # Steps: start a server on mockups/lightkeeper (port 8765), run node tools/questions/outside-check/extract.js (labs and core, writes /tmp/qx/live.json), then python3 tools/questions/outside-check/make_batches.py.
-import json, glob, re, random, os, collections, zipfile, shutil
+import json, glob, re, random, os, sys, collections, zipfile, shutil
 ROOT = "/home/user/revision-hub"; OUT = "/mnt/project-files/question-check/"
 _t = open(ROOT + "/mockups/lightkeeper/stars.js").read(); _t = _t[_t.index("["):]
 STARS = {s["id"]: s for s in json.JSONDecoder().raw_decode(_t)[0]}
@@ -269,9 +269,22 @@ for tp in range(1, 9):
     gs = [[("lab", x) for x in labs[tp][s]] for s in labs[tp]]
     cs = chunks(gs); n = len(cs)
     for i, c in enumerate(cs): batches.append(("%s lab %d of %d" % (TOPIC[tp], i + 1, n), "%d-%s-lab-%02d" % (tp, TOPIC[tp].lower(), i + 1), c))
+# --extra: add batches only for core questions not yet in answer-key.json, leaving every existing file as it is
+EXTRA = "--extra" in sys.argv
+if EXTRA:
+    OLDKEY = json.load(open(OUT + "answer-key.json"))
+    for k in core: core[k] = [x for x in core[k] if x[0]["code"] not in OLDKEY]
+    # --expand=CODE,CODE: a question shown above as one of many versions is listed version by version (codes CODE.vN)
+    EXP = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--expand=")), [])
+    for base in EXP:
+        rs = groups[base]; assert len(rs) > 6, base
+        for j, r in enumerate(rs): core[r["skill"]].append((dict(r, code="%s.v%d" % (base, j + 1)), 1))
+    batches = []
 gs = [[("core", x) for x in core[k]] for k in ["Calculations", "Data and graphs", "Practical skills", "Exam technique"]]
 cs = chunks(gs); n = len(cs)
-for i, c in enumerate(cs): batches.append(("Core skills %d of %d" % (i + 1, n), "9-core-skills-%02d" % (i + 1), c))
+for i, c in enumerate(cs):
+    if EXTRA: batches.append(("Core skills, extra %d of %d" % (i + 1, n), "9-core-skills-extra-%02d" % (i + 1), c))
+    else: batches.append(("Core skills %d of %d" % (i + 1, n), "9-core-skills-%02d" % (i + 1), c))
 
 def render(kind, x, ans):
     CUR.clear(); t = _render(kind, x, ans)
@@ -284,6 +297,7 @@ def _render(kind, x, ans):
     if kind == "lab": return lab_entry(x[0], ans, x[1])
     return core_entry(x[0], ans, x[1])
 for sub in ("with-answers", "without-answers"):
+    if EXTRA: break
     if os.path.isdir(OUT + sub): shutil.rmtree(OUT + sub)
     os.makedirs(OUT + sub)
 os.makedirs(OUT + "replies", exist_ok=True)
@@ -294,10 +308,19 @@ for name, slug, items in batches:
         body = "\n\n---\n\n".join(render(k, x, ans) for k, x in items)
         open(OUT + sub + "/" + slug + ".md", "w").write((P % (intro, RULES)) + "\n---\n\n# Questions\n\n" + body + "\n")
     rows.append((name, slug, len(items)))
+if EXTRA:
+    assert not set(KEY) & set(OLDKEY); OLDKEY.update(KEY); KEY = OLDKEY
 json.dump(KEY, open(OUT + "answer-key.json", "w"), ensure_ascii=False)
 for sub in ("with-answers", "without-answers"):
     with zipfile.ZipFile(OUT + "question-check-" + sub + ".zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(os.listdir(OUT + sub)): z.write(OUT + sub + "/" + f, sub + "/" + f)
+if EXTRA:
+    ck = open(OUT + "checklist.md").read().rstrip("\n").split("\n")
+    t = next(j for j, l in enumerate(ck) if l.startswith("**") and "questions in" in l)
+    m = re.match(r"\*\*(\d+) questions in (\d+) batches", ck[t])
+    ck[t] = "**%d questions in %d batches.**" % (int(m.group(1)) + sum(r[2] for r in rows), int(m.group(2)) + len(rows))
+    ck[t - 1:t - 1] = ["| %s | %s.md | %d | | |" % r for r in rows]
+    open(OUT + "checklist.md", "w").write("\n".join(ck) + "\n"); print(rows); sys.exit()
 ck = ["# Question check: batches", "",
       "Each batch has two files with the same name. The checking prompt is at the top of each file, so upload the file on its own.", "",
       "1. **Pass 1:** upload the file from without-answers. The checker answers every question blind.",
