@@ -12,9 +12,14 @@ different numbers. Small changes only, nothing that changes the meaning, and onl
     "ms":       ["full mark scheme lines for these numbers"],
     "working":  ["formula", "substitute", "rearrange", "answer with unit"],
     "accepted": [...],                    replaces the part's "accepted" list (present whenever that list holds a number)
-    "er_comment": "..."                   optional: replaces er.comment where the examiners quote a changed number
+    "er_comment": "...",                  replaces er.comment where the examiners quote a changed number (the same mistake, recalculated)
+    "rejected": [...]                     optional: replaces the part's "rejected" list
 } ] } }
 ```
+
+On a new-number version the page uses the version's own accepted, rejected and er_comment. Where a version has no
+"rejected", the part's rejected list is not shown (it may quote the old numbers); the same for er.errors lines
+that hold a number. Parts listed together in a generator (shared stem numbers) use the same version number.
 
 The page shows the versions in order and wraps round; the first mark stays on record.
 Real isotopes keep their real half-lives. Left out: parts whose numbers are fixed by real nuclei (balancing
