@@ -1,0 +1,149 @@
+# 6 Magnetism and electromagnetism
+
+The transformer question (6.2) is the finished example, in its own file.
+
+## 6.1 | 1P-2506-Q5 | June 2025, Paper 1P, Question 5 | The motor effect | The motor effect
+Q> The diagram shows a simple direct current (d.c.) electric motor.
+Q>
+Q> *(Diagram: a coil between the poles of two magnets. The ends of the coil connect to a split-ring commutator, which touches two brushes. The brushes are connected to a d.c. supply.)*
+Q>
+Q> Explain why the coil turns continuously when the motor is connected to a direct current supply. You should refer to the brushes and the split-ring commutator in your answer.
+RULE> Any six from these seven.
+CAPS> total=6
+1. current/coil has magnetic field (allow coil becomes an electromagnet, allow electromagnetic field)
+2. interaction between (magnetic) fields (allow (magnetic) fields overlap, ignore cutting of field, ignore current interacting with field)
+3. (produces a) force on coil
+4. brushes allow (sliding) contact between split ring/commutator/coil and (connecting) wires (allow idea that brushes allow the coil to spin without tangling wires, allow idea that brushes prevent circuit being broken / allow a current to always flow)
+5. split ring/commutator reverses the direction of the current (in the coil) (allow idea of swapping negative and positive charges / terminals)
+6. (which) reverses the direction of the force on (each side of) the coil
+7. current/force is reversed every half turn (when coil is vertical)
+ER> Many said that the current "changes" and not that it is reversed. Some explained a generator and not a motor.
+@ A 1 | This explains a generator. In a motor, a current goes in and a force comes out.
+- {x1:The power supply gives the coil a direct current.}
+- {x2:The coil cuts the magnetic field lines, which induces a voltage in the coil.}
+- {3:There is a force on the coil}, so it turns.
+- {x4:The brushes are made of carbon and they stay still.}
+- {x5:The split-ring commutator is needed because the motor uses direct current.}
+- The coil has momentum, so it carries on turning.
+- 1, no. It never says that the current in the coil has a **magnetic field**.
+- 2, no. "Cutting" the field is ignored. "The coil's field **interacts with the field of the magnets**" would score.
+- 4, no. It has to say what they do. "The brushes **keep the split ring connected to the supply**" would score.
+- 5, no. It has to say what it does. "The commutator **reverses the direction of the current** in the coil" would score.
+- 6, no. It never says that the force reverses.
+- 7, no. It never says that this happens every half turn.
+@ B 6 | The full chain, with both reversals: the current, and then the force.
+- When there is a current in the coil, {1:the coil has a magnetic field around it}.
+- {2:This field interacts with the field of the permanent magnets.}
+- {3:This produces a force on each side of the coil}, one side up and the other side down, so the coil turns.
+- {4:The brushes keep sliding contact with the split ring as it turns}, so the coil stays connected to the supply without the wires twisting.
+- {7:Every half turn, when the coil is vertical}, {5:the split-ring commutator reverses the direction of the current in the coil}.
+- {6:This reverses the direction of the force on each side of the coil}, so the coil keeps turning the same way.
+@ C 3 | "Changes" isn't enough. The current could change by getting bigger. It has to be reversed.
+{1:The current in the coil gives the coil its own magnetic field.} {2:The magnetic field of the coil interacts with the magnetic field of the permanent magnets.} {x3:This makes the coil start to spin.} {4:The brushes keep the split ring connected to the power supply while it is spinning.} {x5:The split-ring commutator changes the current in the coil so that it doesn't stop.} This means that the coil turns continuously in the same direction.
+- 3, no. It never mentions a force. "This **produces a force on the coil**, so it spins" would score.
+- 5, no. Change it to "**reverses the direction of** the current".
+- 6, no. It never says that the force reverses.
+- 7, no. It never says that this happens every half turn.
+PERFECT>
+- The current in the coil produces a magnetic field around the coil. (1)
+- This field interacts with the field of the permanent magnets. (2)
+- This produces a force on each side of the coil, one up and one down, so the coil turns. (3)
+- The brushes keep contact with the split ring as it turns, so there is always a connection to the supply. (4)
+- The split-ring commutator reverses the direction of the current in the coil. (5)
+- It does this every half turn, when the coil is vertical. (7)
+- This reverses the direction of the force on each side of the coil, so the coil keeps turning the same way. (6)
+
+## 6.3 | 1P-2111-Q7 | November 2021, Paper 1P, Question 7 | The motor effect | The motor effect
+Q> The diagram shows the construction of a simple loudspeaker.
+Q>
+Q> *(Diagram: a coil of wire on a paper tube, between the poles of a magnet. The tube is attached to the loudspeaker cone. The coil is connected to an a.c. power supply.)*
+Q>
+Q> A coil of wire is wrapped around a paper tube attached to the loudspeaker cone.
+Q>
+Q> When there is an alternating current (a.c.) in the coil, the cone moves.
+Q>
+Q> Explain how the loudspeaker produces a sound wave.
+RULE> Any five from these seven.
+CAPS> total=5
+1. current in coil produces magnetic field (allow coil is magnetised / becomes an electromagnet)
+2. direction of this magnetic field is (continuously) changing
+3. field of coil interacts with field of magnet
+4. producing a force on coil/wire
+5. direction of the force changes
+6. cone/coil/wire vibrates (allow cone moves in and out / backwards and forwards)
+7. air particles (next to the cone) are made to vibrate
+ER> Most got some marks but missed steps. Some explained electromagnetic induction and not the motor effect.
+@ A 3 | The start is excellent. Then it jumps to the sound and misses the cone and the air.
+- {1:The current in the coil produces a magnetic field.}
+- {3:This field interacts with the field of the magnet.}
+- {4:This produces a force on the coil.}
+- {x5:The current in the coil is a.c.}
+- {x7:So you can hear a sound.}
+- 2, no. It never says that the direction of the field changes.
+- 5, no. The question already says it is a.c. Add "so **the force keeps changing direction**".
+- 6, no. "**The cone vibrates**" would score.
+- 7, no. It has to say how. "The cone **makes the air next to it vibrate**" would score.
+@ B 2 | A lot about loudspeakers, not much about how this one works. The two marks are hidden in the middle.
+Loudspeakers are used in phones, televisions and headphones, and without them we couldn't listen to music. The sound starts off as an electrical signal, which goes along the wires to the coil. {1:The coil turns into an electromagnet} when there is a current in it. If you turn the volume up then the current is bigger, so the sound is louder. High notes have a higher frequency than low notes. {6:The cone moves backwards and forwards} and {x7:this makes the music that you hear}. The cone is made of paper so that it is light. {x3:If there wasn't a magnet, there wouldn't be any sound.}
+- 2, no. It never says that the direction of the field changes.
+- 3, no. It doesn't say what the magnet does. "**The coil's field interacts with the magnet's field**" would score.
+- 4 and 5, no. It never mentions a force.
+- 7, no. Add "by **making the air vibrate**".
+@ C 5 | From the current to the air in four sentences.
+{1:The current in the coil produces a magnetic field}, which {3:interacts with the field of the magnet}. {4:This produces a force on the coil.} The current is alternating, so {5:the force keeps changing direction} and {6:the cone vibrates}. {7:The cone makes the air next to it vibrate}, and this is the sound wave.
+- 2, no. It never says that the direction of the magnetic field changes. It didn't need this mark.
+PERFECT>
+- The current in the coil produces a magnetic field around the coil. (1)
+- The current is alternating, so the direction of this field keeps changing. (2)
+- The coil's field interacts with the field of the magnet. (3)
+- This produces a force on the coil. (4)
+- The direction of the force keeps changing, because the current keeps changing direction. (5)
+- This makes the coil and the cone vibrate. (6)
+- The cone makes the air particles next to it vibrate, which produces a sound wave. (7)
+
+## 6.4 | 2P-2506-Q7b | June 2025, Paper 2P, Question 7(b) | Transformers | Transformers
+Q> Explain how transformers are used in the efficient, large-scale transmission of electrical energy.
+Q>
+Q> You may draw a diagram to help your answer.
+RULE> Any five from these seven.
+CAPS> total=5
+1. step-up transformer used before transmission
+2. voltage is increased before transmission
+3. current is reduced before transmission
+4. less heating in transmission wires / cables
+5. less energy wasted
+6. step-down transformer used after transmission
+7. voltage is decreased after transmission **for safety** (allow larger current required for some household devices)
+ER> To get full marks, some still needed the heating, the energy loss, or the reason for stepping the voltage down.
+@ A 5 | Five short bullets and five marks, because each one is the next step.
+- {1:A step-up transformer is used at the power station, before transmission.}
+- {2:It increases the voltage.}
+- {3:This makes the current in the cables smaller.}
+- {4:So the cables heat up less.}
+- {5:So less energy is wasted.}
+- 6 and 7, no. It never mentions the step-down transformer. It didn't need these marks.
+@ B 4 | It says what the step-down transformer does, but not why. Two small changes would each have made it 5.
+- {1:A step-up transformer is used before the electricity goes into the power lines.}
+- {2:This increases the voltage to 400 000 V.}
+- {3:When the voltage goes up, the current goes down.}
+- {x5:This makes the transmission more efficient.}
+- {6:A step-down transformer is used at the other end.}
+- {x7:This lowers the voltage for homes.}
+- 4, no. It never mentions the cables heating up.
+- 5, no. "Efficient" is in the question. Change it to "This means that **less energy is wasted**".
+- 7, no. It needs the reason. Change it to "lowers the voltage **for safety**".
+@ C 2 | "Efficient" and "large scale" are the question again. The marks are for explaining why.
+Transformers are used in the National Grid to send electrical energy all over the country. {1:A step-up transformer is used at the power station}, because the electricity has to travel a long way. {x5:This makes it efficient, so it can be done on a large scale.} {6:At the other end, a step-down transformer is used near homes.} Without transformers, the large-scale transmission of electrical energy wouldn't be efficient, so they are very important.
+- 2, no. It doesn't say what a step-up transformer does. "It **increases the voltage**" would score.
+- 3, no. It never says that the current is reduced.
+- 4, no. It never mentions the cables heating up.
+- 5, no. Say what efficient means here: "**less energy is wasted**".
+- 7, no. It doesn't say why the voltage is stepped down. "To decrease the voltage **for safety**" would score.
+PERFECT>
+- A step-up transformer is used at the power station, before transmission. (1)
+- This increases the voltage. (2)
+- The same power is transmitted with a smaller current. (3)
+- A smaller current means less heating in the cables. (4)
+- So less energy is wasted. (5)
+- A step-down transformer is used after transmission, near homes. (6)
+- This decreases the voltage for safety. (7)

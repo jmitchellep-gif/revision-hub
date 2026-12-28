@@ -1,0 +1,201 @@
+# 7 Radioactivity and particles
+
+## 7.1 | 1P-2011-Q10b | November 2020, Paper 1P, Question 10(b) | Alpha, beta and gamma radiation | Alpha, beta, gamma and detection
+Q> Technetium-98 and technetium-99 are isotopes of the element technetium.
+Q>
+Q> Describe an experiment that a scientist could use to demonstrate that the emission from technetium-99 is gamma radiation.
+Q>
+Q> Include details of a safety precaution in your answer.
+RULE> Any four from 1 to 7, plus one safety precaution from 8 to 10.
+CAPS> 1,2,3,4,5,6,7=4 8,9,10=1 total=5
+1. use of GM tube + counter/GM tube/photographic film (allow Geiger counter)
+2. measure count (rate) without source / find background count
+3. measure count (rate) with source (allow "reading" for count rate)
+4. (subtraction to) find corrected count (rate)
+5. repeat readings to obtain mean
+6. idea that paper / aluminium does not affect count / reading
+7. idea that lead reduces count rate **significantly** (allow lead blocks (all) radiation)
+HEAD> 8 Plus any safety precaution from
+8. idea of keeping distance from source, e.g. tongs/moving away from source
+9. minimise exposure time
+10. use of shielding, e.g. keeping source in lead-lined box, use of lead apron / gloves, working in a different room from source
+ER> Some mixed up the results for paper, aluminium and lead. Some safety precautions were too vague.
+@ A 3 | Lead reduces beta too. To show it is gamma, you need how much, and what paper and aluminium do.
+- {1:Use a GM tube and counter.}
+- {3:Measure the count rate with the source in front of the GM tube.}
+- {x6:Put a sheet of paper in front of the source, then aluminium, then lead.}
+- {x7:The lead reduces the count rate.}
+- This shows that it is gamma, because gamma is the most penetrating.
+- {8:Hold the source with tongs.}
+- 2 and 4, no. It never measures the background, or subtracts it.
+- 5, no. There are no repeats and no mean.
+- 6, no. It needs the result. "**The paper and aluminium don't change the count rate**" would score.
+- 7, no. Change it to "reduces the count rate **significantly**".
+- 9 and 10, no. It already has its one safety mark.
+@ B 2 | Knowing that radiation is dangerous isn't a safety precaution. Say what you would do about it.
+Radiation is very dangerous because it can damage your cells and cause cancer, so {x8:you have to be careful when you do this experiment}. There are three types of radiation, called alpha, beta and gamma. Alpha is the most ionising and gamma is the least ionising. Gamma is also an electromagnetic wave and travels at the speed of light. For the experiment, {1:point a Geiger counter at the technetium-99} and {3:write down the count rate}. {x6:Then put some different materials in the way and see if the radiation gets through.} Gamma can get through most things, which is why it is so dangerous, so if the radiation gets through the materials it must be gamma.
+- 2 and 4, no. It never measures the background, or subtracts it.
+- 5, no. There are no repeats and no mean.
+- 6 and 7, no. It never names the materials. "**Paper and aluminium have no effect, but thick lead reduces the count rate significantly**" would score both.
+- 8, 9 and 10, no. "Be careful" isn't a precaution. "**Hold the source with tongs**" would score.
+@ C 5 | The method, the results that prove it is gamma, and a precaution with a reason.
+{1:Set up a GM tube and a counter.} {2:First measure the count rate with no source}, which is the background. {3:Then put the technetium-99 in front of the tube and measure the count rate again.} {4:Subtract the background to get the corrected count rate.} {5:Take three readings each time and find the mean.} Do this with a sheet of paper between the source and the tube, then with 5 mm of aluminium, then with thick lead. {6:The paper and the aluminium make almost no difference to the count rate}, so it isn't alpha or beta. {7:The thick lead reduces the count rate significantly}, so it is gamma. {8:Hold the source with long tongs so that it is always kept away from your body.}
+- 9 and 10, no. It already has its one safety mark.
+PERFECT>
+- Use a GM tube and a counter. (1)
+- Measure the background count rate with no source there. (2)
+- Put the source in front of the tube and measure the count rate. (3)
+- Subtract the background to get the corrected count rate. (4)
+- Repeat each reading and calculate the mean. (5)
+- Put a sheet of paper, then a few millimetres of aluminium, between the source and the tube. Neither one has much effect on the count rate, so it isn't alpha or beta. (6)
+- Then use several centimetres of lead. This reduces the count rate significantly, so it is gamma. (7)
+- Hold the source with long tongs to keep it away from your body. (8)
+
+You only need one safety precaution. You could also keep the time near the source short (9), or keep the source in a lead-lined box when it isn't being used (10).
+
+## 7.2 | 1P-2111-Q4e | November 2021, Paper 1P, Question 4(e) | Dangers of radiation | Uses and dangers
+Q> Cobalt-60 also emits gamma radiation.
+Q>
+Q> Cobalt-60 is produced in a nuclear reactor.
+Q>
+Q> Discuss the hazards involved and the precautions taken when disposing of cobalt-60.
+RULE> Two marks at most for hazards, and two at most for precautions.
+CAPS> 1,2,3,4,5=2 6,7,8,9,10,11=2 total=4
+HEAD> 1 Hazards (max. 2)
+1. radiation from them can cause cancer / cell damage / damage to organisms / people
+2. radiation is highly penetrating
+3. risk of theft / eq
+4. remain radioactive for some time
+5. risk of contamination of land/water
+HEAD> 6 Precautions (max. 2)
+6. need for shielding, e.g. lead, concrete etc.
+7. use of machines to remove from reactor
+8. need for security (to prevent public access / protect from hijacking / eq)
+9. need to be suitably protected against damage, e.g. from earthquakes, overheating etc.
+10. special facilities required, not landfill, e.g. stored underground/underwater, measures to avoid leakage
+11. relatively short half-life means that very long-term storage is not necessary
+ER> Answers about using a source in a school laboratory scored poorly. The question is about disposal.
+@ A 2 | Four good hazards, but that half stops at two marks. The question also asks for precautions.
+- {1:The gamma radiation can damage cells and cause cancer.}
+- {2:Gamma radiation is very penetrating.}
+- {4:Cobalt-60 stays radioactive for years.}
+- {5:It could leak and contaminate the land or the water.}
+- A lot of people could be affected by this.
+- {x10:So it has to be disposed of very carefully.}
+- 3, no. It never mentions theft. That part is already full anyway.
+- 6, no. It never mentions shielding.
+- 7, 8 and 9, no. Nothing about machines, security or protection from damage.
+- 10, no. "Carefully" doesn't say how. "**Store it deep underground**" would score.
+- 11, no. Nothing about the half-life being quite short.
+@ B 4 | Two of each, and then it stops. That is all four marks need.
+- Hazard: {1:the gamma radiation can cause cancer}.
+- Hazard: {5:it could leak and contaminate the water supply}.
+- Precaution: {6:store it in containers with thick lead or concrete round them, to absorb the gamma radiation}.
+- Precaution: {8:keep it somewhere with security, so that nobody can get to it}.
+- 2, 3 and 4, no. It already has both of its hazard marks.
+- 7, 9, 10 and 11, no. It already has both of its precaution marks.
+@ C 1 | This is about using a small source in a school laboratory. The question is about getting rid of waste from a reactor.
+{1:The radiation from cobalt-60 can cause cancer.} You should pick it up with tongs and point it away from people. Wear a lab coat and wash your hands afterwards. {x10:Put it back in its box when you have finished with it.}
+- 2, 3, 4 and 5, no. There is only one hazard.
+- 6, no. It never mentions shielding. "Keep it **in a thick concrete or lead container**" would score.
+- 7, 8 and 9, no. Nothing about machines, security or protection from damage.
+- 10, no. That isn't disposal. "**Store it deep underground** in a special facility" would score.
+- 11, no. Nothing about the half-life being quite short.
+PERFECT>
+Hazards (any two):
+- The radiation can damage cells and cause cancer. (1)
+- Gamma radiation is highly penetrating. (2)
+- Cobalt-60 stays radioactive for many years. (4)
+- It could contaminate land or water if it leaks. (5)
+- It could be stolen. (3)
+
+Precautions (any two):
+- Use thick lead or concrete as shielding, to absorb the gamma radiation. (6)
+- Use machines to remove it from the reactor, so that people stay away from it. (7)
+- Keep the storage site secure, so that the public can't get to it. (8)
+- Protect it from damage, such as from earthquakes or overheating. (9)
+- Store it in a special facility, such as deep underground, and not in landfill. (10)
+- Its half-life is quite short, so it doesn't need to be stored for thousands of years. (11)
+
+## 7.3 | 1P-2311-Q9aii | November 2023, Paper 1P, Question 9(a)(ii) | Nuclear fission | Fission; Chain reactions and reactors
+Q> Diagram 1 shows some of the stages of electricity generation in a nuclear power station.
+Q>
+Q> *(Diagram: a reactor, steam, a turbine, a generator and wires.)*
+Q>
+Q> Nuclear fission takes place inside the reactor of the nuclear power station.
+Q>
+Q> Energy is released from the fuel in the reactor by nuclear fission.
+Q>
+Q> Describe the process of nuclear fission that takes place inside the reactor.
+RULE> One mark for each point.
+CAPS> total=4
+1. neutron absorbed by (parent) nucleus
+2. nucleus splits
+3. releasing (daughter) nuclei / neutrons (allow named daughter nuclei, e.g. krypton, barium etc.)
+4. fission process repeats (reject if reference to daughter nuclei splitting, allow idea that chain reaction occurs)
+ER> Better answers wrote about the nucleus, not the atom. Some described how a power station generates electricity.
+@ A 4 | Four marks, four steps, four lines.
+- {1:A uranium-235 nucleus absorbs a neutron.}
+- {2:The nucleus splits.}
+- {3:It releases two daughter nuclei and two or three neutrons.}
+- {4:These neutrons are absorbed by other uranium nuclei, so the process repeats.}
+@ B 2 | One word matters twice here. The neutron is absorbed, and it is the neutrons that carry on the reaction.
+- {x1:A neutron hits a uranium nucleus.}
+- {2:The nucleus splits into two smaller nuclei.}
+- {3:Two or three neutrons are released as well.}
+- A lot of energy is released.
+- {x4:The two daughter nuclei then split again, and this keeps on happening.}
+- 1, no. It could bounce off. Change it to "A neutron **is absorbed by** a uranium nucleus".
+- 4, no. Daughter nuclei splitting is rejected. "**The neutrons are absorbed by other uranium nuclei**, so the process repeats" would score.
+@ C 1 | This answers "how does a power station work?". Only the first sentence is about fission.
+{2:In the reactor, the uranium nuclei split} and this releases a lot of energy. The energy is used to heat water and turn it into steam. The steam is at a high pressure, and it turns a turbine. The turbine turns a generator, which has a coil and a magnetic field. This induces a voltage, and the electricity is then sent along wires to homes.
+- 1, no. It never says how the splitting starts. "**A neutron is absorbed by** the nucleus" would score.
+- 3, no. It doesn't say what is released, apart from energy. "**Daughter nuclei and neutrons**" would score.
+- 4, no. It never says that the process repeats, or that there is a chain reaction.
+PERFECT>
+- A nucleus of uranium-235 absorbs a neutron. (1)
+- This makes the nucleus unstable, so it splits. (2)
+- It splits into two smaller daughter nuclei, and releases two or three neutrons and energy. (3)
+- Some of these neutrons are absorbed by other uranium-235 nuclei, so the process repeats. This is a chain reaction. (4)
+
+## 7.4 | 2P-2311-Q1b | November 2023, Paper 2P, Question 1(b) | Nuclear fusion | Fusion
+Q> This question is about nuclear reactions.
+Q>
+Q> In nuclear fusion, two positively charged nuclei must overcome the effects of the repulsive electrostatic force between them.
+Q>
+Q> Explain the two conditions needed to overcome the effects of this repulsive force and achieve nuclear fusion.
+RULE> One mark each for 1, 2 and 3, plus one from 4 and 5. Ignore references to repulsion or attraction. Condone particles, atoms or molecules for nuclei.
+CAPS> 4,5=1 total=4
+1. high temperature
+2. (so that) nuclei will have high(er) speed or high(er) kinetic energy
+3. high pressure
+HEAD> 4 Plus one from
+4. (so that nuclei will be) closer together / eq, e.g. closely packed
+5. (so that nuclei are) more likely to collide / eq, e.g. collide more frequently
+ER> Many just repeated the question about repulsion. "High energy" on its own was ignored.
+@ A 2 | Both conditions are right. But "to overcome the repulsion" is in the question, so it can't be the reason.
+Condition 1:
+- {1:A very high temperature.}
+- {x2:This is needed to overcome the repulsive force between the nuclei.}
+
+Condition 2:
+- {3:A very high pressure.}
+- {x4:This is also needed to overcome the repulsive force.}
+- Both nuclei are positively charged, so they repel each other.
+- 2, no. What does the temperature do to the nuclei? "The nuclei have **more kinetic energy**" would score.
+- 4 and 5, no. What does the pressure do to the nuclei? "The nuclei are **closer together**" would score.
+@ B 3 | One missing word costs a mark. Which energy?
+There needs to be {1:a very high temperature}, {x2:so that the nuclei have a high energy}. There also needs to be {3:a very high pressure}, {4:so that the nuclei are close together}.
+- 2, no. "High energy" is ignored. Change it to "a high **kinetic** energy".
+- 5, no. It already has the mark for what high pressure does.
+@ C 4 | Two conditions, and what each one does to the nuclei.
+The first condition is {1:a very high temperature}. {2:This gives the nuclei a lot of kinetic energy, so they move very fast} and can get close enough to join before the repulsion pushes them apart. The second condition is {3:a very high pressure}. {4:This keeps the nuclei close together}, so {5:they collide more often}.
+PERFECT>
+Condition 1:
+- A very high temperature. (1)
+- This gives the nuclei a lot of kinetic energy, so they move very fast and can get close enough to fuse. (2)
+
+Condition 2:
+- A very high pressure. (3)
+- This pushes the nuclei closer together. (4)
+- So they are more likely to collide. (5)

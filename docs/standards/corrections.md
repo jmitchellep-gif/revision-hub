@@ -73,6 +73,7 @@
 | Q17 | Definitions use the mark schemes' own words, one taught wording per term, from the shared bank data/definitions.json (isotopes: "same number of protons, different number of neutrons"; half-life: the activity version only, "point students in one direction"). Other wordings the schemes credit still mark right | 23 Dec |
 | Q18 | In a two-part question the reasons appear as soon as the first part is answered, with no "Next part" button, and the first answer can be changed until the question is checked; its reason is then chosen again ("It should just populate after clicking the first part"). Spot the error has no locked step either: the line is marked first, then corrected ("Maybe we just need to rethink how the spot the error question works then") | 24 Dec |
 | Q19 | A value of 0 is never assumed: when something starts from rest, comes to rest or is stationary, the working says so and shows the 0 ("Momentum after = 0, as the car ends at rest", then "5000 − 0"). Applies to momentum, acceleration and energy working, spot the error lines and Learn worked examples. | 26 Dec |
+| Q20 | Marking a borderline wording: be strict, and make the feedback give the exact phrase to use (S36-02: "energy transferred in one second" is refused; the feedback says to write "per second", because power is a rate). Anything Pearson's mark schemes accept still scores. | 28 Dec |
 
 ## Pages and controls
 

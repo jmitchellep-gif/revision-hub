@@ -1,0 +1,961 @@
+{
+ "_about": "Pearson's bold key words from the original mark schemes, which the bank lost (28 Dec 2026). Each pair is [the line as in the bank, the same line with **bold**]; gen_exam applies a pair wherever that line is in ms, accepted or rejected. Found by lining our text up with the original scheme PDFs (kept off the repo) and checked by eye. Bold headings ('relating to conduction:', 'max. 2 marks for ...') and bold multiple-choice answers are left plain.",
+ "IG-PH-1P-1906-Q11bi": [
+  [
+   "more frequent collisions with the walls of the tube (1)",
+   "more **frequent** collisions with the walls of the tube (1)"
+  ]
+ ],
+ "IG-PH-1P-1906-Q12b": [
+  [
+   "thermal store of the air / floor / surroundings has increased (1)",
+   "thermal store **of the air / floor / surroundings** has increased (1)"
+  ],
+  [
+   "after hitting the floor, thermal/elastic store of the dough has increased (and kinetic store is zero) (1)",
+   "after hitting the floor, thermal/elastic store **of the dough** has increased (and kinetic store is zero) (1)"
+  ]
+ ],
+ "IG-PH-1P-1906-Q2a": [
+  [
+   "use of plotting compass to show direction (1)",
+   "use of plotting compass **to show direction** (1)"
+  ]
+ ],
+ "IG-PH-1P-1906-Q9bii": [
+  [
+   "fission is the splitting of a nucleus (1)",
+   "fission is the **splitting** of a nucleus (1)"
+  ],
+  [
+   "fusion is the joining of two nuclei (1)",
+   "fusion is the **joining** of two nuclei (1)"
+  ]
+ ],
+ "IG-PH-1P-1906-R-Q10biv": [
+  [
+   "any two described factors from:",
+   "any two **described** factors from:"
+  ]
+ ],
+ "IG-PH-1P-1906-R-Q11a": [
+  [
+   "MP1 method to show shape e.g. use compass(es), use of iron filings / powder (1)",
+   "MP1 method to show **shape** e.g. use compass(es), use of iron filings / powder (1)"
+  ],
+  [
+   "MP2 use of plotting compass to show direction (1)",
+   "MP2 use of plotting compass **to show direction** (1)"
+  ]
+ ],
+ "IG-PH-1P-1906-R-Q5d": [
+  [
+   "resistors in parallel have lower total resistance",
+   "resistors in parallel have lower **total** resistance"
+  ]
+ ],
+ "IG-PH-1P-1906-R-Q7a": [
+  [
+   "push, initial speed or velocity",
+   "push, **initial** speed or velocity"
+  ]
+ ],
+ "IG-PH-1P-1906-R-Q9aii": [
+  [
+   "(because) wave speed decreases and frequency remains constant (1)",
+   "(because) wave speed decreases **and** frequency remains constant (1)"
+  ]
+ ],
+ "IG-PH-1P-2001-Q7b": [
+  [
+   "MP3. (because) air particles collide with walls more often (1)",
+   "MP3. (because) air particles collide with walls more **often** (1)"
+  ]
+ ],
+ "IG-PH-1P-2001-R-Q8a": [
+  [
+   "MP7 make sure rock completely submerged (explicit mention only) (1)",
+   "MP7 **make sure** rock completely submerged (explicit mention only) (1)"
+  ]
+ ],
+ "IG-PH-1P-2001-R-Q9aiii": [
+  [
+   "do not penetrate casing",
+   "do not penetrate **casing**"
+  ],
+  [
+   "alpha particles are absorbed by / cannot penetrate / stopped by a few cm in air; allow do not penetrate casing of deioniser; condone do not penetrate skin/clothes (1)",
+   "alpha particles are **absorbed** by / cannot **penetrate / stopped** by a few cm **in air**; allow do not penetrate casing of deioniser; condone do not penetrate skin/clothes (1)"
+  ]
+ ],
+ "IG-PH-1P-2011-Q10b": [
+  [
+   "MP7 idea that lead reduces count rate significantly (1)",
+   "MP7 idea that lead reduces count rate **significantly** (1)"
+  ]
+ ],
+ "IG-PH-1P-2011-Q6b": [
+  [
+   "resistance of thermistor increases (1)",
+   "resistance of **thermistor** increases (1)"
+  ]
+ ],
+ "IG-PH-1P-2011-Q7biii": [
+  [
+   "particles collide with walls more frequently (1)",
+   "particles collide with walls more **frequently** (1)"
+  ]
+ ],
+ "IG-PH-1P-2011-Q9a": [
+  [
+   "(turning handle makes) coil turn / rotate; reject if coil rotation is due to motor effect (1)",
+   "(turning handle makes) coil **turn / rotate**; reject if coil rotation is due to motor effect (1)"
+  ],
+  [
+   "coil cuts through (1)",
+   "coil **cuts** through (1)"
+  ]
+ ],
+ "IG-PH-1P-2011-R-Q10a": [
+  [
+   "use of plotting compass to show direction (1)",
+   "use of plotting compass **to show direction** (1)"
+  ]
+ ],
+ "IG-PH-1P-2011-R-Q10bi": [
+  [
+   "any four from: MP1. idea that core gains a magnetic field (1)",
+   "any four from: MP1. idea that core **gains** a magnetic field (1)"
+  ]
+ ],
+ "IG-PH-1P-2011-R-Q13aii": [
+  [
+   "mean speed / mean KE increases (1)",
+   "**mean** speed / **mean** KE increases (1)"
+  ]
+ ],
+ "IG-PH-1P-2011-R-Q4b": [
+  [
+   "fusion starts / eq (1)",
+   "fusion **starts** / eq (1)"
+  ]
+ ],
+ "IG-PH-1P-2011-R-Q4c": [
+  [
+   "two (small) nuclei (1)",
+   "two (small) **nuclei** (1)"
+  ]
+ ],
+ "IG-PH-1P-2101-Q4d": [
+  [
+   "breaking the circuit (1)",
+   "breaking the **circuit** (1)"
+  ]
+ ],
+ "IG-PH-1P-2101-Q9av": [
+  [
+   "any three from: take repeat readings at a specific angle (1); vary angle of incidence (1); find mean values for one angle i / mean refractive index (1); plot graph of sin(i) against sin(r) (1); find refractive index from gradient of graph (1)",
+   "any three from: take repeat readings **at a specific angle** (1); vary angle of incidence (1); find mean values for one angle i / mean refractive index (1); plot graph of sin(i) against sin(r) (1); find refractive index from gradient of graph (1)"
+  ]
+ ],
+ "IG-PH-1P-2101-R-Q10b": [
+  [
+   "neutrons can be captured by other uranium nuclei (1)",
+   "neutrons can be captured by other uranium **nuclei** (1)"
+  ]
+ ],
+ "IG-PH-1P-2101-R-Q8b": [
+  [
+   "idea of an induced voltage (1)",
+   "idea of an **induced** voltage (1)"
+  ]
+ ],
+ "IG-PH-1P-2106-Q2a": [
+  [
+   "suspended magnet",
+   "**suspended** magnet"
+  ]
+ ],
+ "IG-PH-1P-2106-Q3aiii": [
+  [
+   "neutrons released (by fission) are absorbed by other (uranium) nuclei (1)",
+   "neutrons released (by fission) are absorbed by **other** (uranium) nuclei (1)"
+  ],
+  [
+   "causing fission/splitting in other (uranium) nuclei (1)",
+   "causing fission/splitting in **other** (uranium) nuclei (1)"
+  ]
+ ],
+ "IG-PH-1P-2111-Q12d": [
+  [
+   "(because) dark colours are better/good absorbers of radiation (1)",
+   "(because) dark colours are better/good **absorbers** of radiation (1)"
+  ]
+ ],
+ "IG-PH-1P-2111-Q2a": [
+  [
+   "the rate of flow of charge/electrons (1)",
+   "the **rate** of flow of charge/electrons (1)"
+  ]
+ ],
+ "IG-PH-1P-2111-Q6c": [
+  [
+   "gradient of graph = refractive index (1)",
+   "**gradient** of graph = refractive index (1)"
+  ]
+ ],
+ "IG-PH-1P-2111-Q9aiii": [
+  [
+   "idea that gas particles collide with all walls of container (1)",
+   "idea that gas particles collide with **all** walls of container (1)"
+  ]
+ ],
+ "IG-PH-1P-2201-Q7bii": [
+  [
+   "(because) resistance of thermistor increases (1)",
+   "(because) resistance **of thermistor** increases (1)"
+  ]
+ ],
+ "IG-PH-1P-2201-Q9a": [
+  [
+   "measure new length / extension for a range of masses (1)",
+   "measure new length / extension for a **range** of masses (1)"
+  ],
+  [
+   "method of avoiding parallax, e.g. look at eye level or use a pointer (1)",
+   "**method** of avoiding parallax, e.g. look at eye level or use a pointer (1)"
+  ]
+ ],
+ "IG-PH-1P-2201-R-Q12a": [
+  [
+   "idea that the temperature outside the box is greater than the temperature inside the box (however described) (1)",
+   "idea that the **temperature** outside the box is greater than the **temperature** inside the box (however described) (1)"
+  ]
+ ],
+ "IG-PH-1P-2201-R-Q5a": [
+  [
+   "idea that 15% of total energy (1)",
+   "idea that 15% of **total** energy (1)"
+  ]
+ ],
+ "IG-PH-1P-2206-Q9biv": [
+  [
+   "idea that it allows air to enter the bottle (as water level falls) (1)",
+   "idea that it allows **air** to enter the bottle (as water level falls) (1)"
+  ]
+ ],
+ "IG-PH-1P-2206-R-Q11bii": [
+  [
+   "speed of waves is constant (1)",
+   "speed **of waves** is constant (1)"
+  ]
+ ],
+ "IG-PH-1P-2206-R-Q12bi": [
+  [
+   "any THREE: reference to weight and air resistance (1)",
+   "any THREE: reference to weight **and** air resistance (1)"
+  ]
+ ],
+ "IG-PH-1P-2206-R-Q4bv": [
+  [
+   "resultant force upwards (1)",
+   "**resultant** force upwards (1)"
+  ]
+ ],
+ "IG-PH-1P-2206-R-Q8b": [
+  [
+   "any TWO: warm air rises (1)",
+   "any TWO: warm **air** rises (1)"
+  ],
+  [
+   "warm air expands (1)",
+   "warm **air** expands (1)"
+  ]
+ ],
+ "IG-PH-1P-2301-Q11aii": [
+  [
+   "any two from: particles move slower / KE decreases (1); particles collide with walls less frequently (1); force on container decreases / particles collide less hard (1)",
+   "any two from: particles move slower / KE decreases (1); particles collide with walls less **frequently** (1); force on container decreases / particles collide less hard (1)"
+  ]
+ ],
+ "IG-PH-1P-2301-Q2b": [
+  [
+   "idea that steel is a hard magnetic material (1)",
+   "idea that steel is a hard **magnetic** material (1)"
+  ]
+ ],
+ "IG-PH-1P-2301-Q7aii": [
+  [
+   "idea that it allows the current / voltage (across lamp) to be varied (1)",
+   "idea that it allows the current / voltage (across lamp) to be **varied** (1)"
+  ]
+ ],
+ "IG-PH-1P-2301-R-Q10b": [
+  [
+   "MP2 speed of waves constant (1)",
+   "MP2 speed of **waves** constant (1)"
+  ]
+ ],
+ "IG-PH-1P-2301-R-Q11cii": [
+  [
+   "cutting field lines induces a voltage across the wire; allow emf or potential difference or p.d. for voltage (1)",
+   "cutting field lines **induces** a voltage across the wire; allow emf or potential difference or p.d. for voltage (1)"
+  ]
+ ],
+ "IG-PH-1P-2301-R-Q5a": [
+  [
+   "fission is the splitting of a nucleus; allow breaking down, dividing (1)",
+   "fission is the **splitting** of a nucleus; allow breaking down, dividing (1)"
+  ],
+  [
+   "fusion is the joining of (two) nuclei; allow fusing, combining; reject 'atom' for 'nucleus' (1)",
+   "fusion is the **joining** of (two) nuclei; allow fusing, combining; reject 'atom' for 'nucleus' (1)"
+  ]
+ ],
+ "IG-PH-1P-2301-R-Q8aii": [
+  [
+   "take repeats and either find mean, identify or remove anomalies (1)",
+   "take repeats **and** either find mean, identify or remove anomalies (1)"
+  ]
+ ],
+ "IG-PH-1P-2301-R-Q9ai": [
+  [
+   "any ONE from: wear gloves; use tongs; do not point source at anyone; keep source at arm's length (accept remote control i.e. a robot); keep source in lead-lined box; keep exposure time short; wear goggles; lead apron (1)",
+   "any ONE from: wear gloves; use tongs; do not point source at anyone; keep source at arm's length (accept remote control i.e. a robot); keep source in lead-lined box; keep exposure time short; wear goggles; lead **apron** (1)"
+  ]
+ ],
+ "IG-PH-1P-2306-Q12bii": [
+  [
+   "idea of induced voltage for gold ring (1)",
+   "idea of induced **voltage** for gold ring (1)"
+  ]
+ ],
+ "IG-PH-1P-2306-Q12c": [
+  [
+   "alternating current in loudspeaker (1)",
+   "alternating current in **loudspeaker** (1)"
+  ]
+ ],
+ "IG-PH-1P-2306-Q2a": [
+  [
+   "correct circuit symbols for all of: suitable power source, ammeter, voltmeter, filament lamp (1)",
+   "correct circuit symbols for **all** of: suitable power source, ammeter, voltmeter, filament lamp (1)"
+  ]
+ ],
+ "IG-PH-1P-2306-Q6aiii": [
+  [
+   "oscillations are parallel to direction of wave travel or energy transfer for longitudinal (1)",
+   "oscillations are **parallel** to direction of wave travel or energy transfer for longitudinal (1)"
+  ],
+  [
+   "oscillations are perpendicular to direction of wave travel or energy transfer for transverse (1)",
+   "oscillations are **perpendicular** to direction of wave travel or energy transfer for transverse (1)"
+  ]
+ ],
+ "IG-PH-1P-2306-Q9bi": [
+  [
+   "alternative method: distance = average speed x time",
+   "alternative method: distance = **average** speed x time"
+  ]
+ ],
+ "IG-PH-1P-2306-Q9c": [
+  [
+   "idea of more frequent collisions between particles and liquid, walls or container (1)",
+   "idea of more **frequent** collisions between particles and liquid, walls or container (1)"
+  ]
+ ],
+ "IG-PH-1P-2306-R-Q6cii": [
+  [
+   "MP3 line will have half the gradient (also award MP2) (1)",
+   "MP3 line will have **half** the gradient (also award MP2) (1)"
+  ]
+ ],
+ "IG-PH-1P-2306-R-Q9b": [
+  [
+   "kinetic energy (store) of car decreases (1)",
+   "kinetic energy (store) **of car** decreases (1)"
+  ],
+  [
+   "thermal energy (store) of brake(s) increases / transforms to thermal energy of brakes (1)",
+   "thermal energy (store) **of brake(s)** increases / transforms to thermal energy of brakes (1)"
+  ]
+ ],
+ "IG-PH-1P-2311-Q11bi": [
+  [
+   "idea that particles collide with wall(s) more frequently (1)",
+   "idea that particles collide with wall(s) **more frequently** (1)"
+  ]
+ ],
+ "IG-PH-1P-2311-Q3b": [
+  [
+   "internal heating of {tissue/organs/body} (1)",
+   "**internal** heating of {tissue/organs/body} (1)"
+  ]
+ ],
+ "IG-PH-1P-2311-Q7cii": [
+  [
+   "with any one from: trees absorb more carbon-14 from the atmosphere (allow more carbon-14 in the wood); more radioactive than normal/before 1950 (allow more contaminated) (1)",
+   "with any one from: trees absorb **more** carbon-14 from the atmosphere (allow more carbon-14 in the wood); **more** radioactive than normal/before 1950 (allow more contaminated) (1)"
+  ]
+ ],
+ "IG-PH-1P-2311-Q8a": [
+  [
+   "arrow pointing inwards, in direction from star to centre of galaxy (reject if contradicting arrows drawn) (1)",
+   "arrow pointing **inwards**, in direction from star to centre of galaxy (reject if contradicting arrows drawn) (1)"
+  ]
+ ],
+ "IG-PH-1P-2311-Q9biii": [
+  [
+   "a.c. changes direction continuously / eq (1)",
+   "a.c. changes direction **continuously** / eq (1)"
+  ]
+ ],
+ "IG-PH-1P-2406-Q3d": [
+  [
+   "white is a poor absorber",
+   "white is a poor **absorber**"
+  ],
+  [
+   "white is a better reflector",
+   "white is a better **reflector**"
+  ],
+  [
+   "black is a better/good absorber of infrared radiation (1)",
+   "black is a better/good **absorber** of infrared radiation (1)"
+  ]
+ ],
+ "IG-PH-1P-2406-Q6dii": [
+  [
+   "iron is a soft magnetic material (1)",
+   "iron is a soft **magnetic** material (1)"
+  ]
+ ],
+ "IG-PH-1P-2406-R-Q10a": [
+  [
+   "(coil rotates) through magnetic field / cutting field lines (allow idea of coil experiencing a changing flux) (1)",
+   "(coil **rotates**) through magnetic field / cutting field lines (allow idea of coil experiencing a changing flux) (1)"
+  ]
+ ],
+ "IG-PH-1P-2411-Q5c": [
+  [
+   "MP3. idea of there being a force on wire AB or CD (1)",
+   "MP3. idea of there being a force **on wire AB or CD** (1)"
+  ],
+  [
+   "MP4. idea that forces are in opposite/different directions (allow upward force on one side and downward on other) (1)",
+   "MP4. idea that **forces** are in opposite/different directions (allow upward force on one side and downward on other) (1)"
+  ]
+ ],
+ "IG-PH-1P-2411-Q7ci": [
+  [
+   "idea of collisions between particles and the walls of the storage tank (allow atoms, molecules; bounce, hit etc.) (1)",
+   "idea of collisions between particles and **the walls** of the storage tank (allow atoms, molecules; bounce, hit etc.) (1)"
+  ]
+ ],
+ "IG-PH-1P-2506-Q11bi": [
+  [
+   "fluorescent coating emits/produces visible light (allow light that humans can see) (1)",
+   "fluorescent coating emits/produces **visible** light (allow light that humans can see) (1)"
+  ]
+ ],
+ "IG-PH-1P-2506-Q8c": [
+  [
+   "wave speed does not change (1)",
+   "**wave speed** does not change (1)"
+  ]
+ ],
+ "IG-PH-1P-2506-R-Q10b": [
+  [
+   "idea that calculating volume will be affected by purity (1)",
+   "idea that **calculating** volume will be affected by purity (1)"
+  ]
+ ],
+ "IG-PH-1P-2506-R-Q4bii": [
+  [
+   "(because) time taken (for colour change) is shortest (1)",
+   "(because) time taken (for colour change) is **shortest** (1)"
+  ]
+ ],
+ "IG-PH-1P-2506-R-Q5a": [
+  [
+   "contains protons and neutrons (1)",
+   "contains protons **and** neutrons (1)"
+  ]
+ ],
+ "IG-PH-1P-2511-Q11": [
+  [
+   "air particles move faster / gain KE",
+   "**air** particles move faster / gain KE"
+  ],
+  [
+   "air particles move further apart",
+   "**air** particles move further apart"
+  ],
+  [
+   "MP1 idea that air is heated (by candle under tube B) (1)",
+   "MP1 idea that **air** is heated (by candle under tube B) (1)"
+  ],
+  [
+   "MP2 (heated) air expands (1)",
+   "MP2 (heated) **air** expands (1)"
+  ],
+  [
+   "MP4 hot air rises through tube B (1)",
+   "MP4 **hot air** rises through tube B (1)"
+  ]
+ ],
+ "IG-PH-1P-2511-Q12ai": [
+  [
+   "idea that (particles) move in different/unpredictable directions (1)",
+   "idea that (particles) move in different/unpredictable **directions** (1)"
+  ],
+  [
+   "idea that (particles) move at different/unpredictable speeds (1)",
+   "idea that (particles) move at different/unpredictable **speeds** (1)"
+  ]
+ ],
+ "IG-PH-1P-2511-Q12aiii": [
+  [
+   "MP4 particles collide less frequently (with walls of container) (1)",
+   "MP4 particles collide less **frequently** (with walls of container) (1)"
+  ]
+ ],
+ "IG-PH-1P-2511-Q7c": [
+  [
+   "MP3 voltage of fixed resistor increases (1)",
+   "MP3 voltage of **fixed resistor** increases (1)"
+  ]
+ ],
+ "IG-PH-1P-2511-Q8a": [
+  [
+   "further experimental detail relating to accuracy, e.g. lack of splashing; reading measuring cylinder at eye level; measuring cylinder on flat surface; pot fully submerged; eureka can full before submerging pot; no trapped air in pot (1)",
+   "further experimental detail relating to accuracy, e.g. lack of splashing; reading measuring cylinder at eye level; measuring cylinder on flat surface; pot **fully** submerged; eureka can full before submerging pot; no trapped air in pot (1)"
+  ]
+ ],
+ "IG-PH-1P-2511-Q8b": [
+  [
+   "mass balance, electronic balance, digital balance, weighing scale",
+   "mass balance, electronic balance, digital balance, **weighing** scale"
+  ]
+ ],
+ "IG-PH-2P-1906-Q3a": [
+  [
+   "MP5 idea of repeats AND average (1)",
+   "MP5 idea of repeats **AND** average (1)"
+  ]
+ ],
+ "IG-PH-2P-1906-Q4a": [
+  [
+   "A helium nucleus / 2 protons and 2 neutrons / 4 nucleons, 2 protons (1)",
+   "A helium **nucleus** / 2 protons and 2 neutrons / 4 nucleons, 2 protons (1)"
+  ]
+ ],
+ "IG-PH-2P-1906-Q4biii": [
+  [
+   "MP3 Alpha is positive therefore nucleus is positive (1)",
+   "MP3 Alpha is positive **therefore** nucleus is positive (1)"
+  ]
+ ],
+ "IG-PH-2P-1906-R-Q2bi": [
+  [
+   "particles arranged randomly / irregularly (1)",
+   "particles **arranged** randomly / irregularly (1)"
+  ]
+ ],
+ "IG-PH-2P-1906-R-Q2ciii": [
+  [
+   "B hears high pitch when buzzer moves towards them and low pitch when moving away (1)",
+   "B hears high pitch when buzzer moves towards them and low pitch when **moving** away (1)"
+  ]
+ ],
+ "IG-PH-2P-1906-R-Q3b": [
+  [
+   "another charged insulator e.g. a balloon",
+   "another **charged** insulator e.g. a balloon"
+  ]
+ ],
+ "IG-PH-2P-1906-R-Q4": [
+  [
+   "temperature / brightness of nebula / protostar increases (1)",
+   "**temperature / brightness** of nebula / protostar increases (1)"
+  ],
+  [
+   "brightness / temperature of main sequence star depends on its mass (1)",
+   "**brightness / temperature** of main sequence star depends on its mass (1)"
+  ],
+  [
+   "red giants are brighter (1)",
+   "red giants are **brighter** (1)"
+  ],
+  [
+   "red giants are cooler than most main sequence stars (1)",
+   "red giants are **cooler** than most main sequence stars (1)"
+  ],
+  [
+   "white dwarfs less bright (1)",
+   "white dwarfs **less bright** (1)"
+  ],
+  [
+   "white dwarfs hotter than red giants / most main sequence (1)",
+   "white dwarfs **hotter** than red giants / most main sequence (1)"
+  ]
+ ],
+ "IG-PH-2P-1906-R-Q8b": [
+  [
+   "or: piston would have less KE to transfer (1)",
+   "or: **piston** would have less KE to transfer (1)"
+  ],
+  [
+   "or: less force on piston so less work done on gas (1)",
+   "or: less force on **piston** so less work done on gas (1)"
+  ]
+ ],
+ "IG-PH-2P-2001-R-Q8ai": [
+  [
+   "buzzer B travels twice the distance (1)",
+   "buzzer B travels **twice** the distance (1)"
+  ]
+ ],
+ "IG-PH-2P-2001-R-Q8aii": [
+  [
+   "idea that decrease in frequency of buzzer B is twice that of buzzer A, or B lower than A (1)",
+   "idea that **decrease** in frequency of buzzer B is twice that of buzzer A, or B lower than A (1)"
+  ]
+ ],
+ "IG-PH-2P-2011-Q4b": [
+  [
+   "a.c. changes direction frequently / continuously (1)",
+   "a.c. changes direction **frequently / continuously** (1)"
+  ]
+ ],
+ "IG-PH-2P-2011-R-Q1ai": [
+  [
+   "suitable named insulator e.g. duster, cloth, hair",
+   "**suitable** named insulator e.g. duster, cloth, hair"
+  ]
+ ],
+ "IG-PH-2P-2011-R-Q4bv": [
+  [
+   "both variables are continuous (1)",
+   "**both** variables are continuous (1)"
+  ]
+ ],
+ "IG-PH-2P-2101-Q3d": [
+  [
+   "as distance increases, force decreases (1)",
+   "as distance increases, **force** decreases (1)"
+  ]
+ ],
+ "IG-PH-2P-2101-Q5b": [
+  [
+   "voltage is decreased after transmission for safety (1)",
+   "voltage is decreased after transmission **for safety** (1)"
+  ]
+ ],
+ "IG-PH-2P-2101-R-Q7ciii": [
+  [
+   "valid substitution into E = VIt",
+   "**valid** substitution into E = VIt"
+  ]
+ ],
+ "IG-PH-2P-2106-Q6a": [
+  [
+   "creation of a (large) nucleus from small nuclei (1)",
+   "creation of a (large) nucleus from small **nuclei** (1)"
+  ]
+ ],
+ "IG-PH-2P-2111-Q3bii": [
+  [
+   "particles hit (flask) walls more frequently (1)",
+   "particles hit (flask) walls **more frequently** (1)"
+  ]
+ ],
+ "IG-PH-2P-2111-Q4b": [
+  [
+   "fission is the splitting of a nucleus (1)",
+   "fission is the **splitting** of a nucleus (1)"
+  ],
+  [
+   "fusion is the joining of two nuclei (1)",
+   "fusion is the **joining** of two nuclei (1)"
+  ]
+ ],
+ "IG-PH-2P-2201-R-Q3a": [
+  [
+   "students stand a large distance apart, 50 m or greater (1)",
+   "students stand a **large** distance apart, 50 m or greater (1)"
+  ]
+ ],
+ "IG-PH-2P-2206-Q1a": [
+  [
+   "amount of energy in a given time",
+   "amount of energy **in** a given time"
+  ]
+ ],
+ "IG-PH-2P-2206-Q6b": [
+  [
+   "MAX four from red-shift: identification of red shift of galaxies (1)",
+   "MAX four from red-shift: identification of red shift **of galaxies** (1)"
+  ]
+ ],
+ "IG-PH-2P-2206-Q7b": [
+  [
+   "repeat and average / remove anomalies (1)",
+   "repeat **and** average / remove anomalies (1)"
+  ]
+ ],
+ "IG-PH-2P-2206-R-Q2a": [
+  [
+   "MP5 idea of repeats AND average (1)",
+   "MP5 idea of repeats **AND** average (1)"
+  ]
+ ],
+ "IG-PH-2P-2206-R-Q5cii": [
+  [
+   "MP3 conductors have free electron(s) (1)",
+   "MP3 conductors have **free** electron(s) (1)"
+  ]
+ ],
+ "IG-PH-2P-2206-R-Q6aiii": [
+  [
+   "mean value obtained for n (1)",
+   "mean value obtained **for n** (1)"
+  ]
+ ],
+ "IG-PH-2P-2301-Q2b": [
+  [
+   "particles vibrate (about fixed positions) in a solid (1)",
+   "particles **vibrate** (about fixed positions) in a solid (1)"
+  ]
+ ],
+ "IG-PH-2P-2301-Q3ci": [
+  [
+   "energy transferred in a unit time",
+   "energy transferred **in** a unit time"
+  ]
+ ],
+ "IG-PH-2P-2301-Q4c": [
+  [
+   "measurements (2 marks max.): MP3 range of temperatures, must be clear different temperatures are tested (1); MP4 height of the ball's (first) bounce (1); MP5 height measured at eye level; allow reduce parallax error; allow phone/video camera AND freeze frame or ruler in shot (1); MP6 repeats taken at each temperature and mean found (1)",
+   "measurements (2 marks max.): MP3 range of temperatures, must be clear different temperatures are tested (1); MP4 height of the ball's (first) bounce (1); MP5 height measured at eye level; allow reduce parallax error; allow phone/video camera AND freeze frame or ruler in shot (1); MP6 repeats taken **at each temperature** and mean found (1)"
+  ]
+ ],
+ "IG-PH-2P-2301-Q6aii": [
+  [
+   "OR: MP1 (plotting) compass (used); allow magnetometer (1); MP2 multiple compasses used / compass moved to new position (1)",
+   "OR: MP1 (plotting) compass (used); allow magnetometer (1); MP2 multiple compasses **used** / compass moved to new position (1)"
+  ]
+ ],
+ "IG-PH-2P-2301-Q7biii": [
+  [
+   "idea of decreasing timebase / equivalent; DOP (1)",
+   "idea of **decreasing** timebase / equivalent; DOP (1)"
+  ]
+ ],
+ "IG-PH-2P-2301-R-Q6bi": [
+  [
+   "ecf from clear incorrect temperature difference",
+   "ecf from clear incorrect temperature **difference**"
+  ]
+ ],
+ "IG-PH-2P-2306-Q3b": [
+  [
+   "like charges repel (1)",
+   "like charges **repel** (1)"
+  ]
+ ],
+ "IG-PH-2P-2306-Q5a": [
+  [
+   "(uranium) initial nucleus absorbs a neutron (1)",
+   "(uranium) initial **nucleus** absorbs a neutron (1)"
+  ],
+  [
+   "(uranium) nucleus splits / fission releasing (further) neutron(s) (1)",
+   "(uranium) **nucleus** splits / fission releasing (further) neutron(s) (1)"
+  ],
+  [
+   "idea that neutrons can be absorbed by or cause further fissions with other (uranium) nuclei (1)",
+   "idea that neutrons can be absorbed by or cause further fissions with **other** (uranium) nuclei (1)"
+  ]
+ ],
+ "IG-PH-2P-2306-Q5c": [
+  [
+   "fission is the splitting of a nucleus (1)",
+   "fission is the **splitting** of a **nucleus** (1)"
+  ],
+  [
+   "fusion is the combining of nuclei (1)",
+   "fusion is the **combining** of **nuclei** (1)"
+  ]
+ ],
+ "IG-PH-2P-2306-Q8a": [
+  [
+   "rearrangement of formula sheet equation, c = energy supplied / (m x temperature change) (1)",
+   "**rearrangement** of formula sheet equation, c = energy supplied / (m x temperature change) (1)"
+  ],
+  [
+   "(whole experiment) repeated and averaged (1)",
+   "(whole experiment) repeated **and** averaged (1)"
+  ]
+ ],
+ "IG-PH-2P-2306-R-Q1bi": [
+  [
+   "idea that only vectors have a direction",
+   "idea that **only** vectors have a direction"
+  ]
+ ],
+ "IG-PH-2P-2306-R-Q2b": [
+  [
+   "causes air pollution",
+   "causes **air** pollution"
+  ]
+ ],
+ "IG-PH-2P-2306-R-Q4c": [
+  [
+   "reduces the rate of change of momentum (condone slows down change of momentum; allow reduces acceleration; allow use of equation AND statement that change in momentum is constant) (1)",
+   "reduces the **rate of** change of momentum (condone slows down change of momentum; allow reduces acceleration; allow use of equation AND statement that change in momentum is constant) (1)"
+  ]
+ ],
+ "IG-PH-2P-2311-Q2bi": [
+  [
+   "reference to force A",
+   "reference to **force** A"
+  ],
+  [
+   "Force X has the shorter distance to the CoG (1)",
+   "**Force** X has the shorter distance to the CoG (1)"
+  ]
+ ],
+ "IG-PH-2P-2311-Q3a": [
+  [
+   "MP6 whole experiment repeated and averaged (1)",
+   "MP6 **whole experiment** repeated and averaged (1)"
+  ]
+ ],
+ "IG-PH-2P-2311-Q4b": [
+  [
+   "Any six from: MP1 it steps up or steps down the voltage (1)",
+   "Any six from: MP1 it steps up or steps down the **voltage** (1)"
+  ],
+  [
+   "MP2 current in (primary) coil produces magnetic field (1)",
+   "MP2 current in (primary) coil **produces** magnetic field (1)"
+  ],
+  [
+   "MP4 causing a (changing) magnetic field in the core (1)",
+   "MP4 causing a (changing) magnetic field **in the core** (1)"
+  ],
+  [
+   "MP8 which induces a voltage in the secondary coil (1)",
+   "MP8 which **induces** a voltage in the secondary coil (1)"
+  ]
+ ],
+ "IG-PH-2P-2406-Q4bii": [
+  [
+   "repeat or check that test or result / ignore the result / idea of not including that result in the mean (1)",
+   "repeat or check **that** test or result / ignore the result / idea of not including that result in the mean (1)"
+  ]
+ ],
+ "IG-PH-2P-2406-Q6a": [
+  [
+   "magnetically soft material",
+   "**magnetically** soft material"
+  ]
+ ],
+ "IG-PH-2P-2406-Q8bi": [
+  [
+   "kinetic energy increases (scores both marks; allow KE) (1)",
+   "**kinetic** energy increases (scores both marks; allow KE) (1)"
+  ]
+ ],
+ "IG-PH-2P-2406-R-Q2b": [
+  [
+   "allow reduces kinetic energy of neutron(s)",
+   "allow reduces **kinetic** energy of neutron(s)"
+  ]
+ ],
+ "IG-PH-2P-2406-R-Q4b": [
+  [
+   "(because) current causes wires/cables to heat up (1)",
+   "(because) current causes **wires/cables** to heat up (1)"
+  ]
+ ],
+ "IG-PH-2P-2406-R-Q5a": [
+  [
+   "forces are in opposite directions (1)",
+   "forces are in opposite **directions** (1)"
+  ]
+ ],
+ "IG-PH-2P-2411-Q6aii": [
+  [
+   "attempt to combine two moments (1)",
+   "attempt to combine two **moments** (1)"
+  ]
+ ],
+ "IG-PH-2P-2506-Q1a": [
+  [
+   "weighing scale",
+   "**weighing** scale"
+  ]
+ ],
+ "IG-PH-2P-2506-Q3a": [
+  [
+   "by light",
+   "**by** light"
+  ],
+  [
+   "by IR",
+   "**by** IR"
+  ],
+  [
+   "by infrared",
+   "**by** infrared"
+  ]
+ ],
+ "IG-PH-2P-2506-Q7b": [
+  [
+   "voltage is decreased after transmission for safety (allow larger current needed for household devices) (1)",
+   "voltage is decreased after transmission **for safety** (allow larger current needed for household devices) (1)"
+  ]
+ ],
+ "IG-PH-2P-2506-Q8a": [
+  [
+   "red-shift of galaxies (accept cosmological red-shift, quasars for galaxies) (1)",
+   "red-shift of **galaxies** (accept **cosmological** red-shift, quasars for galaxies) (1)"
+  ]
+ ],
+ "IG-PH-2P-2506-R-Q8b": [
+  [
+   "ecf from (a) for the conclusion; conclusion only if a frequency calculation was attempted",
+   "ecf from (a) for the conclusion; conclusion only if a frequency **calculation** was attempted"
+  ]
+ ],
+ "IG-PH-2P-2511-Q4a": [
+  [
+   "MP1 measure the period (1)",
+   "MP1 measure the **period** (1)"
+  ]
+ ],
+ "IG-PH-2P-2511-Q6b": [
+  [
+   "recession velocity increases with distance (1)",
+   "recession velocity increases with **distance** (1)"
+  ]
+ ],
+ "IG-PH-2P-2511-Q8a": [
+  [
+   "MP1 neutron absorbed by (uranium) nucleus (1)",
+   "MP1 neutron **absorbed** by (uranium) nucleus (1)"
+  ],
+  [
+   "MP4 neutrons absorbed by other (uranium) nuclei (1)",
+   "MP4 neutrons absorbed by **other** (uranium) **nuclei** (1)"
+  ]
+ ],
+ "IG-PH-2P-2511-Q8b": [
+  [
+   "radioactive decay: idea of (spontaneous) release of particle(s) from the nucleus (1)",
+   "radioactive decay: idea of (spontaneous) release of particle(s) **from the nucleus** (1)"
+  ]
+ ]
+}

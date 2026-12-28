@@ -762,3 +762,12 @@ h2.sec .pnbtn[aria-expanded="true"]{background:var(--sel);border-color:var(--sel
 .lvls .btn{gap:8px}.lvls .btn .n{font-weight:400;color:var(--dim)}
 .lvls .btn[aria-current=true]{background:var(--sel);border-color:var(--sel-edge);color:var(--ink)}
 @media (max-width:600px){.lvls{gap:6px}.lvls .btn{padding:0 12px}}
+/* How to read this: the mark scheme's key, only what this scheme uses (topic-views.js msKey) */
+.mskey-b{min-height:var(--tap);padding:0 8px;border:0;background:none;border-radius:10px;color:var(--info);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.mskey-b:hover{background:var(--panel2)}.mskey-b[aria-expanded="true"]{text-decoration:none;background:var(--panel2)}
+.mskey{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 18px;margin:8px 0 4px;padding:10px 14px;border:1px solid var(--edge2);border-radius:12px}
+.mskey[hidden]{display:none}.mskey div{display:flex;gap:10px;align-items:baseline;min-width:0}
+.mskey dt{flex:0 0 auto;min-width:9ch;font-weight:700}.mskey dd{margin:0;color:var(--mut)}
+@media (max-width:760px){.mskey{grid-template-columns:1fr}.mskey div{flex-direction:column;gap:0}}
+.mskey dt{flex-basis:11ch;min-width:11ch}
+.aside .mskey{display:block;max-height:212px;overflow:auto;padding:6px 12px}.aside .mskey div{display:block;padding:2px 0}.aside .mskey dt,.aside .mskey dd{display:inline}.aside .mskey dt::after{content:": "}

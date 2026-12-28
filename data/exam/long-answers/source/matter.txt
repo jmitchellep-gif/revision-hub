@@ -1,0 +1,228 @@
+# 5 Solids, liquids and gases
+
+## 5.1 | 2P-2311-Q3a | November 2023, Paper 2P, Question 3(a) | Specific heat capacity | Specific heat capacity
+Q> The diagram shows some apparatus that can be used to determine the specific heat capacity of water.
+Q>
+Q> *(Diagram: an electrical heater and a thermometer in a beaker of water, with a lid and insulating material round it. The heater is connected to a 12 V supply with an ammeter and a voltmeter.)*
+Q>
+Q> Describe how a student could use this apparatus to determine the specific heat capacity of water.
+Q>
+Q> Include details of any additional equipment needed in your answer.
+RULE> Any five from 1 to 10, plus one from 11 and 12.
+CAPS> 1,2,3,4,5,6,7,8,9,10=5 11,12=1 total=6
+1. idea of mass of water = [mass of water and cup] − [mass of cup] (accept zeroing balance with cup present)
+2. mass found on balance (condone "weighing scales" or "scales", reject "scale")
+3. time measured on timer/stopwatch/stopclock (accept idea of a fixed amount of time)
+4. idea of finding temperature change, e.g. final temp − initial temp
+5. energy supplied = voltmeter reading × ammeter reading × time (accept E = VIt, accept use of joulemeter)
+6. **whole experiment** repeated and averaged, i.e. get several values of c
+7. water stirred (throughout)
+8. keep taking temperature after heater switched off for max temp
+9. plot a graph of temperature against time
+10. find gradient of temperature-time graph
+HEAD> 11 And one from
+11. use of equation "gradient = power of heater / (m × c)" or rearrangement
+12. rearrangement of formula sheet equation, i.e. c = energy supplied/(m × temp change)
+AFTER> For points 1 and 2, Pearson also allows measuring the volume of water with a measuring cylinder and multiplying by the density.
+ER> Good answers named a balance, used E = V × I × t and showed how to calculate the specific heat capacity. "Measure the mass" doesn't say how.
+@ A 4 | Repeating one reading isn't repeating the experiment. It also has to show how the results give the specific heat capacity.
+{1:Put the empty beaker on a balance and set it to zero.} Pour in the water and {2:read its mass from the balance}. Put the lid on, switch on the heater and {3:use a stopwatch to time 10 minutes}. Write down the readings on the voltmeter and the ammeter. {5:The energy supplied is voltage × current × time.} {x6:Read the thermometer three times and take an average so that the temperature is accurate.} {x12:Then use all of these results to work out the specific heat capacity.}
+- 4, no. It never finds a temperature change. "**Take the starting temperature away from the final temperature**" would score.
+- 6, no. Change it to "Repeat **the whole experiment** and find the average".
+- 7, no. It never stirs the water.
+- 8, no. It doesn't keep watching the thermometer after the heater is switched off.
+- 9 and 10, no. There is no graph.
+- 11 and 12, no. It has to show how. "**c = energy ÷ (mass × temperature change)**" would score.
+@ B 6 | Long, but every sentence does a job.
+{2:Put the empty beaker on a balance} and write down its mass. Add the water, put the beaker back on the balance, and {1:subtract the two readings to find the mass of the water}. Put the lid and the insulating material on, and write down the starting temperature. Switch on the heater and {3:start a stopwatch}. {7:Stir the water all the time} so that it is all at the same temperature, and write down the readings on the voltmeter and the ammeter. After 10 minutes, switch off the heater but {8:keep watching the thermometer until it reaches its highest temperature}. {4:Take the starting temperature away from the highest temperature to find the temperature change.} {5:Calculate the energy supplied using E = V × I × t.} {12:Then c = energy supplied ÷ (mass × temperature change).} {6:Repeat the whole experiment and find the mean value of c.}
+- 9, 10 and 11, no. It doesn't use a graph. This is the other way to do it, so it didn't need these.
+@ C 2 | A list of measurements isn't a method. Say what you measure with and what you do with it.
+- {x2:Find the mass of the water with a scale.}
+- {3:Time it with a stopwatch.}
+- {x4:Measure the temperature.}
+- {5:E = V × I × t.}
+- {x6:Repeat.}
+- {x12:Use the formula to find c.}
+- 1, no. It doesn't say how to find the mass of the water on its own, without the beaker.
+- 2, no. "A scale" is rejected. Change it to "**a balance**".
+- 4, no. "Measure the temperature **at the start and at the end, and find the change**" would score.
+- 6, no. "Repeat **the whole experiment and find the mean**" would score.
+- 7 and 8, no. It never stirs the water, or waits for the highest temperature.
+- 9 and 10, no. There is no graph.
+- 11 and 12, no. Which formula? "**c = energy ÷ (mass × temperature change)**" would score.
+PERFECT>
+- Find the mass of the empty beaker, then the mass of the beaker and water, and subtract to get the mass of the water. (1)
+- Use a balance for this. (2)
+- Put the lid and the insulating material on, and record the starting temperature of the water.
+- Switch on the heater and start a stopwatch. Record the readings on the voltmeter and the ammeter. (3)
+- Stir the water throughout, so that it is all at the same temperature. (7)
+- After 10 minutes, switch off the heater. Keep watching the thermometer until it reaches its highest temperature. (8)
+- Temperature change = highest temperature − starting temperature. (4)
+- Energy supplied = voltage × current × time. (5)
+- c = energy supplied ÷ (mass × temperature change). (12)
+- Repeat the whole experiment and calculate the mean value of c. (6)
+
+Another way to earn points 9, 10 and 11: plot a graph of temperature against time (9), find its gradient (10), then use gradient = power of heater ÷ (m × c) (11).
+
+## 5.2 | 1P-2406-R-Q5a | June 2024, Paper 1PR, Question 5(a) | Density | Measuring density (practical)
+Q> A student needs to determine the density of some small rocks that appear to all be made of the same material.
+Q>
+Q> *(Photograph: a pile of small rocks.)*
+Q>
+Q> The student decides to measure the mass and the volume of each rock.
+Q>
+Q> Describe a method the student could use to accurately determine the mass and the volume of each rock.
+Q>
+Q> You may draw a diagram to help your answer.
+RULE> One mark each for 1 and 2, plus any three from 3 to 11.
+CAPS> 3,4,5,6,7,8,9,10,11=3 total=5
+1. use balance to measure mass (allow (weighing) scales, reject scale)
+2. use of measuring cylinder to measure volume
+HEAD> 3 Plus any three from
+3. ensure balance reads zero before placing rock
+4. ensure balance is on a level surface
+5. ensure rock is dry when measuring its mass (allow measure mass before volume)
+6. recording volume before rock added to water (or fill displacement can to "top" or "spout" / eq)
+7. finding difference in volume of water after rock added (or catch displaced volume when rock added)
+8. ensure rock is fully submerged
+9. ensure no water is spilt / all water collected by measuring cylinder
+10. read measuring cylinder at eye level / on a level surface (ignore unqualified reference to "avoid parallax")
+11. read to bottom of water meniscus
+ER> Some left out the measuring cylinder, or gave only vague precautions such as avoiding parallax.
+@ A 5 | Two instruments, then the practical details. That is where three of the five marks are.
+- Dry the rock and {1:measure its mass on a balance}. {5:The rock must be dry} so that you don't include the mass of any water.
+- {2:Half fill a measuring cylinder with water} and {6:write down the volume}.
+- Lower the rock in on a thread {8:until it is completely under the water}.
+- {7:Write down the new volume, and subtract the first volume from it.}
+- 3, 4, 9, 10 and 11, no. These are all good details, but that part is already full.
+@ B 4 | "Avoid parallax" says what to avoid, not how. Say where to put your eye.
+- {2:Pour some water into a measuring cylinder.}
+- {6:Write down the volume of the water before you put the rock in.}
+- Put the rock in gently and write down the new volume.
+- {7:Take the first volume away from the second to get the volume of the rock.}
+- {x10:Avoid parallax when you do this.}
+- Then take the rock out and {1:find its mass on a balance}.
+- Do the same for all of the other rocks.
+- 3 and 4, no. It never says that the balance reads zero or is on a level surface.
+- 5, no. The rock is wet by now. Add "**dry the rock first**", or measure the mass before the volume.
+- 8, no. It never says that the rock is fully under the water.
+- 9 and 11, no. Nothing about spilling water or reading from the bottom of the meniscus.
+- 10, no. Change it to "**Read the measuring cylinder at eye level**".
+@ C 2 | The question asks how to measure the mass and the volume. Calculating the density comes later, and isn't asked for.
+Density tells you how much mass there is in each cubic centimetre of something. To work it out, you need the mass and the volume. {x2:First put the rock in some water to find its volume.} Then {1:find the mass of the rock using a balance}, and {3:make sure that the balance reads zero before you put the rock on it}. When you have both of the numbers, use density = mass ÷ volume. For example, if the mass is 50 g and the volume is 20 cm³, the density is 50 ÷ 20 = 2.5 g/cm³. If all of the rocks have the same density then they could be made of the same material. Water has a density of 1 g/cm³, so these rocks would sink.
+- 2, no. It never says what the volume is measured with. "Put the rock in **a measuring cylinder** of water" would score.
+- 4, no. It never says that the balance is on a level surface.
+- 5, no. The rock is wet when its mass is measured.
+- 6, 7 and 8, no. It never says how the water gives you the volume. "**Find the difference between the volume before and after**" would score point 7.
+- 9, 10 and 11, no. Nothing about spilling water, eye level or the meniscus.
+PERFECT>
+- Put the balance on a level surface. (4)
+- Check that it reads zero before you put the rock on it. (3)
+- Make sure that the rock is dry, and measure its mass before its volume. (5)
+- Use the balance to measure the mass of the rock. (1)
+- Part fill a measuring cylinder with water. (2)
+- Record the volume of the water. (6)
+- Lower the rock in gently on a thread, so that no water is spilt. (9)
+- Make sure that the rock is fully under the water. (8)
+- Record the new volume. The difference between the two volumes is the volume of the rock. (7)
+- Read the measuring cylinder at eye level. (10)
+- Read from the bottom of the meniscus. (11)
+
+## 5.3 | 1P-2011-R-Q13b | November 2020, Paper 1PR, Question 13(b) | Pressure, volume and temperature of gases | Temperature and molecular speed; Gas laws
+Q> This question is about pressure in gases.
+Q>
+Q> Photograph 1 shows an open conical flask containing air. The air in the flask is heated to a temperature of 85 °C.
+Q>
+Q> Photograph 2 shows a boiled egg, without its shell, placed in the top of the conical flask containing hot air.
+Q>
+Q> The flask is no longer being heated. The egg seals the flask so that no air escapes.
+Q>
+Q> Photograph 3 shows the egg and the flask a short time later.
+Q>
+Q> *(Photographs: the egg rests on top of the flask, then it has been pushed part of the way into the neck.)*
+Q>
+Q> Explain why the egg moves down into the flask and then stops moving.
+Q>
+Q> Refer to ideas about pressure in your answer.
+RULE> Any four from these nine.
+CAPS> total=4
+1. air in flask cools
+2. molecules in flask slow down / kinetic energy of molecules reduces
+3. pressure inside flask decreases (as temperature decreases)
+4. pressure outside flask greater than inside / eq
+5. resultant force (from air) pushes egg down the neck of the flask (allow "stretches egg")
+6. volume of air in flask decreases as the egg moves down
+7. (so) pressure inside flask increases (as volume decreases)
+8. (eventually) pressure inside and outside balance (allow higher level arguments including weight of egg, friction with neck, etc.)
+9. (so) resultant force is now zero (so egg stops moving down)
+ER> Many ignored the line in the question that says no air escapes.
+@ A 1 | Read the question again: no air escapes. Nothing is sucked either. The air outside pushes.
+- {1:The air in the flask cools down}, because it isn't being heated any more.
+- {x3:Some of the air escapes round the sides of the egg.}
+- This leaves an empty space inside the flask.
+- {x5:The empty space sucks the egg down into the flask.}
+- {x9:The egg stops moving when it has gone far enough.}
+- 2, no. Nothing about the molecules slowing down.
+- 3, no. No air escapes. "The air cools, so **its pressure decreases**" would score.
+- 4, no. It never compares the pressures inside and outside.
+- 5, no. An empty space can't pull. "The higher pressure outside gives **a resultant force that pushes the egg down**" would score.
+- 6 and 7, no. Nothing about the air being squashed into a smaller volume.
+- 8 and 9, no. "Far enough" isn't a reason. "**The resultant force is now zero**" would score.
+@ B 2 | It explains one step twice. It never says why the pressure is lower inside, or why the egg stops.
+{4:The pressure outside the flask is greater than the pressure inside it.} {5:This gives a resultant force on the egg, which pushes it down into the neck of the flask.} The egg is soft without its shell, so it can change shape and fit through the narrow part. It is the pressure difference that makes the egg move and not the heat. {x9:After a while the egg stops moving, because it has gone as far as it can.}
+- 1, 2 and 3, no. It doesn't say why the pressure inside is lower. "**The air in the flask cools**, so its pressure decreases" would score points 1 and 3.
+- 6 and 7, no. Nothing about the air being squashed into a smaller volume.
+- 8 and 9, no. "As far as it can" isn't a reason. "**The pressures balance**, so the resultant force is zero" would score both.
+@ C 4 | A chain of cause and effect: why it moves, then why it stops. It makes seven points, and four is the most it can score.
+{1:The air in the flask cools}, so {3:its pressure decreases}. {4:The pressure outside is now greater than the pressure inside}, so {5:there is a resultant force that pushes the egg down}. {6:As the egg moves in, the air in the flask is squashed into a smaller volume}, so {7:its pressure increases}. {9:The egg stops when the resultant force on it is zero.}
+- 2, no. Nothing about the molecules. It didn't need this mark.
+- 8, no. It never says that the pressures balance. It didn't need this one either.
+PERFECT>
+- The air in the flask cools. (1)
+- The molecules of the air slow down, so they hit the walls less hard and less often. (2)
+- So the pressure inside the flask decreases. (3)
+- The pressure outside the flask is now greater than the pressure inside. (4)
+- This gives a resultant force on the egg, which pushes it down into the neck. (5)
+- As the egg moves down, the volume of the air in the flask decreases. (6)
+- This makes the pressure inside increase again. (7)
+- The egg stops when the pressures inside and outside balance. (8)
+- There is then no resultant force on it. (9)
+
+The weight of the egg and the friction with the neck also act on the egg, so the two pressures don't have to be exactly equal when it stops. You don't need this for the marks.
+
+## 5.4 | 2P-2206-R-Q4d | June 2022, Paper 2PR, Question 4(d) | Particles in solids, liquids and gases | Changes of state
+Q> When water boils, the liquid water becomes a gas called steam.
+Q>
+Q> Describe the changes in arrangement and motion of the molecules in liquid water and the molecules in steam.
+RULE> One mark for each point. Allow "particles" for "molecules".
+CAPS> total=4
+HEAD> 1 Arrangement (ignore random/irregular arrangement for liquid and gas)
+1. idea that liquid has molecules that are close together
+2. idea that gas has (widely) spaced molecules
+HEAD> 3 Motion
+3. idea that liquid has molecules that move/slide past each other
+4. idea that gas has molecules that move {faster/freely/randomly/straight lines}
+ER> "Surprisingly challenging." Many wrote about bonding, or described the substance instead of the molecules.
+@ A 4 | Two states, and two things to say about each. That is four marks.
+In liquid water, {1:the molecules are close together} and touching each other. {3:They move by sliding past each other.} In steam, {2:the molecules are spaced far apart}, with large gaps between them. {4:They move freely and at random}, in straight lines between collisions.
+@ B 1 | It describes water and steam, not their molecules. Check the words in the question: arrangement and motion.
+When water boils it changes from a liquid into a gas. Liquid water has a fixed volume and takes the shape of the bottom of its container. {x2:Steam has no fixed shape or volume, so it fills the whole container.} Each water molecule is made of two hydrogen atoms and one oxygen atom, which are joined by bonds. These bonds aren't broken when water boils, so steam is still water. {x3:The molecules in the liquid vibrate}, and heating the water gives them more energy. {4:The molecules in steam move around freely.}
+- 1, no. It never says how the molecules in the liquid are arranged. "**They are close together**" would score.
+- 2, no. That describes the steam, not its molecules. "The molecules in steam are **far apart**" would score.
+- 3, no. That describes a solid. "They **slide past each other**" would score.
+@ C 2 | Two good points about steam, but the question asks for both.
+- When water boils, it becomes a gas.
+- {2:The molecules in steam are very far apart.}
+- {4:They move quickly in random directions.}
+- There are almost no forces between them.
+- {x1:This is very different from the molecules in liquid water.}
+- 1, no. Different in what way? "In liquid water, the molecules are **close together**" would score.
+- 3, no. It never says how molecules in a liquid move. "They **slide past each other**" would score.
+PERFECT>
+Arrangement:
+- In liquid water, the molecules are close together. (1)
+- In steam, the molecules are far apart. (2)
+
+Motion:
+- In liquid water, the molecules slide past each other. (3)
+- In steam, the molecules move freely and at random, in straight lines between collisions. (4)

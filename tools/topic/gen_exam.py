@@ -127,10 +127,31 @@ def load():
                 p["paper_id"] = d["paper_id"]
                 parts[p["id"]] = p
     fixes(blocks, parts)
+    emphasis(parts)
     return rows, blocks, parts
 
 
 ALL_PARTS = {}
+EMPHASIS = {k: v for k, v in json.load(open(P("data/exam/scheme-emphasis.json"), encoding="utf-8")).items() if not k.startswith("_")}
+assert not any("-2606" in k for k in EMPHASIS), "embargoed"
+
+
+def emphasis(parts):
+    """data/exam/scheme-emphasis.json (28 Dec): Pearson's bold key words, which the bank lost, put back as **word** on the same line
+    wherever it is in ms, accepted or rejected (after part-fixes, which may have moved it). A line that no longer matches is skipped."""
+    for pid, pairs in EMPHASIS.items():
+        p = parts.get(pid)
+        if p is None:
+            continue
+        for was, now in pairs:
+            for k in ("ms", "accepted", "rejected"):
+                l = p.get(k)
+                if isinstance(l, list):
+                    p[k] = [now if x == was else x for x in l]
+                elif isinstance(l, str) and was in l:
+                    p[k] = l.replace(was, now)
+
+
 FIXES = {k: v for k, v in json.load(open(P("data/exam/part-fixes.json"), encoding="utf-8")).items() if not k.startswith("_")}
 DROP_PICTURE = set()   # "<paper>/<figure>": a picture whose words the bank also types out (shown once, typed)
 
