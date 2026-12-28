@@ -947,7 +947,7 @@
     "ms": [
      "substitution, e.g. 1.9 = current x 820 OR I = V / R (1)",
      "rearrangement, e.g. current = 1.9 / 820 (1)",
-     "evaluation in milliamps: 2.3 mA (1; marked independently)",
+     "evaluation in milliamps: 2.3 mA (1) (marked independently)",
      "0.002317, 0.00232, 0.00231, 0.0023 score 2 marks"
     ],
     "accepted": [
@@ -978,7 +978,7 @@
     "ms": [
      "substitution, e.g. 1.9 = current x 720 OR I = V / R (1)",
      "rearrangement, e.g. current = 1.9 / 720 (1)",
-     "evaluation in milliamps: 2.6 mA (1; marked independently)",
+     "evaluation in milliamps: 2.6 mA (1) (marked independently)",
      "0.002639, 0.00264, 0.00263, 0.0026 score 2 marks"
     ],
     "accepted": [

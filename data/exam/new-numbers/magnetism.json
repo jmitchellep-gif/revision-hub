@@ -462,6 +462,7 @@
  "IG-PH-2P-2301-R-Q5cii": {
   "versions": [
    {
+    "er_hide": true,
     "swap": [
      [
       "has 1500 turns",
@@ -493,6 +494,7 @@
     ]
    },
    {
+    "er_hide": true,
     "swap": [
      [
       "has 1500 turns",

@@ -127,6 +127,7 @@ def load():
                 p["paper_id"] = d["paper_id"]
                 parts[p["id"]] = p
     fixes(blocks, parts)
+    notes(parts)
     emphasis(parts)
     return rows, blocks, parts
 
@@ -134,6 +135,23 @@ def load():
 ALL_PARTS = {}
 EMPHASIS = {k: v for k, v in json.load(open(P("data/exam/scheme-emphasis.json"), encoding="utf-8")).items() if not k.startswith("_")}
 assert not any("-2606" in k for k in EMPHASIS), "embargoed"
+
+
+NOTES = {k: v for k, v in json.load(open(P("data/exam/scheme-notes.json"), encoding="utf-8")).items() if not k.startswith("_")}
+assert not any("-2606" in k for k in NOTES), "embargoed"
+
+
+def notes(parts):
+    """data/exam/scheme-notes.json (28 Dec): the reject and ignore notes in the original schemes' Notes column that the bank
+    dropped, added to the part's rejected and accepted lists (each once)."""
+    for pid, n in NOTES.items():
+        p = parts.get(pid)
+        if p is None:
+            continue
+        for k in ("accepted", "rejected"):
+            l = p.get(k) or []
+            if isinstance(l, str): l = [l]
+            p[k] = list(l) + [x for x in n.get(k, []) if x not in l]
 
 
 def emphasis(parts):
@@ -150,6 +168,63 @@ def emphasis(parts):
                     p[k] = [now if x == was else x for x in l]
                 elif isinstance(l, str) and was in l:
                     p[k] = l.replace(was, now)
+
+
+NEWNUM = {}
+for _f in sorted(os.listdir(P("data/exam/new-numbers"))):
+    if _f.endswith(".json"):
+        NEWNUM.update({k: v for k, v in json.load(open(P("data/exam/new-numbers", _f), encoding="utf-8")).items() if not k.startswith("_")})
+assert not any("-2606" in k for k in NEWNUM), "embargoed"
+NN_USED = set()
+# parts versioned together because they share set-up numbers (question bank thread, 28 Dec): an earlier part shown beside
+# a later one is shown as its own version with the same number. Other earlier parts keep their original numbers.
+NN_TOGETHER = ["IG-PH-1P-2506-Q9c", "IG-PH-1P-2001-R-Q12b", "IG-PH-1P-2506-R-Q6", "IG-PH-2P-2206-Q3", "IG-PH-1P-2301-R-Q3b",
+               "IG-PH-2P-2306-Q7b", "IG-PH-2P-2011-R-Q2", "IG-PH-1P-2411-Q2a"]
+
+
+def new_numbers(p, rec, parts):
+    """data/exam/new-numbers/ (28 Dec): "Attempt again" with slightly changed numbers. Each version's swaps are made in the
+    part's set-up, question and the earlier parts it shows; its own scheme, answer and accepted list replace the part's. An
+    earlier part's answer shown beside it is that part's own version with the same number (parts sharing numbers are
+    versioned together), so a part whose swaps reach an earlier part with no versions gets none. A part the page doesn't
+    mark by itself (show that, give the unit) still doesn't. On a version the page shows the version's rejected list only
+    (none if it has none), and no examiners' comment where er_hide is set."""
+    out, prev = [], earlier(p, parts)
+    for k, v in enumerate(NEWNUM[p["id"]]["versions"]):
+        stem, text, pv = rec["stem"], rec["text"], [dict(x) for x in rec["prev"]]
+        for a, b in v["swap"]:
+            n = stem.count(a) + text.count(a) + sum(x["text"].count(a) for x in pv)
+            assert n == 1, f"new numbers {p['id']}: {a!r} is on the page {n} times"
+            stem, text = stem.replace(a, b), text.replace(a, b)
+            for x in pv: x["text"] = x["text"].replace(a, b)
+        for x, q, x0 in zip(pv, prev, rec["prev"]):
+            sib = NEWNUM.get(q["id"]) if any(p["id"].startswith(g) and q["id"].startswith(g) for g in NN_TOGETHER) else None
+            if sib and len(sib["versions"]) > k:   # versioned together: the earlier part as its own version k shows it
+                for a, b in sib["versions"][k]["swap"]:
+                    x["text"] = x["text"].replace(a, b)
+                sa = sib["versions"][k]["answer"]
+                if x.get("ans"):
+                    v0 = sa["v"][0]
+                    m0 = re.match(r"([\d.]+) × 10\^(\d+)", x["ans"])
+                    if m0:   # the original showed standard form: so does the version, to as many figures
+                        d = len(m0.group(1).replace(".", "")) - 1
+                        mt, ex = f"{float(v0):.{d}e}".split("e")
+                        v0 = f"{mt} × 10^{int(ex)}"
+                    x["ans"] = re.sub(r"^(\d+)(\d{3})$", r"\1 \2", v0).replace("e", " × 10^") + (" " + sa["u"] if sa.get("u") else "")
+            elif x["text"] != x0["text"] or x.get("ans") and any(a in rec["stem"] for a, _ in v["swap"]):
+                print("new numbers: no versions for", p["id"], "(its earlier part", q["id"], "has none)")
+                return []
+        ans = None
+        if rec["ans"]:
+            q = dict(p, ms=v["ms"], accepted=v.get("accepted", [x for x in rec["accepted"] if not re.search(r"\d", x)]))
+            ans = ans_more(q, {"v": list(v["answer"]["v"]), "u": v["answer"].get("u", ""), "by": "script"})
+            ans.update({k2: x for k2, x in rec["ans"].items() if k2 not in ("v", "u", "r", "rr", "by", "checked", "pt")})   # ecf and the like
+        out.append({"stem": stem, "text": text, "ms": split_points(v["ms"]), "ans": ans, "prev": pv,
+                    # the part's own list may quote the old numbers (notes put back from the schemes): only lines with none
+                    "accepted": v.get("accepted", [x for x in rec["accepted"] if not re.search(r"\d", x)]), "rejected": v.get("rejected", []),
+                    "erh": bool(v.get("er_hide"))})
+    NN_USED.add(p["id"])
+    return out
 
 
 FIXES = {k: v for k, v in json.load(open(P("data/exam/part-fixes.json"), encoding="utf-8")).items() if not k.startswith("_")}
@@ -659,6 +734,8 @@ def main(topics):
         if p["tags"].get("question_type") == "calculation":
             c["calculation"] += 1
         rec = part_record(p, r, blocks, s["id"], KW.get(s["t"]), ANS[s["t"]], parts)
+        if rec is not None and p["id"] in NEWNUM:
+            rec["nn"] = new_numbers(p, rec, parts)
         if rec is None:
             c["ready now"] -= 1; c["figure"] += 1
             if p["mcq_key"]: c["multiple choice"] -= 1
@@ -762,7 +839,7 @@ def main(topics):
             listing.append(d)
             open(P("mockups/lightkeeper/topic/papers", paper + ".js"), "w", encoding="utf-8").write(
                 "/* generated by tools/topic/gen_exam.py: the whole released paper, every part in order (parts the website can't mark: onpaper) */\n"
-                "window.COSMOS_WHOLE=" + json.dumps(d) + ";\nwindow.COSMOS_EXAM=" + json.dumps(recs, ensure_ascii=False) + ";\n")
+                "window.COSMOS_WHOLE=" + json.dumps(d) + ";\nwindow.COSMOS_EXAM=" + json.dumps([{k: v for k, v in x.items() if k != "nn"} for x in recs], ensure_ascii=False) + ";\n")   # Attempt again is on single questions only
         WHOLE_LIST = listing   # goes into exam-index.js below
         print("whole papers:", len(listing), "· parts on paper:", sum(d["onpaper"] for d in listing))
 
@@ -866,3 +943,5 @@ if __name__ == "__main__":
     bad = [a for a in sys.argv[1:] if a not in SLUG2T]
     assert not bad, f"unknown topic {bad}; use {sorted(SLUG2T)}"
     main(set(sys.argv[1:]))
+    if set(sys.argv[1:]) == set(SLUG2T):
+        print("new-number parts not on any topic page:", sorted(set(NEWNUM) - NN_USED) or "none")

@@ -15,6 +15,9 @@ for f in sorted(glob.glob(ROOT + "/data/exam/new-numbers/*.json")):
         texts = [p["text"]] + [blocks[x["block"]]["text"] for x in p.get("needs", []) if x.get("block") in blocks]
         for k, v in enumerate(d["versions"]):
             n += 1
+            pts = lambda ms: re.findall(r"(?<![\w.])\((\d)[);]", " ".join(l for l in ms if "marks only" not in l))
+            if pts(v["ms"]) != pts(p["ms"]): print("MARK POINTS differ", pid, k + 1); bad += 1
+            if any(re.search(r"\(\d;", l) for l in v["ms"]): print("'(1;' in ms", pid, k + 1); bad += 1
             for key in ("swap", "answer", "ms", "working"):
                 if not v.get(key): print("MISSING", key, pid, k + 1); bad += 1
             t = list(texts)
@@ -26,5 +29,8 @@ for f in sorted(glob.glob(ROOT + "/data/exam/new-numbers/*.json")):
             nums = set(re.findall(r"\d+(?:\.\d+)?", " ".join(olds)))
             has = lambda txt: any(re.search(r"(?<![\d.])%s(?![\d.])" % re.escape(x), txt) for x in nums)
             if re.search(r"\d", " | ".join(p.get("accepted", []))) and "accepted" not in v: print("NUMBERS IN accepted, give the version its own", pid, k + 1); bad += 1
-            if has((p.get("er") or {}).get("comment", "")) and not v.get("er_hide"): print("OLD NUMBER IN er comment", pid, k + 1); bad += 1
+            com = (p.get("er") or {}).get("comment", "")
+            msnums = set(re.findall(r"\d+(?:\.\d+)?", " ".join(p["ms"] + p.get("accepted", [])))) - set(re.findall(r"\d+(?:\.\d+)?", " ".join(v["ms"])))
+            hasms = any(re.search(r"(?<![\d.])%s(?![\d.])" % re.escape(x), com) for x in msnums if not re.fullmatch(r"\d", x))
+            if (has(com) or hasms) and not v.get("er_hide"): print("OLD NUMBER IN er comment", pid, k + 1); bad += 1
 print(n, "versions checked,", bad, "problems"); sys.exit(1 if bad else 0)

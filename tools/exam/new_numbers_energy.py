@@ -250,11 +250,11 @@ add("IG-PH-2P-2101-R-Q7ci", [
 
 # Land area for solar power: the USA total (real 2018 figure) stays; the output per square metre changes
 add("IG-PH-2P-2101-Q4cii", [
-    {"swap": [["generates 250 W", "generates 230 W"]], "answer": {"v": ["2.07e9"], "u": "m$^2$"},
+    {"swap": [["generates 250 W", "generates 230 W"]], "answer": {"v": ["2.07e9"], "u": "m^2"},
      "ms": ["correct use of ratio (1)", "evaluation (1)", "e.g. land area = 4.76 x 10^11 / 230 = 2.07 x 10^9 m^2; allow 2.069... x 10^9"],
      "accepted": ["2.070 x 10^9"],
      "working": ["land area = total power ÷ power per square metre", "land area = 4.76 × 10¹¹ ÷ 230", "land area = 2.07 × 10⁹ m²"]},
-    {"swap": [["generates 250 W", "generates 270 W"]], "answer": {"v": ["1.76e9"], "u": "m$^2$"},
+    {"swap": [["generates 250 W", "generates 270 W"]], "answer": {"v": ["1.76e9"], "u": "m^2"},
      "ms": ["correct use of ratio (1)", "evaluation (1)", "e.g. land area = 4.76 x 10^11 / 270 = 1.76 x 10^9 m^2; allow 1.762... x 10^9"],
      "accepted": ["1.763 x 10^9"],
      "working": ["land area = total power ÷ power per square metre", "land area = 4.76 × 10¹¹ ÷ 270", "land area = 1.76 × 10⁹ m²"]}],

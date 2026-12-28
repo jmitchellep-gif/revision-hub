@@ -1992,13 +1992,13 @@
     },
     "ms": [
      "evaluation of mass of liquid, e.g. 7.4 - 1.2 = 6.2 kg (1)",
-     "substitution into formula, e.g. 920 = 6.2 / volume (1; allow ecf from incorrect mass)",
+     "substitution into formula, e.g. 920 = 6.2 / volume (1) (allow ecf from incorrect mass)",
      "rearrangement, e.g. volume = 6.2 / 920 (1)",
-     "evaluation: 0.0067 m3 (1); -1 for POT error"
+     "evaluation: 0.0067 m³ (1); -1 for POT error"
     ],
     "accepted": [
      "0.007",
-     "0.00673... m3"
+     "0.00673... m³"
     ],
     "working": [
      "mass of liquid = 7.4 − 1.2",
@@ -2024,13 +2024,13 @@
     },
     "ms": [
      "evaluation of mass of liquid, e.g. 6.1 - 1.2 = 4.9 kg (1)",
-     "substitution into formula, e.g. 920 = 4.9 / volume (1; allow ecf from incorrect mass)",
+     "substitution into formula, e.g. 920 = 4.9 / volume (1) (allow ecf from incorrect mass)",
      "rearrangement, e.g. volume = 4.9 / 920 (1)",
-     "evaluation: 0.0053 m3 (1); -1 for POT error"
+     "evaluation: 0.0053 m³ (1); -1 for POT error"
     ],
     "accepted": [
      "0.005",
-     "0.00532... m3"
+     "0.00532... m³"
     ],
     "working": [
      "mass of liquid = 6.1 − 1.2",
@@ -2127,10 +2127,10 @@
      "u": "°C"
     },
     "ms": [
-     "conversion of initial temperature into kelvin: 16 C = 289 K (1)",
-     "substitution, e.g. 232 / 289 = 255 / T2 (1; allow ECF from incorrectly or non-converted temperature)",
+     "conversion of initial temperature into kelvin: 16 °C = 289 K (1)",
+     "substitution, e.g. 232 / 289 = 255 / T2 (1) (allow ECF from incorrectly or non-converted temperature)",
      "rearrangement, e.g. T2 = 255 x 289 / 232 (1)",
-     "correct evaluation in C: 45 C (T2 = 318 K) (1)",
+     "correct evaluation in C: 45 °C (T2 = 318 K) (1)",
      "2 marks for not converting temperature units when supported by working = 17.6 (17.58...) C"
     ],
     "accepted": [
@@ -2161,10 +2161,10 @@
      "u": "°C"
     },
     "ms": [
-     "conversion of initial temperature into kelvin: 16 C = 289 K (1)",
-     "substitution, e.g. 232 / 289 = 244 / T2 (1; allow ECF from incorrectly or non-converted temperature)",
+     "conversion of initial temperature into kelvin: 16 °C = 289 K (1)",
+     "substitution, e.g. 232 / 289 = 244 / T2 (1) (allow ECF from incorrectly or non-converted temperature)",
      "rearrangement, e.g. T2 = 244 x 289 / 232 (1)",
-     "correct evaluation in C: 31 C (T2 = 304 K) (1)",
+     "correct evaluation in C: 31 °C (T2 = 304 K) (1)",
      "2 marks for not converting temperature units when supported by working = 16.8 (16.82...) C"
     ],
     "accepted": [
@@ -2767,6 +2767,7 @@
  "IG-PH-2P-2306-R-Q5bi": {
   "versions": [
    {
+    "er_hide": true,
     "swap": [
      [
       "additional 3500 J",
@@ -2796,6 +2797,7 @@
     ]
    },
    {
+    "er_hide": true,
     "swap": [
      [
       "additional 3500 J",

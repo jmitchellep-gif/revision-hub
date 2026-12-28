@@ -771,3 +771,7 @@ h2.sec .pnbtn[aria-expanded="true"]{background:var(--sel);border-color:var(--sel
 @media (max-width:760px){.mskey{grid-template-columns:1fr}.mskey div{flex-direction:column;gap:0}}
 .mskey dt{flex-basis:11ch;min-width:11ch}
 .aside .mskey{display:block;max-height:212px;overflow:auto;padding:6px 12px}.aside .mskey div{display:block;padding:2px 0}.aside .mskey dt,.aside .mskey dd{display:inline}.aside .mskey dt::after{content:": "}
+.parthead .nnote{color:var(--ink)}
+.nnmark b{font-weight:700}
+.againrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.againrow .btn{flex:0 0 auto}
+.aside .againrow{flex-basis:100%;flex-wrap:nowrap}.againrow .btn{padding-left:14px;padding-right:14px;white-space:nowrap}

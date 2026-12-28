@@ -398,12 +398,12 @@ IN["IG-PH-1P-2411-Q7cii"] = [{"p": 410, "t2": 22}, {"p": 380, "t2": 18}]
 # Volume of liquid a clay pot holds
 add("IG-PH-1P-2511-Q8c", [
     {"swap": [["| Mass of pot filled with liquid in kg | 6.8 |", "| Mass of pot filled with liquid in kg | 7.4 |"]], "answer": {"v": ["0.0067"], "u": "m³"},
-     "ms": ["evaluation of mass of liquid, e.g. 7.4 - 1.2 = 6.2 kg (1)", "substitution into formula, e.g. 920 = 6.2 / volume (1; allow ecf from incorrect mass)", "rearrangement, e.g. volume = 6.2 / 920 (1)", "evaluation: 0.0067 m3 (1); -1 for POT error"],
-     "accepted": ["0.007", "0.00673... m3"],
+     "ms": ["evaluation of mass of liquid, e.g. 7.4 - 1.2 = 6.2 kg (1)", "substitution into formula, e.g. 920 = 6.2 / volume (1) (allow ecf from incorrect mass)", "rearrangement, e.g. volume = 6.2 / 920 (1)", "evaluation: 0.0067 m³ (1); -1 for POT error"],
+     "accepted": ["0.007", "0.00673... m³"],
      "working": ["mass of liquid = 7.4 − 1.2", "mass of liquid = 6.2 kg", "density = mass ÷ volume", "920 = 6.2 ÷ volume", "volume = 6.2 ÷ 920", "volume = 0.0067 m³"]},
     {"swap": [["| Mass of pot filled with liquid in kg | 6.8 |", "| Mass of pot filled with liquid in kg | 6.1 |"]], "answer": {"v": ["0.0053"], "u": "m³"},
-     "ms": ["evaluation of mass of liquid, e.g. 6.1 - 1.2 = 4.9 kg (1)", "substitution into formula, e.g. 920 = 4.9 / volume (1; allow ecf from incorrect mass)", "rearrangement, e.g. volume = 4.9 / 920 (1)", "evaluation: 0.0053 m3 (1); -1 for POT error"],
-     "accepted": ["0.005", "0.00532... m3"],
+     "ms": ["evaluation of mass of liquid, e.g. 6.1 - 1.2 = 4.9 kg (1)", "substitution into formula, e.g. 920 = 4.9 / volume (1) (allow ecf from incorrect mass)", "rearrangement, e.g. volume = 4.9 / 920 (1)", "evaluation: 0.0053 m³ (1); -1 for POT error"],
+     "accepted": ["0.005", "0.00532... m³"],
      "working": ["mass of liquid = 6.1 − 1.2", "mass of liquid = 4.9 kg", "density = mass ÷ volume", "920 = 4.9 ÷ volume", "volume = 4.9 ÷ 920", "volume = 0.0053 m³"]}],
     lambda s: sf((s["full"] - 1.2) / 920, 2))
 IN["IG-PH-1P-2511-Q8c"] = [{"full": 7.4}, {"full": 6.1}]
@@ -424,11 +424,11 @@ IN["IG-PH-1P-2511-Q12bi"] = [{"p": 1700}, {"p": 2100}]
 # Pressure law, answer back in Celsius
 add("IG-PH-1P-2511-Q12c", [
     {"swap": [["increases to 249 kPa", "increases to 255 kPa"]], "answer": {"v": ["45"], "u": "°C"},
-     "ms": ["conversion of initial temperature into kelvin: 16 C = 289 K (1)", "substitution, e.g. 232 / 289 = 255 / T2 (1; allow ECF from incorrectly or non-converted temperature)", "rearrangement, e.g. T2 = 255 x 289 / 232 (1)", "correct evaluation in C: 45 C (T2 = 318 K) (1)", "2 marks for not converting temperature units when supported by working = 17.6 (17.58...) C"],
+     "ms": ["conversion of initial temperature into kelvin: 16 °C = 289 K (1)", "substitution, e.g. 232 / 289 = 255 / T2 (1) (allow ECF from incorrectly or non-converted temperature)", "rearrangement, e.g. T2 = 255 x 289 / 232 (1)", "correct evaluation in C: 45 °C (T2 = 318 K) (1)", "2 marks for not converting temperature units when supported by working = 17.6 (17.58...) C"],
      "accepted": ["44.6, 44.646... C"],
      "working": ["p₁ ÷ T₁ = p₂ ÷ T₂", "T₁ = 16 + 273", "T₁ = 289 K", "232 ÷ 289 = 255 ÷ T₂", "T₂ = 255 × 289 ÷ 232", "T₂ = 317.6 K", "temperature = 317.6 − 273", "temperature = 45 °C"]},
     {"swap": [["increases to 249 kPa", "increases to 244 kPa"]], "answer": {"v": ["31"], "u": "°C"},
-     "ms": ["conversion of initial temperature into kelvin: 16 C = 289 K (1)", "substitution, e.g. 232 / 289 = 244 / T2 (1; allow ECF from incorrectly or non-converted temperature)", "rearrangement, e.g. T2 = 244 x 289 / 232 (1)", "correct evaluation in C: 31 C (T2 = 304 K) (1)", "2 marks for not converting temperature units when supported by working = 16.8 (16.82...) C"],
+     "ms": ["conversion of initial temperature into kelvin: 16 °C = 289 K (1)", "substitution, e.g. 232 / 289 = 244 / T2 (1) (allow ECF from incorrectly or non-converted temperature)", "rearrangement, e.g. T2 = 244 x 289 / 232 (1)", "correct evaluation in C: 31 °C (T2 = 304 K) (1)", "2 marks for not converting temperature units when supported by working = 16.8 (16.82...) C"],
      "accepted": ["30.9, 30.948... C"],
      "working": ["p₁ ÷ T₁ = p₂ ÷ T₂", "T₁ = 16 + 273", "T₁ = 289 K", "232 ÷ 289 = 244 ÷ T₂", "T₂ = 244 × 289 ÷ 232", "T₂ = 303.9 K", "temperature = 303.9 − 273", "temperature = 31 °C"]}],
     lambda s: sf(s["p"] * K(16) / 232 - 273, 2))
@@ -549,11 +549,11 @@ IN["IG-PH-2P-2301-Q2c"] = [{"m": 18, "t2": 21}, {"m": 16, "t2": 25}]
 
 # Stearic acid: show that c is approximately 4 J/g °C (only the energy changes)
 add("IG-PH-2P-2306-R-Q5bi", [
-    {"swap": [["additional 3500 J", "additional 3600 J"]], "answer": {"v": ["3.88"], "u": "J/g °C"},
+    {"er_hide": True, "swap": [["additional 3500 J", "additional 3600 J"]], "answer": {"v": ["3.88"], "u": "J/g °C"},
      "ms": ["substitution into change in Q = m c change in T (1)", "rearrangement (1)", "correct evaluation to 2 or more s.f. (c = 3.9; allow 3.87...) (1)", "e.g. 3600 = 58 x c x [37 - 21]; c = 3600 / (58 x 16); answer of 3.0, 1.7, 1.1 gets 1 mark for showing rearrangement (3)"],
      "accepted": ["3.87..."],
      "working": ["change in thermal energy = mass × specific heat capacity × change in temperature", "3600 = 58 × specific heat capacity × (37 − 21)", "specific heat capacity = 3600 ÷ (58 × 16)", "specific heat capacity = 3.9 J/g °C, approximately 4 J/g °C"]},
-    {"swap": [["additional 3500 J", "additional 3800 J"]], "answer": {"v": ["4.09"], "u": "J/g °C"},
+    {"er_hide": True, "swap": [["additional 3500 J", "additional 3800 J"]], "answer": {"v": ["4.09"], "u": "J/g °C"},
      "ms": ["substitution into change in Q = m c change in T (1)", "rearrangement (1)", "correct evaluation to 2 or more s.f. (c = 4.1; allow 4.09...) (1)", "e.g. 3800 = 58 x c x [37 - 21]; c = 3800 / (58 x 16); answer of 3.1, 1.8, 1.1 gets 1 mark for showing rearrangement (3)"],
      "accepted": ["4.09..."],
      "working": ["change in thermal energy = mass × specific heat capacity × change in temperature", "3800 = 58 × specific heat capacity × (37 − 21)", "specific heat capacity = 3800 ÷ (58 × 16)", "specific heat capacity = 4.1 J/g °C, approximately 4 J/g °C"]}],
