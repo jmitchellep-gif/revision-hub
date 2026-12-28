@@ -4295,7 +4295,7 @@ SIMS.push({
     return {boxes:[{id:'mat', x:20, y, w:w1, cls:'pnl', html:`<div class="oh">Stretch</div>${tilesHTML('mat', Object.keys(SPR).map(k => ({v:k, label:SPR[k].name})), this.mat, 'sm3')}`},
       {id:'ld', x:20 + w1 + 12, y, w:w2, cls:'pnl', html:`<div class="oh">Load <span>${this.F} N</span></div><div class="ovrow3"><button class="btn go" data-act="add" ${this.F >= this.M().max ? 'disabled' : ''}>Add 1 N</button><button class="btn go" data-act="take" ${this.F <= 0 ? 'disabled' : ''}>Take off 1 N</button><button class="btn go" data-act="clear">New one</button></div>`}]}; },
   readouts(){ return []; },
-  draw(){ const M = this.M(), wire = this.mat === 'wire', top = 64, cmPx = Math.min(M.px, (H - 112 - top - 130 - (wire ? 80 : 0))/((wire ? 0 : M.L0) + M.ext(M.max, 0))), L0px = wire ? 80 : M.L0*cmPx, e = this.ext(), sx = Math.round(W*.17), bobY = Math.sin(this.bob*12)*this.bob*6;
+  draw(){ const M = this.M(), wire = this.mat === 'wire', top = 64, cmPx = Math.max(3, Math.min(M.px, (H - 112 - top - 130 - (wire ? 80 : 0))/((wire ? 0 : M.L0) + M.ext(M.max, 0)))) /* never 0: the ruler's marks would never end */, L0px = wire ? 80 : M.L0*cmPx, e = this.ext(), sx = Math.round(W*.17), bobY = Math.sin(this.bob*12)*this.bob*6;
     cached('sprbg', () => { drawLab(H - 112, {deco:[], lamps:[W*.25]}); });
     /* clamp stand */
     ctx.fillStyle = '#4b5a60'; ctx.fillRect(sx - 110, top - 14, 10, H - 112 - top + 14); ctx.fillRect(sx - 110, top - 14, 130, 10); ctx.fillStyle = '#2b3438'; ctx.fillRect(sx - 150, H - 120, 120, 10);
