@@ -713,7 +713,7 @@ def main(topics):
                                "pp": re.match(r"IG-PH-(\dP)", paper).group(1), "label": p["label"], "marks": int(p["marks"]), "cmd": p["tags"].get("command_word", ""),
                                "type": p["tags"].get("question_type", ""), "stem": "", "text": re.sub(r"\[\[fig:[^\]]*\]\]", "", p["text"] or "").strip(),
                                "opts": [], "key": "", "prev": [], "ms": split_points(p["ms"]), "accepted": [], "rejected": [], "po": False, "kw": None, "ans": None, "sk": SKILLS.get(p["id"], []), "cause": {},
-                               "er": {"comment": "", "band": "", "errors": []}}
+                               "er": {"comment": "", "band": "", "errors": []}, **({"d": DIFFICULTY[p["id"]]} if p["id"] in DIFFICULTY else {})}
                     why = why_not(p, blocks, parts) or "figure"
                     # a written part held back is still written in a box here:
                     # on the whole paper the set-up is above it, and it is self-marked anyway (the check, 24 Dec: the

@@ -224,16 +224,41 @@ function partsOf(id){ var da = route() === "4SD0"; return EXAM.filter(function(p
 function onPaper(p){ if ((window.COSMOS_ONFIG || {})[p.id]) return false;   // typed in place instead (on-figure.js)
   return p.onpaper != null ? !!p.onpaper : p.type === "sketch or draw"; }
 function lastFor(pid){ var r = results().filter(function(x){ return x.part === pid; }); return r[r.length - 1]; }
+/* LEVELS (John, 28 Dec, from his difficulty ratings): a key idea's exam questions as All, Easier (rated 1-2), Middle (3) or
+   Harder (4-5). The level chosen is kept for the visit; after two full-mark answers in a row at a level, the next question
+   offered is from the level above (a low mark never moves anyone down). A question rated 5 is never locked, but is offered
+   next only once the key idea is lit (coordinator, 28 Dec). */
+var LEVELS = [["all", "All"], ["easier", "Easier"], ["middle", "Middle"], ["harder", "Harder"]];
+function levelOf(p){ var d = p.d || Math.round(ease(p)); return d <= 2 ? "easier" : d === 3 ? "middle" : "harder"; }
+function levelWord(k){ return LEVELS.filter(function(x){ return x[0] === k; })[0][1]; }
+function levelNow(id){ try { return sessionStorage.getItem("lk-level-" + SLUG + "-" + id) || "all"; } catch (e) { return "all"; } }
+function setLevel(id, k){ try { sessionStorage.setItem("lk-level-" + SLUG + "-" + id, k); } catch (e) {} }
+function inLevel(ps, k){ return k === "all" ? ps : ps.filter(function(p){ return levelOf(p) === k; }); }
+// the next question at this level: untried first, a 5 only once the key idea is lit; after two full marks in a row, the level above
+function levelNext(s, ps, p){
+  var k = levelNow(s.id); if (k === "all") return null;
+  var mine = inLevel(ps, k), at = mine.map(function(x){ return x.id; }).indexOf(p.id);
+  var tried = mine.filter(function(x){ return lastFor(x.id); }).map(function(x){ var l = lastFor(x.id); return l; }).sort(function(a, b){ return (b.t || 0) - (a.t || 0); });
+  var up = k !== "harder" && tried.length >= 2 && tried.slice(0, 2).every(function(l){ return l.got === l.of; }), to = up ? LEVELS[LEVELS.map(function(x){ return x[0]; }).indexOf(k) + 1][0] : k;
+  var lit = litStar(s.id);
+  function fresh(l){ return l.filter(function(x){ return x.id !== p.id && !lastFor(x.id) && (x.d !== 5 || lit); }); }
+  var above = up ? fresh(inLevel(ps, to)) : [], here = fresh(mine.slice(at + 1).concat(mine.slice(0, Math.max(at, 0))));
+  // the level above has nothing new to offer: stay at this level; this level used up: back to the key idea (no endless loop)
+  if (above.length) return {part: above[0], up: to};
+  return {part: here[0] || null, up: ""};
+}
 function renderExamList(s){
-  var ps = partsOf(s.id);
+  var all = partsOf(s.id), k = levelNow(s.id), ps = inLevel(all, k);
+  var seg = '<div class="lvls" role="group" aria-label="Level">' + LEVELS.map(function(x){ var n = inLevel(all, x[0]).length;
+    return n || x[0] === "all" ? '<a class="btn" href="#' + s.id + '/exam/' + x[0] + '"' + (x[0] === k ? ' aria-current="true"' : '') + '>' + x[1] + '<span class="n">' + n + '</span></a>' : ''; }).join("") + '</div>';
   var rows = ps.map(function(p){
     var l = lastFor(p.id);
-    return '<a class="prow" href="#' + s.id + '/exam/' + encodeURIComponent(p.id) + '"><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(cap(p.cmd || p.type)) + (p.opts.length ? ' · marked for you' : '') + '</span>' +
+    return '<a class="prow" href="#' + s.id + '/exam/' + encodeURIComponent(p.id) + '"><span class="src">' + esc(p.paper) + ' · Q' + esc(p.label) + ' · ' + esc(cap(p.cmd || p.type)) + ' · ' + levelWord(levelOf(p)) + (p.opts.length ? ' · marked for you' : '') + '</span>' +
       '<span class="txt">' + glueOps(rich(noFigs(p.text).split("\n")[0])).replace(/(\d) (?=(?:[kMmµn]?(?:Ω|V|A|W|J|N|m|s|g|Hz|Pa|C|K)|°C)(?![\w]))/g, "$1\u00a0") + '</span><span class="mk"><b>' + p.marks + '</b>mark' + (p.marks > 1 ? "s" : "") + '</span>' +
       (l ? '<span class="done">' + ic("tick") + l.got + '/' + l.of + '</span>' : '') + '</a>';
   }).join("");
   $("#main").innerHTML = head(s, "Exam questions: " + s.name) +
-    '<p class="lead">' + ps.length + ' questions from past papers.</p>' +
+    '<p class="lead">' + ps.length + ' questions from past papers.</p>' + seg +
     '<div class="plist">' + rows + '</div>';
 }
 
@@ -257,11 +282,16 @@ var COME_BACK_MS = 2 * 86400000;
 var BAND_EASE = {"over 75": 0, "50 to 75": 1, "25 to 50": 2, "partial only": 2.5, "under 25": 3};
 var TYPE_EASE = {"multiple choice": 0.5, "recall or definition": 0.8, "graph or data reading": 1.2, "calculation": 1.5, "explanation (1 to 4 marks)": 1.5, "sketch or draw": 1.5,
   "deduce and conclude": 2, "experimental method": 2, "explanation": 2.2, "extended response": 3};
-function ease(p){ var b = BAND_EASE[(p.er || {}).band]; return (b != null ? b : TYPE_EASE[p.type] != null ? TYPE_EASE[p.type] : 1.5) + p.marks / 12; }
+// John's ratings (28 Dec, 1 easiest to 5 hardest) where a part has one; the examiners' band, then the type of question, where not
+function ease(p){ if (p.d) return p.d + p.marks / 100; var b = BAND_EASE[(p.er || {}).band]; return (b != null ? b : TYPE_EASE[p.type] != null ? TYPE_EASE[p.type] : 1.5) + p.marks / 12; }
 function easyFirst(){ try { var t = typeof targetOf === "function" ? targetOf() : +((JSON.parse(localStorage.getItem("lk-profile")) || {}).target); return t > 0 && t <= 5; } catch (e) { return false; } }
-function runOrder(ps){ var now = Date.now(), ez = easyFirst();
+/* LEVEL 5 (coordinator, 28 Dec; John can change it): never locked, but a run offers a part rated 5 only once its key idea is lit;
+   until then it waits at the end */
+function litStar(id){ try { var st = typeof starState === "function" ? starState(id) : null; return !!(st && (st.lit || st.stage >= 2)); } catch (e) { return false; } }
+function runOrder(ps){ var now = Date.now(), ez = easyFirst(), lit = {};
   return ps.map(function(p, i){ var l = lastFor(p.id), f = flagOf(p.id), want = (f && !f.done) || (l && l.got * 2 < l.of), due = !l || now - (l.t || 0) >= COME_BACK_MS;
-    return {p: p, i: i, g: want && l ? (due ? 0 : 3) : !l ? 1 : 2, t: l ? l.t || 0 : 0, e: ez ? ease(p) : 0}; })
+    var wait = !l && p.d === 5 && !(p.star in lit ? lit[p.star] : (lit[p.star] = litStar(p.star)));
+    return {p: p, i: i, g: want && l ? (due ? 0 : 3) : wait ? 3 : !l ? 1 : 2, t: l ? l.t || 0 : 0, e: ez ? ease(p) : 0}; })
     .sort(function(a, b){ return a.g - b.g || (a.g === 1 ? a.e - b.e : 0) || (a.g === 2 ? a.t - b.t : 0) || a.i - b.i; }).map(function(x){ return x.p; }); }
 function startRun(what){
   var ps = runOrder(runParts(what)); if (!ps.length) return false;
@@ -460,7 +490,8 @@ function markAttrs(h, k){ return h.replace(/data-tick="/g, 'data-btick="' + k + 
 // one follow-up button where Check or Done was: Next question, or back to the star after the last one (the back link above stays)
 function afterBtns(s, nx, run, pid, got, of){ return afterBtns0(s, nx, run) + (pid ? flagBtn(pid, s.id, got, of) : ''); }
 function afterMark(s, nx, run, pid, got, of){ return {flag: flagBtn(pid, s.id, got, of), next: afterBtns0(s, nx, run)}; }
-function afterBtns0(s, nx, run){ return nx ? '<a class="btn main" href="#' + nx.star + '/exam/' + encodeURIComponent(nx.id) + '">Next question</a>' : run ? '<a class="btn main" href="' + runEnd().href + '">' + esc(runEnd().word) + '</a>' : '<a class="btn main" href="#' + s.id + '">Back to ' + esc(s.name) + '</a>'; }
+var NEXT_WORD = "";   // "Next: a Middle question" when two full marks move the student up a level
+function afterBtns0(s, nx, run){ return nx ? '<a class="btn main" href="#' + nx.star + '/exam/' + encodeURIComponent(nx.id) + '">' + esc(NEXT_WORD || "Next question") + '</a>' : run ? '<a class="btn main" href="' + runEnd().href + '">' + esc(runEnd().word) + '</a>' : '<a class="btn main" href="#' + s.id + '">Back to ' + esc(s.name) + '</a>'; }
 // after: the Next question / Back buttons, shown in the pinned bar where Done was once the part is finished
 function markingHTML(p, st, after){
   var g = getGuided(), got = marksFor(p, st.ticks);
@@ -524,8 +555,10 @@ function examinerHTML(p){
 function renderPart(s, pid){
   var ps = partsOf(s.id), i = ps.map(function(p){ return p.id; }).indexOf(pid), p = ps[i];
   if (!p){ location.replace("#" + s.id + "/exam"); return; }
-  var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1], run = runFor(pid);
-  if (run) nx = run.next;
+  var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1], run = runFor(pid), lv = null;
+  if (!run && levelNow(s.id) !== "all" && LEVELS.map(function(x){ return x[0]; }).indexOf(levelOf(p)) > LEVELS.map(function(x){ return x[0]; }).indexOf(levelNow(s.id))) setLevel(s.id, levelOf(p));   // moved up: the level follows
+  if (run) nx = run.next; else if ((lv = levelNext(s, ps, p))) nx = lv.part;   // at a level, Next stays in it (null: back to the key idea)
+  NEXT_WORD = lv && lv.up ? "Next: a " + levelWord(lv.up) + " question" : "";
   // a core skill run (#go/S1.10) is named after its skill, not the star the question sits under (student website thread, 26 Dec)
   var skn = run && /^S\d+\.\d+$/.test(run.what) && (window.COSMOS_SKILL_NAMES || {})[run.what];
   var re = run && runEnd(), h = '<div class="headrow parthead"><div class="grow">' + (skn ? '<a class="backlink" href="' + (re ? re.href : "#map") + '">' + ic("left") + 'Exam questions: ' + esc(skn) + '</a>' : re && re.href !== "#map" ? '<a class="backlink" href="' + re.href + '">' + ic("left") + 'Exams</a>' : (window.siteMap && siteMap(s.id) ? back(s.id, s.name) : '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>')) +
@@ -1255,7 +1288,7 @@ function redoFocus(){ var M = pastMarks(), f = function(g){ return g.parts.reduc
   f.only = true; f.last = M.last; return f; }
 function paperDef(){
   if (TEST){ if (!TESTDEF){ var TK = "lk-test-" + TEST.key, kept = null; try { kept = JSON.parse(localStorage.getItem(TK)); } catch (e) {}
-      var b = kept && kept.qs ? kept : CosmosTest.build(testParts(), TEST.marks, TEST.seed, onPaper, doneBefore(), TEST.not, TEST.kind === "weak" ? weakFocus() : TEST.kind === "redo" ? redoFocus() : null, TEST.type || "");
+      var b = kept && kept.qs ? kept : CosmosTest.build(testParts(), TEST.marks, TEST.seed, onPaper, doneBefore(), TEST.not, TEST.kind === "weak" ? weakFocus() : TEST.kind === "redo" ? redoFocus() : TEST.kind === "challenge" ? CosmosTest.hard() : null, TEST.type || "");
       // reattempt: last time's marks for each part, kept with the test, so they are still last time's once this one is saved
       if (!kept && TEST.kind === "redo"){ var L = pastMarks().last; b.prev = {}; b.qs.forEach(function(q){ Object.keys(L).forEach(function(id){ if (id.replace(/(Q\d+).*/, "$1") === q) b.prev[id] = L[id].slice(0, 2); }); }); }
       if (!kept && b.qs.length) try { localStorage.setItem(TK, JSON.stringify({qs: b.qs, skip: b.skip, marks: b.marks, aimed: b.aimed, prev: b.prev})); } catch (e) {}   // the same address reopens the same test
@@ -1327,12 +1360,14 @@ function readyCard(){
 function testIntro(){
   var k = TEST.kind || "fair", ty = TEST.type, plain = k === "fair" && !TEST.notes && !ty, gr = CosmosTest.grade() && RV.total >= GRADED && (plain || !TEST.untimed), aim = TESTDEF && TESTDEF.aimed * 2 < RV.total;
   var what = k === "weak" ? 'Built from the questions and key ideas where you have lost the most marks' + (aim ? '. You haven\u2019t answered enough questions yet for it to aim well, so some of it is a fair mix.' : '.')
-    : k === "redo" ? 'Questions you lost marks on before, or flagged to come back to. After marking, each part shows last time\u2019s marks beside this time\u2019s.' : '';
+    : k === "redo" ? 'Questions you lost marks on before, or flagged to come back to. After marking, each part shows last time\u2019s marks beside this time\u2019s.'
+    : k === "challenge" ? 'The hardest questions on these topics, going by the examiners\u2019 reports.' : '';
   var notes = TEST.notes ? 'Each question has its notes, which open above it if you want them.' : '';
   var end = !gr ? 'It ends with your marks and percentage' + (plain ? '.' : ', and doesn\u2019t count in your average exam grade.')
     : plain ? 'A test of ' + GRADED + ' marks or more ends with an estimated grade as well as your marks and percentage.'
     : TEST.notes ? 'It ends with your marks, percentage and an estimated grade. Your marks are saved; the grade isn\u2019t, because you have the notes.'
     : k === "redo" ? 'It ends with your marks, percentage and an estimated grade. Your marks are saved; the grade isn\u2019t, because you have seen these mark schemes.'
+    : k === "challenge" ? 'It ends with your marks, percentage and an estimated grade. Your marks are saved; the grade isn\u2019t, because a real paper isn\u2019t all hard questions.'
     : ty ? 'It ends with your marks, percentage and an estimated grade. Your marks are saved; the grade isn\u2019t, because a real paper has every type of question.'
     : 'It ends with your marks, percentage and an estimated grade, which you can add to your record.';
   return (what || notes ? '<p>' + [what, notes].filter(Boolean).join(" ") + '</p>' : '') + '<p>' + end + '</p>';
@@ -1425,6 +1460,7 @@ function renderPaperResults(got, of, open){
           : few ? '<p>Fewer than half the marks were answered, so this paper has no grade and doesn\u2019t count in your average exam grade.</p><p class="saved">' + ic("tick") + 'Saved</p>'
           : nog ? (unrec ? '<p>' + (RV.everOff ? 'There is no grade because the timer was off. ' : '') + 'This test doesn\u2019t count in your average exam grade.</p>' : '') + '<p class="saved">' + ic("tick") + 'Saved</p>' : '<p class="gnote">' + (unrec ? (kind === "weak" ? 'This test was built from your weakest areas, so a fair paper would probably go better. ' : '') +
       (notes ? 'You had the notes beside you, so this grade isn\u2019t recorded and doesn\u2019t count in your average exam grade. '
+        : kind === "challenge" ? 'This test was built from the hardest questions, unlike a real paper, so this grade isn\u2019t recorded and doesn\u2019t count in your average exam grade. '
         : ty ? 'This test has only ' + (ty === "long" ? 'long answers' : 'calculations') + ', unlike a real paper, so this grade isn\u2019t recorded and doesn\u2019t count in your average exam grade. '
         : kind === "redo" ? 'You have seen the mark schemes for these questions before, so this grade isn\u2019t recorded and doesn\u2019t count in your average exam grade. '
         : onRecord(RV.sit) ? 'It is on your record and counts in your average exam grade. ' : canAside() ? 'It isn\u2019t on your record unless you add it. ' : 'It isn\u2019t on your record. ') : '') + 'This grade is an estimate, based on an average of past grade boundaries. ' + (RV.whole && !RV.test ? 'Your real grade depends on both papers and on that year\'s boundaries.' : 'Your real grade depends on whole papers.') + ' <button class="lnk" data-gwhy aria-expanded="' + !!RV.why + '">How the grade is worked out</button></p>' + (RV.why ? gradeWhy() : '') +
@@ -1893,6 +1929,7 @@ window.COSMOS_VIEWS = {
     if (m[2] === "spot"){ location.replace(checkUrl(s.id, "spot")); return true; }
     renderNav(s.id);
     if (m[2] === "learn") renderLearn(s);
+    else if (m[3] && LEVELS.some(function(x){ return x[0] === m[3]; })){ setLevel(s.id, m[3]); renderExamList(s); }
     else if (m[3]) renderPart(s, decodeURIComponent(m[3]));
     else renderExamList(s);
     return true;
@@ -2046,7 +2083,7 @@ function finishCard(left, tm, of){
    (its rows count only then); for the made-up students the lk-papers copy takes its grade and counts. */
 /** whether a saved sitting (an lk-papers entry) counts in the average exam grade: not mostly blank, not set aside, and a
     fair paper without notes, or a weak spots paper without notes that the student added to their record */
-function paperCounts(x){ var m = /(?:-(weak|redo))?(-long|-calc)?(-notes)?$/.exec(x.id || ""), kind = m && m[1] || "fair", one = !!(m && m[2]), notes = !!(m && m[3]);
+function paperCounts(x){ var m = /(?:-(weak|redo|challenge))?(-long|-calc)?(-notes)?$/.exec(x.id || ""), kind = m && m[1] || "fair", one = !!(m && m[2]), notes = !!(m && m[3]);
   return !x.few && !x.aside && !notes && !one && (kind === "fair" || kind === "weak" && onRecord(x.sit)); }
 function onRecord(sit){ try { return !!(JSON.parse(localStorage.getItem("lk-on-record")) || {})[sit]; } catch (e) { return false; } }
 function setRecord(sit, on){ try { var r = JSON.parse(localStorage.getItem("lk-on-record")) || {}; if (on) r[sit] = true; else delete r[sit]; localStorage.setItem("lk-on-record", JSON.stringify(r));

@@ -51,3 +51,4 @@ body{background:var(--lt-page);color:var(--lt-ink)}
 
 h2.sec .pnbtn[aria-expanded="true"]{background:var(--lt-main);border-color:var(--lt-main);color:var(--lt-white)}
 .btn.recb[aria-pressed=true]{background:var(--lt-main);border-color:var(--lt-main);color:var(--lt-white)}
+.lvls .btn[aria-current=true]{background:var(--lt-main);border-color:var(--lt-main);color:var(--lt-white)}.lvls .btn[aria-current=true] .n{color:var(--lt-white)}

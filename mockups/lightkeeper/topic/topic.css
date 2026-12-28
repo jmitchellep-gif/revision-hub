@@ -757,3 +757,8 @@ h2.sec .pnbtn[aria-expanded="true"]{background:var(--sel);border-color:var(--sel
 .wrap:has(.grid,table.map)>nav :is(h2,.sub){display:none}
 .wrap:has(.grid,table.map)>nav a.item{flex:none;margin:0;border-color:var(--edge)}.wrap:has(.grid,table.map)>nav a.item .nm{white-space:nowrap}
 }
+/* a key idea's exam questions by level (John's difficulty ratings, 28 Dec) */
+.lvls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.lvls .btn{gap:8px}.lvls .btn .n{font-weight:400;color:var(--dim)}
+.lvls .btn[aria-current=true]{background:var(--sel);border-color:var(--sel-edge);color:var(--ink)}
+@media (max-width:600px){.lvls{gap:6px}.lvls .btn{padding:0 12px}}

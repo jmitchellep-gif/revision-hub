@@ -7,7 +7,8 @@
    The same seed always gives the same test. tools/topic/gen_exam.py counts the marks available the same way
    (exam-index.js "_test"; questions of 3 marks or more), so the student site can tell when a choice can't be filled.
    GRADE (John, 24 Dec): true = a test of 30 marks or more ends with an estimated grade; under 30, marks and % only.
-   KINDS (John, 26 Dec: "choose the right kind of test"): a fair paper (balanced like the real thing, as above) or my weak spots
+   CHALLENGE (John, 28 Dec, from "challenge me"): whole questions with the most marks rated 4 or 5 first (focus = hard()).
+  KINDS (John, 26 Dec: "choose the right kind of test"): a fair paper (balanced like the real thing, as above) or my weak spots
    (whole questions on what this student has lost marks on, flagged or done badly first) or reattempt questions (only
    questions they lost marks on before, or flagged), each with the notes for every question beside it or not. John: with notes on, or on my weak spots, the grade shows on screen but isn't recorded; only a fair paper without notes counts. */
 window.CosmosTest = (function () {
@@ -32,7 +33,8 @@ window.CosmosTest = (function () {
       }
       var marks = keep.reduce(function (a, p) { return a + p.marks; }, 0);
       var calc = keep.filter(function (p) { return p.type === "calculation"; }).reduce(function (a, p) { return a + p.marks; }, 0);
-      return { q: q, parts: keep, skip: skip, marks: marks, calc: calc };
+      var dm = [0, 0, 0, 0, 0, 0]; keep.forEach(function (p) { dm[p.d || 3] += p.marks; });   // marks at each difficulty (John's ratings, 1 easiest to 5 hardest)
+      return { q: q, parts: keep, skip: skip, marks: marks, calc: calc, dm: dm };
     }).filter(function (g) { return g.marks > 0; });
   }
   function words(t) { return String(t || "").toLowerCase().replace(/\[\[[^\]]*\]\]|\*\*|[^a-z0-9 ]/g, " ").split(/\s+/).filter(function (w) { return w.length > 3; }); }
@@ -55,6 +57,10 @@ window.CosmosTest = (function () {
   function attempt(parts, target, seed, onPaper, done, not, repeats, focus, type) {
     var r = rnd(seed), gs = groups(parts, onPaper, type).filter(function (g) { return !(focus && focus.only) || focus(g) > 0; }).filter(function (g) { return g.marks >= (type ? 2 : 3) && !g.parts.some(function (p) { return [p.star].concat(p.also || []).some(function (s) { return (not || []).indexOf(s) >= 0; }); }); }), all = gs.reduce(function (a, g) { return a + g.marks; }, 0);
     var share = all ? gs.reduce(function (a, g) { return a + g.calc; }, 0) / all : 0;
+    // DIFFICULTY (John, 28 Dec): a fair paper's marks follow the spread of ratings of the questions it is drawn from, like the real papers
+    var dAll = [0, 0, 0, 0, 0, 0]; gs.forEach(function (g) { g.dm.forEach(function (m, k) { dAll[k] += m; }); });
+    var dShare = dAll.map(function (m) { return all ? m / all : 0; }), dGot = [0, 0, 0, 0, 0, 0];
+    function spread(g, n) { var e = 0; for (var k = 1; k <= 5; k++) e += Math.abs((dGot[k] + g.dm[k]) / n - dShare[k]); return e; }
     gs.forEach(function (g) { g.fresh = !g.parts.some(function (p) { return done(p.id); }); g.r = r(); g.rc = recall(g); g.f = focus ? focus(g) : 0; });
     var pick = [], got = 0, calc = 0, seen = [], over = 2;
     while (got < least(target)) {
@@ -62,14 +68,16 @@ window.CosmosTest = (function () {
       gs.forEach(function (g) {
         if (g.used || got + g.marks > target + over) return;
         if (!repeats && g.rc.some(function (a) { return seen.some(function (b) { return alike(a, b) > 0.5; }); })) return;
-        var sh = (calc + g.calc) / (got + g.marks), s = focus ? (g.f > 0 ? -g.f : 3) + 0.3 * Math.abs(sh - share) + g.r * 1.2 : Math.abs(sh - share) + (g.fresh ? 0 : 1) + g.r * 0.6;
+        var sh = (calc + g.calc) / (got + g.marks), s = focus ? (g.f > 0 ? -g.f : 3) + 0.3 * Math.abs(sh - share) + g.r * (focus.fresh ? 2.5 : 1.2) + (focus.fresh && !g.fresh ? 2 : 0) : Math.abs(sh - share) + 0.8 * spread(g, got + g.marks) + (g.fresh ? 0 : 1) + g.r * 0.6;
         if (s < bs) { bs = s; best = g; }
       });
       if (!best) { if (over > 2) break; over = 10; continue; }   // few questions to choose from: a longer one rather than a test that falls short
-      best.used = true; pick.push(best); got += best.marks; calc += best.calc; seen = seen.concat(best.rc);
+      best.used = true; pick.push(best); got += best.marks; calc += best.calc; best.dm.forEach(function (m, k) { dGot[k] += m; }); seen = seen.concat(best.rc);
     }
     pick.sort(function (a, b) { return a.marks - b.marks || (a.q < b.q ? -1 : 1); });   // short questions first, as on a real paper
     return { qs: pick.map(function (g) { return g.q; }), skip: [].concat.apply([], pick.map(function (g) { return g.skip; })), marks: got, available: all, aimed: pick.filter(function (g) { return g.f > 0; }).reduce(function (a, g) { return a + g.marks; }, 0) };
   }
-  return { groups: groups, build: build, isType: isType, grade: function (kind) { return GRADE && (!kind || kind === "fair"); } };
+  /** a Challenge test's focus: the share of a question's marks rated 4 or 5, so the hardest come first */
+  function hard() { var f = function (g) { return (g.dm[4] + g.dm[5]) / g.marks * 4; }; f.fresh = true; return f; }   // fresh: questions not done yet first, so each Challenge differs
+  return { groups: groups, hard: hard, build: build, isType: isType, grade: function (kind) { return GRADE && (!kind || kind === "fair"); } };
 })();
