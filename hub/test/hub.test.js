@@ -499,6 +499,9 @@ test('marks earned with the notes open light no star', () => {
   const now = Date.now(), P = id => ({ id: 'pp-m' + id + '-S51a', t: now - 86400000, star: 'S51', kind: 'Topic review', part: 'Paper TEST-7-32-ab1' + id + ' timed', auto: true, got: 30, of: 32, parts: [['P7.1a', 30, 32]] });
   assert.equal(g.CosmosStars.star([P('-notes')], 6, now).tries, 0); assert.equal(g.CosmosStars.star([Object.assign(P(''), { notes: true })], 6, now).stage, 0); assert.equal(g.CosmosStars.star([P('')], 6, now).stage, 2); assert.equal(g.CosmosStars.star([P('-weak')], 6, now).stage, 2);
 });
+test('a challenge test never counts, and says what it is', () => {
+  const u = g.empty_(); assert.equal(g.counts_(u, 'TEST-1-2-30-ab-challenge', 'pp-1-x'), false); assert.equal(g.counts_(u, 'TEST-1-2-30-ab-challenge-notes', 'pp-1-x'), false); assert.equal(g.paperName_('TEST-1-30-ab-challenge'), 'Forces test, challenge');
+});
 test('written answers: kept in a tab of their own, only the student gets them back, never in the teacher view', () => {
   F.as(A); const key = g.key_(A), t0 = Date.now() - 50000, id = n => 'answer-000' + n, ev = (n, t, sit, list) => ({ id: id(n), t, type: 'answers', sit, list }), P = 'IG-PH-1P-2001-Q', log = (F.sheet('CosmosLog') || { rows: [] }).rows.length;
   let r = g.api_save([ev(1, t0, 'pp-mabcde1', [[P + '1', '=SUM(A1) first'], [P + '2b', 'two\nlines "quoted"']]), ev(2, t0 + 1000, '', [[P + '1', 'second']]), ev(3, t0 + 2000, 'pp-mabcde2', [[P + '1', 'x'.repeat(2000)]])], null, key); assert.equal(r.saved.length, 3); assert.equal(F.sheet('CosmosLog').rows.length, log);

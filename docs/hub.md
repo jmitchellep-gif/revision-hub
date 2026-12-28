@@ -104,7 +104,7 @@ To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to
 
 ## Tests made another way
 
-A made test's id ends with its kind: `TEST-7-32-ab1`, then `-weak` (my weak spots) or `-redo` (reattempt), then `-long` (long answers only) or `-calc` (calculations only), then `-notes` (John, 26 Dec). A fair test counts towards the average grade. A weak spots test counts only once the student presses **Add to my record**, and can be taken off again. One with notes on, of one type of question, or a reattempt never counts. The rule is in three places: `paperCounts` (`topic-views.js`), `countable` (`live.js`) and `counts_` (`Code.js`, from the update after version 10).
+A made test's id ends with its kind: `TEST-7-32-ab1`, then `-weak` (my weak spots) `-redo` (reattempt) or `-challenge` (the hardest questions), then `-long` (long answers only) or `-calc` (calculations only), then `-notes` (John, 26 Dec). A fair test counts towards the average grade. A weak spots test counts only once the student presses **Add to my record**, and can be taken off again. One with notes on, of one type of question, a reattempt or a challenge never counts. The rule is in three places: `paperCounts` (`topic-views.js`), `countable` (`live.js`) and `counts_` (`Code.js`, from the update after version 10).
 
 Marks earned with the notes open count nowhere but in the list of papers: not on stars, topic percentages, the exam question bar or lost marks (`CosmosStars.noted` in `star-rules.js`; `noted` in `teacher-data.js`). They still count as work done that day.
 

@@ -951,14 +951,14 @@ function shortNames_(studs) {
 
 /** What a paper sat on the website is called (the same names as mockups/student/hub.js). */
 function paperName_(id) {
-  var m = /^IG-PH-(\dP)-(\d\d)(\d\d)(-R)?$/.exec(id), t = /^TEST-((?:[1-8]-)+)\d+-\w+?(?:-(weak|redo))?(-long|-calc)?(-notes)?$/.exec(id), kind = t ? (t[2] ? t[2] === 'weak' ? ', weak spots' : ', reattempt' : '') + (t[3] ? t[3] === '-long' ? ', long answers' : ', calculations' : '') + (t[4] ? ', notes on' : '') : '';
+  var m = /^IG-PH-(\dP)-(\d\d)(\d\d)(-R)?$/.exec(id), t = /^TEST-((?:[1-8]-)+)\d+-\w+?(?:-(weak|redo|challenge))?(-long|-calc)?(-notes)?$/.exec(id), kind = t ? (t[2] ? { weak: ', weak spots', redo: ', reattempt', challenge: ', challenge' }[t[2]] : '') + (t[3] ? t[3] === '-long' ? ', long answers' : ', calculations' : '') + (t[4] ? ', notes on' : '') : '';
   if (t) t = t[1].slice(0, -1).split('-').map(function (x) { return TOPIC_NAMES[x - 1]; });
   return COSMOS_PAPER_NAMES[id] || (m ? ({ '01': 'Jan', '06': 'Jun', '11': 'Nov' }[m[3]] || m[3]) + ' 20' + m[2] + ' Paper ' + m[1] + (m[4] ? 'R' : '') : t ? t.length < 3 ? t.join(' and ') + ' test' + kind : 'Mixed topic test' + kind : 'Paper');
 }
 
-/** Does this paper count towards the average grade? A test made from weak spots only if the student added it to their record (a Not counted row for the sitting with "rec" after it, off: false); one with notes, of one type of question, or of questions done before, never (John, 26 Dec). The same rule: countable in live.js. */
+/** Does this paper count towards the average grade? A test made from weak spots only if the student added it to their record (a Not counted row for the sitting with "rec" after it, off: false); one with notes, of one type of question, of questions done before, or of the hardest questions, never (John, 26 and 28 Dec). The same rule: countable in live.js. */
 function counts_(u, id, rowId) {
-  var m = /^TEST-.*?(?:-(weak|redo))?(-long|-calc)?(-notes)?$/.exec(id), sit = /^(pp-[a-z0-9]+)-/.exec(rowId), rec = sit && u.off[sit[1] + 'rec'];
+  var m = /^TEST-.*?(?:-(weak|redo|challenge))?(-long|-calc)?(-notes)?$/.exec(id), sit = /^(pp-[a-z0-9]+)-/.exec(rowId), rec = sit && u.off[sit[1] + 'rec'];
   return !m || !m[2] && !m[3] && (!m[1] || m[1] === 'weak' && !!rec && !rec.off);
 }
 
