@@ -18,12 +18,18 @@ window.GalaxyMap = (function () {
   /* the eight arm shapes (28 Dec): ONE file, img/arm-outlines.webp, R = arm number x 28, B = how much of the pixel is arm (soft edges).
      Pointing at an arm and lighting it both read it, so a correction to that file changes every use at once.
      HOV = how a pointed-at arm is lit, on trial: 1 others darker and greyer, 2 the same plus a soft edge glow, 3 only the arm brightens;
-     0 = the radial dimming in use before (live default until John picks). */
-  var HOV = +((location.search.match(/[?&]hover=([0-3])/) || [])[1] || 0), OUT = null, CUT = {};
+     0 = the radial dimming in use before; 4 = nothing dims or brightens, only the arm's border appears (John, 28 Dec: "maybe nothing happens on hover,
+     just the border of the arm appears"), the live default. Phones keep their tap lighting whatever this is. */
+  var EW = 2.2, HOV = +((location.search.match(/[?&]hover=([0-4])/) || [])[1] || 4), OUT = null, CUT = {};
   function outlines() { if (OUT) return OUT; OUT = { ready: false }; var im = new Image();
     im.onload = function () { var c = document.createElement('canvas'); c.width = IW; c.height = IH; var g = c.getContext('2d'); g.drawImage(im, 0, 0, IW, IH); var d = g.getImageData(0, 0, IW, IH).data, n = IW * IH;
       OUT.lab = new Uint8Array(n); OUT.a = new Uint8Array(n); for (var i = 0; i < n; i++) { OUT.lab[i] = Math.round(d[4 * i] / 28); OUT.a[i] = d[4 * i + 2]; } OUT.ready = true; CUT = {}; if (last) draw.apply(null, last); };
     im.src = HERE + '../lightkeeper/img/arm-outlines.webp'; return OUT; }
+  /* one arm's border, drawn as a light line with a dark rim either side so it shows by lightness on bright and dark parts alike (John is colourblind) */
+  function armEdge(t) { var k = 'e' + t; if (CUT[k]) return CUT[k]; var m = document.createElement('canvas'); m.width = IW; m.height = IH; var mg = m.getContext('2d'), M = mg.createImageData(IW, IH), d = M.data;
+    for (var i = 0, n = IW * IH; i < n; i++) { d[4 * i] = d[4 * i + 1] = d[4 * i + 2] = 255; d[4 * i + 3] = OUT.lab[i] === t ? OUT.a[i] : 0; } mg.putImageData(M, 0, 0);
+    var b = document.createElement('canvas'); b.width = IW; b.height = IH; var g = b.getContext('2d'); try { g.filter = 'blur(' + EW + 'px)'; } catch (e) {} g.drawImage(m, 0, 0); g.filter = 'none';
+    var B = g.getImageData(0, 0, IW, IH), q = B.data; for (var j = 0; j < IW * IH; j++) { var a = q[4 * j + 3], v = 1 - Math.abs(a - 128) / 76; q[4 * j] = q[4 * j + 1] = q[4 * j + 2] = 255; q[4 * j + 3] = v > 0 ? Math.min(255, v * 400) : 0; } g.putImageData(B, 0, 0); return (CUT[k] = b); }
   /* one arm cut out of the painting, with its soft edge */
   function armCut(t) { if (CUT[t]) return CUT[t]; var m = document.createElement('canvas'); m.width = IW; m.height = IH; var mg = m.getContext('2d'), M = mg.createImageData(IW, IH), d = M.data;
     for (var i = 0, n = IW * IH; i < n; i++) { d[4 * i] = d[4 * i + 1] = d[4 * i + 2] = 255; d[4 * i + 3] = OUT.lab[i] === t ? OUT.a[i] : 0; } mg.putImageData(M, 0, 0);
@@ -239,7 +245,7 @@ window.GalaxyMap = (function () {
       if (ready) {
         /* story on, before the shutters open: the galaxy is a colourless chart; its colour is kept for the moment they open */
         var BW = view.story && !view.shutters;
-        var LIT = (HOV || PH) && f && (f !== 's' || (PH && !FOC)) && (!TF || TF.whole) && OUT && OUT.ready ? (f === 's' ? 's' : +f) : 0, HV = HOV || 1, base = BW ? 'grayscale(1) brightness(.55) contrast(1.15)' : !view.story ? 'saturate(.34) brightness(.74)' : '';
+        var LIT = ((HOV && HOV < 4) || PH) && f && (f !== 's' || (PH && !FOC)) && (!TF || TF.whole) && OUT && OUT.ready ? (f === 's' ? 's' : +f) : 0, HV = HOV && HOV < 4 ? HOV : 1, base = BW ? 'grayscale(1) brightness(.55) contrast(1.15)' : !view.story ? 'saturate(.34) brightness(.74)' : '';
         ctx.save(); try { ctx.filter = LIT && HV < 3 ? (BW ? 'grayscale(1) brightness(.3)' : 'saturate(.25) brightness(.42)') : base || 'none'; } catch (e) {}
         /* behind a turned picture: the same picture, blurred and darker, filling the whole box, so no straight edge or black corner shows */
         if (TF && !TF.whole) { ctx.save(); try { ctx.filter = 'blur(14px) brightness(.5) ' + (BW ? 'grayscale(1)' : 'saturate(.7)'); } catch (e) {} var bk = Math.hypot(W, H) / Math.min(IW, IH) * 1.1; ctx.translate(W / 2, H / 2); ctx.scale(bk, bk); ctx.rotate(TF.th); ctx.translate(-IW / 2, -IH / 2); ctx.drawImage(PLATE, 0, 0, IW, IH); ctx.restore(); }
@@ -254,8 +260,12 @@ window.GalaxyMap = (function () {
       }
       /* story on: the painting's white centre would swallow the core's pale stars, so it is softened a little there, fading out
          long before the arms (no edge, nothing that reads as a shape) */
-      if (view.story && ready && (!f || (HOV && f !== 's'))) { var rg = ctx.createRadialGradient(cc[0], cc[1], 0, cc[0], cc[1], CR * 1.6); rg.addColorStop(0, hexA(dim, .38)); rg.addColorStop(.5, hexA(dim, .22)); rg.addColorStop(1, hexA(dim, 0)); ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(cc[0], cc[1], CR * 1.6, 0, 7); ctx.fill(); }
-      if (f && ready && !(HOV && f !== 's') && !(PH && !FOC)) {
+      if (view.story && ready && (!f || (HOV === 4 && !PH) || (HOV && HOV < 4 && f !== 's'))) { var rg = ctx.createRadialGradient(cc[0], cc[1], 0, cc[0], cc[1], CR * 1.6); rg.addColorStop(0, hexA(dim, .38)); rg.addColorStop(.5, hexA(dim, .22)); rg.addColorStop(1, hexA(dim, 0)); ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(cc[0], cc[1], CR * 1.6, 0, 7); ctx.fill(); }
+      /* the border only (4): drawn over the untouched picture, under the stars */
+      if (HOV === 4 && !PH && f && ready && !FOC && (!TF || TF.whole) && OUT && OUT.ready) { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.95)'; ctx.shadowBlur = 5;
+        if (f === 's') { ctx.beginPath(); ctx.arc(cc[0], cc[1], CR * .95, 0, 7); ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.stroke(); }
+        else { pic(armEdge(+f)); ctx.shadowBlur = 0; pic(armEdge(+f)); } ctx.restore(); }
+      if (f && ready && !(HOV && HOV < 4 && f !== 's') && !(HOV === 4 && !PH && !FOC) && !(PH && !FOC)) {
         /* a chosen core group: no shape behind its stars (it read as halos); story on, the bright centre is evenly dimmed instead */
         if (f === 's' && FG && view.story) { ctx.globalAlpha = .35; ctx.fillStyle = dim; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
         var fx = f === 's' && FG ? [] : f === 's' ? [[cc[0], cc[1], CR, .62]] : MK.filter(function (m) { return m[5] === f; }).map(function (m) { return [m[0], m[1], 58 * s, .55]; });

@@ -144,6 +144,17 @@ body.pad-open iframe.pad{z-index:60}
 body.pad .pl .plq{max-width:none;padding:3px 7px}
 body.pad .pl .ticks{top:calc(var(--cap) - 1px)}body.pad .pl .ticks.t2{top:calc(var(--cap) + 7px)}
 @media (max-width:600px),(max-height:450px){iframe.pad{display:none}}
+.pgrid{display:none}
+@media (max-width:600px),(max-height:450px){
+ .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .ppan{display:none}
+ .pg{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-height:120px;padding:10px 6px 8px;border-radius:14px;border:1px solid rgba(214,170,90,.5);background:rgba(12,9,8,.9);color:var(--ink);cursor:pointer}
+ .pg-o{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,255,255,.06),transparent 70%);box-shadow:inset 0 0 0 1.5px rgba(217,195,160,.25)}
+ .pg-o img{width:54px;height:54px;object-fit:contain;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}
+ .pg .plq{padding:3px 7px;border-radius:4px;background:linear-gradient(180deg,#e3c37a 0%,#b88d44 55%,#9c7434 100%);color:#24170a;font:800 13px/1.15 var(--font-head);text-align:center;white-space:nowrap}
+ .pg-t{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:66px}.pg-t i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+ @media (max-height:450px){.pgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+}
 /* the Collection on a phone, upright or sideways: one scrolling column, the tools as a list, as many to a shelf as fit */
 @media (max-width:600px),(max-height:450px){
  .cview7{overflow-y:auto;padding:12px 12px 24px}
@@ -167,7 +178,7 @@ body.pad .room,body.pad .stage{pointer-events:none}body.pad .stage .hot{pointer-
  <button class="hot" data-door="shelf" style="left:1232px;top:130px;width:112px;height:560px" aria-label="Bookshelf: collection and tools"><span class="hl" style="left:auto;right:0;transform:none">Collection and tools</span></button>
  <button class="hot" data-door="plan" style="left:1062px;top:440px;width:126px;height:240px" aria-label="Lectern: plan my own session"><span class="hl">Plan my own session</span></button>
 </div></div>
-<div class="ui" id="ui"><header class="top6" id="top"></header><section class="lcol" id="lcol"></section><section class="ppan" id="ppan" aria-label="Topics"></section><section class="strip7" id="strip" aria-label="At a glance"></section></div>
+<div class="ui" id="ui"><header class="top6" id="top"></header><section class="lcol" id="lcol"></section><section class="pgrid" id="pgrid" aria-label="Plinths"></section><section class="ppan" id="ppan" aria-label="Topics"></section><section class="strip7" id="strip" aria-label="At a glance"></section></div>
 <div class="gview" id="gview" role="dialog" aria-label="Your galaxy"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
 <script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
@@ -237,6 +248,10 @@ function plinths(){const G0=EARTH?1:0;document.getElementById("plinths").innerHT
   <span class="plq">${esc(t.short)}</span>
   ${gems(LABS[j])}
   <span class="hl">${esc(t.n)} · ${t.fog?"not started":t.lit+" of "+t.total+" lit"}${full?" · artefact found":""}${t.bright?" · "+t.bright+" main-sequence":""} · ${gemT(LABS[j])}</span></button>`}).join("")}
+/* phones (John, 28 Dec: "can't see plinths"): the scene has no room, so the same plinths stand three by three under the next step, each one tap to its topic */
+function phonePlinths(){const e=document.getElementById("pgrid");if(!e)return;const A0=(window.LK_ARTEFACTS||[]).find(a=>a.t===0),core=EARTH?[{t:"s1",n:"Core skills",img:A0&&window.LK_CORE_FOUND&&LK_CORE_FOUND()?A0.id:null,ticks:""}]:[];
+ const L=core.concat(HK.TOPICS.map((t,j)=>({t:t.i,n:t.short,img:LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact)?ART[j]:null,sub:t.fog?"Not started":t.lit+" of "+t.total+" lit",ticks:t.stars.map(s=>`<i style="${s.stage>=2?`background:${s.fading?"var(--fade)":t.hue}`:""}"></i>`).join("")})));
+ e.innerHTML=L.map(x=>`<button class="pg" data-door="topic" data-t="${x.t}" aria-label="${esc(x.n)}${x.img?": artefact found":""}"><span class="pg-o">${x.img?`<img src="img/artefacts/thumb/${x.img}.webp" width="54" height="54" alt="">`:""}</span><span class="plq">${esc(x.n)}</span>${x.ticks?`<span class="pg-t">${x.ticks}</span>`:""}</button>`).join("")}
 let TAB="progress";try{TAB=localStorage.getItem("lk-home7-tab")||TAB}catch(e){}
 function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p.h||[]).forEach(h=>{(c[h[1]]=c[h[1]]||new Set()).add(h[0]);if(h[0]>=72)(wk[h[1]]=wk[h[1]]||new Set()).add(h[0])}));
  /* a signed-in student's own totals (LK_STUDENT.home.glance, from the hub) when there are some, else counted from the demo evidence */
@@ -261,7 +276,7 @@ function render(){const st=HK.story;if(!st){location.replace(LK_STUDENT.offURL()
  document.getElementById("lcol").innerHTML=`<p class="prog7"><b>${HK.lit}</b> of ${HK.S.length} ${HK.W("stars")} ${HK.W("lit")}${done?` · <b>${done}</b> ${done===1?"topic":"topics"} finished`:""}</p>${HKC.nextHTML()}${nOr?`<button class="or-more" data-ormore aria-expanded="false">${nOr} other ${nOr===1?"option":"options"}</button>`:""}${needs.length?`<h3>${st?"Needs you":"Also worth doing"}</h3>`:""}${needs.map(x=>`<a class="chip7" href="#" data-hk="need" data-or="${x.or}"${x.go?` data-task="${HK.esc(JSON.stringify(x.go))}"`:""}><span style="color:${x.col}">${ic(x.ic,20)}</span><span class="grow"><span>${esc(x.t)}</span><span class="cap2">${esc(x.d)}</span></span><span class="cap2" style="color:var(--ink)">${esc(x.btn)}</span>${ic("go",16)}</a>`).join("")}`;
  const om=document.querySelector("[data-ormore]");if(om)om.onclick=()=>{const l=document.getElementById("lcol"),o=l.classList.toggle("more");om.setAttribute("aria-expanded",o)};
  document.getElementById("ppan").innerHTML=`<h3 style="margin:0 0 8px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)">Topics</h3>${HK.topicRows(11,0,1)}`;
- plinths();const s=document.getElementById("strip");s.innerHTML=strip();fit();requestAnimationFrame(()=>HKC.drawIn(s))}
+ plinths();phonePlinths();const s=document.getElementById("strip");s.innerHTML=strip();fit();requestAnimationFrame(()=>HKC.drawIn(s))}
 /* collection and tools behind the bookshelf (made-up earned items) */
 /* same shelf order as books.js: the i-th book earned is book-open.html?b=i */
 const BOOKS=[["hitchhikers-guide","The Hitchhiker's Guide to the Galaxy"],["all-systems-red","All Systems Red"],["the-martian","The Martian"],["we-are-legion","We Are Legion (We Are Bob)"],["enders-game","Ender's Game"],["hpmor","Harry Potter and the Methods of Rationality"],["foundation","Prelude to Foundation"],["northern-lights","Northern Lights"]];
