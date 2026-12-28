@@ -53,9 +53,9 @@ window.LK_ARTEFACTS=[
    ["The instrument","A paper-covered tube 1.27 m long with two lenses. It magnifies 14 times, and its view of the sky is only a quarter of a degree wide, about half the width of the full Moon."],
    ["Four new worlds","Galileo first noticed three of them on 7 January 1610, and soon found a fourth. Today they are called the Galilean moons: Io, Europa, Ganymede and Callisto."]],
   calc:{title:"How long does sunlight take to reach Jupiter?",rows:[
-   ["Sun to Jupiter","7.78 × 10¹¹ m"],
-   ["speed of light","3.0 × 10⁸ m/s"],
-   ["time","(7.78 × 10¹¹) ÷ (3.0 × 10⁸)"],
+   ["Sun to Jupiter","7.78 × 10<sup>11</sup> m"],
+   ["speed of light","3.0 × 10<sup>8</sup> m/s"],
+   ["time","(7.78 × 10<sup>11</sup>) ÷ (3.0 × 10<sup>8</sup>)"],
    ["","2,600 s"]],
    end:"Sunlight takes about 43 minutes to reach Jupiter's moons, then more time to come back to us."},
   src:[
@@ -74,7 +74,7 @@ window.LK_ARTEFACTS=[
    ["NASA: Traveling to the Sun: Why won't Parker Solar Probe melt?","https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"]]},
  {id:"depth-gauge",placeholder:true,t:5,name:"The Trieste's depth gauge",
   story:"In 1960 two men sank about 10,900 m to the deepest point of the oceans, and their depth gauge got it wrong: it read 37,800 feet, but the true depth was 35,797 feet. On the way down, a shudder and a noise turned out to be a cracked window.",
-  made:"Bathyscaphe Trieste, Challenger Deep, 23 January 1960",
+  made:"Bathyscaphe Trieste, Challenger Deep, 23 January 1960",
   line:"Don Walsh and Jacques Piccard took the Trieste to the deepest point of the oceans: 35,797 feet, about 10,900 m down.",
   facts:[
    ["The gauge was wrong","At the bottom the depth gauge read 37,800 feet, but it had been wrongly calibrated. The true depth was 35,797 feet: the gauge read about 2,000 feet too deep."],
@@ -82,10 +82,10 @@ window.LK_ARTEFACTS=[
    ["Twenty minutes","They spent about 20 minutes on the sea floor before the mud they had stirred up hid everything from view."]],
   calc:{title:"The pressure at the bottom",rows:[
    ["depth","10,900 m"],
-   ["density of sea water","about 1,030 kg/m³"],
+   ["density","about 1,030 kg/m³"],
    ["pressure","1,030 × 10 × 10,900"],
-   ["","1.1 × 10⁸ Pa"],
-   ["compared with the air","(1.1 × 10⁸) ÷ (1.0 × 10⁵)"],
+   ["","1.1 × 10<sup>8</sup> Pa"],
+   ["ratio to air pressure","(1.1 × 10<sup>8</sup>) ÷ (1.0 × 10<sup>5</sup>)"],
    ["","about 1,100 times"]],
    end:"The water pushed on every square centimetre of the hull with a force of about 11,000 N, the weight of about 1.1 tonnes."},
   src:[
@@ -133,9 +133,9 @@ window.LK_ARTEFACTS=[
    ["One light-day away","On 18 November 2026 Voyager 1 became the first spacecraft to reach one light-day from Earth: about 25.9 billion km."],
    ["A long wait","It will be about forty thousand years before either Voyager comes close to another planetary system."]],
   calc:{title:"How long does a message take?",rows:[
-   ["distance","2.59 × 10¹³ m"],
-   ["speed of light","3.0 × 10⁸ m/s"],
-   ["time","(2.59 × 10¹³) ÷ (3.0 × 10⁸)"],
+   ["distance","2.59 × 10<sup>13</sup> m"],
+   ["speed of light","3.0 × 10<sup>8</sup> m/s"],
+   ["time","(2.59 × 10<sup>13</sup>) ÷ (3.0 × 10<sup>8</sup>)"],
    ["","86,000 s"]],
    end:"86,000 s is 24 hours: a signal sent today arrives tomorrow."},
   src:[
@@ -155,10 +155,10 @@ window.LK_ARTEFACTS=[
    ["A new kilogram","From 1889 the kilogram was the mass of one platinum-iridium cylinder about 39 mm tall, kept at Sèvres near Paris. Since 20 May 2019 it has been defined by a constant of nature, and counting the atoms in a silicon crystal is one way to make one."]],
   calc:{title:"If the sphere were as big as the Earth",rows:[
    ["spread","97 nm"],
-   ["","9.7 × 10⁻⁸ m"],
-   ["scale-up","1.27 × 10⁷ ÷ 0.0937"],
-   ["","1.36 × 10⁸"],
-   ["Earth size","9.7 × 10⁻⁸ × 1.36 × 10⁸"],
+   ["","9.7 × 10<sup>−8</sup> m"],
+   ["scale-up","1.27 × 10<sup>7</sup> ÷ 0.0937"],
+   ["","1.36 × 10<sup>8</sup>"],
+   ["Earth size","9.7 × 10<sup>−8</sup> × 1.36 × 10<sup>8</sup>"],
    ["","13 m"]]},
   src:[
    ["B. Andreas et al., An accurate determination of the Avogadro constant by counting the atoms in a ²⁸Si crystal (2011): AVO28-S5, 1000.087559 g, volume 431.059060 cm³, 97 nm peak to valley in diameter; enriched by centrifuge in St Petersburg","https://arxiv.org/abs/1010.2317"],

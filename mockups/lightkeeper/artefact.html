@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.5 var(--fon
 @keyframes mote{from{transform:translateY(0)}to{transform:translateY(-120px)}}
 
 /* ---- the label: gold-framed, like a museum plate ---- */
-.label{grid-column:2;grid-row:2;margin:6px 20px 20px 0;border-radius:var(--r);padding:2px;background:var(--fin-gold);box-shadow:0 18px 40px var(--qc-shadow);min-height:0;display:flex}
+.label{grid-column:2;grid-row:2;margin:6px 20px 20px 0;border-radius:var(--r);padding:2px;background:var(--fin-gold);box-shadow:0 18px 40px var(--qc-shadow);min-height:0;display:flex;align-self:start;max-height:calc(100% - 26px)}
 .label .in{flex:1;border-radius:calc(var(--r) - 2px);background:var(--panel-solid);overflow:auto;padding:22px 26px 30px;scrollbar-width:thin}
 .label .in.more::after{content:"";position:sticky;bottom:-30px;display:block;height:48px;margin:-48px -26px -30px;background:linear-gradient(180deg,transparent,var(--panel-solid));pointer-events:none}
 [hidden]{display:none!important}
@@ -52,6 +52,7 @@ h2{font:800 17px var(--font-head);margin:22px 0 6px}
 .acalc td.e,.acalc td:last-child{vertical-align:top}
 @media (max-width:520px){.acalc{padding:12px 10px}.acalc td.k{padding-right:4px}.acalc td.e{padding:0 5px}}
 .acalc td.e{padding:0 8px;color:var(--mut)}
+.acalc sup{font-size:.72em;line-height:0}
 .acalc p{margin:10px 0 0;font:700 var(--fs-small)/1.4 var(--font-body)}
 
 /* locked: the object is a dark shape on its stand until the arm is lit */
