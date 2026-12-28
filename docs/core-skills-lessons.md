@@ -31,7 +31,7 @@ John, 28 Dec: every core skill needs a real Learn step before the Check, because
 | K14 Measuring well | Choose and read instruments; reduce error | "Human error", "avoid parallax" with no how | Read real-looking instruments; say exactly how (eye level, fixed marker) | 10 min |
 | K15 Precise language | Name the quantity; comparison and rate words | "Bigger", "heat lost", vague "pollution" | Replace the vague word, then rewrite a whole answer | 8 min |
 
-## The Rearranging lesson (built, waiting for review)
+## The Rearranging lesson (built and through our review; waiting for John)
 
 Learn tab of the Rearranging star: [try it](https://jmitchellep-gif.github.io/revision-hub/mockups/lightkeeper/skills/index.html?who=sam#star/K3). It works on a phone too. Every part has a button back to the list of parts.
 
