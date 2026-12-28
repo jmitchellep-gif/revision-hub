@@ -15,7 +15,7 @@ window.GalaxyMap = (function () {
   setTimeout(plate, 4000);
   var ARMS = window.LK_LAYOUT ? LK_LAYOUT.ARMS : [], XYC = {};
   var SHORT = { 1: 'Forces', 2: 'Electricity', 3: 'Waves', 4: 'Energy', 5: 'Matter', 6: 'Magnetism', 7: 'Radioactivity', 8: 'Astrophysics' }; /* the plinth plaques' names */
-  /* the eight arm shapes (28 Dec): ONE file, img/arm-outlines.webp, R = arm number x 28, B = how much of the pixel is arm (soft edges).
+  /* the eight arm shapes (28 Dec): John drew them himself on arm-edit.html (his text: tools/galaxy/edit/john-2026-12-28.txt; the shapes before: img/arm-outlines-v6.webp). ONE file, img/arm-outlines.webp, R = arm number x 28, B = how much of the pixel is arm (soft edges).
      Pointing at an arm and lighting it both read it, so a correction to that file changes every use at once.
      HOV = how a pointed-at arm is lit, on trial: 1 others darker and greyer, 2 the same plus a soft edge glow, 3 only the arm brightens;
      0 = the radial dimming in use before; 4 = nothing dims or brightens, only the arm's border appears (John, 28 Dec: "maybe nothing happens on hover,
@@ -24,7 +24,7 @@ window.GalaxyMap = (function () {
   function outlines() { if (OUT) return OUT; OUT = { ready: false }; var im = new Image();
     im.onload = function () { var c = document.createElement('canvas'); c.width = IW; c.height = IH; var g = c.getContext('2d'); g.drawImage(im, 0, 0, IW, IH); var d = g.getImageData(0, 0, IW, IH).data, n = IW * IH;
       OUT.lab = new Uint8Array(n); OUT.a = new Uint8Array(n); for (var i = 0; i < n; i++) { OUT.lab[i] = Math.round(d[4 * i] / 28); OUT.a[i] = d[4 * i + 2]; } OUT.ready = true; CUT = {}; if (last) draw.apply(null, last); };
-    im.src = HERE + '../lightkeeper/img/arm-outlines.webp'; return OUT; }
+    im.src = HERE + '../lightkeeper/img/arm-outlines.webp?v=john1'; return OUT; }
   /* one arm's border, drawn as a light line with a dark rim either side so it shows by lightness on bright and dark parts alike (John is colourblind) */
   function armEdge(t) { var k = 'e' + t; if (CUT[k]) return CUT[k]; var m = document.createElement('canvas'); m.width = IW; m.height = IH; var mg = m.getContext('2d'), M = mg.createImageData(IW, IH), d = M.data;
     for (var i = 0, n = IW * IH; i < n; i++) { d[4 * i] = d[4 * i + 1] = d[4 * i + 2] = 255; d[4 * i + 3] = OUT.lab[i] === t ? OUT.a[i] : 0; } mg.putImageData(M, 0, 0);
