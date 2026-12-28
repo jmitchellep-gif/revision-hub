@@ -44,6 +44,8 @@ const eq = (star, part, got, of, o) => q(star, got, of, Object.assign({ kind: 'E
 s = one({ results: [eq('S1', 'a', 1, 4), eq('S1', 'b', 1, 2), eq('S2', 'c', 0, 3)], lost: why });
 is('marks lost, the reasons, and how many the student chose', [s.cols.t1.lost, s.cols.t1.ideas_[1].lost, s.cols.t1.ideas_[2].lost], [[7, 9, 3, 0, 1, 3], [3, 3, 0, 0, 0, 0], null]);
 is('a later right answer takes the lost marks away', one({ results: [eq('S1', 'a', 1, 4), eq('S1', 'a', 4, 4, { t: now })], lost: why }).cols.t1.lost, [0, 4, 0, 0, 0, 0]);
+s = [{ part: 'Paper TEST-1-40-a1b-notes timed' }, { part: 'Paper TEST-1-40-a1b timed', notes: true }].map(o => one({ results: [q('S1', 9, 12, Object.assign({ kind: 'Topic review', name: 'Forces test, notes on', parts: [['a', 1, 4], [p, 8, 8]] }, o))], lost: why }));
+is('a test with the notes open changes no figures, but is work and stays on the list', s.map(x => [x.cols.t1.state, x.cols.t1.tried, x.cols.t1.bars.marks, x.cols.t1.lost, x.cols.k1.answers, x.weeks[0], x.latest.length]), Array(2).fill(['none', 0, [0, 0], null, 0, true, 1]));
 const st = (id, r) => ({ id, name: id, cls: '11B', route: '4PH1', target: 6, ratings: {}, results: r, core: [], exams: [], lost: why }), gl = w.TeacherData.group({ id: '11B', route: '4PH1', taught: [1] }, [st('a', [eq('S1', 'a', 1, 4)]), st('b', [eq('S1', 'a', 4, 4)]), st('c', [])], now, L);
 is('a class counts students, not marks', JSON.parse(JSON.stringify([gl.cols.t1.ideas[0].lost, gl.cols.t1.ideas[0].tried, gl.cols.t1.given])), [[1, 2, 1, 0, 0], 2, [3, 3, 3]]);
 console.log(n + ' checks passed; one student in a class list is ' + JSON.stringify(g.students[0]).length + ' characters');

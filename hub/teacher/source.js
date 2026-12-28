@@ -94,9 +94,18 @@ var TeacherSource = (function () {
     if (r.about === 'question' && r.star && /^S\d+-[\w-]+$/.test(id)) return new URL('../mockups/lightkeeper/questions/index.html?topic=' + SHORT[r.star.t - 1] + (ALL.url ? '&back=' + encodeURIComponent(ALL.url) : '') + '#' + r.star.id + '/one/' + id + '/' + (+r.item.split('#')[1] || 0), ALL.site).href;
     return r.about !== 'general' && /^\/[\w-][\w\-.\/#]*$/.test(r.page) && !/#run$/.test(r.page) ? new URL(ALL.site).origin + r.page : '';
   }
+  /** The same words as the box (mockups/lightkeeper/feedback.js). */
+  var WHAT = { option: 'An answer option', stem: 'The question', graph: 'The graph', picture: 'The picture', table: 'The table', box: 'The answer box', button: 'A button', explain: 'The explanation', heading: 'The heading', text: 'The text' };
+  /** The question or page again, with a pin where the student pointed. */
+  function spot(x) {
+    var name = x.spot && WHAT[x.spot.split('|')[0]], what = name && 'Spot: ' + name.charAt(0).toLowerCase() + name.slice(1), u = what && x.spot.split('|')[1] !== '-' && place(x); if (!what) return '';
+    if (!u) return '<span class="f-sp">' + what + '</span>';
+    u = new URL(u); u.searchParams.set('spot', x.spot); return '<a class="f-sp" href="' + esc(u.href) + '" ' + target(x) + '>' + what + '</a>';
+  }
+  function target(r) { return r.about === 'question' && ALL.url ? 'target="_top"' : 'target="_blank" rel="noopener"'; }
   function said(x) {
     var v = x.item.split('#')[1];
-    return '<li>' + (x.why ? '<b>' + esc(x.why) + '</b>' : '') + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '<small>' + [x.named ? esc(x.who) : 'No name', when(x.t, x.named), x.about === 'question' && /^\d+$/.test(v) ? 'version ' + (Number(v) + 1) + ' of its numbers' : v && !/^n\d+$/.test(v) ? esc(v) : '', x.screen ? (x.named ? 'screen ' : '') + esc(x.screen) : ''].filter(String).join(' · ') + '</small></li>';
+    return '<li>' + (x.why ? '<b>' + esc(x.why) + '</b>' : '') + (x.rating ? '<b>Difficulty ' + x.rating + ' of 5</b>' : '') + spot(x) + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '<small>' + [x.named ? esc(x.who) : 'No name', when(x.t, x.named), x.about === 'question' && /^\d+$/.test(v) ? 'version ' + (Number(v) + 1) + ' of its numbers' : v && !/^n\d+$/.test(v) ? esc(v) : '', x.screen ? (x.named ? 'screen ' : '') + esc(x.screen) : ''].filter(String).join(' · ') + '</small></li>';
   }
   function feedback(page) {
     document.title = 'Cosmos · Feedback';
@@ -106,7 +115,7 @@ var TeacherSource = (function () {
     l.sort(function (a, b) { return b.all.length - a.all.length || a.i - b.i; }); GROUPS = l;
     page.innerHTML = '<div class="f-top"><h1 tabindex="-1">Feedback<small>' + count(now.length, 'comment') + (DONE ? ' done' : '') + '</small></h1>' + (DONE || FB.some(function (r) { return r.done; }) ? '<button data-fbdone aria-pressed="' + DONE + '">Show done</button>' : '') + '</div><div class="f-all">' + (l.map(function (g, i) {
       var r = g.r, url = place(r), id = r.item.split('#')[0], title = r.about === 'general' ? 'General' : r.about === 'question' ? (r.star ? r.star.n + ', question ' + id.replace(/^.*?-0*/, '') : r.name || 'Question') : r.name;
-      return '<section class="f-one"><div class="f-hd"><h2>' + esc(title).replace(/ = /g, '\u00a0=\u00a0') + '</h2>' + (url ? '<a href="' + esc(url) + '" ' + (r.about === 'question' && ALL.url ? 'target="_top"' : 'target="_blank" rel="noopener"') + '>Open the ' + (r.about === 'question' ? 'question' : 'page') + '</a>' : '') + '<button data-fb="' + i + '">' + (DONE ? 'Not done' : 'Done') + '</button></div><ul>' + g.all.map(said).join('') + '</ul></section>';
+      return '<section class="f-one"><div class="f-hd"><h2>' + esc(title).replace(/ = /g, '\u00a0=\u00a0') + '</h2>' + (url ? '<a href="' + esc(url) + '" ' + target(r) + '>Open the ' + (r.about === 'question' ? 'question' : 'page') + '</a>' : '') + '<button data-fb="' + i + '">' + (DONE ? 'Not done' : 'Done') + '</button></div><ul>' + g.all.map(said).join('') + '</ul></section>';
     }).join('') || '<div class="t-msg"><p>' + (DONE ? 'Nothing marked as done.' : 'No feedback to look at.') + '</p></div>') + '</div>';
     $('.f-all').scrollTop = y;
   }
