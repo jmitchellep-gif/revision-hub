@@ -148,7 +148,10 @@
   function wrongUnit(it, a) { const r = readAns(a, it.unit); return !!r && !r.unitOk; }
 
   /* ---- icons (stroke only, coloured by CSS) ---- */
+  const MOD = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? 'Cmd' : 'Ctrl';
   const I = {
+    undo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4.5 11.5 9 16M5 11.5h9a5 5 0 010 10h-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    redo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l4.5 4.5L15 16M19 11.5h-9a5 5 0 000 10h2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
     more: '<svg class="more" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -330,7 +333,7 @@
     const card = !!it.fbUnder && !S.review;   // a short exam question card: its feedback goes under it, where there is room
     const side = (!!it.P && !S.review || S.mode === 'star' || !svg) && !card;   // a core skill star's feedback goes beside its figure (or after the answer in a review), so nothing below the figure moves
     return '<div class="qitem' + (S.review ? ' stack' : '') + (S.mode === 'star' ? ' kq' : '') + (it.P ? ' sq' : '') + (svg ? '' : ' nofig') + '">' + (svg ? '<div class="qfig"><div class="figw">' + svg + '</div>' + (side ? '' : after || '') + '</div>' : '') + '<div class="qside">' +
-      (S.items && S.items.length > 1 && !S.review ? '<div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' : '') +
+      (S.items && S.items.length > 1 && !S.review && !S.lesson ? '<div class="count">Question ' + (j + 1) + ' of ' + S.items.length + '</div>' : '') +
       '<p class="q" data-check="question">' + stemHTML(it.stem) + '</p>' + inner + (side ? after || '' : '') + (foot || '') + '</div></div>';
   }
   function choiceBody(it, j, feedback) {
@@ -424,7 +427,88 @@
   const myDay = d => new Date(d * 86400000).toISOString().slice(0, 10);   // star-rules.js day number -> that date in Malaysia
   function isoOf(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function counts(k, n) { if (k.diag) return diagStars(); return CS ? CS.mixOf(CS.mix(starRows(k.id), target()), n) : [Math.round(n * 0.3), n - Math.round(n * 0.3) - Math.round(n * 0.2), Math.round(n * 0.2)]; }
+  /* ---- a lesson (lesson-k3.js): parts a student picks from, each teaching first, then examples, then practice ---- */
+  const lessonKey = id => 'lesson-' + openKey(id);
+  const workRows = (lines, now) => '<div class="work lw" data-check="working">' + lines.map((w, i) => '<div class="wl' + (i === now ? ' now' : '') + '"><span class="wlhs">' + sup(esc(w[0])) + '</span><span class="weq">=</span><span class="wr">' + sup(esc(w[1])) + '</span>' +
+    '<span class="wn">' + (w[2] ? nb(w[2]) : '') + '</span></div>').join('') + '</div>';
+  function lessonView(k, LES) {
+    const done = prog(lessonKey(k.id)).parts || {};
+    if (S.part == null) {
+      return '<ol class="lparts">' + LES.parts.map((p, i) => '<li><button class="lpart" data-part="' + i + '"><span class="ln">' + (i + 1) + '</span><span class="lt">' + esc(p.name) +
+        '<span class="eg">' + stemHTML(p.eg) + '</span></span>' + (done[p.id] ? '<span class="ld" aria-label="Done">' + I.ok + '</span>' : '') + '</button></li>').join('') +
+        '<li><button class="lpart" data-part="mix"><span class="ln">' + (LES.parts.length + 1) + '</span><span class="lt">Mixed practice<span class="eg">5 questions</span></span></button></li></ol>';
+    }
+    const part = LES.parts[S.part], next = LES.parts[S.part + 1];
+    if (S.i >= S.items.length) return '<div class="result sc"><h2>' + I.ok + esc(part.name) + '</h2></div><div class="after">' +
+      (next ? '<button class="btn main" data-part="' + (S.part + 1) + '">' + esc(next.name) + '</button><a class="btn" href="#star/' + k.id + '/check">' + CHECK + '</a>'
+        : '<a class="btn main" href="#star/' + k.id + '/check">' + CHECK + '</a><button class="btn" data-part="mix">Mixed practice</button>') +
+      '<button class="btn" data-act="parts">All parts</button></div>';
+    const it = S.items[S.i], j = S.i, ans = S.done[j], head = '<div class="count">' + esc(part.name) + ' · ' + (j + 1) + ' of ' + S.items.length + '</div>';
+    if (it.type === 'lab') return labView(LES);
+    if (it.type === 'info') {
+      const shown = it.reveal ? Math.min(S.hs || 1, it.lines.length) : it.lines.length, more = shown < it.lines.length;
+      return head + '<div class="qitem nofig kq lq"><div class="qside"><p class="q" data-check="question">' + stemHTML(it.stem) + '</p>' + workRows(it.lines.slice(0, shown), it.reveal ? shown - 1 : -1) +
+        '<div class="after"><button class="btn main" data-act="' + (more ? 'hnext' : 'nextq') + '">Next</button></div></div></div>';
+    }
+    const foot = '<div class="after">' + (ans ? '<button class="btn main" data-act="nextq">Next</button>'
+      : it.type !== 'choice' ? '<button class="btn main" data-act="check" data-j="' + j + '"' + (ready(it, S.ans[j]) ? '' : ' disabled') + '>Check</button>' : '') + '</div>';
+    const pre = it.lines ? workRows(it.lines.concat(ans && it.then ? it.then : []), -1) : '';
+    return head + qitem(it, j, pre + itemBody(it, j, true), foot, ans, '<div class="fbw">' + (ans ? fbOf(it, S.ans[j]) : '') + '</div>');
+  }
+  function lessonPart(i) {
+    const LES = window.COSMOS_LESSONS[S.star.id];
+    if (i === 'mix') { S.practice = true; S.lesson = false; S.items = null; S.ans = {}; S.done = {}; S.i = 0; render(); window.scrollTo(0, 0); return; }
+    S.practice = false; S.lesson = true; S.part = i == null ? null : +i; S.items = S.part == null ? null : LES.parts[S.part].screens(rng()); S.ans = {}; S.done = {}; S.i = 0; S.hs = 1; S.lab = null;
+    render(); window.scrollTo(0, 0);
+  }
+
+  /* the hands-on part: tap or drag the last step done to the letter across; its opposite is done to both sides */
+  const OPP = { '×': '÷', '÷': '×', '+': '−', '−': '+' };
+  const wrapIf = (e, c) => (/[+−]/.test(e) && c ? '(' + e + ')' : e);
+  function labLetter(x, ops) {   // the letter's side, e.g. (v − 4) ÷ 5
+    let e = x;
+    ops.forEach(o => { if (o[0] === '²') e = (e === x ? e : '(' + e + ')') + '²'; else if (o[0] === '×') e = num(o[1]) + ' × ' + wrapIf(e, 1); else if (o[0] === '÷') e = wrapIf(e, 1) + ' ÷ ' + num(o[1]); else e = (/ [×÷] /.test(e) ? '(' + e + ')' : e) + ' ' + o[0] + ' ' + num(o[1]); });
+    return e;
+  }
+  function labApply(v, o) { return o[0] === '²' ? Math.sqrt(v) : o[0] === '×' ? v / o[1] : o[0] === '÷' ? v * o[1] : o[0] === '+' ? v - o[1] : v + o[1]; }
+  function labState(LES) {
+    if (!S.lab) { const e = LES.lab[0]; S.lab = { n: 0, ops: e[2].slice(), val: labValue(e, e[2]), hist: [], redo: [] }; }
+    return S.lab;
+  }
+  function labValue(e, ops) { let v = e[1]; ops.forEach(o => { v = o[0] === '²' ? v * v : o[0] === '×' ? v * o[1] : o[0] === '÷' ? v / o[1] : o[0] === '+' ? v + o[1] : v - o[1]; }); return +v.toPrecision(10); }
+  function labView(LES) {
+    const L = labState(LES), e = LES.lab[L.n], x = e[0], last = L.ops[L.ops.length - 1], free = !L.ops.length;
+    const chip = (o, i) => { const top = i === L.ops.length - 1, t = o[0] === '²' ? 'square' : o[0] + ' ' + num(o[1]);
+      return '<button class="lchip' + (top ? ' top' : '') + '" data-lab="' + i + '"' + (free ? ' disabled' : '') + ' title="' + (top ? 'Move across' : 'Done earlier') + '">' + sup(esc(t)) + '</button>'; };
+    const rows = L.hist.concat([free ? [x, num(L.val) + (e[3] ? ' ' + e[3] : '')] : [num(L.val), labLetter(x, L.ops)]]);
+    return '<div class="qitem nofig kq lq lab"><div class="qside">' + workRows(rows, rows.length - 1) + (free ? '' :
+      '<div class="lpan"><div class="lside" data-drop="1"><span class="ll">' + esc(num(L.val)) + '</span></div>' +
+      '<div class="lside mine">' + (free ? '' : '<span class="lx">' + x + '</span>' + L.ops.map(chip).join('')) + '</div></div>') +
+      '<p class="say lsay" aria-live="polite">' + (L.say ? nb(L.say) : '') + '</p>' +
+      '<div class="after"><span class="undo"><button class="btn ico" data-act="lundo" title="Undo (' + MOD + '+Z)"' + (L.hist.length ? '' : ' disabled') + '>' + I.undo + '</button>' +
+      '<button class="btn ico" data-act="lredo" title="Redo"' + (L.redo.length ? '' : ' disabled') + '>' + I.redo + '</button></span>' +
+      (free ? (L.n + 1 < LES.lab.length ? '<button class="btn main" data-act="lnext">Next equation</button>' : '<button class="btn main" data-act="nextq">Next</button>') : '') + '</div></div></div>';
+  }
+  function labMove(i) {
+    const L = S.lab, LES = window.COSMOS_LESSONS[S.star.id], e = LES.lab[L.n], x = e[0];
+    if (i !== L.ops.length - 1) { const t = L.ops[L.ops.length - 1]; L.say = 'Undo ' + (t[0] === '²' ? 'the square' : t[0] + ' ' + num(t[1])) + ' first: it was done last.'; render(); return; }
+    const o = L.ops[i], step = o[0] === '²' ? ['√(' + num(L.val) + ')', '√(' + labLetter(x, L.ops) + ')'] : [num(L.val) + ' ' + OPP[o[0]] + ' ' + num(o[1]), wrapIf(labLetter(x, L.ops), 1) + ' ' + OPP[o[0]] + ' ' + num(o[1])];
+    L.redo = []; L.hist.push([num(L.val), labLetter(x, L.ops)], step);
+    L.prev = (L.prev || []).concat([[L.ops.slice(), L.val]]);
+    L.val = +labApply(L.val, o).toPrecision(10); L.ops = L.ops.slice(0, -1);
+    L.say = o[0] === '²' ? 'Square root both sides: √ undoes the square.' : OPP[o[0]] + ' ' + num(o[1]) + ' on both sides undoes ' + o[0] + ' ' + num(o[1]) + '.';
+    render();
+  }
+  function labUndo(back) {
+    const L = S.lab; if (!L) return;
+    if (back && L.prev && L.prev.length) { L.redo.push([L.ops.slice(), L.val, L.hist.splice(-2)]); [L.ops, L.val] = L.prev.pop(); L.say = ''; }
+    else if (!back && L.redo.length) { const [o, v, h] = L.redo.pop(); L.prev.push([L.ops.slice(), L.val]); L.hist.push(...h); L.ops = o; L.val = v; L.say = ''; }
+    render();
+  }
+
   function starLearn(k) {
+    const LES = window.COSMOS_LESSONS && window.COSMOS_LESSONS[k.id];
+    if (LES && !S.practice) return '<section class="box lbox">' + lessonView(k, LES) + '</section>';
     if (!S.items) { S.items = k.items(rng(), counts(k, 5)); S.ans = {}; S.done = {}; S.i = 0; }
     let b;
     if (S.i >= S.items.length) {
@@ -543,6 +627,8 @@
     const sp = e.target.closest('[data-stop]'); if (sp && S) { onStop(sp.dataset.stop); return; }
     const u = e.target.closest('[data-uc]'); if (u) { e.preventDefault(); uc(u.dataset.uc); return; }
     if (!S) return;
+    const lp = e.target.closest('[data-part]'); if (lp && S.mode === 'star') { lessonPart(lp.dataset.part); return; }
+    const lc = e.target.closest('[data-lab]'); if (lc && !lc.disabled && S.lab) { if (!dragged) labMove(+lc.dataset.lab); return; }
     const st = e.target.closest('[data-step]'); if (st && !st.disabled) { startStep(+st.dataset.step); return; }
     const pk = e.target.closest('[data-pick]');
     if (pk && !pk.disabled) {
@@ -554,13 +640,17 @@
     const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
     const act = b.dataset.act;
     if (act === 'hnext') { S.hs = (S.hs || 1) + 1; render(); return; }
+    if (act === 'parts') { lessonPart(null); return; }
+    if (act === 'lundo' || act === 'lredo') { labUndo(act === 'lundo'); return; }
+    if (act === 'lnext') { const L = S.lab, LES = window.COSMOS_LESSONS[S.star.id]; S.lab = null; const n = L.n + 1, e2 = LES.lab[n]; S.lab = { n, ops: e2[2].slice(), val: labValue(e2, e2[2]), hist: [], redo: [] }; render(); return; }
     if (act === 'next') startStep(Math.min(S.step + 1, 4));
     else if (act === 'check') {
       const j = +b.dataset.j; if (S.items[j].type === 'num') grab();
       if (!ready(S.items[j], S.ans[j])) return;
       S.done[j] = true; render();
     } else if (act === 'nextq' && S.mode === 'star') {
-      S.i++; if (S.i >= S.items.length) recordLearned(S.star);
+      S.i++; S.hs = 1;
+      if (S.i >= S.items.length) { recordLearned(S.star); if (S.lesson) { const pid = window.COSMOS_LESSONS[S.star.id].parts[S.part].id; setProg(lessonKey(S.star.id), p => { p.parts = Object.assign(p.parts || {}, { [pid]: today() }); return p; }); } }
       render(); window.scrollTo(0, 0);
     } else if (act === 'nextq') {
       S.i++;
@@ -653,6 +743,21 @@
     }
     nav(id); render(); navShow(); window.scrollTo(0, 0);
   }
+  /* a lab step can be dragged across as well as tapped: dropped on the other side it moves, anywhere else it goes back */
+  let dragged = false;
+  document.addEventListener('pointerdown', e => {
+    const c = e.target.closest('.lchip.top'); if (!c || c.disabled || !S || !S.lab) return;
+    const x0 = e.clientX, y0 = e.clientY; dragged = false;
+    const mv = ev => { const dx = ev.clientX - x0, dy = ev.clientY - y0; if (!dragged && Math.hypot(dx, dy) < 6) return; dragged = true; c.classList.add('drag'); c.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      const t = document.querySelector('.lside[data-drop]'), r = t && t.getBoundingClientRect(); if (t) t.classList.toggle('over', ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom); };
+    const up = ev => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up);
+      if (!dragged) return; const t = document.querySelector('.lside[data-drop]'), r = t && t.getBoundingClientRect();
+      const hit = t && ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+      c.style.transform = ''; c.classList.remove('drag'); if (t) t.classList.remove('over');
+      if (hit) labMove(+c.dataset.lab); setTimeout(() => { dragged = false; }, 0); };
+    document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
+  });
+  document.addEventListener('keydown', e => { if (S && S.lab && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); labUndo(!e.shiftKey); } });
   document.addEventListener('keydown', e => { const m = document.getElementById('stopCard'); if (e.key === 'Escape' && m && m.classList.contains('open')) m.classList.remove('open'); });
   window.addEventListener('hashchange', route);
 

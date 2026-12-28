@@ -372,3 +372,33 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .dg .dgr .st{display:block;color:var(--dim);font-size:var(--fs-cap)}
 .dgl span{white-space:nowrap}
 @media (max-width:1240px){.dgl .sep{display:none}.dgl span{display:block}}
+
+/* ---- lessons (lesson-k3.js): the list of parts, worked lines with a note each, the hands-on part ---- */
+.lparts{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:640px}
+.lpart{display:grid;grid-template-columns:40px minmax(0,1fr) 28px;align-items:center;gap:12px;width:100%;min-height:var(--tap);padding:8px 14px;border-radius:12px;border:1px solid var(--lt-edge);background:var(--lt-card);color:var(--ink);font:inherit;font-size:18px;font-weight:700;text-align:left;cursor:pointer}
+.lpart:hover{border-color:var(--sel-edge);background:var(--lt-mist)}
+.lpart .ln{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--dash-now);color:var(--dash-now-ink);font-size:16px}
+.lpart .eg{display:block;font-weight:400;font-size:var(--fs-small);color:var(--mut)}
+.lpart .ld{color:var(--ans-right);display:grid;place-items:center}.lpart .ld svg{width:24px;height:24px}
+.work.lw{grid-template-columns:max-content max-content max-content minmax(0,1fr);column-gap:10px;row-gap:6px;font-size:18px;margin:4px 0 6px}
+.work.lw .wn{color:var(--mut);font-size:var(--fs-small);align-self:center;padding-left:12px}
+.work.lw .wl.now>span:not(.wn){font-weight:700;color:var(--ink)}
+.work.lw .wl.now .wn{color:var(--ink)}
+@media (max-width:760px){.work.lw{grid-template-columns:max-content max-content minmax(0,1fr)}.work.lw .wn{grid-column:1/-1;padding:0 0 4px}.work.lw .wr{white-space:normal}}
+.lq .qside{display:block!important;max-width:760px}
+.lq .after{margin-top:12px}
+.lq .after .undo{display:inline-flex;gap:8px;margin-right:auto}
+.lq .after{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn.ico{width:48px;padding:0}.btn.ico svg{width:22px;height:22px;margin:0}
+.lpan{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr);align-items:stretch;gap:10px;margin:14px 0 6px}
+.lpan::before{content:'=';grid-column:2;grid-row:1;align-self:center;font-size:26px;font-weight:700;color:var(--mut)}
+.lside{grid-row:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;min-height:72px;padding:10px;border-radius:12px;border:2px dashed var(--lt-edge);background:var(--lt-mist);color:var(--lt-ink);font-size:22px;font-weight:700}
+.lside[data-drop]{grid-column:1}.lside.mine{grid-column:3;border-style:solid;background:var(--lt-card)}
+.lside.over{border-color:var(--sel-edge);background:var(--lt-select)}
+.lside .lx{font-size:24px;padding:0 4px}
+.lchip{min-height:var(--tap);min-width:var(--tap);padding:0 14px;border-radius:10px;border:1px solid var(--lt-line);background:var(--lt-card);color:var(--mut);font:inherit;font-size:20px;font-weight:700;touch-action:none}
+.lchip.top{border:2px solid var(--main);color:var(--lt-ink);background:var(--lt-white);cursor:grab;box-shadow:var(--lt-shadow)}
+.lchip.top:hover{background:var(--lt-mist)}
+.lchip.drag{position:relative;z-index:5;cursor:grabbing}
+.lchip:disabled{opacity:1;cursor:default}
+.lsay{min-height:1.5em;margin:4px 0 0}
