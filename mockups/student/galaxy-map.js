@@ -14,6 +14,22 @@ window.GalaxyMap = (function () {
   function plate() { if (!PLATE.src) PLATE.src = HERE + '../lightkeeper/img/plate-lit.webp'; }     // fetched when the Map is opened, or once the page has been open a little while
   setTimeout(plate, 4000);
   var ARMS = window.LK_LAYOUT ? LK_LAYOUT.ARMS : [], XYC = {};
+  /* the eight arm shapes (28 Dec): ONE file, img/arm-outlines.webp, R = arm number x 28, B = how much of the pixel is arm (soft edges).
+     Pointing at an arm and lighting it both read it, so a correction to that file changes every use at once.
+     HOV = how a pointed-at arm is lit, on trial: 1 others darker and greyer, 2 the same plus a soft edge glow, 3 only the arm brightens;
+     0 = the radial dimming in use before (live default until John picks). */
+  var HOV = +((location.search.match(/[?&]hover=([0-3])/) || [])[1] || 0), OUT = null, CUT = {};
+  function outlines() { if (OUT) return OUT; OUT = { ready: false }; var im = new Image();
+    im.onload = function () { var c = document.createElement('canvas'); c.width = IW; c.height = IH; var g = c.getContext('2d'); g.drawImage(im, 0, 0, IW, IH); var d = g.getImageData(0, 0, IW, IH).data, n = IW * IH;
+      OUT.lab = new Uint8Array(n); OUT.a = new Uint8Array(n); for (var i = 0; i < n; i++) { OUT.lab[i] = Math.round(d[4 * i] / 28); OUT.a[i] = d[4 * i + 2]; } OUT.ready = true; CUT = {}; if (last) draw.apply(null, last); };
+    im.src = HERE + '../lightkeeper/img/arm-outlines.webp'; return OUT; }
+  /* one arm cut out of the painting, with its soft edge */
+  function armCut(t) { if (CUT[t]) return CUT[t]; var m = document.createElement('canvas'); m.width = IW; m.height = IH; var mg = m.getContext('2d'), M = mg.createImageData(IW, IH), d = M.data;
+    for (var i = 0, n = IW * IH; i < n; i++) { d[4 * i] = d[4 * i + 1] = d[4 * i + 2] = 255; d[4 * i + 3] = OUT.lab[i] === t ? OUT.a[i] : 0; } mg.putImageData(M, 0, 0);
+    /* the shape's own edge, softened a little more so no pixel steps show when the Map is drawn larger than the file; the painting inside stays sharp */
+    var c = document.createElement('canvas'); c.width = IW; c.height = IH; var g = c.getContext('2d'); try { g.filter = 'blur(1.6px)'; } catch (e) {} g.drawImage(m, 0, 0); g.filter = 'none';
+    g.globalCompositeOperation = 'source-in'; g.drawImage(PLATE, 0, 0, IW, IH); return (CUT[t] = c); }
+  function armOf(r, x, y) { var T = r._tf; if (!OUT || !OUT.ready || !T) return -1; var ix = Math.round((x - T.ox) / T.s), iy = Math.round((y - T.oy) / T.s); if (ix < 0 || iy < 0 || ix >= IW || iy >= IH) return 0; var i = iy * IW + ix; return OUT.a[i] > 60 ? OUT.lab[i] : 0; }
   /* every key idea's spot in its own painted arm (galaxy-layout.js, the same spots as the other galaxy views; Physics-only ideas are fitted in
      between). The arms' innermost ideas then step a little further out from the centre, so the core's 15 stars have room for their own small
      spiral; beyond 150 image pixels nothing moves. */
@@ -61,7 +77,7 @@ window.GalaxyMap = (function () {
     return [['strong', false, w], ['started', false, 'Started'], ['none', false, 'Not started'], ['strong', true, 'To review']].map(function (r) { return k(r[0], r[1], r[2]); }).join('');
   }
 
-  function draw(box, view, data) { plate();
+  function draw(box, view, data) { plate(); outlines();
     last = [box, view, data];
     var W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
     var root = box.querySelector('.gm'); if (!root) { root = document.createElement('div'); root.className = 'gm'; root.innerHTML = '<canvas></canvas><div class="gm-o"></div>'; box.appendChild(root); }
@@ -197,16 +213,23 @@ window.GalaxyMap = (function () {
       if (ready) {
         /* story on, before the shutters open: the galaxy is a colourless chart; its colour is kept for the moment they open */
         var BW = view.story && !view.shutters;
-        ctx.save(); if (!view.story || BW) { try { ctx.filter = BW ? 'grayscale(1) brightness(.55) contrast(1.15)' : 'saturate(.34) brightness(.74)'; } catch (e) {} }
+        var LIT = HOV && f && f !== 's' && !TF && OUT && OUT.ready ? +f : 0, base = BW ? 'grayscale(1) brightness(.55) contrast(1.15)' : !view.story ? 'saturate(.34) brightness(.74)' : '';
+        ctx.save(); try { ctx.filter = LIT && HOV < 3 ? (BW ? 'grayscale(1) brightness(.3)' : 'saturate(.25) brightness(.42)') : base || 'none'; } catch (e) {}
         /* behind a turned picture: the same picture, blurred and darker, filling the whole box, so no straight edge or black corner shows */
         if (TF) { ctx.save(); try { ctx.filter = 'blur(14px) brightness(.5) ' + (BW ? 'grayscale(1)' : 'saturate(.7)'); } catch (e) {} var bk = Math.hypot(W, H) / Math.min(IW, IH) * 1.1; ctx.translate(W / 2, H / 2); ctx.scale(bk, bk); ctx.rotate(TF.th); ctx.translate(-IW / 2, -IH / 2); ctx.drawImage(PLATE, 0, 0, IW, IH); ctx.restore(); }
         if (TF) { ctx.translate(TF.wc, TF.hc); ctx.scale(TF.k, TF.k); ctx.rotate(TF.th); ctx.translate(-TF.cx, -TF.cy); ctx.drawImage(soft(), 0, 0, IW, IH); } else ctx.drawImage(PLATE, ox, oy, IW * s, IH * s); ctx.restore();
-        if (!view.story) { ctx.globalAlpha = .14; ctx.fillStyle = dim; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+        if (!view.story && !LIT) { ctx.globalAlpha = .14; ctx.fillStyle = dim; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+        /* the pointed-at arm, lit by brightness (John is colourblind): full colour and a little brighter, over the darkened rest (1, 2) or the usual picture (3) */
+        if (LIT) { ctx.save(); try { ctx.filter = BW ? 'grayscale(1) brightness(' + (HOV < 3 ? '.85' : '1') + ')' : 'brightness(' + (HOV < 3 ? (view.story ? 1.12 : 1.05) : 1.15) + ')' + (HOV === 3 && !view.story ? ' saturate(.6)' : ''); } catch (e) {}
+          if (HOV === 2) { ctx.shadowColor = 'rgba(235,240,255,.75)'; ctx.shadowBlur = 16 * s * 2; ctx.drawImage(armCut(LIT), ox, oy, IW * s, IH * s); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent'; }
+          ctx.drawImage(armCut(LIT), ox, oy, IW * s, IH * s);
+          if (HOV === 3) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .45; ctx.drawImage(armCut(LIT), ox, oy, IW * s, IH * s); }
+          ctx.restore(); }
       }
       /* story on: the painting's white centre would swallow the core's pale stars, so it is softened a little there, fading out
          long before the arms (no edge, nothing that reads as a shape) */
-      if (view.story && ready && !f) { var rg = ctx.createRadialGradient(cc[0], cc[1], 0, cc[0], cc[1], CR * 1.6); rg.addColorStop(0, hexA(dim, .38)); rg.addColorStop(.5, hexA(dim, .22)); rg.addColorStop(1, hexA(dim, 0)); ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(cc[0], cc[1], CR * 1.6, 0, 7); ctx.fill(); }
-      if (f && ready) {
+      if (view.story && ready && (!f || (HOV && f !== 's'))) { var rg = ctx.createRadialGradient(cc[0], cc[1], 0, cc[0], cc[1], CR * 1.6); rg.addColorStop(0, hexA(dim, .38)); rg.addColorStop(.5, hexA(dim, .22)); rg.addColorStop(1, hexA(dim, 0)); ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(cc[0], cc[1], CR * 1.6, 0, 7); ctx.fill(); }
+      if (f && ready && !(HOV && f !== 's')) {
         /* a chosen core group: no shape behind its stars (it read as halos); story on, the bright centre is evenly dimmed instead */
         if (f === 's' && FG && view.story) { ctx.globalAlpha = .35; ctx.fillStyle = dim; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
         var fx = f === 's' && FG ? [] : f === 's' ? [[cc[0], cc[1], CR, .62]] : MK.filter(function (m) { return m[5] === f; }).map(function (m) { return [m[0], m[1], 58 * s, .55]; });
@@ -215,9 +238,9 @@ window.GalaxyMap = (function () {
       /* a chosen topic fades the other arms' points; the review list fades every point not owed a review */
       MK.forEach(function (m) { ctx.globalAlpha = (FOC && m[5] !== FOC && m[6] !== FOC) || (view.review && !m[4]) ? .32 : 1; mark(ctx, m[0], m[1], m[2], m[3], m[4]); }); ctx.globalAlpha = 1;
     }
-    root._arms = FOC ? null : (data.topics || []).map(function (T) { return { t: T.t, p: (ARMS[T.t - 1] || []).map(function (q) { return P(q[0], q[1]); }).concat(T.ideas.map(function (x) { return SQ[x.id]; }).filter(Boolean)), n: (ARMS[T.t - 1] || []).length }; }); root._core = [cc[0], cc[1], FAR + 14]; root._near = Math.max(22, 34 * s);
+    root._arms = FOC ? null : (data.topics || []).map(function (T) { return { t: T.t, p: (ARMS[T.t - 1] || []).map(function (q) { return P(q[0], q[1]); }).concat(T.ideas.map(function (x) { return SQ[x.id]; }).filter(Boolean)), n: (ARMS[T.t - 1] || []).length }; }); root._core = [cc[0], cc[1], FAR + 14]; root._near = Math.max(22, 34 * s); root._tf = TF ? null : { ox: ox, oy: oy, s: s }; root._hov = HOV;
     var chosen = FOCUS || (view.topic ? (/^s/.test(String(view.topic)) ? 's' : String(view.topic)) : '');
-    root._paint = function (f) { f = f || chosen; if (f !== root._f) { root._f = f; paint(f); } }; root._f = null; root._paint('');
+    root._paint = function (f) { f = f || root._lock || chosen; if (f !== root._f) { root._f = f; paint(f); } }; root._f = null; root._paint('');
     say();
     if (root._kf) { var kh = '[href="' + root._kf + '"]', kf = ov.querySelector('.gm-l' + kh) || ov.querySelector('.gm-g' + kh) || ov.querySelector('.gm-n' + kh) || ov.querySelector(kh); root._kf = ''; if (kf) kf.focus({ preventScroll: true }); }
   }
@@ -236,13 +259,17 @@ window.GalaxyMap = (function () {
   /* the whole view: which arm a point on the picture lies along (nearest arm ridge or star, if near enough), never inside the core */
   function armAt(r, e) { if (!r._arms) return 0; var b = r.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, c = r._core, best = 0, bd = r._near;
     if (c && Math.hypot(x - c[0], y - c[1]) < c[2]) return 0;
+    var o = armOf(r, x, y); if (o >= 0) return o;
     r._arms.forEach(function (A) { var p = A.p; for (var i = 0; i < p.length; i++) { var d; if (i && i < A.n) { var ax = p[i - 1][0], ay = p[i - 1][1], dx = p[i][0] - ax, dy = p[i][1] - ay, u = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); d = Math.hypot(x - ax - u * dx, y - ay - u * dy); } else d = Math.hypot(x - p[i][0], y - p[i][1]); if (d < bd) { bd = d; best = A.t; } } });
     return best; }
   document.addEventListener('pointermove', function (e) { var r = e.target.closest && e.target.closest('.gm'); if (!r || !r._arms || e.target.closest('a,button,.gm-key')) { if (r) r.style.cursor = ''; return; } var t = armAt(r, e); r.style.cursor = t ? 'pointer' : ''; if (r._paint) r._paint(t ? String(t) : ''); });
-  var down = null; document.addEventListener('pointerdown', function (e) { down = [e.clientX, e.clientY, e.target]; }, true);
+  var down = null; document.addEventListener('pointerdown', function (e) { down = [e.clientX, e.clientY, e.target, e.pointerType]; }, true);
   document.addEventListener('click', function (e) { var r = e.target.closest && e.target.closest('.gm'); if (!r || e.target.closest('a,button,.gm-key')) return;
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6 || !(down[2].closest && down[2].closest('.gm')) || down[2].closest('a,button,.gm-key')) return;
-    var t = armAt(r, e); if (t) { location.hash = '#map/' + t; return; }
+    var t = armAt(r, e);
+    /* touch has no pointing: the first tap on an arm lights it, a second tap on the same arm opens it */
+    if (r._hov && down[3] === 'touch') { if (t && r._tap !== t) { r._tap = t; r._lock = String(t); r._paint(String(t)); return; } r._tap = 0; r._lock = ''; if (!t) { r._paint(''); if (!/^#map\/(\d|s\d|review)/.test(location.hash)) return; } }
+    if (t) { location.hash = '#map/' + t; return; }
     if (/^#map\/(\d|s\d|review)/.test(location.hash)) location.hash = '#map'; });
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.gm a[href^="#map"]'); if (a && e.detail === 0) { var r = a.closest('.gm'); r._kf = a.getAttribute('href'); } }, true);
   /* the picture with its edges fading to clear, for turned views: its straight edges never show over the blurred copy behind it */
