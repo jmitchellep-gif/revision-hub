@@ -26,6 +26,8 @@ You may also see these:
 - **RA**: the same point the other way round scores. "The universe is cooler now" for "the universe was hotter long ago".
 - **ecf**: a wrong answer from an earlier part, used correctly here, can still score.
 - **DOP**: this mark only counts if you have the mark before it.
+- **POT**: a power of ten error, such as forgetting to change kW to W.
+- **MP1, MP2**: marking point 1, marking point 2 and so on.
 - <u>Underlined</u>: this exact word is needed.
 
 **Mark it like an examiner**
@@ -52,5 +54,5 @@ Point: **air** expands (ignore particles expand). Any five from six.
 - The 4PH1 mark schemes don't have a key. They only have general marking guidance. This part won't be shown to students.
 - **Brackets** and **underlining** come from Pearson's own key in its A-level Physics mark scheme (9PH0, December 2021).
 - **Bold**: that same key says bold is for emphasis, such as "and" when both parts are needed. In the 4PH1 schemes it marks the word that the point depends on. "Must be there" is your rule, and it matches how they use it.
-- **Allow, accept, ignore, reject, e.g., idea of, eq, RA, ecf and DOP** aren't defined anywhere that I found. These meanings are the usual ones, checked against how the 32 schemes use them, so please check them.
+- **Allow, accept, ignore, reject, e.g., idea of, eq, RA, ecf, DOP, POT and MP** aren't defined anywhere that I found. These meanings are the usual ones, checked against how the 32 schemes use them, so please check them.
 - The scheme lines come from the 32 schemes. The student answers are mine.
