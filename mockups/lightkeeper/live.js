@@ -229,7 +229,10 @@
   function tab() { TAB = TAB || raw.get('hub:tab'); if (!TAB) { TAB = uid(); try { raw.set('hub:tab', TAB); } catch (e) {} } return TAB; }
 
   /** refused = what the Sheet turned down (say, a new kind of result it doesn't know yet). Kept, shown as not saved, and tried again at the next sign-in. Feedback and the planner aren't counted: they aren't results. */
-  function status() { var n = list('queue').length; return { waiting: n, problem: n ? problem : '', refused: list('refused').filter(function (e) { return e.type !== 'feedback' && e.type !== 'kept'; }).length, readOnly: !!(meta() || { student: {} }).student.readOnly }; }
+  function status() {
+    if (window !== top_) try { return top_.COSMOS_HUB.status(); } catch (e) {}      // only the outer page hears from the Sheet, so it alone knows of a problem
+    var n = list('queue').length; return { waiting: n, problem: n ? problem : '', refused: list('refused').filter(function (e) { return e.type !== 'feedback' && e.type !== 'kept'; }).length, readOnly: !!(meta() || { student: {} }).student.readOnly };
+  }
   function show() { var s = status(); watchers.forEach(function (f) { f(s); }); }
 
   /** The planner and half-finished quizzes (mockups/student/hub.js): the parts that have changed, null for one that is gone. One still waiting is joined to it. Not queued for a script too old to keep them. */
