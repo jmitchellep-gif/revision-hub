@@ -4,7 +4,7 @@ Strand 8. First build Tue 22 Dec 2026. Try it with a made-up class: https://jmit
 
 ## How it fits together
 
-1. A student opens the school link, a Google Apps Script web app that only the school domain can open. Google says who they are.
+1. A student opens the school link, a Google Apps Script web app that only the school domain can open. Google says who they are. Always give out the form of the link with the school's domain in it, `script.google.com/a/macros/<school domain>/s/<id>/exec`: it asks for the school account. The plain `/macros/s/` form can say "the file cannot be opened" on a phone that uses a personal Google account (John's phone, 28 Dec). The domain itself stays out of this public repo.
 2. That page shows the Cosmos website (GitHub Pages) in a frame and hands it the student's own saved work. The website gets a first name, class, course and results. It never gets an email address or anyone else's work.
 3. As the student rates, answers and marks, the website queues each change and the school page saves it to the `CosmosLog` tab. Nothing leaves the queue until the Sheet confirms it, so a dropped connection loses nothing. Sending twice saves once. If the Sheet turns a result down, the browser keeps it, Home says it isn't saved, and it is tried again at the next sign-in. Work that arrives late from another laptop never undoes newer work, and times are corrected if a laptop's clock is wrong.
 4. A teacher sees the teacher view instead. It is served by Google and never goes through GitHub, so students' names stay inside the school's Google account.
