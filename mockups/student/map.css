@@ -19,4 +19,6 @@
 .m-key{position:absolute;left:0;bottom:0;display:grid;gap:2px;color:var(--dash-bar-ink);font-size:16px;line-height:22px}.m-key li{display:flex;align-items:center;gap:9px}
 .m-d{display:block;flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--map-point);background:var(--map-point)}.m-d.m-started{background:linear-gradient(90deg,var(--map-point) 50%,var(--dash-night) 50%) border-box}.m-d.m-none{background:none;border-color:var(--map-none)}.m-d.m-due{box-shadow:0 0 0 2px var(--dash-night),0 0 0 4px var(--map-due)}
 @media(max-width:1240px){.m-pg.m-pg{grid-template-columns:minmax(0,1fr) 352px}.m-nm{font-size:17px;padding:0 12px}}
-@media(max-width:900px){.m-pg.m-pg{display:block;height:auto;min-height:0}}
+/* phones: the galaxy fills the screen but for the top of the panel under it, which has the next step and the plain list */
+@media(max-width:900px){.m-pg.m-pg{display:block;height:auto;min-height:0}.m-l[data-sky]{height:calc(100vh - var(--bar) - 64px);height:calc(100dvh - var(--bar) - 64px);min-height:300px;margin:-12px -14px 12px}.m-l[data-sky]+.m-r .m-hd .tp-rv{display:none}}
+@media(min-width:600px) and (max-width:900px){.m-l[data-sky]{max-height:84vw}}

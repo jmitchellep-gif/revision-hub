@@ -1,4 +1,4 @@
-/* The Map (dashboard.html#map, its addresses are in topic.js), story off: the galaxy on the left, the panel (topic.js) beside it. On a phone the panel is the Map.
+/* The Map (dashboard.html#map, its addresses are in topic.js), story off: the galaxy on the left, the panel (topic.js) beside it. On a phone the galaxy is shown for the whole course only, with the panel under it, and a topic is the panel alone (John, 28 Dec).
    galaxy-map.js draws the galaxy from data() once the page loads it (John, 24 Dec: one Map for story on and off). Until then the drawing here is used:
    a branch for each topic round a core of the four core skills, a point for every key idea, full once strong, half full once started, an outline before that.
    Colours: --map- in tokens.css. */
@@ -57,8 +57,9 @@ window.TopicMap = (function () {
   function page(t, idea) {
     var M = data(), v = { topic: /^s[1-4]$/.test(t) ? t : S.TOPICS[+t] ? +t : 0, idea: '', review: t === 'review', story: S.story(), launched: false }, g = M.topics.concat(M.skills).filter(function (g) { return g.t === v.topic; })[0];
     if (g && g.ideas.some(function (x) { return x.id === idea; })) v.idea = idea; at = v.topic; sub = v.idea;
-    if (window.GalaxyMap && !PHONE.matches) queueMicrotask(function () { galaxy(M, v); });     // once this page is in place, before it is shown
-    return '<main class="dsh m-pg" id="main">' + (PHONE.matches ? '' : window.GalaxyMap ? '<section class="m-l" data-sky></section>' : '<section class="m-l">' + drawing() + '</section>') + TopicSpace.panel(M, v) + '</main>';
+    var show = window.GalaxyMap && (!PHONE.matches || !v.topic && !v.review);
+    if (show) queueMicrotask(function () { galaxy(M, v); });     // once this page is in place, before it is shown
+    return '<main class="dsh m-pg" id="main">' + (show ? '<section class="m-l" data-sky></section>' : PHONE.matches ? '' : '<section class="m-l">' + drawing() + '</section>') + TopicSpace.panel(M, v) + '</main>';
   }
 
   /* ---- using it ---- */
