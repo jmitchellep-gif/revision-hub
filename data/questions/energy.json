@@ -18340,7 +18340,7 @@
     "energy transferred in a given time": "Energy in a given time is still an amount of energy. Make it a rate: energy transferred per second.",
     "energy in a given time": "Energy in a given time is still an amount of energy. Make it a rate: energy transferred per second.",
     "amount of energy transferred in a given time": "Energy in a given time is still an amount of energy. Make it a rate: energy transferred per second.",
-    "energy transferred in a unit time": "Make the rate clear: energy transferred per second (or per unit time).",
+    "energy transferred in a unit time": "Power is a rate, so write \"per\": the energy transferred per second, or per unit time.",
     "energy": "Power isn't an amount of energy. It is how fast energy is transferred: the energy transferred per second.",
     "work done": "Power isn't the work done itself. It is how fast work is done: the work done per second.",
     "energy transferred": "That is an amount of energy. Power is the energy transferred per second.",
@@ -18352,8 +18352,8 @@
     "work done over time": "Make the rate clear: work done per second, or work done divided by time.",
     "energy transferred over time": "Make the rate clear: energy transferred per second, or energy transferred divided by time.",
     "joules per second": "That is the unit of power, not what power is.",
-    "energy transferred in one second": "Make it a rate: energy transferred per second (or each second).",
-    "energy transferred in 1 second": "Make it a rate: energy transferred per second (or each second)."
+    "energy transferred in one second": "Power is a rate, so write \"per second\": the energy transferred per second.",
+    "energy transferred in 1 second": "Power is a rate, so write \"per second\": the energy transferred per second."
    },
    "not_with": [
     "S36-01",
