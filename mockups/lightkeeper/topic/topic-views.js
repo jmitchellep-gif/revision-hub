@@ -565,7 +565,7 @@ function markingHTML(p, st, after){
    the same question asked again and again in past papers, and the words its mark schemes credit each time. Data:
    repeat-words.js (COSMOS_REPEATS, made by the thread that found them; parts: id -> [scheme line, row, exact words]).
    Shown only once the part is marked, as it gives the scheme away; the words are underlined in the scheme. */
-function repeatsOf(p){ return (window.COSMOS_REPEATS || []).filter(function(r){ return r.parts && r.parts[p.id]; }); }
+function repeatsOf(p){ if (p.again) return []; return (window.COSMOS_REPEATS || []).filter(function(r){ return r.parts && r.parts[p.id]; }); }
 // the words are found in the scheme's own text, before it is set out, then marked: \u000e and \u000f stand for the marks meanwhile
 function earns(p, i, raw){ var t = String(raw), low = t.toLowerCase();
   repeatsOf(p).forEach(function(r){ r.parts[p.id].forEach(function(x){ if (x[0] !== i) return; var w = String(x[2]), k = t.indexOf(w), n = w.length; if (k < 0) k = low.indexOf(w.toLowerCase());
@@ -591,17 +591,40 @@ function examinerHTML(p){
   if (!p.er.comment) return "";
   return '<div class="examiner"><div class="k">What the examiners said</div><p>' + rich(p.er.comment) + '</p>' + (BAND[p.er.band] ? '<p class="small">' + BAND[p.er.band] + '</p>' : '') + '</div>';
 }
+/* ATTEMPT AGAIN (John, 28 Dec: "different numbers... just small changes"): once a calculation is marked, the student can try it
+   again with slightly changed numbers (data/exam/new-numbers/, made and checked by the question bank thread; p.nn holds the
+   versions). John: "The first mark stays on their record, and the subsequent one is more of a practice activity... it shows
+   beside it, but it doesn't replace it." So a retry saves nothing. Versions come in order and wrap round (lk-nn counts the
+   tries per student and part, so parts sharing set-up numbers show the same version when each is tried once). On a version:
+   its own scheme, answer, accepted and rejected lists; no examiners' comment where it quotes a changed number (erh), and no
+   examiners' "Did you" line holding a number. One part at a time: later parts keep their original numbers. */
+var AGAIN = "~again";
+function nnAll(){ try { return JSON.parse(localStorage.getItem("lk-nn")) || {}; } catch (e) { return {}; } }
+function nnKey(pid){ return (whoNow() || "") + "|" + pid; }
+function againPart(p){
+  var n = nnAll()[nnKey(p.id)] || 1, v = p.nn[(n - 1) % p.nn.length], q = Object.create(p);
+  q.stem = v.stem; q.text = v.text; q.ms = v.ms; q.ans = v.ans; q.accepted = v.accepted; q.rejected = v.rejected; q.prev = v.prev || p.prev; q.kw = null; q.again = v;
+  q.er = v.erh ? {comment: "", band: "", errors: []} : {comment: p.er.comment, band: p.er.band, errors: p.er.errors.filter(function(e){ return !/\d/.test(e); })};
+  if (p.groups && v.ms.length !== p.ms.length) q.groups = undefined;
+  return q;
+}
+function againBtn(s, p){ return p.nn && p.nn.length ? '<a class="btn" data-again="' + esc(p.id) + '" href="#' + s.id + '/exam/' + encodeURIComponent(p.id + AGAIN) + '">Attempt again</a>' : ""; }
+// the mark on record for this part (the latest saved), shown beside a retry's
+function recordMark(pid){ var r = results().filter(function(x){ return x.part === pid && x.kind === "Exam question"; }).pop(); return r ? r.got + ' of ' + r.of : ""; }
 function renderPart(s, pid){
-  var ps = partsOf(s.id), i = ps.map(function(p){ return p.id; }).indexOf(pid), p = ps[i];
-  if (!p){ location.replace("#" + s.id + "/exam"); return; }
-  var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1], run = runFor(pid), lv = null;
+  var again = pid.slice(-AGAIN.length) === AGAIN, base = again ? pid.slice(0, -AGAIN.length) : pid;
+  var ps = partsOf(s.id), i = ps.map(function(p){ return p.id; }).indexOf(base), p = ps[i];
+  if (!p || again && !(p.nn && p.nn.length)){ location.replace("#" + s.id + "/exam" + (p ? "/" + encodeURIComponent(base) : "")); return; }
+  if (again && !recordMark(base) && !(EX[base] && EX[base].committed)){ location.replace("#" + s.id + "/exam/" + encodeURIComponent(base)); return; }
+  if (again) p = againPart(p);
+  var st = exState(pid), mcq = p.opts.length > 0, nx = ps[i + 1], run = runFor(base), lv = null;
   if (!run && levelNow(s.id) !== "all" && LEVELS.map(function(x){ return x[0]; }).indexOf(levelOf(p)) > LEVELS.map(function(x){ return x[0]; }).indexOf(levelNow(s.id))) setLevel(s.id, levelOf(p));   // moved up: the level follows
   if (run) nx = run.next; else if ((lv = levelNext(s, ps, p))) nx = lv.part;   // at a level, Next stays in it (null: back to the key idea)
   NEXT_WORD = lv && lv.up ? "Next: a " + levelWord(lv.up) + " question" : "";
   // a core skill run (#go/S1.10) is named after its skill, not the star the question sits under (student website thread, 26 Dec)
   var skn = run && /^S\d+\.\d+$/.test(run.what) && (window.COSMOS_SKILL_NAMES || {})[run.what];
   var re = run && runEnd(), h = '<div class="headrow parthead"><div class="grow">' + (skn ? '<a class="backlink" href="' + (re ? re.href : "#map") + '">' + ic("left") + 'Exam questions: ' + esc(skn) + '</a>' : re && re.href !== "#map" ? '<a class="backlink" href="' + re.href + '">' + ic("left") + 'Exams</a>' : (window.siteMap && siteMap(s.id) ? back(s.id, s.name) : '<a class="backlink" href="#' + s.id + '/exam">' + ic("left") + 'Exam questions: ' + esc(s.name) + '</a>')) +
-    '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + (run ? run.at + ' of ' + run.of + ' · ' : '') + esc(p.spec) + ' · ' + esc(cap(p.cmd || p.type)) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + '</div></div></div>';
+    '<h1 class="title">' + esc(p.paper) + ' · Question ' + esc(p.label) + '</h1><div class="pts">' + (run ? run.at + ' of ' + run.of + ' · ' : '') + esc(p.spec) + ' · ' + esc(cap(p.cmd || p.type)) + ' · ' + p.marks + ' mark' + (p.marks > 1 ? "s" : "") + (again ? ' · <b class="nnote">The numbers have been changed</b>' : '') + '</div></div></div>';
   // laptops (John, 22 Dec: no scrolling to answer): the set-up (stem, earlier parts, pictures, tables) on the left,
   // scrolling in its own column if it's long; the question being asked, the answer box and its button on the right.
   // Once the answer is in, the question and answer join the set-up on the left and the right is all marking;
@@ -642,8 +665,12 @@ function renderPart(s, pid){
       (p.meas && /\b(wavelength|diameter|length|width|height|radius|distance)\b/i.test(p.text) ? '<p class="mnote">A length measured with a ruler on a screen can differ from the mark scheme\u2019s: if your method was right, give yourself the mark and use your own value after it.</p>' : '');
     if (st.auto) right += '<section class="box result ok"><h2>' + ic("tick") + 'Right: full marks</h2>' + examinerHTML(p) + '</section>';
     if (fin) right += progressHTML(s, st);
-    st.whyRow = partWhyHTML(p, s, st);
-    right += '<section class="box marking">' + markingHTML(p, st, fin ? afterMark(s, nx, run, pid, p.join ? (st.jres || {}).got || 0 : marksFor(p, st.ticks), p.marks) : "") + '</section>';
+    st.whyRow = again ? "" : partWhyHTML(p, s, st);
+    var am = fin ? afterMark(s, nx, run, base, p.join ? (st.jres || {}).got || 0 : marksFor(p, st.ticks), p.marks) : "";
+    if (am && again) am.flag = "";
+    if (am && p.nn && p.nn.length && !p.join) am.next = '<div class="againrow">' + againBtn(s, p) + am.next + '</div>';
+    if (fin && again){ var rm = recordMark(base); if (rm) right += '<p class="prog nnmark"><span>On your record: <b>' + rm + '</b></span></p>'; }
+    right += '<section class="box marking">' + markingHTML(p, st, am) + '</section>';
     if (st.done && !st.auto && p.join) right += '<section class="box">' + examinerHTML(p) + '</section>';
     else if (st.done && !st.auto) right += '<section class="box">' + examinerHTML(p) + '<h2 class="fixh">' + ic("fix") + 'Fix it</h2><p>Rewrite your answer using the points you missed. This doesn\'t change your mark.</p>' +
         '<textarea class="ans" data-fix rows="4" aria-label="Your improved answer">' + esc(st.fix) + '</textarea>' +
@@ -946,6 +973,7 @@ function moreCue(){
 }
 window.addEventListener("resize", function(){ fitSplit(); moreCue(); });
 // save an exam result and note the star's stage before and after, so the result can show what changed
+window.COSMOS_SAVE_EXAM = saveExam;
 function saveExam(s, st, r){
   var now = window.COSMOS_STAR_NOW;
   st.was = now ? now(s.id) : null; saveResult(r); st.now = now ? now(s.id) : null;
@@ -966,6 +994,7 @@ function oldAnswer(p, b){ if (!(b.done || b.auto || b.blank) || p.opts.length ||
    newest last, the last 2 per part and student, text up to 1,500 characters; written parts only. Only the student's own
    pages read it (a reattempt shows last time's answer once marked); never the teacher view. Format agreed with the hub thread. */
 function answersAll(){ try { return JSON.parse(localStorage.getItem("lk-answers")) || {}; } catch (e) { return {}; } }
+function keepAnswer0(p, text, sit, t){ return keepAnswer(p, text, sit, t); }
 function keepAnswer(p, text, sit, t){ text = String(text || "").trim(); if (!text || p.opts.length) return;
   var all = answersAll(), w = whoNow() || "", l = (all[p.id] || []).concat({t: t || Date.now(), who: w, sit: sit || "", text: text.slice(0, 1500)});
   var mine = l.filter(function(x){ return (x.who || "") === w; }).slice(-2); all[p.id] = l.filter(function(x){ return (x.who || "") !== w; }).concat(mine);
@@ -976,12 +1005,22 @@ function askOld(){ if (OLD_ASKED || !RV || !RV.test || !TEST || TEST.kind !== "r
   var ids = RV.B.filter(function(b){ return !b.part.opts.length; }).map(function(b){ return b.part.id; }).slice(0, 80); if (!ids.length) return;
   try { COSMOS_HUB.answers(ids, RV.started || Date.now(), function(ok){ if (ok && RV && RV.submitted) keepScroll(renderReviewResults); }); } catch (e) {} }
 function answerBefore(pid, sit){ var w = whoNow() || ""; return (answersAll()[pid] || []).filter(function(x){ return (x.who || "") === w && (!sit || x.sit !== sit); }).pop() || null; }
+function partWhy1(p, s, st){ return partWhy(p, s, st); }
 function partWhy(p, s, st){ flagMarked(p.id, s.id, p.opts.length ? (st.pick === p.key ? p.marks : 0) : st.join ? (st.jres || {}).got || 0 : marksFor(p, st.ticks), p.marks); partWhy0(p, s, st); }
 function partWhy0(p, s, st){ if (lostMarks(p, st.pick, st.ticks, st.done || st.committed && p.opts.length, false)) lostPut([{part: p.id, star: s.id, why: siteWhy(p, st.pick, st.fin), by: "site"}]);
   else if (lostOf(p.id)) lostPut([{part: p.id, star: s.id, why: "", by: "site"}]); }
 function partWhyHTML(p, s, st){ if (!lostMarks(p, st.pick, st.ticks, st.done || st.committed && p.opts.length, false)) return ""; var x = lostOf(p.id); return whyHTML(p.id, x ? x.why : "", null, s.id); }
 function partClick(e, s, pid){
-  var p = partsOf(s.id).filter(function(x){ return x.id === pid; })[0], st = exState(pid), t;
+  var again = pid.slice(-AGAIN.length) === AGAIN, base = again ? pid.slice(0, -AGAIN.length) : pid, t;
+  if ((t = e.target.closest("[data-again]"))){ e.preventDefault(); var all = nnAll(), k = nnKey(t.dataset.again); all[k] = (all[k] || 0) + 1;
+    try { localStorage.setItem("lk-nn", JSON.stringify(all)); } catch (x) {}
+    delete EX[t.dataset.again + AGAIN]; PART_KEY = ""; var to = t.getAttribute("href");
+    if (location.hash === to) renderPart(s, t.dataset.again + AGAIN); else location.hash = to.slice(1); window.scrollTo(0, 0); return; }
+  var p = partsOf(s.id).filter(function(x){ return x.id === base; })[0], st = exState(pid);
+  if (!p) return;
+  if (again){ if (!(p.nn && p.nn.length)) return; p = againPart(p); }
+  // a retry is practice: nothing is saved, flagged or kept (John, 28 Dec)
+  var saveExam = again ? function(){} : window.COSMOS_SAVE_EXAM, keepAnswer = again ? function(){} : keepAnswer0, partWhy = again ? function(){} : partWhy1;
   if ((t = e.target.closest("[data-pick]"))){ st.pick = t.dataset.pick; renderPart(s, pid); return; }
   if (e.target.closest("[data-commit]")){
     var ta = $("[data-ans]"); if (ta) st.ans = ta.value; var fi = $("[data-fin]"); if (fi) st.fin = fi.value; st.committed = true; keepAnswer(p, st.ans, "");
