@@ -32,6 +32,7 @@
     const s = ST(), who = s.id || 'none'; let r = get();
     /* a signed-in student (LK_STUDENT.live, from the hub's story-live.js) keeps their own seen list, so nothing is marked seen for them here */
     if (!r || r.s !== who) { r = { s: who, seen: {} }; if (!ST().live) M.forEach(m => { if (reached(m.id)) r.seen[m.id] = today(); }); put(r); }
+    if (who === 'god') { let cut = 0; M.forEach(m => { if (r.seen[m.id] && !reached(m.id)) { delete r.seen[m.id]; cut = 1; } }); if (cut) put(r); }     // God mode can go back: a moment undone there can happen again
     return r;
   }
   function reached(id) { const m = M.find(x => x.id === id); try { return !!(m && m.at(ST())); } catch (e) { return false; } }

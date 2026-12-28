@@ -1,0 +1,42 @@
+/* God mode's panel (god.js), demo only. Beside the page where there is room for both, over its right-hand side on a small laptop or a tablet, and the whole page on a phone. */
+.god[hidden]{display:none}
+.god{--g:372px;grid-area:1/2;justify-self:end;position:relative;z-index:2;width:var(--g);max-width:100%;min-height:0;display:flex;flex-direction:column;background:var(--lt-card);color:var(--lt-ink);box-shadow:var(--lt-shadow-menu);border-left:1px solid var(--lt-line);font:600 16px/1.25 var(--font-body);outline:0}
+.god header{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--lt-line)}
+.god h2{margin:0;flex:1;font:800 21px/1.2 var(--font-head)}
+.god h3{margin:0 0 4px;font:800 17px/1.2 var(--font-head)}
+.g-b{overflow-y:auto;overscroll-behavior:contain;padding:0 16px 24px;flex:1;min-height:0;scrollbar-gutter:stable}
+.god section{padding:14px 0;border-bottom:1px solid var(--lt-line)}.god section:last-child{border:0}
+.god button,.god select{font:inherit;color:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--lt-edge-soft);background:var(--lt-card);min-height:40px;padding:0 12px}
+.god button:hover:not(:disabled),.god select:hover{background:var(--lt-mist);border-color:var(--lt-edge)}
+.god button:disabled{opacity:.45;cursor:default}
+.god :focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.god svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.god [aria-pressed=true],.god [aria-pressed=true]:hover:not(:disabled){background:var(--lt-main);border-color:var(--lt-main);color:var(--lt-white);font-weight:800}
+.god .g-u,.god .g-l{display:inline-flex;align-items:center;gap:6px}
+.god .g-l{border-color:transparent;background:none;padding:0 8px 0 0;color:var(--lt-link);margin-top:4px}
+.god .g-d,.god .g-d:hover{background:var(--done);border-color:var(--done);color:var(--done-ink);font-weight:800;padding:0 18px}
+.g-who{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}.god .g-who button{padding:0}
+.g-r{display:flex;align-items:center;gap:8px;min-height:48px}
+.g-t{flex:1;min-width:0}.g-t small{display:block;font-size:15px;color:var(--lt-soft)}
+.god .g-n{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border-color:transparent;background:none;padding:0 4px 0 0;text-align:left;margin-left:-4px}
+.g-n svg{transition:transform .12s}.g-n[aria-expanded=true]{font-weight:800}.g-n[aria-expanded=true] svg{transform:rotate(90deg)}
+.god select{width:166px;flex:none;padding:0 8px}
+.g-in{margin:2px 0 10px;padding:4px 0 4px 12px;border-left:3px solid var(--lt-line)}
+.g-s{font-size:16px}
+.g-f{display:flex;align-items:center;gap:6px;min-height:48px}.g-f>span{flex:1 1 0;white-space:nowrap}.g-f small{display:block;font-size:15px;color:var(--lt-soft)}.g-f input{width:118px;accent-color:var(--lt-main);cursor:pointer;height:42px}.g-f input:disabled{opacity:.4;cursor:default}.g-f>b{width:46px;text-align:right}
+.g-rt{display:flex;gap:4px}.god .g-rt button{width:35px;padding:0}
+.g-st{display:flex;align-items:center;border:1px solid var(--lt-edge-soft);border-radius:10px;overflow:hidden}.g-st b{min-width:38px;text-align:center;font-size:18px}.god .g-st button{border:0;border-radius:0;width:42px;padding:0;display:grid;place-items:center}.god .g-st :focus-visible{outline-offset:-3px}
+.god .g-x{border-color:transparent;background:none;width:40px;padding:0;display:grid;place-items:center;color:var(--lt-soft)}
+.g-sum b{font-size:20px;min-width:122px;text-align:center}
+.g-seg{display:flex}.god .g-seg button{border-radius:10px 0 0 10px;padding:0 10px}.god .g-seg button+button{border-radius:0 10px 10px 0;margin-left:-1px}
+.g-r2{display:flex;align-items:center;gap:6px}.g-r2 b{white-space:nowrap}.god .g-r2 button{padding:0 9px}
+.g-c{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.g-c input{width:22px;height:22px;accent-color:var(--lt-main);flex:none}
+.rail .gd[aria-expanded=true]{background:var(--fr-over)}
+
+@media(min-width:1240px){.god-on body{grid-template-columns:auto minmax(0,1fr) auto}.god{grid-area:1/3}}
+@media(max-width:1100px) and (min-width:761px) and (orientation:portrait){:root .god{grid-area:1/1}}
+@media(max-width:760px){.god{grid-area:1/1;width:auto;justify-self:stretch;border:0}.god button,.god select{min-height:44px}}
+@media(max-height:470px) and (min-width:761px){.god header{padding:4px 12px}}
+/* one more button in the menu: a short window makes room for it */
+@media(max-height:760px) and (min-width:761px){:root.god-is[data-side=left] :is(.rail a,.rail button){min-height:44px;gap:1px;padding:2px}:root.god-is[data-side=left] .rail .logo{min-height:40px;margin-bottom:0}}
+@media(max-height:470px) and (min-width:761px){.rail .gd{display:none}:root.god-is[data-side=left] :is(.rail a,.rail button){min-height:0;padding:1px 2px}}      /* a phone held sideways: it is in the student's own menu */

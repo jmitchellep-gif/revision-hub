@@ -10,6 +10,7 @@ Open: `mockups/frame/?as=leo` (or `sam`, `chloe`, `maya`, `ella`).
 | `index.html` | Made from it by `tools/quick/build.js`. Never edit it. |
 | `frame.css` | **Where the menu sits and how it looks.** Restyle it here only: the `--fr-*` values at the top, then one block each for the side, top or bottom, and phones. |
 | `frame.js` | The menu, the address, the browser's Back button, and which inner frame shows. |
+| `god.js`, `god.css` | God mode, for demos only (below). Fetched only when that student is chosen. |
 | `inside.css` | What each page leaves out inside the frame (its own top bar, extra Home links) and the one style of back button. Added to each page as it opens. |
 
 ## How it works
@@ -28,6 +29,14 @@ Open: `mockups/frame/?as=leo` (or `sam`, `chloe`, `maya`, `ella`).
 - **Signed in:** `hub/start.html` opens this page. It loads `live.js` itself and is then the page that sends work to the Sheet; the pages inside only tell it there is something new. The menu says Saved, Saving… or Not saved yet. Story shows only when `COSMOS_HUB.canStory()`.
 - **To switch back:** `git revert` the commit called "The one menu replaces the old ones" and push (public pages), and cb07005 (signed in). Each works without the other.
 - The dashboard's addresses, `#bar` with its `data-act` names, and `--bar` are what the frame relies on.
+
+## God mode (John, 28 Dec 2026)
+
+`?as=god`: a sixth made-up student whose grades, stars, confidence, marks, core skills and rocket can all be changed in a panel beside the page. It is never offered when signed in (`COSMOS_HUB`).
+
+- It starts as a copy of one of the five made-up students (`StudentDemo.copy()` in `student/demo.js`). The settings are kept in this browser only, as `cs-god-set`, so the five never change. Reset goes back to the student it was copied from.
+- `StudentDemo.god()` turns the settings into the same kind of rows a real student has, so every page uses its ordinary rules. `lightkeeper/student.js` reads the same settings for story mode.
+- The panel sits beside the page from 1240 px, over it below that, and fills the screen on phones.
 
 ## The Map inside the frame
 

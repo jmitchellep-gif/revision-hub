@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var R = document.documentElement, $ = function (s) { return document.querySelector(s); }, dash = $('#dash'), work = $('#work'), rail = $('#rail');
-  var ROOT = new URL('../', location.href).href, DASH = ROOT + 'student/dashboard.html', QUICK = window.COSMOS_QUICK, OPEN = QUICK ? ROOT + QUICK.page : DASH, q = new URLSearchParams(location.search).get('as') || (/[?&](?:as|who)=(sam|chloe|leo|maya|ella)\b/.exec(location.hash) || [])[1];
+  var ROOT = new URL('../', location.href).href, DASH = ROOT + 'student/dashboard.html', QUICK = window.COSMOS_QUICK, OPEN = QUICK ? ROOT + QUICK.page : DASH, q = new URLSearchParams(location.search).get('as') || (/[?&](?:as|who)=(sam|chloe|leo|maya|ella|god)\b/.exec(location.hash) || [])[1];
   var HUB = window.COSMOS_HUB, ASK = location.search.replace(/^\?/, '').split('&').filter(function (x) { return x && !/^(built|as=|story=)/.test(x); }).concat(q ? 'as=' + q : []).join('&');      // what the dashboard is asked for, such as ?as=leo&route=4SD0
   function first(p) { return OPEN + (ASK ? (/\?/.test(OPEN) ? '&' : '?') + ASK : '') + '#' + p; }
   window.COSMOS_FRAME = true;      // story-live.js: story Home in here is the real one
@@ -26,7 +26,7 @@
 
   /** Story on or off is the student's choice, so the frame holds it: a page opening for a new made-up student turns lk-game on by itself. */
   function story(v) { if (!able) return false; if (v !== undefined) chose = v; if (!HUB || v !== undefined) key('lk-game', chose ? 'on' : 'off'); return chose; }
-  function storyHome() { if (HUB) return HUB.facts().momentopening ? '~lightkeeper/home-7.html' : '~lightkeeper/moment.html?m=opening'; var id = (win(dash).Stu || {}).id || q; if (!id) try { id = JSON.parse(key('cs-who')); } catch (e) {} id = id || 'chloe'; return '~lightkeeper/home-7.html?student=' + ({ sam: 'new', leo: 'halfway', maya: 'ready', ella: 'evidence' }[id] || 'discovering') + '&as=' + id; }
+  function storyHome() { if (HUB) return HUB.facts().momentopening ? '~lightkeeper/home-7.html' : '~lightkeeper/moment.html?m=opening'; var id = (win(dash).Stu || {}).id || q; if (!id) try { id = JSON.parse(key('cs-who')); } catch (e) {} id = id || 'chloe'; if (window.God) God.sync(); return '~lightkeeper/home-7.html?student=' + ({ sam: 'new', leo: 'halfway', maya: 'ready', ella: 'evidence', god: 'god' }[id] || 'discovering') + '&as=' + id; }
 
   /* ---- places ---- */
   function placeOf(url) {
@@ -86,6 +86,8 @@
   function fit() {
     var s = work.style, W = work.parentNode.clientWidth, H = work.parentNode.clientHeight, w = win(work), k = W / 740;
     var on = w && /\/sims\//.test(w.location.pathname) && matchMedia('(pointer:coarse) and (orientation:landscape)').matches && Math.min(screen.width, screen.height) <= 500 && W > 760;
+    if (window.God) God.fit();
+    if (!on && s.transform && R.classList.contains('god-on')) return;      // God.fit() has just drawn it smaller
     s.width = on ? '740px' : ''; s.height = on ? H / k + 'px' : ''; s.transform = on ? 'scale(' + k + ')' : ''; s.transformOrigin = on ? '0 0' : '';
   }
   addEventListener('resize', fit);
@@ -94,7 +96,7 @@
     if (f === work && w.location.href.indexOf(DASH) === 0) { var home = placeOf(w.location.href); w.location.replace('about:blank'); history.replaceState(null, '', '#' + home); return show(home); }      // a page in here sent itself to the dashboard, which is already open
     d.fr = true; var s = d.createElement('style'); s.textContent = css; d.head.appendChild(s); d.documentElement.classList.add('in-frame', 'fr-' + (f === dash ? 'dash' : (/\/(topic|skills|sims|questions)\//.exec(w.location.pathname) || [0, 'story'])[1]));
     function ready() {
-      story(); if (f === work && !dash.getAttribute('src')) { hunt(dash); dash.src = first('home'); } if (f === work && at[0] === '~') { follow(placeOf(w.location.href) || at); front(work); } if (f === dash) { mapKeys(d); if (shown !== dash) paint(); } mark(f); dim(f);
+      story(); if (f === work && !dash.getAttribute('src')) { hunt(dash); dash.src = first('home'); } if (f === work && at[0] === '~') { follow(placeOf(w.location.href) || at); front(work); } if (f === dash) { mapKeys(d); if (shown !== dash) paint(); godMode(); } mark(f); dim(f);
       if (d.body) { var o = new w.MutationObserver(function () { if (due) return; due = setTimeout(function () { due = 0; dim(f); }, 30); }), due = 0; o.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open', 'hidden'] }); eyes.set(d, o); }
     }
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
@@ -130,7 +132,7 @@
     d.addEventListener('click', function (e) { if (d.documentElement.classList.contains('fr-list') && e.target.closest('.gm') && !e.target.closest('a,button,.gm-key')) mapList(false); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop(d) && !d.querySelector('#ltDrawer.open,body.lt-open')) mapList(false); }, true);
   }
-  function dim(f) { if (f === shown) { look(f); paint(); if (f === work) wayBack(); else mapButton(); } if (f === dash && R.classList.contains('over') && !pop(win(dash).document) && !win(dash).document.body.classList.contains('lt-open')) unover(); }
+  function dim(f) { if (!win(f) || !win(f).document.body) return; if (f === shown) { look(f); paint(); if (f === work) wayBack(); else mapButton(); } if (f === dash && R.classList.contains('over') && !pop(win(dash).document) && !win(dash).document.body.classList.contains('lt-open')) unover(); }
   /** The pop-up open on a page, if there is one. */
   function pop(d) { return [].filter.call(d.querySelectorAll('.veil,.lkp-veil,dialog[open],[role=dialog]:not(#gview,#cview)'), function (x) { return x.offsetWidth && getComputedStyle(x).visibility !== 'hidden' && getComputedStyle(x).pointerEvents !== 'none'; })[0]; }
   /* a simulation behind one of the dashboard's pop-ups holds still */
@@ -153,7 +155,7 @@
   function closeMenu(e) { var m = $('.fmenu'); if (!m) return; var b = $('[data-do=me][aria-expanded=true]'); if (e && b) b.focus(); m.remove(); $('.fback').remove(); rail.querySelectorAll('[data-do=me]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); }
   function openMenu(b) {
     var S = win(dash).Stu, m = document.createElement('div'), k = document.createElement('div'), yr = S.mine.examYear; m.className = 'fmenu'; k.className = 'fback'; k.onclick = function () { closeMenu(); }; b.setAttribute('aria-expanded', 'true');
-    m.innerHTML = (DEMO && '<p class="only who">' + S.who + DEMO + '</p>') + '<a class="only" href="#resources">Resources</a><a class="only" href="#plan">Plan</a><button class="only" data-do="tools">Tools</button>' + (able ? '<button class="only" data-do="story">Story<b>' + (story() ? 'On' : 'Off') + '</b></button>' : '') + '<hr class="only">' +
+    m.innerHTML = (DEMO && '<p class="only who">' + S.who + DEMO + '</p>') + (HUB ? '' : '<button data-do="god">God mode</button><hr>') + '<a class="only" href="#resources">Resources</a><a class="only" href="#plan">Plan</a><button class="only" data-do="tools">Tools</button>' + (able ? '<button class="only" data-do="story">Story<b>' + (story() ? 'On' : 'Off') + '</b></button>' : '') + '<hr class="only">' +
       '<button data-in="[data-act=target]">Target grade<b>' + (S.mine.target || '–') + '</b></button><button data-in="[data-act=examyear]">Exams<b>' + (yr ? 'Summer ' + yr : '–') + '</b></button><button data-in="[data-act=extra]">Extra time<b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button><a href="#school">Covered in school</a><hr>' +
       '<a href="#about">About</a><button data-do="feedback">Feedback</button>' + (HUB ? '<p class="only sv">' + $('.sav').textContent + '</p>' : '');
     rail.after(k, m); [].filter.call(m.querySelectorAll('a,button'), function (x) { return x.offsetWidth; })[0].focus();
@@ -164,9 +166,22 @@
     if (d.do === 'me') { if (!was) openMenu(b); }
     if (d.in) inDash(d.in);
     if (d.do === 'tools') { var w = win(shown); if (w.LKT) { if (w.document.body.classList.contains('lt-open')) w.LKT.close(); else w.LKT.open(0); } else if (R.classList.contains('over')) unover(); else { over(); win(dash).LKT.open(0); } }
+    if (d.do === 'god') { if (window.God) God.toggle(); else becomeGod(); }
     if (d.do === 'feedback') feedback(win(shown));
     if (d.do === 'story') { story(!story()); go('home'); }
   });
+  /* ---- God mode (demo only; John, 28 Dec): a made-up student whose grades and progress are set in a panel beside the page. god.js and god.css are fetched only for that student ---- */
+  /** Carry on with the last God mode, or start one as a copy of this student. */
+  function becomeGod() { var w = win(dash); try { if (!localStorage.getItem('cs-god-set')) localStorage.setItem('cs-god-set', JSON.stringify(w.StudentDemo.copy(w.Stu.id))); sessionStorage.removeItem('cosmos-god-shut'); } catch (e) {} location.href = location.pathname + '?as=god' + (/[?&]built/.test(location.search) ? '&built' : ''); }
+  function godMode() {
+    var w = win(dash); if (HUB || godMode.on || !w || !w.Stu || w.Stu.id !== 'god') return; godMode.on = true;
+    var b = document.createElement('button'), l = document.createElement('link'), s = document.createElement('script'); b.dataset.do = 'god'; b.className = 'off gd'; b.innerHTML = I('<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/>') + 'God mode'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'god'); rail.querySelector('[data-do=tools]').before(b); R.classList.add('god-is');
+    l.rel = 'stylesheet'; l.href = 'god.css'; s.src = 'god.js'; l.onload = function () { document.body.appendChild(s); }; document.head.appendChild(l);
+    /** What god.js needs from the frame. */
+    window.Frame = { dash: dash, work: work, win: win, button: b, story: story, place: function () { return at; }, shown: function () { return shown; }, home: function () { return ROOT + storyHome().slice(1); }, resize: fit,
+      /** Load the dashboard again from the start, as after choosing another student to copy. */
+      again: function () { var p = at[0] === '~' ? 'home' : at, W = win(dash); hunt(dash); if (QUICK) W.History.prototype.replaceState.call(W.history, null, '', first(p)); W.location.reload(); } };
+  }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(e); });
   $('.rail').addEventListener('click', function () { if (R.classList.contains('dim')) { var w = win(R.classList.contains('over') ? dash : shown), v = pop(w.document); if (!v) return; if (v.close) v.close(); else if (v.classList.contains('veil')) v.click(); else v.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); } }, true);
   addEventListener('popstate', function (e) { var p = here(); from = (e.state || {}).from || 'map'; origin = (e.state || {}).origin || null; if (HUB) {} else if (p === 'home') story(false); else if (/home-7\.html/.test(p)) story(true); if (p !== at) show(p); });

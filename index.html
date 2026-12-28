@@ -18,7 +18,7 @@ h1{margin:0;font:800 clamp(44px,6vw,72px)/1 var(--font-head);letter-spacing:.01e
 .lead{margin:12px 0 0;max-width:640px;font-size:clamp(17px,1.5vw,20px);color:#dfe5f2}
 .lead+.lead{margin-top:6px;font-size:var(--fs-small);color:var(--mut)}
 h2{margin:0 0 10px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.stu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:auto 0 0;padding-top:12px}.go a{display:grid;place-items:center;min-height:48px;border-radius:9px;border:1px solid var(--edge);color:var(--ink);font-weight:800;text-decoration:none}.go a:hover,.go a:focus-visible{border-color:var(--main);outline:none}.go a:focus-visible{box-shadow:0 0 0 3px var(--focus)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 a.c,div.c{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:var(--r);background:var(--panel);border:1px solid var(--edge);color:var(--ink);text-decoration:none;backdrop-filter:blur(6px);transition:border-color .15s}
@@ -31,8 +31,8 @@ a.c:focus-visible{box-shadow:0 0 0 3px var(--focus)}
 .two a.c{min-height:0}
 footer{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:var(--fs-cap);margin-top:auto}
 footer a{color:var(--info)}
-@media (max-width:1000px){.stu{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.stu,.two{grid-template-columns:minmax(0,1fr)}.stu .c,.two a.c{min-height:0}}
+@media (max-width:1000px){.stu{grid-template-columns:repeat(2,minmax(0,1fr))}.stu .c:last-child{grid-column:1/-1}}
+@media (max-width:600px){.stu .c:last-child{grid-column:auto}.stu,.two{grid-template-columns:minmax(0,1fr)}.stu .c,.two a.c{min-height:0}}
 @media (max-height:760px) and (min-width:1001px){.pg{padding-top:24px;padding-bottom:16px;gap:14px}h1{font-size:54px}.two a.c{min-height:0}.stu .c{min-height:138px}.two a.c{min-height:96px}.c{padding:14px 18px}}
 </style>
 </head>
@@ -58,7 +58,7 @@ footer a{color:var(--info)}
 const AS={new:"sam",discovering:"chloe",halfway:"leo",ready:"maya"};     // the same students on the dashboard
 const ABOUT={new:"Nothing done yet.",discovering:"Four topics started, one key idea to review.",halfway:"Three topics well under way, Forces the strongest.",ready:"Nearly every key idea strong, with a Forces test tomorrow."};
 const box=document.getElementById("stu");
-box.innerHTML=D.order.map(k=>{const s=D.students[k];return `<div class="c"><span class="k">${E(s.when)}</span><b>${E(s.name)}</b><span>${ABOUT[k]}</span><p class="go"><a data-story="on" href="mockups/frame/?as=${AS[k]}&story=on" aria-label="${E(s.name)}, story on">Story on</a><a data-story="off" href="mockups/frame/?as=${AS[k]}&story=off" aria-label="${E(s.name)}, story off">Story off</a></p></div>`}).join("");
+box.innerHTML=D.order.map(k=>{const s=D.students[k];return `<div class="c"><span class="k">${E(s.when)}</span><b>${E(s.name)}</b><span>${ABOUT[k]}</span><p class="go"><a data-story="on" href="mockups/frame/?as=${AS[k]}&story=on" aria-label="${E(s.name)}, story on">Story on</a><a data-story="off" href="mockups/frame/?as=${AS[k]}&story=off" aria-label="${E(s.name)}, story off">Story off</a></p></div>`}).join("")+`<div class="c"><span class="k">Change anything</span><b>God mode</b><span>Set any grade, star or topic and see the website respond.</span><p class="go"><a data-story="on" href="mockups/frame/?as=god&story=on" aria-label="God mode, story on">Story on</a><a data-story="off" href="mockups/frame/?as=god&story=off" aria-label="God mode, story off">Story off</a></p></div>`;
 box.addEventListener("click",e=>{const a=e.target.closest("[data-story]");if(a)try{localStorage.setItem("lk-game",a.dataset.story)}catch(x){}});}
 </script>
 </body>
