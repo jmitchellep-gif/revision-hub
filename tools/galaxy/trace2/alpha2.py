@@ -5,7 +5,7 @@ from skimage.morphology import disk
 lab=np.load('lab.npy');r=np.load('r.npy');lum=np.load('lum.npy')
 H,W=lab.shape
 TIP=json.load(open('tips.json'));EX=json.load(open('exclude2.json'));ADD=json.load(open('add2.json'))
-L=nd.gaussian_filter(lum,4);SM=15
+L=nd.gaussian_filter(lum,4);SM=11
 def poly(ps):
     im=Image.new('L',(W,H),0);d=ImageDraw.Draw(im)
     for p in ps:d.polygon([tuple(q) for q in p],fill=255)
@@ -14,7 +14,7 @@ AL=[];SH=[]
 for t in range(1,9):
     band=lab==t
     core=band&(r>60)&(r<200);thr=float(np.percentile(L[core],50))*float(TIP.get('k'+str(t),0.42))
-    S=band&(L>thr*(1-0.25*np.clip((r-200)/300,0,1)))&(r<TIP[str(t)])
+    S=band&(L>thr*(1-0.12*np.clip((r-200)/300,0,1)))&(r<TIP[str(t)])
     S|=band&(r<70)                       # the shared spiral at the centre
     S=nd.binary_opening(S,disk(5));S=nd.binary_closing(S,disk(9))
     S&=~poly(EX.get(str(t),[]));S|=poly(ADD.get(str(t),[]))&band
