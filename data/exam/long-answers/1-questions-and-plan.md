@@ -8,6 +8,8 @@
 
 "Comes up" counts the released questions, of any length, that ask for the same idea.
 
+This lives under Exam technique, in "Explanations and extended answers". The questions cover all sorts of content, but the result counts for that star only.
+
 ## What the exemplars teach
 
 | Fault | Exemplars | Topics |
