@@ -136,14 +136,17 @@ window.StudentExams = (function () {
     var sat = []; try { sat = JSON.parse(localStorage.getItem('lk-papers')) || []; } catch (e) {}
     var base = S.examUrl(S.starsOf(1)[0].id).replace(/[^\/]+\.html\?/, 'paper.html?').replace(/#.*$/, '');
     var who = (base.match(/[?&]who=(\w+)/) || [])[1], open = openPapers(who);
+    var added = window.StudentAdded ? StudentAdded.tests() : [];
     var whole = (window.COSMOS_WHOLE_PAPERS || []).filter(function (d) { return !ROUTE || /-1P-/.test(d.id); }).slice().sort(function (a, b) { var x = a.id.split('-'), y = b.id.split('-'); return y[3] - x[3] || (x[2] < y[2] ? -1 : x[2] > y[2] ? 1 : 0) || a.id.length - b.id.length; })
       .map(function (d) { var x = sat.filter(function (r) { return r.id === d.id && (!who || r.who === who); }).sort(function (a, b) { return b.t - a.t; })[0];
+        var ad = added.filter(function (r) { return r.paper === d.id; }).sort(function (a, b) { return b.t - a.t; })[0];     // one the student marked away from the website, when it is the latest
+        if (ad && (!x || ad.t > x.t)) x = { got: ad.got, of: ad.of, t: ad.t, mine: ad.addedId, mg: ad.why === '' && window.Dash ? Dash.grade(100 * ad.got / ad.of) : '' };
         // sit it here, or print our own copy and its mark scheme (only when we hold every picture of the paper)
         var u = base + '&id=' + d.id, pr = !(d.missing || []).length, o = open.filter(function (r) { return r.id === d.id; })[0];
         return '<li class="x-wp"><span class="r-nm"><b>' + esc(d.name.replace(/^Jun /, 'June ').replace(/^Nov /, 'November ').replace(/^Jan /, 'January ')) + '</b><small>' + d.marks + '\u00a0marks · ' + realMins(d) + '\u00a0minutes' + '</small></span>' +
-          '<span class="r-sc">' + (o ? 'Started<small>' + (o.marking ? 'Marking' : o.paused ? 'Paused' : S.date(o.started)) + '</small>' : x ? x.got + ' / ' + x.of + '<small>' + (x.aside ? 'Not counted' : x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) + '</small>' : '') + '</span>' +
-          '<span class="x-acts">' + (x && !o && marked(d.id, who) ? '<a class="line" href="' + u + '#marked">Your marking</a>' : '') + '<a class="line" href="' + u + '#paper">' + (o ? 'Carry on' : x ? 'Sit it again' : 'Sit it here') + '</a>' + (pr ? '<a class="line" href="' + u + '#print">Print</a>' + (o && !o.marking ? '' : '<a class="line" href="' + u + '#scheme">Mark scheme</a>') : '') + '</span></li>'; });
-    return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Past papers</h2></div></div>' +
+          '<span class="r-sc">' + (o ? 'Started<small>' + (o.marking ? 'Marking' : o.paused ? 'Paused' : S.date(o.started)) + '</small>' : x ? x.got + ' / ' + x.of + '<small>' + (x.mine ? x.mg ? 'Estimated grade ' + x.mg : S.date(x.t) : x.aside ? 'Not counted' : x.grade && x.route === window.LK_ROUTE ? 'Estimated grade ' + x.grade : S.date(x.t)) + '</small>' : '') + '</span>' +
+          '<span class="x-acts">' + (x && x.mine ? '<button class="line" data-ad="open" data-id="' + x.mine + '">Your result</button>' : '') + (x && !x.mine && !o && marked(d.id, who) ? '<a class="line" href="' + u + '#marked">Your marking</a>' : '') + '<a class="line" href="' + u + '#paper">' + (o ? 'Carry on' : x ? 'Sit it again' : 'Sit it here') + '</a>' + (pr ? '<a class="line" href="' + u + '#print">Print</a>' + (o && !o.marking ? '' : '<a class="line" href="' + u + '#scheme">Mark scheme</a>') : '') + '</span></li>'; });
+    return '<section class="r-main x-main x-solo"><div class="r-hd"><div><h2>Past papers</h2></div>' + (window.StudentAdded ? StudentAdded.button() : '') + '</div>' +
       (whole.length ? '<ul class="r-ls">' + whole.join('') + '</ul>' : '<p class="r-no">No papers yet</p>') + '</section>';
   }
 

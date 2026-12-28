@@ -1,0 +1,13 @@
+/* Add a result (added.js): the pop-up. Colours are in ../lightkeeper/tokens.css; the boxes are test-plan.css's. */
+.adpop.adpop{width:min(760px,100%);max-height:calc(100vh - 32px)}.adpop .t-gap{flex:1}
+.ad-fs.ad-fs{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}.ad-w2.ad-w2,.ad-fs>div.t-f{grid-column:span 2}.ad-w3.ad-w3{grid-column:span 3}
+.t-f input:disabled{background:var(--lt-mist);color:var(--lt-soft)}
+.ad-sg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.ad-sg button{min-height:48px;padding:4px 12px;border-radius:9px;background:var(--dash-stats-hover);color:var(--dash-stats-ink);font:700 17px/1.2 var(--font-body)}
+.ad-sg button:hover{background:var(--dash-stats-line)}.ad-sg [aria-checked=true],.ad-sg [aria-checked=true]:hover{background:var(--dash-now);color:var(--dash-now-ink)}
+.ad-add{white-space:nowrap;min-height:48px;padding:8px 16px;font-size:17px}
+.r-hd .ad-add{margin-left:auto}
+@media(min-width:1241px){.r-hd .ad-add+.gold{margin-left:-8px}}
+@media(max-width:1240px){.r-hd:has(.ad-add){flex-wrap:wrap;gap:10px 12px}.r-hd:has(.ad-add)>div:first-child{flex:1 1 100%}}@media(max-width:760px){.r-hd .ad-add{margin-left:0}}
+.r-rw[data-ad] .ic{opacity:0}.r-rw[data-ad]:hover .ic,.r-rw[data-ad]:focus-visible .ic{opacity:1}
+@media(max-width:760px){.ad-fs.ad-fs{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-w3.ad-w3{grid-column:span 2}.adpop .t-gap{display:none}.adpop .pfoot{gap:4px}}

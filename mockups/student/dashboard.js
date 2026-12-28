@@ -100,7 +100,7 @@ window.Dash = (function () {
     Object.keys(by).forEach(function (k) { l.push(by[k]); });
     [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (t) { S.papers(t).forEach(function (p) { if (p.last) l.push({ name: p.name, topic: t, got: p.last.got, of: p.last.of, t: p.last.t, url: p.url, loose: / (untimed|paused)/.test(p.last.part) || p.last.counts === false }); }); });
     S.sittings().forEach(function (p) { l.push({ name: p.name, topic: p.topic, got: p.got, of: p.of, t: p.t, made: true, loose: / (untimed|paused)/.test(p.part) || p.counts === false }); });   // counts false: under half the marks answered (exam practice thread, 24 Dec)
-    return l;
+    return window.StudentAdded ? l.concat(StudentAdded.tests()) : l;     // results the student typed in themselves (added.js; John, 28 Dec)
   }
   /** What counts towards the average exam grade: exams, tests and timed papers of 30 marks or more (John, 24 Dec). Question practice doesn't count. */
   function exams() { return tests().filter(function (x) { return x.of >= S.RULES.graded && !x.loose; }); }

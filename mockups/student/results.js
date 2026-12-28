@@ -54,6 +54,7 @@ window.Results = (function () {
   function result(o) {
     var h = '<span class="r-nm"><b>' + esc(o.name) + '</b>' + (o.note ? '<small>' + o.note + '</small>' : '') + '</span><span class="r-br">' + (o.bare ? '' : D.track(o.v || at.v, o.x ? pct(o.x) : null)) + (o.was ? '<i class="r-was" style="left:' + pct(o.was) + '%"></i>' : '') + '</span><span class="r-sc">' + (o.x ? out(o.x) : '') + (o.grade ? '<small>' + o.grade + '</small>' : '') + '</span>';
     if (o.more) { var on = o.more === at.star && !opened; if (on) opened = true; return '<li><button class="r-rw" data-more="' + o.more + '" aria-expanded="' + on + '">' + h + I('down') + '</button>' + (on ? every(o.more) : '') + '</li>'; }
+    if (o.edit) return '<li><button class="r-rw" data-ad="open" data-id="' + o.edit + '">' + h + I('pen') + '</button></li>';     // a result the student added: opens its editor (added.js)
     return '<li>' + (o.href ? '<a class="r-rw" href="' + o.href + '"' + (o.away ? ' target="_blank" rel="noopener"' : '') + '>' + h + I('go') + '</a>' : '<div class="r-rw">' + h + '</div>') + '</li>';
   }
   var opened = false;     // one key idea can have two rows in a list of recent results: only the first opens with the page
@@ -135,15 +136,17 @@ window.Results = (function () {
     },
     exam: function (m, t) {
       var tried = m.ideas.filter(function (x) { return x.exam.of; }).sort(function (a, b) { return share(a.exam) - share(b.exam); }), rest = m.ideas.filter(function (x) { return !x.exam.of; }), next = tried.filter(function (x) { return share(x.exam) < .9; })[0] || rest[0];
-      var q = tried.reduce(function (o, x) { return { got: o.got + x.exam.got, of: o.of + x.exam.of }; }, { got: 0, of: 0 }), all = D.tests().filter(function (x) { return x.topic === t && !x.url; }), tests = all.filter(function (x) { return !x.made; }).map(sat), made = all.filter(function (x) { return x.made; }).sort(newest).map(sat);
-      return head(S.TOPICS[t], open(t), next ? ask(next.id) : '') +
-        group('School tests', tests) + group('Papers', S.papers(t).map(function (p) { return p.last ? sat({ name: p.name, got: p.last.got, of: p.last.of, t: p.last.t, url: p.url, loose: / (untimed|paused)/.test(p.last.part || '') || p.last.counts === false }) : result({ name: p.name, note: p.marks + ' marks · ' + p.mins + ' minutes', href: p.url, away: true }); }).concat(made)) +
+      var q = tried.reduce(function (o, x) { return { got: o.got + x.exam.got, of: o.of + x.exam.of }; }, { got: 0, of: 0 }), all = D.tests().filter(function (x) { return x.topic === t && !x.url; }), tests = all.filter(function (x) { return !x.made && x.added !== 'self'; }).map(sat), made = all.filter(function (x) { return x.made; }).sort(newest).map(sat);
+      return head(S.TOPICS[t], open(t), adds() + (next ? ask(next.id) : '')) +
+        group('School tests', tests) + group('Papers', all.filter(function (x) { return x.added === 'self'; }).map(sat).concat(S.papers(t).map(function (p) { return p.last ? sat({ name: p.name, got: p.last.got, of: p.last.of, t: p.last.t, url: p.url, loose: / (untimed|paused)/.test(p.last.part || '') || p.last.counts === false }) : result({ name: p.name, note: p.marks + ' marks · ' + p.mins + ' minutes', href: p.url, away: true }); })).concat(made)) +
         group('Questions', tried.map(function (x) { return result({ name: S.name(x.id), note: S.date(x.exam.t), x: x.exam, more: x.id }); }).concat(rest.map(function (x) { return result({ name: S.name(x.id), note: 'Not tried', more: x.id }); })), q.of ? '<b>' + out(q) + ' marks</b>' : '');
     }
   };
+  /** Add a result (added.js), beside the page's one gold button. */
+  function adds() { return window.StudentAdded ? StudentAdded.button() : ''; }
   function ask(s) { return '<a class="gold" href="' + S.examUrl(s) + '" target="_blank" rel="noopener">Exam questions on ' + esc(S.name(s)) + '</a>'; }
   /** A test, exam or paper that has been sat. */
-  function sat(x) { return result({ name: x.name, note: S.date(x.t), x: x, grade: x.of >= S.RULES.graded && !x.loose ? 'Grade ' + D.grade(pct(x)) : '', href: x.url, away: true }); }
+  function sat(x) { return result({ name: x.name, note: S.date(x.t) + (x.addedId ? ' · ' + StudentAdded.note(x) : ''), x: x, edit: x.addedId, grade: x.of >= S.RULES.graded && !x.loose ? 'Grade ' + D.grade(pct(x)) : '', href: x.url, away: true }); }
   function newest(a, b) { return b.t - a.t; }
   function empty(text) { return '<p class="r-no">' + text + '</p>'; }
 
@@ -185,7 +188,7 @@ window.Results = (function () {
     },
     exam: function () {
       var l = D.tests().sort(newest), a = D.average(), q = [].concat.apply([], S.STARS.map(function (s) { return S.onStar(s.id).filter(function (r) { return r.kind === 'Exam question'; }); })).sort(newest).slice(0, 6);
-      return head('Exams and papers', a ? 'Average grade ' + a.grade + ' · estimated' + (S.mine.target ? ' · target ' + S.mine.target : '') : '', ask((whole().ideas.filter(function (x) { return x.exam.of; }).sort(function (a, b) { return share(a.exam) - share(b.exam); })[0] || { id: S.STARS[0].id }).id)) + (l.length ? '<ul class="r-ls">' + l.map(sat).join('') + '</ul>' : empty('No school tests or papers yet')) +
+      return head('Exams and papers', a ? 'Average grade ' + a.grade + ' · estimated' + (S.mine.target ? ' · target ' + S.mine.target : '') : '', adds() + ask((whole().ideas.filter(function (x) { return x.exam.of; }).sort(function (a, b) { return share(a.exam) - share(b.exam); })[0] || { id: S.STARS[0].id }).id)) + (l.length ? '<ul class="r-ls">' + l.map(sat).join('') + '</ul>' : empty('No school tests or papers yet')) +
         group('Recent questions', q.map(function (r) { return result({ name: S.name(r.star), note: S.TOPICS[S.by[r.star].t] + ' · ' + S.date(r.t), x: r, more: r.star }); }));
     }
   };
