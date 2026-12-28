@@ -85,7 +85,7 @@ The nine plinths, left to right: Core skills, Forces, Electricity, Waves, Energy
 | iPad held upright | 820 × 1180 | bottom, 72 px tall | y 0 to 1108, full width |
 | Phone | 390 × 844 | bottom, 62 px tall, plus about 34 px for an iPhone's home bar (guess) | y 0 to about 748, full width |
 
-Keep the rocket, tower, telescope and plinths whole, and at least 10 px inside these areas, at every size. One painting can't fill all four shapes, which is why the page is built from layers: on upright screens our code puts the next step at the top, the rocket and telescope in the middle and the plinths three by three below. So nothing may depend on touching its neighbour. Keep quiet areas behind the next step and the progress lines, so the words are easy to read. Our plain mock-up of all four sizes, to scale: [story-home-four-sizes.png](2026-12-26-story-home-claude/story-home-four-sizes.png).
+Keep the rocket, tower, telescope and plinths whole, and at least 10 px inside these areas, at every size. One painting can't fill all four shapes, which is why the page is built from layers: on upright screens our code puts the next step at the top, the rocket and telescope in the middle and the plinths three by three below. So nothing may depend on touching its neighbour. Keep quiet areas behind the next step and the progress lines, so the words are easy to read.
 
 ## Fixed rules
 
