@@ -514,6 +514,8 @@ var MS_KEY = [
   [/\b(eq|owtte)\b/i, "eq", "any words that mean the same will score"],
   [/\b(O?RA)\b/, "RA", "the same point the other way round scores"],
   [/\becf\b/i, "ecf", "a wrong answer from an earlier part, used correctly here, can still score"],
+  [/\bPOT\b/, "POT", "a power of ten error, such as forgetting to change kW to W"],
+  [/\bMP\d\b/, "MP1, MP2", "marking point 1, marking point 2 and so on"],
   [/\bDOP\b/, "DOP", "this mark only counts if you have the mark before it"]];
 var KEY_OPEN = {}, KEY_AUTO = null;     // which parts' keys are open; the very first key a student meets opens by itself
 function keySeen(){ try { return !!localStorage.getItem("lk-ms-key"); } catch(e){ return true; } }
