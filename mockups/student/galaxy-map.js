@@ -93,7 +93,7 @@ window.GalaxyMap = (function () {
     var P = function (x, y) { return [ox + x * s, oy + y * s]; }, links = [];
     /* phones (under 600 px wide): the whole galaxy is turned a quarter so it fills the tall screen; names are the short topic names,
        and the arm tapped is named with its count in one bar at the bottom, with Open (28 Dec, on trial) */
-    var PH = W < 600 || H < 450, TW = null; root.classList.toggle('ph', PH);
+    var PH = W < 600 || H < 450, TW = null; root.classList.toggle('ph', PH); root.classList.toggle('foc', !!view.topic);
     if (PH && !view.topic && H > W * 1.1) { var bcx = (bx0 + bx1) / 2, bcy = (by0 + by1) / 2, kw = Math.min(W / (by1 - by0), (H - 44 - 64) / (bx1 - bx0));
       TW = { cx: bcx, cy: bcy, th: Math.PI / 2, k: kw, wc: W / 2, hc: (H - 44 - 64) / 2 + 8, whole: 1 }; s = kw;
       P = function (x, y) { return [TW.wc - (y - bcy) * kw, TW.hc + (x - bcx) * kw]; }; }
@@ -138,6 +138,7 @@ window.GalaxyMap = (function () {
     var cc = P(CORE[0], CORE[1]), names = [];
     /* the core has one name with its count; each group's own name shows beside its stretch of the spiral when it is pointed at or chosen */
     var SW = view.story ? 'main-sequence' : 'strong', SK = data.skills || [], cst = 0, cof = 0, cdue = 0; SK.forEach(function (g) { cst += g.strong; cof += g.of; cdue += g.due || 0; });
+    if (cs.length && PH && !FOC) names.push({ x: cc[0], y: cc[1], ux: -1, uy: 0, href: '#map/s1', T: { name: 'Core skills', t: 's' } });
     if (cs.length && !FT && !PH) { var far = 0; cs.forEach(function (c) { far = Math.max(far, Math.hypot(c.sx - cc[0], c.sy - cc[1])); }); names.push({ core: 1, x: cc[0], y: cc[1] + far, ux: 0, uy: 1, href: '#map/s1', T: { name: 'Core skills', strong: cst, of: cof, due: cdue } }); }
     var FAR = 0; cs.forEach(function (c) { FAR = Math.max(FAR, Math.hypot(c.sx - cc[0], c.sy - cc[1])); });
     var groups = SK.map(function (g) { var m = cs.filter(function (c) { return c.g === g; }), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; m.forEach(function (c) { x0 = Math.min(x0, c.sx); y0 = Math.min(y0, c.sy); x1 = Math.max(x1, c.sx); y1 = Math.max(y1, c.sy); });
@@ -154,7 +155,7 @@ window.GalaxyMap = (function () {
     /* on a chosen arm every key idea is named beside its own point, so the arm reads like the list in the panel */
     var LB = FT ? fT.ideas.filter(function (x) { return SQ[x.id]; }).map(function (x) { return { x: x, q: SQ[x.id] }; }) : FG ? cs.filter(function (c) { return c.g.t === FG; }).map(function (c) { return { x: c.x, q: [c.sx, c.sy] }; }) : [];
     var lbl = LB.map(function (L) { return '<a class="gm-l' + (FT ? ' col' : '') + (L.x.id === view.idea ? ' on" aria-current="true' : '') + '" href="#map/' + FOC + '/' + L.x.id + '" data-id="' + L.x.id + '">' + esc(L.x.name) + '</a>'; }).join('');
-    ov.innerHTML = links.join('') + names.map(function (n) { var T = n.T; if (PH && !FT) return '<a class="gm-n short" href="' + n.href + '"><b>' + esc(SHORT[T.t] || T.name) + '</b></a>'; return '<a class="gm-n' + (n.core ? ' gm-core' : '') + '" href="' + n.href + '"><b>' + esc(T.name) + '</b>' + (n.core ? ' ' : '') + '<span class="gm-cnt">' + T.strong + ' of ' + T.of + ' ' + SW + (T.due ? ' · <i>' + T.due + ' to review</i>' : '') + '</span><span class="gm-say"></span></a>'; }).join('') + groups + lbl +
+    ov.innerHTML = links.join('') + names.map(function (n) { var T = n.T; if (PH && !FT) return '<a class="gm-n short" data-t="' + T.t + '" href="' + n.href + '"><b>' + esc(SHORT[T.t] || T.name) + '</b></a>'; return '<a class="gm-n' + (n.core ? ' gm-core' : '') + '" href="' + n.href + '"><b>' + esc(T.name) + '</b>' + (n.core ? ' ' : '') + '<span class="gm-cnt">' + T.strong + ' of ' + T.of + ' ' + SW + (T.due ? ' · <i>' + T.due + ' to review</i>' : '') + '</span><span class="gm-say"></span></a>'; }).join('') + groups + lbl +
       (due ? '<a class="gm-rev" href="#map/review"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' + due + ' to review</a>' : '') + (PH && !FOC ? '<div class="gm-cap" hidden></div>' : '') + '<div class="gm-key">' + keyHTML(view.story) + '</div>';
     var b0 = root.getBoundingClientRect(), keyH = ov.querySelector('.gm-key').offsetHeight, rv = ov.querySelector('.gm-rev');
     var busy = []; if (rv) { var rr = rv.getBoundingClientRect(); busy.push([rr.left - b0.left - 6, rr.top - b0.top - 6, rr.width + 12, rr.height + 12]); }
@@ -171,6 +172,8 @@ window.GalaxyMap = (function () {
       var n = names[i], w = el.offsetWidth, h = el.offsetHeight, best = null, px = -n.uy, py = n.ux;
       /* the core's name: the nearest free spot all round the core */
       /* the core's name and count: too little room beside the small spiral, so it takes the top-left corner, opposite the review link */
+      /* phones: the core's short name takes the top-left corner, as the laptop Map's core name does */
+      if (PH && !FOC && n.T.t === 's') { el.style.left = '10px'; el.style.top = '10px'; busy.push([10, 10, w, h]); gap[i] = 0; return; }
       if (n.core) { el.style.left = '14px'; el.style.top = '14px'; busy.push([14, 14, Math.max(w, el._rw || 0), h]); gap[i] = 0; return; }
       /* every spot round the arm's outer end, nearest first: the name sits as close to its own tip as it can without covering a point or a name,
          and a little ahead of the tip (along the arm, outwards) beats behind it */
@@ -178,6 +181,8 @@ window.GalaxyMap = (function () {
         var a = th / 32 * 2 * Math.PI, ux = Math.cos(a), uy = Math.sin(a), cx = n.x + ux * (rho + w / 2 * Math.abs(ux) + h / 2 * Math.abs(uy) + 10), cy = n.y + uy * (rho + w / 2 * Math.abs(ux) + h / 2 * Math.abs(uy) + 10);
         var r = [Math.max(6, Math.min(W - w - 6, cx - w / 2)), Math.max(6, Math.min(H - keyH - h - 6, cy - h / 2)), w, h];
         var gx = Math.max(r[0] - n.x, 0, n.x - r[0] - w), gy = Math.max(r[1] - n.y, 0, n.y - r[1] - h), sc = hit(r) * 1000 + Math.hypot(gx, gy) + (1 - (ux * n.ux + uy * n.uy)) * 12;
+        /* phones: a name must sit nearer its own arm's stars than any other's, or it reads as the wrong arm's name */
+        if (PH && !FOC) { var dO = 1e9, dX = 1e9, own = String(n.T.t); MK.forEach(function (m) { var ex = Math.max(r[0] - m[0], 0, m[0] - r[0] - w), ey = Math.max(r[1] - m[1], 0, m[1] - r[1] - h), d = Math.hypot(ex, ey); if (m[5] === own) dO = Math.min(dO, d); else dX = Math.min(dX, d); }); if (dX < dO + 8) sc += 1500 + (dO + 8 - dX) * 6; }
         if (!best || sc < best[0]) best = [sc, r, Math.hypot(gx, gy)];
       }
       el.style.left = best[1][0].toFixed(1) + 'px'; el.style.top = best[1][1].toFixed(1) + 'px'; busy.push(best[1]); gap[i] = best[2] + (best[0] >= 1000 ? 999 : 0);
@@ -253,7 +258,8 @@ window.GalaxyMap = (function () {
     root._tf = TF ? null : { ox: ox, oy: oy, s: s };
     /* phones: the bar naming the tapped arm */
     var CAP = {}; (data.topics || []).forEach(function (T) { CAP[T.t] = T; }); CAP.s = { name: 'Core skills', strong: cst, of: cof, due: cdue, t: 's1' };
-    root._cap = function (f) { var c = ov.querySelector('.gm-cap'); if (!c) return; var T = CAP[f]; if (!T) { c.hidden = true; return; } c.hidden = false;
+    root._cap = function (f) { [].forEach.call(ov.querySelectorAll('.gm-n.short'), function (n) { n.classList.toggle('lit', n.dataset.t === String(f)); }); root.classList.toggle('has-lit', !!CAP[f]);
+      var c = ov.querySelector('.gm-cap'); if (!c) return; var T = CAP[f]; if (!T) { c.hidden = true; return; } c.hidden = false;
       c.innerHTML = '<span><b>' + esc(T.name) + '</b><span>' + T.strong + ' of ' + T.of + ' ' + SW + (T.due ? ' · <i>' + T.due + ' to review</i>' : '') + '</span></span><a class="gm-open" href="#map/' + T.t + '">Open</a>'; };
     var chosen = FOCUS || (view.topic ? (/^s/.test(String(view.topic)) ? 's' : String(view.topic)) : '');
     root._paint = function (f) { f = f || root._lock || chosen; if (f !== root._f) { root._f = f; paint(f); if (root._cap) root._cap(f); } }; root._f = null; root._paint('');
@@ -284,8 +290,9 @@ window.GalaxyMap = (function () {
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6 || !(down[2].closest && down[2].closest('.gm')) || down[2].closest('a,button,.gm-key')) return;
     var t = armAt(r, e);
     /* touch has no pointing: the first tap on an arm lights it, a second tap on the same arm opens it */
+    if (r._hov && r.classList.contains('ph') && !t && r._core) { var bb = r.getBoundingClientRect(); if (Math.hypot(e.clientX - bb.left - r._core[0], e.clientY - bb.top - r._core[1]) < r._core[2]) t = 's'; }
     if (r._hov && down[3] === 'touch') { if (t && r._tap !== t) { r._tap = t; r._lock = String(t); r._paint(String(t)); return; } r._tap = 0; r._lock = ''; if (!t) { r._paint(''); if (!/^#map\/(\d|s\d|review)/.test(location.hash)) return; } }
-    if (t) { location.hash = '#map/' + t; return; }
+    if (t) { location.hash = '#map/' + (t === 's' ? 's1' : t); return; }
     if (/^#map\/(\d|s\d|review)/.test(location.hash)) location.hash = '#map'; });
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.gm a[href^="#map"]'); if (a && e.detail === 0) { var r = a.closest('.gm'); r._kf = a.getAttribute('href'); } }, true);
   /* the picture with its edges fading to clear, for turned views: its straight edges never show over the blurred copy behind it */
