@@ -16,6 +16,7 @@ Open: `mockups/frame/?as=leo` (or `sam`, `chloe`, `maya`, `ella`).
 
 - The student dashboard stays loaded in the first inner frame. The menu moves it by its own address (`#home`, `#map/2/S15`).
 - The second inner frame loads only when it is needed: exam questions, core skills, simulations and story mode.
+- A revision step that opens a new tab outside the frame (exam questions, core skills, simulations) opens in the second inner frame here. Plan, where Done is, is the way back.
 - The outer address says where you are, so Back, reload and links work: `#map/2/S15`, or `#~lightkeeper/topic/electricity.html?…#S15/exam` for a page of its own.
 - `data-tone` is set for each page: ordinary, `galaxy` (the Map and story mode) or `quiet` (a question is on screen, so nothing sits behind it). `data-theme="dark"` is room for a light and dark choice; nothing sets it yet.
 - Where it sits (John, 26 Dec 2026): left on laptops and on a tablet held sideways, bottom on a tablet held upright and on phones. Phones show Home, Map, Exams, My results and More. The top of each page is then free for that page's own controls.

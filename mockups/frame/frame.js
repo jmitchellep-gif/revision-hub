@@ -33,8 +33,8 @@
   function state() { return { from: from, origin: origin }; }
   function here() { return decodeURI(location.hash.slice(1)) || 'home'; }
   /** Go to a place, as a new step for the browser's Back button. */
-  function go(p) { if (p === 'home' && story()) p = storyHome(); if (p === at) return show(p); from = section(at);
-    if (at[0] !== '~') { var h = /^map\/./.test(at) && win(dash).document.querySelector('.m-r h1,.m-r h2'); origin = p[0] === '~' && h ? { p: at, name: h.textContent } : null; } else if (p[0] !== '~') origin = null;
+  function go(p, step) { if (p === 'home' && story()) p = storyHome(); if (p === at) return show(p); from = section(at);
+    if (at[0] !== '~') { var h = /^map\/./.test(at) && win(dash).document.querySelector('.m-r h1,.m-r h2'); origin = p[0] !== '~' ? null : step ? at === 'plan' ? { p: 'plan', name: 'Plan' } : { p: 'home', name: 'Home' } : h ? { p: at, name: h.textContent } : null; } else if (p[0] !== '~') origin = null;
     history.pushState(state(), '', '#' + p); show(p); }
   function show(p) {
     if (p === 'home' && story()) { p = storyHome(); history.replaceState(null, '', '#' + p); }
@@ -58,7 +58,7 @@
 
   /* ---- the menu ---- */
   function section(p) {
-    if (p[0] === '~') return /home-7|\/questions\/|moment|rocket|artefact|card\.html|chart/.test(p) ? 'home' : /\/topic\/\w+\.html[^#]*(#(map|S\d+(\/learn)?))?$/.test(p) && !/\/(test|paper)\.html/.test(p) ? 'map': /\/topic\/|\/test\.html|paper/.test(p) ? origin ? 'map' : 'exams' : from;
+    if (p[0] === '~') return /home-7|\/questions\/|moment|rocket|artefact|card\.html|chart/.test(p) ? 'home' : /\/topic\/\w+\.html[^#]*(#(map|S\d+(\/learn)?))?$/.test(p) && !/\/(test|paper)\.html/.test(p) ? 'map': /\/topic\/|\/test\.html|paper/.test(p) ? origin ? section(origin.p) : 'exams' : from;
     var s = p.split('/')[0]; return /^(star|topic|topics|skills)$/.test(s) ? 'map' : /^(notes|cards)$/.test(s) ? 'resources' : /^(home|map|exams|resources|plan|results|about|how|school)$/.test(s) ? s : from;
   }
   function tone(p) {
@@ -92,6 +92,8 @@
     }
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
     function moved() { if (f !== shown) return; var p = placeOf(w.location.href); if (p === 'home' && story()) return show(p); if (p && p !== at) { hush(w); follow(p); paint(); } mark(f); }
+    /* a step of a revision session opens in a new tab outside the frame; in here it opens like any other page. The dashboard first moves to its own Plan, where Done is, and that is the way back */
+    if (f === dash) { var tab = w.open; w.open = function (u) { var p = u && placeOf(new URL(u, w.location.href).href); if (!p) return tab.apply(w, arguments); setTimeout(function () { go(p, true); }, 60); return null; }; }
     w.addEventListener('hashchange', moved); var set = w.history.replaceState; w.history.replaceState = function () { set.apply(this, arguments); moved(); };
     w.addEventListener('pagehide', function () { hunt(f); });
     if (w.navigation) w.navigation.addEventListener('navigate', function (e) { if (e.cancelable && !e.hashChange && e.navigationType !== 'reload' && e.navigationType !== 'traverse' && send(f, e.destination.url)) e.preventDefault(); });
