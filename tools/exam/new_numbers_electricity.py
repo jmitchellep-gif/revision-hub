@@ -174,11 +174,11 @@ add("IG-PH-1P-2506-Q11aii", [
 # Current through R in mA (truncating still gives a different 3 s.f. value, so rounding stays tested)
 add("IG-PH-1P-2511-Q7bii", [
     {"swap": [["resistor R is 800 $\\Omega$", "resistor R is 820 $\\Omega$"]], "answer": {"v": ["2.3"], "u": "mA"},
-     "ms": ["substitution, e.g. 1.9 = current x 820 OR I = V / R (1)", "rearrangement, e.g. current = 1.9 / 820 (1)", "evaluation in milliamps: 2.3 mA (1; marked independently)", "0.002317, 0.00232, 0.00231, 0.0023 score 2 marks"],
+     "ms": ["substitution, e.g. 1.9 = current x 820 OR I = V / R (1)", "rearrangement, e.g. current = 1.9 / 820 (1)", "evaluation in milliamps: 2.3 mA (1) (marked independently)", "0.002317, 0.00232, 0.00231, 0.0023 score 2 marks"],
      "accepted": ["2.317, 2.32 mA", "2.31 mA condoned"],
      "working": ["voltage = current × resistance", "1.9 = current × 820", "current = 1.9 ÷ 820", "current = 0.002317 A", "current = 2.3 mA"]},
     {"swap": [["resistor R is 800 $\\Omega$", "resistor R is 720 $\\Omega$"]], "answer": {"v": ["2.6"], "u": "mA"},
-     "ms": ["substitution, e.g. 1.9 = current x 720 OR I = V / R (1)", "rearrangement, e.g. current = 1.9 / 720 (1)", "evaluation in milliamps: 2.6 mA (1; marked independently)", "0.002639, 0.00264, 0.00263, 0.0026 score 2 marks"],
+     "ms": ["substitution, e.g. 1.9 = current x 720 OR I = V / R (1)", "rearrangement, e.g. current = 1.9 / 720 (1)", "evaluation in milliamps: 2.6 mA (1) (marked independently)", "0.002639, 0.00264, 0.00263, 0.0026 score 2 marks"],
      "accepted": ["2.639, 2.64 mA", "2.63 mA condoned"],
      "working": ["voltage = current × resistance", "1.9 = current × 720", "current = 1.9 ÷ 720", "current = 0.002639 A", "current = 2.6 mA"]}],
     lambda s: sf(1.9 / s["R"] * 1000))

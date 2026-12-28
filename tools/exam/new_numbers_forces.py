@@ -498,12 +498,12 @@ add("IG-PH-2P-2201-R-Q2ai", [
 
 # Plank on two supports: distances in the diagram (unchanged); weight of the block (stem used only in words by (a)(iii))
 add("IG-PH-2P-2301-Q5aii", [
-    {"swap": [["weight of the block is 260 N", "weight of the block is 300 N"]], "answer": {"v": ["94"], "u": "N"},
+    {"er_hide": True, "swap": [["weight of the block is 260 N", "weight of the block is 300 N"]], "answer": {"v": ["94"], "u": "N"},
      "ms": ["correct calculation of or substitution for moment of block's weight (1)", "use of principle of moments; stated or implied (1)", "evaluation of force F (1)",
             "e.g. moment of weight = 300 x 0.25 = 75 Nm (allow 7500 N cm); 75 = F x 0.80; F = 94 N (allow 93.75 N)", "136(.4) N scores 2", "POT -1"],
      "accepted": ["93.75", "7500 N cm"],
      "working": ["moment = force × perpendicular distance from the pivot", "moment of weight = 300 × 0.25", "moment of weight = 75 N m", "75 = F × 0.80", "F = 75 ÷ 0.80", "F = 94 N"]},
-    {"swap": [["weight of the block is 260 N", "weight of the block is 230 N"]], "answer": {"v": ["72"], "u": "N"},
+    {"er_hide": True, "swap": [["weight of the block is 260 N", "weight of the block is 230 N"]], "answer": {"v": ["72"], "u": "N"},
      "ms": ["correct calculation of or substitution for moment of block's weight (1)", "use of principle of moments; stated or implied (1)", "evaluation of force F (1)",
             "e.g. moment of weight = 230 x 0.25 = 57.5 Nm (allow 5750 N cm); 57.5 = F x 0.80; F = 72 N (allow 71.875 N)", "104(.5) N scores 2", "POT -1"],
      "accepted": ["71.875", "5750 N cm"],

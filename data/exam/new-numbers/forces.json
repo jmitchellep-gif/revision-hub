@@ -2606,6 +2606,7 @@
  "IG-PH-2P-2301-Q5aii": {
   "versions": [
    {
+    "er_hide": true,
     "swap": [
      [
       "weight of the block is 260 N",
@@ -2640,6 +2641,7 @@
     ]
    },
    {
+    "er_hide": true,
     "swap": [
      [
       "weight of the block is 260 N",

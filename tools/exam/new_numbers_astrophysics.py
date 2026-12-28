@@ -125,11 +125,11 @@ IN["IG-PH-2P-2201-Q8ai"] = [{"v": 4.4e4}, {"v": 3.4e4}]
 # Supernova red-shift (emitted wavelength stays; detected wavelength changes)
 add("IG-PH-2P-2306-R-Q8ci", [
     {"swap": [["wavelength of $7.780 \\times 10^{-7}$ m", "wavelength of $7.783 \\times 10^{-7}$ m"]], "answer": {"v": ["3.473e5"], "u": "m/s"},
-     "ms": ["evaluation of change of wavelength: 9 x 10^-10 m (1)", "substitution into change in wavelength / reference wavelength = v / c (-1 if 7.783 x 10^-7 used as the reference wavelength) (1)", "rearrangement (1)", "evaluation of speed: v = 3.473 x 10^5 m/s (allow 3.5 x 10^5) (1)", "3.469 x 10^5 m/s gets 3 marks only (4)"],
+     "ms": ["evaluation of change of wavelength: 9 x 10^-10 m (1)", "substitution into change in wavelength / reference wavelength = v / c (-1 if 7.783 x 10^-7 used as the reference wavelength) (1)", "rearrangement (1)", "evaluation of speed: v = 3.473 x 10^5 m/s (allow 3.5 x 10^5) (1)", "3.469 x 10^5 m/s gets 3 marks out of 4 only"],
      "accepted": ["3.5 x 10^5 m/s"],
      "working": ["change in wavelength = 7.783 × 10⁻⁷ − 7.774 × 10⁻⁷", "change in wavelength = 9 × 10⁻¹⁰ m", "change in wavelength ÷ reference wavelength = speed ÷ speed of light", "9 × 10⁻¹⁰ ÷ (7.774 × 10⁻⁷) = speed ÷ (3.0 × 10⁸)", "speed = 9 × 10⁻¹⁰ × 3.0 × 10⁸ ÷ (7.774 × 10⁻⁷)", "speed = 3.473 × 10⁵ m/s"]},
     {"swap": [["wavelength of $7.780 \\times 10^{-7}$ m", "wavelength of $7.778 \\times 10^{-7}$ m"]], "answer": {"v": ["1.544e5"], "u": "m/s"},
-     "ms": ["evaluation of change of wavelength: 4 x 10^-10 m (1)", "substitution into change in wavelength / reference wavelength = v / c (-1 if 7.778 x 10^-7 used as the reference wavelength) (1)", "rearrangement (1)", "evaluation of speed: v = 1.544 x 10^5 m/s (allow 1.5 x 10^5) (1)", "1.543 x 10^5 m/s gets 3 marks only (4)"],
+     "ms": ["evaluation of change of wavelength: 4 x 10^-10 m (1)", "substitution into change in wavelength / reference wavelength = v / c (-1 if 7.778 x 10^-7 used as the reference wavelength) (1)", "rearrangement (1)", "evaluation of speed: v = 1.544 x 10^5 m/s (allow 1.5 x 10^5) (1)", "1.543 x 10^5 m/s gets 3 marks out of 4 only"],
      "accepted": ["1.5 x 10^5 m/s"],
      "working": ["change in wavelength = 7.778 × 10⁻⁷ − 7.774 × 10⁻⁷", "change in wavelength = 4 × 10⁻¹⁰ m", "change in wavelength ÷ reference wavelength = speed ÷ speed of light", "4 × 10⁻¹⁰ ÷ (7.774 × 10⁻⁷) = speed ÷ (3.0 × 10⁸)", "speed = 4 × 10⁻¹⁰ × 3.0 × 10⁸ ÷ (7.774 × 10⁻⁷)", "speed = 1.544 × 10⁵ m/s"]}],
     lambda s: sf((s["obs"] - 7.774e-7) / 7.774e-7 * 3.0e8, 4))

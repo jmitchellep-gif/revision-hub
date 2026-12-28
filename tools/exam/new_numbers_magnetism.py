@@ -95,10 +95,10 @@ add("IG-PH-2P-2301-R-Q5b", [
 
 # Same label, 230 V to 5.0 V: only the primary turns change (truncating gives a different whole number)
 add("IG-PH-2P-2301-R-Q5cii", [
-    {"swap": [["has 1500 turns", "has 1700 turns"]], "answer": {"v": ["37"], "u": ""},
+    {"er_hide": True, "swap": [["has 1500 turns", "has 1700 turns"]], "answer": {"v": ["37"], "u": ""},
      "ms": ["substitution: 1700/Ns = 230/5.0 (1)", "rearrangement: Ns = 1700/(230/5.0) (1)", "evaluation to 2 s.f. or more: 37 (1)", "36 scores 2 marks only"], "accepted": ["37.0", "36.956..."],
      "working": ["input voltage ÷ output voltage = turns on primary ÷ turns on secondary", "230 ÷ 5.0 = 1700 ÷ turns on secondary", "turns on secondary = 1700 × 5.0 ÷ 230", "turns on secondary = 36.96", "turns on secondary = 37"]},
-    {"swap": [["has 1500 turns", "has 1600 turns"]], "answer": {"v": ["35"], "u": ""},
+    {"er_hide": True, "swap": [["has 1500 turns", "has 1600 turns"]], "answer": {"v": ["35"], "u": ""},
      "ms": ["substitution: 1600/Ns = 230/5.0 (1)", "rearrangement: Ns = 1600/(230/5.0) (1)", "evaluation to 2 s.f. or more: 35 (1)", "34 scores 2 marks only"], "accepted": ["34.8", "34.782..."],
      "working": ["input voltage ÷ output voltage = turns on primary ÷ turns on secondary", "230 ÷ 5.0 = 1600 ÷ turns on secondary", "turns on secondary = 1600 × 5.0 ÷ 230", "turns on secondary = 34.78", "turns on secondary = 35"]}],
     lambda s: round(s["Np"] * 5.0 / 230))
