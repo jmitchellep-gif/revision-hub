@@ -46,3 +46,6 @@
 .gm.ph .gm-key{gap:12px;padding:8px 6px}.gm.ph .gm-k{font-size:13px;gap:4px}
 .gm.ph.has-lit .gm-n.short{opacity:.85}.gm.ph .gm-n.short.lit{opacity:1;box-shadow:0 0 0 2.5px var(--map-ink)}
 .gm.ph:not(.foc) .gm-g{pointer-events:none}
+/* every key word on one line, down to 320 wide */
+.gm.ph .gm-k{white-space:nowrap}
+@media (max-width:379px){.gm.ph .gm-key{gap:8px;padding:8px 4px}.gm.ph .gm-k{font-size:12px;gap:3px}}

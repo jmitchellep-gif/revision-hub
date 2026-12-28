@@ -271,6 +271,10 @@ window.GalaxyMap = (function () {
         var fx = f === 's' && FG ? [] : f === 's' ? [[cc[0], cc[1], CR, .62]] : MK.filter(function (m) { return m[5] === f; }).map(function (m) { return [m[0], m[1], 58 * s, .55]; });
         fx.forEach(function (d) { var g = ctx.createRadialGradient(d[0], d[1], 0, d[0], d[1], d[2]); g.addColorStop(0, hexA(dim, d[3])); g.addColorStop(.6, hexA(dim, d[3] * .76)); g.addColorStop(1, hexA(dim, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(d[0], d[1], d[2], 0, 7); ctx.fill(); });
       }
+      /* where the painting doesn't fill the box (a phone held sideways), its edges fade into the sky, so no straight edge shows */
+      if (ready && !TF) { var x0 = ox, y0 = oy, x1 = ox + IW * s, y1 = oy + IH * s, fw = Math.min(56, IW * s * .12);
+        [[x0 > 1, x0, 0, x0 + fw, 0], [x1 < W - 1, x1, 0, x1 - fw, 0], [y0 > 1, 0, y0, 0, y0 + fw], [y1 < H - 1, 0, y1, 0, y1 - fw]].forEach(function (e) { if (!e[0]) return; var g = ctx.createLinearGradient(e[1], e[2], e[3], e[4]); g.addColorStop(0, '#03050d'); g.addColorStop(1, 'rgba(3,5,13,0)'); ctx.fillStyle = g;
+          ctx.fillRect(Math.min(e[1], e[3]) - (e[2] === e[4] ? 0 : 0), e[2] === e[4] ? Math.max(0, y0) : Math.min(e[2], e[4]), e[2] === e[4] ? fw : W, e[2] === e[4] ? Math.min(H, y1) - Math.max(0, y0) : fw); }); }
       /* a chosen topic fades the other arms' points; the review list fades every point not owed a review */
       MK.forEach(function (m) { ctx.globalAlpha = (FOC && m[5] !== FOC && m[6] !== FOC) || (view.review && !m[4]) ? .32 : 1; mark(ctx, m[0], m[1], m[2], m[3], m[4]); }); ctx.globalAlpha = 1;
     }
