@@ -643,7 +643,7 @@
     }
     const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
     const act = b.dataset.act;
-    if (act === 'hnext') { S.hs = (S.hs || 1) + 1; render(); if (innerWidth <= 760) { const r = document.querySelectorAll('.work.lw.rv .wl:not(.hid)'); if (r.length) { const sp = r[r.length - 1].querySelector('.wr') || r[r.length - 1].firstElementChild; if (sp) sp.scrollIntoView({ block: 'nearest' }); } } return; }
+    if (act === 'hnext') { S.hs = (S.hs || 1) + 1; render(); if (innerWidth <= 760) { const r = document.querySelectorAll('.work.lw.rv .wl:not(.hid)'); if (r.length) { const L = r[r.length - 1], wn = L.querySelector('.wn'), sp = wn && wn.textContent.trim() ? wn : L.querySelector('.wr') || L.firstElementChild; if (sp) sp.scrollIntoView({ block: 'nearest' }); } } return; }
     if (act === 'parts') { lessonPart(null); return; }
     if (act === 'lundo' || act === 'lredo') { labUndo(act === 'lundo'); return; }
     if (act === 'lnext') { const L = S.lab, LES = window.COSMOS_LESSONS[S.star.id]; S.lab = null; const n = L.n + 1, e2 = LES.lab[n]; S.lab = { n, ops: e2[2].slice(), val: labValue(e2, e2[2]), hist: [], redo: [] }; render(); return; }
