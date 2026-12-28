@@ -81,7 +81,7 @@
       },
       letter(r) {   // the reverse: which letter is this quantity? the other letters come from the same equation first
         const [e, ls] = pick(r, LETTERS), q = pick(r, ls), names = ls.map(x => x[1]);
-        const fill = shuffle(r, OUTSIDE.filter(x => !ls.some(y => y[0] === x[0]) && names.indexOf(x[1]) < 0 && x[1] !== q[1]));
+        const fill = shuffle(r, OUTSIDE.filter(x => !ls.some(y => y[0].toLowerCase() === x[0].toLowerCase()) && names.indexOf(x[1]) < 0 && x[1] !== q[1]));
         const wrong = shuffle(r, ls.filter(x => x !== q)).slice(0, 3).map(x => [x[0], x[0] + ' stands for ' + x[1] + ' here']);
         while (wrong.length < 3) { const x = fill.shift(); wrong.push([x[0], x[0] + ' is not in this equation']); }
         return Object.assign(choice(r, 'S1.1-letter', 'In ⟦' + e + '⟧, which letter stands for ' + q[1] + '?', [[q[0], q[0] + ' stands for ' + q[1] + ' in this equation']].concat(wrong).map(o => ['the letter ' + o[0], o[1]]), ''), { key: 'lt' + e + q[0] });
@@ -610,7 +610,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         ['Which is the mains voltage in the UK?', [['2.3 × 10² V', 'UK mains is 230 V'], ['2.3 × 10⁴ V', 'That is 23 000 V, a hundred times too high'], ['2.3 × 10⁻¹ V', 'That is 0.23 V, less than one cell'], ['2.3 × 10⁶ V', 'That is more than even the biggest power lines carry']]],
         ['Which is a sensible density for water?', [['1 × 10³ kg/m³', 'A cubic metre of water has a mass of 1000 kg'], ['1 × 10¹ kg/m³', 'Only 10 kg in a cubic metre: closer to a gas'], ['1 × 10⁶ kg/m³', 'That is far denser than any metal'], ['1 × 10⁻³ kg/m³', 'That is less dense than air']]],
         ['Which is a sensible speed for a car on a motorway?', [['3 × 10¹ m/s', '30 m/s is about 70 miles per hour'], ['3 × 10³ m/s', 'That is 3 km every second, faster than a bullet'], ['3 × 10⁻¹ m/s', 'That is slower than walking'], ['3 × 10⁵ m/s', 'That is 300 km every second']]],
-        ['Which is a sensible distance from the Earth to the Sun?', [['1.5 × 10¹¹ m', 'About 150 million km'], ['1.5 × 10⁸ m', 'That is 150 000 km, less than the distance to the Moon'], ['1.5 × 10¹⁶ m', 'That is more than a light-year; sunlight takes about 8 minutes'], ['1.5 × 10⁵ m', 'That is 150 km']]],
+        ['Which is a sensible distance from the Earth to the Sun?', [['1.5 × 10¹¹ m', 'About 150 million km'], ['1.5 × 10⁸ m', 'That is 150 000 km, less than the distance to the Moon'], ['1.5 × 10¹⁶ m', 'That is 100 000 times too far: sunlight takes about 8 minutes'], ['1.5 × 10⁵ m', 'That is 150 km']]],
         ['Which is a sensible mass for a person?', [['7 × 10¹ kg', '70 kg is a typical adult'], ['7 × 10³ kg', 'That is 7 tonnes, an elephant'], ['7 × 10⁻¹ kg', 'That is 700 g, less than a bag of sugar'], ['7 × 10⁵ kg', 'That is 700 tonnes, more than a loaded jumbo jet']]]]); },
       estimate(r) {
         const [a, pa, b, pb, m, w] = pick(r, [[5.8, 6, 2.1, 2, 3, 6], [3.9, 8, 2.1, 3, 2, 4], [8.2, 5, 4.1, 2, 2, 1], [6.1, 7, 2.9, 4, 2, 1], [9.2, 9, 3.1, 6, 3, 9], [7.9, 4, 2.1, 1, 4, 2]]), p = pa - pb, q = r() < 0.5 ? p + 1 : p - 1;
