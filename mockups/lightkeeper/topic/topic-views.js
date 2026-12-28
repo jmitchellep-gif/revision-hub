@@ -493,10 +493,46 @@ function afterMark(s, nx, run, pid, got, of){ return {flag: flagBtn(pid, s.id, g
 var NEXT_WORD = "";   // "Next: a Middle question" when two full marks move the student up a level
 function afterBtns0(s, nx, run){ return nx ? '<a class="btn main" href="#' + nx.star + '/exam/' + encodeURIComponent(nx.id) + '">' + esc(NEXT_WORD || "Next question") + '</a>' : run ? '<a class="btn main" href="' + runEnd().href + '">' + esc(runEnd().word) + '</a>' : '<a class="btn main" href="#' + s.id + '">Back to ' + esc(s.name) + '</a>'; }
 // after: the Next question / Back buttons, shown in the pinned bar where Done was once the part is finished
+/* HOW TO READ A MARK SCHEME (John, 28 Dec): what bold, brackets and the scheme's other words mean, listing only what this scheme uses.
+   It opens by itself the first time a student marks with a scheme, and after that when they press it. Wording agreed with the thread
+   "Teach 6-mark answers with exemplars" (/mnt/project-files/long-answers/how-to-read-a-mark-scheme.md). The 4PH1 schemes have no key of
+   their own; bold is Pearson's key-word bold, put back from the original schemes (data/exam/scheme-emphasis.json). */
+var MS_KEY = [
+  [/\*\*(?!and\*\*)[^*]+\*\*/i, "bold", "these words must be there"],
+  // not a part label "(b)(ii)", a unit or letter "(s)", "(A)", or a marker's note "(allow pulsar)"
+  [/\((?!\d\)|(?:[a-h]|i{1,3}|iv|vi{0,3}|[A-Z]|[a-z]{1,3}\d?|m\/s2?|ms-?\d|\d[^)]*)\))(?!\s*(?:allow|accept|condone|ignore|reject|ecf|max)\b)[^)]*[A-Za-z]{3}[^)]*\)/i, "(brackets)", "helpful, but not needed for the mark"],
+  // "/" between words, not a unit (m/s) or a division in an equation
+  [/(?:^|\n)(?![^\n]*=)[^\n]*(?:[A-Za-z)]{2} ?\/ ?(?!s\b|s2|h\b|kg\b|m\b|m2|m3|cm|°C|K\b)[A-Za-z(]{2})|\bor\b/, "/ or \u201cor\u201d", "either one is enough"],
+  [/\bAND\b/, "AND", "both parts are needed"],
+  [/\bany (one|two|three|four|five|six|seven|\d)\b/i, "any five from", "only that many of the points count"],
+  [/\bmax\.? ?(?:\d|one\b|two\b|three\b|four\b|five\b)|\b\d marks? max\b|\(max\b/i, "max. 2", "no more than that many marks from this part"],
+  [/\bidea (of|that|the)\b/i, "idea of", "your own words are fine"],
+  [/\be\.\s?g\.?/i, "e.g.", "examples, not the only right answers"],
+  [/\b(allow|accept|condone)\b/i, "allow, accept, condone", "this scores as well"],
+  [/\bignore\b/i, "ignore", "no mark, but it does no harm"],
+  [/\breject\b/i, "reject", "wrong, so this point can\u2019t score"],
+  [/\b(eq|owtte)\b/i, "eq", "any words that mean the same will score"],
+  [/\b(O?RA)\b/, "RA", "the same point the other way round scores"],
+  [/\becf\b/i, "ecf", "a wrong answer from an earlier part, used correctly here, can still score"],
+  [/\bDOP\b/, "DOP", "this mark only counts if you have the mark before it"]];
+var KEY_OPEN = {}, KEY_AUTO = null;     // which parts' keys are open; the very first key a student meets opens by itself
+function keySeen(){ try { return !!localStorage.getItem("lk-ms-key"); } catch(e){ return true; } }
+function msKey(p, g){
+  var t = p.ms.join("\n") + (g ? "\n" + p.accepted.concat(p.rejected).join("\n") : "");     // the accepted and rejected lists have their own headings, so only words inside them count
+  var rows = MS_KEY.filter(function(k){ return k[0].test(t); });
+  if (!rows.length) return ["", ""];
+  if (KEY_AUTO === null) { KEY_AUTO = keySeen() ? "" : p.id; if (KEY_AUTO) { KEY_OPEN[p.id] = true; try { localStorage.setItem("lk-ms-key", "1"); } catch(e){} } }
+  var on = !!KEY_OPEN[p.id];
+  return ['<button class="mskey-b" data-mskey="' + esc(p.id) + '" aria-expanded="' + on + '">How to read this</button>',
+    '<dl class="mskey"' + (on ? '' : ' hidden') + '>' + rows.map(function(k){ var own = /^any/.test(k[1]) ? k[0].exec(t)[0] : "";     // "any six from" as this scheme says it
+    return '<div><dt>' + (k[1] === "bold" ? '<b>bold</b>' : esc(/^any/i.test(own) ? (own + " from").toLowerCase() : k[1])) + '</dt><dd>' + esc(k[2]) + '</dd></div>'; }).join("") + '</dl>'];
+}
+document.addEventListener("click", function(e){ var b = e.target.closest("[data-mskey]"); if (!b) return; var on = KEY_OPEN[b.dataset.mskey] = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", on); var d = b.closest(".mhead").nextElementSibling; if (d && d.matches(".mskey")) d.hidden = !on; });
 function markingHTML(p, st, after){
-  var g = getGuided(), got = marksFor(p, st.ticks);
-  var h = '<div class="mhead"><h2>' + (p.join ? 'Marked by the website' : 'Mark it with the mark scheme') + '</h2>' +
-    (p.join ? '' : '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button>') + '</div>';
+  var g = getGuided(), got = marksFor(p, st.ticks), K = p.join ? ["", ""] : msKey(p, g);
+  var h = '<div class="mhead"><h2>' + (p.join ? 'Marked by the website' : 'Mark it with the mark scheme') + '</h2>' + K[0] +
+    (p.join ? '' : '<button class="tog' + (g ? " on" : "") + '" data-guided aria-pressed="' + g + '"><span class="sw"></span>Guided</button>') + '</div>' + K[1];
   if (p.ans && !st.auto && commaSlip(p, st.fin)) h += '<p class="hint">' + finWithUnit(p, st.fin) + ' uses a comma. Write decimals with a decimal point. Tick the working marks you earned.</p>';
   else if (p.ans && !st.auto && st.claim && p.ans.ecf && finTyped(st)) h += st.done ? '<p class="hint">You gave yourself the answer mark for an error carried forward.</p>' : '';
   else if (p.ans && !st.auto && String(st.fin || "").trim() && parseNum(st.fin) == null) h += '<p class="hint">Your final answer isn\'t a number the website can check, so tick the working marks you earned.</p>';
