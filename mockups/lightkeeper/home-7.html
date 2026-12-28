@@ -123,7 +123,8 @@ body{background:#07060a}
 @media (max-width:1300px) and (min-width:601px){.lcol .nx-k .nxw{display:none}}
 .st7 i{white-space:nowrap}
 /* phones (22 Dec): one scrolling column; the room scene steps back to a soft backdrop and the plinths become the plain topic list */
-@media (max-width:600px){
+/* phones, upright or sideways: there's no room for the scene beside the panels, so it becomes one scrolling column */
+@media (max-width:600px),(max-height:450px){
  body{overflow:auto}
  .room{top:0;height:100vh}.room .stage{display:none}
  .ui{height:auto;min-height:calc(100vh - var(--nav));display:flex;flex-direction:column;gap:12px;padding:0 12px 24px}
@@ -142,7 +143,20 @@ body.pad-open iframe.pad{z-index:60}
 /* the plaques: each topic name on one line (the plinths stand in two staggered rows so long names have room) */
 body.pad .pl .plq{max-width:none;padding:3px 7px}
 body.pad .pl .ticks{top:calc(var(--cap) - 1px)}body.pad .pl .ticks.t2{top:calc(var(--cap) + 7px)}
-@media (max-width:600px){iframe.pad{display:none}}
+@media (max-width:600px),(max-height:450px){iframe.pad{display:none}}
+/* the Collection on a phone, upright or sideways: one scrolling column, the tools as a list, as many to a shelf as fit */
+@media (max-width:600px),(max-height:450px){
+ .cview7{overflow-y:auto;padding:12px 12px 24px}
+ .cview7.open{display:block}
+ .cview7 .back{position:static;margin:0 0 10px}
+ .cview7 h2{position:static;transform:none;margin:0 0 12px 4px;font-size:1.35rem}
+ .cgrid{display:block}
+ .shelf7{margin-bottom:18px}
+ .shelf7 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:10px;padding:10px 10px 0;align-items:end}
+ .shelf7 .row .it{width:auto;max-width:none;height:auto;aspect-ratio:3/4}
+ .shelf7 .row:has(.tool){grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding:0;border-bottom:0;box-shadow:none;background:none}
+ .shelf7 .row .it.tool{aspect-ratio:auto;width:auto}
+}
 body.pad .room,body.pad .stage{pointer-events:none}body.pad .stage .hot{pointer-events:auto}
 </style></head><body>
 <div class="room"><div class="stage" id="stage">
@@ -175,7 +189,7 @@ if(EARTH){document.querySelector(".rm").remove();const k=document.getElementById
  document.body.insertAdjacentHTML("afterbegin",'<iframe class="pad" id="pad" src="rocket.html?home=1" title="Your rocket on the launch pad"></iframe>');
  st.insertAdjacentHTML("beforeend",`<button class="hot" data-door="galaxy" style="left:530px;top:534px;width:96px;height:108px" aria-label="Telescope: open the Map"><span class="hl">Map</span></button>`);
  /* #rocket (from a next step or a link) opens the task list in place */
- const padOpen=()=>{if(innerWidth<=600){location.href="rocket.html";return}const f=document.getElementById("pad");f.contentWindow.postMessage({rocketOpen:true},location.origin);history.replaceState(null,"",location.pathname+location.search)};
+ const padOpen=()=>{if(innerWidth<=600||innerHeight<=450){location.href="rocket.html";return}const f=document.getElementById("pad");f.contentWindow.postMessage({rocketOpen:true},location.origin);history.replaceState(null,"",location.pathname+location.search)};
  addEventListener("hashchange",()=>{if(location.hash==="#rocket")padOpen()});
  addEventListener("message",e=>{if(e.origin!==location.origin||!e.data)return;const d=e.data;
   if(d.rocketReady){padFit();if(location.hash==="#rocket")padOpen()}
@@ -271,13 +285,16 @@ function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Bui
  <div class="shelf7" style="flex:.8"><h3>Tools</h3><div class="row">${[["calc","Calculator","Fractions, powers and roots as written"],["paper","Equations","Pearson's list, words and symbols"],["book","Specification","Every point, with your ratings"]].map(([i,n,d],k)=>`<button class="it tool" data-tool-open="${k}">${ic(i,26)}${n}<span>${d}</span></button>`).join("")}</div></div>
  <div class="cgrid">${shelf("book","Books")}${shelf("artefact","Artefacts")}${shelf("image","Space images")}${shelf("rocketry","Rocketry")}</div>
  <div class="shelf7"><h3>Moments <span>${nm} of ${MOS.length}${(m=>m?" · Next: "+esc(m.earn):"")(MOS.find(m=>!m.got))}</span></h3><div class="row">${MOS.map(m=>m.got?`<button class="it card" data-moment="${m.id}" title="${esc(m.n)}"><img src="${esc(m.pic)}" alt="${esc(m.n)}"></button>`:`<span class="it lock" title="${esc(m.earn)}">?</span>`).join("")}</div></div>`}
-let VIEW=null;
-function show(v,t){VIEW=v;const g=document.getElementById("gview"),c=document.getElementById("cview");
+let VIEW=null,PUSHED=false;
+/* the Collection has its own address (#collection): Back closes it, and a reload or bookmark reopens it */
+function show(v,t){const was=VIEW;VIEW=v;
+ if(v==="shelf"&&location.hash!=="#collection"){PUSHED=true;location.hash="collection"}
+ else if(was==="shelf"&&v!=="shelf"&&location.hash==="#collection"){if(PUSHED){PUSHED=false;history.back()}else history.replaceState(null,"",location.pathname+location.search)}const g=document.getElementById("gview"),c=document.getElementById("cview");
  if(v==="galaxy"){g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe src="${LAUNCHED?"map.html":"chart.html"}${t?"#topic-"+t:""}" title="${LAUNCHED?"Your galaxy":"Your star chart"}"></iframe>`}
  g.classList.toggle("open",v==="galaxy");g.classList.toggle("chart",!LAUNCHED);c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(!VIEW)g.innerHTML=""},600)}
 document.addEventListener("click",e=>{const d=e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;if(k==="scope")window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used("scope");
   if(k==="close"){const f=document.querySelector("#gview iframe");try{if(d.closest("#gview")&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic"){/* Earth (John, 28 Dec): the whole plinth opens its topic, or the core skills, in the Map; the artefact is seen up close from there or the Collection */
-   if(EARTH){const L=window.LK_STUDENT,b=L&&L.planURL?L.planURL.replace(/#.*$/,""):L&&L.offURL?L.offURL().replace(/#.*$/,""):"../student/dashboard.html";location.href=b+"#map/"+d.dataset.t}else show("galaxy",d.dataset.t)}else if(k==="plan"){if(window.LK_STUDENT&&LK_STUDENT.planURL)location.href=LK_STUDENT.planURL;else HKP.open()}else if(k==="rocket"){if(EARTH&&innerWidth>600)document.getElementById("pad").contentWindow.postMessage({rocketOpen:true},location.origin);else location.href="rocket.html"}return}
+   if(EARTH){const L=window.LK_STUDENT,b=L&&L.planURL?L.planURL.replace(/#.*$/,""):L&&L.offURL?L.offURL().replace(/#.*$/,""):"../student/dashboard.html";location.href=b+"#map/"+d.dataset.t}else show("galaxy",d.dataset.t)}else if(k==="plan"){if(window.LK_STUDENT&&LK_STUDENT.planURL)location.href=LK_STUDENT.planURL;else HKP.open()}else if(k==="rocket"){if(EARTH&&innerWidth>600&&innerHeight>450)document.getElementById("pad").contentWindow.postMessage({rocketOpen:true},location.origin);else location.href="rocket.html"}return}
  const to=e.target.closest("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
  const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-home7-tab",TAB)}catch(x){}render();return}
  const gl=e.target.closest("[data-go]");if(gl){location.href=gl.dataset.go;return}
@@ -288,9 +305,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW&&!document.que
 /* back from watching a moment again: the Collection; otherwise a big moment just reached plays now */
 if(location.hash==="#collection")show("shelf");else if(window.LK_MOMENTS&&LK_STUDENT&&LK_STUDENT.student){const nx=LK_MOMENTS.next();if(nx)location.replace(nx.play)}
 HK.openTopic=t=>show("galaxy",t);HK.on(render);addEventListener("resize",render);
-/* the book reader links back here with #collection */
-if(location.hash==="#collection")setTimeout(()=>{history.replaceState(null,"",location.pathname+location.search);show("shelf")},0);
-addEventListener("hashchange",()=>{if(location.hash==="#collection"){history.replaceState(null,"",location.pathname+location.search);show("shelf")}});
+/* the book reader links back here with #collection; Back from the Collection takes the address off again */
+addEventListener("hashchange",()=>{if(location.hash==="#collection"){if(VIEW!=="shelf")show("shelf")}else if(VIEW==="shelf"){PUSHED=false;show(null)}});
 }
 </script>
 <script>

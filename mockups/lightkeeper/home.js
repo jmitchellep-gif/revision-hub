@@ -80,16 +80,17 @@ const step=i=>{const s=STEPS[Q[i]];const tp=s.t?TOPICS[s.t-1]:null;return Object
 const ors=()=>[step(1),step(2)];
 function pick(i){const x=Q.splice(i,1)[0];Q.unshift(x);fire()}
 /* the main button opens the real task (full check, 22 Dec: no made-up results on Home) */
+/* a star's own page in the dashboard, for the same student (28 Dec): its check, exam questions and way back all live there and follow the story setting; the older topic and question pages don't */
+const dashAt=(t,star)=>{const L=window.LK_STUDENT,b=L&&L.planURL?L.planURL.replace(/#.*$/,""):L&&L.offURL?L.offURL().replace(/#.*$/,""):"../student/dashboard.html";return b+"#map/"+t+(star?"/"+star:"")};
 function taskHref(s){const slug=s.t&&window.LK_TOPIC_PAGES?LK_TOPIC_PAGES[s.t]:null;
  if(s.kind==="Core skill builder")return "skills/index.html";
  if(s.kind==="Rocket")return "home-7.html#rocket";   // before launch the rocket is on Home: #rocket opens its task list
- if(!slug)return null;
- if(s.kind==="Exam questions"&&s.star)return `topic/${slug}.html#${s.star}/exam`;
+ if(s.t&&(s.kind==="Exam questions"||s.kind==="Quick check"||s.kind==="Rating check"))return dashAt(s.t,s.star);
+ if(!slug)return s.t?dashAt(s.t,s.star):null;
  /* a star's Star check is in its simulation where a lab section covers it (John, 24 Dec); quick checks, rating checks and stars with no lab use the question page */
  const lab=s.star&&s.kind==="Star check"&&window.COSMOS_LAB_MAP&&COSMOS_LAB_MAP[slug],sec=lab&&(lab.stars[s.star]||[])[0];
  if(sec)return `sims/${sec.file||lab.file}?route=${window.LK_ROUTE||"4PH1"}#sim=${sec.sim}&mode=check&from=${s.star}`;
- if(s.star&&(s.kind==="Star check"||s.kind==="Quick check"||s.kind==="Rating check"))return `questions/index.html?topic=${slug}#${s.star}/check${s.kind==="Quick check"?"/quick":""}`;
- return `topic/${slug}.html`}
+ return dashAt(s.t,s.star)}
 function openTask(s){if(window.LKT&&s.kind==="Confidence rating"){LKT.open(2,s.t);return}
  if(window.LKT&&s.kind==="Set-up"){LKT.open(1);return}
  const h=taskHref(s);if(h)location.href=h;else uc(s.title||"This task")}
