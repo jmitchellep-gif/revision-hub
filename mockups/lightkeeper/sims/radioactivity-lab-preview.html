@@ -4885,7 +4885,8 @@ SIMS.push({
       const R = decayScene(cx, cy, maxR, L ? L.from : this.cur, L ? L.type : null, t, {noPart:true, maxY:y1 - 10, shells:!!(L && L.type === 'beta')});
       // the air the radiation passes through
  let ax0 = cx + R + 14; const ax1 = W - 22, kbE = document.querySelector('#ovctl [data-box="keys"]'), kbB = narrow() ? y0 : y0 + 8 + (kbE ? kbE.offsetHeight : 96);
-      const cyA = clamp(Math.max(cy, kbB + 10 + (this.cell ? 64 : 52)), 0, bench - 14 - (this.cell ? 88 : 52));
+      let cyA = clamp(Math.max(cy, kbB + 10 + (this.cell ? 64 : 52)), 0, bench - 14 - (this.cell ? 88 : 52));
+      if(narrow() && this.cell && DS_LAB) cyA = Math.max(kbB + 74, Math.min(cyA, DS_LAB.y - 106)); /* on a phone the cell goes above the nucleus's label, not past the edge */
       if(DS_LAB && DS_LAB.y + 14 > cyA - (this.cell ? 64 : 52) && DS_LAB.y - 14 < cyA + (this.cell ? 88 : 52)) ax0 = Math.max(ax0, DS_LAB.r + 20);
       Object.assign(this.G, {ax0, ax1, cyA, kx:ax0, ky:y0 + 8, kw:ax1 - ax0, cellY:cyA - (this.cell ? 64 : 52) + 7, nx:cx, nR:R});
       if(this.zm){ this.drawZoom(16, 14, W - 32, bench - 22); nucleonLegend(24, bench + 17); return; }
@@ -4896,7 +4897,7 @@ SIMS.push({
         if(cellR) this.hits = Math.round(T.inCell/ (L.type === 'alpha' ? 2.2 : 1.6));
         if(cellR) cellPic((cellR[0] + cellR[1])/2, cyA, 58, this.hits);
         if(L.type === 'neutron') ball(T.px, cyA, 8, C.neutron); else if(!(L.type === 'alpha' && T.done)) drawParticle(L.type, T.px, cyA, 1.15, this.ft);
-        if(f >= .6){ const c = PCARD[L.type], l3 = ION[L.type].ions, cw = Math.max(tw(c[0], 16, 800), tw(c[1], 13, 650), tw(l3, 13, 750)) + 26, cx2 = clamp(ax1 - cw - 6, ax0, ax1), cy2 = this.cell ? (cyA + 92 + 66 < bench ? cyA + 92 : 1e5) : cyA + 60; /* v20: with the cell in and no room below, the card is left out so it never covers the cell */
+        if(f >= .6){ const c = PCARD[L.type], l3 = ION[L.type].ions, cw = Math.max(tw(c[0], 16, 800), tw(c[1], 13, 650), tw(l3, 13, 750)) + 26, cx2 = clamp(ax1 - cw - 6, ax0, ax1), cy2 = this.cell ? (!narrow() && cyA + 92 + 66 < bench ? cyA + 92 : 1e5) : cyA + 60; /* v20: with the cell in and no room below, the card is left out so it never covers the cell */
           if(cy2 + 66 < bench){ rr(cx2, cy2, cw, 66, 10); ctx.fillStyle = 'rgba(19,35,44,.97)'; ctx.fill(); ctx.strokeStyle = RAD[L.type].c; ctx.lineWidth = 2.5; ctx.stroke();
             txt(c[0], cx2 + cw/2, cy2 + 17, {size:16, w:800, align:'center'}); txt(c[1], cx2 + cw/2, cy2 + 35, {size:13, w:650, color:'#c5d6dc', align:'center'}); txt(l3, cx2 + cw/2, cy2 + 53, {size:13, w:750, color:C.yellow, align:'center'}); } } }
       else if(cellR) cellPic((cellR[0] + cellR[1])/2, cyA, 58, 0);
@@ -7177,7 +7178,7 @@ SIMS.push({
             if(!ok && t > tr){ ctx.save(); ctx.strokeStyle = rgba(C.sky, .7); ctx.lineWidth = 2; for(const sx of [-1, 1]){ ctx.beginPath(); ctx.arc(g.cx + sx*gap/2, y, 10*FZM, sx < 0 ? Math.PI*.6 : -Math.PI*.4, sx < 0 ? Math.PI*1.4 : Math.PI*.4); ctx.stroke(); } ctx.restore(); } } });
         const n = s.oks.filter(Boolean).length; if(s.t > th) lab(n ? narrow() ? `Fusion: ${n > 1 ? n + ' helium nuclei' : 'helium'} + energy` : `Fusion: ${n > 1 ? n + ' helium nuclei are' : 'helium is'} made, and energy is released` : narrow() ? 'Repelled: both positive' : 'Repelled: both nuclei are positive', n ? C.orange : C.sky); }
       else { lightNuc(g.xl0 + 40, g.cy, 2, 1, br); lightNuc(g.xr0 - 40, g.cy, 3, 1, br);
-        pill('Hydrogen-2', g.xl0 + 40, g.cy - 38*FZM, {align:'center', size:12}); pill('Hydrogen-3', g.xr0 - 40, g.cy - 38*FZM, {align:'center', size:12});
+        const hy = g.cy + (narrow() ? 46 : -38)*FZM; /* on a phone the count of fusions is above */ pill('Hydrogen-2', g.xl0 + 40, hy, {align:'center', size:12}); pill('Hydrogen-3', g.xr0 - 40, hy, {align:'center', size:12});
         lab(narrow() ? 'Two isotopes of hydrogen' : 'Two isotopes of hydrogen: same 1 proton, different neutrons', C.orange); }
  pill(`Fusions: ${this.fusHit} of ${this.fusN}`, g.wx + 24, g.wy + (narrow() ? 108 : 30), {size:13, bar:C.orange});
       this.massR = this.massH(g.wx + g.ww - 250, g.wy + 14, 228, this.seenFus);

@@ -40,6 +40,13 @@
 .half1.half1 #checkbar>.cb-row.two.two,.half1.half1 #checkbar>.cb-row.two.two .cb-num{flex-wrap:wrap}.half1.half1 #checkbar>.cb-row.two.two .cb-num{flex:1 1 100%}.half1.half1 #checkbar>.cb-row.two.two .cb-num label{flex:0 1 auto;white-space:normal}.half1.half1 #checkbar>.cb-row.two.two input{flex:0 0 96px;width:96px;min-width:0;min-height:44px}
 .half1 #ovctl .tiles .tile{min-height:44px}/* Half-life with its buttons on the picture: they keep the height the picture leaves for them */.half1:not(.half) #ovctl>.sel~.tiles .tile{min-height:34px}
 .half1 #ovctl .ovrow3.mv{grid-template-columns:minmax(0,1fr)}.half1 #ovctl .ovrow3.mv>*{grid-column:1/-1}.half1 #ovctl .ovrow3.mv .tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+/* Half-life's list and buttons go under the picture, like every other section's controls */
+.half #ovctl.ovctl:not(.multi){position:static !important;width:auto !important;transform:none !important;padding:8px !important;min-height:0}
+.half1 #ovctl :is(.tile.sm,select,.stepper button,.stepper .btn){min-height:44px}
+.half #ovctl .resbox .oh{flex-wrap:wrap}
+/* the steps of a zoom sit under the picture they explain */
+.half1 .pop.walk.side{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:52dvh}
+.halffoot .awmenu{top:auto;bottom:calc(100% + 4px)}.halffoot .awdd>button{min-height:40px;padding:4px 12px}
 /* explanations use the whole width */
 .half1 .pop.note.side .pbox,.half1 .pop.note .pbox{width:100%;max-width:none}
 .half1 :is(#ovctl .btn,.stage-bar .btn,.stage-bar .tool,.learnbar .btn,.info .btn,.panel button){min-height:44px}.half1 #checkbar .cb-top .btn{min-height:44px}.half1 #ovctl input[type=range]{min-height:44px}
@@ -55,7 +62,10 @@
 .halfsay{position:fixed;top:0;left:0;right:0;z-index:6;padding:8px 12px 6px;background:var(--card);color:#fff7c2;font-size:1rem;font-weight:700;line-height:1.3}
 /* a phone on its side: the controls sit beside the picture */
 @media(max-width:760px) and (min-width:520px) and (max-height:500px){
-.half #wrap{width:56%;min-height:var(--crop)}.half #stage{top:var(--say,0px);margin-bottom:calc(-1*var(--sh))}.half.halfcut #stage{top:calc(var(--say,0px) - var(--w0));margin-bottom:calc(var(--w0) - var(--sh))}.half #ovctl.ovctl.multi{margin-left:100%;width:78.5% !important;padding:0 8px 8px}.half .halfseg{position:static}
+.half #wrap{width:56%;min-height:var(--crop);display:grid;grid-template-columns:100% 78.5%;align-items:start}.half #stage{grid-area:1/1;top:var(--say,0px)}.half.halfcut #stage{top:calc(var(--say,0px) - var(--w0))}.half #ovctl.ovctl{grid-area:1/2;margin:0;width:auto !important;padding:0 8px 8px !important}.half .halfseg{position:static}
+.half #ovctl .tiles .tile{padding-left:4px;padding-right:4px}.half #ovctl .tiles .tile::before{display:none}
+.half #ovctl .pn-row .tile{width:48px;min-width:0;padding:4px}.half #ovctl .pn-v{width:46px;min-width:0}.half #ovctl .pn-name{flex:1 0 auto;width:auto;white-space:nowrap}
+.half1 .pop.walk.walk{left:57%;right:8px;top:8px;bottom:8px;width:auto;max-height:none;overflow:auto}
 /* Start at the bottom right and the answer at the bottom left, on one line */
 .half1.half1 .stage-bar.stage-bar:has(#playBtn:not(.hidden)){bottom:0;margin-left:62%}.half1.phq:not(.phb) #checkbar>.cb-row:has(#cbIn,#cbGoal,[data-cact=submit]){margin-right:40%}
 }
@@ -74,7 +84,7 @@
   document.addEventListener('keydown', e => { if(e.key === 'Escape') drop(false); });
   const place = inSeg => { const want = curQ() ? foot : inSeg ? seg : row; /* in a question the list waits at the foot of the page, so the question keeps the screen */ if(pickB.parentNode !== want) want.prepend(pickB); const n = app.sim ? inSeg && !seg.classList.contains('solo') && app.sim.short || app.sim.name : ''; if(pickB.dataset.n !== n){ pickB.dataset.n = n; pickB.innerHTML = `<span>${n}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>`; } };
   /* the owner's drawings are drawn for one height: they get a little shorter where the screen needs it, never less than 85% */
-  const wide = () => innerWidth >= 520 && innerHeight <= 500, natH = s => { if(s.cutY) return innerHeight >= 560 ? s.fullH() : 0; const n = s.fullH(), r = wide() ? innerHeight + 40 : innerHeight - 230; return r >= n*(s.natMin || .85) ? Math.min(n, r) : 0; };
+  const wide = () => innerWidth >= 520 && innerHeight <= 500, natH = s => { if(s.cutY) return innerHeight >= 560 || wide() ? s.fullH() : 0; const n = s.fullH(), r = wide() ? innerHeight + 40 : innerHeight - 230; const low = n*(s.natMin || .85); return r >= low ? Math.min(n, r) : wide() ? low : 0; };
   const room = () => !app.sim.halfNat || natH(app.sim) > 0; /* halfNat: the picture keeps its own height, and stays on the screen where there is room for it */
   const on = () => phone() && app.sim && app.sim.half && room() && !app.sim.plot && !(curQ() && curQ().kind === 'board');
   window.halfOn = () => !!on() && !app.sim.halfNat; /* a section that works out its second panel itself asks this */
@@ -100,6 +110,8 @@
   const ready = () => { if(app.mode !== 'learn' || !lrn() || lrn().ph !== 'do' || (curStep() && curStep().num) /* a number to type: the answer box stays on the screen */ || !body.classList.contains('half1')) return; const pl = app.sim.plot, r = wrap.getBoundingClientRect(), y = pl ? r.bottom - innerHeight + 12 : r.top - SEG() - 44; if(y > 0) scrollTo(0, scrollY + y); /* the picture stays, so the control for this step can be brought up under it */ setTimeout(() => { const g = document.querySelector('#ovctl .glow'); if(!g) return; const more = g.getBoundingClientRect().bottom + 70 - innerHeight; if(more > 0 && (on() || more < 150)) scrollBy(0, more); }, 120); };
   const rc = renderCheck; renderCheck = function(){ const r = rc.apply(this, arguments); if(phone()) words('#checkbar .cb-q'); const a = $('#checkbar>.cb-row:has(#cbIn,#cbGoal,[data-cact=submit])'); if(phone()) for(const w of document.querySelectorAll('#checkbar>.cb-row:has(input:not([type=range]))')){ w.classList.remove('two'); const i = [...w.querySelectorAll('input:not([type=range])')], edge = w.getBoundingClientRect().right + 1; if(i.length > 1 || i.some(e => e.offsetWidth < 78) || [...w.querySelectorAll('.btn')].some(e => e.getBoundingClientRect().right > edge)) w.classList.add('two'); } body.style.setProperty('--ans', (a && getComputedStyle(a).position === 'sticky' ? a.offsetHeight : 0) + 'px'); return r; };
   show('a'); seg.addEventListener('click', e => { const b = e.target.closest('[data-hv]'); if(b){ audio(); show(b.dataset.hv); app.sim.draw(); } });
+  /* on its side: the steps of a zoom open beside the picture, so the picture comes up the screen */
+  document.addEventListener('click', e => { if(on() && wide() && e.target.closest('[data-act="walk"],[data-act="zoom"]')) scrollTo(0, scrollY + wrap.getBoundingClientRect().top); });
   /* the first reading that is taken shows on the graph or in the table */
   document.addEventListener('click', e => { if(on() && split && app.sim.pts && !app.sim.pts.length && e.target.closest('#ovctl [data-act="take"]')) show('b'); }, true);
   const height = () => Math.max(Math.round(clamp(innerHeight*.42, 260, 380)), app.sim.halfH ? Math.min(app.sim.halfH(), innerHeight - 250) : 0);
