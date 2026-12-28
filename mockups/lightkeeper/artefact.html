@@ -147,10 +147,11 @@ function reveal(){page.classList.remove("lit");page.classList.add("rev");void pa
   const lb=document.getElementById("label");lb.style.transitionDelay="1.5s";setTimeout(()=>lb.style.transitionDelay="",2600)},500)}
 const rp=document.getElementById("replay");
 if(got){page.classList.add("lit");rp.hidden=false;rp.addEventListener("click",reveal);if(/[?&]reveal=1/.test(Q))reveal()}
-/* opened from the Map (?from=map, the Map's topic panel adds it): back goes to the page it came from */
-if(/[?&]from=map\b/.test(Q)){const bk=document.getElementById("back"),r=document.referrer;let u="map.html";
- try{if(r&&new URL(r).origin===location.origin)u=r}catch(x){}
- bk.href=u;bk.lastChild.textContent="Back to the Map"}
+/* opened from the Map's topic panel (?from=map/4, the place on the Map): back goes to that place. A referrer never carries the part after #, and there is none inside the one-menu site */
+const fm=(Q.match(/[?&]from=(map(?:\/\w+)?)/)||[])[1];
+if(fm){const bk=document.getElementById("back"),r=document.referrer;let u="../student/dashboard.html";
+ try{if(r&&new URL(r).origin===location.origin&&/\/student\//.test(r))u=r.split("#")[0]}catch(x){}
+ bk.href=u+"#"+fm;bk.lastChild.textContent="Back to the Map"}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")location.href=document.getElementById("back").href});
 })();
 </script>

@@ -41,7 +41,7 @@ window.TopicSpace = (function () {
   function artefact(t) {
     if (!D.storyOn()) return ''; var a = (window.LK_ARTEFACTS || []).filter(function (a) { return a.t === (+t || 0); })[0], L = +t ? S.life() : D.coreLife();
     if (!a || !(+t ? S.starsOf(t).map(function (s) { return s.id; }) : Object.keys(L)).some(function (s) { return L[s].stage >= 2; })) return '';
-    return '<a class="tp-art" href="../lightkeeper/artefact.html?a=' + a.id + '" title="' + esc(a.name) + '" aria-label="' + esc(a.name) + '"><img src="../lightkeeper/img/artefacts/thumb/' + a.id + '.webp" width="48" height="48" alt=""></a>';
+    return '<a class="tp-art" href="../lightkeeper/artefact.html?a=' + a.id + '&from=map/' + t + '" title="' + esc(a.name) + '" aria-label="' + esc(a.name) + '"><img src="../lightkeeper/img/artefacts/thumb/' + a.id + '.webp" width="48" height="48" alt=""></a>';
   }
   function head(icon, name, extra) { return '<div class="m-hd">' + icon + '<h1>' + esc(name) + '</h1>' + (extra || '') + '</div>'; }
 
