@@ -3,9 +3,12 @@
    (t:0; John, 28 Dec: the core gets its own plinth). Topic artefacts are found when the arm's first star is lit, the core's
    when the first core skill star is lit (LK_RULES below; the core trigger is ours). LK_CORE_FOUND() tells you.
    Every fact and quote here must be exact and sourced: src lists where each one was checked.
-   Every artefact has its full close-up (17-22 Dec). */
+   Every artefact has its full close-up (17-22 Dec). story = the short story shown when it's found (John, 28 Dec: "look good for now").
+   The page shows only the story, the quote and the calculation (John, 28 Dec: "too much info… no need for references"); facts and
+   src stay here as the record of where each claim was checked. */
 window.LK_ARTEFACTS=[
  {id:"hammer-feather",placeholder:true,t:1,name:"Hammer and feather",
+  story:"On the Moon in 1971, astronaut Dave Scott dropped a hammer and a falcon feather at the same moment, and they hit the ground together. With no air to hold the feather back, both fell at the same rate, just as Galileo had worked out.",
   made:"Apollo 15, Hadley Rille on the Moon, 2 August 1971",
   line:"Dave Scott dropped a hammer and a falcon feather side by side on the Moon. With no air to slow the feather, they landed together.",
   quote:{text:"Well, in my left hand, I have a feather; in my right hand, a hammer. And I guess one of the reasons we got here today was because of a gentleman named Galileo, a long time ago, who made a rather significant discovery about falling objects in gravity fields.",
@@ -24,6 +27,7 @@ window.LK_ARTEFACTS=[
    ["Apollo Lunar Surface Journal, Apollo 15 (NASA), 167:22:06 onwards; hammer 1.32 kg from the Preliminary Science Report","https://www.nasa.gov/history/alsj/a15/a15.clsout3.html"],
    ["NASA Moon fact sheet: surface gravity 1.62 m/s²","https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"]]},
  {id:"tesla-coil",t:2,name:"Tesla coil",
+  story:"In 1893 Nikola Tesla made streams of light pour from his fingertips in front of an audience in Philadelphia. His coil made about 200,000 volts, alternating up to about a million times a second. Mains electricity in the UK alternates 50 times a second.",
   made:"Nikola Tesla's high-frequency coil, 1890s",
   line:"Tesla's coil made voltages of hundreds of thousands of volts that alternated at up to about a million cycles a second.",
   quote:{text:"I can make these streams of light visible to all, by touching with the metallic object one of the terminals as before, and approaching my free hand to the brass sphere, which is connected to the second terminal of the coil… you see streams of light now break forth from my finger tips and from the whole hand.",
@@ -40,6 +44,7 @@ window.LK_ARTEFACTS=[
   src:[
    ["T. C. Martin, The Inventions, Researches and Writings of Nikola Tesla (1894), ch. XXVIII: Project Gutenberg eBook 39272","https://www.gutenberg.org/ebooks/39272"]]},
  {id:"galileo-telescope",placeholder:true,t:3,name:"Galileo's telescope",
+  story:"In January 1610, looking through a telescope he had made himself, Galileo spotted three tiny \"stars\" beside Jupiter, then a fourth. They were moons going round Jupiter: proof that not everything in the sky goes round the Earth.",
   made:"Made by Galileo in about 1610; kept at the Museo Galileo, Florence",
   line:"With a telescope he made himself, Galileo saw four moons going round Jupiter: proof that not everything in the sky goes round the Earth.",
   quote:{text:"…the planet Jupiter presented itself to my view, and as I had prepared for myself a very excellent instrument, I noticed a circumstance which I had never been able to notice before… namely, that three little stars, small but very bright, were near the planet…",
@@ -58,6 +63,7 @@ window.LK_ARTEFACTS=[
    ["Museo Galileo: Galileo's telescope, inventory 2427","https://catalogue.museogalileo.it/object/GalileosTelescope.html"],
    ["NASA: Jupiter facts (778 million km from the Sun; sunlight takes 43 minutes)","https://science.nasa.gov/jupiter/jupiter-facts/"]]},
  {id:"heat-shield",t:4,name:"Parker Solar Probe's heat shield",
+  story:"The front of this shield heats to about 1,400 °C as the probe skims past the Sun. Behind a shield just 115 mm thick, the spacecraft stays at about 30 °C.",
   made:"Thermal Protection System, Parker Solar Probe, launched 2018",
   line:"The Sun-facing side heats to about 1,400 °C. Just 115 mm behind it, the spacecraft sits at about 30 °C.",
   facts:[
@@ -67,6 +73,7 @@ window.LK_ARTEFACTS=[
   src:[
    ["NASA: Traveling to the Sun: Why won't Parker Solar Probe melt?","https://www.nasa.gov/missions/parker-solar-probe/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"]]},
  {id:"depth-gauge",placeholder:true,t:5,name:"The Trieste's depth gauge",
+  story:"In 1960 two men sank about 10,900 m to the deepest point of the oceans, and their depth gauge got it wrong: it read 37,800 feet, but the true depth was 35,797 feet. On the way down, a shudder and a noise turned out to be a cracked window.",
   made:"Bathyscaphe Trieste, Challenger Deep, 23 January 1960",
   line:"Don Walsh and Jacques Piccard took the Trieste to the deepest point of the oceans: 35,797 feet, about 10,900 m down.",
   facts:[
@@ -84,6 +91,7 @@ window.LK_ARTEFACTS=[
   src:[
    ["Naval History and Heritage Command: H-041-6, Trieste and the first dive to the deepest part of the oceans","https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-041/h-041-6.html"]]},
  {id:"lodestone-compass",t:6,name:"Lodestone compass",
+  story:"For centuries sailors steered by a needle stroked with a magnetic rock, without knowing why it pointed north. In 1600 William Gilbert shaped a lodestone into a ball, a \"little earth\", and showed why: the Earth itself is a magnet.",
   made:"Lodestone: a naturally magnetic rock",
   line:"For centuries sailors steered by an iron needle stroked with a lodestone. In 1600 William Gilbert worked out why it points north.",
   quote:{text:"That the globe of the earth is magnetick, & a magnet…",
@@ -94,6 +102,7 @@ window.LK_ARTEFACTS=[
   src:[
    ["William Gilbert, On the Magnet (De Magnete), Thompson translation: Project Gutenberg eBook 33810","https://www.gutenberg.org/ebooks/33810"]]},
  {id:"curie-notebook",t:7,name:"Marie Curie's notebook",
+  story:"More than 120 years on, these notebooks are still radioactive. Marie and Pierre Curie recorded the discovery of polonium and radium in them, and radioactive dust stayed on the pages. Today they are read only under a strict protocol in Paris.",
   made:"Pierre and Marie Curie's laboratory notebooks, Paris, 1897 to 1900",
   line:"The notebooks in which the Curies recorded the discovery of polonium and radium. Radioactive dust from their ores is still on the pages.",
   quote:{text:"Sometimes we returned in the evening after dinner for another survey of our domain. Our precious products, for which we had no shelter, were arranged on tables and boards; from all sides we could see their slightly luminous silhouettes, and these gleamings, which seemed suspended in the darkness, stirred us with ever new emotion and enchantment.",
@@ -115,6 +124,7 @@ window.LK_ARTEFACTS=[
    ["Radium-226 half-life, 1,600 years: IAEA Live Chart of Nuclides","https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html"],
    ["BnF: Un héritage qui rayonne. Les carnets de Marie Curie","https://www.bnf.fr/fr/un-heritage-qui-rayonne-les-carnets-de-marie-curie"]]},
  {id:"golden-record",t:8,name:"Voyager's Golden Record",
+  story:"A gold-plated record is leaving our solar system with greetings in 55 languages, music and 115 pictures of Earth, for anyone who finds it. On 18 November 2026 Voyager 1 became the first spacecraft to reach one light-day from Earth.",
   made:"A 12-inch gold-plated disc on Voyager 1, launched 1977",
   line:"Sounds and pictures of Earth: greetings in 55 languages, music from many cultures and 115 images, for anyone who finds it.",
   quote:{text:"The spacecraft will be encountered and the record played only if there are advanced spacefaring civilizations in interstellar space. But the launching of this bottle into the cosmic ocean says something very hopeful about life on this planet.",
@@ -134,6 +144,7 @@ window.LK_ARTEFACTS=[
  /* the core skills artefact (John, 28 Dec: "go with the sphere"). AVO28-S5: Andreas et al. 2011 name it and give its mass,
     volume and 97 nm peak-to-valley in diameter; PTB News 1/2008 says the two spheres came from Sydney on 10 Apr 2008. Diameter from the volume. */
  {id:"silicon-sphere",placeholder:true,t:0,name:"The silicon-28 sphere",
+  story:"This ball is so round that, blown up to the size of the Earth, its width would vary by no more than about 13 m. It is 1 kg of almost pure silicon-28, and scientists counted its atoms. That count helped give the kilogram its new definition in 2019.",
   made:"Sphere AVO28-S5, Avogadro project, finished in Sydney in 2008",
   line:"A 1 kg ball of almost pure silicon-28, and one of the roundest objects ever made. Counting its atoms helped give the kilogram its new definition in 2019.",
   quote:{text:"If, then, we wish to obtain standards of length, time, and mass which shall be absolutely permanent, we must seek them not in the dimensions, or the motion, or the mass of our planet, but in the wave-length, the period of vibration, and the absolute mass of these imperishable and unalterable and perfectly similar molecules.",
@@ -143,13 +154,12 @@ window.LK_ARTEFACTS=[
    ["Three countries to make one ball","The silicon was enriched in gas centrifuges in St Petersburg, at a centrifuge bureau of Russia's nuclear ministry. It was grown into a single crystal in Berlin, then polished into a sphere in Sydney."],
    ["A new kilogram","From 1889 the kilogram was the mass of one platinum-iridium cylinder about 39 mm tall, kept at Sèvres near Paris. Since 20 May 2019 it has been defined by a constant of nature, and counting the atoms in a silicon crystal is one way to make one."]],
   calc:{title:"If the sphere were as big as the Earth",rows:[
-   ["widest minus narrowest diameter","97 nm"],
-   ["","9.7 × 10⁻⁸ m"],
-   ["scale factor","(1.27 × 10⁷ m) ÷ (0.0937 m)"],
+   ["spread","97 nm"],
+   ["","9.7 × 10⁻⁸ m"],
+   ["scale-up","1.27 × 10⁷ ÷ 0.0937"],
    ["","1.36 × 10⁸"],
-   ["bump at Earth's size","(9.7 × 10⁻⁸) × (1.36 × 10⁸)"],
-   ["","13 m"]],
-   end:"Blown up to the size of the Earth, its width would vary by only about 13 m."},
+   ["Earth size","9.7 × 10⁻⁸ × 1.36 × 10⁸"],
+   ["","13 m"]]},
   src:[
    ["B. Andreas et al., An accurate determination of the Avogadro constant by counting the atoms in a ²⁸Si crystal (2011): AVO28-S5, 1000.087559 g, volume 431.059060 cm³, 97 nm peak to valley in diameter; enriched by centrifuge in St Petersburg","https://arxiv.org/abs/1010.2317"],
    ["PTB News 3/2005: Avogadro project, first isotope-pure silicon single crystal (enriched by the Central Office for Centrifuge Development of the Russian Nuclear Ministry, St Petersburg)","https://www.ptb.de/cms/en/presseaktuelles/journals-magazines/ptb-news/ptb-news-ausgaben/archivederptb-news/news05-3/avogadro-project-first-isotope-pure-silicon-single-crystal.html?contrast=1"],

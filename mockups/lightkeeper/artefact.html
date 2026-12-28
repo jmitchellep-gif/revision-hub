@@ -44,7 +44,6 @@ blockquote{margin:22px 0 0;padding:0 0 0 16px;border-left:3px solid var(--acc-go
 blockquote cite{display:block;margin-top:8px;font:600 var(--fs-cap)/1.4 var(--font-body);font-style:normal;color:var(--mut)}
 blockquote cite b{color:var(--ink)}
 h2{font:800 17px var(--font-head);margin:22px 0 6px}
-.fact p{margin:0;font:500 var(--fs-small)/1.5 var(--font-body)}
 .acalc{margin:22px 0 0;padding:14px 16px;border-radius:12px;border:1px solid var(--edge2)}
 .acalc h2{margin:0 0 10px}
 .acalc table{border-collapse:collapse;font:600 var(--fs-small)/1.6 var(--font-body)}
@@ -54,9 +53,6 @@ h2{font:800 17px var(--font-head);margin:22px 0 6px}
 @media (max-width:520px){.acalc{padding:12px 10px}.acalc td.k{padding-right:4px}.acalc td.e{padding:0 5px}}
 .acalc td.e{padding:0 8px;color:var(--mut)}
 .acalc p{margin:10px 0 0;font:700 var(--fs-small)/1.4 var(--font-body)}
-.src{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--edge);font:600 var(--fs-cap)/1.45 var(--font-body);color:var(--dim)}
-.src a{color:var(--dim)}.src a:hover{color:var(--ink)}
-.src div+div{margin-top:4px}
 
 /* locked: the object is a dark shape on its stand until the arm is lit */
 .locked .obj img{filter:grayscale(1) brightness(.16)}
@@ -115,13 +111,12 @@ if(got){
  if(a.made)h.push(`<p class="made">${esc(a.made)}</p>`);
  /* placeholder outlines (artefacts.js placeholder:true) are not an artist's impression: no line until the real picture arrives */
  if(!a.placeholder)h.push(`<p class="art">Artist's impression</p>`);
- if(a.line)h.push(`<p class="line">${esc(a.line)}</p>`);
+ if(a.story||a.line)h.push(`<p class="line">${esc(a.story||a.line)}</p>`);
  if(S)h.push(`<p class="earn">Found in <b>${esc(SHORT[a.t])}</b></p>`);
- if(a.quote)h.push(`<blockquote>${esc(a.quote.text)}<cite><b>${esc(a.quote.who)}</b>, ${esc(a.quote.where)}</cite></blockquote>`);
- (a.facts||[]).forEach(([t,p])=>h.push(`<div class="fact"><h2>${esc(t)}</h2><p>${esc(p)}</p></div>`));
- if(a.calc)h.push(`<div class="acalc"><h2>${esc(a.calc.title)}</h2><table>${a.calc.rows.map(([k,v,r])=>`<tr><td class="k">${esc(k)}</td><td class="e">=</td><td>${v}</td></tr>`).join("")}</table><p>${esc(a.calc.end)}</p></div>`);
- if(a.src)h.push(`<div class="src">${a.src.map(([t,u])=>`<div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></div>`).join("")}</div>`);
-}else{
+ /* John, 28 Dec: less on the card and no references: the quote names who and the year only; facts and sources stay in artefacts.js */
+ if(a.quote){const y=(a.quote.where.match(/\b(1[5-9]\d\d|20\d\d)\b/)||[])[1];h.push(`<blockquote>${esc(a.quote.text)}<cite><b>${esc(a.quote.who)}</b>${y?", "+y:""}</cite></blockquote>`)}
+ if(a.calc)h.push(`<div class="acalc"><h2>${esc(a.calc.title)}</h2><table>${a.calc.rows.map(([k,v,r])=>`<tr><td class="k">${esc(k)}</td><td class="e">=</td><td>${v}</td></tr>`).join("")}</table>${a.calc.end?`<p>${esc(a.calc.end)}</p>`:""}</div>`);
+ }else{
  const need=CORE||LK_RULES.artefact==="first"?1:LK_RULES.artefact==="half"?Math.ceil(tot/2):tot;
  h.push(`<p class="earn">${esc(CORE?"Light your first core skill star":LK_RULE_WORDS(LK_RULES.artefact,SHORT[a.t]))} · <b>${lit} of ${need}</b><span class="bar"><i style="width:${Math.round(100*Math.min(lit,need)/need)}%"></i></span></p>`);
 }
