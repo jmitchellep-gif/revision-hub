@@ -16,10 +16,11 @@
   function I(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
   var MENU = [['home', 'Home', '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'], ['map', 'Map', '<path d="M12 12a2 2 0 1 0 .1 0M12 7c5-1 8 3 7 7M12 17c-5 1-8-3-7-7M8 5c4-3 10-2 13 3M16 19c-4 3-10 2-13-3"/>'], ['exams', 'Exams', '<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>'],
     ['resources', 'Resources', '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>', 1], ['plan', 'Plan', '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>', 1], ['results', 'My results', '<path d="M5 20v-7M12 20V5M19 20v-11"/>']];
+  var DEMO = HUB ? '' : '<span class="dm">Demo</span>';      // a made-up student: never shown to anyone signed in
   var LOGO = '<svg viewBox="0 0 52 44" aria-hidden="true"><ellipse cx="26" cy="22" rx="23" ry="10" fill="none" stroke-width="2.5" transform="rotate(-22 26 22)" stroke-dasharray="52 9"/><circle cx="26" cy="22" r="5.5" fill="currentColor" stroke="none"/></svg>';
   rail.innerHTML = '<a class="logo" href="#home" aria-label="Cosmos">' + LOGO + '</a>' + MENU.map(function (m) { return '<a href="#' + m[0] + '" data-p="' + m[0] + '"' + (m[3] ? ' class="off"' : '') + '>' + I(m[2]) + m[1] + '</a>'; }).join('') +
     '<span class="gap"></span>' + (HUB ? '<span class="sav" role="status"></span>' : '') + '<button data-do="tools" class="off">' + I('<path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>') + 'Tools</button>' + (able ? '<button data-do="story" class="off" aria-pressed="false"><span class="sw"></span>Story</button>' : '') +
-    '<button data-do="me" class="off" aria-expanded="false"><span class="av"></span><span class="nm"></span></button><button data-do="me" class="more" aria-expanded="false">' + I('<path d="M4 7h16M4 12h16M4 17h16"/>') + 'More</button>';
+    '<button data-do="me" class="off" aria-expanded="false"><span class="av"></span><span class="nm"></span>' + DEMO + '</button><button data-do="me" class="more" aria-expanded="false">' + I('<path d="M4 7h16M4 12h16M4 17h16"/>') + 'More</button>';
 
   function win(f) { try { void f.contentWindow.document; return f.contentWindow; } catch (e) { return null; } }
 
@@ -152,7 +153,7 @@
   function closeMenu(e) { var m = $('.fmenu'); if (!m) return; var b = $('[data-do=me][aria-expanded=true]'); if (e && b) b.focus(); m.remove(); $('.fback').remove(); rail.querySelectorAll('[data-do=me]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); }
   function openMenu(b) {
     var S = win(dash).Stu, m = document.createElement('div'), k = document.createElement('div'), yr = S.mine.examYear; m.className = 'fmenu'; k.className = 'fback'; k.onclick = function () { closeMenu(); }; b.setAttribute('aria-expanded', 'true');
-    m.innerHTML = '<a class="only" href="#resources">Resources</a><a class="only" href="#plan">Plan</a><button class="only" data-do="tools">Tools</button>' + (able ? '<button class="only" data-do="story">Story<b>' + (story() ? 'On' : 'Off') + '</b></button>' : '') + '<hr class="only">' +
+    m.innerHTML = (DEMO && '<p class="only who">' + S.who + DEMO + '</p>') + '<a class="only" href="#resources">Resources</a><a class="only" href="#plan">Plan</a><button class="only" data-do="tools">Tools</button>' + (able ? '<button class="only" data-do="story">Story<b>' + (story() ? 'On' : 'Off') + '</b></button>' : '') + '<hr class="only">' +
       '<button data-in="[data-act=target]">Target grade<b>' + (S.mine.target || '–') + '</b></button><button data-in="[data-act=examyear]">Exams<b>' + (yr ? 'Summer ' + yr : '–') + '</b></button><button data-in="[data-act=extra]">Extra time<b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button><a href="#school">Covered in school</a><hr>' +
       '<a href="#about">About</a><button data-do="feedback">Feedback</button>' + (HUB ? '<p class="only sv">' + $('.sav').textContent + '</p>' : '');
     rail.after(k, m); [].filter.call(m.querySelectorAll('a,button'), function (x) { return x.offsetWidth; })[0].focus();
