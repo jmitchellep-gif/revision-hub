@@ -21,6 +21,14 @@ The other artefacts stay, so the three must sit with them: object alone on **pur
 | `galileo-telescope.png` | Galileo's telescope | The real one (Museo Galileo, Florence, inventory 2427) is a long, thin tube about 1.27 m long, made of wood strips covered in paper, with small lenses at each end. No brass fittings and no tripod or stand. It may lie on a simple rest | It's a short brass-and-wood spyglass on a stand |
 | `depth-gauge.png` | The brass pressure / depth gauge of the bathyscaphe *Trieste* (Challenger Deep, 1960) | The dial must not contradict the dive, which reached about 35,800 feet (10,900 m) by today's measure; at the time the gauge read 37,800 feet. Simplest: a dial with tick marks but **no numbers** | The dial runs 0 to 5,000 |
 
+## A fourth, new: the Core skills artefact (added 28 Dec, John's choice)
+
+| File | Must show | Facts it must get right | Now |
+| --- | --- | --- | --- |
+| `silicon-sphere.png` (thumbnail `thumb/silicon-sphere.webp`) | The silicon-28 sphere AVO28-S5 from the Avogadro project, used to count atoms for the new kilogram | A plain, mirror-polished ball of single-crystal silicon, about 94 mm across (it fits in a hand), perfectly round, with no markings or text. Silicon looks like shiny dark grey metal, not clear glass. It usually rests on a small three-point holder | A placeholder outline |
+
+It sits on the Core skills plinth, the first of the nine. Same style and size as the other three.
+
 ## What we want back
 
-Three images, with their real sizes, saved where `docs/art/using-chatgpt.md` says. Claude checks them against the facts above, then John approves each one before it goes on the site.
+Four images, with their real sizes, saved where `docs/art/using-chatgpt.md` says. Claude checks them against the facts above, then John approves each one before it goes on the site.
