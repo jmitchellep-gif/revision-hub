@@ -19,10 +19,10 @@ window.LK_ARTEFACTS=[
    ["","2.1 N"],
    ["acceleration","2.1 ÷ 1.32"],
    ["","1.6 m/s²"]],
-   end:"The mass cancels, so the feather falls at 1.6 m/s² too."},
+   end:"The mass cancels, so the feather falls at 1.6 m/s² too."},
   src:[
    ["Apollo Lunar Surface Journal, Apollo 15 (NASA), 167:22:06 onwards; hammer 1.32 kg from the Preliminary Science Report","https://www.nasa.gov/history/alsj/a15/a15.clsout3.html"],
-   ["NASA Moon fact sheet: surface gravity 1.62 m/s²","https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"]]},
+   ["NASA Moon fact sheet: surface gravity 1.62 m/s²","https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"]]},
  {id:"tesla-coil",t:2,name:"Tesla coil",
   made:"Nikola Tesla's high-frequency coil, 1890s",
   line:"Tesla's coil made voltages of hundreds of thousands of volts that alternated at up to about a million cycles a second.",
@@ -59,9 +59,9 @@ window.LK_ARTEFACTS=[
    ["NASA: Jupiter facts (778 million km from the Sun; sunlight takes 43 minutes)","https://science.nasa.gov/jupiter/jupiter-facts/"]]},
  {id:"heat-shield",t:4,name:"Parker Solar Probe's heat shield",
   made:"Thermal Protection System, Parker Solar Probe, launched 2018",
-  line:"The Sun-facing side heats to about 1,400 °C. Just 115 mm behind it, the spacecraft sits at about 30 °C.",
+  line:"The Sun-facing side heats to about 1,400 °C. Just 115 mm behind it, the spacecraft sits at about 30 °C.",
   facts:[
-   ["How it's built","Two plates of carbon-carbon composite with a carbon foam core between them, 2.4 m across and 115 mm thick. It was tested to 1,650 °C."],
+   ["How it's built","Two plates of carbon-carbon composite with a carbon foam core between them, 2.4 m across and 115 mm thick. It was tested to 1,650 °C."],
    ["Why it's white","The Sun-facing side is painted with white ceramic paint. White surfaces reflect most of the Sun's light, so the shield absorbs less energy."],
    ["Hot but not heated","The space the probe flies through is at millions of degrees, but it is so nearly empty that few particles hit the shield. Temperature and the energy transferred are not the same thing."]],
   src:[
@@ -180,9 +180,9 @@ window.LK_ARMS=function(kind){const S=window.LK_STUDENT&&LK_STUDENT.student;if(!
  S.stars.forEach((row,i)=>{const a=LK_ARM(i+1);if(LK_MEETS(a,kind))out.push(i+1)});return out};
 window.LK_MEETS=function(a,kind){return !!a&&a.tot>0&&(kind==="first"?a.lit>=1:kind==="half"?a.lit>=Math.ceil(a.tot/2):kind==="main"?a.main===a.tot:a.lit===a.tot)};
 /* the core skills artefact: found when the first of the 15 core skill stars is lit (student.js LK_STUDENT.core.stars, "2" lit or
-   "3" Main-sequence). Demo students without a core row count a core skill Mk of 1 or more as a lit core star. Null with no demo student. */
+   "3" Main-sequence), the same stars the dashboard shows. Null with no demo student. */
 window.LK_CORE_FOUND=function(){const D=window.LK_STUDENT,S=D&&D.student;if(!S)return null;
- return /[23]/.test((D.core&&D.core.stars)||"")||(S.mk||[]).some(m=>m>0)};
+ return /[23]/.test((D.core&&D.core.stars)||"")};
 /* found? for any artefact: topic ones by LK_RULES.artefact, the core one by LK_CORE_FOUND. Null with no demo student. */
 window.LK_ARTEFACT_FOUND=function(a){if(!(window.LK_STUDENT&&LK_STUDENT.student))return null;return a.t===0?LK_CORE_FOUND():LK_MEETS(LK_ARM(a.t),LK_RULES.artefact)};
 window.LK_RULE_WORDS=function(kind,topic){return kind==="first"?"Light your first "+topic+" star":kind==="half"?"Light half the "+topic+" stars":kind==="main"?"Make every "+topic+" star Main-sequence":"Light every "+topic+" star"};

@@ -266,5 +266,5 @@ window.Dash = (function () {
   }
   takeMarks();
   addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#plan.*|#results.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) Pages.draw(); });     // work finished in another tab
-  return { bar: bar, course: course, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, CORE: CORE, coreLife: coreLife, coreTest: coreTest, storyHome: storyHome, storyOn: storyOn, coreUrl: coreUrl, coreNext: coreNext, corePick: corePick, edit: edit, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
+  return { storyOn: storyOn, bar: bar, course: course, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, CORE: CORE, coreLife: coreLife, coreTest: coreTest, storyHome: storyHome, storyOn: storyOn, coreUrl: coreUrl, coreNext: coreNext, corePick: corePick, edit: edit, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
 })();

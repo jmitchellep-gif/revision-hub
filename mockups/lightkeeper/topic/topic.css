@@ -749,3 +749,11 @@ h2.sec .pnbtn[aria-expanded="true"]{background:var(--sel);border-color:var(--sel
 .lastmk{margin:10px 0 0;font-weight:700;color:var(--ink)}
 /* Add to my record (a weak spots paper): solid navy with a tick once added */
 .btn.recb[aria-pressed=true]{background:var(--sel);border-color:var(--sel-edge);color:var(--ink)}.btn.recb svg{width:18px;height:18px}
+
+/* a tablet held upright: the topic's list of stars is a strip along the top, as on a phone, so the star and the map have the whole width */
+@media (min-width:761px) and (max-width:999px){
+.wrap:has(.grid,table.map){grid-template-columns:minmax(0,1fr);gap:14px}
+.wrap:has(.grid,table.map)>nav{position:static;max-height:none!important;display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.wrap:has(.grid,table.map)>nav :is(h2,.sub){display:none}
+.wrap:has(.grid,table.map)>nav a.item{flex:none;margin:0;border-color:var(--edge)}.wrap:has(.grid,table.map)>nav a.item .nm{white-space:nowrap}
+}

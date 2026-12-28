@@ -37,6 +37,12 @@ window.TopicSpace = (function () {
   function list(g, open, more) {
     return '<ul class="m-ls">' + g.ideas.map(function (x) { return '<li><a href="#map/' + (x.t || g.t) + '/' + x.id + '" data-id="' + x.id + '"' + (x.id === open ? ' aria-current="true"' : '') + '>' + dot(x) + '<span>' + esc(x.name) + (more ? '<small>' + more(x) + '</small>' : '') + '<span class="sr">, ' + word(x) + (x.due ? ', to review' : '') + '</span></span>' + (x.due && !more ? '<em>To review</em>' : I('go')) + '</a></li>'; }).join('') + '</ul>';
   }
+  /** With the story on, the way to a topic's artefact up close, once it is found: when its first star is lit, or the first core skill star (LK_RULES in ../lightkeeper/artefacts.js). */
+  function artefact(t) {
+    if (!D.storyOn()) return ''; var a = (window.LK_ARTEFACTS || []).filter(function (a) { return a.t === (+t || 0); })[0], L = +t ? S.life() : D.coreLife();
+    if (!a || !(+t ? S.starsOf(t).map(function (s) { return s.id; }) : Object.keys(L)).some(function (s) { return L[s].stage >= 2; })) return '';
+    return '<a class="tp-art" href="../lightkeeper/artefact.html?a=' + a.id + '&from=map/' + t + '" title="' + esc(a.name) + '" aria-label="' + esc(a.name) + '"><img src="../lightkeeper/img/artefacts/thumb/' + a.id + '.webp" width="48" height="48" alt=""></a>';
+  }
   function head(icon, name, extra) { return '<div class="m-hd">' + icon + '<h1>' + esc(name) + '</h1>' + (extra || '') + '</div>'; }
 
   /* ---- a topic ---- */
@@ -81,7 +87,7 @@ window.TopicSpace = (function () {
   }
   function topic(g) {
     var t = g.t, F = D.facts(t), n = next(t), on = tray || n.tile, note = { learn: '', quiz: F.quiz == null ? '' : 'Average ' + F.quiz + '%', exam: F.marks.of ? F.marks.got + ' / ' + F.marks.of + ' marks' : '', lab: '' };
-    return back('map', 'Whole course') + head(Art.topic(t), g.name, '<a class="tp-res" href="#results/quiz/' + t + '">Results</a>') + bar(g) + (window.StudentSchool ? StudentSchool.line(t) : '') + review(g) +
+    return back('map', 'Whole course') + head(Art.topic(t), g.name, artefact(t) + '<a class="tp-res" href="#results/quiz/' + t + '">Results</a>') + bar(g) + (window.StudentSchool ? StudentSchool.line(t) : '') + review(g) +
       '<div class="tp-four">' + ['learn', 'quiz', 'exam', 'lab'].map(function (k) { return '<button class="tp-t" data-tp="tray" data-k="' + k + '" aria-expanded="' + (k === on) + '">' + I(ICON[k]) + '<span><b>' + NAME[k] + '</b><small>' + (k === n.tile && k !== on ? 'Next step' : note[k]) + '</small></span></button>'; }).join('') + '</div>' +
       '<div class="tp-tray">' + (options(t, on, n) || first(t)) + (on !== 'quiz' && !Diagnostic.skipped(t) && !g.ideas.some(function (x) { return x.state !== 'none'; }) ? placed(t) : '') + '</div>' + list(g);
   }
@@ -107,7 +113,7 @@ window.TopicSpace = (function () {
   /* ---- core skills ---- */
   function skill(g) {
     var k = +g.t.charAt(1);
-    return back('map', 'Whole course') + head('', g.name, '<a class="tp-res" href="#results/quiz/' + g.t + '">Results</a>') + bar(g) + review(g) + (D.coreNext(D.skill(k)) || item('Lessons', '', { href: D.coreUrl(g.ideas[0].id) })) + (D.coreTest() ? item('Diagnostic test', 'All the core skills', { href: D.coreTest() }) : '') + list(g);
+    return back('map', 'Whole course') + head('', g.name, artefact(g.t) + '<a class="tp-res" href="#results/quiz/' + g.t + '">Results</a>') + bar(g) + review(g) + (D.coreNext(D.skill(k)) || item('Lessons', '', { href: D.coreUrl(g.ideas[0].id) })) + (D.coreTest() ? item('Diagnostic test', 'All the core skills', { href: D.coreTest() }) : '') + list(g);
   }
   function core(g, x) {
     var L = D.coreLife()[x.id], ex = Results.coreExams(x.id), c = D.skillChecks(x.id).pop(), url = D.coreUrl(x.id), learn = !x.due && (!c || c.got / c.of < .5);

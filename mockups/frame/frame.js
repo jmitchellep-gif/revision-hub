@@ -4,27 +4,32 @@
 (function () {
   'use strict';
   var R = document.documentElement, $ = function (s) { return document.querySelector(s); }, dash = $('#dash'), work = $('#work'), rail = $('#rail');
-  var ROOT = new URL('../', location.href).href, DASH = ROOT + 'student/dashboard.html', QUICK = window.COSMOS_QUICK, OPEN = QUICK ? ROOT + QUICK.page : DASH, q = new URLSearchParams(location.search).get('as');
+  var ROOT = new URL('../', location.href).href, DASH = ROOT + 'student/dashboard.html', QUICK = window.COSMOS_QUICK, OPEN = QUICK ? ROOT + QUICK.page : DASH, q = new URLSearchParams(location.search).get('as') || (/[?&](?:as|who)=(sam|chloe|leo|maya|ella)\b/.exec(location.hash) || [])[1];
+  var HUB = window.COSMOS_HUB, ASK = location.search.replace(/^\?/, '').split('&').filter(function (x) { return x && !/^(built|as=|story=)/.test(x); }).concat(q ? 'as=' + q : []).join('&');      // what the dashboard is asked for, such as ?as=leo&route=4SD0
+  function first(p) { return OPEN + (ASK ? (/\?/.test(OPEN) ? '&' : '?') + ASK : '') + '#' + p; }
+  window.COSMOS_FRAME = true;      // story-live.js: story Home in here is the real one
   var css = '', at = 'home', from = 'map', origin = null, shown = dash, timer = {}, eyes = new WeakMap();
+  function key(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} }
+  var able = !HUB || HUB.canStory(), asked = (/[?&]story=(on|off)\b/.exec(location.search) || [])[1], chose = able && (asked ? asked === 'on' : HUB ? HUB.storyOn() : key('lk-game') === 'on');
+  if (!asked && !HUB && /^#~lightkeeper\/home-7\.html/.test(location.hash)) chose = true;      // a link to the story's Home
+  if (asked) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])story=\w+&?/, '$1').replace(/[?&]$/, '') + location.hash);      // asked for once: after that the switch decides
   function I(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
   var MENU = [['home', 'Home', '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'], ['map', 'Map', '<path d="M12 12a2 2 0 1 0 .1 0M12 7c5-1 8 3 7 7M12 17c-5 1-8-3-7-7M8 5c4-3 10-2 13 3M16 19c-4 3-10 2-13-3"/>'], ['exams', 'Exams', '<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>'],
     ['resources', 'Resources', '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>', 1], ['plan', 'Plan', '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>', 1], ['results', 'My results', '<path d="M5 20v-7M12 20V5M19 20v-11"/>']];
   var LOGO = '<svg viewBox="0 0 52 44" aria-hidden="true"><ellipse cx="26" cy="22" rx="23" ry="10" fill="none" stroke-width="2.5" transform="rotate(-22 26 22)" stroke-dasharray="52 9"/><circle cx="26" cy="22" r="5.5" fill="currentColor" stroke="none"/></svg>';
   rail.innerHTML = '<a class="logo" href="#home" aria-label="Cosmos">' + LOGO + '</a>' + MENU.map(function (m) { return '<a href="#' + m[0] + '" data-p="' + m[0] + '"' + (m[3] ? ' class="off"' : '') + '>' + I(m[2]) + m[1] + '</a>'; }).join('') +
-    '<span class="gap"></span><button data-do="tools" class="off">' + I('<path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>') + 'Tools</button><button data-do="story" class="off" aria-pressed="false"><span class="sw"></span>Story</button>' +
+    '<span class="gap"></span>' + (HUB ? '<span class="sav" role="status"></span>' : '') + '<button data-do="tools" class="off">' + I('<path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>') + 'Tools</button>' + (able ? '<button data-do="story" class="off" aria-pressed="false"><span class="sw"></span>Story</button>' : '') +
     '<button data-do="me" class="off" aria-expanded="false"><span class="av"></span><span class="nm"></span></button><button data-do="me" class="more" aria-expanded="false">' + I('<path d="M4 7h16M4 12h16M4 17h16"/>') + 'More</button>';
 
   function win(f) { try { void f.contentWindow.document; return f.contentWindow; } catch (e) { return null; } }
-  function key(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} }
 
   /** Story on or off is the student's choice, so the frame holds it: a page opening for a new made-up student turns lk-game on by itself. */
-  var chose = key('lk-game') === 'on';
-  function story(v) { if (v !== undefined) chose = v; key('lk-game', chose ? 'on' : 'off'); return chose; }
-  function storyHome() { var id = (win(dash).Stu || {}).id || q; if (!id) try { id = JSON.parse(key('cs-who')); } catch (e) {} id = id || 'chloe'; return '~lightkeeper/home-7.html?student=' + ({ sam: 'new', leo: 'halfway', maya: 'ready', ella: 'evidence' }[id] || 'discovering') + '&as=' + id; }
+  function story(v) { if (!able) return false; if (v !== undefined) chose = v; if (!HUB || v !== undefined) key('lk-game', chose ? 'on' : 'off'); return chose; }
+  function storyHome() { if (HUB) return HUB.facts().momentopening ? '~lightkeeper/home-7.html' : '~lightkeeper/moment.html?m=opening'; var id = (win(dash).Stu || {}).id || q; if (!id) try { id = JSON.parse(key('cs-who')); } catch (e) {} id = id || 'chloe'; return '~lightkeeper/home-7.html?student=' + ({ sam: 'new', leo: 'halfway', maya: 'ready', ella: 'evidence' }[id] || 'discovering') + '&as=' + id; }
 
   /* ---- places ---- */
   function placeOf(url) {
-    var u = new URL(url, location.href); if (u.origin + u.pathname === DASH) return u.hash.slice(1) || 'home';
+    var u = new URL(url, location.href); if (u.origin + u.pathname === DASH || u.href.indexOf(ROOT + 'frame/') === 0) return u.hash.slice(1) || 'home';      // signed in, Home is this page itself
     return u.href.indexOf(ROOT) === 0 && !/^frame\//.test(u.href.slice(ROOT.length)) ? '~' + u.href.slice(ROOT.length) : null;
   }
   /** Keep the outer address in step with a page that has moved by itself. */
@@ -39,10 +44,11 @@
   function show(p) {
     if (p === 'home' && story()) { p = storyHome(); history.replaceState(null, '', '#' + p); }
     if (!story() && /home-7\.html/.test(p)) { p = 'home'; history.replaceState(null, '', '#home'); }      // an old step back to story mode after it was turned off
+    if (!HUB && /home-7\.html(\?(?!.*student=).*)?$/.test(p)) { p = storyHome(); history.replaceState(null, '', '#' + p); }      // an old link that names no student
     var old = win(shown); if (old && old.LKT && old.LKT.close && old.document.body && old.document.body.classList.contains('lt-open')) old.LKT.close();
     if (old && old.document) hush(old); unover(); at = p;
     if (p[0] !== '~') {
-      var w = win(dash); if (w && w.location.href.indexOf(DASH) === 0) { if ((w.location.hash.slice(1) || 'home') !== p) w.location.replace(w.location.href.split('#')[0] + '#' + p); } else dash.src = OPEN + (q ? (QUICK ? '&' : '?') + 'as=' + q : '') + '#' + p;
+      var w = win(dash); if (w && w.location.href.indexOf(DASH) === 0) { if ((w.location.hash.slice(1) || 'home') !== p) w.location.replace(w.location.href.split('#')[0] + '#' + p); } else dash.src = first(p);
       front(dash);
     } else {
       var url = ROOT + p.slice(1), ww = win(work);
@@ -59,7 +65,7 @@
   /* ---- the menu ---- */
   function section(p) {
     if (p[0] === '~') return /home-7|\/questions\/|moment|rocket|artefact|card\.html|chart/.test(p) ? 'home' : /\/topic\/\w+\.html[^#]*(#(map|S\d+(\/learn)?))?$/.test(p) && !/\/(test|paper)\.html/.test(p) ? 'map': /\/topic\/|\/test\.html|paper/.test(p) ? origin ? section(origin.p) : 'exams' : from;
-    var s = p.split('/')[0]; return /^(star|topic|topics|skills)$/.test(s) ? 'map' : /^(notes|cards)$/.test(s) ? 'resources' : /^(home|map|exams|resources|plan|results|about|how|school)$/.test(s) ? s : from;
+    var s = p.split('/')[0]; return /^(star|topic|topics|skills)$/.test(s) ? 'map' : /^(notes|cards|practicals)$/.test(s) ? 'resources' : /^(home|map|exams|resources|plan|results|about|how|school)$/.test(s) ? s : from;
   }
   function tone(p) {
     if (p === 'run' || /^~lightkeeper\/(skills|questions)\//.test(p) || /\/topic\/.*#(.*\/exam\/.|go\/|paper|review)|\/topic\/(test|paper)\.html/.test(p) || /#diagnostic/.test(p)) return 'quiet';
@@ -68,7 +74,7 @@
   function paint() {
     var s = section(at), w0 = win(shown); R.dataset.tone = w0 && w0.document.body && /\/sims\//.test(at) && w0.document.body.classList.contains('m-check') ? 'quiet' : tone(at);
     rail.querySelectorAll('[data-p]').forEach(function (a) { if (a.dataset.p === s) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); rail.querySelector('.more').classList.toggle('on', s === 'resources' || s === 'plan');
-    var st = rail.querySelector('[data-do=story]'), w = win(dash), who = w && w.Stu && w.Stu.who || ''; st.setAttribute('aria-pressed', story());
+    var st = rail.querySelector('[data-do=story]'), w = win(dash), who = w && w.Stu && w.Stu.who || ''; if (st) st.setAttribute('aria-pressed', story());
     rail.querySelector('.nm').textContent = who; rail.querySelector('.av').textContent = who.charAt(0);
   }
 
@@ -87,13 +93,14 @@
     if (f === work && w.location.href.indexOf(DASH) === 0) { var home = placeOf(w.location.href); w.location.replace('about:blank'); history.replaceState(null, '', '#' + home); return show(home); }      // a page in here sent itself to the dashboard, which is already open
     d.fr = true; var s = d.createElement('style'); s.textContent = css; d.head.appendChild(s); d.documentElement.classList.add('in-frame', 'fr-' + (f === dash ? 'dash' : (/\/(topic|skills|sims|questions)\//.exec(w.location.pathname) || [0, 'story'])[1]));
     function ready() {
-      story(); if (f === work && !dash.getAttribute('src')) { hunt(dash); dash.src = OPEN + (q ? (QUICK ? '&' : '?') + 'as=' + q : '') + '#home'; } if (f === work && at[0] === '~') { follow(placeOf(w.location.href) || at); front(work); } if (f === dash) mapKeys(d); mark(f); dim(f);
+      story(); if (f === work && !dash.getAttribute('src')) { hunt(dash); dash.src = first('home'); } if (f === work && at[0] === '~') { follow(placeOf(w.location.href) || at); front(work); } if (f === dash) { mapKeys(d); if (shown !== dash) paint(); } mark(f); dim(f);
       if (d.body) { var o = new w.MutationObserver(function () { if (due) return; due = setTimeout(function () { due = 0; dim(f); }, 30); }), due = 0; o.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open', 'hidden'] }); eyes.set(d, o); }
     }
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
     function moved() { if (f !== shown) return; var p = placeOf(w.location.href); if (p === 'home' && story()) return show(p); if (p && p !== at) { hush(w); follow(p); paint(); } mark(f); }
     /* a step of a revision session opens in a new tab outside the frame; in here it opens like any other page. The dashboard first moves to its own Plan, where Done is, and that is the way back */
-    if (f === dash) { var tab = w.open; w.open = function (u) { var p = u && placeOf(new URL(u, w.location.href).href); if (!p) return tab.apply(w, arguments); setTimeout(function () { go(p, true); }, 60); return null; }; }
+    function tabs() { var tab = w.open; w.open = function (u) { var p = u && placeOf(new URL(u, w.location.href).href); if (!p) return tab.apply(w, arguments); setTimeout(function () { go(p, true); }, 60); return null; }; }
+    if (f === dash) { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', tabs); else tabs(); }      // once hub.js has put its own there
     w.addEventListener('hashchange', moved); var set = w.history.replaceState; w.history.replaceState = function () { set.apply(this, arguments); moved(); };
     w.addEventListener('pagehide', function () { hunt(f); });
     if (w.navigation) w.navigation.addEventListener('navigate', function (e) { if (e.cancelable && !e.hashChange && e.navigationType !== 'reload' && e.navigationType !== 'traverse' && send(f, e.destination.url)) e.preventDefault(); });
@@ -145,9 +152,9 @@
   function closeMenu(e) { var m = $('.fmenu'); if (!m) return; var b = $('[data-do=me][aria-expanded=true]'); if (e && b) b.focus(); m.remove(); $('.fback').remove(); rail.querySelectorAll('[data-do=me]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); }
   function openMenu(b) {
     var S = win(dash).Stu, m = document.createElement('div'), k = document.createElement('div'), yr = S.mine.examYear; m.className = 'fmenu'; k.className = 'fback'; k.onclick = function () { closeMenu(); }; b.setAttribute('aria-expanded', 'true');
-    m.innerHTML = '<a class="only" href="#resources">Resources</a><a class="only" href="#plan">Plan</a><button class="only" data-do="tools">Tools</button><button class="only" data-do="story">Story<b>' + (story() ? 'On' : 'Off') + '</b></button><hr class="only">' +
+    m.innerHTML = '<a class="only" href="#resources">Resources</a><a class="only" href="#plan">Plan</a><button class="only" data-do="tools">Tools</button>' + (able ? '<button class="only" data-do="story">Story<b>' + (story() ? 'On' : 'Off') + '</b></button>' : '') + '<hr class="only">' +
       '<button data-in="[data-act=target]">Target grade<b>' + (S.mine.target || '–') + '</b></button><button data-in="[data-act=examyear]">Exams<b>' + (yr ? 'Summer ' + yr : '–') + '</b></button><button data-in="[data-act=extra]">Extra time<b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button><a href="#school">Covered in school</a><hr>' +
-      '<a href="#about">About</a><button data-do="feedback">Feedback</button>';
+      '<a href="#about">About</a><button data-do="feedback">Feedback</button>' + (HUB ? '<p class="only sv">' + $('.sav').textContent + '</p>' : '');
     rail.after(k, m); [].filter.call(m.querySelectorAll('a,button'), function (x) { return x.offsetWidth; })[0].focus();
   }
   document.addEventListener('click', function (e) {
@@ -161,7 +168,10 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(e); });
   $('.rail').addEventListener('click', function () { if (R.classList.contains('dim')) { var w = win(R.classList.contains('over') ? dash : shown), v = pop(w.document); if (!v) return; if (v.close) v.close(); else if (v.classList.contains('veil')) v.click(); else v.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); } }, true);
-  addEventListener('popstate', function (e) { var p = here(); from = (e.state || {}).from || 'map'; origin = (e.state || {}).origin || null; if (p === 'home') story(false); else if (/home-7\.html/.test(p)) story(true); if (p !== at) show(p); });
+  addEventListener('popstate', function (e) { var p = here(); from = (e.state || {}).from || 'map'; origin = (e.state || {}).origin || null; if (HUB) {} else if (p === 'home') story(false); else if (/home-7\.html/.test(p)) story(true); if (p !== at) show(p); });
+
+  /* signed in: is it saved? Said in the menu, because the dashboard's own bar is put away (the words are hub.js's) */
+  if (HUB) (function () { var e = $('.sav'), say = function (x) { x = x && x.waiting !== undefined ? x : HUB.status(); e.textContent = x.readOnly ? 'Not saving' : x.problem ? 'Not saved yet' : x.waiting ? 'Saving…' : x.refused ? x.refused + ' not saved' : 'Saved'; e.classList.toggle('no', !!(x.problem || x.refused)); }; HUB.watch(say); say(); })();
 
   story();
   (QUICK ? { then: function (f) { f(QUICK.css); } } : fetch('inside.css').then(function (r) { return r.text(); })).then(function (t) { css = t; if (!story() && /home-7\.html/.test(here())) history.replaceState(null, '', '#home'); var p = here(); from = (history.state || {}).from || 'map'; origin = (history.state || {}).origin || null; if (p[0] !== '~') hunt(dash); at = ''; show(p); });

@@ -118,7 +118,7 @@
       exam: { parts: weeks.map(function (l) { return l.length; }), pct: weeks.map(pct), lastAgo: lastExam ? ago(lastExam) : null, marked: exam.length, fixes: H.json('lk-lost', []).filter(function (x) { return x.fix === 'to do'; }).length, recent: [] } }
   };
 
-  if (page !== 'home-7.html' || !H.top) return;
+  if (page !== 'home-7.html' || !H.top && !window.parent.COSMOS_FRAME) return;
   if (!F.momentopening) { location.replace('moment.html?m=opening'); return; }      // the first visit
   /* on board after the launch. The shutters open the first time a topic is finished after that */
   if (F.launched && full && !F.doors && F.momentopening) { location.replace('moment.html?m=shutters'); return; }

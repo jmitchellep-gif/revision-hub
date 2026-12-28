@@ -16,7 +16,7 @@ Settled by John on Fri 25 Dec 2026, replacing draft 3 (22 Dec). Marked **John** 
 - **Order (ours):** space images and rocketry cards come in a fixed order, whichever topic or skill earns them, so the photos travel further from home and the rocketry cards run in date order. Books already work this way.
 - **Fading (ours, as before):** a star that has reached a stage keeps counting after it fades, so nothing earned is taken back.
 - **Double Award:** students only need the stars on their own course.
-- **Demo students (ours):** they hold core skills as levels 0 to 3; level 2 counts as the skill finished and level 3 as mastered. Since the story students changed on 25 Dec: Maya has 9 artefacts, 7 space images, 5 books and 7 rocketry cards; Chloe (was Priya) 6, 4, 0 and 1; Leo 5, 2, 0 and 1 (each counts the core skills artefact, as they have a core skill started); Sam none.
+- **Demo students (ours):** they hold core skills as levels 0 to 3; level 2 counts as the skill finished and level 3 as mastered. Since the story students changed on 25 Dec: Maya has 9 artefacts (with the core skills one), 7 space images, 5 books and 7 rocketry cards; Chloe (was Priya) 5, 4, 0 and 1; Leo 4, 2, 0 and 1 (neither has a core skill star lit yet); Sam none.
 - **Dropped (John rejected them, 25 Dec):** the eight exam and review benchmarks for quotes (first fading star back, 1-week and 1-month reviews, first topic review, full marks on a 6-mark question, first full paper, beating your own paper mark, correcting every lost mark). Exam practice and reviews earn no card; grades and bright stars show that progress instead (ours).
 - **Gone:** the picture card for every 3 lit stars on the old Collection shelf.
 

@@ -4,7 +4,7 @@
    Style sheets that Home doesn't need carry data-late in dashboard.html, where their place in the order stays the same.
    window.COSMOS_LATER is also read by lightkeeper/live.js, which fetches ahead. A new script for a page other than Home goes in this list, not in dashboard.html. */
 window.COSMOS_LATER = [
-  '../lightkeeper/tools.js', 'covers.js', 'results.js', 'progress.js', '../lightkeeper/galaxy-layout.js', 'galaxy-map.js', 'map.js', 'topic.js',     // the galaxy Map is galaxy-layout.js and galaxy-map.js
+  '../lightkeeper/tools.js', 'covers.js', 'results.js', 'progress.js', '../lightkeeper/galaxy-layout.js', 'galaxy-map.js', 'map.js', '../lightkeeper/artefacts.js', 'topic.js',     // the galaxy Map is galaxy-layout.js and galaxy-map.js
   '../lightkeeper/topic/exam-index.js', 'exam-weights.js', 'your-exam.js', 'exams.js', 'how.js', 'places.js', '../lightkeeper/rocket-parts.js', 'about.js', 'videos.js', 'resources.js', 'practicals-data.js', 'practicals.js',
   'mind-map.js', 'flashcards.js', 'learn-radioactivity.js', 'learn-topic.js', 'learn-electricity.js', 'learn-forces.js', 'learn-waves.js', 'learn-energy.js', 'learn-matter.js', 'learn-magnetism.js', 'learn-astrophysics.js',
   'notes/radioactivity.js', 'notes/electricity.js', 'notes/forces.js', 'notes/waves.js', 'notes/energy.js', 'notes/matter.js', 'notes/magnetism.js', 'notes/astrophysics.js', 'notes/notes-page.js',

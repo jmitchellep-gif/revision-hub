@@ -43,4 +43,8 @@ body{overflow-y:auto}.app{height:auto;min-height:100vh;grid-template-rows:auto a
 /* simulations that need more height: Lift-off has a graph, readings and a game's bars; Penetration and Stopping distances have a whole scene */
 .main:has(>.rail [data-sim="lift"][aria-pressed="true"])>.stage{min-height:650px}body:is(.m-learn,.m-check) .app>.main.main:has(>.rail [data-sim="geiger"][aria-pressed="true"]){grid-template-rows:minmax(570px,1fr) auto}body:is(.m-learn,.m-check) .app>.main.main:has(>.rail [data-sim="stop"][aria-pressed="true"]){grid-template-rows:minmax(540px,1fr) auto}
 :is(.m-learn,.m-check) .main:has(>.rail [data-sim="lift"][aria-pressed="true"])>.stage{min-height:0}
+/* nothing on the page smaller than 15 px, and the two menus under the name are big enough for a finger */
+html{font-size:16px !important}#rail#rail>.tile{font-size:15px}.app>.top :is(.tool,.backstar){font-size:15px}.top .awdd>button{min-height:32px;font-size:15px;padding:2px 10px}
+#ovctl :is(.tile,.btn,select){min-height:36px;font-size:15px}#ovctl>.sel~.tiles .tile{min-height:0}#ovctl .ovbox:has([data-k="rods"]) :is(.tile,.btn){white-space:normal;line-height:1.1;min-width:0;flex:1 1 0;padding-inline:5px;gap:4px}#ovctl .ovbox:has([data-k="rods"]) .tile::before{display:none}
+.main:has(>.rail [data-sim="geiger"][aria-pressed="true"])>.stage{min-height:640px}:is(.m-learn,.m-check) .main:has(>.rail [data-sim="geiger"][aria-pressed="true"])>.stage{min-height:0}
 }

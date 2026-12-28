@@ -36,7 +36,7 @@ write(path.join(S, 'fast-a.js'), join(A)); write(path.join(S, 'fast-later.js'), 
 const RULES = '../lightkeeper/star-rules.js';
 let b = '/* ' + NOTE + ' */\nwindow.COSMOS_JOINED=true;\n' + join([LIVE, RULES]) + 'if(window.COSMOS_HUB)COSMOS_HUB.boot();\n' + join(files.slice(3).filter(f => f !== RULES)); const cut = b.length; b = b.replace(/window\.COSMOS_LATER=\[[^\]]*\]/, 'window.COSMOS_LATER=["' + v('fast-later.js') + '"]'); if (b.length === cut) throw new Error('later.js: COSMOS_LATER not found');
 write(path.join(S, 'fast-b.js'), b);
-const inline = tags.filter(t => !t[1]).map(t => t[2]).join(''), shell = read(path.join(__dirname, 'shell.html')).replace(/<!--[\s\S]*?-->/g, '').replace(/\n\s*/g, '').trim();
+const inline = tags.filter(t => !t[1]).map(t => t[2]).join(';'), shell = read(path.join(__dirname, 'shell.html')).replace(/<!--[\s\S]*?-->/g, '').replace(/\n\s*/g, '').trim();
 write(path.join(S, 'fast.html'), `<!DOCTYPE html>
 <html lang="en-GB" class="dash">
 <!-- ${NOTE} -->
@@ -75,6 +75,7 @@ write(path.join(F, 'index.html'), `<!DOCTYPE html>
 </head>
 <body>
 ${fr.match(/<nav[\s\S]*<\/main>/)[0]}
+<script>if(window.name==='cosmos-frame'){window.COSMOS_JOINED=true;document.write('<script src="../lightkeeper/live.js"><\\/script>')}</script>
 <script>window.COSMOS_QUICK={page:'student/${v('fast.html')}',css:${JSON.stringify(css(path.join(F, 'inside.css'), F)).replace(/<\//g, '<\\/')}}</script>
 <script>${js(path.join(F, 'frame.js')).replace(/<\//g, '<\\/')}</script>
 </body>

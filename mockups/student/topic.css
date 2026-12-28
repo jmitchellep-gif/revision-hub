@@ -4,6 +4,8 @@
 .tp-b{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:32px;margin:0 0 -8px -4px;padding:0 8px 0 0;border-radius:8px;font-size:16px;font-weight:700;color:var(--lt-link)}.tp-b:hover{background:var(--lt-mist)}.tp-b .ic{width:20px;height:20px}
 .m-hd{display:flex;align-items:center;gap:10px}.m-hd h1{flex:1;font-size:26px;line-height:31px;outline:0}
 .tp-res{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border-radius:9px;font-size:16px;font-weight:800;color:var(--lt-link)}.tp-res:hover{background:var(--lt-mist)}
+/* the topic's artefact, once found (story on) */
+.tp-art{flex:none;width:48px;height:48px;border-radius:10px;overflow:hidden}.tp-art img{display:block;width:48px;height:48px}.tp-art:hover{box-shadow:0 0 0 3px var(--lt-link)}
 /* how much is strong, started and not started */
 .tp-bar{display:flex;gap:3px;height:12px}.tp-bar i{border-radius:3px;border:2px solid var(--dash-quiz)}.tp-bar .tp-strong{background:var(--dash-quiz)}.tp-bar .tp-started{background:linear-gradient(var(--lt-card) 50%,var(--dash-quiz) 50%)}.tp-bar .tp-none{border-color:var(--dash-empty-line)}
 .tp-sum ul{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding-top:7px;font-size:16px;line-height:22px}.tp-sum li{display:flex;align-items:center;gap:6px;white-space:nowrap}
