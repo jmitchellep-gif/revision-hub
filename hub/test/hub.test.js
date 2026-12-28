@@ -153,9 +153,9 @@ test('exam results a student adds: kept, changed, deleted, shown to the teacher,
   for (const o of [{ got: 41 }, { of: 0 }, { of: 301 }, { got: '30' }, { got: 1.3 }, { day: day(-3) }, { day: '2026-02-30' }, { day: '2019-05-01' }, { name: '' }, { name: { a: 1 } }, { by: 'me' }, { exam: 'x' }, { topic: 9 }, { paper: '../x' }, { full: 1 }]) assert.equal(put(o), 0, JSON.stringify(o));
   put({ gone: true }); F.as(B); assert.deepEqual(mine(), []);
   const u = g.empty_(), s = { email: A, name: 'Aisha', cls: 'x', route: '4PH1' }, x = (k, d, o) => { u.added[k] = { at: 1, name: k, paper: '', topic: 0, day: day(d), got: 20, of: 40, by: 'self', full: true, gone: false, ...o }; };
-  x('self', 21); x('school', 24, { by: 'school' }); x('far', 40); x('notes', 60, { full: false }); x('short', 60, { of: 29 }); x('gone', 60, { gone: true });
-  const e = J(g.forTeacher_(s, 'Aisha', u, [], [{ id: 'E1', name: 'Mock', t: now - 20 * 86400000, got: 20, of: 25 }, { id: 'E1', name: 'Mock', t: now - 20 * 86400000, got: 5, of: 15 }]).exams);
-  assert.deepEqual(e.map(x => [x.name, x.counts]), [['Mock', true], ['self (added by the student, self-marked)', true], ['school (added by the student, marked at school)', false], ['far (added by the student, self-marked)', true], ['notes (added by the student, self-marked)', false], ['short (added by the student, self-marked)', false]]);
+  x('self', 21); x('school', 24, { by: 'school' }); x('far', 40); x('other', 20, { got: 22, by: 'school', full: false });  x('notes', 60, { full: false }); x('short', 60, { of: 29 }); x('gone', 60, { gone: true });
+  const e = J(g.forTeacher_(s, 'Aisha', u, [], [{ id: 'E1', name: 'Mock', t: now - 20 * 86400000, got: 15, of: 25 }, { id: 'E1', name: 'Mock', t: now - 20 * 86400000, got: 5, of: 15 }]).exams);
+  assert.deepEqual(e.map(x => [x.name, x.counts]), [['Mock', true], ['self (added by the student, self-marked)', true], ['school (added by the student, marked at school; not counted, as you have the same result)', false], ['far (added by the student, self-marked)', true], ['other (added by the student, marked at school)', true], ['notes (added by the student, self-marked)', false], ['short (added by the student, self-marked)', false]]);
   const old = g.empty_(); delete old.added; assert.deepEqual(J(g.start_(s, old, [], '', false, null)).added, []); assert.equal(g.forTeacher_(s, 'Aisha', old, [], []).exams.length, 0);      // a copy made before the update
 });
 test('finished lessons: star and date only, each time kept, never a result or a stage', () => {

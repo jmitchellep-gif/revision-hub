@@ -993,7 +993,7 @@ function forTeacher_(s, name, u, rows, marks) {
   function add(k, name, t, m, counts) { var e = by[k]; if (!e) exams.push(e = by[k] = { name: name, t: t, got: 0, of: 0, counts: counts }); e.got += m.got; e.of += m.of; }
   marks.forEach(function (m) { add('exam ' + m.id, m.name, m.t, m, true); });
   var own = added_(u), why = CosmosStars.added(own, exams.slice());      // against the teacher's own exams only
-  own.forEach(function (x) { add('added ' + x.id, x.name + ' (added by the student, ' + (x.by === 'school' ? 'marked at school' : 'self-marked') + ')', x.t, x, why[x.id] === ''); });
+  own.forEach(function (x) { add('added ' + x.id, x.name + ' (added by the student, ' + (x.by === 'school' ? 'marked at school' : 'self-marked') + (why[x.id] === 'teacher' ? '; not counted, as you have the same result' : '') + ')', x.t, x, why[x.id] === ''); });
   var paper2 = /-2P-/, two = s.route === '4SD0';      // Double Award: their website leaves out Paper 2P questions (mockups/student/state.js), so this does too
   var results = u.results.filter(function (r) { return !aside_(u, r); }).filter(function (r) { return !two || r.kind === 'Topic review' || !paper2.test(r.part || ''); }).map(function (r) {
     if (r.kind !== 'Topic review') return r;
