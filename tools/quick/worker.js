@@ -4,7 +4,7 @@
    - A file is kept under its name and a code made from its contents, and is checked against that code before it is kept, so old and new files are never mixed.
    - A new version is fetched behind the one in use, complete, and only then waits. frame.js switches to it: straight away if nothing has been clicked, otherwise the next time the website opens.
    - Only files listed in quick-files.json are kept, and never anything a student has done. Everything in hub/ (signing in, saving) goes to the network as always.
-   - To switch it off for everyone: add an empty file tools/quick/OFF and push. The next visit clears what was kept. */
+   - To switch it off for everyone: add an empty file tools/quick/OFF and push; GitHub does the rest. The next visit clears what was kept. */
 const NAME = 'cosmos-files', BASE = new URL('./', self.location).href, AT = BASE + 'mockups/', LIST = BASE + 'quick-files.json';
 const digest = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 12);
 const key = (f, h) => AT + f + '?v=' + h;      // the pages ask for the joined files by this same address

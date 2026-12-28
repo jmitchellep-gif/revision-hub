@@ -36,11 +36,11 @@ The quiet background is one rule at the end of `../lightkeeper/tokens.css` (copy
 
 ## Why it opens quickly
 
-- `node tools/quick/build.js` joins the ordinary files into a few small ones: `index.html` here, `student/fast*` for the dashboard, and `sw.js` with `quick-files.json` in the repo's top folder. Edit the ordinary files, never these. Run it before a push that changes the student website and commit what it changes; `node tools/quick/build.js check` says whether that is needed. Until it is run, this preview shows the dashboard as it was at the last build.
+- `node tools/quick/build.js` joins the ordinary files into a few small ones: `index.html` here, `student/fast*` for the dashboard, and `sw.js` with `quick-files.json` in the repo's top folder. Edit the ordinary files, never these. GitHub runs it after every push to main (`.github/workflows/quick-build.yml`) and commits what it changes, so pull before your next push.
 - On your own computer `index.html` opens `source.html`, so changes show at once. Add `&built` to the address to see the quick version.
 - `tools/quick/shell.html` is the outline of Home that shows before any script has arrived. Change it when Home's layout changes.
 - `sw.js` (from `tools/quick/worker.js`) keeps the site's own files on the student's computer, only for pages inside the one menu. It never keeps anything a student has done, and never touches `hub/`. A new version arrives as a complete set, and is used at once if nothing has been clicked, otherwise the next time the site opens.
-- To switch that off for everyone: add an empty file `tools/quick/OFF`, run the build and push.
+- To switch that off for everyone: add an empty file `tools/quick/OFF`, and push.
 - Targets are in `hub/test/speed.test.js`, the "One menu" rows.
 
 ## Simulations on a phone held sideways

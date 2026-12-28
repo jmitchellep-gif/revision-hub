@@ -1,5 +1,5 @@
 /* Makes the quick version of the one-menu site from the ordinary files. Run: node tools/quick/build.js   (needs esbuild: npm i --no-save esbuild@0.28.2)
-   Run it before a push that changes the student website, and commit what it changes. `node tools/quick/build.js check` only says whether that is needed. Edit the ordinary files, never these:
+   GitHub runs it after every push to main and commits what it changes (.github/workflows/quick-build.yml), so nobody has to. `node tools/quick/build.js check` says whether it is up to date. Edit the ordinary files, never these:
 
    mockups/frame/index.html        from frame/source.html, with its styles and script inside the page
    mockups/student/fast.html       from student/dashboard.html, with the styles Home needs inside the page
