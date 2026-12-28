@@ -216,11 +216,12 @@ def new_numbers(p, rec, parts):
                 return []
         ans = None
         if rec["ans"]:
-            q = dict(p, ms=v["ms"], accepted=v.get("accepted", rec["accepted"]))
+            q = dict(p, ms=v["ms"], accepted=v.get("accepted", [x for x in rec["accepted"] if not re.search(r"\d", x)]))
             ans = ans_more(q, {"v": list(v["answer"]["v"]), "u": v["answer"].get("u", ""), "by": "script"})
             ans.update({k2: x for k2, x in rec["ans"].items() if k2 not in ("v", "u", "r", "rr", "by", "checked", "pt")})   # ecf and the like
         out.append({"stem": stem, "text": text, "ms": split_points(v["ms"]), "ans": ans, "prev": pv,
-                    "accepted": v.get("accepted", rec["accepted"]), "rejected": v.get("rejected", []),
+                    # the part's own list may quote the old numbers (notes put back from the schemes): only lines with none
+                    "accepted": v.get("accepted", [x for x in rec["accepted"] if not re.search(r"\d", x)]), "rejected": v.get("rejected", []),
                     "erh": bool(v.get("er_hide"))})
     NN_USED.add(p["id"])
     return out
