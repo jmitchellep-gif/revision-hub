@@ -32,17 +32,6 @@ add("IG-PH-1P-2011-R-Q5bii", [
      "working": ["power = current × voltage", "2000 = current × 230", "current = 2000 ÷ 230", "current = 8.696 A", "current = 8.7 A (2 s.f.)"]}],
     lambda s: sf(s["P"] / 230))
 
-add("IG-PH-1P-2011-R-Q5biii", [
-    {"swap": [["48 thin metal wires", "46 thin metal wires"]], "answer": {"v": ["0.24"], "u": "A"},
-     "er_comment": "Used the idea that the wires are in parallel so the current in each is 1/46th of the total current.",
-     "ms": ["(current = 11 / 46 =) 0.24 (A) (1)"], "accepted": ["ecf from (ii)"],
-     "working": ["current in each wire = total current ÷ number of wires", "current in each wire = 11 ÷ 46", "current in each wire = 0.24 A"]},
-    {"swap": [["48 thin metal wires", "40 thin metal wires"]], "answer": {"v": ["0.22"], "u": "A"},
-     "er_comment": "Used the idea that the wires are in parallel so the current in each is 1/40th of the total current.",
-     "ms": ["(current = 8.7 / 40 =) 0.22 (A) (1)"], "accepted": ["ecf from (ii)"],
-     "working": ["current in each wire = total current ÷ number of wires", "current in each wire = 8.7 ÷ 40", "current in each wire = 0.22 A"]}],
-    lambda s: sf(sf(s["P"] / 230) / s["n"]))
-
 # Hair dryer on 230 V mains
 add("IG-PH-1P-2101-Q4cii", [
     {"swap": [["current of 9.6 A", "current of 9.3 A"]], "answer": {"v": ["2100"], "u": "W"},
@@ -108,7 +97,7 @@ add("IG-PH-1P-2306-Q7b", [
      "ms": ["substitution into given formula E = V x I x t (1)", "correct evaluation to at least 3 s.f., 7.1 x 4.1 x 0.42 = 12.2... J (1)"], "accepted": ["use of P = E/t and P = VI"],
      "working": ["work done = voltage × current × time", "work done = 7.1 × 4.1 × 0.42", "work done = 12.2 J"]},
     {"swap": [["voltage across the motor is 7.1 V", "voltage across the motor is 7.3 V"]], "answer": {"v": ["11.96"], "u": "J"},
-     "ms": ["substitution into given formula E = V x I x t (1)", "correct evaluation to at least 3 s.f., 7.3 x 3.9 x 0.42 = 11.9... J (1)"], "accepted": ["use of P = E/t and P = VI"],
+     "ms": ["substitution into given formula E = V x I x t (1)", "correct evaluation to at least 3 s.f., 7.3 x 3.9 x 0.42 = 11.96 J (1)"], "accepted": ["use of P = E/t and P = VI"],
      "working": ["work done = voltage × current × time", "work done = 7.3 × 3.9 × 0.42", "work done = 11.96 J"]}],
     lambda s: s["V"] * s["I"] * 0.42)
 
@@ -118,14 +107,12 @@ add("IG-PH-1P-2311-Q4di", [
      "ms": ["substitution into E = I x V x t (allow if 1.5 V used; allow P = VI and P = E/t) (1)", "rearrangement (1)", "evaluation (1)",
             "e.g. 150 = current x (3 x) 1.5 x 3.0 (x 60); current = 0.19 A (allow 0.185...)", "33.3..., 11.1..., 0.555... = 2 marks"], "accepted": [],
      "er_comment": "Generally answered well; most scored at least 2 marks. Common answer 0.56 A from not appreciating that there were 3 cells.",
-     "working": ["voltage of battery = 3 × 1.5 V", "voltage of battery = 4.5 V", "time = 3.0 × 60 s", "time = 180 s",
-                 "energy transferred = current × voltage × time", "150 = current × 4.5 × 180", "current = 150 ÷ (4.5 × 180)", "current = 0.19 A"]},
+     "working": ["voltage of battery = 3 × 1.5 V", "voltage of battery = 4.5 V", "time = 3.0 × 60 s", "time = 180 s", "energy transferred = current × voltage × time", "150 = current × 4.5 × 180", "current = 150 ÷ (4.5 × 180)", "current = 0.19 A"]},
     {"swap": [["transfers 120 J of energy", "transfers 100 J of energy"]], "answer": {"v": ["0.12"], "u": "A"},
      "ms": ["substitution into E = I x V x t (allow if 1.5 V used; allow P = VI and P = E/t) (1)", "rearrangement (1)", "evaluation (1)",
             "e.g. 100 = current x (3 x) 1.5 x 3.0 (x 60); current = 0.12 A (allow 0.123...)", "22.2..., 7.40..., 0.370... = 2 marks"], "accepted": [],
      "er_comment": "Generally answered well; most scored at least 2 marks. Common answer 0.37 A from not appreciating that there were 3 cells.",
-     "working": ["voltage of battery = 3 × 1.5 V", "voltage of battery = 4.5 V", "time = 3.0 × 60 s", "time = 180 s",
-                 "energy transferred = current × voltage × time", "100 = current × 4.5 × 180", "current = 100 ÷ (4.5 × 180)", "current = 0.12 A"]}],
+     "working": ["voltage of battery = 3 × 1.5 V", "voltage of battery = 4.5 V", "time = 3.0 × 60 s", "time = 180 s", "energy transferred = current × voltage × time", "100 = current × 4.5 × 180", "current = 100 ÷ (4.5 × 180)", "current = 0.12 A"]}],
     lambda s: sf(s["E"] / (3 * 1.5 * 3.0 * 60)))
 
 # Heater on 230 V mains, answer in kW (stays under the 16 A circuit breaker in (c))
@@ -248,12 +235,12 @@ add("IG-PH-2P-2206-Q3ai", [
     lambda s: s["I"] * 5.0)
 
 add("IG-PH-2P-2206-Q3bii", [
-    {"swap": CHARGER[0], "answer": {"v": ["117"], "u": "minutes"},
+    {"swap": CHARGER[0], "answer": {"v": ["117", "120"], "u": "minutes"},
      "ms": ["substitution of 1.5 A for current (1)", "correct evaluation in seconds (1)", "evaluation in minutes (1), marked independently", "e.g. 10500 = 1.5 x t; t = 7000 s = 120 minutes (117 or 116.67 allowed; 116 gets 2 marks only)"],
      "accepted": ["117", "116.67", "fractional minutes e.g. 116 2/3", "116:40"],
      "er_comment": "Candidates needed the output current (1.5 A), not the input current; the seconds to minutes conversion was unusual yet most did it correctly.",
      "working": ["charge = current × time", "10 500 = 1.5 × time", "time = 10 500 ÷ 1.5", "time = 7000 s", "time = 7000 ÷ 60 minutes", "time = 117 minutes"]},
-    {"swap": CHARGER[1], "answer": {"v": ["135"], "u": "minutes"},
+    {"swap": CHARGER[1], "answer": {"v": ["135", "130"], "u": "minutes"},
      "ms": ["substitution of 1.3 A for current (1)", "correct evaluation in seconds (1)", "evaluation in minutes (1), marked independently", "e.g. 10500 = 1.3 x t; t = 8077 s = 130 minutes (135 or 134.62 allowed; 134 gets 2 marks only)"],
      "accepted": ["135", "134.62", "fractional minutes e.g. 134 8/13", "134:37"],
      "er_comment": "Candidates needed the output current (1.3 A), not the input current; the seconds to minutes conversion was unusual yet most did it correctly.",
@@ -327,7 +314,6 @@ add("IG-PH-2P-2506-Q3d", [
 IN = {
     "IG-PH-1P-2001-Q3ciii": [{"R": 12}, {"R": 14}],
     "IG-PH-1P-2011-R-Q5bii": [{"P": 2500}, {"P": 2000}],
-    "IG-PH-1P-2011-R-Q5biii": [{"P": 2500, "n": 46}, {"P": 2000, "n": 40}],
     "IG-PH-1P-2101-Q4cii": [{"I": 9.3}, {"I": 7.8}],
     "IG-PH-1P-2111-Q2cii": [{"P": 1800}, {"P": 1200}],
     "IG-PH-1P-2201-R-Q9cii": [{"E": 3.7}, {"E": 3.2}],

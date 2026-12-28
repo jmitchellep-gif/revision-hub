@@ -49,14 +49,12 @@ add("IG-PH-1P-1906-R-Q10c", [
      "ms": ["calculation of new acceleration (5.4) (1), -1 if POT error", "substitution into a = (v - u) / t (1)", "rearrangement (1)", "evaluation (1)",
             "full marks for momentum method: recall of F = (mv - mu)/t; substitution; rearrangement; evaluation", "e.g. a = 5.4; 5.4 = 18 / t; t = 18/5.4 = 3.3 (s)"],
      "accepted": ["3.34...", "ecf from acceleration value", "previously calculated acceleration used", "negative ignored"],
-     "working": ["force = mass × acceleration", "14 000 = 2600 × acceleration", "acceleration = 14 000 ÷ 2600", "acceleration = 5.38 m/s²",
-                 "acceleration = (final velocity − initial velocity) ÷ time", "final velocity = 0, as the van comes to rest", "5.38 = 18 ÷ time", "time = 18 ÷ 5.38", "time = 3.3 s"]},
+     "working": ["force = mass × acceleration", "14 000 = 2600 × acceleration", "acceleration = 14 000 ÷ 2600", "acceleration = 5.38 m/s²", "acceleration = (final velocity − initial velocity) ÷ time", "final velocity = 0, as the van comes to rest", "5.38 = 18 ÷ time", "time = 18 ÷ 5.38", "time = 3.3 s"]},
     {"swap": [["increases to 2500 kg", "increases to 2200 kg"]], "answer": {"v": ["2.8"], "u": "s"},
      "ms": ["calculation of new acceleration (6.4) (1), -1 if POT error", "substitution into a = (v - u) / t (1)", "rearrangement (1)", "evaluation (1)",
             "full marks for momentum method: recall of F = (mv - mu)/t; substitution; rearrangement; evaluation", "e.g. a = 6.4; 6.4 = 18 / t; t = 18/6.4 = 2.8 (s)"],
      "accepted": ["2.83...", "ecf from acceleration value", "previously calculated acceleration used", "negative ignored"],
-     "working": ["force = mass × acceleration", "14 000 = 2200 × acceleration", "acceleration = 14 000 ÷ 2200", "acceleration = 6.36 m/s²",
-                 "acceleration = (final velocity − initial velocity) ÷ time", "final velocity = 0, as the van comes to rest", "6.36 = 18 ÷ time", "time = 18 ÷ 6.36", "time = 2.8 s"]}],
+     "working": ["force = mass × acceleration", "14 000 = 2200 × acceleration", "acceleration = 14 000 ÷ 2200", "acceleration = 6.36 m/s²", "acceleration = (final velocity − initial velocity) ÷ time", "final velocity = 0, as the van comes to rest", "6.36 = 18 ÷ time", "time = 18 ÷ 6.36", "time = 2.8 s"]}],
     lambda s: sf(18 / (14000 / s["m"]), 2))
 
 # Schiaparelli on Mars: g on Mars as given (3.4); change the height
@@ -70,22 +68,6 @@ add("IG-PH-1P-1906-Q8b", [
      "accepted": ["3.23, 3.225...", "GPE lost = KE gained approach"],
      "working": ["v² = u² + 2as", "v² = 0.45² + (2 × 3.4 × 1.5)", "v² = 10.4", "v = √10.4", "v = 3.2 m/s"]}],
     lambda s: sf(math.sqrt(0.45 ** 2 + 2 * 3.4 * s["h"]), 2))
-
-# Table tennis ball dropped from rest: show that
-add("IG-PH-1P-2001-R-Q5a", [
-    {"swap": [["falls 13 m", "falls 15 m"], ["about 16 m/s", "about 17 m/s"]], "answer": {"v": ["17.3"], "u": "m/s"},
-     "ms": ["substitution into given equation v^2 = u^2 + (2 x a x s); accept mgh = 1/2 mv^2 (1)", "evaluation of v^2: 0 + 2 x 10 x 15 = 300 (1)",
-            "evaluation of v to 3 sf or more: 17.3 m/s; accept g = 9.8(1) giving 17.1, 17.15 (1)"],
-     "accepted": ["mgh = 1/2 mv^2", "g = 9.8(1) m/s2 giving 17.1 or 17.15"],
-     "er_comment": "Most were successful using the supplied formula. Responses assuming average speed 17 m/s, or finding g rather than assuming 10 m/s2, scored zero.",
-     "working": ["v² = u² + 2as", "initial speed u = 0, as the ball is dropped from rest", "v² = 0² + (2 × 10 × 15)", "v² = 300", "v = √300", "v = 17.3 m/s"]},
-    {"swap": [["falls 13 m", "falls 11 m"], ["about 16 m/s", "about 15 m/s"]], "answer": {"v": ["14.8"], "u": "m/s"},
-     "ms": ["substitution into given equation v^2 = u^2 + (2 x a x s); accept mgh = 1/2 mv^2 (1)", "evaluation of v^2: 0 + 2 x 10 x 11 = 220 (1)",
-            "evaluation of v to 3 sf or more: 14.8 m/s; accept g = 9.8(1) giving 14.7, 14.69 (1)"],
-     "accepted": ["mgh = 1/2 mv^2", "g = 9.8(1) m/s2 giving 14.7 or 14.69"],
-     "er_comment": "Most were successful using the supplied formula. Responses assuming average speed 15 m/s, or finding g rather than assuming 10 m/s2, scored zero.",
-     "working": ["v² = u² + 2as", "initial speed u = 0, as the ball is dropped from rest", "v² = 0² + (2 × 10 × 11)", "v² = 220", "v = √220", "v = 14.8 m/s"]}],
-    lambda s: sf(math.sqrt(20 * s["h"]), 3))
 
 # Wire: mass in the shared stem, so (b)(i) and (b)(ii) change together (version 1: 7.5 g, version 2: 5.5 g)
 add("IG-PH-1P-2001-R-Q12bi", [
@@ -103,23 +85,13 @@ add("IG-PH-1P-2001-R-Q12bii", [
      "ms": ["resultant force is difference between weight and magnetic force (1)", "resultant force = 41 mN; allow ecf from (b)(i) (1)", "substitution in F = ma (1)", "re-arrangement (1)",
             "evaluation: 41 x 10^-3 = 7.5 x 10^-3 x a, a = 5.5 m/s2; allow 5.46(7); g = 9.81 gives 5.28; POT error 1 mark penalty (1)", "4.5(3) scores 3 max (no evidence of resultant idea)"],
      "accepted": ["5.46(7) m/s2", "5.28 m/s2 if g = 9.81"],
-     "working": ["resultant force = 75 − 34", "resultant force = 41 mN = 0.041 N", "force = mass × acceleration", "0.041 = 0.0075 × acceleration", "acceleration = 0.041 ÷ 0.0075", "acceleration = 5.5 m/s²"]},
+     "working": ["resultant force = 75 − 34", "resultant force = 41 mN", "resultant force = 0.041 N", "force = mass × acceleration", "0.041 = 0.0075 × acceleration", "acceleration = 0.041 ÷ 0.0075", "acceleration = 5.5 m/s²"]},
     {"swap": [["mass of 6.5 g", "mass of 5.5 g"]], "answer": {"v": ["3.8"], "u": "m/s²"},
      "ms": ["resultant force is difference between weight and magnetic force (1)", "resultant force = 21 mN; allow ecf from (b)(i) (1)", "substitution in F = ma (1)", "re-arrangement (1)",
             "evaluation: 21 x 10^-3 = 5.5 x 10^-3 x a, a = 3.8 m/s2; allow 3.81(8); g = 9.81 gives 3.63; POT error 1 mark penalty (1)", "6.1(8) scores 3 max (no evidence of resultant idea)"],
      "accepted": ["3.81(8) m/s2", "3.63 m/s2 if g = 9.81"],
-     "working": ["resultant force = 55 − 34", "resultant force = 21 mN = 0.021 N", "force = mass × acceleration", "0.021 = 0.0055 × acceleration", "acceleration = 0.021 ÷ 0.0055", "acceleration = 3.8 m/s²"]}],
+     "working": ["resultant force = 55 − 34", "resultant force = 21 mN", "resultant force = 0.021 N", "force = mass × acceleration", "0.021 = 0.0055 × acceleration", "acceleration = 0.021 ÷ 0.0055", "acceleration = 3.8 m/s²"]}],
     lambda s: sf((s["m"] * 10 - 34) / s["m"], 2))
-
-# Mass of the student from her weight
-add("IG-PH-1P-2001-Q4aii", [
-    {"swap": [["weight of the student is 520 N", "weight of the student is 540 N"]], "answer": {"v": ["54"], "u": "kg"},
-     "ms": ["substitution or rearrangement, e.g. 540 = mass × 10 or mass = W / g (1)", "evaluation, (mass =) 54 (kg) (1)"], "accepted": ["g = 9.8, 9.81", "55.1, 55.0, 55"],
-     "working": ["weight = mass × gravitational field strength", "540 = mass × 10", "mass = 540 ÷ 10", "mass = 54 kg"]},
-    {"swap": [["weight of the student is 520 N", "weight of the student is 480 N"]], "answer": {"v": ["48"], "u": "kg"},
-     "ms": ["substitution or rearrangement, e.g. 480 = mass × 10 or mass = W / g (1)", "evaluation, (mass =) 48 (kg) (1)"], "accepted": ["g = 9.8, 9.81", "49.0, 48.9, 49"],
-     "working": ["weight = mass × gravitational field strength", "480 = mass × 10", "mass = 480 ÷ 10", "mass = 48 kg"]}],
-    lambda s: s["W"] / 10)
 
 # Car accelerating from 26 m/s to 35 m/s
 add("IG-PH-1P-2001-Q8aii", [
@@ -165,28 +137,16 @@ add("IG-PH-1P-2101-R-Q5biii", [
      "working": ["force = mass × acceleration", "force = 0.12 × 86", "force = 10.32 N", "force = 10 N"]}],
     lambda s: sf(s["m"] * 86, 2))
 
-# Speed camera: photographs 0.25 s apart (stem, shared); change the distance
-add("IG-PH-1P-2101-Q2aii", [
-    {"swap": [["distance of 6.5 m", "distance of 7.0 m"]], "answer": {"v": ["28"], "u": "m/s"},
-     "ms": ["substitution: speed = 7.0 / 0.25 (1)", "evaluation: speed = 28 (m/s) (1)"],
-     "er_comment": "The first calculation generally yielded the correct answer of 28 m/s. Very few students got the algebra incorrect.",
-     "working": ["average speed = distance moved ÷ time taken", "average speed = 7.0 ÷ 0.25", "average speed = 28 m/s"]},
-    {"swap": [["distance of 6.5 m", "distance of 5.5 m"]], "answer": {"v": ["22"], "u": "m/s"},
-     "ms": ["substitution: speed = 5.5 / 0.25 (1)", "evaluation: speed = 22 (m/s) (1)"],
-     "er_comment": "The first calculation generally yielded the correct answer of 22 m/s. Very few students got the algebra incorrect.",
-     "working": ["average speed = distance moved ÷ time taken", "average speed = 5.5 ÷ 0.25", "average speed = 22 m/s"]}],
-    lambda s: s["d"] / 0.25)
-
 # Iron ball lifted by a magnet
 add("IG-PH-1P-2101-Q7biv", [
     {"swap": [["resultant force acting on the iron ball is 124 mN", "resultant force acting on the iron ball is 128 mN"]], "answer": {"v": ["0.0037"], "u": "kg"},
      "ms": ["calculation of weight: 165 - 128 = 37 mN (1)", "dimensionally correct substitution into weight formula: 0.037 = mass × 10 (1)", "rearrangement: mass = 0.037 / 10 (1)", "evaluation: mass = 0.0037 kg (1)"],
      "accepted": ["g = 9.8, 9.81", "ECF if incorrect weight or 165, 128, 293 used as weight", "-1 for POT error provided 10 N/kg used"],
-     "working": ["weight = 165 − 128", "weight = 37 mN = 0.037 N", "weight = mass × gravitational field strength", "0.037 = mass × 10", "mass = 0.037 ÷ 10", "mass = 0.0037 kg"]},
+     "working": ["weight = 165 − 128", "weight = 37 mN", "weight = 0.037 N", "weight = mass × gravitational field strength", "0.037 = mass × 10", "mass = 0.037 ÷ 10", "mass = 0.0037 kg"]},
     {"swap": [["magnetic force is 165 mN", "magnetic force is 170 mN"]], "answer": {"v": ["0.0046"], "u": "kg"},
      "ms": ["calculation of weight: 170 - 124 = 46 mN (1)", "dimensionally correct substitution into weight formula: 0.046 = mass × 10 (1)", "rearrangement: mass = 0.046 / 10 (1)", "evaluation: mass = 0.0046 kg (1)"],
      "accepted": ["g = 9.8, 9.81", "ECF if incorrect weight or 170, 124, 294 used as weight", "-1 for POT error provided 10 N/kg used"],
-     "working": ["weight = 170 − 124", "weight = 46 mN = 0.046 N", "weight = mass × gravitational field strength", "0.046 = mass × 10", "mass = 0.046 ÷ 10", "mass = 0.0046 kg"]}],
+     "working": ["weight = 170 − 124", "weight = 46 mN", "weight = 0.046 N", "weight = mass × gravitational field strength", "0.046 = mass × 10", "mass = 0.046 ÷ 10", "mass = 0.0046 kg"]}],
     lambda s: (s["Fm"] - s["R"]) / 1000 / 10)
 
 # Whale falling from rest (heights where g = 9.8 rounds to the same 2 s.f. answer, as in the original)
@@ -210,16 +170,6 @@ add("IG-PH-1P-2106-Q9bii", [
      "ms": ["substitution into F = ma, e.g. 16 000 = 4100 x a (1)", "rearrangement, a = 16 000 / 4100 (1)", "evaluation, (a =) 3.9 (m/s2) (1)", "-1 for POT error"], "accepted": ["3.90... (m/s2)"],
      "working": ["force = mass × acceleration", "16 000 = 4100 × acceleration", "acceleration = 16 000 ÷ 4100", "acceleration = 3.9 m/s²"]}],
     lambda s: sf(s["F"] / 4100, 2))
-
-# Weight of the mass on piston X (the mass is in this part's own stem only)
-add("IG-PH-1P-2106-Q10bi", [
-    {"swap": [["A 24 kg mass", "A 30 kg mass"], ["weight of the 24 kg mass", "weight of the 30 kg mass"]], "answer": {"v": ["300"], "u": "N"},
-     "ms": ["substitution into W = m x g, e.g. 30 x 10 (1)", "evaluation, (W =) 300 (1)", "correct unit: newtons / N (1), marked independently"], "accepted": ["g = 9.8, 9.81 giving 294, 294.3"],
-     "working": ["weight = mass × gravitational field strength", "weight = 30 × 10", "weight = 300 N"]},
-    {"swap": [["A 24 kg mass", "A 18 kg mass"], ["weight of the 24 kg mass", "weight of the 18 kg mass"]], "answer": {"v": ["180"], "u": "N"},
-     "ms": ["substitution into W = m x g, e.g. 18 x 10 (1)", "evaluation, (W =) 180 (1)", "correct unit: newtons / N (1), marked independently"], "accepted": ["g = 9.8, 9.81 giving 176.4, 176.58"],
-     "working": ["weight = mass × gravitational field strength", "weight = 18 × 10", "weight = 180 N"]}],
-    lambda s: s["m"] * 10)
 
 # Callisto and the Moon: field strengths as given; change the weight on the Moon
 add("IG-PH-1P-2111-Q8cii", [
@@ -253,16 +203,6 @@ add("IG-PH-1P-2201-Q5bii", [
      "working": ["force = mass × acceleration", "7000 = 1200 × acceleration", "acceleration = 7000 ÷ 1200", "acceleration = 5.8 m/s²"]}],
     lambda s: sf(s["F"] / 1200, 2))
 
-# Braking distance with the acceleration from (b)(ii) (6.3 m/s², unchanged); change the speed
-add("IG-PH-1P-2201-Q5biii", [
-    {"swap": [["from 21 m / s to", "from 18 m / s to"]], "answer": {"v": ["26"], "u": "m"},
-     "ms": ["substitution into $v^2 = u^2 + 2as$ (1)", "rearrangement (1)", "evaluation: 26 m (1)", "ecf answer from (ii)"], "accepted": ["25.6..."],
-     "working": ["v² = u² + 2as", "final speed v = 0, as the car stops", "0² = 18² + (2 × −6.3 × s)", "s = 18² ÷ (2 × 6.3)", "s = 26 m"]},
-    {"swap": [["from 21 m / s to", "from 23 m / s to"]], "answer": {"v": ["42"], "u": "m"},
-     "ms": ["substitution into $v^2 = u^2 + 2as$ (1)", "rearrangement (1)", "evaluation: 42 m (1)", "ecf answer from (ii)"], "accepted": ["41.8..."],
-     "working": ["v² = u² + 2as", "final speed v = 0, as the car stops", "0² = 23² + (2 × −6.3 × s)", "s = 23² ÷ (2 × 6.3)", "s = 42 m"]}],
-    lambda s: sf(s["u"] ** 2 / (2 * 7600 / 1200), 2))
-
 # Parachutist falling from rest, no air resistance
 add("IG-PH-1P-2206-R-Q12a", [
     {"swap": [["distance of 1300 m", "distance of 1500 m"]], "answer": {"v": ["170"], "u": "m/s"},
@@ -273,18 +213,6 @@ add("IG-PH-1P-2206-R-Q12a", [
      "ms": ["use of u = 0 m/s (1)", "correct substitution into v^2 = u^2 + 2aS (1)", "correct evaluation of v^2 (22000) (1)", "correct evaluation of v: 150 m/s (148.3) (1)"],
      "accepted": ["loss of GPE = gain in KE", "146.9, 146.8", "21582, 21560 for v^2"],
      "working": ["v² = u² + 2as", "initial speed u = 0, as the parachutist starts at rest", "v² = 0² + (2 × 10 × 1100)", "v² = 22 000", "v = √22 000", "v = 150 m/s"]}],
-    lambda s: sf(math.sqrt(20 * s["h"]), 2))
-
-# Drop ride released from rest
-add("IG-PH-1P-2206-Q10a", [
-    {"swap": [["fallen 18 m", "fallen 16 m"]], "answer": {"v": ["18"], "u": "m/s"},
-     "ms": ["substitution into v^2 = u^2 + 2as (or mgh = 1/2 mv^2): v^2 = 0 + (2 × 10 × 16) (1)", "rearrangement: v = √320 (1)", "evaluation: 18 (m/s) (1)"],
-     "accepted": ["g = 9.8 or 9.81", "17.7, 17.70..., 17.71..., 17.88... (m/s)", "alternative GPE lost = KE gained method"],
-     "working": ["v² = u² + 2as", "initial speed u = 0, as the car is released from rest", "v² = 0² + (2 × 10 × 16)", "v² = 320", "v = √320", "v = 18 m/s"]},
-    {"swap": [["fallen 18 m", "fallen 22 m"]], "answer": {"v": ["21"], "u": "m/s"},
-     "ms": ["substitution into v^2 = u^2 + 2as (or mgh = 1/2 mv^2): v^2 = 0 + (2 × 10 × 22) (1)", "rearrangement: v = √440 (1)", "evaluation: 21 (m/s) (1)"],
-     "accepted": ["g = 9.8 or 9.81", "20.8, 20.76..., 20.77..., 20.97... (m/s)", "alternative GPE lost = KE gained method"],
-     "working": ["v² = u² + 2as", "initial speed u = 0, as the car is released from rest", "v² = 0² + (2 × 10 × 22)", "v² = 440", "v = √440", "v = 21 m/s"]}],
     lambda s: sf(math.sqrt(20 * s["h"]), 2))
 
 # Firework: resultant force 26.4 N from (a)(i) (diagram, unchanged); change the mass
@@ -331,12 +259,12 @@ add("IG-PH-1P-2406-R-Q9ci", [
      "accepted": ["mgh = 1/2 m v^2"],
      "er_comment": "This calculation can prove challenging. Common errors: changing the final speed from 0 to 16, and subtracting 20 from 256. A clear substitution helps.",
      "working": ["v² = u² + 2as", "final speed v = 0, at the maximum height", "0² = 16² + (2 × −10 × s)", "s = 16² ÷ 20", "s = 12.8 m", "maximum height = 13 m (2 s.f.)"]},
-    {"swap": [["initial speed of 13 m/s", "initial speed of 14.5 m/s"]], "answer": {"v": ["11"], "u": "m"},
-     "ms": ["substitution into given equation v^2 = u^2 + 2as, e.g. 0^2 = 14.5^2 + (2 x -10 x s) (ignore sign; accept mgh = 1/2 mv^2) (1)", "re-arrangement e.g. height = 210.25 / 20 (1)",
-            "evaluation: height = 10.5 m (1)", "answer to 2 sig figs: 11 m (independent mark) (1)"],
+    {"swap": [["initial speed of 13 m/s", "initial speed of 15 m/s"]], "answer": {"v": ["11"], "u": "m"},
+     "ms": ["substitution into given equation v^2 = u^2 + 2as, e.g. 0^2 = 15^2 + (2 x -10 x s) (ignore sign; accept mgh = 1/2 mv^2) (1)", "re-arrangement e.g. height = 225 / 20 (1)",
+            "evaluation: height = 11.25 m (1)", "answer to 2 sig figs: 11 m (independent mark) (1)"],
      "accepted": ["mgh = 1/2 m v^2"],
-     "er_comment": "This calculation can prove challenging. Common errors: changing the final speed from 0 to 14.5, and subtracting 20 from 210.25. A clear substitution helps.",
-     "working": ["v² = u² + 2as", "final speed v = 0, at the maximum height", "0² = 14.5² + (2 × −10 × s)", "s = 14.5² ÷ 20", "s = 10.5 m", "maximum height = 11 m (2 s.f.)"]}],
+     "er_comment": "This calculation can prove challenging. Common errors: changing the final speed from 0 to 15, and subtracting 20 from 225. A clear substitution helps.",
+     "working": ["v² = u² + 2as", "final speed v = 0, at the maximum height", "0² = 15² + (2 × −10 × s)", "s = 15² ÷ 20", "s = 11.25 m", "maximum height = 11 m (2 s.f.)"]}],
     lambda s: sf(s["u"] ** 2 / 20, 2))
 
 # Weight of the load
@@ -395,12 +323,12 @@ add("IG-PH-1P-2506-Q10b", [
      "ms": ["evaluation of change in mass, 194.95 - 193.62 = 1.33 (g) (1)", "conversion of g to kg, 0.00133 (kg) (1)",
             "substitution into W = mg, e.g. 0.00133 x 10 (allow g = 9.8, 9.81; ecf from incorrect/no conversion) (1)", "(force =) 0.0133 (N) (1)"],
      "accepted": ["0.01303, 0.0130473 (N)", "ignore minus signs"],
-     "working": ["change in mass = 194.95 − 193.62", "change in mass = 1.33 g = 0.00133 kg", "force = mass × gravitational field strength", "force = 0.00133 × 10", "force = 0.0133 N"]},
+     "working": ["change in mass = 194.95 − 193.62", "change in mass = 1.33 g", "change in mass = 0.00133 kg", "force = mass × gravitational field strength", "force = 0.00133 × 10", "force = 0.0133 N"]},
     {"swap": [["193.80 g", "194.02 g"]], "answer": {"v": ["0.0093"], "u": "N"},
      "ms": ["evaluation of change in mass, 194.95 - 194.02 = 0.93 (g) (1)", "conversion of g to kg, 0.00093 (kg) (1)",
             "substitution into W = mg, e.g. 0.00093 x 10 (allow g = 9.8, 9.81; ecf from incorrect/no conversion) (1)", "(force =) 0.0093 (N) (1)"],
      "accepted": ["0.009114, 0.0091233 (N)", "ignore minus signs"],
-     "working": ["change in mass = 194.95 − 194.02", "change in mass = 0.93 g = 0.00093 kg", "force = mass × gravitational field strength", "force = 0.00093 × 10", "force = 0.0093 N"]}],
+     "working": ["change in mass = 194.95 − 194.02", "change in mass = 0.93 g", "change in mass = 0.00093 kg", "force = mass × gravitational field strength", "force = 0.00093 × 10", "force = 0.0093 N"]}],
     lambda s: (194.95 - s["r"]) / 1000 * 10)
 
 # Car at constant speed
@@ -427,61 +355,19 @@ add("IG-PH-2P-1906-Q4c", [
      "working": ["force = mass × acceleration", "2.9 = 6.6 × 10⁻²⁷ × acceleration", "acceleration = 2.9 ÷ (6.6 × 10⁻²⁷)", "acceleration = 4.4 × 10²⁶ m/s²"]}],
     lambda s: sf(s["F"] / 6.6e-27, 2))
 
-# Snooker ball: velocity 5.2 m/s in the diagram (unchanged); change the mass
-add("IG-PH-2P-1906-R-Q7aii", [
-    {"swap": [["mass of 170 g", "mass of 180 g"]], "answer": {"v": ["0.94"], "u": "kg m/s"},
-     "ms": ["substitution: 0.180 × 5.2 (1)", "evaluation: 0.94 (kg m/s) (1)"], "accepted": ["0.936"],
-     "er_comment": "Most gained full marks; weaker candidates did not convert 180 g to kg and lost a mark.",
-     "working": ["momentum = mass × velocity", "momentum = 0.180 × 5.2", "momentum = 0.94 kg m/s"]},
-    {"swap": [["mass of 170 g", "mass of 150 g"]], "answer": {"v": ["0.78"], "u": "kg m/s"},
-     "ms": ["substitution: 0.150 × 5.2 (1)", "evaluation: 0.78 (kg m/s) (1)"], "accepted": ["0.780"],
-     "er_comment": "Most gained full marks; weaker candidates did not convert 150 g to kg and lost a mark.",
-     "working": ["momentum = mass × velocity", "momentum = 0.150 × 5.2", "momentum = 0.78 kg m/s"]}],
-    lambda s: sf(s["m"] / 1000 * 5.2, 2))
-
 # Folding table: distance 0.84 m in the diagram (unchanged); change the moment
 add("IG-PH-2P-2001-R-Q2c", [
     {"swap": [["hinge is 92 N m", "hinge is 80 N m"]], "answer": {"v": ["95"], "u": "N"},
      "ms": ["substitution e.g. 80 = Fs × 0.84 (1)", "rearrangement Fs = 80 / 0.84 (1)", "evaluation Fs = 95 N (1)", "-1 for POT error; 2 marks max if incorrect distance used e.g. 0.42 m giving 190 N"],
      "accepted": ["95.2", "95.23..."],
-     "er_comment": "95.2 N was the most popular correct answer but many rounded incorrectly; using 190 N lost one mark.",
+     "er_comment": "Using 190 N lost one mark.",
      "working": ["moment = force × perpendicular distance from the pivot", "80 = force S × 0.84", "force S = 80 ÷ 0.84", "force S = 95 N"]},
     {"swap": [["hinge is 92 N m", "hinge is 75 N m"]], "answer": {"v": ["89"], "u": "N"},
      "ms": ["substitution e.g. 75 = Fs × 0.84 (1)", "rearrangement Fs = 75 / 0.84 (1)", "evaluation Fs = 89 N (1)", "-1 for POT error; 2 marks max if incorrect distance used e.g. 0.42 m giving 179 N"],
      "accepted": ["89.3", "89.28..."],
-     "er_comment": "89.3 N was the most popular correct answer but many rounded incorrectly; using 179 N lost one mark.",
+     "er_comment": "Using 179 N lost one mark.",
      "working": ["moment = force × perpendicular distance from the pivot", "75 = force S × 0.84", "force S = 75 ÷ 0.84", "force S = 89 N"]}],
     lambda s: sf(s["M"] / 0.84, 2))
-
-# Hammer: velocity 4.8 m/s from (b)(i) (unchanged); change the stopping time
-add("IG-PH-2P-2001-R-Q4bii", [
-    {"swap": [["time of 0.12 s", "time of 0.15 s"]], "answer": {"v": ["58"], "u": "N"},
-     "ms": ["substitution into F = (mv - mu)/t e.g. 1.8 × 4.8 / 0.15 (1)", "evaluation 58 N, allow 57.6, 57.96 (1)", "allow ecf from (b)(i); allow a = (v-u)/t and F = ma"],
-     "working": ["force = (mv − mu) ÷ t", "final velocity v = 0, as the hammer comes to rest", "force = (1.8 × 4.8 − 1.8 × 0) ÷ 0.15", "force = 8.64 ÷ 0.15", "force = 58 N"]},
-    {"swap": [["time of 0.12 s", "time of 0.14 s"]], "answer": {"v": ["62"], "u": "N"},
-     "ms": ["substitution into F = (mv - mu)/t e.g. 1.8 × 4.8 / 0.14 (1)", "evaluation 62 N, allow 61.7, 62.1 (1)", "allow ecf from (b)(i); allow a = (v-u)/t and F = ma"],
-     "working": ["force = (mv − mu) ÷ t", "final velocity v = 0, as the hammer comes to rest", "force = (1.8 × 4.8 − 1.8 × 0) ÷ 0.14", "force = 8.64 ÷ 0.14", "force = 62 N"]}],
-    lambda s: sf(1.8 * 4.8 / s["t"], 2))
-
-# Weight of the stone block
-add("IG-PH-2P-2011-R-Q3aiii", [
-    {"swap": [["stone block is 130 kg", "stone block is 140 kg"]], "answer": {"v": ["1400"], "u": "N"},
-     "ms": ["substitution, e.g. $140 \\times 10$ (1)", "evaluation: 1400 N (1)"], "accepted": ["g = 9.8, 9.81", "1372, 1373.4"],
-     "working": ["weight = mass × gravitational field strength", "weight = 140 × 10", "weight = 1400 N"]},
-    {"swap": [["stone block is 130 kg", "stone block is 120 kg"]], "answer": {"v": ["1200"], "u": "N"},
-     "ms": ["substitution, e.g. $120 \\times 10$ (1)", "evaluation: 1200 N (1)"], "accepted": ["g = 9.8, 9.81", "1176, 1177.2"],
-     "working": ["weight = mass × gravitational field strength", "weight = 120 × 10", "weight = 1200 N"]}],
-    lambda s: s["m"] * 10)
-
-# Metal block: distances in the diagram (unchanged); change the weight; still a "show that"
-add("IG-PH-2P-2101-R-Q2bii", [
-    {"swap": [["metal block is 0.68 N", "metal block is 0.74 N"], ["approximately 2.9 N cm", "approximately 3.2 N cm"]], "answer": {"v": ["3.182"], "u": "N cm"},
-     "ms": ["substitution: e.g. 0.74 × 4.3 (= 3.182 N cm) (1)"],
-     "working": ["moment = force × perpendicular distance from the pivot", "moment = 0.74 × 4.3", "moment = 3.182 N cm"]},
-    {"swap": [["metal block is 0.68 N", "metal block is 0.62 N"], ["approximately 2.9 N cm", "approximately 2.7 N cm"]], "answer": {"v": ["2.666"], "u": "N cm"},
-     "ms": ["substitution: e.g. 0.62 × 4.3 (= 2.666 N cm) (1)"],
-     "working": ["moment = force × perpendicular distance from the pivot", "moment = 0.62 × 4.3", "moment = 2.666 N cm"]}],
-    lambda s: s["W"] * 4.3)
 
 # Air-track gliders: glider A's momentum before (0.045, diagram) unchanged; change A's momentum after
 add("IG-PH-2P-2101-R-Q3bii", [
@@ -664,11 +550,11 @@ add("IG-PH-2P-2306-Q4d", [
     {"swap": [["mass of 0.17 kg", "mass of 0.19 kg"]], "answer": {"v": ["9.1"], "u": "m/s"},
      "ms": ["total mass = 0.60 kg (1)", "substitution of candidate's answer to part (c) (1)", "re-arrangement and correct evaluation: 9.1 m/s (1)"],
      "accepted": ["recalculation of total momentum from first principles", "velocity values 8.58, 9.08, 9.13 or 9.17 acceptable"],
-     "working": ["total mass = 0.41 + 0.19 = 0.60 kg", "momentum = mass × velocity", "5.48 = 0.60 × velocity", "velocity = 5.48 ÷ 0.60", "velocity = 9.1 m/s"]},
+     "working": ["total mass = 0.41 + 0.19", "total mass = 0.60 kg", "momentum = mass × velocity", "5.48 = 0.60 × velocity", "velocity = 5.48 ÷ 0.60", "velocity = 9.1 m/s"]},
     {"swap": [["mass of 0.17 kg", "mass of 0.21 kg"]], "answer": {"v": ["8.8"], "u": "m/s"},
      "ms": ["total mass = 0.62 kg (1)", "substitution of candidate's answer to part (c) (1)", "re-arrangement and correct evaluation: 8.8 m/s (1)"],
      "accepted": ["recalculation of total momentum from first principles", "velocity values 8.31, 8.79, 8.84 or 8.87 acceptable"],
-     "working": ["total mass = 0.41 + 0.21 = 0.62 kg", "momentum = mass × velocity", "5.48 = 0.62 × velocity", "velocity = 5.48 ÷ 0.62", "velocity = 8.8 m/s"]}],
+     "working": ["total mass = 0.41 + 0.21", "total mass = 0.62 kg", "momentum = mass × velocity", "5.48 = 0.62 × velocity", "velocity = 5.48 ÷ 0.62", "velocity = 8.8 m/s"]}],
     lambda s: sf(5.48 / (0.41 + s["m"]), 2))
 
 # Raised lower leg: distance 0.55 m in the diagram (unchanged); change the moment
@@ -706,12 +592,10 @@ add("IG-PH-2P-2311-Q6biv", [
 add("IG-PH-2P-2406-R-Q8aii", [
     {"swap": [["$1.38 \\times 10^{5}$", "$1.30 \\times 10^{5}$"]], "answer": {"v": ["6.84e-7"], "u": "s"},
      "ms": ["substitution into a = (v - u)/t (1)", "rearrangement (1)", "evaluation to 2 s.f. or more (1)", "e.g. t = 1.30 × 10^5 / 1.90 × 10^11 = 6.84 × 10^-7 s", "allow 6.8 × 10^-7 s"],
-     "working": ["acceleration = (final velocity − initial velocity) ÷ time", "initial velocity = 0, as the proton starts from rest", "1.90 × 10¹¹ = (1.30 × 10⁵ − 0) ÷ time",
-                 "time = 1.30 × 10⁵ ÷ (1.90 × 10¹¹)", "time = 6.84 × 10⁻⁷ s"]},
+     "working": ["acceleration = (final velocity − initial velocity) ÷ time", "initial velocity = 0, as the proton starts from rest", "1.90 × 10¹¹ = (1.30 × 10⁵ − 0) ÷ time", "time = 1.30 × 10⁵ ÷ (1.90 × 10¹¹)", "time = 6.84 × 10⁻⁷ s"]},
     {"swap": [["$1.90 \\times 10^{11}$", "$2.10 \\times 10^{11}$"]], "answer": {"v": ["6.57e-7"], "u": "s"},
      "ms": ["substitution into a = (v - u)/t (1)", "rearrangement (1)", "evaluation to 2 s.f. or more (1)", "e.g. t = 1.38 × 10^5 / 2.10 × 10^11 = 6.57 × 10^-7 s", "allow 6.6 or 6.5 × 10^-7 s"],
-     "working": ["acceleration = (final velocity − initial velocity) ÷ time", "initial velocity = 0, as the proton starts from rest", "2.10 × 10¹¹ = (1.38 × 10⁵ − 0) ÷ time",
-                 "time = 1.38 × 10⁵ ÷ (2.10 × 10¹¹)", "time = 6.57 × 10⁻⁷ s"]}],
+     "working": ["acceleration = (final velocity − initial velocity) ÷ time", "initial velocity = 0, as the proton starts from rest", "2.10 × 10¹¹ = (1.38 × 10⁵ − 0) ÷ time", "time = 1.38 × 10⁵ ÷ (2.10 × 10¹¹)", "time = 6.57 × 10⁻⁷ s"]}],
     lambda s: s["v"] / s["a"])
 
 # Objects A and B: momentum 39 in the shared stem (unchanged); change A's mass, then the collision time
@@ -755,47 +639,29 @@ add("IG-PH-2P-2511-Q3aii", [
      "ms": ["substitution: 120 000 = 17 000 x v (1)", "correct evaluation: 7.1 m/s (7.06) (1)"], "accepted": ["any answer that rounds to 7.1"],
      "working": ["momentum = mass × velocity", "120 000 = 17 000 × velocity", "velocity = 120 000 ÷ 17 000", "velocity = 7.1 m/s"]}],
     lambda s: sf(120000 / s["m"], 2))
-add("IG-PH-2P-2511-Q3aiii", [
-    {"swap": [["momentum of 63 000 kg m/s", "momentum of 66 000 kg m/s"]], "answer": {"v": ["8.9"], "u": "s"},
-     "ms": ["initial momentum - final momentum (1)", "substitution into F = change in momentum / time (1)", "correct evaluation: 8.9 s (1)"],
-     "accepted": ["any answer that rounds to 8.9", "20 (1 mark)", "11 (1 mark)"],
-     "er_comment": "About a third got muddled over what the change in momentum was, most of them using 120 000 kg m/s or 66 000 kg m/s.",
-     "working": ["change in momentum = 120 000 − 66 000", "change in momentum = 54 000 kg m/s", "force = change in momentum ÷ time", "6100 = 54 000 ÷ time", "time = 54 000 ÷ 6100", "time = 8.9 s"]},
-    {"swap": [["force of 6100 N", "force of 5800 N"]], "answer": {"v": ["9.8"], "u": "s"},
-     "ms": ["initial momentum - final momentum (1)", "substitution into F = change in momentum / time (1)", "correct evaluation: 9.8 s (1)"],
-     "accepted": ["any answer that rounds to 9.8", "21 (1 mark)", "11 (1 mark)"],
-     "working": ["change in momentum = 120 000 − 63 000", "change in momentum = 57 000 kg m/s", "force = change in momentum ÷ time", "5800 = 57 000 ÷ time", "time = 57 000 ÷ 5800", "time = 9.8 s"]}],
-    lambda s: sf((120000 - s["p"]) / s["F"], 2))
-
 # Independent recalculation inputs per version (read from the swapped values, not from the answers)
 IN = {
     "IG-PH-1P-1906-R-Q10bii": [{"m": 1800}, {"m": 2100}],
     "IG-PH-1P-1906-R-Q10biii": [{"u": 20}, {"u": 16}],
     "IG-PH-1P-1906-R-Q10c": [{"m": 2600}, {"m": 2200}],
     "IG-PH-1P-1906-Q8b": [{"h": 2.5}, {"h": 1.5}],
-    "IG-PH-1P-2001-R-Q5a": [{"h": 15}, {"h": 11}],
     "IG-PH-1P-2001-R-Q12bi": [{"m": 7.5}, {"m": 5.5}],
     "IG-PH-1P-2001-R-Q12bii": [{"m": 7.5}, {"m": 5.5}],
-    "IG-PH-1P-2001-Q4aii": [{"W": 540}, {"W": 480}],
     "IG-PH-1P-2001-Q8aii": [{"u": 23, "a": 1.2}, {"u": 26, "a": 1.5}],
     "IG-PH-1P-2011-R-Q3aii": [{"d": 1860, "t": 5.5}, {"d": 1900, "t": 5.6}],
     "IG-PH-1P-2011-Q7a": [{"h": 85000}, {"h": 110000}],
     "IG-PH-1P-2101-R-Q5biii": [{"m": 0.15}, {"m": 0.12}],
-    "IG-PH-1P-2101-Q2aii": [{"d": 7.0}, {"d": 5.5}],
     "IG-PH-1P-2101-Q7biv": [{"R": 128, "Fm": 165}, {"R": 124, "Fm": 170}],
     "IG-PH-1P-2106-Q9a": [{"h": 2.0}, {"h": 2.7}],
     "IG-PH-1P-2106-Q9bii": [{"F": 20000}, {"F": 16000}],
-    "IG-PH-1P-2106-Q10bi": [{"m": 30}, {"m": 18}],
     "IG-PH-1P-2111-Q8cii": [{"W": 67}, {"W": 51}],
     "IG-PH-1P-2201-Q5aii": [{"t": 0.16}, {"t": 0.18}],
     "IG-PH-1P-2201-Q5bii": [{"F": 8200}, {"F": 7000}],
-    "IG-PH-1P-2201-Q5biii": [{"u": 18}, {"u": 23}],
     "IG-PH-1P-2206-R-Q12a": [{"h": 1500}, {"h": 1100}],
-    "IG-PH-1P-2206-Q10a": [{"h": 16}, {"h": 22}],
     "IG-PH-1P-2301-R-Q10aiii": [{"m": 0.15}, {"m": 0.20}],
     "IG-PH-1P-2306-R-Q9ai": [{"F": 41000, "m": 850}, {"F": 43000, "m": 830}],
     "IG-PH-1P-2306-R-Q9aii": [{"v": 22}, {"v": 30}],
-    "IG-PH-1P-2406-R-Q9ci": [{"u": 16}, {"u": 14.5}],
+    "IG-PH-1P-2406-R-Q9ci": [{"u": 16}, {"u": 15}],
     "IG-PH-1P-2406-Q10a": [{"m": 300}, {"m": 150}],
     "IG-PH-1P-2506-R-Q1bi": [{"t": 9, "b": 20}, {"t": 7, "b": 24}],
     "IG-PH-1P-2506-R-Q6a": [{"a": 11}, {"a": 15}],
@@ -804,11 +670,7 @@ IN = {
     "IG-PH-1P-2506-Q10b": [{"r": 193.62}, {"r": 194.02}],
     "IG-PH-1P-2511-Q2a": [{"v": 16, "t": 30}, {"v": 14, "t": 40}],
     "IG-PH-2P-1906-Q4c": [{"F": 4.2}, {"F": 2.9}],
-    "IG-PH-2P-1906-R-Q7aii": [{"m": 180}, {"m": 150}],
     "IG-PH-2P-2001-R-Q2c": [{"M": 80}, {"M": 75}],
-    "IG-PH-2P-2001-R-Q4bii": [{"t": 0.15}, {"t": 0.14}],
-    "IG-PH-2P-2011-R-Q3aiii": [{"m": 140}, {"m": 120}],
-    "IG-PH-2P-2101-R-Q2bii": [{"W": 0.74}, {"W": 0.62}],
     "IG-PH-2P-2101-R-Q3bii": [{"pA": 0.017}, {"pA": 0.025}],
     "IG-PH-2P-2101-R-Q3biii": [{"t": 0.17}, {"t": 0.21}],
     "IG-PH-2P-2101-R-Q5a": [{"v": 75, "a": 3.8}, {"v": 80, "a": 4.1}],
@@ -833,7 +695,6 @@ IN = {
     "IG-PH-2P-2411-Q3biv": [{"t": 0.48}, {"t": 0.62}],
     "IG-PH-2P-2506-R-Q5bii": [{"t": 0.0070}, {"t": 0.0055}],
     "IG-PH-2P-2511-Q3aii": [{"m": 13000}, {"m": 17000}],
-    "IG-PH-2P-2511-Q3aiii": [{"p": 66000, "F": 6100}, {"p": 63000, "F": 5800}],
 }
 if __name__ == "__main__":
     bad = 0

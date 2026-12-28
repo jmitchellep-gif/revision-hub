@@ -44,27 +44,14 @@ IN["IG-PH-1P-1906-R-Q6bii"] = [{"h": 480}, {"h": 640}]
 add("IG-PH-1P-1906-Q11a", [
     {"swap": [["levels of the liquid is 3.8 cm", "levels of the liquid is 4.2 cm"]], "answer": {"v": ["5500"], "u": "Pa"},
      "ms": ["conversion of cm to m (4.2 cm = 0.042 m) (1)", "substitution into given formula: 0.042 x 1.3 x 10^4 x 10 (1)", "evaluation: 5500 Pa (1)"],
-     "accepted": ["5460 Pa", "5400, 5350, 5356, 5351 for g = 9.8/9.81"],
+     "accepted": ["5460 Pa", "5400, 5350, 5360, 5356, 5351 for g = 9.8/9.81"],
      "working": ["difference in pressure = height × density × 10", "4.2 cm = 0.042 m", "difference in pressure = 0.042 × 1.3 × 10⁴ × 10", "difference in pressure = 5500 Pa"]},
     {"swap": [["levels of the liquid is 3.8 cm", "levels of the liquid is 2.6 cm"]], "answer": {"v": ["3400"], "u": "Pa"},
      "ms": ["conversion of cm to m (2.6 cm = 0.026 m) (1)", "substitution into given formula: 0.026 x 1.3 x 10^4 x 10 (1)", "evaluation: 3400 Pa (1)"],
-     "accepted": ["3380 Pa", "3300, 3310, 3316, 3312 for g = 9.8/9.81"],
+     "accepted": ["3380 Pa", "3300, 3310, 3320, 3316, 3312 for g = 9.8/9.81"],
      "working": ["difference in pressure = height × density × 10", "2.6 cm = 0.026 m", "difference in pressure = 0.026 × 1.3 × 10⁴ × 10", "difference in pressure = 3400 Pa"]}],
     lambda s: sf(s["h"] / 100 * 1.3e4 * 10, 2))
 IN["IG-PH-1P-1906-Q11a"] = [{"h": 4.2}, {"h": 2.6}]
-
-# Trapped gas warmed at constant volume (kelvin conversion)
-add("IG-PH-1P-1906-Q11bii", [
-    {"swap": [["temperature increases to 32 °C", "temperature increases to 38 °C"]], "answer": {"v": ["1.1e5"], "u": "Pa"},
-     "ms": ["conversion of temperatures to kelvin: T1 = 289 K, T2 = 311 K (1)", "substitution (1)", "rearrangement: p2 = 9.95 x 10^4 x 311 / 289 (1)", "evaluation: 1.1 x 10^5 Pa (1)"],
-     "accepted": ["1.07 x 10^5", "107074.39..."],
-     "working": ["p₁ ÷ T₁ = p₂ ÷ T₂", "T₁ = 16 + 273", "T₁ = 289 K", "T₂ = 38 + 273", "T₂ = 311 K", "9.95 × 10⁴ ÷ 289 = p₂ ÷ 311", "p₂ = 9.95 × 10⁴ × 311 ÷ 289", "p₂ = 1.1 × 10⁵ Pa"]},
-    {"swap": [["temperature increases to 32 °C", "temperature increases to 52 °C"]], "answer": {"v": ["1.1e5"], "u": "Pa"},
-     "ms": ["conversion of temperatures to kelvin: T1 = 289 K, T2 = 325 K (1)", "substitution (1)", "rearrangement: p2 = 9.95 x 10^4 x 325 / 289 (1)", "evaluation: 1.1 x 10^5 Pa (1)"],
-     "accepted": ["1.12 x 10^5", "111894.46..."],
-     "working": ["p₁ ÷ T₁ = p₂ ÷ T₂", "T₁ = 16 + 273", "T₁ = 289 K", "T₂ = 52 + 273", "T₂ = 325 K", "9.95 × 10⁴ ÷ 289 = p₂ ÷ 325", "p₂ = 9.95 × 10⁴ × 325 ÷ 289", "p₂ = 1.1 × 10⁵ Pa"]}],
-    lambda s: sf(9.95e4 * K(s["t2"]) / K(16), 2))
-IN["IG-PH-1P-1906-Q11bii"] = [{"t2": 38}, {"t2": 52}]
 
 # Pressure difference due to the oil: total minus atmospheric
 add("IG-PH-1P-2001-R-Q2a", [
@@ -89,17 +76,6 @@ add("IG-PH-1P-2001-R-Q2c", [
      "working": ["pressure difference = height × density × g", "9000 = height × 920 × 10", "height = 9000 ÷ (920 × 10)", "height = 0.98 m"]}],
     lambda s: sf(9000 / (s["rho"] * 10), 2))
 IN["IG-PH-1P-2001-R-Q2c"] = [{"rho": 880}, {"rho": 920}]
-
-# Density of rock X to 2 s.f. (kept at 2.7 g/cm3 so that (b)(iii), quartz, still holds)
-add("IG-PH-1P-2001-R-Q8bii", [
-    {"swap": [["mass of 32 g and a volume of 12 cm", "mass of 35 g and a volume of 13 cm"]], "answer": {"v": ["2.7"], "u": "g/cm³"},
-     "ms": ["substitution (1)", "evaluation: 35/13 = 2.69... g/cm3 (1)", "answer to 2 sf: 2.7 g/cm3 (marked independently) (1)"], "accepted": [],
-     "working": ["density = mass ÷ volume", "density = 35 ÷ 13", "density = 2.69 g/cm³", "density = 2.7 g/cm³ (2 s.f.)"]},
-    {"swap": [["mass of 32 g and a volume of 12 cm", "mass of 43 g and a volume of 16 cm"]], "answer": {"v": ["2.7"], "u": "g/cm³"},
-     "ms": ["substitution (1)", "evaluation: 43/16 = 2.68... g/cm3 (1)", "answer to 2 sf: 2.7 g/cm3 (marked independently) (1)"], "accepted": [],
-     "working": ["density = mass ÷ volume", "density = 43 ÷ 16", "density = 2.69 g/cm³", "density = 2.7 g/cm³ (2 s.f.)"]}],
-    lambda s: sf(s["m"] / s["v"], 2))
-IN["IG-PH-1P-2001-R-Q8bii"] = [{"m": 35, "v": 13}, {"m": 43, "v": 16}]
 
 # Breathing model: Boyle's law, volume increases
 add("IG-PH-1P-2001-R-Q11b", [
@@ -262,7 +238,7 @@ IN["IG-PH-1P-2206-R-Q4biv"] = [{"A": 0.0019}, {"A": 0.0021}]
 add("IG-PH-1P-2206-R-Q8aii", [
     {"swap": [["mass of a hailstone is 0.94 g", "mass of a hailstone is 0.92 g"]], "answer": {"v": ["0.84"], "u": "g/cm³"},
      "ms": ["substitution into density = mass / volume (1)", "evaluation: 0.84 (0.8363...) (1)", "unit g/cm^3, independently marked (1)"],
-     "accepted": ["0.836 or 0.837", "unit matching calculation if mass converted"],
+     "accepted": ["0.836", "unit matching calculation if mass converted"],
      "working": ["density = mass ÷ volume", "density = 0.92 ÷ 1.1", "density = 0.84 g/cm³"]},
     {"swap": [["mass of a hailstone is 0.94 g", "mass of a hailstone is 0.97 g"]], "answer": {"v": ["0.88"], "u": "g/cm³"},
      "ms": ["substitution into density = mass / volume (1)", "evaluation: 0.88 (0.8818...) (1)", "unit g/cm^3, independently marked (1)"],
@@ -393,30 +369,6 @@ add("IG-PH-1P-2306-Q6c", [
     lambda s: sf(s["m"] / 13, 2))
 IN["IG-PH-1P-2306-Q6c"] = [{"m": 19}, {"m": 18}]
 
-# Gas-tap manometer: given formula
-add("IG-PH-1P-2306-Q9a", [
-    {"swap": [["two surfaces is 0.094 m", "two surfaces is 0.087 m"]], "answer": {"v": ["12000"], "u": "Pa"},
-     "ms": ["substitution into given formula, 14 000 x 10 x 0.087 (1)", "evaluation, 12 000 Pa (1)"],
-     "accepted": ["g = 9.8 or 9.81 N/kg, giving 11 900 or 11 950 Pa", "answers rounding to 12 000 Pa", "-1 for power of ten error but only if not due to omitting g"],
-     "working": ["pressure difference = density × g × height difference", "pressure difference = 14 000 × 10 × 0.087", "pressure difference = 12 000 Pa"]},
-    {"swap": [["two surfaces is 0.094 m", "two surfaces is 0.102 m"]], "answer": {"v": ["14000"], "u": "Pa"},
-     "ms": ["substitution into given formula, 14 000 x 10 x 0.102 (1)", "evaluation, 14 000 Pa (1)"],
-     "accepted": ["g = 9.8 or 9.81 N/kg, giving 14 000 or 14 010 Pa", "answers rounding to 14 000 Pa", "-1 for power of ten error but only if not due to omitting g"],
-     "working": ["pressure difference = density × g × height difference", "pressure difference = 14 000 × 10 × 0.102", "pressure difference = 14 000 Pa"]}],
-    lambda s: sf(14000 * 10 * s["h"], 2))
-IN["IG-PH-1P-2306-Q9a"] = [{"h": 0.087}, {"h": 0.102}]
-
-# Barometer trapped gas warmed at constant volume (12 kPa is used again in (a)(ii), so only the temperatures change)
-add("IG-PH-1P-2311-Q11bii", [
-    {"swap": [["from 23 $^\\circ$C to 38 $^\\circ$C", "from 23 $^\\circ$C to 45 $^\\circ$C"], ["when its temperature is 38 $^\\circ$C", "when its temperature is 45 $^\\circ$C"]], "answer": {"v": ["13"], "u": "kPa"},
-     "ms": ["conversion of both temperatures into kelvin (1)", "substitution into given equation (ecf from incorrect conversion) (1)", "rearrangement (1)", "evaluation (1)", "e.g. T1 = 296 K, T2 = 318 K; 12/296 = p2/318; p2 = 13 kPa (allow 12.9)", "23 kPa, 23.5 kPa scores 3 (no kelvin conversion)"], "accepted": [],
-     "working": ["p₁ ÷ T₁ = p₂ ÷ T₂", "T₁ = 23 + 273", "T₁ = 296 K", "T₂ = 45 + 273", "T₂ = 318 K", "12 ÷ 296 = p₂ ÷ 318", "p₂ = 12 × 318 ÷ 296", "p₂ = 13 kPa"]},
-    {"swap": [["from 23 $^\\circ$C to 38 $^\\circ$C", "from 15 $^\\circ$C to 42 $^\\circ$C"], ["temperature is 23 $^\\circ$C", "temperature is 15 $^\\circ$C"], ["when its temperature is 38 $^\\circ$C", "when its temperature is 42 $^\\circ$C"]], "answer": {"v": ["13"], "u": "kPa"},
-     "ms": ["conversion of both temperatures into kelvin (1)", "substitution into given equation (ecf from incorrect conversion) (1)", "rearrangement (1)", "evaluation (1)", "e.g. T1 = 288 K, T2 = 315 K; 12/288 = p2/315; p2 = 13 kPa (allow 13.1)", "34 kPa, 33.6 kPa scores 3 (no kelvin conversion)"], "accepted": [],
-     "working": ["p₁ ÷ T₁ = p₂ ÷ T₂", "T₁ = 15 + 273", "T₁ = 288 K", "T₂ = 42 + 273", "T₂ = 315 K", "12 ÷ 288 = p₂ ÷ 315", "p₂ = 12 × 315 ÷ 288", "p₂ = 13 kPa"]}],
-    lambda s: sf(12 * K(s["t2"]) / K(s["t1"]), 2))
-IN["IG-PH-1P-2311-Q11bii"] = [{"t1": 23, "t2": 45}, {"t1": 15, "t2": 42}]
-
 # Submarine: water pressure in kPa at a depth
 add("IG-PH-1P-2411-Q7bii", [
     {"swap": [["point 38 m below", "point 45 m below"]], "answer": {"v": ["460"], "u": "kPa"},
@@ -543,31 +495,18 @@ add("IG-PH-2P-2101-R-Q1c", [
     lambda s: sf(s["m"] * 840 * 27, 2))
 IN["IG-PH-2P-2101-R-Q1c"] = [{"m": 1.4}, {"m": 0.80}]
 
-# Hot nail in water: energy lost by nail = energy gained by water (only the nail's mass changes; (b)(i) uses the water data)
-add("IG-PH-2P-2201-Q9bii", [
-    {"swap": [["| Mass of nail in g | 4.8 |", "| Mass of nail in g | 5.0 |"]], "answer": {"v": ["1300"], "u": "°C"},
-     "ms": ["evidence that energy loss by nail = energy gain by water (1)", "rearrangement to find temperature change of nail (1)", "correct evaluation: 1300 °C (using 2898) or 1300 °C (using 3000) (1)"],
-     "accepted": ["1333.3… for 3 marks"],
-     "working": ["energy lost by nail = 2898 J (energy gained by water)", "change in thermal energy = mass × specific heat capacity × change in temperature", "2898 = 0.0050 × 450 × change in temperature", "change in temperature = 2898 ÷ (0.0050 × 450)", "change in temperature = 1300 °C"]},
-    {"swap": [["| Mass of nail in g | 4.8 |", "| Mass of nail in g | 5.4 |"]], "answer": {"v": ["1200"], "u": "°C"},
-     "ms": ["evidence that energy loss by nail = energy gain by water (1)", "rearrangement to find temperature change of nail (1)", "correct evaluation: 1200 °C (using 2898) or 1200 °C (using 3000) (1)"],
-     "accepted": ["1234.5… for 3 marks"],
-     "working": ["energy lost by nail = 2898 J (energy gained by water)", "change in thermal energy = mass × specific heat capacity × change in temperature", "2898 = 0.0054 × 450 × change in temperature", "change in temperature = 2898 ÷ (0.0054 × 450)", "change in temperature = 1200 °C"]}],
-    lambda s: sf(0.138 * 4200 * 5.0 / (s["m"] / 1000 * 450), 2))
-IN["IG-PH-2P-2201-Q9bii"] = [{"m": 5.0}, {"m": 5.4}]
-
 # Energy to heat water to 100 °C
 add("IG-PH-2P-2206-R-Q4a", [
     {"swap": [["mass of 0.45 kg", "mass of 0.60 kg"]], "answer": {"v": ["210000"], "u": "J"},
      "ms": ["temperature difference calculated e.g. 84 seen or 100 - 16 seen (1)", "substitution into given formula (1)", "correct evaluation (1)", "e.g. ΔT = 100 – 16 = 84; energy = 0.60 × 4200 × 84 = 210 000 J", "211 000 J scores 2 marks only"],
      "accepted": ["212 000 J", "211 680 J", "ECF for incorrect temperature difference in substitution"],
      "working": ["change in temperature = 100 − 16", "change in temperature = 84 °C", "change in thermal energy = mass × specific heat capacity × change in temperature", "energy = 0.60 × 4200 × 84", "energy = 210 000 J"]},
-    {"swap": [["from 16 °C to 100 °C", "from 18 °C to 100 °C"]], "answer": {"v": ["150000"], "u": "J"},
-     "ms": ["temperature difference calculated e.g. 82 seen or 100 - 18 seen (1)", "substitution into given formula (1)", "correct evaluation (1)", "e.g. ΔT = 100 – 18 = 82; energy = 0.45 × 4200 × 82 = 150 000 J", "154 000 J scores 2 marks only"],
-     "accepted": ["155 000 J", "154 980 J", "ECF for incorrect temperature difference in substitution"],
-     "working": ["change in temperature = 100 − 18", "change in temperature = 82 °C", "change in thermal energy = mass × specific heat capacity × change in temperature", "energy = 0.45 × 4200 × 82", "energy = 150 000 J"]}],
+    {"swap": [["from 16 °C to 100 °C", "from 24 °C to 100 °C"]], "answer": {"v": ["140000"], "u": "J"},
+     "ms": ["temperature difference calculated e.g. 76 seen or 100 - 24 seen (1)", "substitution into given formula (1)", "correct evaluation (1)", "e.g. ΔT = 100 – 24 = 76; energy = 0.45 × 4200 × 76 = 140 000 J", "143 000 J scores 2 marks only"],
+     "accepted": ["144 000 J", "143 640 J", "ECF for incorrect temperature difference in substitution"],
+     "working": ["change in temperature = 100 − 24", "change in temperature = 76 °C", "change in thermal energy = mass × specific heat capacity × change in temperature", "energy = 0.45 × 4200 × 76", "energy = 140 000 J"]}],
     lambda s: sf(s["m"] * 4200 * (100 - s["t"]), 2))
-IN["IG-PH-2P-2206-R-Q4a"] = [{"m": 0.60, "t": 16}, {"m": 0.45, "t": 18}]
+IN["IG-PH-2P-2206-R-Q4a"] = [{"m": 0.60, "t": 16}, {"m": 0.45, "t": 24}]
 
 # Specific heat capacity of water from the student's data (only the energy changes; the table is shared)
 add("IG-PH-2P-2206-Q7ciii", [

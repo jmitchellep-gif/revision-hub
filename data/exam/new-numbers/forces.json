@@ -281,82 +281,6 @@
    }
   ]
  },
- "IG-PH-1P-2001-R-Q5a": {
-  "versions": [
-   {
-    "swap": [
-     [
-      "falls 13 m",
-      "falls 15 m"
-     ],
-     [
-      "about 16 m/s",
-      "about 17 m/s"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "17.3"
-     ],
-     "u": "m/s"
-    },
-    "ms": [
-     "substitution into given equation v^2 = u^2 + (2 x a x s); accept mgh = 1/2 mv^2 (1)",
-     "evaluation of v^2: 0 + 2 x 10 x 15 = 300 (1)",
-     "evaluation of v to 3 sf or more: 17.3 m/s; accept g = 9.8(1) giving 17.1, 17.15 (1)"
-    ],
-    "accepted": [
-     "mgh = 1/2 mv^2",
-     "g = 9.8(1) m/s2 giving 17.1 or 17.15"
-    ],
-    "er_comment": "Most were successful using the supplied formula. Responses assuming average speed 17 m/s, or finding g rather than assuming 10 m/s2, scored zero.",
-    "working": [
-     "v² = u² + 2as",
-     "initial speed u = 0, as the ball is dropped from rest",
-     "v² = 0² + (2 × 10 × 15)",
-     "v² = 300",
-     "v = √300",
-     "v = 17.3 m/s"
-    ]
-   },
-   {
-    "swap": [
-     [
-      "falls 13 m",
-      "falls 11 m"
-     ],
-     [
-      "about 16 m/s",
-      "about 15 m/s"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "14.8"
-     ],
-     "u": "m/s"
-    },
-    "ms": [
-     "substitution into given equation v^2 = u^2 + (2 x a x s); accept mgh = 1/2 mv^2 (1)",
-     "evaluation of v^2: 0 + 2 x 10 x 11 = 220 (1)",
-     "evaluation of v to 3 sf or more: 14.8 m/s; accept g = 9.8(1) giving 14.7, 14.69 (1)"
-    ],
-    "accepted": [
-     "mgh = 1/2 mv^2",
-     "g = 9.8(1) m/s2 giving 14.7 or 14.69"
-    ],
-    "er_comment": "Most were successful using the supplied formula. Responses assuming average speed 15 m/s, or finding g rather than assuming 10 m/s2, scored zero.",
-    "working": [
-     "v² = u² + 2as",
-     "initial speed u = 0, as the ball is dropped from rest",
-     "v² = 0² + (2 × 10 × 11)",
-     "v² = 220",
-     "v = √220",
-     "v = 14.8 m/s"
-    ]
-   }
-  ]
- },
  "IG-PH-1P-2001-R-Q12bi": {
   "versions": [
    {
@@ -446,7 +370,8 @@
     ],
     "working": [
      "resultant force = 75 − 34",
-     "resultant force = 41 mN = 0.041 N",
+     "resultant force = 41 mN",
+     "resultant force = 0.041 N",
      "force = mass × acceleration",
      "0.041 = 0.0075 × acceleration",
      "acceleration = 0.041 ÷ 0.0075",
@@ -480,71 +405,12 @@
     ],
     "working": [
      "resultant force = 55 − 34",
-     "resultant force = 21 mN = 0.021 N",
+     "resultant force = 21 mN",
+     "resultant force = 0.021 N",
      "force = mass × acceleration",
      "0.021 = 0.0055 × acceleration",
      "acceleration = 0.021 ÷ 0.0055",
      "acceleration = 3.8 m/s²"
-    ]
-   }
-  ]
- },
- "IG-PH-1P-2001-Q4aii": {
-  "versions": [
-   {
-    "swap": [
-     [
-      "weight of the student is 520 N",
-      "weight of the student is 540 N"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "54"
-     ],
-     "u": "kg"
-    },
-    "ms": [
-     "substitution or rearrangement, e.g. 540 = mass × 10 or mass = W / g (1)",
-     "evaluation, (mass =) 54 (kg) (1)"
-    ],
-    "accepted": [
-     "g = 9.8, 9.81",
-     "55.1, 55.0, 55"
-    ],
-    "working": [
-     "weight = mass × gravitational field strength",
-     "540 = mass × 10",
-     "mass = 540 ÷ 10",
-     "mass = 54 kg"
-    ]
-   },
-   {
-    "swap": [
-     [
-      "weight of the student is 520 N",
-      "weight of the student is 480 N"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "48"
-     ],
-     "u": "kg"
-    },
-    "ms": [
-     "substitution or rearrangement, e.g. 480 = mass × 10 or mass = W / g (1)",
-     "evaluation, (mass =) 48 (kg) (1)"
-    ],
-    "accepted": [
-     "g = 9.8, 9.81",
-     "49.0, 48.9, 49"
-    ],
-    "working": [
-     "weight = mass × gravitational field strength",
-     "480 = mass × 10",
-     "mass = 480 ÷ 10",
-     "mass = 48 kg"
     ]
    }
   ]
@@ -802,58 +668,6 @@
    }
   ]
  },
- "IG-PH-1P-2101-Q2aii": {
-  "versions": [
-   {
-    "swap": [
-     [
-      "distance of 6.5 m",
-      "distance of 7.0 m"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "28"
-     ],
-     "u": "m/s"
-    },
-    "ms": [
-     "substitution: speed = 7.0 / 0.25 (1)",
-     "evaluation: speed = 28 (m/s) (1)"
-    ],
-    "er_comment": "The first calculation generally yielded the correct answer of 28 m/s. Very few students got the algebra incorrect.",
-    "working": [
-     "average speed = distance moved ÷ time taken",
-     "average speed = 7.0 ÷ 0.25",
-     "average speed = 28 m/s"
-    ]
-   },
-   {
-    "swap": [
-     [
-      "distance of 6.5 m",
-      "distance of 5.5 m"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "22"
-     ],
-     "u": "m/s"
-    },
-    "ms": [
-     "substitution: speed = 5.5 / 0.25 (1)",
-     "evaluation: speed = 22 (m/s) (1)"
-    ],
-    "er_comment": "The first calculation generally yielded the correct answer of 22 m/s. Very few students got the algebra incorrect.",
-    "working": [
-     "average speed = distance moved ÷ time taken",
-     "average speed = 5.5 ÷ 0.25",
-     "average speed = 22 m/s"
-    ]
-   }
-  ]
- },
  "IG-PH-1P-2101-Q7biv": {
   "versions": [
    {
@@ -882,7 +696,8 @@
     ],
     "working": [
      "weight = 165 − 128",
-     "weight = 37 mN = 0.037 N",
+     "weight = 37 mN",
+     "weight = 0.037 N",
      "weight = mass × gravitational field strength",
      "0.037 = mass × 10",
      "mass = 0.037 ÷ 10",
@@ -915,7 +730,8 @@
     ],
     "working": [
      "weight = 170 − 124",
-     "weight = 46 mN = 0.046 N",
+     "weight = 46 mN",
+     "weight = 0.046 N",
      "weight = mass × gravitational field strength",
      "0.046 = mass × 10",
      "mass = 0.046 ÷ 10",
@@ -1054,72 +870,6 @@
      "16 000 = 4100 × acceleration",
      "acceleration = 16 000 ÷ 4100",
      "acceleration = 3.9 m/s²"
-    ]
-   }
-  ]
- },
- "IG-PH-1P-2106-Q10bi": {
-  "versions": [
-   {
-    "swap": [
-     [
-      "A 24 kg mass",
-      "A 30 kg mass"
-     ],
-     [
-      "weight of the 24 kg mass",
-      "weight of the 30 kg mass"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "300"
-     ],
-     "u": "N"
-    },
-    "ms": [
-     "substitution into W = m x g, e.g. 30 x 10 (1)",
-     "evaluation, (W =) 300 (1)",
-     "correct unit: newtons / N (1), marked independently"
-    ],
-    "accepted": [
-     "g = 9.8, 9.81 giving 294, 294.3"
-    ],
-    "working": [
-     "weight = mass × gravitational field strength",
-     "weight = 30 × 10",
-     "weight = 300 N"
-    ]
-   },
-   {
-    "swap": [
-     [
-      "A 24 kg mass",
-      "A 18 kg mass"
-     ],
-     [
-      "weight of the 24 kg mass",
-      "weight of the 18 kg mass"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "180"
-     ],
-     "u": "N"
-    },
-    "ms": [
-     "substitution into W = m x g, e.g. 18 x 10 (1)",
-     "evaluation, (W =) 180 (1)",
-     "correct unit: newtons / N (1), marked independently"
-    ],
-    "accepted": [
-     "g = 9.8, 9.81 giving 176.4, 176.58"
-    ],
-    "working": [
-     "weight = mass × gravitational field strength",
-     "weight = 18 × 10",
-     "weight = 180 N"
     ]
    }
   ]
@@ -1310,70 +1060,6 @@
    }
   ]
  },
- "IG-PH-1P-2201-Q5biii": {
-  "versions": [
-   {
-    "swap": [
-     [
-      "from 21 m / s to",
-      "from 18 m / s to"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "26"
-     ],
-     "u": "m"
-    },
-    "ms": [
-     "substitution into $v^2 = u^2 + 2as$ (1)",
-     "rearrangement (1)",
-     "evaluation: 26 m (1)",
-     "ecf answer from (ii)"
-    ],
-    "accepted": [
-     "25.6..."
-    ],
-    "working": [
-     "v² = u² + 2as",
-     "final speed v = 0, as the car stops",
-     "0² = 18² + (2 × −6.3 × s)",
-     "s = 18² ÷ (2 × 6.3)",
-     "s = 26 m"
-    ]
-   },
-   {
-    "swap": [
-     [
-      "from 21 m / s to",
-      "from 23 m / s to"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "42"
-     ],
-     "u": "m"
-    },
-    "ms": [
-     "substitution into $v^2 = u^2 + 2as$ (1)",
-     "rearrangement (1)",
-     "evaluation: 42 m (1)",
-     "ecf answer from (ii)"
-    ],
-    "accepted": [
-     "41.8..."
-    ],
-    "working": [
-     "v² = u² + 2as",
-     "final speed v = 0, as the car stops",
-     "0² = 23² + (2 × −6.3 × s)",
-     "s = 23² ÷ (2 × 6.3)",
-     "s = 42 m"
-    ]
-   }
-  ]
- },
  "IG-PH-1P-2206-R-Q12a": {
   "versions": [
    {
@@ -1440,74 +1126,6 @@
      "v² = 22 000",
      "v = √22 000",
      "v = 150 m/s"
-    ]
-   }
-  ]
- },
- "IG-PH-1P-2206-Q10a": {
-  "versions": [
-   {
-    "swap": [
-     [
-      "fallen 18 m",
-      "fallen 16 m"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "18"
-     ],
-     "u": "m/s"
-    },
-    "ms": [
-     "substitution into v^2 = u^2 + 2as (or mgh = 1/2 mv^2): v^2 = 0 + (2 × 10 × 16) (1)",
-     "rearrangement: v = √320 (1)",
-     "evaluation: 18 (m/s) (1)"
-    ],
-    "accepted": [
-     "g = 9.8 or 9.81",
-     "17.7, 17.70..., 17.71..., 17.88... (m/s)",
-     "alternative GPE lost = KE gained method"
-    ],
-    "working": [
-     "v² = u² + 2as",
-     "initial speed u = 0, as the car is released from rest",
-     "v² = 0² + (2 × 10 × 16)",
-     "v² = 320",
-     "v = √320",
-     "v = 18 m/s"
-    ]
-   },
-   {
-    "swap": [
-     [
-      "fallen 18 m",
-      "fallen 22 m"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "21"
-     ],
-     "u": "m/s"
-    },
-    "ms": [
-     "substitution into v^2 = u^2 + 2as (or mgh = 1/2 mv^2): v^2 = 0 + (2 × 10 × 22) (1)",
-     "rearrangement: v = √440 (1)",
-     "evaluation: 21 (m/s) (1)"
-    ],
-    "accepted": [
-     "g = 9.8 or 9.81",
-     "20.8, 20.76..., 20.77..., 20.97... (m/s)",
-     "alternative GPE lost = KE gained method"
-    ],
-    "working": [
-     "v² = u² + 2as",
-     "initial speed u = 0, as the car is released from rest",
-     "v² = 0² + (2 × 10 × 22)",
-     "v² = 440",
-     "v = √440",
-     "v = 21 m/s"
     ]
    }
   ]
@@ -1738,7 +1356,7 @@
     "swap": [
      [
       "initial speed of 13 m/s",
-      "initial speed of 14.5 m/s"
+      "initial speed of 15 m/s"
      ]
     ],
     "answer": {
@@ -1748,21 +1366,21 @@
      "u": "m"
     },
     "ms": [
-     "substitution into given equation v^2 = u^2 + 2as, e.g. 0^2 = 14.5^2 + (2 x -10 x s) (ignore sign; accept mgh = 1/2 mv^2) (1)",
-     "re-arrangement e.g. height = 210.25 / 20 (1)",
-     "evaluation: height = 10.5 m (1)",
+     "substitution into given equation v^2 = u^2 + 2as, e.g. 0^2 = 15^2 + (2 x -10 x s) (ignore sign; accept mgh = 1/2 mv^2) (1)",
+     "re-arrangement e.g. height = 225 / 20 (1)",
+     "evaluation: height = 11.25 m (1)",
      "answer to 2 sig figs: 11 m (independent mark) (1)"
     ],
     "accepted": [
      "mgh = 1/2 m v^2"
     ],
-    "er_comment": "This calculation can prove challenging. Common errors: changing the final speed from 0 to 14.5, and subtracting 20 from 210.25. A clear substitution helps.",
+    "er_comment": "This calculation can prove challenging. Common errors: changing the final speed from 0 to 15, and subtracting 20 from 225. A clear substitution helps.",
     "working": [
      "v² = u² + 2as",
      "final speed v = 0, at the maximum height",
-     "0² = 14.5² + (2 × −10 × s)",
-     "s = 14.5² ÷ 20",
-     "s = 10.5 m",
+     "0² = 15² + (2 × −10 × s)",
+     "s = 15² ÷ 20",
+     "s = 11.25 m",
      "maximum height = 11 m (2 s.f.)"
     ]
    }
@@ -2083,7 +1701,8 @@
     ],
     "working": [
      "change in mass = 194.95 − 193.62",
-     "change in mass = 1.33 g = 0.00133 kg",
+     "change in mass = 1.33 g",
+     "change in mass = 0.00133 kg",
      "force = mass × gravitational field strength",
      "force = 0.00133 × 10",
      "force = 0.0133 N"
@@ -2114,7 +1733,8 @@
     ],
     "working": [
      "change in mass = 194.95 − 194.02",
-     "change in mass = 0.93 g = 0.00093 kg",
+     "change in mass = 0.93 g",
+     "change in mass = 0.00093 kg",
      "force = mass × gravitational field strength",
      "force = 0.00093 × 10",
      "force = 0.0093 N"
@@ -2236,64 +1856,6 @@
    }
   ]
  },
- "IG-PH-2P-1906-R-Q7aii": {
-  "versions": [
-   {
-    "swap": [
-     [
-      "mass of 170 g",
-      "mass of 180 g"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "0.94"
-     ],
-     "u": "kg m/s"
-    },
-    "ms": [
-     "substitution: 0.180 × 5.2 (1)",
-     "evaluation: 0.94 (kg m/s) (1)"
-    ],
-    "accepted": [
-     "0.936"
-    ],
-    "er_comment": "Most gained full marks; weaker candidates did not convert 180 g to kg and lost a mark.",
-    "working": [
-     "momentum = mass × velocity",
-     "momentum = 0.180 × 5.2",
-     "momentum = 0.94 kg m/s"
-    ]
-   },
-   {
-    "swap": [
-     [
-      "mass of 170 g",
-      "mass of 150 g"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "0.78"
-     ],
-     "u": "kg m/s"
-    },
-    "ms": [
-     "substitution: 0.150 × 5.2 (1)",
-     "evaluation: 0.78 (kg m/s) (1)"
-    ],
-    "accepted": [
-     "0.780"
-    ],
-    "er_comment": "Most gained full marks; weaker candidates did not convert 150 g to kg and lost a mark.",
-    "working": [
-     "momentum = mass × velocity",
-     "momentum = 0.150 × 5.2",
-     "momentum = 0.78 kg m/s"
-    ]
-   }
-  ]
- },
  "IG-PH-2P-2001-R-Q2c": {
   "versions": [
    {
@@ -2319,7 +1881,7 @@
      "95.2",
      "95.23..."
     ],
-    "er_comment": "95.2 N was the most popular correct answer but many rounded incorrectly; using 190 N lost one mark.",
+    "er_comment": "Using 190 N lost one mark.",
     "working": [
      "moment = force × perpendicular distance from the pivot",
      "80 = force S × 0.84",
@@ -2350,182 +1912,12 @@
      "89.3",
      "89.28..."
     ],
-    "er_comment": "89.3 N was the most popular correct answer but many rounded incorrectly; using 179 N lost one mark.",
+    "er_comment": "Using 179 N lost one mark.",
     "working": [
      "moment = force × perpendicular distance from the pivot",
      "75 = force S × 0.84",
      "force S = 75 ÷ 0.84",
      "force S = 89 N"
-    ]
-   }
-  ]
- },
- "IG-PH-2P-2001-R-Q4bii": {
-  "versions": [
-   {
-    "swap": [
-     [
-      "time of 0.12 s",
-      "time of 0.15 s"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "58"
-     ],
-     "u": "N"
-    },
-    "ms": [
-     "substitution into F = (mv - mu)/t e.g. 1.8 × 4.8 / 0.15 (1)",
-     "evaluation 58 N, allow 57.6, 57.96 (1)",
-     "allow ecf from (b)(i); allow a = (v-u)/t and F = ma"
-    ],
-    "working": [
-     "force = (mv − mu) ÷ t",
-     "final velocity v = 0, as the hammer comes to rest",
-     "force = (1.8 × 4.8 − 1.8 × 0) ÷ 0.15",
-     "force = 8.64 ÷ 0.15",
-     "force = 58 N"
-    ]
-   },
-   {
-    "swap": [
-     [
-      "time of 0.12 s",
-      "time of 0.14 s"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "62"
-     ],
-     "u": "N"
-    },
-    "ms": [
-     "substitution into F = (mv - mu)/t e.g. 1.8 × 4.8 / 0.14 (1)",
-     "evaluation 62 N, allow 61.7, 62.1 (1)",
-     "allow ecf from (b)(i); allow a = (v-u)/t and F = ma"
-    ],
-    "working": [
-     "force = (mv − mu) ÷ t",
-     "final velocity v = 0, as the hammer comes to rest",
-     "force = (1.8 × 4.8 − 1.8 × 0) ÷ 0.14",
-     "force = 8.64 ÷ 0.14",
-     "force = 62 N"
-    ]
-   }
-  ]
- },
- "IG-PH-2P-2011-R-Q3aiii": {
-  "versions": [
-   {
-    "swap": [
-     [
-      "stone block is 130 kg",
-      "stone block is 140 kg"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "1400"
-     ],
-     "u": "N"
-    },
-    "ms": [
-     "substitution, e.g. $140 \\times 10$ (1)",
-     "evaluation: 1400 N (1)"
-    ],
-    "accepted": [
-     "g = 9.8, 9.81",
-     "1372, 1373.4"
-    ],
-    "working": [
-     "weight = mass × gravitational field strength",
-     "weight = 140 × 10",
-     "weight = 1400 N"
-    ]
-   },
-   {
-    "swap": [
-     [
-      "stone block is 130 kg",
-      "stone block is 120 kg"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "1200"
-     ],
-     "u": "N"
-    },
-    "ms": [
-     "substitution, e.g. $120 \\times 10$ (1)",
-     "evaluation: 1200 N (1)"
-    ],
-    "accepted": [
-     "g = 9.8, 9.81",
-     "1176, 1177.2"
-    ],
-    "working": [
-     "weight = mass × gravitational field strength",
-     "weight = 120 × 10",
-     "weight = 1200 N"
-    ]
-   }
-  ]
- },
- "IG-PH-2P-2101-R-Q2bii": {
-  "versions": [
-   {
-    "swap": [
-     [
-      "metal block is 0.68 N",
-      "metal block is 0.74 N"
-     ],
-     [
-      "approximately 2.9 N cm",
-      "approximately 3.2 N cm"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "3.182"
-     ],
-     "u": "N cm"
-    },
-    "ms": [
-     "substitution: e.g. 0.74 × 4.3 (= 3.182 N cm) (1)"
-    ],
-    "working": [
-     "moment = force × perpendicular distance from the pivot",
-     "moment = 0.74 × 4.3",
-     "moment = 3.182 N cm"
-    ]
-   },
-   {
-    "swap": [
-     [
-      "metal block is 0.68 N",
-      "metal block is 0.62 N"
-     ],
-     [
-      "approximately 2.9 N cm",
-      "approximately 2.7 N cm"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "2.666"
-     ],
-     "u": "N cm"
-    },
-    "ms": [
-     "substitution: e.g. 0.62 × 4.3 (= 2.666 N cm) (1)"
-    ],
-    "working": [
-     "moment = force × perpendicular distance from the pivot",
-     "moment = 0.62 × 4.3",
-     "moment = 2.666 N cm"
     ]
    }
   ]
@@ -3494,7 +2886,8 @@
      "velocity values 8.58, 9.08, 9.13 or 9.17 acceptable"
     ],
     "working": [
-     "total mass = 0.41 + 0.19 = 0.60 kg",
+     "total mass = 0.41 + 0.19",
+     "total mass = 0.60 kg",
      "momentum = mass × velocity",
      "5.48 = 0.60 × velocity",
      "velocity = 5.48 ÷ 0.60",
@@ -3524,7 +2917,8 @@
      "velocity values 8.31, 8.79, 8.84 or 8.87 acceptable"
     ],
     "working": [
-     "total mass = 0.41 + 0.21 = 0.62 kg",
+     "total mass = 0.41 + 0.21",
+     "total mass = 0.62 kg",
      "momentum = mass × velocity",
      "5.48 = 0.62 × velocity",
      "velocity = 5.48 ÷ 0.62",
@@ -4007,75 +3401,6 @@
      "120 000 = 17 000 × velocity",
      "velocity = 120 000 ÷ 17 000",
      "velocity = 7.1 m/s"
-    ]
-   }
-  ]
- },
- "IG-PH-2P-2511-Q3aiii": {
-  "versions": [
-   {
-    "swap": [
-     [
-      "momentum of 63 000 kg m/s",
-      "momentum of 66 000 kg m/s"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "8.9"
-     ],
-     "u": "s"
-    },
-    "ms": [
-     "initial momentum - final momentum (1)",
-     "substitution into F = change in momentum / time (1)",
-     "correct evaluation: 8.9 s (1)"
-    ],
-    "accepted": [
-     "any answer that rounds to 8.9",
-     "20 (1 mark)",
-     "11 (1 mark)"
-    ],
-    "er_comment": "About a third got muddled over what the change in momentum was, most of them using 120 000 kg m/s or 66 000 kg m/s.",
-    "working": [
-     "change in momentum = 120 000 − 66 000",
-     "change in momentum = 54 000 kg m/s",
-     "force = change in momentum ÷ time",
-     "6100 = 54 000 ÷ time",
-     "time = 54 000 ÷ 6100",
-     "time = 8.9 s"
-    ]
-   },
-   {
-    "swap": [
-     [
-      "force of 6100 N",
-      "force of 5800 N"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "9.8"
-     ],
-     "u": "s"
-    },
-    "ms": [
-     "initial momentum - final momentum (1)",
-     "substitution into F = change in momentum / time (1)",
-     "correct evaluation: 9.8 s (1)"
-    ],
-    "accepted": [
-     "any answer that rounds to 9.8",
-     "21 (1 mark)",
-     "11 (1 mark)"
-    ],
-    "working": [
-     "change in momentum = 120 000 − 63 000",
-     "change in momentum = 57 000 kg m/s",
-     "force = change in momentum ÷ time",
-     "5800 = 57 000 ÷ time",
-     "time = 57 000 ÷ 5800",
-     "time = 9.8 s"
     ]
    }
   ]

@@ -21,7 +21,7 @@ add("IG-PH-1P-1906-R-Q9biii", [
      "working": ["sin c = 1 ÷ n", "sin c = 1 ÷ 1.5", "c = sin⁻¹(1 ÷ 1.5)", "c = 41.8 degrees", "c = 42 degrees"]},
     {"swap": [["refractive index of 1.6", "refractive index of 1.8"]], "answer": {"v": ["34"], "u": "degrees"},
      "ms": ["substitution into sin c = 1/n (1)", "rearrangement (1)", "evaluation (1)", "e.g. sin c = 1/1.8; c = sin^-1 (1/1.8); c = 34 degrees"],
-     "accepted": ["33.75...", "intermediate rounding (condone)"],
+     "accepted": ["33.749...", "intermediate rounding (condone)"],
      "working": ["sin c = 1 ÷ n", "sin c = 1 ÷ 1.8", "c = sin⁻¹(1 ÷ 1.8)", "c = 33.7 degrees", "c = 34 degrees"]}],
     crit)
 
@@ -45,7 +45,7 @@ add("IG-PH-1P-2001-Q10aiv", [
      "working": ["sin c = 1 ÷ n", "sin c = 1 ÷ 1.5", "c = sin⁻¹(1 ÷ 1.5)", "c = 41.8°", "c = 42°"]},
     {"swap": [["in this prism is 1.6", "in this prism is 1.8"]], "answer": {"v": ["34"], "u": "°"},
      "ms": ["substitution, sin(c) = 1/1.8 (1)", "rearrangement, (c =) sin-1(0.556) (1)", "evaluation, (c =) 34 (°) (1)"],
-     "accepted": ["33.75..."],
+     "accepted": ["33.749..."],
      "working": ["sin c = 1 ÷ n", "sin c = 1 ÷ 1.8", "c = sin⁻¹(1 ÷ 1.8)", "c = 33.7°", "c = 34°"]}],
     crit)
 
@@ -101,39 +101,17 @@ add("IG-PH-1P-2201-R-Q8aii", [
      "working": ["speed = distance ÷ time", "1500 = distance ÷ 0.047", "distance = 1500 × 0.047", "distance = 70.5 m (there and back)", "distance to fish = 70.5 ÷ 2", "distance to fish = 35 m"]}],
     lambda s: sf(1500 * s["t"] / 2, 2))
 
-# Wi-Fi wavelength, 5.2 GHz -> 0.058 m (5.5 and 5.8 GHz are also in the 5 GHz Wi-Fi band)
-add("IG-PH-1P-2201-Q3bii", [
-    {"swap": [["$5.2 \\times 10^{9}$ Hz", "$5.8 \\times 10^{9}$ Hz"]], "answer": {"v": ["0.052"], "u": "m"},
-     "ms": ["substitution OR rearrangement: $3.0 \\times 10^{8} = 5.8 \\times 10^{9} \\times \\lambda$ OR $\\lambda = v/f$ (1)", "evaluation: 0.052 m (1)", "-1 for power of ten error"],
-     "accepted": ["0.05", "0.0517..."],
-     "working": ["wave speed = frequency × wavelength", "3.0 × 10⁸ = 5.8 × 10⁹ × wavelength", "wavelength = 3.0 × 10⁸ ÷ (5.8 × 10⁹)", "wavelength = 0.052 m"]},
-    {"swap": [["$5.2 \\times 10^{9}$ Hz", "$5.5 \\times 10^{9}$ Hz"]], "answer": {"v": ["0.055"], "u": "m"},
-     "ms": ["substitution OR rearrangement: $3.0 \\times 10^{8} = 5.5 \\times 10^{9} \\times \\lambda$ OR $\\lambda = v/f$ (1)", "evaluation: 0.055 m (1)", "-1 for power of ten error"],
-     "accepted": ["0.05", "0.0545..."],
-     "working": ["wave speed = frequency × wavelength", "3.0 × 10⁸ = 5.5 × 10⁹ × wavelength", "wavelength = 3.0 × 10⁸ ÷ (5.5 × 10⁹)", "wavelength = 0.055 m"]}],
-    lambda s: sf(3.0e8 / s["f"], 2))
-
 # Ultrasonic echo to a wall 2.35 m away at 345 m/s (345 m/s is shared with (b)(ii), so only the distance changes)
 add("IG-PH-1P-2206-Q3biii", [
     {"swap": [["wall is 2.35 m", "wall is 2.60 m"]], "answer": {"v": ["0.0151"], "u": "s"},
      "ms": ["use of speed = distance/time seen or implied (1)", "factor of 2 seen (distance should be doubled) (1)", "substitution: 345 = 5.20 ÷ time (1)", "evaluation: time = 0.0151 (s) (1)", "0.008, 0.0075... scores 3 marks (no factor of 2 used)"],
      "accepted": ["any rearrangement or symbols; d, s, x for distance; v for speed", "0.02, 0.015, 0.01507... (s)"],
-     "working": ["speed = distance ÷ time", "distance = 2 × 2.60 = 5.20 m (there and back)", "345 = 5.20 ÷ time", "time = 5.20 ÷ 345", "time = 0.0151 s"]},
+     "working": ["speed = distance ÷ time", "distance = 2 × 2.60", "distance = 5.20 m (there and back)", "345 = 5.20 ÷ time", "time = 5.20 ÷ 345", "time = 0.0151 s"]},
     {"swap": [["wall is 2.35 m", "wall is 2.15 m"]], "answer": {"v": ["0.0125"], "u": "s"},
      "ms": ["use of speed = distance/time seen or implied (1)", "factor of 2 seen (distance should be doubled) (1)", "substitution: 345 = 4.30 ÷ time (1)", "evaluation: time = 0.0125 (s) (1)", "0.006, 0.0062... scores 3 marks (no factor of 2 used)"],
      "accepted": ["any rearrangement or symbols; d, s, x for distance; v for speed", "0.01, 0.012, 0.01246... (s)"],
-     "working": ["speed = distance ÷ time", "distance = 2 × 2.15 = 4.30 m (there and back)", "345 = 4.30 ÷ time", "time = 4.30 ÷ 345", "time = 0.0125 s"]}],
+     "working": ["speed = distance ÷ time", "distance = 2 × 2.15", "distance = 4.30 m (there and back)", "345 = 4.30 ÷ time", "time = 4.30 ÷ 345", "time = 0.0125 s"]}],
     lambda s: sf(2 * s["d"] / 345, 3))
-
-# Critical angle of a block, n = 1.52 -> 41 degrees
-add("IG-PH-1P-2301-R-Q7bi", [
-    {"swap": [["block is 1.52", "block is 1.48"]], "answer": {"v": ["43"], "u": "degrees"},
-     "ms": ["use of formula sin c = 1/n (1)", "substitution (1)", "correct evaluation: 43 degrees (1)", "e.g. sin c = 1/1.48; c = 42.5 degrees"],
-     "working": ["sin c = 1 ÷ n", "sin c = 1 ÷ 1.48", "c = sin⁻¹(1 ÷ 1.48)", "c = 42.5 degrees", "c = 43 degrees"]},
-    {"swap": [["block is 1.52", "block is 1.58"]], "answer": {"v": ["39"], "u": "degrees"},
-     "ms": ["use of formula sin c = 1/n (1)", "substitution (1)", "correct evaluation: 39 degrees (1)", "e.g. sin c = 1/1.58; c = 39.3 degrees"],
-     "working": ["sin c = 1 ÷ n", "sin c = 1 ÷ 1.58", "c = sin⁻¹(1 ÷ 1.58)", "c = 39.3 degrees", "c = 39 degrees"]}],
-    crit)
 
 # Microwave frequency from a wavelength of 2.7 cm
 add("IG-PH-1P-2301-Q9bii", [
@@ -151,11 +129,11 @@ add("IG-PH-1P-2301-Q9bii", [
 add("IG-PH-1P-2306-Q4aii", [
     {"swap": [["frequency of 170 MHz", "frequency of 140 MHz"]], "answer": {"v": ["2.1"], "u": "m"},
      "ms": ["substitution, 3.0 x 10^8 = 140 (x 10^6) x wavelength (1)", "rearrangement, wavelength = v/f (1)", "evaluation, wavelength = 2.1 m (1)"],
-     "accepted": ["2.14(3...) m", "-1 for power of ten error from not converting units or converting incorrectly"],
+     "accepted": ["2.14(2...) m", "-1 for power of ten error from not converting units or converting incorrectly"],
      "working": ["wave speed = frequency × wavelength", "3.0 × 10⁸ = 140 × 10⁶ × wavelength", "wavelength = 3.0 × 10⁸ ÷ (140 × 10⁶)", "wavelength = 2.1 m"]},
     {"swap": [["frequency of 170 MHz", "frequency of 190 MHz"]], "answer": {"v": ["1.6"], "u": "m"},
      "ms": ["substitution, 3.0 x 10^8 = 190 (x 10^6) x wavelength (1)", "rearrangement, wavelength = v/f (1)", "evaluation, wavelength = 1.6 m (1)"],
-     "accepted": ["1.57(9...) m", "-1 for power of ten error from not converting units or converting incorrectly"],
+     "accepted": ["1.57(8...) m", "-1 for power of ten error from not converting units or converting incorrectly"],
      "working": ["wave speed = frequency × wavelength", "3.0 × 10⁸ = 190 × 10⁶ × wavelength", "wavelength = 3.0 × 10⁸ ÷ (190 × 10⁶)", "wavelength = 1.6 m"]}],
     lambda s: sf(3.0e8 / (s["f"] * 1e6), 2))
 
@@ -252,18 +230,6 @@ add("IG-PH-2P-2011-Q5a", [
      "working": ["distance = average speed × time", "distance = 3.0 × 10⁵ × 2.3 × 10⁻³", "distance = 690 km (there and back)", "distance to aeroplane = 690 ÷ 2", "distance to aeroplane = 345 km"]}],
     lambda s: 3.0e5 * s["t"] / 2)
 
-# Mean of five echo times, to 2 s.f.
-add("IG-PH-2P-2106-Q2b", [
-    {"swap": [["| 0.50 | 0.62 | 0.52 | 0.58 | 0.55 |", "| 0.50 | 0.62 | 0.52 | 0.58 | 0.57 |"]], "answer": {"v": ["0.56"], "u": "s"},
-     "ms": ["0.558 (1)", "any answer given to 2 sf (1) (mark independently)"],
-     "accepted": ["correct answer = 0.56 (s)"],
-     "working": ["mean = (0.50 + 0.62 + 0.52 + 0.58 + 0.57) ÷ 5", "mean = 2.79 ÷ 5", "mean = 0.558", "mean = 0.56 s (2 s.f.)"]},
-    {"swap": [["| 0.50 | 0.62 | 0.52 | 0.58 | 0.55 |", "| 0.50 | 0.60 | 0.52 | 0.58 | 0.53 |"]], "answer": {"v": ["0.55"], "u": "s"},
-     "ms": ["0.546 (1)", "any answer given to 2 sf (1) (mark independently)"],
-     "accepted": ["correct answer = 0.55 (s)"],
-     "working": ["mean = (0.50 + 0.60 + 0.52 + 0.58 + 0.53) ÷ 5", "mean = 2.73 ÷ 5", "mean = 0.546", "mean = 0.55 s (2 s.f.)"]}],
-    lambda s: sf(sum(s["vals"]) / 5, 2))
-
 # Mean angle of refraction leaving out the anomaly
 add("IG-PH-2P-2206-R-Q6aii", [
     {"swap": [["| 22 | 23 | 67 |", "| 21 | 22 | 67 |"]], "answer": {"v": ["22"], "u": "degrees"},
@@ -284,7 +250,7 @@ add("IG-PH-2P-2206-R-Q6biii", [
      "working": ["sin c = 1 ÷ n", "sin c = 1 ÷ 1.6", "c = sin⁻¹(1 ÷ 1.6)", "c = 38.7 degrees", "c = 39 degrees"]},
     {"swap": [["material is 1.7", "material is 1.8"]], "answer": {"v": ["34"], "u": "degrees"},
      "ms": ["substitution and rearrangement (1)", "evaluation (1)", "e.g. c = sin^-1(1/1.8) = sin^-1(0.556…); critical angle = 34 degrees"],
-     "accepted": ["33.75… degrees"],
+     "accepted": ["33.749… degrees"],
      "working": ["sin c = 1 ÷ n", "sin c = 1 ÷ 1.8", "c = sin⁻¹(1 ÷ 1.8)", "c = 33.7 degrees", "c = 34 degrees"]}],
     crit)
 
@@ -305,11 +271,11 @@ add("IG-PH-2P-2411-Q8b", [
     {"swap": [["time of 0.35 seconds", "time of 0.38 seconds"]], "answer": {"v": ["340"], "u": "m/s"},
      "ms": ["use of average speed = distance ÷ time taken (1)", "substitution (1)", "evaluation: speed = 130 ÷ 0.38 = 342.1... ; 340 m/s (1)", "first two marks scored for the calculation without doubling"],
      "accepted": ["answer rounding to 170 m/s for 2 marks (use of 65 m)", "answer rounding to 340 m/s for 3 marks"],
-     "working": ["average speed = distance moved ÷ time taken", "distance moved = 2 × 65 = 130 m (there and back)", "average speed = 130 ÷ 0.38", "average speed = 342.1 m/s", "speed of sound = 340 m/s"]},
+     "working": ["average speed = distance moved ÷ time taken", "distance moved = 2 × 65", "distance moved = 130 m (there and back)", "average speed = 130 ÷ 0.38", "average speed = 342.1 m/s", "speed of sound = 340 m/s"]},
     {"swap": [["time of 0.35 seconds", "time of 0.37 seconds"]], "answer": {"v": ["350"], "u": "m/s"},
-     "ms": ["use of average speed = distance ÷ time taken (1)", "substitution (1)", "evaluation: speed = 130 ÷ 0.37 = 351.4... ; 350 m/s (1)", "first two marks scored for the calculation without doubling"],
+     "ms": ["use of average speed = distance ÷ time taken (1)", "substitution (1)", "evaluation: speed = 130 ÷ 0.37 = 351.35... ; 350 m/s (1)", "first two marks scored for the calculation without doubling"],
      "accepted": ["answer rounding to 180 m/s for 2 marks (use of 65 m)", "answer rounding to 350 m/s for 3 marks"],
-     "working": ["average speed = distance moved ÷ time taken", "distance moved = 2 × 65 = 130 m (there and back)", "average speed = 130 ÷ 0.37", "average speed = 351.4 m/s", "speed of sound = 350 m/s"]}],
+     "working": ["average speed = distance moved ÷ time taken", "distance moved = 2 × 65", "distance moved = 130 m (there and back)", "average speed = 130 ÷ 0.37", "average speed = 351.35 m/s", "speed of sound = 350 m/s"]}],
     lambda s: sf(130 / s["t"], 2))
 
 # Independent recalculation inputs per version (read from the swapped values, not from the answers)
@@ -321,9 +287,7 @@ IN = {
     "IG-PH-1P-2011-Q9bii": [{"f": 97}, {"f": 88}],
     "IG-PH-1P-2201-R-Q2cii": [{"f": 3.6e19}, {"f": 2.2e19}],
     "IG-PH-1P-2201-R-Q8aii": [{"t": 0.041}, {"t": 0.047}],
-    "IG-PH-1P-2201-Q3bii": [{"f": 5.8e9}, {"f": 5.5e9}],
     "IG-PH-1P-2206-Q3biii": [{"d": 2.60}, {"d": 2.15}],
-    "IG-PH-1P-2301-R-Q7bi": [{"n": 1.48}, {"n": 1.58}],
     "IG-PH-1P-2301-Q9bii": [{"l": 0.033}, {"l": 0.022}],
     "IG-PH-1P-2306-Q4aii": [{"f": 140}, {"f": 190}],
     "IG-PH-1P-2406-Q3c": [{"d": 1.2}, {"d": 1.8}],
@@ -334,7 +298,6 @@ IN = {
     "IG-PH-2P-2011-R-Q2b": [{"f": 1.50e18}, {"f": 1.20e18}],
     "IG-PH-2P-2011-R-Q4bii": [{"vals": [59.8, 61.5, 58.9]}, {"vals": [59.8, 61.2, 58.6]}],
     "IG-PH-2P-2011-Q5a": [{"t": 2.1e-3}, {"t": 2.3e-3}],
-    "IG-PH-2P-2106-Q2b": [{"vals": [0.50, 0.62, 0.52, 0.58, 0.57]}, {"vals": [0.50, 0.60, 0.52, 0.58, 0.53]}],
     "IG-PH-2P-2206-R-Q6aii": [{"vals": [21, 22]}, {"vals": [23, 24]}],
     "IG-PH-2P-2206-R-Q6biii": [{"n": 1.6}, {"n": 1.8}],
     "IG-PH-2P-2301-R-Q2cii": [{"l": 12}, {"l": 20}],

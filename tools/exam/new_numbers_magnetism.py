@@ -42,14 +42,12 @@ add("IG-PH-2P-2011-Q8ci", [
      "ms": ["substitution into correct turns ratio equation (1)", "rearrangement to find Vs (1)", "substitution into VpIp = VsIs (ecf from incorrect Vs) (1)", "rearrangement to give Is (1)", "evaluation: 55 (A) (1)",
             "e.g. 230 / Vs = 20 / 4; Vs = 46 V; 230 x 11 = 46 x Is"], "accepted": [],
      "er_comment": "Another challenging multi-stage calculation. A large fraction obtained Vs = 46 V but could go no further; the power equation was required and an incorrect Vs could still earn credit.",
-     "working": ["input voltage ÷ output voltage = turns on input coil ÷ turns on output coil", "230 ÷ output voltage = 20 ÷ 4", "output voltage = 230 × 4 ÷ 20", "output voltage = 46 V",
-                 "input voltage × input current = output voltage × output current", "230 × 11 = 46 × output current", "output current = 230 × 11 ÷ 46", "output current = 55 A"]},
+     "working": ["input voltage ÷ output voltage = turns on input coil ÷ turns on output coil", "230 ÷ output voltage = 20 ÷ 4", "output voltage = 230 × 4 ÷ 20", "output voltage = 46 V", "input voltage × input current = output voltage × output current", "230 × 11 = 46 × output current", "output current = 230 × 11 ÷ 46", "output current = 55 A"]},
     {"swap": [["| number of turns on output coil | 4 |", "| number of turns on output coil | 8 |"]], "answer": {"v": ["22"], "u": "A"},
      "ms": ["substitution into correct turns ratio equation (1)", "rearrangement to find Vs (1)", "substitution into VpIp = VsIs (ecf from incorrect Vs) (1)", "rearrangement to give Is (1)", "evaluation: 22 (A) (1)",
             "e.g. 230 / Vs = 16 / 8; Vs = 115 V; 230 x 11 = 115 x Is"], "accepted": [],
      "er_comment": "Another challenging multi-stage calculation. A large fraction obtained Vs = 115 V but could go no further; the power equation was required and an incorrect Vs could still earn credit.",
-     "working": ["input voltage ÷ output voltage = turns on input coil ÷ turns on output coil", "230 ÷ output voltage = 16 ÷ 8", "output voltage = 230 × 8 ÷ 16", "output voltage = 115 V",
-                 "input voltage × input current = output voltage × output current", "230 × 11 = 115 × output current", "output current = 230 × 11 ÷ 115", "output current = 22 A"]}],
+     "working": ["input voltage ÷ output voltage = turns on input coil ÷ turns on output coil", "230 ÷ output voltage = 16 ÷ 8", "output voltage = 230 × 8 ÷ 16", "output voltage = 115 V", "input voltage × input current = output voltage × output current", "230 × 11 = 115 × output current", "output current = 230 × 11 ÷ 115", "output current = 22 A"]}],
     lambda s: 230 * 11 / (230 * s["Ns"] / s["Np"]))
 
 # Step-down transformer, 275 kV to 230 V: only the output current changes

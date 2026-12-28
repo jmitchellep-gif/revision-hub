@@ -113,62 +113,6 @@
    }
   ]
  },
- "IG-PH-1P-2011-R-Q5biii": {
-  "versions": [
-   {
-    "swap": [
-     [
-      "48 thin metal wires",
-      "46 thin metal wires"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "0.24"
-     ],
-     "u": "A"
-    },
-    "er_comment": "Used the idea that the wires are in parallel so the current in each is 1/46th of the total current.",
-    "ms": [
-     "(current = 11 / 46 =) 0.24 (A) (1)"
-    ],
-    "accepted": [
-     "ecf from (ii)"
-    ],
-    "working": [
-     "current in each wire = total current ÷ number of wires",
-     "current in each wire = 11 ÷ 46",
-     "current in each wire = 0.24 A"
-    ]
-   },
-   {
-    "swap": [
-     [
-      "48 thin metal wires",
-      "40 thin metal wires"
-     ]
-    ],
-    "answer": {
-     "v": [
-      "0.22"
-     ],
-     "u": "A"
-    },
-    "er_comment": "Used the idea that the wires are in parallel so the current in each is 1/40th of the total current.",
-    "ms": [
-     "(current = 8.7 / 40 =) 0.22 (A) (1)"
-    ],
-    "accepted": [
-     "ecf from (ii)"
-    ],
-    "working": [
-     "current in each wire = total current ÷ number of wires",
-     "current in each wire = 8.7 ÷ 40",
-     "current in each wire = 0.22 A"
-    ]
-   }
-  ]
- },
  "IG-PH-1P-2101-Q4cii": {
   "versions": [
    {
@@ -584,7 +528,7 @@
     },
     "ms": [
      "substitution into given formula E = V x I x t (1)",
-     "correct evaluation to at least 3 s.f., 7.3 x 3.9 x 0.42 = 11.9... J (1)"
+     "correct evaluation to at least 3 s.f., 7.3 x 3.9 x 0.42 = 11.96 J (1)"
     ],
     "accepted": [
      "use of P = E/t and P = VI"
@@ -1356,7 +1300,8 @@
     ],
     "answer": {
      "v": [
-      "117"
+      "117",
+      "120"
      ],
      "u": "minutes"
     },
@@ -1391,7 +1336,8 @@
     ],
     "answer": {
      "v": [
-      "135"
+      "135",
+      "130"
      ],
      "u": "minutes"
     },
