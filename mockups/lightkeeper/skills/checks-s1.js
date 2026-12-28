@@ -55,9 +55,9 @@
     ['F = m × a', [['F', 'force'], ['m', 'mass'], ['a', 'acceleration']]], ['W = m × g', [['W', 'weight'], ['m', 'mass'], ['g', 'gravitational field strength']]],
     ['W = F × d', [['W', 'work done'], ['F', 'force'], ['d', 'distance moved']]], ['ρ = m ÷ V', [['ρ', 'density'], ['m', 'mass'], ['V', 'volume']]],
     ['p = F ÷ A', [['p', 'pressure'], ['F', 'force'], ['A', 'area']]], ['v = f × λ', [['v', 'wave speed'], ['f', 'frequency'], ['λ', 'wavelength']]],
-    ['P = W ÷ t', [['P', 'power'], ['W', 'work done'], ['t', 'time taken']]], ['p = m × v', [['p', 'momentum'], ['m', 'mass'], ['v', 'velocity']]],
+    ['P = W ÷ t', [['P', 'power'], ['W', 'work done'], ['t', 'time taken']]],
     ['a = (v − u) ÷ t', [['a', 'acceleration'], ['v', 'final speed'], ['u', 'initial speed'], ['t', 'time taken']]]];
-  const OUTSIDE = [['T', 'time period'], ['h', 'height'], ['f', 'frequency'], ['d', 'distance moved'], ['Q', 'charge'], ['R', 'resistance'], ['g', 'gravitational field strength'], ['s', 'distance moved'], ['k', 'spring constant']];
+  const OUTSIDE = [['T', 'time period'], ['h', 'height'], ['f', 'frequency'], ['d', 'distance moved'], ['Q', 'charge'], ['R', 'resistance'], ['g', 'gravitational field strength'], ['s', 'distance moved']];
   const UNIT_OF = { m: 'length or distance', s: 'time' };   // a unit shared by several quantities
   const UNITS = ['A', 'V', 'Ω', 'W', 'C', 'J', 's', 'N', 'kg', 'm/s²', 'N/kg', 'Hz', 'm', 'm/s', 'kg/m³', 'Pa', 'm²'];
   const mixUp = { I: 'C', Q: 'A', V: 'W', P: 'V', W: 'J', E: 'W', F: 'kg', m: 'N', f: 's', T: 'Hz', p: 'N', A: 'm', ρ: 'kg', R: 'V' };
@@ -84,7 +84,7 @@
         const fill = shuffle(r, OUTSIDE.filter(x => !ls.some(y => y[0] === x[0]) && names.indexOf(x[1]) < 0 && x[1] !== q[1]));
         const wrong = shuffle(r, ls.filter(x => x !== q)).slice(0, 3).map(x => [x[0], x[0] + ' stands for ' + x[1] + ' here']);
         while (wrong.length < 3) { const x = fill.shift(); wrong.push([x[0], x[0] + ' is not in this equation']); }
-        return Object.assign(choice(r, 'S1.1-letter', 'In ⟦' + e + '⟧, which letter stands for ' + q[1] + '?', [[q[0], q[0] + ' stands for ' + q[1] + ' in this equation']].concat(wrong), ''), { key: 'lt' + e + q[0] });
+        return Object.assign(choice(r, 'S1.1-letter', 'In ⟦' + e + '⟧, which letter stands for ' + q[1] + '?', [[q[0], q[0] + ' stands for ' + q[1] + ' in this equation']].concat(wrong).map(o => ['the letter ' + o[0], o[1]]), ''), { key: 'lt' + e + q[0] });
       }
     }
   };
@@ -318,8 +318,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     ['Which unit is the same as the newton (N)?', [['kg × m/s²'], ['kg ÷ m/s²', 'F = m × a, so N = kg × m/s², not kg ÷ m/s²'], ['J × m', 'W = F × d, so N = J ÷ m, not J × m'], ['kg × m/s', 'F = m × a, and acceleration is in m/s², not m/s']], 'F = m × a, so a newton is a kilogram × metre per second squared.']];
   DERIVED.push(
     ['Which unit is the same as N/kg?', [['m/s²', 'W = m × g, and F = m × a, so g is an acceleration: N/kg = m/s²'], ['m/s', 'That is the unit of speed'], ['kg/N', 'That is N/kg the wrong way up'], ['N × kg', 'g = W ÷ m, so the newton is divided by the kilogram']], ''],
-    ['Which unit is the same as the hertz (Hz)?', [['1 ÷ s', 'f = 1 ÷ T, so a hertz is one per second'], ['s', 'That is the unit of the time period, T'], ['m/s', 'That is the unit of wave speed'], ['m', 'That is the unit of wavelength']], ''],
-    ['Which unit is the same as the unit of momentum?', [['N × s', 'p = m × v is kg m/s, and N × s = kg × m/s² × s = kg m/s'], ['N ÷ s', 'Force × time gives momentum, not force ÷ time'], ['kg × m/s²', 'That is the newton, the unit of force'], ['J ÷ m', 'W = F × d, so J ÷ m is the newton']], ''],
+    ['Which unit is the same as the hertz (Hz)?', [['1 ÷ s', 'f = 1 ÷ T, so a hertz is one per second'], ['s', 'That is the unit of the time period, T'], ['m ÷ s', 'That is the unit of wave speed, m/s'], ['s ÷ m', 'f = 1 ÷ T: there are no metres in a frequency']], ''],
     ['Which unit is the same as J/s?', [['W', 'P = W ÷ t, so a joule per second is a watt'], ['N', 'J ÷ m is the newton, not J ÷ s'], ['C', 'Q = I × t, so the coulomb is A × s'], ['V', 'A volt is a joule per coulomb, not per second']], '']);
   C['S1.3'] = {
     id: 'S1.3', name: 'Derived units and two equations', point: 'S1.3',
@@ -560,8 +559,8 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
       },
       order(r) { return fixed(r, 'S1.16-order', [
         ['Which is the largest?', [['2.1 × 10⁴', 'The biggest power of ten wins: 2.1 × 10⁴ is 21 000'], ['9.8 × 10³', '9.8 × 10³ is 9800, less than 21 000'], ['5.0 × 10⁻⁴', 'A negative power makes a small number: 0.0005'], ['7.5 × 10²', '7.5 × 10² is only 750']]],
-        ['Which is the smallest?', [['8 × 10⁻⁶', '10⁻⁶ is the smallest power here: 0.000 008'], ['2 × 10⁻⁵', '2 × 10⁻⁵ is 0.000 02, more than 0.000 008'], ['1 × 10⁻³', '1 × 10⁻³ is 0.001'], ['5 × 10⁻⁴', '5 × 10⁻⁴ is 0.0005']]],
-        ['Which is the largest?', [['3 × 10⁻²', '−2 is the highest power here, so 0.03 is the largest'], ['9 × 10⁻³', '9 × 10⁻³ is 0.009, less than 0.03'], ['6 × 10⁻⁴', '6 × 10⁻⁴ is 0.0006'], ['8 × 10⁻⁵', '8 × 10⁻⁵ is 0.000 08']]],
+        ['Which is the smallest?', [['8 × 10⁻⁶', '10⁻⁶ is the smallest power here: 0.000008'], ['2 × 10⁻⁵', '2 × 10⁻⁵ is 0.00002, more than 0.000008'], ['1 × 10⁻³', '1 × 10⁻³ is 0.001'], ['5 × 10⁻⁴', '5 × 10⁻⁴ is 0.0005']]],
+        ['Which is the largest?', [['3 × 10⁻²', '−2 is the highest power here, so 0.03 is the largest'], ['9 × 10⁻³', '9 × 10⁻³ is 0.009, less than 0.03'], ['6 × 10⁻⁴', '6 × 10⁻⁴ is 0.0006'], ['8 × 10⁻⁵', '8 × 10⁻⁵ is 0.00008']]],
         ['Which is the smallest?', [['4.5 × 10²', '4.5 × 10² is 450'], ['9.9 × 10²', '9.9 × 10² is 990, more than 450'], ['1.2 × 10³', '1.2 × 10³ is 1200'], ['3.0 × 10⁴', '3.0 × 10⁴ is 30 000']]],
         ['Which wavelength is the longest?', [['1 × 10⁻² m', '−2 is the highest power here: 1 cm, a microwave'], ['3 × 10⁻⁵ m', '3 × 10⁻⁵ m is 0.03 mm'], ['5 × 10⁻⁷ m', '5 × 10⁻⁷ m is visible light, far shorter'], ['1 × 10⁻¹⁰ m', '1 × 10⁻¹⁰ m is an X-ray, the shortest here']]],
         ['Which distance is the greatest?', [['1.5 × 10¹¹ m', '10¹¹ is the biggest power here: Earth to the Sun'], ['9.5 × 10⁹ m', '9.5 × 10⁹ m is less: compare the powers before the first numbers'], ['3.8 × 10⁸ m', '3.8 × 10⁸ m is Earth to the Moon'], ['6.4 × 10⁶ m', '6.4 × 10⁶ m is the Earth\'s radius']]]]); },
@@ -580,7 +579,7 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         ['Work out ⟦(8 × 10⁶) ÷ (2 × 10²)⟧ in standard form.', [['4 × 10⁴', '8 ÷ 2 = 4 and 6 − 2 = 4'], ['4 × 10³', 'Divide powers by taking them away: 6 − 2 = 4, not 6 ÷ 2'], ['4 × 10⁸', 'Dividing takes the powers away; it doesn\'t add them'], ['1.6 × 10⁹', 'That multiplies; the question divides']]],
         ['Work out ⟦(2.5 × 10³) × (4 × 10⁵)⟧ in standard form.', [['1 × 10⁹', '2.5 × 4 = 10 and 3 + 5 = 8, then 10 × 10⁸ = 1 × 10⁹'], ['10 × 10⁸', 'The first number must be less than 10'], ['1 × 10⁸', '10 is 1 × 10¹, so the power goes up by one'], ['1 × 10¹⁵', 'Multiplying adds the powers; it doesn\'t multiply them']]],
         ['Work out ⟦(9 × 10⁻⁵) ÷ (3 × 10²)⟧ in standard form.', [['3 × 10⁻⁷', '9 ÷ 3 = 3 and −5 − 2 = −7'], ['3 × 10⁻³', 'Dividing takes the powers away: −5 − 2 = −7'], ['3 × 10⁷', 'A minus sign was lost: −5 − 2 = −7'], ['2.7 × 10⁻²', 'That multiplies; the question divides']]],
-        ['Light from the Sun takes ⟦5 × 10² s⟧ to reach Earth at ⟦3 × 10⁸ m/s⟧. How far away is the Sun?', [['1.5 × 10¹¹ m', 'distance = speed × time: 3 × 5 = 15 and 8 + 2 = 10, then 15 × 10¹⁰ = 1.5 × 10¹¹'], ['15 × 10¹⁰ m', 'The first number must be less than 10'], ['1.5 × 10¹⁰ m', '15 is 1.5 × 10, so the power goes up by one'], ['6 × 10⁵ m', 'That divides; distance = speed × time multiplies']]]]); },
+        ['Light from the Sun takes ⟦5 × 10² s⟧ to reach Earth at ⟦3 × 10⁸ m/s⟧. How far away is the Sun?', [['1.5 × 10¹¹ m', 'distance = speed × time: 3 × 5 = 15 and 8 + 2 = 10, then 15 × 10¹⁰ = 1.5 × 10¹¹'], ['1.5 × 10¹² m', '15 is 1.5 × 10, so the power goes up by one, not two'], ['1.5 × 10¹⁰ m', '15 is 1.5 × 10, so the power goes up by one'], ['6 × 10⁵ m', 'That divides; distance = speed × time multiplies']]]]); },
       read(r) {
         const m = pick(r, [2.5, 3.2, 6.1, 4.8, 1.25]), p = pick(r, [-4, -3, -2, 3, 4, 5]), v = sf(m * Math.pow(10, p), 6);
         if (!typable(v)) return this.read(r);
@@ -608,9 +607,9 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         ['Which is the speed of light?', [['3 × 10⁸ m/s', 'That is 300 000 km every second'], ['3 × 10² m/s', 'That is about the speed of sound'], ['3 × 10⁵ m/s', 'That is 3 × 10⁵ km/s written as m/s by mistake'], ['3 × 10¹² m/s', 'Nothing travels faster than light']]],
         ['Which is a sensible height for a mountain?', [['5 × 10³ m', '5000 m is a high mountain'], ['5 × 10⁵ m', 'That is 500 km, higher than the space station orbits'], ['5 × 10¹ m', 'That is 50 m, a small hill'], ['5 × 10⁻³ m', 'That is 5 mm']]],
         ['Which is a sensible thickness for a sheet of paper?', [['1 × 10⁻⁴ m', '0.1 mm is a sheet of paper'], ['1 × 10⁻² m', 'That is 1 cm, a thick book'], ['1 × 10⁻⁷ m', 'That is less than the wavelength of light'], ['1 × 10¹ m', 'That is 10 m']]],
-        ['Which is a sensible frequency for a sound you can hear?', [['1 × 10³ Hz', 'People hear about 20 Hz to 20 000 Hz'], ['1 × 10⁶ Hz', 'That is ultrasound, far above hearing'], ['1 × 10⁻¹ Hz', 'That is one vibration every 10 s, far too low'], ['1 × 10⁹ Hz', 'That is a microwave frequency']]],
+        ['Which is the mains voltage in the UK?', [['2.3 × 10² V', 'UK mains is 230 V'], ['2.3 × 10⁴ V', 'That is 23 000 V, a hundred times too high'], ['2.3 × 10⁻¹ V', 'That is 0.23 V, less than one cell'], ['2.3 × 10⁶ V', 'That is more than even the biggest power lines carry']]],
         ['Which is a sensible density for water?', [['1 × 10³ kg/m³', 'A cubic metre of water has a mass of 1000 kg'], ['1 × 10¹ kg/m³', 'Only 10 kg in a cubic metre: closer to a gas'], ['1 × 10⁶ kg/m³', 'That is far denser than any metal'], ['1 × 10⁻³ kg/m³', 'That is less dense than air']]],
-        ['Which is the speed of sound in air?', [['3.4 × 10² m/s', 'About 340 m/s'], ['3.0 × 10⁸ m/s', 'That is the speed of light'], ['3.4 × 10⁴ m/s', 'That is 34 km every second, faster than any rocket'], ['3.4 × 10⁻¹ m/s', 'That is slower than walking']]],
+        ['Which is a sensible speed for a car on a motorway?', [['3 × 10¹ m/s', '30 m/s is about 70 miles per hour'], ['3 × 10³ m/s', 'That is 3 km every second, faster than a bullet'], ['3 × 10⁻¹ m/s', 'That is slower than walking'], ['3 × 10⁵ m/s', 'That is 300 km every second']]],
         ['Which is a sensible distance from the Earth to the Sun?', [['1.5 × 10¹¹ m', 'About 150 million km'], ['1.5 × 10⁸ m', 'That is 150 000 km, less than the distance to the Moon'], ['1.5 × 10¹⁶ m', 'That is more than a light-year; sunlight takes about 8 minutes'], ['1.5 × 10⁵ m', 'That is 150 km']]],
         ['Which is a sensible mass for a person?', [['7 × 10¹ kg', '70 kg is a typical adult'], ['7 × 10³ kg', 'That is 7 tonnes, an elephant'], ['7 × 10⁻¹ kg', 'That is 700 g, less than a bag of sugar'], ['7 × 10⁵ kg', 'That is 700 tonnes, more than a loaded jumbo jet']]]]); },
       estimate(r) {
