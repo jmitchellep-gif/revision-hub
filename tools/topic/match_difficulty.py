@@ -33,9 +33,23 @@ def ours():
         return {r["part_id"]: r for r in csv.DictReader(f) if r["in_student_bank"] == "True" and EMBARGO not in r["part_id"]}
 
 
+HEAD = re.compile(r"^#+ .*\((IG-PH-[12]P-(\d{4})(?:-R)?)\)")
+ROW = re.compile(r"^\|\s*(\d{1,2})\s*((?:\(\s*[a-z]+\s*\))*)\s*\|\s*([1-5])?\s*\|(.*)$", re.I)
+
+
 def parse(text):
-    out, skipped = [], []
+    """Two layouts: a heading per paper, "## June 2019, Paper 1P (IG-PH-1P-1906)", with rows "| 1(a)(i) | 1 |" below it
+    (the file John's other project made, 28 Dec); or a full label on every line, "Jun 2023 1P Q4(b)(ii) | 3"."""
+    out, skipped, paper = [], [], None
     for n, line in enumerate(text.splitlines(), 1):
+        h = HEAD.match(line)
+        if h: paper = (h.group(1), h.group(2)); continue
+        r = ROW.match(line)
+        if paper and r:
+            item = {"line": n, "label": paper[0][6:] + " " + r.group(1) + r.group(2), "paper": paper[0], "q": int(r.group(1)), "sub": part_key(r.group(2)),
+                    "d": int(r.group(3)) if r.group(3) else None, "why": r.group(4).strip(" |")[:300]}
+            (skipped if paper[1] == EMBARGO else out).append(item); continue
+        if line.startswith("#"): paper = None
         m = LABEL.search(line)
         if not m: continue
         rest = line[m.end():]

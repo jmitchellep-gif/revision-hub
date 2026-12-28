@@ -1,6 +1,7 @@
 /* Cosmos plinth artefacts (window.LK_ARTEFACTS). Strand 5 (story and rewards) owns this file.
-   One artefact per topic arm, in topic order, so "n of 8" is the topic number.
-   Found when the arm's first star is lit (LK_RULES below).
+   One artefact per topic arm, in topic order, so "n of 9" is the topic number, then a ninth for the core skills
+   (t:0; John, 28 Dec: the core gets its own plinth). Topic artefacts are found when the arm's first star is lit, the core's
+   when the first core skill star is lit (LK_RULES below; the core trigger is ours). LK_CORE_FOUND() tells you.
    Every fact and quote here must be exact and sourced: src lists where each one was checked.
    Every artefact has its full close-up (17-22 Dec). */
 window.LK_ARTEFACTS=[
@@ -70,7 +71,7 @@ window.LK_ARTEFACTS=[
   line:"Don Walsh and Jacques Piccard took the Trieste to the deepest point of the oceans: 35,797 feet, about 10,900 m down.",
   facts:[
    ["The gauge was wrong","At the bottom the depth gauge read 37,800 feet, but it had been wrongly calibrated. The true depth was 35,797 feet: the gauge read about 2,000 feet too deep."],
-   ["A crack on the way down","A loud bang during the dive turned out to be a cracked window in the entrance tube. The tube was full of water, so the crack came from the change in temperature, not the pressure."],
+   ["A crack on the way down","A shudder and a noise during the dive turned out to be a cracked window in the entrance tube. The tube was full of water, so the crack came from the change in temperature, not the pressure."],
    ["Twenty minutes","They spent about 20 minutes on the sea floor before the mud they had stirred up hid everything from view."]],
   calc:{title:"The pressure at the bottom",rows:[
    ["depth","10,900 m"],
@@ -98,7 +99,7 @@ window.LK_ARTEFACTS=[
   quote:{text:"Sometimes we returned in the evening after dinner for another survey of our domain. Our precious products, for which we had no shelter, were arranged on tables and boards; from all sides we could see their slightly luminous silhouettes, and these gleamings, which seemed suspended in the darkness, stirred us with ever new emotion and enchantment.",
    who:"Marie Curie",where:"Pierre Curie, chapter V (1923), translated by Charlotte and Vernon Kellogg"},
   facts:[
-   ["Still radioactive","The pages were turned by hands that had handled radium ores, so radioactive dust soaked into the paper and cloth covers. It is still active. The notebooks are held by the Bibliothèque nationale de France in Paris and are read only under a strict protocol."],
+   ["Still radioactive","The pages were turned by hands that had handled radium ores, so radioactive dust stayed on the paper and cloth covers. It is still active. The notebooks are held by the Bibliothèque nationale de France in Paris and are read only under a strict protocol."],
    ["Contaminated, not dangerous","Two of the notebooks are on show in the library's museum. Standing in front of the case for 10 minutes gives a dose of about 2 nSv: 5,000 times less than a day of natural background radiation."]],
   calc:{title:"How much of the radium is left?",rows:[
    ["time since 1898","128 years"],
@@ -114,7 +115,7 @@ window.LK_ARTEFACTS=[
    ["Radium-226 half-life, 1,600 years: IAEA Live Chart of Nuclides","https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html"],
    ["BnF: Un héritage qui rayonne. Les carnets de Marie Curie","https://www.bnf.fr/fr/un-heritage-qui-rayonne-les-carnets-de-marie-curie"]]},
  {id:"golden-record",t:8,name:"Voyager's Golden Record",
-  made:"A 12-inch gold-plated copper disc on Voyager 1, launched 1977",
+  made:"A 12-inch gold-plated disc on Voyager 1, launched 1977",
   line:"Sounds and pictures of Earth: greetings in 55 languages, music from many cultures and 115 images, for anyone who finds it.",
   quote:{text:"The spacecraft will be encountered and the record played only if there are advanced spacefaring civilizations in interstellar space. But the launching of this bottle into the cosmic ocean says something very hopeful about life on this planet.",
    who:"Carl Sagan",where:"quoted by NASA, Voyager: the Golden Record"},
@@ -129,8 +130,39 @@ window.LK_ARTEFACTS=[
    end:"86,000 s is 24 hours: a signal sent today arrives tomorrow."},
   src:[
    ["NASA: Voyager Golden Record overview and contents","https://science.nasa.gov/mission/voyager/golden-record-contents/"],
-   ["NASA news release 26-098: Voyager 1 makes history reaching one light-day from Earth (19 Nov 2026)","https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"]]}
+   ["NASA news release 26-098: Voyager 1 makes history reaching one light-day from Earth (19 Nov 2026)","https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"]]},
+ /* the core skills artefact (John, 28 Dec: "go with the sphere"). AVO28-S5: Andreas et al. 2011 name it and give its mass,
+    volume and 97 nm peak-to-valley in diameter; PTB News 1/2008 says the two spheres came from Sydney on 10 Apr 2008. Diameter from the volume. */
+ {id:"silicon-sphere",placeholder:true,t:0,name:"The silicon-28 sphere",
+  made:"Sphere AVO28-S5, Avogadro project, finished in Sydney in 2008",
+  line:"A 1 kg ball of almost pure silicon-28, and one of the roundest objects ever made. Counting its atoms helped give the kilogram its new definition in 2019.",
+  quote:{text:"If, then, we wish to obtain standards of length, time, and mass which shall be absolutely permanent, we must seek them not in the dimensions, or the motion, or the mass of our planet, but in the wave-length, the period of vibration, and the absolute mass of these imperishable and unalterable and perfectly similar molecules.",
+   who:"James Clerk Maxwell",where:"Address to the Mathematical and Physical Sections of the British Association, Liverpool, 15 September 1870"},
+  facts:[
+   ["Counted, not weighed","Light measured the sphere's diameter and X-rays measured the spacing of its atoms, so scientists could count the atoms inside. A 1 kg sphere holds about 2.15 × 10²⁵ atoms of silicon-28."],
+   ["Three countries to make one ball","The silicon was enriched in gas centrifuges in St Petersburg, at a centrifuge bureau of Russia's nuclear ministry. It was grown into a single crystal in Berlin, then polished into a sphere in Sydney."],
+   ["A new kilogram","From 1889 the kilogram was the mass of one platinum-iridium cylinder about 39 mm tall, kept at Sèvres near Paris. Since 20 May 2019 it has been defined by a constant of nature, and counting the atoms in a silicon crystal is one way to make one."]],
+  calc:{title:"If the sphere were as big as the Earth",rows:[
+   ["widest minus narrowest diameter","97 nm"],
+   ["","9.7 × 10⁻⁸ m"],
+   ["scale factor","(1.27 × 10⁷ m) ÷ (0.0937 m)"],
+   ["","1.36 × 10⁸"],
+   ["bump at Earth's size","(9.7 × 10⁻⁸) × (1.36 × 10⁸)"],
+   ["","13 m"]],
+   end:"Blown up to the size of the Earth, its width would vary by only about 13 m."},
+  src:[
+   ["B. Andreas et al., An accurate determination of the Avogadro constant by counting the atoms in a ²⁸Si crystal (2011): AVO28-S5, 1000.087559 g, volume 431.059060 cm³, 97 nm peak to valley in diameter; enriched by centrifuge in St Petersburg","https://arxiv.org/abs/1010.2317"],
+   ["PTB News 3/2005: Avogadro project, first isotope-pure silicon single crystal (enriched by the Central Office for Centrifuge Development of the Russian Nuclear Ministry, St Petersburg)","https://www.ptb.de/cms/en/presseaktuelles/journals-magazines/ptb-news/ptb-news-ausgaben/archivederptb-news/news05-3/avogadro-project-first-isotope-pure-silicon-single-crystal.html?contrast=1"],
+   ["PTB News 1/2008: The most expensive spheres in the world (polished at NMI Sydney; arrived at PTB 10 April 2008)","https://www.ptb.de/cms/en/presseaktuelles/journals-magazines/ptb-news/ptb-news-ausgaben/archivederptb-news/news08-1/the-most-expensive-spheres-in-the-world.html?contrast=1"],
+   ["NIST: Kilogram: silicon spheres and the International Avogadro Project (99.9995 percent silicon-28; maybe the roundest objects in the world)","https://www.nist.gov/si-redefinition/kilogram/kilogram-silicon-spheres-and-international-avogadro-project"],
+   ["Forschungsverbund Berlin, 21 May 2019: 2.152538397 × 10²⁵ atoms of silicon-28 in a 1 kg sphere","https://www.eurekalert.org/news-releases/746561"],
+   ["BIPM: Kilogram realization (new definition from 20 May 2019; counting atoms in a silicon crystal)","https://www.bipm.org/en/physical-metrology-department/kilogram-realization"],
+   ["BIPM: the International Prototype of the Kilogram (1889, 90% platinum and 10% iridium, about 39 mm)","https://www.bipm.org/en/mass-metrology/ipk"],
+   ["J. C. Maxwell, address to the British Association, 1870: Five of Maxwell's Papers, Project Gutenberg eBook 4908","https://www.gutenberg.org/ebooks/4908"],
+   ["NASA Earth fact sheet: mean radius 6,371 km","https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"]]}
 ];
+/* how many there are, for "n of 9" */
+window.LK_ARTEFACT_COUNT=window.LK_ARTEFACTS.length;
 
 /* Per-arm counts for the demo student: {lit,tot} for topic t, counting only the stars on this student's route.
    student.js strings follow LK_STARS_ALL order within each topic; Physics-only stars (route 4PH1) are skipped on 4SD0. */
@@ -147,4 +179,10 @@ window.LK_RULES={artefact:"first",image:"all",book:"main"};
 window.LK_ARMS=function(kind){const S=window.LK_STUDENT&&LK_STUDENT.student;if(!S)return null;const out=[];
  S.stars.forEach((row,i)=>{const a=LK_ARM(i+1);if(LK_MEETS(a,kind))out.push(i+1)});return out};
 window.LK_MEETS=function(a,kind){return !!a&&a.tot>0&&(kind==="first"?a.lit>=1:kind==="half"?a.lit>=Math.ceil(a.tot/2):kind==="main"?a.main===a.tot:a.lit===a.tot)};
+/* the core skills artefact: found when the first of the 15 core skill stars is lit (student.js LK_STUDENT.core.stars, "2" lit or
+   "3" Main-sequence). Demo students without a core row count a core skill Mk of 1 or more as a lit core star. Null with no demo student. */
+window.LK_CORE_FOUND=function(){const D=window.LK_STUDENT,S=D&&D.student;if(!S)return null;
+ return /[23]/.test((D.core&&D.core.stars)||"")||(S.mk||[]).some(m=>m>0)};
+/* found? for any artefact: topic ones by LK_RULES.artefact, the core one by LK_CORE_FOUND. Null with no demo student. */
+window.LK_ARTEFACT_FOUND=function(a){if(!(window.LK_STUDENT&&LK_STUDENT.student))return null;return a.t===0?LK_CORE_FOUND():LK_MEETS(LK_ARM(a.t),LK_RULES.artefact)};
 window.LK_RULE_WORDS=function(kind,topic){return kind==="first"?"Light your first "+topic+" star":kind==="half"?"Light half the "+topic+" stars":kind==="main"?"Make every "+topic+" star Main-sequence":"Light every "+topic+" star"};

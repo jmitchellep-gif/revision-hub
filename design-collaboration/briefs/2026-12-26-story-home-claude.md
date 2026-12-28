@@ -42,7 +42,7 @@ He wants the plinths and the telescope to stay, and the list of first steps not 
 | Main subject | The rocket on its stand beside the tower. **Start from picture 1**, which John likes | John's direction |
 | Sky | A small galaxy, not clickable, in white and grey only. Before launch the galaxy is never in colour | *Settled* |
 | Telescope | The only way from the picture to the Map. Its shape must be clear, and easy to point at | John's direction |
-| Plinths | **9, all the same size: Core skills first, at the left-hand end, then the 8 topics.** Each holds the artefact the student has found; the Core skills artefact is a navigator's sextant | *Settled* (John, 28 Dec) |
+| Plinths | **9, all the same size: Core skills first, at the left-hand end, then the 8 topics.** Each holds the artefact the student has found; the Core skills artefact is the silicon-28 sphere from the Avogadro project | *Settled* (John, 28 Dec) |
 | Clicking a plinth | The plinth and its artefact are **one click area** that opens that topic, or Core skills for the first one. An earned artefact is opened from the topic page or the Collection. On a phone each plinth needs a comfortable tap area of its own, at least 48 px and ideally about 120 × 80 | *Settled* (John, 28 Dec) |
 | Rocket | Clicking it opens the 15 tasks at the side. Clicking anywhere else closes them. The rocket stays in full view while they are open, so the picture needs room at one side | John's direction |
 | Rocket page | Goes, because Home now does its job | *Our proposal* |

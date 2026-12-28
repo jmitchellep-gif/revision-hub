@@ -1,6 +1,6 @@
-/* Cosmos rewards: the quote for each big moment, and the 32 topic and core skill slots (strand 5, "Build the story, rewards and artefacts").
+/* Cosmos rewards: the quote for each big moment, and the 33 topic and core skill slots (strand 5, "Build the story, rewards and artefacts").
    Rules settled by John on 25 Dec 2026 (docs/reward-paths.md):
-   - artefact: a topic's first star lit · space image: a topic finished (every star lit) · book: a topic mastered (every star Main-sequence)
+   - artefact: a topic's first star lit; the ninth, for the core skills, when the first core skill star is lit (John 28 Dec; trigger ours) · space image: a topic finished (every star lit) · book: a topic mastered (every star Main-sequence)
    - rocketry: finishing, then mastering, each of the 4 core skills (8 cards)
    - quotes: they belong to the big moments, one each (moments.js, "Finish the rocket and launch for the demo", lists the moments and plays them)
    Load after artefacts.js (needs LK_ARM, LK_RULES, LK_MEETS). The Collection shelves in home-7.html are to read LK_SLOTS and LK_EARNED.
@@ -95,8 +95,11 @@ const ROCKETS=[
   src:[["NASA image SLS_MAF_20260401_ArtemisIILaunch_03",NIL+"SLS_MAF_20260401_ArtemisIILaunch_03"]]}];
 
 const slots=[];
-ART.forEach((id,i)=>slots.push({id:"artefact-"+id,set:"artefact",n:i+1,t:i+1,img:"img/artefacts/"+id+".png",href:"artefact.html?a="+id,
+/* short = the topic's short name (or "Core skills" for the ninth, t:0), for labels in the Collection */
+ART.forEach((id,i)=>slots.push({id:"artefact-"+id,set:"artefact",n:i+1,t:i+1,short:TOPIC[i],img:"img/artefacts/"+id+".png",href:"artefact.html?a="+id,
  need:"Light your first "+TOPIC[i]+" star"}));
+slots.push({id:"artefact-silicon-sphere",set:"artefact",n:9,t:0,short:"Core skills",img:"img/artefacts/silicon-sphere.png",href:"artefact.html?a=silicon-sphere",
+ need:"Light your first core skill star"});
 IMAGES.forEach((c,i)=>slots.push({...c,id:"image-"+c.id,set:"image",n:i+1,img:"img/cards/"+c.id+".jpg",
  need:i?"Light every star in "+(i+1)+" topics":"Light every star in a topic"}));
 for(let i=0;i<8;i++)slots.push({id:"book-"+(i+1),set:"book",n:i+1,href:"book-open.html?b="+i,
@@ -110,7 +113,7 @@ function skillMilestones(){const S=window.LK_STUDENT&&LK_STUDENT.student;if(!S||
 function topics(kind){const r=window.LK_ARMS&&LK_ARMS(kind);return r?r.length:0}
 /* true when the demo student has this slot; null when no demo student is chosen */
 window.LK_EARNED=function(slot){if(!(window.LK_STUDENT&&LK_STUDENT.student))return null;
- if(slot.set==="artefact")return LK_MEETS(LK_ARM(slot.t),LK_RULES.artefact);
+ if(slot.set==="artefact")return slot.t===0?!!LK_CORE_FOUND():LK_MEETS(LK_ARM(slot.t),LK_RULES.artefact);
  if(slot.set==="image")return topics(LK_RULES.image)>=slot.n;
  if(slot.set==="book")return topics(LK_RULES.book)>=slot.n;
  if(slot.set==="rocketry")return skillMilestones()>=slot.n;
