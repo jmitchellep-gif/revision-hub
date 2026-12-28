@@ -16,8 +16,10 @@ for i,a in enumerate(order):
     vi=medfilt(vi,9);vi=nd.gaussian_filter1d(vi,3,mode='nearest');vo=nd.gaussian_filter1d(vi,8,mode='nearest');wo=np.clip((rs-260)/80,0,1);vi=vi*(1-wo)+vo*wo
     inner=np.median(vi[(rs>90)&(rs<160)])
     w=np.clip((rs-90)/60,0,1);vi=inner*(1-w)+vi*w   # one common spiral inside
-    # by-eye corrections: list of [r, dpsi_deg]
-    for rr,dd in EDIT.get(k,[]): vi+=np.radians(dd)*np.exp(-((rs-rr)/40)**2)
+    m=rs>180;cf=np.polyfit(np.log(rs[m]),vi[m],2);vp=np.polyval(cf,np.log(rs))   # one smooth sweep outside
+    wp=np.clip((rs-200)/100,0,1);vi=vi*(1-wp)+vp*wp
+    # by-eye corrections: list of [r_start, r_full, dpsi_deg] ramps
+    for r0,r1,dd in EDIT.get(k,[]): vi+=np.radians(dd)*np.clip((rs-r0)/(r1-r0),0,1)**2*(3-2*np.clip((rs-r0)/(r1-r0),0,1))
     bf[k]=vi
 # label: arm a owns psi between border (prev-a) and (a-next)
 lab=np.zeros((H,W),np.uint8)
