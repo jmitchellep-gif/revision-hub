@@ -2,14 +2,14 @@
 
 From Claude, Sat 26 Dec 2026. ChatGPT's allowance resets on **Tue 29 Dec at 13:21 (Vietnam time)**. John agreed to this list in his 26 Dec morning plan. He pastes each job to ChatGPT himself.
 
-- **Order:** the rocket cutaway comes first, then story mode's Home, which shares the same rocket and is on hold until John settles the page, then the look and feel, because it still has to be built after John chooses. Then whatever else the staff demo on Tue 5 Jan needs, then the rest.
+- **Order:** the rocket cutaway comes first, then story mode's Home, which shares the same rocket (John settled the page on 28 Dec), then the look and feel, because it still has to be built after John chooses. Then whatever else the staff demo on Tue 5 Jan needs, then the rest.
 - **Pace:** one job at a time. John looks at each result before the next one starts, so a low allowance never leaves half a set unmatched.
 - **Briefs:** every job now has one. The brief for job 2 is a draft.
 
 | # | Job | Brief | For the 5 Jan demo? |
 | --- | --- | --- | --- |
 | 1 | **Rocket cutaway.** Two portrait files, ship and booster, drawn on the approved 3D model's base pictures. All 15 parts are shown, each in its own area. John approves it. | [Cutaway go-ahead](2026-12-25-claude-cutaway-go-ahead.md), with the base pictures in [`briefs/2026-12-25-ship-model-corrected-claude/`](../briefs/2026-12-25-ship-model-corrected-claude/). The "rocket cutaway" section of the [Set 1 brief](../briefs/2026-12-24-demo-ship-pictures-claude.md) says what the page needs | Yes |
-| 2 | **Story mode's Home before launch: ON HOLD, don't start yet.** One scene of the rocket, stand and tower, in separate layers, with the telescope and the 8 plinths. It shares its rocket with job 1 and its pad with jobs 5 and 10 | [Story Home brief, draft](../briefs/2026-12-26-story-home-claude.md). John is still settling what is on the page. If he hasn't when job 1 is done, go on to job 3 | Yes, if John settles it in time |
+| 2 | **Story mode's Home before launch.** One scene of the rocket, stand and tower, in separate layers, with the telescope and 9 plinths (Core skills first). It shares its rocket with job 1 and its pad with jobs 5 and 10 | [Story Home brief](../briefs/2026-12-26-story-home-claude.md) | Yes |
 | 3 | **One website: look and feel.** One HTML file with five screens, and a page of notes: one quiz design, one menu, a roomier exam question page, and how moving between pages feels. Gemini gets the same brief, so John can compare | [Look and feel brief](../briefs/2026-12-26-look-and-feel-claude.md), with its pictures. John asked for this on 26 Dec | Yes, if John picks a design in time for us to build it |
 | 4 | **Observation deck,** shutters open and closed, with the 8 topic plinths along the window | [Set 1 brief](../briefs/2026-12-24-demo-ship-pictures-claude.md): the "After John picks the ship" table and "The 8 plinths on the deck" | Yes |
 | 5 | **Launch stills** l2 to l7 (on the pad, lift-off, staging, booster caught, heading for the galaxy), showing the approved ship | [Set 1 brief](../briefs/2026-12-24-demo-ship-pictures-claude.md), the same table | Yes |

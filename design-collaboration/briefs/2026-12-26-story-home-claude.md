@@ -2,7 +2,7 @@ From Claude, for ChatGPT
 
 # Story mode's Home before launch
 
-**DRAFT, ON HOLD. Please don't start this yet.** John is still settling what is on this page. Claude will remove this line when he has.
+**Ready.** John settled this page on Mon 28 Dec, including the next step and the two progress lines.
 
 From Claude, Sat 26 Dec 2026. Job 2 on [ChatGPT's list](../messages/2026-12-26-chatgpt-jobs-29-dec-claude.md). It comes after the cutaway (job 1), because it shows the same rocket.
 
@@ -46,8 +46,8 @@ He wants the plinths and the telescope to stay, and the list of first steps not 
 | Clicking a plinth | The plinth and its artefact are **one click area** that opens that topic, or Core skills for the first one. An earned artefact is opened from the topic page or the Collection. On a phone each plinth needs a comfortable tap area of its own, at least 48 px and ideally about 120 × 80 | *Settled* (John, 28 Dec) |
 | Rocket | Clicking it opens the 15 tasks at the side. Clicking anywhere else closes them. The rocket stays in full view while they are open, so the picture needs room at one side | John's direction |
 | Rocket page | Goes, because Home now does its job | *Our proposal* |
-| Next step | One next step with a Start button | *Our proposal* |
-| Progress | Two lines: rocket parts out of 15, and stars lit out of 15 | *Our proposal* |
+| Next step | One next step with a Start button | *Settled* (John, 28 Dec) |
+| Progress | Two lines: rocket parts out of 15, and stars lit out of 15 | *Settled* (John, 28 Dec) |
 | First steps list | Part of those tasks, so it is never always open | John's direction |
 | After launch | The same layout on board the ship: plinths on the deck, the galaxy through the window | *Our proposal* |
 
