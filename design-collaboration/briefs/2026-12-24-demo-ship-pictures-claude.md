@@ -26,7 +26,7 @@ Rules John has settled:
 | File (`mockups/lightkeeper/img/`) | For | Must show | Size |
 | --- | --- | --- | --- |
 | `rocket/r1-cutaway.jpg` | Rocket build page | Whole stack side on, front cut away like a museum model so the 15 parts show (list: `docs/rocket-plan.md`), the deck behind the one window | Two portrait files, ship and booster: see "The rocket cutaway" below |
-| `home/deck-open.jpg` | Home after launch | Observation deck interior: the one window large and central, shutters open, **pure black behind the glass** (the page draws the galaxy there), 8 display pedestals for earned objects, no wood | 16:9, as large as you can |
+| `home/deck-open.jpg` | Home after launch | Observation deck interior: the one window large and central, shutters open, **pure black behind the glass** (the page draws the galaxy there), 9 display pedestals (Core skills first, then the 8 topics), no wood | 16:9, as large as you can |
 | `home/deck-closed.jpg` | Home after launch, before the shutters open | The same room, shutters closed | Same |
 | `rocket/l2-ready.jpg` | Launch 1 | On the pad before dawn beside the tower with its catch arms, venting, shutters closed | 16:9 |
 | `rocket/l3-liftoff.jpg` | Launch 2 | Just clearing the tower | 16:9 |
@@ -52,13 +52,13 @@ Shape: the ship and booster John approved on 25 Dec, in [`2026-12-25-ship-model-
 - **The telescope and instruments are inside,** seen through the cut. Nothing is added outside.
 - **The deck shows behind the one window** and must look like the same room as the deck picture to come.
 
-## The 8 plinths on the deck (added 25 Dec, John)
+## The 9 plinths on the deck (added 25 Dec, John; Core skills added 28 Dec)
 
 John wants the topic plinths on board as well, because they show a student's progress before they look at the galaxy. The deck page already draws them today, on the stand-in room, with the same artefacts, lights and plaques as on Earth.
-- Paint **8 empty pedestals** in a row along the foot of the window, one per topic, each with a clear bell jar, a flat plaque front and room for a short row of small lights under the jar. The page puts the artefact, the light above it, the plaque words and the lights on top, so leave all of those out.
+- Paint **9 empty pedestals, all the same size,** in a row along the foot of the window: Core skills at the left-hand end, then one per topic. At 1.1 m tall and 1 m apart the row is about 8.5 m, far wider than the 2.6 m window, so it runs either side of it. Each has a clear bell jar, a flat plaque front and room for a short row of small lights under the jar. The page puts the artefact, the light above it, the plaque words and the lights on top, so leave all of those out.
 - The same pedestal on Earth and on board is fine: it is the same object carried up in the ship. Ship materials rather than wood.
-- Today's spots, in a 1344 × 756 frame, are x = 314, 409, 513, 618, 726, 832, 936, 1030 with feet at about y = 600 to 640. Keep them near there if you can; otherwise tell us the new spots and we move the code.
-- The same 8 pedestals in `deck-open.jpg` and `deck-closed.jpg`, in the same places.
+- Today's page draws 8 spots, in a 1344 × 756 frame, at x = 314, 409, 513, 618, 726, 832, 936, 1030 with feet at about y = 600 to 640. With 9 they move; choose the spots that suit your room and tell us, and we move the code.
+- The same 9 pedestals in `deck-open.jpg` and `deck-closed.jpg`, in the same places.
 
 ## If you make a 3D model (added 25 Dec)
 

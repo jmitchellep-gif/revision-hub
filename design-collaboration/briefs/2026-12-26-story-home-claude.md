@@ -42,8 +42,8 @@ He wants the plinths and the telescope to stay, and the list of first steps not 
 | Main subject | The rocket on its stand beside the tower. **Start from picture 1**, which John likes | John's direction |
 | Sky | A small galaxy, not clickable, in white and grey only. Before launch the galaxy is never in colour | *Settled* |
 | Telescope | The only way from the picture to the Map. Its shape must be clear, and easy to point at | John's direction |
-| Plinths | 8, one for each topic, each holding the artefact the student has found | He wants them. How they are arranged is open. They don't open the Map |
-| Clicking a plinth | An artefact the student has earned opens up close. An empty plinth does nothing | *Our proposal* |
+| Plinths | **9, all the same size: Core skills first, at the left-hand end, then the 8 topics.** Each holds the artefact the student has found; the Core skills artefact is a navigator's sextant | *Settled* (John, 28 Dec) |
+| Clicking a plinth | The plinth and its artefact are **one click area** that opens that topic, or Core skills for the first one. An earned artefact is opened from the topic page or the Collection. On a phone each plinth needs a comfortable tap area of its own, at least 48 px and ideally about 120 × 80 | *Settled* (John, 28 Dec) |
 | Rocket | Clicking it opens the 15 tasks at the side. Clicking anywhere else closes them. The rocket stays in full view while they are open, so the picture needs room at one side | John's direction |
 | Rocket page | Goes, because Home now does its job | *Our proposal* |
 | Next step | One next step with a Start button | *Our proposal* |
@@ -51,7 +51,7 @@ He wants the plinths and the telescope to stay, and the list of first steps not 
 | First steps list | Part of those tasks, so it is never always open | John's direction |
 | After launch | The same layout on board the ship: plinths on the deck, the galaxy through the window | *Our proposal* |
 
-The eight topics, in order: Forces, Electricity, Waves, Energy, Matter, Magnetism, Radioactivity, Astrophysics.
+The nine plinths, left to right: Core skills, Forces, Electricity, Waves, Energy, Matter, Magnetism, Radioactivity, Astrophysics. Nothing may rely on colour alone (John is colourblind): an empty plinth, a found artefact and a lit one must differ in shape or light, not only in hue.
 
 ## What to send
 
@@ -69,16 +69,27 @@ The eight topics, in order: Forces, Electricity, Waves, Energy, Matter, Magnetis
 | 4 | `rocket-outline.png` | The whole rocket, not yet built, transparent |
 | 5 | `rocket-built.png` | The whole rocket, finished and showing all 15 parts, transparent |
 | 6 | `telescope.png` | Transparent, with nothing in front of it |
-| 7 | `plinths.png` | 8 empty plinths, transparent, each with a blank front plate. Our code adds the artefact, the name and the lights |
+| 7 | `plinth.png` | **One** empty plinth, transparent, with a blank front plate. Our code places it nine times (in a row on wide screens, three by three on upright ones) and adds the artefact, the name and the lights |
 
 - **Every layer is the same size and lines up exactly:** 3840 × 2160, and nothing moves or changes scale from one to the next.
 - **Layers 4 and 5 match edge for edge.** Our code shows each part of layer 5 over layer 4 as it is earned, so each part needs its own area that doesn't overlap another. Use the same areas as your cutaway.
 - **The booster tank must read as empty in layer 5,** with a clear, straight-sided inside. Our code draws the fuel level, from 0 to 15 stars.
 - **The finished rocket should be your cutaway from job 1,** so the 15 parts look the same everywhere. If a cutaway looks wrong standing on a pad at night, say so and suggest something better.
 
-**Screens.** Laptops come first: 1470 × 956, 1280 × 700 and 1180 × 700. The rocket, telescope and plinths must be whole in all three. On a phone (390 wide) our code places the same layers differently, so nothing may depend on touching its neighbour. The menu bar stays in the same place as on every other page, and your look and feel design (job 3) decides which edge that is. Keep quiet areas where the next step, the progress lines and the menu sit, so that words are easy to read there.
+**Screens and the menu (settled by John, 26 Dec).** The site has one menu round every page: **a bar on the left on laptops and on an iPad held sideways, and along the bottom on an iPad held upright and on phones.** Nothing that matters may sit under it. Safe areas, measured from the live preview on 28 Dec:
+
+| Screen | Size | Menu | Picture area clear of the menu |
+| --- | --- | --- | --- |
+| Laptop | 1280 × 700 (also 1470 × 956) | left, 96 px wide | x 96 to 1280, full height |
+| Smaller laptop, iPad held sideways | 1180 × 820 (also 1180 × 700) | left, 84 px wide | x 84 to 1180, full height |
+| iPad held upright | 820 × 1180 | bottom, 72 px tall | y 0 to 1108, full width |
+| Phone | 390 × 844 | bottom, 62 px tall, plus about 34 px for an iPhone's home bar (guess) | y 0 to about 748, full width |
+
+Keep the rocket, tower, telescope and plinths whole, and at least 10 px inside these areas, at every size. One painting can't fill all four shapes, which is why the page is built from layers: on upright screens our code puts the next step at the top, the rocket and telescope in the middle and the plinths three by three below. So nothing may depend on touching its neighbour. Keep quiet areas behind the next step and the progress lines, so the words are easy to read. Our plain mock-up of all four sizes, to scale: [story-home-four-sizes.png](2026-12-26-story-home-claude/story-home-four-sizes.png).
 
 ## Fixed rules
+
+- **Sizes: Starship V4 as announced.** Ship about 70 m and whole rocket about 150 m (Musk, 15 Nov 2026), booster 80 m (FAA environmental assessment, May 2025), 9 m wide, 9 ship engines: 3 sea-level and 6 vacuum (Musk). The approved model already matches all of these. Not published, so ours: tower 180 m, stand 20 m, three grid fins as on V3, 33 booster engines as flown today (the FAA allows 35).
 
 - **The ship:** the one John approved on 25 Dec, in [`2026-12-25-ship-model-corrected-claude/`](2026-12-25-ship-model-corrected-claude/), on its booster. Same proportions, seen side on. Nothing is added outside it: no dish, antennae or mirror. No wood on it.
 - **The same pad and tower** as the launch stills (job 5) and the "rocket built" picture (job 10), so pressing Launch doesn't change the place.
@@ -90,5 +101,5 @@ The eight topics, in order: Forces, Electricity, Waves, Energy, Matter, Magnetis
 
 - Rocket and tower right of centre, the next step on the left, the plinths low along the front, the telescope at one end, the galaxy high up and away from the tower.
 - Our plain drawing works because the rocket is side on, large and easy to read. What it lacks is a sense of place and good light.
-- The hardest part is 8 plinths and a tall, thin rocket in one low, wide window without crowding. If you think they can't share it, say so and show what you would do.
+- The hardest part is 9 plinths and a tall, thin rocket in one low, wide window without crowding. If you think they can't share it, say so and show what you would do.
 - One question for you to answer: how does a student on day one, with no parts and no stars, see something worth building?
