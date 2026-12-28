@@ -34,14 +34,13 @@ John is having every sub-question of the released past papers rated from 1 (easi
    - Where it goes (ours): one more option beside Fair paper / My weak spots / Reattempt questions, so it stays one row of choices.
 2. **Revision plans: "easier marks first" (rule 13).**
    - `runOrder` and the planner sort untried questions by `d` for a target of 5 or below, instead of the band/type guess.
-   - Questions rated 5 wait until the key idea is lit or the student asks for them.
+   - Questions rated 5 are offered only once the key idea is lit; a student can still choose them.
    - The student view thread's planner reads the same `d`.
 3. **Practice: choose a difficulty, or move up.**
    - A key idea's exam questions can be filtered to Easier (1 to 2), Middle (3) and Harder (4 to 5), with All as the default.
    - After two full-mark answers at one level, the next question offered comes from the level above. A low mark doesn't move anyone down; the next question simply stays at that level.
    - The labels are words, never colour alone.
 
-## Open for John
+## Settled
 
-- Whether "Challenge" is the word he wants for a hard test.
-- Whether rating 5 questions should wait for a lit star, or always be open.
+- Settled for now (coordinator, 28 Dec, in docs/decisions.md; John can change either): the hard test is "Challenge"; questions rated 5 are never locked, but suggestions offer them only once the key idea is lit.
