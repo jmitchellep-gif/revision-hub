@@ -48,6 +48,16 @@
   // the equation each symbol is asked from, so the letter has one meaning
   const IN = { I: 'P = I × V', V: 'V = I × R', R: 'V = I × R', P: 'P = I × V', Q: 'Q = I × t', E: 'E = Q × V', t: 'Q = I × t', F: 'F = m × a', m: 'F = m × a', a: 'F = m × a',
     g: 'W = m × g', f: 'v = f × λ', λ: 'v = f × λ', T: 'f = 1 ÷ T', v: 'v = f × λ', ρ: 'ρ = m ÷ V', p: 'p = F ÷ A', A: 'p = F ÷ A', d: 'W = F × d', h: 'GPE = m × g × h' };
+  // each equation's own letters, so a letter is named as it is in that equation (V is volume in ρ = m ÷ V)
+  const LETTERS = [
+    ['V = I × R', [['V', 'voltage'], ['I', 'current'], ['R', 'resistance']]], ['P = I × V', [['P', 'power'], ['I', 'current'], ['V', 'voltage']]],
+    ['E = I × V × t', [['E', 'energy transferred'], ['I', 'current'], ['V', 'voltage'], ['t', 'time']]], ['Q = I × t', [['Q', 'charge'], ['I', 'current'], ['t', 'time']]],
+    ['F = m × a', [['F', 'force'], ['m', 'mass'], ['a', 'acceleration']]], ['W = m × g', [['W', 'weight'], ['m', 'mass'], ['g', 'gravitational field strength']]],
+    ['W = F × d', [['W', 'work done'], ['F', 'force'], ['d', 'distance moved']]], ['ρ = m ÷ V', [['ρ', 'density'], ['m', 'mass'], ['V', 'volume']]],
+    ['p = F ÷ A', [['p', 'pressure'], ['F', 'force'], ['A', 'area']]], ['v = f × λ', [['v', 'wave speed'], ['f', 'frequency'], ['λ', 'wavelength']]],
+    ['P = W ÷ t', [['P', 'power'], ['W', 'work done'], ['t', 'time taken']]], ['p = m × v', [['p', 'momentum'], ['m', 'mass'], ['v', 'velocity']]],
+    ['a = (v − u) ÷ t', [['a', 'acceleration'], ['v', 'final speed'], ['u', 'initial speed'], ['t', 'time taken']]]];
+  const OUTSIDE = [['T', 'time period'], ['h', 'height'], ['f', 'frequency'], ['d', 'distance moved'], ['Q', 'charge'], ['R', 'resistance'], ['g', 'gravitational field strength'], ['s', 'distance moved'], ['k', 'spring constant']];
   const UNIT_OF = { m: 'length or distance', s: 'time' };   // a unit shared by several quantities
   const UNITS = ['A', 'V', 'Ω', 'W', 'C', 'J', 's', 'N', 'kg', 'm/s²', 'N/kg', 'Hz', 'm', 'm/s', 'kg/m³', 'Pa', 'm²'];
   const mixUp = { I: 'C', Q: 'A', V: 'W', P: 'V', W: 'J', E: 'W', F: 'kg', m: 'N', f: 's', T: 'Hz', p: 'N', A: 'm', ρ: 'kg', R: 'V' };
@@ -68,6 +78,13 @@
         const cap = t => t[0].toUpperCase() + t.slice(1);
         return choice(r, 'S1.1-means', 'In ⟦' + IN[s[0]] + '⟧, what does ' + s[0] + ' stand for?',
           [[s[1], '']].concat(others.map(x => [x[1], cap(x[1]) + ' has the symbol ' + x[0]])), s[0] + ' stands for ' + s[1] + '.');
+      },
+      letter(r) {   // the reverse: which letter is this quantity? the other letters come from the same equation first
+        const [e, ls] = pick(r, LETTERS), q = pick(r, ls), names = ls.map(x => x[1]);
+        const fill = shuffle(r, OUTSIDE.filter(x => !ls.some(y => y[0] === x[0]) && names.indexOf(x[1]) < 0 && x[1] !== q[1]));
+        const wrong = shuffle(r, ls.filter(x => x !== q)).slice(0, 3).map(x => [x[0], x[0] + ' stands for ' + x[1] + ' here']);
+        while (wrong.length < 3) { const x = fill.shift(); wrong.push([x[0], x[0] + ' is not in this equation']); }
+        return Object.assign(choice(r, 'S1.1-letter', 'In ⟦' + e + '⟧, which letter stands for ' + q[1] + '?', [[q[0], q[0] + ' stands for ' + q[1] + ' in this equation']].concat(wrong), ''), { key: 'lt' + e + q[0] });
       }
     }
   };
@@ -299,6 +316,11 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     ['Which unit is the same as the pascal (Pa)?', [['N ÷ m²'], ['N × m²', 'p = F ÷ A, so Pa = N ÷ m², not N × m²'], ['N ÷ m', 'Pressure is force per area, so the metre is squared'], ['kg ÷ m³', 'That is the unit of density']], 'p = F ÷ A, so a pascal is a newton per square metre.'],
     ['Which unit is the same as the volt (V)?', [['J ÷ C'], ['J × C', 'E = Q × V, so V = J ÷ C, not J × C'], ['C ÷ J', 'V = E ÷ Q, so the joule goes on top'], ['W × A', 'P = I × V, so V = W ÷ A, not W × A']], 'E = Q × V, so a volt is a joule per coulomb.'],
     ['Which unit is the same as the newton (N)?', [['kg × m/s²'], ['kg ÷ m/s²', 'F = m × a, so N = kg × m/s², not kg ÷ m/s²'], ['J × m', 'W = F × d, so N = J ÷ m, not J × m'], ['kg × m/s', 'F = m × a, and acceleration is in m/s², not m/s']], 'F = m × a, so a newton is a kilogram × metre per second squared.']];
+  DERIVED.push(
+    ['Which unit is the same as N/kg?', [['m/s²', 'W = m × g, and F = m × a, so g is an acceleration: N/kg = m/s²'], ['m/s', 'That is the unit of speed'], ['kg/N', 'That is N/kg the wrong way up'], ['N × kg', 'g = W ÷ m, so the newton is divided by the kilogram']], ''],
+    ['Which unit is the same as the hertz (Hz)?', [['1 ÷ s', 'f = 1 ÷ T, so a hertz is one per second'], ['s', 'That is the unit of the time period, T'], ['m/s', 'That is the unit of wave speed'], ['m', 'That is the unit of wavelength']], ''],
+    ['Which unit is the same as the unit of momentum?', [['N × s', 'p = m × v is kg m/s, and N × s = kg × m/s² × s = kg m/s'], ['N ÷ s', 'Force × time gives momentum, not force ÷ time'], ['kg × m/s²', 'That is the newton, the unit of force'], ['J ÷ m', 'W = F × d, so J ÷ m is the newton']], ''],
+    ['Which unit is the same as J/s?', [['W', 'P = W ÷ t, so a joule per second is a watt'], ['N', 'J ÷ m is the newton, not J ÷ s'], ['C', 'Q = I × t, so the coulomb is A × s'], ['V', 'A volt is a joule per coulomb, not per second']], '']);
   C['S1.3'] = {
     id: 'S1.3', name: 'Derived units and two equations', point: 'S1.3',
     T: {
@@ -312,6 +334,11 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         const rho = pick(r, [800, 1000, 2700, 7800]), V = pick(r, [0.01, 0.02, 0.05, 0.1]), m = sf(rho * V, 6), W = sf(m * 10, 6);
         return typed('S1.3-tworho', 'A block: ⟦' + num(V) + ' m³⟧, density ⟦' + num(rho) + ' kg/m³⟧. Find its weight. ⟦g = 10 N/kg⟧', 'N', W,
           [['ρ', 'm ÷ V'], [num(rho), 'm ÷ ' + num(V)], ['m', num(rho) + ' × ' + num(V)], ['m', num(m) + ' kg'], ['W', 'm × g'], ['W', num(m) + ' × 10'], ['W', num(W) + ' N']], { key: 'rho' + rho + V });
+      },
+      twoWave(r) {  // f = 1 ÷ T, then v = f × λ
+        const T = pick(r, [0.02, 0.05, 0.1, 0.25, 0.5]), lam = pick(r, [0.4, 1.5, 2, 3, 6]), f = sf(1 / T, 6), v = sf(f * lam, 6);
+        return typed('S1.3-twowave', 'A wave has a time period of ⟦' + num(T) + ' s⟧ and a wavelength of ⟦' + num(lam) + ' m⟧. Find its wave speed.', 'm/s', v,
+          [['f', '1 ÷ T'], ['f', '1 ÷ ' + num(T)], ['f', num(f) + ' Hz'], ['v', 'f × λ'], ['v', num(f) + ' × ' + num(lam)], ['v', num(v) + ' m/s']], { key: 'wv' + T + lam });
       },
       twoQ(r) {     // F = m × a, then W = F × d
         const m = pick(r, [2, 4, 5]), a = pick(r, [0.5, 1.5, 2, 3]), d = pick(r, [2, 5, 10, 20]), F = sf(m * a, 6), W = sf(F * d, 6);
@@ -531,6 +558,29 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
           [[s, 'The decimal point moves ' + Math.abs(p) + ' places, and ' + (big ? 'a big number has a positive power' : 'a small number has a negative power')], [num(m) + ' × ' + pow10(-p), big ? 'A big number has a positive power of ten' : 'A small number has a negative power of ten'],
            [num(m) + ' × ' + pow10(big ? p - 1 : p + 1), 'Count again: the decimal point moves ' + Math.abs(p) + ' places'], [num(m * 10) + ' × ' + pow10(big ? p - 1 : p - 1), 'The first number must be between 1 and 10']], ''), { key: 'sf' + m + p });
       },
+      order(r) { return fixed(r, 'S1.16-order', [
+        ['Which is the largest?', [['2.1 × 10⁴', 'The biggest power of ten wins: 2.1 × 10⁴ is 21 000'], ['9.8 × 10³', '9.8 × 10³ is 9800, less than 21 000'], ['5.0 × 10⁻⁴', 'A negative power makes a small number: 0.0005'], ['7.5 × 10²', '7.5 × 10² is only 750']]],
+        ['Which is the smallest?', [['8 × 10⁻⁶', '10⁻⁶ is the smallest power here: 0.000 008'], ['2 × 10⁻⁵', '2 × 10⁻⁵ is 0.000 02, more than 0.000 008'], ['1 × 10⁻³', '1 × 10⁻³ is 0.001'], ['5 × 10⁻⁴', '5 × 10⁻⁴ is 0.0005']]],
+        ['Which is the largest?', [['3 × 10⁻²', '−2 is the highest power here, so 0.03 is the largest'], ['9 × 10⁻³', '9 × 10⁻³ is 0.009, less than 0.03'], ['6 × 10⁻⁴', '6 × 10⁻⁴ is 0.0006'], ['8 × 10⁻⁵', '8 × 10⁻⁵ is 0.000 08']]],
+        ['Which is the smallest?', [['4.5 × 10²', '4.5 × 10² is 450'], ['9.9 × 10²', '9.9 × 10² is 990, more than 450'], ['1.2 × 10³', '1.2 × 10³ is 1200'], ['3.0 × 10⁴', '3.0 × 10⁴ is 30 000']]],
+        ['Which wavelength is the longest?', [['1 × 10⁻² m', '−2 is the highest power here: 1 cm, a microwave'], ['3 × 10⁻⁵ m', '3 × 10⁻⁵ m is 0.03 mm'], ['5 × 10⁻⁷ m', '5 × 10⁻⁷ m is visible light, far shorter'], ['1 × 10⁻¹⁰ m', '1 × 10⁻¹⁰ m is an X-ray, the shortest here']]],
+        ['Which distance is the greatest?', [['1.5 × 10¹¹ m', '10¹¹ is the biggest power here: Earth to the Sun'], ['9.5 × 10⁹ m', '9.5 × 10⁹ m is less: compare the powers before the first numbers'], ['3.8 × 10⁸ m', '3.8 × 10⁸ m is Earth to the Moon'], ['6.4 × 10⁶ m', '6.4 × 10⁶ m is the Earth\'s radius']]]]); },
+      fix(r) {   // a number × a power of ten that isn't standard form yet: the power moves the other way to the first number
+        const m = pick(r, [34, 52, 68, 47, 0.56, 0.72, 0.25]), p = pick(r, [3, 4, 6, -3, -4, -6]), big = m >= 10, d = big ? 1 : -1, mm = sf(big ? m / 10 : m * 10, 6);
+        return Object.assign(choice(r, 'S1.16-fix', 'Write ⟦' + num(m) + ' × ' + pow10(p) + '⟧ in standard form.',
+          [[num(mm) + ' × ' + pow10(p + d), big ? 'The first number gets 10 times smaller, so the power goes up by one' : 'The first number gets 10 times bigger, so the power goes down by one'],
+           [num(mm) + ' × ' + pow10(p - d), big ? 'The first number got smaller, so the power must go up, not down' : 'The first number got bigger, so the power must go down, not up'],
+           [num(mm) + ' × ' + pow10(p), 'Changing the first number changes the value unless the power changes too'],
+           [num(sf(big ? m / 100 : m * 100, 6)) + ' × ' + pow10(p + 2 * d), big ? 'The first number must be at least 1' : 'The first number must be less than 10']], ''), { key: 'fx' + m + p });
+      },
+      calcStd(r) { return fixed(r, 'S1.16-std', [
+        ['Work out ⟦(6 × 10⁸) × (4 × 10³)⟧ in standard form.', [['2.4 × 10¹²', '6 × 4 = 24 and 8 + 3 = 11, then 24 × 10¹¹ = 2.4 × 10¹²'], ['24 × 10¹¹', 'The first number must be less than 10'], ['2.4 × 10¹¹', '24 is 2.4 × 10, so the power goes up by one'], ['2.4 × 10²⁴', 'Multiplying adds the powers; it doesn\'t multiply them']]],
+        ['Work out ⟦(5 × 10⁻³) × (3 × 10⁻⁴)⟧ in standard form.', [['1.5 × 10⁻⁶', '5 × 3 = 15 and −3 + −4 = −7, then 15 × 10⁻⁷ = 1.5 × 10⁻⁶'], ['15 × 10⁻⁷', 'The first number must be less than 10'], ['1.5 × 10⁻⁸', '15 is 1.5 × 10, so the power goes up by one: −7 + 1 = −6'], ['1.5 × 10¹²', 'Multiplying adds the powers; it doesn\'t multiply them']]],
+        ['Work out ⟦(3 × 10⁴) ÷ (6 × 10⁻²)⟧ in standard form.', [['5 × 10⁵', '3 ÷ 6 = 0.5 and 4 − (−2) = 6, then 0.5 × 10⁶ = 5 × 10⁵'], ['0.5 × 10⁶', 'The first number must be at least 1'], ['5 × 10¹', 'Dividing by 10⁻² adds 2 to the power: 4 − (−2) = 6'], ['5 × 10⁶', '0.5 is 5 × 10⁻¹, so the power goes down by one']]],
+        ['Work out ⟦(8 × 10⁶) ÷ (2 × 10²)⟧ in standard form.', [['4 × 10⁴', '8 ÷ 2 = 4 and 6 − 2 = 4'], ['4 × 10³', 'Divide powers by taking them away: 6 − 2 = 4, not 6 ÷ 2'], ['4 × 10⁸', 'Dividing takes the powers away; it doesn\'t add them'], ['1.6 × 10⁹', 'That multiplies; the question divides']]],
+        ['Work out ⟦(2.5 × 10³) × (4 × 10⁵)⟧ in standard form.', [['1 × 10⁹', '2.5 × 4 = 10 and 3 + 5 = 8, then 10 × 10⁸ = 1 × 10⁹'], ['10 × 10⁸', 'The first number must be less than 10'], ['1 × 10⁸', '10 is 1 × 10¹, so the power goes up by one'], ['1 × 10¹⁵', 'Multiplying adds the powers; it doesn\'t multiply them']]],
+        ['Work out ⟦(9 × 10⁻⁵) ÷ (3 × 10²)⟧ in standard form.', [['3 × 10⁻⁷', '9 ÷ 3 = 3 and −5 − 2 = −7'], ['3 × 10⁻³', 'Dividing takes the powers away: −5 − 2 = −7'], ['3 × 10⁷', 'A minus sign was lost: −5 − 2 = −7'], ['2.7 × 10⁻²', 'That multiplies; the question divides']]],
+        ['Light from the Sun takes ⟦5 × 10² s⟧ to reach Earth at ⟦3 × 10⁸ m/s⟧. How far away is the Sun?', [['1.5 × 10¹¹ m', 'distance = speed × time: 3 × 5 = 15 and 8 + 2 = 10, then 15 × 10¹⁰ = 1.5 × 10¹¹'], ['15 × 10¹⁰ m', 'The first number must be less than 10'], ['1.5 × 10¹⁰ m', '15 is 1.5 × 10, so the power goes up by one'], ['6 × 10⁵ m', 'That divides; distance = speed × time multiplies']]]]); },
       read(r) {
         const m = pick(r, [2.5, 3.2, 6.1, 4.8, 1.25]), p = pick(r, [-4, -3, -2, 3, 4, 5]), v = sf(m * Math.pow(10, p), 6);
         if (!typable(v)) return this.read(r);
@@ -557,6 +607,11 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
         ['Which is a sensible wavelength for visible light?', [['5 × 10⁻⁷ m', 'Visible light is about 400 to 700 nm'], ['5 × 10⁻² m', 'That is 5 cm, a microwave'], ['5 × 10⁻¹¹ m', 'That is an X-ray or gamma ray'], ['5 × 10² m', 'That is a radio wave']]],
         ['Which is the speed of light?', [['3 × 10⁸ m/s', 'That is 300 000 km every second'], ['3 × 10² m/s', 'That is about the speed of sound'], ['3 × 10⁵ m/s', 'That is 3 × 10⁵ km/s written as m/s by mistake'], ['3 × 10¹² m/s', 'Nothing travels faster than light']]],
         ['Which is a sensible height for a mountain?', [['5 × 10³ m', '5000 m is a high mountain'], ['5 × 10⁵ m', 'That is 500 km, higher than the space station orbits'], ['5 × 10¹ m', 'That is 50 m, a small hill'], ['5 × 10⁻³ m', 'That is 5 mm']]],
+        ['Which is a sensible thickness for a sheet of paper?', [['1 × 10⁻⁴ m', '0.1 mm is a sheet of paper'], ['1 × 10⁻² m', 'That is 1 cm, a thick book'], ['1 × 10⁻⁷ m', 'That is less than the wavelength of light'], ['1 × 10¹ m', 'That is 10 m']]],
+        ['Which is a sensible frequency for a sound you can hear?', [['1 × 10³ Hz', 'People hear about 20 Hz to 20 000 Hz'], ['1 × 10⁶ Hz', 'That is ultrasound, far above hearing'], ['1 × 10⁻¹ Hz', 'That is one vibration every 10 s, far too low'], ['1 × 10⁹ Hz', 'That is a microwave frequency']]],
+        ['Which is a sensible density for water?', [['1 × 10³ kg/m³', 'A cubic metre of water has a mass of 1000 kg'], ['1 × 10¹ kg/m³', 'Only 10 kg in a cubic metre: closer to a gas'], ['1 × 10⁶ kg/m³', 'That is far denser than any metal'], ['1 × 10⁻³ kg/m³', 'That is less dense than air']]],
+        ['Which is the speed of sound in air?', [['3.4 × 10² m/s', 'About 340 m/s'], ['3.0 × 10⁸ m/s', 'That is the speed of light'], ['3.4 × 10⁴ m/s', 'That is 34 km every second, faster than any rocket'], ['3.4 × 10⁻¹ m/s', 'That is slower than walking']]],
+        ['Which is a sensible distance from the Earth to the Sun?', [['1.5 × 10¹¹ m', 'About 150 million km'], ['1.5 × 10⁸ m', 'That is 150 000 km, less than the distance to the Moon'], ['1.5 × 10¹⁶ m', 'That is more than a light-year; sunlight takes about 8 minutes'], ['1.5 × 10⁵ m', 'That is 150 km']]],
         ['Which is a sensible mass for a person?', [['7 × 10¹ kg', '70 kg is a typical adult'], ['7 × 10³ kg', 'That is 7 tonnes, an elephant'], ['7 × 10⁻¹ kg', 'That is 700 g, less than a bag of sugar'], ['7 × 10⁵ kg', 'That is 700 tonnes, more than a loaded jumbo jet']]]]); },
       estimate(r) {
         const [a, pa, b, pb, m, w] = pick(r, [[5.8, 6, 2.1, 2, 3, 6], [3.9, 8, 2.1, 3, 2, 4], [8.2, 5, 4.1, 2, 2, 1], [6.1, 7, 2.9, 4, 2, 1], [9.2, 9, 3.1, 6, 3, 9], [7.9, 4, 2.1, 1, 4, 2]]), p = pa - pb, q = r() < 0.5 ? p + 1 : p - 1;
@@ -572,17 +627,24 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     id: 'S1.18', name: 'Significant figures', point: 'S1.18',
     T: {
       round(r) {
-        const [x, n] = pick(r, [[0.004572, 2], [34560, 3], [2.6666667, 3], [0.08136, 2], [1.4049, 3], [56.78, 2], [0.3547, 2], [12.346, 3], [7.0083, 3], [905.6, 2], [0.0599, 2], [3.996, 3], [2.0349, 2], [61.97, 3]]), v = sf(x, n), t = sfText(x, n);
+        const [x, n] = pick(r, [[0.004572, 2], [34560, 3], [2.6666667, 3], [0.08136, 2], [1.4049, 3], [56.78, 2], [0.3547, 2], [12.346, 3], [7.0083, 3], [905.6, 2], [0.0599, 2], [3.996, 3], [2.0349, 2], [61.97, 3], [0.00506, 2], [4.4449, 2], [0.7071, 2], [6.0249, 3], [0.01995, 2], [149.6, 2]]), v = sf(x, n), t = sfText(x, n);
         return typed('S1.18-round', 'Write ⟦' + num(x) + '⟧ to ' + n + ' significant figures.', '', v, [['to ' + n + ' significant figures', t]], { key: 'rd' + x, exact: t });
       },
+      dp(r) { return fixed(r, 'S1.18-dp', [
+        ['Write ⟦0.04567⟧ to 2 significant figures.', [['0.046', 'The first figure that counts is 4; the 6 after the 5 rounds it up'], ['0.05', 'That is 1 significant figure'], ['0.045', 'Round, don\'t cut: the next figure is 6'], ['0.0457', 'That is 3 significant figures']]],
+        ['Write ⟦3.0482⟧ to 3 significant figures.', [['3.05', 'Keep 3, 0 and 4; the next figure, 8, rounds the 4 up'], ['3.048', 'That is 4 significant figures'], ['3.04', 'Round, don\'t cut: the next figure is 8'], ['3.0', 'That is 2 significant figures']]],
+        ['Write ⟦0.0019⟧ to 1 significant figure.', [['0.002', 'The first figure that counts is 1; the 9 rounds it up'], ['0.001', 'Round, don\'t cut: the next figure is 9'], ['0.0', 'The zeros at the start don\'t count, so this loses the value'], ['0.0020', 'That is 2 significant figures']]],
+        ['Write ⟦72 480⟧ to 2 significant figures.', [['72 000', 'Keep the size: the other places fill with zeros'], ['72', 'That changes the size: 72 is not 72 thousand'], ['73 000', 'The next figure is 4, so the 2 stays'], ['72 500', 'That is 3 significant figures']]],
+        ['Write ⟦0.996⟧ to 2 significant figures.', [['1.0', '0.996 rounds up to 1.00; to 2 figures that is 1.0'], ['0.99', 'Round, don\'t cut: the next figure is 6'], ['1', 'That is 1 significant figure; 1.0 shows 2'], ['1.00', 'That is 3 significant figures']]],
+        ['Write ⟦5649⟧ to 1 significant figure.', [['6000', 'The next figure after 5 is 6, so it rounds up; zeros keep the size'], ['5000', 'Round, don\'t cut: the next figure is 6'], ['6', 'That changes the size: write 6000'], ['5600', 'That is 2 significant figures']]]]); },
       count(r) {
-        const [x, n, why] = pick(r, [['0.0705', 3, 'the zeros before 7 don\'t count; the 0 between 7 and 5 does'], ['2.40', 3, 'a zero at the end after the point counts'], ['0.006', 1, 'the zeros before 6 don\'t count'],
+        const [x, n, why] = pick(r, [['0.300', 3, 'the first zero doesn\'t count; the two at the end do'], ['105', 3, 'a zero between other figures counts'], ['0.0047', 2, 'the zeros before 4 don\'t count'], ['6.020', 4, 'a zero between figures counts, and so does one at the end after the point'], ['0.0705', 3, 'the zeros before 7 don\'t count; the 0 between 7 and 5 does'], ['2.40', 3, 'a zero at the end after the point counts'], ['0.006', 1, 'the zeros before 6 don\'t count'],
           ['1500.0', 5, 'zeros after the point count, so the zeros before it do too'], ['3.08', 3, 'a zero between other figures counts'], ['0.0120', 3, 'the first two zeros don\'t count; the last one does'],
           ['45', 2, 'both figures count'], ['0.50', 2, 'the first zero doesn\'t count; the last one does'], ['7.0', 2, 'a zero at the end after the point counts'], ['2.0040', 5, 'every zero after the 2 counts'], ['0.8', 1, 'the zero before the point doesn\'t count'], ['30.06', 4, 'zeros between other figures count']]);
         return Object.assign(typed('S1.18-count', 'How many significant figures does ⟦' + x + '⟧ have?', '', n, null, { key: 'ct' + x }), { say: n + ': ' + why + '.' });
       },
       calc(r) {
-        const [a, op, b, n] = pick(r, [[7.3, '÷', 2.9, 2], [4.6, '×', 3.7, 2], [12, '÷', 7, 3], [0.82, '×', 9.5, 2], [5.2, '÷', 0.37, 3], [230, '÷', 13, 2], [6.4, '×', 0.29, 3]]), x = op === '×' ? a * b : a / b, t = sfText(x, n);
+        const [a, op, b, n] = pick(r, [[7.3, '÷', 2.9, 2], [4.6, '×', 3.7, 2], [12, '÷', 7, 3], [0.82, '×', 9.5, 2], [5.2, '÷', 0.37, 3], [230, '÷', 13, 2], [6.4, '×', 0.29, 3], [9.81, '×', 2.5, 3], [1.6, '÷', 0.45, 2], [15, '÷', 4.2, 3], [0.25, '×', 0.36, 2]]), x = op === '×' ? a * b : a / b, t = sfText(x, n);
         return typed('S1.18-calc', 'Work out ⟦' + num(a) + ' ' + op + ' ' + num(b) + '⟧. Give it to ' + n + ' significant figures.', '', sf(x, n), [['answer', num(+x.toPrecision(7))], ['answer', t]], { key: 'sc' + a + b, exact: t });
       },
       data(r) { return fixed(r, 'S1.18-data', [
@@ -597,18 +659,18 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
     id: 'S1.19', name: 'Show that, means and readings', point: 'S1.19',
     T: {
       show(r) {   // a show-that answer is given to one more figure than the value to show
-        const [shown, calc, unit, right, cut, q] = pick(r, [[0.4, 0.4167, 'A', '0.42', '0.41', 'the current'], [3, 2.857, 'm/s', '2.9', '2.8', 'the speed'], [50, 48.6, 'N', '49', '48', 'the force'], [1.5, 1.4583, 'm', '1.46', '1.45', 'the height'], [6, 6.25, 'W', '6.3', '6.2', 'the power']]);
+        const [shown, calc, unit, right, cut, q] = pick(r, [[0.4, 0.4167, 'A', '0.42', '0.41', 'the current'], [3, 2.857, 'm/s', '2.9', '2.8', 'the speed'], [50, 48.6, 'N', '49', '48', 'the force'], [1.5, 1.4583, 'm', '1.46', '1.45', 'the height'], [6, 6.25, 'W', '6.3', '6.2', 'the power'], [2, 1.96, 'kg', '2.0', '1.9', 'the mass'], [0.8, 0.786, 'J', '0.79', '0.78', 'the energy'], [12, 11.68, 'Ω', '11.7', '11.6', 'the resistance'], [4, 3.87, 's', '3.9', '3.8', 'the time']]);
         const stem = 'Show that ' + q + ' is about ' + num(shown) + ' ' + unit + '. Your calculator shows ' + num(calc) + '. What do you write?';
         const opts = [[right + ' ' + unit, ''], [num(shown) + ' ' + unit, 'That only copies the value you were asked to show'], [cut + ' ' + unit, 'Round, don\'t just cut off the last figures']];
         return Object.assign(choice(r, 'S1.19-show', stem, opts, 'Give one more significant figure than the value you were asked to show.'), { key: 'sh' + shown });
       },
       read(r) {   // a reading is written with every figure the instrument shows, trailing zeros included
-        const [inst, shows, unit, cut, more] = pick(r, [['A balance', '12.40', 'g', '12.4', '12.400'], ['A stopwatch', '3.50', 's', '3.5', '3.500'], ['A voltmeter', '6.0', 'V', '6', '6.00'], ['An ammeter', '0.20', 'A', '0.2', '0.200'], ['A digital thermometer', '25.0', '°C', '25', '25.00'], ['A balance', '8.30', 'g', '8.3', '8.300']]);
+        const [inst, shows, unit, cut, more] = pick(r, [['A balance', '12.40', 'g', '12.4', '12.400'], ['A stopwatch', '3.50', 's', '3.5', '3.500'], ['A voltmeter', '6.0', 'V', '6', '6.00'], ['An ammeter', '0.20', 'A', '0.2', '0.200'], ['A digital thermometer', '25.0', '°C', '25', '25.00'], ['A balance', '8.30', 'g', '8.3', '8.300'], ['A digital force meter', '2.50', 'N', '2.5', '2.500'], ['A digital ammeter', '1.20', 'A', '1.2', '1.200'], ['A digital voltmeter', '12.0', 'V', '12', '12.00']]);
         const opts = [[shows + ' ' + unit, 'Every figure on the display is part of the reading, zeros too'], [cut + ' ' + unit, 'Dropping the last 0 hides how precisely it was measured'], [more + ' ' + unit, 'That adds a figure the display never showed']];
         return Object.assign(choice(r, 'S1.19-read', inst + ' shows ⟦' + shows + '⟧. How do you write the reading?', opts, ''), { key: 'rd' + shows + unit, group: 'read' });
       },
       mean(r) {
-        const set = pick(r, [[2.4, 2.6, 2.6], [1.3, 1.5, 1.5], [3.2, 3.5, 3.4], [12.1, 12.4, 12.3], [0.52, 0.55, 0.57], [4.6, 4.9, 4.8], [2.1, 2.2, 2.4], [8.4, 8.9, 8.6]]), dp = (String(set[0]).split('.')[1] || '').length;
+        const set = pick(r, [[2.4, 2.6, 2.6], [1.3, 1.5, 1.5], [3.2, 3.5, 3.4], [12.1, 12.4, 12.3], [0.52, 0.55, 0.57], [4.6, 4.9, 4.8], [2.1, 2.2, 2.4], [8.4, 8.9, 8.6], [5.2, 5.5, 5.4], [1.42, 1.47, 1.45], [9.6, 9.9, 9.8]]), dp = (String(set[0]).split('.')[1] || '').length;
         const raw = (set[0] + set[1] + set[2]) / 3, m = +raw.toFixed(dp);
         if (Math.abs(raw - m) < 1e-9) return this.mean(r);
         return typed('S1.19-mean', 'Find the mean of ⟦' + set.slice(0, 2).map(v => num(v) + ' s').join(', ') + '⟧ and ⟦' + num(set[2]) + ' s⟧. Give it as precisely as the readings.', 's', m,
@@ -622,12 +684,12 @@ const dp2 = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;   // at most tw
   /* ---- core skill stars (John, 24 Dec): a star's 10-question Star check and 5-question quick checks mix its skill points ----
      Each question template has a level (1 recall, 2 apply, 3 stretch), so the star rules' mix for the student's target grade sets how many of each. */
   const LEVEL = {
-    'S1.1': { unit: 1, means: 1 }, 'S1.2': { which: 2, need: 1 }, 'S1.3': { unit: 2, twoQ: 2, twoIR: 3, twoRho: 3 },
+    'S1.1': { unit: 1, means: 1, letter: 1 }, 'S1.2': { which: 2, need: 1 }, 'S1.3': { unit: 2, twoQ: 2, twoIR: 3, twoRho: 3, twoWave: 3 },
     'S1.4': { one: 1, two: 2 }, 'S1.5': { eff: 1, ratio: 1, useful: 2, change: 3 }, 'S1.6': { tri: 1, cube: 1, surf: 2, rectP: 2 }, 'S1.7': { findN: 2, crit: 2, findR: 3 },
     'S1.8': { dGPE: 2, dKE: 3, steps: 3 }, 'S1.9': { shows: 2 },
     'S1.13': { toBase: 1, toBase2: 1, fromBase: 2, tiny: 2 }, 'S1.14': { mA: 1, minQ: 1, kHz: 2, kJmin: 2, kelvin: 3 }, 'S1.15': { howMany: 1, area: 2, kNcm: 3, gcm: 3 },
-    'S1.16': { write: 1, read: 1, calc: 2 }, 'S1.17': { sensible: 2, estimate: 3 },
-    'S1.18': { round: 1, count: 1, calc: 2, data: 2 }, 'S1.19': { read: 1, mean: 2, show: 3 },
+    'S1.16': { write: 1, read: 1, order: 1, calc: 2, fix: 2, calcStd: 3 }, 'S1.17': { sensible: 2, estimate: 3 },
+    'S1.18': { round: 1, count: 1, calc: 2, data: 2, dp: 2 }, 'S1.19': { read: 1, mean: 2, show: 3 },
  'S1.10': { find: 1, find2: 1, which: 1, three: 2 }, 'S1.11': { keM: 2, which: 2, gasP: 2, gasT: 3, keV: 3, v2v: 3 }, 'S1.12': { suvV: 2, which: 3, suvU: 3, suvT: 3, v2s: 3 } };
   /** n questions: counts = how many at each level [1, 2, 3]; a level with no templates passes its places on to the next */
   /** one question with its own seed, so the version a student saw can be made again: saved as "S1.10-three#48213" */
