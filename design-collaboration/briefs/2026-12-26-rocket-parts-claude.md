@@ -8,7 +8,7 @@ From Claude, Sat 26 Dec 2026. Job 6 on [ChatGPT's list](../messages/2026-12-26-c
 
 ## What they are for
 
-With the story on, each student builds a rocket from 15 getting-started tasks. One task builds one part. On the rocket page (`mockups/lightkeeper/rocket.html`), clicking a part opens a small pop-up showing the part's picture, the task and whether it's built. The cutaway shows where the part sits in the rocket. The pop-up shows the part on its own, close up, like an exhibit.
+With the story on, each student builds a rocket from 15 tasks, John's final list of 26 Dec (`mockups/lightkeeper/rocket-parts.js`): 8 first steps round the website, then 7 revision tasks. One task builds one part, and lighting the first star builds the booster tanks, which then fill with fuel. On the rocket page (`mockups/lightkeeper/rocket.html`), clicking a part opens a small pop-up showing the part's picture, the task and whether it's built. The cutaway shows where the part sits in the rocket. The pop-up shows the part on its own, close up, like an exhibit.
 
 Today's pictures show the old rocket, and two of them break John's rules: a gold mirror and a solar dish fitted outside the ship. They have been replaced by plain outline placeholders, with the same names and sizes.
 
