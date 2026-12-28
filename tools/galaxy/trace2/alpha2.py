@@ -5,7 +5,7 @@ from skimage.morphology import disk
 lab=np.load('lab.npy');r=np.load('r.npy');lum=np.load('lum.npy')
 H,W=lab.shape
 TIP=json.load(open('tips.json'));EX=json.load(open('exclude2.json'));ADD=json.load(open('add2.json'))
-L=nd.gaussian_filter(lum,4)
+L=nd.gaussian_filter(lum,4);SM=15
 def poly(ps):
     im=Image.new('L',(W,H),0);d=ImageDraw.Draw(im)
     for p in ps:d.polygon([tuple(q) for q in p],fill=255)
@@ -20,7 +20,7 @@ for t in range(1,9):
     S&=~poly(EX.get(str(t),[]));S|=poly(ADD.get(str(t),[]))&band
     cm,n=nd.label(S);sz=np.bincount(cm.ravel());sz[0]=0;S=cm==sz.argmax()
     S=nd.binary_fill_holes(S)
-    S=nd.gaussian_filter(S.astype(float),9)>0.5   # smooth, hand-drawn-like curve
+    S=nd.gaussian_filter(S.astype(float),SM)>0.5   # smooth, hand-drawn-like curve
     S&=band|(r<4)
     SH.append(S)
     AL.append(nd.gaussian_filter(S.astype(float),1.5)*band)
