@@ -38,14 +38,14 @@ Learn tab of the Rearranging star: [try it](https://jmitchellep-gif.github.io/re
 1. **Keep both sides equal:** 3 × 4 = 12 with both sides divided; which line is still true; each step's opposite; John's 24 = 12 + 2x, showing why dividing only part of a side gives the wrong answer and why taking 12 away first is simpler.
 2. **Move a step across** (hands-on): tap or drag the last step done to the letter across. The working shows its opposite done to both sides, then the tidy line. Trying to move an earlier step says which one to undo first. There are Undo and Redo buttons, and seven equations, including John's 24 = 12 + 2x.
 3. **Undo one step:** V = I × R and the like, then ρ = m ÷ V for m.
-4. **Undo two steps:** the letter on the bottom (ρ = m ÷ V for V, P = W ÷ t for t); work out the numbers first (GPE = m × g × h).
+4. **Undo two steps:** the letter on the bottom (ρ = m ÷ V for V, P = W ÷ t for t); work out the numbers first (GPE = m × g × h); and m from KE = ½ × m × v².
 5. **Squares and roots:** 5² is 25, not 10; √ undoes the square; why we give the positive root for a speed; get v² on its own before the root.
 6. **Brackets and minus signs:** undo the last thing done first, in a = (v − u) ÷ t, finding v, u and t.
 7. **Harder equations:** v² = u² + (2 × a × s) for s and for v (the root of the whole side), p₁ ÷ T₁ = p₂ ÷ T₂ for T₂ and p₂, and making v the subject with letters only.
 
-Every kind of question in the Rearranging Star check is now taught somewhere in the lesson.
+Every kind of question in the Rearranging Star check is met in the lesson, as a worked example or as practice with full working (m from KE and p₂ in the gas equation are practice only).
 
-Most parts teach, then show a worked example line by line, then one with help, then two to four to do alone. Part 1 is teaching with quick questions, part 2 is the hands-on part, and part 7 goes from worked examples straight to practice. The working in the feedback follows the same steps as the teaching. Fresh numbers every time. Only equations from the 4PH1 equation sheet, plus John's 24 = 12 + 2x. No formula triangles (John, 28 Dec).
+Most parts teach, then show a worked example line by line, then one with help, then two to four to do alone. Part 1 is teaching with quick questions, part 2 is the hands-on part, and part 7 goes from worked examples straight to practice. In the parts, the working in the feedback follows the same steps as the teaching (Mixed practice uses the Star check's shorter working). Fresh numbers every time. Only equations from the 4PH1 equation sheet, plus John's 24 = 12 + 2x. No formula triangles (John, 28 Dec).
 
 ## Where the approach came from
 
@@ -56,7 +56,7 @@ Most parts teach, then show a worked example line by line, then one with help, t
 | thescienceteacher.co.uk, "Rearranging equations in science" | Start from equality with plain numbers; numbers in before rearranging; no formula triangles |
 | Oak National Academy, "Changing the subject" lessons (Open Government Licence) | Inverse operations in the right order; the subject is not always the first letter |
 | Mr Barton Maths, rearranging practice | Short hints such as "undo the last step first"; "which line has the first mistake?" |
-| AQA GCSE Science teaching guide, "Algebra skills" | Order: simplify, solve, substitute, then rearrange |
+| AQA GCSE Science teaching guide, "Algebra skills" (filestore.aqa.org.uk, AQA-SCIENCE-GCSE-TG-3ABCD-A.PDF) | Order: simplify, solve, substitute, then rearrange |
 
 We took approaches only, not wording or pictures.
 
