@@ -128,10 +128,10 @@ add("IG-PH-2P-2201-R-Q5aii", [
 # Uranium-239: half-life 23 minutes (real); 46 minutes = 2 half-lives
 add("IG-PH-2P-2506-R-Q2ci", [
     {"swap": [["initial mass of 60 g", "initial mass of 80 g"]], "answer": {"v": ["20"], "u": "g"},
-     "ms": ["recognition that 46 minutes is 2 half-lives, e.g. 46 ÷ 23 = 2 or 80 × ½ × ½ (1)", "correct final evaluation: mass = 20 (g) (1)"],
+     "ms": ["recognition that 46 minutes is 2 half-lives, e.g. 46 ÷ 23 = 2 or 80 × ½ × ½ (1)", "correct final evaluation: mass = 20 (g) (1)"], "accepted": ["attempt to halve twice in calculation", "2 half-lives seen explicitly in working"],
      "working": ["number of half-lives = 46 ÷ 23", "number of half-lives = 2", "80 → 40 → 20 g", "mass = 20 g"]},
     {"swap": [["initial mass of 60 g", "initial mass of 48 g"]], "answer": {"v": ["12"], "u": "g"},
-     "ms": ["recognition that 46 minutes is 2 half-lives, e.g. 46 ÷ 23 = 2 or 48 × ½ × ½ (1)", "correct final evaluation: mass = 12 (g) (1)"],
+     "ms": ["recognition that 46 minutes is 2 half-lives, e.g. 46 ÷ 23 = 2 or 48 × ½ × ½ (1)", "correct final evaluation: mass = 12 (g) (1)"], "accepted": ["attempt to halve twice in calculation", "2 half-lives seen explicitly in working"],
      "working": ["number of half-lives = 46 ÷ 23", "number of half-lives = 2", "48 → 24 → 12 g", "mass = 12 g"]}],
     lambda s: s["start"] / 4)
 

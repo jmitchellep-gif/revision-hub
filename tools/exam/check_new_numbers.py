@@ -23,9 +23,8 @@ for f in sorted(glob.glob(ROOT + "/data/exam/new-numbers/*.json")):
                 if c != 1: print("SWAP x%d" % c, pid, k + 1, repr(a)); bad += 1
                 t = [x.replace(a, b2) for x in t]
             olds = [a for a, _ in v["swap"]]
-            if any(re.search(r"\d", x) for x in p.get("accepted", [])) and "accepted" not in v: print("NEEDS accepted", pid, k + 1); bad += 1
-            com = (p.get("er") or {}).get("comment", "")
             nums = set(re.findall(r"\d+(?:\.\d+)?", " ".join(olds)))
-            if "er_comment" not in v and any(re.search(r"(?<![\d.])%s(?![\d.])" % re.escape(x), com) for x in nums):
-                print("OLD NUMBER IN er comment", pid, k + 1); bad += 1
+            has = lambda txt: any(re.search(r"(?<![\d.])%s(?![\d.])" % re.escape(x), txt) for x in nums)
+            if re.search(r"\d", " | ".join(p.get("accepted", []))) and "accepted" not in v: print("NUMBERS IN accepted, give the version its own", pid, k + 1); bad += 1
+            if has((p.get("er") or {}).get("comment", "")) and "er_comment" not in v: print("OLD NUMBER IN er comment", pid, k + 1); bad += 1
 print(n, "versions checked,", bad, "problems"); sys.exit(1 if bad else 0)

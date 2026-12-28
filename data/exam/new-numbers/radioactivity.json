@@ -654,6 +654,10 @@
      "recognition that 46 minutes is 2 half-lives, e.g. 46 ÷ 23 = 2 or 80 × ½ × ½ (1)",
      "correct final evaluation: mass = 20 (g) (1)"
     ],
+    "accepted": [
+     "attempt to halve twice in calculation",
+     "2 half-lives seen explicitly in working"
+    ],
     "working": [
      "number of half-lives = 46 ÷ 23",
      "number of half-lives = 2",
@@ -677,6 +681,10 @@
     "ms": [
      "recognition that 46 minutes is 2 half-lives, e.g. 46 ÷ 23 = 2 or 48 × ½ × ½ (1)",
      "correct final evaluation: mass = 12 (g) (1)"
+    ],
+    "accepted": [
+     "attempt to halve twice in calculation",
+     "2 half-lives seen explicitly in working"
     ],
     "working": [
      "number of half-lives = 46 ÷ 23",
