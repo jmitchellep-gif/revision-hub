@@ -1,0 +1,1487 @@
+{
+ "_about": "Pearson's reject and ignore notes that the bank dropped (28 Dec), read from the original schemes' Notes column and checked; applied by tools/topic/gen_exam.py (notes()). rejected: the words after 'reject'; accepted: 'ignore ...' as the scheme says it. Never June 2026.",
+ "IG-PH-1P-1906-R-Q9ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore any response in the air e.g. reflected wavefronts or direction of travel of reflected ray"
+  ]
+ },
+ "IG-PH-1P-1906-Q2b": {
+  "rejected": [
+   "reject mark if directions contradict"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-1906-Q3a": {
+  "rejected": [],
+  "accepted": [
+   "ignore refences to ionising ability"
+  ]
+ },
+ "IG-PH-1P-1906-Q4aiii": {
+  "rejected": [
+   "reject if given as a positive value"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-1906-Q7biii": {
+  "rejected": [
+   "1.36"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-1906-Q8ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore starting position of arrows and any horizontal arrows",
+   "ignore “upthrust”"
+  ]
+ },
+ "IG-PH-1P-1906-Q8aii": {
+  "rejected": [],
+  "accepted": [
+   "ignore “it slows down”"
+  ]
+ },
+ "IG-PH-1P-1906-Q8b": {
+  "rejected": [
+   "reject if contradicted by another irrelevant formula and no further working seen"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2001-R-Q5b": {
+  "rejected": [
+   "‘balls slows down’"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2001-Q2ai": {
+  "rejected": [
+   "‘gravity’"
+  ],
+  "accepted": [
+   "ignore starting point of arrow"
+  ]
+ },
+ "IG-PH-1P-2001-Q2aii": {
+  "rejected": [],
+  "accepted": [
+   "ignore quantity, measurement"
+  ]
+ },
+ "IG-PH-1P-2001-Q2aiii": {
+  "rejected": [],
+  "accepted": [
+   "ignore force, any named force e.g. weight, upthrust etc"
+  ]
+ },
+ "IG-PH-1P-2001-Q2bii": {
+  "rejected": [
+   "reject this mark if inconsistent units used"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2001-Q3ciii": {
+  "rejected": [],
+  "accepted": [
+   "ignore C, c for current"
+  ]
+ },
+ "IG-PH-1P-2011-R-Q6a": {
+  "rejected": [],
+  "accepted": [
+   "ignore weighing scales / scales"
+  ]
+ },
+ "IG-PH-1P-2011-R-Q6b": {
+  "rejected": [],
+  "accepted": [
+   "ignore idea of ‘repeat and average’"
+  ]
+ },
+ "IG-PH-1P-2011-Q1a": {
+  "rejected": [
+   "reject mark if two lines drawn from either TIR or refraction"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2011-Q9a": {
+  "rejected": [
+   "reject if suggested that coil rotation is due to motor effect"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2011-Q9cii": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to adding iron core"
+  ]
+ },
+ "IG-PH-1P-2011-Q10ai": {
+  "rejected": [
+   "reject if number of protons is given as different DOP"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2011-Q10c": {
+  "rejected": [
+   "idea that evaluations are inconsistent unless there is a significant difference between them e.g. due to ECF (1,100) gives constant = 100 (2,25) gives constant = 100 (3,11) gives constant = 99 (4,6) gives constant = 96 (5,4) gives constant = 100"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2101-R-Q5biii": {
+  "rejected": [],
+  "accepted": [
+   "ignore sign"
+  ]
+ },
+ "IG-PH-1P-2101-R-Q7b": {
+  "rejected": [
+   "reject this mark if there are more than two arrows"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2101-Q7a": {
+  "rejected": [],
+  "accepted": [
+   "ignore curved lines at the edges of the magnets"
+  ]
+ },
+ "IG-PH-1P-2101-Q7bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore starting point of arrow, judge length and direction only"
+  ]
+ },
+ "IG-PH-1P-2101-Q8b": {
+  "rejected": [],
+  "accepted": [
+   "ignore positive correlation"
+  ]
+ },
+ "IG-PH-1P-2101-Q9ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore lines inside the block"
+  ]
+ },
+ "IG-PH-1P-2106-Q4ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore minus sign"
+  ]
+ },
+ "IG-PH-1P-2106-Q5bi": {
+  "rejected": [
+   "reject if either scale uses multiples of 3, 7 or 9 or if discontinuous",
+   "reject if either scale is discontinuous data should be plotted to within half a small square"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2106-Q6bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore comments about conduction"
+  ]
+ },
+ "IG-PH-1P-2106-Q9bi": {
+  "rejected": [
+   "reject if more than one arrow drawn unless resultant force is clearly labelled"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2111-Q6c": {
+  "rejected": [
+   "reject if inconsistent with graph"
+  ],
+  "accepted": [
+   "ignore orientation of axes can be gained from diagram"
+  ]
+ },
+ "IG-PH-1P-2201-R-Q10aii": {
+  "rejected": [],
+  "accepted": [
+   "ignore idea of reaction time / other human errors"
+  ]
+ },
+ "IG-PH-1P-2201-Q7aii": {
+  "rejected": [],
+  "accepted": [
+   "ignore c,C for current"
+  ]
+ },
+ "IG-PH-1P-2201-Q9bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore orientation"
+  ]
+ },
+ "IG-PH-1P-2206-R-Q4bi": {
+  "rejected": [
+   "‘gravity’ for ‘g’ in formula"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2206-R-Q7bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore substance"
+  ]
+ },
+ "IG-PH-1P-2206-R-Q9c": {
+  "rejected": [],
+  "accepted": [
+   "ignore collisions between molecules"
+  ]
+ },
+ "IG-PH-1P-2206-R-Q10ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore idea induction depending on speed"
+  ]
+ },
+ "IG-PH-1P-2206-R-Q10bii": {
+  "rejected": [
+   "C,c for charge substitution and rearrangement in either order"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2206-R-Q12a": {
+  "rejected": [
+   "use of v = 0 for this MP",
+   "2600 if no a = 10 seen"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2206-R-Q12bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore ‘decelerates’ or ‘slows down’"
+  ]
+ },
+ "IG-PH-1P-2206-Q1aiii": {
+  "rejected": [
+   "reject if another contradictory cross drawn"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2206-Q3bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore incorrect symbols e.g wl for wavelength, ws for wave speed"
+  ]
+ },
+ "IG-PH-1P-2206-Q4a": {
+  "rejected": [
+   "reject if non-linear scale used"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2206-Q5a": {
+  "rejected": [],
+  "accepted": [
+   "ignore “space”, cosmic microwave background radiation (CMBR)"
+  ]
+ },
+ "IG-PH-1P-2206-Q6a": {
+  "rejected": [],
+  "accepted": [
+   "ignore scale for magnitude"
+  ]
+ },
+ "IG-PH-1P-2206-Q6b": {
+  "rejected": [],
+  "accepted": [
+   "ignore starting points and lengths of arrows"
+  ]
+ },
+ "IG-PH-1P-2206-Q11bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore extrapolation of curve beyond the points take care the curve is not dot to dot straight lines"
+  ]
+ },
+ "IG-PH-1P-2301-R-Q10aiv": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to running out of fuel reducing thrust/eq"
+  ]
+ },
+ "IG-PH-1P-2301-Q1b": {
+  "rejected": [],
+  "accepted": [
+   "ignore orientation of axes"
+  ]
+ },
+ "IG-PH-1P-2301-Q2a": {
+  "rejected": [],
+  "accepted": [
+   "ignore attempt at labelling poles on far sides of magnets"
+  ]
+ },
+ "IG-PH-1P-2301-Q2di": {
+  "rejected": [],
+  "accepted": [
+   "ignore wire interacting with field lines"
+  ]
+ },
+ "IG-PH-1P-2301-Q4bii": {
+  "rejected": [
+   "reject if non-linear scale used"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2301-Q4biii": {
+  "rejected": [],
+  "accepted": [
+   "ignore curve outside given data range"
+  ]
+ },
+ "IG-PH-1P-2301-Q6bii": {
+  "rejected": [
+   "reject if spelling implies reflection"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2301-Q10a": {
+  "rejected": [
+   "reject if intermediate temperature closer to 70 than 5"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2306-R-Q1bi": {
+  "rejected": [
+   "\"cancer\" apply \"list principle\""
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2306-R-Q3b": {
+  "rejected": [
+   "reject if both gravity force and weight force shown",
+   "reject any other labelled arrows for second mark"
+  ],
+  "accepted": [
+   "ignore starting position of arrow",
+   "ignore ‘gravity/g/gravitational field strength’"
+  ]
+ },
+ "IG-PH-1P-2306-R-Q4b": {
+  "rejected": [],
+  "accepted": [
+   "ignore field lines inside the magnet",
+   "ignore field lines that start outside the pole region only one arrow required for the mark but contradictory directions negates the mark",
+   "ignore arrow(s) inside the magnet"
+  ]
+ },
+ "IG-PH-1P-2306-R-Q4di": {
+  "rejected": [],
+  "accepted": [
+   "ignore starting position of arrow"
+  ]
+ },
+ "IG-PH-1P-2306-R-Q8bii": {
+  "rejected": [
+   "reject if contradicted by a cross drawn in an incorrect place by eye"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2306-Q2bi": {
+  "rejected": [
+   "reject this mark if proportional relationship described"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2306-Q2bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore ‘ c ’ or ‘ C ’ for current",
+   "ignore formulae expressed in units e.g. V = A × Ω"
+  ]
+ },
+ "IG-PH-1P-2306-Q4bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore if wavefronts extended in to the rock"
+  ]
+ },
+ "IG-PH-1P-2306-Q6b": {
+  "rejected": [],
+  "accepted": [
+   "ignore scale(s)"
+  ]
+ },
+ "IG-PH-1P-2311-Q2": {
+  "rejected": [
+   "reject if more than one letter given in a row"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2311-Q3aii": {
+  "rejected": [],
+  "accepted": [
+   "ignore units for this mark"
+  ]
+ },
+ "IG-PH-1P-2311-Q3b": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to burning, cell damage, mutation, cancer etc"
+  ]
+ },
+ "IG-PH-1P-2311-Q4ci": {
+  "rejected": [],
+  "accepted": [
+   "ignore tangent lines"
+  ]
+ },
+ "IG-PH-1P-2311-Q4cii": {
+  "rejected": [
+   "reject if ray passes into the mirror DOP"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2311-Q4di": {
+  "rejected": [],
+  "accepted": [
+   "ignore unit for time"
+  ]
+ },
+ "IG-PH-1P-2311-Q6b": {
+  "rejected": [],
+  "accepted": [
+   "ignore constants calculated using data from graph"
+  ]
+ },
+ "IG-PH-1P-2311-Q7aii": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to atomic number",
+   "ignore references to nucleon/mass number"
+  ]
+ },
+ "IG-PH-1P-2311-Q7bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore orientation of axes"
+  ]
+ },
+ "IG-PH-1P-2311-Q9aii": {
+  "rejected": [
+   "reject if reference to daughter nuclei splitting"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2311-Q9bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore magnetic fields interacting"
+  ]
+ },
+ "IG-PH-1P-2311-Q10ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore ‘c’ or ‘C’ for current"
+  ]
+ },
+ "IG-PH-1P-2311-Q11ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore gravity for g"
+  ]
+ },
+ "IG-PH-1P-2311-Q12bi": {
+  "rejected": [
+   "reject if linked to measuring time between A and B"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2311-Q12bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore units only penalise not converting g to kg once"
+  ]
+ },
+ "IG-PH-1P-2406-R-Q2bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore C,c for current"
+  ]
+ },
+ "IG-PH-1P-2406-R-Q5a": {
+  "rejected": [],
+  "accepted": [
+   "ignore unqualified reference to ‘avoid parallax’"
+  ]
+ },
+ "IG-PH-1P-2406-R-Q6aiii": {
+  "rejected": [
+   "1.73913 or any value clearly angle of incidence divided by angle of refraction"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2406-R-Q8aii": {
+  "rejected": [],
+  "accepted": [
+   "ignore substance"
+  ]
+ },
+ "IG-PH-1P-2406-R-Q9bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore reference to shape"
+  ]
+ },
+ "IG-PH-1P-2406-R-Q9ci": {
+  "rejected": [],
+  "accepted": [
+   "ignore sign"
+  ]
+ },
+ "IG-PH-1P-2406-R-Q9cii": {
+  "rejected": [],
+  "accepted": [
+   "ignore ‘has gravity’"
+  ]
+ },
+ "IG-PH-1P-2406-Q1ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore attempts at 3D drawing"
+  ]
+ },
+ "IG-PH-1P-2406-Q1aii": {
+  "rejected": [],
+  "accepted": [
+   "ignore weight, centripetal, centrifugal"
+  ]
+ },
+ "IG-PH-1P-2406-Q1b": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to period/length of orbits"
+  ]
+ },
+ "IG-PH-1P-2406-Q4a": {
+  "rejected": [
+   "reject mark for row if more than one tick given"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2406-Q5a": {
+  "rejected": [],
+  "accepted": [
+   "ignore orientation of axes"
+  ]
+ },
+ "IG-PH-1P-2406-Q5biii": {
+  "rejected": [],
+  "accepted": [
+   "ignore other irrelevant forces e.g. upthrust, air resistance etc"
+  ]
+ },
+ "IG-PH-1P-2406-Q6a": {
+  "rejected": [
+   "reject if any arrows point away from the south pole"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2406-Q8": {
+  "rejected": [],
+  "accepted": [
+   "ignore reflected rays",
+   "ignore calculated values of the critical angle as not relevant"
+  ]
+ },
+ "IG-PH-1P-2406-Q9c": {
+  "rejected": [],
+  "accepted": [
+   "ignore ‘ molecules collide’ (with each other)"
+  ]
+ },
+ "IG-PH-1P-2406-Q10a": {
+  "rejected": [],
+  "accepted": [
+   "ignore units"
+  ]
+ },
+ "IG-PH-1P-2406-Q11bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore longer distance both ideas needed for the mark"
+  ]
+ },
+ "IG-PH-1P-2411-Q1a": {
+  "rejected": [
+   "reject if star at the centre of the ellipse"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2411-Q1bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore force arrows associated with comet"
+  ]
+ },
+ "IG-PH-1P-2411-Q2bi": {
+  "rejected": [
+   "reject if velocity remains at maximum value (flat line)"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2411-Q5a": {
+  "rejected": [
+   "reject any contradictory field line directions for this mark"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2411-Q5c": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to movement"
+  ]
+ },
+ "IG-PH-1P-2411-Q7aii": {
+  "rejected": [],
+  "accepted": [
+   "ignore any horizontal arrows",
+   "ignore labels on arrows DOP"
+  ]
+ },
+ "IG-PH-1P-2411-Q8c": {
+  "rejected": [
+   "5.5 × 10^14 (Hz)"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2411-Q9a": {
+  "rejected": [
+   "reject if voltmeter drawn in parallel with variable resistor and diode"
+  ],
+  "accepted": [
+   "ignore orientation of diode relative to cell circuit symbol must be correct"
+  ]
+ },
+ "IG-PH-1P-2506-R-Q2a": {
+  "rejected": [],
+  "accepted": [
+   "ignore orientation",
+   "ignore lines drawn outside the region between the poles"
+  ]
+ },
+ "IG-PH-1P-2506-R-Q4bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore orientation of axes",
+   "ignore width of bars",
+   "ignore plotted 'points'"
+  ]
+ },
+ "IG-PH-1P-2506-R-Q5a": {
+  "rejected": [],
+  "accepted": [
+   "ignore reference to helium nucleus"
+  ]
+ },
+ "IG-PH-1P-2506-R-Q7a": {
+  "rejected": [],
+  "accepted": [
+   "ignore unlabelled diagrams"
+  ]
+ },
+ "IG-PH-1P-2506-R-Q9bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore fields interacting"
+  ]
+ },
+ "IG-PH-1P-2506-R-Q9biii": {
+  "rejected": [],
+  "accepted": [
+   "ignore unqualified ‘moves more’ (needs idea of a quantity e.g. size, speed)"
+  ]
+ },
+ "IG-PH-1P-2506-Q1bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore kinetic energy / KE decreases"
+  ]
+ },
+ "IG-PH-1P-2506-Q2ai": {
+  "rejected": [
+   "reject mark for row if more than one tick shown"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2506-Q2aii": {
+  "rejected": [],
+  "accepted": [
+   "ignore weight, centripetal, g, G"
+  ]
+ },
+ "IG-PH-1P-2506-Q3ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore voltmeter is in parallel (with the resistor)"
+  ]
+ },
+ "IG-PH-1P-2506-Q3bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore methods involving adding bulbs to circuit etc. can be awarded from diagram"
+  ]
+ },
+ "IG-PH-1P-2506-Q4di": {
+  "rejected": [
+   "reject if reference given to gaining electrons"
+  ],
+  "accepted": [
+   "ignore references to α, β, γ"
+  ]
+ },
+ "IG-PH-1P-2506-Q4dii": {
+  "rejected": [],
+  "accepted": [
+   "ignore spontaneous"
+  ]
+ },
+ "IG-PH-1P-2506-Q4diii": {
+  "rejected": [],
+  "accepted": [
+   "ignore protect people"
+  ]
+ },
+ "IG-PH-1P-2506-Q5": {
+  "rejected": [],
+  "accepted": [
+   "ignore cutting of field",
+   "ignore current interacting with field"
+  ]
+ },
+ "IG-PH-1P-2506-Q6a": {
+  "rejected": [],
+  "accepted": [
+   "ignore human error, comments relating to time for sound to travel"
+  ]
+ },
+ "IG-PH-1P-2506-Q6bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore POT errors from not converting cm to m"
+  ]
+ },
+ "IG-PH-1P-2506-Q6c": {
+  "rejected": [],
+  "accepted": [
+   "ignore students are correct / incorrect"
+  ]
+ },
+ "IG-PH-1P-2506-Q8c": {
+  "rejected": [],
+  "accepted": [
+   "ignore wave is compressed",
+   "ignore speed of dipper"
+  ]
+ },
+ "IG-PH-1P-2506-Q10a": {
+  "rejected": [],
+  "accepted": [
+   "ignore comments relating to electric shock"
+  ]
+ },
+ "IG-PH-1P-2506-Q10b": {
+  "rejected": [],
+  "accepted": [
+   "ignore any minus signs"
+  ]
+ },
+ "IG-PH-1P-2506-Q10cii": {
+  "rejected": [
+   "reject if clearly drawn dot to dot"
+  ],
+  "accepted": []
+ },
+ "IG-PH-1P-2506-Q11ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore joules per coulomb (equivalent to the volt)"
+  ]
+ },
+ "IG-PH-1P-2511-Q1aiii": {
+  "rejected": [],
+  "accepted": [
+   "ignore comments about colour, mass and evolutionary stage"
+  ]
+ },
+ "IG-PH-1P-2511-Q3a": {
+  "rejected": [],
+  "accepted": [
+   "ignore comments relating to electric shock etc"
+  ]
+ },
+ "IG-PH-1P-2511-Q3c": {
+  "rejected": [],
+  "accepted": [
+   "ignore comments relating to too much current etc"
+  ]
+ },
+ "IG-PH-1P-2511-Q6ai": {
+  "rejected": [
+   "reject if any field lines drawn between poles have contradictory arrows"
+  ],
+  "accepted": [
+   "ignore lines drawn outside the rectangular space between the magnets for this mark"
+  ]
+ },
+ "IG-PH-1P-2511-Q7c": {
+  "rejected": [],
+  "accepted": [
+   "ignore quotation of V=I×R"
+  ]
+ },
+ "IG-PH-1P-2511-Q10b": {
+  "rejected": [
+   "refracting ray reflected ray should pass through the word “mirror” in sentence above if extrapolated"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-1906-R-Q2bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore diagram for this mark if gaps in liquid bigger than one particle"
+  ]
+ },
+ "IG-PH-2P-1906-R-Q3b": {
+  "rejected": [
+   "reject if method would not give attraction and repulsion e.g. holding rod near stream of water"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-1906-R-Q6bii": {
+  "rejected": [
+   "reject if units given with data values"
+  ],
+  "accepted": [
+   "ignore any units given for number of turns"
+  ]
+ },
+ "IG-PH-2P-1906-R-Q7bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore units stated or implied from calculation"
+  ]
+ },
+ "IG-PH-2P-1906-Q9b": {
+  "rejected": [],
+  "accepted": [
+   "ignore any numbers on the time axis"
+  ]
+ },
+ "IG-PH-2P-2001-R-Q5ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore start and end times as long as duration is 6 minutes"
+  ]
+ },
+ "IG-PH-2P-2001-R-Q8ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore quoting distances since given in question"
+  ]
+ },
+ "IG-PH-2P-2001-R-Q8aii": {
+  "rejected": [
+   "reject if one frequency said to be increased",
+   "reject if one wavelength said to be decreased"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2001-Q4a": {
+  "rejected": [],
+  "accepted": [
+   "ignore whether positive or negative charge"
+  ]
+ },
+ "IG-PH-2P-2001-Q4bii": {
+  "rejected": [
+   "use of C/c for charge or current"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2001-Q5a": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to wavelength, amplitude, finding number of waves passing a point"
+  ]
+ },
+ "IG-PH-2P-2001-Q8b": {
+  "rejected": [],
+  "accepted": [
+   "ignore breaking of field lines as they pass through the centre of the coil"
+  ]
+ },
+ "IG-PH-2P-2011-R-Q4bvi": {
+  "rejected": [
+   "reject mark if relationship described as directly proportional"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2101-R-Q3a": {
+  "rejected": [
+   "reject if mention of charge"
+  ],
+  "accepted": [
+   "ignore backwards"
+  ]
+ },
+ "IG-PH-2P-2101-R-Q6b": {
+  "rejected": [],
+  "accepted": [
+   "ignore units"
+  ]
+ },
+ "IG-PH-2P-2101-R-Q7b": {
+  "rejected": [],
+  "accepted": [
+   "ignore attraction to bucket"
+  ]
+ },
+ "IG-PH-2P-2101-R-Q7ciii": {
+  "rejected": [],
+  "accepted": [
+   "ignore units"
+  ]
+ },
+ "IG-PH-2P-2101-R-Q8bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore ‘P’ for ‘N’"
+  ]
+ },
+ "IG-PH-2P-2106-Q7b": {
+  "rejected": [],
+  "accepted": [
+   "ignore mass unit provided both masses consistent"
+  ]
+ },
+ "IG-PH-2P-2111-Q3a": {
+  "rejected": [
+   "MP2 if there is a reference to the speed of particles or KE changing during melting"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2111-Q7a": {
+  "rejected": [],
+  "accepted": [
+   "ignore statements relating to paint as a whole being attracted to the object"
+  ]
+ },
+ "IG-PH-2P-2111-Q8aii": {
+  "rejected": [],
+  "accepted": [
+   "ignore reference to T = 1/f"
+  ]
+ },
+ "IG-PH-2P-2111-Q8bi": {
+  "rejected": [
+   "reject if candidate uses y-axis"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2201-R-Q2ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore compass directions"
+  ]
+ },
+ "IG-PH-2P-2201-R-Q5bi": {
+  "rejected": [
+   "reject if implication that movement is caused by the force"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2201-R-Q8ai": {
+  "rejected": [
+   "reject if idea that positive charge has been transferred"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2201-R-Q8aii": {
+  "rejected": [],
+  "accepted": [
+   "ignore units"
+  ]
+ },
+ "IG-PH-2P-2201-Q2b": {
+  "rejected": [],
+  "accepted": [
+   "ignore any numbers on the time axis",
+   "ignore second plateau after 44 if drawn"
+  ]
+ },
+ "IG-PH-2P-2201-Q5b": {
+  "rejected": [
+   "responses that do not use ‘g’",
+   "incorrect physics, i.e. 14/29 = 0.48..., which with a POT error gives 0.048"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2206-R-Q7d": {
+  "rejected": [],
+  "accepted": [
+   "ignore idea of spring losing elasticity / stop stretching"
+  ]
+ },
+ "IG-PH-2P-2206-Q1a": {
+  "rejected": [
+   "idea of P = IV"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2206-Q1b": {
+  "rejected": [
+   "reject if units given with raw data"
+  ],
+  "accepted": [
+   "ignore names given to non- power heading"
+  ]
+ },
+ "IG-PH-2P-2206-Q2bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore sign of final answer"
+  ]
+ },
+ "IG-PH-2P-2206-Q2c": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to hard/soft floors",
+   "ignore references to absorbing force or reduction in ‘impact’",
+   "ignore references to energy"
+  ]
+ },
+ "IG-PH-2P-2206-Q3bi": {
+  "rejected": [
+   "c, C for current, charge"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2206-Q4ci": {
+  "rejected": [
+   "answer that clearly uses the amplitude scale for 0 marks"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2206-Q5b": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to structural integrity of reactor",
+   "ignore imprecise technical language e.g. can't pass through, is stopped by etc"
+  ]
+ },
+ "IG-PH-2P-2206-Q7d": {
+  "rejected": [
+   "reject this MP if there is more than one horizontal line lower than 38 and higher than -20"
+  ],
+  "accepted": [
+   "ignore where lines intersect the time axis throughout",
+   "ignore start/finish time"
+  ]
+ },
+ "IG-PH-2P-2301-R-Q1b": {
+  "rejected": [
+   "reject if more than one given",
+   "reject if more than one given",
+   "reject if more than one given"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2301-R-Q3di": {
+  "rejected": [],
+  "accepted": [
+   "ignore c, C for charge and current"
+  ]
+ },
+ "IG-PH-2P-2301-R-Q4ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore c, C for current"
+  ]
+ },
+ "IG-PH-2P-2301-R-Q5ci": {
+  "rejected": [],
+  "accepted": [
+   "ignore ‘P’ for ‘N’"
+  ]
+ },
+ "IG-PH-2P-2301-R-Q8bi": {
+  "rejected": [
+   "reject if more than one point circled"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2301-Q3b": {
+  "rejected": [],
+  "accepted": [
+   "ignore unqualified “high cost” argument"
+  ]
+ },
+ "IG-PH-2P-2301-Q3ci": {
+  "rejected": [
+   "P=current × voltage"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2301-Q4c": {
+  "rejected": [
+   "idea of heating ball directly with a Bunsen burner"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2301-Q6aii": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to magnets, other current- carrying wires being used"
+  ]
+ },
+ "IG-PH-2P-2301-Q6b": {
+  "rejected": [
+   "reference to opposite charge for MP2"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2306-R-Q5bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore suggestions of human error"
+  ]
+ },
+ "IG-PH-2P-2306-R-Q6biii": {
+  "rejected": [
+   "reject if scale uses multiples of 0.3, 0.7 or 0.9 or if discontinuous",
+   "reject if scale is discontinuous data should be plotted to within half a small square"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2306-R-Q7b": {
+  "rejected": [],
+  "accepted": [
+   "ignore vertical position of wave in the grid"
+  ]
+ },
+ "IG-PH-2P-2306-Q1bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore units here"
+  ]
+ },
+ "IG-PH-2P-2306-Q1biii": {
+  "rejected": [],
+  "accepted": [
+   "ignore reverse argument"
+  ]
+ },
+ "IG-PH-2P-2306-Q2bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to bonds, spacing or arrangement"
+  ]
+ },
+ "IG-PH-2P-2306-Q2biii": {
+  "rejected": [],
+  "accepted": [
+   "ignore first constant section at 5 degrees",
+   "ignore second constant section at 45 degrees"
+  ]
+ },
+ "IG-PH-2P-2306-Q3ai": {
+  "rejected": [
+   "reference to positive electrons"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2306-Q5a": {
+  "rejected": [
+   "atoms/molecules/particles etc"
+  ],
+  "accepted": [
+   "ignore collide/hit/aimed at"
+  ]
+ },
+ "IG-PH-2P-2306-Q5b": {
+  "rejected": [],
+  "accepted": [
+   "ignore named material e.g. boron"
+  ]
+ },
+ "IG-PH-2P-2306-Q6ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore unqualified reference to efficiency"
+  ]
+ },
+ "IG-PH-2P-2306-Q6aii": {
+  "rejected": [
+   "phrase ‘turns ratio’"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2306-Q6b": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to a.c"
+  ]
+ },
+ "IG-PH-2P-2306-Q7aiv": {
+  "rejected": [
+   "division of i and r giving approx 1.5-1.6"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2311-Q4a": {
+  "rejected": [],
+  "accepted": [
+   "ignore units"
+  ]
+ },
+ "IG-PH-2P-2311-Q4b": {
+  "rejected": [],
+  "accepted": [
+   "ignore idea of “works with a.c.” repetition of stem"
+  ]
+ },
+ "IG-PH-2P-2311-Q4c": {
+  "rejected": [],
+  "accepted": [
+   "ignore any reference to secondary",
+   "ignore references to increasing current, power or voltage of the primary coil"
+  ]
+ },
+ "IG-PH-2P-2311-Q5bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore motion references may be shown in a clear, titled diagram"
+  ]
+ },
+ "IG-PH-2P-2311-Q6biv": {
+  "rejected": [],
+  "accepted": [
+   "ignore units"
+  ]
+ },
+ "IG-PH-2P-2311-Q6c": {
+  "rejected": [],
+  "accepted": [
+   "ignore idea of simple yes/no"
+  ]
+ },
+ "IG-PH-2P-2311-Q7ci": {
+  "rejected": [],
+  "accepted": [
+   "ignore C for charge"
+  ]
+ },
+ "IG-PH-2P-2311-Q8b": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to direction"
+  ]
+ },
+ "IG-PH-2P-2406-R-Q3a": {
+  "rejected": [],
+  "accepted": [
+   "ignore if particles don’t fill entire box",
+   "ignore if particles don’t fill entire box"
+  ]
+ },
+ "IG-PH-2P-2406-R-Q3b": {
+  "rejected": [],
+  "accepted": [
+   "ignore constant temperature at the end of the process all three temperatures required",
+   "ignore scale"
+  ]
+ },
+ "IG-PH-2P-2406-R-Q5c": {
+  "rejected": [],
+  "accepted": [
+   "ignore 0.6 as given in question"
+  ]
+ },
+ "IG-PH-2P-2406-R-Q6bi": {
+  "rejected": [
+   "reject if units included with data in the body of the table"
+  ],
+  "accepted": [
+   "ignore additional column for experiment number"
+  ]
+ },
+ "IG-PH-2P-2406-R-Q6bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore amount of light, light intensity, brightness, same solar cell etc"
+  ]
+ },
+ "IG-PH-2P-2406-Q1a": {
+  "rejected": [
+   "reject mark if more than one line drawn from region"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2406-Q1b": {
+  "rejected": [],
+  "accepted": [
+   "ignore description of scale for idea of magnitude",
+   "ignore incorrect distance"
+  ]
+ },
+ "IG-PH-2P-2406-Q4biv": {
+  "rejected": [
+   "response with references to magnets"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2406-Q5a": {
+  "rejected": [
+   "response with more than one quantity/property"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2406-Q6a": {
+  "rejected": [
+   "indication of a complete (iron) loop",
+   "explicit reference to bar magnet"
+  ],
+  "accepted": [
+   "ignore alternating current / a.c"
+  ]
+ },
+ "IG-PH-2P-2406-Q6biii": {
+  "rejected": [],
+  "accepted": [
+   "ignore idea of speed or magnitude of velocity changes"
+  ]
+ },
+ "IG-PH-2P-2411-Q2bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore ‘C’ for current or charge"
+  ]
+ },
+ "IG-PH-2P-2411-Q2biii": {
+  "rejected": [
+   "evaluation of answer expressed as a fraction"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2411-Q4cii": {
+  "rejected": [],
+  "accepted": [
+   "ignore POT for this MP"
+  ]
+ },
+ "IG-PH-2P-2506-R-Q1aii": {
+  "rejected": [],
+  "accepted": [
+   "ignore unqualified negative, positive",
+   "ignore opposite"
+  ]
+ },
+ "IG-PH-2P-2506-R-Q1b": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to explosions"
+  ]
+ },
+ "IG-PH-2P-2506-R-Q5a": {
+  "rejected": [],
+  "accepted": [
+   "ignore any additional arrows",
+   "ignore starting position of arrow"
+  ]
+ },
+ "IG-PH-2P-2506-R-Q5bi": {
+  "rejected": [],
+  "accepted": [
+   "ignore any minus signs"
+  ]
+ },
+ "IG-PH-2P-2506-R-Q5bii": {
+  "rejected": [],
+  "accepted": [
+   "ignore units"
+  ]
+ },
+ "IG-PH-2P-2506-Q1a": {
+  "rejected": [],
+  "accepted": [
+   "ignore idea of ‘repeat and average’",
+   "ignore references to sig figs or decimal places"
+  ]
+ },
+ "IG-PH-2P-2506-Q2ci": {
+  "rejected": [],
+  "accepted": [
+   "ignore any unit given"
+  ]
+ },
+ "IG-PH-2P-2506-Q3c": {
+  "rejected": [],
+  "accepted": [
+   "ignore reference to emission",
+   "ignore reference to conduction or insulation"
+  ]
+ },
+ "IG-PH-2P-2506-Q4ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore units"
+  ]
+ },
+ "IG-PH-2P-2506-Q4b": {
+  "rejected": [],
+  "accepted": [
+   "ignore unqualified ‘longer coil’, ‘more coils’,’longer spring’, ‘less coils’ etc"
+  ]
+ },
+ "IG-PH-2P-2506-Q5b": {
+  "rejected": [
+   "whole response motion of protons or motion of positive charge"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2506-Q6bii": {
+  "rejected": [
+   "reject this mark if there are any miscalculated constants"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2511-Q1biv": {
+  "rejected": [],
+  "accepted": [
+   "ignore length of arrow"
+  ]
+ },
+ "IG-PH-2P-2511-Q3b": {
+  "rejected": [],
+  "accepted": [
+   "ignore references to electrical energy, sound energy"
+  ]
+ },
+ "IG-PH-2P-2511-Q5ai": {
+  "rejected": [
+   "field lines that start/finish on a wire"
+  ],
+  "accepted": []
+ },
+ "IG-PH-2P-2511-Q7ai": {
+  "rejected": [],
+  "accepted": [
+   "ignore ‘light gate’ apply list principle"
+  ]
+ },
+ "IG-PH-2P-2511-Q8b": {
+  "rejected": [],
+  "accepted": [
+   "ignore reference to ‘splitting’"
+  ]
+ }
+}

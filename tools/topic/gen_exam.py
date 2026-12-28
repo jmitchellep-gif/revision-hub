@@ -127,6 +127,7 @@ def load():
                 p["paper_id"] = d["paper_id"]
                 parts[p["id"]] = p
     fixes(blocks, parts)
+    notes(parts)
     emphasis(parts)
     return rows, blocks, parts
 
@@ -134,6 +135,23 @@ def load():
 ALL_PARTS = {}
 EMPHASIS = {k: v for k, v in json.load(open(P("data/exam/scheme-emphasis.json"), encoding="utf-8")).items() if not k.startswith("_")}
 assert not any("-2606" in k for k in EMPHASIS), "embargoed"
+
+
+NOTES = {k: v for k, v in json.load(open(P("data/exam/scheme-notes.json"), encoding="utf-8")).items() if not k.startswith("_")}
+assert not any("-2606" in k for k in NOTES), "embargoed"
+
+
+def notes(parts):
+    """data/exam/scheme-notes.json (28 Dec): the reject and ignore notes in the original schemes' Notes column that the bank
+    dropped, added to the part's rejected and accepted lists (each once)."""
+    for pid, n in NOTES.items():
+        p = parts.get(pid)
+        if p is None:
+            continue
+        for k in ("accepted", "rejected"):
+            l = p.get(k) or []
+            if isinstance(l, str): l = [l]
+            p[k] = list(l) + [x for x in n.get(k, []) if x not in l]
 
 
 def emphasis(parts):
