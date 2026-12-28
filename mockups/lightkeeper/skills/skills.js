@@ -429,8 +429,9 @@
   function counts(k, n) { if (k.diag) return diagStars(); return CS ? CS.mixOf(CS.mix(starRows(k.id), target()), n) : [Math.round(n * 0.3), n - Math.round(n * 0.3) - Math.round(n * 0.2), Math.round(n * 0.2)]; }
   /* ---- a lesson (lesson-k3.js): parts a student picks from, each teaching first, then examples, then practice ---- */
   const lessonKey = id => 'lesson-' + openKey(id);
-  const workRows = (lines, now) => '<div class="work lw" data-check="working">' + lines.map((w, i) => '<div class="wl' + (i === now ? ' now' : '') + '"><span class="wlhs">' + sup(esc(w[0])) + '</span><span class="weq">=</span><span class="wr">' + sup(esc(w[1])) + '</span>' +
-    '<span class="wn">' + (w[2] ? nb(w[2]) : '') + '</span></div>').join('') + '</div>';
+  /** worked lines aligned on =, each with its note; rows from hide on keep their place but are not shown yet, so nothing moves (P16) */
+  const workRows = (lines, now, hide) => '<div class="work lw" data-check="working">' + lines.map((w, i) => '<div class="wl' + (i === now ? ' now' : '') + (w[3] === 'no' ? ' bad' : '') + (hide != null && i >= hide ? ' hid' : '') + '"><span class="wlhs">' + sup(esc(w[0])) + '</span><span class="weq">=</span><span class="wr">' + sup(esc(w[1])) + '</span>' +
+    '<span class="wn">' + (w[3] === 'no' ? '<span class="cmk">' + I.no + '</span>' : '') + (w[2] ? nb(w[2]) : '') + '</span></div>').join('') + '</div>';
   function lessonView(k, LES) {
     const done = prog(lessonKey(k.id)).parts || {};
     if (S.part == null) {
@@ -438,22 +439,22 @@
         '<span class="eg">' + stemHTML(p.eg) + '</span></span>' + (done[p.id] ? '<span class="ld" aria-label="Done">' + I.ok + '</span>' : '') + '</button></li>').join('') +
         '<li><button class="lpart" data-part="mix"><span class="ln">' + (LES.parts.length + 1) + '</span><span class="lt">Mixed practice<span class="eg">5 questions</span></span></button></li></ol>';
     }
-    const part = LES.parts[S.part], next = LES.parts[S.part + 1];
+    const part = LES.parts[S.part], next = LES.parts[S.part + 1], back = '<button class="btn lback" data-act="parts">All parts</button>';
     if (S.i >= S.items.length) return '<div class="result sc"><h2>' + I.ok + esc(part.name) + '</h2></div><div class="after">' +
-      (next ? '<button class="btn main" data-part="' + (S.part + 1) + '">' + esc(next.name) + '</button><a class="btn" href="#star/' + k.id + '/check">' + CHECK + '</a>'
+      (next ? '<button class="btn main" data-part="' + (S.part + 1) + '">Next: ' + esc(next.name) + '</button><a class="btn" href="#star/' + k.id + '/check">' + CHECK + '</a>'
         : '<a class="btn main" href="#star/' + k.id + '/check">' + CHECK + '</a><button class="btn" data-part="mix">Mixed practice</button>') +
       '<button class="btn" data-act="parts">All parts</button></div>';
-    const it = S.items[S.i], j = S.i, ans = S.done[j], head = '<div class="count">' + esc(part.name) + ' · ' + (j + 1) + ' of ' + S.items.length + '</div>';
-    if (it.type === 'lab') return labView(LES);
+    const it = S.items[S.i], j = S.i, ans = S.done[j], head = '<div class="lhead"><div class="count">' + esc(part.name) + (S.items.length > 1 ? ' · ' + (j + 1) + ' of ' + S.items.length : '') + '</div>' + back + '</div>';
+    if (it.type === 'lab') return '<div class="lhead"><div class="count">' + esc(part.name) + ' · ' + (labState(LES).n + 1) + ' of ' + LES.lab.length + '</div>' + back + '</div>' + labView(LES);
     if (it.type === 'info') {
       const shown = it.reveal ? Math.min(S.hs || 1, it.lines.length) : it.lines.length, more = shown < it.lines.length;
-      return head + '<div class="qitem nofig kq lq"><div class="qside"><p class="q" data-check="question">' + stemHTML(it.stem) + '</p>' + workRows(it.lines.slice(0, shown), it.reveal ? shown - 1 : -1) +
+      return head + '<div class="qitem nofig kq lq"><div class="qside"><p class="q" data-check="question">' + stemHTML(it.stem) + '</p>' + workRows(it.lines, it.reveal ? shown - 1 : -1, it.reveal ? shown : null) +
         '<div class="after"><button class="btn main" data-act="' + (more ? 'hnext' : 'nextq') + '">Next</button></div></div></div>';
     }
     const foot = '<div class="after">' + (ans ? '<button class="btn main" data-act="nextq">Next</button>'
       : it.type !== 'choice' ? '<button class="btn main" data-act="check" data-j="' + j + '"' + (ready(it, S.ans[j]) ? '' : ' disabled') + '>Check</button>' : '') + '</div>';
-    const pre = it.lines ? workRows(it.lines.concat(ans && it.then ? it.then : []), -1) : '';
-    return head + qitem(it, j, pre + itemBody(it, j, true), foot, ans, '<div class="fbw">' + (ans ? fbOf(it, S.ans[j]) : '') + '</div>');
+    const pre = it.lines ? workRows(it.lines, -1) : '';   // the next lines come with the feedback, beside the choices on a laptop, so nothing moves
+    return head + qitem(it, j, pre + itemBody(it, j, true), foot, ans, '<div class="fbw">' + (ans ? fbOf(it, S.ans[j]) + (it.then ? workRows(it.then, -1) : '') : '') + '</div>');
   }
   function lessonPart(i) {
     const LES = window.COSMOS_LESSONS[S.star.id];
@@ -481,23 +482,25 @@
     const chip = (o, i) => { const top = i === L.ops.length - 1, t = o[0] === '²' ? 'square' : o[0] + ' ' + num(o[1]);
       return '<button class="lchip' + (top ? ' top' : '') + '" data-lab="' + i + '"' + (free ? ' disabled' : '') + ' title="' + (top ? 'Move across' : 'Done earlier') + '">' + sup(esc(t)) + '</button>'; };
     const rows = L.hist.concat([free ? [x, num(L.val) + (e[3] ? ' ' + e[3] : '')] : [num(L.val), labLetter(x, L.ops)]]);
-    return '<div class="qitem nofig kq lq lab"><div class="qside">' + workRows(rows, rows.length - 1) + (free ? '' :
+    return '<div class="qitem nofig kq lq lab"><div class="qside"><p class="q" data-check="question">Get ' + x + ' on its own.</p>' +
       '<div class="lpan"><div class="lside" data-drop="1"><span class="ll">' + esc(num(L.val)) + '</span></div>' +
-      '<div class="lside mine">' + (free ? '' : '<span class="lx">' + x + '</span>' + L.ops.map(chip).join('')) + '</div></div>') +
+      '<div class="lside mine"><span class="lx">' + x + '</span>' + L.ops.map(chip).join('') + '</div></div>' +
       '<p class="say lsay" aria-live="polite">' + (L.say ? nb(L.say) : '') + '</p>' +
       '<div class="after"><span class="undo"><button class="btn ico" data-act="lundo" title="Undo (' + MOD + '+Z)"' + (L.hist.length ? '' : ' disabled') + '>' + I.undo + '</button>' +
       '<button class="btn ico" data-act="lredo" title="Redo"' + (L.redo.length ? '' : ' disabled') + '>' + I.redo + '</button></span>' +
-      (free ? (L.n + 1 < LES.lab.length ? '<button class="btn main" data-act="lnext">Next equation</button>' : '<button class="btn main" data-act="nextq">Next</button>') : '') + '</div></div></div>';
+      (free ? (L.n + 1 < LES.lab.length ? '<button class="btn main" data-act="lnext">Next equation</button>' : '<button class="btn main" data-act="nextq">Next</button>') : '') + '</div>' +
+      workRows(rows, rows.length - 1) + '</div></div>';
   }
   function labMove(i) {
     const L = S.lab, LES = window.COSMOS_LESSONS[S.star.id], e = LES.lab[L.n], x = e[0];
     if (i !== L.ops.length - 1) { const t = L.ops[L.ops.length - 1]; L.say = 'Undo ' + (t[0] === '²' ? 'the square' : t[0] + ' ' + num(t[1])) + ' first: it was done last.'; render(); return; }
-    const o = L.ops[i], step = o[0] === '²' ? ['√(' + num(L.val) + ')', '√(' + labLetter(x, L.ops) + ')'] : [num(L.val) + ' ' + OPP[o[0]] + ' ' + num(o[1]), wrapIf(labLetter(x, L.ops), 1) + ' ' + OPP[o[0]] + ' ' + num(o[1])];
+    const o = L.ops[i], step = o[0] === '²' ? ['√(' + num(L.val) + ')', '√(' + labLetter(x, L.ops) + ')'] : [num(L.val) + ' ' + OPP[o[0]] + ' ' + num(o[1]), (/[×÷]/.test(o[0]) ? wrapIf(labLetter(x, L.ops), 1) : labLetter(x, L.ops)) + ' ' + OPP[o[0]] + ' ' + num(o[1])];
     L.redo = []; L.hist.push([num(L.val), labLetter(x, L.ops)], step);
     L.prev = (L.prev || []).concat([[L.ops.slice(), L.val]]);
     L.val = +labApply(L.val, o).toPrecision(10); L.ops = L.ops.slice(0, -1);
     L.say = o[0] === '²' ? 'Square root both sides: √ undoes the square.' : OPP[o[0]] + ' ' + num(o[1]) + ' on both sides undoes ' + o[0] + ' ' + num(o[1]) + '.';
     render();
+    const nx = document.querySelector('#main .lchip.top') || document.querySelector('#main [data-act=lnext], #main .lab [data-act=nextq]'); if (nx) nx.focus();
   }
   function labUndo(back) {
     const L = S.lab; if (!L) return;
@@ -514,7 +517,8 @@
     if (S.i >= S.items.length) {
       const got = S.items.filter((it, j) => right(it, S.ans[j])).length;
       b = '<div class="result sc"><h2>' + got + ' out of ' + S.items.length + '</h2></div>' +
-        '<div class="after"><button class="btn main" data-act="more">More questions</button><a class="btn" href="#star/' + k.id + '/check">' + (starKind(k).quick ? 'Quick check' : CHECK) + '</a></div>';
+        '<div class="after"><button class="btn main" data-act="more">More questions</button><a class="btn" href="#star/' + k.id + '/check">' + (starKind(k).quick ? 'Quick check' : CHECK) + '</a>' +
+        (window.COSMOS_LESSONS && window.COSMOS_LESSONS[k.id] ? '<button class="btn" data-act="parts">All parts</button>' : '') + '</div>';
     } else {
       const it = S.items[S.i], j = S.i, done = S.done[j];
       const foot = '<div class="after">' + (done ? '<button class="btn main" data-act="nextq">Next</button>'
@@ -750,12 +754,14 @@
     const x0 = e.clientX, y0 = e.clientY; dragged = false;
     const mv = ev => { const dx = ev.clientX - x0, dy = ev.clientY - y0; if (!dragged && Math.hypot(dx, dy) < 6) return; dragged = true; c.classList.add('drag'); c.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
       const t = document.querySelector('.lside[data-drop]'), r = t && t.getBoundingClientRect(); if (t) t.classList.toggle('over', ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom); };
-    const up = ev => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up);
+    const up = ev => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', cancel);
       if (!dragged) return; const t = document.querySelector('.lside[data-drop]'), r = t && t.getBoundingClientRect();
       const hit = t && ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
       c.style.transform = ''; c.classList.remove('drag'); if (t) t.classList.remove('over');
       if (hit) labMove(+c.dataset.lab); setTimeout(() => { dragged = false; }, 0); };
-    document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
+    const cancel = () => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', cancel);
+      c.style.transform = ''; c.classList.remove('drag'); const t = document.querySelector('.lside[data-drop]'); if (t) t.classList.remove('over'); setTimeout(() => { dragged = false; }, 0); };
+    document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', cancel);
   });
   document.addEventListener('keydown', e => { if (S && S.lab && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); labUndo(!e.shiftKey); } });
   document.addEventListener('keydown', e => { const m = document.getElementById('stopCard'); if (e.key === 'Escape' && m && m.classList.contains('open')) m.classList.remove('open'); });
