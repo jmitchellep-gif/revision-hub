@@ -26,7 +26,7 @@ Open: `mockups/frame/?as=leo` (or `sam`, `chloe`, `maya`, `ella`).
 
 - **Public pages:** the front page links to `mockups/frame/?as=leo&story=on` (or `off`; asked for once, then the Story switch decides). `dashboard.html`, `home-7.html`, the topic pages, `paper.html`, `test.html` and `skills/index.html` have one line at the top of their head that sends an old link or bookmark to the same place inside the menu. It does nothing on localhost, inside a frame, or with `?alone` in the address. Simulations and the Star check question list still open by themselves, because teachers use them that way.
 - **Signed in:** `hub/start.html` opens this page. It loads `live.js` itself and is then the page that sends work to the Sheet; the pages inside only tell it there is something new. The menu says Saved, Saving… or Not saved yet. Story shows only when `COSMOS_HUB.canStory()`.
-- **To switch back:** `git revert` the commit called "The one menu replaces the old ones" and push (public pages), and the hub's commit "Signing in opens the page with the one menu" (signed in). Each works without the other.
+- **To switch back:** `git revert` the commit called "The one menu replaces the old ones" and push (public pages), and cb07005 (signed in). Each works without the other.
 - The dashboard's addresses, `#bar` with its `data-act` names, and `--bar` are what the frame relies on.
 
 ## The Map inside the frame
