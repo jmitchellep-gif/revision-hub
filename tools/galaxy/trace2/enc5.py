@@ -33,7 +33,7 @@ for i,a in enumerate(order):
     sh=nd.binary_fill_holes(sh)
     sh=(nd.gaussian_filter(sh.astype(float),13)>0.42)&band;sh|=band&(r<80)   # round the tip
     SH.append((a,sh))
-SH=np.array([x[1] for x in sorted(SH)]);np.save('sh5.npy',SH)
+SH=np.array([x[1] for x in sorted(SH)]);np.save('sh6.npy',SH)
 for t in range(1,9):
     own=(L>0.11)&~NEB&(lab==t)
     print(t,'colour in its band outside its shape:',int((own&~SH[t-1]).sum()),' nebula inside:',int((SH[t-1]&NEB&(L>0.11)).sum()))
