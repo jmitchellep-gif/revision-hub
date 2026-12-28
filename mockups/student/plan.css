@@ -99,3 +99,5 @@ button.tl{cursor:pointer}.tl.lift{position:relative;z-index:5;background:var(--l
 .tst{--se:var(--lt-ink);--sf:var(--lt-card)}.tst>span{white-space:normal}
 @media(max-height:799px) and (min-width:1001px){.dsh .ask{padding:7px 0}.dsh .tt2{padding:2px 0 4px}.dsh .tl{min-height:42px;font-size:17px;line-height:21px}.dsh .tl.th{min-height:32px}.dsh .tl small{line-height:19px}.dsh .g3{padding:2px 0 0}.dsh .al{padding:4px 0}.dsh .gh{min-height:42px}.dsh .grw{min-height:43px}.dsh .gh .line,.dsh .gf button,.dsh .plan .pf1 button{min-height:42px}.dsh .gf,.dsh .pf1{padding-top:0}.dsh .stp button{height:40px;min-height:40px}}
 @media(max-width:760px){.dsh .gf{flex-wrap:wrap}}
+/* a tablet held upright: the plan has the whole width, with Start above it */
+@media(max-width:1000px) and (min-width:761px){.dsh .tt2{display:flex;flex-direction:column;align-items:stretch;gap:0}.dsh .go1{order:-1;border:0;padding:12px 0 6px;display:flex;align-items:center;gap:20px}.dsh .go1 .gold{margin:0 0 0 auto;width:auto;min-width:200px}.dsh .own1{border:0;padding:14px 0 0}}

@@ -11,7 +11,8 @@ html:is(.fr-topic,.fr-skills) body.has-toolrail:not(.lt-open){padding-right:0!im
 html.fr-topic[data-quiet=on] .wrap>nav{display:none!important}
 html.fr-topic[data-quiet=on] .wrap{grid-template-columns:minmax(0,1fr)!important}
 /* simulations: the menu has Home, so the lab's own goes */
-html.fr-sims #homeLink{display:none!important}
+html.fr-sims :is(#homeLink,#newTabBtn){display:none!important}
+@media(max-width:1180px){html.fr-sims .stage-bar #playBtn{min-width:0!important;width:128px!important}}
 html.fr-sims .top #backStar{order:-1}
 /* questions: nothing behind them */
 html[data-quiet=on] body{background:var(--lt-page)!important}
