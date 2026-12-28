@@ -444,3 +444,5 @@ details.ritem summary .more{grid-column:4;grid-row:1}
   .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside:has(>.work)>.copts,.lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside:has(>.work)>.ansrow{grid-row:1/span 2}
   .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside:has(>.work)>.after{grid-row:3}
   .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside:has(>.work)>.fbw{grid-row:4/span 2}}
+@media (max-width:760px){.work.lw .wr{white-space:nowrap}.work.lw{font-size:16px}}
+@media (max-width:380px){.work.lw{column-gap:5px}.lq .qside{padding-left:0;padding-right:0}}
