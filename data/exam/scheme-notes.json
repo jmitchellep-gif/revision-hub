@@ -83,7 +83,7 @@
  "IG-PH-1P-1906-Q4aii": {
   "rejected": [],
   "accepted": [
-   "ECF from incorrect time found in (a)(i) can be implied from calculation, explicit statement or working on graph itself"
+   "ECF from incorrect time found in (a)(i)"
   ]
  },
  "IG-PH-1P-1906-Q4aiii": {
@@ -151,7 +151,7 @@
    "reject if contradicted by another irrelevant formula and no further working seen"
   ],
   "accepted": [
-   "answers in terms of GPE lost = KE gained, whatever candidate chooses for mass can be implied from calculation"
+   "answers in terms of GPE lost = KE gained, whatever candidate chooses for mass"
   ]
  },
  "IG-PH-1P-1906-Q9bi": {
@@ -176,7 +176,7 @@
  "IG-PH-1P-1906-Q10a": {
   "rejected": [],
   "accepted": [
-   "rearrangements and standard symbols calculate total resistance of circuit (767 Ω ) evaluation of resistance of R (527 Ω ) evaluation of voltage across R (using V = IR)",
+   "rearrangements and standard symbols",
    "9.2 – 2.88 or V + 2.88 = 9.2"
   ]
  },
@@ -310,7 +310,7 @@
  "IG-PH-1P-2001-Q3cii": {
   "rejected": [],
   "accepted": [
-   "0.2 (A) this order only"
+   "0.2 (A)"
   ]
  },
  "IG-PH-1P-2001-Q3ciii": {
@@ -322,7 +322,7 @@
  "IG-PH-1P-2001-Q3d": {
   "rejected": [],
   "accepted": [
-   "even if relationship is the wrong way round ORA"
+   "even if relationship is the wrong way round"
   ]
  },
  "IG-PH-1P-2001-Q4bi": {
@@ -334,13 +334,15 @@
  "IG-PH-1P-2001-Q4biii": {
   "rejected": [],
   "accepted": [
-   "or Pa if no marks awarded for calculation allow"
+   "N/cm², N/m² or Pa",
+   "1.5–1.8 N/cm^2"
   ]
  },
  "IG-PH-1P-2001-Q5aii": {
   "rejected": [],
   "accepted": [
-   "s = d / t"
+   "s = d / t",
+   "21.7, 21.6… (m/s)"
   ]
  },
  "IG-PH-1P-2001-Q7b": {
@@ -371,7 +373,7 @@
  "IG-PH-1P-2001-Q12a": {
   "rejected": [],
   "accepted": [
-   "partially drawn ellipse Sun need not be at a focus of the ellipse, but should not be at the centre of the ellipse"
+   "partially drawn ellipse"
   ]
  },
  "IG-PH-1P-2001-Q12b": {
@@ -438,20 +440,21 @@
  },
  "IG-PH-1P-2011-Q10ai": {
   "rejected": [
-   "reject if number of protons is given as different DOP"
+   "reject if number of protons is given as different"
   ],
   "accepted": []
  },
  "IG-PH-1P-2011-Q10c": {
   "rejected": [
-   "idea that evaluations are inconsistent unless there is a significant difference between them e.g. due to ECF (1,100) gives constant = 100 (2,25) gives constant = 100 (3,11) gives constant = 99 (4,6) gives constant = 96 (5,4) gives constant = 100"
+   "idea that evaluations are inconsistent unless there is a significant difference between them e.g. due to ECF"
   ],
   "accepted": []
  },
  "IG-PH-1P-2101-R-Q2b": {
   "rejected": [],
   "accepted": [
-   "reference to reflection absorber; allow reference to ‘poor reflector’"
+   "reference to ‘poor reflector’",
+   "reference to reflection"
   ]
  },
  "IG-PH-1P-2101-R-Q4bii": {
@@ -561,13 +564,14 @@
  "IG-PH-1P-2106-Q4ai": {
   "rejected": [],
   "accepted": [
-   "ignore minus sign"
+   "ignore minus sign",
+   "(−)4.8 to (−)5.0 (m/s^2)"
   ]
  },
  "IG-PH-1P-2106-Q5bi": {
   "rejected": [
    "reject if either scale uses multiples of 3, 7 or 9 or if discontinuous",
-   "reject if either scale is discontinuous data should be plotted to within half a small square"
+   "reject if either scale is discontinuous"
   ],
   "accepted": []
  },
@@ -606,7 +610,9 @@
  "IG-PH-1P-2106-Q9a": {
   "rejected": [],
   "accepted": [
-   "use of g=9.8, 9.81"
+   "use of g=9.8, 9.81",
+   "alternative method using mgh = ½mv^2",
+   "6.63… (m/s), 6.56… (m/s)"
   ]
  },
  "IG-PH-1P-2106-Q9bi": {
@@ -618,7 +624,7 @@
  "IG-PH-1P-2106-Q11ai": {
   "rejected": [],
   "accepted": [
-   "if drawn on diagram 1 instead of diagram 2 DOP"
+   "if drawn on diagram 1 instead of diagram 2"
   ]
  },
  "IG-PH-1P-2106-Q11aiii": {
@@ -653,10 +659,10 @@
  },
  "IG-PH-1P-2111-Q6c": {
   "rejected": [
-   "reject if inconsistent with graph"
+   "reject if inconsistent with graph. However, accept if sin(r) on y-axis then gradient = 1/n"
   ],
   "accepted": [
-   "ignore orientation of axes can be gained from diagram"
+   "ignore orientation of axes"
   ]
  },
  "IG-PH-1P-2201-R-Q6c": {
@@ -674,7 +680,7 @@
  "IG-PH-1P-2201-R-Q8bii": {
   "rejected": [],
   "accepted": [
-   "condone ‘(negative) exponential’ however expressed e.g. 2MHz penetrates more than 4 MHz which penetrates more than 10MHz e.g. relative values at a given distance or distances at which the frequencies are at a given value"
+   "condone ‘(negative) exponential’"
   ]
  },
  "IG-PH-1P-2201-R-Q10aii": {
@@ -687,7 +693,7 @@
  "IG-PH-1P-2201-R-Q10biii": {
   "rejected": [],
   "accepted": [
-   "idea of greater distance in a unit of time DOP"
+   "idea of greater distance in a unit of time"
   ]
  },
  "IG-PH-1P-2201-R-Q11bi": {
@@ -695,7 +701,7 @@
   "accepted": [
    "RA if clear",
    "lower kinetic energy (KE)",
-   "particles colliding less hard note: with walls/eq must be mentioned once"
+   "particles colliding less hard"
   ]
  },
  "IG-PH-1P-2201-R-Q12b": {
@@ -726,7 +732,7 @@
  "IG-PH-1P-2201-Q7bi": {
   "rejected": [],
   "accepted": [
-   "idea that rate of change is decreasing resistance inversely proportional to temperature scores both marks"
+   "idea that rate of change is decreasing"
   ]
  },
  "IG-PH-1P-2201-Q8cii": {
@@ -800,7 +806,8 @@
   "accepted": [
    "voltages in parallel are the same",
    "idea of current from each branch adds to give total current in cell",
-   "higher order answers in terms of series and parallel equations"
+   "higher order answers in terms of series and parallel equations",
+   "\"voltage is shared in diagram 3\""
   ]
  },
  "IG-PH-1P-2206-R-Q7a": {
@@ -866,7 +873,7 @@
  },
  "IG-PH-1P-2206-R-Q10bii": {
   "rejected": [
-   "C,c for charge substitution and rearrangement in either order"
+   "C,c for charge"
   ],
   "accepted": [
    "use of standard symbols e.g. E = Q × V",
@@ -896,9 +903,12 @@
  "IG-PH-1P-2206-R-Q12a": {
   "rejected": [
    "use of v = 0 for this MP",
-   "2600 if no a = 10 seen"
+   "2600 if no a = 10 seen",
+   "use of v = 0 for this mark (it is u = 0)"
   ],
-  "accepted": []
+  "accepted": [
+   "159.7059…, 159.62…"
+  ]
  },
  "IG-PH-1P-2206-R-Q12bi": {
   "rejected": [],
@@ -946,7 +956,6 @@
   "accepted": [
    "points shown on a labelled diagram",
    "higher level ideas i.e. light can be polarised but sound can’t",
-   "allow",
    "direction of energy transfer for direction of travel"
   ]
  },
@@ -995,19 +1004,20 @@
   "rejected": [],
   "accepted": [
    "repeating process at each height to identify anomalies",
-   "condone metre stick e.g. record video (and playback in slow motion) cover ball in paint, material on floor to show landing point etc"
+   "condone metre stick"
   ]
  },
  "IG-PH-1P-2206-Q11bi": {
   "rejected": [],
   "accepted": [
-   "ignore extrapolation of curve beyond the points take care the curve is not dot to dot straight lines"
+   "ignore extrapolation of curve beyond the points"
   ]
  },
  "IG-PH-1P-2206-Q11biv": {
   "rejected": [],
   "accepted": [
-   "data points or readings taken from candidate’s curve"
+   "data points or readings taken from candidate’s curve",
+   "range 2.9–3.1 (m/s) unless ECF from (b)(i)"
   ]
  },
  "IG-PH-1P-2301-R-Q1cii": {
@@ -1106,13 +1116,13 @@
  "IG-PH-1P-2301-Q3bi": {
   "rejected": [],
   "accepted": [
-   "input, total, chemical for initial arrow useful (output), mechanically for narrower output wasted (output), thermal for wider output wasted output must be consistently at least twice as wide as useful output arrow and they should sum to approximately the width of the input"
+   "input, total, chemical for initial arrow; useful (output), mechanically for narrower output; wasted (output), thermal for wider output"
   ]
  },
  "IG-PH-1P-2301-Q4aii": {
   "rejected": [],
   "accepted": [
-   "radiation detector, Geiger counter for GM tube e.g. measuring count with source and without source"
+   "radiation detector, Geiger counter for GM tube"
   ]
  },
  "IG-PH-1P-2301-Q4bii": {
@@ -1130,7 +1140,6 @@
  "IG-PH-1P-2301-Q4biv": {
   "rejected": [],
   "accepted": [
-   "allow",
    "1.7 – 1.9 (mm)"
   ]
  },
@@ -1174,7 +1183,7 @@
  },
  "IG-PH-1P-2306-R-Q1bi": {
   "rejected": [
-   "\"cancer\" apply \"list principle\""
+   "\"cancer\""
   ],
   "accepted": [
    "other valid uses e.g. radar, locating rain clouds etc"
@@ -1207,7 +1216,7 @@
   "accepted": [
    "small gap where field line joins magnet",
    "ignore field lines inside the magnet",
-   "ignore field lines that start outside the pole region only one arrow required for the mark but contradictory directions negates the mark",
+   "ignore field lines that start outside the pole region",
    "ignore arrow(s) inside the magnet"
   ]
  },
@@ -1220,7 +1229,7 @@
  "IG-PH-1P-2306-R-Q5": {
   "rejected": [],
   "accepted": [
-   "pitch does not change i.e. driver and car travelling at same speed / distance between car (horn) and driver constant",
+   "pitch does not change",
    "pitch as alternative to frequency",
    "pitch of sound is higher",
    "pitch of sound is lower"
@@ -1237,7 +1246,7 @@
  "IG-PH-1P-2306-R-Q6cii": {
   "rejected": [],
   "accepted": [
-   "relevant justification by V=IR all three marks can be awarded from a correct new line on the graph"
+   "relevant justification by V=IR"
   ]
  },
  "IG-PH-1P-2306-R-Q7ai": {
@@ -1273,7 +1282,7 @@
  "IG-PH-1P-2306-R-Q9ai": {
   "rejected": [],
   "accepted": [
-   "symbols can be implied from valid substitution of data"
+   "symbols"
   ]
  },
  "IG-PH-1P-2306-R-Q9c": {
@@ -1297,8 +1306,7 @@
  "IG-PH-1P-2306-R-Q10bii": {
   "rejected": [],
   "accepted": [
-   "0.0016538… m etc",
-   "allow"
+   "0.0016538… m² etc"
   ]
  },
  "IG-PH-1P-2306-R-Q11b": {
@@ -1311,7 +1319,8 @@
  "IG-PH-1P-2306-Q1ciii": {
   "rejected": [],
   "accepted": [
-   "full credit in range 14 − 16 (s)"
+   "full credit in range 14 − 16 (s)",
+   "÷2, ×½ seen in working"
   ]
  },
  "IG-PH-1P-2306-Q1civ": {
@@ -1323,10 +1332,10 @@
  "IG-PH-1P-2306-Q2a": {
   "rejected": [],
   "accepted": [
-   "or filament lamp symbol",
+   "either drawn symbol for a filament lamp (a loop in a circle, or a cross in a circle)",
    "condone lines drawn through ammeter and voltmeter symbols",
    "voltmeter drawn in parallel with power source if no other resistive components in circuit",
-   "or for variable resistor"
+   "either drawn symbol for a variable resistor (a box with an arrow through it, or a zigzag with an arrow through it)"
   ]
  },
  "IG-PH-1P-2306-Q2bi": {
@@ -1355,7 +1364,7 @@
  "IG-PH-1P-2306-Q3a": {
   "rejected": [],
   "accepted": [
-   "11700, 11660, 11664 (J) 3.24 (J), 194.4 (J) or answers rounded from these"
+   "11 700, 11 660, 11 664 (J)"
   ]
  },
  "IG-PH-1P-2306-Q3bi": {
@@ -1399,7 +1408,9 @@
  "IG-PH-1P-2306-Q5b": {
   "rejected": [],
   "accepted": [
-   "use of g = 9.8, 9.81 (N/kg) to get weight = 6468, 6474.6 (N)"
+   "use of g = 9.8, 9.81 (N/kg) to get weight = 6468, 6474.6 (N)",
+   "5.076… (N/cm^2)",
+   "4.975…, 4.980… (N/cm^2) from use of different values of g"
   ]
  },
  "IG-PH-1P-2306-Q6ai": {
@@ -1424,13 +1435,13 @@
  "IG-PH-1P-2306-Q8b": {
   "rejected": [],
   "accepted": [
-   "condone heat for energy must be correct direction of energy transfer"
+   "condone heat for energy"
   ]
  },
  "IG-PH-1P-2306-Q9bii": {
   "rejected": [],
   "accepted": [
-   "use of + 2as"
+   "use of v² = u² + 2as"
   ]
  },
  "IG-PH-1P-2306-Q9c": {
@@ -1442,13 +1453,14 @@
  "IG-PH-1P-2306-Q10biii": {
   "rejected": [],
   "accepted": [
-   "even if comparison suggests the constants are not equal DOP"
+   "even if comparison suggests the constants are not equal"
   ]
  },
  "IG-PH-1P-2306-Q11a": {
   "rejected": [],
   "accepted": [
-   "current = 9.15 … (mA)"
+   "current = 9.15 … (mA)",
+   "condone use of incorrect voltage to give 0.0066, 0.0224, 0.0158 (A) = 1 mark; 6.6, 22.4, 15.8 (mA) = 2 marks"
   ]
  },
  "IG-PH-1P-2306-Q12bi": {
@@ -1483,7 +1495,7 @@
  },
  "IG-PH-1P-2311-Q4cii": {
   "rejected": [
-   "reject if ray passes into the mirror DOP"
+   "reject if ray passes into the mirror"
   ],
   "accepted": []
  },
@@ -1546,7 +1558,7 @@
  "IG-PH-1P-2311-Q6b": {
   "rejected": [],
   "accepted": [
-   "0.6 or seen in 5 working",
+   "0.6 or 3/5 seen in working",
    "ignore constants calculated using data from graph"
   ]
  },
@@ -1568,7 +1580,7 @@
   "rejected": [],
   "accepted": [
    "8200-8600 (years)",
-   "within a small square of candidate’s curve answer in allowed range scores both marks"
+   "within a small square of candidate’s curve"
   ]
  },
  "IG-PH-1P-2311-Q9ai": {
@@ -1649,9 +1661,10 @@
  "IG-PH-1P-2311-Q12bii": {
   "rejected": [],
   "accepted": [
-   "use of g = 9.8, 9.81 only penalise not converting g to kg once",
-   "ignore units only penalise not converting g to kg once",
-   "ecf from incorrect GPE and/or KE"
+   "use of g = 9.8, 9.81",
+   "ignore units",
+   "ecf from incorrect GPE and/or KE",
+   "0.0113…"
   ]
  },
  "IG-PH-1P-2406-R-Q2a": {
@@ -1682,7 +1695,7 @@
  "IG-PH-1P-2406-R-Q5a": {
   "rejected": [],
   "accepted": [
-   "measure mass before volume fill displacement can to ‘top’ or ‘spout’/eq catch displaced volume when rock added",
+   "measure mass before volume",
    "ignore unqualified reference to ‘avoid parallax’"
   ]
  },
@@ -1845,7 +1858,7 @@
  "IG-PH-1P-2406-Q6c": {
   "rejected": [],
   "accepted": [
-   "field lines aren’t parallel scores both marks"
+   "field lines aren’t parallel"
   ]
  },
  "IG-PH-1P-2406-Q7a": {
@@ -1858,20 +1871,21 @@
  "IG-PH-1P-2406-Q7bii": {
   "rejected": [],
   "accepted": [
-   "condone a calculation of current or voltage given to at least 3 s.f. using a power of 5W for full marks"
+   "condone a calculation of current or voltage given to at least 3 s.f. using a power of 5W for full marks",
+   "if 0.022 or ÷1000 seen anywhere in working"
   ]
  },
  "IG-PH-1P-2406-Q7biii": {
   "rejected": [],
   "accepted": [
-   "use of E = V×I×t or other valid methods"
+   "use of E = V×I×t or other valid methods",
+   "E = 230 × 22(×10^−3) × 30"
   ]
  },
  "IG-PH-1P-2406-Q8": {
   "rejected": [],
   "accepted": [
    "ignore reflected rays",
-   "allow",
    "condone air having a higher (optical) density than water",
    "ignore calculated values of the critical angle as not relevant"
   ]
@@ -1919,7 +1933,7 @@
   "rejected": [],
   "accepted": [
    "idea that relationship is not linear / gradient is not constant",
-   "idea that h/L should be constant DOP"
+   "idea that h/L should be constant"
   ]
  },
  "IG-PH-1P-2406-Q11bi": {
@@ -1931,7 +1945,7 @@
  "IG-PH-1P-2406-Q11bii": {
   "rejected": [],
   "accepted": [
-   "ignore longer distance both ideas needed for the mark"
+   "ignore longer distance"
   ]
  },
  "IG-PH-1P-2406-Q11c": {
@@ -1945,7 +1959,7 @@
  "IG-PH-1P-2406-Q12b": {
   "rejected": [],
   "accepted": [
-   "use of trapeziums"
+   "use of trapeziums; rectangles and triangles; counting squares; estimation"
   ]
  },
  "IG-PH-1P-2411-Q1a": {
@@ -2002,7 +2016,7 @@
  "IG-PH-1P-2411-Q4b": {
   "rejected": [],
   "accepted": [
-   "radiation all around us, in the surroundings/environment, everywhere etc. e.g. from: the Sun / cosmic rays"
+   "radiation all around us, in the surroundings/environment, everywhere etc"
   ]
  },
  "IG-PH-1P-2411-Q5a": {
@@ -2014,7 +2028,7 @@
  "IG-PH-1P-2411-Q5b": {
   "rejected": [],
   "accepted": [
-   "arrow drawn anywhere on diagram DOP"
+   "arrow drawn anywhere on diagram"
   ]
  },
  "IG-PH-1P-2411-Q5c": {
@@ -2043,7 +2057,7 @@
  "IG-PH-1P-2411-Q6cii": {
   "rejected": [],
   "accepted": [
-   "dashed lines arrow not required"
+   "dashed lines"
   ]
  },
  "IG-PH-1P-2411-Q7aii": {
@@ -2051,7 +2065,7 @@
   "accepted": [
    "if drawn anywhere on diagram",
    "ignore any horizontal arrows",
-   "ignore labels on arrows DOP"
+   "ignore labels on arrows"
   ]
  },
  "IG-PH-1P-2411-Q7bi": {
@@ -2097,27 +2111,27 @@
   ],
   "accepted": [
    "condone more than one cell / battery drawn",
-   "ignore orientation of diode relative to cell circuit symbol must be correct",
+   "ignore orientation of diode relative to cell",
    "condone incorrect orientation of symbol"
   ]
  },
  "IG-PH-1P-2411-Q9biv": {
   "rejected": [],
   "accepted": [
-   "RA award this mark if MP1 awarded"
+   "RA"
   ]
  },
  "IG-PH-1P-2411-Q10bi": {
   "rejected": [],
   "accepted": [
-   "use of false origin scale should be such that length of tallest bar must be at least half the grid",
+   "use of false origin",
    "condone missing “material” label if bars are labelled iron, steel etc"
   ]
  },
  "IG-PH-1P-2506-R-Q1bii": {
   "rejected": [],
   "accepted": [
-   "wet/icy roads e q"
+   "wet/icy roads eq"
   ]
  },
  "IG-PH-1P-2506-R-Q2a": {
@@ -2218,8 +2232,9 @@
  "IG-PH-1P-2506-R-Q9biii": {
   "rejected": [],
   "accepted": [
-   "idea of shorter",
-   "ignore unqualified ‘moves more’ (needs idea of a quantity e.g. size, speed)"
+   "idea of shorter time between bumps",
+   "ignore unqualified ‘moves more’ (needs idea of a quantity e.g. size, speed)",
+   "up and down for bump"
   ]
  },
  "IG-PH-1P-2506-R-Q10ai": {
@@ -2237,7 +2252,9 @@
  "IG-PH-1P-2506-R-Q11bi": {
   "rejected": [],
   "accepted": [
-   "answer not in standard form 10594.6… (Hz)"
+   "answer not in standard form 10594.6… (Hz)",
+   "any value that rounds to 1.06 × 10^4",
+   "non-standard form, e.g. 10.6 × 10^3"
   ]
  },
  "IG-PH-1P-2506-Q1bii": {
@@ -2264,7 +2281,8 @@
  "IG-PH-1P-2506-Q2bii": {
   "rejected": [],
   "accepted": [
-   "Vega / blue-white / blue is hottest"
+   "Vega / blue-white / blue is hottest",
+   "idea that colour is how hot/cold the star is, also scores MP1"
   ]
  },
  "IG-PH-1P-2506-Q2biii": {
@@ -2289,7 +2307,7 @@
  "IG-PH-1P-2506-Q3bii": {
   "rejected": [],
   "accepted": [
-   "ignore methods involving adding bulbs to circuit etc. can be awarded from diagram",
+   "ignore methods involving adding bulbs to circuit etc",
    "idea of measuring current or calculating resistance (at different temperatures)",
    "current / resistance for voltmeter reading"
   ]
@@ -2327,8 +2345,7 @@
    "(magnetic) fields overlap",
    "ignore cutting of field",
    "ignore current interacting with field",
-   "idea that brushes",
-   "the coil to spin without tangling (connecting) wires",
+   "idea that brushes allow the coil to spin without tangling (connecting) wires",
    "idea that brushes prevent circuit being broken / allow a current to always flow",
    "idea of swapping negative and positive charges / terminals"
   ]
@@ -2511,12 +2528,13 @@
   "rejected": [],
   "accepted": [
    "statement that distance = average speed × time",
-   "condone misreading speed for this mark e.g. using speed = 85, 88"
+   "condone misreading speed for this mark e.g. using speed = 85, 88",
+   "alternative valid methods, e.g. using v^2 = u^2 + 2as with calculated acceleration"
   ]
  },
  "IG-PH-1P-2511-Q10b": {
   "rejected": [
-   "refracting ray reflected ray should pass through the word “mirror” in sentence above if extrapolated"
+   "refracting ray"
   ],
   "accepted": []
  },
@@ -2570,7 +2588,8 @@
  "IG-PH-2P-1906-R-Q2ciii": {
   "rejected": [],
   "accepted": [
-   "use of frequency instead of pitch throughout"
+   "use of frequency instead of pitch throughout",
+   "RA, i.e. constant loudness for student A"
   ]
  },
  "IG-PH-2P-1906-R-Q3b": {
@@ -2634,8 +2653,9 @@
  "IG-PH-2P-1906-R-Q7bi": {
   "rejected": [],
   "accepted": [
-   "ignore units stated or implied from calculation",
-   "ecf from (a)"
+   "ignore units",
+   "ecf from (a)",
+   "0.5, 0.4705…; 0.49 for use of 0.884 from (a)(ii)"
   ]
  },
  "IG-PH-2P-1906-R-Q8ai": {
@@ -2677,20 +2697,22 @@
  "IG-PH-2P-1906-Q5b": {
   "rejected": [],
   "accepted": [
-   "e.g.“waves more compressed together”"
+   "e.g.“waves more compressed together”",
+   "condone mention of the Doppler effect for 1 mark if no other mark scored"
   ]
  },
  "IG-PH-2P-1906-Q6ai": {
   "rejected": [],
   "accepted": [
-   "W or E for energy or work. Can be implied from their working"
+   "W or E for energy or work"
   ]
  },
  "IG-PH-2P-1906-Q6aiii": {
   "rejected": [],
   "accepted": [
    "ECF from evaluation of temp change",
-   "answer to 3 or more sf i.e 18.7"
+   "answer to 3 or more sf i.e 18.7",
+   "16.04… for all marks (ecf energy without min to s conversion)"
   ]
  },
  "IG-PH-2P-1906-Q7a": {
@@ -2709,20 +2731,21 @@
  "IG-PH-2P-1906-Q9b": {
   "rejected": [],
   "accepted": [
-   "ignore any numbers on the time axis"
+   "ignore any numbers on the time axis",
+   "any gradient; straight lines or curves for the increasing temperature parts; any non-zero amount of time at 0 °C, by eye"
   ]
  },
  "IG-PH-2P-2001-R-Q3d": {
   "rejected": [],
   "accepted": [
-   "ecf from (b) seen or implied by working",
+   "ecf from (b)",
    "19.1… (m/s)"
   ]
  },
  "IG-PH-2P-2001-R-Q5ai": {
   "rejected": [],
   "accepted": [
-   "candidate’s time axis scale or clearly marked times line can be curved or straight",
+   "candidate’s time axis scale or clearly marked times",
    "ignore start and end times as long as duration is 6 minutes"
   ]
  },
@@ -2735,7 +2758,8 @@
  "IG-PH-2P-2001-R-Q5b": {
   "rejected": [],
   "accepted": [
-   "mass in kg or g for this mark seen or implied from working"
+   "mass in kg or g for this mark",
+   "condone 59.1 (°C)"
   ]
  },
  "IG-PH-2P-2001-R-Q7bi": {
@@ -2832,7 +2856,7 @@
   "rejected": [],
   "accepted": [
    "ignore breaking of field lines as they pass through the centre of the coil",
-   "condone spiral drawn around wire DOP"
+   "condone spiral drawn around wire"
   ]
  },
  "IG-PH-2P-2001-Q8ci": {
@@ -2851,7 +2875,8 @@
  "IG-PH-2P-2011-R-Q4bi": {
   "rejected": [],
   "accepted": [
-   "idea that speed will change if temperature not constant i gnore ‘fair test’"
+   "ignore ‘fair test’",
+   "idea that speed will change if temperature not constant"
   ]
  },
  "IG-PH-2P-2011-R-Q4bvi": {
@@ -2948,7 +2973,8 @@
  "IG-PH-2P-2101-R-Q7ciii": {
   "rejected": [],
   "accepted": [
-   "ignore units"
+   "ignore units",
+   "1.87 × 10^−7 (J), 1.88 × 10^−7 (J), 1.8768 × 10^−7 (J)"
   ]
  },
  "IG-PH-2P-2101-R-Q8a": {
@@ -2988,7 +3014,7 @@
  "IG-PH-2P-2101-Q8b": {
   "rejected": [],
   "accepted": [
-   "ECF from (a) if direction of force to the left DOP"
+   "ECF from (a) if direction of force to the left"
   ]
  },
  "IG-PH-2P-2101-Q8d": {
@@ -3033,7 +3059,8 @@
   "rejected": [],
   "accepted": [
    "idea that momenta of two blocks is equal in magnitude",
-   "ignore mass unit provided both masses consistent"
+   "ignore mass unit provided both masses consistent",
+   "1.4 if v(small) = 6 m/s"
   ]
  },
  "IG-PH-2P-2106-Q7d": {
@@ -3045,7 +3072,8 @@
  "IG-PH-2P-2111-Q2a": {
   "rejected": [],
   "accepted": [
-   "“water is free”/eq"
+   "“water is free”/eq",
+   "named pollutant, e.g. CO2 etc"
   ]
  },
  "IG-PH-2P-2111-Q2ci": {
@@ -3077,7 +3105,9 @@
  "IG-PH-2P-2111-Q3biv": {
   "rejected": [],
   "accepted": [
-   "value between 79 and 77 by this method"
+   "value between 79 and 77 by this method",
+   "extrapolation back to T = 230 for 2 marks",
+   "calculation using graph (i.e. extrapolation numerically/algebraically) back to 230 for 2 marks"
   ]
  },
  "IG-PH-2P-2111-Q5ai": {
@@ -3162,7 +3192,8 @@
    "a large distance from a wall (at least 25m)",
    "idea of setting of a rhythm if wall method used",
    "dividing total time by number of hits if wall method used",
-   "take repeats to identify anomalies"
+   "take repeats to identify anomalies",
+   "use of speed = 2 × distance / time if wall method used"
   ]
  },
  "IG-PH-2P-2201-R-Q3biii": {
@@ -3187,14 +3218,12 @@
  },
  "IG-PH-2P-2201-R-Q6ci": {
   "rejected": [],
-  "accepted": [
-   "allow"
-  ]
+  "accepted": []
  },
  "IG-PH-2P-2201-R-Q6cii": {
   "rejected": [],
   "accepted": [
-   "allow"
+   "ECF from incorrect Δλ if clear from working"
   ]
  },
  "IG-PH-2P-2201-R-Q8ai": {
@@ -3206,7 +3235,8 @@
  "IG-PH-2P-2201-R-Q8aii": {
   "rejected": [],
   "accepted": [
-   "ignore units"
+   "ignore units",
+   "0.000000277… (A)"
   ]
  },
  "IG-PH-2P-2201-R-Q8bi": {
@@ -3327,13 +3357,14 @@
  "IG-PH-2P-2206-Q2bi": {
   "rejected": [],
   "accepted": [
-   "references to explosion/event, rather than collision ‘momentum is conserved’ is insufficient"
+   "references to explosion/event, rather than collision"
   ]
  },
  "IG-PH-2P-2206-Q2bii": {
   "rejected": [],
   "accepted": [
-   "ignore sign of final answer"
+   "ignore sign of final answer",
+   "[1.9 × 3.7] = [2.9 × v]"
   ]
  },
  "IG-PH-2P-2206-Q2c": {
@@ -3459,7 +3490,7 @@
  "IG-PH-2P-2301-R-Q4aiii": {
   "rejected": [],
   "accepted": [
-   "1.41, 1.414 1.4136 (V) do not penalise not converting mA to A if already penalised in (ii)"
+   "1.41, 1.414, 1.4136 (V)"
   ]
  },
  "IG-PH-2P-2301-R-Q4b": {
@@ -3580,7 +3611,7 @@
  "IG-PH-2P-2306-R-Q3a": {
   "rejected": [],
   "accepted": [
-   "electrons gained / lost must be clearly linked to plastic must be clearly linked to metal"
+   "electrons gained / lost"
   ]
  },
  "IG-PH-2P-2306-R-Q3bii": {
@@ -3617,7 +3648,7 @@
  "IG-PH-2P-2306-R-Q6biii": {
   "rejected": [
    "reject if scale uses multiples of 0.3, 0.7 or 0.9 or if discontinuous",
-   "reject if scale is discontinuous data should be plotted to within half a small square"
+   "reject if scale is discontinuous"
   ],
   "accepted": []
  },
@@ -3686,7 +3717,10 @@
  "IG-PH-2P-2306-Q3aiii": {
   "rejected": [],
   "accepted": [
-   "answer in any form except fractional"
+   "answer in any form except fractional",
+   "full credit for correct answer with no working",
+   "unrooted answer without POT error, i.e. 2.857… × 10^15 (m/s) for 2 marks",
+   "POT and unrooted answer, e.g. 2.86 × 10^n (m/s) for 1 mark max"
   ]
  },
  "IG-PH-2P-2306-Q3b": {
@@ -3790,9 +3824,10 @@
   "accepted": [
    "zeroing balance with cup present",
    "condone ‘weighing scales’ or ‘scales’",
-   "idea of a fixed amount of time e.g. temp change = final temp − initial temp",
+   "idea of a fixed amount of time",
    "idea of a defined temperature change I.e. stop heating after a temp change of 20 degrees",
-   "use of joulemeter i.e. get several values of c"
+   "use of joulemeter",
+   "\"measure volume of water with a measuring cylinder and multiply volume by density to find mass\" for MP1 and MP2"
   ]
  },
  "IG-PH-2P-2311-Q3bii": {
@@ -3826,13 +3861,14 @@
  "IG-PH-2P-2311-Q5bii": {
   "rejected": [],
   "accepted": [
-   "ignore motion references may be shown in a clear, titled diagram"
+   "ignore motion references"
   ]
  },
  "IG-PH-2P-2311-Q6bii": {
   "rejected": [],
   "accepted": [
-   "standard symbols e.g. p = m × v"
+   "standard symbols e.g. p = m × v",
+   "6.76 × 10^−4"
   ]
  },
  "IG-PH-2P-2311-Q6biv": {
@@ -3844,13 +3880,15 @@
  "IG-PH-2P-2311-Q6c": {
   "rejected": [],
   "accepted": [
-   "ignore idea of simple yes/no"
+   "ignore idea of simple yes/no",
+   "88 or 87.68… days, 2104 hours, 1.26… × 10^5 minutes, 12.5… weeks, 0.24… years"
   ]
  },
  "IG-PH-2P-2311-Q7bi": {
   "rejected": [],
   "accepted": [
-   "5.2 − 5.5 squares"
+   "5.2 − 5.5 squares",
+   "0.0104–0.0110 (s) for 2 marks"
   ]
  },
  "IG-PH-2P-2311-Q7bii": {
@@ -3881,8 +3919,8 @@
  "IG-PH-2P-2406-R-Q3b": {
   "rejected": [],
   "accepted": [
-   "straight lines and curves DOP",
-   "ignore constant temperature at the end of the process all three temperatures required",
+   "straight lines and curves",
+   "ignore constant temperature at the end of the process",
    "ignore scale"
   ]
  },
@@ -3895,7 +3933,7 @@
  "IG-PH-2P-2406-R-Q5a": {
   "rejected": [],
   "accepted": [
-   "one (force) is left and the other (force) is right “forces are equal and opposite” / “every action has an equal and opposite reaction” scores"
+   "one (force) is left and the other (force) is right"
   ]
  },
  "IG-PH-2P-2406-R-Q5c": {
@@ -3937,7 +3975,7 @@
  "IG-PH-2P-2406-R-Q7biii": {
   "rejected": [],
   "accepted": [
-   "ecf from (i) independent mark"
+   "ecf from (i)"
   ]
  },
  "IG-PH-2P-2406-R-Q8bii": {
@@ -3957,7 +3995,8 @@
   "rejected": [],
   "accepted": [
    "ignore description of scale for idea of magnitude",
-   "ignore incorrect distance"
+   "ignore incorrect distance",
+   "correct distance, e.g. 10 parsecs / 32(.6) light years"
   ]
  },
  "IG-PH-2P-2406-Q2b": {
@@ -3975,7 +4014,7 @@
  "IG-PH-2P-2406-Q2cii": {
   "rejected": [],
   "accepted": [
-   "ecf from (i) seen explicitly or implied by working",
+   "ecf from (i)",
    "any answer that rounds to 6.6 (J) or 6.7 (J)"
   ]
  },
@@ -4005,8 +4044,7 @@
  "IG-PH-2P-2406-Q5ci": {
   "rejected": [],
   "accepted": [
-   "use of standard form throughout",
-   "accept"
+   "use of standard form throughout"
   ]
  },
  "IG-PH-2P-2406-Q6a": {
@@ -4037,7 +4075,6 @@
  "IG-PH-2P-2406-Q7ciii": {
   "rejected": [],
   "accepted": [
-   "do not credit simple reference to wind farm powering pump (repeats question)",
    "idea that upper lake acts like a battery",
    "condone less energy or less electricity wasted",
    "condone less energy or less electricity lost"
@@ -4060,19 +4097,21 @@
    "evaluation of answer expressed as a fraction"
   ],
   "accepted": [
-   "answer in either decimal or standard form"
+   "answer in either decimal or standard form",
+   "any incorrect answer that rounds to 2.5 × 10^n for 2 marks"
   ]
  },
  "IG-PH-2P-2411-Q4cii": {
   "rejected": [],
   "accepted": [
-   "ignore POT for this MP"
+   "ignore POT for this MP",
+   "any answer that rounds to 6 or 7 × 10^−6 (Hz) for 2 marks"
   ]
  },
  "IG-PH-2P-2411-Q4civ": {
   "rejected": [],
   "accepted": [
-   "RA this statement"
+   "RA"
   ]
  },
  "IG-PH-2P-2411-Q5a": {
@@ -4136,13 +4175,13 @@
   "rejected": [],
   "accepted": [
    "two coils drawn in diagram even if not labelled as “coils”",
-   "condone more coils on secondary relative numbers of turns can be inferred from diagram"
+   "condone more coils on secondary"
   ]
  },
  "IG-PH-2P-2506-R-Q4bi": {
   "rejected": [],
   "accepted": [
-   "if expressed in terms of voltages and currents e.g. V I = VI pp ss"
+   "if expressed in terms of voltages and currents e.g. VpIp = VsIs (p, s as subscripts)"
   ]
  },
  "IG-PH-2P-2506-R-Q5a": {
@@ -4168,7 +4207,7 @@
  "IG-PH-2P-2506-R-Q5c": {
   "rejected": [],
   "accepted": [
-   "coefficient of restitution e.g. drop height, surface used, temperature of ball, released from rest"
+   "coefficient of restitution"
   ]
  },
  "IG-PH-2P-2506-R-Q6ai": {
@@ -4218,7 +4257,7 @@
  "IG-PH-2P-2506-Q1bi": {
   "rejected": [],
   "accepted": [
-   "30 or 37 seen in working final"
+   "30 or 37 seen in working"
   ]
  },
  "IG-PH-2P-2506-Q2ci": {
@@ -4244,7 +4283,8 @@
  "IG-PH-2P-2506-Q4ai": {
   "rejected": [],
   "accepted": [
-   "ignore units"
+   "ignore units",
+   "ignore units, i.e. an answer of 1.14(4) (N m) or 114(.4) N cm is acceptable"
   ]
  },
  "IG-PH-2P-2506-Q4b": {
@@ -4263,7 +4303,7 @@
  "IG-PH-2P-2506-Q5d": {
   "rejected": [],
   "accepted": [
-   "‘rub rod with same force’ or ‘rub rod for the same amount of time’ e.g. same length, thickness, size etc",
+   "‘rub rod with same force’ or ‘rub rod for the same amount of time’",
    "condone ‘shape of rod’"
   ]
  },
@@ -4288,7 +4328,7 @@
  "IG-PH-2P-2506-Q7aii": {
   "rejected": [],
   "accepted": [
-   "in either order substitution into an incorrectly arranged formula scores zero"
+   "in either order"
   ]
  },
  "IG-PH-2P-2506-Q7aiii": {
@@ -4320,7 +4360,8 @@
   "rejected": [],
   "accepted": [
    "2.39, 2.394 (N cm)",
-   "condone 2, 2.3 (Ncm)"
+   "condone 2, 2.3 (Ncm)",
+   "for 2 marks 0.024 N m, 0.0239 N m, 0.2394 N m if candidate has made unit clear, or 1 mark if unit is incorrect/not clear"
   ]
  },
  "IG-PH-2P-2511-Q1biv": {
@@ -4345,7 +4386,9 @@
  "IG-PH-2P-2511-Q3aiii": {
   "rejected": [],
   "accepted": [
-   "any answer that rounds to 9.3 (s)"
+   "any answer that rounds to 9.3 (s)",
+   "any answer that rounds to 20 (s) for 1 mark",
+   "any answer that rounds to 10 (s) for 1 mark"
   ]
  },
  "IG-PH-2P-2511-Q3b": {
@@ -4398,8 +4441,10 @@
  "IG-PH-2P-2511-Q6a": {
   "rejected": [],
   "accepted": [
-   "for change in wavelength",
-   "any value that rounds to 530 (nm)"
+   "∆λ for change in wavelength",
+   "any value that rounds to 530 (nm)",
+   "any value that rounds to 29 nm (change in wavelength) as final answer for 2 marks",
+   "any value that rounds to 480 nm (subtraction of change in wavelength) for 2 marks"
   ]
  },
  "IG-PH-2P-2511-Q6b": {
@@ -4411,7 +4456,7 @@
  "IG-PH-2P-2511-Q7ai": {
   "rejected": [],
   "accepted": [
-   "ignore ‘light gate’ apply list principle"
+   "ignore ‘light gate’"
   ]
  },
  "IG-PH-2P-2511-Q7d": {
@@ -4435,6 +4480,382 @@
   "accepted": [
    "idea of high(er) probability of fusion",
    "particles for nuclei for this MP only"
+  ]
+ },
+ "IG-PH-1P-1906-R-Q10c": {
+  "rejected": [
+   "25000/14000 × 18 (i.e. mass × 10 × speed/force) which gives 32"
+  ],
+  "accepted": [
+   "use of previously calculated acceleration"
+  ]
+ },
+ "IG-PH-2P-2311-Q7cii": {
+  "rejected": [
+   "6.3 × 10^−5 / √2"
+  ],
+  "accepted": [
+   "4.4 × 10^−4 – 4.5 × 10^−4 (J)"
+  ]
+ },
+ "IG-PH-1P-2506-R-Q3biv": {
+  "rejected": [],
+  "accepted": [
+   "ignore \"resistance increases\" unless qualified",
+   "reference to increase of thermistor's resistance because of reduction in temperature",
+   "circuit resistance is four times that previously"
+  ]
+ },
+ "IG-PH-2P-2411-Q3a": {
+  "rejected": [],
+  "accepted": [
+   "ignore equation, i.e. m1u1 + m2u2 = m1v1 + m2v2"
+  ]
+ },
+ "IG-PH-1P-1906-R-Q5ci": {
+  "rejected": [],
+  "accepted": [
+   "42.6168…"
+  ]
+ },
+ "IG-PH-1P-1906-R-Q6bi": {
+  "rejected": [],
+  "accepted": [
+   "use of standard symbols, e.g. p = h × ρ × g"
+  ]
+ },
+ "IG-PH-1P-2001-Q10av": {
+  "rejected": [],
+  "accepted": [
+   "ecf from (iv) that would suggest refraction, e.g. if the answer to (iv) is greater than 50°"
+  ]
+ },
+ "IG-PH-1P-2011-Q6b": {
+  "rejected": [],
+  "accepted": [
+   "2 max as ECF for a correct description with an incorrect thermistor resistance change"
+  ]
+ },
+ "IG-PH-1P-2101-Q2aiii": {
+  "rejected": [],
+  "accepted": [
+   "conversion of km/h to m/s, e.g. 80 km/h = 22.2 m/s"
+  ]
+ },
+ "IG-PH-1P-2101-Q2biii": {
+  "rejected": [],
+  "accepted": [
+   "range of 0.30–0.32"
+  ]
+ },
+ "IG-PH-1P-2101-Q8dii": {
+  "rejected": [],
+  "accepted": [
+   "7.16 × 10^−21 – 7.31 × 10^−21"
+  ]
+ },
+ "IG-PH-1P-2101-R-Q3c": {
+  "rejected": [],
+  "accepted": [
+   "full credit for 2.6927937 × 10^10 if unit changed to m/day"
+  ]
+ },
+ "IG-PH-1P-2101-R-Q7av": {
+  "rejected": [],
+  "accepted": [
+   "ECF from (iv), e.g. 98624 gives 0.086 (cm^3)"
+  ]
+ },
+ "IG-PH-1P-2106-Q5bvi": {
+  "rejected": [],
+  "accepted": [
+   "15 × 270 for this mark"
+  ]
+ },
+ "IG-PH-1P-2106-Q7biii": {
+  "rejected": [],
+  "accepted": [
+   "7 × 800 = 5600"
+  ]
+ },
+ "IG-PH-1P-2106-Q11aii": {
+  "rejected": [],
+  "accepted": [
+   "in range 31–33 (degrees)"
+  ]
+ },
+ "IG-PH-1P-2201-Q4bii": {
+  "rejected": [],
+  "accepted": [
+   "78–80 (degrees)"
+  ]
+ },
+ "IG-PH-1P-2206-Q3bii": {
+  "rejected": [],
+  "accepted": [
+   "9 × 10^−3, 8.62 × 10^−3, 8.63 × 10^−3, 8.625 × 10^−3 (m)"
+  ]
+ },
+ "IG-PH-1P-2206-Q7ciii": {
+  "rejected": [],
+  "accepted": [
+   "ECF from (c)(i) if I1 given as greater than 0.3 (A) leading to lamp 2 being brightest"
+  ]
+ },
+ "IG-PH-1P-2206-R-Q4biii": {
+  "rejected": [],
+  "accepted": [
+   "use of standard symbols, e.g. P = F ÷ A"
+  ]
+ },
+ "IG-PH-1P-2206-R-Q4bv": {
+  "rejected": [],
+  "accepted": [
+   "idea of ice being less dense than water for 1 mark"
+  ]
+ },
+ "IG-PH-1P-2206-R-Q8ai": {
+  "rejected": [],
+  "accepted": [
+   "use of displacement method and measuring cylinder for MP3, MP4, MP7"
+  ]
+ },
+ "IG-PH-1P-2301-Q3aii": {
+  "rejected": [],
+  "accepted": [
+   "correct answers to more significant figures, e.g. 2733.3… (N)"
+  ]
+ },
+ "IG-PH-1P-2306-Q9a": {
+  "rejected": [],
+  "accepted": [
+   "use of g = 9.8, 9.81 N/kg",
+   "13 200, 13 160 (Pa)"
+  ]
+ },
+ "IG-PH-1P-2306-Q9bi": {
+  "rejected": [],
+  "accepted": [
+   "alternative method that distance = average speed × time"
+  ]
+ },
+ "IG-PH-1P-2306-Q11b": {
+  "rejected": [],
+  "accepted": [
+   "\"current in ammeter is sum of currents in branches\", also scores MP5"
+  ]
+ },
+ "IG-PH-1P-2406-Q3c": {
+  "rejected": [],
+  "accepted": [
+   "5 × 10^−9 (s), 0.000000005 (s)"
+  ]
+ },
+ "IG-PH-1P-2411-Q1c": {
+  "rejected": [],
+  "accepted": [
+   "2185.44, 2187.4… (m/s)"
+  ]
+ },
+ "IG-PH-1P-2506-Q3aiv": {
+  "rejected": [],
+  "accepted": [
+   "dimensionally correct rearrangement using incorrect voltage for this mark only, e.g. R = 2.1 / 0.0072"
+  ]
+ },
+ "IG-PH-1P-2506-Q6biii": {
+  "rejected": [],
+  "accepted": [
+   "646–671 (W)"
+  ]
+ },
+ "IG-PH-1P-2511-Q8c": {
+  "rejected": [],
+  "accepted": [
+   "0.006, 0.00608… (m^3)"
+  ]
+ },
+ "IG-PH-1P-2511-Q12aiii": {
+  "rejected": [],
+  "accepted": [
+   "statement of Boyle's law, e.g. p1V1 = p2V2"
+  ]
+ },
+ "IG-PH-2P-1906-Q4c": {
+  "rejected": [],
+  "accepted": [
+   "5.45 × 10^26, 5.454 × 10^26, 5.4545… × 10^26 etc"
+  ]
+ },
+ "IG-PH-2P-1906-R-Q2cii": {
+  "rejected": [],
+  "accepted": [
+   "0.243, 0.242857… etc"
+  ]
+ },
+ "IG-PH-2P-1906-R-Q5b": {
+  "rejected": [],
+  "accepted": [
+   "ecf from incorrect temperature change value of 50, 69 or 70 only"
+  ]
+ },
+ "IG-PH-2P-2011-R-Q2b": {
+  "rejected": [],
+  "accepted": [
+   "2.4 × 10^−10 (m)"
+  ]
+ },
+ "IG-PH-2P-2101-R-Q2biii": {
+  "rejected": [],
+  "accepted": [
+   "0.2636…–0.2658…"
+  ]
+ },
+ "IG-PH-2P-2101-R-Q7ci": {
+  "rejected": [],
+  "accepted": [
+   "4.4 × 10^−8, 4.47 × 10^−8 = 2 marks",
+   "4.4764 × 10^−8 (J)"
+  ]
+ },
+ "IG-PH-2P-2101-R-Q7cii": {
+  "rejected": [],
+  "accepted": [
+   "1.195… × 10^−8 (A)"
+  ]
+ },
+ "IG-PH-2P-2106-Q7a": {
+  "rejected": [],
+  "accepted": [
+   "use of standard symbols, e.g. KE = ½ m v^2"
+  ]
+ },
+ "IG-PH-2P-2106-Q7c": {
+  "rejected": [],
+  "accepted": [
+   "use of initial velocity = 0"
+  ]
+ },
+ "IG-PH-2P-2111-Q2cii": {
+  "rejected": [],
+  "accepted": [
+   "1.1226… × 10^10 (W)",
+   "6.7 × 10^11 J/min or 4.04 × 10^13 J/hr if given unit changed"
+  ]
+ },
+ "IG-PH-2P-2201-Q9bii": {
+  "rejected": [],
+  "accepted": [
+   "correctly rounded 1388.8… for 3 marks"
+  ]
+ },
+ "IG-PH-2P-2301-R-Q3dii": {
+  "rejected": [],
+  "accepted": [
+   "use of prefixes, e.g. 9.9 nC",
+   "9.89 × 10^−9 (C)"
+  ]
+ },
+ "IG-PH-2P-2301-R-Q6bi": {
+  "rejected": [],
+  "accepted": [
+   "correct answers to other significant figure values, i.e. 15 435 000 (J)"
+  ]
+ },
+ "IG-PH-2P-2306-Q7aiii": {
+  "rejected": [],
+  "accepted": [
+   "standard symbols, i.e. n or eta for refractive index; i, r etc"
+  ]
+ },
+ "IG-PH-2P-2311-Q5a": {
+  "rejected": [],
+  "accepted": [
+   "423.15 (K), 423.16 (K)"
+  ]
+ },
+ "IG-PH-2P-2406-R-Q5b": {
+  "rejected": [],
+  "accepted": [
+   "0.09, 0.0882 (kg m/s)"
+  ]
+ },
+ "IG-PH-2P-2406-R-Q5d": {
+  "rejected": [],
+  "accepted": [
+   "0.2, 0.22, 0.216, 0.216… (J)"
+  ]
+ },
+ "IG-PH-2P-2406-R-Q7biv": {
+  "rejected": [],
+  "accepted": [
+   "340.2…, 340.1… (m/s)"
+  ]
+ },
+ "IG-PH-2P-2411-Q4ciii": {
+  "rejected": [],
+  "accepted": [
+   "intensity, power, luminosity for brightness AND allow any distance for idea of \"standard distance\""
+  ]
+ },
+ "IG-PH-2P-2506-R-Q3cii": {
+  "rejected": [],
+  "accepted": [
+   "use of ratio, e.g. mass = 240 000(000) / 80"
+  ]
+ },
+ "IG-PH-2P-2511-Q7b": {
+  "rejected": [],
+  "accepted": [
+   "(450 − 45) seen"
+  ]
+ },
+ "IG-PH-1P-1906-R-Q6bii": {
+  "rejected": [],
+  "accepted": [
+   "use of g = 9.8(1) m/s^2"
+  ]
+ },
+ "IG-PH-1P-2101-R-Q4ci": {
+  "rejected": [],
+  "accepted": [
+   "1088 (kPa) for 2 marks (no conversion of temperature)"
+  ]
+ },
+ "IG-PH-1P-2101-R-Q5a": {
+  "rejected": [],
+  "accepted": [
+   "area of trapezium = ½ × 4.3 × (0.2 + 0.4) for MP2 and MP3"
+  ]
+ },
+ "IG-PH-1P-2406-R-Q7biv": {
+  "rejected": [],
+  "accepted": [
+   "\"component X could be a lamp but it's not warm enough yet for the graph to curve\" for 2 marks"
+  ]
+ },
+ "IG-PH-2P-1906-Q9ai": {
+  "rejected": [],
+  "accepted": [
+   "any value that rounds to 140, i.e. 142, 142.3"
+  ]
+ },
+ "IG-PH-2P-2111-Q5biii": {
+  "rejected": [],
+  "accepted": [
+   "\"as A decreases, B increases\" for MP1 and MP2"
+  ]
+ },
+ "IG-PH-2P-2411-Q3biv": {
+  "rejected": [],
+  "accepted": [
+   "any answer that rounds to 70 (N) for 2 marks"
+  ]
+ },
+ "IG-PH-2P-2411-Q8b": {
+  "rejected": [],
+  "accepted": [
+   "answer that rounds to 190 (m/s) for 2 marks (use of 65 m)"
   ]
  }
 }
