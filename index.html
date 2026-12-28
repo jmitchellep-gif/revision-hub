@@ -58,7 +58,7 @@ footer a{color:var(--info)}
 const AS={new:"sam",discovering:"chloe",halfway:"leo",ready:"maya"};     // the same students on the dashboard
 const ABOUT={new:"Nothing done yet.",discovering:"Four topics started, one key idea to review.",halfway:"Three topics well under way, Forces the strongest.",ready:"Nearly every key idea strong, with a Forces test tomorrow."};
 const box=document.getElementById("stu");
-box.innerHTML=D.order.map(k=>{const s=D.students[k];return `<div class="c"><span class="k">${E(s.when)}</span><b>${E(s.name)}</b><span>${ABOUT[k]}</span><p class="go"><a data-story="on" href="mockups/lightkeeper/home-7.html?student=${k}&as=${AS[k]}" aria-label="${E(s.name)}, story on">Story on</a><a data-story="off" href="mockups/student/dashboard.html?as=${AS[k]}" aria-label="${E(s.name)}, story off">Story off</a></p></div>`}).join("");
+box.innerHTML=D.order.map(k=>{const s=D.students[k];return `<div class="c"><span class="k">${E(s.when)}</span><b>${E(s.name)}</b><span>${ABOUT[k]}</span><p class="go"><a data-story="on" href="mockups/frame/?as=${AS[k]}&story=on" aria-label="${E(s.name)}, story on">Story on</a><a data-story="off" href="mockups/frame/?as=${AS[k]}&story=off" aria-label="${E(s.name)}, story off">Story off</a></p></div>`}).join("");
 box.addEventListener("click",e=>{const a=e.target.closest("[data-story]");if(a)try{localStorage.setItem("lk-game",a.dataset.story)}catch(x){}});}
 </script>
 </body>
