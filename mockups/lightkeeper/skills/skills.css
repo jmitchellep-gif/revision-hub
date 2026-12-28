@@ -424,11 +424,11 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 @media (min-width:761px){
   .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;row-gap:10px;align-items:start;max-width:none}
   .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside>*{grid-column:2}
-  .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside>.q{grid-column:1;grid-row:1}
-  .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside>.work{grid-column:1;grid-row:2/span 4}
-  .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside>.copts,.lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside>.ansrow{grid-row:1/span 2}
-  .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside>.after{grid-row:3;margin-top:0}
-  .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside>.fbw{grid-row:4}
+  .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside>.q{grid-column:1;grid-row:1/span 2}
+  .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside>.work{grid-column:1;grid-row:3/span 3}
+  .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside>.copts,.lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside>.ansrow{grid-row:1}
+  .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside>.after{grid-row:2;margin-top:0;align-self:start}
+  .lbox .lhead+.qitem.nofig:not(.stack):not(.lab):not(:has(.rv)) .qside>.fbw{grid-row:3/span 3}
   .lq .copts.texts{grid-template-columns:minmax(0,1fr)!important}
 }
 @media (max-width:760px){.lq:has(.rv) .after{position:sticky;bottom:0;z-index:2;background:var(--lt-card);padding:8px 0 10px;margin-top:8px}}
@@ -436,3 +436,6 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .lab .work.lw{grid-template-columns:minmax(11em,max-content) max-content max-content minmax(0,1fr)}.lab .work.lw .wlhs{text-align:right}
 @media (max-width:760px){.lab .work.lw{grid-template-columns:minmax(8.5em,max-content) max-content minmax(0,1fr)}}
 @media (min-width:761px) and (max-height:660px){.work.lw{font-size:16px;row-gap:1px}.lq .fbw .fb{padding-top:6px;padding-bottom:6px}}
+@media (min-width:761px) and (max-height:660px){.lq .fbw .work{font-size:16px;row-gap:1px}}
+@media (max-width:760px){.work.lw.rv .wl>span{scroll-margin-bottom:96px}
+  .lab .work.lw{font-size:16px;column-gap:6px;grid-template-columns:minmax(6.5em,max-content) max-content minmax(0,1fr)}.lab .work.lw .wr{white-space:nowrap}}
