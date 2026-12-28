@@ -188,7 +188,7 @@ It no longer asks for Drive access, because the labs now come from the website.
 
 ## The student site
 
-`mockups/student/dashboard.html` is a signed-in student's Home (24 Dec). Outside the hub it still runs on the five made-up students, and nothing about them has changed.
+Signed in, a student gets the one menu for the whole website (`mockups/frame`, John, 28 Dec), with `mockups/student/dashboard.html` as Home inside it (24 Dec). Whether work is saved shows in the menu. There is no way to use the website without signing in, other than the demo's made-up students (John, 28 Dec). In tests, `hub/test/inside.js` finds the page on show inside the menu. Outside the hub it still runs on the five made-up students, and nothing about them has changed.
 
 - **Coming in:** `hub.js` runs just before `state.js`. It fills `Stu.mine` from the Sheet: results, ratings, core skill ratings, finished lessons, target grade, extra time and tests. `Stu.base` holds only the teacher's exams. Each part of a paper or topic review becomes its own exam question there, with `sat`, the time it was sat; `star-rules.js` puts those back together, so a star has the same stage on the student site, in the hub and in the teacher view.
 - **Going out:** each `Stu.save()` passes on what is new: results to `lk-<topic>-results`, ratings to `lk-rate5`, lessons to `lk-learned`, and so on. A new kind of work in `Stu.mine` isn't saved until `hub.js` knows about it, so tell the hub thread before adding or renaming a field.

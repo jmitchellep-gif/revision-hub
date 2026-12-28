@@ -1,19 +1,19 @@
 /* Browser test: work done on each kind of page reaches the pretend Sheet once. Needs a server on the repo root, port 8123.
    Run: node hub/test/saving.test.js */
-const { chromium } = require('playwright'), assert = require('assert');
+const { chromium } = require('playwright'), assert = require('assert'), { outer, inner, visit } = require('./inside.js');
 (async () => {
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 700 } })).newPage(), errs = [];
   /* story mode has its own test (story.test.js); here the website is as the school has it until that's turned on (STORY_LIVE in live.js) */
   await p.context().addInitScript(() => { window.COSMOS_STORY_OFF = true; });
   p.on('dialog', d => d.accept());
   p.on('pageerror', e => errs.push(e.message));
-  const S = 'http://localhost:8123/', L = S + 'mockups/lightkeeper/', f = () => p.frame({ name: 'cosmos-frame' }), W = t => p.waitForTimeout(t);
+  const S = 'http://localhost:8123/', L = S + 'mockups/lightkeeper/', f = () => inner(p), W = t => p.waitForTimeout(t);
   const rows = () => p.evaluate(() => (FakeGoogle.beforeCall(), FakeGoogle).sheet('CosmosLog').rows.slice(1).filter(r => r[2].startsWith('isla')).map(r => ({ id: r[1], done: +new Date(r[3]), what: r[4], star: r[5] || r[6], got: r[8], of: r[9], miss: r[12] })));
   const step = async (name, go) => { const n = (await rows()).length; await go(); await W(1200); const r = (await rows()).slice(n); console.log('     ' + name + ': ' + JSON.stringify(r.map(x => [x.what, x.star, x.got, x.of]))); return r; };
   const ok = n => console.log('ok   ' + n), saved = () => f().evaluate(() => COSMOS_HUB.status());
   await p.goto(S + 'hub/demo.html?reset=1&as=isla.test@example.test'); await W(2500);
 
-  await f().goto(L + 'topic/radioactivity.html#S51/exam'); await W(1000);
+  await visit(p, L + 'topic/radioactivity.html#S51/exam'); await W(1000);
   let r = await step('exam question', async () => {
     await f().click('.prow >> nth=0'); await W(300);
     const pick = await f().$('[data-pick]'); if (pick) await pick.click();
@@ -32,20 +32,20 @@ const { chromium } = require('playwright'), assert = require('assert');
 
   // finished lessons
   r = await step('lesson finished', () => f().evaluate(() => localStorage.setItem('lk-learned', JSON.stringify([{ id: 'lesson-0001', star: 'S55', t: Date.now() }])))); assert.deepEqual(r.map(x => [x.what, x.star]), [['Lesson', 'S55']]);
-  await f().goto(S + 'hub/start.html'); await W(2500); assert.deepEqual(JSON.parse(await f().evaluate(() => localStorage.getItem('lk-learned'))).map(x => x.star), ['S55']); ok('a finished lesson is saved and comes back');
+  await visit(p, S + 'hub/start.html'); await W(2500); assert.deepEqual(JSON.parse(await f().evaluate(() => localStorage.getItem('lk-learned'))).map(x => x.star), ['S55']); ok('a finished lesson is saved and comes back');
 
   // test dates: added, changed, removed; a past one that a page drops stays
   const tests = l => f().evaluate(x => localStorage.setItem('lk-tests', JSON.stringify(x)), l), a1 = { id: 'a1', topic: 7, date: '2090-01-12' }, old = { id: 'b2', topic: 0, date: '2026-05-25' };
   r = await step('test dates added', () => tests([a1, old])); assert.deepEqual(r.map(x => x.what), ['Test date', 'Test date']);
   r = await step('test date changed', () => tests([{ ...a1, date: '2090-01-14' }, old])); assert.equal(r.length, 1); r = await step('same again', () => tests([{ ...a1, date: '2090-01-14' }, old])); assert.equal(r.length, 0);
-  await f().goto(S + 'hub/start.html'); await W(2500); const back = () => f().evaluate(() => localStorage.getItem('lk-tests')); assert.deepEqual(JSON.parse(await back()), [old, { ...a1, date: '2090-01-14' }]);
-  r = await step('test date removed, past one dropped', () => tests([])); assert.equal(r.length, 1); await f().goto(S + 'hub/start.html'); await W(2500); assert.deepEqual(JSON.parse(await back()), [old]);
-  r = await step('past test deleted', () => tests([{ ...old, gone: true }])); assert.equal(r.length, 1); await f().goto(S + 'hub/start.html'); await W(2500); assert.deepEqual(JSON.parse(await back()), []);
+  await visit(p, S + 'hub/start.html'); await W(2500); const back = () => f().evaluate(() => localStorage.getItem('lk-tests')); assert.deepEqual(JSON.parse(await back()), [old, { ...a1, date: '2090-01-14' }]);
+  r = await step('test date removed, past one dropped', () => tests([])); assert.equal(r.length, 1); await visit(p, S + 'hub/start.html'); await W(2500); assert.deepEqual(JSON.parse(await back()), [old]);
+  r = await step('past test deleted', () => tests([{ ...old, gone: true }])); assert.equal(r.length, 1); await visit(p, S + 'hub/start.html'); await W(2500); assert.deepEqual(JSON.parse(await back()), []);
   ok('test dates: added, changed and removed, and past ones kept');
 
   // the Feedback box, on a page with a dark background
   const notes = () => p.evaluate(() => { FakeGoogle.beforeCall(); return FakeGoogle.sheet('Feedback').rows.slice(1).filter(r => r[2].startsWith('isla')).map(r => r.slice(4, 11)); });
-  await f().goto(L + 'topic/radioactivity.html#S51/exam'); await W(600); await f().addStyleTag({ url: L + 'feedback.css' }); await f().addScriptTag({ url: L + 'feedback.js' });
+  await visit(p, L + 'topic/radioactivity.html#S51/exam'); await W(600); await f().addStyleTag({ url: L + 'feedback.css' }); await f().addScriptTag({ url: L + 'feedback.js' });
   await f().evaluate(() => { document.documentElement.dataset.feedbackTheme = 'dark'; CosmosFeedback.here(() => ({ about: 'question', item: 'S51-03#2', name: 'Question 3 of 10, Atoms and isotopes' })); CosmosFeedback.open(); });
   await f().click('[data-why=wrong]'); await f().fill('.cfb textarea', '=1+1 looks odd'); await p.screenshot({ path: '/tmp/feedback-dark.png' });
   r = await step('feedback', () => f().click('.cfb-send')); assert.equal(r.length, 0); const n1 = await notes(); assert.equal(n1.length, 1); assert.deepEqual(n1[0].slice(0, 4), ['question', 'S51-03#2', 'Question 3 of 10, Atoms and isotopes', 'Wrong']); assert.equal((await saved()).waiting, 0);
@@ -57,17 +57,17 @@ const { chromium } = require('playwright'), assert = require('assert');
   assert.equal((await saved()).waiting, 0); assert.equal((await rows()).filter(x => x.star === 'S53').length, 1); ok('a result made while offline is saved once when the connection returns');
 
   r = await step('unknown kind', () => add('rad', 'S52', 'Something new', {})); assert.equal(r.length, 0); assert.equal((await saved()).refused, 1);
-  await f().goto(S + 'mockups/student/dashboard.html'); await W(2000); assert.match(await f().innerText('.h-sv'), /1 not saved/); await p.screenshot({ path: '/tmp/refused.png' });
-  await p.reload(); await W(3500); assert.match(await f().innerText('.h-sv'), /1 not saved/); ok('a refused result is kept, and Home says it is not saved, also after signing in again');
+  await visit(p, S + 'mockups/student/dashboard.html'); await W(2000); assert.match(await outer(p).innerText('.sav'), /1 not saved/); await p.screenshot({ path: '/tmp/refused.png' });
+  await p.reload(); await W(3500); assert.match(await outer(p).innerText('.sav'), /1 not saved/); ok('a refused result is kept, and Home says it is not saved, also after signing in again');
 
   // the website started again: it must get what was saved since the page opened
-  await f().goto(S + 'hub/start.html'); await W(2500);
+  await visit(p, S + 'hub/start.html'); await W(2500);
   assert.ok(await f().evaluate(() => COSMOS_HUB && JSON.stringify(Object.keys(sessionStorage).map(k => sessionStorage[k])).includes('S53'))); ok('starting again brings back work saved since');
 
   // two tabs, both offline, one student
   const p2 = await p.context().newPage(); p2.on('pageerror', e => errs.push(e.message)); await p2.goto(S + 'hub/demo.html?as=isla.test@example.test'); await p2.waitForTimeout(2500);
-  const f2 = () => p2.frame({ name: 'cosmos-frame' }), put = (fr, star) => fr.evaluate(x => { const k = 'lk-rad-results', a = JSON.parse(localStorage.getItem(k) || '[]'); a.push({ star: x, kind: 'Star check', got: 3, of: 4, auto: true }); localStorage.setItem(k, JSON.stringify(a)); }, star);
-  await f().goto(S + 'mockups/student/dashboard.html'); await W(1500); for (const t of [p, p2]) await t.evaluate(() => { FakeGoogle.offline = true; });
+  const f2 = () => inner(p2), put = (fr, star) => fr.evaluate(x => { const k = 'lk-rad-results', a = JSON.parse(localStorage.getItem(k) || '[]'); a.push({ star: x, kind: 'Star check', got: 3, of: 4, auto: true }); localStorage.setItem(k, JSON.stringify(a)); }, star);
+  await visit(p, S + 'mockups/student/dashboard.html'); await W(1500); for (const t of [p, p2]) await t.evaluate(() => { FakeGoogle.offline = true; });
   for (let i = 0; i < 8; i++) { await Promise.all([put(f(), 'S58'), put(f2(), 'S56')]); }
   await W(500);      // one tab's writes take a moment to show in the other
   assert.equal((await saved()).waiting, 16); await p.evaluate(() => { FakeGoogle.offline = false; }); await W(20000); await p2.evaluate(() => { FakeGoogle.offline = false; }); await W(30000);
@@ -94,6 +94,6 @@ const { chromium } = require('playwright'), assert = require('assert');
   const q = await b.newPage(); await q.route('https://site.test/**', async x => x.fulfill({ response: await q.request.get(x.request().url().replace('https://site.test/', S)) })); await q.route('https://evil-script.googleusercontent.com/', x => x.fulfill({ contentType: 'text/html', body: '<iframe name="cosmos-frame" src="https://site.test/hub/start.html"></iframe><script>onmessage=e=>e.source.postMessage({cosmos:1,type:"start",data:{student:{key:"x",name:"x"},ratings:{},results:[],exams:[]}},"*")</script>' }));
   await q.goto('https://evil-script.googleusercontent.com/'); await q.waitForTimeout(2000);
   const fr = q.frames()[1]; assert.match(fr.url(), /start\.html/); assert.match(await fr.innerText('#m'), /set up for this link/); ok('another Google script page cannot start the website');
-  await p.reload(); await W(2500); await f().goto(L + 'sims/forces-lab.html'); await W(2500); assert.equal(await f().isVisible('#newTabBtn'), false); ok('labs do not offer a new tab inside the hub');
+  await p.reload(); await W(2500); await visit(p, L + 'sims/forces-lab.html'); await W(2500); assert.equal(await f().isVisible('#newTabBtn'), false); ok('labs do not offer a new tab inside the hub');
   assert.deepEqual(errs, []); ok('no page errors'); await b.close();
 })().catch(e => { console.log('FAIL ' + e.message); process.exit(1); });

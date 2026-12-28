@@ -460,7 +460,7 @@
     var core = window.LK_SKILL_STARS || [], done = raw.json('hub:lk-skills-results', []).filter(function (r) { return isCore(r.star); });
     return { core: { stars: core, results: done, state: CosmosStars.all(core, done, R, p.target, now, m.student.exam) }, student: m.student, target: p.target || null, stars: stars, ratings: R, results: res, state: state, steps: CosmosStars.nextSteps(stars, state, now), skew: m.skew || 0 };
   }
-  var HOME = HERE + '../student/dashboard.html';
+  var HOME = HERE + '../student/dashboard.html', FRAME = HERE + '../frame/index.html';      // FRAME: the page with the one menu, which opens Home (the dashboard, or the story's) inside it
   // pages whose numbers are still made up: a signed-in student goes to the student site's Home instead
   var MADE_UP = /\/(home-7|home-plain|index|planner|rocket|moment|task-demo|map|artefact|book-open|quote-cards|finished-arms)\.html$/;
   function boot() {
@@ -532,7 +532,8 @@
     warmed[u] = Date.now();
     fetch(u).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
       var topic = (u.match(/questions\/index\.html\?topic=(\w+)/) || [])[1], list = topic ? [topic + '-data.js'] : [];
-      t.replace(/<(?:script src|link rel="stylesheet" href)="([\w./-]+\.(?:js|css))"/g, function (_, f) { list.push(f); });
+      t.replace(/<(?:script src|link rel="stylesheet" href|link rel="preload" href)="([\w./-]+\.(?:js|css)(?:\?v=\w+)?)"/g, function (_, f) { list.push(f); });
+      if (u.indexOf(FRAME) === 0) t.replace(/COSMOS_QUICK=\{page:'([\w./-]+\?v=\w+)'/, function (_, f) { list.push('../' + f); });
       list.forEach(function (f) { var a = new URL(f, u).href; if (Date.now() - (warmed[a] || 0) < 480000) return; warmed[a] = Date.now(); fetch(a).catch(function () {}); });
     }).catch(function () {});
   }
@@ -553,7 +554,7 @@
     return { WHO: who, ORDER: [], build: function () { return null; } };
   } });
 
-  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, answers: answers, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, canStory: canStory, storyOn: storyOn, setStory: setStory, facts: facts, note: note, json: function (k, d) { return raw.json('hub:' + k, d); }, top: window === top_, home: HOME, warm: warm, readOnly: !!(meta() && meta().student.readOnly), status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
+  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, answers: answers, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, canStory: canStory, storyOn: storyOn, setStory: setStory, facts: facts, note: note, json: function (k, d) { return raw.json('hub:' + k, d); }, top: window === top_, home: FRAME, warm: warm, readOnly: !!(meta() && meta().student.readOnly), status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
   if (STORY.test(location.pathname)) document.write((window.LK_STARS_ALL ? '' : '<script src="' + HERE + 'stars.js"><\/script>') + '<script src="' + HERE + 'skill-stars.js"><\/script><script src="' + HERE + 'rocket-parts.js"><\/script>');
   if (!JOINED) document.write('<script src="' + HERE + 'star-rules.js"><\/script><script>COSMOS_HUB.boot()<\/script>');
 })();
