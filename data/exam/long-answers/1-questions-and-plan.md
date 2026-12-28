@@ -208,7 +208,7 @@ Many didn't say what happens over time.
 
 - **A. Step missing or out of order, 5 out of 6** (paragraph, medium). Nearly there. Never says that the vibrations get smaller.
 - **B. Step missing or out of order, 3 out of 6** (bullets, medium). Stops after the first move upwards. Nothing about the way down, or why the spring stops.
-- **C. Bullets or sentences too thin, 1 out of 6** (bullets, short). "Elastic to kinetic." Then only general facts about conserving energy.
+- **C. Bullets or sentences too thin, 1 out of 6** (bullets, short). It gains kinetic energy, and then only general facts about conserving energy.
 
 ### 4.3 Convection box
 
@@ -398,6 +398,18 @@ Done very well, so a good one to start on. Massive stars come up 6 times.
 - **A. Full marks, 5 out of 5** (bullets, medium). Five stages, in order.
 - **B. Wrong idea mixed in, 3 out of 5** (paragraph, medium). Ends as a white dwarf, which is what happens to a star like the Sun.
 - **C. Step missing or out of order, 4 out of 5** (bullets, short). All five stages, but the protostar comes after the main sequence. One mark is taken off.
+
+## How the marking was checked
+
+All 32 questions are now written. Question 6.2 is the finished example, and the other 31 are in the topic files. Fresh markers (other Claudes, not shown our marks) marked all 93 new answers from the mark schemes. They agreed with every total and all 702 decisions. Eight answers were then made clearer and marked blind again, with the same result.
+
+These five are the closest calls, so please look at them first:
+
+- **2.2 B, 3 out of 4.** "The voltage across the resistor goes up" is refused, because **fixed resistor** is in bold. The student does call the other one "the LDR".
+- **4.4 C, 2 out of 6.** Measuring the starting temperature scores, because the scheme allows it in those words. The student only used one bottle.
+- **6.4 B, 4 out of 5.** "More efficient" is refused for "less energy wasted", because efficient is in the question.
+- **7.3 B, 2 out of 4.** "A neutron hits a nucleus" is refused, because the scheme says absorbed.
+- **8.4 B, 3 out of 5.** Ending with a white dwarf loses the last two marks. We didn't take off another one for the sequence.
 
 ## Questions left out
 

@@ -1,0 +1,215 @@
+# 3 Waves
+
+## 3.1 | 1P-2306-R-Q5 | June 2023, Paper 1PR, Question 5 | The Doppler effect | Doppler, reflection and refraction
+Q> A car is travelling in a straight line along a road. The car passes a person standing at the side of the road.
+Q>
+Q> Before passing the person, the driver of the car presses the car's horn. The horn makes a loud sound of constant frequency.
+Q>
+Q> The horn continues to make a sound until after the car has passed the person.
+Q>
+Q> Discuss the differences in the frequencies of the sound heard by
+Q>
+Q> - the driver of the car
+Q> - the person at the side of the road
+RULE> At least one mark must come from the driver, so the person at the side of the road can earn five at most.
+CAPS> 3,4,5,6,7,8,9,10=5 total=6
+HEAD> 1 In relation to the driver
+1. (frequency) does not change (allow pitch does not change)
+2. no (relative) movement between driver and horn, i.e. driver and car travelling at same speed / distance between car (horn) and driver constant
+HEAD> 3 In relation to the person at the side of the road (max. 5)
+3. recognition that the Doppler effect applies
+4. frequency heard by person at side of the road is different to that heard by driver (reject just "different")
+5. frequency is higher as car approaches (allow pitch)
+6. because wavefronts become closer together (allow wavelength decreases)
+7. frequency is lower as car moves away (allow pitch)
+8. because wavefronts become further apart (allow wavelength increases)
+9. speed of sound remains constant
+10. relevant mention of v = f × λ (must link to a previous point, not merely quoting the formula)
+ER> Many never mentioned the driver, although the question asks for it. Many didn't say that the speed of sound stays constant.
+@ A 3 | The speed of sound doesn't change here. It is the wavelength that changes, and that changes the frequency.
+- {2:The driver moves along with the horn, so the distance between them never changes.}
+- {5:As the car comes towards the person, the frequency they hear is higher.}
+- {x6:This is because the sound travels faster when the car is coming towards them.}
+- {7:After the car has gone past, the frequency they hear is lower.}
+- {x8:This is because the sound travels more slowly when the car is going away.}
+- 1, no. It never says what the driver hears. Add "so the driver hears **the same frequency all the time**".
+- 3, no. It never names the Doppler effect.
+- 4, no. It never compares what the person hears with what the driver hears.
+- 6, no. The reason is that **the wavefronts are closer together**.
+- 8, no. The reason is that **the wavefronts are further apart**.
+- 9, no. It says the opposite. **The speed of sound stays constant.**
+- 10, no. It never uses v = f × λ.
+@ B 2 | "Different" isn't an answer. Say higher or lower. This says the same thing five times.
+- {3:This is an example of the Doppler effect.}
+- {x4:The frequency of the sound is different.}
+- {x5:When the car is coming, the frequency isn't the same as normal.}
+- {x7:When the car is going away, the frequency is different again.}
+- The sound waves change, so the sound that you hear changes.
+- You would notice this difference if you were standing at the side of the road.
+- {2:The driver is in the car, so they move at the same speed as the horn.}
+- 1, no. It never says that the frequency the driver hears doesn't change.
+- 4, no. Just "different" is rejected. "The person hears a different frequency **from the driver**" would score.
+- 5, no. Different in what way? "The frequency is **higher** as the car approaches" would score.
+- 6 and 8, no. Nothing about the wavefronts or the wavelength.
+- 7, no. "The frequency is **lower** as the car moves away" would score.
+- 9 and 10, no. Nothing about the speed of sound or v = f × λ.
+@ C 5 | Seven good points about the person, but they stop at five marks. One line about the driver would have made it six.
+{3:This is the Doppler effect.} The horn gives out sound waves with a constant frequency. {5:As the car comes towards the person, the frequency they hear is higher}, because {6:the wavefronts are closer together}. {7:As the car moves away, the frequency they hear is lower}, because {8:the wavefronts are further apart}. {9:The speed of sound stays constant} and v = f × λ, so {10:a shorter wavelength means a higher frequency}.
+- 1 and 2, no. The driver is never mentioned. "**The driver hears the same frequency all the time**" would score.
+- 4, no. It never compares the person with the driver. This part is already full anyway.
+PERFECT>
+The driver:
+- The driver always hears the same frequency. (1)
+- The driver moves with the horn, so the distance between them doesn't change. (2)
+
+The person at the side of the road:
+- The person hears different frequencies from the driver, because of the Doppler effect. (3, 4)
+- As the car approaches, the person hears a higher frequency. (5)
+- This is because the wavefronts are closer together, so the wavelength is shorter. (6)
+- As the car moves away, the person hears a lower frequency. (7)
+- This is because the wavefronts are further apart, so the wavelength is longer. (8)
+- The speed of sound stays constant. (9)
+- v = f × λ, so if v is constant, a shorter wavelength means a higher frequency. (10)
+
+## 3.2 | 1P-2201-R-Q7a | January 2022, Paper 1PR, Question 7(a) | Refraction and refractive index | Refraction and refractive index
+Q> Describe an experiment to determine the refractive index of a glass block.
+Q>
+Q> In your answer you should include
+Q>
+Q> - a labelled diagram
+Q> - the apparatus needed
+Q> - the method used
+NOTE> The exemplars are written answers with no diagram. In the exam, any of these points can be scored on a labelled diagram.
+RULE> Any five from 1 to 7, plus point 8.
+CAPS> 1,2,3,4,5,6,7=5 total=6
+HEAD> 1 Apparatus
+1. method of creating thin beam of light, e.g. laser, ray box etc. (ignore torch)
+2. protractor
+HEAD> 3 Method
+3. draw round the block
+4. shine light into the block at an angle to the normal (however expressed)
+5. mark incident and refracted rays
+6. measure angles from the normal
+7. repeat for different angles of incidence
+HEAD> 8 Plus
+8. graph of sin(i) and sin(r) with n found from gradient (allow simple use of n = sin(i)/sin(r))
+ER> Most students did well. The best answers made it clear which angles were measured from the normal.
+@ A 2 | Two pieces of apparatus, then a method too thin to follow.
+- {1:Ray box.}
+- {2:Protractor.}
+- {x4:Shine the light at the block.}
+- {x6:Measure the angles.}
+- {x8:Work out the refractive index.}
+- 3, no. It never draws round the block.
+- 4, no. It needs an angle. "Shine the light into the block **at an angle to the normal**" would score.
+- 5, no. It never marks where the rays go.
+- 6, no. Which angles? "Measure the angles **between each ray and the normal**" would score.
+- 7, no. There is only one angle of incidence.
+- 8, no. It has to say how. "Use **n = sin i ÷ sin r**" would score.
+@ B 6 | A long method where every sentence is something you would really do.
+{3:Put the glass block on a sheet of paper and draw round it.} Draw a normal at 90° to one side of the block. {1:Use a ray box with a narrow slit to make a thin beam of light}, and {4:shine it into the block at an angle of 20° to the normal}. {5:Mark the ray going into the block and the ray coming out with small crosses}, then take the block away and join them up with a ruler to show the ray inside the block. {6:Measure the angle of incidence and the angle of refraction from the normal} {2:with a protractor}. {7:Do this again for angles of incidence of 30°, 40°, 50° and 60°.} {8:Plot a graph of sin i against sin r. The gradient is the refractive index.}
+@ C 4 | Angles in refraction are always measured from the normal, never from the block.
+- {3:Draw round the glass block on a piece of paper.}
+- {x1:Use a torch as the light source.}
+- {4:Shine the light into the block at an angle to the normal.}
+- {5:Mark the path of the light going into the block and inside the block.}
+- {2:Use a protractor} to {x6:measure the angles between the rays and the side of the block}.
+- {x8:Use your angles to calculate the refractive index.}
+- 1, no. A torch is ignored, because its beam is too wide. "Use **a ray box**" would score.
+- 6, no. Change it to "the angles between the rays and **the normal**".
+- 7, no. There is only one angle of incidence.
+- 8, no. It has to say how. "Use **n = sin i ÷ sin r**" would score.
+PERFECT>
+- Put the glass block on a sheet of paper and draw round it. (3)
+- Draw a normal at 90° to the side where the light will go in.
+- Use a ray box to shine a thin beam of light. (1)
+- Shine it into the block at an angle to the normal. (4)
+- Mark the ray going in and the ray coming out, then take the block away and join them up to show the ray inside the block. (5)
+- Measure the angle of incidence i and the angle of refraction r from the normal. (6)
+- Use a protractor to do this. (2)
+- Repeat for at least five different angles of incidence. (7)
+- Plot a graph of sin i on the y-axis against sin r on the x-axis. The gradient is the refractive index. (8)
+
+## 3.3 | 2P-2206-R-Q2a | June 2022, Paper 2PR, Question 2(a) | The speed of sound | Sound and hearing
+Q> Describe an investigation to determine the speed of sound.
+Q>
+Q> You may draw a diagram to help your answer.
+RULE> Any five from these six.
+CAPS> total=5
+1. outlines a viable method, e.g. measuring time for a known distance, or measuring wavelength for a known frequency
+2. realistic values suggested for experiment to work, e.g. at least 100 m for seeing and hearing a clap, at least 50 m for wall and echo, at least 1 m for microphones and an oscilloscope
+3. suitable measuring instrument named, e.g. stopwatch, ruler, tape measure, oscilloscope, trundle wheel, timer
+4. further detail of set-up, e.g. start timing when you see a clap and stop when you hear it, or "there and back" for an echo
+5. idea of repeats **AND** average (allow repeats AND identifying anomalies)
+6. correct formula for described method, e.g. speed = distance / time
+ER> Some distances were too short for the experiment to work. At least 100 m is suitable for a clap.
+@ A 5 | A realistic distance, a clear start and stop, and repeats with a mean. It makes all six points.
+- {1:Two people stand a long way apart and time how long a sound takes to travel between them.}
+- {2:They stand 200 m apart}, measured with a trundle wheel.
+- One person bangs two blocks of wood together.
+- The other person {4:starts timing when they see the blocks hit, and stops when they hear the sound}, {3:using a stopwatch}.
+- {5:Do this five times and work out the mean time.}
+- {6:Speed = distance ÷ time.}
+@ B 2 | This is a good plan in two sentences, but there are five marks. It leaves out the details that make it work.
+{3:Use a stopwatch} to {1:time how long a sound takes to travel a distance that you know}. {x6:Then work out the speed of sound from your results.}
+- 2, no. It doesn't suggest a distance. "**At least 100 m**" would score.
+- 4, no. It doesn't say when to start and stop the stopwatch.
+- 5, no. There are no repeats and no average.
+- 6, no. It has to say how. "**Speed = distance ÷ time**" would score.
+@ C 4 | Repeats only count with an average. The distance is also too short to time by hand.
+Two people stand {x2:10 m apart}, and one of them claps. {1:Measure the time it takes for the sound to get to the other person.} {4:The other person starts timing when they see the clap and stops when they hear it}, {3:using a stopwatch}. {6:Divide the distance by the time to get the speed.} {x5:Repeat it three times to make it more reliable.}
+- 2, no. Sound travels 10 m in about 0.03 s, which is far too quick to time by hand. "**100 m** apart" would score.
+- 5, no. It needs both parts. Change it to "Repeat it three times **and find the average**".
+PERFECT>
+- Two people stand a known distance apart, and time how long a sound takes to travel between them. (1)
+- They stand at least 100 m apart. A longer distance, such as 300 m, is better because reaction time then has less effect. (2)
+- Measure the distance with a trundle wheel, and the time with a stopwatch. (3)
+- One person claps. The other starts the stopwatch when they see the clap, and stops it when they hear it. (4)
+- Repeat this five times and calculate the mean time. (5)
+- Calculate the speed using speed = distance ÷ time. (6)
+
+## 3.4 | 2P-2511-Q4a | November 2025, Paper 2P, Question 4(a) | Sound waves on an oscilloscope | Oscilloscope traces
+Q> This question is about sound waves.
+Q>
+Q> Describe an investigation to measure the frequency of a sound wave with an oscilloscope.
+Q>
+Q> You may draw a diagram to help your answer.
+RULE> One mark each for 1 and 2, plus any three from 3 to 7.
+CAPS> 3,4,5,6,7=3 total=5
+1. measure the **period** (allow "time for one wave / cycle" or "time between two consecutive peaks/troughs")
+2. (determine frequency by using) f = 1/T
+HEAD> 3 Plus any three from
+3. use of a mic(rophone)
+4. reference to a steady trace / eq (allow idea of adjustment to a set number of waves)
+5. (by) counting the squares (for at least one wave)
+6. (and) multiplying number of squares by the time base / eq
+7. for two or more waves and averaging, e.g. find time for multiple waves and divide by number of waves (unqualified "repeat and average" does not score)
+ER> Most made a good attempt, but many lost marks through imprecise wording.
+@ A 3 | The screen shows time across, not distance. So you measure the period, not the wavelength.
+- {3:Connect a microphone to the oscilloscope.}
+- Play the sound near the microphone.
+- {4:Adjust the oscilloscope until there is a steady trace on the screen.}
+- {5:Count how many squares one wave takes up.}
+- {x1:This tells you the wavelength of the sound.}
+- {x2:Use the wavelength to find the frequency.}
+- 1, no. Change it to "Use this to find the **period**, which is the time for one wave".
+- 2, no. It has to be **f = 1 ÷ T**, where T is the period.
+- 6, no. It never multiplies the squares by the time base.
+- 7, no. It only uses one wave. This part is already full anyway.
+@ B 1 | An oscilloscope doesn't tell you the frequency. You have to work it out from the screen.
+{3:Put a microphone near the sound and plug it into an oscilloscope.} The oscilloscope shows a picture of the sound wave on its screen. A loud sound makes tall waves and a quiet sound makes small ones. A high-pitched sound has its waves squashed closer together than a low-pitched one. {x2:The oscilloscope then tells you the frequency of the sound.} {x7:You should repeat this and take an average to make it more accurate.}
+- 1, no. It never measures the period, which is the time for one wave.
+- 2, no. It has to say how. "Use **frequency = 1 ÷ period**" would score.
+- 4, no. It never sets up a steady trace.
+- 5 and 6, no. Nothing about counting squares or the time base.
+- 7, no. "Repeat and average" on its own doesn't score. "**Time several waves and divide by the number of waves**" would.
+@ C 5 | The best method measures several waves at once. It also shows what to do with the numbers.
+{3:Connect a microphone to the oscilloscope} and play the note near it. {4:Adjust the oscilloscope until there is a steady trace with a few complete waves on the screen.} {5:Count the number of squares that four complete waves take up.} {6:Multiply this by the time base}, which is the time for each square, to get the time for four waves. {7:Divide by four} to find the {1:period, which is the time for one wave}. {2:Then use frequency = 1 ÷ period.} For example, if four waves take up 8 squares and the time base is 0.5 ms for each square, the four waves take 4 ms. The period is 1 ms, which is 0.001 s, so the frequency is 1 ÷ 0.001 = 1000 Hz.
+PERFECT>
+- Connect a microphone to the oscilloscope and make the sound near it. (3)
+- Adjust the oscilloscope until there is a steady trace with several complete waves on the screen. (4)
+- Count the number of squares across several complete waves. (5)
+- Multiply the number of squares by the time base, in seconds for each square, to find the total time. (6)
+- Divide by the number of waves to get the mean time for one wave. (7)
+- This is the period, T. (1)
+- Calculate the frequency using f = 1 ÷ T. (2)

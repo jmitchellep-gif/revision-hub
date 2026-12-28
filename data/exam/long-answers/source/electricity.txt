@@ -1,0 +1,177 @@
+# 2 Electricity
+
+## 2.1 | 1P-2311-Q10bii | November 2023, Paper 1P, Question 10(b)(ii) | Current, voltage and resistance in parallel circuits | Parallel circuits and junctions
+Q> The diagram shows a 200 Ω resistor connected in parallel with a 13 kΩ resistor.
+Q>
+Q> *(Circuit diagram: a 5.8 V battery is connected to a 13 kΩ resistor. In parallel with the resistor is a second branch with an open switch and a 200 Ω resistor.)*
+Q>
+Q> The switch in the circuit is closed.
+Q>
+Q> Explain what happens to the current in the 13 kΩ resistor and the current in the battery.
+RULE> One mark for each point.
+CAPS> total=5
+HEAD> 1 13 kΩ resistor
+1. voltage remains the same
+2. so current stays the same (allow current is (still) 0.000446 A)
+HEAD> 3 Battery
+3. total voltage remains the same (allow current flows in 200 Ω resistor / additional path)
+4. (circuit) resistance is reduced (allow (total) resistance = 197 Ω, allow current through battery is sum of 2 currents)
+5. (therefore) current through battery increases (allow (new) current = 0.0294 A)
+ER> One of the hardest questions on its paper. Some thought that another resistor in parallel makes the total resistance go up.
+@ A 3 | It is right about both currents, but it can't say why the battery current goes up.
+13 kΩ resistor:
+- {1:The voltage across the 13 kΩ resistor is still 5.8 V.}
+- {2:So the current in it stays the same.}
+- Closing the switch makes no difference to this resistor.
+
+Battery:
+- {5:The current in the battery increases.}
+- {x4:This is because the battery has to work harder.}
+- It is a bigger current than before the switch was closed.
+- 3, no. It never says that the battery's voltage stays the same, or that there is now another path for the current.
+- 4, no. "Work harder" isn't a reason. "Because **the total resistance is smaller**" would score.
+@ B 5 | A long answer where every sentence does a job. It takes the resistor first, then the battery, with a reason for each.
+Closing the switch connects the 200 Ω resistor in parallel with the 13 kΩ resistor. {1:The voltage across the 13 kΩ resistor stays at 5.8 V}, because it is still connected straight across the battery. Its resistance hasn't changed either, so {2:the current in it stays the same}. For the battery, {3:the total voltage is still 5.8 V, but there is now an extra path for the current}. This means that {4:the total resistance of the circuit is less than before}. With the same voltage and a smaller resistance, {5:the current in the battery increases}. It is now equal to the two resistor currents added together.
+@ C 1 | "More resistors means more resistance" is only true in series. In parallel, the total resistance goes down.
+When the switch is closed there are two resistors in the circuit instead of one. {x4:More resistors always means more resistance, so the resistance of the circuit goes up.} This makes it harder for the charge to flow, so {x5:the current in the battery decreases}. {1:The voltage across the 13 kΩ resistor doesn't change}, because the resistors are in parallel, but {x2:its current goes down too} because there is less current to go round.
+- 2, no. The voltage and the resistance are the same, so the current **stays the same**.
+- 3, no. It never says that the battery's voltage stays the same, or that there is another path for the current.
+- 4, no. In parallel, the total resistance **decreases**.
+- 5, no. Less resistance means that the battery current **increases**.
+PERFECT>
+13 kΩ resistor:
+- The voltage across the 13 kΩ resistor stays the same, because it is still connected straight across the battery. (1)
+- Its resistance hasn't changed, so the current in it stays the same. (2)
+
+Battery:
+- The total voltage stays the same, but there is now an extra path for the current. (3)
+- This reduces the total resistance of the circuit. (4)
+- So the current in the battery increases. (5)
+
+## 2.2 | 1P-2511-Q7c | November 2025, Paper 1P, Question 7(c) | LDRs and thermistors in circuits | LDRs and thermistors; Series circuits
+Q> The diagram shows an electric circuit used to determine the brightness of the light in a room.
+Q>
+Q> *(Circuit diagram: a battery, a light dependent resistor (LDR) and a resistor labelled R, all in series.)*
+Q>
+Q> Explain why the voltage across the light dependent resistor (LDR) decreases if the brightness of the light in the room increases.
+RULE> One mark for each point.
+CAPS> total=4
+1. resistance (of LDR / circuit) decreases (with increased brightness)
+2. current increases
+3. voltage of **fixed resistor** increases (allow R, or resistor R, for fixed resistor)
+4. battery/total voltage remains constant (so voltage across LDR decreases) (allow circuit voltage for total voltage)
+AFTER> Pearson also gives a second way to the same four marks: (1) the resistance of the LDR decreases, (2) it is a smaller fraction of the total resistance, (3) the battery voltage is shared between the LDR and the resistor, (4) voltage is proportional to resistance. Quoting V = I × R is ignored.
+ER> Few students could explain it. Many used V = I × R and assumed that the current stays the same.
+@ A 4 | Four short links in the right order. The question gives the end of the chain, so each step has to lead to it.
+- {1:The resistance of the LDR decreases} when the light is brighter.
+- So {2:the current in the circuit increases}.
+- So {3:the voltage across the fixed resistor increases}.
+- {4:The battery voltage stays the same}, so the voltage across the LDR decreases.
+@ B 3 | An LDR is a resistor too, so "the resistor" isn't clear enough.
+- When the light gets brighter, {1:the LDR's resistance goes down}.
+- This makes the total resistance of the circuit lower, so {2:the current goes up}.
+- This means that {x3:the voltage across the resistor goes up}.
+- {4:The total voltage from the battery doesn't change}, so there is less voltage left for the LDR.
+- 3, no. It has to say which one. Change it to "the voltage across the **fixed resistor**" (or "resistor R").
+@ C 1 | The current is the same all the way round a series circuit, but that doesn't mean it can't change.
+{1:When the brightness increases, the resistance of the LDR decreases.} This is because light gives more electrons the energy to move. The circuit is a series circuit, and the current is the same everywhere in a series circuit, so {x2:the current doesn't change when the light gets brighter}. V = I × R, so the voltage across the LDR goes down.
+- 2, no. The total resistance is lower, so the current **increases**.
+- 3, no. It never mentions the fixed resistor.
+- 4, no. It never says that the battery voltage stays the same.
+PERFECT>
+- The resistance of the LDR decreases as the light gets brighter. (1)
+- The total resistance of the circuit is lower, so the current increases. (2)
+- The current in the fixed resistor is larger and its resistance hasn't changed, so the voltage across the fixed resistor increases. (3)
+- The battery voltage stays the same and is shared between the two, so the voltage across the LDR decreases. (4)
+
+## 2.3 | 1P-1906-Q6aii | June 2019, Paper 1P, Question 6(a)(ii) | Investigating current and voltage | I-V graphs
+Q> A student investigates how current varies with voltage for a metal filament lamp.
+Q>
+Q> *(In part (i), the student draws a circuit with an ammeter, a voltmeter, the lamp and a variable power supply.)*
+Q>
+Q> Describe a method the student could use for their investigation.
+RULE> Any four from these five.
+CAPS> total=4
+1. record ammeter and voltmeter reading (allow "measure voltage and current")
+2. repeat readings (for each voltage) and find average
+3. idea of changing the voltage / current (allow a described method, e.g. adding more cells, changing circuit resistance)
+4. plot a graph of voltage and current
+5. switch off current/circuit between readings (ignore "let lamp cool between readings")
+ER> Many read the voltage from the power supply and didn't use a voltmeter.
+@ A 2 | Half of this describes a lamp and a circuit. The method is only a few lines, and it is missing the voltmeter.
+A lamp has a thin metal filament inside it that gets hot and gives out light when there is a current in it. The ammeter goes in series with the lamp, because the current is the same all the way round a series circuit. The wires should be made from a good conductor like copper so that the circuit works properly. {3:Turn the dial on the power supply to change the voltage}, starting at 1 V and going up to 6 V. {x1:Write down the number on the dial}, because the power supply tells you what the voltage is, and write down the number on the ammeter as well. When you have all of your numbers, {4:plot a graph of current against voltage}. Graphs are a good way of showing results because you can see the pattern.
+- 1, no. The voltage has to be measured across the lamp. "Write down the readings on **the voltmeter** and the ammeter" would score.
+- 2, no. There are no repeats and no average.
+- 5, no. It never switches the circuit off between readings.
+@ B 3 | The idea about cooling is good, but the mark is for saying how you do it.
+- Connect the lamp in series with an ammeter and a variable power supply.
+- Connect a voltmeter across the lamp.
+- Set the power supply to 1 V.
+- {1:Write down the readings on the ammeter and the voltmeter.}
+- {x5:Let the lamp cool down.}
+- {3:Turn the voltage up by 1 V} and take the next pair of readings.
+- Keep going until you get to 6 V.
+- {4:Plot a graph with voltage on the x-axis and current on the y-axis.}
+- 2, no. Each voltage is only measured once.
+- 5, no. "Let the lamp cool" is ignored. "**Switch off the circuit** between readings" would score.
+@ C 1 | Three bullets for four marks can't be enough, and "Repeat" is only half a point.
+- {1:Measure the voltage and the current.}
+- {x2:Repeat.}
+- {x4:Write it all down in a table.}
+- 2, no. Repeats need an average. Change it to "Repeat **and find the average**".
+- 3, no. It never says that the voltage is changed.
+- 4, no. A table isn't enough. "**Plot a graph** of current against voltage" would score.
+- 5, no. It never switches the circuit off between readings.
+PERFECT>
+- Use the variable power supply to change the voltage, such as from 1 V to 6 V in steps of 1 V. (3)
+- At each voltage, record the readings on the voltmeter and the ammeter. (1)
+- Switch the circuit off between readings, so that heating from one reading doesn't affect the next. (5)
+- Repeat the readings at each voltage and find the average current. (2)
+- Plot a graph of current against voltage. (4)
+
+## 2.4 | 2P-2001-Q4a | January 2020, Paper 2P, Question 4(a) | Static electricity | Charging by friction; Forces between charges
+Q> A student uses this apparatus to demonstrate the effect of electric charge.
+Q>
+Q> *(Diagram: a funnel leads into plastic tubing, which ends above a metal can. The can stands on a metal cap. A metal rod goes down from the cap through an insulator, with a thin piece of metal hanging from its side.)*
+Q>
+Q> He pours some fine powder into a funnel. The fine powder moves through a length of plastic tubing and falls into a metal can. The metal can rests on a metal cap. The metal cap is connected to a thin piece of metal via a metal rod.
+Q>
+Q> When the powder lands in the can, the thin piece of metal moves away from the metal rod.
+Q>
+Q> Explain why the thin piece of metal moves away from the metal rod.
+RULE> Any four from these six.
+CAPS> total=4
+1. idea of friction/rubbing (between powder and funnel/plastic tubing)
+2. powder becomes charged (ignore whether positive or negative charge)
+3. metals are conductors
+4. charge is transferred to/from metal rod and thin piece of metal (allow electrons transferred)
+5. metal rod and thin piece of metal have the same charge
+6. therefore they repel / eq
+ER> Most knew that like charges repel. How the rod and the thin piece of metal became charged was often unclear.
+@ A 2 | It starts well, then jumps from the can to the end. The steps in between are worth the other marks.
+- {1:The powder rubs against the plastic tubing as it moves through it.}
+- {2:This gives the powder a charge.}
+- The charged powder falls into the metal can.
+- {x6:This makes the thin piece of metal move away from the metal rod.}
+- It happens because of static electricity.
+- 3, no. It never says that metal is a conductor.
+- 4, no. The charge stops at the can. "**The charge is transferred to the rod and the thin piece of metal**" would score.
+- 5, no. It doesn't say what charge the rod and the thin piece of metal have.
+- 6, no. "Moves away" is in the question. "They **repel**, because they have the same charge" would score points 5 and 6.
+@ B 1 | Charge and magnetism aren't the same thing. There are no magnets or poles here.
+{1:There is friction between the powder and the plastic tubing.} {x2:This makes the powder magnetic}, so when it lands in the can it magnetises the metal. The rod then has a north pole and a south pole, and {x5:the thin piece of metal turns into a magnet as well}. {x6:The magnetic field makes the thin piece of metal move.}
+- 2, no. Friction makes the powder **charged**, not magnetic.
+- 3, no. It never says that metal is a conductor.
+- 4, no. It is charge that passes to the rod and the thin piece of metal, not magnetism.
+- 5, no. They have **the same charge**, not poles.
+- 6, no. They move apart because **like charges repel**.
+@ C 4 | Four marks in four sentences, with nothing missing in the chain.
+{1:Friction between the powder and the plastic tubing} {2:makes the powder charged}. When the powder lands in the can, {4:charge is transferred through the metal to the rod and the thin piece of metal}. {5:They both have the same type of charge.} So {6:they repel each other}.
+- 3, no. It never says that metals are conductors. It didn't need this mark.
+PERFECT>
+- There is friction between the powder and the plastic tubing. (1)
+- Electrons are transferred between them, so the powder becomes charged. (2)
+- The can, cap, rod and thin piece of metal are all metal, and metals are conductors. (3)
+- When the powder lands in the can, charge is transferred to the metal rod and the thin piece of metal. (4)
+- The rod and the thin piece of metal now have the same type of charge. (5)
+- Like charges repel, so the thin piece of metal moves away from the rod. (6)

@@ -1,4 +1,5 @@
 # Writing the remaining exemplars: reviewer's notes (28 Dec 2026)
+All 31 are now written. Edit the text in source/, never the topic files, then run python3 tools/topic/make-long-answers.py from the repo's top folder. It stops if a total or a tick doesn't add up. A changed answer needs marking blind again.
 Numbers are those in 1-questions-and-plan.md, but exemplars were shuffled after some notes: go by the fault described, not the letter.
 Original schemes: PMT (pmt.physicsandmathstutor.com, New-Spec-Paper-1 or -2/MS/<series> MS.pdf; "June 2020" = Nov 2020); Nov 2023 1P = Drive 4PH1_1P_1123_MS.pdf; Nov 2023 2P and Nov 2025 = qualifications.pearson.com .../International-GCSE/Physics/2017/Exam-materials/4ph1-2p-rms-20240125.pdf, 4ph1-2p-rms-20260122.pdf, Science-(Double-Award) 4sd0-1p-rms-20260122.pdf. The bank lost bold AND some allow/ignore/reject notes: always read the original scheme.
 Count the other points exactly, so the fault gives the planned mark:
