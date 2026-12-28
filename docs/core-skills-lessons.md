@@ -13,7 +13,7 @@ John, 28 Dec: every core skill needs a real Learn step before the Check, because
 
 ## The 15 skills
 
-| Skill | Students must be able to | Usual mistakes (from our 16 Dec skill ladders, drawn from the examiner reports) | How we teach it | Time (guess) |
+| Skill | Students must be able to | Usual mistakes (most from our 16 Dec skill ladders; John's own for Rearranging) | How we teach it | Time (guess) |
 |---|---|---|---|---|
 | K1 Equation-sheet symbols and units | Know each symbol, its quantity and SI unit; pick the equation | u read as "unknown", mass in g, energy in W | Mostly rote, as John says: short sets with instant feedback, then retrieval. Optional harder part at the end: working out a unit from an equation (John: "maybe a higher level part") | 8 min |
 | K2 Substituting and calculating | Write the equation, put the numbers in, work it out, give the unit | No equation, no unit, ½mv² not squared, rounding mid-way | The fixed layout, shown line by line, every time (John). Then the same example with lines missing, then on their own. Calculator part: squares, brackets, the ×10ˣ key | 10 min |
@@ -41,9 +41,11 @@ Learn tab of the Rearranging star: [try it](https://jmitchellep-gif.github.io/re
 4. **Undo two steps:** the letter on the bottom (ρ = m ÷ V for V, P = W ÷ t for t); work out the numbers first (GPE = m × g × h).
 5. **Squares and roots:** 5² is 25, not 10; √ undoes the square; why we give the positive root for a speed; get v² on its own before the root.
 6. **Brackets and minus signs:** undo the last thing done first, in a = (v − u) ÷ t, finding v, u and t.
-7. **Harder equations:** v² = u² + (2 × a × s) for s, p₁ ÷ T₁ = p₂ ÷ T₂ for T₂, and letters only, so the lesson covers everything the Star check asks.
+7. **Harder equations:** v² = u² + (2 × a × s) for s and for v (the root of the whole side), p₁ ÷ T₁ = p₂ ÷ T₂ for T₂ and p₂, and making v the subject with letters only.
 
-Each part starts by teaching, then shows a worked example line by line, then one with help, then two or three to do alone. The working in the feedback follows the same steps as the teaching. Fresh numbers every time. Only equations from the 4PH1 equation sheet, plus John's 24 = 12 + 2x. No formula triangles (John, 28 Dec).
+Every kind of question in the Rearranging Star check is now taught somewhere in the lesson.
+
+Most parts teach, then show a worked example line by line, then one with help, then two to four to do alone. Part 1 is teaching with quick questions, part 2 is the hands-on part, and part 7 goes from worked examples straight to practice. The working in the feedback follows the same steps as the teaching. Fresh numbers every time. Only equations from the 4PH1 equation sheet, plus John's 24 = 12 + 2x. No formula triangles (John, 28 Dec).
 
 ## Where the approach came from
 
@@ -54,7 +56,7 @@ Each part starts by teaching, then shows a worked example line by line, then one
 | thescienceteacher.co.uk, "Rearranging equations in science" | Start from equality with plain numbers; numbers in before rearranging; no formula triangles |
 | Oak National Academy, "Changing the subject" lessons (Open Government Licence) | Inverse operations in the right order; the subject is not always the first letter |
 | Mr Barton Maths, rearranging practice | Short hints such as "undo the last step first"; "which line has the first mistake?" |
-| AQA Science teaching guide on algebra skills | Order: simplify, solve, substitute, then rearrange |
+| AQA GCSE Science teaching guide, "Algebra skills" | Order: simplify, solve, substitute, then rearrange |
 
 We took approaches only, not wording or pictures.
 

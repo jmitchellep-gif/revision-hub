@@ -448,13 +448,13 @@
     if (it.type === 'lab') return '<div class="lhead"><div class="count">' + esc(part.name) + ' · ' + (labState(LES).n + 1) + ' of ' + LES.lab.length + '</div>' + back + '</div>' + labView(LES);
     if (it.type === 'info') {
       const shown = it.reveal ? Math.min(S.hs || 1, it.lines.length) : it.lines.length, more = shown < it.lines.length;
-      return head + '<div class="qitem nofig kq lq"><div class="qside"><p class="q" data-check="question">' + stemHTML(it.stem) + '</p>' + workRows(it.lines, it.reveal ? shown - 1 : -1, it.reveal ? shown : null) +
+      return head + '<div class="qitem nofig kq lq"><div class="qside"><p class="q" data-check="question">' + stemHTML(it.stem) + '</p>' + workRows(it.lines, it.reveal ? shown - 1 : -1, it.reveal ? shown : null).replace('class="work lw"', 'class="work lw rv"') +
         '<div class="after"><button class="btn main" data-act="' + (more ? 'hnext' : 'nextq') + '">Next</button></div></div></div>';
     }
     const foot = '<div class="after">' + (ans ? '<button class="btn main" data-act="nextq">Next</button>'
       : it.type !== 'choice' ? '<button class="btn main" data-act="check" data-j="' + j + '"' + (ready(it, S.ans[j]) ? '' : ' disabled') + '>Check</button>' : '') + '</div>';
-    const pre = it.lines ? workRows(it.lines, -1) : '';   // the next lines come with the feedback, beside the choices on a laptop, so nothing moves
-    return head + qitem(it, j, pre + itemBody(it, j, true), foot, ans, '<div class="fbw">' + (ans ? fbOf(it, S.ans[j]) + (it.then ? workRows(it.then, -1) : '') : '') + '</div>');
+    const pre = it.lines ? workRows(it.lines.concat(it.then || []), -1, ans ? null : it.lines.length) : '';   // one block from the equation down; its last lines keep their place until marked
+    return head + qitem(it, j, pre + itemBody(it, j, true), foot, ans, '<div class="fbw">' + (ans ? fbOf(it, S.ans[j]) : '') + '</div>');
   }
   function lessonPart(i) {
     const LES = window.COSMOS_LESSONS[S.star.id];

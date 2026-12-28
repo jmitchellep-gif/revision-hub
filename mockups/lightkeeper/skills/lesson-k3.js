@@ -52,7 +52,7 @@
 
   // v² = u² + (2 × a × s), find s
   function v2s(r) {
-    const u = pick(r, [0, 2, 4]), a = pick(r, [2, 4, 5]), v = pick(r, [6, 8, 10, 12]), s = sf((v * v - u * u) / (2 * a)), d = v * v - u * u;
+    const u = pick(r, [2, 4, 6]), a = pick(r, [2, 4, 5]), v = pick(r, [8, 10, 12]), s = sf((v * v - u * u) / (2 * a)), d = v * v - u * u;
     if (sf(s, 3) !== s) return v2s(r);
     return { u, a, v, ans: s, stem: '⟦v² = u² + (2 × a × s)⟧. Find s when ⟦v = ' + v + ' m/s⟧, ⟦u = ' + u + ' m/s⟧ and ⟦a = ' + a + ' m/s²⟧.',
       lines: [['v²', 'u² + (2 × a × s)'], [v + '²', u + '² + (2 × ' + a + ' × s)'], [String(v * v), (u * u) + ' + (' + 2 * a + ' × s)'], [(v * v) + ' − ' + (u * u), 2 * a + ' × s'],
@@ -62,7 +62,26 @@
   function gas(r) {
     const p1 = pick(r, [100, 120, 150, 200]), T1 = pick(r, [250, 300, 400]), k = pick(r, [1.5, 2, 1.2, 0.5]), p2 = sf(p1 * k), T2 = sf(T1 * k);
     return { p1, T1, ans: T2, stem: '⟦p₁ ÷ T₁ = p₂ ÷ T₂⟧. Find T₂ when ⟦p₁ = ' + p1 + ' kPa⟧, ⟦T₁ = ' + T1 + ' K⟧ and ⟦p₂ = ' + num(p2) + ' kPa⟧.',
-      lines: [['p₁ ÷ T₁', 'p₂ ÷ T₂'], [p1 + ' ÷ ' + T1, num(p2) + ' ÷ T₂'], ['(' + p1 + ' ÷ ' + T1 + ') × T₂', num(p2)], ['T₂', num(p2) + ' ÷ (' + p1 + ' ÷ ' + T1 + ')'], ['T₂', num(T2) + ' K']] };
+      lines: [['p₁ ÷ T₁', 'p₂ ÷ T₂'], [p1 + ' ÷ ' + T1, num(p2) + ' ÷ T₂'], ['(' + p1 + ' ÷ ' + T1 + ') × T₂', num(p2)], [p1 + ' × T₂', num(p2) + ' × ' + T1], ['T₂', '(' + num(p2) + ' × ' + T1 + ') ÷ ' + p1], ['T₂', num(T2) + ' K']] };
+  }
+  // p₁ ÷ T₁ = p₂ ÷ T₂, find p₂
+  function gasP(r) {
+    const p1 = pick(r, [100, 120, 150, 200]), T1 = pick(r, [250, 300, 400]), k = pick(r, [1.5, 2, 1.2, 0.5]), p2 = sf(p1 * k), T2 = sf(T1 * k);
+    return { ans: p2, stem: '⟦p₁ ÷ T₁ = p₂ ÷ T₂⟧. Find p₂ when ⟦p₁ = ' + p1 + ' kPa⟧, ⟦T₁ = ' + T1 + ' K⟧ and ⟦T₂ = ' + num(T2) + ' K⟧.',
+      lines: [['p₁ ÷ T₁', 'p₂ ÷ T₂'], [p1 + ' ÷ ' + T1, 'p₂ ÷ ' + num(T2)], ['(' + p1 + ' × ' + num(T2) + ') ÷ ' + T1, 'p₂'], ['p₂', num(p2) + ' kPa']] };
+  }
+  // v² = u² + (2 × a × s), find v
+  function v2v(r) {
+    const u = pick(r, [2, 3, 4, 6]), a = pick(r, [2, 4, 5]), v = pick(r, [8, 10, 12]), s = sf((v * v - u * u) / (2 * a));
+    if (sf(s, 3) !== s || Math.round(s * 100) !== s * 100) return v2v(r);
+    return { ans: v, stem: '⟦v² = u² + (2 × a × s)⟧. Find v when ⟦u = ' + u + ' m/s⟧, ⟦a = ' + a + ' m/s²⟧ and ⟦s = ' + num(s) + ' m⟧.',
+      lines: [['v²', 'u² + (2 × a × s)'], ['v²', u + '² + (2 × ' + a + ' × ' + num(s) + ')'], ['v²', (u * u) + ' + ' + num(2 * a * s)], ['v²', String(v * v)], ['v', '√' + v * v], ['v', v + ' m/s']] };
+  }
+  // KE = ½ × m × v², find m
+  function keM(r) {
+    const m = pick(r, [2, 4, 5, 10, 50]), v = pick(r, [2, 4, 6, 10]), E = sf(0.5 * m * v * v), h = v * v / 2;
+    return { ans: m, stem: '⟦KE = ½ × m × v²⟧. Find m when ⟦KE = ' + num(E) + ' J⟧ and ⟦v = ' + v + ' m/s⟧.',
+      lines: [['KE', '½ × m × v²'], [num(E), '½ × m × ' + v + '²'], [num(E), num(h) + ' × m'], ['m', num(E) + ' ÷ ' + num(h)], ['m', m + ' kg']] };
   }
 
   const parts = [
@@ -129,7 +148,7 @@
         choice(r, 'L3-one-div', '⟦ρ = m ÷ V⟧. Find m when ⟦ρ = ' + num(rho) + ' g/cm³⟧ and ⟦V = ' + V + ' cm³⟧.', [
           ['m = ' + num(rho) + ' × ' + V, 'm is divided by ' + V + ', so multiply both sides by ' + V],
           ['m = ' + num(rho) + ' ÷ ' + V, 'Dividing again does not undo ÷ ' + V],
-          ['m = ' + V + ' ÷ ' + num(rho), 'That would find V, not m']],
+          ['m = ' + V + ' ÷ ' + num(rho), 'm is divided by ' + V + ', so multiply both sides by ' + V + ': nothing is divided by ρ']],
           { lines: [['ρ', 'm ÷ V'], [num(rho), 'm ÷ ' + V]], then: [['m', num(m) + ' g']] })]
         .concat(al.map(q => typed('L3-one-own', q.stem, q.s[1], q.vs, [[q.y[0], rhs(q.e)], [num(q.vy), q.sub], [q.s[0], num(q.vy) + ' ÷ ' + num(q.vo)], [q.s[0], num(q.vs) + ' ' + q.s[1]]])));
     } },
@@ -163,7 +182,8 @@
         typed('L3-two-own', '⟦P = W ÷ t⟧. Find t when ⟦P = ' + num(P2) + ' W⟧ and ⟦W = ' + num(W2) + ' J⟧.', 's', t2,
           [['P', 'W ÷ t'], [num(P2), num(W2) + ' ÷ t'], [num(P2) + ' × t', num(W2)], ['t', num(W2) + ' ÷ ' + num(P2)], ['t', t2 + ' s']]),
         typed('L3-two-own', '⟦GPE = m × g × h⟧. Find h when ⟦GPE = ' + num(G2) + ' J⟧, ⟦m = ' + num(gm2) + ' kg⟧ and ⟦g = 10 N/kg⟧.', 'm', gh2,
-          [['GPE', 'm × g × h'], [num(G2), num(gm2) + ' × 10 × h'], [num(G2), num(gm2 * 10) + ' × h'], ['h', num(G2) + ' ÷ ' + num(gm2 * 10)], ['h', gh2 + ' m']])];
+          [['GPE', 'm × g × h'], [num(G2), num(gm2) + ' × 10 × h'], [num(G2), num(gm2 * 10) + ' × h'], ['h', num(G2) + ' ÷ ' + num(gm2 * 10)], ['h', gh2 + ' m']]),
+        (q => typed('L3-two-own', q.stem, 'kg', q.ans, q.lines))(keM(r))];
     } },
     { id: 'square', name: 'Squares and roots', eg: 'KE = ½ × m × v²', screens(r) {
       const used = new Set(), w = fresh(used, () => keV(r, [4, 6, 8, 10], [3, 4, 5, 6, 10])), h = fresh(used, () => keV(r, [4, 6, 10], [3, 5, 6]));
@@ -184,37 +204,45 @@
           ['v = √' + N, 'A square root undoes the square'],
           ['v = ' + N + ' ÷ 2', 'Squaring is not × 2: ' + h.v + '² is ' + N + ', not ' + 2 * h.v],
           ['v = ' + N + '²', 'Squaring again does not undo it']],
-          { lines: h.lines.slice(3, 5), then: h.lines.slice(5) })]
+          { lines: h.lines.slice(0, 5), then: h.lines.slice(5) })]
         .concat(own.map(q => typed('L3-root-own', q.stem, 'm/s', q.v, q.lines)));
     } },
     { id: 'brackets', name: 'Brackets and minus signs', eg: 'a = (v − u) ÷ t', screens(r) {
       const used = new Set(), w = fresh(used, () => suv(r, 'v')), h = fresh(used, () => suv(r, 'u'));
       const own = ['v', 'u', 't'].map(k => fresh(used, () => suv(r, k)));
       return [
-        info('Undo the last thing done to the letter first. In ⟦a = (v − u) ÷ t⟧, u is taken from v, then that is divided by t.',
+        info('Undo the last thing done to the letter first.', [
+          ['a', '(v − u) ÷ t', 'First u is taken from v, then that is divided by t'],
+          ['a × t', 'v − u', 'So undo ÷ t first: multiply both sides by t'],
+          ['(a × t) + u', 'v', 'Then undo − u: add u to both sides']]),
+        info(w.stem,
           w.lines.map((l, i) => l.concat([['The equation', 'The numbers put in', '÷ ' + w.t + ' was done last, so undo it first: multiply both sides by ' + w.t,
             'Then undo − ' + w.u + ': add ' + w.u + ' to both sides', 'The answer, with its unit'][i]]))),
         choice(r, 'L3-minus', h.stem, [
           ['u = ' + h.v + ' − ' + h.at, 'Add u to both sides, then take ' + h.at + ' from both sides'],
           ['u = ' + h.at + ' − ' + h.v, 'u is taken from ' + h.v + ', so it is ' + h.v + ' − ' + h.at],
           ['u = ' + h.v + ' + ' + h.at, 'u is taken away, so it is less than ' + h.v]],
-          { lines: h.lines.slice(1, 3), then: h.lines.slice(3) })]
+          { lines: h.lines.slice(0, 3), then: h.lines.slice(3) })]
         .concat(own.map(q => typed('L3-minus-own', q.stem, q.unit, q.ans, q.lines)));
     } },
     { id: 'harder', name: 'Harder equations', eg: 'v² = u² + (2 × a × s)', screens(r) {
-      const used = new Set(), w = fresh(used, () => v2s(r)), g = fresh(used, () => gas(r)), o1 = fresh(used, () => v2s(r)), o2 = fresh(used, () => gas(r));
+      const used = new Set(), w = fresh(used, () => v2s(r)), wv = fresh(used, () => v2v(r)), g = fresh(used, () => gas(r));
+      const o = [fresh(used, () => v2s(r)), fresh(used, () => v2v(r)), fresh(used, () => gas(r)), fresh(used, () => gasP(r))];
       const note = (q, n) => q.lines.map((l, i) => l.concat([n[i] || '']));
+      let first = true; const aBranch = () => (first ? (first = false, 0.9) : r());   // the letters question on v² = u² + (2 × a × s), not the one worked on screen
       return [
         info(w.stem, note(w, ['The equation', 'The numbers put in', 'Work out the numbers first', '+ ' + w.u * w.u + ' was done last, so take ' + w.u * w.u + ' from both sides',
           'Work out the left side', 'Divide both sides by ' + 2 * w.a, 'The answer, with its unit'])),
-        info(g.stem, note(g, ['The equation', 'The numbers put in', 'T₂ is on the bottom, so multiply both sides by T₂', 'Divide both sides by ' + g.p1 + ' ÷ ' + g.T1, 'The answer, with its unit'])),
-        info('With letters only, the steps are the same. Make v the subject of ⟦a = (v − u) ÷ t⟧.', [
-          ['a', '(v − u) ÷ t', 'The equation'],
-          ['a × t', 'v − u', 'Multiply both sides by t'],
-          ['(a × t) + u', 'v', 'Add u to both sides'],
-          ['v', 'u + (a × t)', 'v first']]),
-        C['S1.12'].T.which(r),
-        typed('L3-hard-own', o1.stem, 'm', o1.ans, o1.lines), typed('L3-hard-own', o2.stem, 'K', o2.ans, o2.lines)];
+        info(wv.stem, note(wv, ['The equation', 'The numbers put in', 'Work out the numbers', '', 'Take the square root of the whole side, not of each part', 'The answer, with its unit'])),
+        info(g.stem, note(g, ['The equation', 'The numbers put in', 'T₂ is on the bottom: × T₂ on both sides', '× ' + g.T1 + ' on both sides', '÷ ' + g.p1 + ' on both sides', 'The answer, with its unit'])),
+        info('With letters only, the steps are the same. Make v the subject of ⟦KE = ½ × m × v²⟧.', [
+          ['KE', '½ × m × v²', 'The equation'],
+          ['2 × KE', 'm × v²', 'Multiply both sides by 2'],
+          ['(2 × KE) ÷ m', 'v²', 'Divide both sides by m'],
+          ['v', '√((2 × KE) ÷ m)', 'Square root of the whole side']]),
+        C['S1.12'].T.which(aBranch),
+        typed('L3-hard-own', o[0].stem, 'm', o[0].ans, o[0].lines), typed('L3-hard-own', o[1].stem, 'm/s', o[1].ans, o[1].lines),
+        typed('L3-hard-own', o[2].stem, 'K', o[2].ans, o[2].lines), typed('L3-hard-own', o[3].stem, 'kPa', o[3].ans, o[3].lines)];
     } }];
 
   /* the hands-on part: the letter's side is built step by step (ops, innermost first); the last step can be moved
