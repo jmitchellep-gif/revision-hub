@@ -37,12 +37,12 @@
 .gm .gm-n.gm-head span,.gm .gm-n.gm-head i{font-size:15px}
 .gm-l.col.tight{font-size:15px;padding:2px 9px 3px;line-height:1.2}
 /* phones (under 600 px wide, 28 Dec, on trial): short topic names on the turned galaxy; the tapped arm is named in one bar above the key */
-.gm.ph .gm-n.short{padding:4px 10px 5px;border-radius:8px}.gm.ph .gm-n.short b{font-size:15px;white-space:nowrap}
+.gm.ph .gm-n.short{padding:3px 7px 4px;border-radius:8px}.gm.ph .gm-n.short b{font-size:14px;white-space:nowrap}
 .gm.ph:not(.foc) .gm-p{pointer-events:none}
 .gm-cap{position:absolute;left:8px;right:8px;bottom:52px;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 6px 6px 14px;box-sizing:border-box;border-radius:12px;background:var(--map-name);border:1px solid rgba(232,236,255,.25);z-index:3}
 .gm-cap[hidden]{display:none}
 .gm-cap>span{flex:1;display:flex;flex-direction:column;line-height:1.25;color:var(--map-ink)}.gm-cap b{font:800 16px var(--font-head)}.gm-cap>span>span{font:700 14px var(--font-body);color:var(--map-mut)}.gm-cap i{font-style:normal;color:var(--map-due)}
 .gm-open{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--main);color:var(--main-ink);font:800 16px var(--font-head);text-decoration:none}
 .gm.ph .gm-key{gap:12px;padding:8px 6px}.gm.ph .gm-k{font-size:13px;gap:4px}
-.gm.ph.has-lit .gm-n.short{opacity:.6}.gm.ph .gm-n.short.lit{opacity:1;box-shadow:0 0 0 2px var(--map-ink)}
+.gm.ph.has-lit .gm-n.short{opacity:.85}.gm.ph .gm-n.short.lit{opacity:1;box-shadow:0 0 0 2.5px var(--map-ink)}
 .gm.ph:not(.foc) .gm-g{pointer-events:none}
