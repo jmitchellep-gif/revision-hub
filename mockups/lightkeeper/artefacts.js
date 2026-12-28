@@ -71,7 +71,7 @@ window.LK_ARTEFACTS=[
   line:"Don Walsh and Jacques Piccard took the Trieste to the deepest point of the oceans: 35,797 feet, about 10,900 m down.",
   facts:[
    ["The gauge was wrong","At the bottom the depth gauge read 37,800 feet, but it had been wrongly calibrated. The true depth was 35,797 feet: the gauge read about 2,000 feet too deep."],
-   ["A crack on the way down","A loud bang during the dive turned out to be a cracked window in the entrance tube. The tube was full of water, so the crack came from the change in temperature, not the pressure."],
+   ["A crack on the way down","A shudder and a noise during the dive turned out to be a cracked window in the entrance tube. The tube was full of water, so the crack came from the change in temperature, not the pressure."],
    ["Twenty minutes","They spent about 20 minutes on the sea floor before the mud they had stirred up hid everything from view."]],
   calc:{title:"The pressure at the bottom",rows:[
    ["depth","10,900 m"],
@@ -99,7 +99,7 @@ window.LK_ARTEFACTS=[
   quote:{text:"Sometimes we returned in the evening after dinner for another survey of our domain. Our precious products, for which we had no shelter, were arranged on tables and boards; from all sides we could see their slightly luminous silhouettes, and these gleamings, which seemed suspended in the darkness, stirred us with ever new emotion and enchantment.",
    who:"Marie Curie",where:"Pierre Curie, chapter V (1923), translated by Charlotte and Vernon Kellogg"},
   facts:[
-   ["Still radioactive","The pages were turned by hands that had handled radium ores, so radioactive dust soaked into the paper and cloth covers. It is still active. The notebooks are held by the Bibliothèque nationale de France in Paris and are read only under a strict protocol."],
+   ["Still radioactive","The pages were turned by hands that had handled radium ores, so radioactive dust stayed on the paper and cloth covers. It is still active. The notebooks are held by the Bibliothèque nationale de France in Paris and are read only under a strict protocol."],
    ["Contaminated, not dangerous","Two of the notebooks are on show in the library's museum. Standing in front of the case for 10 minutes gives a dose of about 2 nSv: 5,000 times less than a day of natural background radiation."]],
   calc:{title:"How much of the radium is left?",rows:[
    ["time since 1898","128 years"],
@@ -115,7 +115,7 @@ window.LK_ARTEFACTS=[
    ["Radium-226 half-life, 1,600 years: IAEA Live Chart of Nuclides","https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html"],
    ["BnF: Un héritage qui rayonne. Les carnets de Marie Curie","https://www.bnf.fr/fr/un-heritage-qui-rayonne-les-carnets-de-marie-curie"]]},
  {id:"golden-record",t:8,name:"Voyager's Golden Record",
-  made:"A 12-inch gold-plated copper disc on Voyager 1, launched 1977",
+  made:"A 12-inch gold-plated disc on Voyager 1, launched 1977",
   line:"Sounds and pictures of Earth: greetings in 55 languages, music from many cultures and 115 images, for anyone who finds it.",
   quote:{text:"The spacecraft will be encountered and the record played only if there are advanced spacefaring civilizations in interstellar space. But the launching of this bottle into the cosmic ocean says something very hopeful about life on this planet.",
    who:"Carl Sagan",where:"quoted by NASA, Voyager: the Golden Record"},
@@ -132,27 +132,28 @@ window.LK_ARTEFACTS=[
    ["NASA: Voyager Golden Record overview and contents","https://science.nasa.gov/mission/voyager/golden-record-contents/"],
    ["NASA news release 26-098: Voyager 1 makes history reaching one light-day from Earth (19 Nov 2026)","https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"]]},
  /* the core skills artefact (John, 28 Dec: "go with the sphere"). AVO28-S5: Andreas et al. 2011 name it and give its mass,
-    volume and 97 nm peak-to-valley; PTB News 1/2008 says the two spheres came from Sydney on 10 Apr 2008. Diameter from the volume. */
+    volume and 97 nm peak-to-valley in diameter; PTB News 1/2008 says the two spheres came from Sydney on 10 Apr 2008. Diameter from the volume. */
  {id:"silicon-sphere",placeholder:true,t:0,name:"The silicon-28 sphere",
-  made:"Sphere AVO28-S5, Avogadro project, polished in Sydney in 2008",
+  made:"Sphere AVO28-S5, Avogadro project, finished in Sydney in 2008",
   line:"A 1 kg ball of almost pure silicon-28, and one of the roundest objects ever made. Counting its atoms helped give the kilogram its new definition in 2019.",
   quote:{text:"If, then, we wish to obtain standards of length, time, and mass which shall be absolutely permanent, we must seek them not in the dimensions, or the motion, or the mass of our planet, but in the wave-length, the period of vibration, and the absolute mass of these imperishable and unalterable and perfectly similar molecules.",
    who:"James Clerk Maxwell",where:"Address to the Mathematical and Physical Sections of the British Association, Liverpool, 15 September 1870"},
   facts:[
    ["Counted, not weighed","Light measured the sphere's diameter and X-rays measured the spacing of its atoms, so scientists could count the atoms inside. A 1 kg sphere holds about 2.15 × 10²⁵ atoms of silicon-28."],
-   ["Three countries to make one ball","The silicon was enriched in gas centrifuges in St Petersburg, at a bureau of Russia's nuclear industry. It was grown into a single crystal in Berlin, then polished into a sphere in Sydney."],
-   ["A new kilogram","From 1889 the kilogram was the mass of one platinum-iridium cylinder, 39 mm tall, kept at Sèvres near Paris. Since 20 May 2019 it has been defined by a constant of nature, and counting the atoms in a silicon crystal is one way to make one."]],
+   ["Three countries to make one ball","The silicon was enriched in gas centrifuges in St Petersburg, at a centrifuge bureau of Russia's nuclear ministry. It was grown into a single crystal in Berlin, then polished into a sphere in Sydney."],
+   ["A new kilogram","From 1889 the kilogram was the mass of one platinum-iridium cylinder about 39 mm tall, kept at Sèvres near Paris. Since 20 May 2019 it has been defined by a constant of nature, and counting the atoms in a silicon crystal is one way to make one."]],
   calc:{title:"If the sphere were as big as the Earth",rows:[
-   ["highest bump to lowest dip","97 nm"],
+   ["widest minus narrowest diameter","97 nm"],
    ["","9.7 × 10⁻⁸ m"],
    ["scale factor","(1.27 × 10⁷ m) ÷ (0.0937 m)"],
    ["","1.36 × 10⁸"],
    ["bump at Earth's size","(9.7 × 10⁻⁸) × (1.36 × 10⁸)"],
    ["","13 m"]],
-   end:"Blown up to the size of the Earth, its highest hill would be only about 13 m above its deepest dip."},
+   end:"Blown up to the size of the Earth, its width would vary by only about 13 m."},
   src:[
-   ["B. Andreas et al., An accurate determination of the Avogadro constant by counting the atoms in a ²⁸Si crystal (2011): AVO28-S5, 1000.087559 g, volume 431.059060 cm³, 97 nm peak to valley; enriched by centrifuge in St Petersburg","https://arxiv.org/abs/1010.2317"],
-   ["PTB News 1/2008: The most expensive spheres in the world (from Sydney, 10 April 2008)","https://www.ptb.de/cms/en/presseaktuelles/journals-magazines/ptb-news/ptb-news-ausgaben/archivederptb-news/news08-1/the-most-expensive-spheres-in-the-world.html"],
+   ["B. Andreas et al., An accurate determination of the Avogadro constant by counting the atoms in a ²⁸Si crystal (2011): AVO28-S5, 1000.087559 g, volume 431.059060 cm³, 97 nm peak to valley in diameter; enriched by centrifuge in St Petersburg","https://arxiv.org/abs/1010.2317"],
+   ["PTB News 3/2005: Avogadro project, first isotope-pure silicon single crystal (enriched by the Central Office for Centrifuge Development of the Russian Nuclear Ministry, St Petersburg)","https://www.ptb.de/cms/en/presseaktuelles/journals-magazines/ptb-news/ptb-news-ausgaben/archivederptb-news/news05-3/avogadro-project-first-isotope-pure-silicon-single-crystal.html?contrast=1"],
+   ["PTB News 1/2008: The most expensive spheres in the world (polished at NMI Sydney; arrived at PTB 10 April 2008)","https://www.ptb.de/cms/en/presseaktuelles/journals-magazines/ptb-news/ptb-news-ausgaben/archivederptb-news/news08-1/the-most-expensive-spheres-in-the-world.html?contrast=1"],
    ["NIST: Kilogram: silicon spheres and the International Avogadro Project (99.9995 percent silicon-28; maybe the roundest objects in the world)","https://www.nist.gov/si-redefinition/kilogram/kilogram-silicon-spheres-and-international-avogadro-project"],
    ["Forschungsverbund Berlin, 21 May 2019: 2.152538397 × 10²⁵ atoms of silicon-28 in a 1 kg sphere","https://www.eurekalert.org/news-releases/746561"],
    ["BIPM: Kilogram realization (new definition from 20 May 2019; counting atoms in a silicon crystal)","https://www.bipm.org/en/physical-metrology-department/kilogram-realization"],
