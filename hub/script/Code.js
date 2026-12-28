@@ -61,6 +61,15 @@ function page_(q) {
   return as ? { file: 'Index', as: as } : { file: 'Index' };
 }
 
+/** A student's website for a teacher, as a page to put inside the teacher view. Nothing depends on the address: a phone with two Google accounts can lose what comes after the "?" (John's, 28 Dec). */
+function api_site(code) {
+  code = String(code); if (!isTeacher_()) throw new Error('This page is for teachers.');
+  if (!/^[\w=-]{8,60}$/.test(code)) throw new Error('That student is not in the Students tab.');
+  var html = HtmlService.createHtmlOutputFromFile('Index').getContent().split('/*AS*/null').join(JSON.stringify(code)), have = null;
+  try { have = readyFor_(code); } catch (x) { Logger.log('Not ready: ' + x); }
+  return have ? withWork_(html, have) : html;
+}
+
 /** Safe inside a script tag: nothing in a name can end it. */
 function inPage_(x) { return JSON.stringify(x).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'); }
 function withWork_(html, have) { return html.split('/*WORK*/null').join(inPage_(have)); }

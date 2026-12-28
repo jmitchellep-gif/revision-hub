@@ -158,6 +158,10 @@ test('exam results a student adds: kept, changed, deleted, shown to the teacher,
   assert.deepEqual(e.map(x => [x.name, x.counts]), [['Mock', true], ['self (added by the student, self-marked)', true], ['school (added by the student, marked at school; not counted, as you have the same result)', false], ['far (added by the student, self-marked)', true], ['other (added by the student, marked at school)', true], ['notes (added by the student, self-marked)', false], ['short (added by the student, self-marked)', false]]);
   const old = g.empty_(); delete old.added; assert.deepEqual(J(g.start_(s, old, [], '', false, null)).added, []); assert.equal(g.forTeacher_(s, 'Aisha', old, [], []).exams.length, 0);      // a copy made before the update
 });
+test('a student\'s website inside the teacher view: only for teachers, and with that student\'s work', () => {
+  const was = F.files; F.files = { Index: 'as /*AS*/null; work /*WORK*/null;' }; F.as(B); assert.throws(() => g.api_site(g.key_(A)), /for teachers/);
+  F.as('teacher@example.test'); assert.ok(g.api_site(g.key_(A)).startsWith('as "' + g.key_(A) + '"')); for (const x of [null, '', '<b>', A]) assert.throws(() => g.api_site(x)); F.files = was;
+});
 test('finished lessons: star and date only, each time kept, never a result or a stage', () => {
   F.as(A); const L = F.sheet('CosmosLog').rows, t = Date.now(), put = (star, at, o) => save([{ id: id(), t: at, type: 'lesson', star, ...o }], null).saved.length, d = () => J(g.api_start(null)), n = d().results.length;
   assert.equal(put('S55', t - 9000, { answers: ['x'] }), 1); assert.equal(put('S55', t), 1); assert.equal(put('S54', t), 1); assert.equal(put('S999', t), 0); assert.ok(!JSON.stringify(L.slice(-3)).includes('answers'));

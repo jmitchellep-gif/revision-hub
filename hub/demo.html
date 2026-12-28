@@ -45,6 +45,7 @@
   keep(); FakeGoogle.onWrite = keep;
   FakeGoogle.beforeCall = function () { var s = null; try { s = localStorage.getItem(KEY); } catch (e) {} if (s) FakeGoogle.reload(FakeGoogle.unpack(s)); };
   if (Q.has('ready')) { FakeGoogle.as('teacher@example.test'); keepReady(); FakeGoogle.as(Q.get('as') || 'teacher@example.test'); }      // &ready=1 sends the work with the page, as Google does
+  fetch('script/Index.html').then(function (r) { return r.text(); }).then(function (t) { FakeGoogle.files = { Index: t }; });      // api_site sends it to the teacher view
   var P = page_({ student: Q.get('student') });
   fetch('script/' + P.file + '.html').then(function (r) { return r.text(); }).then(function (t) {
     if (P.have) t = withWork_(t, P.have);

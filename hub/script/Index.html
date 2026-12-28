@@ -29,7 +29,8 @@ a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padd
   var app = document.getElementById('app'), START = null, AS = /*AS*/null;      // AS: the code of the student a teacher has opened, filled in by doGet
   var ORIGIN = '*', SENT = false, SAVING = 0, AGAIN = null;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function call(name, args, ok, bad) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(bad || oops); r[name].apply(r, args); }
+  /* Opened inside the teacher view (hub/teacher/source.js), which speaks to Google for it: COSMOS_CALL, and COSMOS_BACK closes it. */
+  function call(name, args, ok, bad) { if (window.COSMOS_CALL) return COSMOS_CALL(name, JSON.stringify(args), ok, bad || oops); var r = google.script.run.withSuccessHandler(ok).withFailureHandler(bad || oops); r[name].apply(r, args); }
   function oops(e) { app.innerHTML = '<div class="mid"><h1>Cosmos</h1><p>' + esc(e && e.message || e) + '</p><p><button data-act="again">Try again</button></p></div>'; }
 
   /* ---------------- student: the website in a frame ---------------- */
@@ -89,9 +90,9 @@ a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padd
 
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-act=again]')) return AGAIN();
-    var a = e.target.closest('a.back'); if (!a || !SAVING) return;
+    var a = e.target.closest('a.back'); if (!a || !SAVING && !window.COSMOS_BACK) return;
     e.preventDefault(); var until = Date.now() + 2000;      // work on its way to the Sheet lands first, so the teacher view includes it
-    (function on() { if (SAVING > 0 && Date.now() < until) return setTimeout(on, 200); SAVING = 0; a.click(); })();
+    (function on() { if (SAVING > 0 && Date.now() < until) return setTimeout(on, 200); SAVING = 0; if (window.COSMOS_BACK) COSMOS_BACK(); else a.click(); })();
   });
 
   var WORK = /*WORK*/null;     // filled in by doGet when this student's work is ready

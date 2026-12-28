@@ -5,7 +5,7 @@ var TeacherSource = (function () {
   'use strict';
   document.documentElement.className = 'dash'; document.body.className = 'p-home';      // Google may drop them from the tags
   var HAVE = /*CLASSES*/null;      // doGet in Code.js can put the classes here, so that the page opens with them
-  var ALL = null, ONE = {}, ASKED = {}, TICKED = {}, FB = null, DONE = false, GROUPS = [], WAIT = 0, $ = function (q) { return document.querySelector(q); };
+  var ALL = null, ONE = {}, ASKED = {}, TICKED = {}, FB = null, DONE = false, GROUPS = [], WAIT = 0, DRAW = null, OPEN = '', $ = function (q) { return document.querySelector(q); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function wait(n) { WAIT += n; document.documentElement.classList.toggle('t-wait', WAIT > 0); }
   function call(name, args, ok, bad, quietly) {
@@ -25,8 +25,8 @@ var TeacherSource = (function () {
   // where they were, for a page opened again or "Back to the teacher view"
   var KEY = 'hub-teacher-place';
   try { if (!location.hash && sessionStorage.getItem(KEY)) history.replaceState(null, '', sessionStorage.getItem(KEY)); } catch (e) {}
-  function note() { try { sessionStorage.setItem(KEY, location.hash); } catch (e) {} }
-  addEventListener('hashchange', function () { trouble(''); note(); save(); });
+  function note() { if (!/^#site\//.test(location.hash)) try { sessionStorage.setItem(KEY, location.hash); } catch (e) {} }
+  addEventListener('hashchange', function () { trouble(''); if (OPEN && location.hash !== '#site/' + encodeURIComponent(OPEN)) closeSite(); note(); save(); });
 
   /** Only the topics taught. */
   function some(s, taught) { var o = Object.assign({}, s, { cols: {} }); Object.keys(s.cols).forEach(function (k) { if (k.charAt(0) !== 't' || taught.indexOf(+k.slice(1)) >= 0) o.cols[k] = s.cols[k]; }); return o; }
@@ -38,7 +38,7 @@ var TeacherSource = (function () {
     call('api_classes', [], function (r) { first(read(r), fn); }, function (e) { message(e, function () { message('Reading the classes…'); classes(fn); }); });
   }
   function first(d, fn) {
-    ALL = d; var none = !d.classes.length; if (none) message('No students yet.'); else { fn(view()); note(); }
+    DRAW = fn; ALL = d; var none = !d.classes.length; if (none) message('No students yet.'); else { fn(view()); note(); }
     var asked = Date.now();
     call('api_classes', [d.made || true], function (r) {
       if (r === 'same') return; d = read(r); if (!d || !d.classes || !d.classes.length) return;
@@ -83,6 +83,20 @@ var TeacherSource = (function () {
     c.taught = list.slice(); save(); fn(view());
   }
   addEventListener('beforeunload', function (e) { if (saving || Object.keys(ticks).length) e.preventDefault(); });
+
+  /* ---- a student's website, over the teacher view. It is the page a student gets (Index.html), in a frame of its own: no new address to open, so nothing can be lost on the way ---- */
+  window.COSMOS_CALL = function (name, args, ok, bad) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(bad); r[name].apply(r, JSON.parse(args)); };
+  window.COSMOS_BACK = function () { var id = OPEN, c = ALL.classes.filter(function (c) { return c.students.some(function (s) { return s.id === id; }); })[0]; location.replace('#' + (c ? encodeURIComponent(c.id) + '/' + encodeURIComponent(id) : '')); };
+  function site() {
+    var id = decodeURIComponent(location.hash.split('/')[1] || ''); if (OPEN === id) return; closeSite(); OPEN = id; message('Opening their website…');
+    call('api_site', [id], function (html) {
+      if (OPEN !== id || $('.t-site')) return; var f = document.createElement('iframe'); f.className = 't-site'; f.title = 'Their website';
+      f.srcdoc = html.replace('<head>', '<head><script>COSMOS_SITE = parent.COSMOS_SITE; COSMOS_CALL = parent.COSMOS_CALL; COSMOS_BACK = parent.COSMOS_BACK;<\/script>'); document.body.appendChild(f);
+    }, function (e) { if (OPEN === id) message(e, function () { OPEN = ''; site(); }); });
+  }
+  /** Back to the teacher view, with what was done there meanwhile. */
+  function closeSite() { if (!OPEN) return; OPEN = ''; var f = $('.t-site'); if (!f) return; f.remove(); ONE = {}; if (DRAW) first(ALL, DRAW); }
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[data-site]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); location.hash = 'site/' + encodeURIComponent(a.dataset.site); });
 
   /* ---- Feedback: what students sent, one block for each question or page, most reported first ---- */
   var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], SHORT = ['forces', 'electricity', 'waves', 'energy', 'matter', 'magnetism', 'radioactivity', 'astrophysics'];
@@ -132,8 +146,8 @@ var TeacherSource = (function () {
   });
 
   return {
-    classes: classes, student: student, taught: taught, pages: { feedback: feedback },
+    classes: classes, student: student, taught: taught, pages: { feedback: feedback, site: site },
     /** Extra buttons for the top bar. s = the student whose page is open. */
-    extra: function (s) { return (s && ALL.url ? '<a class="who" target="_top" href="' + esc(ALL.url + (ALL.url.indexOf('?') < 0 ? '?' : '&') + 'student=' + encodeURIComponent(s.id)) + '">Open their website</a>' : '') + (s ? '' : '<a class="who" href="#feedback"' + (location.hash === '#feedback' ? ' aria-current="page"' : '') + '>Feedback</a><a class="who" target="_blank" rel="noopener" href="' + esc(new URL('../mockups/student/dashboard.html#about/teachers', ALL.site).href) + '">About</a>'); }
+    extra: function (s) { return (s && ALL.url ? '<a class="who" data-site="' + esc(s.id) + '" target="_top" href="' + esc(ALL.url + (ALL.url.indexOf('?') < 0 ? '?' : '&') + 'student=' + encodeURIComponent(s.id)) + '">Open their website</a>' : '') + (s ? '' : '<a class="who" href="#feedback"' + (location.hash === '#feedback' ? ' aria-current="page"' : '') + '>Feedback</a><a class="who" target="_blank" rel="noopener" href="' + esc(new URL('../mockups/student/dashboard.html#about/teachers', ALL.site).href) + '">About</a>'); }
   };
 })();
