@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Arm shapes</title>
+<link rel="stylesheet" href="../lightkeeper/tokens.css">
+<style>
+/* John's own page for dragging the eight arm borders and the core's edge into place (28 Dec). Not linked from the website. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:600 15px var(--font-body);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#cv{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:grab}
+#cv.drag{cursor:grabbing}#cv.pt{cursor:pointer}
+.bar{position:fixed;left:0;right:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px max(10px,env(safe-area-inset-left));background:var(--panel);border-color:var(--edge);border-style:solid;border-width:0;z-index:2}
+.top{top:0;border-bottom-width:1px;padding-top:max(8px,env(safe-area-inset-top))}
+.bot{bottom:0;border-top-width:1px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+button,select{font:700 15px var(--font-body);color:var(--ink);background:var(--change);border:1px solid var(--edge2);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:disabled{opacity:.4;cursor:default}
+button.ic{width:44px;padding:0;justify-content:center}
+button svg{width:22px;height:22px;flex:none}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;min-width:150px}
+.seg{display:inline-flex;border:1px solid var(--edge2);border-radius:12px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent}
+.seg button[aria-pressed=true]{background:var(--sel);box-shadow:inset 0 0 0 1px var(--sel-edge)}
+.main{background:var(--main);color:var(--main-ink);border-color:var(--main)}
+.grow{flex:1}
+#say{font-size:14px;color:var(--mut);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.key{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);white-space:nowrap}
+.key i{width:11px;height:11px;background:var(--ink);box-shadow:0 0 0 2px var(--bg);display:inline-block}
+.key i.r{border-radius:50%}
+#out{position:fixed;left:10px;right:10px;bottom:76px;z-index:3;display:none;background:var(--panel-solid);border:1px solid var(--edge2);border-radius:14px;padding:10px}
+#out textarea{width:100%;height:120px;background:var(--bg);color:var(--ink);border:1px solid var(--edge2);border-radius:8px;font:12px ui-monospace,monospace;user-select:text;-webkit-user-select:text}
+/* phones: the arm's name gets a row of its own; Copy sits with the other buttons */
+@media (max-width:560px){.wide{display:none}.top .row1{display:flex;gap:8px;flex:1 1 100%}.top .row1 select{flex:1;min-width:0}#say{flex:1 1 100%;order:9}.bot .grow{display:none}.bot .main{margin-left:auto}}
+.row1{display:contents}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div class="bar top">
+ <span class="row1"><button class="ic" id="prev" title="Previous arm" aria-label="Previous arm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <select id="pick" aria-label="Arm"></select>
+ <button class="ic" id="next" title="Next arm" aria-label="Next arm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></span>
+ <span class="seg" role="group" aria-label="View"><button id="vPaint" aria-pressed="true">Painting</button><button id="vCut" aria-pressed="false">On black</button></span>
+ <span class="key"><i></i>Moves both arms</span>
+ <span class="grow"></span>
+ <button class="ic" id="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></svg></button>
+ <button class="ic" id="redo" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 000 10h3"/></svg></button>
+</div>
+<div class="bar bot">
+ <button id="del" disabled title="Remove the chosen point">Remove</button>
+ <button class="ic" id="fit" title="Fit this arm" aria-label="Fit this arm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+ <button class="ic" id="reset" title="Back to the approved shapes" aria-label="Back to the approved shapes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M5 15a8 8 0 102-8.5L4 10"/></svg></button>
+ <span id="say" class="grow"></span>
+ <button class="main" id="send">Copy for Claude</button>
+</div>
+<div id="out"><textarea id="code" readonly aria-label="Your shapes"></textarea></div>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),cv=$('#cv'),ctx=cv.getContext('2d'),KEY='lk-arm-edit',IW=1344,IH=756,css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const INK=css('--ink')||'#eef2ff',BG=css('--bg')||'#03050d',MAC=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent),MOD=MAC?'Cmd':'Ctrl';
+$('#undo').title='Undo ('+MOD+'+Z)';$('#redo').title='Redo ('+MOD+'+Shift+Z)';
+let S=null,ORIG=null,cur=0,view='paint',sel=-1,z=1,tx=0,ty=0,W=0,H=0,DPR=1,hist=[],fut=[],drag=null,loupe=null;
+const plate=new Image();plate.src='../lightkeeper/img/plate-lit.webp';plate.onload=draw;
+/* ---- saving: every change is kept in this browser ---- */
+const pack=()=>JSON.stringify(S),keep=()=>{try{localStorage.setItem(KEY,pack())}catch(e){}};
+function say(t){$('#say').textContent=t}
+fetch('arm-shapes.json').then(r=>r.json()).then(J=>{ORIG=J.shapes;let mine=null;try{mine=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ S=mine&&mine.length===ORIG.length?mine:JSON.parse(JSON.stringify(ORIG));
+ $('#pick').innerHTML=S.map((s,i)=>`<option value="${i}">${s.name}</option>`).join('');resize();fitArm();say(mine?'Your last changes are back':'');});
+function change(){hist.push(pack());if(hist.length>200)hist.shift();fut=[]}
+function same(a,b){return a[0]===b[0]&&a[1]===b[1]}
+/* every point, in any shape, at exactly this spot: a shared border is the same points in both arms, so they move together */
+function group(q){const g=[];S.forEach((s,i)=>s.p.forEach((p,j)=>{if(same(p,q))g.push([i,j])}));return g}
+/* ---- view ---- */
+function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;draw()}
+addEventListener('resize',resize);
+const top0=()=>$('.top').offsetHeight,bot0=()=>$('.bot').offsetHeight;
+function fitBox(x0,y0,x1,y1,pad){const t=top0(),b=bot0(),aw=W-2*pad,ah=H-t-b-2*pad;z=Math.min(aw/(x1-x0),ah/(y1-y0));tx=W/2-z*(x0+x1)/2;ty=t+pad+ah/2-z*(y0+y1)/2;draw()}
+function fitArm(){if(!S)return;const p=S[cur].p,xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);fitBox(Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys),28)}
+const sx=x=>x*z+tx,sy=y=>y*z+ty,ix=x=>(x-tx)/z,iy=y=>(y-ty)/z;
+function path(c,p,f){c.beginPath();p.forEach((q,i)=>i?c.lineTo(f(q)[0],f(q)[1]):c.moveTo(f(q)[0],f(q)[1]));c.closePath()}
+function scene(c,f,k){/* f: image -> screen, k: point size */
+ c.fillStyle=BG;c.fillRect(0,0,W,H);if(!S)return;
+ const P=f([0,0]),Q=f([IW,IH]);
+ if(plate.complete&&plate.naturalWidth){if(view==='cut'){c.save();path(c,S[cur].p,f);c.clip();c.drawImage(plate,P[0],P[1],Q[0]-P[0],Q[1]-P[1]);c.restore()}else c.drawImage(plate,P[0],P[1],Q[0]-P[0],Q[1]-P[1])}
+ /* the other shapes: thin dashed lines, so the neighbours show without hiding the painting */
+ c.lineJoin='round';c.setLineDash([6,5]);S.forEach((s,i)=>{if(i===cur)return;path(c,s.p,f);c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.7)';c.stroke();c.lineWidth=1.3;c.strokeStyle='rgba(255,255,255,.7)';c.stroke()});c.setLineDash([]);
+ /* the chosen one: a light line on a dark rim, so it shows on bright and dark parts alike */
+ const s=S[cur];path(c,s.p,f);c.lineWidth=5;c.strokeStyle='rgba(0,0,0,.9)';c.stroke();c.lineWidth=2.2;c.strokeStyle=INK;c.stroke();
+ s.p.forEach((q,j)=>{const [x,y]=f(q),sh=group(q).length>1,on=j===sel,r=(on?9:6)*k;c.beginPath();if(sh)c.rect(x-r,y-r,2*r,2*r);else c.arc(x,y,r,0,7);
+  c.fillStyle=on?'#000':INK;c.fill();c.lineWidth=on?3.5*k:2*k;c.strokeStyle=on?INK:'#000';c.stroke()});
+}
+function draw(){ctx.setTransform(DPR,0,0,DPR,0,0);scene(ctx,q=>[sx(q[0]),sy(q[1])],1);
+ /* a finger hides the point it drags: a magnified view of it, away from the finger */
+ if(loupe&&S){const R=Math.min(80,W/5),M=3,cx=loupe.fx<W/2?W-R-14:R+14,cy=top0()+R+14,px=sx(loupe.q[0]),py=sy(loupe.q[1]);
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();ctx.translate(cx,cy);ctx.scale(M,M);ctx.translate(-px,-py);scene(ctx,q=>[sx(q[0]),sy(q[1])],1/M);ctx.restore();
+  ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.lineWidth=4;ctx.strokeStyle='#000';ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle=INK;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx-12,cy);ctx.lineTo(cx-4,cy);ctx.moveTo(cx+4,cy);ctx.lineTo(cx+12,cy);ctx.moveTo(cx,cy-12);ctx.lineTo(cx,cy-4);ctx.moveTo(cx,cy+4);ctx.lineTo(cx,cy+12);ctx.lineWidth=1.5;ctx.strokeStyle=INK;ctx.stroke()}
+ $('#undo').disabled=!hist.length;$('#redo').disabled=!fut.length;$('#del').disabled=sel<0||!S||S[cur].p.length<=3;
+ if(S)$('#pick').value=cur}
+/* ---- finding what is under a finger or the mouse ---- */
+function hitPoint(x,y,r){const p=S[cur].p;let b=-1,d=r;p.forEach((q,j)=>{const e=Math.hypot(sx(q[0])-x,sy(q[1])-y);if(e<d){d=e;b=j}});return b}
+function hitEdge(x,y,r){const p=S[cur].p;let b=null;for(let j=0;j<p.length;j++){const a=p[j],c=p[(j+1)%p.length],ax=sx(a[0]),ay=sy(a[1]),dx=sx(c[0])-ax,dy=sy(c[1])-ay,L=dx*dx+dy*dy;if(!L)continue;const t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/L)),d=Math.hypot(ax+t*dx-x,ay+t*dy-y);if(d<r&&(!b||d<b.d))b={j,t,d}}return b}
+function inside(p,x,y){let o=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])o=!o}return o}
+const r1=v=>Math.round(v*10)/10;
+/* a new point on the chosen line; where that stretch is shared, the neighbour gets the same point */
+function addAt(e){const p=S[cur].p,a=p[e.j],b=p[(e.j+1)%p.length],q=[r1(a[0]+e.t*(b[0]-a[0])),r1(a[1]+e.t*(b[1]-a[1]))];change();
+ S.forEach((s,i)=>{if(i===cur)return;const n=s.p.length;for(let k=0;k<n;k++){const u=s.p[k],v=s.p[(k+1)%n];if((same(u,a)&&same(v,b))||(same(u,b)&&same(v,a))){s.p.splice(k+1,0,q.slice());break}}});
+ p.splice(e.j+1,0,q);return e.j+1}
+function remove(){if(sel<0)return;const q=S[cur].p[sel].slice();if(S.some(s=>s.p.length<=3&&s.p.some(p=>same(p,q))))return;change();S.forEach(s=>{s.p=s.p.filter(p=>!same(p,q))});sel=-1;keep();say('Point removed');draw()}
+/* ---- touch, pen and mouse ---- */
+const ptrs=new Map();let pinch=null,tap=null;
+cv.addEventListener('pointerdown',e=>{if(!S)return;cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);$('#out').style.display='none';
+ if(ptrs.size===2){drag=null;loupe=null;const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2,z,tx,ty};return}
+ const fat=e.pointerType==='touch'?26:12,x=e.clientX,y=e.clientY;let j=hitPoint(x,y,fat);
+ /* near the middle of a line, a tap means a new point there, even when the line is short */
+ if(j>=0&&hitPoint(x,y,fat*.45)<0){const ed=hitEdge(x,y,fat*.8);if(ed&&ed.t>.25&&ed.t<.75)j=-1}
+ if(j>=0){sel=j;const q=S[cur].p[j];drag={g:group(q),ox:ix(x)-q[0],oy:iy(y)-q[1],moved:false,start:pack()};if(e.pointerType!=='mouse')loupe={q,fx:x};cv.classList.add('drag')}
+ else{drag={pan:true,x,y,tx,ty};tap={x,y,fat}}
+ draw()});
+cv.addEventListener('pointermove',e=>{if(!S)return;
+ if(!ptrs.has(e.pointerId)){if(e.pointerType==='mouse'){const h=hitPoint(e.clientX,e.clientY,12)>=0||hitEdge(e.clientX,e.clientY,8);cv.classList.toggle('pt',!!h)}return}
+ ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,k=Math.max(.2,Math.min(12,pinch.z*d/pinch.d))/pinch.z;
+  z=pinch.z*k;tx=mx-(pinch.mx-pinch.tx)*k;ty=my-(pinch.my-pinch.ty)*k;draw();return}
+ if(!drag)return;
+ if(drag.pan){tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8)tap=null;draw();return}
+ if(!drag.moved){drag.moved=true;hist.push(drag.start);fut=[]}
+ const nx=r1(Math.max(0,Math.min(IW,ix(e.clientX)-drag.ox))),ny=r1(Math.max(0,Math.min(IH,iy(e.clientY)-drag.oy)));drag.g.forEach(([i,j])=>{S[i].p[j]=[nx,ny]});
+ if(loupe){loupe.q=[nx,ny];loupe.fx=e.clientX}draw()});
+function up(e){ptrs.delete(e.pointerId);cv.classList.remove('drag');
+ if(pinch){if(ptrs.size<2)pinch=null;drag=null;return}
+ if(drag&&!drag.pan){if(drag.moved||hist.length&&hist[hist.length-1]!==pack()){keep();say(drag.moved?(drag.g.length>1?'Moved, in both arms':'Moved'):'')}}
+ /* a tap inside another shape chooses it */
+ /* a tap on the chosen line adds a point there; a tap inside another shape chooses it */
+ if(drag&&drag.pan&&tap){const ed=hitEdge(tap.x,tap.y,tap.fat*.8);if(ed){sel=addAt(ed);keep();say('Point added')}else{const x=ix(tap.x),y=iy(tap.y),k=S.findIndex((s,i)=>i!==cur&&inside(s.p,x,y));if(k>=0)choose(k,false);else sel=-1}}
+ drag=null;tap=null;loupe=null;draw()}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('dblclick',e=>{const j=hitPoint(e.clientX,e.clientY,12);if(j>=0){sel=j;remove()}});
+/* a Mac trackpad: pinch zooms, two fingers move; a mouse wheel zooms */
+cv.addEventListener('wheel',e=>{e.preventDefault();
+ if(e.ctrlKey||e.deltaMode===1||!MAC){const k=Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015));const nz=Math.max(.2,Math.min(12,z*k));tx=e.clientX-(e.clientX-tx)*nz/z;ty=e.clientY-(e.clientY-ty)*nz/z;z=nz}
+ else{tx-=e.deltaX;ty-=e.deltaY}draw()},{passive:false});
+/* ---- controls ---- */
+function choose(i,fit){cur=(i+S.length)%S.length;sel=-1;if(fit!==false)fitArm();else draw();say('')}
+$('#pick').onchange=e=>choose(+e.target.value);$('#prev').onclick=()=>choose(cur-1);$('#next').onclick=()=>choose(cur+1);
+$('#vPaint').onclick=()=>{view='paint';$('#vPaint').setAttribute('aria-pressed','true');$('#vCut').setAttribute('aria-pressed','false');draw()};
+$('#vCut').onclick=()=>{view='cut';$('#vCut').setAttribute('aria-pressed','true');$('#vPaint').setAttribute('aria-pressed','false');draw()};
+$('#fit').onclick=fitArm;$('#del').onclick=remove;
+function undo(){if(!hist.length)return;fut.push(pack());S=JSON.parse(hist.pop());sel=-1;keep();say('Undone');draw()}
+function redo(){if(!fut.length)return;hist.push(pack());S=JSON.parse(fut.pop());sel=-1;keep();say('Redone');draw()}
+$('#undo').onclick=undo;$('#redo').onclick=redo;
+$('#reset').onclick=()=>{change();S=JSON.parse(JSON.stringify(ORIG));sel=-1;keep();say('Back to the approved shapes. Undo brings yours back');draw()};
+addEventListener('keydown',e=>{const m=e.metaKey||e.ctrlKey;if(m&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(m&&e.key.toLowerCase()==='y'){e.preventDefault();redo()}
+ else if((e.key==='Delete'||e.key==='Backspace')&&sel>=0){e.preventDefault();remove()}else if(e.key==='Escape'){sel=-1;$('#out').style.display='none';draw()}
+ else if(sel>=0&&/^Arrow/.test(e.key)){e.preventDefault();const q=S[cur].p[sel],g=group(q),st=e.shiftKey?2:.5,d={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];change();g.forEach(([i,j])=>{S[i].p[j]=[r1(q[0]+d[0]),r1(q[1]+d[1])]});keep();draw()}});
+/* ---- back to Claude: one short text to paste in the chat ---- */
+async function code(){const s=S.map(x=>{const f=[];let px=0,py=0;x.p.forEach(q=>{const X=Math.round(q[0]*10),Y=Math.round(q[1]*10);f.push(X-px,Y-py);px=X;py=Y});return[x.arm,f]}),t=JSON.stringify({v:1,d:1,s});
+ if(window.CompressionStream){const b=await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();let u='';new Uint8Array(b).forEach(c=>u+=String.fromCharCode(c));return 'COSMOS-ARMS-1:'+btoa(u)}
+ return 'COSMOS-ARMS-1J:'+t}
+$('#send').onclick=async()=>{const t=await code();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+ const o=$('#out'),ta=$('#code');ta.value=t;if(ok){o.style.display='none';say('Copied. Paste it in the chat')}else{o.style.display='block';ta.focus();ta.select();say('Copy this text and paste it in the chat')}};
+})();
+</script>
+</body></html>
