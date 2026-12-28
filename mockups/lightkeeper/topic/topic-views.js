@@ -530,9 +530,10 @@ function markingHTML(p, st, after){
 function repeatsOf(p){ return (window.COSMOS_REPEATS || []).filter(function(r){ return r.parts && r.parts[p.id]; }); }
 // the words are found in the scheme's own text, before it is set out, then marked: \u000e and \u000f stand for the marks meanwhile
 function earns(p, i, raw){ var t = String(raw), low = t.toLowerCase();
-  repeatsOf(p).forEach(function(r){ r.parts[p.id].forEach(function(x){ if (x[0] !== i) return; var w = String(x[2]), k = t.indexOf(w); if (k < 0) k = low.indexOf(w.toLowerCase());
-    if (k < 0 || /[\u000e\u000f]/.test(t.slice(k, k + w.length))) return;
-    t = t.slice(0, k) + "\u000e" + t.slice(k, k + w.length) + "\u000f" + t.slice(k + w.length); low = t.toLowerCase(); }); });
+  repeatsOf(p).forEach(function(r){ r.parts[p.id].forEach(function(x){ if (x[0] !== i) return; var w = String(x[2]), k = t.indexOf(w), n = w.length; if (k < 0) k = low.indexOf(w.toLowerCase());
+    if (k < 0) { var m = new RegExp(w.split("").map(function(c){ return c.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&"); }).join("(?:\\*\\*)?"), "i").exec(t); if (m) { k = m.index; n = m[0].length; } }     // Pearson's bold (**word**) may sit inside the words
+    if (k < 0 || /[\u000e\u000f]/.test(t.slice(k, k + n))) return;
+    t = t.slice(0, k) + "\u000e" + t.slice(k, k + n) + "\u000f" + t.slice(k + n); low = t.toLowerCase(); }); });
   // a mark never spans a tag the setting-out added (a fraction, an equation): it closes before each tag and opens again after
   return glueOps(rich(t)).replace(/\u000e([^\u000f]*)\u000f/g, function(m, x){ return ('<mark class="earn">' + x.replace(/<[^>]+>/g, function(g){ return '</mark>' + g + '<mark class="earn">'; }) + '</mark>').replace(/<mark class="earn"><\/mark>/g, ""); }); }
 function wordsHTML(p){
