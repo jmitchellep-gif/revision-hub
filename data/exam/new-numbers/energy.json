@@ -1635,7 +1635,7 @@
     "accepted": [
      "201 600"
     ],
-    "er_comment": "Little challenge using the formula sheet; only error was not converting 3.5 hours to seconds, or missing a factor of 60.",
+    "er_hide": true,
     "working": [
      "power = energy transferred ÷ time",
      "time = 3.5 × 3600",
@@ -1667,7 +1667,7 @@
     "accepted": [
      "86 400"
     ],
-    "er_comment": "Little challenge using the formula sheet; only error was not converting 1.5 hours to seconds, or missing a factor of 60.",
+    "er_hide": true,
     "working": [
      "power = energy transferred ÷ time",
      "time = 1.5 × 3600",

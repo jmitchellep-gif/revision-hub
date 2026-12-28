@@ -311,12 +311,12 @@ add("IG-PH-2P-2311-Q4a", [
     {"swap": [["used for 2.5 hours", "used for 3.5 hours"]], "answer": {"v": ["200000"], "u": "J"},
      "ms": ["Substitution into given formula, e.g. 16 = energy / (3.5 $\\times$ 3600) (1)", "Rearrangement (1)", "Evaluation: 200 000 J (1)"],
      "accepted": ["201 600"],
-     "er_comment": "Little challenge using the formula sheet; only error was not converting 3.5 hours to seconds, or missing a factor of 60.",
+     "er_hide": True,
      "working": ["power = energy transferred ÷ time", "time = 3.5 × 3600", "time = 12 600 s", "16 = energy transferred ÷ 12 600", "energy transferred = 16 × 12 600", "energy transferred = 201 600 J", "energy transferred = 200 000 J (2 s.f.)"]},
     {"swap": [["used for 2.5 hours", "used for 1.5 hours"]], "answer": {"v": ["86000"], "u": "J"},
      "ms": ["Substitution into given formula, e.g. 16 = energy / (1.5 $\\times$ 3600) (1)", "Rearrangement (1)", "Evaluation: 86 000 J (1)"],
      "accepted": ["86 400"],
-     "er_comment": "Little challenge using the formula sheet; only error was not converting 1.5 hours to seconds, or missing a factor of 60.",
+     "er_hide": True,
      "working": ["power = energy transferred ÷ time", "time = 1.5 × 3600", "time = 5400 s", "16 = energy transferred ÷ 5400", "energy transferred = 16 × 5400", "energy transferred = 86 400 J", "energy transferred = 86 000 J (2 s.f.)"]}],
     lambda s: sf(16 * s["h"] * 3600, 2))
 

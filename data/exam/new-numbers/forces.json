@@ -89,7 +89,7 @@
      "ecf from (b)(ii)",
      "answer in range 27.0-27.2"
     ],
-    "er_comment": "Using the given formula led to success. A minority found the stopping time 2.7 s then got stuck; average speed 10 m/s also works. Identify v (0) and u (20).",
+    "er_hide": true,
     "working": [
      "v² = u² + 2as",
      "final speed v = 0, as the van comes to rest",
@@ -122,7 +122,7 @@
      "ecf from (b)(ii)",
      "answer in range 17.3-17.4"
     ],
-    "er_comment": "Using the given formula led to success. A minority found the stopping time 2.2 s then got stuck; average speed 8 m/s also works. Identify v (0) and u (16).",
+    "er_hide": true,
     "working": [
      "v² = u² + 2as",
      "final speed v = 0, as the van comes to rest",
@@ -1342,7 +1342,7 @@
     "accepted": [
      "mgh = 1/2 m v^2"
     ],
-    "er_comment": "This calculation can prove challenging. Common errors: changing the final speed from 0 to 16, and subtracting 20 from 256. A clear substitution helps.",
+    "er_hide": true,
     "working": [
      "v² = u² + 2as",
      "final speed v = 0, at the maximum height",
@@ -1374,7 +1374,7 @@
     "accepted": [
      "mgh = 1/2 m v^2"
     ],
-    "er_comment": "This calculation can prove challenging. Common errors: changing the final speed from 0 to 15, and subtracting 20 from 225. A clear substitution helps.",
+    "er_hide": true,
     "working": [
      "v² = u² + 2as",
      "final speed v = 0, at the maximum height",
@@ -1881,7 +1881,7 @@
      "95.2",
      "95.23..."
     ],
-    "er_comment": "Using 190 N lost one mark.",
+    "er_hide": true,
     "working": [
      "moment = force × perpendicular distance from the pivot",
      "80 = force S × 0.84",
@@ -1912,7 +1912,7 @@
      "89.3",
      "89.28..."
     ],
-    "er_comment": "Using 179 N lost one mark.",
+    "er_hide": true,
     "working": [
      "moment = force × perpendicular distance from the pivot",
      "75 = force S × 0.84",
@@ -1945,7 +1945,7 @@
      "0.045 + 0.017",
      "0.028 for 1 mark"
     ],
-    "er_comment": "The majority gave 0.028 or 0.17 rather than 0.062, not considering the vector nature of momentum.",
+    "er_hide": true,
     "working": [
      "total momentum before = total momentum after",
      "0.045 = −0.017 + momentum of B",
@@ -1974,7 +1974,7 @@
      "0.045 + 0.025",
      "0.020 for 1 mark"
     ],
-    "er_comment": "The majority gave 0.020 or 0.25 rather than 0.070, not considering the vector nature of momentum.",
+    "er_hide": true,
     "working": [
      "total momentum before = total momentum after",
      "0.045 = −0.025 + momentum of B",
@@ -2099,7 +2099,7 @@
      "780.4878",
      "1561 = 2 marks"
     ],
-    "er_comment": "Given formula used correctly and most completed it; common mistake was forgetting to square 80; the time route without average speed scored only 2.",
+    "er_hide": true,
     "working": [
      "v² = u² + 2as",
      "initial speed u = 0, as the aircraft starts from rest",

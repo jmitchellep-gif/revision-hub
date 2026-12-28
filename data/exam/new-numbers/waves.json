@@ -738,7 +738,7 @@
      "5 x 10^14 Hz",
      "4.68 x 10^14 Hz"
     ],
-    "er_comment": "Answered to a high standard; more than half scored full marks. Marks lost for rounding to 4.6e14 or power of ten errors from using the calculator incorrectly with standard form.",
+    "er_hide": true,
     "working": [
      "wave speed = frequency × wavelength",
      "3.0 × 10⁸ = frequency × 6.4 × 10⁻⁷",
@@ -769,7 +769,7 @@
      "6 x 10^14 Hz",
      "5.88 x 10^14 Hz"
     ],
-    "er_comment": "Answered to a high standard; more than half scored full marks. Marks lost for rounding to 5.8e14 or power of ten errors from using the calculator incorrectly with standard form.",
+    "er_hide": true,
     "working": [
      "wave speed = frequency × wavelength",
      "3.0 × 10⁸ = frequency × 5.1 × 10⁻⁷",

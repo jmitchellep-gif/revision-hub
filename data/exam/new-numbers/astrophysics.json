@@ -20,7 +20,7 @@
      "evaluation (1)",
      "e.g. v = 2 x pi x 1.5 x 10^11 / (40 x 24 x 60 x 60) = 270 000 m/s (272 707.6...)"
     ],
-    "er_comment": "Candidates used the supplied formula well; the only obstacle to a complete solution was converting 40 days into seconds.",
+    "er_hide": true,
     "accepted": [
      "2.35... x 10^10 if unit changed to m/day (full credit)",
      "2.35... x 10^10 for no/incorrect conversion scores 2"
@@ -52,7 +52,7 @@
      "evaluation (1)",
      "e.g. v = 2 x pi x 1.5 x 10^11 / (30 x 24 x 60 x 60) = 360 000 m/s (363 610.2...)"
     ],
-    "er_comment": "Candidates used the supplied formula well; the only obstacle to a complete solution was converting 30 days into seconds.",
+    "er_hide": true,
     "accepted": [
      "3.14... x 10^10 if unit changed to m/day (full credit)",
      "3.14... x 10^10 for no/incorrect conversion scores 2"
@@ -275,7 +275,7 @@
      "-1 for power-of-ten error",
      "incorrect source wavelength gives 3.8 × 10^7 = 3 marks"
     ],
-    "er_comment": "Students using the formula from the front page usually scored at least three marks; several used 692 nm as the source wavelength and lost one mark.",
+    "er_hide": true,
     "working": [
      "change in wavelength = 692 − 605",
      "change in wavelength = 87 nm",
@@ -309,7 +309,7 @@
      "-1 for power-of-ten error",
      "incorrect source wavelength gives 2.7 × 10^7 = 3 marks"
     ],
-    "er_comment": "Students using the formula from the front page usually scored at least three marks; several used 664 nm as the source wavelength and lost one mark.",
+    "er_hide": true,
     "working": [
      "change in wavelength = 664 − 605",
      "change in wavelength = 59 nm",
@@ -721,7 +721,7 @@
     "accepted": [
      "ecf from clear incorrect change in wavelength"
     ],
-    "er_comment": "Very good attempts using the formula on page 2. Common misconception: using 563 nm instead of the reference wavelength 550 nm.",
+    "er_hide": true,
     "working": [
      "change in wavelength = 563 − 550",
      "change in wavelength = 13 nm",
@@ -753,7 +753,7 @@
     "accepted": [
      "ecf from clear incorrect change in wavelength"
     ],
-    "er_comment": "Very good attempts using the formula on page 2. Common misconception: using 558 nm instead of the reference wavelength 550 nm.",
+    "er_hide": true,
     "working": [
      "change in wavelength = 558 − 550",
      "change in wavelength = 8 nm",

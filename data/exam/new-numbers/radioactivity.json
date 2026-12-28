@@ -429,7 +429,7 @@
      "evaluation 18 400 (1840 or 184 scores this mark as a POT error) (1)",
      "unit becquerels (allow Bq; condone bq, BQ) (independent mark) (1)"
     ],
-    "er_comment": "Many calculated 5% of 920, suggesting the question was not understood. Others used counts per second instead of becquerels.",
+    "er_hide": true,
     "working": [
      "activity = 920 ÷ 0.05",
      "activity = 18 400 Bq"
@@ -453,7 +453,7 @@
      "evaluation 15 200 (1520 or 152 scores this mark as a POT error) (1)",
      "unit becquerels (allow Bq; condone bq, BQ) (independent mark) (1)"
     ],
-    "er_comment": "Many calculated 5% of 760, suggesting the question was not understood. Others used counts per second instead of becquerels.",
+    "er_hide": true,
     "working": [
      "activity = 760 ÷ 0.05",
      "activity = 15 200 Bq"

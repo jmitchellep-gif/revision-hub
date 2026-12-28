@@ -33,13 +33,13 @@ add("IG-PH-1P-1906-R-Q10biii", [
      "ms": ["substitution into v^2 = u^2 + 2as (1), no mark for equation alone as given", "rearrangement (1)", "evaluation; -1 if negative sign given with answer (1)",
             "e.g. 0 = 20^2 + (2 x -7.4 x s); (s =) 400 / (2 x 7.4) = 27 (m)", "allow time to stop of 2.7 s for 1 mark"],
      "accepted": ["ecf from (b)(ii)", "answer in range 27.0-27.2"],
-     "er_comment": "Using the given formula led to success. A minority found the stopping time 2.7 s then got stuck; average speed 10 m/s also works. Identify v (0) and u (20).",
+     "er_hide": True,
      "working": ["v² = u² + 2as", "final speed v = 0, as the van comes to rest", "0² = 20² + (2 × −7.4 × s)", "s = 20² ÷ (2 × 7.4)", "s = 27 m"]},
     {"swap": [["initial speed of 18 m/s", "initial speed of 16 m/s"]], "answer": {"v": ["17"], "u": "m"},
      "ms": ["substitution into v^2 = u^2 + 2as (1), no mark for equation alone as given", "rearrangement (1)", "evaluation; -1 if negative sign given with answer (1)",
             "e.g. 0 = 16^2 + (2 x -7.4 x s); (s =) 256 / (2 x 7.4) = 17 (m)", "allow time to stop of 2.2 s for 1 mark"],
      "accepted": ["ecf from (b)(ii)", "answer in range 17.3-17.4"],
-     "er_comment": "Using the given formula led to success. A minority found the stopping time 2.2 s then got stuck; average speed 8 m/s also works. Identify v (0) and u (16).",
+     "er_hide": True,
      "working": ["v² = u² + 2as", "final speed v = 0, as the van comes to rest", "0² = 16² + (2 × −7.4 × s)", "s = 16² ÷ (2 × 7.4)", "s = 17 m"]}],
     lambda s: sf(s["u"] ** 2 / (2 * 7.4), 2))
 
@@ -257,13 +257,13 @@ add("IG-PH-1P-2406-R-Q9ci", [
      "ms": ["substitution into given equation v^2 = u^2 + 2as, e.g. 0^2 = 16^2 + (2 x -10 x s) (ignore sign; accept mgh = 1/2 mv^2) (1)", "re-arrangement e.g. height = 256 / 20 (1)",
             "evaluation: height = 12.8 m (1)", "answer to 2 sig figs: 13 m (independent mark) (1)"],
      "accepted": ["mgh = 1/2 m v^2"],
-     "er_comment": "This calculation can prove challenging. Common errors: changing the final speed from 0 to 16, and subtracting 20 from 256. A clear substitution helps.",
+     "er_hide": True,
      "working": ["v² = u² + 2as", "final speed v = 0, at the maximum height", "0² = 16² + (2 × −10 × s)", "s = 16² ÷ 20", "s = 12.8 m", "maximum height = 13 m (2 s.f.)"]},
     {"swap": [["initial speed of 13 m/s", "initial speed of 15 m/s"]], "answer": {"v": ["11"], "u": "m"},
      "ms": ["substitution into given equation v^2 = u^2 + 2as, e.g. 0^2 = 15^2 + (2 x -10 x s) (ignore sign; accept mgh = 1/2 mv^2) (1)", "re-arrangement e.g. height = 225 / 20 (1)",
             "evaluation: height = 11.25 m (1)", "answer to 2 sig figs: 11 m (independent mark) (1)"],
      "accepted": ["mgh = 1/2 m v^2"],
-     "er_comment": "This calculation can prove challenging. Common errors: changing the final speed from 0 to 15, and subtracting 20 from 225. A clear substitution helps.",
+     "er_hide": True,
      "working": ["v² = u² + 2as", "final speed v = 0, at the maximum height", "0² = 15² + (2 × −10 × s)", "s = 15² ÷ 20", "s = 11.25 m", "maximum height = 11 m (2 s.f.)"]}],
     lambda s: sf(s["u"] ** 2 / 20, 2))
 
@@ -360,12 +360,12 @@ add("IG-PH-2P-2001-R-Q2c", [
     {"swap": [["hinge is 92 N m", "hinge is 80 N m"]], "answer": {"v": ["95"], "u": "N"},
      "ms": ["substitution e.g. 80 = Fs × 0.84 (1)", "rearrangement Fs = 80 / 0.84 (1)", "evaluation Fs = 95 N (1)", "-1 for POT error; 2 marks max if incorrect distance used e.g. 0.42 m giving 190 N"],
      "accepted": ["95.2", "95.23..."],
-     "er_comment": "Using 190 N lost one mark.",
+     "er_hide": True,
      "working": ["moment = force × perpendicular distance from the pivot", "80 = force S × 0.84", "force S = 80 ÷ 0.84", "force S = 95 N"]},
     {"swap": [["hinge is 92 N m", "hinge is 75 N m"]], "answer": {"v": ["89"], "u": "N"},
      "ms": ["substitution e.g. 75 = Fs × 0.84 (1)", "rearrangement Fs = 75 / 0.84 (1)", "evaluation Fs = 89 N (1)", "-1 for POT error; 2 marks max if incorrect distance used e.g. 0.42 m giving 179 N"],
      "accepted": ["89.3", "89.28..."],
-     "er_comment": "Using 179 N lost one mark.",
+     "er_hide": True,
      "working": ["moment = force × perpendicular distance from the pivot", "75 = force S × 0.84", "force S = 75 ÷ 0.84", "force S = 89 N"]}],
     lambda s: sf(s["M"] / 0.84, 2))
 
@@ -373,11 +373,11 @@ add("IG-PH-2P-2001-R-Q2c", [
 add("IG-PH-2P-2101-R-Q3bii", [
     {"swap": [["0.021 kg m/s to the left", "0.017 kg m/s to the left"]], "answer": {"v": ["0.062"], "u": "kg m/s"},
      "ms": ["momentum of B after = 0.045 - (-0.017) (1)", "evaluation: 0.062 (kg m/s) (1)"], "accepted": ["0.045 + 0.017", "0.028 for 1 mark"],
-     "er_comment": "The majority gave 0.028 or 0.17 rather than 0.062, not considering the vector nature of momentum.",
+     "er_hide": True,
      "working": ["total momentum before = total momentum after", "0.045 = −0.017 + momentum of B", "momentum of B = 0.045 + 0.017", "momentum of B = 0.062 kg m/s"]},
     {"swap": [["0.021 kg m/s to the left", "0.025 kg m/s to the left"]], "answer": {"v": ["0.070"], "u": "kg m/s"},
      "ms": ["momentum of B after = 0.045 - (-0.025) (1)", "evaluation: 0.070 (kg m/s) (1)"], "accepted": ["0.045 + 0.025", "0.020 for 1 mark"],
-     "er_comment": "The majority gave 0.020 or 0.25 rather than 0.070, not considering the vector nature of momentum.",
+     "er_hide": True,
      "working": ["total momentum before = total momentum after", "0.045 = −0.025 + momentum of B", "momentum of B = 0.045 + 0.025", "momentum of B = 0.070 kg m/s"]}],
     lambda s: 0.045 + s["pA"])
 
@@ -398,7 +398,7 @@ add("IG-PH-2P-2101-R-Q5a", [
      "working": ["v² = u² + 2as", "initial speed u = 0, as the aircraft starts from rest", "75² = 0² + (2 × 3.8 × s)", "s = 75² ÷ (2 × 3.8)", "s = 5625 ÷ 7.6", "s = 740 m"]},
     {"swap": [["take-off speed of 75 m/s", "take-off speed of 80 m/s"]], "answer": {"v": ["780"], "u": "m"},
      "ms": ["substitution into v² = u² + 2as (1)", "rearrangement (1)", "evaluation: s = 6400 / 8.2 = 780 (m) (1)"], "accepted": ["780", "780.4878", "1561 = 2 marks"],
-     "er_comment": "Given formula used correctly and most completed it; common mistake was forgetting to square 80; the time route without average speed scored only 2.",
+     "er_hide": True,
      "working": ["v² = u² + 2as", "initial speed u = 0, as the aircraft starts from rest", "80² = 0² + (2 × 4.1 × s)", "s = 80² ÷ (2 × 4.1)", "s = 6400 ÷ 8.2", "s = 780 m"]}],
     lambda s: sf(s["v"] ** 2 / (2 * s["a"]), 2))
 

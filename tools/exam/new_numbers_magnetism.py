@@ -28,11 +28,11 @@ add("IG-PH-2P-1906-Q2bii", [
 add("IG-PH-2P-2001-R-Q6aii", [
     {"swap": [["| number of turns in primary coil | 2600 |", "| number of turns in primary coil | 2400 |"]], "answer": {"v": ["52800"], "u": ""},
      "ms": ["substitution e.g. 15/330 = 2400/Ns (1)", "rearrangement Ns = 2400 × 330 / 15 (1)", "evaluation 53 000, allow 52 800 (1)", "allow kV or V for voltages; -1 for POT error"],
-     "er_comment": "A small number had difficulty rearranging (typically 109 turns), but over three quarters went on to achieve full marks.",
+     "er_hide": True,
      "working": ["input voltage ÷ output voltage = turns on primary ÷ turns on secondary", "15 ÷ 330 = 2400 ÷ turns on secondary", "turns on secondary = 2400 × 330 ÷ 15", "turns on secondary = 52 800"]},
     {"swap": [["| number of turns in primary coil | 2600 |", "| number of turns in primary coil | 2800 |"]], "answer": {"v": ["61600"], "u": ""},
      "ms": ["substitution e.g. 15/330 = 2800/Ns (1)", "rearrangement Ns = 2800 × 330 / 15 (1)", "evaluation 62 000, allow 61 600 (1)", "allow kV or V for voltages; -1 for POT error"],
-     "er_comment": "A small number had difficulty rearranging (typically 127 turns), but over three quarters went on to achieve full marks.",
+     "er_hide": True,
      "working": ["input voltage ÷ output voltage = turns on primary ÷ turns on secondary", "15 ÷ 330 = 2800 ÷ turns on secondary", "turns on secondary = 2800 × 330 ÷ 15", "turns on secondary = 61 600"]}],
     lambda s: s["Np"] * 330 / 15)
 
@@ -41,12 +41,12 @@ add("IG-PH-2P-2011-Q8ci", [
     {"swap": [["| number of turns on input coil | 16 |", "| number of turns on input coil | 20 |"]], "answer": {"v": ["55"], "u": "A"},
      "ms": ["substitution into correct turns ratio equation (1)", "rearrangement to find Vs (1)", "substitution into VpIp = VsIs (ecf from incorrect Vs) (1)", "rearrangement to give Is (1)", "evaluation: 55 (A) (1)",
             "e.g. 230 / Vs = 20 / 4; Vs = 46 V; 230 x 11 = 46 x Is"], "accepted": [],
-     "er_comment": "Another challenging multi-stage calculation. A large fraction obtained Vs = 46 V but could go no further; the power equation was required and an incorrect Vs could still earn credit.",
+     "er_hide": True,
      "working": ["input voltage ÷ output voltage = turns on input coil ÷ turns on output coil", "230 ÷ output voltage = 20 ÷ 4", "output voltage = 230 × 4 ÷ 20", "output voltage = 46 V", "input voltage × input current = output voltage × output current", "230 × 11 = 46 × output current", "output current = 230 × 11 ÷ 46", "output current = 55 A"]},
     {"swap": [["| number of turns on output coil | 4 |", "| number of turns on output coil | 8 |"]], "answer": {"v": ["22"], "u": "A"},
      "ms": ["substitution into correct turns ratio equation (1)", "rearrangement to find Vs (1)", "substitution into VpIp = VsIs (ecf from incorrect Vs) (1)", "rearrangement to give Is (1)", "evaluation: 22 (A) (1)",
             "e.g. 230 / Vs = 16 / 8; Vs = 115 V; 230 x 11 = 115 x Is"], "accepted": [],
-     "er_comment": "Another challenging multi-stage calculation. A large fraction obtained Vs = 115 V but could go no further; the power equation was required and an incorrect Vs could still earn credit.",
+     "er_hide": True,
      "working": ["input voltage ÷ output voltage = turns on input coil ÷ turns on output coil", "230 ÷ output voltage = 16 ÷ 8", "output voltage = 230 × 8 ÷ 16", "output voltage = 115 V", "input voltage × input current = output voltage × output current", "230 × 11 = 115 × output current", "output current = 230 × 11 ÷ 115", "output current = 22 A"]}],
     lambda s: 230 * 11 / (230 * s["Ns"] / s["Np"]))
 

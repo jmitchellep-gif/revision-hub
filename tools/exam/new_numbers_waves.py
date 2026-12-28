@@ -154,12 +154,12 @@ add("IG-PH-1P-2411-Q8c", [
     {"swap": [["$5.4 \\times 10^{-7}$ m", "$6.4 \\times 10^{-7}$ m"]], "answer": {"v": ["4.7e14"], "u": "Hz"},
      "ms": ["substitution into speed = frequency x wavelength, e.g. 3.0e8 = frequency x 6.4e-7 (1)", "rearrangement, frequency = 3.0e8 / 6.4e-7 (1)", "evaluation, 4.7e14 Hz (allow 5e14, 4.68...e14; reject 4.6e14); -1 for POT error (1)", "if no other marks scored, allow selection of correct formula for 1 mark"],
      "accepted": ["5 x 10^14 Hz", "4.68 x 10^14 Hz"],
-     "er_comment": "Answered to a high standard; more than half scored full marks. Marks lost for rounding to 4.6e14 or power of ten errors from using the calculator incorrectly with standard form.",
+     "er_hide": True,
      "working": ["wave speed = frequency × wavelength", "3.0 × 10⁸ = frequency × 6.4 × 10⁻⁷", "frequency = 3.0 × 10⁸ ÷ (6.4 × 10⁻⁷)", "frequency = 4.7 × 10¹⁴ Hz"]},
     {"swap": [["$5.4 \\times 10^{-7}$ m", "$5.1 \\times 10^{-7}$ m"]], "answer": {"v": ["5.9e14"], "u": "Hz"},
      "ms": ["substitution into speed = frequency x wavelength, e.g. 3.0e8 = frequency x 5.1e-7 (1)", "rearrangement, frequency = 3.0e8 / 5.1e-7 (1)", "evaluation, 5.9e14 Hz (allow 6e14, 5.88...e14; reject 5.8e14); -1 for POT error (1)", "if no other marks scored, allow selection of correct formula for 1 mark"],
      "accepted": ["6 x 10^14 Hz", "5.88 x 10^14 Hz"],
-     "er_comment": "Answered to a high standard; more than half scored full marks. Marks lost for rounding to 5.8e14 or power of ten errors from using the calculator incorrectly with standard form.",
+     "er_hide": True,
      "working": ["wave speed = frequency × wavelength", "3.0 × 10⁸ = frequency × 5.1 × 10⁻⁷", "frequency = 3.0 × 10⁸ ÷ (5.1 × 10⁻⁷)", "frequency = 5.9 × 10¹⁴ Hz"]}],
     lambda s: sf(3.0e8 / s["l"], 2))
 

@@ -26,5 +26,5 @@ for f in sorted(glob.glob(ROOT + "/data/exam/new-numbers/*.json")):
             nums = set(re.findall(r"\d+(?:\.\d+)?", " ".join(olds)))
             has = lambda txt: any(re.search(r"(?<![\d.])%s(?![\d.])" % re.escape(x), txt) for x in nums)
             if re.search(r"\d", " | ".join(p.get("accepted", []))) and "accepted" not in v: print("NUMBERS IN accepted, give the version its own", pid, k + 1); bad += 1
-            if has((p.get("er") or {}).get("comment", "")) and "er_comment" not in v: print("OLD NUMBER IN er comment", pid, k + 1); bad += 1
+            if has((p.get("er") or {}).get("comment", "")) and not v.get("er_hide"): print("OLD NUMBER IN er comment", pid, k + 1); bad += 1
 print(n, "versions checked,", bad, "problems"); sys.exit(1 if bad else 0)

@@ -18,12 +18,12 @@ def sf(x, n):
 add("IG-PH-1P-2101-R-Q3c", [
     {"swap": [["orbit of the star in 35 days", "orbit of the star in 40 days"]], "answer": {"v": ["270000"], "u": "m/s"},
      "ms": ["substitution into given formula (1)", "conversion of 40 days into seconds (1)", "evaluation (1)", "e.g. v = 2 x pi x 1.5 x 10^11 / (40 x 24 x 60 x 60) = 270 000 m/s (272 707.6...)"],
-     "er_comment": "Candidates used the supplied formula well; the only obstacle to a complete solution was converting 40 days into seconds.",
+     "er_hide": True,
      "accepted": ["2.35... x 10^10 if unit changed to m/day (full credit)", "2.35... x 10^10 for no/incorrect conversion scores 2"],
      "working": ["orbital speed = 2 × π × orbital radius ÷ time period", "time period = 40 × 24 × 60 × 60", "time period = 3 456 000 s", "orbital speed = 2 × π × 1.5 × 10¹¹ ÷ 3 456 000", "orbital speed = 270 000 m/s"]},
     {"swap": [["orbit of the star in 35 days", "orbit of the star in 30 days"]], "answer": {"v": ["360000"], "u": "m/s"},
      "ms": ["substitution into given formula (1)", "conversion of 30 days into seconds (1)", "evaluation (1)", "e.g. v = 2 x pi x 1.5 x 10^11 / (30 x 24 x 60 x 60) = 360 000 m/s (363 610.2...)"],
-     "er_comment": "Candidates used the supplied formula well; the only obstacle to a complete solution was converting 30 days into seconds.",
+     "er_hide": True,
      "accepted": ["3.14... x 10^10 if unit changed to m/day (full credit)", "3.14... x 10^10 for no/incorrect conversion scores 2"],
      "working": ["orbital speed = 2 × π × orbital radius ÷ time period", "time period = 30 × 24 × 60 × 60", "time period = 2 592 000 s", "orbital speed = 2 × π × 1.5 × 10¹¹ ÷ 2 592 000", "orbital speed = 360 000 m/s"]}],
     lambda s: sf(2 * pi * 1.5e11 / (s["d"] * 86400), 2))
@@ -73,12 +73,12 @@ add("IG-PH-2P-2101-R-Q6b", [
     {"swap": [["measured as 683 nm", "measured as 692 nm"]], "answer": {"v": ["4.3e7"], "u": "m/s"},
      "ms": ["change in wavelength = 87 (nm) (1)", "substitution (1)", "rearrangement (1)", "evaluation: v = 3.0 × 10^8 × 87/605 = 4.3 × 10^7 (m/s) (1)"],
      "accepted": ["4.31 × 10^7", "-1 for power-of-ten error", "incorrect source wavelength gives 3.8 × 10^7 = 3 marks"],
-     "er_comment": "Students using the formula from the front page usually scored at least three marks; several used 692 nm as the source wavelength and lost one mark.",
+     "er_hide": True,
      "working": ["change in wavelength = 692 − 605", "change in wavelength = 87 nm", "change in wavelength ÷ reference wavelength = speed of galaxy ÷ speed of light", "87 ÷ 605 = speed ÷ (3.0 × 10⁸)", "speed = 3.0 × 10⁸ × 87 ÷ 605", "speed = 4.3 × 10⁷ m/s"]},
     {"swap": [["measured as 683 nm", "measured as 664 nm"]], "answer": {"v": ["2.9e7"], "u": "m/s"},
      "ms": ["change in wavelength = 59 (nm) (1)", "substitution (1)", "rearrangement (1)", "evaluation: v = 3.0 × 10^8 × 59/605 = 2.9 × 10^7 (m/s) (1)"],
      "accepted": ["2.93 × 10^7", "-1 for power-of-ten error", "incorrect source wavelength gives 2.7 × 10^7 = 3 marks"],
-     "er_comment": "Students using the formula from the front page usually scored at least three marks; several used 664 nm as the source wavelength and lost one mark.",
+     "er_hide": True,
      "working": ["change in wavelength = 664 − 605", "change in wavelength = 59 nm", "change in wavelength ÷ reference wavelength = speed of galaxy ÷ speed of light", "59 ÷ 605 = speed ÷ (3.0 × 10⁸)", "speed = 3.0 × 10⁸ × 59 ÷ 605", "speed = 2.9 × 10⁷ m/s"]}],
     lambda s: sf(3.0e8 * (s["obs"] - 605) / 605, 2))
 IN["IG-PH-2P-2101-R-Q6b"] = [{"obs": 692}, {"obs": 664}]
@@ -160,12 +160,12 @@ add("IG-PH-2P-2311-Q8b", [
     {"swap": [["from the galaxy is 561 nm", "from the galaxy is 563 nm"]], "answer": {"v": ["7.1e6"], "u": "m/s"},
      "ms": ["Difference in wavelength: 13 nm (1)", "All substitutions correct in formula, 13/550 = v / ($3.0\\times10^{8}$) (1)", "Rearrangement (1)", "Evaluation: $7.1 \\times 10^{6}$ m/s (1)"],
      "accepted": ["ecf from clear incorrect change in wavelength"],
-     "er_comment": "Very good attempts using the formula on page 2. Common misconception: using 563 nm instead of the reference wavelength 550 nm.",
+     "er_hide": True,
      "working": ["change in wavelength = 563 − 550", "change in wavelength = 13 nm", "change in wavelength ÷ reference wavelength = velocity ÷ speed of light", "13 ÷ 550 = velocity ÷ (3.0 × 10⁸)", "velocity = 13 × 3.0 × 10⁸ ÷ 550", "velocity = 7.1 × 10⁶ m/s"]},
     {"swap": [["from the galaxy is 561 nm", "from the galaxy is 558 nm"]], "answer": {"v": ["4.4e6"], "u": "m/s"},
      "ms": ["Difference in wavelength: 8 nm (1)", "All substitutions correct in formula, 8/550 = v / ($3.0\\times10^{8}$) (1)", "Rearrangement (1)", "Evaluation: $4.4 \\times 10^{6}$ m/s (1)"],
      "accepted": ["ecf from clear incorrect change in wavelength"],
-     "er_comment": "Very good attempts using the formula on page 2. Common misconception: using 558 nm instead of the reference wavelength 550 nm.",
+     "er_hide": True,
      "working": ["change in wavelength = 558 − 550", "change in wavelength = 8 nm", "change in wavelength ÷ reference wavelength = velocity ÷ speed of light", "8 ÷ 550 = velocity ÷ (3.0 × 10⁸)", "velocity = 8 × 3.0 × 10⁸ ÷ 550", "velocity = 4.4 × 10⁶ m/s"]}],
     lambda s: sf((s["obs"] - 550) / 550 * 3.0e8, 2))
 IN["IG-PH-2P-2311-Q8b"] = [{"obs": 563}, {"obs": 558}]

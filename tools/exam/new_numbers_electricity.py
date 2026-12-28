@@ -106,12 +106,12 @@ add("IG-PH-1P-2311-Q4di", [
     {"swap": [["transfers 120 J of energy", "transfers 150 J of energy"]], "answer": {"v": ["0.19"], "u": "A"},
      "ms": ["substitution into E = I x V x t (allow if 1.5 V used; allow P = VI and P = E/t) (1)", "rearrangement (1)", "evaluation (1)",
             "e.g. 150 = current x (3 x) 1.5 x 3.0 (x 60); current = 0.19 A (allow 0.185...)", "33.3..., 11.1..., 0.555... = 2 marks"], "accepted": [],
-     "er_comment": "Generally answered well; most scored at least 2 marks. Common answer 0.56 A from not appreciating that there were 3 cells.",
+     "er_hide": True,
      "working": ["voltage of battery = 3 × 1.5 V", "voltage of battery = 4.5 V", "time = 3.0 × 60 s", "time = 180 s", "energy transferred = current × voltage × time", "150 = current × 4.5 × 180", "current = 150 ÷ (4.5 × 180)", "current = 0.19 A"]},
     {"swap": [["transfers 120 J of energy", "transfers 100 J of energy"]], "answer": {"v": ["0.12"], "u": "A"},
      "ms": ["substitution into E = I x V x t (allow if 1.5 V used; allow P = VI and P = E/t) (1)", "rearrangement (1)", "evaluation (1)",
             "e.g. 100 = current x (3 x) 1.5 x 3.0 (x 60); current = 0.12 A (allow 0.123...)", "22.2..., 7.40..., 0.370... = 2 marks"], "accepted": [],
-     "er_comment": "Generally answered well; most scored at least 2 marks. Common answer 0.37 A from not appreciating that there were 3 cells.",
+     "er_hide": True,
      "working": ["voltage of battery = 3 × 1.5 V", "voltage of battery = 4.5 V", "time = 3.0 × 60 s", "time = 180 s", "energy transferred = current × voltage × time", "100 = current × 4.5 × 180", "current = 100 ÷ (4.5 × 180)", "current = 0.12 A"]}],
     lambda s: sf(s["E"] / (3 * 1.5 * 3.0 * 60)))
 
@@ -140,12 +140,12 @@ add("IG-PH-1P-2406-Q11bi", [
     {"swap": [["$3.8 \\times 10^{3}$ C", "$4.6 \\times 10^{3}$ C"]], "answer": {"v": ["32"], "u": "minutes"},
      "ms": ["substitution OR rearrangement (1)", "evaluation in seconds: 1900 s (1)", "conversion to minutes: 32 minutes (1)", "e.g. 4.6 x 10^3 = 2.4 x t OR t = Q/I"],
      "accepted": ["1920, 1917 s", "31 to 32 minutes", "last mark independent, ecf"],
-     "er_comment": "Most scored 2 or 3 marking points. Weaker candidates could not rearrange and gave the reciprocal, and tended to miss the seconds to minutes conversion.",
+     "er_hide": True,
      "working": ["charge = current × time", "4.6 × 10³ = 2.4 × time", "time = 4.6 × 10³ ÷ 2.4", "time = 1917 s", "time = 1917 ÷ 60 minutes", "time = 32 minutes"]},
     {"swap": [["$3.8 \\times 10^{3}$ C", "$3.1 \\times 10^{3}$ C"]], "answer": {"v": ["22"], "u": "minutes"},
      "ms": ["substitution OR rearrangement (1)", "evaluation in seconds: 1300 s (1)", "conversion to minutes: 22 minutes (1)", "e.g. 3.1 x 10^3 = 2.4 x t OR t = Q/I"],
      "accepted": ["1290, 1292 s", "21 to 22 minutes", "last mark independent, ecf"],
-     "er_comment": "Most scored 2 or 3 marking points. Weaker candidates could not rearrange and gave the reciprocal, and tended to miss the seconds to minutes conversion.",
+     "er_hide": True,
      "working": ["charge = current × time", "3.1 × 10³ = 2.4 × time", "time = 3.1 × 10³ ÷ 2.4", "time = 1292 s", "time = 1292 ÷ 60 minutes", "time = 22 minutes"]}],
     lambda s: round(s["Q"] / 2.4 / 60))
 
@@ -163,11 +163,11 @@ add("IG-PH-1P-2411-Q3bii", [
 add("IG-PH-1P-2506-Q11aii", [
     {"swap": [["gains $1.0 \\times 10^{-16}$ J", "gains $1.1 \\times 10^{-16}$ J"], ["about 600 V", "about 700 V"]], "answer": {"v": ["687.5"], "u": "V"},
      "ms": ["substitution into E = Q x V, e.g. 1.1e-16 = 1.6e-19 x V (1)", "rearrangement V = 1.1e-16 / 1.6e-19 (1)", "evaluation to at least 2 s.f., V = 690 (V) (687.5) (1)"],
-     "er_comment": "Well answered with occasional power-of-ten errors; weaker candidates mishandled division in standard form. Evaluate to more significant figures than the 700 V given.",
+     "er_hide": True,
      "working": ["energy transferred = charge × voltage", "1.1 × 10⁻¹⁶ = 1.6 × 10⁻¹⁹ × voltage", "voltage = 1.1 × 10⁻¹⁶ ÷ (1.6 × 10⁻¹⁹)", "voltage = 687.5 V"]},
     {"swap": [["gains $1.0 \\times 10^{-16}$ J", "gains $1.4 \\times 10^{-16}$ J"], ["about 600 V", "about 900 V"]], "answer": {"v": ["875"], "u": "V"},
      "ms": ["substitution into E = Q x V, e.g. 1.4e-16 = 1.6e-19 x V (1)", "rearrangement V = 1.4e-16 / 1.6e-19 (1)", "evaluation to at least 2 s.f., V = 875 (V) (1)"],
-     "er_comment": "Well answered with occasional power-of-ten errors; weaker candidates mishandled division in standard form. Evaluate to more significant figures than the 900 V given.",
+     "er_hide": True,
      "working": ["energy transferred = charge × voltage", "1.4 × 10⁻¹⁶ = 1.6 × 10⁻¹⁹ × voltage", "voltage = 1.4 × 10⁻¹⁶ ÷ (1.6 × 10⁻¹⁹)", "voltage = 875 V"]}],
     lambda s: s["E"] / 1.6e-19)
 
@@ -238,12 +238,12 @@ add("IG-PH-2P-2206-Q3bii", [
     {"swap": CHARGER[0], "answer": {"v": ["117", "120"], "u": "minutes"},
      "ms": ["substitution of 1.5 A for current (1)", "correct evaluation in seconds (1)", "evaluation in minutes (1), marked independently", "e.g. 10500 = 1.5 x t; t = 7000 s = 120 minutes (117 or 116.67 allowed; 116 gets 2 marks only)"],
      "accepted": ["117", "116.67", "fractional minutes e.g. 116 2/3", "116:40"],
-     "er_comment": "Candidates needed the output current (1.5 A), not the input current; the seconds to minutes conversion was unusual yet most did it correctly.",
+     "er_hide": True,
      "working": ["charge = current × time", "10 500 = 1.5 × time", "time = 10 500 ÷ 1.5", "time = 7000 s", "time = 7000 ÷ 60 minutes", "time = 117 minutes"]},
     {"swap": CHARGER[1], "answer": {"v": ["135", "130"], "u": "minutes"},
      "ms": ["substitution of 1.3 A for current (1)", "correct evaluation in seconds (1)", "evaluation in minutes (1), marked independently", "e.g. 10500 = 1.3 x t; t = 8077 s = 130 minutes (135 or 134.62 allowed; 134 gets 2 marks only)"],
      "accepted": ["135", "134.62", "fractional minutes e.g. 134 8/13", "134:37"],
-     "er_comment": "Candidates needed the output current (1.3 A), not the input current; the seconds to minutes conversion was unusual yet most did it correctly.",
+     "er_hide": True,
      "working": ["charge = current × time", "10 500 = 1.3 × time", "time = 10 500 ÷ 1.3", "time = 8077 s", "time = 8077 ÷ 60 minutes", "time = 135 minutes"]}],
     lambda s: 10500 / s["I"] / 60)
 

@@ -12,12 +12,13 @@ different numbers. Small changes only, nothing that changes the meaning, and onl
     "ms":       ["full mark scheme lines for these numbers"],
     "working":  ["formula", "substitute", "rearrange", "answer with unit"],
     "accepted": [...],                    replaces the part's "accepted" list (present whenever that list holds a number)
-    "er_comment": "...",                  replaces er.comment where the examiners quote a changed number (the same mistake, recalculated)
+    "er_hide": true,                      the examiners' comment quotes a number that changed: don't show it on this version
     "rejected": [...]                     optional: replaces the part's "rejected" list
 } ] } }
 ```
 
-On a new-number version the page uses the version's own accepted, rejected and er_comment. Where a version has no
+On a new-number version the page uses the version's own accepted and rejected, and hides the examiners' comment where er_hide is set
+(it reports what real students did on the original numbers, so it is never reworded). Where a version has no
 "rejected", the part's rejected list is not shown (it may quote the old numbers); the same for er.errors lines
 that hold a number. Parts listed together in a generator (shared stem numbers) use the same version number.
 

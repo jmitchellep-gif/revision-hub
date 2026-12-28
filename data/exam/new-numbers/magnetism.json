@@ -82,7 +82,7 @@
      "evaluation 53 000, allow 52 800 (1)",
      "allow kV or V for voltages; -1 for POT error"
     ],
-    "er_comment": "A small number had difficulty rearranging (typically 109 turns), but over three quarters went on to achieve full marks.",
+    "er_hide": true,
     "working": [
      "input voltage ÷ output voltage = turns on primary ÷ turns on secondary",
      "15 ÷ 330 = 2400 ÷ turns on secondary",
@@ -109,7 +109,7 @@
      "evaluation 62 000, allow 61 600 (1)",
      "allow kV or V for voltages; -1 for POT error"
     ],
-    "er_comment": "A small number had difficulty rearranging (typically 127 turns), but over three quarters went on to achieve full marks.",
+    "er_hide": true,
     "working": [
      "input voltage ÷ output voltage = turns on primary ÷ turns on secondary",
      "15 ÷ 330 = 2800 ÷ turns on secondary",
@@ -143,7 +143,7 @@
      "e.g. 230 / Vs = 20 / 4; Vs = 46 V; 230 x 11 = 46 x Is"
     ],
     "accepted": [],
-    "er_comment": "Another challenging multi-stage calculation. A large fraction obtained Vs = 46 V but could go no further; the power equation was required and an incorrect Vs could still earn credit.",
+    "er_hide": true,
     "working": [
      "input voltage ÷ output voltage = turns on input coil ÷ turns on output coil",
      "230 ÷ output voltage = 20 ÷ 4",
@@ -177,7 +177,7 @@
      "e.g. 230 / Vs = 16 / 8; Vs = 115 V; 230 x 11 = 115 x Is"
     ],
     "accepted": [],
-    "er_comment": "Another challenging multi-stage calculation. A large fraction obtained Vs = 115 V but could go no further; the power equation was required and an incorrect Vs could still earn credit.",
+    "er_hide": true,
     "working": [
      "input voltage ÷ output voltage = turns on input coil ÷ turns on output coil",
      "230 ÷ output voltage = 16 ÷ 8",

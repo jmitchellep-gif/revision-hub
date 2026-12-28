@@ -85,11 +85,11 @@ add("IG-PH-1P-2506-Q9ci", [
 add("IG-PH-1P-2506-Q9cii", [
     {"swap": [["count rate is 840 counts per second", "count rate is 920 counts per second"]], "answer": {"v": ["18400"], "u": "Bq"},
      "ms": ["correct use of 5%, e.g. activity = 920 / 0.05 (1)", "evaluation 18 400 (1840 or 184 scores this mark as a POT error) (1)", "unit becquerels (allow Bq; condone bq, BQ) (independent mark) (1)"],
-     "er_comment": "Many calculated 5% of 920, suggesting the question was not understood. Others used counts per second instead of becquerels.",
+     "er_hide": True,
      "working": ["activity = 920 ÷ 0.05", "activity = 18 400 Bq"]},
     {"swap": [["count rate is 840 counts per second", "count rate is 760 counts per second"]], "answer": {"v": ["15200"], "u": "Bq"},
      "ms": ["correct use of 5%, e.g. activity = 760 / 0.05 (1)", "evaluation 15 200 (1520 or 152 scores this mark as a POT error) (1)", "unit becquerels (allow Bq; condone bq, BQ) (independent mark) (1)"],
-     "er_comment": "Many calculated 5% of 760, suggesting the question was not understood. Others used counts per second instead of becquerels.",
+     "er_hide": True,
      "working": ["activity = 760 ÷ 0.05", "activity = 15 200 Bq"]}],
     lambda s: s["start"] / 0.05)
 
