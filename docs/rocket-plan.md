@@ -16,6 +16,11 @@ Plan for John: [Rocket launch plan](https://claude.ai/artifact/81JyhWY47bJza2yD9
 - John (29 Dec): 1 to 11 stars fall back, each landing further round the planet (42 km at 1, 13,436 km at 11); 12 coasts up and relights to reach orbit (219 by 638 km); 13 and 14 relight at the lowest point, along the direction of travel, into longer ellipses (out to about 7,800 and 12,400 km); 15 relights and escapes.
 - Simplified at 15: by our figures a full ship can't escape even with no cargo (about 3.1 of the 3.2 km/s needed), so that relight is given enough push, and one line says the real Starship is planned to refuel in orbit before deep-space trips.
 - Look: 2D side-on, zooming out from the pad to the whole Earth, dotted ship path, dashed booster path, hot staging, booster caught. ChatGPT designs the pictures and readout.
+- John (29 Dec): keep the real launch: water deluge steam at lift-off, the booster caught by the tower, engines shown lit as in the broadcasts (launch, boostback, landing), a speed and height dial per stage with the speeds for orbit and escape marked. Ours: those marks are worked out at the present height, so they move as it climbs. Engine counts: booster 33 at lift-off, centre 3 through hot staging, 13 boostback, 13 then 3 to land; ship 9 to climb, 6 vacuum engines for relights (ours, from the approved 9-engine model).
+- John (29 Dec): the tower is an open steel lattice: the sky shows through it (fixed on the rocket page).
+- John (29 Dec): Skip goes straight to the ending; a flight short of escape ends on its card with the reason; the escape can be watched again from the Collection. The refuelling note is not shown (John), only recorded here.
+- Ours: the booster always keeps back enough to fly home, so it is caught at every star count.
+- Try any fuel: rocket.html?stars=N builds every part and lights N stars.
 
 ## Update 16 Dec, evening: core skills light the galaxy core; setup and first revision build the rocket (John)
 
