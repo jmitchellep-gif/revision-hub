@@ -40,7 +40,7 @@ They go in `mockups/lightkeeper/img/`.
 - **Before launch the galaxy has no colour** (John, 16 Dec). It first appears when the shutters open. So `first-star.jpg` is black and white.
 - **After "core ignites" the core stays gold.** After "every star lit" the distant galaxies stay in view.
 - **Ship pictures show** the ship and booster John approved on 25 Dec ([pictures and 3D files](2026-12-25-ship-model-corrected-claude/)). Nothing is added outside it, and there is no wood inside it. In space, only the ship is shown.
-- **"Rocket built" shows** the same pad and tower as the launch stills (job 5).
+- **"Rocket built" shows** the same pad and tower as story mode's Home (job 3) and the launch (job 5). The tower is an open metal lattice, with the sky visible through it (John, 30 Dec).
 - **The three shutters frames** are closed, half open and fully open, from one viewpoint, in the deck from job 4. The shutters part up and down. In the last, the glass is pure black, because the page puts the galaxy there. A short video is welcome instead.
 - **Any spikes on bright stars** all point the same way, in every picture.
 - **No text, numbers, logos or flags.**
