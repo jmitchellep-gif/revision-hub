@@ -132,6 +132,7 @@ Claude's strands don't work on visuals, so use these to stop an old fault coming
 | G15 | A cutaway or technical picture looks good and interesting, at the quality of a good printed book. Real, purposeful detail is welcome; AI pseudo-detail is not (invented pipes, dials or machinery). "Simple" never means flat icons. Accurate, seen from one angle, with the right number of each thing (the rocket cutaway) | 29 Dec |
 | G16 | Review a picture from ChatGPT strictly, at its real size on the page, before John sees it. Judge it by its purpose first: does it do its job at a glance? (the rough rocket layout, where built parts looked nearly the same as unbuilt ones). Then zoom in on every part: nothing floats, pokes through or sits off-centre (the engines, attached to nothing). Steps: `design-collaboration/README.md`, "The visual check" | 29 Dec |
 | G17 | A picture must not look AI generated: "these round edges with the bit of shadow and that kind of bit of reflection… that's what makes things look a bit AI". A definite style is fine, "as long as that style isn't AI" (the rocket master pictures) | 30 Dec |
+| G18 | Everything in a picture is seen from one viewpoint. In a side-on cutaway every part is side-on: no lens front, floor or top showing (the rocket's telescope: "I can kind of see the front lens, and yet it's a side-on image") | 30 Dec |
 
 ## How we work
 

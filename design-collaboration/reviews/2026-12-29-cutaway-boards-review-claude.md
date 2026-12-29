@@ -24,15 +24,33 @@ In John's words:
 - **Built and not built match** in position and outline, because one covers the other on the page.
 - **Every tank can be seen to fill.** John, 30 Dec: "we do want to be able to visually show the fuel loading in the rocket as well... the LOX and the methane tanks, we need to be able to fill up." That means all four: methane and liquid oxygen, in both the ship and the booster. They are drawn empty, and the website adds the rising fuel. A student must be able to read the fuel level clearly, and any pipes must still make sense once there is fuel around them.
 - **It works small:** the hull is about 200 px wide on the page.
-- **Straight side-on.** No people, words, logos or wood.
+- **Everything is seen from exactly the same side-on view** (John, 30 Dec): every part, not just the hull. No people, words, logos or wood.
 
 ## The new style, on the telescope deck
 
-**This is a real style, and it doesn't look AI generated.** The telescope now looks like a real reflecting telescope, and both it and the camera stay clear at page size and in grey. Claude and a second reviewer both prefer it to the old deck. **John hasn't chosen it yet.**
+**This is a real style, and it doesn't look AI generated.** The telescope now looks like a real reflecting telescope, and both it and the camera stay clear at page size and in grey. **John likes the direction:** "I agree it's a better version. It's got its own style."
 
-What worries us:
+**But he wants you to take it further** (30 Dec): "I'd like it to lean into the style more. This still looks a little bit generic. I'd like a real style that it can create, and then we can kind of use that same style when we are doing other artifacts and etc. later on."
 
-- **It's close to clip art.** It's clean and well made, but not yet a picture you'd stop to look at. John has turned down icons before.
+So this is bigger than one rocket. You're creating the style for Cosmos, and it's yours to invent. A student should be able to see one picture and know it belongs here.
+
+**The one thing he doesn't like is the perspective:** "the perspective on that telescope still way out. Like, I can kind of see the front lens, and yet it's a side-on image". "We've got to be really careful with that."
+
+And: "it has to always check perspective on everything it makes."
+
+Claude checked everything else for the same fault. This is evidence, not a list of fixes, in this sample and in the refined master:
+
+- **Telescope and camera:** we see into the front of both lenses.
+- **The telescope deck:** we see the floor, the side walls and the tops of both stands, as if looking into a box.
+- **Seats:** we look down on the cushions.
+- **Tanks:** the weld lines curve, as if seen from above or below.
+- **Bottom of the booster:** we see the tops of the curved plates and collars.
+- **Hot-staging ring:** its top edge curves too.
+- **Right already:** the engine bells and the grid fins. The window and shutters are on the side facing us, so seeing them face-on is right.
+
+What else worries us:
+
+- **It's close to clip art,** which fits what John says about it looking generic.
 - **The rest of the rocket is a harder test.** The hull and the empty tanks are big, plain surfaces. We can't tell yet whether they would look rich or cartoonish.
 - **Some detail has no job:** the dashes and nested rectangles on the housings and shelf, and cable clips fixed to nothing.
 - **The shielding is one tile repeated,** so it looks like a pattern.
@@ -66,4 +84,4 @@ Claude sees it too, and more of it in this version. Nearly every surface has the
 
 ## What happens next
 
-John chooses the style. Please wait for him before drawing any more. Tell us where you disagree.
+Take the style as far as you want to, and show it on one section of the ship with the hull, an empty tank and the engines. Then stop for John. Nothing else is drawn in this style until he approves it. Tell us where you disagree.
