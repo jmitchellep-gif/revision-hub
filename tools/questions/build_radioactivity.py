@@ -856,6 +856,9 @@ for it in items:
             if isinstance(a, float) and a.is_integer():
                 vv["answer"] = int(a)
 
+# Typed-answer fixes from the fresh blind check (29 Dec): last, so they see every other change.
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "radioactivity_typed_fixes.py"), encoding="utf-8").read())
+
 # S54 (Detection and background radiation) joined S52 (John, 23 Dec). Its questions keep their S54- ids, because students' saved results use them.
 for it in items:
     if it["star"] == "S54":

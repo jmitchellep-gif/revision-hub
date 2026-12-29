@@ -325,7 +325,9 @@
     "a.c. supply",
     "ac supply",
     "alternating current supply",
-    "alternating supply"
+    "alternating supply",
+    "mains alternating current",
+    "mains ac"
    ],
    "reject": [
     "alternative current",
@@ -356,7 +358,10 @@
      "230 V a.c.",
      "230 V AC",
      "AC mains",
-     "a.c. supply"
+     "a.c. supply",
+     "mains alternating current",
+     "mains ac",
+     "mains a.c."
     ],
     "wrong": [
      "alternative current",
@@ -3298,17 +3303,12 @@
     "charge",
     "charges",
     "electric charge",
-    "coulomb",
-    "coulombs",
     "coulomb of charge",
     "charge passed",
     "unit of charge",
     "quantity of charge",
     "amount of charge",
-    "coulomb (c)",
-    "electric charge passed",
-    "coulombs passed",
-    "coulomb passed"
+    "electric charge passed"
    ],
    "reject": [
     "time",
@@ -3322,21 +3322,23 @@
     "joule",
     "energy",
     "amp",
-    "ampere"
+    "ampere",
+    "coulomb",
+    "coulombs",
+    "coulomb passed",
+    "coulombs passed",
+    "coulomb (c)"
    ],
    "tests": {
     "right": [
      "charge",
      "Charge",
-     "coulomb",
      "chrage",
      "electric charge",
      "charge passed",
      "unit of charge",
      "quantity of charge",
-     "amount of charge",
-     "coulombs passed",
-     "coulomb passed"
+     "amount of charge"
     ],
     "wrong": [
      "time",
@@ -3344,7 +3346,12 @@
      "electron",
      "electrons",
      "second",
-     "energy"
+     "energy",
+     "coulomb",
+     "coulombs",
+     "coulomb passed",
+     "coulombs passed",
+     "coulomb (c)"
     ]
    },
    "feedback": "Voltage is the energy transferred per unit charge: per coulomb. That is why 1 V = 1 J/C.",
@@ -3364,7 +3371,8 @@
     "joule": "The joule is the unit of energy. Voltage is energy per unit charge.",
     "energy": "Energy is already in the sentence. Voltage is energy per unit charge.",
     "amp": "Voltage is per unit of charge (per coulomb), not per amp.",
-    "ampere": "Voltage is per unit of charge (per coulomb), not per ampere."
+    "ampere": "Voltage is per unit of charge (per coulomb), not per ampere.",
+    "coulomb": "The coulomb is the unit. The definition needs the quantity: charge."
    },
    "not_with": [
     "S14-01",
@@ -10224,7 +10232,14 @@
     "the resistance does not change as the voltage changes",
     "it does not change with voltage",
     "does not change with the voltage",
-    "it does not change when the voltage changes"
+    "it does not change when the voltage changes",
+    "does not vary",
+    "doesnt vary",
+    "it does not vary",
+    "it doesnt vary",
+    "it never changes",
+    "the resistance does not change with voltage",
+    "does not change with voltage"
    ],
    "reject": [
     "increases",
@@ -10249,7 +10264,10 @@
     "it goes up by the same amount",
     "it increases at the same rate",
     "the current stays the same",
-    "current stays the same"
+    "current stays the same",
+    "the current is constant",
+    "current is constant",
+    "current stays constant"
    ],
    "tests": {
     "right": [
@@ -10280,7 +10298,15 @@
      "the resistance does not change as the voltage changes",
      "it doesn't change when the voltage changes",
      "it's constant because V/I is the same",
-     "constant, the current is proportional to the voltage"
+     "constant, the current is proportional to the voltage",
+     "does not vary",
+     "doesnt vary",
+     "it does not vary",
+     "it doesnt vary",
+     "it never changes",
+     "the resistance does not change with voltage",
+     "does not change with voltage",
+     "it does not change with voltage"
     ],
     "wrong": [
      "increases",
@@ -10303,7 +10329,12 @@
      "it is never constant",
      "it gets steadily bigger at a constant speed",
      "the current stays the same",
-     "it keeps increasing at a constant speed"
+     "it keeps increasing at a constant speed",
+     "constant increase",
+     "steady increase",
+     "the current is constant",
+     "current is constant",
+     "current stays constant"
     ]
    },
    "feedback": "A straight line through the origin means V ÷ I is the same at every non-zero voltage: the resistance is constant.",
@@ -10376,7 +10407,9 @@
     "never",
     "bigger",
     "increasing",
-    "speed"
+    "speed",
+    "increase",
+    "steady increase"
    ],
    "use": [
     "check",
@@ -19413,7 +19446,11 @@
     "equal even if the resistances differ",
     "the same regardless of resistance",
     "same voltage even with different resistances",
-    "equal but the currents may differ"
+    "equal but the currents may differ",
+    "the voltage is the same but the current is split",
+    "same voltage but the current splits",
+    "there is no difference",
+    "no difference"
    ],
    "reject": [
     "shared",
@@ -19465,7 +19502,11 @@
      "equal but the currents may differ",
      "both have the battery voltage",
      "each has the full supply voltage",
-     "both get the full voltage"
+     "both get the full voltage",
+     "the voltage is the same but the current is split",
+     "same voltage but the current splits",
+     "there is no difference",
+     "no difference"
     ],
     "wrong": [
      "shared",
@@ -19491,7 +19532,9 @@
      "same resistance",
      "same power",
      "both get a quarter of the supply voltage",
-     "same voltage, different currents"
+     "same voltage, different currents",
+     "the supply voltage is divided between both",
+     "both have a fraction of the battery voltage"
     ]
    },
    "feedback": "Components in parallel always have the same voltage across them. In series the voltage is shared; in parallel it isn't.",
@@ -19578,7 +19621,11 @@
     "resistances",
     "power",
     "quarter",
-    "third"
+    "third",
+    "divided",
+    "divide",
+    "fraction",
+    "between"
    ],
    "model": "They are the same",
    "use": [
@@ -27851,7 +27898,11 @@
     "it lost electrons not gained them",
     "it lost some of its electrons to the silk",
     "it lost electrons so it is positive",
-    "lost some electrons to the silk"
+    "lost some electrons to the silk",
+    "it lost electrons to the silk cloth",
+    "lost electrons to the silk cloth",
+    "the rod lost electrons to the silk cloth",
+    "it lost electrons to the cloth"
    ],
    "reject": [
     "gained",
@@ -27883,7 +27934,11 @@
      "lost negative charge",
      "It lost some of its electrons to the silk.",
      "lost, not gained",
-     "it lost electrons, so it is positive"
+     "it lost electrons, so it is positive",
+     "it lost electrons to the silk cloth",
+     "lost electrons to the silk cloth",
+     "the rod lost electrons to the silk cloth",
+     "it lost electrons to the cloth"
     ],
     "wrong": [
      "gained",
@@ -28606,7 +28661,10 @@
     "swing away from each other",
     "push one another apart",
     "repel not attract",
-    "they repel not attract"
+    "they repel not attract",
+    "they repel and move in opposite directions",
+    "repel and move in opposite directions",
+    "they repel and move apart"
    ],
    "reject": [
     "attract",
@@ -28636,7 +28694,10 @@
      "they repel because like charges repel",
      "they repel each other",
      "they repel, not attract",
-     "spread out"
+     "spread out",
+     "they repel and move in opposite directions",
+     "repel and move in opposite directions",
+     "they repel and move apart"
     ],
     "wrong": [
      "attract",
@@ -31112,7 +31173,11 @@
     "connecting to earth",
     "being earthed",
     "it is earthed",
-    "making it earthed"
+    "making it earthed",
+    "earthing it with a wire",
+    "earthing with a wire",
+    "earthing it with a metal wire",
+    "earthing the lorry with a wire"
    ],
    "reject": [
     "insulating",
@@ -31130,7 +31195,11 @@
     "earthing wire",
     "earth lead",
     "earth strap",
-    "earthing strap"
+    "earthing strap",
+    "connected to the ground",
+    "connecting it to the ground",
+    "connected to ground",
+    "connecting to the ground"
    ],
    "tests": {
     "right": [
@@ -31141,7 +31210,11 @@
      "grounding",
      "earthing it",
      "it is earthed",
-     "earth"
+     "earth",
+     "earthing it with a wire",
+     "earthing with a wire",
+     "earthing it with a metal wire",
+     "earthing the lorry with a wire"
     ],
     "wrong": [
      "insulating",
@@ -31152,7 +31225,11 @@
      "conducting",
      "bonding",
      "earth wire",
-     "earthing strap"
+     "earthing strap",
+     "connected to the ground",
+     "connecting it to the ground",
+     "connected to ground",
+     "connecting to the ground"
     ]
    },
    "feedback": "Connecting an object to the ground with a conductor is called earthing. Charge flows to or from the earth, so it can't build up and make a spark.",
@@ -31176,7 +31253,8 @@
     "discharging": "That's what it does. The name for connecting it to the ground is earthing.",
     "neutralising": "That's what it does. The name for connecting it to the ground is earthing.",
     "conducting": "The wire conducts, but the name for connecting the lorry to the ground is earthing.",
-    "static": "Static is the charge itself. Connecting the lorry to the ground is earthing."
+    "static": "Static is the charge itself. Connecting the lorry to the ground is earthing.",
+    "connected to the ground": "That repeats the question. The name for it is earthing."
    },
    "not_with": [
     "S21-04",
@@ -31640,7 +31718,14 @@
     "aviation fuel vapour",
     "jet fuel vapour",
     "kerosene vapour",
-    "fuel vapour and air mixture"
+    "fuel vapour and air mixture",
+    "petrol fumes",
+    "kerosene fumes",
+    "flammable vapour",
+    "flammable vapor",
+    "flammable fumes",
+    "the flammable vapour",
+    "fuel vapour in the air"
    ],
    "reject": [
     "the pilot",
@@ -31670,7 +31755,14 @@
      "the fuel fumes",
      "jet fuel",
      "the fuel vapour in the air",
-     "kerosine"
+     "kerosine",
+     "petrol fumes",
+     "kerosene fumes",
+     "flammable vapour",
+     "flammable vapor",
+     "flammable fumes",
+     "the flammable vapour",
+     "fuel vapour in the air"
     ],
     "wrong": [
      "the pilot",

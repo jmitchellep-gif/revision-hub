@@ -298,12 +298,12 @@ numeric("S40-27", "P5.7", 2, "Astronauts on {place} store water in a tank inside
 
 spot("S40-28", "P5.7", 2, "A pressure sensor on the floor of the deep end of a swimming pool reads 130 kPa. Atmospheric pressure = 100 kPa. "
      "Density of the water = 1000 kg/m³. g = 10 N/kg. A student calculates the depth of the water.",
-     ["p = 130 × 1000", "= 130 000 Pa", "p = h × ρ × g", "130 000 = h × 1000 × 10", "h = 130 000 ÷ (1000 × 10)", "h = 13 m"], 0,
-     [o("p = (130 − 100) × 1000", True),
-      o("p = (130 + 100) × 1000", why="The sensor's 130 kPa already includes the air pressing on the water. Take the 100 kPa away to leave the pressure due to the water."),
-      o("p = (130 − 100) × 100", why="Taking away the 100 kPa is right, but 1 kPa = 1000 Pa, not 100 Pa."),
-      o("p = (130 + 100) × 100", why="Two slips: the 130 kPa already includes the air's 100 kPa, so take it away, and 1 kPa = 1000 Pa.")],
-     "The sensor reads atmospheric pressure plus the pressure due to the water. Only the water's part goes into p = h × ρ × g.\np = 130 − 100\n= 30 kPa\n= 30 000 Pa\n"
+     ["Water p = 130 × 1000", "= 130 000 Pa", "p = h × ρ × g", "130 000 = h × 1000 × 10", "h = 130 000 ÷ (1000 × 10)", "h = 13 m"], 0,
+     [o("Water p = (130 − 100) × 1000", True),
+      o("Water p = (130 + 100) × 1000", why="The sensor's 130 kPa already includes the air pressing on the water. Take the 100 kPa away to leave the pressure due to the water."),
+      o("Water p = (130 − 100) × 100", why="Taking away the 100 kPa is right, but 1 kPa = 1000 Pa, not 100 Pa."),
+      o("Water p = (130 + 100) × 100", why="Two slips: the 130 kPa already includes the air's 100 kPa, so take it away, and 1 kPa = 1000 Pa.")],
+     "The sensor reads atmospheric pressure plus the pressure due to the water. Only the water's part goes into p = h × ρ × g.\nWater p = 130 − 100\n= 30 kPa\n= 30 000 Pa\n"
      "p = h × ρ × g\n30 000 = h × 1000 × 10\nh = 30 000 ÷ (1000 × 10)\nh = 3.0 m\nCheck: a 13 m deep end is far deeper than any swimming pool.",
      ["atmospheric pressure", "pressure difference", "rearranging"], carried=[1, 3, 4, 5], not_with=NW("S40-24"))
 

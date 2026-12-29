@@ -1069,7 +1069,7 @@ multi("S42-16", "P5.17", 2, "Which of these pairs are the same temperature? Choo
        o("227 °C and 500 K", True),
        o("−40 °C and 313 K", why="313 K is +40 °C. −40 °C is −40 + 273 = 233 K."),
        o("390 K and 663 °C", why="That adds 273 to a kelvin value. 390 K is 390 − 273 = 117 °C."),
-       o("60 °C and 213 K", why="That subtracts 273 from a Celsius value. 60 °C is 60 + 273 = 333 K.")],
+       o("60 °C and 213 K", why="That takes the Celsius value away from 273 (273 − 60). 60 °C is 60 + 273 = 333 K.")],
       "Temperature in K = temperature in °C + 273\nTemperature in °C = temperature in K − 273\nCheck each pair by converting one side.",
       ["kelvin", "Celsius"])
 

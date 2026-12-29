@@ -1418,7 +1418,10 @@
     "unlike iron it does not lose its magnetism",
     "it is magnetically hard unlike iron",
     "it is magnetically hard but iron is soft",
-    "steel is magnetically hard and iron is magnetically soft"
+    "steel is magnetically hard and iron is magnetically soft",
+    "hard to magnetise and keeps its magnetism",
+    "difficult to magnetise and difficult to demagnetise",
+    "it is hard to magnetise and keeps its magnetism"
    ],
    "reject": [
     "it is easy to magnetise",
@@ -1471,7 +1474,10 @@
      "steel keeps its magnetism, iron loses it",
      "it keeps its magnetism, whereas iron loses it",
      "Unlike iron, it keeps its magnetism.",
-     "it is magnetically hard, unlike iron"
+     "it is magnetically hard, unlike iron",
+     "hard to magnetise and keeps its magnetism",
+     "difficult to magnetise and difficult to demagnetise",
+     "it is hard to magnetise and keeps its magnetism"
     ],
     "wrong": [
      "easy to magnetise",
@@ -2767,7 +2773,10 @@
      "static",
      "magnetisation",
      "attraction",
-     "conduction"
+     "conduction",
+     "induced current",
+     "induced charge",
+     "induced voltage"
     ]
    },
    "feedback": "Magnetism produced in a magnetic material by placing it in a magnetic field is called induced magnetism. Soft iron loses it as soon as the field is removed; steel keeps some of it.",
@@ -2803,7 +2812,11 @@
    "reject_words": [
     "not",
     "electromagnetic",
-    "electromagnetism"
+    "electromagnetism",
+    "current",
+    "charge",
+    "voltage",
+    "emf"
    ],
    "variants": [
     {
@@ -3164,7 +3177,12 @@
     "the same",
     "it is the same",
     "it changes direction",
-    "it is closer"
+    "it is closer",
+    "the lines are denser",
+    "a greater number of field lines",
+    "more lines",
+    "the field lines are denser",
+    "the lines are closer together"
    ],
    "tests": {
     "right": [
@@ -3203,7 +3221,12 @@
      "the field is not stronger",
      "the force is smaller",
      "it is less concentrated",
-     "the field is less intense"
+     "the field is less intense",
+     "the lines are denser",
+     "a greater number of field lines",
+     "more lines",
+     "the field lines are denser",
+     "the lines are closer together"
     ]
    },
    "feedback": "The closer together the field lines are, the stronger the magnetic field. Where they spread apart, the field is weaker.",
@@ -3224,7 +3247,8 @@
     "more field lines": "That repeats the diagram. Say what it shows: the field is stronger.",
     "the same": "Closer lines show a stronger field.",
     "it is the same": "Closer lines show a stronger field.",
-    "it changes direction": "Line spacing shows strength, not direction. Closer lines show a stronger field."
+    "it changes direction": "Line spacing shows strength, not direction. Closer lines show a stronger field.",
+    "the lines are denser": "That describes the lines. Say what it shows about the field: it is stronger there."
    },
    "not_with": [
     "S46-04",
@@ -3705,7 +3729,9 @@
     "N pole to S pole",
     "from N pole to S pole",
     "from N",
-    "away from N"
+    "away from N",
+    "away from the north pole and towards the south pole",
+    "away from north and towards south"
    ],
    "reject": [
     "south",
@@ -3740,7 +3766,9 @@
      "north end",
      "the north end",
      "the north side",
-     "away from the north end"
+     "away from the north end",
+     "away from the north pole and towards the south pole",
+     "away from north and towards south"
     ],
     "wrong": [
      "south",
@@ -5624,7 +5652,10 @@
     "evenly spaced and not crossing",
     "equally spaced and never cross",
     "they are equally spaced and do not cross",
-    "equally spaced and they do not touch"
+    "equally spaced and they do not touch",
+    "constant spacing",
+    "a constant distance apart",
+    "constant distance apart"
    ],
    "reject": [
     "close together",
@@ -5659,7 +5690,10 @@
      "equally spaced and not crossing",
      "evenly spaced and do not cross",
      "equally spaced and don't cross",
-     "Equally spaced, never crossing."
+     "Equally spaced, never crossing.",
+     "constant spacing",
+     "a constant distance apart",
+     "constant distance apart"
     ],
     "wrong": [
      "close together",
@@ -5737,6 +5771,14 @@
     ],
     [
      "equidistant"
+    ],
+    [
+     "constant",
+     "spacing"
+    ],
+    [
+     "constant",
+     "distance"
     ]
    ],
    "reject_words": [
@@ -5947,7 +5989,10 @@
     "magnetic field round the wire",
     "it produces a magnetic field",
     "electromagnetic field",
-    "a field of magnetism"
+    "a field of magnetism",
+    "a magnetic field caused by the electric current",
+    "a magnetic field caused by the current",
+    "a magnetic field produced by the electric current"
    ],
    "reject": [
     "field",
@@ -5977,7 +6022,10 @@
      "a magnetic field all around it",
      "magnetc field",
      "a magnetic field round it",
-     "it makes a magnetic field"
+     "it makes a magnetic field",
+     "a magnetic field caused by the electric current",
+     "a magnetic field caused by the current",
+     "a magnetic field produced by the electric current"
     ],
     "wrong": [
      "field",
@@ -7137,7 +7185,9 @@
     "the field reverses",
     "it goes the other way",
     "it switches direction",
-    "opposite direction"
+    "opposite direction",
+    "it reverses but the strength stays the same",
+    "it reverses, the strength stays the same"
    ],
    "reject": [
     "it changes",
@@ -7171,7 +7221,9 @@
      "the direction of the field is reversed",
      "the field flips round",
      "it swaps direction",
-     "it changes to the opposite direction"
+     "it changes to the opposite direction",
+     "it reverses but the strength stays the same",
+     "it reverses, the strength stays the same"
     ],
     "wrong": [
      "it changes",
@@ -8025,7 +8077,9 @@
     "it turns away from north",
     "it is deflected",
     "it spins round a bit",
-    "it twists"
+    "it twists",
+    "it no longer points north",
+    "it stops pointing north"
    ],
    "reject": [
     "nothing",
@@ -8059,7 +8113,9 @@
      "it lines up with the magnetic field",
      "it points at right angles to the wire",
      "it aligns with the field",
-     "it lines up with the field of the wire"
+     "it lines up with the field of the wire",
+     "it no longer points north",
+     "it stops pointing north"
     ],
     "wrong": [
      "nothing",
@@ -11343,7 +11399,10 @@
     "higher voltage",
     "increase the voltage",
     "larger voltage across the coil",
-    "more coils of wire"
+    "more coils of wire",
+    "double the current",
+    "double the number of turns",
+    "double the voltage"
    ],
    "reject": [
     "more coils",
@@ -11392,7 +11451,10 @@
      "more windings on the coil",
      "more loops",
      "more loops of wire",
-     "increase the number of loops"
+     "increase the number of loops",
+     "double the current",
+     "double the number of turns",
+     "double the voltage"
     ],
     "wrong": [
      "more coils",
@@ -11409,7 +11471,9 @@
      "lower the voltage",
      "lower p.d.",
      "fewer windings",
-     "reduce the potential difference"
+     "reduce the potential difference",
+     "reducing the number of turns",
+     "halve the number of turns"
     ]
    },
    "feedback": "The force on the coil is bigger with a bigger current (from a bigger voltage) or more turns on the coil, as each turn has its own force. A stronger magnet would also work, but the magnet here must stay the same.",
@@ -11612,6 +11676,22 @@
     [
      "extra",
      "loops"
+    ],
+    [
+     "double",
+     "current"
+    ],
+    [
+     "doubling",
+     "current"
+    ],
+    [
+     "double",
+     "turns"
+    ],
+    [
+     "double",
+     "voltage"
     ]
    ],
    "reject_words": [
@@ -11625,7 +11705,13 @@
     "core",
     "iron",
     "not",
-    "reverse"
+    "reverse",
+    "reducing",
+    "halve",
+    "halving",
+    "decreasing",
+    "decreased",
+    "reduced"
    ],
    "model": "More turns on the coil",
    "use": [
@@ -12379,7 +12465,10 @@
     "the magnet must be moving, it cannot be still",
     "it must move, it cannot stay still",
     "the coil must cut field lines",
-    "the coil must cut the magnetic field"
+    "the coil must cut the magnetic field",
+    "move the magnet so that a current flows",
+    "the field through the coil changes",
+    "the magnetic field through the coil changes"
    ],
    "reject": [
     "stay still",
@@ -12419,7 +12508,10 @@
      "the coil must cut field lines",
      "the coil must cut the magnetic field",
      "the magnet must be moving, it cannot be still",
-     "it must move, it cannot stay still"
+     "it must move, it cannot stay still",
+     "move the magnet so that a current flows",
+     "the field through the coil changes",
+     "the magnetic field through the coil changes"
     ],
     "wrong": [
      "stay still",
@@ -12520,6 +12612,14 @@
     ],
     [
      "cuts",
+     "field"
+    ],
+    [
+     "field",
+     "changes"
+    ],
+    [
+     "changes",
      "field"
     ]
    ],
@@ -12989,7 +13089,9 @@
     "more turns on the coil",
     "move it quicker",
     "increase the speed of the magnet",
-    "push the magnet in more quickly"
+    "push the magnet in more quickly",
+    "increase the strength of the magnet",
+    "push it in faster to get a bigger current"
    ],
    "reject": [
     "bigger magnet",
@@ -13025,7 +13127,9 @@
      "fastr",
      "push the magnet in at a higher speed",
      "add more turns to the coil",
-     "use a magnet that is stronger"
+     "use a magnet that is stronger",
+     "increase the strength of the magnet",
+     "push it in faster to get a bigger current"
     ],
     "wrong": [
      "bigger magnet",
@@ -13038,7 +13142,8 @@
      "use a weaker magnet",
      "pull it out",
      "hold the magnet still",
-     "not faster"
+     "not faster",
+     "increase the strength of the current"
     ]
    },
    "feedback": "A bigger voltage is induced if the magnet moves faster, the magnet is stronger, or the coil has more turns.",
@@ -13122,6 +13227,14 @@
     [
      "more",
      "windings"
+    ],
+    [
+     "increase",
+     "strength"
+    ],
+    [
+     "stronger",
+     "magnet"
     ]
    ],
    "reject_words": [
@@ -14305,7 +14418,9 @@
     "it goes through the coil in less time",
     "it passes through the coil in less time",
     "it has accelerated more",
-    "it has had longer to accelerate"
+    "it has had longer to accelerate",
+    "it is moving faster, so it spends less time in the coil",
+    "it is moving faster so it spends less time in the coil"
    ],
    "reject": [
     "it moves more",
@@ -14347,7 +14462,9 @@
      "more velocity",
      "it takes less time to pass through the coil",
      "it has accelerated more",
-     "it goes through the coil in less time"
+     "it goes through the coil in less time",
+     "it is moving faster, so it spends less time in the coil",
+     "it is moving faster so it spends less time in the coil"
     ],
     "wrong": [
      "it moves more",
@@ -14943,7 +15060,12 @@
     "back to zero",
     "goes back to zero",
     "returns to zero",
-    "zero reading"
+    "zero reading",
+    "0 mV",
+    "0 millivolts",
+    "it reads zero",
+    "reads zero",
+    "it reads 0"
    ],
    "reject": [
     "the same",
@@ -14960,7 +15082,12 @@
      "zero",
      "0 V",
      "nothing",
-     "Zero."
+     "Zero.",
+     "0 mV",
+     "0 millivolts",
+     "it reads zero",
+     "reads zero",
+     "it reads 0"
     ],
     "wrong": [
      "the same",
@@ -15847,7 +15974,12 @@
     "dont turn it so fast",
     "do not turn it as fast",
     "do not turn it so fast",
-    "don't turn it as fast"
+    "don't turn it as fast",
+    "dont turn the handle so quickly",
+    "do not turn the handle so quickly",
+    "dont turn it so quickly",
+    "dont turn the handle so fast",
+    "do not turn the handle so fast"
    ],
    "reject": [
     "use a transformer",
@@ -15895,7 +16027,12 @@
      "reduce the frequency of turning",
      "use fewer coils",
      "reduce the number of coils",
-     "use fewer coils of wire"
+     "use fewer coils of wire",
+     "dont turn the handle so quickly",
+     "do not turn the handle so quickly",
+     "dont turn it so quickly",
+     "dont turn the handle so fast",
+     "do not turn the handle so fast"
     ],
     "wrong": [
      "use a transformer",
@@ -17456,7 +17593,11 @@
     "ride at a higher speed",
     "make the wheel turn faster",
     "go fast",
-    "ride fast"
+    "ride fast",
+    "pedal fast",
+    "cycle fast",
+    "ride faster so there is more current",
+    "pedal faster so there is more current"
    ],
    "reject": [
     "pedal harder",
@@ -17494,7 +17635,11 @@
      "higher velocity",
      "pedal faster",
      "turn the wheel quicker",
-     "increase the speed of the bike"
+     "increase the speed of the bike",
+     "pedal fast",
+     "cycle fast",
+     "ride faster so there is more current",
+     "pedal faster so there is more current"
     ],
     "wrong": [
      "pedal harder",
@@ -20560,7 +20705,9 @@
     "it is neither positive nor negative",
     "it does not have a charge",
     "it doesnt have a charge",
-    "no electrical charge"
+    "no electrical charge",
+    "it has no positive or negative charge",
+    "it has no positive or negative charge so no force"
    ],
    "reject": [
     "it is too heavy",
@@ -20599,7 +20746,9 @@
      "it is neither positive nor negative",
      "it doesn't have a charge",
      "no charge on it",
-     "neutrel"
+     "neutrel",
+     "it has no positive or negative charge",
+     "it has no positive or negative charge so no force"
     ],
     "wrong": [
      "it is too heavy",
@@ -21040,7 +21189,10 @@
     "ac not dc",
     "a.c. not d.c.",
     "alternating not direct",
-    "alternating current not direct current"
+    "alternating current not direct current",
+    "alternating current not dc",
+    "ac not direct current",
+    "alternating current, not dc"
    ],
    "reject": [
     "dc",
@@ -21069,7 +21221,10 @@
      "a changing current",
      "a current that keeps changing direction",
      "A.C.",
-     "a.c. not d.c."
+     "a.c. not d.c.",
+     "alternating current not dc",
+     "ac not direct current",
+     "alternating current, not dc"
     ],
     "wrong": [
      "dc",
@@ -22137,7 +22292,9 @@
     "for safety and less energy loss",
     "to increase safety",
     "high voltages are more dangerous",
-    "a high voltage is more dangerous"
+    "a high voltage is more dangerous",
+    "a high voltage increases the risk of electric shock",
+    "high voltage increases the risk of electric shock"
    ],
    "reject": [
     "to reduce energy loss",
@@ -22157,7 +22314,9 @@
     "so appliances work",
     "so appliances use less energy",
     "so appliances use lower power",
-    "appliances use less power"
+    "appliances use less power",
+    "appliances need less power",
+    "so appliances need less power"
    ],
    "tests": {
     "right": [
@@ -22187,7 +22346,9 @@
      "appliances would break",
      "appliances can't take such a high voltage",
      "appliances run on a low voltage",
-     "so appliances don't blow up"
+     "so appliances don't blow up",
+     "a high voltage increases the risk of electric shock",
+     "high voltage increases the risk of electric shock"
     ],
     "wrong": [
      "to reduce energy loss",
@@ -22210,7 +22371,10 @@
      "appliances",
      "for the appliances",
      "so appliances use lower power",
-     "so appliances use less current"
+     "so appliances use less current",
+     "appliances need less power",
+     "appliances use less power",
+     "so appliances need less power"
     ]
    },
    "feedback": "The voltage in the transmission cables is far too high to be safe in homes. A step-down transformer lowers it to a safer voltage (230 V in the UK) that home appliances are made for.",

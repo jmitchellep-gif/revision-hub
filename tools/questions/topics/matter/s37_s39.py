@@ -1112,10 +1112,10 @@ spot("S39-63", "P5.5", 2, "A pressure of 40 kPa acts on an area of 0.050 m². A 
      ["pressure", "unit conversion"], carried=[2, 3], practice=True)
 
 spot("S39-64", "P5.5", 3, "A car of mass 1200 kg rests on four tyres. Each tyre has 150 cm² in contact with the road. Take g = 10 N/kg. A student calculates the pressure on the road.",
-     ["A = 150 ÷ 10 000", "= 0.015 m²", "W = m × g", "= 1200 × 10", "= 12 000 N", "p = F ÷ A", "= 12 000 ÷ 0.015", "= 800 000 Pa"], 0,
-     [o("A = 4 × 150 ÷ 10 000", True),
-      o("A = 4 × 150 ÷ 100", why="Four tyres is right, but 1 m² is 10 000 cm², so divide by 10 000."),
-      o("A = 150 ÷ 4 ÷ 10 000", why="The weight is shared by four tyres, so the total area is four times one tyre's area, not a quarter of it."),
-      o("A = 150 ÷ 4 ÷ 100", why="Two slips: the total area is four times one tyre's area, and 1 m² = 10 000 cm², not 100 cm².")],
-     "The weight is spread over all four tyres.\nA = 4 × 150 ÷ 10 000\n= 0.060 m²\np = F ÷ A\n= 12 000 ÷ 0.060\n= 200 000 Pa\nUsing one tyre (or one foot) is a common exam mistake.",
+     ["Total A = 150 ÷ 10 000", "= 0.015 m²", "W = m × g", "= 1200 × 10", "= 12 000 N", "p = F ÷ A", "= 12 000 ÷ 0.015", "= 800 000 Pa"], 0,
+     [o("Total A = 4 × 150 ÷ 10 000", True),
+      o("Total A = 4 × 150 ÷ 100", why="Four tyres is right, but 1 m² is 10 000 cm², so divide by 10 000."),
+      o("Total A = 150 ÷ 4 ÷ 10 000", why="The weight is shared by four tyres, so the total area is four times one tyre's area, not a quarter of it."),
+      o("Total A = 150 ÷ 4 ÷ 100", why="Two slips: the total area is four times one tyre's area, and 1 m² = 10 000 cm², not 100 cm².")],
+     "The weight is spread over all four tyres.\nTotal A = 4 × 150 ÷ 10 000\n= 0.060 m²\np = F ÷ A\n= 12 000 ÷ 0.060\n= 200 000 Pa\nUsing one tyre (or one foot) is a common exam mistake.",
      ["pressure", "area"], carried=[1, 6, 7], practice=True)

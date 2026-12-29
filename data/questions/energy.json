@@ -1238,7 +1238,9 @@
     "heat store",
     "internal",
     "internal energy",
-    "thermal (heat)"
+    "thermal (heat)",
+    "thermal store of the water in the pan",
+    "the thermal store of the water in the pan"
    ],
    "reject": [
     "kinetic",
@@ -1285,7 +1287,9 @@
      "thermal energy store of the water",
      "thermal store increases as it heats up",
      "heat energy from the gas",
-     "its thermal store, as the water heats up"
+     "its thermal store, as the water heats up",
+     "thermal store of the water in the pan",
+     "the thermal store of the water in the pan"
     ],
     "wrong": [
      "kinetic",
@@ -2412,7 +2416,10 @@
     "heat",
     "heat energy",
     "internal energy",
-    "thermal energy store"
+    "thermal energy store",
+    "it has not disappeared, it is in the thermal store of the brakes",
+    "it is in the thermal store of the brakes",
+    "it has not disappeared it is in the thermal store of the brakes and surroundings"
    ],
    "reject": [
     "kinetic",
@@ -2443,7 +2450,11 @@
     "lost as heat to the surroundings",
     "it becomes heat and sound",
     "heat and sound",
-    "thermal and sound"
+    "thermal and sound",
+    "it heats the air",
+    "the brakes get warm",
+    "the brakes heat up",
+    "the brakes get hot"
    ],
    "tests": {
     "right": [
@@ -2459,10 +2470,12 @@
      "it heats up the brakes",
      "thermel store",
      "thermal (heat) store of brakes",
-     "the brakes get hot",
      "kinetic to thermal store of brakes",
      "thermal store of the brakes and the air",
-     "heat energy in the brakes and the air"
+     "heat energy in the brakes and the air",
+     "it has not disappeared, it is in the thermal store of the brakes",
+     "it is in the thermal store of the brakes",
+     "it has not disappeared it is in the thermal store of the brakes and surroundings"
     ],
     "wrong": [
      "kinetic",
@@ -2486,7 +2499,11 @@
      "it becomes heat and sound",
      "thermal and sound",
      "heat and sound",
-     "it is lost as heat"
+     "it is lost as heat",
+     "it heats the air",
+     "the brakes get warm",
+     "the brakes heat up",
+     "the brakes get hot"
     ]
    },
    "feedback": "The energy hasn't disappeared: friction in the brakes transfers it mechanically to the thermal store of the brakes, which then heats the surroundings. Energy can't be destroyed.",
@@ -2524,7 +2541,8 @@
     "energy lost as heat": "Energy isn't lost. Name the store it goes to: the thermal store of the brakes and surroundings.",
     "it becomes heat and sound": "Sound is a transfer, not a store. Name the one store the energy ends up in: the thermal store of the brakes and surroundings.",
     "heat and sound": "Sound is a transfer, not a store. Name the one store the energy ends up in: the thermal store of the brakes and surroundings.",
-    "thermal and sound": "Sound is a transfer, not a store. Name the one store the energy ends up in: the thermal store of the brakes and surroundings."
+    "thermal and sound": "Sound is a transfer, not a store. Name the one store the energy ends up in: the thermal store of the brakes and surroundings.",
+    "the brakes get hot": "True, but the question asks for the store: the thermal store of the brakes and surroundings."
    },
    "accept_if": [
     [
@@ -2534,16 +2552,7 @@
      "heat"
     ],
     [
-     "heats"
-    ],
-    [
      "internal"
-    ],
-    [
-     "hot"
-    ],
-    [
-     "warm"
     ]
    ],
    "reject_words": [
@@ -4643,7 +4652,9 @@
     "heat energy",
     "thermal energy store",
     "internal energy",
-    "surroundings thermal store"
+    "surroundings thermal store",
+    "the thermal store of the surroundings, by heating",
+    "thermal store of the surroundings by heating"
    ],
    "reject": [
     "sound",
@@ -4687,7 +4698,9 @@
      "thermall store",
      "into the thermal store of the room",
      "thermal store of the air and the device",
-     "thermal energy of the room"
+     "thermal energy of the room",
+     "the thermal store of the surroundings, by heating",
+     "thermal store of the surroundings by heating"
     ],
     "wrong": [
      "sound",
@@ -5361,7 +5374,12 @@
     "particles have no energy",
     "the particles have no energy",
     "too cold",
-    "it is too far"
+    "it is too far",
+    "the particles have no energy to move",
+    "particles have no energy to move",
+    "the particles have no energy to vibrate",
+    "particles dont have energy",
+    "the particles dont have any energy"
    ],
    "tests": {
     "right": [
@@ -5390,7 +5408,12 @@
      "no oxygen",
      "the particles have no energy",
      "space is cold",
-     "it's too far away"
+     "it's too far away",
+     "the particles have no energy to move",
+     "particles have no energy to move",
+     "the particles have no energy to vibrate",
+     "particles dont have energy",
+     "the particles dont have any energy"
     ]
    },
    "feedback": "Conduction passes energy from particle to particle, and convection needs a fluid whose particles can move. A vacuum has no particles, so neither can happen: only radiation crosses it.",
@@ -6096,7 +6119,9 @@
      "red",
      "gamma",
      "thermal radiation",
-     "x rays"
+     "x rays",
+     "infrared or microwaves",
+     "infrared and radio waves"
     ]
    },
    "feedback": "Thermal radiation is infrared. All objects give it out, and hotter objects give out more.",
@@ -6162,7 +6187,11 @@
    "reject_words": [
     "not",
     "ultraviolet",
-    "uv"
+    "uv",
+    "microwave",
+    "microwaves",
+    "radio",
+    "visible"
    ],
    "use": [
     "check",
@@ -6545,7 +6574,11 @@
     "it becomes less dense as the particles spread out",
     "density decreases as the particles move further apart",
     "it decreases because the particles move faster and further apart",
-    "it gets less dense as the particles move apart"
+    "it gets less dense as the particles move apart",
+    "it decreases because the volume increases",
+    "it decreases as the volume increases",
+    "it decreases because the air expands",
+    "it decreases as the air expands"
    ],
    "reject": [
     "increases",
@@ -6574,7 +6607,10 @@
     "the air particles get less dense",
     "the particles become less dense as they move apart",
     "the particles get less dense as they spread out",
-    "the particles have a lower density"
+    "the particles have a lower density",
+    "the particles in the air become less dense",
+    "particles in the air become less dense",
+    "the air particles become less dense"
    ],
    "tests": {
     "right": [
@@ -6596,7 +6632,10 @@
      "it decreases because particles move apart",
      "decreases, as particles move further apart",
      "it decreases as the air expands",
-     "less dense because the particles are further apart"
+     "less dense because the particles are further apart",
+     "it decreases because the volume increases",
+     "it decreases as the volume increases",
+     "it decreases because the air expands"
     ],
     "wrong": [
      "increases",
@@ -6615,7 +6654,10 @@
      "the particles expand",
      "each particle becomes less dense",
      "the particles become less dense as they move apart",
-     "the particles have a lower density"
+     "the particles have a lower density",
+     "the particles in the air become less dense",
+     "particles in the air become less dense",
+     "the air particles become less dense"
     ]
    },
    "feedback": "Heated air expands: the same mass takes up more space, so its density decreases. Less dense air rises. It is the air that becomes less dense, not each particle.",
@@ -8200,7 +8242,12 @@
     "not black",
     "not dark",
     "light not dark",
-    "anything but black"
+    "anything but black",
+    "it should not be black",
+    "should not be black",
+    "not a dark colour",
+    "it should not be dark",
+    "not black or dark"
    ],
    "tests": {
     "right": [
@@ -8238,7 +8285,12 @@
      "reflective",
      "matt white",
      "not black",
-     "light not dark"
+     "light not dark",
+     "it should not be black",
+     "should not be black",
+     "not a dark colour",
+     "it should not be dark",
+     "not black or dark"
     ]
    },
    "feedback": "Matt black surfaces are the best absorbers of infrared. Shiny or light surfaces reflect much of it away.",
@@ -10404,7 +10456,10 @@
     "no air",
     "not air",
     "moving air",
-    "a vacuum with no air"
+    "a vacuum with no air",
+    "there is no air",
+    "it has no air",
+    "no gas"
    ],
    "tests": {
     "right": [
@@ -10437,7 +10492,12 @@
      "water",
      "no air",
      "not air",
-     "moving air"
+     "moving air",
+     "oxygen gas",
+     "carbon dioxide gas",
+     "there is no air",
+     "it has no air",
+     "no gas"
     ]
    },
    "feedback": "Air is a poor conductor. Trapped in small pockets it also can't move, so it can't form convection currents.",
@@ -10483,7 +10543,10 @@
     ]
    ],
    "reject_words": [
-    "vacuum"
+    "vacuum",
+    "oxygen",
+    "carbon",
+    "dioxide"
    ],
    "variants": [
     {
@@ -18261,7 +18324,9 @@
     "joules transferred per second",
     "joules transferred each second",
     "joules of energy per second",
-    "joules of energy transferred per second"
+    "joules of energy transferred per second",
+    "the total energy transferred per second",
+    "total energy transferred per second"
    ],
    "reject": [
     "energy transferred in a given time",
@@ -18305,7 +18370,9 @@
      "how quick energy is transferred",
      "the speed at which energy is transferred",
      "joules transferred per second",
-     "joules of energy per second"
+     "joules of energy per second",
+     "the total energy transferred per second",
+     "total energy transferred per second"
     ],
     "wrong": [
      "energy transferred in a given time",
@@ -23522,7 +23589,11 @@
     "they can be replaced",
     "it can be replaced naturally",
     "it can be replaced by nature",
-    "it can be replaced as it is used"
+    "it can be replaced as it is used",
+    "it wont run out however long we use it",
+    "it will not run out however long we use it",
+    "it lasts forever",
+    "it will last forever"
    ],
    "reject": [
     "always available",
@@ -23594,7 +23665,14 @@
     "they won't run out quickly",
     "it does not run out very quickly",
     "it takes a long time to run out",
-    "they take a long time to run out"
+    "they take a long time to run out",
+    "it will run out and cannot be replaced",
+    "it runs out and cannot be replaced",
+    "it doesnt last forever",
+    "it does not last forever",
+    "it will not run out quickly",
+    "it wont run out quickly",
+    "it doesnt run out quickly"
    ],
    "tests": {
     "right": [
@@ -23625,7 +23703,11 @@
      "it gets replaced",
      "it is replaced naturally as fast as it is used",
      "it is replenished as quickly as it is used",
-     "it can't be used up"
+     "it can't be used up",
+     "it wont run out however long we use it",
+     "it will not run out however long we use it",
+     "it lasts forever",
+     "it will last forever"
     ],
     "wrong": [
      "it is always available",
@@ -23656,7 +23738,15 @@
      "it doesn't run out fast",
      "it won't run out soon",
      "they don't run out quickly",
-     "it takes a long time to run out"
+     "it takes a long time to run out",
+     "it will run out and cannot be replaced",
+     "it runs out and cannot be replaced",
+     "it doesnt last forever",
+     "it does not last forever",
+     "it will not run out quickly",
+     "it wont run out quickly",
+     "it does not run out quickly",
+     "it doesnt run out quickly"
     ]
    },
    "feedback": "Renewable means the resource is replaced naturally, as fast as we use it, so it won't run out. It doesn't mean always available: the wind doesn't always blow, and the Sun sets at night.",
@@ -23827,6 +23917,14 @@
      "cannot",
      "used",
      "up"
+    ],
+    [
+     "lasts",
+     "forever"
+    ],
+    [
+     "last",
+     "forever"
     ]
    ],
    "reject_words": [

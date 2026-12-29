@@ -2986,7 +2986,10 @@
     "decays randomly",
     "random event",
     "it is random",
-    "random and unpredictable"
+    "random and unpredictable",
+    "random because you cannot predict it",
+    "random, you cannot predict it",
+    "random as you cannot predict it"
    ],
    "reject": [
     "regular",
@@ -3003,7 +3006,10 @@
      "random decay",
      "randomly decays",
      "random event",
-     "it is random"
+     "it is random",
+     "random because you cannot predict it",
+     "random, you cannot predict it",
+     "random as you cannot predict it"
     ],
     "wrong": [
      "regular",
@@ -5727,7 +5733,10 @@
     "geiger counter and tube",
     "scintillation counter",
     "scintillation detector",
-    "scintillator"
+    "scintillator",
+    "a geiger muller tube connected to a counter",
+    "geiger muller tube connected to a counter",
+    "gm tube connected to a counter"
    ],
    "reject": [
     "radiation detector",
@@ -5749,7 +5758,10 @@
      "GM",
      "Geiger-Muller tube with a ratemeter",
      "GM tube and ratemeter",
-     "Geiger-Müller tube with a counter"
+     "Geiger-Müller tube with a counter",
+     "a geiger muller tube connected to a counter",
+     "geiger muller tube connected to a counter",
+     "gm tube connected to a counter"
     ],
     "wrong": [
      "radiation detector",
@@ -6237,7 +6249,8 @@
     "counts per min",
     "counts per s",
     "total count",
-    "total counts"
+    "total counts",
+    "radiation count rate"
    ],
    "reject": [
     "activity",
@@ -6255,7 +6268,8 @@
      "counts per minute",
      "cont rate",
      "rate of counts",
-     "counts per unit time"
+     "counts per unit time",
+     "radiation count rate"
     ],
     "wrong": [
      "activity",
@@ -7640,7 +7654,10 @@
     "human body",
     "the human body",
     "radioactive minerals",
-    "cosmic particles"
+    "cosmic particles",
+    "cosmic rays from space",
+    "radon gas in the air",
+    "radon in the air"
    ],
    "reject": [
     "mobile phones",
@@ -7671,7 +7688,10 @@
      "outer space",
      "Sun",
      "the Sun",
-     "stars"
+     "stars",
+     "cosmic rays from space",
+     "radon gas in the air",
+     "radon in the air"
     ],
     "wrong": [
      "mobile phones",
@@ -8480,7 +8500,9 @@
     "gamma ray",
     "gamma radiation",
     "gamma emission",
-    "γ"
+    "γ",
+    "gamma waves",
+    "gamma wave"
    ],
    "reject": [
     "alpha",
@@ -8491,7 +8513,9 @@
     "right": [
      "Gamma",
      "gamma ray",
-     "gama"
+     "gama",
+     "gamma waves",
+     "gamma wave"
     ],
     "wrong": [
      "alpha",
@@ -8533,7 +8557,8 @@
     "alfa particle",
     "helium 4 nucleus",
     "helium four nucleus",
-    "4he nucleus"
+    "4he nucleus",
+    "alpha radiation"
    ],
    "reject": [
     "beta",
@@ -8546,7 +8571,8 @@
      "alpha",
      "Alpha particle",
      "alfa",
-     "helium-4 nucleus"
+     "helium-4 nucleus",
+     "alpha radiation"
     ],
     "wrong": [
      "beta",
@@ -11021,9 +11047,6 @@
     "becquerel",
     "becquerels",
     "Bq",
-    "kilobecquerel",
-    "kilobecquerels",
-    "kBq",
     "becquerel Bq",
     "becquerels Bq",
     "Bq becquerel"
@@ -11034,7 +11057,10 @@
     "counts per second",
     "cps",
     "gray",
-    "sievert"
+    "sievert",
+    "kilobecquerel",
+    "kilobecquerels",
+    "kBq"
    ],
    "tests": {
     "right": [
@@ -11044,8 +11070,6 @@
      "bequerel",
      "becquerell",
      "beckerel",
-     "kBq",
-     "kilobecquerels",
      "becquerel (Bq)",
      "Becquerels (Bq)"
     ],
@@ -11053,7 +11077,10 @@
      "counts per second",
      "Hz",
      "sievert",
-     "gray"
+     "gray",
+     "kilobecquerel",
+     "kilobecquerels",
+     "kBq"
     ],
     "suggest": {
      "bekerel": "becquerel"
@@ -11073,7 +11100,9 @@
     "counts per second": "Counts per second is a count rate from a detector. Activity is decays per second, in becquerels.",
     "hertz": "Hertz is the unit of frequency.",
     "sievert": "The sievert measures radiation dose, not activity.",
-    "gray": "The gray measures absorbed dose, not activity."
+    "gray": "The gray measures absorbed dose, not activity.",
+    "kbq": "kBq is a thousand becquerels. The SI unit itself is the becquerel, Bq.",
+    "kilobecquerel": "A kilobecquerel is a thousand becquerels. The SI unit itself is the becquerel, Bq."
    }
   },
   {
@@ -11865,7 +11894,10 @@
     "half life",
     "half-life",
     "halflife",
-    "the half life"
+    "the half life",
+    "one half life",
+    "the half life of the sample",
+    "half life of the sample"
    ],
    "reject": [
     "half time",
@@ -11877,7 +11909,10 @@
      "Half-life",
      "half life",
      "halflife",
-     "half lfe"
+     "half lfe",
+     "one half life",
+     "the half life of the sample",
+     "half life of the sample"
     ],
     "wrong": [
      "half time",
@@ -14971,7 +15006,10 @@
     "malignant tumor",
     "cancerous tumour",
     "cancerous tumours",
-    "cancerous tumor"
+    "cancerous tumor",
+    "cancer cells in the tumour",
+    "cancer cells in a tumour",
+    "the cancer cells in the tumor"
    ],
    "reject": [
     "bacteria",
@@ -14983,7 +15021,10 @@
      "cancer cells",
      "Tumour",
      "the cancer",
-     "cancr cells"
+     "cancr cells",
+     "cancer cells in the tumour",
+     "cancer cells in a tumour",
+     "the cancer cells in the tumor"
     ],
     "wrong": [
      "bacteria",
@@ -17198,7 +17239,8 @@
     "alpha particle emission",
     "beta particle emission",
     "gamma ray emission",
-    "neutron emission"
+    "neutron emission",
+    "radioactive decay of nuclei"
    ],
    "reject": [
     "fusion",
@@ -17209,7 +17251,8 @@
     "right": [
      "radioactive decay",
      "Decay",
-     "alpha decay"
+     "alpha decay",
+     "radioactive decay of nuclei"
     ],
     "wrong": [
      "fusion",
@@ -17607,7 +17650,9 @@
    "answer_hint": "One word",
    "accept": [
     "fission",
-    "nuclear fission"
+    "nuclear fission",
+    "fission of uranium",
+    "nuclear fission of uranium"
    ],
    "reject": [
     "fusion",
@@ -17618,7 +17663,9 @@
     "right": [
      "Fission",
      "nuclear fission",
-     "fisson"
+     "fisson",
+     "fission of uranium",
+     "nuclear fission of uranium"
     ],
     "wrong": [
      "fusion",
@@ -17821,7 +17868,9 @@
     "neutrons",
     "a slow neutron",
     "slow neutron",
-    "thermal neutron"
+    "thermal neutron",
+    "slow moving neutron",
+    "a slow moving neutron"
    ],
    "reject": [
     "proton",
@@ -17833,7 +17882,9 @@
      "neutron",
      "Neutrons",
      "nuetron",
-     "slow neutron"
+     "slow neutron",
+     "slow moving neutron",
+     "a slow moving neutron"
     ],
     "wrong": [
      "proton",
@@ -18018,7 +18069,11 @@
     "uranium 235",
     "u 235",
     "u235",
-    "uranium235"
+    "uranium235",
+    "235u",
+    "235 u",
+    "uranium 235 isotope",
+    "the uranium 235 isotope"
    ],
    "reject": [
     "uranium 238",
@@ -18033,7 +18088,11 @@
      "uranium-235",
      "U-235",
      "U235",
-     "uranium 235"
+     "uranium 235",
+     "235u",
+     "235 u",
+     "uranium 235 isotope",
+     "the uranium 235 isotope"
     ],
     "wrong": [
      "uranium-238",
@@ -18861,7 +18920,9 @@
     "daughter nucleus",
     "fission products",
     "fission fragments",
-    "daughter products"
+    "daughter products",
+    "two daughter nuclei",
+    "radioactive daughter nuclei"
    ],
    "reject": [
     "daughter cells",
@@ -18871,7 +18932,9 @@
     "right": [
      "daughter nuclei",
      "Fission products",
-     "dauhgter nuclei"
+     "dauhgter nuclei",
+     "two daughter nuclei",
+     "radioactive daughter nuclei"
     ],
     "wrong": [
      "daughter cells",
@@ -19910,7 +19973,9 @@
    "accept": [
     "chain reaction",
     "a chain reaction",
-    "nuclear chain reaction"
+    "nuclear chain reaction",
+    "fission chain reaction",
+    "a fission chain reaction"
    ],
    "reject": [
     "fusion",
@@ -19920,7 +19985,9 @@
     "right": [
      "chain reaction",
      "Chain Reaction",
-     "chain reacton"
+     "chain reacton",
+     "fission chain reaction",
+     "a fission chain reaction"
     ],
     "wrong": [
      "fusion",
@@ -22114,7 +22181,10 @@
     "gamma photons",
     "gamma ray",
     "γ rays",
-    "γ radiation"
+    "γ radiation",
+    "gamma rays and neutrons",
+    "fast neutrons",
+    "neutrons and gamma rays"
    ],
    "reject": [
     "alpha",
@@ -22127,7 +22197,10 @@
      "gamma",
      "Neutrons",
      "gamma rays",
-     "gama"
+     "gama",
+     "gamma rays and neutrons",
+     "fast neutrons",
+     "neutrons and gamma rays"
     ],
     "wrong": [
      "alpha",
@@ -22466,7 +22539,9 @@
     "fusion reactions",
     "nuclear fusion reaction",
     "nuclear fusion reactions",
-    "it is fusion"
+    "it is fusion",
+    "fusion of nuclei",
+    "nuclear fusion of nuclei"
    ],
    "reject": [
     "fission",
@@ -22484,7 +22559,9 @@
      "fusion reaction",
      "fusion reactions",
      "nuclear fusion reaction",
-     "it is fusion"
+     "it is fusion",
+     "fusion of nuclei",
+     "nuclear fusion of nuclei"
     ],
     "wrong": [
      "fission",
@@ -22871,7 +22948,10 @@
    "answer_hint": "One word",
    "accept": [
     "fission",
-    "nuclear fission"
+    "nuclear fission",
+    "fission of uranium",
+    "nuclear fission of uranium",
+    "fission of uranium 235"
    ],
    "reject": [
     "fusion",
@@ -22881,7 +22961,10 @@
     "right": [
      "fission",
      "Nuclear fission",
-     "fisson"
+     "fisson",
+     "fission of uranium",
+     "nuclear fission of uranium",
+     "fission of uranium 235"
     ],
     "wrong": [
      "fusion",
@@ -23343,7 +23426,9 @@
     "heat energy",
     "thermal energy",
     "light and heat energy",
-    "heat and light energy"
+    "heat and light energy",
+    "a lot of heat energy",
+    "lots of heat energy"
    ],
    "reject": [
     "neutrons",
@@ -23368,7 +23453,9 @@
      "energy is released",
      "heat energy",
      "thermal energy",
-     "light and heat energy"
+     "light and heat energy",
+     "a lot of heat energy",
+     "lots of heat energy"
     ],
     "wrong": [
      "electrons",
@@ -24151,7 +24238,10 @@
     "he 4",
     "he 3",
     "4he",
-    "3he"
+    "3he",
+    "helium nucleus",
+    "a helium nucleus",
+    "helium nuclei"
    ],
    "reject": [
     "hydrogen",
@@ -24166,7 +24256,10 @@
      "helium-4",
      "helium4",
      "Helium-3",
-     "He-4"
+     "He-4",
+     "helium nucleus",
+     "a helium nucleus",
+     "helium nuclei"
     ],
     "wrong": [
      "hydrogen",
@@ -24724,13 +24817,9 @@
     "positive charges repelling",
     "repulsion between protons",
     "repulsion of protons",
-    "positive charges",
-    "their positive charges",
-    "like charges",
-    "both positive",
-    "they are both positive",
-    "positive charge",
-    "electrostatic repulsion of positive charges"
+    "electrostatic repulsion of positive charges",
+    "electrostatic repulsion force",
+    "electrostatic force of repulsion between the nuclei"
    ],
    "reject": [
     "gravity",
@@ -24743,7 +24832,15 @@
     "repulsive force",
     "they repel",
     "repelling",
-    "force of repulsion"
+    "force of repulsion",
+    "the charge",
+    "charge",
+    "positive charge",
+    "like charges",
+    "positive charges",
+    "their positive charges",
+    "both positive",
+    "they are both positive"
    ],
    "tests": {
     "right": [
@@ -24756,9 +24853,10 @@
      "electrostatic repulsion of protons",
      "Coulomb force",
      "protons repel",
-     "positive charges",
      "repulsion of positive charges",
-     "positive charges repel"
+     "positive charges repel",
+     "electrostatic repulsion force",
+     "electrostatic force of repulsion between the nuclei"
     ],
     "wrong": [
      "gravity",
@@ -24768,7 +24866,15 @@
      "electrostatic attraction",
      "nuclear force",
      "repulsion",
-     "they repel"
+     "they repel",
+     "the charge",
+     "charge",
+     "positive charge",
+     "like charges",
+     "positive charges",
+     "their positive charges",
+     "both positive",
+     "they are both positive"
     ]
    },
    "feedback": "Both nuclei are positive, so electrostatic repulsion pushes them apart. They need a high temperature to get close enough.",
@@ -24787,7 +24893,9 @@
     "magnetism": "It's an electric force: like charges repel.",
     "electrostatic attraction": "Both nuclei are positive, so the electrostatic force between them is repulsion, not attraction.",
     "strong force": "What pushes them apart is electrostatic repulsion: both nuclei are positive.",
-    "nuclear force": "What pushes them apart is electrostatic repulsion: both nuclei are positive."
+    "nuclear force": "What pushes them apart is electrostatic repulsion: both nuclei are positive.",
+    "like charges": "Name the force: electrostatic repulsion (like charges repel).",
+    "positive charges": "That is why they repel. Name the force: electrostatic repulsion."
    },
    "use": [
     "check",

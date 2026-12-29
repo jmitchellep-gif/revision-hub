@@ -32,7 +32,8 @@
     s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(d[0]) >= 0 ? d.split("").map(function (c) { return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).join("") : d; });   // ¹⁴C reads like 14C
     s = s.replace(/(beta|β)\s*\+/g, "$1 plus").replace(/(beta|β)\s*[-−–]/g, "$1");   // beta+ is a positron, never plain beta; beta− is plain beta
     s = s.replace(/[‐-―\-_/]/g, " ");          // hyphens and slashes count as spaces
-    s = s.replace(/[^a-z0-9\u03b1-\u03c9 ]/g, "");         // drop punctuation (keep Greek letters: α, β, γ)
+    s = s.replace(/(\d)\.(?=\d)/g, "$1\u2024");   // keep a decimal point (1.0 kg must never read as 10 kg)
+    s = s.replace(/[^a-z0-9\u03b1-\u03c9\u2024 ]/g, "");         // drop punctuation (keep Greek letters: α, β, γ)
     s = s.replace(/\s+/g, " ").trim();
     s = s.replace(/^(the|a|an) /, "");
     return s;
