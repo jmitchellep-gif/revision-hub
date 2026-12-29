@@ -22,7 +22,7 @@ The core skills now brighten the galaxy's core from day one, so there is no swit
 | 8 | Life support | Add your exam dates to the planner | Flight systems |
 | 9 | Power system | Open a simulation | Flight systems |
 | 10 | Flight computer | Try an exam question and mark it | Flight systems |
-| 13 | Crew cabin (seats) | Write what you remember | Flight systems |
+| 13 | Crew quarters (seats; John, 29 Dec) | Write what you remember | Flight systems |
 | 14 | Telescope and camera | A diagnostic test | Science deck |
 | 12 | Radiation shielding | Try a rung of a core skill | Hull and comms: make it yours |
 | 11 | Window blast shutters | Try a Star check | Hull and comms |

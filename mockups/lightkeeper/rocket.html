@@ -120,7 +120,7 @@ body.home.open .world{filter:brightness(.7)}
 .hx:hover,.hx:focus-visible{background:rgba(160,180,255,.10);outline:1px solid var(--edge2);filter:none}
 .hx .hl{position:absolute;left:50%;transform:translateX(-50%);bottom:100%;margin-bottom:6px;white-space:nowrap;padding:3px 10px;border-radius:8px;background:rgba(8,12,28,.85);border:1px solid var(--edge);font:700 var(--fs-small) var(--font-body);color:var(--ink)}
 .hx.pl .hl{display:none}.hx.pl:hover .hl,.hx.pl:focus-visible .hl{display:block}
-/* the rocket opened up large (the main rocket page since 29 Dec; a phone shows one stage at a time with ?phone=1, waiting for a yes): rocket-big.js */
+/* the rocket opened up large (the main rocket page since 29 Dec; a phone shows one stage at a time, with a Ship / Booster / List switch): rocket-big.js */
 body.rbig .ov{display:none}body.rbig .world{opacity:0;pointer-events:none;transition:opacity .9s}body.rbig.rpad .world{opacity:1}
 .rb-hull path{fill:var(--rk-skin);stroke:var(--rk-line);stroke-width:1.3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .rb-svg .ol{stroke:#10161c;stroke-width:1.2;stroke-linejoin:round}.rb-svg .seam{fill:none;stroke:#000;stroke-opacity:.22;stroke-width:1}
@@ -158,7 +158,7 @@ body.rbig:not(.rlist) .skills,body.rbig.rlist #box{display:none}
 @media (max-width:1300px){body.rbig .wrap{grid-template-columns:minmax(0,1fr) 300px}}
 body.rbig .pcard{grid-template-columns:240px 1fr}
 .pimg.rbp{width:240px;min-height:140px;height:auto;display:grid;place-items:center;padding:10px;box-sizing:border-box;background:var(--rk-bg);overflow:hidden}.pimg.rbp svg{width:100%;height:100%;display:block}
-@media (max-width:600px){body.rbig .world{display:none}body.rbig .stagebox{height:auto;min-height:0}.rv{display:none}body:not(.rph).rbig .skills{display:block!important}body:not(.rph).rbig #box{display:block!important}body.rph .rvp{display:flex;order:1}body.rph.rlist .skills{order:2}body.rbig .rvp button{flex:1;min-width:0;min-height:48px;padding:0 6px}body.rbig .rvp{min-width:0}body.rbig .pcard{grid-template-columns:1fr}.pimg.rbp{width:100%}}
+@media (max-width:600px){body.rbig .world{display:none}body.rbig .stagebox{height:auto;min-height:0}.rv{display:none}body.rbig .rvp{display:flex;order:1}body.rbig.rlist .skills{order:2}body.rbig .rvp button{flex:1;min-width:0;min-height:48px;padding:0 6px}body.rbig .rvp{min-width:0}body.rbig .pcard{grid-template-columns:1fr}.pimg.rbp{width:100%}}
 </style></head>
 <body>
 <div class="world" id="world"><svg id="scene" viewBox="0 0 1344 756" width="1344" height="756" aria-hidden="true"></svg><div class="inner" id="inner" role="img" aria-label="The rocket on the launch mount, built part by part"></div></div>
@@ -186,7 +186,7 @@ body.rbig .pcard{grid-template-columns:240px 1fr}
 "use strict";
 const HOME=/[?&]home=1/.test(location.search);if(HOME)document.body.classList.add("home");
 /* the rocket opened up large (John, 29 Dec: the main rocket page), rocket-big.js; Home's pad (?home=1) keeps the small rocket */
-const BIG=!HOME;if(BIG){document.body.classList.add("rbig");const r=document.querySelector(".wrap .row");r.insertAdjacentHTML("beforeend",'<div class="seg rv" role="group" aria-label="View"><button aria-pressed="true" data-rv="rocket">Rocket</button><button aria-pressed="false" data-rv="list">List</button></div>');if(/[?&]phone=1/.test(location.search)){document.body.classList.add("rph");RocketBig.oneStage=true;r.insertAdjacentHTML("afterend",'<div class="seg rvp" role="group" aria-label="View"><button aria-pressed="false" data-rv="ship">Ship</button><button aria-pressed="false" data-rv="booster">Booster</button><button aria-pressed="false" data-rv="list">List</button></div>')}}
+const BIG=!HOME;if(BIG){document.body.classList.add("rbig");const r=document.querySelector(".wrap .row");r.insertAdjacentHTML("beforeend",'<div class="seg rv" role="group" aria-label="View"><button aria-pressed="true" data-rv="rocket">Rocket</button><button aria-pressed="false" data-rv="list">List</button></div>');r.insertAdjacentHTML("afterend",'<div class="seg rvp" role="group" aria-label="View"><button aria-pressed="false" data-rv="ship">Ship</button><button aria-pressed="false" data-rv="booster">Booster</button><button aria-pressed="false" data-rv="list">List</button></div>')}
 /* in Home a link changes the whole page, not just the picture */
 const NAV=u=>{(HOME?parent:window).location.href=u};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -203,8 +203,8 @@ const SK=[
  {id:"B",n:"Flight systems",sys:"Guidance, crew and power",t:[
   {id:"7",n:"Explore a topic arm",d:"Explore a topic arm on the galaxy map",part:"Star tracker",img:"star-tracker-wheels",r:[[330,58,428,125]],go:"the star chart"},
   {id:"8",n:"Add your exam dates",d:"Add your exam dates to the planner",part:"Life support",img:"life-support",r:[[320,258,379,346]],go:"your planner"},
-  /* Crew cabin (John, 29 Dec): the seats beside the life support. No picture of it yet (ChatGPT's comes later), so a plain placeholder box */
-  {id:"13",n:"Write what you remember",part:"Crew cabin",ph:1,r:[[379,258,438,346]],go:"Resources"},
+  /* Crew quarters (John, 29 Dec; first called the crew cabin): the seats beside the life support. No picture of it yet (ChatGPT's comes later), so a plain placeholder box */
+  {id:"13",n:"Write what you remember",part:"Crew quarters",ph:1,r:[[379,258,438,346]],go:"Resources"},
   {id:"9",n:"Open a simulation",part:"Power system",img:"power-system",r:[[322,348,357,412],[400,348,436,412],[308,444,448,510]],go:"the Radioactivity lab"},
   {id:"10",n:"Mark an exam question",d:"Try an exam question and mark it",part:"Flight computer",img:"flight-computer",r:[[357,348,400,412]],go:"Radioactivity exam questions"}]},
  {id:"C",n:"Science deck",sys:"Telescope and camera",t:[

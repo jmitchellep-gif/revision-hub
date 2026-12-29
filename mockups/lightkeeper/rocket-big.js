@@ -84,14 +84,13 @@ window.RocketBig = (function () {
     var S = ART.ship, Bo = ART.booster, o = [];
     var LW = PH ? 128 : 168, RW = PH ? 0 : 140, GAP = PH ? 0 : 140, M = 14, s, sx, sy, bx, by;
     /* a phone shows one stage at a time, the ship or the booster, fitted to the screen (the switch is on the page) */
-    var ONE = PH && api.oneStage;
-    if (ONE && !api.phone) { api.phone = 'ship'; Object.keys(STAGE).some(function (id) { if (T[id] && state(T[id]) === 'wip') { api.phone = STAGE[id]; return true; } }); }
-    var one = ONE ? api.phone : null;
-    if (ONE) {
+    if (PH && !api.phone) { api.phone = 'ship'; Object.keys(STAGE).some(function (id) { if (T[id] && state(T[id]) === 'wip') { api.phone = STAGE[id]; return true; } }); }
+    var one = PH ? api.phone : null;
+    if (PH) {
       H = Math.max(440, Math.round(innerHeight - box.getBoundingClientRect().top - 12)); box.style.height = H + 'px';
       var A1 = ART[one]; s = Math.min((H - 2 * M) / A1.h, (W - LW - 2 * M) / A1.w);
       sx = bx = LW + M + Math.max(0, (W - LW - 2 * M - A1.w * s) / 2) * .5; sy = by = (H - A1.h * s) / 2;
-    } else if (PH) { s = Math.min((W - LW - 2 * M) / Bo.w, .36); sx = LW + M + (Bo.w - S.w) * s / 2; bx = LW + M; sy = 8; by = sy + (S.h - 8) * s; H = by + Bo.h * s + 10; box.style.height = H + 'px'; }
+    }
     else {
       s = Math.min((H - 2 * M) / Bo.h, (W - LW - RW - GAP - 4 * M) / (S.w + Bo.w));
       var used = LW + RW + GAP + 2 * M + (S.w + Bo.w) * s, x = Math.max(0, (W - used) / 2);
@@ -143,8 +142,23 @@ window.RocketBig = (function () {
     });
     ['L', 'S', 'R'].forEach(function (side) {
       var L = g.filter(function (a) { return side === 'L' ? a.L : !a.L && (STAGE[a.id] === 'ship') === (side === 'S'); }).sort(function (a, b) { return a.ay - b.ay; });
-      var y = M - 6; L.forEach(function (a) { a.y = Math.max(a.y, y); y = a.y + a.h + 4; });
-      var over = y - 4 - (H - M + 6); if (over > 0) { y = H - M + 6; L.slice().reverse().forEach(function (a) { a.y = Math.min(a.y, y - a.h); y = a.y - 4; }); }
+      function stack() {
+        var y = M - 6; L.forEach(function (a) { a.y = Math.max(a.ay - a.h / 2, y); y = a.y + a.h + 4; });
+        var over = y - 4 - (H - M + 6); if (over > 0) { y = H - M + 6; L.slice().reverse().forEach(function (a) { a.y = Math.min(a.y, y - a.h); y = a.y - 4; }); }
+      }
+      /* a name's line as drawn below; if two lines cross, the two names swap places (parts side by side at one height) */
+      function seg(a) { var cy = a.y + a.h / 2, ex = side === 'L' ? edgeL + 6 : (side === 'S' ? edgeS : edgeR) - 6; return [ex, cy, a.ax, !a.fixed && cy >= a.y0 && cy <= a.y1 ? cy : a.ay]; }
+      function cross(a, b) {
+        var p = seg(a), q = seg(b), d = function (x1, y1, x2, y2, x3, y3) { return (x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1); };
+        var d1 = d(p[0], p[1], p[2], p[3], q[0], q[1]), d2 = d(p[0], p[1], p[2], p[3], q[2], q[3]), d3 = d(q[0], q[1], q[2], q[3], p[0], p[1]), d4 = d(q[0], q[1], q[2], q[3], p[2], p[3]);
+        return d1 * d2 < 0 && d3 * d4 < 0;
+      }
+      stack();
+      for (var it = 0; it < 10; it++) {
+        var hit = false;
+        for (var i = 0; i < L.length - 1 && !hit; i++) for (var j = i + 1; j < L.length && !hit; j++) if (cross(L[i], L[j])) { var t = L[i]; L[i] = L[j]; L[j] = t; hit = true; }
+        if (!hit) break; stack();
+      }
     });
     g.forEach(function (a) {
       var ex = a.L ? edgeL : STAGE[a.id] === 'ship' ? edgeS : edgeR, cy = a.y + a.h / 2;
@@ -164,6 +178,6 @@ window.RocketBig = (function () {
       requestAnimationFrame(function () { rb.classList.add('shut'); setTimeout(function () { imgs.forEach(function (im) { im.style.cssText = im.dataset.out; }); }, 700); setTimeout(redraw, 1500); });
     } else redraw();
   }
-  var api = { draw: draw, pic: pic, setView: setView, ART: ART, phone: null, oneStage: false };
+  var api = { draw: draw, pic: pic, setView: setView, ART: ART, phone: null };
   return api;
 })();
