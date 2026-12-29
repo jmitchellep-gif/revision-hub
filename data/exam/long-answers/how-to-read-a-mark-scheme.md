@@ -14,31 +14,48 @@ A student has a ray box, a protractor and a semicircular glass block.
 
 | Our numbers | Question | Answer | Notes | Marks |
 |---|---|---|---|---|
-| [1] | 1 | any FIVE from: |  | 5 |
-| [2] |  | shine a ray (of light) through the curved side, at the middle of the flat side; |  |  |
-| [3] |  | increase the angle of incidence slowly / gradually; |  |  |
-| [4] |  | until the refracted ray is along the flat side/eq; |  |  |
-| [5] [6] |  | measure the angle between the incident ray and the **normal**; | reject angle between the ray and the flat side |  |
-| [7] |  | beyond this angle there is <u>total internal reflection</u>; | allow TIR |  |
-| [8] [9] |  | repeat **AND** find the mean; | allow average |  |
-| [10] [11] [12] |  | max. 2 for details that improve accuracy, e.g. narrow ray, darkened room; | ignore "be careful" |  |
+| [11] | 1 | any FIVE from: |  | 5 |
+| [4] |  | shine a ray (of light) through the curved side, at the middle of the flat side; |  |  |
+| [5] |  | increase the angle of incidence slowly / gradually; |  |  |
+| [6] |  | until the refracted ray is along the flat side/eq; |  |  |
+| [1] [9] |  | measure the angle between the incident ray and the **normal**; | reject angle between the ray and the flat side |  |
+| [2] |  | beyond this angle there is <u>total internal reflection</u>; | allow TIR |  |
+| [3] [7] |  | repeat **AND** find the mean; | allow average |  |
+| [12] [8] [10] |  | max. 2 for details that improve accuracy, e.g. narrow ray, darkened room; | ignore "be careful" |  |
 
 Total for Question 1 = 5 marks
 
+**You must say this**
+
 | Number | Name | What to do |
 |---|---|---|
-| 1 | **Any five from** | Five marks at most, however many points you make. |
-| 2 | **Brackets** | You don't need to say what's in the brackets. |
-| 3 | **Slash** | Say either one. |
-| 4 | **eq** | Your own words score if they mean the same. "Idea of" and "owtte" (or words to that effect) tell you this too. |
-| 5 | **Bold** | Your answer must make this point clearly. Using these exact words is the safest way. |
-| 6 | **Reject** | Write this and you don't get this mark. |
-| 7 | **Underlined** | Use these exact words, unless the scheme allows others. |
-| 8 | **AND** | Say both. |
-| 9 | **Allow** | This scores too. "Accept" and "condone" mean the same. |
-| 10 | **Max.** | Two marks at most for these details. |
-| 11 | **E.g.** | These are examples. Other right ones score too. |
-| 12 | **Ignore** | This earns nothing, but it doesn't lose you a mark. |
+| 1 | **Bold** | Your answer must make this point clearly. Using these exact words is the safest way. |
+| 2 | **Underlined** | Use these exact words, unless the scheme allows others. |
+| 3 | **AND** | Say both. |
+
+**You have a choice**
+
+| Number | Name | What to do |
+|---|---|---|
+| 4 | **Brackets** | You don't need to say what's in the brackets. |
+| 5 | **Slash** | Say either one. |
+| 6 | **eq** | Equivalent. Your own words score if they mean the same. |
+| 7 | **Allow** | This scores too. "Accept" and "condone" mean the same. |
+| 8 | **E.g.** | These are examples. Other right ones score too. |
+
+**This won't score**
+
+| Number | Name | What to do |
+|---|---|---|
+| 9 | **Reject** | Write this and you lose this mark, even if the right answer is there too. |
+| 10 | **Ignore** | This earns nothing, but it doesn't lose you a mark. |
+
+**How many marks**
+
+| Number | Name | What to do |
+|---|---|---|
+| 11 | **Any five from** | Five marks at most, however many points you make. |
+| 12 | **Max.** | Two marks at most for these details. |
 
 ## Mark it like an examiner
 
@@ -95,8 +112,9 @@ Total for Question 2 = 6 marks
 - (a) current = 2.2 ÷ 230 = 0.0096 A. **2 out of 3.** 2.2 kW is 2200 W. This is a POT error, so it loses one mark.
 - (b) charge = 0.0096 × 180 = 1.7 C. **3 out of 3.** The current is wrong, but it's used correctly. This is error carried forward.
 
-## Two more short forms
+## More short forms
 
+- **owtte**: Or words to that effect. It works like eq, and so does "idea of".
 - **DOP**: This mark depends on the one before it. You only get it if you got that one.
 - **RA**: Reverse argument. The same point the other way round scores: "beta is more ionising than gamma" for "gamma is less ionising than beta".
 

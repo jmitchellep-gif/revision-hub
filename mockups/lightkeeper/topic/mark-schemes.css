@@ -15,14 +15,14 @@
 .msp .sheet{font-family:"Trebuchet MS","Fira Sans",Arial,sans-serif;font-size:calc(18px*var(--k));line-height:1.45;background:var(--lt-white);border:1.5px solid var(--lt-ink);border-radius:0;color:var(--lt-ink)}
 .msp u{text-decoration:underline double 1px;text-underline-offset:3px}.msp strong{font-weight:800}
 /* the scheme: laid out like Pearson's own, with only its words inside the border */
-.sch{padding-right:calc(58px*var(--k));padding-left:14px}.sch h3{padding-left:calc(76px*var(--k))}
+.sch{padding-right:calc(58px*var(--k));padding-left:12px}.sch h3{padding-left:calc(80px*var(--k))}
 .full{width:100%;border-collapse:collapse;font:400 calc(18px*var(--k))/1.4 "Trebuchet MS","Fira Sans",Arial,sans-serif;color:var(--lt-ink)}.full tr{position:relative}
 .full th,.full td{border:0 solid var(--lt-ink);border-width:0 1.5px;padding:4px 14px;text-align:left;vertical-align:top}.full th{background:var(--ms-head);text-align:center;border-width:1.5px;font-weight:700;line-height:1.2;padding:6px 8px;vertical-align:middle}
 .full .top1 td{border-top-width:1.5px;padding-top:10px}.full tr:last-child td,.full tr:has(+.top1) td{padding-bottom:12px}.full tr:last-child td{border-bottom-width:1.5px}
-.full .pm.pm{border-width:0;padding:4px 10px 4px 0;width:calc(76px*var(--k));white-space:nowrap;text-align:right}.full .top1 .pm.pm{padding-top:10px}
+.full .pm.pm{border-width:0;padding:4px 10px 4px 0;width:calc(80px*var(--k));white-space:nowrap;text-align:right}.full .top1 .pm.pm{padding-top:10px}
 .full th:nth-child(2){width:11%}.full th:nth-child(4){width:27%}.full th:nth-child(5){width:9%}.full td:last-child{text-align:center}
 .qn{display:inline-block;width:2.2em}.bu{display:block;padding-left:1.3em;text-indent:-1.3em}.bu:before{content:"•";display:inline-block;width:1.3em;text-indent:0}.mp{display:block;padding-left:3.2em;text-indent:-3.2em}.mp i{font-style:normal;display:inline-block;width:3.2em;text-indent:0}.mp .nw{text-indent:0}
-.pm .pin+.pin:not(.n){margin-left:5px}.pm .n{position:absolute;left:calc(100% + 10px);top:4px}
+.pm .pin+.pin:not(.n){margin-left:11px}.pm .n{position:absolute;left:calc(100% + 10px);top:4px}
 .tot{text-align:right;padding-top:8px;font:400 calc(17px*var(--k))/1.4 "Trebuchet MS","Fira Sans",Arial,sans-serif}
 .bit.on{outline:3px solid var(--lt-main);outline-offset:3px;border-radius:2px}
 /* a numbered pin in the scheme, and the same number on its rule */
@@ -31,8 +31,10 @@
 /* a scheme from top to bottom: the question, its mark scheme, then what each number means */
 .grp{display:grid;gap:18px;min-width:0}.grp>h2{font:800 calc(31px*var(--k))/1.25 var(--font-head);margin:6px 0 0}.msc h3,.lab{font:800 calc(22px*var(--k))/1.25 var(--font-head);margin:0}.sch h3{margin-bottom:12px}.lab{margin-top:8px}
 .rbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.rbs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* the written answer's rules, grouped by what they mean for a student, numbered down the groups (John, 29 Dec) */
+.rgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}.rg{display:grid;gap:14px;min-width:0}.rg2{display:grid;gap:26px;min-width:0}.lab{font-size:calc(26px*var(--k))}.rg h3{font:800 calc(23px*var(--k))/1.25 var(--font-body);margin:0;padding-bottom:8px;border-bottom:3px solid var(--lt-main)}
 .rb{background:var(--lt-card);border-radius:var(--r);box-shadow:var(--lt-shadow);border:2px solid transparent;padding:14px 18px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;align-content:start;min-width:0}
-.rb.on{border-color:var(--lt-main)}.rb h3,.wkd h3{font:800 calc(22px*var(--k))/1.2 var(--font-head);margin:0}.rb p{margin:0;grid-column:1/-1}.rb .sheet{padding:9px 12px;margin:4px 0}.rb .pin{width:calc(30px*var(--k));height:calc(30px*var(--k));font-size:calc(17px*var(--k))}
+.rb.on{border-color:var(--lt-main)}.rb h4,.wkd h3{font:800 calc(22px*var(--k))/1.2 var(--font-head);margin:0}.rb p{margin:0;grid-column:1/-1}.rb .sheet{padding:9px 12px;margin:4px 0}.rb .pin{width:calc(30px*var(--k));height:calc(30px*var(--k));font-size:calc(17px*var(--k))}
 .wkd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px}.wkd h3{grid-column:1/-1}.wkd>div{display:grid;gap:8px;align-content:start}
 .eqs{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;background:var(--lt-mist);border-radius:12px;padding:12px 16px}
 .mst{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -51,14 +53,14 @@
 .mtk .vd.ok{color:var(--ans-right)}.mtk .vd.no{color:var(--ans-wrong)}
 .msf{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
 .msf div{display:grid;grid-template-columns:calc(100px*var(--k)) minmax(0,1fr);gap:12px}.msf dt{font-weight:800}.msf dd{margin:0}
-@media(max-width:1000px){.rbs{grid-template-columns:repeat(2,minmax(0,1fr))}.mst{grid-template-columns:repeat(2,minmax(0,1fr))}.mtry{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.mtk{grid-column:1;grid-row:2}}
+@media(max-width:1000px){.rbs,.rgs{grid-template-columns:repeat(2,minmax(0,1fr))}.mst{grid-template-columns:repeat(2,minmax(0,1fr))}.mtry{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.mtk{grid-column:1;grid-row:2}}
 @media(max-width:640px){
  .msp{padding:16px 12px 48px;gap:28px;font-size:calc(18px*var(--k))}.msp-h{padding:0 4px}.msp-h h1{font-size:calc(29px*var(--k))}.msp-h p{font-size:calc(19px*var(--k))}
  .msc{padding:18px 16px 20px}.msq,.mans>p{font-size:calc(20px*var(--k))}
- .rbs,.rbs.three{grid-template-columns:minmax(0,1fr);gap:20px}.rb{padding:18px 18px 20px;gap:12px}.rb p:last-child{font-size:calc(20px*var(--k))}.rb .sheet{margin:0}
+ .rbs,.rbs.three,.rgs{grid-template-columns:minmax(0,1fr);gap:20px}.rgs,.rg2{gap:32px}.rg{gap:18px}.rg h3{margin:0 4px}.rb{padding:18px 18px 20px;gap:12px}.rb p:last-child{font-size:calc(20px*var(--k))}.rb .sheet{margin:0}
  /* the scheme keeps its columns; Marks goes, because the total is under it. The card is a little wider than the others, to fit a margin on each side */
  .grp>h2,.lab{padding-left:4px}.sch{margin:0 -8px;padding:16px 36px 16px 3px}.sch h3{padding-left:33px}.full{font-size:16px;line-height:1.35}.full th,.full td{padding-left:6px;padding-right:4px}.full th:nth-child(5),.full td:nth-child(5){display:none}.full .pm.pm{width:33px;padding:4px 5px 4px 0;white-space:normal}.full th:nth-child(2){width:32px}.full th span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.full th:nth-child(4){width:34%}
- .qn{display:block;width:auto}.pm .pin{width:28px;height:28px;margin:0 0 5px}.pm .pin+.pin:not(.n){margin-left:0}.pm .n{left:calc(100% + 4px)}.full .top1 .n{top:10px}.pin:after{inset:-3px -9px}
+ .qn{display:block;width:auto}.pm .pin{width:28px;height:28px;margin:0 0 5px}.pm .pin+.pin:not(.n){margin-left:0}.pm .n{left:calc(100% + 4px)}.full .top1 .n{top:10px}.pin:after{inset:-3px -5px}
  .bu{padding-left:.9em;text-indent:-.9em}.bu:before{width:.9em}.mp{padding-left:0;text-indent:0}.mp i{width:auto;margin-right:.4em}.wkd{grid-template-columns:minmax(0,1fr)}
  .mtry.scored .mfin{grid-row:2;scroll-margin-top:60px}.mtry.scored .mtk{grid-row:3}.msf div+div{border-top:1px solid var(--lt-line);padding-top:12px}
  .mst{grid-template-columns:minmax(0,1fr);gap:14px}
