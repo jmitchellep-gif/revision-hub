@@ -238,6 +238,7 @@
   const UNDO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>';
   const REDO = UNDO.replace('<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>', '<path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>');
   const SWAP = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>';
+  const AGAIN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
   const OK = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
   const mod = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Cmd' : 'Ctrl';
   function msgHTML() {
@@ -259,7 +260,7 @@
       '<div class="rqbar"><div class="rqtools"><button type="button" class="btn ico" data-rq="undo" title="Undo (' + mod + '+Z)" aria-label="Undo"' + (st.hist.length ? '' : ' disabled') + '>' + UNDO + '</button>' +
       '<button type="button" class="btn ico" data-rq="redo" title="Redo (' + mod + '+Shift+Z)" aria-label="Redo"' + (st.redo.length ? '' : ' disabled') + '>' + REDO + '</button>' +
       '<button type="button" class="btn ico" data-rq="swap" title="Swap sides" aria-label="Swap sides">' + SWAP + '</button></div>' + '<span class="seg rqmode" role="group" aria-label="Show"><button type="button" class="' + (R.letters ? '' : 'on') + '" data-rq-mode="n">Numbers</button><button type="button" class="' + (R.letters ? 'on' : '') + '" data-rq-mode="l">Letters</button></span>' +
-      '<div class="rqnext"><button type="button" class="btn rqagain" data-rq="reset" title="Start again" aria-label="Start again">' + UNDO + '<span>Start again</span></button></div></div>' + rowsHTML(st) + '</div>';
+      '<div class="rqnext"><button type="button" class="btn rqagain" data-rq="reset" title="Start again" aria-label="Start again">' + AGAIN + '<span>Start again</span></button></div></div>' + rowsHTML(st) + '</div>';
   }
 
   /** at rest: each side gets room in proportion to what it holds, and the equation is as big as fits (never under 16px); while a step shows nothing is resized */
@@ -272,9 +273,9 @@
     const share = () => { const [a, b] = w(), t = a + b || 1, fa = Math.min(.65, Math.max(.35, a / t)); st.style.gridTemplateColumns = 'minmax(0,' + fa + 'fr) auto minmax(0,' + (1 - fa) + 'fr)'; };
     const over = () => [...st.querySelectorAll('.rqside')].some(sd => sd.querySelector('.rqin').scrollWidth > sd.clientWidth - 2 * parseFloat(getComputedStyle(sd).paddingLeft) + 1);
     share();
-    while ((over() || w()[0] + w()[1] > room()) && fs > 16) { fs -= 1; st.style.fontSize = fs + 'px'; share(); }
+    while ((over() || w()[0] + w()[1] > room()) && fs > 16) { fs = Math.max(16, fs - 1); st.style.fontSize = fs + 'px'; share(); }
     ins.forEach(i => { i.style.transform = ''; const room = i.parentNode.clientWidth - 24; if (i.scrollWidth > room) i.style.transform = 'scale(' + (room / i.scrollWidth).toFixed(3) + ')'; });   // a very messy side: drawn smaller rather than spill
-    const wk = document.querySelector('.rq .rqw'); if (wk) wk.scrollTop = wk.scrollHeight;
+    const wk = document.querySelector('.rq .rqw'); if (wk) { wk.style.fontSize = ''; let f = parseFloat(getComputedStyle(wk).fontSize); while (wk.scrollWidth > wk.clientWidth + 1 && f > 16) { f -= 1; wk.style.fontSize = f + 'px'; } const cur = wk.querySelectorAll('.rql.now .l'), lastRow = cur[cur.length - 1]; wk.scrollTop = lastRow ? lastRow.offsetTop + lastRow.offsetHeight - wk.clientHeight + 4 : wk.scrollHeight; }   // the newest line of the route being followed in view   // working lines never break: smaller, then scroll sideways
   }
   addEventListener('resize', () => requestAnimationFrame(fit));
 
