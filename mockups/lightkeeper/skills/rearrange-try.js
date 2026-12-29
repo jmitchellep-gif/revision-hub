@@ -67,7 +67,9 @@
 
   var st = { v: 0, e: 0, i: 0, rest: null, hist: [] };
   var stage = document.getElementById("stage"), work = document.getElementById("work");
-  var MOVE = 340, MERGE = 300;
+  var MOVE = 340, MERGE = 300, busyTill = 0, chain = 0;
+  function busy(ms) { busyTill = Math.max(busyTill, Date.now() + ms); }
+  function stopChain() { clearTimeout(chain); chain = 0; busyTill = 0; }
 
   /* ---------- drawing ---------- */
   function html(items, o) { return items.map(function (it) { return one(it, o); }).join(""); }
@@ -140,9 +142,24 @@
     var w = "";
     if (st.v !== 5) for (var j = 0; j <= st.i; j++) w += line(E().s[j], { live: false }, { why: j ? E().steps[j - 1].why : "" });
     work.innerHTML = w;
+    fit();
     document.getElementById("undo").disabled = !st.hist.length;
   }
 
+  function tight(c) {
+    if (c.scrollWidth > c.clientWidth + 1) return true;
+    var k = c.children; if (!k.length || c.classList.contains("E")) return false;
+    var cr = c.getBoundingClientRect(), lo = 1e9, hi = -1e9;
+    [].forEach.call(k, function (x) { var r = x.getBoundingClientRect(); lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); });
+    return hi - lo > cr.width - 22;
+  }
+  function fit() {
+    stage.querySelectorAll(".eq").forEach(function (q) {
+      q.style.fontSize = "";
+      var fs = parseFloat(getComputedStyle(q).fontSize), n = 0;
+      while (n++ < 30 && fs > 16 && [].some.call(q.children, tight)) { fs -= 2; q.style.fontSize = fs + "px"; }
+    });
+  }
   /* ---------- animation ---------- */
   function snap() {
     var m = {};
@@ -156,7 +173,7 @@
     var g = el.cloneNode(true);
     g.classList.add("ghost"); g.classList.remove("can", "pair", "src", "dst");
     var cs = getComputedStyle(el);
-    g.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;font-size:" + cs.fontSize + ";font-weight:" + cs.fontWeight + ";line-height:" + cs.lineHeight + ";color:" + cs.color + ";background:" + (cs.backgroundColor) + ";box-sizing:border-box;display:flex;align-items:center;justify-content:center";
+    g.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;font-size:" + cs.fontSize + ";font-weight:" + cs.fontWeight + ";line-height:" + cs.lineHeight + ";color:" + cs.color + ";opacity:" + cs.opacity + ";background:transparent;box-sizing:border-box;display:flex;align-items:center;justify-content:center";
     document.body.appendChild(g);
     return g;
   }
@@ -164,6 +181,7 @@
      opt.merge = {ids:[..], into:id|null} pulls those bits together and lets the result grow out of them. */
   function go(redraw, opt) {
     opt = opt || {};
+    if (!drag) busy((opt.dur || MOVE) + (opt.merge ? 160 : 0));
     var before = snap(), from = opt.from || {};
     Object.keys(from).forEach(function (id) { before[id] = { r: from[id], el: before[id] ? before[id].el : null }; });
     var ghosts = {};
@@ -204,9 +222,9 @@
       var an;
       if (merge && merge.ids.indexOf(id) >= 0) {
         var dx = target.x - (b.r.left + b.r.width / 2), dy = target.y - (b.r.top + b.r.height / 2);
-        an = g.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.6)", opacity: .9, offset: .7 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.3)", opacity: 0 }], { duration: MERGE, easing: "ease-in" });
+        an = g.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.6)", opacity: .8, offset: .6 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.3)", opacity: 0 }], { duration: MERGE, easing: "ease-in" });
       } else {
-        an = g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220 });
+        an = g.animate([{ opacity: g.style.opacity || 1 }, { opacity: 0 }], { duration: 140 });
       }
       an.onfinish = function () { g.remove(); };
     });
@@ -230,7 +248,8 @@
     go(function () { draw(); }, { from: from });
     if (st.v === 0 && step() && step().k === "comb") { // John's idea: lands, then combines in one movement
       var c = step();
-      setTimeout(function () { st.i++; go(function () { draw(); }, { merge: { ids: c.pair, into: c.res } }); }, MOVE + 40);
+      busy(MOVE + 60 + MERGE + 160);
+      chain = setTimeout(function () { chain = 0; st.i++; go(function () { draw(); }, { merge: { ids: c.pair, into: c.res } }); }, MOVE + 40);
     }
   }
   function combine() {
@@ -243,10 +262,11 @@
   }
   function undo() {
     if (!st.hist.length || drag) return;
+    if (chain) { stopChain(); }
     var h = st.hist.pop(); st.i = h.i; st.rest = h.rest;
     go(function () { draw(); });
   }
-  function reset() { st.i = 0; st.rest = null; st.hist = []; draw(); }
+  function reset() { stopChain(); dropDrag(); st.i = 0; st.rest = null; st.hist = []; draw(); }
 
   /* ---------- dragging ---------- */
   var drag = null;
@@ -256,7 +276,7 @@
 
   stage.addEventListener("pointerdown", function (ev) {
     var el = ev.target.closest("[data-id]");
-    if (!el || drag) return;
+    if (!el || drag || Date.now() < busyTill) return;
     var id = el.dataset.id, s = step();
     if (!s) return;
     var kind = null;
@@ -293,6 +313,8 @@
           else draw(liftState(), liveOpts({ can: [] }));
         }, { dur: 220 });
         drag.fly.textContent = nx;
+        if (!drag.fs0) drag.fs0 = drag.fly.style.fontSize;
+        drag.fly.style.fontSize = across ? getComputedStyle(stage.querySelector(".eq:last-child")).fontSize : drag.fs0;
       }
     }
   });
@@ -316,17 +338,16 @@
     else if (st.v === 3) go(function () { draw(liftState(), liveOpts({ can: [] })); }, { dur: 220 });
     else el.classList.add("hid");
   }
-  function flyBack(done) {
-    var f = drag.fly, r = drag.r0, fr = f.getBoundingClientRect();
+  function flyBack(d, done) {
+    var f = d.fly, r = d.r0, fr = f.getBoundingClientRect();
     var a = f.animate([{ transform: "none" }, { transform: "translate(" + (r.left - fr.left) + "px," + (r.top - fr.top) + "px)" }], { duration: 200, easing: "ease-out" });
     a.onfinish = function () { f.remove(); done(); };
   }
   stage.addEventListener("pointerup", end);
-  stage.addEventListener("pointercancel", function () { if (drag) { var d = drag; if (d.fly) flyBack(function () { draw(); }); drag = null; } });
+  stage.addEventListener("pointercancel", function () { if (drag) { var d = drag; if (d.fly) flyBack(d, function () { draw(); }); drag = null; } });
   function end(ev) {
     if (!drag || ev.pointerId !== drag.pid) return;
     var d = drag; drag = null;
-    stage.style.setProperty("--p", 0);
     if (!d.on) { // a tap
       if (d.kind === "move") commitMove(d.r0);
       else if (d.kind === "comb") combine();
@@ -336,8 +357,8 @@
     var s = step(), fr = d.fly.getBoundingClientRect();
     if (d.kind === "move") {
       var ok = st.v === 4 ? (overEquals(ev.clientX, ev.clientY) || onOther(ev.clientX, s.from)) : onOther(ev.clientX, s.from);
-      if (ok) { d.fly.remove(); if (st.v === 2 || st.v === 3) { draw(st.v === 3 ? E().s[st.i + 1] : s.both, liveOpts(st.v === 3 ? { hide: [s.piece], can: [] } : { can: [], pair: [] })); } commitMove(fr); }
-      else flyBack(function () { if (st.v === 3) go(function () { draw(); }, { dur: 220 }); else draw(); });
+      if (ok) { d.fly.remove(); if (st.v === 2) stage.style.setProperty("--p", 1); commitMove(fr); stage.style.setProperty("--p", 0); }
+      else flyBack(d, function () { stage.style.setProperty("--p", 0); if (st.v === 3) go(function () { draw(); }, { dur: 220 }); else draw(); });
       return;
     }
     // combining: drop it on its partner
@@ -349,9 +370,10 @@
       var from = {}; from[d.id] = fr;
       push(); st.i++; st.rest = null;
       go(function () { draw(); }, { from: from, merge: { ids: s.pair, into: s.res } });
-    } else flyBack(function () { d.el.classList.remove("hid"); });
+    } else flyBack(d, function () { draw(); });
   }
 
+  function dropDrag() { if (drag) { if (drag.fly) drag.fly.remove(); drag = null; } stage.style.setProperty("--p", 0); }
   /* ---------- controls ---------- */
   function bar() {
     document.getElementById("vers").innerHTML = VERS.map(function (n, k) { return '<button data-v="' + k + '" class="' + (k === st.v ? "on" : "") + '">' + n + "</button>"; }).join("");
@@ -367,7 +389,7 @@
   });
   document.addEventListener("keydown", function (ev) {
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") { ev.preventDefault(); undo(); }
-    if (ev.key === "Escape" && drag && drag.on) { var d = drag; drag = null; flyBack(function () { draw(); }); }
+    if (ev.key === "Escape" && drag && drag.on) { var d = drag; drag = null; stage.style.setProperty("--p", 0); flyBack(d, function () { draw(); }); }
   });
   function fromHash() {
     var m = /v(\d)e(\d)/.exec(location.hash);
