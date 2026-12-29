@@ -1844,7 +1844,7 @@ const qcode = ti => QCODES && QCODES[ti] || (QLET[app.sim && app.sim.id] || '?')
 const QOFF = new Set(['HE29', 'HS12', 'HE9', 'PE23', 'PS8', 'CE22', 'PS23', 'AS3', 'AS19', 'AE3', 'AE16', 'DS31', 'DS32', 'DE11', 'DE18']);
 /* v30 (item 479): near-copies; a round takes at most one from each set */
 const QSET = [['AS2','AS12','AS27'], ['AS5','AS24'], ['AE2','AE10','AE21'], ['AE4','AE19'], ['DS1','DS2'], ['DS3','DS4'], ['DS19','DS20','DS21','DS22'], ['DS23','DS24','DS25'], ['DE1','DE2'], ['DE3','DE4'], ['DE14','DE15'],
-  ['HS10','HS29'], ['HS16','HS23'], ['HS26','HS42'], ['HS28','HS37'], ['PS4','PS13'], ['PS5','PS14'], ['PE3','PE10'], ['US11','US13'], ['FS4','FS21'], ['FS10','FS11','FS24'], ['FE5','FE6','FE9']];
+  ['HS10','HS29'], ['HS16','HS23'], ['HS26','HS42'], ['HS28','HS37'], ['PS4','PS13'], ['PS5','PS14'], ['PE3','PE10'], ['US11','US13'], ['US6','US9'], ['FS4','FS21'], ['FS10','FS11','FS24'], ['FE5','FE6','FE9']];
 /* v30 (item 485): levels changed (1 easier, 2 medium, 3 harder) */
 const QLV = {CS34:1, US32:1, DS16:2};
 const qgroup = c => { const g = QSET.find(x => x.includes(c)); return g ? g[0] : c; };
@@ -2470,7 +2470,8 @@ function ddFill(root, ctx){ const s = DDS[ctx]; if(!s || !root) return; root.que
 
 /* ---- Check: the task fills the big display ---- */
 function renderDDov(){ let el = $('#ddov'); if(!el){ el = document.createElement('div'); el.id = 'ddov'; $('#wrap').appendChild(el); /* on a phone Submit sits under the cards */ el.addEventListener('click', e => { if(e.target.closest('.ddgo')){ audio(); checkAct('dd', e.target); renderDDov(); } }); }
-  const q = curQ(), c = chk(); if(!q || !c || !q.a || q.a.type !== 'dd' || q.kind !== 'board' || q.a.side || !BOARDR){ el.classList.add('hidden'); el.innerHTML = ''; el.dataset.h = ''; return; }
+  const q = curQ(), c = chk(); if(q && c && !BOARDR && q.kind === 'board' && q.a && q.a.type === 'dd' && !q.a.side) drawFig(q); /* the first board of a visit: draw it now, so that the cards know where to go */
+  if(!q || !c || !q.a || q.a.type !== 'dd' || q.kind !== 'board' || q.a.side || !BOARDR){ el.classList.add('hidden'); el.innerHTML = ''; el.dataset.h = ''; return; }
   const s = ddState('chk', q.a); s.done = !!c.solved; const R = BOARDR;
   el.classList.remove('hidden'); Object.assign(el.style, {left:R.x + 'px', top:(R.y - 4) + 'px', width:R.w + 'px', height:(R.h + 8) + 'px'});
   const h = ddHTML('chk', q.a) + (c.solved ? '' : `${c.hint ? `<div class="ddgo cb-fb hint">${c.hint}</div>` : ''}<button class="btn primary ddgo">Submit</button>`); if(el.dataset.h !== h){ const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.ddw : null; el.innerHTML = h; el.dataset.h = h; ddFill(el, 'chk'); if(f != null){ const i = el.querySelector(`[data-ddw="${f}"]`); if(i) i.focus({preventScroll:true}); } fitDDov(el); } }
@@ -3178,7 +3179,7 @@ const LDG = {
   ],
   uses:[
     ['<b>smoke alarm</b>', () => lbArt(LDGU.smokeL)],
-    ['<b>thickness of paper</b>', () => lbArt(LDGU.gaugeL)],
+    ['<b>sterilised</b> inside sealed packs', () => lbArt(LDGU.steril)],
     ['pipe buried under a road', () => lbArt(LDGU.pipeL)],
     ['<b>Radiotherapy</b> uses gamma', () => lbArt(LDGU.rtL)],
     ['A doctor puts a <b>tracer</b>', () => lbArt(LDGU.tracerL)],
@@ -3269,7 +3270,7 @@ const TEACH = [
 
   ['uses', 'A smoke alarm needs radiation', 'Look at the ions and the current with each type. Alpha makes the most ions, so the most current, and it cannot get out of the alarm. Beta and gamma make few ions, and they get out.'],
   ['uses', 'Smoke gets into the alarm', 'Look at the current when the smoke came in. The smoke absorbs the alpha, so fewer ions are made, and the current falls. That sets off the alarm.'],
-  ['uses', 'The paper gets thicker', 'Look at the count rate with thick and thin paper. Thicker paper absorbs more beta, so less gets through and the count rate falls.'],
+  ['uses', 'inside sealed packs', 'Think about how far each type gets. Alpha is stopped by thin materials. Gamma goes straight through the pack to the bacteria inside.'],
   ['uses', 'Why is beta used to check the thickness', 'Look at the counts for each type. Alpha never gets through the paper. Gamma hardly changes. Only the beta count changes with the thickness.'],
   ['uses', 'detects it with a camera outside', 'Look at what reaches the camera. Beta is absorbed inside the body. Gamma gets out, and it is the least ionising, so it does the least harm.'],
   ['uses', 'Which half-life is better', 'Look at Left after 1 week for each half-life. A tracer has to last long enough for the scan, then decay away. With a half-life of seconds it is gone too soon. With years, it stays in the body.'],
@@ -4174,7 +4175,7 @@ SIMS.push({
       () => { const N0 = pick([400,600,800,1000,1200]), hl = pick([2,3,4,5,6]); return gq('What is the half-life of this sample?', 'Read it off the graph.', {type:'num', v:hl, tol:hl*.12 + .15, unit:'minutes', label:'Half-life'},
         `Half of ${N0} is ${N0/2}. The curve reaches ${N0/2} at ${hl} minutes.`, `Find half of ${N0} on the up axis, go across to the curve, then down.`, W1, curveFig('Undecayed nuclei in a sample', N0, hl, hl*5, 'Time (minutes)', 'Undecayed nuclei', hl >= 4 ? 2 : 1)); },
       () => { const N0 = pick([400,800,1200,1600]), hl = pick([2,3,4,5]), k = pick([1,2,3]); return gq(`How many undecayed nuclei are left after ${k*hl} minutes?`, 'Read it off the graph.', {type:'num', v:N0/Math.pow(2,k), tol:N0*.035, unit:'nuclei', label:'Nuclei left'},
-        `${k*hl} minutes is ${k} half-li${k>1?'ves':'fe'}: ${N0} halved ${k} time${k>1?'s':''} is ${N0/Math.pow(2,k)}.`, `Go up from ${k*hl} minutes to the curve, then across.`, 'Read the number of nuclei on the up axis, not the time.', curveFig('Undecayed nuclei in a sample', N0, hl, hl*5, 'Time (minutes)', 'Undecayed nuclei', hl >= 4 ? 2 : 1)); },
+        `${k*hl} minutes is ${k} half-li${k>1?'ves':'fe'}: ${N0} halved ${k === 1 ? 'once' : k === 2 ? 'twice' : k + ' times'} is ${N0/Math.pow(2,k)}.`, `Go up from ${k*hl} minutes to the curve, then across.`, 'Read the number of nuclei on the up axis, not the time.', curveFig('Undecayed nuclei in a sample', N0, hl, hl*5, 'Time (minutes)', 'Undecayed nuclei', hl >= 4 ? 2 : 1)); },
       () => { const A0 = pick([80,120,160,200,240]), hl = pick([3,4,5,6,8]); return gq('This graph shows the activity of a source. What is its half-life?', null, {type:'num', v:hl, tol:hl*.12 + .15, unit:'hours', label:'Half-life'},
         `The activity halves from ${A0} Bq to ${A0/2} Bq in ${hl} hours.`, 'Find the time for the activity to fall to half its starting value.', W1, curveFig('Activity of a radioactive source', A0, hl, hl*5, 'Time (hours)', 'Activity (Bq)', hl >= 4 ? 4 : 2)); },
       () => { const [hl, u, nm] = pick([[10,'s',''],[2,'days',''],[8,'hours',''],[30,'years','caesium-137'],[5,'minutes',''],[138,'days','polonium-210'],[138,'days','polonium-210'],[8,'days','iodine-131']]), k = pick([2,3,4]), N0 = pick([800,1600,640,960,3200]);
@@ -4967,7 +4968,7 @@ SIMS.push({
       predict('alpha'), predict('alpha'), predict('beta'), predict('beta'), () => predict(pick(['gamma','neutron']))(),
       () => { const type = pick(['alpha','beta','gamma','neutron']), [A,Z,m=''] = pickParent(type), [dA,dZ] = daughter(type, A, Z), o = ['Alpha particle', 'Beta particle', 'Gamma ray', 'Neutron'], ci = ['alpha','beta','gamma','neutron'].indexOf(type);
         return {kind:'board', q:'What is the missing particle?', sub:'Work out the top and bottom numbers it must have.', a:mcq([o[ci], ...o.filter((_,i) => i !== ci)]),
-          fig:Q('Which particle?', () => [nTerm(A,Z,m), '→', nTerm(dA,dZ), '+', solved() ? pTerm(type) : unk()], [`Top: ${A} − ${dA} = ${A - dA}`, `Bottom: ${Z} − ${dZ} = ${Z - dZ}`]),
+          fig:Q('Which particle?', () => [nTerm(A,Z,m), '→', nTerm(dA,dZ), '+', solved() ? pTerm(type) : unk()], [`Top: ${A} = ${dA} + ?`, `Bottom: ${Z} = ${dZ} + ?`]),
           why:`The particle has mass number ${A - dA} and atomic number ${Z - dZ}, so it is ${['an alpha particle','a beta particle','a gamma ray','a neutron'][ci]}.`, hint:'Alpha: 4 and 2. Beta: 0 and −1. Gamma: 0 and 0. Neutron: 1 and 0.'}; },
       () => { const [A,Z] = pickParent('alpha'), [dA,dZ] = daughter('alpha', A, Z);
         return {kind:'board', q:'What is the missing mass number?', a:{type:'num', v:A, tol:0, label:'Mass number'},
@@ -5689,7 +5690,7 @@ SIMS.push({
         fig:() => { const R = boardBg('Results table'); figTable(R, ['Absorber', 'Count rate (counts/min)'], rows); }}; };
     /* v19 (item 199): is it really above background? */
     const above1 = () => { const v = [ri(18,30), ri(18,30), ri(18,30)], lo = Math.min(...v), hi = Math.max(...v), yes = Math.random() < .4, r = yes ? hi + ri(45, 120) : ri(lo, hi);
-      return {kind:'board', q:`Background counts were ${v.join(', ')} counts/min. With thick lead in front of a source, the count rate was ${r} counts/min. Has any radiation got through the lead?`,
+      return {kind:'board', q:`Background counts were ${v.join(', ')} counts/min. With thick lead in front of a source, the count rate was ${r} counts/min. Has any radiation from the source got through the lead?`,
         a:mcq(yes ? ['Yes: it is clearly above the background', 'No: it is within the spread of the background', 'No: lead always stops all radiation'] : ['No: it is within the spread of the background', 'Yes: it is clearly above the background', 'Yes: any count above zero means radiation']),
         why:yes ? `${r} is far above the background range (${lo} to ${hi}), so some radiation (gamma) got through the lead.` : `Background alone went from ${lo} to ${hi}. ${r} is inside that spread, so it is only background.`, hint:'How much does the background go up and down on its own?',
         fig:() => { const R = boardBg('Results table'); figTable(R, ['Reading', 'Count rate (counts/min)'], [['Background 1', v[0]], ['Background 2', v[1]], ['Background 3', v[2]], ['Source behind lead', r]]); }}; };
@@ -5702,7 +5703,7 @@ SIMS.push({
       return {kind:'board', q:`A student filled in this chart from their counts. What goes in the box marked <b>?</b>`, a:mcq(['Stopped', 'Less', 'Through'], ['Stopped', 'Less', 'Through'].indexOf(T0[k][j])),
         why:{alpha:'Paper stops alpha.', beta:['Beta goes through paper.', 'A few mm of aluminium stops beta.', 'Lead stops beta too.'][j], gamma:['Gamma goes through paper.', 'Gamma goes through aluminium.', 'Lead cuts gamma down, but not to zero.'][j]}[k], hint:'Think about what you found for each source in Learn.',
         fig:() => { const R = boardBg('What stops each type?'); figTable(R, ['', 'Paper', 'Aluminium', 'Lead'], ks.map(x => [RAD[x].name, ...T0[x].map((v, i) => x === k && i === j ? '?' : v /* v30 (item 482): every other cell filled in */)])); }}; };
-    const descr = () => { const D = pick([[['alpha','beta'], 'drops a lot with paper, then falls to background with aluminium'], [['beta','gamma'], 'does not change with paper, drops a lot with aluminium, and lead cuts it down further'], [['alpha','gamma'], 'drops a lot with paper, does not change with aluminium, and lead cuts it down']]);
+    const descr = () => { const D = pick([[['alpha','beta'], 'drops a lot with paper, then falls to background with aluminium'], [['beta','gamma'], 'does not change with paper, drops a lot with aluminium, and lead cuts it down further'], [['alpha','gamma'], 'drops a lot with paper, is the same with aluminium as with paper, and lead cuts it down']]);
       return {kind:'board', q:`A source’s count rate ${D[1]}. Tick what it gives out.`, a:tickMix(D[0]), why:whyMix(D[0]), hint:'Each big drop means one type was stopped.',
         fig:() => { const R = boardBg('Thinking question'); figAbsorb(R); }}; };
     const P = [
@@ -6196,12 +6197,13 @@ SIMS.push({
       {tag:'Your turn', q:'Put what happens in a smoke alarm in order. One card is not needed.', dd:ddOrder(['Smoke gets into the alarm', 'Smoke absorbs the alpha', 'Fewer ions are made in the air', 'The current falls', 'The alarm sounds'], ['Smoke makes more ions']),
         ok:'Smoke absorbs the alpha, so fewer ions are made. The current falls, and the alarm sounds. Smoke does not make more ions: it stops them being made.'},
       /* thickness */
-      {setup:s => { scn('gauge')(s); s.rad = 'beta'; s.thk = 'mid'; s.tried['thk:mid'] = true; app.playing = true; }, pred:{q:'Beta is checking the <b>thickness of paper</b>. The paper gets <b>thicker</b>. What happens to the count rate?', o:['It falls: less beta gets through', 'It rises: thicker paper gives out more', 'It stays the same as before'], c:0, w:{1:"Paper is not radioactive, and the source gives out the same amount. Thicker paper absorbs more, so less reaches the detector.", 2:"Thicker paper absorbs more beta, so less reaches the detector."}},
-        hint:'Thicker paper absorbs more.', do:'Choose <b>Thick</b>, then <b>Thin</b>.', glow:s => !s.tried['thk:thick'] ? setKey('thk', 'thick') : !s.tried['thk:thin'] ? setKey('thk', 'thin') : null, test:s => s.tried['thk:thick'] && s.tried['thk:thin'], title:'Thicker paper, lower count',
-        ok:'Thicker paper lets less beta through, so the count rate falls. The machine uses this to adjust the rollers.'},
-      {setup:s => { s.tried['gauge:beta'] = true; }, do:'Now try <b>α</b> and <b>γ</b> with each thickness.', glow:both('gauge:alpha', 'gauge:gamma'), test:s => s.tried['gauge:alpha'] && s.tried['gauge:gamma'],
+      {setup:s => { scn('gauge')(s); s.rad = 'beta'; s.thk = 'mid'; s.tried['thk:mid'] = s.tried['gauge:beta'] = true; app.playing = true; }, do:'Beta is being used to check the thickness of paper. Choose <b>Thin</b>, then <b>Thick</b>. Then try <b>α</b> and <b>γ</b>.', labDo:'Choose <b>Thin</b>, then <b>Thick</b>. Then try <b>α</b> and <b>γ</b>.',
+        glow:s => !s.tried['thk:thin'] ? setKey('thk', 'thin') : !s.tried['thk:thick'] ? setKey('thk', 'thick') : both('gauge:alpha', 'gauge:gamma')(s), test:s => s.tried['thk:thick'] && s.tried['thk:thin'] && s.tried['gauge:alpha'] && s.tried['gauge:gamma'],
         name:{q:'Why is beta used to check the thickness of paper?', o:['Some gets through, and less gets through thicker paper', 'Some gets through, and more gets through thicker paper', 'It goes through paper with almost no change'], c:0, w:{1:"Thicker paper absorbs more beta, so less gets through, not more.", 2:"That is gamma: if the count hardly changes, it can’t show the thickness."}}, nameHint:'Which one changed with the thickness?',
-        hint:'Compare the counts for thin and thick paper.', title:'Beta for paper', ok:'With alpha, nothing gets through. With gamma, the count hardly changes. Only <b>beta</b> gives a count that changes with the thickness.'},
+        hint:'Compare the count rates for thin and thick paper.', title:'Beta for paper', ok:'Thicker paper absorbs more beta, so the count rate falls. With alpha, nothing gets through, so only the background is counted. With gamma, the count rate hardly changes.'},
+      /* sterilising: a use that mark schemes credit */
+      {pred:{tag:'Question', q:'Syringes are <b>sterilised</b> inside sealed packs. Why is gamma used, and not alpha?', o:['Gamma gets through the pack, but alpha is stopped by it', 'Gamma is more ionising than alpha, so it kills more bacteria', 'Alpha would make the syringes radioactive, but gamma would not'], c:0, w:{1:'Alpha is the most ionising. Think about which one can get through the pack.', 2:'Neither would. The syringes are only exposed to radiation.'}},
+        hint:'Which one is the most penetrating?', title:'Gamma for sterilising', ok:'Gamma is the most penetrating, so it goes through the pack and <b>kills the bacteria</b> on the syringes. The pack stays sealed, so no new bacteria get in.'},
       /* tracers */
       {setup:s => { scn('med')(s); s.rad = 'alpha'; s.hl = 'short'; s.inj = 1; s.tried['med:alpha'] = true; app.playing = false; }, pred:{q:'A doctor puts a <b>tracer</b> inside a patient and detects it with a camera outside. Which type should it give out?', o:['Gamma', 'Alpha', 'Beta'], c:0, w:{1:"Alpha can’t get out of the body, and it does the most harm inside.", 2:"Most beta is absorbed in the body, so little reaches the camera."}},
         hint:'It must get out through the body.', do:'Try <b>β</b> and <b>γ</b>. Watch what reaches the camera.', glow:both('med:beta', 'med:gamma'), test:s => s.tried['med:beta'] && s.tried['med:gamma'], title:'Tracers give out gamma',
@@ -6288,8 +6290,8 @@ SIMS.push({
       [2, () => ({kind:'board', q:'Put what happens in a smoke alarm in order. One card is not needed.', a:ddOrder(['Smoke gets into the alarm', 'Smoke absorbs the alpha', 'Fewer ions are made in the air', 'The current falls', 'The alarm sounds'], [pick(['The source gives out more alpha', 'Smoke makes more ions'])]), fig:() => boardBg('Smoke alarm'),
         why:'Smoke absorbs the alpha, so fewer ions are made, the current falls and the alarm sounds.', hint:'What does smoke do to the alpha particles?'})],
       [3, () => ({kind:'board', q:'Why does the source in a smoke alarm have a <b>long</b> half-life?', a:mcq(['So its activity stays steady for years', 'So it gives out more alpha every second', 'So it gives out gamma as well as alpha', 'So the alpha can travel further in air']), why:'With a half-life of about 430 years, the activity hardly changes while the alarm is in use.', hint:'The alarm must work for years.', fig:fg('Smoke alarm', figSmokeAlarm)})],
-      [2, () => ({kind:'board', q:'Paper on the rollers gets <b>thicker</b>. What happens to the beta count rate at the detector?', a:mcq(['It falls', 'It rises', 'It stays the same']), why:'Thicker paper absorbs more beta, so less gets through.', hint:'More paper absorbs more.', fig:fg('Thickness check', R => figGauge(R, {src:'Beta source', ray:'beta'}))})],
-      [3, () => ({kind:'board', q:'Why is gamma <b>not</b> used to check the thickness of paper?', a:mcq(['The count would hardly change with the thickness', 'It would be stopped completely by the paper', 'It would make the paper radioactive']), why:'Gamma goes through paper almost unchanged, so the count would not show changes in thickness.', hint:'What did gamma do with thin and thick paper?', fig:fg('Thickness check', R => figGauge(R))})],
+      [2, () => ({kind:'board', q:'A scan with a medical tracer takes 3 hours. Which half-life is best for the tracer?', a:mcq(['About 6 hours', 'About 10 seconds', 'About 5 years']), why:'With a half-life of 6 hours, the tracer lasts long enough for the scan. Then its activity soon falls to a safe level.', hint:'It must last for the scan, but not for long afterwards.', fig:fg('Tracer', R => figTracer(R, true))})],
+      [3, () => ({kind:'board', q:'Isotope X gives out only gamma. Its half-life is 2 hours. Isotope Y gives out beta and gamma. Its half-life is 3 days. Why is X the safer medical tracer?', a:mcq(['Gamma ionises less than beta, and X decays sooner', 'Gamma ionises more than beta, and X decays sooner', 'Gamma ionises less than beta, and X lasts longer', 'Gamma cannot get out of the body, but beta can']), why:'Gamma is less ionising than beta, so it does less damage to cells. With a shorter half-life, the activity in the body falls more quickly.', hint:'Compare the radiation, then compare the half-lives.', fig:fg('Tracer', R => figTracer(R, true))})],
       [2, () => ({kind:'board', q:'Why is gamma used for a medical tracer?', a:mcq(['It passes out of the body, and it is the least ionising', 'It passes out of the body, but it is the most ionising', 'It is stopped by skin, so it stays in the body', 'It is the most ionising, so it is easy to detect']), why:'Gamma passes out to a camera and does the least harm inside the body.', hint:'The camera is outside the body.', fig:fg('Tracer', R => figTracer(R, true))})],
       [2, () => ({kind:'board', q:'Why should a medical tracer have a <b>short</b> half-life?', a:mcq(['So it is not radioactive in the body for long', 'So it ionises more and is easier to detect', 'So the camera can still see it for years', 'So it can get out through the skin faster']), why:'A short half-life means the activity falls quickly once the scan is done.', hint:'Think about what is left inside the patient afterwards.', fig:fg('Tracer', R => { figTracer(R, false); fLab('Short half-life or long half-life?', R.x + R.w/2, R.y + 20, {size:20}); })})],
       [3, () => ({kind:'board', q:'Why is <b>alpha</b> not used as a medical tracer?', a:mcq(['It cannot get out of the body, and harms nearby cells', 'It passes straight through the gamma camera unseen', 'Its half-life is always much too short to be used']), why:'Alpha is stopped inside the body, so the camera cannot detect it, and it does the most damage to the cells around it.', hint:'Where is the camera?', fig:fg('Tracer', R => figTracer(R, true))})],
@@ -6526,7 +6528,7 @@ S.learnStepsEasy = function(){
     add:{
       0:[['Any of them: they all ionise the same', 'They don’t: alpha ionises far more, and it can’t get out of the case.']],
       1:[['It rises: the smoke is radioactive', 'Smoke is not radioactive. It absorbs the alpha, so fewer ions and less current.']],
-      3:[['It falls to zero straight away', 'Slightly thicker paper absorbs a little more beta, so the count falls a bit.']],
+      4:[['Gamma sticks to the bacteria, but alpha does not', 'Gamma does not stick to anything. It kills bacteria by ionising atoms in their cells.']],
       5:[['Any type: the camera picks them all up', 'Alpha and most beta are absorbed inside the body, so they never reach the camera.']],
       6:[['It makes no difference to the patient', 'A long half-life keeps giving the patient a dose for years.']],
       7:[['The water glows where it leaks out', 'Nothing glows. The tracer gives out gamma, which a GM tube picks up above ground.']],
@@ -6541,7 +6543,7 @@ S.learnStepsEasy = function(){
       20:[['About 48,000 years, then it is all gone', 'After two half-lives a quarter is still left.']],
       21:[['Dumped in the deep sea', 'Dumping radioactive waste at sea is banned. It is stored deep underground, on land.']]},
     addName:{
-      4:[['It makes the paper slightly radioactive, and that is measured', 'Beta passing through does not make the paper radioactive.']],
+      3:[['It makes the paper slightly radioactive, and that is measured', 'Beta passing through does not make the paper radioactive.']],
       10:[['Neither: radiation only passed through both', 'The dust landed on one apple: that is contamination.']],
       15:[['It stays in the body for ever', 'How long it lasts depends on its half-life. Alpha is dangerous because it is the most ionising.']],
       18:[['Washing your hands, gloves and tongs', 'These stop contamination. Distance, time and shielding reduce the dose.']]}});
@@ -6593,9 +6595,9 @@ S.checkGenEasy = function(){
     PL(3, () => gqE('Why is alpha the most dangerous type <b>inside</b> the body?', null, mcqW([['All its ionising energy goes into the cells nearby'], ['It travels the furthest through the body', 'Alpha travels the shortest distance.'],
       ['It makes the body radioactive for ever', 'It does damage by ionising, not by making the body radioactive.'], ['It has the longest half-life of the three types', 'Half-life depends on the isotope, not on the type of radiation.']]),
       'Alpha is the most ionising. Inside the body, all its energy goes into a few nearby cells.', 'Which is the most ionising?', null, () => { const r = boardBg('Inside the body'); figSkin(r, 'alpha'); })),
-    PL(2, () => gqE('Why is <b>beta</b> used to check the thickness of paper?', null, mcqW([['Some gets through, and less gets through thicker paper'], ['Any paper stops it completely', 'Then the count would be at background, whatever the thickness.'],
-      ['It goes through paper with no change', 'Then the count would not change with the thickness.'], ['Some gets through, and more gets through thicker paper', 'Thicker paper absorbs more beta, so less gets through, not more.']]),
-      'Some beta gets through. Thicker paper absorbs more, so the count rate falls.', 'What does paper do to alpha and to gamma?', null, () => { const r = boardBg('Thickness checking'); figGauge(r, {src:'Beta source', ray:'beta'}); })));
+    PL(2, () => gqE('Syringes are sterilised inside sealed packs. Why is <b>gamma</b> used, and not alpha?', null, mcqW([['Gamma gets through the pack, but alpha is stopped'], ['Gamma is more ionising than alpha', 'Alpha is the most ionising. Gamma is the most penetrating.'],
+      ['Gamma makes the syringes radioactive, but alpha does not', 'They are only exposed to radiation, so they do not become radioactive.'], ['Gamma is stopped by the pack, but alpha is not', 'It is the other way round: alpha is stopped, and gamma gets through.']]),
+      'Gamma is the most penetrating. It goes through the pack and kills the bacteria.', 'Which one is the most penetrating?', null, () => { const r = boardBg('Sterilising'); figSyringe(r, {}); })));
   return easySet(T, 3); };
 }
 /* ===================== 5. Chain reaction (v3): bold controls, temperature, fission close-up, challenges ===================== */
@@ -6786,7 +6788,7 @@ SIMS.push({
         why:'Control rods absorb neutrons. The moderator slows neutrons down so U-235 can absorb them. The fuel splits and releases energy. Thick concrete absorbs the neutrons and gamma rays that escape.', hint:'Which part has to slow the neutrons, and which one soaks them up?'}),
       () => ({kind:'board', q:'Why is a moderator needed?', a:mcq(['To slow neutrons down so U-235 can absorb them', 'To soak up neutrons so fewer fissions happen', 'To stop gamma rays escaping from the core', 'To speed neutrons up so they split more nuclei']), why:'Slow neutrons are much more likely to be absorbed by U-235 and cause fission.', hint:'Fast or slow: which does U-235 absorb more easily?', fig:figReactor}),
       /* v21 (item 308) */
-      () => ({kind:'board', q:'Type the missing words.', a:ddWord(['Control rods ', {ans:['absorb', 'absorbs'], rej:['slow', 'slows', 'speed', 'reflect']}, ' neutrons. The moderator ', {ans:['slows', 'slow'], rej:['absorbs', 'absorb', 'stops', 'speeds']}, ' them down.']), fig:() => boardBg('Control rods and moderator'),
+      () => ({kind:'board', q:'Type the missing words.', a:ddWord(['Control rods ', {ans:['absorb', 'absorbs', 'capture', 'captures'], rej:['slow', 'slows', 'speed', 'reflect']}, ' neutrons. The moderator ', {ans:['slows', 'slow'], rej:['absorbs', 'absorb', 'stops', 'speeds']}, ' them down.']), fig:() => boardBg('Control rods and moderator'),
         why:'Control rods absorb neutrons, so fewer cause fission. The moderator slows neutrons down so U-235 can absorb them.', hint:'One soaks neutrons up. The other makes them slower.'}),
       () => { const [d1, d2] = pick([[[141,56,'Ba'],[92,36,'Kr']], [[144,56,'Ba'],[89,36,'Kr']], [[140,54,'Xe'],[94,38,'Sr']]]), n = 235 + 1 - d1[0] - d2[0];
         return {kind:'board', q:'How many neutrons are given out in this fission?', a:{type:'num', v:n, tol:0, label:'Neutrons'}, why:`Neutrons = 236 − ${d1[0]} − ${d2[0]} = ${n}.`, hint:'The mass numbers on both sides must add up to the same total.',

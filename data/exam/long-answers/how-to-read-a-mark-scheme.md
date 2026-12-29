@@ -1,6 +1,6 @@
 # How to read a mark scheme
 
-The text of the student page, `mockups/lightkeeper/topic/mark-schemes.html`. Change both together. The numbers in square brackets are the pins that link a scheme to its rules.
+The text of the student page, `mockups/lightkeeper/topic/mark-schemes.html`. Change both together. The numbers in square brackets sit in the margin, outside the scheme, and link each line to its rule.
 
 A mark scheme lists the points that score. We wrote these two to show the rules.
 
@@ -10,16 +10,20 @@ A student has a ray box, a protractor and a semicircular glass block.
 
 **Describe how the student can find the critical angle of the glass.** (5 marks)
 
-| Answer | Notes |
-|---|---|
-| any FIVE from: [1] |  |
-| shine a ray (of light) [2] through the curved side, at the middle of the flat side; |  |
-| increase the angle of incidence slowly / gradually; [3] |  |
-| until the refracted ray is along the flat side/eq; [4] |  |
-| measure the angle between the incident ray and the **normal**; [5] | reject angle between the ray and the flat side [6] |
-| beyond this angle there is <u>total internal reflection</u>; [7] | allow TIR |
-| repeat **AND** find the mean; [8] | allow average [9] |
-| max. 2 [10] for details that improve accuracy, e.g. narrow ray, darkened room; [11] | ignore "be careful" [12] |
+**Mark scheme**
+
+| Our numbers | Question | Answer | Notes | Marks |
+|---|---|---|---|---|
+| [1] | 1 | any FIVE from: |  | 5 |
+| [2] |  | shine a ray (of light) through the curved side, at the middle of the flat side; |  |  |
+| [3] |  | increase the angle of incidence slowly / gradually; |  |  |
+| [4] |  | until the refracted ray is along the flat side/eq; |  |  |
+| [5] [6] |  | measure the angle between the incident ray and the **normal**; | reject angle between the ray and the flat side |  |
+| [7] |  | beyond this angle there is <u>total internal reflection</u>; | allow TIR |  |
+| [8] [9] |  | repeat **AND** find the mean; | allow average |  |
+| [10] [11] [12] |  | max. 2 for details that improve accuracy, e.g. narrow ray, darkened room; | ignore "be careful" |  |
+
+Total for Question 1 = 5 marks
 
 | Number | Name | What to do |
 |---|---|---|
@@ -67,16 +71,18 @@ A kettle has a power of 2.2 kW. It is connected to the 230 V mains supply.
 
 **(b) The kettle is switched on for 3.0 minutes. Calculate the charge that flows through it.** (3 marks)
 
-| Answer | Notes |
-|---|---|
-| **(a)** | |
-| MP1. substitution: 2200 = current × 230; [13] |  |
-| MP2. rearrangement: current = 2200 ÷ 230; |  |
-| MP3. evaluation: current = 9.6 (A); | −1 for POT error [14] |
-| **(b)** | |
-| MP1. conversion: 3.0 minutes = 180 (s); |  |
-| MP2. substitution: charge = 9.6 × 180; | allow ecf from (a) [15] |
-| MP3. evaluation: charge = 1700 (C); | allow 1728, 1722 |
+**Mark scheme**
+
+| Our numbers | Question | Answer | Notes | Marks |
+|---|---|---|---|---|
+| [13] | 2 (a) | MP1. substitution: 2200 = current × 230; |  | 3 |
+|  |  | MP2. rearrangement: current = 2200 ÷ 230; |  |  |
+| [14] |  | MP3. evaluation: current = 9.6 (A); | −1 for POT error |  |
+|  | (b) | MP1. conversion: 3.0 minutes = 180 (s); |  | 3 |
+| [15] |  | MP2. substitution: charge = 9.6 × 180; | allow ecf from (a) |  |
+|  |  | MP3. evaluation: charge = 1700 (C); | allow 1728, 1722 |  |
+
+Total for Question 2 = 6 marks
 
 | Number | Name | What to do |
 |---|---|---|
@@ -84,7 +90,7 @@ A kettle has a power of 2.2 kW. It is connected to the 230 V mains supply.
 | 14 | **POT** | Power of ten error, such as using 2.2 instead of 2200 for 2.2 kW. You lose one mark, not all three. |
 | 15 | **ecf** | Error carried forward. A wrong answer to (a), used correctly in (b), can still score. |
 
-**A student's answer**
+**A student's answer, marked**
 
 - (a) current = 2.2 ÷ 230 = 0.0096 A. **2 out of 3.** 2.2 kW is 2200 W. This is a POT error, so it loses one mark.
 - (b) charge = 0.0096 × 180 = 1.7 C. **3 out of 3.** The current is wrong, but it's used correctly. This is error carried forward.

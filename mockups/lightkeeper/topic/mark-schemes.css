@@ -10,21 +10,30 @@
 .msc{background:var(--lt-card);border-radius:var(--r);box-shadow:var(--lt-shadow);padding:22px 26px 24px;min-width:0}
 .msc h2{font:800 calc(28px*var(--k))/1.25 var(--font-head);margin:0 0 14px}
 .msc p{margin:0}.nw{white-space:nowrap}
-.msq{font-size:calc(20px*var(--k));display:grid;gap:8px;margin-bottom:18px}.msq .src{font-size:calc(16px*var(--k));color:var(--lt-soft)}
+.msq{font-size:calc(21px*var(--k));display:grid;gap:8px}
 /* a piece of a mark scheme: a square ruled sheet in plain print, so it never looks like our own words */
-.msp .sheet{font-family:Arial,Helvetica,sans-serif;font-size:calc(18px*var(--k));line-height:1.45;background:var(--lt-white);border:1.5px solid var(--lt-ink);border-radius:0;color:var(--lt-ink)}
+.msp .sheet{font-family:"Trebuchet MS","Fira Sans",Arial,sans-serif;font-size:calc(18px*var(--k));line-height:1.45;background:var(--lt-white);border:1.5px solid var(--lt-ink);border-radius:0;color:var(--lt-ink)}
 .msp u{text-decoration:underline double 1px;text-underline-offset:3px}.msp strong{font-weight:800}
-.full{width:100%;border-collapse:collapse}.full th,.full td{border:1px solid var(--lt-edge);padding:9px 14px;text-align:left;vertical-align:top}.full th{background:var(--lt-track)}.full th:last-child{width:32%}.full td i{font-style:normal;display:inline-block;min-width:calc(56px*var(--k))}
-.full th:last-child{width:34%}.full .pt th{background:none;border-bottom:0;padding-bottom:2px}
+/* the scheme: laid out like Pearson's own, with only its words inside the border */
+.sch{padding-right:calc(58px*var(--k));padding-left:14px}.sch h3{padding-left:calc(76px*var(--k))}
+.full{width:100%;border-collapse:collapse;font:400 calc(18px*var(--k))/1.4 "Trebuchet MS","Fira Sans",Arial,sans-serif;color:var(--lt-ink)}.full tr{position:relative}
+.full th,.full td{border:0 solid var(--lt-ink);border-width:0 1.5px;padding:4px 14px;text-align:left;vertical-align:top}.full th{background:var(--ms-head);text-align:center;border-width:1.5px;font-weight:700;line-height:1.2;padding:6px 8px;vertical-align:middle}
+.full .top1 td{border-top-width:1.5px;padding-top:10px}.full tr:last-child td,.full tr:has(+.top1) td{padding-bottom:12px}.full tr:last-child td{border-bottom-width:1.5px}
+.full .pm.pm{border-width:0;padding:4px 10px 4px 0;width:calc(76px*var(--k));white-space:nowrap;text-align:right}.full .top1 .pm.pm{padding-top:10px}
+.full th:nth-child(2){width:11%}.full th:nth-child(4){width:27%}.full th:nth-child(5){width:9%}.full td:last-child{text-align:center}
+.qn{display:inline-block;width:2.2em}.bu{display:block;padding-left:1.3em;text-indent:-1.3em}.bu:before{content:"•";display:inline-block;width:1.3em;text-indent:0}.mp{display:block;padding-left:3.2em;text-indent:-3.2em}.mp i{font-style:normal;display:inline-block;width:3.2em;text-indent:0}.mp .nw{text-indent:0}
+.pm .pin+.pin:not(.n){margin-left:5px}.pm .n{position:absolute;left:calc(100% + 10px);top:4px}
+.tot{text-align:right;padding-top:8px;font:400 calc(17px*var(--k))/1.4 "Trebuchet MS","Fira Sans",Arial,sans-serif}
+.bit.on{outline:3px solid var(--lt-main);outline-offset:3px;border-radius:2px}
 /* a numbered pin in the scheme, and the same number on its rule */
 .pin{display:inline-grid;place-items:center;width:calc(27px*var(--k));height:calc(27px*var(--k));border-radius:50%;background:var(--lt-main);color:var(--lt-white);font:800 calc(16px*var(--k))/1 var(--font-head);text-decoration:none;position:relative;vertical-align:1px;text-indent:0}
-.pin:after{content:"";position:absolute;inset:-9px}.pin:hover,.pin.on{box-shadow:0 0 0 3px var(--lt-white),0 0 0 6px var(--lt-main)}.pin:focus-visible{outline:3px solid var(--lt-ink);outline-offset:3px}
-/* the scheme stays in view on the left while its rules are read on the right */
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}.side{position:sticky;top:70px}
-.rbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pin:after{content:"";position:absolute;inset:-9px}.pin.on{box-shadow:0 0 0 3px var(--lt-white),0 0 0 6px var(--lt-main)}@media(hover:hover){.pin:hover{box-shadow:0 0 0 3px var(--lt-white),0 0 0 6px var(--lt-main)}}.pin:focus-visible{outline:3px solid var(--lt-ink);outline-offset:3px}
+/* a scheme from top to bottom: the question, its mark scheme, then what each number means */
+.grp{display:grid;gap:18px;min-width:0}.grp>h2{font:800 calc(31px*var(--k))/1.25 var(--font-head);margin:6px 0 0}.msc h3,.lab{font:800 calc(22px*var(--k))/1.25 var(--font-head);margin:0}.sch h3{margin-bottom:12px}.lab{margin-top:8px}
+.rbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.rbs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .rb{background:var(--lt-card);border-radius:var(--r);box-shadow:var(--lt-shadow);border:2px solid transparent;padding:14px 18px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;align-content:start;min-width:0}
-.rb[data-wide]{grid-column:1/-1}.rb.on{border-color:var(--lt-main)}.rb h3,.wkd h3{font:800 calc(22px*var(--k))/1.2 var(--font-head);margin:0}.rb p{margin:0;grid-column:1/-1}.rb .sheet{display:none;padding:9px 12px}.rb .pin{width:calc(30px*var(--k));height:calc(30px*var(--k));font-size:calc(17px*var(--k))}
-.wkd{grid-column:1/-1;background:var(--lt-card);border-radius:var(--r);box-shadow:var(--lt-shadow);padding:18px 22px 20px;display:grid;gap:14px}.wkd p{margin:0}.wkd>div{display:grid;gap:8px}.wkd>div+div{border-top:1px solid var(--lt-line);padding-top:14px}
+.rb.on{border-color:var(--lt-main)}.rb h3,.wkd h3{font:800 calc(22px*var(--k))/1.2 var(--font-head);margin:0}.rb p{margin:0;grid-column:1/-1}.rb .sheet{padding:9px 12px;margin:4px 0}.rb .pin{width:calc(30px*var(--k));height:calc(30px*var(--k));font-size:calc(17px*var(--k))}
+.wkd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px}.wkd h3{grid-column:1/-1}.wkd>div{display:grid;gap:8px;align-content:start}
 .eqs{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;background:var(--lt-mist);border-radius:12px;padding:12px 16px}
 .mst{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .mst b{font-size:calc(20px*var(--k));margin-bottom:4px}
@@ -34,7 +43,7 @@
 .mfin{display:flex;align-items:center;gap:16px;min-height:calc(84px*var(--k))}.mfin .btn{flex:none;width:calc(124px*var(--k));padding:0}
 .mtk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .mtk li{display:grid;grid-template-columns:44px minmax(0,1fr) calc(164px*var(--k));gap:4px 14px;align-items:center;position:relative;border:1px solid var(--lt-line);border-radius:12px;padding:9px 14px}
-.mtk label{cursor:pointer;font-family:Arial,Helvetica,sans-serif}.mtk .tick{cursor:pointer;padding:0}.mtk .tick svg{visibility:hidden}.mtk .tick[aria-pressed=true]{border-color:var(--done)}.mtk .tick[aria-pressed=true] svg{visibility:visible}
+.mtk label{cursor:pointer;font-family:"Trebuchet MS","Fira Sans",Arial,sans-serif}.mtk .tick{cursor:pointer;padding:0}.mtk .tick svg{visibility:hidden}.mtk .tick[aria-pressed=true]{border-color:var(--done)}.mtk .tick[aria-pressed=true] svg{visibility:visible}
 .mtk .tick:disabled{cursor:default}
 .mtk .wy{grid-column:2/-1;font-size:calc(17px*var(--k));line-height:1.4;display:none}.mtk .vd{align-items:center;justify-content:flex-end;gap:8px;min-height:26px;font-size:calc(17px*var(--k));font-weight:700;display:none}.mtk .vd svg{width:26px;height:26px;flex:none}.mtk .vd span{color:var(--lt-ink)}
 .msp .tick:focus-visible,.msp .btn:focus-visible{outline:3px solid var(--lt-ink);outline-offset:3px}
@@ -42,14 +51,16 @@
 .mtk .vd.ok{color:var(--ans-right)}.mtk .vd.no{color:var(--ans-wrong)}
 .msf{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
 .msf div{display:grid;grid-template-columns:calc(100px*var(--k)) minmax(0,1fr);gap:12px}.msf dt{font-weight:800}.msf dd{margin:0}
-@media(max-width:1000px){.duo{grid-template-columns:minmax(0,1fr)}.side{position:static}.rb .sheet{display:block}.mst{grid-template-columns:repeat(2,minmax(0,1fr))}.mtry{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.mtk{grid-column:1;grid-row:2}}
+@media(max-width:1000px){.rbs{grid-template-columns:repeat(2,minmax(0,1fr))}.mst{grid-template-columns:repeat(2,minmax(0,1fr))}.mtry{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.mtk{grid-column:1;grid-row:2}}
 @media(max-width:640px){
  .msp{padding:16px 12px 48px;gap:28px;font-size:calc(18px*var(--k))}.msp-h{padding:0 4px}.msp-h h1{font-size:calc(29px*var(--k))}.msp-h p{font-size:calc(19px*var(--k))}
  .msc{padding:18px 16px 20px}.msq,.mans>p{font-size:calc(20px*var(--k))}
- .rbs{grid-template-columns:minmax(0,1fr);gap:20px}.rb{padding:18px 18px 20px;gap:12px}.rb p:last-child{font-size:calc(20px*var(--k))}.wkd{padding:18px 16px}
- .full td+td:not(:empty):before{content:"Notes";display:block;font-weight:700}
+ .rbs,.rbs.three{grid-template-columns:minmax(0,1fr);gap:20px}.rb{padding:18px 18px 20px;gap:12px}.rb p:last-child{font-size:calc(20px*var(--k))}.rb .sheet{margin:0}
+ /* the scheme keeps its columns; Marks goes, because the total is under it. The card is a little wider than the others, to fit a margin on each side */
+ .grp>h2,.lab{padding-left:4px}.sch{margin:0 -8px;padding:16px 36px 16px 3px}.sch h3{padding-left:33px}.full{font-size:16px;line-height:1.35}.full th,.full td{padding-left:6px;padding-right:4px}.full th:nth-child(5),.full td:nth-child(5){display:none}.full .pm.pm{width:33px;padding:4px 5px 4px 0;white-space:normal}.full th:nth-child(2){width:32px}.full th span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.full th:nth-child(4){width:34%}
+ .qn{display:block;width:auto}.pm .pin{width:28px;height:28px;margin:0 0 5px}.pm .pin+.pin:not(.n){margin-left:0}.pm .n{left:calc(100% + 4px)}.full .top1 .n{top:10px}.pin:after{inset:-3px -9px}
+ .bu{padding-left:.9em;text-indent:-.9em}.bu:before{width:.9em}.mp{padding-left:0;text-indent:0}.mp i{width:auto;margin-right:.4em}.wkd{grid-template-columns:minmax(0,1fr)}
  .mtry.scored .mfin{grid-row:2;scroll-margin-top:60px}.mtry.scored .mtk{grid-row:3}.msf div+div{border-top:1px solid var(--lt-line);padding-top:12px}
- .full,.full tbody,.full tr,.full td,.full .pt th{display:block;width:auto}.full tr:first-child,.full td:empty{display:none}.full tr{border-top:1px solid var(--lt-edge);padding:10px 12px}.full tr:nth-child(2){border-top:0}.full td,.full .pt th{border:0;padding:0}.full td+td{margin-top:8px}.full .pt+tr{border-top:0}
  .mst{grid-template-columns:minmax(0,1fr);gap:14px}
  .msf{grid-template-columns:minmax(0,1fr)}.msf div{grid-template-columns:86px minmax(0,1fr)}
  .mtk li{grid-template-columns:44px minmax(0,1fr)}.mtk .vd{grid-column:2;justify-content:flex-end;flex-direction:row-reverse}

@@ -734,9 +734,10 @@ EXTRA_NOT_WITH = {
     "S56-08": ["S56-11", "S56-36"],                  # the two definitions are printed as options
     "S56-50": ["S56-49"], "S56-41": ["S56-49"],      # "cancer" shown
     "S56-13": ["S56-43"],                            # deep underground shown
-    "S56-24": ["S56-05"],                            # thicker paper absorbs more beta
     "S57-33": ["S57-10"], "S57-26": ["S57-03"], "S57-38": ["S57-07"],   # near-duplicates
     "S57-15": ["S57-36"], "S57-13": ["S57-27"],      # one shows the other's answer
+    "S56-85": ["S56-01"], "S56-86": ["S56-01", "S56-61"],   # tracer: gamma, half-life of hours
+    "S56-87": ["S56-16", "S56-32", "S56-73"],        # irradiated fruit keeps longer, never radioactive
 }
 # Key-word marking added after the outside review (any named cancer counts)
 EXTRA_FIELDS = {
@@ -744,6 +745,10 @@ EXTRA_FIELDS = {
 }
 for it in items:
     it.update(EXTRA_FIELDS.get(it["id"], {}))
+# S56-89 asks for the word "tracer": never in one check with a question whose text shows it.
+_tr = next(i for i in items if i["id"] == "S56-89")
+_tr["not_with"] = sorted(set(_tr.get("not_with", []) + [i["id"].rstrip("abc") for i in items
+                     if i["id"] != "S56-89" and "check" in i.get("use", []) and "tracer" in json.dumps(i).lower()]))
 for it in items:
     if it["id"] in EXTRA_NOT_WITH:
         it["not_with"] = sorted(set(it.get("not_with", []) + EXTRA_NOT_WITH[it["id"]]))

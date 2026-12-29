@@ -106,6 +106,7 @@
 | P25 | A resource looks like what it is, and there is one of each: flashcards are card-shaped, turn over both ways, fill the card with big text and carry examples. A student's own sorting is never a tick, cross or score, because that tempts them to say they can do it; use piles only they can see | 25 Dec |
 | P26 | Highlight only the fundamental words of a definition, one or two; with half the text highlighted "it doesn't look as good" | 25 Dec |
 | P27 | Always "force due to gravity", never "force of gravity": the second leads to misconceptions. Quoted exam questions and lists of accepted answers stay as they are | 25 Dec |
+| P28 | An example that is not named in the specification and has never come up in a released paper gets one brief mention at most: no diagram and no run of questions about it (the paper thickness gauge) | 29 Dec |
 
 ## Galaxy, ship and rewards
 

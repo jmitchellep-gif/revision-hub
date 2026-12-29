@@ -177,30 +177,19 @@ cols("S59-47", "P7.23", 1, "What fuel does each process use? Choose one answer i
 # =====================================================================
 # S56 Uses and dangers
 # =====================================================================
-mcq("S56-21", "P7.14", 2, "Why does a smoke detector use an alpha source and not gamma?",
-    [o("Alpha ionises the air strongly.", True), o("Alpha is the most penetrating.", why="Alpha is the least penetrating. It's chosen because it ionises the air strongly."),
-     o("Alpha has the longest half-life.", why="Half-life belongs to an isotope, not a type of radiation."), o("Alpha passes easily through smoke.", why="Smoke absorbs alpha. That's how the detector works.")],
-    "Alpha ionises the air strongly, so a current flows. Smoke absorbs the alpha, the current falls and the alarm sounds.", ["smoke detector", "alpha", "ionising"])
+# Smoke alarms are never examined (John, 29 Dec): these replace S56-21 and S56-22.
+mcq("S56-90", "P7.14", 2, "In radiotherapy, a beam of gamma rays is aimed very carefully at a tumour. Why?",
+    [o("Gamma also damages healthy cells it passes through.", True),
+     o("Gamma only kills a tumour if it hits its centre.", why="Gamma damages any cells it passes through. Careful aiming keeps the dose to healthy cells low."),
+     o("Gamma makes the cells it misses radioactive.", why="Irradiation never makes cells radioactive. The risk is damage to healthy cells."),
+     o("Gamma is stopped by the skin if it is aimed badly.", why="Gamma is very penetrating, so skin does not stop it. It must be aimed because it damages healthy cells too.")],
+    "Gamma kills cancer cells, but it also damages healthy cells in its path, so the beam is aimed to give the tumour the highest dose while keeping the dose to healthy cells as low as possible.", ["radiotherapy", "gamma"])
 
-mcq("S56-22", "P7.14", 2, "In a smoke detector, what happens when smoke enters?",
-    [o("Smoke absorbs the alpha, so the current falls.", True), o("Smoke gives out alpha, so the current rises.", why="Smoke isn't radioactive. It absorbs the alpha."),
-     o("Smoke ionises the air, so the current rises.", why="Smoke doesn't ionise the air. It absorbs the alpha, so less air is ionised and the current falls."), o("Smoke slows the decay, so the current falls.", why="Smoke does not change the rate of decay. It absorbs the alpha.")],
-    "Smoke absorbs the alpha particles, so less air is ionised, the current falls, and the alarm sounds.", ["smoke detector", "alpha"])
-
-cols("S56-23", "P7.14", 3, "A steel works checks the thickness of steel sheet, several centimetres thick, with a radioactive source. Choose one answer in each column.",
-     [("Radiation used", [o("Gamma", True), o("Beta", why="Beta is stopped by a few mm of metal, so none would get through thick steel."), o("Alpha", why="Alpha is stopped by paper, so it could never get through steel.")]),
-      ("Why", [o("Steel partly absorbs it", True), o("Steel stops it completely", why="Then the detector would record only background, whatever the thickness."), o("It passes through unchanged", why="Then the count wouldn't change with thickness.")])],
-     "Only gamma gets through thick steel, and the steel partly absorbs it, so the count rate changes when the thickness changes.", ["gamma", "thickness gauge"])
-
-twotier("S56-24", "P7.14", 2, "A beta source and detector check paper thickness. The paper comes out thicker.",
-        "What happens to the count rate?",
-        [o("It falls", True), o("It rises", why="Thicker paper absorbs more beta."), o("It stays the same", why="Beta is partly absorbed, so thickness changes the count.")],
-        "Why?",
-        [o("Thicker paper absorbs more of the beta.", True, sup="It falls"),
-         o("Thicker paper makes the source decay slower.", why="Paper does not change how fast the source decays. Thicker paper absorbs more beta.", sup="It falls"),
-         o("Thicker paper gives out more radiation.", why="Paper isn't radioactive.", sup="It rises"),
-         o("Beta passes through paper of any thickness.", why="Beta is partly absorbed by paper.", sup="It stays the same")],
-        "Thicker paper absorbs more beta, so fewer particles reach the detector and the count rate falls.", ["beta", "thickness gauge"])
+mcq("S56-51", "P7.14", 2, "Technetium-99m is a gamma tracer with a half-life of 6 hours. It is injected into a patient at 09:00. What fraction of its activity is left at 21:00?",
+    [o("A quarter", True), o("A half", why="12 hours is two half-lives, not one: halve, then halve again."),
+     o("An eighth", why="An eighth is left after three half-lives, 18 hours. From 09:00 to 21:00 is 12 hours, two half-lives."),
+     o("None of it", why="Each half-life halves what is left, so some is always left. After two half-lives a quarter remains.")],
+    "From 09:00 to 21:00 is 12 hours, which is 2 half-lives of 6 hours. 1 → 1/2 → 1/4, so a quarter of the activity is left.", ["tracer", "half-life"])
 
 typed("S56-25", "P7.14", 1, "Which isotope is used to date things that were once alive?", "Name and mass number",
       ["carbon 14", "c 14", "carbon14", "c14", "radiocarbon", "14c", "carbon 14 isotope", "carbon fourteen", "c 14 isotope", "c14 isotope", "carbon14 isotope", "radiocarbon 14"], ["carbon 12", "c 12", "carbon 13", "uranium 238", "carbon", "c", "carbon dioxide"],
@@ -222,11 +211,42 @@ mcq("S56-27", "P7.14", 2, "Why can carbon dating only date things that were once
      o("Rocks contain no radioactive isotopes.", why="Many rocks are radioactive, but they never took in carbon-14 from the air."), o("Carbon-14 decays faster in rocks.", why="Decay rate doesn't depend on surroundings.")],
     "Living things take in carbon-14 until they die. After death it decays, so its activity tells us when they died.", ["carbon dating"])
 
-cols("S56-28", "P7.14", 1, "Which radiation is used for each job? Choose one answer in each column.",
-     [("Smoke detector", [o("Alpha", True), o("Beta", why="Beta is used for thickness gauges."), o("Gamma", why="Gamma would pass straight through smoke.")]),
-      ("Paper thickness", [o("Beta", True), o("Alpha", why="Alpha would be stopped by the paper."), o("Gamma", why="Gamma would pass through paper almost unchanged.")]),
-      ("Sterilising equipment in thick sealed packaging", [o("Gamma", True), o("Alpha", why="Alpha can't get through the packaging."), o("Beta", why="Thick packaging can stop beta. Gamma passes right through packaging and equipment.")])],
-     "Smoke detector: alpha. Thickness gauge for paper: beta. Sterilising: gamma.", ["smoke detector", "sterilising", "thickness gauge"])
+# Uses that mark schemes credit (John, 29 Dec): the paper thickness gauge is kept once (S56-03); these replace
+# S56-05, S56-23, S56-24 and S56-28, which leaned on it although it is not named in the spec or any paper.
+mcq("S56-85", "P7.14", 2, "Iodine-131 is used as a medical tracer. It gives out beta particles and gamma rays. Which radiation does the detector outside the body pick up?",
+    [o("Only the gamma, which escapes from the body", True),
+     o("Mainly the beta, as it is more ionising", why="Beta is absorbed inside the body, so little of it gets out. Gamma passes out of the body to the detector."),
+     o("Both, because both pass easily through the body", why="Beta is absorbed by a few millimetres of tissue. Only the gamma gets out to the detector."),
+     o("Neither: the detector senses the iodine itself", why="The detector counts radiation. Gamma rays from the iodine pass out of the body and reach it.")],
+    "Gamma is the most penetrating, so it passes out of the body to the detector. Beta is absorbed inside the body.", ["tracer", "gamma"])
+
+cols("S56-86", "P7.14", 3, "A hospital uses two gamma sources: a sealed source outside the body for radiotherapy, and a tracer injected into a patient. Which half-life suits each? Choose one answer in each column.",
+     [("Radiotherapy source outside the body", HL(2, ["It would decay within minutes, so it could not be used for a whole course of treatment.",
+                                                      "Its activity would fall noticeably during each day, so the doses would keep changing.", ""])),
+      ("Tracer injected into the patient", HL(1, ["It would decay before the scan could be done.", "",
+                                                  "The patient would keep getting a dose for years after the scan."]))],
+     "A source outside the body can be shielded and stored, so a long half-life keeps its activity steady for years. Inside the body, a tracer needs to last only for the scan, so a half-life of a few hours is best.",
+     ["half-life", "radiotherapy", "tracer"])
+
+twotier("S56-87", "P7.14", 2, "Strawberries are packed in a sealed wooden box. The box is then irradiated with gamma rays.",
+        "What happens to the strawberries?",
+        [o("They keep fresh for longer", True),
+         o("They go off just as quickly", why="Gamma rays pass through the wood and kill the bacteria that make fruit go off."),
+         o("They become radioactive", why="Being irradiated never makes the fruit radioactive.")],
+        "Why?",
+        [o("The gamma rays pass through the box and kill bacteria.", True, sup="They keep fresh for longer"),
+         o("The gamma rays stay in the fruit and keep it cold.", why="Gamma rays don't stay in the fruit or cool it. They kill the bacteria as they pass through.", sup="They keep fresh for longer"),
+         o("The wooden box stops the gamma rays.", why="Gamma is very penetrating: a wooden box hardly absorbs it.", sup="They go off just as quickly"),
+         o("The fruit takes in radioactive material from the source.", why="The source never touches the fruit, so nothing radioactive gets onto it. That would be contamination.", sup="They become radioactive")],
+        "Gamma rays pass through the box and kill the bacteria, so the fruit lasts longer. Being irradiated never makes it radioactive.",
+        ["irradiation", "sterilising"])
+
+mcq("S56-88", "P7.14", 1, "Which of these is a use of radioactivity in medicine?",
+    [o("Killing cancer cells with gamma rays", True),
+     o("Taking X-ray photographs of bones", why="X-rays are made by an X-ray tube, not by radioactive decay."),
+     o("Warming injured muscles with infrared", why="An infrared heater has nothing radioactive in it."),
+     o("Looking inside the body with ultrasound", why="Ultrasound is a sound wave, not radiation from a nucleus.")],
+    "Radioactive sources are used in medicine as tracers, to sterilise equipment and to kill cancer cells (radiotherapy).", ["radiotherapy", "uses of radioactivity"])
 
 mcq("S56-29", "P7.14", 3, "In radiotherapy, gamma beams come from several directions and meet at the tumour. Why?",
     [o("The tumour gets the highest dose.", True), o("Gamma from one side can't reach it.", why="Gamma reaches it easily. Several beams spread the dose to healthy tissue."),

@@ -491,12 +491,6 @@ cols("S56-04", "P7.14", 2, "Medical equipment sealed in plastic bags is treated 
                         o("Removes the bacteria without killing them", why="The bacteria stay in the sealed bag. The gamma rays kill them.")])],
      "Gamma passes through the sealed bag and kills bacteria, so the equipment stays sterile until opened.", ["sterilising", "gamma"])
 
-mcq("S56-05", "P7.14", 2, "In a paper-thickness gauge using beta radiation, the count rate suddenly rises. What is the most likely cause?",
-    [o("The paper has become thinner.", True), o("The paper has stopped moving.", why="Speed doesn't change how much beta the paper absorbs."),
-     o("The detector has moved further away.", why="Further from the source, less beta reaches the detector, so the count rate would fall."),
-     o("The source was swapped for an alpha source.", why="Paper stops alpha, so the count rate would fall to background.")],
-    "Thinner paper absorbs less beta, so more reaches the detector.", ["thickness gauge", "beta"])
-
 mcq("S56-06", "P7.14", 2, "Carbon dating finds the age of something that was once alive by measuring…",
     [o("the activity of its carbon-14", True), o("the activity of its carbon-12", why="Carbon-12 is stable, so it has no activity. It is the decay of carbon-14 that tells the age."),
      o("the mass of its carbon-12", why="Carbon-12 is stable, so its amount doesn't change after death. Carbon-14 decays, which tells the age."),
@@ -577,11 +571,19 @@ mcq("S56-17", "P7.16", 3, "A doctor gives a patient a gamma tracer and stays wit
      o("The doctor, because gamma passes through the patient", why="Some does, but the patient receives far more.")],
     "In one scan the patient carries the source inside them, so their dose is much greater. The doctor limits time and keeps their distance. Over many scans a doctor's dose adds up, which is why they still take care.", ["contamination", "irradiation", "dose"])
 
-typed("S56-18", "P7.14", 2, "Which of alpha, beta and gamma is used in a smoke detector?", "One word",
-      ["alpha", "alpha particles", "alpha radiation", "α", "alfa"], ["beta", "gamma"],
-      ["Alpha", "alpha particles", "alfa"], ["beta", "gamma", "x-ray", "neutron"],
-      "Alpha ionises the air strongly and is stopped by smoke particles.", ["smoke detector", "alpha"],
-      rw={"beta": "Beta would pass through smoke.", "gamma": "Gamma passes through smoke and would escape the detector."})
+# Smoke alarms are never examined (John, 29 Dec): S56-02 and S56-81 keep them; this replaces S56-18.
+typed("S56-89", "P7.14", 2, "A doctor injects a small amount of a gamma source into a patient, then uses a detector outside the body to follow where it goes. What is this kind of source called?", "One or two words",
+      ["tracer", "a tracer", "medical tracer", "radioactive tracer", "a radioactive tracer", "a medical tracer", "tracers", "radiotracer", "gamma tracer",
+       "tracer source", "a tracer source", "radioactive tracer source", "radio tracer", "radioactive tracers", "tracer isotope"],
+      ["isotope", "radioisotope", "contrast", "dye", "x ray", "scan", "probe", "marker"],
+      ["Tracer", "a medical tracer", "radioactive tracer", "tracer.", "trcer"], ["isotope", "x-ray", "dye", "scan"],
+      "A radioactive tracer is followed from outside the body by the gamma rays it gives out.", ["tracer"],
+      rw={"isotope": "It is an isotope, but the name for its job is a tracer.", "radioisotope": "It is a radioisotope, but the name for its job is a tracer.",
+          "dye": "A dye is seen by eye or light. This source is followed by its gamma rays: a tracer.", "x ray": "X-rays come from a machine outside the body. A source inside the body is a tracer.",
+          "contrast": "A contrast agent shows up on an X-ray. A gamma source followed through the body is a tracer.",
+          "scan": "The scan is what the detector does. The source itself is called a tracer.",
+          "probe": "The detector could be called a probe. The source inside the body is a tracer.",
+          "marker": "Close, but the name examiners use is a tracer."})
 
 # =====================================================================
 # S57 Fission (P7.17 nuclear energy sources, P7.18 how U-235 splits, P7.19 products)
@@ -945,12 +947,13 @@ mcq("S56-19", "P7.14", 2, "A gamma tracer is added to water in an underground pi
      o("It has the longest half-life, so it lasts.", why="Half-life belongs to an isotope, not to a type of radiation."), o("It is absorbed by the water in the pipe.", why="It must get out of the pipe and through the soil.")],
     "The radiation has to get through the soil to a detector above, so gamma is used. The tracer needs a short half-life.", ["tracer", "gamma"])
 
-mcq("S56-20", "P7.14", 2, "A tracer is added to a town's water pipes to find a leak. What half-life should it have?",
-    [o("A few hours", True), o("A few seconds", why="It would decay before the water carried it to the leak."),
-     o("A few months", why="The tracer would stay active in the water for months, far longer than needed."),
-     o("A few years", why="The tracer would stay active in the water for years, far longer than needed."),
-     o("Thousands of years", why="The tracer would stay active in the environment for thousands of years.")],
-    "Long enough for the water to carry it to the leak, short enough that the water supply is safe again soon: hours.", ["tracer", "half-life"])
+# Pipe-leak tracers are never examined: S56-19 keeps them; this replaces S56-20.
+mcq("S56-52", "P7.14", 2, "Plastic syringes are sealed in packs, then sterilised with gamma rays instead of being boiled. Why is gamma a good choice?",
+    [o("It gets through the sealed pack without heating it", True),
+     o("It makes the syringes radioactive, so bacteria can't grow", why="Gamma kills the bacteria. The syringes never become radioactive."),
+     o("It is weakly penetrating, so it only reaches the surface", why="Gamma is the most penetrating. That is why it gets through the sealed pack."),
+     o("It is strongly ionising, so it is safe to handle", why="Gamma is weakly ionising, and it is harmful: the source is used behind thick shielding.")],
+    "Gamma passes through the sealed pack and kills the bacteria without heating, so plastic that could soften or melt if boiled can be sterilised.", ["sterilising", "gamma"])
 
 typed("S57-14", "P7.17", 2, "Fission and fusion release energy from nuclei. Name one other nuclear process that releases energy.", "One or two words",
       ["radioactive decay", "decay", "nuclear decay", "alpha decay", "beta decay", "gamma emission", "radioactivity", "gamma decay", "alpha emission", "beta emission",
