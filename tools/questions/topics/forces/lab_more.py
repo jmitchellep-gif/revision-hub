@@ -126,7 +126,7 @@ multi("S9-32", "P1.18", 2, "Which of these would change an object's weight? Choo
 mcq("S9-33", "P1.18", 3, "An astronaut's weight on a planet is 2.5 times her weight on Earth, where g = 10 N/kg. What is g on the planet?",
     [o("25 N/kg", True),
      o("4 N/kg", why="That is 10 ÷ 2.5. Her mass is the same, so g must be 2.5 times bigger: 2.5 × 10.", cause="application"),
-     o("12.5 N/kg", why="Don't add. Her mass is the same, so W = m × g goes up by the same factor as g.", cause="application"),
+     o("12.5 N/kg", why="Don't add. Her mass is the same, so W = m × g increases by the same factor as g.", cause="application"),
      o("2.5 N/kg", why="2.5 is how many times bigger g is, not the value of g itself.", cause="application")],
     "Her mass is the same everywhere. W = m × g, so if her weight is 2.5 times bigger, g is 2.5 times bigger too: 2.5 × 10 = 25 N/kg.",
     ["weight", "gravitational field strength", "mass"])
@@ -167,8 +167,8 @@ mcq("S67-33", "P1.28", 1, "In F = (mv − mu) ÷ t, what does mv stand for?",
 mcq("S67-34", "P1.28", 1, "The resultant force on a moving object is zero. What happens to its momentum?",
     [o("It stays the same", True),
      o("It falls to zero", why="A force is needed to change momentum. With no resultant force, it keeps the momentum it has.", cause="knowledge"),
-     o("It goes up steadily", why="Momentum changes only when there is a resultant force, and here there is none.", cause="knowledge"),
-     o("It goes down steadily", why="Momentum changes only when there is a resultant force, and here there is none.", cause="knowledge")],
+     o("It increases steadily", why="Momentum changes only when there is a resultant force, and here there is none.", cause="knowledge"),
+     o("It decreases steadily", why="Momentum changes only when there is a resultant force, and here there is none.", cause="knowledge")],
     "F = (mv − mu) ÷ t. With a resultant force of zero, the change in momentum is zero: the object keeps the same momentum.",
     ["momentum", "resultant force"])
 
@@ -255,7 +255,7 @@ mcq("S5-31", "P1.8", 1, "The gradient of a velocity-time graph is 3 m/s². What 
      o("The object moves 3 m in every second", why="That would be a steady velocity of 3 m/s. The gradient here is how fast the velocity changes.", cause="knowledge"),
      o("The object has a velocity of 3 m/s", why="The velocity is read off the graph. The gradient is the acceleration: the change in velocity each second.", cause="knowledge"),
      o("The object travels 3 m in total", why="Distance comes from the area under the line, not from the gradient.", cause="knowledge")],
-    "The gradient of a velocity-time graph is the acceleration. 3 m/s² means the velocity goes up by 3 m/s in every second.",
+    "The gradient of a velocity-time graph is the acceleration. 3 m/s² means the velocity increases by 3 m/s in every second.",
     ["gradient", "acceleration", "velocity-time graph"], not_with=["S5-10"])
 
 mcq("S5-32", "P1.9", 1, "On a velocity-time graph, velocity is in m/s and time is in s. What is the unit of the area under the line?",

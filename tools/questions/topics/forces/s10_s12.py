@@ -726,7 +726,7 @@ twotier("S12-06", "P1.22", 3, "A student forgets to work out extensions. She plo
         "What does her graph look like?",
         [o("A straight line not through the origin", True),
          o("A straight line through the origin", why="At zero force the spring still has its original length, so the line starts above zero."),
-         o("A curve not through the origin", why="The length goes up by the same amount for each newton, so the line is straight."),
+         o("A curve not through the origin", why="The length increases by the same amount for each newton, so the line is straight."),
          o("A curve through the origin", why="At zero force the spring still has its original length, and it grows by the same amount for each newton: a straight line starting above zero.")],
         "Why?",
         [o("The spring has an original length, and each newton adds the same length.", True, sup="A straight line not through the origin"),
@@ -892,9 +892,9 @@ typed("S12-17", "P1.23", 2, "A spring is loaded with bigger and bigger forces. I
 mcq("S12-18", "P1.23", 3, "A spring obeys Hooke's law. The stretching force is doubled, staying below its limit of proportionality. What happens to its total length?",
     [o("It increases, but less than doubles.", True),
      o("It doubles, as the extension does.", why="The extension doubles, not the whole length. The original length stays part of it, so the length less than doubles."),
-     o("It more than doubles.", why="Only the extension doubles; the original length doesn't grow. So the length goes up by less than double."),
+     o("It more than doubles.", why="Only the extension doubles; the original length doesn't grow. So the length increases, but to less than double its value before."),
      o("It stays the same as before.", why="A bigger force stretches the spring more, so its length increases.")],
-    "Hooke's law is about extension. Length is the original length plus the extension, so when the extension doubles the length goes up by less than double.",
+    "Hooke's law is about extension. Length is the original length plus the extension, so when the extension doubles the length increases, but to less than double its value before.",
     ["Hooke's law", "extension", "original length"], not_with=["S12-06"])
 
 spot("S12-19", "P1.23", 2, "A student describes her results for a spring.",
@@ -1002,7 +1002,7 @@ spot("S10-62", "P1.21", 1, "A student explains terminal velocity.",
       o("At terminal velocity, its mass is equal to the air resistance.", why="Mass (kg) is not a force, so it can't balance a force. Its weight equals the air resistance."),
       o("At terminal velocity, its mass is smaller than the air resistance.", why="Mass is not a force, and the forces are equal, not unequal. Its weight equals the air resistance.")],
      "At terminal velocity, weight = air resistance. The resultant force is zero, so the speed stays constant.",
-     ["terminal velocity", "resultant force"], carried=[3], practice=True)
+     ["terminal velocity", "resultant force"], practice=True)
 
 spot("S10-63", "P1.21", 2, "A student describes what happens when a skydiver opens her parachute while falling at terminal velocity.",
      ["The parachute has a large area.", "So the air resistance suddenly increases.", "Air resistance is now bigger than her weight.",
