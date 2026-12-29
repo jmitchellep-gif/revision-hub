@@ -55,7 +55,7 @@
     var stem = Q.q.slice(), fig = Q.fig ? '<img src="../topic/fig/' + Q.fig + '.webp" alt="' + esc(Q.alt) + '">' : '';
     return '<div class="q" data-check="question"><p>' + rich(stem[0]) + '</p>' + fig + lines(stem.slice(1), rich) + '<p class="src">' + esc(Q.paper) + ' <b>' + Q.of + ' marks</b></p></div>';
   }
-  var KEYS = [['bold', 'your answer must make this point clearly. Using these exact words is the safest way', /\*\*/], ['(brackets)', 'helpful, but not needed for the mark', /\((?!allow|ignore|condone|reject)/],
+  var KEYS = [['bold', 'your answer must make this point clearly. Using these exact words is the safest way', /\*\*/], ['(brackets)', 'you don’t need to say what’s in the brackets', /\((?!allow|ignore|condone|reject)/],
     ['/ or “or”', 'either one scores', /\w\/\w| or /], ['any six from', 'only that many of the points count', /./], ['allow, condone', 'this scores as well', /allow|condone/], ['<u class="msu">underlined</u>', 'this exact word must be there', /\+\+/], ['ignore', 'no mark, but it does no harm', /ignore/], ['reject', 'wrong: if you write it, you don’t get that mark', /reject/]];
   function scheme(k, edit) {   // the mark scheme with a box to tick beside each point
     var t = ticks(k);

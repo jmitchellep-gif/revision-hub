@@ -12,33 +12,43 @@ The firework makes a sound with constant frequency. As the firework moves upward
 
 January 2023, Paper 1PR
 
-| The scheme says | What it means |
+| Answer | Notes |
 |---|---|
-| any FOUR from | **Any four from.** There are five points, but you can score four at most. |
-| 1. (observed) frequency decreases | **(Brackets).** Helpful, but not needed for the mark. |
-| 2. speed of **waves** constant | **Bold.** Your answer must make this point clearly. Using these exact words is the safest way. |
-| 3. wavefronts behind firework spread out/eq | **/ and eq.** A slash means either one scores. "eq" means any words that say the same thing. |
-| 4. causing an increased wavelength (at the observer) | **(Brackets).** Not needed here either. |
-| 5. reference to f = speed ÷ wavelength; allow any rearrangement | **Allow, accept, condone.** This scores as well. |
-| ignore references to region in front of rocket or an approaching rocket | **Ignore.** It doesn't score, but it doesn't lose you a mark. "Rocket" here is the firework. |
+| any FOUR from: | ignore references to region in front of rocket or an approaching rocket |
+| MP1. (observed) frequency decreases; | |
+| MP2. speed of **waves** constant; | |
+| MP3. wavefronts behind firework spread out/eq; | |
+| MP4. causing an increased wavelength (at the observer); | |
+| MP5. reference to f = speed ÷ wavelength; | allow any rearrangement |
+
+## What it means
+
+| Name | The scheme says | What to do |
+|---|---|---|
+| **Any four from** | any FOUR from: | Four marks at most, however many points you make. |
+| **Brackets** | (observed) frequency decreases | You don't need to say what's in the brackets. |
+| **Bold** | speed of **waves** constant | Your answer must make this point clearly. Using these exact words is the safest way. |
+| **eq** | wavefronts behind firework spread out/eq | Your own words score if they mean the same. "Idea of" and "owtte" tell you this too. |
+| **Allow** | allow any rearrangement | This scores too. "Accept" and "condone" mean the same. |
+| **Ignore** | ignore references to region in front of rocket or an approaching rocket | This earns nothing, but it doesn't lose you a mark. |
 
 ## In other mark schemes
 
-| The scheme says | What it means |
-|---|---|
-| ball has weight; reject "has gravity" | **Reject.** This is wrong. If you write it, you don't get that mark. |
-| repeats **AND** average | **AND.** You need both parts to get the mark. |
-| idea that the process repeats | **Idea of, idea that.** Your own words are fine. |
-| need for shielding e.g. lead, concrete | **e.g.** These are examples. Others can score too. |
-| precautions (max. 2) | **Max.** You can get two marks at most here, even if you give more. |
-| reference to <u>total internal reflection</u> | **Underlined.** You must use these exact words, unless the scheme allows something else. This is rare. |
+| Name | The scheme says | What to do |
+|---|---|---|
+| **Slash** | vibrations / oscillations | Say either one. |
+| **AND** | repeats **AND** average | Say both. |
+| **Reject** | ball has weight / reject "has gravity" | Writing "has gravity" loses you the mark. |
+| **E.g.** | need for shielding e.g. lead, concrete | These are examples. Other right ones score too. |
+| **Max.** | precautions (max. 2) | Two marks at most for precautions. |
+| **Underlined** | reference to <u>total internal reflection</u> | Use these exact words, unless the scheme allows others. |
 
 ## Mark it like an examiner
 
-1. **Take one point at a time.** Look for the words in the answer that make it.
-2. **No words, no mark.** Don't give a mark for what the student probably meant.
-3. **Same idea twice, one mark.** Saying it again doesn't score again.
-4. **Check the limit.** Stop at "any four from" or "max. 2".
+1. **Take one point at a time.** Find the words that make it.
+2. **No words, no mark.** Don't guess what the student meant.
+3. **Same idea twice, one mark.**
+4. **Check the limit.** "Any four from" means four marks at most.
 
 ## Which points does this answer score?
 
@@ -58,12 +68,11 @@ The student ticks points, then presses Done. This answer scores 3 out of 4.
 
 ## Short forms
 
-- **MP1, MP2**: Marking point 1, marking point 2, and so on.
-- **ecf**: Error carried forward. If an earlier answer was wrong but you use it correctly here, you can still score.
-- **POT**: A power of ten error, such as forgetting to change kW to W. You usually lose one mark, not all of them.
-- **DOP**: Dependent. You only get this mark if you got the one before it.
+- **MP1**: Marking point 1.
+- **ecf**: Error carried forward. A wrong answer from an earlier part, used correctly here, can still score.
+- **POT**: Power of ten error, such as forgetting to change kW to W. You usually lose one mark.
+- **DOP**: You only get this mark if you got the one before it.
 - **RA**: Reverse argument. The same point the other way round scores: "beta is more ionising than gamma" for "gamma is less ionising than beta".
-- **owtte**: "Or words to that effect". The same as eq.
 
 ---
 
