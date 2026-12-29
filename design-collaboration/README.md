@@ -51,6 +51,20 @@ Each side treats the other's files as a colleague's proposals, never as John's a
 
 **Only John approves.** A file that says "approved" counts once John has said so himself, and `decisions.md` records when. If Claude and ChatGPT disagree, both views go to John, with a recommendation.
 
+## Pictures: ChatGPT leads, Claude is the second eye (John, 30 Dec 2026)
+
+> "We can certainly tell it what we want, but we should let chat kind of do its own thinking, come up with its own suggestions as well. Give us feedback on what it thinks is good or bad, all of these things, because in terms of the images, it has a better track record, and therefore that's where the kind of agentic control should really come from. … So we're certainly going to be good as like a second eye or reviewing things, but I think the creativity should come from the other one."
+
+This covers all image work.
+
+- **A brief or review says:** what the picture is for, what a student must understand from it, John's own words, and the few facts that can't change (structure, physics, John's decisions, technical limits).
+- **Every brief invites ChatGPT's own thinking:** its ideas, what it thinks is good or bad about ours, and what it would drop.
+- **The design is ChatGPT's,** including how to solve a problem. Claude says what isn't working and why, never how to fix it.
+- **John's standing rules for pictures still apply:** real things rather than clip art, one style in each set, special things look special, no AI pseudo-detail, and nothing that relies on colour alone.
+- **Leave out** fix lists, style recipes, and measurements ChatGPT doesn't need.
+- **If ChatGPT thinks a fixed point is wrong,** its case goes to John.
+- **Older briefs and reviews** with more detail than this are background, not instructions. Their fixed facts still hold.
+
 ## The visual check
 
 John, 29 Dec 2026: "I think we need more thorough kind of visual checks, please, both from you and from chat."
@@ -65,8 +79,9 @@ John, 29 Dec 2026: "I think we need more thorough kind of visual checks, please,
    - Do its light, steel and line weight match what is around it?
    - Would a physics teacher recognise it with no label?
 2. **Then look at the whole picture at its real size on the page.** Does it do its job at a glance? Does it still work in grey?
-3. **Is it good enough to be printed in a book?** Does any part look like an icon? If so, it fails. It should look good and be interesting, with real detail and no AI pseudo-detail. If not, it doesn't go to John.
-4. **If anything fails, fix it first.** If Claude finds a fault, the picture goes back to ChatGPT with a list, and John isn't shown it as finished.
+3. **If parts can be built or not built, test the difference.** Compare each part's two versions in grey, by eye and by average brightness. Then look at a half-built picture at the size used on the page. Every missing part must be obvious at a glance.
+4. **Is it good enough to be printed in a book?** Does any part look like an icon? If so, it fails. It should look good and be interesting, with real detail and no AI pseudo-detail. If not, it doesn't go to John.
+5. **If anything fails, fix it first.** If Claude finds a fault, Claude tells ChatGPT what the problem is, not how to solve it, and John isn't shown it as finished.
 
 "Better than last time" is not a pass.
 

@@ -8,7 +8,10 @@ and stops, writing nothing, if a total isn't the one given or any point has neit
 
 It also writes the website's copy, mockups/lightkeeper/skills/long-answers-data.js, for the questions that have a SITE> line.
 SITE> order=BDAC is the order students meet the answers in: the first two are for everyone, the rest are extras (FIRST in long-answer.js).
-WALK> lines are our short line on each point, for the walk through the mark scheme before they mark anything.
+WALK> lines are our notes on the mark scheme. A point has one only if it tells students something the scheme doesn't (John, 29 Dec); the others don't open. Three kinds:
+  WALK> 2 | no: an answer that misses the point | yes: one that scores it | why: the difference      (both answers are ours)
+  WALK> 4 | one: a sentence that scores several points | for: 2, 3 and 4
+  WALK> 7 | report: what the examiners' report for this question says. Never anything of ours
 The transformer question is the finished example John approved. Its .md file is written by hand, so the script checks that
 the words of its answers are the same in both.
 """
@@ -59,8 +62,8 @@ def parse(path):
         elif line.startswith("SITE> "):
             q["site"] = dict(x.split("=") for x in line[6:].split())
         elif line.startswith("WALK> "):
-            n, text = line[6:].split(" | ")
-            q["walk"][int(n)] = text
+            n, *parts = line[6:].split(" | ")
+            q["walk"][int(n)] = dict(x.split(": ", 1) for x in parts)
         elif line.startswith("ALT> "):
             q["alt"] = line[5:]
         elif line.startswith(("NOTE> ", "RULE> ", "AFTER> ", "ER> ")):
@@ -156,8 +159,11 @@ def for_site(q):
     """One question as the page reads it. Marks stay inside the answers: {3:words}, {x5:words}."""
     s = q["site"]
     why = [NUMS.match(w) for a in q["answers"] for w in a["why"]]
-    if set(q["walk"]) != set(q["points"]):
-        raise SystemExit(f"{q['no']}: every point needs a WALK> line, for the walk through the mark scheme")
+    for n, w in q["walk"].items():
+        if n not in q["points"] or set(w) not in ({"no", "yes", "why"}, {"one", "for"}, {"report"}):
+            raise SystemExit(f"{q['no']}: WALK> {n} isn't one of the three kinds of note")
+    if not q["walk"]:
+        raise SystemExit(f"{q['no']}: needs at least one WALK> note")
     order = s.get("order", "".join(a["letter"] for a in q["answers"]))
     if sorted(order) != sorted(a["letter"] for a in q["answers"]):
         raise SystemExit(f"{q['no']}: order={order} doesn't name every answer once")

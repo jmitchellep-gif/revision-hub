@@ -37,15 +37,33 @@ window.COSMOS_LONG = [
    "9": "transformer won't work with (steady) d.c. (ignore \"works with a.c.\", because it repeats the question)"
   },
   "walk": {
-   "1": "What a transformer does: it changes the **voltage**.",
-   "2": "Where the magnetic field comes from: the current **produces** it.",
-   "3": "What a.c. means: the current keeps changing direction.",
-   "4": "Where the changing field is: **in the core**, which carries it to the secondary coil.",
-   "5": "What the core does to the field: it makes it stronger.",
-   "6": "Why the core is made of iron: its magnetism can keep changing with the current.",
-   "7": "How the two coils are linked: by the magnetic field.",
-   "8": "How the secondary coil gets its voltage: the changing field **induces** it.",
-   "9": "Why it has to be a.c.: a steady d.c. makes a field that doesn't change, so no voltage is induced."
+   "1": {
+    "no": "A step-down transformer makes the current smaller.",
+    "yes": "A step-down transformer makes the voltage smaller.",
+    "why": "When the voltage is stepped down, the current gets bigger."
+   },
+   "4": {
+    "one": "The alternating current in the primary coil produces a changing magnetic field in the core.",
+    "for": "2, 3 and 4"
+   },
+   "6": {
+    "no": "Iron is used because it makes the field stronger.",
+    "yes": "Iron is used because it gains and loses its magnetism easily.",
+    "why": "The first one is true, but it scores point 5, not this one."
+   },
+   "7": {
+    "report": "The main mistake was saying that current travels through the iron core to the secondary coil. The coils aren't connected. Only the magnetic field goes through the core."
+   },
+   "8": {
+    "no": "The voltage passes to the secondary coil.",
+    "yes": "The changing field induces a voltage in the secondary coil.",
+    "why": "Voltage can't travel from coil to coil. The changing field makes a new one."
+   },
+   "9": {
+    "no": "A transformer works with a.c.",
+    "yes": "A transformer doesn't work with d.c.",
+    "why": "With a steady d.c. the field doesn't change, so no voltage is induced."
+   }
   },
   "er": "The main wrong idea was that current from the primary coil travels through the iron core into the secondary coil.",
   "answers": [
