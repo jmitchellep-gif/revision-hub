@@ -120,7 +120,7 @@ body.home.open .world{filter:brightness(.7)}
 .hx:hover,.hx:focus-visible{background:rgba(160,180,255,.10);outline:1px solid var(--edge2);filter:none}
 .hx .hl{position:absolute;left:50%;transform:translateX(-50%);bottom:100%;margin-bottom:6px;white-space:nowrap;padding:3px 10px;border-radius:8px;background:rgba(8,12,28,.85);border:1px solid var(--edge);font:700 var(--fs-small) var(--font-body);color:var(--ink)}
 .hx.pl .hl{display:none}.hx.pl:hover .hl,.hx.pl:focus-visible .hl{display:block}
-/* the rocket opened up large (preview ?big=1, 29 Dec): rocket-big.js */
+/* the rocket opened up large (the main rocket page since 29 Dec; a phone shows one stage at a time with ?phone=1, waiting for a yes): rocket-big.js */
 body.rbig .ov{display:none}body.rbig .world{opacity:0;pointer-events:none;transition:opacity .9s}body.rbig.rpad .world{opacity:1}
 .rb-hull path{fill:var(--rk-skin);stroke:var(--rk-line);stroke-width:1.3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .rb-svg .ol{stroke:#10161c;stroke-width:1.2;stroke-linejoin:round}.rb-svg .seam{fill:none;stroke:#000;stroke-opacity:.22;stroke-width:1}
@@ -153,12 +153,12 @@ body.rbig .wrap>.col:first-child{display:contents}
 body.rbig .wrap>.col:first-child>.row{grid-column:1;grid-row:1}body.rbig .skills{grid-column:1;grid-row:2;max-width:560px;width:100%;justify-self:start}body.rbig #box{grid-column:1;grid-row:2}
 body.rbig .wrap>.col:last-child{grid-column:2;grid-row:1/3}
 body.rbig:not(.rlist) .skills,body.rbig.rlist #box{display:none}
-.rv{margin-left:auto}.rv button{min-width:6em;min-height:44px}
+.rv{margin-left:auto}.rv button{min-width:6em;min-height:44px}.rvp{display:none}
 .rb-l small{display:block;font-weight:600;color:var(--mut);margin-top:1px}
 @media (max-width:1300px){body.rbig .wrap{grid-template-columns:minmax(0,1fr) 300px}}
 body.rbig .pcard{grid-template-columns:240px 1fr}
 .pimg.rbp{width:240px;min-height:140px;height:auto;display:grid;place-items:center;padding:10px;box-sizing:border-box;background:var(--rk-bg);overflow:hidden}.pimg.rbp svg{width:100%;height:100%;display:block}
-@media (max-width:600px){body.rbig .world{display:none}body.rbig .stagebox{height:auto;min-height:0}.rv{display:none}body.rbig .skills{display:block!important}body.rbig #box{display:block!important}body.rbig .pcard{grid-template-columns:1fr}.pimg.rbp{width:100%}}
+@media (max-width:600px){body.rbig .world{display:none}body.rbig .stagebox{height:auto;min-height:0}.rv{display:none}body:not(.rph).rbig .skills{display:block!important}body:not(.rph).rbig #box{display:block!important}body.rph .rvp{display:flex;order:1}body.rph.rlist .skills{order:2}body.rbig .rvp button{flex:1;min-width:0;min-height:48px;padding:0 6px}body.rbig .rvp{min-width:0}body.rbig .pcard{grid-template-columns:1fr}.pimg.rbp{width:100%}}
 </style></head>
 <body>
 <div class="world" id="world"><svg id="scene" viewBox="0 0 1344 756" width="1344" height="756" aria-hidden="true"></svg><div class="inner" id="inner" role="img" aria-label="The rocket on the launch mount, built part by part"></div></div>
@@ -185,8 +185,8 @@ body.rbig .pcard{grid-template-columns:240px 1fr}
 <script>
 "use strict";
 const HOME=/[?&]home=1/.test(location.search);if(HOME)document.body.classList.add("home");
-/* preview (29 Dec): the rocket opened up large, rocket-big.js */
-const BIG=!HOME&&/[?&]big=1/.test(location.search);if(BIG){document.body.classList.add("rbig");document.querySelector(".wrap .row").insertAdjacentHTML("beforeend",'<div class="seg rv" role="group" aria-label="View"><button aria-pressed="true" data-rv="rocket">Rocket</button><button aria-pressed="false" data-rv="list">List</button></div>')}
+/* the rocket opened up large (John, 29 Dec: the main rocket page), rocket-big.js; Home's pad (?home=1) keeps the small rocket */
+const BIG=!HOME;if(BIG){document.body.classList.add("rbig");const r=document.querySelector(".wrap .row");r.insertAdjacentHTML("beforeend",'<div class="seg rv" role="group" aria-label="View"><button aria-pressed="true" data-rv="rocket">Rocket</button><button aria-pressed="false" data-rv="list">List</button></div>');if(/[?&]phone=1/.test(location.search)){document.body.classList.add("rph");RocketBig.oneStage=true;r.insertAdjacentHTML("afterend",'<div class="seg rvp" role="group" aria-label="View"><button aria-pressed="false" data-rv="ship">Ship</button><button aria-pressed="false" data-rv="booster">Booster</button><button aria-pressed="false" data-rv="list">List</button></div>')}}
 /* in Home a link changes the whole page, not just the picture */
 const NAV=u=>{(HOME?parent:window).location.href=u};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -299,7 +299,9 @@ function drawTower(){const left=ALLID.filter(id=>!P.has(id)).length,built=!left,
 const READY=()=>ALLID.every(id=>P.has(id))&&D.lit>=NEED;
 /* the finished rocket stands on the pad scene's launch mount: where that is in the box, and how tall the rocket is there */
 function bigDraw(){let pad=null;if(READY()){layout();const b=$("#box").getBoundingClientRect();pad={x:OX+K*PAD.mx-b.left,y:OY+K*PAD.my-b.top,h:473*K}}RocketBig.draw($("#box"),T,state,Math.min(1,D.lit/NEED),READY(),pad)}
-function draw(){TANK();drawScene();if(BIG)bigDraw();else drawRocket();drawSkills();drawTower()}
+/* which view button is pressed: Rocket or List on a laptop; Ship, Booster or List on a phone */
+function rvSync(){const l=document.body.classList.contains("rlist");document.querySelectorAll("[data-rv]").forEach(b=>{const v=b.dataset.rv;b.setAttribute("aria-pressed",String(v==="list"?l:!l&&(v==="rocket"||v===RocketBig.phone)))})}
+function draw(){TANK();drawScene();if(BIG){bigDraw();rvSync()}else drawRocket();drawSkills();drawTower()}
 
 /* one pop-up shell */
 let MFROM=null;
@@ -340,7 +342,7 @@ function lookBack(){TM.forEach(clearTimeout);TM=[];$("#skip").style.display="non
  if(window.LK_MOMENTS){LK_MOMENTS.see("launch");LK_MOMENTS.card("launch",{onDone:finish})}else if(window.LK_PBD)LK_PBD.show({onDone:finish});else finish()}
 function finish(){TM.forEach(clearTimeout);TM=[];const q=$("#seq"),imgs=[...q.querySelectorAll("img")];imgs.forEach((im,j)=>im.classList.toggle("on",j===0));$("#cap").style.display="none";$("#skip").style.display="none";$("#fin").classList.add("on");$("#finDone").focus()}
 
-document.addEventListener("click",e=>{const lv=e.target.closest("[data-rv]");if(lv){const l=lv.dataset.rv==="list";document.body.classList.toggle("rlist",l);document.querySelectorAll("[data-rv]").forEach(b=>b.setAttribute("aria-pressed",String(b===lv)));if(!l)bigDraw();return}
+document.addEventListener("click",e=>{const lv=e.target.closest("[data-rv]");if(lv){const v=lv.dataset.rv,l=v==="list";document.body.classList.toggle("rlist",l);if(v==="ship"||v==="booster")RocketBig.phone=v;rvSync();if(!l)bigDraw();return}
  const rv=e.target.closest("[data-rbv]");if(rv){RocketBig.setView($("#box"),rv.dataset.rbv,bigDraw);return}
  const hx=e.target.closest("[data-home]");if(hx){parent.postMessage({rocketHome:hx.dataset.home,t:hx.dataset.topic||""},location.origin);return}
  const tEl=e.target.closest("[data-t]");if(tEl){if(HOME&&!document.body.classList.contains("open")&&tEl.classList.contains("hot")){panels(true);return}openTopic(tEl.dataset.t);return}

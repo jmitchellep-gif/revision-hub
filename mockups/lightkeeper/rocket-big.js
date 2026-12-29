@@ -83,7 +83,15 @@ window.RocketBig = (function () {
     var st = function (id) { return T[id] ? state(T[id]) : 'plan'; };
     var S = ART.ship, Bo = ART.booster, o = [];
     var LW = PH ? 128 : 168, RW = PH ? 0 : 140, GAP = PH ? 0 : 140, M = 14, s, sx, sy, bx, by;
-    if (PH) { s = Math.min((W - LW - 2 * M) / Bo.w, .36); sx = LW + M + (Bo.w - S.w) * s / 2; bx = LW + M; sy = 8; by = sy + (S.h - 8) * s; H = by + Bo.h * s + 10; box.style.height = H + 'px'; }
+    /* a phone shows one stage at a time, the ship or the booster, fitted to the screen (the switch is on the page) */
+    var ONE = PH && api.oneStage;
+    if (ONE && !api.phone) { api.phone = 'ship'; Object.keys(STAGE).some(function (id) { if (T[id] && state(T[id]) === 'wip') { api.phone = STAGE[id]; return true; } }); }
+    var one = ONE ? api.phone : null;
+    if (ONE) {
+      H = Math.max(440, Math.round(innerHeight - box.getBoundingClientRect().top - 12)); box.style.height = H + 'px';
+      var A1 = ART[one]; s = Math.min((H - 2 * M) / A1.h, (W - LW - 2 * M) / A1.w);
+      sx = bx = LW + M + Math.max(0, (W - LW - 2 * M - A1.w * s) / 2) * .5; sy = by = (H - A1.h * s) / 2;
+    } else if (PH) { s = Math.min((W - LW - 2 * M) / Bo.w, .36); sx = LW + M + (Bo.w - S.w) * s / 2; bx = LW + M; sy = 8; by = sy + (S.h - 8) * s; H = by + Bo.h * s + 10; box.style.height = H + 'px'; }
     else {
       s = Math.min((H - 2 * M) / Bo.h, (W - LW - RW - GAP - 4 * M) / (S.w + Bo.w));
       var used = LW + RW + GAP + 2 * M + (S.w + Bo.w) * s, x = Math.max(0, (W - used) / 2);
@@ -92,8 +100,8 @@ window.RocketBig = (function () {
     var outV = ready && view === 'out';
     document.body.classList.toggle('rpad', !!(outV && pad && !PH));
     o.push('<div class="rb' + (outV ? ' out' : '') + '" style="width:' + W + 'px;height:' + H + 'px">');
-    o.push('<div class="rb-st rb-ship" style="left:' + sx + 'px;top:' + sy + 'px;width:' + S.w * s + 'px;height:' + S.h * s + 'px">' + stageSVG('ship', st, [0, 0, S.w, S.h], { hits: !outV, fuel: fuel }) + '</div>');
-    o.push('<div class="rb-st rb-boost" style="left:' + bx + 'px;top:' + by + 'px;width:' + Bo.w * s + 'px;height:' + Bo.h * s + 'px">' + stageSVG('booster', st, [0, 0, Bo.w, Bo.h], { hits: !outV, fuel: fuel }) + '</div>');
+    if (one !== 'booster') o.push('<div class="rb-st rb-ship" style="left:' + sx + 'px;top:' + sy + 'px;width:' + S.w * s + 'px;height:' + S.h * s + 'px">' + stageSVG('ship', st, [0, 0, S.w, S.h], { hits: !outV, fuel: fuel }) + '</div>');
+    if (one !== 'ship') o.push('<div class="rb-st rb-boost" style="left:' + bx + 'px;top:' + by + 'px;width:' + Bo.w * s + 'px;height:' + Bo.h * s + 'px">' + stageSVG('booster', st, [0, 0, Bo.w, Bo.h], { hits: !outV, fuel: fuel }) + '</div>');
     if (ready) {
       /* the closed rocket: ship on the booster's staging ring, standing on the launch mount (or centred, on a phone) */
       var tall = S.oh + Bo.oh - 6, k2, cx, bottom;
@@ -101,6 +109,7 @@ window.RocketBig = (function () {
       var top = bottom - tall * k2;
       var shipOut = 'left:' + (cx - S.ow * k2 / 2) + 'px;top:' + top + 'px;width:' + S.ow * k2 + 'px', boostOut = 'left:' + (cx - Bo.ow * k2 / 2) + 'px;top:' + (top + (S.oh - 6) * k2) + 'px;width:' + Bo.ow * k2 + 'px';
       var shipIn = 'left:' + (sx + ((S.w - S.ow) / 2 - 2) * s) + 'px;top:' + (sy + 6 * s) + 'px;width:' + S.ow * s + 'px', boostIn = 'left:' + (bx + (Bo.w - Bo.ow) * s / 2) + 'px;top:' + (by + 10 * s) + 'px;width:' + Bo.ow * s + 'px';
+      if (one === 'ship') boostIn = boostOut; else if (one === 'booster') shipIn = shipOut;   /* the stage not shown just fades in where it ends up */
       o.push('<img class="rb-out" alt="" src="' + IMG + S.out + '" style="' + (outV ? shipOut : shipIn) + '" data-in="' + shipIn + '" data-out="' + shipOut + '">');
       o.push('<img class="rb-out" alt="" src="' + IMG + Bo.out + '" style="' + (outV ? boostOut : boostIn) + '" data-in="' + boostIn + '" data-out="' + boostOut + '">');
       o.push('<div class="seg rb-view" role="group" aria-label="View"><button aria-pressed="' + outV + '" data-rbv="out">Outside</button><button aria-pressed="' + !outV + '" data-rbv="in">Inside</button></div>');
@@ -108,7 +117,7 @@ window.RocketBig = (function () {
     if (!outV) {
       o.push('<svg class="rb-lines" width="' + W + '" height="' + H + '" aria-hidden="true"></svg>');
       Object.keys(STAGE).forEach(function (id) {
-        var t = T[id]; if (!t) return; var k = st(id), name = STAGE[id], left = PH || (name === 'ship' && id !== '13' && id !== '8');
+        var t = T[id]; if (!t || (one && STAGE[id] !== one)) return; var k = st(id), name = STAGE[id], left = PH || (name === 'ship' && id !== '13' && id !== '8');
         o.push('<button class="rb-l ' + k + (left ? ' L' : ' R') + '" data-t="' + id + '" aria-label="' + esc(t.part) + ', ' + (k === 'built' ? 'built' : k === 'wip' ? 'next to build' : 'not built yet') + '">' + (window.RB_ICON ? RB_ICON[k] : '') + '<span>' + (k === 'wip' ? '<em>Next</em>' : '') + esc(t.part) + (k === 'wip' ? '<small>' + esc(t.n) + '</small>' : '') + '</span></button>');
       });
     }
@@ -155,5 +164,6 @@ window.RocketBig = (function () {
       requestAnimationFrame(function () { rb.classList.add('shut'); setTimeout(function () { imgs.forEach(function (im) { im.style.cssText = im.dataset.out; }); }, 700); setTimeout(redraw, 1500); });
     } else redraw();
   }
-  return { draw: draw, pic: pic, setView: setView, ART: ART };
+  var api = { draw: draw, pic: pic, setView: setView, ART: ART, phone: null, oneStage: false };
+  return api;
 })();
