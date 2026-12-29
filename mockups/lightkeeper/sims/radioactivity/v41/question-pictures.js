@@ -34,7 +34,8 @@ redraw('AE32', was => using({figAtomLabel:(r, L) => { const [Z, N] = L.map(l => 
 /* the activity belongs to the source. The counter shows a count rate */
 redraw('HE7', () => using({txt:(s, ...a) => anyTxt(s === 'Activity' ? 'Count rate' : s, ...a), fLab:(s, ...a) => anyLab(s === 'Source' ? 'Activity 200 Bq' : s, ...a)}, () => figActivity(boardBg('Activity and count rate'), '?', '')));
 
-/* three neutrons, all in view: one was hidden behind a daughter nucleus */
-const split0 = figSplit, anyBall = ball;
-figSplit = (r, mode, o) => { let n = 0; using({ball:(x, y, b, c, ...a) => anyBall(b === 8 && c === C.neutron && ++n === 3 ? x - 54 : x, y, b, c, ...a)}, () => split0(r, mode, o)); };
+/* three neutrons, all in view: one was hidden behind a daughter nucleus. CE23 also asks about 2 neutrons: then only two are drawn */
+const split0 = figSplit, anyBall = ball; let show = 3;
+figSplit = (r, mode, o) => { let n = 0; using({ball:(x, y, b, c, ...a) => { const third = b === 8 && c === C.neutron && ++n === 3; if(!third || show > 2) anyBall(third ? x - 54 : x, y, b, c, ...a); }}, () => split0(r, mode, o)); };
+{ const b = LAB_BANK.CE23, f = b.f; b.f = () => { const q = f(), was = q.fig, k = +(q.q.match(/gives out (\d)/) || [0, 3])[1]; q.fig = () => { show = k; try{ was(); } finally { show = 3; } }; return q; }; }
 }
