@@ -51,6 +51,24 @@ Each side treats the other's files as a colleague's proposals, never as John's a
 
 **Only John approves.** A file that says "approved" counts once John has said so himself, and `decisions.md` records when. If Claude and ChatGPT disagree, both views go to John, with a recommendation.
 
+## The visual check
+
+John, 29 Dec 2026: "I think we need more thorough kind of visual checks, please, both from you and from chat."
+
+**Every picture passes this before John sees it.** ChatGPT runs it on its own picture first, and says what it found and fixed. Claude then runs it again, followed by a fresh reviewer who hasn't seen the picture or its list of faults.
+
+1. **Zoom in on each part, to at least 3 times its size.** For each one:
+   - Is it attached to something? Nothing floats, and no gap shows where two things should join.
+   - Does it stay inside its walls and edges?
+   - Is it centred and evenly spaced?
+   - Is it the right shape, and the right number?
+   - Do its light, steel and line weight match what is around it?
+   - Would a physics teacher recognise it with no label?
+2. **Then look at the whole picture at its real size on the page.** Does it do its job at a glance? Does it still work in grey?
+3. **If anything fails, fix it first.** If Claude finds a fault, the picture goes back to ChatGPT with a list, and John isn't shown it as finished.
+
+"Better than last time" is not a pass.
+
 ## What is already settled
 
 These stay where they are, so there is one copy of each:

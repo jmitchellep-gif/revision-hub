@@ -99,16 +99,35 @@ This plan is to scale, on the approved outline. **It shows positions and sizes, 
 
 ## What to send, in two steps
 
-1. **The layout: done.** John saw [the board with all 15 parts built](../briefs/2026-12-24-demo-ship-pictures-chatgpt/starship-v4-cutaway-full-built-review-chatgpt.png) on 29 Dec and wants it on the website. We are using cut-outs from it until the layers arrive.
-2. **Now: the finished layers,** the same drawing as that board, so that our code can switch each part on.
+1. **Now: one corrected board,** all 15 parts as blueprint beside all 15 finished, with the faults below put right. Run the [visual check](../README.md#the-visual-check) first, then show John the board with your close-ups and **stop**.
+2. **Only when John says yes to that board:** the finished layers listed further down.
 
-**Put these right as you make them:**
+### John has not approved the board with all 15 parts built
 
-- **Booster pipe:** clear inside, with only its two walls drawn, so the fuel shows. It opens into the methane tank at the top.
-- **Booster engines:** centred under the hull. The row is a little to the right now, and the last bell sticks out past the edge.
-- **Thrust block:** one thin, plain plate.
-- **Telescope and the small parts** (computer, seats, gas cylinders, batteries): fill more of their spaces.
-- **Two small ones:** the ring's struts should touch the bars above and below them, and the ends of the shared domes should stop at the tank wall.
+An earlier version of this section said he had. That was our mistake. The positions are right, and solid parts now stand out clearly from the blueprint, but the parts don't hold together:
+
+> "just have a look at the, the engines. They're clearly wrong. On the ship, they don't actually attach. Like, I'm not saying we need to see all the piping, but like, visibly that just looks bad. I think we need more thorough kind of visual checks, please, both from you and from chat."
+
+![Close-ups of the board](2026-12-29-cutaway-review-claude/built-board-close-ups.png)
+
+**The engines come first:**
+
+- **Ship, not attached.** The 3 small engines hang in mid-air. The 4 large ones hang from a plate that touches neither the tank nor the hull. Fix one thrust structure to the hull walls, under the tank, and mount all 7 on it. The small ones need a short, plain mount to reach it.
+- **Ship, wrong shape.** They look like bottles: thick, straight necks that flare at the bottom. A real engine has a compact block at the top, a narrow throat, then a bell that widens quickly just below the throat and curves to nearly straight at its rim. Draw that shape, still simply and with no loose pipes.
+- **Booster.** There is a gap above the 10 engines, and the row is off-centre, with the last one past the hull. Mount them on the base of the hull, centred.
+- **Booster thrust block.** It floats. Make it one thin plate, fixed to both walls, with the pipe meeting it.
+
+**Then the rest:**
+
+- **Pipe:** clear inside, with only its two walls drawn, so the fuel shows. It opens into the methane tank through the shared dome.
+- **Shared domes:** their round ends poke through the tank walls into the hull. End them on the wall.
+- **Hot-staging ring:** the struts touch neither bar. Join them.
+- **Ring and grid fins** look stuck on, in a bluer steel than the hull. *Ours:* the approved outside pictures already have the ring, grid fins, booster engines, window and shutters. Cut them from there, and they will match when the hull closes.
+- **Telescope and camera:** mount the camera firmly on the end of the tube.
+- **Things that float:** the computer rack, seats, gas cylinders and batteries hang above their floors. Stand or fix each one, and let it fill more of its space.
+- **Ship tanks:** the bright edge line stops suddenly at the corners. Carry it round or leave it out.
+
+### The layers, after John's yes
 
 | Layer, bottom to top | Ship files | Booster files |
 | --- | --- | --- |
