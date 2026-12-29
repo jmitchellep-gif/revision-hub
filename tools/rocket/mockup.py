@@ -49,6 +49,16 @@ def bell_path(cx, y0, y1, w0, w1, k=.55):
     a, b = w0 / 2, w1 / 2; L = y1 - y0
     return (f'M{cx-a:g} {y0:g}C{cx-a-(b-a)*.3:g} {y0+L*.15:g} {cx-b+(b-a)*.1:g} {y0+L*.6:g} {cx-b:g} {y1:g}'
             f'H{cx+b:g}C{cx+b-(b-a)*.1:g} {y0+L*.6:g} {cx+a+(b-a)*.3:g} {y0+L*.15:g} {cx+a:g} {y0:g}Z')
+def bell_half(y0, y1, w0, w1, y):
+    """half the width of bell_path at height y"""
+    a, b = w0 / 2, w1 / 2; L = y1 - y0; P = [(a, 0), (a + (b - a) * .3, .15 * L), (b - (b - a) * .1, .6 * L), (b, L)]
+    pt = lambda t: tuple((1-t)**3*P[0][i] + 3*(1-t)**2*t*P[1][i] + 3*(1-t)*t*t*P[2][i] + t**3*P[3][i] for i in (0, 1))
+    lo, hi = 0, 1
+    for _ in range(40):
+        m = (lo + hi) / 2
+        if pt(m)[1] < y - y0: lo = m
+        else: hi = m
+    return pt(lo)[0]
 def engine(cx, top, exit_y, exit_w, kind='sl', back=False):
     """a Raptor side on (SpaceX's own picture, John 29 Dec): dark metal with a few bright steel parts. The pumps and pipes
     (powerhead) take a little over half a sea-level engine's height, the bell the rest; a vacuum engine's bell is much longer"""
@@ -66,7 +76,7 @@ def engine(cx, top, exit_y, exit_w, kind='sl', back=False):
     s.append(P(bell_path(cx, b0, exit_y, tw, exit_w), 'ol', f'fill:url(#{g})'))
     s.append(P(f'M{cx-tw/2-2:g} {b0+1:g}H{cx+tw/2+2:g}', st='stroke:#8d969e;stroke-width:1.5;opacity:.6'))
     if kind == 'vac':
-        mid = b0 + (exit_y - b0) * .3; hw = (tw + (exit_w - tw) * .62) / 2
+        mid = b0 + (exit_y - b0) * .3; hw = bell_half(b0, exit_y, tw, exit_w, mid) - 1.2
         s.append(P(f'M{cx-hw:g} {mid:g}H{cx+hw:g}', st='stroke:#000;stroke-width:2;opacity:.6'))
     return ''.join(s)
 CLIPS = []
@@ -92,7 +102,7 @@ def dome_at(xl, xr, y, d, x):
 def add_clip(id, shape): CLIPS.append(f'<clipPath id="{id}">{shape}</clipPath>')
 
 # ---------------- the ship (same coordinates as rocket-big.js ART.ship) ----------------
-SHIP_HULL = 'M212 6C216 6 219.4 6.7 224 10C228.6 13.3 236.1 21.7 239.5 26C242.9 30.3 242 31 244.5 36C247 41 251.7 49.3 254.5 56C257.3 62.7 259.3 69.3 261.5 76C263.7 82.7 265.5 89.3 267.5 96C269.5 102.7 270.8 107 273.5 116C276.2 125 280.6 137.5 284 150C287.4 162.5 291 177.7 294 191C297 204.3 299.8 217.5 302 230C304.2 242.5 305.8 255 307.5 266C309.2 277 310.8 284.3 312.5 296C314.2 307.7 316.1 323.3 317.5 336C318.9 348.7 320.1 361 321 372C321.9 383 322.7 390.7 323 402V1712H101V402C101.3 390.7 102.1 383 103 372C103.9 361 105.1 348.7 106.5 336C107.9 323.3 109.8 307.7 111.5 296C113.2 284.3 114.8 277 116.5 266C118.2 255 119.8 242.5 122 230C124.2 217.5 127 204.3 130 191C133 177.7 136.6 162.5 140 150C143.4 137.5 147.8 125 150.5 116C153.2 107 154.5 102.7 156.5 96C158.5 89.3 160.3 82.7 162.5 76C164.7 69.3 166.7 62.7 169.5 56C172.3 49.3 177 41 179.5 36C182 31 181.1 30.3 184.5 26C187.9 21.7 195.4 13.3 200 10C204.6 6.7 208 6 212 6Z'
+SHIP_HULL = 'M212 6C214.8 6 218.2 7.2 220.4 8C222.6 8.8 223.5 9.7 225.3 11C227 12.3 228.9 14 230.8 16C232.6 18 234.5 20.3 236.5 23C238.4 25.7 240.2 28.5 242.2 32C244.3 35.5 246.3 39.3 248.6 44C250.8 48.7 253.1 53.7 255.6 60C258.1 66.3 260.9 73.7 263.7 82C266.5 90.3 269.2 98.7 272.5 110C275.7 121.3 279.5 135 283.2 150C286.8 165 291 183.3 294.6 200C298.2 216.7 301.6 234 304.6 250C307.7 266 310.8 281.7 313 296C315.1 310.3 316.2 323.3 317.5 336C318.8 348.7 320.1 361 321 372C321.9 383 322.7 390.7 323 402V1712H101V402C101.3 390.7 102.1 383 103 372C103.9 361 105.2 348.7 106.5 336C107.8 323.3 108.9 310.3 111 296C113.2 281.7 116.3 266 119.4 250C122.4 234 125.8 216.7 129.4 200C133 183.3 137.2 165 140.8 150C144.5 135 148.3 121.3 151.5 110C154.8 98.7 157.5 90.3 160.3 82C163.1 73.7 165.9 66.3 168.4 60C170.9 53.7 173.2 48.7 175.4 44C177.7 39.3 179.7 35.5 181.8 32C183.8 28.5 185.6 25.7 187.5 23C189.5 20.3 191.4 18 193.2 16C195.1 14 197 12.3 198.7 11C200.5 9.7 201.4 8.8 203.6 8C205.8 7.2 209.2 6 212 6Z'
 def ship():
     s = []
     flapF = 'M274 118L382.5 204V263L306 242Z'; flapA = 'M323 1308L423 1476V1702H323Z'   # traced from the approved outside picture (ship-out.webp), 29 Dec
@@ -156,8 +166,8 @@ def seat(x):
         P(f'M{x-12} 548Q{x-12} 540 {x-4} 540H{x+18}Q{x+22} 540 {x+22} 546L{x+20} 552H{x-10}Z', 'ol', 'fill:url(#cush)'),
         P(f'M{x-12} 546L{x-4} 500Q{x-2} 494 {x+3} 496L{x+6} 498L{x-2} 544Z', 'ol', 'fill:url(#cush)'),
         R(x - 4, 487, 11, 9, 3, 'ol', 'fill:url(#cush)'),
-        P(f'M{x-14} 549L{x-24} 568', 'ol', 'stroke:#7d8893;stroke-width:3'),
-        R(x - 28, 566, 9, 4, 1, 'ol', 'fill:#7d8893'),
+        P(f'M{x+20} 550L{x+28} 566', 'ol', 'stroke:#7d8893;stroke-width:3'),
+        R(x + 24, 565, 10, 4, 1, 'ol', 'fill:#7d8893'),
     ])
 def seats():
     s = []
