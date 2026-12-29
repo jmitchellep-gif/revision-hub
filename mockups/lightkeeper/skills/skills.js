@@ -527,8 +527,11 @@
         : it.type !== 'choice' ? '<button class="btn main" data-act="check" data-j="' + j + '"' + (ready(it, S.ans[j]) ? '' : ' disabled') + '>Check</button>' : '') + '</div>';
       b = qitem(it, j, itemBody(it, j, true), foot, done, '<div class="fbw">' + (done ? fbOf(it, S.ans[j]) : '') + '</div>');   // the feedback's place is kept from the start, so nothing moves (P16)
     }
-    return '<section class="box lbox">' + b + '</section>';
+    return '<section class="box lbox">' + b + '</section>' + (k.id === 'K12' ? GUIDE : '');
   }
+  /** The mark scheme guide, beside extended answers (John, 29 Dec). In a tab of its own, also inside the menu, so the questions in progress are kept. */
+  const GUIDE = '<a class="btn guide" href="../topic/mark-schemes.html" target="_blank" rel="noopener" data-newtab>How to read a mark scheme<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M10 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4"/></svg><span class="sr">, opens in a new tab</span></a>';
+  document.addEventListener('click', e => { const a = e.target.closest('a[data-newtab]'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); window.open(a.href, '_blank', 'noopener'); } }, true);
   function starCheck(k) {
     const kind = starKind(k), name = kind.diag ? 'diagnostic test' : kind.quick ? 'quick check' : STORY ? CHECK : 'quiz';
     if (!S.items && kind.diag && (diagTaken() || !kind.n)) return diagDone();

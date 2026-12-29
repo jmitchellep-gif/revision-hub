@@ -562,3 +562,6 @@ details.ritem summary .more{grid-column:4;grid-row:1}
   .rql .n{grid-column:1/-1;font-size:16px;padding-left:1.2em}
 }
 @media (max-width:760px){.rqagain span{display:none}.rqagain svg{margin:0!important}.rqagain{width:44px;padding:0}}
+/* the mark scheme guide, under the questions of Explanations and extended answers */
+.btn.guide{margin-top:14px;gap:9px;text-decoration:none}.btn.guide svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.guide .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

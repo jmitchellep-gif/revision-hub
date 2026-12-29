@@ -6,6 +6,7 @@
 @media(min-width:1900px){:root{--k:1.35;--w:1760px}}
 @media(min-width:2300px){:root{--k:1.6;--w:2150px}}
 .msp{max-width:var(--w);margin:0 auto;padding:26px 28px 60px;display:grid;gap:28px;font-size:calc(19px*var(--k));line-height:1.45}
+.msp>.backlink{display:none;justify-self:start}   /* frame/inside.css shows it inside the menu */
 .msp-h h1{font:800 calc(36px*var(--k))/1.2 var(--font-head);margin:0 0 6px}.msp-h p{margin:0;font-size:calc(21px*var(--k))}
 .msc{background:var(--lt-card);border-radius:var(--r);box-shadow:var(--lt-shadow);padding:22px 26px 24px;min-width:0}
 .msc h2{font:800 calc(28px*var(--k))/1.25 var(--font-head);margin:0 0 14px}

@@ -65,7 +65,7 @@
 
   /* ---- the menu ---- */
   function section(p) {
-    if (p[0] === '~') return /home-7|\/questions\/|moment|rocket|artefact|card\.html|chart/.test(p) ? 'home' : /\/topic\/\w+\.html[^#]*(#(map|S\d+(\/learn)?))?$/.test(p) && !/\/(test|paper)\.html/.test(p) ? 'map': /\/topic\/|\/test\.html|paper/.test(p) ? origin ? section(origin.p) : 'exams' : from;
+    if (p[0] === '~') return /mark-schemes/.test(p) ? 'resources' : /home-7|\/questions\/|moment|rocket|artefact|card\.html|chart/.test(p) ? 'home' : /\/topic\/\w+\.html[^#]*(#(map|S\d+(\/learn)?))?$/.test(p) && !/\/(test|paper)\.html/.test(p) ? 'map': /\/topic\/|\/test\.html|paper/.test(p) ? origin ? section(origin.p) : 'exams' : from;
     var s = p.split('/')[0]; return /^(star|topic|topics|skills)$/.test(s) ? 'map' : /^(notes|cards|practicals)$/.test(s) ? 'resources' : /^(home|map|exams|resources|plan|results|about|how|school)$/.test(s) ? s : from;
   }
   function tone(p) {

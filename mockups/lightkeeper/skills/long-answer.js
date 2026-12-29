@@ -67,7 +67,7 @@
   }
   function keyList() {   // the marks this scheme uses, in the same words as the exam pages' key (topic-views.js MS_KEY)
     var all = Q.rule + NOS.map(function (n) { return Q.points[n]; }).join(' ');
-    return '<dl>' + KEYS.filter(function (x) { return x[2].test(all); }).map(function (x) { return '<div><dt>' + (x[0] === 'bold' ? '<b>bold</b>' : x[0] === 'any six from' ? rich((/any \w+ from/i.exec(Q.rule) || [''])[0].toLowerCase()) : x[0]) + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl><a href="../topic/mark-schemes.html" target="_blank" rel="noopener">See the full guide<span class="sr">, opens in a new tab</span></a>';
+    return '<dl>' + KEYS.filter(function (x) { return x[2].test(all); }).map(function (x) { return '<div><dt>' + (x[0] === 'bold' ? '<b>bold</b>' : x[0] === 'any six from' ? rich((/any \w+ from/i.exec(Q.rule) || [''])[0].toLowerCase()) : x[0]) + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl><a href="../topic/mark-schemes.html" target="_blank" rel="noopener" data-newtab>See the full guide<span class="sr">, opens in a new tab</span></a>';
   }
   var STEPS = ['First draft', 'Mark scheme', 'Mark answers', 'Improve your draft', 'Final mark'];
   function head() {
@@ -217,6 +217,7 @@
   }
   function keyToggle() { $('#key').onclick = function () { keyOpen = !keyOpen; this.setAttribute('aria-expanded', keyOpen); $('.keybox').hidden = !keyOpen; }; }
   main.addEventListener('click', function (e) { if (Date.now() - since < 400) { e.stopPropagation(); e.preventDefault(); } }, true);   // a double-click never skips a step
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[data-newtab]'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); window.open(a.href, '_blank', 'noopener'); } }, true);   // a tab of its own inside the menu too (frame.js)
   main.addEventListener('click', function (e) { var p = e.target.closest('[data-p]'); if (p) { pane = p.dataset.p; show(); } });
   /* ---- leaving part-way (John, 29 Dec): it never counts as completed, because only the final mark saves a row ---- */
   function id(x) { return document.getElementById(x); }
