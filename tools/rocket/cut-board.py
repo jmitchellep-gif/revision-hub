@@ -2,7 +2,7 @@
 John has not approved the board (engines don't attach): replace these files with the corrected layers when they come.
 Board: design-collaboration/briefs/2026-12-24-demo-ship-pictures-chatgpt/starship-v4-cutaway-full-built-review-chatgpt.png
 Left half = every part as blueprint, right half = every part built, 1330 px to the right, same places.
-Writes mockups/lightkeeper/img/rocket/big/: ship-frame, booster-frame (blueprint, the steel skin only an outline) and ship-parts, booster-parts (finished parts),
+Writes mockups/lightkeeper/img/rocket/big/: ship-parts, booster-parts (the finished parts, no steel skin),
 booster-fuel.webp (white where the tanks' empty space is, for the fuel), ship-out, booster-out (the approved outside pictures).
 Run: python3 tools/rocket/cut-board.py  (from the repo root)"""
 import numpy as np
@@ -54,37 +54,23 @@ for name, f in [('ship', 'cutaway-base-ship.png'), ('booster', 'cutaway-base-boo
     Image.fromarray(im, 'RGBA').save(OUT + f'{name}-out.webp', quality=90, method=6)
     print(name, 'out', im.shape[1], im.shape[0], 'bbox', xs[0], ys[0], xs[-1], ys[-1])
 
-# The hull goes on last (John, 29 Dec): until the rocket is ready, the steel skin is only a faint outline, so the parts inside
-# are what changes. Writes *-frame.webp (blueprint with the skin as an outline) and *-parts.webp (the finished parts with the skin taken out).
-ON_SKIN = {'ship': {'7': [(190, 48, 236, 94)], '11': [(172, 133, 252, 393)], '15': [(134, 228, 164, 302), (262, 228, 292, 302)]}, 'booster': {}}
-KEEP_ALL = {'ship': [(111, 392, 126, 672), (298, 392, 314, 672)], 'booster': []}  # the radiation shielding is the deck's walls: keep it whole
+# The hull goes on last (John, 29 Dec): the blueprint (hull outline, inside, every part) is drawn as clean lines in rocket-big.js.
+# Here only the finished parts: *-parts.webp = the board's finished picture with the steel skin taken out, so each part stands
+# on its own inside the drawn outline. Parts on the skin (star tracker, window, comms) keep only what differs from the blueprint.
+KEEP_ALL = {'ship': [(111, 392, 126, 672), (298, 392, 314, 672),  # the radiation shielding is the deck's walls: keep it whole
+                     (190, 48, 236, 94), (172, 133, 252, 393), (134, 228, 164, 302), (260, 228, 290, 302)],  # parts on the skin: rocket-big.js clips them to clean shapes
+            'booster': []}
 for name in ['ship', 'booster']:
     plan = np.asarray(Image.open(TMP + f'{name}-plan.webp').convert('RGBA')).astype(float)
     built = np.asarray(Image.open(TMP + f'{name}-built.webp').convert('RGBA')).astype(float)
-    lum = plan[..., :3].mean(2)
-    blue = plan[..., 2] - plan[..., 0]
-    navy = (blue > 18) & (lum < 90) & (plan[..., 3] > 128)
-    navy = ndimage.binary_opening(navy, iterations=2)
+    lum = plan[..., :3].mean(2); blue = plan[..., 2] - plan[..., 0]
+    navy = ndimage.binary_opening((blue > 18) & (lum < 90) & (plan[..., 3] > 128), iterations=2)
     inside = ndimage.binary_fill_holes(ndimage.binary_closing(navy, iterations=4))
-    skin = (plan[..., 3] > 128) & ~inside                        # the steel: everything that isn't the space inside
-    hp = lum - ndimage.gaussian_filter(lum, 3)
-    lines = skin & (hp > 14)                                      # blueprint lines drawn on the skin (nose parts) stay
-    shape = plan[..., 3] > 128
-    edge = shape & ~ndimage.binary_erosion(shape, iterations=2)
-    frame = plan.copy()
-    ghost = np.array([20, 32, 52, 150], float)
-    frame[skin] = ghost
-    frame[lines] = np.array([150, 205, 255, 170], float)
-    line = np.array([150, 205, 255, 200], float)
-    frame[edge] = line
-    # seams where skin meets the inside, so the walls still read
-    inner = skin & ~ndimage.binary_erosion(skin, iterations=1) & ~edge
-    frame[inner] = np.array([150, 205, 255, 90], float)
-    Image.fromarray(frame.astype(np.uint8), 'RGBA').save(OUT + f'{name}-frame.webp', quality=90, method=6)
     diff = np.abs(built[..., :3] - plan[..., :3]).sum(2) > 40
-    diff = ndimage.binary_dilation(ndimage.binary_opening(diff, iterations=1), iterations=2)
-    keep = ~skin | diff
-    for x0, y0, x1, y1 in KEEP_ALL[name]: keep[y0:y1, x0:x1] = True
-    parts = built.copy(); parts[~keep] = frame[~keep]
-    Image.fromarray(parts.astype(np.uint8), 'RGBA').save(OUT + f'{name}-parts.webp', quality=90, method=6)
-    print(name, 'frame + parts')
+    diff = ndimage.binary_closing(ndimage.binary_opening(diff, iterations=1), iterations=2)
+    keep = (inside | diff).astype(float)
+    for x0, y0, x1, y1 in KEEP_ALL[name]: keep[y0:y1, x0:x1] = 1
+    keep = ndimage.gaussian_filter(keep, .6)
+    parts = built.copy(); parts[..., 3] = parts[..., 3] * np.clip(keep, 0, 1)
+    Image.fromarray(parts.astype(np.uint8), 'RGBA').save(OUT + f'{name}-parts.webp', quality=92, method=6)
+    print(name, 'parts')

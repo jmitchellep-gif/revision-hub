@@ -121,7 +121,12 @@ body.home.open .world{filter:brightness(.7)}
 .hx .hl{position:absolute;left:50%;transform:translateX(-50%);bottom:100%;margin-bottom:6px;white-space:nowrap;padding:3px 10px;border-radius:8px;background:rgba(8,12,28,.85);border:1px solid var(--edge);font:700 var(--fs-small) var(--font-body);color:var(--ink)}
 .hx.pl .hl{display:none}.hx.pl:hover .hl,.hx.pl:focus-visible .hl{display:block}
 /* the rocket opened up large (preview ?big=1, 29 Dec): rocket-big.js */
-body.rbig .world,body.rbig .ov{display:none}
+body.rbig .ov{display:none}body.rbig .world{opacity:0;pointer-events:none;transition:opacity .9s}body.rbig.rpad .world{opacity:1}
+.rb-hull path{fill:var(--rk-skin);stroke:var(--rk-line);stroke-width:1.3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.rb-inside rect{fill:var(--rk-cavity);stroke:var(--rk-line);stroke-opacity:.6;stroke-width:1;vector-effect:non-scaling-stroke}
+.rb-frame path{fill:none;stroke:var(--rk-line);stroke-opacity:.45;stroke-width:1;vector-effect:non-scaling-stroke}
+.rb-bp *{fill:none;stroke:var(--rk-line);stroke-width:1.2;stroke-dasharray:4 3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+body.rbig .launch[aria-disabled]{background:transparent;color:var(--mut);border:2px dashed var(--edge2);box-shadow:none;opacity:1}
 .rb{position:relative}.rb-st{position:absolute;transition:opacity .4s}.rb-st svg{width:100%;height:100%;display:block}
 .rb-hit rect{fill:transparent;cursor:pointer}
 .rb-hit.hi rect{fill:rgba(255,255,255,.07);stroke:var(--main);stroke-width:2;vector-effect:non-scaling-stroke}
@@ -150,8 +155,8 @@ body.rbig:not(.rlist) .skills,body.rbig.rlist #box{display:none}
 .rb-l small{display:block;font-weight:600;color:var(--mut);margin-top:1px}
 @media (max-width:1300px){body.rbig .wrap{grid-template-columns:minmax(0,1fr) 300px}}
 body.rbig .pcard{grid-template-columns:240px 1fr}
-.pimg.rbp{width:240px;height:auto;display:grid;place-items:center;padding:10px;box-sizing:border-box;background:var(--rk-bg);overflow:hidden}.pimg.rbp svg{width:100%;height:auto;max-height:300px;overflow:hidden;display:block}
-@media (max-width:600px){body.rbig .stagebox{height:auto;min-height:0}.rv{display:none}body.rbig .skills{display:block!important}body.rbig #box{display:block!important}body.rbig .pcard{grid-template-columns:1fr}.pimg.rbp{width:100%}.pimg.rbp svg{max-height:220px}}
+.pimg.rbp{width:240px;min-height:140px;height:auto;display:grid;place-items:center;padding:10px;box-sizing:border-box;background:var(--rk-bg);overflow:hidden}.pimg.rbp svg{width:100%;height:100%;display:block}
+@media (max-width:600px){body.rbig .world{display:none}body.rbig .stagebox{height:auto;min-height:0}.rv{display:none}body.rbig .skills{display:block!important}body.rbig #box{display:block!important}body.rbig .pcard{grid-template-columns:1fr}.pimg.rbp{width:100%}}
 </style></head>
 <body>
 <div class="world" id="world"><svg id="scene" viewBox="0 0 1344 756" width="1344" height="756" aria-hidden="true"></svg><div class="inner" id="inner" role="img" aria-label="The rocket on the launch mount, built part by part"></div></div>
@@ -190,9 +195,9 @@ const SK=[
   {id:"1",n:"Profile and target grade",d:"Your profile and target grade",part:"Booster engines",img:"booster-engines",r:[[300,1530,458,1628]],go:"your profile"},
   {id:"2",n:"Light your first star",d:"Light your first star",part:"Booster tanks",img:"booster-tanks",r:[[308,780,450,1530]],go:"the Radioactivity lab",fuel:1},
   {id:"3",n:"Rate every star",d:"Rate every star for confidence",part:"Grid fins",img:"grid-fins-legs",r:[[300,785,346,864],[411,785,457,864]],go:"the specification"},
-  {id:"4",n:"Find a spec point",d:"Find a point in the specification",part:"Staging ring",img:"staging-ring",r:[[310,714,446,782]],go:"the specification"},
-  {id:"5",n:"Use the equation sheet",d:"Use the equation sheet in a question",part:"Vacuum engines",img:"vacuum-engines",r:[[322,640,436,714]],go:"the equation sheet"},
-  {id:"6",n:"Use the calculator",d:"Use the calculator in a question",part:"Upper-stage tanks",img:"upper-tanks",r:[[310,420,446,640]],go:"the calculator"}]},
+  {id:"4",n:"Find a spec point",d:"Find a point in the specification",part:"Hot-staging ring",img:"staging-ring",r:[[310,714,446,782]],go:"the specification"},
+  {id:"5",n:"Use the equation sheet",d:"Use the equation sheet in a question",part:"Ship engines",img:"vacuum-engines",r:[[322,640,436,714]],go:"the equation sheet"},
+  {id:"6",n:"Use the calculator",d:"Use the calculator in a question",part:"Ship tanks",img:"upper-tanks",r:[[310,420,446,640]],go:"the calculator"}]},
  {id:"B",n:"Flight systems",sys:"Guidance, crew and power",t:[
   {id:"7",n:"Explore a topic arm",d:"Explore a topic arm on the galaxy map",part:"Star tracker",img:"star-tracker-wheels",r:[[330,58,428,125]],go:"the star chart"},
   {id:"8",n:"Add your exam dates",d:"Add your exam dates to the planner",part:"Life support",img:"life-support",r:[[320,258,379,346]],go:"your planner"},
@@ -270,7 +275,7 @@ function drawRocket(){const inner=$("#inner");inner.querySelectorAll(".pt,.hot")
 
 let K=1,OX=0,OY=0;
 function layout(){const W=innerWidth,bx=$("#box").getBoundingClientRect(),PH=W<=600,H=PH?bx.bottom+scrollY:innerHeight;K=Math.max(W/1344,H/756);
- const cx=HOME?W*0.5:bx.left+bx.width*(PH?0.5:W<1300?0.54:0.36);OX=Math.min(0,Math.max(W-1344*K,cx-PAD.mx*K));OY=Math.min(0,Math.max(H-756*K,0.8*H-PAD.my*K));
+ const cx=HOME?W*0.5:BIG?bx.left+bx.width*0.5:bx.left+bx.width*(PH?0.5:W<1300?0.54:0.36);OX=Math.min(0,Math.max(W-1344*K,cx-PAD.mx*K));OY=Math.min(0,Math.max(H-756*K,0.8*H-PAD.my*K));
  /* in Home, drawn to Home's own scale and place, so its plinths and telescope line up with the pad */
  if(HOME&&STAGE&&!PH){[K,OX,OY]=STAGE}
  $("#world").style.transform=`translate(${OX}px,${OY}px) scale(${K})`;const inn=$("#inner");inn.style.left=RL+"px";inn.style.top=RT+"px";inn.style.transform=`scale(${RS})`;tags()}
@@ -290,8 +295,9 @@ function drawTower(){const left=ALLID.filter(id=>!P.has(id)).length,built=!left,
  <button class="${LKS&&LKS.launched?"quiet":"main"} launch" id="launch" ${ready?"":"aria-disabled=\"true\""}>${LKS&&LKS.launched?"Watch the launch again":"Launch"}</button><div class="why" id="why">${ready?"":left?`${left} more part${left===1?"":"s"} to build`:"Fill the tanks first"}</div>`}
 
 const READY=()=>ALLID.every(id=>P.has(id))&&D.lit>=NEED;
-function bigDraw(){RocketBig.draw($("#box"),T,state,Math.min(1,D.lit/NEED),READY())}
-function draw(){TANK();if(BIG)bigDraw();else{drawScene();drawRocket()}drawSkills();drawTower()}
+/* the finished rocket stands on the pad scene's launch mount: where that is in the box, and how tall the rocket is there */
+function bigDraw(){let pad=null;if(READY()){layout();const b=$("#box").getBoundingClientRect();pad={x:OX+K*PAD.mx-b.left,y:OY+K*PAD.my-b.top,h:473*K}}RocketBig.draw($("#box"),T,state,Math.min(1,D.lit/NEED),READY(),pad)}
+function draw(){TANK();drawScene();if(BIG)bigDraw();else drawRocket();drawSkills();drawTower()}
 
 /* one pop-up shell */
 let MFROM=null;
@@ -302,7 +308,7 @@ const DOES={"1":"A ring of methane-burning engines at the bottom of the booster 
  "2":"Liquid methane and liquid oxygen, both colder than −160\u00a0°C, which burn together in the booster's engines.",
  "3":"Lattice fins near the top of the booster that steer it back down through the air after the two stages part.",
  "4":"The ship's engines light while it is still attached; this open ring lets their exhaust escape before the stages part.",
- "5":"Engines with extra-large nozzles, built to work best in the near-vacuum of space.",
+ "5":"Sea-level engines for flying through the air, and vacuum engines with extra-large nozzles that work best in space.",
  "6":"The ship's own methane and liquid oxygen, for its engines once the booster has gone.",
  "7":"A small camera that recognises patterns of stars to work out which way the ship is pointing.",
  "8":"Keeps the air breathable: it supplies oxygen and removes the carbon dioxide the crew breathe out.",
