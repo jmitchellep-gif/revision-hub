@@ -1,7 +1,8 @@
-/* Rearranging, hands-on (John, 29 Dec 2026): Explore = move any letter or number across the = and see the same step done to both sides;
-   Make it the subject = reach a given form by your own moves; then Mixed practice and the Star check.
-   An equation side is a tree: s symbol, n number, mul [factors], div {n, d}, add [{s: +1|-1, e}], sq {e} (squared), rt {e} (square root).
-   Only the outermost layer of a side can move, as on paper; a move inside it snaps back with the reason (the misconceptions John listed). */
+/* Rearranging, hands-on (John, 29 Dec 2026; method: docs/standards/core-skill-lessons.md, agreed for this lesson).
+   Explore: numbers in first, as in the exam; drag any letter, number, sign, bracket or the little ² across the =. While it is over the other side the big
+   equation shows the same step done to both whole sides; let go and it happens. Every true move is allowed, however unhelpful, and the equation
+   is drawn as messy as it really gets (John: students "through play, work out what the cleanest method is").
+   An equation side is a tree: s symbol, n number, mul {a: factors}, div {n, d}, add {a: [{s: +1|-1, e}]}, sq {e} (squared), rt {e} (square root). */
 (function () {
   'use strict';
   const S = v => ({ k: 's', v }), N = v => ({ k: 'n', v }), MUL = (...a) => ({ k: 'mul', a }), DIV = (n, d) => ({ k: 'div', n, d }),
@@ -15,10 +16,10 @@
     switch (e.k) {
       case 's': return e.v;
       case 'n': return numTxt(e.v);
-      case 'mul': t = e.a.map(f => txt(f, 'mul')).join(' × '); return ctx === 'mul' || ctx === 'den' || ctx === 'sq' || ctx === 'num' || ctx === 'add' ? '(' + t + ')' : t;   // u² + (2 × a × s), as the Star check writes it
-      case 'div': t = txt(e.n, 'num') + ' ÷ ' + txt(e.d, 'den'); return ctx && ctx !== 'add' && ctx !== 'top' ? '(' + t + ')' : t;
+      case 'mul': t = e.a.map(f => txt(f, 'mul')).join(' × '); return ctx === 'mul' || ctx === 'den' || ctx === 'sq' || ctx === 'num' || ctx === 'add' ? '(' + t + ')' : t;   // u² + (2 × a × s), as the equation sheet writes it
+      case 'div': t = txt(e.n, 'num') + ' ÷ ' + txt(e.d, 'den'); return ctx && ctx !== 'top' ? '(' + t + ')' : t;
       case 'add': t = e.a.map((x, i) => (i ? (x.s < 0 ? ' − ' : ' + ') : x.s < 0 ? '−' : '') + txt(x.e, 'add')).join(''); return ctx && ctx !== 'top' ? '(' + t + ')' : t;
-      case 'sq': return txt(e.e, 'sq') + '²';
+      case 'sq': return (tok(e.e) && !(e.e.k === 'n' && e.e.v < 0) ? txt(e.e) : '(' + txt(e.e, 'top') + ')') + '²';
       case 'rt': return '√' + (tok(e.e) ? txt(e.e) : '(' + txt(e.e, 'top') + ')');
     }
   }
@@ -31,6 +32,9 @@
     switch (e.k) {
       case 'mul': {
         let a = []; e.a.map(fold).forEach(f => (f.k === 'mul' ? a.push(...f.a) : a.push(f)));
+        if (a.some(f => f.k === 'n' && f.v === 0)) return N(0);
+        const dv = a.findIndex(f => f.k === 'div');
+        if (dv >= 0) { const q = a[dv], o = a.filter((_, k) => k !== dv); return fold(DIV(o.concat(q.n.k === 'n' && q.n.v === 1 ? [] : [q.n]).length > 1 ? MUL(...o, ...(q.n.k === 'n' && q.n.v === 1 ? [] : [q.n])) : o.concat(q.n.k === 'n' && q.n.v === 1 ? [] : [q.n])[0], q.d)); }   // (x ÷ d) × y = (x × y) ÷ d, so a factor that matches d cancels
         const nums = a.filter(f => f.k === 'n'), rest = a.filter(f => f.k !== 'n'), p = nums.reduce((x, f) => x * f.v, 1);
         a = (p === 1 && rest.length ? [] : nums.length > 1 && tidyNum(p) ? [N(p)] : nums).concat(rest);
         return a.length === 1 ? a[0] : MUL(...a);
@@ -38,6 +42,7 @@
       case 'div': {
         let n = fold(e.n), d = fold(e.d);
         if (d.k === 'n' && d.v === 1) return n;
+        if (n.k === 'n' && n.v === 0) return N(0);
         if (n.k === 'n' && d.k === 'n' && tidyNum(n.v / d.v)) return N(n.v / d.v);
         if (d.k === 'n' && d.v === 0.5) return fold(MUL(N(2), n));   // ÷ ½ is × 2
         if (same(n, d)) return N(1);
@@ -48,6 +53,8 @@
           return fold(DIV(nn, dd));
         }
         if (n.k === 'div') return fold(DIV(n.n, MUL(n.d, d)));
+        if (d.k === 'div') return fold(DIV(MUL(n, d.d), d.n));
+        if (n.k === 'n' && d.k === 'n' && tidyNum(n.v / d.v)) return N(n.v / d.v);
         return DIV(n, d);
       }
       case 'add': {
@@ -60,45 +67,40 @@
         return a.length === 1 && a[0].s > 0 ? a[0].e : { k: 'add', a };
       }
       case 'sq': { const b = fold(e.e); if (b.k === 'rt') return b.e; if (b.k === 'n' && tidyNum(b.v * b.v)) return N(b.v * b.v); return SQ(b); }
-      case 'rt': { const b = fold(e.e); if (b.k === 'sq') return b.e; if (b.k === 'n' && tidyNum(Math.sqrt(b.v))) return N(Math.sqrt(b.v)); return RT(b); }
+      case 'rt': { const b = fold(e.e); if (b.k === 'sq') return b.e; if (b.k === 'n' && b.v >= 0 && tidyNum(Math.sqrt(b.v))) return N(Math.sqrt(b.v)); return RT(b); }   // the positive root only: a speed or a length
       default: return e;
     }
   }
 
-  /* ---- a move: the part of a side picked by its path, carried to the other side ---- */
+
+  /* ---- a move: the tile at path q (h = the ² or √ handle) is carried to the other side ---- */
   const at = (e, p) => p.reduce((x, i) => (i === 'n' || i === 'd' || i === 'e' ? x[i] : x.k === 'add' ? x.a[i].e : x.a[i]), e);
-  /** what moving the tile at path from side would do: {part, op: '−'|'+'|'÷'|'×'|'√'|'²', left (what stays)} or {no: reason} */
-  function plan(side, p) {
-    const top = side;
-    if (top.k === 'sq') return { part: null, op: '√', left: top.e, path: [] };
-    if (top.k === 'rt') return { part: null, op: '²', left: top.e, path: [] };
-    if (tok(top) || !p.length) return { no: txt(top, 'top') + ' is already on its own on this side.' };
-    if (top.k === 'add') {
-      const i = p[0], term = top.a[i], others = top.a.filter((_, k) => k !== i);
-      if (!others.length) {   // a side that is one negative term, e.g. −2 × x: × −1 on both sides
-        if (p.length > 1) return { no: 'First multiply both sides by −1, using the − sign.' };
-        return { part: N(-1), op: 'neg', left: term.e, path: [i] };
-      }
-      if (p.length > 1 && !tok(term.e) && term.e.k !== 'sq') {   // a squared term moves whole; a letter inside a product waits for the rest of the side
-        const o = others[0], first = o.s > 0 ? 'take away ' + txt(o.e, 'add') + ' from' : 'add ' + txt(o.e, 'add') + ' to';
-        return { no: 'First ' + first + ' both sides, so ' + txt(term.e, 'add') + ' is on its own. Or move all of ' + txt(term.e, 'add') + ' by its bracket.' };
-      }
-      const rest = top.a.filter((_, k) => k !== i), left = rest.length === 1 && rest[0].s > 0 ? rest[0].e : { k: 'add', a: rest };
-      return { part: term.e, op: term.s > 0 ? '−' : '+', left, path: [i] };
-    }
-    if (top.k === 'mul') {
-      const i = p[0], f = top.a[i];
-      if (p.length > 1 && !tok(f)) { const o = top.a.find((_, k) => k !== i); return { no: 'First divide both sides by ' + txt(o, 'den') + ', so ' + txt(f, 'mul') + ' is on its own.' }; }
-      const rest = top.a.filter((_, k) => k !== i);
-      return { part: f, op: '÷', left: rest.length === 1 ? rest[0] : MUL(...rest), path: [i] };
-    }
-    if (top.k === 'div') {
-      if (p[0] === 'd') return { part: top.d, op: '×', left: top.n, path: ['d'] };
-      return { no: txt(top.n, 'num') + ' is divided by ' + txt(top.d, 'den') + '. First multiply both sides by ' + txt(top.d, 'den') + '.' };
-    }
-    return { no: 'That can\'t move yet.' };
+  /** {op: '−'|'+'|'÷'|'×'|'√'|'²'|'neg', part, cancel (the step undoes how the part is joined to its side, so the two strike out)} */
+  function plan(side, q, h) {
+    const pl = plan0(side, q, h);
+    if (pl.op === '√' && CUR && (val(side, CUR) < -1e-9)) return Object.assign(pl, { no: 'This side is a negative number, and a negative number has no square root.' });
+    if (pl.op === '√' && CUR && (val(otherOf(side), CUR) < -1e-9)) return Object.assign(pl, { no: 'The other side is a negative number, and a negative number has no square root.' });
+    if ((pl.op === '÷' || pl.op === '×') && fold(pl.part).k === 'n' && fold(pl.part).v === 0) return Object.assign(pl, { no: pl.op === '÷' ? 'You can’t divide by zero.' : 'Multiplying by zero loses the equation: 0 = 0.' });
+    return pl;
   }
-  /** both sides with the step done to the whole of each, before tidying */
+  let CUR = null, OTHER = null;   // the letters' true values, so a square root of a negative side is refused
+  const otherOf = sd => OTHER;
+  function val(e, v) { switch (e.k) { case 's': return v[e.v]; case 'n': return e.v; case 'mul': return e.a.reduce((x, f) => x * val(f, v), 1); case 'div': return val(e.n, v) / val(e.d, v); case 'add': return e.a.reduce((x, t) => x + t.s * val(t.e, v), 0); case 'sq': return val(e.e, v) ** 2; case 'rt': return Math.sqrt(val(e.e, v)); } }
+  function plan0(side, q, h) {
+    const node = at(side, q);
+    if (h) return node.k === 'sq' ? { op: '√', part: null, cancel: !q.length } : { op: '²', part: null, cancel: !q.length };
+    if (!q.length) return { op: '−', part: node, cancel: false };   // the whole side: take it away from both sides (true, if not much use)
+    const par = at(side, q.slice(0, -1)), last = q[q.length - 1], top = q.length === 1;
+    switch (par.k) {
+      case 'add': { const t = par.a[last]; if (par.a.length === 1 && t.s < 0) return { op: 'neg', part: N(-1), cancel: top }; return { op: t.s > 0 ? '−' : '+', part: t.e, cancel: top }; }
+      case 'mul': return node.k === 'n' && node.v === 0.5 ? { op: '×', part: N(2), cancel: top, half: true } : { op: '÷', part: node, cancel: top };
+      case 'div': return last === 'd' ? { op: '×', part: node, cancel: top } : { op: '÷', part: node, cancel: false };
+      case 'rt': return { op: '²', part: null, cancel: q.length === 1 };
+      case 'sq': return { op: '√', part: null, cancel: q.length === 1 };
+    }
+    return { op: '−', part: node, cancel: false };
+  }
+  /** both whole sides with the step done, before tidying */
   function apply(e, op, part) {
     switch (op) {
       case '−': return ADD(e, NEG(part));
@@ -110,234 +112,268 @@
       case 'neg': return e.k === 'add' ? { k: 'add', a: e.a.map(x => ({ s: -x.s, e: x.e })) } : ADD(NEG(e));
     }
   }
-  const opTxt = (op, part) => op === '√' ? 'square root of' : op === '²' ? 'square' : op + ' ' + txt(part, op === '÷' || op === '×' ? 'den' : 'add');
-  /** written out with the step on each whole side, e.g. (I × R) ÷ I */
-  function wrote(e, op, part) {
-    const w = txt(e, op === '÷' || op === '×' ? 'mul' : op === '−' || op === '+' ? 'top' : 'sq');
-    if (op === '√') return '√' + (tok(e) ? w : '(' + txt(e, 'top') + ')');
-    if (op === '²') return (tok(e) ? w : '(' + txt(e, 'top') + ')') + '²';
-    if (op === 'neg') return '−1 × ' + txt(e, 'mul');
-    return w + ' ' + op + ' ' + txt(part, op === '÷' || op === '×' ? 'den' : 'add');
+  /** a whole side written with the step on it, e.g. (I × R) ÷ R; as pieces so the step can be marked */
+  function wroteParts(e, op, part) {
+    const p = part && txt(part, op === '÷' || op === '×' ? 'den' : 'add');
+    if (op === '√') return ['√', tok(e) ? txt(e) : '(' + txt(e, 'top') + ')', ''];
+    if (op === '²') return ['', tok(e) ? txt(e) : '(' + txt(e, 'top') + ')', '²'];
+    if (op === 'neg') return ['−1 × ', txt(e, 'mul'), ''];
+    if (op === '÷' || op === '×') return ['', txt(e, 'mul'), ' ' + op + ' ' + p];
+    return ['', txt(e, e.k === 'mul' ? 'add' : 'top'), ' ' + op + ' ' + p];
   }
+  const wrote = (e, op, part) => wroteParts(e, op, part).join('');
   const SAY = { '−': p => 'Take away ' + p + ' from both sides.', '+': p => 'Add ' + p + ' to both sides.', '÷': p => 'Divide both sides by ' + p + '.', '×': p => 'Multiply both sides by ' + p + '.',
     '√': () => 'Take the square root of both sides.', '²': () => 'Square both sides.', neg: () => 'Multiply both sides by −1.' };
+  const say = pl => SAY[pl.op](pl.part ? txt(pl.part, 'top') : '');
+  /** every tile on a side, as [path, handle], in the order drawn */
+  function tilesOf(e, p, out, ctx) {
+    out = out || [];
+    switch (e.k) {
+      case 's': case 'n': out.push([p, 0]); break;
+      case 'mul': e.a.forEach((f, i) => tilesOf(f, p.concat(i), out, 'mul')); break;
+      case 'div': tilesOf(e.n, p.concat('n'), out); tilesOf(e.d, p.concat('d'), out); break;
+      case 'add': e.a.forEach((x, i) => { if (!tok(x.e) && x.e.k !== 'sq' || x.s < 0 && i === 0) out.push([p.concat(i), 0]); tilesOf(x.e, p.concat(i), out, 'add'); }); break;   // a term's sign or bracket
+      case 'sq': if (tok(e.e)) out.push([p, 0]); else tilesOf(e.e, p.concat('e'), out); out.push([p, 1]); break;
+      case 'rt': out.push([p, 1]); tilesOf(e.e, p.concat('e'), out); break;
+    }
+    return out;
+  }
+  function next(st, side, q, h, id) {   // the state after a move, tidied
+    if (id || R.eq) { const e = EQ(id || R.eq); CUR = Object.assign({ [e.unk]: e.ans }, e.val); }
+    OTHER = st[side === 'L' ? 'R' : 'L'];
+    const pl = plan(st[side], q, h), o = side === 'L' ? 'R' : 'L';
+    if (pl.no) return { pl, L: st.L, R: st.R, o };
+    return { pl, L: fold(apply(st.L, pl.op, pl.part)), R: fold(apply(st.R, pl.op, pl.part)), o };
+  }
 
-  /* ---- the equations: from the 4PH1 and 4SD0 equation list, plus John's 24 = 12 + 2x ---- */
-  const half = N(0.5), two = N(2);
+  /* ---- the equations: from the 4PH1 / 4SD0 equation list, numbers in first (John, 29 Dec), simple to harder ---- */
   const EQS = [
-    { id: 'vir', L: S('V'), R: MUL(S('I'), S('R')) },
-    { id: 'pw', L: S('P'), R: DIV(S('W'), S('t')) },
-    { id: 'rho', L: S('ρ'), R: DIV(S('m'), S('V')) },
-    { id: 'fma', L: S('F'), R: MUL(S('m'), S('a')) },
-    { id: 'wave', L: S('v'), R: MUL(S('f'), S('λ')) },
-    { id: 'gpe', L: S('GPE'), R: MUL(S('m'), S('g'), S('h')) },
-    { id: 'acc', L: S('a'), R: DIV(ADD(S('v'), NEG(S('u'))), S('t')) },
-    { id: 'ke', L: S('KE'), R: MUL(half, S('m'), SQ(S('v'))) },
-    { id: 'suvs', L: SQ(S('v')), R: ADD(SQ(S('u')), MUL(two, S('a'), S('s'))) },
-    { id: 'john', L: N(24), R: ADD(N(12), MUL(N(2), S('x'))) }
+    { id: 'vir', L: S('V'), R: MUL(S('I'), S('R')), unk: 'R', ans: 3, val: { V: 12, I: 4 } },
+    { id: 'acc', L: S('a'), R: DIV(ADD(S('v'), NEG(S('u'))), S('t')), unk: 't', ans: 6, val: { a: 2, v: 20, u: 8 } },
+    { id: 'ke', L: S('KE'), R: MUL(N(0.5), S('m'), SQ(S('v'))), unk: 'v', ans: 5, val: { KE: 50, m: 4 } },
+    { id: 'suvs', L: SQ(S('v')), R: ADD(SQ(S('u')), MUL(N(2), S('a'), S('s'))), unk: 'u', ans: 7, val: { v: 13, a: 3, s: 20 } }
   ];
   const EQ = id => EQS.find(e => e.id === id);
-  // make-it-the-subject goals, easiest first; each names the slip it is there to meet
-  const GOALS = [
-    ['vir', 'I'], ['rho', 'm'], ['pw', 't'], ['rho', 'V'], ['john', 'x'], ['gpe', 'h'], ['acc', 'v'], ['ke', 'm'], ['ke', 'v'], ['suvs', 's'], ['suvs', 'u']
-  ];
-  const rnd = (L, R) => ({ L: JSON.parse(JSON.stringify(L)), R: JSON.parse(JSON.stringify(R)) });
+  const put = (e, val) => e.k === 's' ? (e.v in val ? N(val[e.v]) : e) : e.k === 'n' ? e : e.k === 'mul' ? MUL(...e.a.map(f => put(f, val))) : e.k === 'div' ? DIV(put(e.n, val), put(e.d, val)) : e.k === 'add' ? { k: 'add', a: e.a.map(x => ({ s: x.s, e: put(x.e, val) })) } : { k: e.k, e: put(e.e, val) };
+  const start = (id, letters) => { const e = EQ(id); return letters ? { L: e.L, R: e.R } : { L: put(e.L, e.val), R: put(e.R, e.val) }; };
+  const isDone = (st, v) => (st.L.k === 's' && st.L.v === v && !has(st.R, v)) || (st.R.k === 's' && st.R.v === v && !has(st.L, v));
+  /** fewest moves from the start to the unknown on its own (searched once per equation; moves that make a side longer than 40 characters are not followed) */
+  const best = {};
+  function fewest(id, letters) {
+    const k = id + (letters ? 'L' : 'N'); if (k in best) return best[k];
+    const v = EQ(id).unk; let fr = [start(id, letters)]; const seen = new Set([txt(fr[0].L, 'top') + '=' + txt(fr[0].R, 'top')]);
+    for (let d = 1; d <= 6; d++) {
+      const nx = [];
+      for (const st of fr) for (const side of ['L', 'R']) for (const [q, h] of tilesOf(st[side], [])) {
+        const n = next(st, side, q, h, id), key = txt(n.L, 'top') + '=' + txt(n.R, 'top');
+        if (seen.has(key) || key.length > 80) continue; seen.add(key);
+        if (isDone(n, v)) return (best[k] = d);
+        nx.push({ L: n.L, R: n.R });
+      }
+      fr = nx; if (fr.length > 4000) break;
+    }
+    return (best[k] = null);
+  }
 
   /* ---- state ---- */
-  const R = window.COSMOS_REARRANGE = { tab: 'explore', eq: 'vir', g: 0, st: null, say: '', bad: '', pend: null };
-  function fresh(id) { const e = EQ(id); R.st = Object.assign(rnd(e.L, e.R), { hist: [], redo: [] }); R.st.rows = [[txt(e.L, 'top'), txt(e.R, 'top'), '', 'tidy']]; R.say = ''; R.bad = ''; }
-  function ensure() { if (!R.st) fresh(R.tab === 'goal' ? GOALS[R.g][0] : R.eq); }
-  const subj = () => (R.tab === 'goal' ? GOALS[R.g][1] : null);
-  const solved = () => { const v = subj(), st = R.st; return v && ((st.L.k === 's' && st.L.v === v && !has(st.R, v)) || (st.R.k === 's' && st.R.v === v && !has(st.L, v))); };
-
-  function move(sideKey, path) {
-    ensure();
-    const st = R.st, from = st[sideKey], otherKey = sideKey === 'L' ? 'R' : 'L', pl = plan(from, path);
-    if (pl.no) { R.bad = pl.no; R.say = ''; return false; }
-    if (pl.op === '÷' && pl.part && pl.part.k === 'n' && pl.part.v === 0.5) { pl.op = '×'; pl.part = N(2); }   // ÷ ½ is written × 2
-    const part = pl.part, both = { [sideKey]: wrote(from, pl.op, part), [otherKey]: wrote(st[otherKey], pl.op, part) };
-    st.hist.push({ L: st.L, R: st.R, rows: st.rows.slice() }); st.redo = [];
-    const newOther = fold(apply(st[otherKey], pl.op, part)), newFrom = fold(pl.left);
-    st.rows.push([both.L, both.R, SAY[pl.op](part ? txt(part, 'top') : ''), 'both', pl.op === '√' && newFrom.k === 's' && /^[uv]$/.test(newFrom.v) ? 'root' : '']);
-    st[sideKey] = newFrom; st[otherKey] = newOther;
-    st.rows.push([txt(st.L, 'top'), txt(st.R, 'top'), '', 'tidy']);
-    R.bad = ''; R.say = SAY[pl.op](part ? txt(part, 'top') : '');
-    if (R.tab === 'goal' && solved()) saveGoal();
-    return true;
+  const R = window.COSMOS_REARRANGE = { eq: 'vir', letters: false, st: null, msg: '' };
+  const rowOf = (L, Rr, note, kind, pre) => ({ l: txt(L, 'top'), r: txt(Rr, 'top'), note: note || '', kind, at: kind === 'tidy' ? { L, R: Rr } : null, pre });
+  function fresh() { const s = start(R.eq, R.letters); R.st = { L: s.L, R: s.R, hist: [], redo: [], rows: [rowOf(s.L, s.R, '', 'tidy')], old: [], moves: 0 }; R.msg = ''; }
+  const snap = st => ({ L: st.L, R: st.R, rows: st.rows.slice(), old: st.old.slice(), moves: st.moves });
+  function keep() { const st = R.st; st.hist.push(snap(st)); st.redo = []; }
+  function move(side, q, h) {
+    const st = R.st, n = next(st, side, q, h), pl = n.pl;
+    if (pl.no) { R.msg = pl.no; return false; }
+    keep();
+    const both = { L: wrote(st.L, pl.op, pl.part), R: wrote(st.R, pl.op, pl.part) };
+    st.rows.push({ l: both.L, r: both.R, note: say(pl), kind: 'both' });
+    st.L = n.L; st.R = n.R; st.moves++;
+    st.rows.push(rowOf(st.L, st.R, '', 'tidy'));
+    R.msg = say(pl);
   }
   function undo(back) {
     const st = R.st; if (!st) return;
-    if (back && st.hist.length) { st.redo.push({ L: st.L, R: st.R, rows: st.rows.slice() }); Object.assign(st, st.hist.pop()); }
-    else if (!back && st.redo.length) { st.hist.push({ L: st.L, R: st.R, rows: st.rows.slice() }); Object.assign(st, st.redo.pop()); }
-    R.bad = ''; R.say = '';
+    if (back && st.hist.length) { st.redo.push(snap(st)); Object.assign(st, st.hist.pop()); }
+    else if (!back && st.redo.length) { st.hist.push(snap(st)); Object.assign(st, st.redo.pop()); }
+    R.msg = '';
   }
-  function swap() { const st = R.st; st.hist.push({ L: st.L, R: st.R, rows: st.rows.slice() }); st.redo = []; [st.L, st.R] = [st.R, st.L]; st.rows.push([txt(st.L, 'top'), txt(st.R, 'top'), 'Sides swapped', 'tidy']); R.bad = ''; R.say = ''; }
-
-  /* ---- saving: goals reached, by day (lesson-K3 in lk-skills progress, through the page's own helpers) ---- */
-  let H = null;   // helpers from skills.js: esc, sup, prog, setProg, key, today, recordLearned, star, render
-  function saveGoal() {
-    if (!H) return;
-    H.setProg(H.key, p => { p.goals = Object.assign(p.goals || {}, { [GOALS[R.g].join('-')]: H.today() }); return p; });
-    const got = H.prog(H.key).goals || {};
-    if (GOALS.every(g => got[g.join('-')])) H.recordLearned();
+  function swap() { const st = R.st; keep(); [st.L, st.R] = [st.R, st.L]; st.rows.push(rowOf(st.L, st.R, 'Sides swapped', 'tidy')); R.msg = ''; }
+  function goBack(i) {   // tap an earlier line: carry on from there; the route left behind stays, faint, to compare
+    const st = R.st, row = st.rows[i]; if (!row || !row.at || i === st.rows.length - 1) return;
+    keep(); st.old = st.rows.slice(i + 1); st.rows = st.rows.slice(0, i + 1); st.L = row.at.L; st.R = row.at.R;
+    st.moves = st.rows.filter(r => r.kind === 'both').length; R.msg = '';
   }
+  function reset() { const st = R.st; const h = st.hist.concat([snap(st)]); fresh(); R.st.hist = h; }   // Start again can be undone
+  const done = () => R.st && isDone(R.st, EQ(R.eq).unk);
 
   /* ---- drawing ---- */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const supH = s => esc(s).replace(/²/g, '<sup>2</sup>').replace(/\bI\b/g, '<span class="ii">I</span>');   // a capital I with serifs, so it is never read as 1 or l
-  /** a side as tiles: every letter and number is a button carrying its path; a term's sign, and a product's brackets inside a sum, carry the whole term */
+  const P = p => p.join('.');
+  /** a side as tiles: every letter and number is a tile; a term's sign and a bracket carry the whole term; the little ² and the √ are handles of their own */
   function tiles(e, side, path, ctx) {
-    const P = p => p.join('.');
-    const b = (inner, p, cls) => '<button type="button" class="rqt' + (cls ? ' ' + cls : '') + '" data-side="' + side + '" data-path="' + P(p) + '">' + inner + '</button>';
+    const b = (inner, p, cls, h) => '<button type="button" class="rqt' + (cls ? ' ' + cls : '') + '" data-side="' + side + '" data-path="' + P(p) + '"' + (h ? ' data-h="1"' : '') + '>' + inner + '</button>';
     const br = (h, c, p) => (c ? '<span class="rqb" data-of="' + P(p) + '">(</span>' + h + '<span class="rqb" data-of="' + P(p) + '">)</span>' : h);
+    const grip = (h, p) => b('(', p, 'grip') + h + b(')', p, 'grip');   // a bracket round a term is a handle for the whole term
     switch (e.k) {
       case 's': return b(supH(e.v), path);
       case 'n': return b(esc(numTxt(e.v)), path, 'num');
       case 'mul': {
         const inner = e.a.map((f, i) => (i ? '<span class="rqo" data-of="' + P(path.concat(i)) + '" data-of2="' + P(path.concat(i - 1)) + '">×</span>' : '') + tiles(f, side, path.concat(i), 'mul')).join('');
-        if (ctx === 'add') return b('(', path, 'grip') + inner + b(')', path, 'grip');   // the brackets are a handle for the whole product
-        return br(inner, ctx === 'mul' || ctx === 'den' || ctx === 'sq' || ctx === 'num', path);
+        return ctx === 'add' ? grip(inner, path) : br(inner, ctx === 'mul' || ctx === 'den' || ctx === 'sq' || ctx === 'num', path);
       }
-      case 'div': return br(tiles(e.n, side, path.concat('n'), 'num') + '<span class="rqo" data-of="' + P(path.concat('d')) + '">÷</span>' + tiles(e.d, side, path.concat('d'), 'den'), ctx && ctx !== 'add' && ctx !== 'top', path);
+      case 'div': { const inner = tiles(e.n, side, path.concat('n'), 'num') + '<span class="rqo" data-of="' + P(path.concat('d')) + '">÷</span>' + tiles(e.d, side, path.concat('d'), 'den'); return ctx === 'add' ? grip(inner, path) : br(inner, ctx && ctx !== 'top', path); }
       case 'add': return br(e.a.map((x, i) => (i || x.s < 0 ? b(x.s < 0 ? '−' : '+', path.concat(i), 'sign') : '') + tiles(x.e, side, path.concat(i), 'add')).join(''), ctx && ctx !== 'top', path);
-      case 'sq': return tok(e.e) ? b(supH(txt(e.e)) + '<sup>2</sup>', path) : br(tiles(e.e, side, path.concat('e'), 'sq'), true, path) + b('<sup>2</sup>', path, 'pow');   // v² is one tile
-      case 'rt': return b('√', path, 'root') + br(tiles(e.e, side, path.concat('e'), 'top'), !tok(e.e), path.concat('e'));
+      case 'sq': return (tok(e.e) && !(e.e.k === 'n' && e.e.v < 0) ? b(e.e.k === 's' ? supH(e.e.v) : esc(numTxt(e.e.v)), path, e.e.k === 'n' ? 'num base' : 'base') : '<span class="rqb">(</span>' + tiles(e.e, side, path.concat('e'), 'top') + '<span class="rqb">)</span>') + b('2', path, 'pow', 1);
+      case 'rt': return b('√', path, 'root', 1) + br(tiles(e.e, side, path.concat('e'), 'top'), !tok(e.e), path.concat('e'));
     }
   }
-  function rowsHTML(rows) {
-    return '<div class="rqw" data-check="working">' + rows.map((r, i) => '<div class="rql' + (r[3] === 'both' ? ' both' : '') + (i >= rows.length - 2 ? ' now' : '') + '"><span class="l">' + supH(r[0]) + '</span><span class="e">=</span><span class="r">' + supH(r[1]) + '</span><span class="n">' + supH(r[2] || '') + (r[4] === 'root' ? ' A speed is the positive root.' : '') + '</span></div>').join('') + '</div>';
+
+  function rowsHTML(st) {
+    const row = (r, i, cls) => '<div class="rql' + (r.kind === 'both' ? ' both' : '') + cls + '"' + (cls === '' && r.at && i < st.rows.length - 1 ? ' data-back="' + i + '" title="Go back to this line"' : '') + '><span class="l">' + supH(r.l) + '</span><span class="e">=</span><span class="r">' + supH(r.r) + '</span><span class="n">' + supH(r.note) + '</span></div>';
+    return '<div class="rqw" data-check="working">' + st.rows.map((r, i) => row(r, i, i >= st.rows.length - 2 ? ' now' : '')).join('').replace(/ now"/, ' now"') +
+      (st.old.length ? '<div class="rqcut"></div>' + st.old.map((r, i) => row(r, i, ' old')).join('') : '') + '</div>';
   }
-  const stageHTML = st => '<div class="rqside" data-drop="L">' + tiles(st.L, 'L', [], 'top') + '</div><span class="rqeq">=</span><div class="rqside" data-drop="R">' + tiles(st.R, 'R', [], 'top') + '</div>';
+  const side = (st, k) => '<div class="rqside" data-drop="' + k + '"><span class="rqin">' + tiles(st[k], k, [], 'top') + '</span><span class="rqpv" aria-hidden="true"></span></div>';
   const UNDO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>';
   const REDO = UNDO.replace('<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>', '<path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>');
   const SWAP = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>';
+  const OK = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
   const mod = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Cmd' : 'Ctrl';
-  function tools(st) {
-    return '<div class="rqtools"><button type="button" class="btn ico" data-rq="undo" title="Undo (' + mod + '+Z)" aria-label="Undo"' + (st.hist.length ? '' : ' disabled') + '>' + UNDO + '</button>' +
-      '<button type="button" class="btn ico" data-rq="redo" title="Redo (' + mod + '+Shift+Z)" aria-label="Redo"' + (st.redo.length ? '' : ' disabled') + '>' + REDO + '</button>' +
-      '<button type="button" class="btn ico" data-rq="swap" title="Swap sides" aria-label="Swap sides">' + SWAP + '</button></div>';
+  function msgHTML() {
+    const st = R.st, v = EQ(R.eq).unk;
+    if (done()) {
+      const ans = st.L.k === 's' && st.L.v === v ? txt(st.L, 'top') + ' = ' + txt(st.R, 'top') : txt(st.R, 'top') + ' = ' + txt(st.L, 'top');
+      const f = fewest(R.eq, R.letters), more = f && st.moves > f;
+      return '<div class="rqmsg ok" role="status">' + OK + '<span><b>' + supH(ans) + '</b>' + (more ? '<span class="rqfew">' + st.moves + ' steps. Can you do it in ' + f + '?</span>' : '') + '</span></div>';
+    }
+    return '<div class="rqmsg" role="status"><span>' + supH(R.msg) + '</span></div>';
   }
-  // Explore first (coordinator, 29 Dec): one simple and one harder equation for John to try; the rest follow once the dragging feels right
-  const EXPLORE = ['vir', 'suvs'];
+  let H = null;
   function view(h) {
-    H = h; if (R.tab !== 'explore') { R.tab = 'explore'; R.st = null; } if (EXPLORE.indexOf(R.eq) < 0) { R.eq = EXPLORE[0]; R.st = null; } ensure(); setTimeout(fit, 0);
+    H = h; if (!R.st) fresh(); requestAnimationFrame(fit);
     const st = R.st;
-    const pick = '<div class="rqpick" role="group" aria-label="Equation">' + EXPLORE.map(id => { const e = EQ(id); return '<button type="button" class="rqp' + (R.eq === id ? ' on' : '') + '" data-rq-eq="' + id + '">' + supH(txt(e.L, 'top') + ' = ' + txt(e.R, 'top')) + '</button>'; }).join('') + '</div>';
-    const msg = R.bad ? '<div class="rqmsg no" role="status"><span>' + supH(R.bad) + '</span></div>' : '<div class="rqmsg" role="status"><span>' + supH(R.say) + '</span></div>';
-    return '<div class="rq">' + pick + '<div class="rqs" data-check="equation">' + stageHTML(st) + '</div>' + msg +
-      '<div class="rqbar">' + tools(st) + '<div class="rqnext"><button type="button" class="btn" data-rq="reset">' + UNDO + 'Start again</button></div></div>' + rowsHTML(st.rows) + '</div>';
+    const pick = '<div class="rqpick" role="group" aria-label="Equation">' + EQS.map(e => { const s = start(e.id, R.letters); return '<button type="button" class="rqp' + (R.eq === e.id ? ' on' : '') + '" data-rq-eq="' + e.id + '">' + supH(txt(s.L, 'top') + ' = ' + txt(s.R, 'top')) + '</button>'; }).join('') +
+      '</div>';
+    return '<div class="rq">' + pick + '<div class="rqs" data-check="equation">' + side(st, 'L') + '<span class="rqeq">=</span>' + side(st, 'R') + '</div>' + msgHTML() +
+      '<div class="rqbar"><div class="rqtools"><button type="button" class="btn ico" data-rq="undo" title="Undo (' + mod + '+Z)" aria-label="Undo"' + (st.hist.length ? '' : ' disabled') + '>' + UNDO + '</button>' +
+      '<button type="button" class="btn ico" data-rq="redo" title="Redo (' + mod + '+Shift+Z)" aria-label="Redo"' + (st.redo.length ? '' : ' disabled') + '>' + REDO + '</button>' +
+      '<button type="button" class="btn ico" data-rq="swap" title="Swap sides" aria-label="Swap sides">' + SWAP + '</button></div>' + '<span class="seg rqmode" role="group" aria-label="Show"><button type="button" class="' + (R.letters ? '' : 'on') + '" data-rq-mode="n">Numbers</button><button type="button" class="' + (R.letters ? 'on' : '') + '" data-rq-mode="l">Letters</button></span>' +
+      '<div class="rqnext"><button type="button" class="btn rqagain" data-rq="reset" title="Start again" aria-label="Start again">' + UNDO + '<span>Start again</span></button></div></div>' + rowsHTML(st) + '</div>';
   }
 
-  /* ---- the step shown while it happens: the moved part and its opposite fade out on its own side, the opposite step lands on the other side ---- */
-  const pathOf = t => (t.dataset.path ? t.dataset.path.split('.').map(x => (/^\d+$/.test(x) ? +x : x)) : []);
-  function opLabel(pl) {
-    if (pl.op === 'neg') return '−1 ×';
-    if (pl.op === '√') return '√';
-    if (pl.op === '²') return '²';
-    if (pl.op === '÷' && pl.part.k === 'n' && pl.part.v === 0.5) return '× 2';
-    return pl.op + ' ' + txt(pl.part, pl.op === '÷' || pl.op === '×' ? 'den' : 'add');
+  /** at rest: each side gets room in proportion to what it holds, and the equation is as big as fits (never under 16px); while a step shows nothing is resized */
+  function fit() {
+    const st = document.querySelector('.rq .rqs'); if (!st || st.classList.contains('pv')) return;
+    st.style.fontSize = ''; st.style.gridTemplateColumns = ''; st.querySelectorAll('.rqin').forEach(i => { i.style.transform = ''; });
+    let fs = parseFloat(getComputedStyle(st).fontSize);
+    const ins = [...st.querySelectorAll('.rqin')], w = () => ins.map(i => i.scrollWidth);
+    const room = () => st.clientWidth - st.querySelector('.rqeq').offsetWidth - 2 * parseFloat(getComputedStyle(st).columnGap) - 4 * 12;
+    const share = () => { const [a, b] = w(), t = a + b || 1, fa = Math.min(.65, Math.max(.35, a / t)); st.style.gridTemplateColumns = 'minmax(0,' + fa + 'fr) auto minmax(0,' + (1 - fa) + 'fr)'; };
+    const over = () => [...st.querySelectorAll('.rqside')].some(sd => sd.querySelector('.rqin').scrollWidth > sd.clientWidth - 2 * parseFloat(getComputedStyle(sd).paddingLeft) + 1);
+    share();
+    while ((over() || w()[0] + w()[1] > room()) && fs > 16) { fs -= 1; st.style.fontSize = fs + 'px'; share(); }
+    ins.forEach(i => { i.style.transform = ''; const room = i.parentNode.clientWidth - 24; if (i.scrollWidth > room) i.style.transform = 'scale(' + (room / i.scrollWidth).toFixed(3) + ')'; });   // a very messy side: drawn smaller rather than spill
+    const wk = document.querySelector('.rq .rqw'); if (wk) wk.scrollTop = wk.scrollHeight;
   }
-  function showStep(sideKey, path) {
+  addEventListener('resize', () => requestAnimationFrame(fit));
+
+  /* ---- the step, shown while it happens ---- */
+  const parse = t => ({ side: t.dataset.side, q: t.dataset.path ? t.dataset.path.split('.').map(x => (/^\d+$/.test(x) ? +x : x)) : [], h: !!t.dataset.h });
+  const inPart = (q, p) => p === q || (q === '' ? true : p.indexOf(q + '.') === 0);
+  function labelOf(pl) { return pl.op === 'neg' ? '−1 ×' : pl.op === '√' ? '√' : pl.op === '²' ? '²' : pl.op + ' ' + txt(pl.part, pl.op === '÷' || pl.op === '×' ? 'den' : 'add'); }
+  const pvText = (e, pl) => { const [a, m, z] = wroteParts(e, pl.op, pl.part); return (a ? '<span class="rqop">' + supH(a.trim()) + '</span>' : '') + '<span class="rqv">' + supH(m) + '</span>' + (z ? '<span class="rqop">' + supH(z.trim()) + '</span>' : ''); };
+  function show(m) {
     const box = document.querySelector('.rq .rqs'); if (!box) return null;
-    const pl = plan(R.st[sideKey], path);
-    if (pl.no) return pl;
-    const lab = '<span class="rqop">' + supH(opLabel(pl)) + '</span>', o = sideKey === 'L' ? 'R' : 'L';
-    const wrapOther = e => (pl.op === '÷' || pl.op === '×' ? txt(e, 'mul') : pl.op === 'neg' ? txt(e, 'mul') : pl.op === '√' || pl.op === '²' ? (tok(e) ? txt(e) : '(' + txt(e, 'top') + ')') : txt(e, 'top'));
-    const before = pl.op === '√' || pl.op === 'neg', after = pl.op !== 'neg' && pl.op !== '√';
-    const other = (before ? lab : '') + '<span class="rqv">' + supH(wrapOther(R.st[o])) + '</span>' + (after ? lab : '');
-    const mine = box.querySelector('.rqside[data-drop="' + sideKey + '"]');
-    box.querySelector('.rqside[data-drop="' + o + '"]').innerHTML = other;
-    const key = path.length ? pl.path.join('.') : '';
-    if (pl.op === '÷' || pl.op === '−' || pl.op === '+') {   // the part and its opposite cancel on this side
-      mine.querySelectorAll('[data-path]').forEach(t => { const q = t.dataset.path; if (q === key || q.indexOf(key + '.') === 0) t.classList.add('gone'); });
-      mine.querySelectorAll('[data-of]').forEach(t => { if (t.dataset.of === key || (pl.path[0] === 0 && t.dataset.of2 === key && t.dataset.of === '1')) t.classList.add('gone'); });
-      mine.insertAdjacentHTML('beforeend', lab.replace('rqop', 'rqop gone'));
-    } else if (pl.op === '×') {   // ÷ d then × d cancel
-      mine.querySelectorAll('[data-path]').forEach(t => { const q = t.dataset.path; if (q === 'd' || q.indexOf('d.') === 0) t.classList.add('gone'); });
-      mine.querySelectorAll('[data-of="d"]').forEach(t => t.classList.add('gone'));
-      mine.insertAdjacentHTML('beforeend', lab.replace('rqop', 'rqop gone'));
-    } else if (pl.op === '√') mine.insertAdjacentHTML('afterbegin', lab.replace('rqop', 'rqop gone'));   // √ of a square
-    else if (pl.op === '²') mine.insertAdjacentHTML('beforeend', lab.replace('rqop', 'rqop gone'));
-    else if (pl.op === 'neg') {   // −1 × (−…): the two minus signs cancel
-      mine.querySelectorAll('[data-path="' + key + '"].sign').forEach(t => t.classList.add('gone'));
-      mine.insertAdjacentHTML('afterbegin', '<span class="rqop gone">−1 ×</span><span class="rqb gone">(</span>'); mine.insertAdjacentHTML('beforeend', '<span class="rqb gone">)</span>');
+    const pl = next(R.st, m.side, m.q, m.h).pl, o = m.side === 'L' ? 'R' : 'L', key = P(m.q);
+    if (pl.no) { box.classList.add('pv', 'no'); const msg = document.querySelector('.rq .rqmsg'); msg.className = 'rqmsg no'; msg.innerHTML = '<span>' + supH(pl.no) + '</span>'; return pl; }
+    box.querySelector('.rqside[data-drop="' + o + '"] .rqpv').innerHTML = pvText(R.st[o], pl);
+    const mine = box.querySelector('.rqside[data-drop="' + m.side + '"] .rqpv');
+    if (!pl.cancel) mine.innerHTML = pvText(R.st[m.side], pl);   // a messy step: written on the whole side, nothing cancels
+    else {   // the step undoes how the part is joined on: the part and the step strike out together
+      mine.innerHTML = box.querySelector('.rqside[data-drop="' + m.side + '"] .rqin').innerHTML;
+      const g = el => el.classList.add('gone');
+      const lab = '<span class="rqop gone">' + supH(labelOf(pl)) + '</span>';
+      if (pl.op === '√') { mine.querySelectorAll('[data-h]').forEach(g); mine.insertAdjacentHTML('afterbegin', lab); }
+      else if (pl.op === '²') { mine.querySelectorAll('[data-h]').forEach(g); mine.insertAdjacentHTML('beforeend', lab); }
+      else if (pl.op === 'neg') { mine.querySelectorAll('.sign').forEach(g); mine.insertAdjacentHTML('afterbegin', '<span class="rqop gone">−1 ×</span>'); }
+      else {
+        const k2 = pl.op === '×' && !pl.half ? 'd' : key;
+        mine.querySelectorAll('[data-path]').forEach(t => { if (inPart(k2, t.dataset.path)) g(t); });
+        mine.querySelectorAll('[data-of]').forEach(t => { if (t.dataset.of === k2 || (m.q[0] === 0 && t.dataset.of2 === k2 && t.dataset.of === '1')) g(t); });
+        mine.insertAdjacentHTML('beforeend', lab);
+      }
     }
-    box.classList.add('step');
-    document.querySelector('.rq .rqmsg').className = 'rqmsg'; document.querySelector('.rq .rqmsg').innerHTML = '<span>' + supH(SAY[pl.op === '÷' && pl.part && pl.part.k === 'n' && pl.part.v === 0.5 ? '×' : pl.op](pl.part ? txt(pl.op === '÷' && pl.part.k === 'n' && pl.part.v === 0.5 ? N(2) : pl.part, 'top') : '')) + '</span>';
-    fit();
+    box.classList.add('pv');
+    box.querySelectorAll('.rqpv').forEach(pv => {   // too long for its box: drawn smaller for the moment, never reflowed
+      pv.style.transform = ''; const sd = pv.parentNode, room = sd.clientWidth - 20, wd = pv.offsetWidth;
+      if (wd > room) pv.style.transform = 'scale(' + (room / wd).toFixed(3) + ')';
+    });
+    const msg = document.querySelector('.rq .rqmsg'); msg.className = 'rqmsg'; msg.innerHTML = '<span>' + supH(say(pl)) + '</span>';
     return pl;
   }
-  function hideStep(html) { const box = document.querySelector('.rq .rqs'); if (box && box.classList.contains('step')) { box.innerHTML = html; box.classList.remove('step'); const m = document.querySelector('.rq .rqmsg'); if (m) { m.className = 'rqmsg' + (R.bad ? ' no' : ''); m.innerHTML = '<span>' + supH(R.bad || R.say) + '</span>'; } fit(); } }
-  function showNo(pl) { const m = document.querySelector('.rq .rqmsg'); if (m) { m.className = 'rqmsg no'; m.innerHTML = '<span>' + supH(pl.no) + '</span>'; } }
-
-  /** the equation never breaks: a side too wide for its box makes the whole equation smaller, never below 18px */
-  function fit() {
-    const st = document.querySelector('.rq .rqs'); if (!st) return;
-    st.style.fontSize = '';
-    let fs = parseFloat(getComputedStyle(st).fontSize);
-    const wide = sd => { const k = sd.children; if (!k.length) return 0; const cs = getComputedStyle(sd); return k[k.length - 1].getBoundingClientRect().right - k[0].getBoundingClientRect().left - (sd.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)); };
-    const over = () => st.scrollWidth > st.clientWidth + 1 || [...st.querySelectorAll('.rqside')].some(sd => wide(sd) > 1);
-    const floor = st.classList.contains("step") && innerWidth <= 760 ? 12 : 16;   // a step written out on a phone may go a little smaller for a moment
-    while (over() && fs > floor) { fs -= 1; st.style.fontSize = fs + "px"; }
-    const w = document.querySelector('.rq .rqw'); if (w) { w.style.fontSize = ''; let f = parseFloat(getComputedStyle(w).fontSize); while (w.scrollWidth > w.clientWidth + 1 && f > 13) { f -= 1; w.style.fontSize = f + 'px'; } w.scrollTop = w.scrollHeight; }   // working rows never break; the newest step in view
+  function hide() {
+    const box = document.querySelector('.rq .rqs'); if (!box) return;
+    box.classList.remove('pv', 'no'); box.querySelectorAll('.rqpv').forEach(pv => { pv.innerHTML = ''; pv.style.transform = ''; });
+    box.querySelectorAll('.rqside.over').forEach(s => s.classList.remove('over'));
+    const m = document.querySelector('.rq .rqmsg'); if (m) m.outerHTML = msgHTML();
   }
-  addEventListener('resize', fit);
 
-  /* ---- input: drag a tile to the other side and the step shows as you go; let go there and it happens; a tap shows the step, then does it ---- */
+  /* ---- input: drag a tile (or a whole term by its sign or bracket) to the other side; a tap shows the step, then does it ---- */
   const rerender = () => H && H.render();
-  let busy = false;
-  function commit(side, path) {
-    move(side, path); rerender();
-    const f = document.querySelector('.rq .rqside[data-drop="' + (side === 'L' ? 'R' : 'L') + '"] .rqt'); if (f && !R.bad) f.focus({ preventScroll: true });
-  }
+  let busy = false, drag = null, dragged = false;
+  function commit(m) { move(m.side, m.q, m.h); rerender(); }
+  const partTiles = (m) => [...document.querySelectorAll('.rq .rqin .rqt[data-side="' + m.side + '"]')].filter(t => m.h ? t.dataset.path === P(m.q) && t.dataset.h : inPart(P(m.q), t.dataset.path) && !t.dataset.h || (!m.h && P(m.q) !== '' && t.dataset.path === P(m.q)));
   function tap(t) {
     if (busy) return;
-    const side = t.dataset.side, path = pathOf(t), keep = document.querySelector('.rq .rqs').innerHTML, pl = showStep(side, path);
-    if (!pl) return;
-    if (pl.no) { R.bad = pl.no; R.say = ''; showNo(pl); t.classList.add('stuck'); return; }
-    busy = true; setTimeout(() => { busy = false; commit(side, path); }, 900);
+    const m = parse(t); show(m); partTiles(m).forEach(x => x.classList.add('lift'));
+    busy = true; setTimeout(() => { busy = false; commit(m); }, 900);
   }
-  let drag = null;
   document.addEventListener('pointerdown', e => {
-    const t = e.target.closest('.rq .rqt'); if (!t || e.button > 0 || busy) return;
-    drag = { t, side: t.dataset.side, path: pathOf(t), x: e.clientX, y: e.clientY, on: false, ghost: null, id: e.pointerId, keep: null, shown: false, pl: null };
+    const t = e.target.closest('.rq .rqin .rqt'); if (!t || e.button > 0 || busy) return;
+    drag = { t, m: parse(t), x: e.clientX, y: e.clientY, on: false, ghost: null, id: e.pointerId, shown: false };
+    try { t.setPointerCapture(e.pointerId); } catch (_) {}   // the drag keeps going even if the finger leaves the tile
   });
   document.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
     if (!drag.on && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) {
-      drag.on = true; drag.ghost = drag.t.cloneNode(true); drag.ghost.classList.add('rqghost'); document.body.appendChild(drag.ghost);
-      drag.ghost.style.fontSize = getComputedStyle(document.querySelector('.rq .rqs')).fontSize;
-      drag.keep = document.querySelector('.rq .rqs').innerHTML; drag.t.classList.add('lift');
-      drag.pl = plan(R.st[drag.side], drag.path); if (drag.pl.no) { drag.t.classList.add('stuck'); showNo(drag.pl); }
+      drag.on = true;
+      const node = at(R.st[drag.m.side], drag.m.q), g = document.createElement('div');   // what moves is what you see move: the whole term for a sign or a bracket
+      g.className = 'rqt rqghost'; g.innerHTML = drag.m.h ? (node.k === 'sq' ? '<sup>2</sup>' : '√') : supH(txt(node, 'top'));
+      g.style.fontSize = getComputedStyle(document.querySelector('.rq .rqs')).fontSize; document.body.appendChild(g); drag.ghost = g;
+      partTiles(drag.m).forEach(x => x.classList.add('lift'));
     }
     if (!drag.on) return;
+    e.preventDefault();
     drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px';
-    if (drag.pl.no) return;
-    const over = document.elementFromPoint(e.clientX, e.clientY), zone = over && over.closest('.rq [data-drop]'), there = !!zone && zone.dataset.drop !== drag.side;
-    if (there && !drag.shown) { showStep(drag.side, drag.path); drag.shown = true; document.querySelector('.rq .rqside[data-drop="' + (drag.side === 'L' ? 'R' : 'L') + '"]').classList.add('over'); }
-    else if (!there && drag.shown) { hideStep(drag.keep); drag.shown = false; const t2 = document.querySelector('.rq .rqt[data-side="' + drag.side + '"][data-path="' + drag.path.join('.') + '"]'); if (t2) { t2.classList.add('lift'); drag.t = t2; } }
-  });
+    const r = document.querySelector('.rq .rqside[data-drop="' + (drag.m.side === 'L' ? 'R' : 'L') + '"]').getBoundingClientRect();
+    const there = e.clientX >= r.left - 12 && e.clientX <= r.right + 12 && e.clientY >= r.top - 40 && e.clientY <= r.bottom + 40;
+    drag.ghost.classList.toggle('far', there);
+    if (there && !drag.shown) { show(drag.m); drag.shown = true; document.querySelector('.rq .rqside[data-drop="' + (drag.m.side === 'L' ? 'R' : 'L') + '"]').classList.add('over'); }
+    else if (!there && drag.shown) { hide(); drag.shown = false; }
+  }, { passive: false });
   const endDrag = (e, cancel) => {
     if (!drag || (e && e.pointerId !== drag.id)) return;
     const d = drag; drag = null;
-    if (!d.on) return;   // a tap: the click handler does it
-    d.ghost.remove(); document.querySelectorAll('.rq .rqt.lift').forEach(x => x.classList.remove('lift', 'stuck'));
-    d.t.dataset.dragged = '1'; setTimeout(() => { delete d.t.dataset.dragged; }, 0); window.__rqDragged = Date.now();
-    if (d.pl.no) { R.bad = d.pl.no; R.say = ''; return; }
-    if (!cancel && d.shown) { commit(d.side, d.path); return; }
-    hideStep(d.keep);
+    if (!d.on) return;   // a tap: the click does it
+    d.ghost.remove(); dragged = true; setTimeout(() => { dragged = false; }, 0);
+    document.querySelectorAll('.rq .rqt.lift').forEach(x => x.classList.remove('lift'));
+    if (!cancel && d.shown) { commit(d.m); return; }
+    hide();
   };
   document.addEventListener('pointerup', e => endDrag(e, false));
   document.addEventListener('pointercancel', e => endDrag(e, true));
+  document.addEventListener('touchmove', e => { if (drag && drag.on) e.preventDefault(); }, { passive: false });   // the page never scrolls under a drag
   document.addEventListener('click', e => {
     const q = e.target.closest('.rq'); if (!q) return;
-    const t = e.target.closest('.rqt'); if (t) { if (!t.dataset.dragged && !(window.__rqDragged && Date.now() - window.__rqDragged < 400)) tap(t); return; }
+    const t = e.target.closest('.rqin .rqt'); if (t) { if (!dragged) tap(t); return; }
     if (busy) return;
-    const p = e.target.closest('[data-rq-eq]'); if (p) { R.eq = p.dataset.rqEq; fresh(R.eq); rerender(); return; }
+    const back = e.target.closest('[data-back]'); if (back) { goBack(+back.dataset.back); rerender(); return; }
+    const p = e.target.closest('[data-rq-eq]'); if (p) { R.eq = p.dataset.rqEq; fresh(); rerender(); return; }
+    const md = e.target.closest('[data-rq-mode]'); if (md) { const l = md.dataset.rqMode === 'l'; if (l !== R.letters) { R.letters = l; fresh(); rerender(); } return; }
     const b = e.target.closest('[data-rq]'); if (!b || b.disabled) return;
     const a = b.dataset.rq;
-    if (a === 'undo') undo(true); else if (a === 'redo') undo(false); else if (a === 'swap') swap();
-    else if (a === 'reset') fresh(R.eq);
+    if (a === 'undo') undo(true); else if (a === 'redo') undo(false); else if (a === 'swap') swap(); else if (a === 'reset') reset();
     rerender();
   });
   document.addEventListener('keydown', e => {
@@ -345,6 +381,6 @@
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(!e.shiftKey); rerender(); }
   });
 
-  R.engine = { EQS, GOALS, plan, move, fold, txt, fresh, solved, undo, swap, state: () => R.st, S, N, MUL, DIV, ADD, NEG, SQ, RT };
+  R.engine = { EQS, plan, move, next, fold, txt, tilesOf, start, fewest, isDone, fresh, undo, swap, goBack, reset, done, S, N, MUL, DIV, ADD, NEG, SQ, RT };
   R.view = view;
 })();
