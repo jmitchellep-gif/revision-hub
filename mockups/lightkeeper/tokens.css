@@ -106,6 +106,7 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --worklight:#fff2c0;
  --rk-cavity:#253240;      /* the space inside the rocket, in its large view (matches the finished parts' pictures) */
  --rk-cavity2:#33465a;     /* the curved wall at the back of the open booster tanks */
+ --rk-lox1:#1d4f80; --rk-lox2:#4a8cc4; --rk-lox3:#3f7fb2; --rk-lox4:#1a4874; /* liquid oxygen on the page: lighter than the empty tank, darker than the methane, so the level shows without colour */
  --rk-steel2:#7d8a98; --rk-steel3:#a9b6c3; /* steel in shadow, for the built tanks and engines in the large view */
  --rk-skin:rgba(150,205,255,.05); /* the hull, drawn as a blueprint until the rocket is ready */
  --rk-fuel:#56B4E9;        /* fuel in the booster tanks (John, 26 Dec: the first star brings the tank, every star fills it) */
