@@ -1,5 +1,5 @@
-/* Question pictures that gave the answer away, or didn't match their question (ChatGPT's review, 24 Dec). On the preview only
-   until John says yes. The questions, answers and marking are unchanged: only what the picture shows. */
+/* Question pictures that gave the answer away, or didn't match their question (ChatGPT's review, 24 Dec). Live since
+   29 Dec (John's yes). The questions, answers and marking are unchanged: only what the picture shows. */
 "use strict";
 {
 /* draw with some of the page's own drawing functions swapped, then put them back */
@@ -14,10 +14,6 @@ redraw('DS11 DE9 DS34 DE28', was => using(hidden, was));
 /* beta decay before the change: no nucleon picked out, and as many protons and neutrons as the label says */
 const plainNucleus = drawNucleus;
 redraw('DS12 DE29', was => using({drawNucleus:(x, y, A, Z, b) => plainNucleus(x, y, A, Z, b, {})}, was));
-
-/* the trail of ions alone: the size of the nucleus pointed to the type of radiation */
-const anyPill = pill, anySource = fSource; /* the lab's own source, until the new pictures are in */
-redraw('DS23 DS24 DS25', was => using({drawNucleus:(x, y) => { typeof srcPic === 'function' && srcPic(x, y, 84, 0) || anySource(x, y, C.alpha, ''); return 40; }, pill:(s, ...a) => s === 'Nucleus left behind' ? 0 : anyPill(s, ...a)}, was));
 
 /* any ionising radiation, not a wave that looks like gamma */
 const anyArrow = fArrow;
