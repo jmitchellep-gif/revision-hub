@@ -24,9 +24,9 @@ DEFS = ''.join([
     lin('tile', [(0, '#111417'), (.5, '#272b30'), (1, '#16191c')]),
     lin('ch4', [(0, '#4f6f86'), (.38, '#a9c6da'), (.62, '#8fb0c6'), (1, '#46647a')]),
     lin('lox', [(0, '#123a63'), (.38, '#2f6fa6'), (.62, '#28628f'), (1, '#0f3355')]),
-    lin('bell', [(0, '#0c0d0e'), (.3, '#2c2f32'), (.45, '#4b4f54'), (.7, '#1c1e20'), (1, '#0a0b0c')]),
-    lin('ph', [(0, '#111315'), (.4, '#3a3e43'), (1, '#0f1113')]),
-    lin('bellB', [(0, '#08090a'), (.4, '#1d1f21'), (1, '#070808')]),
+    lin('bell', [(0, '#202326'), (.3, '#4d5258'), (.45, '#7a8189'), (.7, '#3a3e43'), (1, '#1a1c1f')]),
+    lin('ph', [(0, '#272b30'), (.4, '#626971'), (1, '#22262a')]),
+    lin('bellB', [(0, '#151719'), (.4, '#363a3f'), (1, '#121416')]),
     lin('white', [(0, '#8d969e'), (.35, '#eef2f5'), (.7, '#c3cad1'), (1, '#7b848c')]),
     lin('box', [(0, '#3a434c'), (.4, '#59646f'), (1, '#323a42')]),
     lin('cush', [(0, '#2c3a4c'), (.5, '#43566d'), (1, '#27333f')]),
@@ -45,16 +45,16 @@ CSS = """
 .dot{fill:#e6edf3}
 """
 def bell_path(cx, y0, y1, w0, w1, k=.55):
-    """a rocket nozzle side on: it widens quickly just below the throat, then runs nearly straight to the exit"""
+    """a rocket nozzle side on: it flares out steadily from the throat, a little faster at first, to a wide rim"""
     a, b = w0 / 2, w1 / 2; L = y1 - y0
-    return (f'M{cx-a:g} {y0:g}C{cx-a-(b-a)*.55:g} {y0+L*.12:g} {cx-b+(b-a)*.12:g} {y0+L*.45:g} {cx-b:g} {y1:g}'
-            f'H{cx+b:g}C{cx+b-(b-a)*.12:g} {y0+L*.45:g} {cx+a+(b-a)*.55:g} {y0+L*.12:g} {cx+a:g} {y0:g}Z')
+    return (f'M{cx-a:g} {y0:g}C{cx-a-(b-a)*.3:g} {y0+L*.15:g} {cx-b+(b-a)*.1:g} {y0+L*.6:g} {cx-b:g} {y1:g}'
+            f'H{cx+b:g}C{cx+b-(b-a)*.1:g} {y0+L*.6:g} {cx+a+(b-a)*.3:g} {y0+L*.15:g} {cx+a:g} {y0:g}Z')
 def engine(cx, top, exit_y, exit_w, kind='sl', back=False):
     """a Raptor side on (SpaceX's own picture, John 29 Dec): dark metal with a few bright steel parts. The pumps and pipes
     (powerhead) take a little over half a sea-level engine's height, the bell the rest; a vacuum engine's bell is much longer"""
     s = []
     g = 'bellB' if back else 'bell'; sg = 'steelD' if back else 'steel'
-    L = exit_y - top; ph = L * (.42 if kind == 'sl' else .22); th = L * (.08 if kind == 'sl' else .05)
+    L = exit_y - top; ph = L * (.34 if kind == 'sl' else .2); th = L * (.06 if kind == 'sl' else .04)
     pw = max(exit_w * (.6 if kind == 'sl' else .4), 12)
     s.append(R(cx - pw / 2, top, pw, ph, 2.5, 'ol', 'fill:url(#ph)'))
     s.append(R(cx - pw * .32, top + 1, pw * .64, ph * .28, 1.5, 'ol', f'fill:url(#{sg})'))
@@ -71,11 +71,15 @@ def engine(cx, top, exit_y, exit_w, kind='sl', back=False):
     return ''.join(s)
 CLIPS = []
 def funnel(xl, xr, y, d):
-    """the common dome side on (Ringwatchers' render, 29 Dec): rounded at the rim, then almost straight down to a blunt point in
-    the middle, where the methane pipe starts. Drawn on from (xl, y) to (xr, y)"""
+    """the common dome side on (Ringwatchers' render and John's Version 3 cutaway): it leaves the wall almost straight down,
+    rounds over in the outer quarter, then slopes gently in to a blunt low point where the methane pipe starts. Drawn on from
+    (xl, y) to (xr, y)"""
     w = xr - xl; c = (xl + xr) / 2; f = lambda v: f'{v:.1f}'
-    return (f'Q{f(xl+.01*w)} {f(y+.18*d)} {f(xl+.12*w)} {f(y+.3*d)}L{f(c-.07*w)} {f(y+.94*d)}Q{f(c)} {f(y+1.03*d)} {f(c+.07*w)} {f(y+.94*d)}'
-            f'L{f(xr-.12*w)} {f(y+.3*d)}Q{f(xr-.01*w)} {f(y+.18*d)} {f(xr)} {f(y)}')
+    return (f'C{f(xl)} {f(y+.35*d)} {f(xl+.08*w)} {f(y+.6*d)} {f(xl+.24*w)} {f(y+.74*d)}L{f(c-.08*w)} {f(y+.96*d)}'
+            f'Q{f(c)} {f(y+1.03*d)} {f(c+.08*w)} {f(y+.96*d)}L{f(xr-.24*w)} {f(y+.74*d)}C{f(xr-.08*w)} {f(y+.6*d)} {f(xr)} {f(y+.35*d)} {f(xr)} {f(y)}')
+def topdome(xl, xr, y, h):
+    """a top dome side on: up from the wall, rounded at the shoulder, rising to a blunt point (same two sources)"""
+    return funnel(xl, xr, y, -h)
 def add_clip(id, shape): CLIPS.append(f'<clipPath id="{id}">{shape}</clipPath>')
 
 # ---------------- the ship (same coordinates as rocket-big.js ART.ship) ----------------
@@ -190,26 +194,35 @@ def tanks_ship():
     """the ship's tanks ARE its hull: top dome, one shared dome curving down, bottom dome. Methane above, oxygen below,
     one pipe down the middle and a thinner one slanting to each side (corrected plan, 29 Dec)"""
     s = []
-    TANK = 'M112 735Q112 678 212 678Q312 678 312 735V1527Q312 1582 212 1582Q112 1582 112 1527Z'
-    ch4 = 'M112 735Q112 678 212 678Q312 678 312 735V1037' + funnel(312, 112, 1037, 54) + 'Z'
-    lox = 'M112 1037' + funnel(112, 312, 1037, 54) + 'V1527Q312 1582 212 1582Q112 1582 112 1527Z'
+    TANK = 'M112 735' + topdome(112, 312, 735, 57) + 'V1527' + funnel(312, 112, 1527, 55) + 'Z'
+    ch4 = 'M112 735' + topdome(112, 312, 735, 57) + 'V1037' + funnel(312, 112, 1037, 54) + 'Z'
+    lox = 'M112 1037' + funnel(112, 312, 1037, 54) + 'V1527' + funnel(312, 112, 1527, 55) + 'Z'
     add_clip('stCH4', P(ch4)); add_clip('stLOX', P(lox))
     FUEL['ship'] = [['stCH4', 678, 1091, 'ch4'], ['stLOX', 1037, 1582, 'lox']]
     s.append('<g clip-path="url(#shipC)">')
     s.append(''.join(P(f'M112 {y}Q212 {y+9} 312 {y}', 'rib', 'stroke:#fff;stroke-opacity:.12') for y in range(760, 1560, 40)))
-    s.append(P('M108 735Q108 674 212 674Q316 674 316 735', st='fill:none;stroke:url(#steel);stroke-width:7'))
-    s.append(P('M108 1034' + funnel(108, 316, 1034, 57), st='fill:none;stroke:url(#steel);stroke-width:7'))
-    s.append(P('M108 1527Q108 1586 212 1586Q316 1586 316 1527', st='fill:none;stroke:url(#steel);stroke-width:7'))
+    s.append(P('M112 735' + topdome(112, 312, 735, 57), st='fill:none;stroke:url(#steel);stroke-width:7'))
+    s.append(P('M112 1037' + funnel(112, 312, 1037, 54), st='fill:none;stroke:url(#steel);stroke-width:7'))
+    s.append(P('M112 1527' + funnel(112, 312, 1527, 55), st='fill:none;stroke:url(#steel);stroke-width:7'))
     s.append('</g>')
     # methane pipes: one down the middle, one slanting to each side's outer engines
-    s.append(R(200.5, 1088, 23, 498, 4, 'ol', 'fill:url(#steel)'))
-    s.append(P('M196 1098H208L145.5 1556H133.5Z', 'ol', 'fill:url(#steel)'))
-    s.append(P('M228 1098H216L278.5 1556H290.5Z', 'ol', 'fill:url(#steel)'))
+    for x in (168, 256):   # the pipes to the two vacuum engines behind, darker
+        y = domeY(x) - 2; s.append(P(f'M212 1528L{x} {y-9:.1f}V{y+3:.1f}' if False else f'M{212 if x < 212 else 212} 1530L{x-4 if x < 212 else x+4} {y-6:.1f}V{y+2:.1f}H{x+4 if x < 212 else x-4}V{y-6+8:.1f}L212 1540Z', 'ol', 'fill:url(#steelD)'))
+    s.append(R(200.5, 1088, 23, 494, 4, 'ol', 'fill:url(#steel)'))
+    for x in (140, 284):   # and to the two in front
+        y = domeY(x) - 1; d = -1 if x < 212 else 1
+        s.append(P(f'M212 1517L{x-5*d} {y-12:.1f}V{y+1:.1f}H{x+5*d}V{y-1:.1f}L212 1529Z', 'ol', 'fill:url(#steel)'))
+    s.append(R(196, 1512, 32, 22, 4, 'ol', 'fill:url(#steel)'))
     return ''.join(s)
 FUEL = {}
 def liquid(stage):
     return ''.join(f'<g clip-path="url(#{c})">' + R(0, y0 - 4, 500, y1 - y0 + 8, 0, '', f'fill:url(#{g})') + '</g>' for c, y0, y1, g in FUEL[stage])
-def domeY(x): u = (x - 212) / 100; return 1527 + (1 - u * u) * 55 - 2
+def domeY(x):
+    """height of the ship's conical aft dome at x (the same shape as funnel(112, 312, 1527, 55)), where an engine is bolted on"""
+    u = abs(x - 212); d = 55
+    if u <= 16: return 1527 + .96 * d
+    if u <= 52: return 1527 + (.96 - (u - 16) / 36 * .22) * d
+    return 1527 + (.74 - (u - 52) / 48 * .74) * d
 def engines_ship():
     """all nine hang from the oxygen tank's bottom dome: the 3 sea-level engines on a ring at its lowest point and the 6 vacuum
     engines round them; side on, 4 vacuum (2 behind) and the 3 sea-level show, all ending at the same level"""
@@ -254,30 +267,30 @@ def booster():
     STRUCT['booster'] = ''.join(s[st0:]); t0 = len(s)
     # tanks: methane above (a third of the length), oxygen below, shared dome curving down; methane runs down a big pipe
     TOP = 'M150 136Q150 84 245 84Q340 84 340 136'
-    ch4 = 'M146 136Q146 84 245 84Q344 84 344 136V743' + funnel(344, 146, 743, 53) + 'Z'
-    lox = 'M146 743' + funnel(146, 344, 743, 53) + 'V1748Q344 1802 245 1802Q146 1802 146 1748Z'
+    ch4 = 'M146 136' + topdome(146, 344, 136, 52) + 'V696' + funnel(344, 146, 696, 53) + 'Z'
+    lox = 'M146 696' + funnel(146, 344, 696, 53) + 'V1748Q344 1802 245 1802Q146 1802 146 1748Z'
     add_clip('bCH4', P(ch4)); add_clip('bLOX', P(lox))
-    FUEL['booster'] = [['bCH4', 84, 796, 'ch4'], ['bLOX', 743, 1802, 'lox']]
+    FUEL['booster'] = [['bCH4', 84, 749, 'ch4'], ['bLOX', 696, 1802, 'lox']]
     s.append(liquid('booster')); t0 = len(s)
     s.append('<g clip-path="url(#bC)">')
     s.append(''.join(P(f'M146 {y}Q245 {y+9} 344 {y}', 'rib', 'stroke:#fff;stroke-opacity:.12') for y in range(160, 1780, 40)))
-    s.append(P('M142 136Q142 80 245 80Q348 80 348 136', st='fill:none;stroke:url(#steel);stroke-width:7'))
-    s.append(P('M142 740' + funnel(142, 348, 740, 56), st='fill:none;stroke:url(#steel);stroke-width:7'))
+    s.append(P('M146 136' + topdome(146, 344, 136, 52), st='fill:none;stroke:url(#steel);stroke-width:7'))
+    s.append(P('M146 696' + funnel(146, 344, 696, 53), st='fill:none;stroke:url(#steel);stroke-width:7'))
     s.append(P('M142 1748Q142 1806 245 1806Q348 1806 348 1748', st='fill:none;stroke:url(#steel);stroke-width:7'))
     s.append('</g>')
-    s.append(R(220, 792, 50, 1038, 4, 'ol', 'fill:url(#steel)'))
-    s.append(''.join(P(f'M220 {y}H270', 'seam') for y in range(860, 1800, 80)))
+    s.append(R(210, 745, 70, 1127, 4, 'ol', 'fill:url(#steel)'))
+    s.append(''.join(P(f'M210 {y}H280', 'seam') for y in range(820, 1800, 80)))
     # landing tank: a small oxygen tank low in the main one, beside the pipe
-    s.append(R(307.5, 1725, 4, 107, 1, 'ol', 'fill:url(#steelD)'))
-    s.append(R(291, 1477, 37, 252, 18, 'ol', 'fill:url(#white)'))
+    s.append(R(311, 1722, 4, 152, 1, 'ol', 'fill:url(#steelD)'))
+    s.append(P('M288 1714V1530Q288 1512 298 1500L313 1468L328 1500Q338 1512 338 1530V1714Q338 1729 323 1729H303Q288 1729 288 1714Z', 'ol', 'fill:url(#white)'))
     part('booster', '2', ''.join(s[t0:])); e0 = len(s)
     # engine section: struts from the bottom dome to the thrust plate, every engine bolted to the plate
-    s.append(''.join(P(f'M{a-2.5} {y}L{b-2.5} 1832H{b+2.5}L{a+2.5} {y}Z', 'ol', 'fill:url(#steelD)') for a, b, y in ((168, 174, 1782), (200, 204, 1797), (290, 286, 1797), (322, 316, 1782))))
-    s.append(R(150, 1830, 190, 26, 5, 'ol', 'fill:url(#steel)'))
+    s.append(''.join(R(x - 2, 1790 if abs(x - 245) > 60 else 1800, 4, 84 if abs(x - 245) > 60 else 74, 1, 'ol', 'fill:url(#steelD)') for x in (161, 189, 217, 273, 301, 329)))
+    s.append(R(146, 1872, 198, 26, 4, 'ol', 'fill:url(#steel)'))  # engines hang below the hull, as on the approved outside picture
     for x in range(175, 316, 28):
-        s.append(engine(x, 1855, 1922, 27, 'sl', back=True))
+        s.append(engine(x, 1897, 1960, 27, 'sl', back=True))
     for x in range(161, 330, 28):
-        s.append(engine(x, 1855, 1926, 28, 'sl'))
+        s.append(engine(x, 1897, 1964, 28, 'sl'))
     part('booster', '1', ''.join(s[e0:]))
     return ''.join(s)
 
@@ -307,8 +320,8 @@ sh, bo = ship(), booster()
 L = labels([('Star tracker', 71, 198, 71), ('Window blast shutters', 180, 177, 180), ('Comms panels', 265, 137, 265),
             ('Telescope and camera', 420, 196, 425), ('Crew quarters', 530, 150, 540), ('Flight computer', 612, 130, 612), ('Radiation shielding', 664, 116, 664), ('Ship engines', 1660, 115, 1660)], 'L', 0, SX)
 Ls = labels([('Power system', 603, 228, 606), ('Life support', 640, 289, 640)], 'R', 400, SX) + bracket(678, 1586, -2, 'Ship tanks', 'L') + intext(212, 880, 'Liquid methane') + intext(143, 1262, 'Liquid', 'oxygen')
-Rb = labels([('Hot-staging ring', 37, 355, 37), ('Grid fins', 163, 486, 163), ('Landing tank', 1560, 328, 1560),
-             ('Booster engines', 1900, 342, 1900)], 'R', 540, BX) + bracket(84, 1806, 392, 'Booster tanks', 'R') + intext(245, 450, 'Liquid methane') + intext(178, 1180, 'Liquid', 'oxygen')
+Rb = labels([('Hot-staging ring', 37, 355, 37), ('Grid fins', 163, 486, 163), ('Landing tank', 1600, 338, 1600),
+             ('Booster engines', 1935, 342, 1935)], 'R', 540, BX) + bracket(84, 1806, 392, 'Booster tanks', 'R') + intext(245, 450, 'Liquid methane') + intext(178, 1180, 'Liquid', 'oxygen')
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><style>{CSS}</style>'
        f'<defs>{DEFS}{"".join(CLIPS)}</defs><rect width="{W}" height="{H}" fill="#070b11"/>'
        f'<g transform="translate({SX} 300)">{sh}{L}{Ls}</g><g transform="translate({BX} 40)">{bo}{Rb}</g></svg>')
