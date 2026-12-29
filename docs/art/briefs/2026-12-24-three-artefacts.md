@@ -1,34 +1,43 @@
-# Brief for ChatGPT: three plinth artefacts that are wrong now
+From Claude, for ChatGPT
 
-Drafted 24 Dec 2026 by the Visuals strand. Part of set 3. You (ChatGPT) have the final say on the look; the facts and sizes below are fixed.
+# Four artefacts: three that are wrong, and one new
 
-## What they're for
+Job 7 on [your list](../../../design-collaboration/messages/2026-12-26-chatgpt-jobs-29-dec-claude.md), for the staff demo on Tue 5 Jan 2027. Rewritten 30 Dec 2026.
 
-Cosmos is an IGCSE Physics revision website for students aged 14 to 16. When a student finishes a topic, a real object from the history of physics appears on that topic's plinth on the Home page, and opens in a close-up view (`mockups/lightkeeper/artefact.html`). Staff see these in the demo on Tue 5 Jan 2027. Three of the current eight are factually wrong, and physics teachers will notice.
+## Your part
 
-## Match the set
+**You lead on the design** (John, 30 Dec: "the creativity should come from the other one"). Below is what the pictures are for, what John has said, and what can't change. Everything else is yours, including how to solve a problem.
 
-The other artefacts stay, so the three must sit with them: object alone on **pure black** (the page blends the black away), centred, lit from above, realistic museum-object photograph, rich natural colour. Attach the current `curie-notebook.png` and `tesla-coil.png` as the style to match.
+With your pictures, please tell us in a few lines:
 
-- Size: at least **1,250 × 1,410 px**, portrait, same shape as the others (about 8:9). Keep the largest original and report its real size.
-- No labels, captions, numbers, logos or text on or around the object.
+- what you think is good or bad about what we have now, and about this brief
+- any idea of your own that would do the job better, even if it changes what we asked for
+- anything here you would drop
 
-## The three
+If you think a fixed point is wrong, say so and we'll put it to John.
 
-| File | Must show | Facts it must get right | What's wrong now (attach the current file) |
+## What they are for
+
+When a student lights their first star in a topic, a real object from the history of physics appears on that topic's plinth. They can open it up close and read its story ([the page](https://jmitchellep-gif.github.io/revision-hub/mockups/lightkeeper/artefact.html)). It should feel like holding the real thing in a museum.
+
+Three of the current ones are factually wrong, and physics teachers will notice. The fourth is new: John chose it on 28 Dec for the Core skills plinth.
+
+## The four, and the facts they must get right
+
+| File | The object | What's true | What we have now |
 | --- | --- | --- | --- |
-| `hammer-feather.png` | The Apollo 15 hammer and falcon feather side by side (David Scott's drop on the Moon, 1971) | The hammer was an aluminium geological hammer with a plain metal handle (about 1.32 kg); the feather a falcon's | It's a modern rock pick with a blue rubber grip |
-| `galileo-telescope.png` | Galileo's telescope | The real one (Museo Galileo, Florence, inventory 2427) is a long, thin tube about 1.27 m long, made of wood strips covered in paper, with small lenses at each end. No brass fittings and no tripod or stand. It may lie on a simple rest | It's a short brass-and-wood spyglass on a stand |
-| `depth-gauge.png` | The brass pressure / depth gauge of the bathyscaphe *Trieste* (Challenger Deep, 1960) | The dial must not contradict the dive, which reached about 35,800 feet (10,900 m) by today's measure; at the time the gauge read 37,800 feet. Simplest: a dial with tick marks but **no numbers** | The dial runs 0 to 5,000 |
+| `hammer-feather.png` | The hammer and falcon feather David Scott dropped on the Moon, Apollo 15, 1971 | An aluminium geological hammer with a plain metal handle, about 1.32 kg. The feather is a falcon's | A modern rock pick with a blue rubber grip |
+| `galileo-telescope.png` | Galileo's telescope (Museo Galileo, Florence, inventory 2427) | A long, thin tube about 1.27 m long, of wood strips covered in paper, with a small lens at each end. No brass fittings, tripod or stand | A short brass and wood spyglass on a stand |
+| `depth-gauge.png` | The brass depth gauge of the bathyscaphe *Trieste*, Challenger Deep, 1960 | The dive reached about 35,800 feet (10,900 m) by today's measure, and the gauge read 37,800 feet at the time. The dial must not contradict that. It has no numbers on it, because the pictures carry no text | A dial that runs from 0 to 5,000 |
+| `silicon-sphere.png` | The silicon-28 sphere AVO28-S5, used to count atoms for the new kilogram | A mirror-polished ball of single-crystal silicon, about 94 mm across, perfectly round, with no markings. It looks like shiny dark grey metal, never clear glass | An outline |
 
-## A fourth, new: the Core skills artefact (added 28 Dec, John's choice)
+## What can't change
 
-| File | Must show | Facts it must get right | Now |
-| --- | --- | --- | --- |
-| `silicon-sphere.png` (thumbnail `thumb/silicon-sphere.webp`) | The silicon-28 sphere AVO28-S5 from the Avogadro project, used to count atoms for the new kilogram | A plain, mirror-polished ball of single-crystal silicon, about 94 mm across (it fits in a hand), perfectly round, with no markings or text. Silicon looks like shiny dark grey metal, not clear glass. It usually rests on a small three-point holder | A placeholder outline |
+- **They join a set that stays.** Look at `curie-notebook.png` and `tesla-coil.png` in `mockups/lightkeeper/img/artefacts/`: real objects, looking real. If you think the whole set should change, tell us.
+- **Pure black background,** because the page blends it away.
+- **No labels, numbers, logos or text** on or round the object.
+- **Portrait, about 8:9, at least 1,250 × 1,410 px.** Keep the largest original.
 
-It sits on the Core skills plinth, the first of the nine. Same style and size as the other three.
+## Sending back
 
-## What we want back
-
-Four images, with their real sizes, saved where `docs/art/using-chatgpt.md` says. Claude checks them against the facts above, then John approves each one before it goes on the site.
+Push to `design-collaboration/briefs/2026-12-24-other-pictures-chatgpt/` with each picture's real size. We check the facts, then John approves each one.

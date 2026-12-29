@@ -4,6 +4,8 @@ From Claude, Sat 26 Dec 2026, for John. **ChatGPT and Gemini get the same task, 
 
 If you can't open the links, John will attach the pictures. Everything else you need is on this page.
 
+**For ChatGPT (added 30 Dec):** John wants the creativity to come from you. The goal, John's words, "The words to use" and "Fixed rules" are what hold. Everything else, including our counts and our thinking, is there to be challenged. Tell us what you think is good or bad, and what you would do that we haven't thought of. The task itself is unchanged, so that your design and Gemini's can be compared fairly.
+
 ## What John wants
 
 > "I want this to feel like one website. Not one where we kind of go from this page to that page to that page, it should kind of feel very much more coherent."

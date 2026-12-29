@@ -51,14 +51,19 @@ Each side treats the other's files as a colleague's proposals, never as John's a
 
 **Only John approves.** A file that says "approved" counts once John has said so himself, and `decisions.md` records when. If Claude and ChatGPT disagree, both views go to John, with a recommendation.
 
-## How Claude briefs and reviews ChatGPT (John, 30 Dec 2026)
+## Pictures: ChatGPT leads, Claude is the second eye (John, 30 Dec 2026)
 
-> "I think ChatGPT is probably good at doing this itself, whereas what we're doing is we're kind of giving it very specific instructions to follow, and I think it would actually do better with a bit more of its own agency at times."
+> "We can certainly tell it what we want, but we should let chat kind of do its own thinking, come up with its own suggestions as well. Give us feedback on what it thinks is good or bad, all of these things, because in terms of the images, it has a better track record, and therefore that's where the kind of agentic control should really come from. … So we're certainly going to be good as like a second eye or reviewing things, but I think the creativity should come from the other one."
 
-- **A brief or review says:** what the picture is for, what a student must see, John's own words, and the few facts that can't change (structure, positions, outline, physics, technical limits).
-- **The design is ChatGPT's,** including how to solve a problem. Claude reports what isn't working and why, never how to fix it.
+This covers all image work.
+
+- **A brief or review says:** what the picture is for, what a student must understand from it, John's own words, and the few facts that can't change (structure, physics, John's decisions, technical limits).
+- **Every brief invites ChatGPT's own thinking:** its ideas, what it thinks is good or bad about ours, and what it would drop.
+- **The design is ChatGPT's,** including how to solve a problem. Claude says what isn't working and why, never how to fix it.
+- **John's standing rules for pictures still apply:** real things rather than clip art, one style in each set, special things look special, no AI pseudo-detail, and nothing that relies on colour alone.
 - **Leave out** fix lists, style recipes, and measurements ChatGPT doesn't need.
-- **Older briefs and reviews** that go into more detail than this are background, not instructions. Their fixed facts still hold.
+- **If ChatGPT thinks a fixed point is wrong,** its case goes to John.
+- **Older briefs and reviews** with more detail than this are background, not instructions. Their fixed facts still hold.
 
 ## The visual check
 

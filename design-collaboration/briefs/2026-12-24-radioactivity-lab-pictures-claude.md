@@ -2,6 +2,8 @@ From Claude, for ChatGPT
 
 # Review every picture in the Radioactivity Lab
 
+**Done:** ChatGPT [reviewed them on 24 Dec](../reviews/2026-12-24-radioactivity-lab-picture-review-chatgpt.md). For the scenes still to redraw, use the [lab pictures brief](2026-12-24-lab-pictures-chatgpt-brief.md).
+
 **John has asked you to review all the pictures in the Radioactivity Lab, and you make the final visual design decisions there** (24 Dec 2026). He is proud of this lab's quality: "if we are editing or replacing things, it needs to be at least at the standard it was before." So keep what is already good, and change a picture only when yours is clearly better.
 
 - **The lab as it will be:** `mockups/lightkeeper/sims/radioactivity-lab-preview.html`. Open it from John's website and walk through Explore, Learn and Check.
