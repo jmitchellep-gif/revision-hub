@@ -374,7 +374,7 @@ order("S56-81", "P7.14", 2, "Put the statements in order to explain how a smoke 
        ("Fewer ions are made, so the current falls and the alarm sounds.", "The circuit sounds the alarm when the current drops.")],
       "Alpha ionises the air so a current flows; smoke absorbs the alpha, the current falls and the alarm sounds. The source has a long half-life, so the alarm works for years. Alpha cannot get out through the case.",
       ["smoke alarm", "alpha particle", "ionising"])
-K(ORDER, ["S56-02", "S56-18", "S56-21", "S56-22", "S56-28"])
+K(ORDER, ["S56-02", "S56-18", "S56-21", "S56-22"])
 
 twotier("S56-82", "P7.15", 2,
         "A patient is given a tracer injection that gives out gamma rays. A nurse stands beside the patient for a few minutes but does not touch them.",
@@ -617,7 +617,7 @@ GIVEAWAY = {
     "S54-61": ["S54-05", "S54-09", "S54-25", "S54-28"], "S54-62": ["S54-06", "S54-10"], "S54-64": ["S54-16"],
     "S54-63": ["S54-02", "S54-03", "S54-04"],
     "S55-62": ["S55-07", "S55-08"], "S55-64": ["S55-01", "S55-02"],
-    "S56-61": ["S56-01"], "S56-62": ["S56-08", "S56-11", "S56-36"], "S56-63": ["S56-03", "S56-05", "S56-24"],
+    "S56-61": ["S56-01"], "S56-62": ["S56-08", "S56-11", "S56-36"], "S56-65": ["S56-04", "S56-30", "S56-62"],
     "S56-64": ["S56-13", "S56-14", "S56-43"],
     "S57-61": ["S57-04", "S57-06"], "S57-63": ["S57-04", "S57-29"], "S57-64": ["S57-07", "S57-09", "S57-10", "S57-33"],
     "S58-61": ["S58-06", "S58-09", "S58-27"], "S58-62": ["S58-07", "S58-14", "S58-29"], "S58-63": ["S58-01", "S58-21"],
@@ -634,11 +634,10 @@ GIVEAWAY["S51-63"] = GIVEAWAY["S51-63"] + ["S51-01", "S51-02"]
 for _f, _nw in {
     "S51-14": ["S53-82", "S53-83"],                                   # a neutron turns into a proton, so the atomic number goes up
     "S51-15": ["S53-64", "S53-83"],                                   # the mass number counts protons and neutrons
-    "S52-29": ["S56-63"],                                             # alpha is partly absorbed by paper
     "S52-30": ["S53-06", "S53-62", "S53-83"],                         # beta decay emits an electron
     "S52-31": ["S58-05", "S58-06"],                                   # concrete blocks gamma rays
     "S54-23": ["S52-15", "S52-16", "S52-17", "S52-34", "S52-35", "S52-40", "S52-43", "S52-82", "S52-83",
-               "S55-04", "S55-16", "S55-23", "S55-81", "S55-85", "S56-05", "S56-24", "S56-63"],   # "count rate" from a detector
+               "S55-04", "S55-16", "S55-23", "S55-81", "S55-85"],   # "count rate" from a detector
     "S57-06": ["S53-09", "S53-26", "S58-04", "S58-24", "S58-63", "S58-71", "S58-84", "S59-03", "S59-84"],   # U-235 absorbs a neutron
     "S57-19": ["S53-09", "S53-26", "S58-02", "S58-03", "S58-04", "S58-21", "S58-22", "S58-23", "S58-24", "S58-25",
                "S58-63", "S58-71", "S58-81", "S58-83"],               # fission releases neutrons

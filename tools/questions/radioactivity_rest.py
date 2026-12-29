@@ -491,12 +491,6 @@ cols("S56-04", "P7.14", 2, "Medical equipment sealed in plastic bags is treated 
                         o("Removes the bacteria without killing them", why="The bacteria stay in the sealed bag. The gamma rays kill them.")])],
      "Gamma passes through the sealed bag and kills bacteria, so the equipment stays sterile until opened.", ["sterilising", "gamma"])
 
-mcq("S56-05", "P7.14", 2, "In a paper-thickness gauge using beta radiation, the count rate suddenly rises. What is the most likely cause?",
-    [o("The paper has become thinner.", True), o("The paper has stopped moving.", why="Speed doesn't change how much beta the paper absorbs."),
-     o("The detector has moved further away.", why="Further from the source, less beta reaches the detector, so the count rate would fall."),
-     o("The source was swapped for an alpha source.", why="Paper stops alpha, so the count rate would fall to background.")],
-    "Thinner paper absorbs less beta, so more reaches the detector.", ["thickness gauge", "beta"])
-
 mcq("S56-06", "P7.14", 2, "Carbon dating finds the age of something that was once alive by measuring…",
     [o("the activity of its carbon-14", True), o("the activity of its carbon-12", why="Carbon-12 is stable, so it has no activity. It is the decay of carbon-14 that tells the age."),
      o("the mass of its carbon-12", why="Carbon-12 is stable, so its amount doesn't change after death. Carbon-14 decays, which tells the age."),
