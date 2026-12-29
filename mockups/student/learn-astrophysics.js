@@ -46,7 +46,7 @@ LEARN_TOPIC(8,[
   ['Which nuclear reaction happens in the core of a main sequence star?','Fusion of hydrogen into helium.'],
   ['What decides whether a star becomes a red giant or a red supergiant?','Its mass, compared with the mass of the Sun.','“Its size”','the Sun will become a red giant, not a red supergiant'],
   ['How will the Sun end its life?','It will become a red giant, then a white dwarf.','“A supernova”'],
-  ['The hydrogen in the core of a star runs out. What happens to the core and the outer layers?','The core contracts and gets hotter. The outer layers expand and cool.'],
+  ['The hydrogen in the core of a star runs out. What happens to the core and the outer layers?','The core contracts and its temperature increases. The outer layers expand and cool.'],
   ['What can be left after a supernova?','A neutron star or a black hole.']],
  long:[['Nebula to main sequence','Describe how a main sequence star forms from a nebula. (3&nbsp;marks)',['Gravitational force pulls the gas and dust together','It becomes a hot protostar','Fusion of hydrogen starts']],
   ['A star like the Sun','Describe the evolution of a star with a mass similar to the Sun. (4&nbsp;marks)',['A nebula becomes a protostar','The protostar becomes a main sequence star','The main sequence star becomes a red giant','The red giant becomes a white dwarf']],

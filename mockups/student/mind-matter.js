@@ -17,6 +17,6 @@ S42:{at:P?[698,1]:[698,2],c:'d',n:'Kelvin scale',p:`<rect x="10" y="6" width="8"
 S44:{at:P?[698,2]:[544,2],c:'d',n:'Gas laws',p:`${ax}<path class="mm-g" d="M28 12C32 40 50 50 90 53"/>${tx(11,20,'p')}${tx(102,65,'V')}`}},
 branches:[['top','S39'],['S39','S40','weight|above','','the weight of the liquid above causes pressure'],['top','S37'],['S37','S38','mass,|volume','','measure the mass and the volume'],
  ...(P?[['top','S41','Gases','down'],['S41','S43','hotter,|faster','r'],['S43','S42','least at|0\u00a0K'],['S41','S44','squash|or heat','','squash or heat a gas and its pressure increases']]:[['top','S41','Gases','l'],['S41','S43','hotter,|faster'],['S43','S42','least at|0\u00a0K','r'],['S41','S44','squash|or heat','','squash or heat a gas and its pressure increases']]),
- ['top','S76','States','r'],['S76','S77','energy to|get hotter','','energy to raise the temperature instead']],
+ ['top','S76','States','r'],['S76','S77','increase the|temperature','','energy can increase the temperature instead']],
 links:[['S37','S40','denser: more|pressure','l','a denser liquid gives a larger pressure'],...(P?[['S39','S41','force on|the walls'],['S76','S41','random|motion','r','the particles of a gas move randomly']]:[['S43','S44','hit|harder','l','faster molecules hit the walls harder']]),['S42','S44','in|kelvin',P?'r':'','use temperatures in kelvin']]};
 }
