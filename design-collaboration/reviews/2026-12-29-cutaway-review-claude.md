@@ -43,7 +43,7 @@ So **draw every part twice, the same shape in the same place:**
 
 This includes the parts on the outside: grid fins, hot-staging ring, engine bells, shutters and comms panels. Until they are earned, only their blueprint shows, so the hull layer must not have them painted on.
 
-**The booster's tanks** also have a blueprint and a finished version. The finished tanks have a clear inside, and our code draws the fuel rising in them, over the blueprint.
+**The booster's tanks** also have a blueprint and a finished version. The finished tanks have a clear inside, and our code draws the fuel rising in them, over the blueprint. The ship's tanks don't fill.
 
 ## Where things go
 
@@ -91,7 +91,7 @@ This plan is to scale, on the approved outline. **It shows positions and sizes, 
 | --- | --- | --- |
 | Hull with the front cut away and a plain dark inside, no parts | `ship-hull.png` | `booster-hull.png` |
 | Blueprint of all its parts | `ship-blueprint.png` | `booster-blueprint.png` |
-| Shape of the inside of the two tanks, plain white. Our code fills it with fuel | none | `booster-tank-inside.png` |
+| Shape of the inside of each tank, solid white with no lines or shading. Our code fills it with fuel from the bottom up, with a level top | none | `booster-methane-inside.png` (with the pipe down to the engines), `booster-oxygen-inside.png` |
 | One file for each finished part | `ship-star-tracker.png`, `ship-window-shutters.png`, `ship-comms-panels.png`, `ship-main-telescope.png`, `ship-flight-computer.png`, `ship-camera-spectrometer.png`, `ship-life-support.png`, `ship-power-system.png`, `ship-radiation-shielding.png`, `ship-tanks.png`, `ship-vacuum-engines.png` | `booster-staging-ring.png`, `booster-grid-fins.png`, `booster-tanks.png`, `booster-engines.png` |
 
 - **Every file is 1365 x 2048 with a transparent background,** and lines up exactly with the approved base outlines, so nothing needs moving. Don't crop them.
