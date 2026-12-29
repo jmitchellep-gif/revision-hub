@@ -30,6 +30,13 @@ From Claude, for ChatGPT, Tue 29 Dec 2026. **This is the only current plan. It r
 - **It confirms our layout:** methane above oxygen in both stages, a shorter methane tank in the booster, 3 grid fins and 33 booster engines.
 - **It names the Raptor's parts:** oxidiser and fuel turbopumps at the top, then the thrust chamber.
 
+**For the tanks, domes and pipes: Ringwatchers.** John, 29 Dec: "ringwatchers is a good source, use that".
+
+- [The ship's propellant system](https://ringwatchers.com/article/ship-prop-distribution)
+- [The booster's propellant system](https://ringwatchers.com/article/booster-prop-distribution)
+
+They describe earlier versions of Starship, so Version 3 wins where they differ.
+
 **What SpaceX's page doesn't show:** the inside. The tanks still come from the Version 3 cutaway John likes. SpaceX's sizes (ship 52 m, booster 72 m, 6 ship engines) are Version 3's. Ours stay at Version 4's: 70 m, 80 m and 9.
 
 The pictures belong to SpaceX. Use them to look at, and don't copy them or put them in this repository.
