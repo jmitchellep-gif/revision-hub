@@ -7,6 +7,8 @@ for point 5. The script takes the marks out to make the unmarked copy, adds up e
 and stops, writing nothing, if a total isn't the one given or any point has neither a tick nor a reason.
 
 It also writes the website's copy, mockups/lightkeeper/skills/long-answers-data.js, for the questions that have a SITE> line.
+SITE> order=BDAC is the order students meet the answers in: the first two are for everyone, the rest are extras (FIRST in long-answer.js).
+WALK> lines are our short line on each point, for the walk through the mark scheme before they mark anything.
 The transformer question is the finished example John approved. Its .md file is written by hand, so the script checks that
 the words of its answers are the same in both.
 """
@@ -36,7 +38,7 @@ def parse(path):
     for line in lines[1:]:
         if line.startswith("## "):
             no, bank, paper, idea, notes = [x.strip() for x in line[3:].split(" | ")]
-            q = dict(no=no, bank=bank, paper=paper, idea=idea, notes=notes, q=[], note="", rule="", caps=[], total=0, site={}, alt="",
+            q = dict(no=no, bank=bank, paper=paper, idea=idea, notes=notes, q=[], note="", rule="", caps=[], total=0, site={}, walk={}, alt="",
                      heads={}, points={}, after="", er="", answers=[], perfect=[])
             topic["questions"].append(q)
             where = "q"
@@ -56,6 +58,9 @@ def parse(path):
             q["heads"][int(n)] = text
         elif line.startswith("SITE> "):
             q["site"] = dict(x.split("=") for x in line[6:].split())
+        elif line.startswith("WALK> "):
+            n, text = line[6:].split(" | ")
+            q["walk"][int(n)] = text
         elif line.startswith("ALT> "):
             q["alt"] = line[5:]
         elif line.startswith(("NOTE> ", "RULE> ", "AFTER> ", "ER> ")):
@@ -151,13 +156,18 @@ def for_site(q):
     """One question as the page reads it. Marks stay inside the answers: {3:words}, {x5:words}."""
     s = q["site"]
     why = [NUMS.match(w) for a in q["answers"] for w in a["why"]]
+    if set(q["walk"]) != set(q["points"]):
+        raise SystemExit(f"{q['no']}: every point needs a WALK> line, for the walk through the mark scheme")
+    order = s.get("order", "".join(a["letter"] for a in q["answers"]))
+    if sorted(order) != sorted(a["letter"] for a in q["answers"]):
+        raise SystemExit(f"{q['no']}: order={order} doesn't name every answer once")
     if None in why:
         raise SystemExit(f"{q['no']}: the page can't show a reason that isn't about a numbered point yet")
     return dict(id="IG-PH-" + q["bank"], idea=q["idea"], paper=q["paper"], star=s["star"], topic=int(s["topic"]), only=s.get("only", ""),
                 fig=s.get("fig", ""), alt=q["alt"], q=q["q"], rule=q["rule"], after=q["after"], of=q["total"],
-                caps=[[sorted(g), most] for g, most in q["caps"]], heads=q["heads"], points=q["points"], er=q["er"],
+                caps=[[sorted(g), most] for g, most in q["caps"]], heads=q["heads"], points=q["points"], walk=q["walk"], er=q["er"],
                 answers=[dict(letter=a["letter"], mark=a["mark"], penalty=a["penalty"], teaches=a["teaches"], text=[x for x in a["text"] if x.strip()],
-                              why=[[sorted(numbers(NUMS.match(w).group(1))), w[NUMS.match(w).end():]] for w in a["why"]]) for a in q["answers"]],
+                              why=[[sorted(numbers(NUMS.match(w).group(1))), w[NUMS.match(w).end():]] for w in a["why"]]) for a in sorted(q["answers"], key=lambda a: order.index(a["letter"]))],
                 perfect=[[re.sub(r"^- | \([\d, ]+\)$", "", x), sorted(int(n) for n in re.findall(r"\d+", re.search(r"\(([\d, ]+)\)$", x).group(1)))]
                          for x in q["perfect"] if x.strip()])
 
