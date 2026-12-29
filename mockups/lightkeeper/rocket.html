@@ -240,6 +240,8 @@ const DEMO={start:{p:[],lit:0},mid:{p:["1","2","3","4","7","9","13"],lit:4},buil
 /* demo students (student.js) set the parts built and the fuel; otherwise the half-built demo */
 const LKS=window.LK_STUDENT&&LK_STUDENT.student?LK_STUDENT:null;
 let D=LKS?LKS.rocket:DEMO.mid,P=new Set(D.p);
+/* for trying the flight: ?stars=N (0 to 15) builds every part and lights N stars */
+const TRY=/[?&]stars=(\d+)/.exec(location.search);if(TRY){D={p:ALLID,lit:Math.min(NEED,+TRY[1])};P=new Set(D.p)}
 /* the tanks come with the first lit star */
 const TANK=()=>{if(D.lit>0)P.add("2");else P.delete("2")};TANK();
 const NEXT=()=>TASKS.map(k=>T[k.id]).find(t=>t&&!P.has(t.id));

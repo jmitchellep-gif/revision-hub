@@ -163,11 +163,11 @@
     '.fl-bar i u{position:absolute;left:0;top:0;bottom:0;text-decoration:none}' +
     '.fl-bar.ox u{background:var(--rk-lox2)}.fl-bar.me u{background:var(--rk-fuel)}' +
     '.fl-st.off{opacity:.45}' +
-    '.fl-end{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;text-align:center;padding:24px 34px;border-radius:18px;background:var(--fl-hud);border:1px solid var(--edge2);max-width:min(560px,calc(100% - 32px))}' +
+    '.fl-end{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:4;text-align:center;padding:24px 34px;border-radius:18px;background:var(--fl-hud);border:1px solid var(--edge2);width:min(520px,calc(100% - 32px));box-sizing:border-box}' +
     '.fl-end h2{font-size:1.9rem;margin:6px 0 8px}.fl-end p{margin:0 0 8px}.fl-end .facts{color:var(--mut);margin:0 0 6px}.fl-end .done{margin-top:12px;min-width:140px}' +
     '@media (max-width:600px){.fl-hud{top:10px;bottom:auto;left:8px;right:8px;transform:none;max-width:none;gap:6px 10px;padding:8px 10px;flex-wrap:wrap;justify-content:space-between}.fl-clock{order:-1;flex:1 0 100%;display:flex;gap:10px;align-items:baseline;justify-content:center;min-width:0}.fl-clock .k{display:none}.fl-clock b{font-size:1.15rem}' +
     '.fl-st{grid-template-columns:auto;column-gap:0}.fl-st .k{grid-column:1}.fl-dial{width:112px;height:69px}.fl-side{min-width:0}.fl-eng{display:none}.fl-side .lit{display:none}.fl-bar{grid-template-columns:4.2em 64px}' +
-    '.fl-cap{top:auto;bottom:24px;font-size:1.1rem}.fl-skip{top:auto;bottom:20px;right:12px}}';
+    '.fl-cap{display:none}.fl-skip{top:auto;bottom:20px;right:12px}}';
 
   function col(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888'; }
   function hex(c) { var m = /^#([0-9a-f]{6})$/i.exec(c); if (!m) return [128, 128, 128]; var v = parseInt(m[1], 16); return [v >> 16, (v >> 8) & 255, v & 255]; }
@@ -227,17 +227,18 @@
     var cam = null, p = 0, last = performance.now(), raf = 0, done = false, evShown = -1, capT = 0, ended = false;
     skip.focus();
 
-    function usable() { var hb = hud.getBoundingClientRect(); return PH ? { top: hb.bottom + 8, bot: H - 70 } : { top: 70, bot: hb.top - 10 }; }
-    function target(t) {
-      var s = at(F.S, t), b = F.B.length && t >= F.B[0].t ? at(F.B, t) : null, pts = [[0, -20], [0, 330], [s.x, s.y]];
+    function usable() { var ec = ov.querySelector('.fl-end'); if (ec) { var eb = ec.getBoundingClientRect(); return { top: 20, bot: eb.top - 12 }; } var hb = hud.getBoundingClientRect(); return PH ? { top: hb.bottom + 16, bot: H - 84 } : { top: 70, bot: hb.top - 10 }; }
+    function target(t, t2) {
+      var s = at(F.S, t), s2 = at(F.S, t2 || t), b = F.B.length && t >= F.B[0].t ? at(F.B, t) : null, pts = [[0, -20], [0, 330], [s.x, s.y], [s2.x, s2.y]]; /* a little ahead, so the camera never falls behind */
       if (b && t <= F.B[F.B.length - 1].t + 3) pts.push([b.x, b.y]);
       var lastBurn = 0; for (var i = F.S.length - 1; i > 0; i--) if (F.S[i].e) { lastBurn = F.S[i].t; break; }
       var ahead = t > lastBurn && F.kind !== 'escape';
-      if (ahead) for (var j = s.i; j < F.S.length; j += 6) pts.push([F.S[j].x, F.S[j].y]);
+      if (ended) for (var z = 0; z < F.S.length; z += 4) pts.push([F.S[z].x, F.S[z].y]);
+      else if (ahead) for (var j = s.i; j < F.S.length; j += 6) pts.push([F.S[j].x, F.S[j].y]);
       if (F.kind === 'escape' && t > lastBurn) { pts.push([RE * 1.05, -RE], [-RE * 1.05, -RE], [0, -2.05 * RE]); }
       var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       pts.forEach(function (q) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
-      var u = usable(), uh = Math.max(120, u.bot - u.top), sc = Math.max((x1 - x0) / (W * 0.8), (y1 - y0) / (uh * 0.8), 700 / W, 330 / uh);
+      var u = usable(), uh = Math.max(120, u.bot - u.top), sc = Math.max((x1 - x0) / (W * (PH ? 0.72 : 0.8)), (y1 - y0) / (uh * (PH ? 0.66 : 0.8)), 700 / W, 330 / uh);
       return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, sc: sc, my: (u.top + u.bot) / 2, ahead: ahead, s: s, b: b };
     }
     function X(x) { return W / 2 + (x - cam.cx) / cam.sc; }
@@ -305,13 +306,13 @@
     }
     function label(q, txt, len, colr) {
       ctx.save(); ctx.font = '700 ' + (PH ? 13 : 15) + 'px "Exo 2", system-ui, sans-serif'; ctx.fillStyle = colr; ctx.textBaseline = 'middle';
-      var x = X(q.x) + 14 + len * 0.2, y = Y(q.y) - len * 0.5; ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 4; ctx.fillText(txt, x, y); ctx.restore();
+      var x = X(q.x) + 14 + len * 0.2, y = Y(q.y) - len * 0.5, tw = ctx.measureText(txt).width; if (x + tw > W - 8) { x = X(q.x) - 14 - len * 0.2 - tw; } ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 4; ctx.fillText(txt, x, y); ctx.restore();
     }
     function frame(now) {
       var dt = Math.min(0.1, (now - last) / 1000); last = now; if (!ended) p = Math.min(TL.total, p + dt);
-      var t = TL.simAt(p), tg = target(t);
+      var t = TL.simAt(p), tg = target(t, TL.simAt(Math.min(TL.total, p + 1.2)));
       if (!cam) cam = { cx: tg.cx, cy: tg.cy, sc: tg.sc, my: tg.my };
-      var f = ended ? 1 : 1 - Math.exp(-dt * 2.4);
+      var f = 1 - Math.exp(-dt * (ended ? 5 : PH ? 3.5 : 2.4));
       cam.sc = Math.exp(Math.log(cam.sc) + (Math.log(tg.sc) - Math.log(cam.sc)) * f); cam.cx += (tg.cx - cam.cx) * f; cam.cy += (tg.cy - cam.cy) * f; cam.my = tg.my;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var hs = tg.s.h, skyF = Math.min(1, Math.max(0, hs / 60e3));
@@ -348,7 +349,7 @@
       bEl.classList.toggle('off', !!b && t >= F.B[F.B.length - 1].t);
       /* the latest event, as a caption, and under the clock */
       var k = -1; F.ev.forEach(function (e, i) { if (e.t <= t) k = i; });
-      if (k !== evShown && k >= 0) { evShown = k; cap.textContent = F.ev[k].n; hud.querySelector('.fl-clock .ev').textContent = F.ev[k].n; cap.style.opacity = 1; capT = now; }
+      if (!ended && k !== evShown && k >= 0) { evShown = k; cap.textContent = F.ev[k].n; hud.querySelector('.fl-clock .ev').textContent = F.ev[k].n; cap.style.opacity = 1; capT = now; }
       if (now - capT > 3200 && !ended) cap.style.opacity = 0;
     }
     function end() {
