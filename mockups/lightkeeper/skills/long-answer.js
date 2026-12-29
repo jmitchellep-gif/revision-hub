@@ -1,18 +1,19 @@
-/* Long-answer practice: one question at a time (#<part id>). John's flow, 28 Dec: start with the idea only -> revise first if they like -> write ->
-   mark the exemplars and see how our marking compares -> the perfect answer -> improve their own -> mark it.
+/* Long-answer practice: one question at a time (#<part id>). John's flow, 28 Dec: start with the idea only -> revise first if they like -> first draft ->
+   walk through the mark scheme -> mark two exemplars (then more if they like) and see how our marking compares -> the perfect answer -> improve the draft -> mark the final answer (29 Dec).
    Words, marks and reasons come from long-answers-data.js (tools/topic/make-long-answers.py); none are written here.
    Saved after every change, so a student can stop anywhere and carry on:
-     lk-long-answers  {"<part>" or "<part>@<who>": {step, n, first, now, paper, blurt, ticks: {A: [1, 9], me: [..]}, seen: {A: 1}, past: [{got, of, t}]}}
+     lk-long-answers  {"<part>" or "<part>@<who>": {step, n, w, first, now, paper, blurt, ticks: {A: [1, 9], me: [..]}, seen: {A: 1}, past: [{got, of, t}]}}
    The final mark also adds one row to lk-skills-results, kind "Long answer". It shows as practice and never moves the star (docs/hub.md, "Long-answer practice"). */
 (function () {
   'use strict';
+  var FIRST = 2;   // how many answers everyone marks before the choice to mark another. 4 = all of them, with no choice.
   var Qs = window.COSMOS_LONG, main = document.getElementById('main'), KEY = 'lk-long-answers';
-  var WHO = (location.search.match(/[?&]who=(\w+)/) || [])[1], Q = Qs.filter(function (q) { return q.id === location.hash.slice(1); })[0] || Qs[0];
+  var WHO = (location.search.match(/[?&]who=(\w+)/) || [])[1], Q = Qs.filter(function (q) { return q.id === location.hash.slice(1); })[0] || Qs[0], MUST = Math.min(FIRST, Q.answers.length);
   var ID = Q.id + (WHO ? '@' + WHO : ''), pane = 'a', keyOpen = false, since = 0;
   var S = load(KEY, {})[ID] || fresh([]);
   if (WHO) { document.getElementById('back').href = 'index.html?who=' + WHO + '#star/K12'; document.getElementById('home').href += '?as=' + WHO; }
 
-  function fresh(past) { return { step: 'start', n: 0, first: '', now: '', paper: false, blurt: '', ticks: {}, seen: {}, past: past }; }
+  function fresh(past) { return { step: 'start', n: 0, w: 0, first: '', now: '', paper: false, blurt: '', ticks: {}, seen: {}, past: past }; }
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function save() { try { var all = load(KEY, {}); all[ID] = S; localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {} }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -68,14 +69,14 @@
     var all = Q.rule + NOS.map(function (n) { return Q.points[n]; }).join(' ');
     return '<dl>' + KEYS.filter(function (x) { return x[2].test(all); }).map(function (x) { return '<div><dt>' + (x[0] === 'bold' ? '<b>bold</b>' : x[0] === 'any six from' ? rich((/any \w+ from/i.exec(Q.rule) || [''])[0].toLowerCase()) : x[0]) + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl><a href="../topic/mark-schemes.html" target="_blank" rel="noopener">See the full guide<span class="sr">, opens in a new tab</span></a>';
   }
-  var STEPS = [['write', 'Write'], ['mark', 'Mark ' + Q.answers.length + ' answers'], ['improve', 'Improve yours'], ['final', 'Mark yours']];
+  var STEPS = ['First draft', 'Mark scheme', 'Mark answers', 'Improve your draft', 'Final mark'];
   function head() {
-    var at = { revise: -1, recall: -1, check: -1, write: 0, key: 1, mark: 1, compare: 1, perfect: 2, improve: 2, final: 3, result: 4 }[S.step];
-    return '<div class="hd"><h1>' + esc(Q.idea) + '</h1>' + (at < 0 ? '' : '<ol class="steps">' + STEPS.map(function (s, i) { return '<li class="' + (i < at ? 'past' : i === at ? 'now' : '') + '"' + (i === at ? ' aria-current="step"' : '') + '><i>' + (i < at ? TICK : i + 1) + '</i><span>' + s[1] + '</span></li>'; }).join('') + '</ol>') + (S.step === 'result' ? '' : '<button class="btn stop" id="stop">Stop for now</button>') + '</div>';
+    var at = { revise: -1, recall: -1, check: -1, write: 0, walk: 1, mark: 2, compare: 2, perfect: 3, improve: 3, final: 4, result: 5 }[S.step];
+    return '<div class="hd"><h1>' + esc(Q.idea) + '</h1>' + (at < 0 ? '' : '<ol class="steps">' + STEPS.map(function (s, i) { return '<li class="' + (i < at ? 'past' : i === at ? 'now' : '') + '"' + (i === at ? ' aria-current="step"' : '') + '><i>' + (i < at ? TICK : i + 1) + '</i><span>' + s + '</span></li>'; }).join('') + '</ol>') + (S.step === 'result' ? '' : '<button class="btn stop" id="leave">Leave</button>') + '</div>';
   }
   /** Two panels side by side on a laptop. On a phone, tabs. panes: [id, name, html]; the last one, m, is the right-hand panel. */
   var BACK = {   // one step back, from anywhere but Improve: the perfect answer stays closed while they write
-    mark: function () { S.n ? to('compare', S.n - 1) : to('write'); }, compare: function () { to('mark'); }, perfect: function () { to('compare', Q.answers.length - 1); }, final: function () { to('improve'); }, revise: function () { to('start'); } };
+    mark: function () { S.n ? to('compare', S.n - 1) : to('walk'); }, walk: function () { S.w ? walkTo(S.w - 1) : to('write'); }, compare: function () { to('mark'); }, perfect: function () { to('compare'); }, final: function () { to('improve'); }, revise: function () { to('start'); }, recall: function () { to('revise'); }, check: function () { to('recall'); }, write: function () { to('start'); } };
   function two(panes, foot, cls) {
     var left = panes.filter(function (p) { return p[0] !== 'm'; }), right = panes.filter(function (p) { return p[0] === 'm'; })[0];
     if (!panes.some(function (p) { return p[0] === pane; })) pane = panes[0][0];
@@ -91,9 +92,9 @@
     all('[data-pane]').forEach(function (d) { if (d !== main) d.hidden = d.dataset.pane !== l; });
     all('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.p === pane); }); all('.seg [data-p]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.p === l); });
   }
-  function one(html, foot) { main.className = 'one'; main.innerHTML = head() + '<div class="card">' + html + '</div>' + (foot ? '<div class="foot">' + foot + '</div>' : ''); }
+  function one(html, foot) { main.className = 'one'; main.innerHTML = head() + '<div class="card">' + html + '</div>' + (foot ? '<div class="foot">' + (BACK[S.step] ? b('prev', 'Back', 'goback') : '') + foot + '</div>' : ''); }
   function b(id, text, cls) { return '<button class="btn ' + (cls || '') + '" id="' + id + '">' + text + '</button>'; }
-  function to(step, n) { since = Date.now(); S.step = step; if (n != null) S.n = n; pane = 'a'; save(); draw(); scrollTo(0, 0); var h = $('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  function to(step, n) { since = Date.now(); S.step = step; if (n != null) S.n = n; pane = 'a'; save(); draw(); scrollTo(0, 0); var nw = step === 'walk' && all('.wk .now').pop(); if (nw && S.w) nw.scrollIntoView({ block: 'end' }); var h = $('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
   function on(id, f) { var e = document.getElementById(id); if (e) e.onclick = f; }
 
   /* ---- what the student already has on this key idea ---- */
@@ -111,56 +112,63 @@
     start: function () {
       var k = known(), last = S.past[S.past.length - 1];
       one('<div class="st"><h1>' + esc(Q.idea) + '</h1><p>' + Q.of + ' marks</p>' + (k.conf || k.quiz || last ? '<dl>' + (k.conf ? '<div><dt>Your confidence</dt><dd>' + k.conf + ', ' + CONF[k.conf] + '</dd></div>' : '') + (k.quiz ? '<div><dt>Latest quiz</dt><dd>' + k.quiz + '</dd></div>' : '') +
-        (last ? '<div><dt>Last long answer</dt><dd>' + last.got + ' out of ' + last.of + '</dd></div>' : '') + '</dl>' : '') + '<div class="acts">' + b('go', 'Have a go', 'main') + (NOTES ? b('rev', 'Revise first') : '') + '</div></div>');
-      main.querySelector('.hd').remove(); main.className = 'one begin';
+        (last ? '<div><dt>Last long answer</dt><dd>' + last.got + ' out of ' + last.of + '</dd></div>' : '') + '</dl>' : '') + '<ol class="steps">' + STEPS.map(function (s, i) { return '<li><i>' + (i + 1) + '</i><span>' + s + '</span></li>'; }).join('') + '</ol><div class="acts">' + b('go', 'Write my first draft', 'main') + (NOTES ? b('rev', 'Revise first') : '') + '</div></div>');
+      $('.hd h1').remove(); $('.hd .steps') && $('.hd .steps').remove(); main.className = 'one begin';
       on('go', function () { to('write'); }); on('rev', function () { to('revise'); });
     },
-    revise: function () { notes(b('hide', 'Write what I remember', 'main') + b('go', 'Have a go')); on('hide', function () { to('recall'); }); on('go', function () { to('write'); }); },
+    revise: function () { notes(b('go', 'Write my first draft') + b('hide', 'Write what I remember', 'main')); on('hide', function () { to('recall'); }); on('go', function () { to('write'); }); },
     recall: function () {
       one('<label class="ask" for="bl">Write down everything you can remember.</label><textarea id="bl">' + esc(S.blurt) + '</textarea>', b('chk', 'Check the notes', 'main'));
       $('#bl').oninput = function () { S.blurt = this.value; save(); }; on('chk', function () { to('check'); });
     },
-    check: function () { notes(b('go', 'Have a go', 'main'), own(S.blurt)); on('go', function () { to('write'); }); },
-    write: function () { sheet('first', 'Your answer', 'Mark ' + Q.answers.length + ' other answers', function () { S.now = S.first; load('lk-ms-key', 0) ? to('mark', 0) : to('key', 0); }); },
-    key: function () {   // once, the first time they mark anything
-      one('<h2>How to read a mark scheme</h2><div class="keybox big">' + keyList() + '</div>', b('go', 'Mark ' + Q.answers.length + ' other answers', 'main'));
-      on('go', function () { try { localStorage.setItem('lk-ms-key', '1'); } catch (e) {} to('mark', 0); });
+    check: function () { notes(b('go', 'Write my first draft', 'main'), own(S.blurt)); on('go', function () { to('write'); }); },
+    write: function () { sheet('first', 'Write your first draft', 'Save first draft', function () { S.now = S.first; walkTo(0); }); },
+    walk: function () {   // the points one or two at a time, each with a line on what it is looking for, until the whole scheme is there
+      var w = S.w = Math.min(S.w || 0, PAIRS.length - 1), end = w === PAIRS.length - 1, first = !w && !load('lk-ms-key', 0), n = PAIRS[w], box; keyOpen = first; pane = 'm';
+      box = '<div class="keybox"' + (keyOpen ? '' : ' hidden') + '>' + keyList() + '</div>';   // under the first point, so that the point is what they see first
+      two([['a', 'Your draft', '<h2>Your first draft <small>saved</small></h2>' + (S.paper ? '<p class="onp">On paper</p>' : '<div class="ans">' + own(S.first) + '</div>')], ['q', 'Question', question()],
+        ['m', 'Mark scheme', '<div class="ph"><h2>Mark scheme <small>' + rich(Q.rule.replace(/\.$/, '')) + '</small></h2><button class="mskey-b" id="key" aria-expanded="' + keyOpen + '">How to read this</button></div>' + (w ? box : '') + '<ol class="wk">' +
+          [].concat.apply([], PAIRS.slice(0, w + 1)).map(function (p) { var now = n.indexOf(p) >= 0; return (Q.heads[p] ? '<li class="hd">' + rich(Q.heads[p]) + '</li>' : '') + '<li' + (now ? ' class="now"' : '') + '><b class="nn">' + p + '</b><div><p>' + rich(Q.points[p]) + '</p>' + (now ? '<p class="say">' + rich(Q.walk[p]) + '</p>' : '') + '</div></li>'; }).join('') + '</ol>' + (w ? '' : box) + (end && Q.after ? '<p>' + rich(Q.after) + '</p>' : '')]],
+        (walkedBefore() && !end ? b('skip', 'Skip to marking') : '') + b('next', end ? 'Mark ' + MUST + ' answers' : 'Next', 'main'));
+      keyToggle();
+      var go = function () { try { localStorage.setItem('lk-ms-key', '1'); } catch (e) {} keyOpen = false; };
+      on('next', function () { go(); end ? to('mark', 0) : walkTo(w + 1); }); on('skip', function () { go(); to('mark', 0); });
     },
     mark: function () {
       var a = Q.answers[S.n];
-      two([['a', 'Answer ' + a.letter, '<h2>Answer ' + a.letter + ' <small>' + (S.n + 1) + ' of ' + Q.answers.length + '</small></h2><div class="ans">' + lines(a.text, plain) + '</div>'], ['q', 'Question', question()], ['m', 'Mark scheme', scheme(a.letter)]],
+      two([['a', 'Answer ' + (S.n + 1), '<h2>Answer ' + (S.n + 1) + (S.n < MUST ? ' <small>of ' + MUST + '</small>' : '') + '</h2><div class="ans">' + lines(a.text, plain) + '</div>'], ['q', 'Question', question()], ['m', 'Mark scheme', scheme(a.letter)]],
         '<b class="score" id="sc"></b>' + b('open', 'Mark it', 'done') + b('done', 'Done', 'done'));
       marking(a.letter); on('done', function () { S.seen[a.letter] = 1; to('compare'); });
     },
     compare: function () {
-      var a = Q.answers[S.n], yes = ours(a), t = ticks(a.letter), mine = total(t, 0), next = S.n + 1 < Q.answers.length;
+      pane = 'm'; var a = Q.answers[S.n], yes = ours(a), t = ticks(a.letter), mine = total(t, 0), next = S.n + 1 < MUST, left = Q.answers.length - S.n - 1;
       function row(n) {
         var y = yes.indexOf(n) >= 0, m = t.indexOf(n) >= 0, w = words(a, n).map(function (x) { return '“' + rich(x) + '”'; }).join(' and ');
         return '<li><b class="nn">' + n + '</b><div><p class="pt">' + rich(Q.points[n].replace(/ \((allow|condone|ignore)[^)]*\)$/, '')) + '</p><p class="vd ' + (y ? 'y' : 'n') + '">' + (y ? TICK + 'Scores' : CROSS + 'No mark') + (y === m ? '' : '<span>' + (y ? 'You missed this' : 'You gave a mark') + '</span>') + '</p><p>' + (y ? w : rich(why(a, n))) + '</p></div></li>';
       }
       var differ = NOS.filter(function (n) { return (yes.indexOf(n) >= 0) !== (t.indexOf(n) >= 0); }), same = NOS.filter(function (n) { return differ.indexOf(n) < 0; });
-      two([['a', 'Answer ' + a.letter, '<h2>Answer ' + a.letter + ' <small>' + a.mark + ' out of ' + Q.of + '</small></h2><p class="teach">' + rich(a.teaches) + '</p><div class="ans">' + lines(a.text, shown) + '</div><p class="lg"><span><span class="no y">1' + TICK + '</span> earns point 1</span>' + (/\{x/.test(a.text.join('')) ? '<span><span class="no n">1' + CROSS + '</span> doesn’t earn point 1</span>' : '') + '</p>'], ['q', 'Question', question()],
+      two([['a', 'Answer ' + (S.n + 1), '<h2>Answer ' + (S.n + 1) + ' <small>' + a.mark + ' out of ' + Q.of + '</small></h2><p class="teach">' + rich(a.teaches) + '</p><div class="ans">' + lines(a.text, shown) + '</div><p class="lg"><span><span class="no y">1' + TICK + '</span> earns point 1</span>' + (/\{x/.test(a.text.join('')) ? '<span><span class="no n">1' + CROSS + '</span> doesn’t earn point 1</span>' : '') + '</p>'], ['q', 'Question', question()],
         ['m', 'Marking', '<div class="ph"><h2>' + (differ.length ? 'Where we differ' : 'We agree on every point') + '</h2><p class="both">You gave <b>' + mine + '</b>, we gave <b>' + a.mark + '</b></p></div>' + (differ.length ? '<ol class="cmp">' + differ.map(row).join('') + '</ol>' : '') + '<details' + (differ.length ? '' : ' open') + '><summary>' + (differ.length ? 'Where we agree' : 'Point by point') + ' <small>' + same.length + ' points</small></summary><ol class="cmp">' + same.map(row).join('') + '</ol></details>']],
-        b('next', next ? 'Next answer' : 'See the perfect answer', 'main'), 'cmpv');
-      on('next', function () { next ? to('mark', S.n + 1) : to('perfect'); });
+        next ? b('next', 'Next answer', 'main') : (left ? b('more', 'Mark another answer (' + left + ' left)') : '') + b('next', 'Improve my draft', 'main'), 'cmpv');
+      on('more', function () { to('mark', S.n + 1); }); on('next', function () { next ? to('mark', S.n + 1) : to('perfect'); });
     },
     perfect: function () {
       var R = (window.COSMOS_REPEATS || []).filter(function (r) { return r.parts && r.parts[Q.id]; });
       two([['a', 'Perfect answer', '<h2>The perfect answer</h2>' + best()], ['m', 'What earns marks', '<h2>What the examiners said</h2><p>' + rich(Q.er) + '</p>' + R.map(function (r) {
-        return '<h2 class="ag">Words that keep earning marks</h2><p>' + rich(r.q) + ' has been asked ' + Object.keys(r.parts).length + ' times.</p><ul class="rep">' + r.rows.map(function (x) { return '<li><span>' + rich(x.t) + '</span><b>' + x.n + ' of ' + x.of + '</b></li>'; }).join('') + '</ul>'; }).join('')]], b('next', 'Improve my answer', 'main'));
+        return '<h2 class="ag">Words that keep earning marks</h2><p>' + rich(r.q) + ' has been asked ' + Object.keys(r.parts).length + ' times.</p><ul class="rep">' + r.rows.map(function (x) { return '<li><span>' + rich(x.t) + '</span><b>' + x.n + ' of ' + x.of + '</b></li>'; }).join('') + '</ul>'; }).join('')]], b('next', 'Edit my draft', 'main'));
       on('next', function () { to('improve'); });
     },
-    improve: function () { sheet('now', 'Improve your answer', 'Mark it', function () { to('final'); }); },
+    improve: function () { sheet('now', 'Improve your draft', 'Save final answer', function () { to('final'); }); },
     final: function () {
       if (S.paper && pane === 'a') pane = 'p';
-      two([['a', 'Your answer', '<h2>Your answer</h2>' + (S.paper ? '<p class="onp">On paper</p>' : '<div class="ans">' + own(S.now) + '</div>')], ['p', 'Perfect answer', best()], ['q', 'Question', question()], ['m', 'Mark scheme', scheme('me')]], '<b class="score" id="sc"></b>' + b('open', 'Mark it', 'done') + b('done', 'Done', 'done'));
+      two([['a', 'Final answer', '<h2>Your final answer</h2>' + (S.paper ? '<p class="onp">On paper</p>' : '<div class="ans">' + own(S.now) + '</div>')], ['p', 'Perfect answer', best()], ['q', 'Question', question()], ['m', 'Mark scheme', scheme('me')]], '<b class="score" id="sc"></b>' + b('open', 'Mark it', 'done') + b('done', 'Done', 'done'));
       marking('me'); on('done', function () { var g = total(ticks('me')), t = Date.now(), rows = load('lk-skills-results', []), row = { star: 'K12', kind: 'Long answer', part: Q.id, got: g, of: Q.of, auto: false, t: t, date: new Date(t + 8 * 3600000).toISOString().slice(0, 10) };
         if (WHO) row.who = WHO; rows.push(row); try { localStorage.setItem('lk-skills-results', JSON.stringify(rows)); } catch (e) {}
         S.past.push({ got: g, of: Q.of, t: t }); to('result'); });
     },
     result: function () {
       var t = ticks('me'), miss = NOS.filter(function (n) { return t.indexOf(n) < 0; }), r = S.past[S.past.length - 1];
-      one('<div class="res"><h2>' + r.got + ' out of ' + r.of + '</h2>' + (S.paper ? '' : '<div class="vs"><section><h3>First answer</h3><div class="ans">' + own(S.first) + '</div></section><section><h3>Final answer' + (S.now.trim() !== S.first.trim() ? ' <small><ins>added words</ins></small>' : '') + '</h3><div class="ans"><div class="own">' + added(S.first.trim(), S.now.trim()) + '</div></div></section></div>') +
+      one('<div class="res"><h2>' + r.got + ' out of ' + r.of + '</h2>' + (S.paper ? '' : '<div class="vs"><section><h3>First draft</h3><div class="ans">' + own(S.first) + '</div></section><section><h3>Final answer' + (S.now.trim() !== S.first.trim() ? ' <small><ins>added words</ins></small>' : '') + '</h3><div class="ans"><div class="own">' + added(S.first.trim(), S.now.trim()) + '</div></div></section></div>') +
         (r.got < r.of ? '<h3>' + (Q.caps.length > 1 || r.of - r.got >= miss.length ? 'Points you didn’t make' : (r.of - r.got > 1 ? 'Any ' + NUM[r.of - r.got] + ' of these would make it ' : 'Any one of these would make it ') + r.of) + '</h3><ol class="miss">' + miss.map(function (n) { return '<li><b class="nn">' + n + '</b><span>' + Q.perfect.filter(function (p) { return p[1].indexOf(n) >= 0; }).map(function (p) { return rich(p[0]); }).join(' ') + '</span></li>'; }).join('') + '</ol>' : '') + '</div>', b('again', 'Do it again') + '<a class="btn main" href="' + document.getElementById('back').href + '">Finish</a>');
       on('again', function () { S = fresh(S.past); to('start'); });
     }
@@ -177,6 +185,9 @@
     }
     return h + (on ? '</ins>' : '');
   }
+  function walkTo(w) { S.w = w; to('walk'); }
+  var PAIRS = (function () { var L = [], i; if (NOS.length % 2) L.push(NOS.slice(0, 1)); for (i = NOS.length % 2; i < NOS.length; i += 2) L.push(NOS.slice(i, i + 2)); return L; })();
+  function walkedBefore() { var x = load(KEY, {}); return S.past.length > 0 || Object.keys(x).some(function (k) { return k !== ID && x[k].past && x[k].past.length; }); }
   function best() { return '<ul class="best">' + Q.perfect.map(function (p) { return '<li>' + rich(p[0]).replace(/\S+$/, function (w) { return '<span class="nw">' + w + p[1].map(function (n) { return '<span class="no y">' + n + TICK + '</span>'; }).join('') + '</span>'; }) + '</li>'; }).join('') + '</ul>'; }
   function notes(foot, wrote) {
     var h = '<h2>Notes</h2>' + NOTES.notes.map(function (n) { return '<p>' + n.html + '</p>'; }).join('') + NOTES.formulas.map(function (f) { return '<p class="eq"><b>' + f.eq + '</b> <span>' + (f.where || '') + '</span></p>'; }).join(''),
@@ -185,10 +196,14 @@
   }
   function sheet(k, title, next, go) {   // the question on the left, somewhere to write on the right
     var first = k === 'first';
-    two([['a', 'Question', question()], ['m', 'Answer', '<div class="ph"><h2>' + title + '</h2>' + (first ? '<div class="seg w" role="group" aria-label="Where to write"><button id="here" aria-pressed="' + !S.paper + '">Write here</button><button id="pap" aria-pressed="' + S.paper + '">On paper</button></div>' : '') + '</div>' + (S.paper ? '<p class="onp">' + (first ? 'Write your answer on paper.' : 'Add to your answer on paper.') + '</p>' : '<textarea id="tx" aria-label="' + title + '">' + esc(S[k]) + '</textarea>')]], b('go', next, 'main'), 'write');
-    var t = $('#tx'), g = $('#go'), set = function () { g.disabled = !S.paper && !S[k].trim(); }; set();
+    two([['a', 'Question', question()], ['m', 'Answer', '<div class="ph"><h2>' + title + '</h2>' + (first ? '<div class="seg w" role="group" aria-label="Where to write"><button id="here" aria-pressed="' + !S.paper + '">Write here</button><button id="pap" aria-pressed="' + S.paper + '">On paper</button></div>' : '') + (S.paper ? '' : '<button class="btn clr" id="clr">Clear all</button>') + '</div>' + (S.paper ? '<p class="onp">' + (first ? 'Write your first draft on paper.' : 'Improve your draft on paper.') + '</p>' : '<textarea id="tx" aria-label="' + title + '">' + esc(S[k]) + '</textarea>')]], b('go', next, 'main'), 'write');
+    var t = $('#tx'), g = $('#go'), c = $('#clr'), was = null, set = function () { g.disabled = !S.paper && !S[k].trim(); if (c) { c.textContent = was == null ? 'Clear all' : 'Undo'; c.style.visibility = was == null && !S[k] ? 'hidden' : ''; } }; set();
     var grow = function () { if (innerWidth <= 800) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 6 + 'px'; } };
-    if (t) { t.oninput = function () { S[k] = t.value; save(); set(); grow(); }; grow(); }
+    if (t) { t.oninput = function () { was = null; S[k] = t.value; save(); set(); grow(); }; grow();
+      var at = 0; c.onclick = function () {   // as if typed, so that Ctrl+Z still brings the words back later; a double-click counts once
+        if (Date.now() - at < 400) return; at = Date.now(); var old = was, had = S[k], next = old == null ? '' : old; t.focus(); t.select();
+        try { document.execCommand(next ? 'insertText' : 'delete', false, next); } catch (e) {} if (t.value !== next) t.value = next;
+        was = old == null ? had : null; S[k] = next; save(); set(); grow(); }; }
     on('go', go); on('here', function () { S.paper = false; save(); draw(); }); on('pap', function () { S.paper = true; save(); draw(); });
   }
   function marking(k) {
@@ -198,13 +213,42 @@
       var x = e.target.closest('[data-n]'); if (!x) return; var n = +x.dataset.n, t = ticks(k), i = t.indexOf(n); i < 0 ? t.push(n) : t.splice(i, 1);
       $('.tick[data-n="' + n + '"]').setAttribute('aria-pressed', i < 0); save(); sum();
     };
-    $('#key').onclick = function () { keyOpen = !keyOpen; this.setAttribute('aria-expanded', keyOpen); $('.keybox').hidden = !keyOpen; };
+    keyToggle();
   }
+  function keyToggle() { $('#key').onclick = function () { keyOpen = !keyOpen; this.setAttribute('aria-expanded', keyOpen); $('.keybox').hidden = !keyOpen; }; }
   main.addEventListener('click', function (e) { if (Date.now() - since < 400) { e.stopPropagation(); e.preventDefault(); } }, true);   // a double-click never skips a step
   main.addEventListener('click', function (e) { var p = e.target.closest('[data-p]'); if (p) { pane = p.dataset.p; show(); } });
+  /* ---- leaving part-way (John, 29 Dec): it never counts as completed, because only the final mark saves a row ---- */
+  function id(x) { return document.getElementById(x); }
+  function begun() { return S.first.trim() || S.blurt.trim() || S.paper || ['start', 'revise', 'recall', 'check', 'write', 'result'].indexOf(S.step) < 0; }
+  function ask(title, text, stay, act, f) {   // the site's pop-up: Esc or a click outside keeps things as they are
+    var m = document.createElement('div'), from = document.activeElement; m.className = 'modal open lv';
+    m.innerHTML = '<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="lvT"><div class="mbody"><h2 id="lvT">' + title + '</h2>' + text.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div><div class="mfoot">' + b('act', act) + b('stay', stay, 'main') + '</div></div>';
+    document.body.appendChild(m);
+    var end = function () { m.remove(); document.removeEventListener('keydown', key); if (from && from.focus) from.focus(); };
+    var key = function (e) { if (e.key === 'Escape') end(); if (e.key === 'Tab') { e.preventDefault(); id(document.activeElement.id === 'stay' ? 'act' : 'stay').focus(); } };
+    var t0 = Date.now(); document.addEventListener('keydown', key); m.onclick = function (e) { if (e.target === m && Date.now() - t0 > 400) end(); };
+    on('stay', end); on('act', function () { end(); f(); }); id('stay').focus();
+  }
+  function leave() {
+    var kept = S.first.trim() && !S.paper ? ['Your draft is saved, so you can carry on later.'] : begun() ? ['Your place is saved, so you can carry on later.'] : [];
+    ask('Leave this activity?', ['It won’t count as completed.'].concat(kept), 'Keep going', 'Leave', function () {
+      if (S.step === 'compare' && S.n + 1 < MUST) { S.n++; S.step = 'mark'; save(); }
+      var here = false; try { here = document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1; } catch (e) {}
+      if (here) history.back(); else location.href = id('back').href;
+    });
+  }
+  function resume() {   // coming back to one that isn't finished
+    V.start(); if ($('.st dl')) $('.st dl').remove();
+    var at = { walk: 1, mark: 2, compare: 2, perfect: 3, improve: 3, final: 4 }[S.step] || 0;
+    all('.st .steps li').forEach(function (li, i) { if (i < at) { li.className = 'past'; li.querySelector('i').innerHTML = TICK; } if (i === at) { li.className = 'now'; li.setAttribute('aria-current', 'step'); } });
+    $('.acts').innerHTML = b('carry', 'Carry on', 'main') + b('anew', 'Start again');
+    on('carry', function () { if (S.step === 'improve' && !S.now.trim()) S.now = S.first; since = Date.now(); draw(); }); on('leave', leave);
+    on('anew', function () { ask('Start again?', [S.first.trim() && !S.paper ? 'Your draft will be deleted.' : 'You will go back to the beginning.'], 'Keep it', 'Start again', function () { S = fresh(S.past); to('start'); }); });
+  }
   function draw() {
     (V[S.step] || V.start)(); on('prev', BACK[S.step]);
-    on('stop', function () { if (S.step === 'compare') { S.step = S.n + 1 < Q.answers.length ? (S.n++, 'mark') : 'perfect'; save(); } location.href = document.getElementById('back').href; });
+    on('leave', leave);
   }
-  draw();
+  if (begun() && S.step !== 'result') resume(); else draw();
 })();

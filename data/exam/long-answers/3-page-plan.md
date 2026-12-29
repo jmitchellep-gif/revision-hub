@@ -2,6 +2,15 @@
 
 29 Dec 2026. The transformer question is built and waiting for John to try it; nothing links to it yet. Agreed with the other threads: the saved row (docs/hub.md, "Long-answer practice"), the K12 button, and the shared parts. Changed while building: the key to the mark scheme is its own short step the first time only, "Stop for now" is on every step, and "Where we agree" starts closed. John's flow (28 Dec) is settled. The rest is our proposal.
 
+**Changed after John tried it (29 Dec).** This replaces steps 3 to 10 in the table below where they differ:
+
+1. "Write your first draft", then "Save first draft".
+2. A walk through this question's mark scheme, one or two points at a time, each with our short line (WALK> in the source file). "Skip to marking" appears once they have finished one before.
+3. Two answers to mark, then a choice: "Improve my draft" or "Mark another answer". The number is `FIRST` in `long-answer.js`; the order is `order=` on the SITE> line (B, D, then A, C here).
+4. The perfect answer, "Improve your draft", "Save final answer", then the final mark.
+5. "Leave" on every step until the final mark: it says it won't count as completed, and coming back offers "Carry on" or "Start again". Only the final mark saves a row.
+6. "Clear all", with "Undo", on both writing boxes.
+
 ## Where it is
 
 - Address: `mockups/lightkeeper/skills/long-answer.html`, inside the one menu like the other skills pages. No hash is the list. `#2P-2311-Q4b` is one question.

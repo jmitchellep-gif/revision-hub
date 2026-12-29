@@ -1468,7 +1468,13 @@
     "Carina Dwarf",
     "NGC 1300",
     "NGC 4565",
-    "NGC 224"
+    "NGC 224",
+    "M51",
+    "M101",
+    "Messier 51",
+    "Messier 101",
+    "M104",
+    "Messier 104"
    ],
    "reject": [
     "milky way",
@@ -1496,7 +1502,9 @@
     "leo",
     "dwarf galaxy",
     "fornax",
-    "draco"
+    "draco",
+    "ngc",
+    "ngc 1976"
    ],
    "tests": {
     "right": [
@@ -1520,7 +1528,13 @@
      "Large Magellanic Cloud galaxy",
      "Leo I",
      "the Fornax Dwarf galaxy",
-     "NGC 1300"
+     "NGC 1300",
+     "M51",
+     "M101",
+     "Messier 51",
+     "Messier 101",
+     "M104",
+     "Messier 104"
     ],
     "wrong": [
      "Milky Way",
@@ -1535,7 +1549,9 @@
      "Sagittarius",
      "Canis Major",
      "Leo",
-     "dwarf galaxy"
+     "dwarf galaxy",
+     "ngc",
+     "ngc 1976"
     ]
    },
    "feedback": "The universe contains billions of galaxies. Andromeda is the nearest large galaxy to the Milky Way. Triangulum and the Magellanic Clouds are other nearby galaxies.",
@@ -1636,7 +1652,13 @@
      "dwarf"
     ],
     [
-     "ngc"
+     "m51"
+    ],
+    [
+     "m101"
+    ],
+    [
+     "m104"
     ]
    ],
    "reject_words": [
@@ -5661,7 +5683,9 @@
     "it is larger so g is smaller",
     "it is bigger so g is smaller",
     "larger so g is smaller",
-    "bigger so g is smaller"
+    "bigger so g is smaller",
+    "its mass is higher but its radius is larger",
+    "its mass is bigger but its radius is larger"
    ],
    "reject": [
     "further from jupiter",
@@ -5694,7 +5718,10 @@
     "its mass is bigger",
     "it is more massive",
     "it is heavier",
-    "it is denser"
+    "it is denser",
+    "it has a larger mass and a smaller radius",
+    "larger mass and smaller radius",
+    "more mass and a smaller radius"
    ],
    "tests": {
     "right": [
@@ -5719,7 +5746,9 @@
      "less dense so mass is spread out",
      "it has a bigger radius, so g is smaller",
      "it is less dense so its mass is spread out",
-     "its radius is larger"
+     "its radius is larger",
+     "its mass is higher but its radius is larger",
+     "its mass is bigger but its radius is larger"
     ],
     "wrong": [
      "further from Jupiter",
@@ -5740,7 +5769,10 @@
      "it has less mass",
      "larger mass",
      "it is denser",
-     "it orbits further from Jupiter so g is smaller"
+     "it orbits further from Jupiter so g is smaller",
+     "it has a larger mass and a smaller radius",
+     "larger mass and smaller radius",
+     "more mass and a smaller radius"
     ]
    },
    "feedback": "g at a surface depends on the body's own mass and on how far the surface is from its centre. {X} has more mass, but a much larger radius (it is less dense), so its surface is further from its centre and g there is smaller.",
@@ -7070,7 +7102,9 @@
      "not gravity",
      "the gravitational field strength of the earth",
      "mass",
-     "magnetic force"
+     "magnetic force",
+     "acceleration due to gravity",
+     "the suns gravity"
     ]
    },
    "feedback": "The Earth's gravitational force on the Moon keeps it in orbit. The same kind of force keeps planets, comets and artificial satellites in their orbits.",
@@ -7146,7 +7180,10 @@
     "magnetic",
     "not",
     "store",
-    "gpe"
+    "gpe",
+    "acceleration",
+    "sun",
+    "suns"
    ],
    "use": [
     "check",
@@ -7757,7 +7794,9 @@
      "meteor",
      "Halley's comet",
      "rocket",
-     "Titan"
+     "Titan",
+     "a moon of neptune",
+     "uranuss moon"
     ]
    },
    "feedback": "The Moon (a natural satellite) and artificial satellites such as the ISS orbit the Earth. Comets and planets orbit the Sun.",
@@ -7830,7 +7869,14 @@
     "mars",
     "comet",
     "asteroid",
-    "sun"
+    "sun",
+    "neptune",
+    "uranus",
+    "uranuss",
+    "mercury",
+    "venus",
+    "pluto",
+    "neptunes"
    ],
    "model": "the Moon",
    "use": [
@@ -9522,7 +9568,7 @@
     {
      "t": "It orbits the Earth as well as the Sun.",
      "ok": false,
-     "why": "Comets orbit the Sun only. Its long, very elliptical path takes it far beyond the planets."
+     "why": "Comets orbit the Sun only. Its long, very elliptical path takes it out beyond the orbit of Neptune."
     },
     {
      "t": "The Sun's pull on it is always stronger.",
@@ -16256,7 +16302,7 @@
      {
       "t": "r = 2 × π × 5730 ÷ 7590",
       "ok": false,
-      "why": "That is upside down: divide 7590 × 5730 by 2 × π."
+      "why": "That divides by 7590 instead of multiplying by it, and multiplies by 2 × π instead of dividing: r = 7590 × 5730 ÷ (2 × π)."
      }
     ]
    },
@@ -16975,7 +17021,10 @@
     "blue stars",
     "green",
     "yellow white",
-    "orange yellow"
+    "orange yellow",
+    "yellow orange",
+    "yellowy orange",
+    "yellow or orange"
    ],
    "tests": {
     "right": [
@@ -16995,7 +17044,10 @@
      "green",
      "white stars",
      "not yellow",
-     "yellow white"
+     "yellow white",
+     "yellow orange",
+     "yellowy orange",
+     "yellow or orange"
     ]
    },
    "feedback": "From coolest to hottest: red, orange, yellow, white, blue. The class next hotter than orange is yellow, the Sun's class.",
@@ -17481,7 +17533,9 @@
     "orange star",
     "orange class",
     "the orange class",
-    "orangey"
+    "orangey",
+    "orange colour",
+    "orange colour class"
    ],
    "reject": [
     "red",
@@ -17495,7 +17549,9 @@
     "right": [
      "orange",
      "Orange.",
-     "ornge"
+     "ornge",
+     "orange colour",
+     "orange colour class"
     ],
     "wrong": [
      "red",
@@ -17757,7 +17813,9 @@
      "its size",
      "light",
      "not temperature",
-     "density"
+     "density",
+     "temperature and brightness",
+     "temperature and age"
     ]
    },
    "feedback": "Colour is related to surface temperature. The hotter the surface, the further the colour is from red towards blue.",
@@ -17807,7 +17865,11 @@
     "not",
     "mass",
     "size",
-    "distance"
+    "distance",
+    "brightness",
+    "luminosity",
+    "age",
+    "composition"
    ],
    "use": [
     "check",
@@ -18152,7 +18214,7 @@
      {
       "t": "Bigger stars have hotter surfaces.",
       "ok": false,
-      "why": "Size doesn't decide surface temperature. Colour does, and red is the coolest colour.",
+      "why": "Size doesn't decide surface temperature. The colour shows the temperature, and red is the coolest colour.",
       "sup": "{r}"
      },
      {
@@ -18245,7 +18307,7 @@
      {
       "t": "It is much bigger, so its surface must be hotter.",
       "ok": false,
-      "why": "Size doesn't decide surface temperature. Colour does: red is the coolest.",
+      "why": "Size doesn't decide surface temperature. The colour shows the temperature: red is the coolest.",
       "sup": "The red giant"
      },
      {
@@ -18507,7 +18569,9 @@
     "it isnt as hot as other stars",
     "it is cool not hot",
     "cool not hot",
-    "it is cooler not hotter"
+    "it is cooler not hotter",
+    "less hot than the sun",
+    "it is less hot than the sun"
    ],
    "reject": [
     "hot",
@@ -18527,7 +18591,12 @@
     "it is close",
     "not cool",
     "it is bright",
-    "it is a giant"
+    "it is a giant",
+    "it is not cold",
+    "not cool at all",
+    "not cold",
+    "it is not cool",
+    "it is not cool at all"
    ],
    "tests": {
     "right": [
@@ -18558,7 +18627,10 @@
      "it's not as hot as blue stars",
      "its surface is cooler than hotter stars",
      "not as hot as white stars",
-     "it is not so hot"
+     "it is not so hot",
+     "less hot than the sun",
+     "it is less hot than the sun",
+     "less hot than other stars"
     ],
     "wrong": [
      "hot",
@@ -18575,7 +18647,12 @@
      "it is bright",
      "it is hotter than the Sun",
      "it is a giant",
-     "it is very hot so it glows red"
+     "it is very hot so it glows red",
+     "it is not cold",
+     "not cool at all",
+     "not cold",
+     "it is not cool",
+     "it is not cool at all"
     ]
    },
    "feedback": "Red is the colour of the coolest stars, so a red star has a cool surface compared with other stars. Blue stars are the hottest.",
@@ -19136,7 +19213,7 @@
      ]
     }
    ],
-   "feedback": "Blue stars are the hottest, at about 10 000 K to over 20 000 K; red stars are the coolest, below about 4000 K. The yellow Sun is in between at about 5800 K.",
+   "feedback": "Blue stars are the hottest, well above the 10 000 K of white stars; red stars are the coolest, below about 3700 K. The yellow Sun is in between at about 5800 K.",
    "key_terms": [
     "surface temperature",
     "colour",
@@ -19774,7 +19851,10 @@
     "a red giant star",
     "giant red star",
     "red giant phase",
-    "red giant stage"
+    "red giant stage",
+    "it will become a red giant",
+    "it becomes a red giant",
+    "it will turn into a red giant"
    ],
    "reject": [
     "red supergiant",
@@ -19801,7 +19881,10 @@
      "red gient",
      "Red Giant star",
      "red-giant",
-     "red giant stage"
+     "red giant stage",
+     "it will become a red giant",
+     "it becomes a red giant",
+     "it will turn into a red giant"
     ],
     "wrong": [
      "red supergiant",
@@ -20423,7 +20506,9 @@
     "stellar nebula",
     "nebular cloud",
     "a stellar nebula",
-    "nebula cloud"
+    "nebula cloud",
+    "it is called a nebula",
+    "its called a nebula"
    ],
    "reject": [
     "galaxy",
@@ -20454,7 +20539,9 @@
      "a nebula",
      "stellar nebula",
      "nebulas",
-     "nebla"
+     "nebla",
+     "it is called a nebula",
+     "its called a nebula"
     ],
     "wrong": [
      "galaxy",
@@ -21768,7 +21855,9 @@
      "not mass",
      "its weight",
      "hydrogen",
-     "fuel"
+     "fuel",
+     "mass and temperature",
+     "mass and age"
     ]
    },
    "feedback": "Mass decides how a star ends. A star with about the Sun's mass ends as a white dwarf; a star with a much larger mass than the Sun ends in a supernova. Giving 'size' instead of mass is the most common exam mistake.",
@@ -21817,7 +21906,12 @@
     "big",
     "bigger",
     "number",
-    "atomic"
+    "atomic",
+    "temperature",
+    "age",
+    "colour",
+    "brightness",
+    "luminosity"
    ],
    "use": [
     "check",
@@ -22165,7 +22259,10 @@
     "red supergiant star",
     "super giant",
     "a supergiant",
-    "red supergiant stage"
+    "red supergiant stage",
+    "it becomes a red supergiant",
+    "it will become a red supergiant",
+    "it turns into a red supergiant"
    ],
    "reject": [
     "red giant",
@@ -22189,7 +22286,10 @@
      "super red giant",
      "a red supergiant",
      "red supergiant star",
-     "red-supergiant"
+     "red-supergiant",
+     "it becomes a red supergiant",
+     "it will become a red supergiant",
+     "it turns into a red supergiant"
     ],
     "wrong": [
      "red giant",
@@ -25835,7 +25935,14 @@
     "the wavelength gets shorter",
     "shorter wavelength",
     "blueshift",
-    "blue-shift"
+    "blue-shift",
+    "it decreases and the frequency increases",
+    "shorter, so the frequency increases",
+    "shorter so the frequency increases",
+    "it goes down",
+    "lower",
+    "it gets lower",
+    "it is lower"
    ],
    "reject": [
     "longer",
@@ -25869,7 +25976,14 @@
      "the wavelength decreases",
      "shorter wavelength",
      "it is reduced",
-     "decreases (blue-shift)"
+     "decreases (blue-shift)",
+     "it decreases and the frequency increases",
+     "shorter, so the frequency increases",
+     "shorter so the frequency increases",
+     "it goes down",
+     "lower",
+     "it gets lower",
+     "it is lower"
     ],
     "wrong": [
      "longer",
@@ -25882,7 +25996,9 @@
      "stretched",
      "it gets longer",
      "not shorter",
-     "longer, red shift"
+     "longer, red shift",
+     "it doesnt get shorter",
+     "it does not get shorter"
     ]
    },
    "feedback": "A source moving towards us squashes its waves together, so we detect a shorter wavelength (and a higher frequency). For light this is blue-shift.",
@@ -25947,6 +26063,13 @@
     ],
     [
      "shortened"
+    ],
+    [
+     "goes",
+     "down"
+    ],
+    [
+     "lower"
     ]
    ],
    "reject_words": [
@@ -25958,7 +26081,9 @@
     "same",
     "stretched",
     "bigger",
-    "larger"
+    "larger",
+    "doesnt",
+    "dont"
    ],
    "model": "It gets shorter",
    "use": [
@@ -26507,7 +26632,9 @@
     "wavelength",
     "wavelengths",
     "wave length",
-    "wave-length"
+    "wave-length",
+    "observed wavelength",
+    "the observed wavelength"
    ],
    "reject": [
     "frequency",
@@ -26522,7 +26649,9 @@
      "wavelength",
      "Wavelength.",
      "wavelenght",
-     "wave length"
+     "wave length",
+     "observed wavelength",
+     "the observed wavelength"
     ],
     "wrong": [
      "frequency",
@@ -28711,7 +28840,9 @@
      "older",
      "not faster",
      "moving away slower",
-     "moving towards us faster"
+     "moving towards us faster",
+     "it is getting closer faster",
+     "it is approaching faster"
     ]
    },
    "feedback": "A larger red-shift means a galaxy is moving away faster. More distant galaxies show larger red-shifts, so they are moving away from us faster.",
@@ -28814,7 +28945,10 @@
     "towards",
     "same",
     "less",
-    "lower"
+    "lower",
+    "closer",
+    "approaching",
+    "nearer"
    ],
    "model": "It is moving away faster",
    "use": [
@@ -29188,7 +29322,11 @@
     "its not as hot now",
     "it isnt as hot",
     "isnt as hot",
-    "not as hot now"
+    "not as hot now",
+    "it has been cooling",
+    "it is falling",
+    "decreasing",
+    "it has been decreasing"
    ],
    "reject": [
     "increased",
@@ -29225,7 +29363,11 @@
      "it is not as hot",
      "it's not as hot now",
      "it isn't as hot",
-     "not as hot as it was"
+     "not as hot as it was",
+     "it has been cooling",
+     "it is falling",
+     "decreasing",
+     "it has been decreasing"
     ],
     "wrong": [
      "increased",
@@ -29312,6 +29454,15 @@
     [
      "less",
      "hot"
+    ],
+    [
+     "cooling"
+    ],
+    [
+     "falling"
+    ],
+    [
+     "decreasing"
     ]
    ],
    "reject_words": [
@@ -29772,7 +29923,11 @@
     "lower density",
     "got less dense",
     "become less dense",
-    "much less dense"
+    "much less dense",
+    "not as dense",
+    "it is not as dense",
+    "it has been decreasing",
+    "decreasing"
    ],
    "reject": [
     "increased",
@@ -29799,7 +29954,11 @@
      "gone down",
      "fallen",
      "lower density",
-     "it has got less dense as it expanded"
+     "it has got less dense as it expanded",
+     "not as dense",
+     "it is not as dense",
+     "it has been decreasing",
+     "decreasing"
     ],
     "wrong": [
      "increased",
@@ -29865,6 +30024,9 @@
     ],
     [
      "reduced"
+    ],
+    [
+     "decreasing"
     ]
    ],
    "reject_words": [
@@ -31131,7 +31293,8 @@
    "accept": [
     "background",
     "back ground",
-    "back-ground"
+    "back-ground",
+    "background radiation"
    ],
    "reject": [
     "bang",
@@ -31145,7 +31308,8 @@
     "right": [
      "background",
      "Background.",
-     "backround"
+     "backround",
+     "background radiation"
     ],
     "wrong": [
      "bang",
@@ -31347,7 +31511,9 @@
     "moving apart from each other",
     "receding from each other",
     "diverging",
-    "they are diverging"
+    "they are diverging",
+    "moving away from each other, not just from us",
+    "moving away from each other not just from us"
    ],
    "reject": [
     "moving away from us",
@@ -31383,7 +31549,9 @@
      "moving away from all other galaxies",
      "they are receding from one another",
      "receding from each other",
-     "each galaxy is moving away from the other galaxies"
+     "each galaxy is moving away from the other galaxies",
+     "moving away from each other, not just from us",
+     "moving away from each other not just from us"
     ],
     "wrong": [
      "moving away from us",
@@ -31913,7 +32081,10 @@
     "expanding",
     "bigger than today",
     "further",
-    "more"
+    "more",
+    "the galaxies were smaller",
+    "galaxies were smaller",
+    "the galaxies themselves were smaller"
    ],
    "tests": {
     "right": [
@@ -31943,7 +32114,10 @@
      "moving apart",
      "not smaller",
      "longer",
-     "more"
+     "more",
+     "the galaxies were smaller",
+     "galaxies were smaller",
+     "the galaxies themselves were smaller"
     ]
    },
    "feedback": "Galaxies are moving apart now, so the distances between them are growing. Run time backwards and the distances shrink: long ago galaxies were much closer together, and before that everything was at a single point.",

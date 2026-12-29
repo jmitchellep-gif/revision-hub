@@ -4943,7 +4943,11 @@
     "molecules",
     "atoms",
     "matter particles",
-    "matter (particles)"
+    "matter (particles)",
+    "matter, only energy",
+    "matter not energy",
+    "they transfer energy not matter",
+    "matter, only energy and information"
    ],
    "reject": [
     "energy",
@@ -4959,7 +4963,12 @@
     "data",
     "vibrations",
     "speed",
-    "air"
+    "air",
+    "energy and matter",
+    "information and matter",
+    "matter and energy",
+    "matter and information",
+    "energy, information and matter"
    ],
    "tests": {
     "right": [
@@ -4976,7 +4985,11 @@
      "the material it travels through",
      "they don't transfer any matter",
      "they dont transfer matter, only energy",
-     "matter, they only transfer energy"
+     "matter, they only transfer energy",
+     "matter, only energy",
+     "matter not energy",
+     "they transfer energy not matter",
+     "matter, only energy and information"
     ],
     "wrong": [
      "energy",
@@ -4988,7 +5001,12 @@
      "energy and information",
      "charge",
      "speed",
-     "electricity"
+     "electricity",
+     "energy and matter",
+     "information and matter",
+     "matter and energy",
+     "matter and information",
+     "energy, information and matter"
     ]
    },
    "feedback": "Waves transfer energy and information without transferring matter. The particles of the material vibrate in about the same place and pass the energy on.",
@@ -11971,7 +11989,9 @@
      "how fast the boat bobs",
      "how fast it vibrates",
      "frequency not speed",
-     "speed of the boat"
+     "speed of the boat",
+     "speed and time period",
+     "speed and pitch"
     ]
    },
    "feedback": "Wave speed depends on the water, not on the source, so it is the same in front and behind. In front the wavelength is shorter and the frequency higher; behind, the opposite.",
@@ -12031,7 +12051,9 @@
     "vibrates",
     "vibrating",
     "oscillates",
-    "boat"
+    "boat",
+    "period",
+    "pitch"
    ],
    "use": [
     "check",
@@ -12762,7 +12784,9 @@
      "the wavelength stays the same",
      "direction",
      "frequency changes",
-     "the number of waves per second decreases"
+     "the number of waves per second decreases",
+     "frequency and velocity",
+     "frequency and direction"
     ]
    },
    "feedback": "The source sets the frequency, so it doesn't change when the waves slow down. With the speed lower and the frequency the same, v = f × λ means the wavelength is shorter.",
@@ -12818,7 +12842,9 @@
     "speed",
     "amplitude",
     "shorter",
-    "longer"
+    "longer",
+    "velocity",
+    "direction"
    ],
    "use": [
     "check",
@@ -17048,7 +17074,12 @@
     "x-radiation",
     "x ray radiation",
     "x rays radiation",
-    "x ray waves"
+    "x ray waves",
+    "dental x-rays",
+    "dental x rays",
+    "dental x-ray",
+    "x-ray",
+    "x rays"
    ],
    "reject": [
     "gamma",
@@ -17068,7 +17099,11 @@
      "xrays",
      "X ray",
      "x-raes",
-     "X-rays radiation"
+     "X-rays radiation",
+     "dental x-rays",
+     "dental x rays",
+     "dental x-ray",
+     "x rays"
     ],
     "wrong": [
      "gamma rays",
@@ -17803,7 +17838,9 @@
     "heats tissue under the skin",
     "heats tissue below the skin",
     "heats tissue beneath the skin",
-    "heats the body under the skin"
+    "heats the body under the skin",
+    "raises the temperature of internal organs",
+    "raises the temperature of body tissue"
    ],
    "reject": [
     "burns",
@@ -17836,7 +17873,9 @@
      "heating of tissues",
      "overheating of organs",
      "they overheat your insides",
-     "internal overheating of body tissue"
+     "internal overheating of body tissue",
+     "raises the temperature of internal organs",
+     "raises the temperature of body tissue"
     ],
     "wrong": [
      "they burn your skin",
@@ -18473,6 +18512,18 @@
      "overheated",
      "water",
      "body"
+    ],
+    [
+     "temperature",
+     "internal"
+    ],
+    [
+     "temperature",
+     "organs"
+    ],
+    [
+     "temperature",
+     "tissue"
     ]
    ],
    "reject_words": [
@@ -19083,7 +19134,10 @@
     "no sunbathing in strong sunshine",
     "no going out at midday",
     "no going out in the midday sun",
-    "no long periods in the sun"
+    "no long periods in the sun",
+    "dont go out without sunscreen",
+    "do not go out without sunscreen",
+    "never go out without sunscreen"
    ],
    "reject": [
     "sunbed",
@@ -19101,7 +19155,12 @@
     "dont use sun cream",
     "do not use sunscreen",
     "do not wear sunscreen",
-    "do not wear a hat"
+    "do not wear a hat",
+    "dont put on sunscreen",
+    "do not put on sunscreen",
+    "dont put on sun cream",
+    "dont put sunscreen on",
+    "dont apply sunscreen"
    ],
    "tests": {
     "right": [
@@ -19144,7 +19203,10 @@
      "dark glasses",
      "glasses that block ultraviolet",
      "minimise exposure",
-     "avoid sunbathing"
+     "avoid sunbathing",
+     "dont go out without sunscreen",
+     "do not go out without sunscreen",
+     "never go out without sunscreen"
     ],
     "wrong": [
      "use a sunbed",
@@ -19163,7 +19225,12 @@
      "spend more time in the sun",
      "go out at midday",
      "stay out in the sun all day",
-     "do not use sunscreen"
+     "do not use sunscreen",
+     "dont put on sunscreen",
+     "do not put on sunscreen",
+     "dont put on sun cream",
+     "dont put sunscreen on",
+     "dont apply sunscreen"
     ]
    },
    "feedback": "Ways to reduce ultraviolet exposure: sunscreen, clothing and hats, sunglasses that block ultraviolet, shade, and less time in strong sun.",
@@ -22463,7 +22530,10 @@
     "in the direction of travel",
     "in the direction of the wave",
     "vibrate in the direction the wave travels",
-    "in the direction of the wave travel"
+    "in the direction of the wave travel",
+    "parallel, not at 90 degrees",
+    "they are parallel, not at 90 degrees",
+    "parallel not at 90 degrees"
    ],
    "reject": [
     "perpendicular",
@@ -22502,7 +22572,10 @@
      "in the same direction, not at right angles",
      "they vibrate in the direction the wave is travelling",
      "back and forth along the direction the wave travels",
-     "in the direction of travel"
+     "in the direction of travel",
+     "parallel, not at 90 degrees",
+     "they are parallel, not at 90 degrees",
+     "parallel not at 90 degrees"
     ],
     "wrong": [
      "perpendicular",
@@ -25113,7 +25186,9 @@
     "change in y divided by change in x",
     "change in sin i ÷ change in sin r",
     "change in sin i over change in sin r",
-    "change in sin i divided by change in sin r"
+    "change in sin i divided by change in sin r",
+    "gradient, change in y over change in x",
+    "the gradient, change in y over change in x"
    ],
    "reject": [
     "y intercept",
@@ -25150,7 +25225,9 @@
      "rise over run",
      "change in y ÷ change in x",
      "change in y over change in x",
-     "rise ÷ run"
+     "rise ÷ run",
+     "gradient, change in y over change in x",
+     "the gradient, change in y over change in x"
     ],
     "wrong": [
      "intercept",
@@ -26962,7 +27039,9 @@
     "along the boundary between glass and air",
     "along the surface of the glass",
     "at 90 degrees to the normal",
-    "along the glass air boundary"
+    "along the glass air boundary",
+    "it travels along the boundary and is not reflected back",
+    "along the boundary, not reflected back"
    ],
    "reject": [
     "along the normal",
@@ -26982,7 +27061,11 @@
     "not along the surface",
     "it is not along the surface",
     "it doesn't go along the boundary",
-    "it doesnt go along the boundary"
+    "it doesnt go along the boundary",
+    "along the normal to the surface",
+    "along the normal to the boundary",
+    "along the normal of the surface",
+    "it goes along the normal to the surface"
    ],
    "tests": {
     "right": [
@@ -27006,7 +27089,9 @@
      "travels along the side",
      "along the side of the block",
      "parallel to the side",
-     "it goes along the boundary and does not leave the glass"
+     "it goes along the boundary and does not leave the glass",
+     "it travels along the boundary and is not reflected back",
+     "along the boundary, not reflected back"
     ],
     "wrong": [
      "along the normal",
@@ -27028,7 +27113,11 @@
      "it doesnt go along the boundary",
      "it does not travel along the boundary",
      "not along the surface",
-     "it is not along the surface"
+     "it is not along the surface",
+     "along the normal to the surface",
+     "along the normal to the boundary",
+     "along the normal of the surface",
+     "it goes along the normal to the surface"
     ]
    },
    "feedback": "At the critical angle the angle of refraction is 90°, so the refracted ray travels along the boundary between the glass and the air.",
@@ -32100,7 +32189,11 @@
     "mean of the speeds",
     "average of the speeds",
     "the mean of the five speeds",
-    "mean speed of the five runs"
+    "mean speed of the five runs",
+    "the average speed of sound",
+    "average speed of sound",
+    "the mean speed of sound",
+    "mean speed of sound"
    ],
    "tests": {
     "right": [
@@ -32137,7 +32230,11 @@
      "the average speed",
      "mean speed",
      "the mean speed of the five",
-     "the mean of the speeds"
+     "the mean of the speeds",
+     "the average speed of sound",
+     "average speed of sound",
+     "the mean speed of sound",
+     "mean speed of sound"
     ]
    },
    "feedback": "Repeat the timing and find the mean (leaving out any anomalous reading). The mean reduces the effect of random errors such as reaction time.",
@@ -38573,7 +38670,10 @@
     "how far it vibrates",
     "amplitude not frequency",
     "bigger vibrations",
-    "larger vibrations"
+    "larger vibrations",
+    "maximum displacement",
+    "the maximum displacement",
+    "its maximum displacement"
    ],
    "reject": [
     "frequency",
@@ -38597,7 +38697,10 @@
      "ampletude",
      "its amplitude",
      "the amplitude of the vibrations",
-     "how big the vibrations are"
+     "how big the vibrations are",
+     "maximum displacement",
+     "the maximum displacement",
+     "its maximum displacement"
     ],
     "wrong": [
      "frequency",

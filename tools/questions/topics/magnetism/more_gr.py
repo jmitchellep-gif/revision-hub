@@ -28,7 +28,7 @@ twotier("S47-33", "P6.8", 3, "A plotting compass is placed close to a single wir
 mcq("S47-34", "P6.8", 3, "A student measures the magnetic field at different distances from a long, straight wire, keeping the current the same. Doubling the distance should halve the field. "
     "Her results are: 1 cm, 60 µT; 2 cm, 30 µT; 3 cm, 20 µT; 4 cm, 18 µT; 5 cm, 12 µT; 6 cm, 10 µT. Which reading does not fit the pattern?",
     [o("The reading at 4 cm", True),
-     o("The reading at 2 cm", why="The field halves from 60 µT to 30 µT when the distance doubles from 1 cm to 2 cm. That fits: field × distance = 60 every time."),
+     o("The reading at 2 cm", why="The field halves from 60 µT to 30 µT when the distance doubles from 1 cm to 2 cm. That fits: field × distance = 60, as it is for the other readings that fit."),
      o("The reading at 3 cm", why="The drops get smaller further out, so a drop of only 10 µT is expected here. 20 µT × 3 cm = 60, the same as the others."),
      o("The reading at 6 cm", why="10 µT × 6 cm = 60, like the others. It is also half of 20 µT at 3 cm, as doubling the distance halves the field.")],
     "Field × distance is 60 for every reading except 4 cm (18 × 4 = 72). Doubling the distance from 2 cm to 4 cm should halve 30 µT to 15 µT.",

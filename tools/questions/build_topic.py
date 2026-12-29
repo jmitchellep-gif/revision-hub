@@ -32,7 +32,7 @@ extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), "topics", key, 
 if os.path.exists(extra):   # Physics-only stars not yet in stars.js (proposal awaiting John)
     stars.update(json.load(open(extra, encoding="utf-8")))
 
-ns = {k: getattr(qlib, k) for k in ("o", "add", "mcq", "multi", "cols", "typed", "twotier", "spot", "numeric", "split", "items")}
+ns = {k: getattr(qlib, k) for k in ("o", "add", "mcq", "multi", "cols", "typed", "twotier", "spot", "numeric", "split", "items", "tfix")}
 for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "topics", key, "*.py"))):
     if only and only not in os.path.basename(f):
         continue

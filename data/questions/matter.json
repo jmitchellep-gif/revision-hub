@@ -9191,7 +9191,7 @@
    "level": 3,
    "stem": "Spot the error. A car of mass 1200 kg rests on four tyres. Each tyre has 150 cm² in contact with the road. Take g = 10 N/kg. A student calculates the pressure on the road.",
    "lines": [
-    "A = 150 ÷ 10 000",
+    "Total A = 150 ÷ 10 000",
     "= 0.015 m²",
     "W = m × g",
     "= 1200 × 10",
@@ -9205,28 +9205,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "A = 4 × 150 ÷ 10 000",
+      "t": "Total A = 4 × 150 ÷ 10 000",
       "ok": true,
       "why": ""
      },
      {
-      "t": "A = 4 × 150 ÷ 100",
+      "t": "Total A = 4 × 150 ÷ 100",
       "ok": false,
       "why": "Four tyres is right, but 1 m² is 10 000 cm², so divide by 10 000."
      },
      {
-      "t": "A = 150 ÷ 4 ÷ 10 000",
+      "t": "Total A = 150 ÷ 4 ÷ 10 000",
       "ok": false,
       "why": "The weight is shared by four tyres, so the total area is four times one tyre's area, not a quarter of it."
      },
      {
-      "t": "A = 150 ÷ 4 ÷ 100",
+      "t": "Total A = 150 ÷ 4 ÷ 100",
       "ok": false,
       "why": "Two slips: the total area is four times one tyre's area, and 1 m² = 10 000 cm², not 100 cm²."
      }
     ]
    },
-   "feedback": "The weight is spread over all four tyres.\nA = 4 × 150 ÷ 10 000\n= 0.060 m²\np = F ÷ A\n= 12 000 ÷ 0.060\n= 200 000 Pa\nUsing one tyre (or one foot) is a common exam mistake.",
+   "feedback": "The weight is spread over all four tyres.\nTotal A = 4 × 150 ÷ 10 000\n= 0.060 m²\np = F ÷ A\n= 12 000 ÷ 0.060\n= 200 000 Pa\nUsing one tyre (or one foot) is a common exam mistake.",
    "key_terms": [
     "pressure",
     "area"
@@ -11381,7 +11381,9 @@
      "field strength",
      "the field strength",
      "magnetic field strength",
-     "force per kg"
+     "force per kg",
+     "the magnetic field strength",
+     "electric field strength"
     ]
    },
    "feedback": "g is the gravitational field strength: 10 N/kg on Earth. That is the name Edexcel uses (g.f.s. for short); on Earth it equals the acceleration of free fall. Examiners don't accept 'gravity' on its own for g.",
@@ -11446,7 +11448,9 @@
     "energy",
     "potential",
     "weight",
-    "constant"
+    "constant",
+    "magnetic",
+    "electric"
    ],
    "use": [
     "check",
@@ -12317,7 +12321,7 @@
    "level": 2,
    "stem": "Spot the error. A pressure sensor on the floor of the deep end of a swimming pool reads 130 kPa. Atmospheric pressure = 100 kPa. Density of the water = 1000 kg/m³. g = 10 N/kg. A student calculates the depth of the water.",
    "lines": [
-    "p = 130 × 1000",
+    "Water p = 130 × 1000",
     "= 130 000 Pa",
     "p = h × ρ × g",
     "130 000 = h × 1000 × 10",
@@ -12329,28 +12333,28 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "p = (130 − 100) × 1000",
+      "t": "Water p = (130 − 100) × 1000",
       "ok": true,
       "why": ""
      },
      {
-      "t": "p = (130 + 100) × 1000",
+      "t": "Water p = (130 + 100) × 1000",
       "ok": false,
       "why": "The sensor's 130 kPa already includes the air pressing on the water. Take the 100 kPa away to leave the pressure due to the water."
      },
      {
-      "t": "p = (130 − 100) × 100",
+      "t": "Water p = (130 − 100) × 100",
       "ok": false,
       "why": "Taking away the 100 kPa is right, but 1 kPa = 1000 Pa, not 100 Pa."
      },
      {
-      "t": "p = (130 + 100) × 100",
+      "t": "Water p = (130 + 100) × 100",
       "ok": false,
       "why": "Two slips: the 130 kPa already includes the air's 100 kPa, so take it away, and 1 kPa = 1000 Pa."
      }
     ]
    },
-   "feedback": "The sensor reads atmospheric pressure plus the pressure due to the water. Only the water's part goes into p = h × ρ × g.\np = 130 − 100\n= 30 kPa\n= 30 000 Pa\np = h × ρ × g\n30 000 = h × 1000 × 10\nh = 30 000 ÷ (1000 × 10)\nh = 3.0 m\nCheck: a 13 m deep end is far deeper than any swimming pool.",
+   "feedback": "The sensor reads atmospheric pressure plus the pressure due to the water. Only the water's part goes into p = h × ρ × g.\nWater p = 130 − 100\n= 30 kPa\n= 30 000 Pa\np = h × ρ × g\n30 000 = h × 1000 × 10\nh = 30 000 ÷ (1000 × 10)\nh = 3.0 m\nCheck: a 13 m deep end is far deeper than any swimming pool.",
    "key_terms": [
     "atmospheric pressure",
     "pressure difference",
@@ -13517,7 +13521,9 @@
     "hitting all the walls",
     "molecules hitting all the walls",
     "collisions with all walls",
-    "with all walls"
+    "with all walls",
+    "collisions between the gas molecules and the walls of the container",
+    "collisions between molecules and the container walls"
    ],
    "reject": [
     "with each other",
@@ -13579,7 +13585,10 @@
      "between the molecules and walls",
      "collisions between the molecules and walls",
      "between particles and the walls",
-     "molecules with the walls"
+     "molecules with the walls",
+     "collisions between the gas molecules and the walls of the container",
+     "between the molecules and the walls",
+     "collisions between molecules and the container walls"
     ],
     "wrong": [
      "with each other",
@@ -18006,7 +18015,7 @@
     {
      "t": "60 °C and 213 K",
      "ok": false,
-     "why": "That subtracts 273 from a Celsius value. 60 °C is 60 + 273 = 333 K."
+     "why": "That takes the Celsius value away from 273 (273 − 60). 60 °C is 60 + 273 = 333 K."
     }
    ],
    "feedback": "Temperature in K = temperature in °C + 273\nTemperature in °C = temperature in K − 273\nCheck each pair by converting one side.",
@@ -19147,7 +19156,11 @@
     "they move slowly",
     "not as fast as before",
     "they are not moving as fast",
-    "not moving as fast"
+    "not moving as fast",
+    "they dont move as quickly",
+    "they do not move as quickly",
+    "their kinetic energy falls",
+    "their kinetic energy decreases"
    ],
    "reject": [
     "they move more slowly and vibrate less",
@@ -19214,7 +19227,11 @@
      "they no longer move as fast",
      "not as fast as before",
      "they are not moving as fast",
-     "they move slower and slower"
+     "they move slower and slower",
+     "they dont move as quickly",
+     "they do not move as quickly",
+     "their kinetic energy falls",
+     "their kinetic energy decreases"
     ],
     "wrong": [
      "they move more slowly and vibrate less",
@@ -19232,7 +19249,9 @@
      "no kinetic energy",
      "they freeze",
      "movement decreases",
-     "the motion of the molecules decreases"
+     "the motion of the molecules decreases",
+     "they move slower and closer together",
+     "they slow down and get closer together"
     ]
    },
    "feedback": "Cooling the gas takes energy from the kinetic energy stores of its molecules, so they move more slowly: their average speed falls. Say 'more slowly' or 'lower speed'; 'the motion decreases' is too vague to earn the mark.",
@@ -19362,6 +19381,32 @@
     [
      "less",
      "quickly"
+    ],
+    [
+     "dont",
+     "as",
+     "quickly"
+    ],
+    [
+     "not",
+     "as",
+     "quickly"
+    ],
+    [
+     "kinetic",
+     "falls"
+    ],
+    [
+     "kinetic",
+     "decreases"
+    ],
+    [
+     "kinetic",
+     "drops"
+    ],
+    [
+     "speed",
+     "decreases"
     ]
    ],
    "reject_words": [
@@ -19375,7 +19420,9 @@
     "no",
     "stop",
     "stops",
-    "zero"
+    "zero",
+    "closer",
+    "together"
    ],
    "model": "They move more slowly",
    "use": [
@@ -26693,7 +26740,9 @@
     "pulls them apart not speeds them up",
     "it does not speed them up it separates them",
     "it doesnt speed them up it separates them",
-    "it does not make them faster it separates them"
+    "it does not make them faster it separates them",
+    "it breaks the bonds so the temperature stays the same",
+    "it breaks the bonds, so the temperature stays the same"
    ],
    "reject": [
     "speeds them up",
@@ -26741,7 +26790,9 @@
      "it separates them, it doesn't speed them up",
      "breaks them free of each other",
      "sets them free from each other",
-     "it does not speed them up, it separates them"
+     "it does not speed them up, it separates them",
+     "it breaks the bonds so the temperature stays the same",
+     "it breaks the bonds, so the temperature stays the same"
     ],
     "wrong": [
      "speeds them up",
@@ -26756,7 +26807,9 @@
      "they move faster and further apart",
      "it changes their state",
      "gives them more energy",
-     "increases their kinetic and potential energy"
+     "increases their kinetic and potential energy",
+     "it makes the bonds stronger",
+     "it decreases their potential energy"
     ]
    },
    "feedback": "At the boiling point the energy supplied separates the particles (overcoming the forces between them) so they escape as a gas. Their average kinetic energy doesn't increase, so the temperature stays the same.",
@@ -26882,7 +26935,11 @@
     "temperature",
     "expand",
     "bigger",
-    "slower"
+    "slower",
+    "stronger",
+    "strengthens",
+    "decreases",
+    "decrease"
    ],
    "model": "It pulls them apart",
    "use": [
@@ -28547,7 +28604,9 @@
     "it changes from a solid to a liquid",
     "solid to a liquid",
     "it is turning from solid to liquid",
-    "it is changing from solid into liquid"
+    "it is changing from solid into liquid",
+    "it is melting so the temperature does not rise",
+    "it is melting, so the temperature does not rise"
    ],
    "reject": [
     "boiling",
@@ -28586,7 +28645,9 @@
     "liquid becoming solid",
     "turning liquid into solid",
     "liquid into solid",
-    "it changes from liquid to solid"
+    "it changes from liquid to solid",
+    "the liquid is turning into a solid",
+    "the liquid turns into a solid"
    ],
    "tests": {
     "right": [
@@ -28606,7 +28667,9 @@
      "the particles break free of their fixed positions",
      "the bonds are breaking",
      "energy breaks bonds",
-     "breaking the bonds between particles"
+     "breaking the bonds between particles",
+     "it is melting so the temperature does not rise",
+     "it is melting, so the temperature does not rise"
     ],
     "wrong": [
      "boiling",
@@ -28624,7 +28687,10 @@
      "it is turning from a liquid into a solid",
      "the liquid is becoming a solid",
      "liquid turning into solid",
-     "changing from a liquid to a solid"
+     "changing from a liquid to a solid",
+     "the liquid is turning into a solid",
+     "liquid turning into a solid",
+     "the liquid turns into a solid"
     ]
    },
    "feedback": "The flat section is a change of state: the solid is melting. The energy supplied breaks the particles free of their fixed positions instead of raising the temperature.",
@@ -29146,7 +29212,11 @@
     "one kilogram of water",
     "one kilo",
     "one kg of water",
-    "a kilogram of water"
+    "a kilogram of water",
+    "1.0 kg",
+    "1.0kg",
+    "1.00 kg",
+    "1.0 kilogram"
    ],
    "reject": [
     "1 g",
@@ -29178,7 +29248,11 @@
      "1 kg of water",
      "1 kilogram of water",
      "one kilo",
-     "one kilogram of water"
+     "one kilogram of water",
+     "1.0 kg",
+     "1.0kg",
+     "1.00 kg",
+     "1.0 kilogram"
     ],
     "wrong": [
      "1 g",
@@ -32401,7 +32475,10 @@
     "to stop heat going into the table",
     "to reduce heat transfer",
     "so all the energy goes into the block",
-    "so the heat goes into the block"
+    "so the heat goes into the block",
+    "so it doesnt let heat escape",
+    "so it does not let heat escape",
+    "so it doesnt let energy escape"
    ],
    "reject": [
     "to keep it safe",
@@ -32424,7 +32501,11 @@
     "to stop energy getting in",
     "so that the heat in the room doesnt affect it",
     "to let energy in",
-    "to stop heat getting in"
+    "to stop heat getting in",
+    "to stop heat going into the block",
+    "to stop energy going into the block",
+    "to take in energy from the surroundings",
+    "to take in heat from the surroundings"
    ],
    "tests": {
     "right": [
@@ -32449,7 +32530,10 @@
      "so all the energy goes into the block",
      "to stop it cooling down",
      "so the table doesn't take in the heat",
-     "less energy transferred to the bench"
+     "less energy transferred to the bench",
+     "so it doesnt let heat escape",
+     "so it does not let heat escape",
+     "so it doesnt let energy escape"
     ],
     "wrong": [
      "to keep it safe",
@@ -32466,7 +32550,11 @@
      "to stop energy getting in",
      "so that the heat in the room doesnt affect it",
      "to let heat escape",
-     "to increase energy loss"
+     "to increase energy loss",
+     "to stop heat going into the block",
+     "to stop energy going into the block",
+     "to take in energy from the surroundings",
+     "to take in heat from the surroundings"
     ]
    },
    "feedback": "Insulation reduces the energy transferred from the block to the surroundings, so more of the energy supplied raises the block's temperature and the value of c is more accurate.",

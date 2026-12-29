@@ -90,7 +90,7 @@ Go through these for every changed page, **on every step**: each question, each 
 - [ ] Nuclides stacked; equations on one line; worked calculations aligned on =, in the order formula, substitute, rearrange, answer with its unit
 
 **Safe**
-- [ ] No embargoed paper (Nov 2025, June 2026) in any file
+- [ ] No embargoed paper (any 2026 series: June and November 2026) in any file
 - [ ] No real student data
 
 Then the Quick check at the end of `docs/STYLE-GUIDE.md`, and the strand's own done standard.

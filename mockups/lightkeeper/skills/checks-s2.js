@@ -42,8 +42,10 @@
       const close = [rint(r, -1, 1), rint(r, -1, 1), rint(r, -1, 1)].map(k => +(b + k * st).toFixed(d));
       if (new Set(close).size < 2) continue;
       const vals = close.map(v => ({ v })), sides = shuffle(r, [1, -1]);
-      for (let i = 0; i < odd; i++) vals.splice(rint(r, 0, vals.length), 0, { v: +(b + sides[i] * gap).toFixed(d), odd: true });
+      // two anomalies sit at different distances, so they never cancel out (fresh check, 29 Dec)
+      for (let i = 0; i < odd; i++) vals.splice(rint(r, 0, vals.length), 0, { v: +(b + sides[i] * gap * (i ? 1.6 : 1)).toFixed(d), odd: true });
       const raw = close.reduce((a, v) => a + v, 0) / 3, mean = raw.toFixed(d), exact = Math.abs(+mean - raw) < 1e-9;
+      if (odd && (vals.reduce((a, x) => a + x.v, 0) / vals.length).toFixed(d) === mean) continue;   // averaging every reading must never give the right answer
       if (exact && r() < 0.7) continue;   // mostly a mean that needs rounding
       const to = d ? 'to ' + d + ' decimal place' + (d > 1 ? 's' : '') : 'to the nearest whole number';
       const head = ['Trial', q + ' (' + u + ')'], rows = vals.map((x, i) => [String(i + 1), x.v.toFixed(d)]), at = vals.map((x, i) => x.odd ? i : -1).filter(i => i >= 0);
@@ -283,12 +285,12 @@
         const opts = [[num(step) + ' ' + u, ''], [num(hi) + ' ' + u, 'Then ' + num(max) + ' ' + u + ' fills less than half the grid'], [num(lo) + ' ' + u, 'Then ' + nb + ' squares only reach ' + num(fix(lo * nb)) + ' ' + u],
           [num(raw) + ' ' + u, 'Use an easy step, such as 1, 2 or 5, so points are easy to plot']];
         return Object.assign(choice(r, 'S2.8-scale', 'The ' + q + ' goes up to ' + num(max) + ' ' + u + '. What should each of the ' + nb + ' big squares be worth?', opts,
-          'Choose the smallest easy step (1, 2, 5, 10 …) that still fits ' + num(max) + ' ' + u + ' on ' + nb + ' squares.'), { key: 'sc' + max + nb + u });
+          'Choose the smallest easy step (0.1, 0.2, 0.5, 1, 2, 5 …) that still fits ' + num(max) + ' ' + u + ' on ' + nb + ' squares.'), { key: 'sc' + max + nb + u });
       },
       step(r) {
         const [q, u, steps] = pick(r, SCALES), nb = pick(r, [5, 6]), step = pick(r, steps), max = fix(step * (nb - 1) + step * pick(r, [0.2, 0.4, 0.6]));
         return typed('S2.8-step', 'The ' + q + ' reaches ' + num(max) + ' ' + u + ' on ' + nb + ' big squares. What is the smallest easy step per square?', u, step, null,
-          { key: 'st' + max + nb + u, say: 'The smallest easy step (1, 2, 5, 10 …) that fits ' + num(max) + ' ' + u + ' on ' + nb + ' squares is ' + num(step) + ' ' + u + '.' });
+          { key: 'st' + max + nb + u, say: 'The smallest easy step (0.1, 0.2, 0.5, 1, 2, 5 …) that fits ' + num(max) + ' ' + u + ' on ' + nb + ' squares is ' + num(step) + ' ' + u + '.' });
       },
       rule(r) { return fixed(r, 'S2.8-rule', [
         ['What makes a good scale on a graph?', [['The points fill more than half the grid', 'A big graph makes points easier to plot and read'], ['Each big square is worth 3', 'Steps of 3 are hard to read: use 1, 2 or 5'], ['The scale changes part way along', 'A scale goes up in equal steps all the way along']]],

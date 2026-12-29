@@ -36,8 +36,88 @@ window.COSMOS_LONG = [
    "8": "which **induces** a voltage in the secondary coil (condone induces a current)",
    "9": "transformer won't work with (steady) d.c. (ignore \"works with a.c.\", because it repeats the question)"
   },
+  "walk": {
+   "1": "What a transformer does. The word it wants is **voltage**.",
+   "2": "Where the magnetic field comes from: the current **produces** it.",
+   "3": "What a.c. means: the current keeps changing direction.",
+   "4": "Where the changing field is: **in the core**.",
+   "5": "What the core does to the field: it makes it stronger.",
+   "6": "Why the core is made of iron.",
+   "7": "How the two coils are linked: by the magnetic field.",
+   "8": "How the secondary coil gets its voltage: the changing field **induces** it.",
+   "9": "What happens with a steady d.c. supply."
+  },
   "er": "The main wrong idea was that current from the primary coil travels through the iron core into the secondary coil.",
   "answers": [
+   {
+    "letter": "B",
+    "mark": 4,
+    "penalty": 0,
+    "teaches": "The right ideas without the bold words. Any two of the three small changes would have made it 6.",
+    "text": [
+     "- {x1:A step-down transformer makes the electricity smaller.}",
+     "- The {3:a.c. in the primary coil keeps changing direction}.",
+     "- {2:This produces a magnetic field} {x4:around the primary coil}, which keeps changing too.",
+     "- The iron core is there to {5:make the magnetic field stronger}.",
+     "- {7:The magnetic field lines cut through the secondary coil.}",
+     "- {x8:This gives the secondary coil a voltage.}"
+    ],
+    "why": [
+     [
+      [
+       1
+      ],
+      "\"Electricity\" is too vague. Change it to \"makes the **voltage** smaller\"."
+     ],
+     [
+      [
+       4
+      ],
+      "The field has to be in the core. Add \"and **in the core**\"."
+     ],
+     [
+      [
+       6
+      ],
+      "It never says why iron is chosen."
+     ],
+     [
+      [
+       8
+      ],
+      "It has to be induced. Change it to \"This **induces** a voltage in the secondary coil\"."
+     ],
+     [
+      [
+       9
+      ],
+      "It never says what would happen with d.c."
+     ]
+    ]
+   },
+   {
+    "letter": "D",
+    "mark": 6,
+    "penalty": 0,
+    "teaches": "A short paragraph can get full marks. It makes seven points, and six is the most it can score.",
+    "text": [
+     "The {3:alternating current} in the primary coil {2:produces a magnetic field} that is always changing. {7:The iron core links the two coils}, so there is {4:a changing magnetic field in the core}. Iron is used because {6:it can gain and lose its magnetism easily}. The changing field goes through the secondary coil and {8:induces a voltage in it}. {9:With d.c.} the field would stay the same, so {9:the transformer wouldn't work}."
+    ],
+    "why": [
+     [
+      [
+       1
+      ],
+      "It never says that a transformer changes the voltage. It didn't need the mark."
+     ],
+     [
+      [
+       5
+      ],
+      "It never says that the core makes the field stronger. It didn't need this one either."
+     ]
+    ]
+   },
    {
     "letter": "A",
     "mark": 2,
@@ -83,52 +163,6 @@ window.COSMOS_LONG = [
        8
       ],
       "It never says how the secondary coil gets its voltage."
-     ]
-    ]
-   },
-   {
-    "letter": "B",
-    "mark": 4,
-    "penalty": 0,
-    "teaches": "The right ideas without the bold words. Any two of the three small changes would have made it 6.",
-    "text": [
-     "- {x1:A step-down transformer makes the electricity smaller.}",
-     "- The {3:a.c. in the primary coil keeps changing direction}.",
-     "- {2:This produces a magnetic field} {x4:around the primary coil}, which keeps changing too.",
-     "- The iron core is there to {5:make the magnetic field stronger}.",
-     "- {7:The magnetic field lines cut through the secondary coil.}",
-     "- {x8:This gives the secondary coil a voltage.}"
-    ],
-    "why": [
-     [
-      [
-       1
-      ],
-      "\"Electricity\" is too vague. Change it to \"makes the **voltage** smaller\"."
-     ],
-     [
-      [
-       4
-      ],
-      "The field has to be in the core. Add \"and **in the core**\"."
-     ],
-     [
-      [
-       6
-      ],
-      "It never says why iron is chosen."
-     ],
-     [
-      [
-       8
-      ],
-      "It has to be induced. Change it to \"This **induces** a voltage in the secondary coil\"."
-     ],
-     [
-      [
-       9
-      ],
-      "It never says what would happen with d.c."
      ]
     ]
    },
@@ -182,29 +216,6 @@ window.COSMOS_LONG = [
        9
       ],
       "\"Works with a.c.\" repeats the question. \"It doesn't work with d.c.\" would score."
-     ]
-    ]
-   },
-   {
-    "letter": "D",
-    "mark": 6,
-    "penalty": 0,
-    "teaches": "A short paragraph can get full marks. It makes seven points, and six is the most it can score.",
-    "text": [
-     "The {3:alternating current} in the primary coil {2:produces a magnetic field} that is always changing. {7:The iron core links the two coils}, so there is {4:a changing magnetic field in the core}. Iron is used because {6:it can gain and lose its magnetism easily}. The changing field goes through the secondary coil and {8:induces a voltage in it}. {9:With d.c.} the field would stay the same, so {9:the transformer wouldn't work}."
-    ],
-    "why": [
-     [
-      [
-       1
-      ],
-      "It never says that a transformer changes the voltage. It didn't need the mark."
-     ],
-     [
-      [
-       5
-      ],
-      "It never says that the core makes the field stronger. It didn't need this one either."
      ]
     ]
    }

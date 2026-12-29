@@ -27,7 +27,7 @@ def numbers(L):
 def page(name):
     P=importlib.import_module(name).P; E=exam(P['t']); used=[]
     for x in P['mistakes']:
-        assert idx[x['_src']]['in_student_bank']=='True' and '-2606' not in x['_src'],x
+        assert idx[x['_src']]['in_student_bank']=='True' and not re.search(r'-26\d\d', x['_src']),x
         del x['_src']
     # a question's parts are the ones on this practical's specification point; newest paper first
     Q=[]; when=lambda k:(re.search(r'-(\d{4})',k)[1],'-R' not in k,k)

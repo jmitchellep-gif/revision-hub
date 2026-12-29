@@ -243,3 +243,22 @@ def write(topic_key, topic_name, stars, prefix, version="1", tmp_suffix=None):
         json.dump(out, f, ensure_ascii=False)
         f.write(";\n")
     return out
+
+
+def tfix(id, accept=(), reject=(), add_if=(), add_rw=(), drop_rw=(), drop_if=(), drop_acc=(), why=None, right=(), wrong=(), pool=None):
+    """Typed-answer marking fix (fresh blind check, 29 Dec): extend accept/reject, edit accept_if/reject_words,
+    drop accepts that are wrong physics, add reject_why lines, and put the examples into the item's tests."""
+    it = next(i for i in (items if pool is None else pool) if i["id"] == id)
+    assert it["type"] == "typed", id
+    it["accept"] = [a for a in it["accept"] if a not in drop_acc] + [a for a in accept if a not in it["accept"]]
+    it["reject"] = it["reject"] + [r for r in list(reject) + list(drop_acc) if r not in it["reject"]]
+    if add_if or drop_if:
+        it["accept_if"] = [s for s in it.get("accept_if", []) if s not in [list(x) for x in drop_if]] + [list(s) for s in add_if]
+    if add_rw or drop_rw:
+        rw = [w for w in it.get("reject_words", []) if w not in drop_rw]
+        it["reject_words"] = rw + [w for w in add_rw if w not in rw]
+    if why:
+        it.setdefault("reject_why", {}).update(why)
+    t = it.setdefault("tests", {"right": [], "wrong": []})
+    t["right"] = [a for a in t["right"] if a not in drop_acc] + [a for a in list(right) + list(accept) if a not in t["right"]]
+    t["wrong"] = t["wrong"] + [r for r in list(wrong) + list(reject) + list(drop_acc) if r not in t["wrong"]]

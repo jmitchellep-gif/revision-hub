@@ -1151,7 +1151,7 @@ function renderLearn(){
       qp = {html:`<span class="lb-tag">${st.pred.tag || (st.test ? 'Predict' : 'Question')}</span><h3 class="qq">${lstr(st.pred.q, s, L)}</h3>${qbody(`<div class="cb-opts">${st.pred.o.map((o,i) => `<button class="tile${i === L.miss ? ' wrong' : ''}" data-lact="pick" data-i="${i}"${i === L.miss ? ' disabled' : ''}>${o}</button>`).join('')}</div>`, dg)}${st.teach ? '<div class="lb-again2"><button class="btn" data-lact="lookagain">Look again</button></div>' : ''}`};
     } else {
       const you = st.pred && L.pick != null ? `<span class="lb-you">You said: <b>${st.pred.o[L.pick]}</b></span>` : '';
-      const num = st.num ? `<div class="cb-num"><label for="lbIn">${st.num.label}</label><span class="lb-in"><input id="lbIn" inputmode="decimal" autocomplete="off"${L.ph === 'shown' ? ' disabled' : ''}><span class="unit">${lstr(st.num.unit||'', app.sim, L)}</span></span><button class="btn primary" data-lact="num">Submit</button></div>${L.tries ? '<div class="lb-try">Second try</div>' : ''}` : '';
+      const num = st.num && !(st.numWhen && !st.numWhen(s)) ? `<div class="cb-num"><label for="lbIn">${st.num.label}</label><span class="lb-in"><input id="lbIn" inputmode="decimal" autocomplete="off"${L.ph === 'shown' ? ' disabled' : ''}><span class="unit">${lstr(st.num.unit||'', app.sim, L)}</span></span><button class="btn primary" data-lact="num">Submit</button></div>${L.tries ? '<div class="lb-try">Second try</div>' : ''}` : '';
       const doT = stDo(st, s, L) || 'Watch…', lng = String(doT).replace(/<[^>]+>/g, '').length > 70 || !!st.num;
       /* v20 (item 251, John): after answering first, the lab is optional: check it in the lab, or skip to the explanation */
       const skipB = L.ph === 'do' && !L.lab && L.pick != null && lbChoice(st) ? `<div class="lb-skiplab"><button class="btn" data-lact="skiplab">Skip the lab</button></div>` : '';
@@ -1378,7 +1378,8 @@ function ddFill(root, ctx){ const s = DDS[ctx]; if(!s || !root) return; root.que
 
 /* ---- Check: the task fills the big display ---- */
 function renderDDov(){ let el = $('#ddov'); if(!el){ el = document.createElement('div'); el.id = 'ddov'; $('#wrap').appendChild(el); /* on a phone Submit sits under the cards */ el.addEventListener('click', e => { if(e.target.closest('.ddgo')){ audio(); checkAct('dd', e.target); renderDDov(); } }); }
-  const q = curQ(), c = chk(); if(!q || !c || !q.a || q.a.type !== 'dd' || q.kind !== 'board' || q.a.side || !BOARDR){ el.classList.add('hidden'); el.innerHTML = ''; el.dataset.h = ''; return; }
+  const q = curQ(), c = chk(); if(q && c && !BOARDR && q.kind === 'board' && q.a && q.a.type === 'dd' && !q.a.side) drawFig(q); /* the first board of a visit: draw it now, so that the cards know where to go */
+  if(!q || !c || !q.a || q.a.type !== 'dd' || q.kind !== 'board' || q.a.side || !BOARDR){ el.classList.add('hidden'); el.innerHTML = ''; el.dataset.h = ''; return; }
   const s = ddState('chk', q.a); s.done = !!c.solved; const R = BOARDR;
   el.classList.remove('hidden'); Object.assign(el.style, {left:R.x + 'px', top:(R.y - 4) + 'px', width:R.w + 'px', height:(R.h + 8) + 'px'});
   const h = ddHTML('chk', q.a) + (c.solved ? '' : `${c.hint ? `<div class="ddgo cb-fb hint">${c.hint}</div>` : ''}<button class="btn primary ddgo">Submit</button>`); if(el.dataset.h !== h){ const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.ddw : null; el.innerHTML = h; el.dataset.h = h; ddFill(el, 'chk'); if(f != null){ const i = el.querySelector(`[data-ddw="${f}"]`); if(i) i.focus({preventScroll:true}); } fitDDov(el); } }

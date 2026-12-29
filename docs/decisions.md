@@ -188,6 +188,7 @@ Nothing here has been changed. Each stays as it is until John says so.
 | 22 Dec | A full check of everything today, later in the day |
 | 23 Dec | John, Claude and ChatGPT have set roles, and design work goes through `design-collaboration/`. Decisions agreed there are in `design-collaboration/decisions.md`. Claude's own dashboard design is paused. The roles are in `CLAUDE.md`, on John's yes |
 | 24 Dec | Get one simulation right first, then copy its format to the others. The Radioactivity Lab is good; the other simulations are not good enough yet. We make small design choices ourselves and list them here or in the plan. First one: Wave basics (details in `docs/labs-plan.md`, "Wave basics, new version") |
+| 29 Dec | Embargo: every 2026 series (June and November 2026) stays off GitHub. Nov 2025 papers may be included |
 
 **Course, stars and ratings**
 

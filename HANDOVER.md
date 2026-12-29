@@ -57,7 +57,7 @@ The idea: the course is a spiral **galaxy**. Each of the 8 topics is an arm, and
 7. **Story text:** real, verified quotes only, with sources. If John's own words are used, **John writes them himself**. No AI-written story text.
 8. **No spoilers** in book excerpts or quote cards. Whole scenes beat one-liners; a card may scroll.
 9. **Exam-safe names:** star stage names must not teach anything wrong that a student might write in an exam (this is why "Young star" was rejected).
-10. **Embargoed exam papers never go on GitHub.** Everything else (released papers' question data, the exam report minus embargoed sections, the teacher summary) may be in this public repo (John, 16 Dec). Embargoed series right now: Nov 2025 and June 2026 (`IG-PH-*-2511`, `IG-PH-*-2606`, `-R` variants).
+10. **Embargoed exam papers never go on GitHub.** Everything else (released papers' question data, the exam report minus embargoed sections, the teacher summary) may be in this public repo (John, 16 Dec). Embargoed series: every 2026 series, June and November 2026 (`IG-PH-*-26xx`, `-R` variants). Nov 2025 (`2511`) may be included (John, 29 Dec).
 11. **Copyright media:** John has chosen to host some in-copyright media here (for example Sagan's Pale Blue Dot reading) for his own and staff access, knowing the repo is public. He supplies those files.
 12. **Push after every change** to `main`. Commit messages say what changed in plain words.
 13. **Equations are never recalled.** Students get Pearson's equation sheet; the site's copy must match it exactly.
