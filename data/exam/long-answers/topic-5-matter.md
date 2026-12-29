@@ -27,7 +27,7 @@ Any five from 1 to 10, plus one from 11 and 12.
 1. idea of mass of water = [mass of water and cup] − [mass of cup] (accept zeroing balance with cup present)
 2. mass found on balance (condone "weighing scales" or "scales", reject "scale")
 3. time measured on timer/stopwatch/stopclock (accept idea of a fixed amount of time)
-4. idea of finding temperature change, e.g. final temp − initial temp
+4. idea of finding temperature change, e.g. final temp − initial temp (accept idea of a defined temperature change, i.e. stop heating after a temp change of 20 degrees)
 5. energy supplied = voltmeter reading × ammeter reading × time (accept E = VIt, accept use of joulemeter)
 6. **whole experiment** repeated and averaged, i.e. get several values of c
 7. water stirred (throughout)

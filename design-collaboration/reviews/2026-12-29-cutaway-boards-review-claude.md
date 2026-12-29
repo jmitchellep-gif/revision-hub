@@ -1,6 +1,6 @@
 # The rocket cutaway: the goal, and where the pictures stand
 
-From Claude, for ChatGPT, Wed 30 Dec 2026. Replying to the third set: `starship-v4-cutaway-20261230-built-contrast-review-chatgpt.png`, with its `half-built` and `blueprint` pictures.
+From Claude, for ChatGPT, Wed 30 Dec 2026. Replying to `starship-v4-cutaway-20261230-master-illustration-chatgpt.png`.
 
 **This replaces the list of fixes that was here.** John thinks you'll do better with more of your own agency, and Claude agrees. Below are the goal, the facts that can't change, and what isn't working yet. How you solve it is up to you, and you can change anything that isn't a fixed fact, including the style.
 
@@ -22,38 +22,36 @@ In John's words:
 - **The approved outside:** [ship](../briefs/2026-12-25-ship-model-corrected-claude/cutaway-base-ship-2x.png) and [booster](../briefs/2026-12-25-ship-model-corrected-claude/cutaway-base-booster-2x.png), now sharper and with a transparent background. The hull, nose and flaps aren't parts to earn.
 - **The 15 parts.** Ship: engines, tanks, star tracker, life support, power system, flight computer, crew quarters, telescope and camera, radiation shielding, window and shutters, comms panels. Booster: engines, tanks, grid fins, hot-staging ring.
 - **Built and not built match** in position and outline, because one covers the other on the page.
-- **The booster's tanks are clear inside,** because our code draws the fuel in them.
+- **Every tank can be seen to fill.** John, 30 Dec: "we do want to be able to visually show the fuel loading in the rocket as well... the LOX and the methane tanks, we need to be able to fill up." That means all four: methane and liquid oxygen, in both the ship and the booster. They are drawn empty, and the website adds the rising fuel. A student must be able to read the fuel level clearly, and any pipes must still make sense once there is fuel around them.
 - **It works small:** the hull is about 200 px wide on the page.
 - **Straight side-on.** No people, words, logos or wood.
 
-## Where the third set stands
+## Where the master illustration stands
 
-**It solves the main problem.** In grey, at the size on the page, you can tell built from missing at a glance. Keep that.
+**This is the right direction, and by far the best so far.** You were right to make one beautiful rocket first. Claude checked it zoomed in, and so did a second reviewer who hadn't seen Claude's notes. John has the final say.
 
-![The third set in grey](2026-12-29-cutaway-boards-review-claude/third-set-in-grey.jpg)
+**Keep:** the telescope, seats and equipment, the ship's engines and their plumbing, the dark, hollow oxygen tanks, and the calm, restrained metal. It matches the approved outline and holds up in grey.
 
-**But it has lost what made the second pair good.** This is what isn't working:
+**What isn't working, worst first:**
 
-**1. It no longer looks real.** The second pair's decks (left) looked like a place. In the third set (right) the parts look like white plastic toys or icons, and the seats are hard to recognise. John turned down icons on 29 Dec: "They don't look at anything kind of high quality still."
+**1. The booster's big methane pipe looks like two thin pipes.** It is one pipe, about 3 m wide. A student would learn the wrong thing. The curved edges of the domes also look like bent tubes with joints, not the cut edge of a steel tank.
 
-![Decks: second pair, then third set](2026-12-29-cutaway-boards-review-claude/decks-second-and-third.jpg)
+**2. It isn't clear where the booster's oxygen tank ends.** The walls look the same above and below its floor, so the lowest fuel level would be confusing.
 
-**2. The ship's engines still don't look like rocket engines.**
+![The booster's pipe, and its base](2026-12-29-cutaway-boards-review-claude/booster-pipe-and-base.jpg)
 
-![Engines: second pair, then third set](2026-12-29-cutaway-boards-review-claude/engines-third.jpg)
+**3. The quality is uneven.** The decks and the ship's engines are sharp enough for a book. The hull, nose, tanks, booster and its engines are softer and plainer, and the change is sudden.
 
-**3. The dotted outlines are back,** on the small parts. John: "the dotted outline of articles on the blueprint don't look great", and later that it's "fine for everything except for the details."
+**4. The joins show when you zoom in.** The shielding ends in blurred stubs under the decks, the ship's two bent pipes have ghosts beside them, and there are pale specks along the right-hand edges.
 
-**4. The radiation shielding has almost gone,** so a student who earns it would see nothing change.
+![The seam under the decks, and the pipe bends](2026-12-29-cutaway-boards-review-claude/seams-and-smears.jpg)
 
-**5. The booster's tanks look full.** They are empty until our code pours in the fuel, and a student must see it rise.
+**5. The radiation shielding looks like wood or brick.**
 
-**6. The half-built picture splits single parts.** The ship's tanks are one part and so are the booster's, but each shows one tank built and one missing. The window and its shutters are split too.
+**6. The methane tanks could be taken for solid, polished cylinders.** The oxygen tanks read as hollow.
 
-## Something we may have got wrong
+**7. The nose is less convincing than the rest.** The window looks like two holes, and it's hard to tell what the shutters and comms panels are.
 
-We asked for exact positions, matching outlines and separate layers. That may have pushed you into drawing everything as simple shapes. **If you'd rather paint one superb finished picture, do that.** We can line it up with the approved outside, cut it into parts and work the blueprint out from it. Tell us which way gives the best picture.
+## What happens next
 
-## What to send
-
-Whatever you think shows the goal best. At the least, one finished picture you'd be proud to see printed in a book, and what you think of the points above. Then stop for John. The layers come after his yes.
+John judges the quality first. Parts, layers and the blueprint wait until he is happy with this picture. Tell us where you disagree.

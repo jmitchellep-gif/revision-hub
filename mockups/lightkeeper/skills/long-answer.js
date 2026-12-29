@@ -70,7 +70,7 @@
     ['allow, accept, condone', 'this scores as well', /allow|accept|condone/i], ['<u class="msu">underlined</u>', 'this exact word must be there', /\+\+/], ['ignore', 'no mark, but it does no harm', /ignore/i], ['reject', 'wrong: if you write it, you don’t get that mark', /reject/i], ['eq', 'equivalent: your own words score if they mean the same', /\beq\b/], ['RA', 'the same point the other way round scores', /\bRA\b/]];
   /** A line of the scheme as [what Pearson has under Answer, its Notes]: the notes are the brackets at the end that say allow, ignore and so on, one to a line. */
   function split(p) {
-    var notes = [], m = /\.? ((?:Allow|Ignore|Condone) [^()]+?)\.?$/.exec(p); if (m) { notes = m[1].toLowerCase() === m[1] ? [m[1]] : m[1].split(/\. (?=Allow|Ignore|Condone)/).map(function (x) { return x.charAt(0).toLowerCase() + x.slice(1); }); p = p.slice(0, m.index); }
+    p = p.replace(/[{}]/g, ''); var notes = [], m = /\.? ((?:Allow|Ignore|Condone) [^()]+?)\.?$/.exec(p); if (m) { notes = m[1].toLowerCase() === m[1] ? [m[1]] : m[1].split(/\. (?=Allow|Ignore|Condone)/).map(function (x) { return x.charAt(0).toLowerCase() + x.slice(1); }); p = p.slice(0, m.index); }
     for (;;) {
       if (p.slice(-1) !== ')') break; var i = p.length, d = 0; do { i--; d += p[i] === ')' ? 1 : p[i] === '(' ? -1 : 0; } while (d && i > 0);
       var x = p.slice(i + 1, -1); if (!/^(allow|accept|condone|ignore|reject|unqualified)\b/i.test(x)) break;
@@ -91,8 +91,8 @@
     function cells(p, id, last) { var m = split(p); return '<span' + (id ? ' id="' + id + '"' : '') + '>' + wbr(m[0]) + '</span><span>' + m[1].map(wbr).join('<br>') + '</span><span>' + (last || '') + '</span>'; }
     function box(n) { return k ? '<button class="tick" data-n="' + n + '" aria-pressed="' + (t.indexOf(n) >= 0) + '" aria-labelledby="pt' + n + '">' + TICK + '</button>' : ''; }
     return '<div class="ph"><h2>Mark scheme</h2><button class="mskey-b" id="key" aria-expanded="' + keyOpen + '">How to read this</button></div><div class="keybox"' + (keyOpen ? '' : ' hidden') + '>' + keyList() + '</div>' +
-      '<div class="ms' + (k ? ' tk' : '') + '"><div class="mh" aria-hidden="true"><i></i><span>Answer</span><span>Notes</span><span>Marks</span></div><ol>' +
-      '<li class="ru"><i></i>' + cells(any ? 'any ' + any[1].toUpperCase() + ' from:' : Q.rule, '', Q.of) + '</li>' + NOS.map(function (n) {
+      '<div class="ms' + (k ? ' tk' : '') + (split(Q.rule)[1].length || NOS.some(function (n) { return split(Q.points[n])[1].length || split(Q.heads[n] || '')[1].length; }) ? '' : ' few') + '"><div class="mh" aria-hidden="true"><i></i><span>Answer</span><span>Notes</span><span>Marks</span></div><ol>' +
+      '<li class="ru"><i></i>' + cells(any ? 'any ' + any[1].toUpperCase() + ' from:' + Q.rule.replace(/^[^.]*\./, '') : Q.rule, '', Q.of) + '</li>' + NOS.map(function (n) {
         var w = Q.walk[n], open = w && n === openP, c = cells(Q.points[n], 'pt' + n);
         return (Q.heads[n] ? '<li class="ru hd2"><i></i>' + cells(Q.heads[n]) + '</li>' : '') + '<li class="mp' + (open ? ' open' : '') + '"><div class="mg"><b class="nn">' + n + '</b>' + box(n) + '</div>' +
           (w ? '<button class="ln" data-x="' + n + '" aria-expanded="' + !!open + '">' + c + '<i class="cv">' + CHEV + '</i></button><div class="say"' + (open ? '' : ' hidden') + '><div class="nb">' + note(w) + '</div></div>' : '<div class="ln">' + c + '</div>') + '</li>';
@@ -106,7 +106,7 @@
   var STEPS = ['First draft', 'Mark scheme', 'Mark answers', 'Improve your draft', 'Final mark'];
   function head() {
     var at = { revise: -1, recall: -1, check: -1, write: 0, walk: 1, mark: 2, compare: 2, perfect: 3, improve: 3, final: 4, result: 5 }[S.step];
-    return '<div class="hd"><h1>' + esc(name(Q)) + '</h1>' + (at < 0 ? '' : '<ol class="steps">' + STEPS.map(function (s, i) { return '<li class="' + (i < at ? 'past' : i === at ? 'now' : '') + '"' + (i === at ? ' aria-current="step"' : '') + '><i>' + (i < at ? TICK : i + 1) + '</i><span>' + s + '</span></li>'; }).join('') + '</ol>') + (S.step === 'result' ? '' : '<button class="btn stop" id="leave">Leave</button>') + '</div>';
+    return '<div class="hd' + (name(Q).length > 34 ? ' lgn' : '') + '"><h1>' + esc(name(Q)) + '</h1>' + (at < 0 ? '' : '<ol class="steps">' + STEPS.map(function (s, i) { return '<li class="' + (i < at ? 'past' : i === at ? 'now' : '') + '"' + (i === at ? ' aria-current="step"' : '') + '><i>' + (i < at ? TICK : i + 1) + '</i><span>' + s + '</span></li>'; }).join('') + '</ol>') + (S.step === 'result' ? '' : '<button class="btn stop" id="leave">Leave</button>') + '</div>';
   }
   /** Two panels side by side on a laptop. On a phone, tabs. panes: [id, name, html]; the last one, m, is the right-hand panel. */
   var BACK = {   // one step back, from anywhere but Improve: the perfect answer stays closed while they write

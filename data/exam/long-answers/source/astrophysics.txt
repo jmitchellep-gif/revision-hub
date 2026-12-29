@@ -1,6 +1,7 @@
 # 8 Astrophysics
 
 ## 8.1 | 1P-2301-Q8b | January 2023, Paper 1P, Question 8(b) | The life cycle of stars | Life cycles of stars
+SITE> star=S65 topic=8 order=CBA
 Q> The table gives information about four stars.
 Q>
 Q> | Star | Colour | Mass in solar masses |
@@ -26,6 +27,11 @@ HEAD> 8 For Sirius
 8. Sirius is a low mass star (allow Sirius has mass similar to the Sun)
 9. Sirius will become a red giant
 10. Sirius will (eventually) become a white dwarf
+WALK> 1 | report: Many students never mentioned Rigel or Sirius. Use the names of the stars in your answer.
+WALK> 2 | no: Gravity pulled the dust and gas together. | yes: Gravity pulled the dust and gas together, and Rigel and Sirius both became protostars. | why: Name the stage.
+WALK> 4 | no: Rigel has a mass of 21 solar masses. | yes: Rigel is a high mass star. | why: The number is in the table. Say what it means.
+WALK> 6 | one: Rigel will become a red supergiant, explode as a supernova and leave a neutron star. | for: 5, 6 and 7
+WALK> 9 | no: Sirius will become a red supergiant. | yes: Sirius will become a red giant. | why: Only high mass stars become supergiants.
 ER> Many never mentioned Rigel or Sirius. Weaker answers stopped once the stars had formed.
 @ A 3 | Everything here is right, but it stops halfway through their lives. The other marks are for what happens next.
 {1:Rigel and Sirius both started in a nebula}, which is a huge cloud of dust and gas. The force of gravity pulled the dust and gas together. As the cloud collapsed it got hotter and denser, and {2:both of them became protostars}. When the centre of each one was hot enough, hydrogen nuclei started to fuse to make helium nuclei, and this released a lot of energy. {3:Rigel and Sirius were then both main sequence stars.} In a main sequence star, the outward pressure from fusion balances the inward pull of gravity, so the star stays the same size for a very long time. {x4:What happens to them after this depends on their mass.}
@@ -61,6 +67,8 @@ Sirius:
 - It will end as a white dwarf. (10)
 
 ## 8.2 | 2P-1906-R-Q4 | June 2019, Paper 2PR, Question 4 | The Hertzsprung-Russell diagram | Absolute magnitude and the HR diagram; Life cycles of stars
+SITE> star=S80,S65 topic=8 fig=IG-PH-2P-1906-R/Q4-fig1 order=ACB
+ALT> A Hertzsprung-Russell diagram. Absolute magnitude is up the side, from +15 at the bottom to -5 at the top, and colour is along the bottom, from blue to red. The main sequence runs from top left to bottom right. Red giants are at the top right. White dwarfs are at the bottom left.
 Q> A Hertzsprung-Russell diagram shows how different astronomical objects may be classified according to their colour and absolute magnitude.
 Q>
 Q> *(Diagram: absolute magnitude up the side, from +15 at the bottom to -5 at the top, and colour along the bottom, from blue to red. The main sequence runs from top left to bottom right. Red giants are at the top right. White dwarfs are at the bottom left.)*
@@ -82,6 +90,10 @@ CAPS> total=6
 8. red giant becomes white dwarf
 9. white dwarfs are **less bright** (than red giant / main sequence stars)
 10. white dwarfs are **hotter** (than red giant / most main sequence stars)
+WALK> 2 | no: The nebula gets smaller and denser as it collapses. | yes: The nebula gets hotter as it collapses. | why: The question asks about temperature and brightness.
+WALK> 6 | report: Many students thought that a more negative absolute magnitude means a dimmer star. It means a brighter one.
+WALK> 7 | no: Red giants are red. | yes: The surface of a red giant is cooler than most main sequence stars. | why: Red does mean cooler, but you have to say it.
+WALK> 10 | one: A white dwarf is hotter than a red giant, but it is less bright. | for: 9 and 10
 ER> The stages and their order were mostly right. Brightness was often the wrong way round, because students thought a more negative magnitude means dimmer.
 @ A 4 | Every stage is there, but the question also asks for temperature and brightness. "Bigger" isn't either of them.
 {1:A nebula collapses and forms a protostar.} {3:When fusion starts, it becomes a main sequence star.} When the hydrogen in its core runs out, {5:it becomes a red giant}. {x6:Red giants are a lot bigger than main sequence stars.} After this {8:the red giant becomes a white dwarf}, and {x9:white dwarfs are very small}.
@@ -124,6 +136,7 @@ PERFECT>
 - The surface of the white dwarf is hotter than the surface of the red giant. (10)
 
 ## 8.3 | 2P-2206-Q6b | June 2022, Paper 2P, Question 6(b) | The Big Bang | Red-shift; The Big Bang
+SITE> star=S81,S82 topic=8 order=ABC
 Q> The universe began with an event known as the Big Bang.
 Q>
 Q> Discuss two pieces of evidence that support the Big Bang theory.
@@ -141,6 +154,11 @@ HEAD> 6 Red-shift (max. 4). Condone "star" for "galaxy" in 7 to 10.
 8. larger red-shift means faster movement of galaxies
 9. (therefore) the further away, the faster the galaxy moves away (accept speed of galaxies increases (is directly proportional to) with increased distance)
 10. galaxies moving apart from each other implies expansion from a single point or since the Big Bang (accept "relationship between speed and distance" for "galaxies moving apart from each other", allow singularity for single point)
+WALK> 1 | report: Some students confused this with the background radiation from sources on Earth.
+WALK> 3 | one: The cosmic microwave background radiation is the same in all directions, so everything in the universe must once have been in one place. | for: 1, 2 and 3
+WALK> 6 | no: The light from stars is red-shifted. | yes: The light from distant galaxies is red-shifted. | why: Not all of the stars in our own galaxy are moving away from us. Distant galaxies are.
+WALK> 7 | report: Some students explained the Doppler effect, and not how the red-shift changes with distance.
+WALK> 9 | one: Galaxies that are further away have a bigger red-shift, and a bigger red-shift means a faster galaxy, so the furthest galaxies are moving away the fastest. | for: 7, 8 and 9
 ER> Some mixed up the CMBR with ionising background radiation on Earth. Not all linked the CMBR being the same in all directions to the universe starting from one point.
 @ A 2 | The evidence is the red-shift of galaxies, and the radiation is cosmic microwave background, not radiation from rocks.
 {x6:The first piece of evidence is the red-shift of stars.} The light from the stars is moved towards the red end of the spectrum, because its wavelength has got longer. {7:The further away a star is, the bigger its red-shift is.} {10:The stars are all moving apart from each other, so they must have come from a single point}, and this was the Big Bang. {x1:The second piece of evidence is background radiation.} Background radiation comes from rocks like granite, and there is some in our food as well. You can measure it with a Geiger counter, even when there isn't a source in the room. The Big Bang was a huge explosion, and this is the radiation that was left over from it.
@@ -176,6 +194,7 @@ Cosmic microwave background radiation (CMBR):
 - It shows that the universe was much hotter long ago. (5)
 
 ## 8.4 | 1P-2001-R-Q4 | January 2020, Paper 1PR, Question 4 | The life cycle of stars | Life cycles of stars
+SITE> star=S65 topic=8 order=BCA
 Q> Betelgeuse is a red supergiant star.
 Q>
 Q> Betelgeuse has a mass that is much larger than the Sun.
@@ -188,6 +207,10 @@ CAPS> total=5
 3. main sequence (then red supergiant)
 4. supernova
 5. neutron star / black hole
+WALK> 2 | report: The protostar was the stage that students left out most often.
+WALK> 3 | no: It became a red supergiant. | yes: It became a main sequence star, and then a red supergiant. | why: The question tells you that Betelgeuse is a red supergiant, so there is no mark for that stage.
+WALK> 4 | no: It will explode. | yes: It will explode as a supernova. | why: The marks are for the names of the stages.
+WALK> 5 | report: A few students ended with a white dwarf. That is how a star like the Sun ends.
 ER> Done very well. The protostar was the stage most often left out. A few ended with a white dwarf.
 @ A 5 | Five stages in the right order, with a little about each.
 - Betelgeuse started as {1:a nebula, which is a cloud of dust and gas}.

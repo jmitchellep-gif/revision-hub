@@ -33,6 +33,8 @@ He wants the plinths on board as well, because they show a student's progress be
 
 ## The pictures
 
+**Changed 30 Dec:** the launch is now [a flight seen side-on](2026-12-30-launch-flight-claude.md), so please don't make stills l2 to l5. The two deck pictures are still wanted, and l7 may be.
+
 All are 16:9, as large as you can. They go in `mockups/lightkeeper/img/`.
 
 | File | What a student must understand |

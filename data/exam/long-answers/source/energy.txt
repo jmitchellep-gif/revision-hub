@@ -1,6 +1,9 @@
 # 4 Energy
 
 ## 4.1 | 1P-2001-Q6 | January 2020, Paper 1P, Question 6 | Conduction, convection and radiation | Conduction, convection and radiation; Radiation and insulation
+SITE> star=S32,S33 topic=4 fig=IG-PH-1P-2001/Q6-fig1,IG-PH-1P-2001/Q6-fig2 order=BAC
+ALT> A photograph of the cup, with its plastic lid and its shiny metal outer surface labelled.
+ALT> A diagram of the inside of the cup. The sides have a shiny metal outer surface and a shiny metal inner surface, with a vacuum between them, and there is a plastic lid.
 Q> A teacher makes a hot drink. He puts the drink in a cup designed to keep the drink hot.
 Q>
 Q> *(Photograph and diagram: a cup with a plastic lid. The sides have a shiny metal outer surface and a shiny metal inner surface, with a vacuum between them.)*
@@ -22,7 +25,13 @@ HEAD> 7 Relating to radiation
 7. (inner) shiny surface is poor absorber of infrared / radiation (allow idea that inner surface reflects heat)
 8. (outer) shiny surface is poor emitter of infrared / radiation
 9. energy transfer by radiation reduced/stopped
-ER> Some said that a vacuum has "no medium" or "stops air". The answer needed was that it has no particles. Many ignored radiation.
+WALK> 1 | report: Many students treated heat as a type of energy. Heating is a way of transferring energy, so write that energy is transferred, not that heat is.
+WALK> 2 | report: Some students wrote that a vacuum has “no medium”, or that it stops air. The answer needed was that it has no particles.
+WALK> 3 | one: There are no particles in the vacuum, so there is no conduction through the sides. | for: 2 and 3
+WALK> 6 | one: The lid traps the air above the drink, so there is less convection. | for: 5 and 6
+WALK> 7 | report: Some students wrote that shiny metal is a good conductor, and left out radiation. Being shiny affects radiation, not conduction.
+WALK> 8 | no: The shiny outer surface reflects infrared radiation. | yes: The shiny outer surface is a poor emitter of infrared radiation. | why: The energy is leaving through the outer surface, so what matters is how little it gives out.
+ER> Some said that a vacuum has "no medium" or "stops air". The answer needed was that it has no particles. Some ignored radiation.
 @ A 6 | Short bullets can get full marks, because each one gives a part of the cup and what it does.
 - The plastic {4:lid is a poor conductor}.
 - {2:There are no particles in the vacuum}, so {3:there is no conduction through the sides}.
@@ -62,6 +71,8 @@ PERFECT>
 - So less energy is transferred to the surroundings by radiation. (9)
 
 ## 4.2 | 1P-2506-R-Q9aii | June 2025, Paper 1PR, Question 9(a)(ii) | Energy stores and transfers | Energy stores and conservation
+SITE> star=S30 topic=4 fig=IG-PH-1P-2506-R/Q9a-fig1 order=BAC
+ALT> Three diagrams of a spring hanging from a nail. Diagram 1: no weight. Diagram 2: longer, with a weight on it. Diagram 3: longest, with the weight pulled down.
 Q> The diagrams show a spring hanging from a nail.
 Q>
 Q> - diagram 1 shows the spring with no weight added
@@ -84,7 +95,11 @@ CAPS> total=6
 7. (eventually all) energy is transferred to thermal store of spring/surroundings (condone heat for thermal)
 8. (mechanically) by friction between spring and surroundings
 AFTER> Points 1 to 3 can also be scored as: elastic energy converted to kinetic (on the way up), elastic energy converted to gravitational (on the way up), kinetic energy converted to gravitational (after the midway point).
-ER> Many got the first three points, then didn't say what happens over time.
+WALK> 1 | no: The stretched spring has energy in its elastic store. | yes: The energy in the elastic store decreases as the weight moves up. | why: A transfer is a change, so say whether the energy goes up or down.
+WALK> 3 | one: As the weight moves up, energy is transferred from the elastic store to the kinetic store and the gravitational store. | for: 1, 2 and 3
+WALK> 6 | no: The weight slows down as it gets near the top. | yes: Each vibration is smaller than the one before. | why: The weight slows down near the top of every vibration, even the first. This point is about what changes from one vibration to the next.
+WALK> 7 | one: Friction with the air transfers the energy to the thermal store of the surroundings. | for: 7 and 8
+ER> The first three points were within everyone's reach. The later ones needed what happens over time.
 @ A 5 | A very good answer that goes straight from vibrating to stopped. It never says the vibrations get smaller.
 {1:As the weight moves up, energy is transferred from the elastic store of the spring} {2:to the kinetic store of the weight} and {3:to its gravitational store}. {4:On the way back down, these transfers happen in reverse.} This happens again each time the spring vibrates. When the spring has stopped, {7:the energy has been transferred to the thermal store of the surroundings}.
 - 5, no. It never says that the energy is transferred mechanically.
@@ -123,6 +138,8 @@ PERFECT>
 - In the end, all the energy from the vibrations has been transferred to the thermal store of the spring and the surroundings. (7)
 
 ## 4.3 | 1P-2511-Q11 | November 2025, Paper 1P, Question 11 | Convection | Conduction, convection and radiation
+SITE> star=S32 topic=4 fig=IG-PH-1P-2511/Q11-fig1 order=ACB
+ALT> A box with two open tubes in the top, tube A and tube B. A lit candle is inside the box under tube B. Arrows show smoke moving down into the box through tube A.
 Q> The diagram shows apparatus that can be used to demonstrate convection currents.
 Q>
 Q> *(Diagram: a box with two open tubes in the top, tube A and tube B. A lit candle is inside the box under tube B. Smoke is moving down into tube A.)*
@@ -144,6 +161,10 @@ CAPS> total=5
 4. **hot air** rises through tube B
 5. idea that **cool air** is drawn in (through tube A to replace air that has left box) (ignore smoke moving through tube A)
 6. idea that the process repeats
+WALK> 1 | report: Very often, students described the smoke and not the air. Some treated the smoke as the cause of the movement.
+WALK> 2 | no: The air particles get bigger. | yes: The air expands, because its particles move further apart. | why: The particles stay the same size. Only the gaps between them get bigger.
+WALK> 3 | one: The heated air becomes less dense, so the hot air rises through tube B. | for: 3 and 4
+WALK> 6 | report: Only a small number of students said that the process repeats.
 ER> Many described the smoke and not the air. Only a few said that the process repeats.
 @ A 2 | It is the air that expands and gets less dense. The particles stay the same size, and the smoke is only carried along.
 {1:The candle heats the air above it.} {x2:The particles expand} and {x3:the smoke becomes less dense}. {4:The hot air goes up and out through tube B.} {x5:Then the smoke goes down through tube A to fill the space that is left.}
@@ -171,6 +192,8 @@ PERFECT>
 - This air is heated by the candle in turn, so the process keeps repeating. (6)
 
 ## 4.4 | 2P-2406-Q3a | June 2024, Paper 2P, Question 3(a) | Infrared radiation and surfaces | Radiation and insulation
+SITE> star=S33 topic=4 fig=IG-PH-2P-2406/Q3a-fig1 order=ABC
+ALT> A photograph of a silver bottle, a black bottle, an infrared heater on a stand and two thermometers.
 Q> A student investigates how much infrared radiation is absorbed by different surfaces.
 Q>
 Q> The photograph shows some of the equipment available to the student.
@@ -192,6 +215,11 @@ CAPS> total=6
 6. repeat investigation (more than once), i.e. the candidate has shown they understand that both bottles have been measured more than once
 7. calculate a mean (condone average)
 8. safety guidance to avoid the hazard of burn/scald/electrocution, e.g. take care to avoid burns from heater, clean up water spillages
+WALK> 1 | one: Pour 200 cm³ of water at 20 °C into each bottle. | for: 1 and 4
+WALK> 2 | no: Put both bottles close to the heater. | yes: Put both bottles 20 cm from the heater. | why: “Close” could be two different distances. Give one distance, or say that it is the same.
+WALK> 5 | no: See which bottle gets hotter. | yes: After 10 minutes, measure the temperature of the water in both bottles. | why: Say what you measure and when.
+WALK> 6 | report: Students who didn’t use both bottles couldn’t get the marks for repeats and a mean.
+WALK> 8 | no: Be careful when you use the heater. | yes: Don’t touch the heater, because it could burn you. | why: Name the danger, and say how you would avoid it.
 ER> Control variables were often missed. Without both bottles, the marks for repeats and a mean can't be scored.
 @ A 3 | Saying the same thing four ways is still one point. Look for a different variable to control.
 - {1:Put the same amount of water in the black bottle and the silver bottle.}

@@ -188,7 +188,7 @@ June 2025, Paper 2P, Question 7(b). 5 marks. Physics only.
 
 ### The mark scheme
 
-Any five from these seven.
+Any five from these seven. Allow ideas shown in a diagram.
 
 1. step-up transformer used before transmission
 2. voltage is increased before transmission

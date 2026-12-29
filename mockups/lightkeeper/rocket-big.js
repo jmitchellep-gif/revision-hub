@@ -58,7 +58,7 @@ window.RocketBig = (function () {
     /* fuel: the same share of each tank, filled from its own bottom, with a bright level line on top */
     if (st(tank) === 'built' && opt.fuel > 0) {
       o.push('<g class="rb-fuel">');
-      ARTX.fuel[name].forEach(function (f) { var y = f[1] + (f[2] - f[1]) * (1 - opt.fuel); o.push('<g clip-path="url(#' + f[0] + ')"><rect x="0" y="' + y.toFixed(1) + '" width="' + A.w + '" height="' + (f[2] - y + 4).toFixed(1) + '" style="fill:url(#' + f[3] + ')"/><rect class="lvl" x="0" y="' + y.toFixed(1) + '" width="' + A.w + '" height="5"/></g>'); });
+      ARTX.fuel[name].forEach(function (f) { var y = f[1] + (f[2] - f[1]) * (1 - opt.fuel); o.push('<g clip-path="url(#' + f[0] + ')"><rect x="0" y="' + y.toFixed(1) + '" width="' + A.w + '" height="' + (f[2] - y + 4).toFixed(1) + '" style="fill:url(#' + f[3] + ')"/><rect class="lvl" x="0" y="' + y.toFixed(1) + '" width="' + A.w + '" height="7"/></g>'); });
       o.push('</g>');
     }
     o.push(st(tank) === 'built' ? '<g class="rb-part">' + P2[tank] + '</g>' : '<g class="rb-bp ' + st(tank) + '">' + P2[tank] + '</g>');

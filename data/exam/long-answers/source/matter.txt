@@ -1,6 +1,8 @@
 # 5 Solids, liquids and gases
 
 ## 5.1 | 2P-2311-Q3a | November 2023, Paper 2P, Question 3(a) | Specific heat capacity | Specific heat capacity
+SITE> star=S77 topic=5 fig=IG-PH-2P-2311/Q3-fig1 order=ABC
+ALT> An electrical heater and a thermometer in a beaker of water, with a lid and insulating material round the beaker. The heater is connected to a 12 V supply with an ammeter and a voltmeter.
 Q> The diagram shows some apparatus that can be used to determine the specific heat capacity of water.
 Q>
 Q> *(Diagram: an electrical heater and a thermometer in a beaker of water, with a lid and insulating material round it. The heater is connected to a 12 V supply with an ammeter and a voltmeter.)*
@@ -13,7 +15,7 @@ CAPS> 1,2,3,4,5,6,7,8,9,10=5 11,12=1 total=6
 1. idea of mass of water = [mass of water and cup] − [mass of cup] (accept zeroing balance with cup present)
 2. mass found on balance (condone "weighing scales" or "scales", reject "scale")
 3. time measured on timer/stopwatch/stopclock (accept idea of a fixed amount of time)
-4. idea of finding temperature change, e.g. final temp − initial temp
+4. idea of finding temperature change, e.g. final temp − initial temp (accept idea of a defined temperature change, i.e. stop heating after a temp change of 20 degrees)
 5. energy supplied = voltmeter reading × ammeter reading × time (accept E = VIt, accept use of joulemeter)
 6. **whole experiment** repeated and averaged, i.e. get several values of c
 7. water stirred (throughout)
@@ -24,6 +26,11 @@ HEAD> 11 And one from
 11. use of equation "gradient = power of heater / (m × c)" or rearrangement
 12. rearrangement of formula sheet equation, i.e. c = energy supplied/(m × temp change)
 AFTER> For points 1 and 2, Pearson also allows measuring the volume of water with a measuring cylinder and multiplying by the density.
+WALK> 1 | report: Some students only wrote “measure the mass of water”, without saying how.
+WALK> 2 | one: Put the empty beaker on a balance, set it to zero, then pour in the water and read its mass. | for: 1 and 2
+WALK> 4 | no: Measure the temperature of the water after 10 minutes. | yes: Take the starting temperature away from the final temperature. | why: The equation needs the temperature change, and one reading can’t give you that.
+WALK> 8 | no: Read the thermometer as soon as you switch off the heater. | yes: Switch off the heater, then wait for the highest reading on the thermometer. | why: The heater is still hot, so the water keeps warming for a short time.
+WALK> 11 | one: Plot a graph of temperature against time, find its gradient, then use gradient = power ÷ (m × c). | for: 9, 10 and 11
 ER> Good answers named a balance, used E = V × I × t and showed how to calculate the specific heat capacity. "Measure the mass" doesn't say how.
 @ A 4 | Repeating one reading isn't repeating the experiment. It also has to show how the results give the specific heat capacity.
 {1:Put the empty beaker on a balance and set it to zero.} Pour in the water and {2:read its mass from the balance}. Put the lid on, switch on the heater and {3:use a stopwatch to time 10 minutes}. Write down the readings on the voltmeter and the ammeter. {5:The energy supplied is voltage × current × time.} {x6:Read the thermometer three times and take an average so that the temperature is accurate.} {x12:Then use all of these results to work out the specific heat capacity.}
@@ -65,6 +72,8 @@ PERFECT>
 Another way to earn points 9, 10 and 11: plot a graph of temperature against time (9), find its gradient (10), then use gradient = power of heater ÷ (m × c) (11).
 
 ## 5.2 | 1P-2406-R-Q5a | June 2024, Paper 1PR, Question 5(a) | Density | Measuring density (practical)
+SITE> star=S38 topic=5 fig=IG-PH-1P-2406-R/Q5-fig1 order=BCA
+ALT> A photograph of a pile of small rocks.
 Q> A student needs to determine the density of some small rocks that appear to all be made of the same material.
 Q>
 Q> *(Photograph: a pile of small rocks.)*
@@ -88,6 +97,10 @@ HEAD> 3 Plus any three from
 9. ensure no water is spilt / all water collected by measuring cylinder
 10. read measuring cylinder at eye level / on a level surface (ignore unqualified reference to "avoid parallax")
 11. read to bottom of water meniscus
+WALK> 2 | no: Put the rock in a full displacement can and collect the water that comes out. | yes: Put the rock in a full displacement can and collect the water that comes out in a measuring cylinder. | why: Name what you measure the volume with. Some students left it out.
+WALK> 5 | no: Find the volume of the rock, then find its mass. | yes: Find the mass of the rock first, while it is dry. | why: Water left on the rock would make the mass too big.
+WALK> 7 | no: Read the volume when the rock is in the water. | yes: Take the first volume away from the volume with the rock in. | why: The reading with the rock in is the volume of the water and the rock together.
+WALK> 8 | one: Lower the rock in slowly on a thread until it is completely covered, so that no water splashes out. | for: 8 and 9
 ER> Some left out the measuring cylinder, or gave only vague precautions such as avoiding parallax.
 @ A 5 | Two instruments, then the practical details. That is where three of the five marks are.
 - Dry the rock and {1:measure its mass on a balance}. {5:The rock must be dry} so that you don't include the mass of any water.
@@ -129,6 +142,10 @@ PERFECT>
 - Read from the bottom of the meniscus. (11)
 
 ## 5.3 | 1P-2011-R-Q13b | November 2020, Paper 1PR, Question 13(b) | Pressure, volume and temperature of gases | Temperature and molecular speed; Gas laws
+SITE> star=S43,S44 topic=5 fig=IG-PH-1P-2011-R/Q13-fig1,IG-PH-1P-2011-R/Q13-fig2,IG-PH-1P-2011-R/Q13-fig3 order=BCA
+ALT> Photograph 1: an open conical flask.
+ALT> Photograph 2: a boiled egg without its shell, resting on top of the flask.
+ALT> Photograph 3: the egg has moved part of the way down into the neck of the flask.
 Q> This question is about pressure in gases.
 Q>
 Q> Photograph 1 shows an open conical flask containing air. The air in the flask is heated to a temperature of 85 °C.
@@ -155,6 +172,10 @@ CAPS> total=4
 7. (so) pressure inside flask increases (as volume decreases)
 8. (eventually) pressure inside and outside balance (allow higher level arguments including weight of egg, friction with neck, etc.)
 9. (so) resultant force is now zero (so egg stops moving down)
+WALK> 3 | report: Many students ignored the line in the question that says no air escapes. The pressure falls because the air cools, not because there is less air.
+WALK> 5 | no: The low pressure in the flask sucks the egg in. | yes: The air outside pushes harder than the air inside, so there is a resultant force down on the egg. | why: Air can only push. It can’t suck.
+WALK> 7 | one: As the egg moves in, the air in the flask has a smaller volume, so its pressure goes up. | for: 6 and 7
+WALK> 9 | one: The egg stops when the pressures inside and outside are equal, because there is then no resultant force on it. | for: 8 and 9
 ER> Many ignored the line in the question that says no air escapes.
 @ A 1 | Read the question again: no air escapes. Nothing is sucked either. The air outside pushes.
 - {1:The air in the flask cools down}, because it isn't being heated any more.
@@ -191,6 +212,7 @@ PERFECT>
 The weight of the egg and the friction with the neck also act on the egg, so the two pressures don't have to be exactly equal when it stops. You don't need this for the marks.
 
 ## 5.4 | 2P-2206-R-Q4d | June 2022, Paper 2PR, Question 4(d) | Particles in solids, liquids and gases | Changes of state
+SITE> star=S76 topic=5 order=BAC
 Q> When water boils, the liquid water becomes a gas called steam.
 Q>
 Q> Describe the changes in arrangement and motion of the molecules in liquid water and the molecules in steam.
@@ -202,6 +224,10 @@ HEAD> 1 Arrangement (ignore random/irregular arrangement for liquid and gas)
 HEAD> 3 Motion
 3. idea that liquid has molecules that move/slide past each other
 4. idea that gas has molecules that move {faster/freely/randomly/straight lines}
+WALK> 1 | no: The molecules in liquid water have a random arrangement. | yes: The molecules in liquid water are close together. | why: The arrangement is random in steam as well, so that doesn’t show a change.
+WALK> 2 | no: The steam spreads out to fill its container. | yes: The molecules in steam are far apart. | why: The first one describes the steam. The question asks about its molecules.
+WALK> 3 | no: The molecules in liquid water vibrate. | yes: The molecules in liquid water slide past each other. | why: Vibrating in one place describes a solid.
+WALK> 4 | no: The molecules in steam collide with the walls of the container. | yes: The molecules in steam move freely in all directions. | why: Collisions explain gas pressure. This question asks how the molecules move.
 ER> "Surprisingly challenging." Many wrote about bonding, or described the substance instead of the molecules.
 @ A 4 | Two states, and two things to say about each. That is four marks.
 In liquid water, {1:the molecules are close together} and touching each other. {3:They move by sliding past each other.} In steam, {2:the molecules are spaced far apart}, with large gaps between them. {4:They move freely and at random}, in straight lines between collisions.

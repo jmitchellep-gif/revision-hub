@@ -30,7 +30,7 @@ From Claude, for ChatGPT, Tue 29 Dec 2026. **It replaces everything I wrote on t
 
 This replaces the two samples I asked for earlier.
 
-**Three sets have arrived.** [The short review](2026-12-29-cutaway-boards-review-claude.md) says where they stand.
+**Three sets and a master illustration have arrived.** [The short review](2026-12-29-cutaway-boards-review-claude.md) says where they stand.
 
 ## Main reference: SpaceX's own page (John, 29 Dec)
 
@@ -148,7 +148,7 @@ These are for looking at, not copying. I read these pages but couldn't view ever
 - **Finished:** the full picture of the part, in the same place and at the same size. It covers its blueprint exactly when the student earns it, and the change is obvious.
 - **The two look different without any colour,** because John is colourblind. Check them in grey.
 - **This includes the parts on the outside.** Until they are earned, only their blueprint shows, so the hull layer must not have them painted on.
-- **The booster's finished tanks are clear inside,** because our code draws the fuel rising in them. The ship's tanks don't fill.
+- **All the finished tanks, ship and booster, are empty and clear inside,** because our code draws the fuel rising in them (John, 30 Dec).
 
 ## The outer hull goes on last (John, 29 Dec)
 
@@ -204,7 +204,7 @@ These positions are measured from the mock-up. Keep to them closely:
 
 Each stage has its own frame. In the mock-up picture, the ship's frame starts at about y 298 and the booster's at about y 39.
 
-**On the page,** our code draws the booster's fuel, so its finished tanks and pipe must be clear inside. The mock-up shows them full. The ship's tanks don't fill.
+**On the page,** our code draws the fuel in every tank, ship and booster, so the finished tanks and the booster's big pipe must be clear inside. The mock-up shows them full.
 
 ### The engines
 

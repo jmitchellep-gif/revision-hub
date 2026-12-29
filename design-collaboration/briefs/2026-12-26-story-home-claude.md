@@ -38,6 +38,8 @@ Today this is spread over two pictures that look like different places: [the roc
 
 > "clicking on the plinth does a very similar job to clicking on the telescope… Maybe the telescope's the only route to that map."
 
+On the tower (30 Dec): "on our tower, the tower doesn't seem to be kind of see-through. Whereas it should be, it's just a metal structure. We should be able to see the sky through it."
+
 On the back button: "you have this big image and you've got to find this like small button that's not visibly obvious."
 
 ## What can't change
@@ -55,6 +57,7 @@ On the back button: "you have this big image and you've got to find this like sm
 
 - The rocket is your cutaway, half built in your flat pictures, on the ship and booster John approved on 25 Dec ([pictures and 3D files](2026-12-25-ship-model-corrected-claude/)).
 - Its size follows Starship V4 as announced: ship about 70 m, whole rocket about 150 m, 9 m wide, 9 ship engines. Not published, so ours: tower 180 m, stand 20 m, three grid fins, 33 booster engines.
+- The tower is an open metal lattice, with the sky visible through it.
 - Nothing is added outside the ship. No wood on it.
 - The pad and tower are the same as in the launch stills (job 5) and "rocket built" (job 10), so pressing Launch doesn't change the place.
 - No text, numbers, logos or flags in the artwork. The page writes the words.

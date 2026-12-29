@@ -33,6 +33,7 @@ A car drives along a road drawn to scale, while its graphs draw underneath. In a
 **The physics**
 
 - The car is 4.2 m long, the booster 71 m and the tower 146 m, with its arms about 118 m up. The booster and tower share one scale.
+- The tower is an open metal lattice, with the sky visible through it (John, 30 Dec).
 - The booster is caught by the tower's arms, on two small pins near its top.
 - Everything is exactly side on, with level ground, because the page measures distances along it.
 
