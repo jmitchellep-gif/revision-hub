@@ -1,6 +1,8 @@
 # The long-answer page: plan
 
-29 Dec 2026. The transformer question is built and waiting for John to try it; nothing links to it yet. Agreed with the other threads: the saved row (docs/hub.md, "Long-answer practice"), the K12 button, and the shared parts. Changed while building: the key to the mark scheme is its own short step the first time only, "Stop for now" is on every step, and "Where we agree" starts closed. John's flow (28 Dec) is settled. The rest is our proposal.
+**Status, 29 Dec 2026.** John: the transformer question is "now excellent. That's the exact style we should be using for this"; roll it out to the other 31. The list is live, opened by the "Long answers" button on "Explanations and extended answers" (K12), and a topic is added as it passes its check. The list shows each student's own course.
+
+**The first plan.** Agreed with the other threads: the saved row (docs/hub.md, "Long-answer practice"), the K12 button, and the shared parts. Changed while building: the key to the mark scheme is its own short step the first time only, "Stop for now" is on every step, and "Where we agree" starts closed. John's flow (28 Dec) is settled. The rest is our proposal.
 
 **Changed after John tried it (29 Dec).** This replaces steps 3 to 10 in the table below where they differ:
 

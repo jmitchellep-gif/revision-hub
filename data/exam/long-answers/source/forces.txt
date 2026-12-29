@@ -1,6 +1,7 @@
 # 1 Forces and motion
 
 ## 1.1 | 1P-2101-Q6 | January 2021, Paper 1P, Question 6 | Planning an investigation: bouncing balls | Controlled experiments: variables, repeats and accuracy
+SITE> topic=1 order=BAC
 Q> When a rubber ball is dropped it hits the floor and bounces.
 Q>
 Q> Design an investigation to determine how the temperature of the rubber ball affects the maximum height the ball reaches after it bounces.
@@ -25,6 +26,10 @@ HEAD> 6 High-quality data (max. 2)
 6. suitable method to give good accuracy of bounce height measurement, e.g. viewing at eye level, or recording with a camera and viewing in slow motion
 7. at least five different temperatures tested (can be inferred from the method)
 8. repeats and average
+WALK> 1 | report: Some students heated the ball with a Bunsen burner, or by throwing it down. Neither is a suitable method.
+WALK> 4 | no: Drop the ball onto a hard floor. | yes: Drop the ball onto the same hard floor each time. | why: It has to be clear that the surface never changes.
+WALK> 6 | no: Measure the height of the bounce with a metre rule. | yes: Film the bounce in front of a metre rule and play it back in slow motion. | why: The ball is at the top for only a moment, so a rule on its own isn’t accurate enough.
+WALK> 7 | no: Test the ball when it is hot, warm and cold. | yes: Test the ball at 10 °C, 20 °C, 30 °C, 40 °C and 50 °C. | why: Listing five temperatures is enough. You don’t have to write “at least five”.
 ER> Many students described energy changes and didn't realise they had to design an investigation.
 @ A 6 | One clear method can cover all three parts. It makes three good points about the data, but that part stops at two marks.
 {1:Put the ball in a water bath} at 10 °C for ten minutes, so that all of the rubber reaches that temperature. {2:Check the temperature of the water with a thermometer.} Take the ball out and straight away {3:drop it from a height of 1.0 m} {4:onto the same hard floor each time}. Film the bounce next to a metre rule and {6:play the video back in slow motion} to read the maximum height. {8:Do this three times and find the mean height.} {7:Then repeat everything with the water bath at 20 °C, 30 °C, 40 °C and 50 °C.}
@@ -60,6 +65,8 @@ PERFECT>
 - Repeat the method at five or more temperatures, such as 10 °C, 20 °C, 30 °C, 40 °C and 50 °C. (7)
 
 ## 1.2 | 1P-2206-Q11a | June 2022, Paper 1P, Question 11(a) | Planning an investigation: how far a ball travels | Controlled experiments: variables, repeats and accuracy
+SITE> topic=1 fig=IG-PH-1P-2206/Q11-fig1 order=BCA
+ALT> A launcher on a table fires a steel ball along a curved path to the floor. The height is from the floor to the top of the table, and the range is the distance along the floor.
 Q> A steel ball is fired from a launcher on an adjustable table.
 Q>
 Q> A student investigates how the range of the steel ball varies with the height of the table.
@@ -86,6 +93,11 @@ HEAD> 4 With any two from
 HEAD> 7 And
 7. ruler used to measure height / range (allow tape measure, condone metre stick)
 8. suitable method to see where the ball lands, e.g. record a video, cover the ball in paint, material on the floor to show the landing point
+WALK> 1 | one: The independent variable is the height of the table, which I would set to 0.2 m, 0.4 m, 0.6 m, 0.8 m and 1.0 m. | for: 1 and 2
+WALK> 4 | report: Many students wrote that they would use the same launcher. That didn’t score.
+WALK> 5 | no: Keep the launch speed the same, and keep everything else the same too. | yes: Keep the launch speed the same, and keep the launch angle the same too. | why: “Everything else” doesn’t name a variable, so the first answer scores only one of the two marks.
+WALK> 6 | no: Fire the ball three times at each height. | yes: Fire the ball three times at each height and calculate the mean range. | why: Repeating isn’t enough on its own. Say that it is to find a mean, or to spot anomalies.
+WALK> 8 | no: Measure the distance to where the ball lands. | yes: Put carbon paper on the floor, so that the ball leaves a mark where it lands. | why: The ball lands too quickly to see the exact place, so you have to say how you would find it.
 ER> Many said "the same launcher", which wasn't credited. Fewer said how they would see where the ball lands.
 @ A 4 | A longer list doesn't earn more. The control variables stop at two marks, so three of these five earn nothing.
 - {1:The height of the table is the independent variable.}
@@ -128,6 +140,7 @@ PERFECT>
 - Fire the ball three times at each height and calculate the mean range. (6)
 
 ## 1.3 | 1P-2001-R-Q5b | January 2020, Paper 1PR, Question 5(b) | Resultant forces in free fall | Falling objects and terminal velocity
+SITE> star=S10 topic=1 order=BAC
 Q> A table tennis ball is a very light plastic ball filled with air. A student drops the ball from a height of 13 m.
 Q>
 Q> *(In part (a), the student works out that the ball would reach the ground at about 16 m/s if there was no air resistance.)*
@@ -144,7 +157,11 @@ CAPS> total=5
 5. (so) acceleration decreases
 6. drag = weight / resultant = 0 / forces balanced
 7. terminal velocity / constant speed / acceleration = 0
-ER> Many students think that the ball slows down as it falls.
+WALK> 2 | report: A common mistake was to say that the ball slows down as it falls. It speeds up, but by less and less, until its speed is constant.
+WALK> 3 | no: There is air resistance on the ball. | yes: The air resistance increases as the ball speeds up. | why: Say that it increases. That is why the resultant force and the acceleration change.
+WALK> 4 | one: The drag increases, so the resultant force gets smaller and the acceleration gets smaller too. | for: 3, 4 and 5
+WALK> 6 | no: The ball reaches terminal velocity. | yes: The drag becomes equal to the weight. | why: The first one is true, but it scores point 7, not this one.
+ER> A common mistake was to say that the ball slows down as it falls.
 @ A 2 | The ball doesn't slow down. Its acceleration gets smaller, but it is still speeding up.
 When the ball is dropped, {1:its weight pulls it down}. At the start there is hardly any air resistance, because the ball isn't moving very fast yet. As it falls it hits more and more air, so {3:the air resistance gets bigger}. A table tennis ball is very light, so the air resistance has a big effect on it. {x2:This makes the ball slow down as it falls.} The air keeps on slowing it down more and more until it reaches the ground, so its speed has to be less than 16 m/s. If there was no air then nothing would slow it down and it would reach 16 m/s.
 - 2, no. "Slows down" is rejected. "The ball **accelerates**, but by less and less" would score.
@@ -172,6 +189,8 @@ PERFECT>
 - The ball then falls at a constant speed, called its terminal velocity, which is less than 16 m/s. (7)
 
 ## 1.4 | 1P-2011-R-Q11b | November 2020, Paper 1PR, Question 11(b) | Stopping distances | Stopping distances
+SITE> star=S11 topic=1 fig=IG-PH-1P-2011-R/Q11-fig1 order=ABC
+ALT> A graph of distance in m, from 0 to 80, against initial speed in m/s, from 0 to 35. Thinking distance is a solid straight line from the origin: 5 m at 10 m/s, 10 m at 20 m/s, 15 m at 30 m/s. Braking distance is a dashed curve that gets steeper: 7.5 m at 10 m/s, 15 m at 15 m/s, 26 m at 20 m/s, 58 m at 30 m/s.
 Q> The graph shows how the thinking distance and braking distance of a car vary with its initial speed.
 Q>
 Q> *(Graph: distance in m, from 0 to 80, against initial speed in m/s, from 0 to 35. Thinking distance is a straight line. Braking distance is a curve that gets steeper. Readings are in the table.)*
@@ -194,6 +213,10 @@ CAPS> total=5
 5. idea that braking distance is proportional to (initial) speed squared, e.g. when initial speed doubles, the braking distance is four times greater
 6. suitable use of data to justify thinking distance relationship, e.g. two values of initial speed, showing both increase by the same factor
 7. suitable use of data to justify braking distance relationship, e.g. two values of initial speed, showing they do not increase by the same factor
+WALK> 2 | no: The braking distance is bigger than the thinking distance. | yes: From 10 m/s to 20 m/s, the thinking distance goes up by 5 m but the braking distance goes up by 18.5 m. | why: This point is about how much each one goes up, not which one is bigger.
+WALK> 3 | no: The thinking distance graph is a straight line. | yes: The thinking distance graph is a straight line through the origin, so it is directly proportional to the speed. | why: A straight line isn’t enough. It has to go through the origin as well.
+WALK> 6 | no: At 20 m/s the thinking distance is 10 m. | yes: The thinking distance is 5 m at 10 m/s and 10 m at 20 m/s, so both of them double. | why: One reading can’t show a relationship. Use two, and say what they show.
+WALK> 7 | one: When the speed doubles from 15 m/s to 30 m/s, the braking distance goes from 15 m to 58 m, which is about four times as far. | for: 5 and 7
 ER> Nearly everyone got the first mark. Far fewer used data from the graph, although the question asks for it.
 @ A 3 | Two distances means two halves. Thinking distance is perfect, but braking distance only gets a mention.
 {1:The thinking distance increases as the initial speed increases.} The line is straight and starts at the origin, so {3:the thinking distance is directly proportional to the initial speed}. For example, {6:at 10 m/s it is 5 m and at 20 m/s it is 10 m, so when the speed doubles, the thinking distance doubles}. This happens because the driver's reaction time stays the same, so the car travels further in that time if it is going faster. {x2:The braking distance goes up as well.}

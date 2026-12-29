@@ -28,8 +28,9 @@ main h2{font:800 calc(22px*var(--k))/1.3 var(--font-head)}main h2 small{font:700
 .ph{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
 .foot{display:flex;align-items:center;justify-content:flex-end;gap:14px;min-height:52px}.score{font:800 calc(22px*var(--k))/1 var(--font-head)}
 /* question and writing */
-.q{display:grid;gap:10px;font-size:calc(20px*var(--k))}.q img{display:block;width:100%;max-width:calc(560px*var(--k));max-height:36vh;object-fit:contain;object-position:left}.q .src{font-size:calc(16px*var(--k));color:var(--lt-soft);display:flex;justify-content:space-between;gap:12px}.q .src b{color:var(--lt-ink);white-space:nowrap}
-main :is(.q,.ans,.best) ul,.best{padding-left:24px}main textarea{flex:1;width:100%;min-height:220px;resize:none;border:2px solid var(--lt-edge);border-radius:12px;padding:14px 16px;font:400 calc(20px*var(--k))/1.55 var(--font-body);color:var(--lt-ink);background:var(--lt-white)}
+.q{display:grid;gap:10px;font-size:calc(20px*var(--k))}.figs{display:flex;gap:16px;align-items:flex-end}.q img{display:block;flex:0 1 auto;min-width:0;max-width:min(100%,calc(560px*var(--k)));max-height:36vh;object-fit:contain;object-position:left}.figs.n2 img{max-width:calc(50% - 8px)}.figs.n3 img{max-width:calc(33.3% - 11px)}
+.tb,.nt1 table{border-collapse:collapse}.tb{justify-self:start}:is(.tb,.nt1 table) :is(th,td){border:1px solid var(--lt-edge);padding:5px 14px;text-align:left}:is(.tb,.nt1 table) th{background:var(--lt-mist)}.q .src{font-size:calc(16px*var(--k));color:var(--lt-soft);display:flex;justify-content:space-between;gap:12px}.q .src b{color:var(--lt-ink);white-space:nowrap}
+main :is(.q,.ans,.nt1) :is(ul,ol),.best{padding-left:24px}main textarea{flex:1;width:100%;min-height:220px;resize:none;border:2px solid var(--lt-edge);border-radius:12px;padding:14px 16px;font:400 calc(20px*var(--k))/1.55 var(--font-body);color:var(--lt-ink);background:var(--lt-white)}
 .onp{font-size:calc(20px*var(--k));color:var(--lt-soft)}.own{white-space:pre-wrap;overflow-wrap:anywhere}
 .ans{font-size:calc(20px*var(--k));line-height:1.57;display:grid;gap:8px}.ans li+li{margin-top:6px}
 /* start */
@@ -57,6 +58,7 @@ main :is(.q,.ans,.best) ul,.best{padding-left:24px}main textarea{flex:1;width:10
 .nb .nt{font:800 calc(18px*var(--k))/1.3 var(--font-head)}.nb dl{display:grid;gap:6px}.nb dl div{display:grid;grid-template-columns:calc(186px*var(--k)) minmax(0,1fr);gap:4px 10px}.nb dt{display:flex;align-items:center;gap:6px;font-weight:700}.nb dd{margin:0}.nb dt .i{width:calc(18px*var(--k));height:calc(18px*var(--k))}.nb .y .i{color:var(--ans-right)}.nb .n .i{color:var(--ans-wrong)}
 .tot{display:none}
 .ms .tick{width:calc(38px*var(--k));height:calc(38px*var(--k));padding:0;cursor:pointer}.ms .tick .i{width:24px;height:24px;visibility:hidden;color:var(--done)}.ms .tick[aria-pressed=true]{border-color:var(--done)}.ms .tick[aria-pressed=true] .i{visibility:visible}
+.aft{font-size:calc(17px*var(--k))}.ms br+*{margin:0}
 /* our marking */
 .hl.y{background:var(--ans-right-fill);border-bottom:2px solid var(--ans-right);padding:1px 0}.hl.n{border-bottom:3px dashed var(--ans-wrong);padding-bottom:1px}
 .no{display:inline-flex;align-items:center;gap:1px;margin:0 2px 0 4px;padding:0 5px;border-radius:7px;font:800 calc(16px*var(--k))/1.45 var(--font-head);vertical-align:1px;white-space:nowrap;color:var(--lt-ink);border:2px solid}.no .i{width:calc(14px*var(--k));height:calc(14px*var(--k));stroke-width:4}
@@ -68,6 +70,7 @@ main :is(.q,.ans,.best) ul,.best{padding-left:24px}main textarea{flex:1;width:10
 .both{font-size:calc(18px*var(--k))}h2.ag{margin-top:12px}
 .best{display:grid;gap:9px;font-size:calc(20px*var(--k))}.rep{list-style:none;padding:0;display:grid}.rep li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-top:1px solid var(--lt-line);font-size:calc(18px*var(--k))}.rep li>b{white-space:nowrap}
 .mist{list-style:none;padding:0;display:grid;gap:14px}.mist p{display:flex;gap:10px}.mist .i{margin-top:5px}.mist .n .i{color:var(--ans-wrong)}.mist .y .i{color:var(--ans-right)}.eq b{white-space:nowrap}.eq span{color:var(--lt-soft);margin-left:10px}
+.bh{font-size:calc(19px*var(--k))}
 .one .card{display:flex;flex-direction:column;gap:12px}.ask{font-weight:700;font-size:calc(21px*var(--k))}.res h2{font-size:calc(32px*var(--k))}.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.vs section{background:var(--lt-mist);border-radius:12px;padding:14px 18px;min-width:0}.vs .ans{font-size:calc(18px*var(--k));line-height:1.5}
 main .stop{min-height:44px;padding:0 16px;font-size:calc(17px*var(--k));background:none}.steps+.stop{margin-left:0}h1+.stop{margin-left:auto}
 .goback{margin-right:auto}#done{min-width:150px}#open{display:none}
@@ -102,3 +105,16 @@ ins{text-decoration:underline 2px var(--lt-main);text-underline-offset:4px;backg
  /* no Marks column on a phone: the total is under the scheme, as on mark-schemes.html */
  .ms :is(.mh,.ru){grid-template-columns:var(--m) minmax(0,1fr) var(--nt) var(--g)}.ln{grid-template-columns:minmax(0,1fr) var(--nt) var(--g)}.ms :is(.mh,.ru,.ln) span:nth-of-type(3){display:none}.ms :is(.mh,.ru,.ln) span:nth-of-type(2){border-right-width:1.5px}.tot{display:block;text-align:right;padding-right:44px;font:400 16px/1.4 "Trebuchet MS","Fira Sans",Arial,sans-serif}
  .cv{width:34px;height:34px}.say{scroll-margin-bottom:96px;grid-column:2/-1;margin-right:40px;padding:8px 6px 12px 10px}.nb{padding:10px 12px 12px;margin-right:-42px;font-size:17px}.nb dl div{grid-template-columns:minmax(0,1fr);gap:0}}
+/* the list: topics in two columns, each question one line */
+.list{max-width:calc(1360px*var(--k));margin:0 auto;padding:22px 24px 40px;display:grid;gap:16px}.list h1{font:800 calc(30px*var(--k))/1.2 var(--font-head)}
+.tps{columns:2;column-gap:18px}.tp{break-inside:avoid;background:var(--lt-card);border-radius:var(--r);box-shadow:var(--lt-shadow);padding:14px 10px 8px;margin-bottom:18px}.tp h2{padding:0 12px 6px}.tp ul{list-style:none;padding:0}
+.tp a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:9px 12px;border-top:1px solid var(--lt-line);color:var(--lt-ink);text-decoration:none;min-height:48px;align-content:center;line-height:1.35}.tp a b{font-weight:700}.mk{text-align:right;white-space:nowrap}
+.kn{color:var(--lt-soft);font-size:calc(17px*var(--k))}.ls{display:flex;gap:5px;align-items:center;justify-content:flex-end;font-weight:700;font-size:calc(17px*var(--k))}.hd2 span:nth-of-type(1){font-style:italic}
+@media(hover:hover){.tp a:hover{background:var(--lt-select);border-radius:10px}}.tp a:focus-visible{outline:3px solid var(--lt-main);outline-offset:-2px;border-radius:10px}
+@media(max-width:800px){.eq b{white-space:normal!important}.list{padding:16px 12px 32px}.tps{columns:1}.inq .top .crumb :not(#all){display:none}}
+/* inside the one menu (mockups/frame): the light page the exam questions have there, and one way back: to the list, or from the list to the star */
+html.fr-skills body.la{background:var(--lt-page)!important}
+html.fr-skills>body.la>.top{padding:8px 24px 0;height:56px}html.fr-skills body.la.inq #back,html.fr-skills body.la:not(.inq) #all{display:none!important}
+html.fr-skills .la :is(.run,.one){height:calc(100dvh - 56px)}
+@media(max-width:800px){html.fr-skills>body.la>.top{position:sticky;top:0;z-index:5;padding:8px 12px 0;background:var(--lt-page)!important}html.fr-skills .la .top .crumb{max-width:calc(100vw - 120px)}html.fr-skills .la .top .crumb a{max-width:100%}html.fr-skills .la main .hd .stop{top:10px;border-color:var(--lt-edge)}html.fr-skills .la .tabs{top:62px;box-shadow:0 0 0 8px var(--lt-page)}html.fr-skills .la :is(.run,.one){height:auto;min-height:calc(100dvh - 56px)}}
+@media(min-width:801px){html.fr-skills>body.la.inq>.top{display:none}html.fr-skills .la.inq :is(.run,.one){height:100dvh}}

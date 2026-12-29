@@ -7,6 +7,7 @@ for point 5. The script takes the marks out to make the unmarked copy, adds up e
 and stops, writing nothing, if a total isn't the one given or any point has neither a tick nor a reason.
 
 It also writes the website's copy, mockups/lightkeeper/skills/long-answers-data.js, for the questions that have a SITE> line.
+SITE> star=S17,S18 names the notes to revise from (none for the planning questions); fig=a,b the pictures, with one ALT> line for each, in the same order.
 SITE> order=BDAC is the order students meet the answers in: the first two are for everyone, the rest are extras (FIRST in long-answer.js).
 WALK> lines are our notes on the mark scheme. A point has one only if it tells students something the scheme doesn't (John, 29 Dec); the others don't open. Three kinds:
   WALK> 2 | no: an answer that misses the point | yes: one that scores it | why: the difference      (both answers are ours)
@@ -23,6 +24,8 @@ TOPICS = ["forces", "electricity", "waves", "energy", "matter", "magnetism", "ra
 MARK = re.compile(r"\{(x?)(\d+):([^{}]*)\}")
 TITLES = dict(re.findall(r"^### (\d\.\d) (.+)$", (HERE / "1-questions-and-plan.md").read_text(encoding="utf8"), re.M))
 NUMS = re.compile(r"^- ([\d, andto]+), no\. ")
+ORDER = "- Order, one mark off. "
+PICTURE = re.compile(r"\*\((Diagram|Graph|Photograph|Photographs|Photograph and diagram|Circuit diagram|Three diagrams)\b")
 
 
 def numbers(text):
@@ -41,7 +44,7 @@ def parse(path):
     for line in lines[1:]:
         if line.startswith("## "):
             no, bank, paper, idea, notes = [x.strip() for x in line[3:].split(" | ")]
-            q = dict(no=no, bank=bank, paper=paper, idea=idea, notes=notes, q=[], note="", rule="", caps=[], total=0, site={}, walk={}, alt="",
+            q = dict(no=no, bank=bank, paper=paper, idea=idea, notes=notes, q=[], note="", rule="", caps=[], total=0, site={}, walk={}, alt=[],
                      heads={}, points={}, after="", er="", answers=[], perfect=[])
             topic["questions"].append(q)
             where = "q"
@@ -60,12 +63,12 @@ def parse(path):
             n, text = line[6:].split(" ", 1)
             q["heads"][int(n)] = text
         elif line.startswith("SITE> "):
-            q["site"] = dict(x.split("=") for x in line[6:].split())
+            q["site"] = dict(x.split("=", 1) for x in line[6:].split())
         elif line.startswith("WALK> "):
             n, *parts = line[6:].split(" | ")
             q["walk"][int(n)] = dict(x.split(": ", 1) for x in parts)
         elif line.startswith("ALT> "):
-            q["alt"] = line[5:]
+            q["alt"].append(line[5:])
         elif line.startswith(("NOTE> ", "RULE> ", "AFTER> ", "ER> ")):
             key, text = line.split("> ", 1)
             q[key.lower()] = text
@@ -158,7 +161,6 @@ def question(q):
 def for_site(q):
     """One question as the page reads it. Marks stay inside the answers: {3:words}, {x5:words}."""
     s = q["site"]
-    why = [NUMS.match(w) for a in q["answers"] for w in a["why"]]
     for n, w in q["walk"].items():
         if n not in q["points"] or set(w) not in ({"no", "yes", "why"}, {"one", "for"}, {"report"}):
             raise SystemExit(f"{q['no']}: WALK> {n} isn't one of the three kinds of note")
@@ -167,15 +169,39 @@ def for_site(q):
     order = s.get("order", "".join(a["letter"] for a in q["answers"]))
     if sorted(order) != sorted(a["letter"] for a in q["answers"]):
         raise SystemExit(f"{q['no']}: order={order} doesn't name every answer once")
-    if None in why:
-        raise SystemExit(f"{q['no']}: the page can't show a reason that isn't about a numbered point yet")
-    return dict(id="IG-PH-" + q["bank"], idea=q["idea"], paper=q["paper"], star=s["star"], topic=int(s["topic"]), only=s.get("only", ""),
-                fig=s.get("fig", ""), alt=q["alt"], q=q["q"], rule=q["rule"], after=q["after"], of=q["total"],
-                caps=[[sorted(g), most] for g, most in q["caps"]], heads=q["heads"], points=q["points"], walk=q["walk"], er=q["er"],
+    figs = [x for x in s.get("fig", "").split(",") if x]
+    for f in figs:
+        if not (HERE.parents[2] / f"mockups/lightkeeper/topic/fig/{f}.webp").exists():
+            raise SystemExit(f"{q['no']}: no picture {f}")
+    if len(figs) != len(q["alt"]):
+        raise SystemExit(f"{q['no']}: {len(figs)} pictures but {len(q['alt'])} ALT> lines")
+    ours = q["note"].startswith("The table is ours")        # typed from the graph for readers of the .md files; students see the graph
+    stem = []
+    for x in q["q"]:
+        if ours and x.startswith("|"):
+            continue
+        if PICTURE.match(x):
+            if not figs:
+                raise SystemExit(f"{q['no']}: the page needs a picture for {x}")
+            x = "@fig"
+        stem.append(re.sub(r"^\*\((.+)\)\*$", r"\1", x))
+    if figs and "@fig" not in stem:
+        stem.insert(1, "@fig")
+    off = [w[len(ORDER):] for a in q["answers"] for w in a["why"] if w.startswith(ORDER)]
+    return dict(id="IG-PH-" + q["bank"], idea=q["idea"], paper=q["paper"], star=[x for x in s.get("star", "").split(",") if x], topic=int(s["topic"]), only="4PH1" if "Paper 2P" in q["paper"] else "",
+                figs=[[f, alt] for f, alt in zip(figs, q["alt"])], q=stem, rule=q["rule"], after=[x for x in (q["after"], "" if ours else q["note"]) if x], of=q["total"],
+                caps=[[sorted(g), most] for g, most in q["caps"]], heads=q["heads"], points=q["points"], walk=q["walk"], er=q["er"], off=bool(off),
                 answers=[dict(letter=a["letter"], mark=a["mark"], penalty=a["penalty"], teaches=a["teaches"], text=[x for x in a["text"] if x.strip()],
-                              why=[[sorted(numbers(NUMS.match(w).group(1))), w[NUMS.match(w).end():]] for w in a["why"]]) for a in sorted(q["answers"], key=lambda a: order.index(a["letter"]))],
-                perfect=[[re.sub(r"^- | \([\d, ]+\)$", "", x), sorted(int(n) for n in re.findall(r"\d+", re.search(r"\(([\d, ]+)\)$", x).group(1)))]
-                         for x in q["perfect"] if x.strip()])
+                              why=[[sorted(numbers(NUMS.match(w).group(1))), w[NUMS.match(w).end():]] if NUMS.match(w) else [[0], w[len(ORDER):]] for w in a["why"]]) for a in sorted(q["answers"], key=lambda a: order.index(a["letter"]))],
+                perfect=[line(x) for x in q["perfect"] if x.strip()])
+
+
+def line(x):
+    """One line of the perfect answer: [words, the points it earns], or [words, None] for a heading or a remark under it."""
+    if not x.startswith("- "):
+        return [x, None]
+    m = re.search(r" \(([\d, ]+)\)$", x)
+    return [x[2:m.start()] if m else x[2:], sorted(int(n) for n in re.findall(r"\d+", m.group(1))) if m else []]
 
 
 def same_as_approved(q):
