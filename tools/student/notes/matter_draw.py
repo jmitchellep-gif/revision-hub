@@ -65,7 +65,7 @@ def laws():
     for x in(40,248): s+=arrow(x,150,x,12)+arrow(x,150,x+160,150)+up(x-14,80,'pressure')
     s+=line(40,150,176,38,BE,3.6)+path('M'+'L'.join(f'{248+v:.1f} {150-2100/v:.1f}' for v in range(17,150,3)),s=BE,w=3.6)
     return s+t(196,174,'temperature (K)','end')+t(404,174,'volume','end')
-D['laws']=svg('laws',186,'Two graphs. Pressure against kelvin temperature is a straight line through the origin. Pressure against volume is a curve that falls as the volume increases.',laws())
+D['laws']=svg('laws',186,'Two graphs. Pressure against kelvin temperature is a straight line through the origin. Pressure against volume is a curve that decreases as the volume increases.',laws())
 def beaker():
     s=path('M130 132V142Q130 148 136 148H254Q260 148 260 142V132Z',SKY,'none',0)+path('M130 30V142Q130 148 136 148H254Q260 148 260 142V30')
     s+=''.join(f'<rect x="{x}" y="{y}" width="24" height="20" rx="4" fill="#fff" stroke="{INK}" stroke-width="1.6" transform="rotate({a} {x+12} {y+10})"/>' for x,y,a in((140,60,8),(172,64,-12),(222,62,14),(144,90,-8),(216,92,6),(148,120,5),(180,122,-6),(224,121,10)))

@@ -80,7 +80,7 @@ g=''.join(line(X(v),Y(640),X(v),Y(0),'#DCE4F0',1.2) for v in range(0,21,1))+''.j
 g+=line(X(0),Y(640),X(0),Y(0),INK,2)+line(X(0),Y(0),X(20),Y(0),INK,2)
 g+=''.join(t(X(v),Y(0)+24,str(v),'middle') for v in(0,5,10,15,20))+''.join(t(77,Y(v)+7,str(v),'end') for v in range(0,641,80))
 g+=''.join(line(X(0),Y(a),X(b),Y(a),AL,2.4,'stroke-dasharray="6 5"')+line(X(b),Y(a),X(b),Y(0),AL,2.4,'stroke-dasharray="6 5"')+stop(X(b),Y(a),AL) for a,b in((320,5),(160,10),(80,15)))
-D['graph']=svg('gr',314,'Activity against time. It falls from 640 to 320 becquerels in 5 minutes, to 160 in 10 minutes and to 80 in 15 minutes.',
+D['graph']=svg('gr',314,'Activity against time. It decreases from 640 to 320 becquerels in 5 minutes, to 160 in 10 minutes and to 80 in 15 minutes.',
  g+f'<path d="{curve}" fill="none" stroke="{BE}" stroke-width="3.4"/>'+t((X(0)+X(20))/2,304,'Time (minutes)','middle')+f'<text transform="translate(22 {(Y(0)+Y(640))/2}) rotate(-90)" text-anchor="middle" font-size="20" fill="{INK}">Activity (Bq)</text>')
 # sterilising: gamma goes through the sealed pack and out the other side
 syringe=('<rect x="-52" y="-13" width="78" height="26" rx="3" fill="#D9E6FA" stroke="#5E687B" stroke-width="2"/>'

@@ -5,7 +5,7 @@ def dia(after,k,label): return dict(after=after,svg=D[k],alt=alt(D[k]),label=lab
 S=[]
 P='4PH1'
 S.append(dict(star='S60',definitions=[
- d('galaxy','Galaxy','What is a galaxy?','A large collection of *billions of stars*, held together by gravity.||our galaxy, the Milky Way'),
+ d('galaxy','Galaxy','What is a galaxy?','A large collection of *billions of stars*, held together by gravitational force.||our galaxy, the Milky Way'),
  d('universe','Universe','What is the universe?','A large collection of *billions of galaxies*, with the space between them. It is everything that exists.')],
  formulas=[],
  notes=[n('8.2','From smallest to largest: planet, star, Solar System, galaxy, universe. Our <b>Solar System</b> is the Sun and everything that orbits it. It is in a galaxy called the <b>Milky Way</b>.')],
@@ -28,7 +28,7 @@ S.append(dict(star='S62',definitions=[
  n('8.5',table(['Object','Orbits','Shape of orbit','Speed'],[['Planet','a star','almost circular','almost constant'],['Moon','a planet','almost circular','almost constant'],['Comet','a star','a long ellipse','changes']])),
  n('8.5','The Sun is near <b>one end</b> of a comet’s orbit. As the comet falls towards the Sun, its gravitational store decreases and its kinetic store increases. So it moves <b>fastest when it is closest</b> to the Sun.')],
  diagrams=[dia(0,'pull','The force that keeps a planet in orbit'),dia(2,'comet','The orbit of a comet')],
- mistakes=[m('Gravitational field strength keeps the Moon in orbit.','Name the force: <b>gravitational force</b>, or gravity.','IG-PH-1P-2406-Q1aii'),
+ mistakes=[m('Gravitational field strength keeps the Moon in orbit.','Name the force: <b>gravitational force</b>.','IG-PH-1P-2406-Q1aii'),
  m('The force on a star in a circular orbit points the way it is moving.','It points to the <b>centre</b> of the orbit.','IG-PH-1P-2311-Q8a'),
  m('Drawing the star at the centre of a comet’s orbit.','Draw the star near <b>one end</b> of the ellipse.','IG-PH-1P-2411-Q1a'),
  m('“A comet’s orbit is an ellipse”, as the difference from a planet’s orbit.','Compare both: a comet’s orbit is a long ellipse, <b>but a planet’s is almost circular</b>.','IG-PH-1P-2406-Q1b')]))
@@ -51,10 +51,10 @@ S.append(dict(star='S64',definitions=[],formulas=[],
  mistakes=[m('Red stars are hot and blue stars are cold.','It is the other way round: red is the <b>coolest</b> and blue is the <b>hottest</b>.','IG-PH-1P-2506-Q2bii'),
  m('A blue-white star is hotter than a blue star.','Blue is at the hot end, so the <b>blue</b> star is hotter.','IG-PH-1P-2201-R-Q6ai')]))
 S.append(dict(star='S65',definitions=[
- d('nebula','Nebula','What is a nebula?','A large cloud of *gas and dust* in space. Stars form when gravity pulls the gas and dust together.')],
+ d('nebula','Nebula','What is a nebula?','A large cloud of *gas and dust* in space. Stars form when gravitational force pulls the gas and dust together.')],
  formulas=[],
  notes=[n('8.9 8.10','Gravitational force pulls the gas in a <b>nebula</b> together. Its gravitational store decreases and its thermal store increases, so it becomes a hot <b>protostar</b>. When the core is hot enough, hydrogen nuclei fuse into helium and it is a <b>main sequence</b> star.'),
- n('8.9 8.10','When the hydrogen in the core runs out, fusion there stops. The core <b>contracts</b> and gets hotter, until fusion of <b>helium</b> into heavier elements starts. The outer layers <b>expand and cool</b>. What happens next depends on the star’s <b>mass</b>.'),
+ n('8.9 8.10','When the hydrogen in the core runs out, fusion there stops. The core <b>contracts</b> and its temperature increases, until fusion of <b>helium</b> into heavier elements starts. The outer layers <b>expand and cool</b>. What happens next depends on the star’s <b>mass</b>.'),
  n('8.9','<b>Mass similar to the Sun:</b> it becomes a <b>red giant</b>. Its surface is cooler, but it is much larger, so it is brighter. When helium fusion ends, the outer layers drift away and leave a small, hot <b>white dwarf</b>, which cools slowly.'),
  n('8.10','<b>Mass much larger than the Sun:</b> it becomes a <b>red supergiant</b>, where fusion makes even heavier elements. When this fusion stops, the core collapses suddenly and the star explodes as a <b>supernova</b>. This leaves a <b>neutron star</b> or, for the most massive stars, a <b>black hole</b>.')],
  diagrams=[dia(3,'life','What happens to a star')],

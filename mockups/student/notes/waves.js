@@ -225,7 +225,7 @@
     "spec": [
      "3.9"
     ],
-    "html": "All waves can be <b>reflected</b> and <b>refracted</b>. When a wave crosses into a material where it is slower, its frequency stays the same, so its wavelength decreases. If it arrives at an angle, one end of each wavefront slows down first, as when water waves reach shallow water. That turns the wave towards the normal."
+    "html": "All waves can be <b>reflected</b> and <b>refracted</b>. When a wave crosses into a material where its speed decreases, its frequency stays the same, so its wavelength decreases. If it arrives at an angle, the speed of one end of each wavefront decreases first, as when water waves reach shallow water. That turns the wave towards the normal."
    }
   ],
   "diagrams": [
@@ -239,7 +239,7 @@
     "after": 3,
     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 200\" role=\"img\" aria-label=\"Water waves pass from deep to shallow water. The wavefronts get closer together and the direction of travel bends towards the normal.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n3frontsp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n3frontsn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n3frontse\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n3frontsa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M10 10L410 10L410 96L10 96Z\" fill=\"#C9DDF0\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M10 96L410 96L410 190L10 190Z\" fill=\"#E9F3FB\" stroke=\"var(--lt-ink)\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M122 96L198.6 31.7\" stroke=\"#0072B2\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M122 96L31.4 138.3\" stroke=\"#0072B2\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M174 96L250.6 31.7\" stroke=\"#0072B2\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M174 96L83.4 138.3\" stroke=\"#0072B2\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M226 96L302.6 31.7\" stroke=\"#0072B2\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M226 96L135.4 138.3\" stroke=\"#0072B2\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M278 96L354.6 31.7\" stroke=\"#0072B2\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M278 96L187.4 138.3\" stroke=\"#0072B2\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M330 96L406.6 31.7\" stroke=\"#0072B2\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M330 96L239.4 138.3\" stroke=\"#0072B2\" stroke-width=\"2.6\" fill=\"none\" /><path d=\"M200 28L200 176\" stroke=\"var(--lt-soft)\" stroke-width=\"1.7\" fill=\"none\" stroke-dasharray=\"6 5\"/><path d=\"M143.4 28.6L200 96\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M176.9 68.4L162.5 62.2L173.2 53.2Z\" fill=\"#B84E00\"/><path d=\"M200 96L237.2 175.8\" stroke=\"#B84E00\" stroke-width=\"2.8\" fill=\"none\" /><path d=\"M222.0 143.1L209.7 133.4L222.4 127.5Z\" fill=\"#B84E00\"/><text x=\"20\" y=\"34\" text-anchor=\"start\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">deep: faster</text><text x=\"400\" y=\"180\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">shallow: slower</text></svg>",
     "alt": "Water waves pass from deep to shallow water. The wavefronts get closer together and the direction of travel bends towards the normal.",
-    "label": "Water waves refract as the water gets shallower"
+    "label": "Water waves refract as the water depth decreases"
    }
   ],
   "mistakes": [
@@ -508,7 +508,7 @@
    },
    {
     "wrong": "A ray bends towards the normal when it leaves the glass.",
-    "right": "It speeds up, so it bends <b>away</b> from the normal."
+    "right": "Its speed increases, so it bends <b>away</b> from the normal."
    },
    {
     "wrong": "Measuring i and r from the surface of the block.",

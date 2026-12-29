@@ -307,7 +307,7 @@
     "spec": [
      "5.8P"
     ],
-    "html": "Heating increases the energy stored in a material. Either its particles move faster, so the <b>temperature rises</b>, or the bonds between them weaken or break, so the <b>state changes</b>."
+    "html": "Heating increases the energy stored in a material. Either the average speed of its particles increases, so the <b>temperature increases</b>, or the bonds between them weaken or break, so the <b>state changes</b>."
    },
    {
     "spec": [
@@ -353,7 +353,7 @@
   },
   "mistakes": [
    {
-    "wrong": "The temperature rises steadily while ice melts.",
+    "wrong": "The temperature increases steadily while ice melts.",
     "right": "It stays at <b>0 °C</b> until all the ice has melted."
    },
    {
@@ -376,7 +376,7 @@
     "term": "Specific heat capacity",
     "q": "What is specific heat capacity?",
     "text": "The energy needed to change the temperature of <mark>1 kg</mark> of a substance by <mark>1 °C</mark>.",
-    "eg": "it takes 4200 J to warm 1 kg of water by 1 °C",
+    "eg": "it takes 4200 J to increase the temperature of 1 kg of water by 1 °C",
     "not": "“The heat needed to warm something up”",
     "only": "4PH1"
    }
@@ -399,7 +399,7 @@
     "spec": [
      "5.12P"
     ],
-    "html": "Water has a high value, 4200 J/kg °C. It stores a lot of energy for a small rise in temperature, so it cools slowly and is useful in heating systems."
+    "html": "Water has a high value, 4200 J/kg °C. It stores a lot of energy for a small increase in temperature, so it cools slowly and is useful in heating systems."
    },
    {
     "spec": [
@@ -533,7 +533,7 @@
     "spec": [
      "5.16"
     ],
-    "html": "As a gas cools, its molecules slow down, so they hit the walls less hard and less often and the pressure falls. A straight line through the results, continued backwards, reaches zero pressure at <b>−273 °C</b>. The molecules can’t have less kinetic energy than this, so nothing can be colder."
+    "html": "As a gas cools, the average speed of its molecules decreases. They hit the walls less hard and less often, so the pressure decreases. A straight line through the results, continued backwards, reaches zero pressure at <b>−273 °C</b>. The molecules can’t have less kinetic energy than this, so nothing can be colder."
    },
    {
     "spec": [
@@ -587,8 +587,8 @@
     "right": "Say what decreases: their <b>average speed</b>, or their kinetic energy."
    },
    {
-    "wrong": "A squashed gas heats up because its pressure increases.",
-    "right": "It heats up because the <b>average kinetic energy</b> of its molecules increases."
+    "wrong": "The temperature of a squashed gas increases because its pressure increases.",
+    "right": "It increases because the <b>average kinetic energy</b> of its molecules increases."
    }
   ],
   "name": "Temperature and molecular speed"
@@ -612,7 +612,7 @@
      "5.20",
      "5.21"
     ],
-    "html": "For a <b>fixed mass</b> of gas <b>heated at constant volume</b>, the molecules move faster, so they hit the walls more often and harder. The pressure increases."
+    "html": "For a <b>fixed mass</b> of gas <b>heated at constant volume</b>, the average speed of the molecules increases, so they hit the walls more often and harder. The pressure increases."
    },
    {
     "spec": [
@@ -625,8 +625,8 @@
   "diagrams": [
    {
     "after": 2,
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 186\" role=\"img\" aria-label=\"Two graphs. Pressure against kelvin temperature is a straight line through the origin. Pressure against volume is a curve that falls as the volume increases.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n5lawsp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n5lawsn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n5lawse\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n5lawsa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M40 150L40 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n5lawsa)\"/><path d=\"M40 150L200 150\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n5lawsa)\"/><text transform=\"translate(26 80) rotate(-90)\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-size=\"20\">pressure</text><path d=\"M248 150L248 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n5lawsa)\"/><path d=\"M248 150L408 150\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n5lawsa)\"/><text transform=\"translate(234 80) rotate(-90)\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-size=\"20\">pressure</text><path d=\"M40 150L176 38\" stroke=\"#0072B2\" stroke-width=\"3.6\" fill=\"none\" /><path d=\"M265.0 26.5L268.0 45.0L271.0 58.7L274.0 69.2L277.0 77.6L280.0 84.4L283.0 90.0L286.0 94.7L289.0 98.8L292.0 102.3L295.0 105.3L298.0 108.0L301.0 110.4L304.0 112.5L307.0 114.4L310.0 116.1L313.0 117.7L316.0 119.1L319.0 120.4L322.0 121.6L325.0 122.7L328.0 123.8L331.0 124.7L334.0 125.6L337.0 126.4L340.0 127.2L343.0 127.9L346.0 128.6L349.0 129.2L352.0 129.8L355.0 130.4L358.0 130.9L361.0 131.4L364.0 131.9L367.0 132.4L370.0 132.8L373.0 133.2L376.0 133.6L379.0 134.0L382.0 134.3L385.0 134.7L388.0 135.0L391.0 135.3L394.0 135.6L397.0 135.9\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"196\" y=\"174\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">temperature (K)</text><text x=\"404\" y=\"174\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">volume</text></svg>",
-    "alt": "Two graphs. Pressure against kelvin temperature is a straight line through the origin. Pressure against volume is a curve that falls as the volume increases.",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 186\" role=\"img\" aria-label=\"Two graphs. Pressure against kelvin temperature is a straight line through the origin. Pressure against volume is a curve that decreases as the volume increases.\" font-family=\"inherit\" font-size=\"20\" fill=\"var(--lt-ink)\"><defs><radialGradient id=\"n5lawsp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FFD98A\"/><stop offset=\".55\" stop-color=\"#E69F00\"/><stop offset=\"1\" stop-color=\"#B57800\"/></radialGradient>\n<radialGradient id=\"n5lawsn\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9EFF8\"/><stop offset=\".55\" stop-color=\"#8FA6C6\"/><stop offset=\"1\" stop-color=\"#5F7699\"/></radialGradient>\n<radialGradient id=\"n5lawse\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#8CCBF2\"/><stop offset=\".6\" stop-color=\"#0072B2\"/><stop offset=\"1\" stop-color=\"#004C78\"/></radialGradient>\n<marker id=\"n5lawsa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--lt-ink)\"/></marker></defs><path d=\"M40 150L40 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n5lawsa)\"/><path d=\"M40 150L200 150\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n5lawsa)\"/><text transform=\"translate(26 80) rotate(-90)\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-size=\"20\">pressure</text><path d=\"M248 150L248 12\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n5lawsa)\"/><path d=\"M248 150L408 150\" stroke=\"var(--lt-ink)\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#n5lawsa)\"/><text transform=\"translate(234 80) rotate(-90)\" text-anchor=\"middle\" fill=\"var(--lt-ink)\" font-size=\"20\">pressure</text><path d=\"M40 150L176 38\" stroke=\"#0072B2\" stroke-width=\"3.6\" fill=\"none\" /><path d=\"M265.0 26.5L268.0 45.0L271.0 58.7L274.0 69.2L277.0 77.6L280.0 84.4L283.0 90.0L286.0 94.7L289.0 98.8L292.0 102.3L295.0 105.3L298.0 108.0L301.0 110.4L304.0 112.5L307.0 114.4L310.0 116.1L313.0 117.7L316.0 119.1L319.0 120.4L322.0 121.6L325.0 122.7L328.0 123.8L331.0 124.7L334.0 125.6L337.0 126.4L340.0 127.2L343.0 127.9L346.0 128.6L349.0 129.2L352.0 129.8L355.0 130.4L358.0 130.9L361.0 131.4L364.0 131.9L367.0 132.4L370.0 132.8L373.0 133.2L376.0 133.6L379.0 134.0L382.0 134.3L385.0 134.7L388.0 135.0L391.0 135.3L394.0 135.6L397.0 135.9\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"196\" y=\"174\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">temperature (K)</text><text x=\"404\" y=\"174\" text-anchor=\"end\" fill=\"var(--lt-ink)\" font-weight=\"400\" font-size=\"20\">volume</text></svg>",
+    "alt": "Two graphs. Pressure against kelvin temperature is a straight line through the origin. Pressure against volume is a curve that decreases as the volume increases.",
     "label": "A fixed mass of gas"
    }
   ],

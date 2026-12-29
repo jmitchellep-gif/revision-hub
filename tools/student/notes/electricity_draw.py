@@ -34,7 +34,7 @@ def iv(cx,name,fn):
     w=52;h=66;cy=108
     pts=[(cx+w*v,cy-h*fn(v)) for v in [i/40 for i in range(-40,41)]]
     return line(cx,cy+h+4,cx,cy-h-4,INK,1.8)+line(cx-w-6,cy,cx+w+6,cy,INK,1.8)+curve(pts)+t(cx,206,name,'middle',w=700)
-D['iv']=svg('iv',214,'Three graphs of current against voltage. A resistor gives a straight line through the origin. A filament lamp gives a curve that gets less steep. A diode has no current until the voltage is forwards, then the current rises steeply.',
+D['iv']=svg('iv',214,'Three graphs of current against voltage. A resistor gives a straight line through the origin. A filament lamp gives a curve whose gradient decreases. A diode has no current until the voltage is forwards, then the current increases steeply.',
  iv(70,'Resistor',lambda v:v*.85)+iv(210,'Filament lamp',lambda v:1.9*v/(1+1.15*abs(v)))+iv(346,'Diode',lambda v:0 if v<.45 else ((v-.45)/.55)**2.2*.95)+
 ''.join(t(c,28,'Current','middle',z=19)+t(c+37,132,'Voltage','middle',z=19) for c in(70,210,346)))
 # practical circuit
@@ -46,7 +46,7 @@ D['ivcircuit']=svg('ivcircuit',226,'A battery, a switch, a variable resistor, an
 def fall(x,xl,k):
     pts=[(x+6+i,46+100*(1-math.exp(-i/42))) for i in range(140)]
     return axes(x,38,146,122,xl,'Resistance')+curve(pts)+f'<g transform="translate({x+104} 62)">{wire((-38,0),(-27,0))}{wire((27,0),(38,0))}{SYM[k][1]}</g>'
-D['sensors']=svg('sensors',194,'Two graphs. The resistance of an LDR falls along a curve as the light gets brighter. The resistance of a thermistor falls along a curve as the temperature rises.',
+D['sensors']=svg('sensors',194,'Two graphs. The resistance of an LDR decreases along a curve as the light intensity increases. The resistance of a thermistor decreases along a curve as the temperature increases.',
  fall(34,'Light intensity','ldr')+fall(254,'Temperature','thermistor'))
 # sensing circuit
 D['divider']=svg('divider',196,'A battery, a thermistor and a fixed resistor in one loop, with a voltmeter across the fixed resistor.',

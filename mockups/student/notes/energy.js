@@ -18,7 +18,7 @@
     "spec": [
      "4.2"
     ],
-    "html": "<table class=\"tn-t\"><tr><th>Energy store</th><th>It changes when</th></tr><tr><th>Chemical</th><td>a fuel burns or a battery charges</td></tr><tr><th>Kinetic</th><td>an object speeds up or slows down</td></tr><tr><th>Gravitational</th><td>an object is raised or lowered</td></tr><tr><th>Elastic</th><td>an object is stretched or squashed</td></tr><tr><th>Thermal</th><td>an object gets hotter or cooler</td></tr><tr><th>Magnetic</th><td>two magnets are moved apart or together</td></tr><tr><th>Electrostatic</th><td>two charges are moved apart or together</td></tr><tr><th>Nuclear</th><td>fission or fusion happens</td></tr></table>"
+    "html": "<table class=\"tn-t\"><tr><th>Energy store</th><th>It changes when</th></tr><tr><th>Chemical</th><td>a fuel burns or a battery charges</td></tr><tr><th>Kinetic</th><td>an object’s speed increases or decreases</td></tr><tr><th>Gravitational</th><td>an object is raised or lowered</td></tr><tr><th>Elastic</th><td>an object is stretched or squashed</td></tr><tr><th>Thermal</th><td>an object’s temperature increases or decreases</td></tr><tr><th>Magnetic</th><td>two magnets are moved apart or together</td></tr><tr><th>Electrostatic</th><td>two charges are moved apart or together</td></tr><tr><th>Nuclear</th><td>fission or fusion happens</td></tr></table>"
    },
    {
     "spec": [
@@ -31,7 +31,7 @@
      "4.1",
      "4.3"
     ],
-    "html": "As a ball falls, gravity transfers energy <b>mechanically</b> from its gravitational store to its kinetic store. When it lands, the kinetic store empties and the thermal stores fill."
+    "html": "As a ball falls, its weight transfers energy <b>mechanically</b> from its gravitational store to its kinetic store. When it lands, the kinetic store empties and the thermal stores fill."
    },
    {
     "spec": [
@@ -192,7 +192,7 @@
     "spec": [
      "4.7"
     ],
-    "html": "On a sunny day the land warms up faster than the sea. Air above the land is heated and rises, and cooler air moves in from the sea. This is a sea breeze."
+    "html": "On a sunny day the temperature of the land increases faster than the temperature of the sea. Air above the land is heated and rises, and cooler air moves in from the sea. This is a sea breeze."
    },
    {
     "spec": [
@@ -310,7 +310,7 @@
     "Measure the starting temperature of the water in each can.",
     "Put the cans the same distance from a heater.",
     "Record both temperatures every minute for ten minutes.",
-    "Repeat, and plot temperature against time. The water in the black can warms up faster."
+    "Repeat, and plot temperature against time. The temperature of the water in the black can increases faster."
    ],
    "variables": [
     [
