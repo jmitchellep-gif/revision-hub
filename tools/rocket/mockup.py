@@ -340,7 +340,7 @@ SX, BX = 300, 760   # where each stage's own coordinates start on the page
 sh, bo = ship(), booster()
 L = labels([('Star tracker', 71, 198, 71), ('Window blast shutters', 180, 177, 180), ('Comms panels', 265, 137, 265),
             ('Telescope and camera', 420, 196, 425), ('Crew quarters', 530, 150, 540), ('Flight computer', 612, 130, 612), ('Radiation shielding', 664, 116, 664), ('Ship engines', 1660, 115, 1660)], 'L', 0, SX)
-Ls = labels([('Power system', 603, 228, 606), ('Life support', 640, 289, 640)], 'R', 400, SX) + bracket(678, 1582, -2, 'Ship tanks', 'L') + intext(212, 880, 'Liquid methane') + intext(143, 1262, 'Liquid', 'oxygen')
+Ls = labels([('Power system', 603, 228, 606), ('Life support', 640, 289, 640)], 'R', 400, SX) + bracket(678, 1582, -2, 'Ship tanks', 'L') + intext(212, 880, 'Liquid methane') + intext(212, 1262, 'Liquid', 'oxygen')
 Rb = labels([('Hot-staging ring', 37, 355, 37), ('Grid fins', 163, 486, 163), ('Landing tank', 1600, 338, 1600),
              ('Booster engines', 1935, 342, 1935)], 'R', 540, BX) + bracket(84, 1806, 392, 'Booster tanks', 'R') + intext(245, 450, 'Liquid methane') + intext(178, 1180, 'Liquid', 'oxygen')
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><style>{CSS}</style>'
