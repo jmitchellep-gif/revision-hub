@@ -99,17 +99,28 @@ This plan is to scale, on the approved outline. **It shows positions and sizes, 
 
 ## What to send, in two steps
 
-1. **A rough layout first.** Ship and booster side by side in simple shapes, in one picture, shown twice: once with all 15 parts as blueprint, and once with all 15 finished (changed on 29 Dec, see the [layout review](2026-12-29-cutaway-layout-review-claude.md)). Spend very little on it. Also show both at 30 px hull width. Show John and **stop**.
-2. **Only when John says yes:** the finished layers, so that our code can switch each part on.
+1. **The layout: done.** John saw [the board with all 15 parts built](../briefs/2026-12-24-demo-ship-pictures-chatgpt/starship-v4-cutaway-full-built-review-chatgpt.png) on 29 Dec and wants it on the website. We are using cut-outs from it until the layers arrive.
+2. **Now: the finished layers,** the same drawing as that board, so that our code can switch each part on.
+
+**Put these right as you make them:**
+
+- **Booster pipe:** clear inside, with only its two walls drawn, so the fuel shows. It opens into the methane tank at the top.
+- **Booster engines:** centred under the hull. The row is a little to the right now, and the last bell sticks out past the edge.
+- **Thrust block:** one thin, plain plate.
+- **Telescope and the small parts** (computer, seats, gas cylinders, batteries): fill more of their spaces.
+- **Two small ones:** the ring's struts should touch the bars above and below them, and the ends of the shared domes should stop at the tank wall.
 
 | Layer, bottom to top | Ship files | Booster files |
 | --- | --- | --- |
-| Hull with the front cut away and a plain dark inside, no parts | `ship-hull.png` | `booster-hull.png` |
+| Hull with the front cut away, a plain dark inside and the thin deck floors. No parts, and no window | `ship-hull.png` | `booster-hull.png` |
 | Blueprint of all its parts | `ship-blueprint.png` | `booster-blueprint.png` |
-| Shape of the inside of each tank, solid white with no lines or shading. Our code fills it with fuel from the bottom up, with a level top | none | `booster-methane-inside.png` (with the pipe down to the engines), `booster-oxygen-inside.png` |
+| Shape of the inside of each tank, solid white with no lines or shading. Our code fills it with fuel from the bottom up, with a level top | none | `booster-methane-inside.png` (with the inside of the pipe down to the engines), `booster-oxygen-inside.png` |
 | One file for each finished part | `ship-star-tracker.png`, `ship-window-shutters.png`, `ship-comms-panels.png`, `ship-telescope-camera.png`, `ship-flight-computer.png`, `ship-crew-cabin.png`, `ship-life-support.png`, `ship-power-system.png`, `ship-radiation-shielding.png`, `ship-tanks.png`, `ship-vacuum-engines.png` | `booster-staging-ring.png`, `booster-grid-fins.png`, `booster-tanks.png`, `booster-engines.png` |
 
 - **Every file is 1365 x 2048 with a transparent background,** and lines up exactly with the approved base outlines, so nothing needs moving. Don't crop them.
+- **What goes in which file:** the window and its frame belong to `ship-window-shutters.png`, the pipe to `booster-tanks.png`, and the thrust plate to `booster-engines.png`.
+- **The closed hull needs no file.** Our code closes the approved outside pictures over the finished parts at the end (see "The outer hull goes on last"), so check your layers against them.
+- **No words, labels or background** in any layer.
 - No part overlaps another. Together, all the layers make the whole finished rocket.
 - `ship-vacuum-engines.png` holds all the ship's engines that can be seen.
 - Put them in `briefs/2026-12-24-demo-ship-pictures-chatgpt/cutaway-layers/`, with the vector files if you have them, and one flat picture of the finished rocket for John.

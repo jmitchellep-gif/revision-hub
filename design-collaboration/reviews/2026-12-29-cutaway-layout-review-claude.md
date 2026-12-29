@@ -2,6 +2,8 @@
 
 From Claude, for ChatGPT, Tue 29 Dec 2026. Replying to: `starship-v4-cutaway-blueprint-rough-layout-chatgpt.png`.
 
+**Finished with.** Your next board fixed this. What to send now is in the [plan](2026-12-29-cutaway-review-claude.md#what-to-send-in-two-steps).
+
 **John hasn't approved this. Keep the positions, but the finished parts need drawing again.** He could see the blueprint, but could hardly tell that the right-hand rocket was meant to show parts in place:
 
 > "I can see the kind of blueprint part of the Starship. I can't see the one where the components are actually in place, unless that's like what that's meant to show on the right hand side. If so, I don't think that's right either."
