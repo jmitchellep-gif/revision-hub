@@ -104,6 +104,8 @@ To save a new kind of result, a page adds `{star, kind, got, of, auto, date}` to
 - They come back in their own list, so they never mix with the 81 topic stars or the Star check percentage. `COSMOS_HUB.read().core` gives `{stars, results, state}` on a page that loads `skill-stars.js`. The teacher view counts them under Core skills.
 - Rows from before 24 Dec (`Skill learn`, `Skill test`) stay in the Sheet and light nothing.
 
+**Long-answer practice** (29 Dec): a row in `lk-skills-results`, `{star: "K12", kind: "Long answer", part: "IG-PH-2P-2311-Q4b", got, of, auto: false, t, who}`. Core skill stars only. The student marks it after seeing a perfect answer, so it is kept but never moves a star, a percentage, "tried" or a grade (`noted` in `star-rules.js`, `open` in `teacher-data.js`). The teacher sees it under Latest website work as "Long answer practice". Needs the script after version 13, which sends `student.long`; with an older one the row lasts for the visit only.
+
 ## Tests made another way
 
 A made test's id ends with its kind: `TEST-7-32-ab1`, then `-weak` (my weak spots) `-redo` (reattempt) or `-challenge` (the hardest questions), then `-long` (long answers only) or `-calc` (calculations only), then `-notes` (John, 26 Dec). A fair test counts towards the average grade. A weak spots test counts only once the student presses **Add to my record**, and can be taken off again. One with notes on, of one type of question, a reattempt or a challenge never counts. The rule is in three places: `paperCounts` (`topic-views.js`), `countable` (`live.js`) and `counts_` (`Code.js`, since version 11).

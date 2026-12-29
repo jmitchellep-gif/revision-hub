@@ -89,7 +89,7 @@
       list.forEach(function (r) {
         if (r.id && had[r.id]) return;
         r.id = r.id || uid(); r.t = r.t > 0 ? Math.min(t, r.t + skew) : t;
-        if (!onRoute(r.star)) return;
+        if (!onRoute(r.star) || r.kind === 'Long answer' && !((meta() || { student: {} }).student.long)) return;      // a script too old to keep long-answer practice leaves it for this visit
         ev.push({ id: r.id, t: r.t, type: 'result', star: r.star, kind: r.kind, part: r.part || '', got: r.got, of: r.of, auto: r.auto, miss: r.miss, stop: r.stop, pass: r.pass, asked: r.asked, parts: r.parts, ans: r.ans });
       });
       v = JSON.stringify(list);
@@ -359,7 +359,7 @@
       lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), by: x.by === 'site' ? 'site' : 'student', fix: txt(x.fix), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
       flags: Array.isArray(d.flags) ? d.flags.map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), by: x.by === 'site' ? 'site' : 'student', t: Number(x.t) || 0, got: x.got == null ? null : Number(x.got), of: x.of == null ? null : Number(x.of), done: Number(x.done) || null, at: Number(x.at) || 0 }; }).filter(function (x) { return x.part; }) : null,
       added: (Array.isArray(d.added) ? d.added : []).map(function (x) { return { id: txt(x.id), name: txt(x.name), paper: txt(x.paper), topic: Number(x.topic) || 0, day: txt(x.day), got: Number(x.got), of: Number(x.of), by: x.by === 'school' ? 'school' : 'self', full: x.full === true, gone: x.gone === true, at: Number(x.at) || 0 }; }).filter(function (x) { return x.id && /^\d{4}-\d{2}-\d{2}$/.test(x.day) && x.of > 0; }),
-      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, box: Number(s.box) || undefined, answers: s.answers === true || undefined, added: s.added === true || undefined, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false, examYear: s.examYear === undefined ? undefined : examYear(s.examYear) } };      // undefined: a script too old to keep it, so the student isn't asked each time
+      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, box: Number(s.box) || undefined, long: s.long === true || undefined, answers: s.answers === true || undefined, added: s.added === true || undefined, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false, examYear: s.examYear === undefined ? undefined : examYear(s.examYear) } };      // undefined: a script too old to keep it, so the student isn't asked each time
   }
 
   function begin(d, origin) {

@@ -521,6 +521,14 @@ test('marks earned with the notes open light no star', () => {
 test('a challenge test never counts, and says what it is', () => {
   const u = g.empty_(); assert.equal(g.counts_(u, 'TEST-1-2-30-ab-challenge', 'pp-1-x'), false); assert.equal(g.counts_(u, 'TEST-1-2-30-ab-challenge-notes', 'pp-1-x'), false); assert.equal(g.paperName_('TEST-1-30-ab-challenge'), 'Forces test, challenge');
 });
+test('long-answer practice: kept and given back, shown to the teacher as practice, and moves no star, score or grade', () => {
+  F.as('teacher@example.test'); const who = 'sofia.test@example.test', now = Date.now(), bare = p => JSON.stringify([p.pct, p.grade, p.graded, p.cols]), core = () => J(g.api_start(who)).core.filter(r => r.kind === 'Long answer'), before = page(who);
+  const row = o => Object.assign({ id: id(), t: now, type: 'result', star: 'K12', kind: 'Long answer', part: 'IG-PH-2P-2311-Q4b', got: 6, of: 6, auto: false }, o), good = row(), forged = row({ auto: true });
+  assert.equal(g.api_start(who).student.long, true); const r = save([good, forged, row({ star: 'S51' }), row({ got: 7 }), row({ part: '<b>' })], who); assert.deepEqual(J(r.saved), [good.id, forged.id]); assert.equal(r.refused.length, 3);
+  assert.deepEqual(core().map(x => [x.star, x.part, x.got, x.of, x.auto]), [0, 1].map(() => ['K12', 'IG-PH-2P-2311-Q4b', 6, 6, false]));      // always marked by the student, whatever the website says
+  const after = page(who); assert.equal(bare(after), bare(before)); assert.equal(after.latest.filter(x => x.kind === 'Long answer practice' && x.n === g.COSMOS_CORE.find(k => k.id === 'K12').n).length, 2); assert.ok(after.last >= now - 1000 && !after.quiet);
+  assert.equal(at([R(0, 6, 6, { star: 'K12', kind: 'Long answer', auto: false })], .1).stage, 0); assert.equal(at([R(0, 6, 10), R(1, 0, 6, { kind: 'Long answer' })], 1.1).stage, 2);
+});
 test('written answers: kept in a tab of their own, only the student gets them back, never in the teacher view', () => {
   F.as(A); const key = g.key_(A), t0 = Date.now() - 50000, id = n => 'answer-000' + n, ev = (n, t, sit, list) => ({ id: id(n), t, type: 'answers', sit, list }), P = 'IG-PH-1P-2001-Q', log = (F.sheet('CosmosLog') || { rows: [] }).rows.length;
   let r = g.api_save([ev(1, t0, 'pp-mabcde1', [[P + '1', '=SUM(A1) first'], [P + '2b', 'two\nlines "quoted"']]), ev(2, t0 + 1000, '', [[P + '1', 'second']]), ev(3, t0 + 2000, 'pp-mabcde2', [[P + '1', 'x'.repeat(2000)]])], null, key); assert.equal(r.saved.length, 3); assert.equal(F.sheet('CosmosLog').rows.length, log);

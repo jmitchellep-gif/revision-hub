@@ -66,8 +66,8 @@ var CosmosStars = (function () {
   function quickOne(r) { return (r.kind === 'Star check' || r.kind === 'Mixed practice') && r.of < RULES.check; }
   function isCheck(r) { return labTest(r) || r.kind === 'Star check' && r.of >= RULES.check; }
 
-  /** From a test done with the notes open? Its marks count nowhere but in the list of papers: not on stars, percentages or lost marks (26 Dec). */
-  function noted(r) { return !!r.notes || r.kind === 'Topic review' && /^Paper TEST-\S*-notes /.test((r.part || '') + ' '); }
+  /** From a test done with the notes open, or long-answer practice, marked by the student after seeing a perfect answer (29 Dec)? Its marks count nowhere but in the lists of work: not on stars, percentages or lost marks (26 Dec). */
+  function noted(r) { return !!r.notes || r.kind === 'Long answer' || r.kind === 'Topic review' && /^Paper TEST-\S*-notes /.test((r.part || '') + ' '); }
   /** The student site keeps each exam part of a paper or topic review as its own row, with the time it was sat (sat). For the stars they are one piece of
       evidence again, as in the hub, which has one row for the marks the website gave (auto) and one for those the student gave. */
   function sittings(rows) {
