@@ -8,6 +8,8 @@ Draft 15 Dec 2026 for John's review. Images made in Gemini (see the image sectio
 
 The core skills now brighten the galaxy's core from day one, so there is no switch later from "skills build the rocket" to "skills light the core". The rocket's 15 parts come from quick setup and familiarisation wins (John, 16 Dec: from the admin side, each a quick win that gets students finding their way around the app), so parts arrive fast in the first days. Fuel is the reason students stay on the ground for 2 to 3 weeks: launch needs real revision. Improvements inside the ship after launch come from artefacts and rewards, not skills. Art stays as it is for now. Proposed, awaiting John:
 
+**Changed 29 Dec (John):** "Main telescope" and "Camera and spectrometer" are one part, Telescope and camera; the free place became the Crew cabin. The tasks that earn each part today are in `mockups/lightkeeper/rocket-parts.js` (agreed 26 Dec), which replaces the "Built by" column below.
+
 | # | Part | Built by (one quick win each) | Section |
 | --- | --- | --- | --- |
 | 1 | Booster engines | Profile and target grade | Propulsion: get set up |
@@ -20,8 +22,8 @@ The core skills now brighten the galaxy's core from day one, so there is no swit
 | 8 | Life support | Add your exam dates to the planner | Flight systems |
 | 9 | Power system | Open a simulation | Flight systems |
 | 10 | Flight computer | Try an exam question and mark it | Flight systems |
-| 13 | Camera and spectrometer | Try a Spot the error | Science deck: try the tools |
-| 14 | Main telescope | Look through the telescope | Science deck |
+| 13 | Crew cabin (seats) | Write what you remember | Flight systems |
+| 14 | Telescope and camera | A diagnostic test | Science deck |
 | 12 | Radiation shielding | Try a rung of a core skill | Hull and comms: make it yours |
 | 11 | Window blast shutters | Try a Star check | Hull and comms |
 | 15 | Radio dish | Set your weekly revision times | Hull and comms |
