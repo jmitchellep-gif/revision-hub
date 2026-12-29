@@ -501,7 +501,7 @@ var MS_KEY = [
   [/\+\+[^+]+\+\+/, "underlined", "this exact word must be there"],
   [/\*\*(?!and\*\*)[^*]+\*\*/i, "bold", "your answer must make this point clearly. Using these exact words is the safest way"],
   // not a part label "(b)(ii)", a unit or letter "(s)", "(A)", or a marker's note "(allow pulsar)"
-  [/\((?!\d\)|(?:[a-h]|i{1,3}|iv|vi{0,3}|[A-Z]|[a-z]{1,3}\d?|m\/s2?|ms-?\d|\d[^)]*)\))(?!\s*(?:allow|accept|condone|ignore|reject|ecf|max)\b)[^)]*[A-Za-z]{3}[^)]*\)/i, "(brackets)", "helpful, but not needed for the mark"],
+  [/\((?!\d\)|(?:[a-h]|i{1,3}|iv|vi{0,3}|[A-Z]|[a-z]{1,3}\d?|m\/s2?|ms-?\d|\d[^)]*)\))(?!\s*(?:allow|accept|condone|ignore|reject|ecf|max)\b)[^)]*[A-Za-z]{3}[^)]*\)/i, "(brackets)", "you don\u2019t need to say what\u2019s in the brackets"],
   // "/" between words, not a unit (m/s) or a division in an equation
   [/(?:^|\n)(?![^\n]*=)[^\n]*(?:[A-Za-z)]{2} ?\/ ?(?!s\b|s2|h\b|kg\b|m\b|m2|m3|cm|°C|K\b)[A-Za-z(]{2})|\bor\b/, "/ or \u201cor\u201d", "either one scores"],
   [/\bAND\b/, "AND", "both parts are needed"],
