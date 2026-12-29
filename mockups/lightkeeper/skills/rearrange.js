@@ -560,9 +560,9 @@
   }
   function replay() {   // Watch again: the side as it was just after the move, the cancelling, then back
     const st = R.st, rp = st.replay; if (!rp || busy) return;
-    const after = st[rp.which]; st[rp.which] = rp.before; R.keepLayout = true; rerender();
+    const after = st[rp.which], lay = R.lay && Object.assign({}, R.lay); st[rp.which] = rp.before; R.keepLayout = 'soft'; rerender();
     markNewLive(st.last.nw); marks(rp);
-    const back = () => { finish = null; clearTimeout(busy); busy = false; st[rp.which] = after; R.keepLayout = true; rerender(); };
+    const back = () => { finish = null; clearTimeout(busy); busy = false; st[rp.which] = after; R.lay = lay; R.keepLayout = true; rerender(); };   // back exactly as it was before Watch again
     finish = back; busy = setTimeout(back, AUTO);
   }
   function simpEnd() { nextAt = Date.now() + 1000; const r = pend; pend = null; finish = null; clearTimeout(busy); busy = false; R.keepLayout = true; simplify(r, r.auto); if (r.auto) R.st.replay = r; rerender(); requestAnimationFrame(() => { const nw = piece(r.which, r.at); nw.forEach(t => t.classList.add('fresh')); setTimeout(() => nw.forEach(t => t.classList.remove('fresh')), 900); }); }
