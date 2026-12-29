@@ -498,7 +498,7 @@ function afterBtns0(s, nx, run){ return nx ? '<a class="btn main" href="#' + nx.
    "Teach 6-mark answers with exemplars" (/mnt/project-files/long-answers/how-to-read-a-mark-scheme.md). The 4PH1 schemes have no key of
    their own; bold is Pearson's key-word bold, put back from the original schemes (data/exam/scheme-emphasis.json). */
 var MS_KEY = [
-  [/\*\*(?!and\*\*)[^*]+\*\*/i, "bold", "these words must be there"],
+  [/\*\*(?!and\*\*)[^*]+\*\*/i, "bold", "your answer must make this point clearly. Using these exact words is the safest way"],
   // not a part label "(b)(ii)", a unit or letter "(s)", "(A)", or a marker's note "(allow pulsar)"
   [/\((?!\d\)|(?:[a-h]|i{1,3}|iv|vi{0,3}|[A-Z]|[a-z]{1,3}\d?|m\/s2?|ms-?\d|\d[^)]*)\))(?!\s*(?:allow|accept|condone|ignore|reject|ecf|max)\b)[^)]*[A-Za-z]{3}[^)]*\)/i, "(brackets)", "helpful, but not needed for the mark"],
   // "/" between words, not a unit (m/s) or a division in an equation
