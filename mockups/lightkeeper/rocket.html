@@ -125,6 +125,10 @@ body.rbig .ov{display:none}body.rbig .world{opacity:0;pointer-events:none;transi
 .rb-hull path{fill:var(--rk-skin);stroke:var(--rk-line);stroke-width:1.3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .rb-inside rect{fill:var(--rk-cavity);stroke:var(--rk-line);stroke-opacity:.6;stroke-width:1;vector-effect:non-scaling-stroke}
 .rb-frame path{fill:none;stroke:var(--rk-line);stroke-opacity:.45;stroke-width:1;vector-effect:non-scaling-stroke}
+.rb-solid .sv-wall{fill:var(--g1);stroke:var(--rk-steel);stroke-width:1.6;vector-effect:non-scaling-stroke}.rb-solid .sv-dark{fill:var(--g2);stroke:var(--rk-steel);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.rb-solid .sv-line{fill:none;stroke:var(--rk-steel);stroke-width:2.2;vector-effect:non-scaling-stroke}.rb-solid .sv-wall+.sv-line{stroke:var(--rk-steel2)}
+.rb-solid .sv-pipe *{fill:var(--g1);stroke:var(--rk-steel2);stroke-width:1;vector-effect:non-scaling-stroke}
+.rb-solid .sv-eng *{fill:var(--g1);stroke:var(--rk-steel2);stroke-width:1;vector-effect:non-scaling-stroke}
 .rb-bp *{fill:none;stroke:var(--rk-line);stroke-width:1.2;stroke-dasharray:4 3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 body.rbig .launch[aria-disabled]{background:transparent;color:var(--mut);border:2px dashed var(--edge2);box-shadow:none;opacity:1}
 .rb{position:relative}.rb-st{position:absolute;transition:opacity .4s}.rb-st svg{width:100%;height:100%;display:block}
@@ -308,7 +312,7 @@ const DOES={"1":"A ring of methane-burning engines at the bottom of the booster 
  "2":"Liquid methane and liquid oxygen, both colder than −160\u00a0°C, which burn together in the booster's engines.",
  "3":"Lattice fins near the top of the booster that steer it back down through the air after the two stages part.",
  "4":"The ship's engines light while it is still attached; this open ring lets their exhaust escape before the stages part.",
- "5":"Sea-level engines for flying through the air, and vacuum engines with extra-large nozzles that work best in space.",
+ "5":"Nine engines: three sea-level engines for flying through the air, and six vacuum engines with extra-large nozzles that work best in space.",
  "6":"The ship's own methane and liquid oxygen, for its engines once the booster has gone.",
  "7":"A small camera that recognises patterns of stars to work out which way the ship is pointing.",
  "8":"Keeps the air breathable: it supplies oxygen and removes the carbon dioxide the crew breathe out.",

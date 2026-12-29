@@ -3,7 +3,7 @@ John has not approved the board (engines don't attach): replace these files with
 Board: design-collaboration/briefs/2026-12-24-demo-ship-pictures-chatgpt/starship-v4-cutaway-full-built-review-chatgpt.png
 Left half = every part as blueprint, right half = every part built, 1330 px to the right, same places.
 Writes mockups/lightkeeper/img/rocket/big/: ship-parts, booster-parts (the finished parts, no steel skin),
-booster-fuel.webp (white where the tanks' empty space is, for the fuel), ship-out, booster-out (the approved outside pictures).
+
 Run: python3 tools/rocket/cut-board.py  (from the repo root)"""
 import numpy as np
 from PIL import Image
@@ -33,18 +33,7 @@ for name, box, bl in [('ship', SHIP, SHIP_BLANK), ('booster', BOOST, BOOST_BLANK
     for k, dx in [('plan', 0), ('built', DX)]:
         Image.fromarray(cut(box, dx, bl), 'RGBA').save(TMP + f'{name}-{k}.webp', quality=90, method=6)
         print(name, k, box[2] - box[0], box[3] - box[1])
-# fuel: the dark empty space inside the built booster's tanks (board x 800..1002, y 275..2028), not the pipe or bulkheads
-x0, y0, x1, y1 = BOOST
-a = B[y0:y1, x0 + DX:x1 + DX]
-cav = (np.abs(a - np.array([35, 50, 64])).sum(2) < 26)
-win = np.zeros_like(cav); win[275 - y0:2028 - y0, 800 - x0:1002 - x0] = True
-cav &= win
-cav = ndimage.binary_opening(cav, iterations=1)
-lab, n = ndimage.label(cav); sizes = ndimage.sum(cav, lab, range(1, n + 1))
-keep = np.isin(lab, [i + 1 for i, s in enumerate(sizes) if s > 2000])
-m = ndimage.gaussian_filter(keep.astype(float), .7)
-Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8), 'L').save(OUT + 'booster-fuel.png')
-ys = np.where(keep.any(1))[0]; print('fuel rows', ys[0] + y0, ys[-1] + y0, 'pieces', int((sizes > 2000).sum()))
+# (the booster fuel shapes are drawn in rocket-big.js since 29 Dec, from the corrected tank layout)
 # the approved outside pictures (25 Dec): trimmed to the rocket, background made clear
 for name, f in [('ship', 'cutaway-base-ship.png'), ('booster', 'cutaway-base-booster.png')]:
     a = np.asarray(Image.open(R + '2026-12-25-ship-model-corrected-claude/' + f).convert('RGB')).astype(float)
