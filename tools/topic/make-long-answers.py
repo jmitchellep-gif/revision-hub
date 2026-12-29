@@ -145,11 +145,11 @@ def main():
     if wrong:
         sys.exit("\n".join(wrong))
     key = ("**Bold with a tick and a number** earns that point. *Italics with a cross and a number* is a near miss or a mistake. "
-           "In the mark schemes, the bold is Pearson's, and those words are needed.")
+           "In the mark schemes, the bold is Pearson's. The answer must make those points clearly, and using the exact words is the safest way.")
     blind = ["# Long answers to mark, without our marks", "",
              "Physics for Pearson Edexcel International GCSE (4PH1). Each question has its mark scheme and three made-up student answers.", "",
              "Mark every answer strictly against its mark scheme. For each one, give the total, the number of each point that scores with the words that earn it, "
-             "and a short reason for each point that doesn't. Words in bold in a mark scheme must be in the answer. "
+             "and a short reason for each point that doesn't. Where a mark scheme has words in bold, the answer must make that point clearly. Other words can score only if they clearly mean the same. "
              "Say if a decision could reasonably go either way.", ""]
     for i, t in enumerate(topics):
         page = [f"# {t['title']}", "", *([t["intro"].strip(), ""] if t["intro"].strip() else []), key, ""]

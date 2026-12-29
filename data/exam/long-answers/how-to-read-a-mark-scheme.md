@@ -8,7 +8,7 @@ A mark scheme isn't a perfect answer. It is a list of points, and each point is 
 
 | You see | It means | Example | Scores | Doesn't score |
 |---|---|---|---|---|
-| **bold** | these words must be there | voltage of **fixed resistor** increases | the voltage across the fixed resistor increases | the voltage across the resistor increases |
+| **bold** | your answer must make this point clearly; using these exact words is the safest way | voltage of **fixed resistor** increases | the voltage across the fixed resistor increases, or the voltage across R increases | the voltage across the resistor increases |
 | (brackets) | helpful, but not needed for the mark | drag increases (while accelerating) | the drag increases | |
 | / or "or" | either one is enough | terminal velocity / constant speed | it falls at a constant speed | |
 | **AND** | both parts are needed | repeats **AND** average | repeat it and find the average | repeat it |
@@ -53,6 +53,6 @@ Point: **air** expands (ignore particles expand). Any five from six.
 
 - The 4PH1 mark schemes don't have a key. They only have general marking guidance. This part won't be shown to students.
 - **Brackets** and **underlining** come from Pearson's own key in its A-level Physics mark scheme (9PH0, December 2021).
-- **Bold**: that same key says bold is for emphasis, such as "and" when both parts are needed. In the 4PH1 schemes it marks the word that the point depends on. "Must be there" is your rule, and it matches how they use it.
+- **Bold**: that same key says bold is for emphasis, such as "and" when both parts are needed. In the 4PH1 schemes it picks out the detail that the mark depends on, and another clear way of saying it can score. For "fixed resistor", the scheme also allows "R". "The resistor" doesn't score, because an LDR is a resistor too.
 - **Allow, accept, ignore, reject, e.g., idea of, eq, RA, ecf, DOP, POT and MP** aren't defined anywhere that I found. These meanings are the usual ones, checked against how the 32 schemes use them, so please check them.
 - The scheme lines come from the 32 schemes. The student answers are mine.

@@ -2,7 +2,7 @@
 
 The transformer question (6.2) is the finished example, in its own file.
 
-**Bold with a tick and a number** earns that point. *Italics with a cross and a number* is a near miss or a mistake. In the mark schemes, the bold is Pearson's, and those words are needed.
+**Bold with a tick and a number** earns that point. *Italics with a cross and a number* is a near miss or a mistake. In the mark schemes, the bold is Pearson's. The answer must make those points clearly, and using the exact words is the safest way.
 
 ## 6.1 Why a d.c. motor keeps turning
 
