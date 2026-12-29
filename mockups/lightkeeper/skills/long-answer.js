@@ -2,7 +2,7 @@
    walk through the mark scheme -> mark two exemplars (then more if they like) and see how our marking compares -> the perfect answer -> improve the draft -> mark the final answer (29 Dec).
    Words, marks and reasons come from long-answers-data.js (tools/topic/make-long-answers.py); none are written here.
    Saved after every change, so a student can stop anywhere and carry on:
-     lk-long-answers  {"<part>" or "<part>@<who>": {step, n, w, first, now, paper, blurt, ticks: {A: [1, 9], me: [..]}, seen: {A: 1}, past: [{got, of, t}]}}
+     lk-long-answers  {"<part>" or "<part>@<who>": {step, n, first, now, paper, blurt, ticks: {A: [1, 9], me: [..]}, seen: {A: 1}, past: [{got, of, t}]}}
    The final mark also adds one row to lk-skills-results, kind "Long answer". It shows as practice and never moves the star (docs/hub.md, "Long-answer practice"). */
 (function () {
   'use strict';
@@ -13,7 +13,7 @@
   var S = load(KEY, {})[ID] || fresh([]);
   if (WHO) { document.getElementById('back').href = 'index.html?who=' + WHO + '#star/K12'; document.getElementById('home').href += '?as=' + WHO; }
 
-  function fresh(past) { return { step: 'start', n: 0, w: 0, first: '', now: '', paper: false, blurt: '', ticks: {}, seen: {}, past: past }; }
+  function fresh(past) { return { step: 'start', n: 0, first: '', now: '', paper: false, blurt: '', ticks: {}, seen: {}, past: past }; }
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function save() { try { var all = load(KEY, {}); all[ID] = S; localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {} }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -21,6 +21,7 @@
   function $(s) { return main.querySelector(s); }
   function all(s) { return [].slice.call(main.querySelectorAll(s)); }
   var TICK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>', CROSS = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var CHEV = '<svg class="i cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>', openP = 0;   // openP: the point that is open in the scheme
   var NOS = Object.keys(Q.points).map(Number), MARK = /\{(x?)(\d+):([^{}]*)\}/g;
 
   /* ---- marks ---- */
@@ -58,12 +59,18 @@
   }
   var KEYS = [['bold', 'your answer must make this point clearly. Using these exact words is the safest way', /\*\*/], ['(brackets)', 'you don’t need to say what’s in the brackets', /\((?!allow|ignore|condone|reject)/],
     ['/ or “or”', 'either one scores', /\w\/\w| or /], ['any six from', 'only that many of the points count', /./], ['allow, condone', 'this scores as well', /allow|condone/], ['<u class="msu">underlined</u>', 'this exact word must be there', /\+\+/], ['ignore', 'no mark, but it does no harm', /ignore/], ['reject', 'wrong: if you write it, you don’t get that mark', /reject/]];
-  function scheme(k, edit) {   // the mark scheme with a box to tick beside each point
-    var t = ticks(k);
-    return '<div class="ph"><h2>Mark scheme <small>' + rich(Q.rule.replace(/\.$/, '')) + '</small></h2><button class="mskey-b" id="key" aria-expanded="' + keyOpen + '">How to read this</button></div><div class="keybox"' + (keyOpen ? '' : ' hidden') + '>' + keyList() + '</div>' +
-      '<ol class="pts">' + NOS.map(function (n) {
-        return (Q.heads[n] ? '<li class="hd">' + rich(Q.heads[n]) + '</li>' : '') + '<li><button class="tick" data-n="' + n + '" aria-pressed="' + (t.indexOf(n) >= 0) + '" aria-labelledby="pt' + n + '">' + TICK + '</button><label id="pt' + n + '" data-n="' + n + '"><b class="nn">' + n + '</b> <span>' + rich(Q.points[n]) + '</span></label></li>';
-      }).join('') + '</ol>' + (Q.after ? '<p>' + rich(Q.after) + '</p>' : '');
+  var NOTE = / \(((?:allow|condone|ignore|reject)[^()]*)\)$/;
+  /** The mark scheme, all of it, set out as Pearson sets out its own; our point numbers sit outside its border. A click on a point opens what it means under it, and closes the one before.
+      k: whose ticks to show in a box beside each point; none while they are only reading it. */
+  function scheme(k) {
+    var t = k && ticks(k), any = /^any (\w+) from/i.exec(Q.rule);
+    return '<div class="ph"><h2>Mark scheme</h2><button class="mskey-b" id="key" aria-expanded="' + keyOpen + '">How to read this</button></div><div class="keybox"' + (keyOpen ? '' : ' hidden') + '>' + keyList() + '</div>' +
+      '<div class="ms' + (k ? ' tk' : '') + '"><div class="mh" aria-hidden="true"><i></i><span>Answer</span><span>Notes</span><span>Marks</span></div><ol>' +
+      '<li class="ru"><i></i><span>' + (any ? 'any ' + any[1].toUpperCase() + ' from:' : rich(Q.rule)) + '</span><span></span><span>' + Q.of + '</span></li>' + NOS.map(function (n) {
+        var p = Q.points[n], m = NOTE.exec(p), say = Q.walk && Q.walk[n], open = n === openP;
+        return (Q.heads[n] ? '<li class="ru"><i></i><span>' + rich(Q.heads[n]) + '</span><span></span><span></span></li>' : '') + '<li class="mp' + (open ? ' open' : '') + '"><div class="mg"><b class="nn">' + n + '</b>' + (k ? '<button class="tick" data-n="' + n + '" aria-pressed="' + (t.indexOf(n) >= 0) + '" aria-labelledby="pt' + n + '">' + TICK + '</button>' : '') + '</div>' +
+          '<button class="ln" data-x="' + n + '" aria-expanded="' + open + '"><span id="pt' + n + '">' + rich(p.replace(NOTE, '')).replace(/(\w)\/(\w)/g, '$1/<wbr>$2') + '</span><span>' + (m ? rich(m[1]) : '') + '</span><span>' + CHEV + '</span></button><p class="say"' + (open ? '' : ' hidden') + '>' + rich(say || '') + '</p></li>';
+      }).join('') + '</ol></div>' + (Q.after ? '<p>' + rich(Q.after) + '</p>' : '');
   }
   function keyList() {   // the marks this scheme uses, in the same words as the exam pages' key (topic-views.js MS_KEY)
     var all = Q.rule + NOS.map(function (n) { return Q.points[n]; }).join(' ');
@@ -76,7 +83,7 @@
   }
   /** Two panels side by side on a laptop. On a phone, tabs. panes: [id, name, html]; the last one, m, is the right-hand panel. */
   var BACK = {   // one step back, from anywhere but Improve: the perfect answer stays closed while they write
-    mark: function () { S.n ? to('compare', S.n - 1) : to('walk'); }, walk: function () { S.w ? walkTo(S.w - 1) : to('write'); }, compare: function () { to('mark'); }, perfect: function () { to('compare'); }, final: function () { to('improve'); }, revise: function () { to('start'); }, recall: function () { to('revise'); }, check: function () { to('recall'); }, write: function () { to('start'); } };
+    mark: function () { S.n ? to('compare', S.n - 1) : to('walk'); }, walk: function () { to('write'); }, compare: function () { to('mark'); }, perfect: function () { to('compare'); }, final: function () { to('improve'); }, revise: function () { to('start'); }, recall: function () { to('revise'); }, check: function () { to('recall'); }, write: function () { to('start'); } };
   function two(panes, foot, cls) {
     var left = panes.filter(function (p) { return p[0] !== 'm'; }), right = panes.filter(function (p) { return p[0] === 'm'; })[0];
     if (!panes.some(function (p) { return p[0] === pane; })) pane = panes[0][0];
@@ -94,7 +101,7 @@
   }
   function one(html, foot) { main.className = 'one'; main.innerHTML = head() + '<div class="card">' + html + '</div>' + (foot ? '<div class="foot">' + (BACK[S.step] ? b('prev', 'Back', 'goback') : '') + foot + '</div>' : ''); }
   function b(id, text, cls) { return '<button class="btn ' + (cls || '') + '" id="' + id + '">' + text + '</button>'; }
-  function to(step, n) { since = Date.now(); S.step = step; if (n != null) S.n = n; pane = 'a'; save(); draw(); scrollTo(0, 0); var nw = step === 'walk' && all('.wk .now').pop(); if (nw && S.w) nw.scrollIntoView({ block: 'end' }); var h = $('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  function to(step, n) { since = Date.now(); S.step = step; if (n != null) S.n = n; pane = 'a'; save(); draw(); scrollTo(0, 0); var h = $('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
   function on(id, f) { var e = document.getElementById(id); if (e) e.onclick = f; }
 
   /* ---- what the student already has on this key idea ---- */
@@ -122,22 +129,16 @@
       $('#bl').oninput = function () { S.blurt = this.value; save(); }; on('chk', function () { to('check'); });
     },
     check: function () { notes(b('go', 'Write my first draft', 'main'), own(S.blurt)); on('go', function () { to('write'); }); },
-    write: function () { sheet('first', 'Write your first draft', 'Save first draft', function () { S.now = S.first; walkTo(0); }); },
-    walk: function () {   // the points one or two at a time, each with a line on what it is looking for, until the whole scheme is there
-      var w = S.w = Math.min(S.w || 0, PAIRS.length - 1), end = w === PAIRS.length - 1, first = !w && !load('lk-ms-key', 0), n = PAIRS[w], box; keyOpen = first; pane = 'm';
-      box = '<div class="keybox"' + (keyOpen ? '' : ' hidden') + '>' + keyList() + '</div>';   // under the first point, so that the point is what they see first
-      two([['a', 'Your draft', '<h2>Your first draft <small>saved</small></h2>' + (S.paper ? '<p class="onp">On paper</p>' : '<div class="ans">' + own(S.first) + '</div>')], ['q', 'Question', question()],
-        ['m', 'Mark scheme', '<div class="ph"><h2>Mark scheme <small>' + rich(Q.rule.replace(/\.$/, '')) + '</small></h2><button class="mskey-b" id="key" aria-expanded="' + keyOpen + '">How to read this</button></div>' + (w ? box : '') + '<ol class="wk">' +
-          [].concat.apply([], PAIRS.slice(0, w + 1)).map(function (p) { var now = n.indexOf(p) >= 0; return (Q.heads[p] ? '<li class="hd">' + rich(Q.heads[p]) + '</li>' : '') + '<li' + (now ? ' class="now"' : '') + '><b class="nn">' + p + '</b><div><p>' + rich(Q.points[p]) + '</p>' + (now ? '<p class="say">' + rich(Q.walk[p]) + '</p>' : '') + '</div></li>'; }).join('') + '</ol>' + (w ? '' : box) + (end && Q.after ? '<p>' + rich(Q.after) + '</p>' : '')]],
-        (walkedBefore() && !end ? b('skip', 'Skip to marking') : '') + b('next', end ? 'Mark ' + MUST + ' answers' : 'Next', 'main'));
-      keyToggle();
-      var go = function () { try { localStorage.setItem('lk-ms-key', '1'); } catch (e) {} keyOpen = false; };
-      on('next', function () { go(); end ? to('mark', 0) : walkTo(w + 1); }); on('skip', function () { go(); to('mark', 0); });
+    write: function () { sheet('first', 'Write your first draft', 'Save first draft', function () { S.now = S.first; to('walk'); }); },
+    walk: function () {   // the whole scheme at once; each point opens to say what it means (John, 29 Dec). The first starts open, so it is clear that they do
+      openP = NOS[0]; pane = 'm';
+      two([['a', 'Your draft', '<h2>Your first draft <small>saved</small></h2>' + (S.paper ? '<p class="onp">On paper</p>' : '<div class="ans">' + own(S.first) + '</div>')], ['q', 'Question', question()], ['m', 'Mark scheme', scheme()]], b('next', 'Mark ' + MUST + ' answers', 'main'), 'sch');
+      schemeOn(); on('next', function () { to('mark', 0); });
     },
     mark: function () {
-      var a = Q.answers[S.n];
+      var a = Q.answers[S.n]; openP = 0;
       two([['a', 'Answer ' + (S.n + 1), '<h2>Answer ' + (S.n + 1) + (S.n < MUST ? ' <small>of ' + MUST + '</small>' : '') + '</h2><div class="ans">' + lines(a.text, plain) + '</div>'], ['q', 'Question', question()], ['m', 'Mark scheme', scheme(a.letter)]],
-        '<b class="score" id="sc"></b>' + b('open', 'Mark it', 'done') + b('done', 'Done', 'done'));
+        '<b class="score" id="sc"></b>' + b('open', 'Mark it', 'done') + b('done', 'Done', 'done'), 'sch');
       marking(a.letter); on('done', function () { S.seen[a.letter] = 1; to('compare'); });
     },
     compare: function () {
@@ -160,8 +161,8 @@
     },
     improve: function () { sheet('now', 'Improve your draft', 'Save final answer', function () { to('final'); }); },
     final: function () {
-      if (S.paper && pane === 'a') pane = 'p';
-      two([['a', 'Final answer', '<h2>Your final answer</h2>' + (S.paper ? '<p class="onp">On paper</p>' : '<div class="ans">' + own(S.now) + '</div>')], ['p', 'Perfect answer', best()], ['q', 'Question', question()], ['m', 'Mark scheme', scheme('me')]], '<b class="score" id="sc"></b>' + b('open', 'Mark it', 'done') + b('done', 'Done', 'done'));
+      if (S.paper && pane === 'a') pane = 'p'; openP = 0;
+      two([['a', 'Final answer', '<h2>Your final answer</h2>' + (S.paper ? '<p class="onp">On paper</p>' : '<div class="ans">' + own(S.now) + '</div>')], ['p', 'Perfect answer', best()], ['q', 'Question', question()], ['m', 'Mark scheme', scheme('me')]], '<b class="score" id="sc"></b>' + b('open', 'Mark it', 'done') + b('done', 'Done', 'done'), 'sch');
       marking('me'); on('done', function () { var g = total(ticks('me')), t = Date.now(), rows = load('lk-skills-results', []), row = { star: 'K12', kind: 'Long answer', part: Q.id, got: g, of: Q.of, auto: false, t: t, date: new Date(t + 8 * 3600000).toISOString().slice(0, 10) };
         if (WHO) row.who = WHO; rows.push(row); try { localStorage.setItem('lk-skills-results', JSON.stringify(rows)); } catch (e) {}
         S.past.push({ got: g, of: Q.of, t: t }); to('result'); });
@@ -185,9 +186,6 @@
     }
     return h + (on ? '</ins>' : '');
   }
-  function walkTo(w) { S.w = w; to('walk'); }
-  var PAIRS = (function () { var L = [], i; if (NOS.length % 2) L.push(NOS.slice(0, 1)); for (i = NOS.length % 2; i < NOS.length; i += 2) L.push(NOS.slice(i, i + 2)); return L; })();
-  function walkedBefore() { var x = load(KEY, {}); return S.past.length > 0 || Object.keys(x).some(function (k) { return k !== ID && x[k].past && x[k].past.length; }); }
   function best() { return '<ul class="best">' + Q.perfect.map(function (p) { return '<li>' + rich(p[0]).replace(/\S+$/, function (w) { return '<span class="nw">' + w + p[1].map(function (n) { return '<span class="no y">' + n + TICK + '</span>'; }).join('') + '</span>'; }) + '</li>'; }).join('') + '</ul>'; }
   function notes(foot, wrote) {
     var h = '<h2>Notes</h2>' + NOTES.notes.map(function (n) { return '<p>' + n.html + '</p>'; }).join('') + NOTES.formulas.map(function (f) { return '<p class="eq"><b>' + f.eq + '</b> <span>' + (f.where || '') + '</span></p>'; }).join(''),
@@ -209,11 +207,20 @@
   function marking(k) {
     function sum() { $('#sc').textContent = total(ticks(k)) + ' of ' + Q.of + ' marks'; $('#done').textContent = ticks(k).length ? 'Done' : 'Give 0 marks'; } sum();
     on('open', function () { pane = 'm'; show(); scrollTo(0, 0); });
-    $('.pts').onclick = function (e) {
+    $('.ms ol').onclick = function (e) {
       var x = e.target.closest('[data-n]'); if (!x) return; var n = +x.dataset.n, t = ticks(k), i = t.indexOf(n); i < 0 ? t.push(n) : t.splice(i, 1);
       $('.tick[data-n="' + n + '"]').setAttribute('aria-pressed', i < 0); save(); sum();
     };
+    schemeOn();
+  }
+  /** One point open at a time. The one just clicked stays where it is on the screen, though one above it may have closed. */
+  function schemeOn() {
     keyToggle();
+    $('.ms').addEventListener('click', function (e) {
+      var s = e.target.closest('.say'), b = s ? s.previousSibling : e.target.closest('.ln'); if (!b) return; var n = +b.dataset.x, box = innerWidth > 800 ? $('#right') : document.scrollingElement, y = b.getBoundingClientRect().top; openP = openP === n ? 0 : n;
+      all('.mp').forEach(function (li) { var l = li.querySelector('.ln'), o = +l.dataset.x === openP; li.classList.toggle('open', o); l.setAttribute('aria-expanded', o); li.querySelector('.say').hidden = !o; });
+      box.scrollTop += b.getBoundingClientRect().top - y; if (openP) b.nextSibling.scrollIntoView({ block: 'nearest' });
+    });
   }
   function keyToggle() { $('#key').onclick = function () { keyOpen = !keyOpen; this.setAttribute('aria-expanded', keyOpen); $('.keybox').hidden = !keyOpen; }; }
   main.addEventListener('click', function (e) { if (Date.now() - since < 400) { e.stopPropagation(); e.preventDefault(); } }, true);   // a double-click never skips a step

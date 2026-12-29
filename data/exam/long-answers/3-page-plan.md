@@ -5,7 +5,7 @@
 **Changed after John tried it (29 Dec).** This replaces steps 3 to 10 in the table below where they differ:
 
 1. "Write your first draft", then "Save first draft".
-2. A walk through this question's mark scheme, one or two points at a time, each with our short line (WALK> in the source file). "Skip to marking" appears once they have finished one before.
+2. This question's whole mark scheme at once, laid out like Pearson's own (John, 29 Dec). A click on a point opens our short line on what it means (WALK> in the source file) and closes the one before; the first starts open. They can go on to marking at any time. The same scheme, with a tick box beside each point, is there when they mark the answers and their own.
 3. Two answers to mark, then a choice: "Improve my draft" or "Mark another answer". The number is `FIRST` in `long-answer.js`; the order is `order=` on the SITE> line (B, D, then A, C here).
 4. The perfect answer, "Improve your draft", "Save final answer", then the final mark.
 5. "Leave" on every step until the final mark: it says it won't count as completed, and coming back offers "Carry on" or "Start again". Only the final mark saves a row.
