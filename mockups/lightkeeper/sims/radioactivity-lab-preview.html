@@ -6199,10 +6199,10 @@ SIMS.push({
       {tag:'Your turn', q:'Put what happens in a smoke alarm in order. One card is not needed.', dd:ddOrder(['Smoke gets into the alarm', 'Smoke absorbs the alpha', 'Fewer ions are made in the air', 'The current falls', 'The alarm sounds'], ['Smoke makes more ions']),
         ok:'Smoke absorbs the alpha, so fewer ions are made. The current falls, and the alarm sounds. Smoke does not make more ions: it stops them being made.'},
       /* thickness */
-      {setup:s => { scn('gauge')(s); s.rad = 'beta'; s.thk = 'mid'; s.tried['thk:mid'] = s.tried['gauge:beta'] = true; app.playing = true; }, do:'Beta is checking the thickness of paper. Choose <b>Thin</b>, then <b>Thick</b>. Then try <b>α</b> and <b>γ</b>.', labDo:'Choose <b>Thin</b>, then <b>Thick</b>. Then try <b>α</b> and <b>γ</b>.',
+      {setup:s => { scn('gauge')(s); s.rad = 'beta'; s.thk = 'mid'; s.tried['thk:mid'] = s.tried['gauge:beta'] = true; app.playing = true; }, do:'Beta is being used to check the thickness of paper. Choose <b>Thin</b>, then <b>Thick</b>. Then try <b>α</b> and <b>γ</b>.', labDo:'Choose <b>Thin</b>, then <b>Thick</b>. Then try <b>α</b> and <b>γ</b>.',
         glow:s => !s.tried['thk:thin'] ? setKey('thk', 'thin') : !s.tried['thk:thick'] ? setKey('thk', 'thick') : both('gauge:alpha', 'gauge:gamma')(s), test:s => s.tried['thk:thick'] && s.tried['thk:thin'] && s.tried['gauge:alpha'] && s.tried['gauge:gamma'],
         name:{q:'Why is beta used to check the thickness of paper?', o:['Some gets through, and less gets through thicker paper', 'Some gets through, and more gets through thicker paper', 'It goes through paper with almost no change'], c:0, w:{1:"Thicker paper absorbs more beta, so less gets through, not more.", 2:"That is gamma: if the count hardly changes, it can’t show the thickness."}}, nameHint:'Which one changed with the thickness?',
-        hint:'Compare the counts for thin and thick paper.', title:'Beta for paper', ok:'Thicker paper absorbs more beta, so the count rate falls. With alpha, nothing gets through. With gamma, the count hardly changes.'},
+        hint:'Compare the count rates for thin and thick paper.', title:'Beta for paper', ok:'Thicker paper absorbs more beta, so the count rate falls. With alpha, nothing gets through, so only the background is counted. With gamma, the count rate hardly changes.'},
       /* sterilising: a use that mark schemes credit */
       {pred:{tag:'Question', q:'Syringes are <b>sterilised</b> inside sealed packs. Why is gamma used, and not alpha?', o:['Gamma gets through the pack, but alpha is stopped by it', 'Gamma is more ionising than alpha, so it kills more bacteria', 'Alpha would make the syringes radioactive, but gamma would not'], c:0, w:{1:'Alpha is the most ionising. Think about which one can get through the pack.', 2:'Neither would. The syringes are only exposed to radiation.'}},
         hint:'Which one is the most penetrating?', title:'Gamma for sterilising', ok:'Gamma is the most penetrating, so it goes through the pack and <b>kills the bacteria</b> on the syringes. The pack stays sealed, so no new bacteria get in.'},
@@ -6530,7 +6530,7 @@ S.learnStepsEasy = function(){
     add:{
       0:[['Any of them: they all ionise the same', 'They don’t: alpha ionises far more, and it can’t get out of the case.']],
       1:[['It rises: the smoke is radioactive', 'Smoke is not radioactive. It absorbs the alpha, so fewer ions and less current.']],
-      4:[['Gamma sticks to the bacteria, but alpha does not', 'Radiation passes through them. It does not stick to anything.']],
+      4:[['Gamma sticks to the bacteria, but alpha does not', 'Gamma does not stick to anything. It kills bacteria by ionising atoms in their cells.']],
       5:[['Any type: the camera picks them all up', 'Alpha and most beta are absorbed inside the body, so they never reach the camera.']],
       6:[['It makes no difference to the patient', 'A long half-life keeps giving the patient a dose for years.']],
       7:[['The water glows where it leaks out', 'Nothing glows. The tracer gives out gamma, which a GM tube picks up above ground.']],
@@ -6597,8 +6597,8 @@ S.checkGenEasy = function(){
     PL(3, () => gqE('Why is alpha the most dangerous type <b>inside</b> the body?', null, mcqW([['All its ionising energy goes into the cells nearby'], ['It travels the furthest through the body', 'Alpha travels the shortest distance.'],
       ['It makes the body radioactive for ever', 'It does damage by ionising, not by making the body radioactive.'], ['It has the longest half-life of the three types', 'Half-life depends on the isotope, not on the type of radiation.']]),
       'Alpha is the most ionising. Inside the body, all its energy goes into a few nearby cells.', 'Which is the most ionising?', null, () => { const r = boardBg('Inside the body'); figSkin(r, 'alpha'); })),
-    PL(2, () => gqE('Syringes are sterilised inside sealed packs. Why is <b>gamma</b> used, and not alpha?', null, mcqW([['Gamma gets through the pack, but alpha is stopped'], ['Gamma is the most ionising type of radiation', 'Alpha is the most ionising. Gamma is the most penetrating.'],
-      ['Gamma makes the syringes radioactive', 'They are only exposed to radiation, so they do not become radioactive.'], ['Gamma is stopped by the pack, but alpha is not', 'It is the other way round: alpha is stopped, and gamma gets through.']]),
+    PL(2, () => gqE('Syringes are sterilised inside sealed packs. Why is <b>gamma</b> used, and not alpha?', null, mcqW([['Gamma gets through the pack, but alpha is stopped'], ['Gamma is more ionising than alpha', 'Alpha is the most ionising. Gamma is the most penetrating.'],
+      ['Gamma makes the syringes radioactive, but alpha does not', 'They are only exposed to radiation, so they do not become radioactive.'], ['Gamma is stopped by the pack, but alpha is not', 'It is the other way round: alpha is stopped, and gamma gets through.']]),
       'Gamma is the most penetrating. It goes through the pack and kills the bacteria.', 'Which one is the most penetrating?', null, () => { const r = boardBg('Sterilising'); figSyringe(r, {}); })));
   return easySet(T, 3); };
 }
