@@ -16,7 +16,18 @@ He has not approved any inside so far. After the board with all 15 parts built, 
 
 **The flat look was our fault.** I read "simple components" as "plain shapes" and told you not to use the image generator. That rule is gone. Use whatever makes the best picture.
 
-*Ours, for you to change:* build the inside in the 3D model already made for the approved outside ([`.glb` files and script](../briefs/2026-12-25-ship-model-corrected-claude/)). Light, depth, scale and steel would then match, and every part would line up. You may choose another way.
+### The style (John, 29 Dec, about 4:15 PM)
+
+He sent you a cutaway of Version 3 and said:
+
+> "In terms of style, I think that last version is reasonably good. Like, not that we want ours to be 3D, but I think actually like the visual style of this is okay. When we're looking at our tanks, I think the tanks should look a bit more realistic. … at the moment, like these icons just look like exactly that. They don't look at anything kind of high quality still."
+
+- **Flat and side-on, not 3D.** This replaces my suggestion to build the inside in the 3D model. No tilted or perspective view.
+- **With real depth and light,** as in that cutaway: curved steel that turns into shadow, a cut edge with thickness, soft dark behind things.
+- **More realistic tanks:** rolled steel rings with fine weld lines, stiffeners down the walls, and domes that look pressed from metal.
+- **No icons.** Each part is a real piece of equipment in its place, joined to the ship, in the same steel and light as the tanks.
+
+Look at that cutaway for its style and structure. Don't copy it, and don't put it in this repository, because we don't know whose it is.
 
 ## What to send, in three steps
 

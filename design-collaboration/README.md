@@ -65,7 +65,7 @@ John, 29 Dec 2026: "I think we need more thorough kind of visual checks, please,
    - Do its light, steel and line weight match what is around it?
    - Would a physics teacher recognise it with no label?
 2. **Then look at the whole picture at its real size on the page.** Does it do its job at a glance? Does it still work in grey?
-3. **Is it good enough to be printed in a book?** It should look good and be interesting, with real detail and no AI pseudo-detail. If not, it doesn't go to John.
+3. **Is it good enough to be printed in a book?** Does any part look like an icon? If so, it fails. It should look good and be interesting, with real detail and no AI pseudo-detail. If not, it doesn't go to John.
 4. **If anything fails, fix it first.** If Claude finds a fault, the picture goes back to ChatGPT with a list, and John isn't shown it as finished.
 
 "Better than last time" is not a pass.
