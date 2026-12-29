@@ -52,7 +52,7 @@ The idea: the course is a spiral **galaxy**. Each of the 8 topics is an arm, and
 2. **RAG exception:** the red/amber/green confidence colours are a conscious exception to "never red vs green". Keep them, always with a second cue (icons ▲■▼ or text).
 3. **UI rules (repeated by John):** no unnecessary instruction text or hints (for example no "Show this arm's stars"). Hover detail goes **alongside** the label already on screen, never in a pop-up that covers or repeats it.
 4. **Ideation vs build:** when exploring ideas (for example 5 Home concepts), don't be limited by the style guide. Apply it to the idea John picks.
-5. **Image workflow:** mock the layout in **code first** to iron out problems, then **Gemini** creates the image, then **ChatGPT upscales** it to high resolution (Gemini can't do high-res; ChatGPT can't create well from scratch). Keep a series in one Gemini chat for consistency. John must click Save on downloads in his browser.
+5. **Image workflow:** ChatGPT leads and creates, from a brief that gives purpose and fixed facts; Claude checks; John approves and supplies some media.
 6. **Physical honesty in visuals:** diffraction spikes come from the camera, so every spike shares one orientation. Instruments only appear where they make physical sense.
 7. **Story text:** real, verified quotes only, with sources. If John's own words are used, **John writes them himself**. No AI-written story text.
 8. **No spoilers** in book excerpts or quote cards. Whole scenes beat one-liners; a card may scroll.

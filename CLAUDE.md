@@ -14,7 +14,7 @@ Limits:           lesson/slides/pages n/a · pop-ups fit ~700 tall · demo 5 Jan
 Answers on slides: n/a
 Red/amber/green:  used for the 5-level confidence scale (red 1-2, amber 3, green 4-5), distinct shades (agreed exception, John 16 Dec)
 Theme & palette:  Cosmos night-sky galaxy; Okabe-Ito based, all colours in mockups/lightkeeper/tokens.css + palette.js (style guide section 12 box not filled in yet)
-Images:           Claude mocks the layout in code → Gemini creates → ChatGPT upscales; John supplies some media
+Images:           ChatGPT leads and creates, from a brief that gives purpose and fixed facts; Claude checks; John approves and supplies some media
 ```
 
 ## John's standards (short block from both guides)
@@ -57,7 +57,7 @@ Kept from the style-guide v4 block this project has worked to since 14 Dec, minu
 - Student apps: discovery over scores, earned stays earned, no public ranking, plain list view available.
 - Demos use made-up students. Bring a recommendation; one change applied everywhere; end each build with a short "What to test" list.
 - Theme: Cosmos night-sky galaxy. Exam board: Edexcel IGCSE 4PH1/4SD0, not AQA.
-- Roles (John, 23 Dec): John has final approval, ChatGPT leads on design, Claude leads on development. Design briefs, reviews and approved mock-ups go through `design-collaboration/`. Claude challenges a brief where it has concerns, and builds only what John has approved.
+- Roles (John, 23 Dec): John has final approval, ChatGPT leads on design, Claude leads on development. Design briefs, reviews and approved mock-ups go through `design-collaboration/`. Claude challenges a brief where it has concerns, and builds only what John has approved. For images, ChatGPT leads the creative side: Claude gives the purpose and the facts that can't change, reports problems rather than solutions, and is the second eye (John, 30 Dec).
 - Before John sees anything new, it goes through the gate in `docs/standards/common.md` ("The gate") and is checked against his past corrections in `docs/standards/corrections.md` (John, 22 Dec).
 - Push to `main` after every change, with a plain-words commit message.
 - "Website", never "app", and never "Lightkeeper", in anything students read (the name survives only in folder and code names).
