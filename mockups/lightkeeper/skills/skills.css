@@ -606,3 +606,9 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .rqs .rqfr .rqt:not(.frbar):not(.pow){min-height:1.25em;min-width:.8em}.rqs .rqt.frbar{height:12px;min-height:12px}
 .rqmsg.ok .frbar{background:currentColor}.rqmsg.ok .rqrad{border-top-color:currentColor}.rqans{display:inline-flex;align-items:center;gap:.25em}
 .rqmsg.ok .rqx .rqo,.rqmsg.ok .rqx .rqt{color:inherit}.rqmsg.ok .frbar{background:currentColor!important}.rqmsg.ok .rqx .rqfr{font-size:.66em}.rqmsg.ok .rqrad{padding-top:.04em;margin-top:0}
+.rqs .rqside{overflow:hidden}
+.rqs .rqt.pow{min-width:max(14px,.55em);min-height:max(14px,.62em)}
+@media (max-width:760px){.rqs .rqt.pow{min-width:max(22px,.55em);min-height:max(22px,.62em)}}
+.rqmsg.ok .rqx .rqfr{font-size:.8em}
+.rqnu>.rqfr,.rqde>.rqfr{margin:0 .3em}
+.rqmsg.ok .rqx .rqfr{font-size:.7em}
