@@ -1,0 +1,38 @@
+# How we make a core skill lesson exceptional
+
+**DRAFT, waiting for John.** Proposed by the coordinator on 29 Dec 2026, after John said these lessons decide whether students use the site at all ("it has to be truly exceptional"). John called it "a really solid start" (29 Dec). Being used for Rearranging (K3) now; no other skill starts until John has tried Rearranging. Nothing here replaces a rule of John's: where they differ, his rule wins, and the difference goes to him.
+
+## Design
+
+1. **Start from the mistake.** Write down what students actually get wrong (exam reports, John's list) and the one idea that fixes it. Every part of the lesson serves that idea.
+2. **The dragging is the thinking.** The hands-on part must make sense with every word hidden. Test it that way (the hidden-words test, below).
+3. **Wrong moves are interesting.** A move that is legal but unhelpful is allowed and shown, so the student sees what it does and why it doesn't help. Only a move that would break the maths is refused, and the picture shows why.
+4. **Help fades.** Explore has no wrong answers. Learn gives a goal, with a hint only when the student is stuck. Check has no help.
+5. **Different students, different steps.** Strong students can jump ahead. A struggling student gets a smaller step, never the same explanation again.
+6. **It ends on paper.** The last thing is a real exam-style question, answered as it would be on paper.
+7. **It comes back.** The skill returns days later, mixed with other skills (the Star check and quick checks).
+8. **It feels great.** Pieces follow the finger at once, everything is large, and there is one clear thing to do at a time.
+
+## The exam comes first (John, 29 Dec)
+
+In the exam we tell students, above all the weaker ones, to put the numbers in first and then rearrange. A lesson must never teach the opposite. For Rearranging this means (proposed, waiting for John):
+
+- Explore starts with numbers in place, such as 12 = 4 × R. A tap turns a number back into its letter, and the same move still works.
+- Learn uses the exam order every time: formula, numbers in, rearrange, answer with unit.
+- Rearranging with letters only is a step up afterwards: celebrated, not needed to pass.
+- Check asks for numbers first; letters only is a separate, harder level.
+- The unknown underneath a fraction (3 = 12 ÷ R) gets its own care, because that is where numbers-first students get stuck.
+- Substituting (K2) covers equations where the unknown is already the subject; Rearranging starts where it isn't, so the two don't repeat each other.
+
+Square roots (John, 29 Dec): students drag the "squared" itself, which has its own handle; while they drag it, a square root appears over both whole sides. Only the positive root is used (a speed or a length). Taking the root before the other parts are cleared is allowed and shown, because it is legal but messier.
+
+## Proof, before anyone relies on it
+
+1. **The hidden-words test.** Hide every word (reasons, notes, labels) and use it. If what happens is still clear, it passes. Where it isn't, the picture changes, not the wording.
+2. **John tries a rough version early**, on his phone and laptop.
+3. **Fresh reviewers** use it as a weak, an average and a strong student, and try to break it.
+4. **We use it ourselves** at laptop sizes (1920, 1470, 1280, 1180) and phone sizes (iPhone, 360 wide).
+5. **John tries the finished version.**
+6. **A few real students** try it, with a similar exam question before and after, to see whether it helped.
+
+The usual gate (`common.md`, "The gate") and John's past corrections (`corrections.md`) apply as well.
