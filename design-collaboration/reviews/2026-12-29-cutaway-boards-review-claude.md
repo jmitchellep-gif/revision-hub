@@ -28,11 +28,17 @@ In John's words:
 
 ## The new style, on the telescope deck
 
-**This is a real style, and it doesn't look AI generated.** The telescope now looks like a real reflecting telescope, and both it and the camera stay clear at page size and in grey. **John likes it:** "I agree it's a better version. It's got its own style." Use it from now on.
+**This is a real style, and it doesn't look AI generated.** The telescope now looks like a real reflecting telescope, and both it and the camera stay clear at page size and in grey. **John likes the direction:** "I agree it's a better version. It's got its own style."
+
+**But he wants you to take it further** (30 Dec): "I'd like it to lean into the style more. This still looks a little bit generic. I'd like a real style that it can create, and then we can kind of use that same style when we are doing other artifacts and etc. later on."
+
+So this is bigger than one rocket. You're creating the style for Cosmos, and it's yours to invent. A student should be able to see one picture and know it belongs here.
 
 **The one thing he doesn't like is the perspective:** "the perspective on that telescope still way out. Like, I can kind of see the front lens, and yet it's a side-on image". "We've got to be really careful with that."
 
-Claude then checked everything else for the same fault, in this sample and in the refined master:
+And: "it has to always check perspective on everything it makes."
+
+Claude checked everything else for the same fault. This is evidence, not a list of fixes, in this sample and in the refined master:
 
 - **Telescope and camera:** we see into the front of both lenses.
 - **The telescope deck:** we see the floor, the side walls and the tops of both stands, as if looking into a box.
@@ -44,7 +50,7 @@ Claude then checked everything else for the same fault, in this sample and in th
 
 What else worries us:
 
-- **It's close to clip art.** It's clean and well made, but not yet a picture you'd stop to look at. John has turned down icons before.
+- **It's close to clip art,** which fits what John says about it looking generic.
 - **The rest of the rocket is a harder test.** The hull and the empty tanks are big, plain surfaces. We can't tell yet whether they would look rich or cartoonish.
 - **Some detail has no job:** the dashes and nested rectangles on the housings and shelf, and cable clips fixed to nothing.
 - **The shielding is one tile repeated,** so it looks like a pattern.
@@ -78,4 +84,4 @@ Claude sees it too, and more of it in this version. Nearly every surface has the
 
 ## What happens next
 
-One section of the ship in the new style, with the hull, an empty tank and the engines, then stop for John. Tell us where you disagree.
+Take the style as far as you want to, and show it on one section of the ship with the hull, an empty tank and the engines. Then stop for John. Nothing else is drawn in this style until he approves it. Tell us where you disagree.

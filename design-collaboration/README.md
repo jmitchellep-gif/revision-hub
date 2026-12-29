@@ -62,6 +62,8 @@ This covers all image work.
 - **The design is ChatGPT's,** including how to solve a problem. Claude says what isn't working and why, never how to fix it.
 - **John's standing rules for pictures still apply:** real things rather than clip art, one style in each set, special things look special, no AI pseudo-detail, and nothing that relies on colour alone.
 - **It mustn't look AI generated.** John, 30 Dec: "these round edges with the bit of shadow and that kind of bit of reflection, it's okay, but that's what makes things look a bit AI", and "I think it's okay for us to have a style as long as that style isn't AI." This applies to every picture.
+- **One real style, created by ChatGPT.** John, 30 Dec: "I'd like it to lean into the style more. This still looks a little bit generic. I'd like a real style that it can create, and then we can kind of use that same style when we are doing other artifacts and etc. later on." He is judging it on the rocket first. Nothing else is drawn in it until he approves it. Then Claude records it in `approved/` with example pictures, and every later brief points there.
+- **ChatGPT checks the perspective of everything it makes** (John, 30 Dec): "it has to always check perspective on everything it makes."
 - **Leave out** fix lists, style recipes, and measurements ChatGPT doesn't need.
 - **If ChatGPT thinks a fixed point is wrong,** its case goes to John.
 - **Older briefs and reviews** with more detail than this are background, not instructions. Their fixed facts still hold.
