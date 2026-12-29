@@ -1,0 +1,60 @@
+/* Long-answer practice (long-answer.html). Laptops: two panels that fill the window, each scrolling if it must, the buttons always in view.
+   Phones: the same panels as tabs, buttons pinned at the bottom. Nothing depends on colour: every highlight carries its point's number and a tick or a cross. */
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+main{font-size:19px;line-height:1.5}main h1:focus{outline:none}
+main :is(p,ul,ol,dl,h1,h2,h3){margin:0}
+main .btn{font-size:18px;font-weight:700;min-height:52px}main .btn:focus-visible,main button:focus-visible,main textarea:focus-visible{outline:3px solid var(--lt-main);outline-offset:2px}
+.run,.one{height:calc(100dvh - 55px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;max-width:1500px;margin:0 auto;padding:14px 24px}
+.hd{display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap}.hd h1{font:800 27px/1.2 var(--font-head)}
+.steps{list-style:none;padding:0;display:flex;gap:22px;margin-left:auto!important}.steps li{display:flex;align-items:center;gap:8px;font-size:17px;color:var(--lt-soft)}
+.steps i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--lt-edge);font:700 16px/1 var(--font-head)}.steps .i{width:16px;height:16px}
+.steps .now{font-weight:800;color:var(--lt-ink)}.steps .now i{background:var(--lt-main);border-color:var(--lt-main);color:var(--lt-white)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;min-height:0}
+.pl,.card{background:var(--lt-card);border-radius:var(--r);box-shadow:var(--lt-shadow);padding:18px 22px;overflow-y:auto;min-height:0;min-width:0;position:relative}
+.tabs{display:none}
+main h2{font:800 22px/1.3 var(--font-head)}main h2 small{font:700 17px/1.3 var(--font-body);color:var(--lt-soft);margin-left:8px}main h3{font:800 19px/1.3 var(--font-head)}
+.pn,.card>div{display:grid;gap:12px}.pn[hidden]{display:none}#right{display:flex;flex-direction:column;gap:10px}
+.seg,.tabs{gap:4px;background:var(--lt-track);border-radius:12px;padding:4px}.seg{display:flex;margin-bottom:14px}
+.seg button,.tabs button{flex:1;min-height:44px;padding:0 14px;border:0;border-radius:9px;background:none;font-weight:700;font-size:17px;white-space:nowrap}
+.seg button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--lt-main);color:var(--lt-white)}.seg.w{margin:0}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.foot{display:flex;align-items:center;justify-content:flex-end;gap:14px;min-height:52px}.score{font:800 22px/1 var(--font-head)}
+/* question and writing */
+.q{display:grid;gap:10px;font-size:20px}.q img{display:block;width:100%;max-width:560px;max-height:34vh;object-fit:contain;object-position:left}.q .src{font-size:16px;color:var(--lt-soft);display:flex;justify-content:space-between;gap:12px}.q .src b{color:var(--lt-ink);white-space:nowrap}
+main :is(.q,.ans,.best) ul,.best{padding-left:24px}main textarea{flex:1;width:100%;min-height:220px;resize:none;border:2px solid var(--lt-edge);border-radius:12px;padding:14px 16px;font:400 20px/1.55 var(--font-body);color:var(--lt-ink);background:var(--lt-white)}
+.onp{font-size:20px;color:var(--lt-soft)}.own{white-space:pre-wrap;overflow-wrap:anywhere}
+.ans{font-size:20px;line-height:1.7;display:grid;gap:8px}.ans li+li{margin-top:6px}
+/* start */
+.begin{display:grid;place-items:center;grid-template-rows:1fr}.begin .card{width:min(620px,100%);padding:36px 40px}.st h1{font:800 34px/1.2 var(--font-head)}.st dl{display:grid;gap:8px;padding:14px 0}.st dl div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px}.st dt{color:var(--lt-soft)}.st dd{margin:0;font-weight:700}
+.st .acts{display:flex;gap:14px;flex-wrap:wrap}
+/* scheme */
+.keybox{background:var(--lt-mist);border-radius:12px;padding:12px 16px;font-size:17px}.keybox[hidden]{display:none}.keybox dl{display:grid;gap:4px;margin-bottom:8px}.keybox dl div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:10px}.keybox dt{font-weight:700}.keybox dt b{font-weight:900}.keybox dd{margin:0}
+.mskey-b{font-size:17px}
+.pts,.cmp,.miss{list-style:none;padding:0;display:grid}.pts li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:5px 0;border-top:1px solid var(--lt-line)}.pts .hd{display:block;font-weight:800;padding:10px 0 6px}
+.pts label{cursor:pointer;display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;padding:6px 0;line-height:1.4}.nn{font:800 18px/1.45 var(--font-head)}
+.pts .tick{padding:0;cursor:pointer}.pts .tick .i{width:24px;height:24px;visibility:hidden;color:var(--done)}.pts .tick[aria-pressed=true]{border-color:var(--done)}.pts .tick[aria-pressed=true] .i{visibility:visible}
+/* our marking */
+.hl.y{background:var(--ans-right-fill);border-bottom:2px solid var(--ans-right);padding:1px 0}.hl.n{border-bottom:3px dashed var(--ans-wrong);padding-bottom:1px}
+.no{display:inline-flex;align-items:center;gap:1px;margin:0 2px 0 4px;padding:0 5px;border-radius:7px;font:800 15px/1.5 var(--font-head);vertical-align:2px;white-space:nowrap;color:var(--lt-ink);border:2px solid}.no .i{width:14px;height:14px;stroke-width:4}
+.no.y{border-color:var(--ans-right)}.no.y .i{color:var(--ans-right)}.no.n{border-color:var(--ans-wrong);border-style:dashed}.no.n .i{color:var(--ans-wrong)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:16px;color:var(--lt-soft);border-top:1px solid var(--lt-line);padding-top:10px}
+.teach{background:var(--lt-mist);border-radius:12px;padding:11px 16px;font-weight:700}
+.cmp li,.miss li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--lt-line);font-size:18px;line-height:1.4}.cmp .pt{color:var(--lt-soft)}
+.vd{display:flex;align-items:center;gap:6px;font-weight:800;flex-wrap:wrap}.vd.y .i{color:var(--ans-right)}.vd.n .i{color:var(--ans-wrong)}.vd span{font-weight:700;background:var(--lt-select);border-radius:7px;padding:0 9px;margin-left:6px}
+.both{font-size:18px}h2.ag{margin-top:12px}
+.best{display:grid;gap:9px;font-size:20px}.rep{list-style:none;padding:0;display:grid}.rep li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-top:1px solid var(--lt-line);font-size:18px}.rep li>b{white-space:nowrap}
+.mist{list-style:none;padding:0;display:grid;gap:14px}.mist p{display:flex;gap:10px}.mist .i{margin-top:5px}.mist .n .i{color:var(--ans-wrong)}.mist .y .i{color:var(--ans-right)}.eq b{white-space:nowrap}.eq span{color:var(--lt-soft);margin-left:10px}
+.one .card{display:flex;flex-direction:column;gap:12px}.ask{font-weight:700;font-size:21px}.res h2{font-size:32px}.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.vs section{background:var(--lt-mist);border-radius:12px;padding:14px 18px;min-width:0}.vs .ans{font-size:18px;line-height:1.5}
+@media(min-width:801px){.many .pn h2:first-child{margin-top:0}}
+@media(max-width:800px){
+ main{font-size:18px}.run,.one{height:auto;min-height:calc(100dvh - 48px);padding:12px 12px 0;grid-template-rows:auto auto 1fr auto}.one{grid-template-rows:auto 1fr auto}
+ .steps{margin:0!important;gap:12px}.steps li{font-size:0;gap:0}.steps .now{font-size:17px;gap:8px}
+ .top .crumb{font-size:0}.top .crumb a{font-size:16px}
+ .tabs{display:flex;position:sticky;top:52px;z-index:3}.tabs button{padding:0 6px}.tabs.four{display:grid;grid-template-columns:1fr 1fr}.two>.pl .seg:not(.w){display:none}
+ .two{grid-template-columns:minmax(0,1fr)}.pl,.card{overflow:visible;padding:16px}main[data-pane=m] #left,main:not([data-pane=m]) #right{display:none}
+ .write .tabs{display:none}.write #left,.write #right{display:flex!important}.q img{max-height:none}
+ .foot{position:sticky;bottom:0;background:var(--lt-page);padding:10px 0;margin:0 -2px;justify-content:space-between}.foot .btn{flex:1;padding:0 10px}.foot .score{flex:none}
+ .begin{display:block}.begin .card{padding:24px 20px;margin-top:8px}.st dl div{grid-template-columns:1fr;gap:0}.vs{grid-template-columns:minmax(0,1fr)}.keybox dl div{grid-template-columns:104px minmax(0,1fr)}
+}

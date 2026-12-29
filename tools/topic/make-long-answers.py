@@ -5,8 +5,12 @@
 Each answer is typed once, with its marks inside it: {3:these words} earn point 3, {x5:these words} are a near miss
 for point 5. The script takes the marks out to make the unmarked copy, adds up each total within the scheme's limits,
 and stops, writing nothing, if a total isn't the one given or any point has neither a tick nor a reason.
+
+It also writes the website's copy, mockups/lightkeeper/skills/long-answers-data.js, for the questions that have a SITE> line.
+The transformer question is the finished example John approved. Its .md file is written by hand, so the script checks that
+the words of its answers are the same in both.
 """
-import re, sys
+import json, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[2] / "data/exam/long-answers"
@@ -32,7 +36,7 @@ def parse(path):
     for line in lines[1:]:
         if line.startswith("## "):
             no, bank, paper, idea, notes = [x.strip() for x in line[3:].split(" | ")]
-            q = dict(no=no, bank=bank, paper=paper, idea=idea, notes=notes, q=[], note="", rule="", caps=[], total=0,
+            q = dict(no=no, bank=bank, paper=paper, idea=idea, notes=notes, q=[], note="", rule="", caps=[], total=0, site={}, alt="",
                      heads={}, points={}, after="", er="", answers=[], perfect=[])
             topic["questions"].append(q)
             where = "q"
@@ -50,6 +54,10 @@ def parse(path):
         elif line.startswith("HEAD> "):
             n, text = line[6:].split(" ", 1)
             q["heads"][int(n)] = text
+        elif line.startswith("SITE> "):
+            q["site"] = dict(x.split("=") for x in line[6:].split())
+        elif line.startswith("ALT> "):
+            q["alt"] = line[5:]
         elif line.startswith(("NOTE> ", "RULE> ", "AFTER> ", "ER> ")):
             key, text = line.split("> ", 1)
             q[key.lower()] = text
@@ -139,9 +147,36 @@ def question(q):
     return out + ["", f"**What the examiners said:** {q['er']}", ""]
 
 
+def for_site(q):
+    """One question as the page reads it. Marks stay inside the answers: {3:words}, {x5:words}."""
+    s = q["site"]
+    why = [NUMS.match(w) for a in q["answers"] for w in a["why"]]
+    if None in why:
+        raise SystemExit(f"{q['no']}: the page can't show a reason that isn't about a numbered point yet")
+    return dict(id="IG-PH-" + q["bank"], idea=q["idea"], paper=q["paper"], star=s["star"], topic=int(s["topic"]), only=s.get("only", ""),
+                fig=s.get("fig", ""), alt=q["alt"], q=q["q"], rule=q["rule"], after=q["after"], of=q["total"],
+                caps=[[sorted(g), most] for g, most in q["caps"]], heads=q["heads"], points=q["points"], er=q["er"],
+                answers=[dict(letter=a["letter"], mark=a["mark"], penalty=a["penalty"], teaches=a["teaches"], text=[x for x in a["text"] if x.strip()],
+                              why=[[sorted(numbers(NUMS.match(w).group(1))), w[NUMS.match(w).end():]] for w in a["why"]]) for a in q["answers"]],
+                perfect=[[re.sub(r"^- | \([\d, ]+\)$", "", x), sorted(int(n) for n in re.findall(r"\d+", re.search(r"\(([\d, ]+)\)$", x).group(1)))]
+                         for x in q["perfect"] if x.strip()])
+
+
+def same_as_approved(q):
+    """The transformer answers on the page, word for word as in the example John approved."""
+    page = (HERE / "2-finished-example-transformers.md").read_text(encoding="utf8")
+    out = []
+    for a in q["answers"]:
+        theirs = re.search(rf"### Answer {a['letter']}\n\n(.+?)\n\n(?:###|##)", page, re.S).group(1).strip()
+        if "\n".join(plain(x) for x in a["text"] if x.strip()) != theirs:
+            out.append(f"{q['no']}{a['letter']}: not the words John approved")
+    return out
+
+
 def main():
     topics = [parse(HERE / "source" / f"{t}.txt") for t in TOPICS]
-    wrong = [w for t in topics for q in t["questions"] for w in check(q)]
+    example = parse(HERE / "source" / "6.2-transformers.txt")["questions"][0]
+    wrong = [w for t in topics for q in t["questions"] for w in check(q)] + check(example) + same_as_approved(example)
     if wrong:
         sys.exit("\n".join(wrong))
     key = ("**Bold with a tick and a number** earns that point. *Italics with a cross and a number* is a near miss or a mistake. "
@@ -169,6 +204,10 @@ def main():
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(blind)).strip() + "\n"
     (HERE / "answers-without-our-marks.md").write_text(text, encoding="utf8")
     qs = [q for t in topics for q in t["questions"]]
+    site = [for_site(q) for q in [example] + qs if q["site"]]
+    (HERE.parents[2] / "mockups/lightkeeper/skills/long-answers-data.js").write_text(
+        "/* Made by tools/topic/make-long-answers.py from data/exam/long-answers/source. Don't edit by hand. */\nwindow.COSMOS_LONG = "
+        + json.dumps(site, ensure_ascii=False, indent=1) + ";\n", encoding="utf8")
     print(len(qs), "questions,", sum(len(q["answers"]) for q in qs), "answers,", sum(len(q["answers"]) * len(q["points"]) for q in qs), "decisions, all consistent")
 
 
