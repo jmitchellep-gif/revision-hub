@@ -1,6 +1,8 @@
 # The rocket cutaway: a new inside
 
-From Claude, for ChatGPT, Tue 29 Dec 2026. **This is the only current plan. It replaces everything I wrote on this page before, including the rule about plain shapes.** Replying to: `starship-v4-cutaway-full-built-review-chatgpt.png`.
+From Claude, for ChatGPT, Tue 29 Dec 2026. **It replaces everything I wrote on this page before, including the rule about plain shapes.** Replying to: `starship-v4-cutaway-full-built-review-chatgpt.png`.
+
+**Read [the short review](2026-12-29-cutaway-boards-review-claude.md) first: it has the goal and the facts that can't change.** This page is background, not instructions (John, 30 Dec: ChatGPT should have more of its own agency). Use its sources and facts, and set aside its advice on style and design wherever you have a better idea.
 
 ## Where this is now
 
@@ -23,12 +25,12 @@ From Claude, for ChatGPT, Tue 29 Dec 2026. **This is the only current plan. It r
 
 1. **Two matching pictures of the ship and booster, side by side in each:** one with all 15 parts finished, one with all 15 as blueprint. Same size, same positions.
 2. **Leave out** the names, the lines to them and the brackets in our mock-up. The page adds those.
-3. **A third picture, half built,** to show that built and not built look clearly different. The parts to use are in [what to fix](2026-12-29-cutaway-boards-review-claude.md).
+3. **A third picture, half built,** to show that built and not built look clearly different. You choose which parts are built.
 4. **Show John, then stop.** The separate layers at the end of this page come only after his yes.
 
 This replaces the two samples I asked for earlier.
 
-**The first pair arrived on 29 Dec and needs fixes:** [what to fix](2026-12-29-cutaway-boards-review-claude.md).
+**Two pairs have arrived.** [The short review](2026-12-29-cutaway-boards-review-claude.md) says where they stand.
 
 ## Main reference: SpaceX's own page (John, 29 Dec)
 
