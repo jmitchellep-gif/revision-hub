@@ -61,6 +61,7 @@ This covers all image work.
 - **Every brief invites ChatGPT's own thinking:** its ideas, what it thinks is good or bad about ours, and what it would drop.
 - **The design is ChatGPT's,** including how to solve a problem. Claude says what isn't working and why, never how to fix it.
 - **John's standing rules for pictures still apply:** real things rather than clip art, one style in each set, special things look special, no AI pseudo-detail, and nothing that relies on colour alone.
+- **It mustn't look AI generated.** John, 30 Dec: "these round edges with the bit of shadow and that kind of bit of reflection, it's okay, but that's what makes things look a bit AI", and "I think it's okay for us to have a style as long as that style isn't AI." This applies to every picture.
 - **Leave out** fix lists, style recipes, and measurements ChatGPT doesn't need.
 - **If ChatGPT thinks a fixed point is wrong,** its case goes to John.
 - **Older briefs and reviews** with more detail than this are background, not instructions. Their fixed facts still hold.
@@ -80,8 +81,9 @@ John, 29 Dec 2026: "I think we need more thorough kind of visual checks, please,
    - Would a physics teacher recognise it with no label?
 2. **Then look at the whole picture at its real size on the page.** Does it do its job at a glance? Does it still work in grey?
 3. **If parts can be built or not built, test the difference.** Compare each part's two versions in grey, by eye and by average brightness. Then look at a half-built picture at the size used on the page. Every missing part must be obvious at a glance.
-4. **Is it good enough to be printed in a book?** Does any part look like an icon? If so, it fails. It should look good and be interesting, with real detail and no AI pseudo-detail. If not, it doesn't go to John.
-5. **If anything fails, fix it first.** If Claude finds a fault, Claude tells ChatGPT what the problem is, not how to solve it, and John isn't shown it as finished.
+4. **Does it look natural, or AI generated?** Signs of AI: the same soft shine, shadow and bright rim on everything, whatever it's made of and wherever the light is, and detail with no job to do. If it looks AI generated, it fails.
+5. **Is it good enough to be printed in a book?** Does any part look like an icon? If so, it fails. It should look good and be interesting, with real detail and no AI pseudo-detail. If not, it doesn't go to John.
+6. **If anything fails, fix it first.** If Claude finds a fault, Claude tells ChatGPT what the problem is, not how to solve it, and John isn't shown it as finished.
 
 "Better than last time" is not a pass.
 
