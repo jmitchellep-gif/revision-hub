@@ -966,7 +966,8 @@ function moreCue(){
     e.appendChild(cue);   // kept last, after anything moved in
     // more = the last real content ends below the box's visible foot
     var set = function(){ var last = cue.previousElementSibling, r = e.getBoundingClientRect();
-      e.classList.toggle("more", !!last && last.getBoundingClientRect().bottom > r.bottom - (parseFloat(getComputedStyle(e).paddingBottom) || 0) + 2); };
+      // and not when 40px or less is left to scroll: the cue would sit on the last line (a graph's axis label) rather than point to more
+      e.classList.toggle("more", !!last && last.getBoundingClientRect().bottom > r.bottom - (parseFloat(getComputedStyle(e).paddingBottom) || 0) + 2 && e.scrollHeight - e.clientHeight - e.scrollTop > 40); };
     if (!e._cue){ e._cue = 1; e.addEventListener("scroll", set, {passive: true}); }
     set();
   });
