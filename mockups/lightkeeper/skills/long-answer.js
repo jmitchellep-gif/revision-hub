@@ -21,7 +21,7 @@
   function $(s) { return main.querySelector(s); }
   function all(s) { return [].slice.call(main.querySelectorAll(s)); }
   var TICK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>', CROSS = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  var CHEV = '<svg class="i cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>', openP = 0;   // openP: the point that is open in the scheme
+  var CHEV = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>', openP = 0;   // openP: the point that is open in the scheme
   var NOS = Object.keys(Q.points).map(Number), MARK = /\{(x?)(\d+):([^{}]*)\}/g;
 
   /* ---- marks ---- */
@@ -60,17 +60,24 @@
   var KEYS = [['bold', 'your answer must make this point clearly. Using these exact words is the safest way', /\*\*/], ['(brackets)', 'you don’t need to say what’s in the brackets', /\((?!allow|ignore|condone|reject)/],
     ['/ or “or”', 'either one scores', /\w\/\w| or /], ['any six from', 'only that many of the points count', /./], ['allow, condone', 'this scores as well', /allow|condone/], ['<u class="msu">underlined</u>', 'this exact word must be there', /\+\+/], ['ignore', 'no mark, but it does no harm', /ignore/], ['reject', 'wrong: if you write it, you don’t get that mark', /reject/]];
   var NOTE = / \(((?:allow|condone|ignore|reject)[^()]*)\)$/;
-  /** The mark scheme, all of it, set out as Pearson sets out its own; our point numbers sit outside its border. A click on a point opens what it means under it, and closes the one before.
+  /** Our note on one point (WALK> in the source file says which kinds there are). A point without a note doesn't open. */
+  function note(w) {
+    function two(c, name, t) { return '<div class="' + c + '"><dt>' + (c === 'y' ? TICK : CROSS) + name + '</dt><dd>“' + rich(t) + '”</dd></div>'; }
+    return w.report ? '<b class="nt">From the examiners’ report</b><p>' + rich(w.report) + '</p>' : w.one ? '<b class="nt">One sentence that scores points ' + w['for'] + '</b><p>“' + rich(w.one) + '”</p>' :
+      '<b class="nt">Compare two answers</b><dl>' + two('n', 'Misses this point', w.no) + two('y', 'Scores this point', w.yes) + '</dl><p>' + rich(w.why) + '</p>';
+  }
+  /** The mark scheme, all of it, set out as Pearson sets out its own; our point numbers and the yellow buttons sit outside its border. A click on a point with a note opens it, and closes the one before.
       k: whose ticks to show in a box beside each point; none while they are only reading it. */
   function scheme(k) {
     var t = k && ticks(k), any = /^any (\w+) from/i.exec(Q.rule);
     return '<div class="ph"><h2>Mark scheme</h2><button class="mskey-b" id="key" aria-expanded="' + keyOpen + '">How to read this</button></div><div class="keybox"' + (keyOpen ? '' : ' hidden') + '>' + keyList() + '</div>' +
       '<div class="ms' + (k ? ' tk' : '') + '"><div class="mh" aria-hidden="true"><i></i><span>Answer</span><span>Notes</span><span>Marks</span></div><ol>' +
       '<li class="ru"><i></i><span>' + (any ? 'any ' + any[1].toUpperCase() + ' from:' : rich(Q.rule)) + '</span><span></span><span>' + Q.of + '</span></li>' + NOS.map(function (n) {
-        var p = Q.points[n], m = NOTE.exec(p), say = Q.walk && Q.walk[n], open = n === openP;
+        var p = Q.points[n], m = NOTE.exec(p), w = Q.walk[n], open = w && n === openP;
+        var cells = '<span id="pt' + n + '">' + rich(p.replace(NOTE, '')).replace(/(\w)\/(\w)/g, '$1/<wbr>$2') + '</span><span>' + (m ? rich(m[1]) : '') + '</span><span></span>';
         return (Q.heads[n] ? '<li class="ru"><i></i><span>' + rich(Q.heads[n]) + '</span><span></span><span></span></li>' : '') + '<li class="mp' + (open ? ' open' : '') + '"><div class="mg"><b class="nn">' + n + '</b>' + (k ? '<button class="tick" data-n="' + n + '" aria-pressed="' + (t.indexOf(n) >= 0) + '" aria-labelledby="pt' + n + '">' + TICK + '</button>' : '') + '</div>' +
-          '<button class="ln" data-x="' + n + '" aria-expanded="' + open + '"><span id="pt' + n + '">' + rich(p.replace(NOTE, '')).replace(/(\w)\/(\w)/g, '$1/<wbr>$2') + '</span><span>' + (m ? rich(m[1]) : '') + '</span><span>' + CHEV + '</span></button><p class="say"' + (open ? '' : ' hidden') + '>' + rich(say || '') + '</p></li>';
-      }).join('') + '</ol></div>' + (Q.after ? '<p>' + rich(Q.after) + '</p>' : '');
+          (w ? '<button class="ln" data-x="' + n + '" aria-expanded="' + !!open + '">' + cells + '<i class="cv">' + CHEV + '</i></button><div class="say"' + (open ? '' : ' hidden') + '><div class="nb">' + note(w) + '</div></div>' : '<div class="ln">' + cells + '</div>') + '</li>';
+      }).join('') + '</ol></div><p class="tot">Total = ' + Q.of + ' marks</p>' + (Q.after ? '<p>' + rich(Q.after) + '</p>' : '');
   }
   function keyList() {   // the marks this scheme uses, in the same words as the exam pages' key (topic-views.js MS_KEY)
     var all = Q.rule + NOS.map(function (n) { return Q.points[n]; }).join(' ');
@@ -130,8 +137,8 @@
     },
     check: function () { notes(b('go', 'Write my first draft', 'main'), own(S.blurt)); on('go', function () { to('write'); }); },
     write: function () { sheet('first', 'Write your first draft', 'Save first draft', function () { S.now = S.first; to('walk'); }); },
-    walk: function () {   // the whole scheme at once; each point opens to say what it means (John, 29 Dec). The first starts open, so it is clear that they do
-      openP = NOS[0]; pane = 'm';
+    walk: function () {   // the whole scheme at once; points with a note open (John, 29 Dec). The first of them starts open, so it is clear that they do
+      openP = NOS.filter(function (n) { return Q.walk[n]; })[0]; pane = 'm';
       two([['a', 'Your draft', '<h2>Your first draft <small>saved</small></h2>' + (S.paper ? '<p class="onp">On paper</p>' : '<div class="ans">' + own(S.first) + '</div>')], ['q', 'Question', question()], ['m', 'Mark scheme', scheme()]], b('next', 'Mark ' + MUST + ' answers', 'main'), 'sch');
       schemeOn(); on('next', function () { to('mark', 0); });
     },
@@ -217,8 +224,8 @@
   function schemeOn() {
     keyToggle();
     $('.ms').addEventListener('click', function (e) {
-      var s = e.target.closest('.say'), b = s ? s.previousSibling : e.target.closest('.ln'); if (!b) return; var n = +b.dataset.x, box = innerWidth > 800 ? $('#right') : document.scrollingElement, y = b.getBoundingClientRect().top; openP = openP === n ? 0 : n;
-      all('.mp').forEach(function (li) { var l = li.querySelector('.ln'), o = +l.dataset.x === openP; li.classList.toggle('open', o); l.setAttribute('aria-expanded', o); li.querySelector('.say').hidden = !o; });
+      var s = e.target.closest('.say'), b = s ? s.previousSibling : e.target.closest('button.ln'); if (!b) return; var n = +b.dataset.x, box = innerWidth > 800 ? $('#right') : document.scrollingElement, y = b.getBoundingClientRect().top; openP = openP === n ? 0 : n;
+      all('button.ln').forEach(function (l) { var li = l.parentNode, o = +l.dataset.x === openP; li.classList.toggle('open', o); l.setAttribute('aria-expanded', o); li.querySelector('.say').hidden = !o; });
       box.scrollTop += b.getBoundingClientRect().top - y; if (openP) b.nextSibling.scrollIntoView({ block: 'nearest' });
     });
   }
