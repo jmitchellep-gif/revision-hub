@@ -24,6 +24,14 @@ In the exam we tell students, above all the weaker ones, to put the numbers in f
 - The unknown underneath a fraction (3 = 12 ÷ R) gets its own care, because that is where numbers-first students get stuck.
 - Substituting (K2) covers equations where the unknown is already the subject; Rearranging starts where it isn't, so the two don't repeat each other.
 
+Getting it wrong is part of it (John, 29 Dec: "through play, work out what the cleanest method is"):
+
+- Every move that is true is allowed, however unhelpful: dividing or multiplying too early, or a square root over two terms. The equation draws the messy result correctly and is not tidied for the student.
+- Explore never warns or tells off; the equation simply grows. Only a move that isn't true (to one side, or to part of a side) doesn't happen, with a short reason.
+- Backing out is easy: undo, or tap any earlier line to go back to it. The abandoned route stays visible but faint, to compare.
+- At the answer, the student's route is shown and, if there is a shorter one, "Can you do it in fewer steps?" is offered as an invitation, not a score.
+- In Learn, after two or three messy moves, a hint asks a question ("What is furthest from R?") rather than giving the move.
+
 Square roots (John, 29 Dec): students drag the "squared" itself, which has its own handle; while they drag it, a square root appears over both whole sides. Only the positive root is used (a speed or a length). Taking the root before the other parts are cleared is allowed and shown, because it is legal but messier.
 
 ## Proof, before anyone relies on it
