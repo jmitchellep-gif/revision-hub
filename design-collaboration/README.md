@@ -79,6 +79,7 @@ John, 29 Dec 2026: "I think we need more thorough kind of visual checks, please,
    - Is it the right shape, and the right number?
    - Do its light, steel and line weight match what is around it?
    - Would a physics teacher recognise it with no label?
+   - Is it seen from the same viewpoint as everything else? In a side-on picture, no lens front, floor, top or underside shows, and nothing is turned towards us (John, 30 Dec, on the telescope).
 2. **Then look at the whole picture at its real size on the page.** Does it do its job at a glance? Does it still work in grey?
 3. **If parts can be built or not built, test the difference.** Compare each part's two versions in grey, by eye and by average brightness. Then look at a half-built picture at the size used on the page. Every missing part must be obvious at a glance.
 4. **Does it look natural, or AI generated?** Signs of AI: the same soft shine, shadow and bright rim on everything, whatever it's made of and wherever the light is, and detail with no job to do. If it looks AI generated, it fails.
