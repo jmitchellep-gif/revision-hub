@@ -18,6 +18,8 @@ window.Resources = (function () {
   function materials(t) { return COSMOS_NOTES[t] ? [{ name: 'Topic notes and mind map', url: '#notes/' + t }, { name: 'Flashcards', url: '#cards/' + t }] : []; }
   function videos(t) { return (window.COSMOS_VIDEOS[t] || []).map(function (v) { return { name: v.by, note: v.mins + ' min video', url: v.url, away: true }; }); }
   function practicals(t) { return COSMOS_PRACTICALS.list.filter(function (x) { return x.id && x.t === t && (!x.only || x.only === LK_ROUTE); }).map(function (x) { return { name: x.name, url: '#practicals/' + x.id }; }); }
+  /** The same for every topic (John, 29 Dec). */
+  var EXAM = [{ name: 'How to read a mark scheme', url: '../lightkeeper/topic/mark-schemes.html' }];
   var OUT = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M10 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4"/></svg><span class="sr">, opens in a new tab</span>';
   function item(x) { return '<li><a href="' + x.url + '"' + (x.away ? ' target="_blank" rel="noopener"' : '') + '><span>' + esc(x.name) + '</span>' + (x.note ? '<small>' + x.note + '</small>' : '') + (x.last ? '<small><span class="sr">Latest quiz </span>' + x.last.got + ' / ' + x.last.of + '</small>' : '') + (x.away ? OUT : I('go')) + '</a></li>'; }
   function list(title, l) { return l.length ? '<section><div class="rs-hd"><h2>' + title + '</h2>' + (l.some(function (x) { return x.last; }) ? '<span aria-hidden="true">Latest quiz</span>' : '') + '</div><ul class="rs-l">' + l.map(item).join('') + '</ul></section>' : ''; }
@@ -34,7 +36,7 @@ window.Resources = (function () {
     return '<main class="dsh r-pg rs-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="#home">' + I('back') + 'Home</a><h1>Resources</h1></div></div><div class="r-two"><nav class="r-ts" aria-label="Topics">' +
       '<label class="r-pk"><span class="sr">Topic</span><select data-resources="pick">' + ALL.map(function (n) { return '<option value="' + n + '"' + (n === t ? ' selected' : '') + '>' + S.TOPICS[n] + '</option>'; }).join('') + '</select>' + I('down') + '</label>' +
       '<div>' + ALL.map(function (n) { return '<a href="#resources/' + n + '"' + (n === t ? ' aria-current="true"' : '') + '>' + Art.topic(n) + '<span>' + S.TOPICS[n] + '</span></a>'; }).join('') + '</div></nav>' +
-      '<div class="r-main">' + list('Simulations', sims(t)) + '<div>' + list('Revision materials', materials(t).concat(videos(t))) + list('Practicals', practicals(t)) + '</div>' + '</div></div></main>';
+      '<div class="r-main">' + list('Simulations', sims(t)) + '<div>' + list('Revision materials', materials(t).concat(videos(t))) + list('Practicals', practicals(t)) + list('Exam technique', EXAM) + '</div>' + '</div></div></main>';
   }
   document.addEventListener('change', function (e) { if (e.target.dataset.resources === 'pick') location.hash = '#resources/' + e.target.value; });
   return { page: page };

@@ -193,7 +193,7 @@ It no longer asks for Drive access, because the labs now come from the website.
 ### After an update: tabs left open
 A tab opened before an update can go on running the old version without saying so (John, 29 Dec: version 12 looked broken until the old tabs were closed). Close every Cosmos tab before testing an update.
 
-From the update after version 12, the student page and the teacher view notice it (built, not loaded yet):
+Since version 13 (live 29 Dec), the student page and the teacher view notice it. Tabs opened on version 12 or earlier still don't. Not yet seen inside real Google: the first chance is the update after version 13.
 - `VERSION` in `Code.js` is the update's own number, sent with each page. `hub/version.json` on the website holds the number of the update that is live. When someone comes back to the tab, at most once a minute, the page reads that file. If it is behind, one line says "Cosmos has been updated", with **Reload**. It never reloads by itself.
 - Reload waits up to 4 seconds for unsaved work. If it can't be saved, the page stays and says so.
 - **For each update:** add 1 to `VERSION` before loading it. Once it is confirmed live, put the same number in `hub/version.json` and push. Never before: people would be told to reload for nothing.
@@ -246,6 +246,8 @@ Tue 22 Dec 2026, by John with made-up students: set-up, teacher view, opening a 
 Thu 24 Dec 2026, by John: 30 made-up students at once, on the version now live (version 7). Least, middle and longest waits: opening with work ready 1.1, 1.4 and 2.3 s; opening from the Sheet 2.1, 2.7 and 4.0 s; saving 1.8, 14.1 and 27.1 s. No errors, and all 30 rows were in the Sheet, each once.
 
 Fri 25 Dec 2026, by John: version 8 live, and the same test with group saving. Least, middle and longest waits: opening with work ready 1.1, 1.4 and 2.4 s; opening from the Sheet 2.8, 3.5 and 4.5 s; saving 3.7, 4.7 and 5.2 s (27.1 s at worst before). No errors, and all 30 rows were in the Sheet, each once. The hourly `keepReady` timer is running.
+
+Tue 29 Dec 2026, by John: version 13 live. "Open their website" opens a made-up student from the teacher view, and a confidence rating changed there is still there when the site is reopened.
 
 ## Not done yet
 

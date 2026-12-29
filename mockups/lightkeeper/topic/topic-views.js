@@ -522,6 +522,7 @@ var MS_KEY = [
 window.COSMOS_MS_KEY = function(p, guided){ return msKey({id: p.id, ms: p.ms || [], accepted: p.accepted || [], rejected: p.rejected || []}, guided !== false); };   // [button, key] for other pages (the 6-mark answers page)
 var KEY_OPEN = {}, KEY_AUTO = null;     // which parts' keys are open; the very first key a student meets opens by itself
 function keySeen(){ try { return !!localStorage.getItem("lk-ms-key"); } catch(e){ return true; } }
+var GUIDE = (function(){ try { return new URL("mark-schemes.html", document.currentScript.src).href; } catch (e) { return "mark-schemes.html"; } })();   // the full guide, beside this script (John's yes, 29 Dec)
 function msKey(p, g){
   var t = p.ms.join("\n") + (g ? "\n" + p.accepted.concat(p.rejected).join("\n") : "");     // the accepted and rejected lists have their own headings, so only words inside them count
   var rows = MS_KEY.filter(function(k){ return k[0].test(t); });
@@ -530,10 +531,13 @@ function msKey(p, g){
   var on = !!KEY_OPEN[p.id];
   return ['<button class="mskey-b" data-mskey="' + esc(p.id) + '" aria-expanded="' + on + '">How to read this</button>',
     '<dl class="mskey"' + (on ? '' : ' hidden') + '>' + rows.map(function(k){ var own = /^any/.test(k[1]) ? k[0].exec(t)[0] : "";     // "any six from" as this scheme says it
-    return '<div><dt>' + (k[1] === "bold" ? '<b>bold</b>' : k[1] === "underlined" ? '<u class="msu">underlined</u>' : esc(/^any/i.test(own) ? (own + " from").toLowerCase() : k[1])) + '</dt><dd>' + esc(k[2]) + '</dd></div>'; }).join("") + '</dl>'];
+    return '<div><dt>' + (k[1] === "bold" ? '<b>bold</b>' : k[1] === "underlined" ? '<u class="msu">underlined</u>' : esc(/^any/i.test(own) ? (own + " from").toLowerCase() : k[1])) + '</dt><dd>' + esc(k[2]) + '</dd></div>'; }).join("") + '</dl>' +
+    '<p class="mskey-go"' + (on ? '' : ' hidden') + '><a href="' + GUIDE + '" target="_blank" rel="noopener">See the full guide<span class="sr"> (opens in a new tab)</span></a></p>'];
 }
+document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest(".mskey-go a"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); window.open(a.href, "_blank", "noopener"); }, true);   // its own tab, also inside the one frame (frame.js would move the frame and leave the question)
 document.addEventListener("click", function(e){ var b = e.target.closest("[data-mskey]"); if (!b) return; var on = KEY_OPEN[b.dataset.mskey] = b.getAttribute("aria-expanded") !== "true";
-  b.setAttribute("aria-expanded", on); var d = b.closest(".mhead").nextElementSibling; if (d && d.matches(".mskey")) d.hidden = !on; });
+  b.setAttribute("aria-expanded", on); var d = b.closest(".mhead").nextElementSibling; if (d && d.matches(".mskey")) { d.hidden = !on; d = d.nextElementSibling; if (d && d.matches(".mskey-go")) d.hidden = !on; } });
 function markingHTML(p, st, after){
   var g = getGuided(), got = marksFor(p, st.ticks), K = p.join ? ["", ""] : msKey(p, g);
   var h = '<div class="mhead"><h2>' + (p.join ? 'Marked by the website' : 'Mark it with the mark scheme') + '</h2>' + K[0] +

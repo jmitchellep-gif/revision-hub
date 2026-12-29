@@ -593,3 +593,6 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .rqx .rqrad{border-top-width:max(2px,.06em);gap:.04em}
 .rqt.root{align-self:center}
 .rqrt:has(> .rqt.root.cx)>.rqrad{border-top-style:dashed;border-top-color:var(--mut)}
+/* the mark scheme guide, under the questions of Explanations and extended answers */
+.btn.guide{margin-top:14px;gap:9px;text-decoration:none}.btn.guide svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.guide .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
