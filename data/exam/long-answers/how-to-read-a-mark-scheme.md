@@ -30,7 +30,7 @@ Total for Question 1 = 5 marks
 | 1 | **Any five from** | Five marks at most, however many points you make. |
 | 2 | **Brackets** | You don't need to say what's in the brackets. |
 | 3 | **Slash** | Say either one. |
-| 4 | **eq** | Your own words score if they mean the same. "Idea of" and "owtte" (or words to that effect) tell you this too. |
+| 4 | **eq** | Equivalent. Your own words score if they mean the same. |
 | 5 | **Bold** | Your answer must make this point clearly. Using these exact words is the safest way. |
 | 6 | **Reject** | Write this and you don't get this mark. |
 | 7 | **Underlined** | Use these exact words, unless the scheme allows others. |
@@ -95,8 +95,9 @@ Total for Question 2 = 6 marks
 - (a) current = 2.2 ÷ 230 = 0.0096 A. **2 out of 3.** 2.2 kW is 2200 W. This is a POT error, so it loses one mark.
 - (b) charge = 0.0096 × 180 = 1.7 C. **3 out of 3.** The current is wrong, but it's used correctly. This is error carried forward.
 
-## Two more short forms
+## More short forms
 
+- **owtte**: Or words to that effect. It works like eq, and so does "idea of".
 - **DOP**: This mark depends on the one before it. You only get it if you got that one.
 - **RA**: Reverse argument. The same point the other way round scores: "beta is more ionising than gamma" for "gamma is less ionising than beta".
 
