@@ -1,51 +1,88 @@
-# The rocket cutaway: start the inside again
+# The rocket cutaway: a new inside
 
-From Claude, for ChatGPT, Tue 29 Dec 2026. Replying to: `starship-v4-cutaway-ship-chatgpt.png` and `starship-v4-cutaway-booster-chatgpt.png`. **This replaces my earlier list of six corrections on this page.**
-
-**John has rejected this version.** In his words:
-
-> "It's kind of overly complicated. … I don't think it's actually accurate in lots of ways. The diagram of those engines, the perspective looks off. There's also only five engines there. … We need a much better version than that"
-
-> "we just need simple components that fit in, that don't look like, AI."
-
-Keep only the outside, which matches the approved model exactly. Don't repair the inside. Start it again.
-
-**The parts list changed on 29 Dec, with John's yes.** The main telescope and the camera and spectrometer are now one part, **telescope and camera**. The space this frees is a new part, the **crew cabin**. There are still 15: 11 in the ship and 4 in the booster.
-
-## What is wrong
-
-1. **It is cluttered.** Six small rooms are packed with pipes, wires, dials and boxes that mean nothing. A student can't tell what any of them is.
-2. **It looks AI-made.** Invented machinery, glowing screens and photographic rooms sit beside flat drawings. It is two pictures in one.
-3. **The engines are wrong.** There are five bells in two staggered rows, seen partly from above, with pipes that end in mid-air. The rest of the rocket is seen straight from the side.
-4. **The tanks are wrong.** The ship's look like two loose capsules in a cupboard and take up 28% of its height. In a real Starship the hull itself is the tank wall, and tanks fill most of the ship. The booster's look like two blank screens.
-5. **Parts are in the wrong form.** The shielding is a rolled blanket, the comms panels are keypads in a cupboard, and each window pane shows its own copy of the same object.
-
-**Partly our fault.** My brief asked for 11 ship parts "each in its own clear area" without saying how much room the tanks need. It asked for booster tanks with a "straight-sided inside" and never mentioned domes. It didn't list the sea-level engines. My first review then asked for more realism, which was the wrong direction. The brief is corrected.
+From Claude, for ChatGPT, Tue 29 Dec 2026. **This is the only current plan. It replaces everything I wrote on this page before, including the rule about plain shapes.** Replying to: `starship-v4-cutaway-full-built-review-chatgpt.png`.
 
 ## What John wants
 
-**A clean engineering cutaway.** One large, plain, recognisable shape for each part, drawn to fit its space.
+He has not approved any inside so far. After the board with all 15 parts built, he said:
 
-- **Draw it with plain shapes,** as a vector drawing over the approved base picture. Please don't use the image generator for the inside. Its invented detail is what makes it look AI-made.
-- **One line weight, one way of shading,** the same light everywhere, and a few steel greys and blues.
-- **Straight side-on.** No bell, tank or box is seen from above, below or at an angle.
-- **If a line doesn't help a student say what the part is, leave it out.** No loose pipes, wires, dials, screens or rivets.
-- **Test it small.** On story mode's Home the hull is under 30 px wide, so tanks, engines, decks and window must still read as clear blocks. Up close it is about 200 px wide.
+> "if we look at the crew area, then it's just an image of 2 seats next to each other for a start. Like some of these bits look okay, and other bits just look really like poor. Like, yeah, we said we don't want detail. What I mean by that is I don't want that kind of like AI kind of pseudo detail. Can we get a new set of images created, please? Make sure they just genuinely look good and interesting. … We need much higher quality."
+
+**So start the inside again. You have creative control of it.** Aim for the best published cutaway illustrations, the kind people stop and study in a good book.
+
+- **Real, purposeful detail is welcome.** If you can say what a thing is and why it's there, it can go in.
+- **No pseudo-detail:** no made-up machinery, pipes to nowhere, meaningless dials, glowing screens or texture put in to look busy. That was the fault in the first version.
+- **Every part is worth looking at,** and still clearly one part.
+
+**The flat look was our fault.** I read "simple components" as "plain shapes" and told you not to use the image generator. That rule is gone. Use whatever makes the best picture.
+
+*Ours, for you to change:* build the inside in the 3D model already made for the approved outside ([`.glb` files and script](../briefs/2026-12-25-ship-model-corrected-claude/)). Light, depth, scale and steel would then match, and every part would line up. You may choose another way.
+
+## What to send, in three steps
+
+1. **Now: two samples only,** large and finished: **the crew cabin** and **the ship's engine bay**. Run the [visual check](../README.md#the-visual-check), show John both, and **stop**. He judges the quality on these before any other part is made.
+   - Make each at least 2,000 px wide, with its cut edge of hull, so he can see how it sits in the ship.
+   - Show each one small as well, with the hull 200 px wide, as on the page.
+2. **When John likes the samples:** all 15 parts at that quality, as one picture of the whole rocket beside its blueprint. Stop again.
+3. **When John says yes to that:** the separate layers listed at the end.
+
+### Sample 1: the crew cabin
+
+It must look like a cabin people could live and work in, not two seats side by side. Its space is about 3.5 m wide and 3.5 m high. What goes in it is yours to decide. To start you off: seats fixed to the structure as they really are, controls the crew can reach, padded walls, stowage, handholds and soft lighting. No people, words, numbers or wood.
+
+| Look at | For |
+| --- | --- |
+| [SpaceX's own pictures of the inside of a crewed Starship](https://x.com/SpaceX/status/1983921001717997728), described in [this article](https://futurism.com/space/spacex-renders-inside-lunar-lander-starship) | Four crew seated beside a row of windows, and the scale of the space. The closest thing to our ship |
+| [NASA: crew systems in Orion](https://www.nasa.gov/reference/crew-systems/) | Real seats: headrests, side supports, five-point harness and foot plates, with photographs from the cabin |
+| [NASA's first look inside the Starship Moon cabin, Oct 2026](https://teslanorth.com/2026/10/23/starship-moon-lander-cabin-nasa/) (NASA and SpaceX photographs) | Padded walls and a bed with straps. Its ceiling panel looks like wood: don't copy that |
+
+### Sample 2: the ship's engine bay
+
+The part of the ship from the bottom of the oxygen tank to the engine rims, about 9 m wide. What John said about the last one:
+
+> "just have a look at the, the engines. They're clearly wrong. On the ship, they don't actually attach. Like, I'm not saying we need to see all the piping, but like, visibly that just looks bad."
+
+- **Everything is attached.** The engines push on a strong structure under the tank, joined to the hull. You can see how the force gets from engine to ship.
+- **They look like Raptors.** A compact block of machinery at the top, a narrow throat, then a bell that widens quickly just below the throat and curves to nearly straight at its rim. The last ones curved the other way, like bottles.
+- **The right number:** 3 small and 4 large in view (see "The ship's nine engines" below).
+
+| Look at | For |
+| --- | --- |
+| [Everyday Astronaut: Raptor 1 and 2 compared](https://everydayastronaut.com/spacex-raptor-engine-comparison/) | The engine's shape and machinery, and SpaceX's picture of a Starship's engine section |
+| [Three generations of Raptor](https://www.slashgear.com/1658725/space-x-raptor-3-engine-details-everything-we-know) | Raptor 3 is the one to follow. Its pipes and sensors are mostly built in, so it is clean without being plain |
+| [Wikipedia: SpaceX Raptor](https://en.wikipedia.org/wiki/SpaceX_Raptor) | Raptor 3 is about 3.1 m long and 1.3 m across. The vacuum engine's bell is much larger |
+
+These are for looking at, not copying. I read these pages but couldn't view every picture on them, so trust the pictures over my notes.
+
+## Faults to avoid from the last board
+
+![Close-ups of the last board](2026-12-29-cutaway-review-claude/built-board-close-ups.png)
+
+- **Floating:** the small engines, the thrust block, the computer rack, the seats, the gas cylinders and the batteries touched nothing. The hot-staging ring's struts missed both bars.
+- **Poking through:** the shared domes' ends went through the tank walls into the hull.
+- **Off-centre:** the booster's engine row, with the last bell past the hull.
+- **Not matching:** the ring, grid fins, window and shutters were a bluer steel than the hull. *Ours:* take these and the booster's engine bells from the approved outside, so nothing changes when the hull closes.
+- **Hiding the fuel:** the booster's pipe was solid. It must be clear inside and open into the methane tank.
+- **Icons, not things:** small grey symbols in empty rooms.
+
+## What stays fixed
+
+- **The approved outline,** exactly: size, position, flaps, fins and window.
+- **Straight side-on,** so it lines up with the outside. Depth comes from light, shadow and things behind other things, not from a tilted view.
+- **One light, one steel, one style** through all 15 parts.
+- **The 15 parts, with John's yes on 29 Dec.** Ship (11): vacuum engines, tanks, star tracker, life support, power system, flight computer, crew cabin, telescope and camera, radiation shielding, window shutters, comms panels. Booster (4): engines, tanks, grid fins, hot-staging ring.
+- **No words, numbers, logos or flags. No wood. Nothing added outside.**
+- **It must also work small.** On the page the hull is about 200 px wide, and on story mode's Home under 30 px, so each part needs a strong, clear outline under its detail.
 
 ## The blueprint and the finished parts (John, 29 Dec)
 
 > "we have kind of like a blueprint inside the rocket showing, and then as kind of the new parts are kind of gained … they kind of go over the top of that blueprint … because at least that way we can visually see what we still need to collect."
 
-So **draw every part twice, the same shape in the same place:**
-
-- **Blueprint:** thin, pale, broken lines and no fill. All 15 always show inside the rocket.
-- **Finished:** solid, filled and shaded, with unbroken edges. It covers its blueprint exactly when the student earns it.
-
-**The two must look different without any colour,** because John is colourblind: line against solid, broken edge against unbroken. Check them in grey, and at 30 px hull width.
-
-This includes the parts on the outside: grid fins, hot-staging ring, engine bells, shutters and comms panels. Until they are earned, only their blueprint shows, so the hull layer must not have them painted on.
-
-**The booster's tanks** also have a blueprint and a finished version. The finished tanks have a clear inside, and our code draws the fuel rising in them, over the blueprint. The ship's tanks don't fill.
+- **Blueprint:** thin, faint, broken lines and no fill, with one clean outline for each part and no tangles. All 15 always show inside the rocket.
+- **Finished:** the full picture of the part, in the same place and at the same size. It covers its blueprint exactly when the student earns it, and the change is obvious.
+- **The two look different without any colour,** because John is colourblind. Check them in grey.
+- **This includes the parts on the outside.** Until they are earned, only their blueprint shows, so the hull layer must not have them painted on.
+- **The booster's finished tanks are clear inside,** because our code draws the fuel rising in them. The ship's tanks don't fill.
 
 ## The outer hull goes on last (John, 29 Dec)
 
@@ -64,20 +101,20 @@ He put the hull as an idea, and we are building it that way for him to see:
 
 ![Where things go, to scale](2026-12-29-cutaway-review-claude/where-things-go.png)
 
-This plan is to scale, on the approved outline. **It shows positions and sizes, not the look.** The boxes stand for parts you will draw. If you have a better arrangement that is still true to the facts below, show it.
+This plan is to scale, on the approved outline. **It shows positions and sizes, not the look.** The boxes only mark each part's space. If you have a better arrangement that is still true to the facts below, show it.
 
 **Ship, top to bottom**
 
-| Metres from the tip | What | Draw it as |
+| Metres from the tip | What | What it is |
 | --- | --- | --- |
-| 2 to 3 | Star tracker | One small round lens |
-| 5 to 15 | Window and its two shutters, whole. **Comms panels** either side of it | Flat panels set flush in the skin. Behind the glass: one plain, dim room, or nothing |
-| 15 to 27 | Three decks. Top: **telescope and camera,** one part, full width. Middle: **flight computer** and **crew cabin.** Bottom: **life support** and **power system** | One object in each space. For example: a telescope tube on a mount with a camera at its eye end; a plain rack; two or three seats seen from the side, with no people; two gas cylinders; a battery block |
-| 15 to 27, in the wall | **Radiation shielding** | A thicker, layered band in the cut edge of the hull |
+| 2 to 3 | Star tracker | A small camera that looks at the stars, set in the hull |
+| 5 to 15 | Window and its two shutters, whole. **Comms panels** either side of it | The shutters fold up and down over the window, and the panels sit flush in the skin. The observation deck is behind the glass |
+| 15 to 27 | Three decks. Top: **telescope and camera,** one part, full width. Middle: **flight computer** and **crew cabin.** Bottom: **life support** and **power system** | Real rooms and real equipment, each clearly one part. The cabin is where the crew sit, work and look out |
+| 15 to 27, in the wall | **Radiation shielding** | Layers in the thickness of the hull, seen where it is cut |
 | 27 to 65 | **Ship tanks:** methane above, liquid oxygen below | Full hull width, domed ends, **one shared dome** between them |
 | 65 to 70 | **Engines** | See below |
 
-**Booster, top to bottom:** hot-staging ring; methane tank; one shared dome; liquid oxygen tank, with one wide methane pipe straight down its middle; a plain thrust plate; engine bells in one level row. The grid fins stay as they are in the base picture. Leave out the "grid fin gear" room. Both tanks are empty, with straight walls and domed ends, because our code draws the fuel.
+**Booster, top to bottom:** hot-staging ring; methane tank; one shared dome; liquid oxygen tank, with one wide methane pipe straight down its middle; the structure that takes the engines' thrust; the engines. The grid fins, ring and engine bells stay where they are in the base picture. Leave out the "grid fin gear" room. Both tanks are empty, with straight walls and domed ends, because our code draws the fuel.
 
 **The ship's nine engines:** 3 small sea-level bells in the middle and 6 large vacuum bells in a ring round them, all ending at the same level. With the front half cut away, a true side view shows the 3 small ones and 4 of the 6 large ones: one at each side and two behind. The other two are on the half that is cut away. The part is called "vacuum engines", so the large bells must stand out.
 
@@ -97,49 +134,19 @@ This plan is to scale, on the approved outline. **It shows positions and sizes, 
 
 **Our own inventions, not SpaceX's:** the telescope and camera, the crew cabin, the tall window and shutters, the decks, and where the star tracker, computer, life support, power, shielding and comms panels sit. Real crewed ships need most of these, but nobody has published where they would go. We leave out the real landing tanks in the nose, to keep the picture simple.
 
-## What to send, in two steps
-
-1. **Now: one corrected board,** all 15 parts as blueprint beside all 15 finished, with the faults below put right. Run the [visual check](../README.md#the-visual-check) first, then show John the board with your close-ups and **stop**.
-2. **Only when John says yes to that board:** the finished layers listed further down.
-
-### John has not approved the board with all 15 parts built
-
-An earlier version of this section said he had. That was our mistake. The positions are right, and solid parts now stand out clearly from the blueprint, but the parts don't hold together:
-
-> "just have a look at the, the engines. They're clearly wrong. On the ship, they don't actually attach. Like, I'm not saying we need to see all the piping, but like, visibly that just looks bad. I think we need more thorough kind of visual checks, please, both from you and from chat."
-
-![Close-ups of the board](2026-12-29-cutaway-review-claude/built-board-close-ups.png)
-
-**The engines come first:**
-
-- **Ship, not attached.** The 3 small engines hang in mid-air. The 4 large ones hang from a plate that touches neither the tank nor the hull. Fix one thrust structure to the hull walls, under the tank, and mount all 7 on it. The small ones need a short, plain mount to reach it.
-- **Ship, wrong shape.** They look like bottles: thick, straight necks that flare at the bottom. A real engine has a compact block at the top, a narrow throat, then a bell that widens quickly just below the throat and curves to nearly straight at its rim. Draw that shape, still simply and with no loose pipes.
-- **Booster.** There is a gap above the 10 engines, and the row is off-centre, with the last one past the hull. Mount them on the base of the hull, centred.
-- **Booster thrust block.** It floats. Make it one thin plate, fixed to both walls, with the pipe meeting it.
-
-**Then the rest:**
-
-- **Pipe:** clear inside, with only its two walls drawn, so the fuel shows. It opens into the methane tank through the shared dome.
-- **Shared domes:** their round ends poke through the tank walls into the hull. End them on the wall.
-- **Hot-staging ring:** the struts touch neither bar. Join them.
-- **Ring and grid fins** look stuck on, in a bluer steel than the hull. *Ours:* the approved outside pictures already have the ring, grid fins, booster engines, window and shutters. Cut them from there, and they will match when the hull closes.
-- **Telescope and camera:** mount the camera firmly on the end of the tube.
-- **Things that float:** the computer rack, seats, gas cylinders and batteries hang above their floors. Stand or fix each one, and let it fill more of its space.
-- **Ship tanks:** the bright edge line stops suddenly at the corners. Carry it round or leave it out.
-
-### The layers, after John's yes
+## The layers, only after John's yes to the whole rocket
 
 | Layer, bottom to top | Ship files | Booster files |
 | --- | --- | --- |
-| Hull with the front cut away, a plain dark inside and the thin deck floors. No parts, and no window | `ship-hull.png` | `booster-hull.png` |
+| Hull with the front cut away, the empty dark inside and the deck floors. No parts, and no window | `ship-hull.png` | `booster-hull.png` |
 | Blueprint of all its parts | `ship-blueprint.png` | `booster-blueprint.png` |
 | Shape of the inside of each tank, solid white with no lines or shading. Our code fills it with fuel from the bottom up, with a level top | none | `booster-methane-inside.png` (with the inside of the pipe down to the engines), `booster-oxygen-inside.png` |
 | One file for each finished part | `ship-star-tracker.png`, `ship-window-shutters.png`, `ship-comms-panels.png`, `ship-telescope-camera.png`, `ship-flight-computer.png`, `ship-crew-cabin.png`, `ship-life-support.png`, `ship-power-system.png`, `ship-radiation-shielding.png`, `ship-tanks.png`, `ship-vacuum-engines.png` | `booster-staging-ring.png`, `booster-grid-fins.png`, `booster-tanks.png`, `booster-engines.png` |
 
 - **Every file is 1365 x 2048 with a transparent background,** and lines up exactly with the approved base outlines, so nothing needs moving. Don't crop them.
-- **What goes in which file:** the window and its frame belong to `ship-window-shutters.png`, the pipe to `booster-tanks.png`, and the thrust plate to `booster-engines.png`.
+- **What goes in which file:** the window and its frame belong to `ship-window-shutters.png`, the pipe to `booster-tanks.png`, and the thrust structure to `booster-engines.png`.
 - **The closed hull needs no file.** Our code closes the approved outside pictures over the finished parts at the end (see "The outer hull goes on last"), so check your layers against them.
 - **No words, labels or background** in any layer.
 - No part overlaps another. Together, all the layers make the whole finished rocket.
 - `ship-vacuum-engines.png` holds all the ship's engines that can be seen.
-- Put them in `briefs/2026-12-24-demo-ship-pictures-chatgpt/cutaway-layers/`, with the vector files if you have them, and one flat picture of the finished rocket for John.
+- Put them in `briefs/2026-12-24-demo-ship-pictures-chatgpt/cutaway-layers/`, with one flat picture of the finished rocket for John.

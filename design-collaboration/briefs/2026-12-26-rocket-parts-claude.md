@@ -19,7 +19,7 @@ Today's pictures show the old rocket, and two of them break John's rules: a gold
 - **No wood anywhere on the ship.**
 - **No text, numbers, logos or flags** in any picture.
 - **A plausible prediction of a future crewed Starship,** so each part must look like real engineering. Nothing like a sci-fi gadget.
-- **Simple and recognisable** (John, 29 Dec, about the cutaway): one plain object for each part. No invented pipes, wires, dials or screens.
+- **Good to look at and interesting** (John, 29 Dec, about the cutaway): real, purposeful detail, and each part recognisable at a glance. No AI pseudo-detail: no invented pipes, wires, dials or screens.
 - **One style for all 15:** same viewpoint, same light, same background.
 
 ## The 15 parts
