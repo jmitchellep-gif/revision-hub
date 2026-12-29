@@ -1,6 +1,6 @@
 # 1 Forces and motion
 
-**Bold with a tick and a number** earns that point. *Italics with a cross and a number* is a near miss or a mistake. In the mark schemes, the bold is Pearson's. The answer must make those points clearly, and using the exact words is the safest way.
+**Bold with a tick and a number** earns that point. *Italics with a cross and a number* is a near miss or a mistake. In the mark schemes, the bold and the underlining are Pearson's. The answer must make a bold point clearly, and using the exact words is the safest way. An underlined word must be there.
 
 ## 1.1 Bouncing ball and temperature
 
@@ -132,9 +132,9 @@ Two marks at most from 1 to 3, two at most from 4 to 6, then one each for 7 and 
 
 Any two from
 
-1. height is the independent variable
+1. height is the <u>independent variable</u>
 2. at least five different heights tested
-3. range is the dependent variable
+3. range is the <u>dependent variable</u>
 
 With any two from
 

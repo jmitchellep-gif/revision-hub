@@ -1,6 +1,6 @@
 # 4 Energy
 
-**Bold with a tick and a number** earns that point. *Italics with a cross and a number* is a near miss or a mistake. In the mark schemes, the bold is Pearson's. The answer must make those points clearly, and using the exact words is the safest way.
+**Bold with a tick and a number** earns that point. *Italics with a cross and a number* is a near miss or a mistake. In the mark schemes, the bold and the underlining are Pearson's. The answer must make a bold point clearly, and using the exact words is the safest way. An underlined word must be there.
 
 ## 4.1 How a cup keeps a drink hot
 
@@ -24,7 +24,7 @@ January 2020, Paper 1P, Question 6. 6 marks.
 
 Any six from these nine.
 
-1. cup slows down/stops energy transfer to surroundings (allow idea that energy is trapped, ignore "heat is trapped")
+1. cup slows down/stops energy transfer to surroundings (allow idea that <u>energy</u> is trapped, ignore "heat is trapped")
 
 Relating to conduction
 

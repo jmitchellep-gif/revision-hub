@@ -2,7 +2,7 @@
 
 Physics for Pearson Edexcel International GCSE (4PH1). Each question has its mark scheme and three made-up student answers.
 
-Mark every answer strictly against its mark scheme. For each one, give the total, the number of each point that scores with the words that earn it, and a short reason for each point that doesn't. Where a mark scheme has words in bold, the answer must make that point clearly. Other words can score only if they clearly mean the same. Say if a decision could reasonably go either way.
+Mark every answer strictly against its mark scheme. For each one, give the total, the number of each point that scores with the words that earn it, and a short reason for each point that doesn't. Where a mark scheme has words in bold, the answer must make that point clearly. Other words can score only if they clearly mean the same. An underlined word must be there. Say if a decision could reasonably go either way.
 
 # 1 Forces and motion
 
@@ -92,9 +92,9 @@ Two marks at most from 1 to 3, two at most from 4 to 6, then one each for 7 and 
 
 Any two from
 
-1. height is the independent variable
+1. height is the <u>independent variable</u>
 2. at least five different heights tested
-3. range is the dependent variable
+3. range is the <u>dependent variable</u>
 
 With any two from
 
@@ -670,7 +670,7 @@ January 2020, Paper 1P, Question 6. 6 marks.
 
 Any six from these nine.
 
-1. cup slows down/stops energy transfer to surroundings (allow idea that energy is trapped, ignore "heat is trapped")
+1. cup slows down/stops energy transfer to surroundings (allow idea that <u>energy</u> is trapped, ignore "heat is trapped")
 
 Relating to conduction
 

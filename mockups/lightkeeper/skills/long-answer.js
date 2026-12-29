@@ -3,12 +3,12 @@
    Words, marks and reasons come from long-answers-data.js (tools/topic/make-long-answers.py); none are written here.
    Saved after every change, so a student can stop anywhere and carry on:
      lk-long-answers  {"<part>" or "<part>@<who>": {step, n, first, now, paper, blurt, ticks: {A: [1, 9], me: [..]}, seen: {A: 1}, past: [{got, of, t}]}}
-   The final mark is kept here only, until the hub and core skills threads have agreed the row for lk-skills-results. */
+   The final mark also adds one row to lk-skills-results, kind "Long answer". It shows as practice and never moves the star (docs/hub.md, "Long-answer practice"). */
 (function () {
   'use strict';
   var Qs = window.COSMOS_LONG, main = document.getElementById('main'), KEY = 'lk-long-answers';
   var WHO = (location.search.match(/[?&]who=(\w+)/) || [])[1], Q = Qs.filter(function (q) { return q.id === location.hash.slice(1); })[0] || Qs[0];
-  var ID = Q.id + (WHO ? '@' + WHO : ''), pane = 'a', keyOpen = null;
+  var ID = Q.id + (WHO ? '@' + WHO : ''), pane = 'a', keyOpen = false, since = 0;
   var S = load(KEY, {})[ID] || fresh([]);
   if (WHO) { document.getElementById('back').href = 'index.html?who=' + WHO + '#star/K12'; document.getElementById('home').href += '?as=' + WHO; }
 
@@ -16,7 +16,7 @@
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function save() { try { var all = load(KEY, {}); all[ID] = S; localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {} }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
-  function rich(t) { return esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/'/g, '’').replace(/&#34;([^&]*)&#34;/g, '“$1”'); }
+  function rich(t) { return esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\+\+(.+?)\+\+/g, '<u class="msu">$1</u>').replace(/'/g, '’').replace(/&#34;([^&]*)&#34;/g, '“$1”'); }
   function $(s) { return main.querySelector(s); }
   function all(s) { return [].slice.call(main.querySelectorAll(s)); }
   var TICK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>', CROSS = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -48,7 +48,7 @@
     return rich(t.replace(MARK, function (m, x, n, w, at) { return '\u0001' + (x ? 'n' : 'y') + '\u0002' + w + '\u0003' + (last[x + n] === at ? n : '') + '\u0004'; }))
       .replace(/\u0001(.)\u0002([^\u0003]*)\u0003(\d*)\u0004/g, function (m, c, w, n) { 
         var k = w.lastIndexOf(' ') + 1, hl = function (x) { return x ? '<span class="hl ' + c + '">' + x + '</span>' : ''; };   // the number stays beside the last word
-        return !n ? hl(w) : hl(w.slice(0, k)) + '<span class="nw">' + hl(w.slice(k)) + '<span class="no ' + c + '"><span class="sr">' + (c === 'y' ? 'earns point ' : 'near miss for point ') + '</span>' + n + (c === 'y' ? TICK : CROSS) + '</span></span>'; });
+        return !n ? hl(w) : hl(w.slice(0, k)) + '<span class="nw">' + hl(w.slice(k)) + '<span class="no ' + c + '"><span class="sr">' + (c === 'y' ? 'earns point ' : 'doesn’t earn point ') + '</span>' + n + (c === 'y' ? TICK : CROSS) + '</span></span>'; });
   }
   function own(t) { return t.trim() ? '<div class="own">' + esc(t.trim()) + '</div>' : ''; }
   function question() {
@@ -56,29 +56,33 @@
     return '<div class="q" data-check="question"><p>' + rich(stem[0]) + '</p>' + fig + lines(stem.slice(1), rich) + '<p class="src">' + esc(Q.paper) + ' <b>' + Q.of + ' marks</b></p></div>';
   }
   var KEYS = [['bold', 'your answer must make this point clearly. Using these exact words is the safest way', /\*\*/], ['(brackets)', 'helpful, but not needed for the mark', /\((?!allow|ignore|condone|reject)/],
-    ['/ or “or”', 'either one scores', /\w\/\w| or /], ['any six from', 'only that many of the points count', /./], ['allow, condone', 'this scores as well', /allow|condone/], ['ignore', 'no mark, but it does no harm', /ignore/], ['reject', 'wrong: if you write it, you don’t get that mark', /reject/]];
+    ['/ or “or”', 'either one scores', /\w\/\w| or /], ['any six from', 'only that many of the points count', /./], ['allow, condone', 'this scores as well', /allow|condone/], ['<u class="msu">underlined</u>', 'this exact word must be there', /\+\+/], ['ignore', 'no mark, but it does no harm', /ignore/], ['reject', 'wrong: if you write it, you don’t get that mark', /reject/]];
   function scheme(k, edit) {   // the mark scheme with a box to tick beside each point
-    var t = ticks(k), all = Q.rule + NOS.map(function (n) { return Q.points[n]; }).join(' ');
-    if (keyOpen === null) { keyOpen = !load('lk-ms-key', 0); if (keyOpen) try { localStorage.setItem('lk-ms-key', '1'); } catch (e) {} }
-    return '<div class="ph"><h2>Mark scheme</h2><button class="mskey-b" id="key" aria-expanded="' + keyOpen + '">How to read this</button></div><div class="keybox"' + (keyOpen ? '' : ' hidden') + '><dl>' +
-      KEYS.filter(function (x) { return x[2].test(all); }).map(function (x) { return '<div><dt>' + (x[0] === 'bold' ? '<b>bold</b>' : x[0] === 'any six from' ? rich((/any \w+ from/i.exec(Q.rule) || [''])[0].toLowerCase()) : x[0]) + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl><a href="../topic/mark-schemes.html" target="_blank" rel="noopener">See the full guide<span class="sr">, opens in a new tab</span></a></div>' +
-      '<p class="rule"><b>' + rich(Q.rule.replace(/\.$/, '')) + '</b></p><ol class="pts">' + NOS.map(function (n) {
+    var t = ticks(k);
+    return '<div class="ph"><h2>Mark scheme <small>' + rich(Q.rule.replace(/\.$/, '')) + '</small></h2><button class="mskey-b" id="key" aria-expanded="' + keyOpen + '">How to read this</button></div><div class="keybox"' + (keyOpen ? '' : ' hidden') + '>' + keyList() + '</div>' +
+      '<ol class="pts">' + NOS.map(function (n) {
         return (Q.heads[n] ? '<li class="hd">' + rich(Q.heads[n]) + '</li>' : '') + '<li><button class="tick" data-n="' + n + '" aria-pressed="' + (t.indexOf(n) >= 0) + '" aria-labelledby="pt' + n + '">' + TICK + '</button><label id="pt' + n + '" data-n="' + n + '"><b class="nn">' + n + '</b> <span>' + rich(Q.points[n]) + '</span></label></li>';
       }).join('') + '</ol>' + (Q.after ? '<p>' + rich(Q.after) + '</p>' : '');
   }
+  function keyList() {   // the marks this scheme uses, in the same words as the exam pages' key (topic-views.js MS_KEY)
+    var all = Q.rule + NOS.map(function (n) { return Q.points[n]; }).join(' ');
+    return '<dl>' + KEYS.filter(function (x) { return x[2].test(all); }).map(function (x) { return '<div><dt>' + (x[0] === 'bold' ? '<b>bold</b>' : x[0] === 'any six from' ? rich((/any \w+ from/i.exec(Q.rule) || [''])[0].toLowerCase()) : x[0]) + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl><a href="../topic/mark-schemes.html" target="_blank" rel="noopener">See the full guide<span class="sr">, opens in a new tab</span></a>';
+  }
   var STEPS = [['write', 'Write'], ['mark', 'Mark ' + Q.answers.length + ' answers'], ['improve', 'Improve yours'], ['final', 'Mark yours']];
   function head() {
-    var at = { revise: -1, recall: -1, check: -1, write: 0, mark: 1, compare: 1, perfect: 2, improve: 2, final: 3, result: 4 }[S.step];
-    return '<div class="hd"><h1>' + esc(Q.idea) + '</h1>' + (at < 0 ? '' : '<ol class="steps">' + STEPS.map(function (s, i) { return '<li class="' + (i < at ? 'past' : i === at ? 'now' : '') + '"' + (i === at ? ' aria-current="step"' : '') + '><i>' + (i < at ? TICK : i + 1) + '</i>' + s[1] + '</li>'; }).join('') + '</ol>') + '</div>';
+    var at = { revise: -1, recall: -1, check: -1, write: 0, key: 1, mark: 1, compare: 1, perfect: 2, improve: 2, final: 3, result: 4 }[S.step];
+    return '<div class="hd"><h1>' + esc(Q.idea) + '</h1>' + (at < 0 ? '' : '<ol class="steps">' + STEPS.map(function (s, i) { return '<li class="' + (i < at ? 'past' : i === at ? 'now' : '') + '"' + (i === at ? ' aria-current="step"' : '') + '><i>' + (i < at ? TICK : i + 1) + '</i><span>' + s[1] + '</span></li>'; }).join('') + '</ol>') + (S.step === 'result' ? '' : '<button class="btn stop" id="stop">Stop for now</button>') + '</div>';
   }
   /** Two panels side by side on a laptop. On a phone, tabs. panes: [id, name, html]; the last one, m, is the right-hand panel. */
+  var BACK = {   // one step back, from anywhere but Improve: the perfect answer stays closed while they write
+    mark: function () { S.n ? to('compare', S.n - 1) : to('write'); }, compare: function () { to('mark'); }, perfect: function () { to('compare', Q.answers.length - 1); }, final: function () { to('improve'); }, revise: function () { to('start'); } };
   function two(panes, foot, cls) {
     var left = panes.filter(function (p) { return p[0] !== 'm'; }), right = panes.filter(function (p) { return p[0] === 'm'; })[0];
     if (!panes.some(function (p) { return p[0] === pane; })) pane = panes[0][0];
     main.className = 'run ' + (cls || '');
     main.innerHTML = head() + '<div class="tabs' + (panes.length > 3 ? ' four' : '') + '" role="group" aria-label="Show">' + panes.map(function (p) { return '<button data-p="' + p[0] + '" aria-pressed="' + (p[0] === pane) + '">' + p[1] + '</button>'; }).join('') + '</div><div class="two' + (left.length > 1 ? ' many' : '') + '"><section class="pl" id="left">' +
       (left.length > 1 ? '<div class="seg" role="group" aria-label="Show">' + left.map(function (p) { return '<button data-p="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div>' : '') +
-      left.map(function (p) { return '<div class="pn" data-pane="' + p[0] + '">' + p[2] + '</div>'; }).join('') + '</section><section class="pl" id="right">' + right[2] + '</section></div><div class="foot">' + foot + '</div>';
+      left.map(function (p) { return '<div class="pn" data-pane="' + p[0] + '">' + p[2] + '</div>'; }).join('') + '</section><section class="pl" id="right">' + right[2] + '</section></div><div class="foot">' + (BACK[S.step] ? b('prev', 'Back', 'goback') : '') + foot + '</div>';
     show();
   }
   function show() {
@@ -89,7 +93,7 @@
   }
   function one(html, foot) { main.className = 'one'; main.innerHTML = head() + '<div class="card">' + html + '</div>' + (foot ? '<div class="foot">' + foot + '</div>' : ''); }
   function b(id, text, cls) { return '<button class="btn ' + (cls || '') + '" id="' + id + '">' + text + '</button>'; }
-  function to(step, n) { S.step = step; if (n != null) S.n = n; pane = 'a'; save(); draw(); scrollTo(0, 0); var h = $('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  function to(step, n) { since = Date.now(); S.step = step; if (n != null) S.n = n; pane = 'a'; save(); draw(); scrollTo(0, 0); var h = $('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
   function on(id, f) { var e = document.getElementById(id); if (e) e.onclick = f; }
 
   /* ---- what the student already has on this key idea ---- */
@@ -117,11 +121,15 @@
       $('#bl').oninput = function () { S.blurt = this.value; save(); }; on('chk', function () { to('check'); });
     },
     check: function () { notes(b('go', 'Have a go', 'main'), own(S.blurt)); on('go', function () { to('write'); }); },
-    write: function () { sheet('first', 'Your answer', 'Mark ' + Q.answers.length + ' other answers', function () { S.now = S.first; to('mark', 0); }); },
+    write: function () { sheet('first', 'Your answer', 'Mark ' + Q.answers.length + ' other answers', function () { S.now = S.first; load('lk-ms-key', 0) ? to('mark', 0) : to('key', 0); }); },
+    key: function () {   // once, the first time they mark anything
+      one('<h2>How to read a mark scheme</h2><div class="keybox big">' + keyList() + '</div>', b('go', 'Mark ' + Q.answers.length + ' other answers', 'main'));
+      on('go', function () { try { localStorage.setItem('lk-ms-key', '1'); } catch (e) {} to('mark', 0); });
+    },
     mark: function () {
       var a = Q.answers[S.n];
       two([['a', 'Answer ' + a.letter, '<h2>Answer ' + a.letter + ' <small>' + (S.n + 1) + ' of ' + Q.answers.length + '</small></h2><div class="ans">' + lines(a.text, plain) + '</div>'], ['q', 'Question', question()], ['m', 'Mark scheme', scheme(a.letter)]],
-        '<b class="score" id="sc"></b>' + b('done', 'Done', 'done'));
+        '<b class="score" id="sc"></b>' + b('open', 'Mark it', 'done') + b('done', 'Done', 'done'));
       marking(a.letter); on('done', function () { S.seen[a.letter] = 1; to('compare'); });
     },
     compare: function () {
@@ -132,9 +140,9 @@
       }
       var differ = NOS.filter(function (n) { return (yes.indexOf(n) >= 0) !== (t.indexOf(n) >= 0); }), same = NOS.filter(function (n) { return differ.indexOf(n) < 0; });
       two([['a', 'Answer ' + a.letter, '<h2>Answer ' + a.letter + ' <small>' + a.mark + ' out of ' + Q.of + '</small></h2><p class="teach">' + rich(a.teaches) + '</p><div class="ans">' + lines(a.text, shown) + '</div><p class="lg"><span><span class="no y">1' + TICK + '</span> earns point 1</span>' + (/\{x/.test(a.text.join('')) ? '<span><span class="no n">1' + CROSS + '</span> doesn’t earn point 1</span>' : '') + '</p>'], ['q', 'Question', question()],
-        ['m', 'Marking', '<div class="ph"><h2>' + (differ.length ? 'Where we differ' : 'We agree on every point') + '</h2><p class="both">You gave <b>' + mine + '</b>, we gave <b>' + a.mark + '</b></p></div>' + (differ.length ? '<ol class="cmp">' + differ.map(row).join('') + '</ol><h2 class="ag">Where we agree</h2>' : '') + '<ol class="cmp">' + same.map(row).join('') + '</ol>']],
-        b('stop', 'Stop for now') + b('next', next ? 'Next answer' : 'See the perfect answer', 'main'), 'cmpv');
-      on('next', function () { next ? to('mark', S.n + 1) : to('perfect'); }); on('stop', function () { if (next) { S.n++; S.step = 'mark'; } else S.step = 'perfect'; save(); location.href = document.getElementById('back').href; });
+        ['m', 'Marking', '<div class="ph"><h2>' + (differ.length ? 'Where we differ' : 'We agree on every point') + '</h2><p class="both">You gave <b>' + mine + '</b>, we gave <b>' + a.mark + '</b></p></div>' + (differ.length ? '<ol class="cmp">' + differ.map(row).join('') + '</ol>' : '') + '<details' + (differ.length ? '' : ' open') + '><summary>' + (differ.length ? 'Where we agree' : 'Point by point') + ' <small>' + same.length + ' points</small></summary><ol class="cmp">' + same.map(row).join('') + '</ol></details>']],
+        b('next', next ? 'Next answer' : 'See the perfect answer', 'main'), 'cmpv');
+      on('next', function () { next ? to('mark', S.n + 1) : to('perfect'); });
     },
     perfect: function () {
       var R = (window.COSMOS_REPEATS || []).filter(function (r) { return r.parts && r.parts[Q.id]; });
@@ -144,16 +152,31 @@
     },
     improve: function () { sheet('now', 'Improve your answer', 'Mark it', function () { to('final'); }); },
     final: function () {
-      two([['a', 'Your answer', '<h2>Your answer</h2>' + (S.paper ? '<p class="onp">On paper</p>' : '<div class="ans">' + own(S.now) + '</div>')], ['p', 'Perfect answer', best()], ['q', 'Question', question()], ['m', 'Mark scheme', scheme('me')]], '<b class="score" id="sc"></b>' + b('done', 'Done', 'done'));
-      marking('me'); on('done', function () { S.past.push({ got: total(ticks('me')), of: Q.of, t: Date.now() }); to('result'); });
+      if (S.paper && pane === 'a') pane = 'p';
+      two([['a', 'Your answer', '<h2>Your answer</h2>' + (S.paper ? '<p class="onp">On paper</p>' : '<div class="ans">' + own(S.now) + '</div>')], ['p', 'Perfect answer', best()], ['q', 'Question', question()], ['m', 'Mark scheme', scheme('me')]], '<b class="score" id="sc"></b>' + b('open', 'Mark it', 'done') + b('done', 'Done', 'done'));
+      marking('me'); on('done', function () { var g = total(ticks('me')), t = Date.now(), rows = load('lk-skills-results', []), row = { star: 'K12', kind: 'Long answer', part: Q.id, got: g, of: Q.of, auto: false, t: t, date: new Date(t + 8 * 3600000).toISOString().slice(0, 10) };
+        if (WHO) row.who = WHO; rows.push(row); try { localStorage.setItem('lk-skills-results', JSON.stringify(rows)); } catch (e) {}
+        S.past.push({ got: g, of: Q.of, t: t }); to('result'); });
     },
     result: function () {
       var t = ticks('me'), miss = NOS.filter(function (n) { return t.indexOf(n) < 0; }), r = S.past[S.past.length - 1];
-      one('<div class="res"><h2>' + r.got + ' out of ' + r.of + '</h2>' + (S.paper ? '' : '<div class="vs"><section><h3>First answer</h3><div class="ans">' + own(S.first) + '</div></section><section><h3>Final answer</h3><div class="ans">' + own(S.now) + '</div></section></div>') +
-        (r.got < r.of ? '<h3>Points you didn’t make</h3><ol class="miss">' + miss.map(function (n) { return '<li><b class="nn">' + n + '</b><span>' + Q.perfect.filter(function (p) { return p[1].indexOf(n) >= 0; }).map(function (p) { return rich(p[0]); }).join(' ') + '</span></li>'; }).join('') + '</ol>' : '') + '</div>', b('again', 'Do it again') + '<a class="btn main" href="' + document.getElementById('back').href + '">Finish</a>');
+      one('<div class="res"><h2>' + r.got + ' out of ' + r.of + '</h2>' + (S.paper ? '' : '<div class="vs"><section><h3>First answer</h3><div class="ans">' + own(S.first) + '</div></section><section><h3>Final answer' + (S.now.trim() !== S.first.trim() ? ' <small><ins>added words</ins></small>' : '') + '</h3><div class="ans"><div class="own">' + added(S.first.trim(), S.now.trim()) + '</div></div></section></div>') +
+        (r.got < r.of ? '<h3>' + (Q.caps.length > 1 || r.of - r.got >= miss.length ? 'Points you didn’t make' : (r.of - r.got > 1 ? 'Any ' + NUM[r.of - r.got] + ' of these would make it ' : 'Any one of these would make it ') + r.of) + '</h3><ol class="miss">' + miss.map(function (n) { return '<li><b class="nn">' + n + '</b><span>' + Q.perfect.filter(function (p) { return p[1].indexOf(n) >= 0; }).map(function (p) { return rich(p[0]); }).join(' ') + '</span></li>'; }).join('') + '</ol>' : '') + '</div>', b('again', 'Do it again') + '<a class="btn main" href="' + document.getElementById('back').href + '">Finish</a>');
       on('again', function () { S = fresh(S.past); to('start'); });
     }
   };
+  var NUM = ['', 'one', 'two', 'three', 'four', 'five', 'six'];
+  function added(a, z) {   // their final answer, with the words that weren't in the first one marked
+    var A = a.split(/\s+/), Z = z.split(/(\s+)/), W = Z.filter(function (x, i) { return i % 2 === 0; }), L = [], i, j;
+    for (i = A.length; i >= 0; i--) { L[i] = []; for (j = W.length; j >= 0; j--) L[i][j] = i === A.length || j === W.length ? 0 : A[i] === W[j] ? 1 + L[i + 1][j + 1] : Math.max(L[i + 1][j], L[i][j + 1]); }
+    var h = '', on = false; i = 0;
+    for (j = 0; j < W.length; j++) {
+      while (i < A.length && A[i] !== W[j] && L[i + 1][j] >= L[i][j + 1]) i++;
+      var old = i < A.length && A[i] === W[j]; if (old) i++;
+      if (old && on) { h += '</ins>'; on = false; } h += j ? esc(Z[2 * j - 1]) : ''; if (!old && !on) { h += '<ins>'; on = true; } h += esc(W[j]);
+    }
+    return h + (on ? '</ins>' : '');
+  }
   function best() { return '<ul class="best">' + Q.perfect.map(function (p) { return '<li>' + rich(p[0]).replace(/\S+$/, function (w) { return '<span class="nw">' + w + p[1].map(function (n) { return '<span class="no y">' + n + TICK + '</span>'; }).join('') + '</span>'; }) + '</li>'; }).join('') + '</ul>'; }
   function notes(foot, wrote) {
     var h = '<h2>Notes</h2>' + NOTES.notes.map(function (n) { return '<p>' + n.html + '</p>'; }).join('') + NOTES.formulas.map(function (f) { return '<p class="eq"><b>' + f.eq + '</b> <span>' + (f.where || '') + '</span></p>'; }).join(''),
@@ -164,18 +187,24 @@
     var first = k === 'first';
     two([['a', 'Question', question()], ['m', 'Answer', '<div class="ph"><h2>' + title + '</h2>' + (first ? '<div class="seg w" role="group" aria-label="Where to write"><button id="here" aria-pressed="' + !S.paper + '">Write here</button><button id="pap" aria-pressed="' + S.paper + '">On paper</button></div>' : '') + '</div>' + (S.paper ? '<p class="onp">' + (first ? 'Write your answer on paper.' : 'Add to your answer on paper.') + '</p>' : '<textarea id="tx" aria-label="' + title + '">' + esc(S[k]) + '</textarea>')]], b('go', next, 'main'), 'write');
     var t = $('#tx'), g = $('#go'), set = function () { g.disabled = !S.paper && !S[k].trim(); }; set();
-    if (t) t.oninput = function () { S[k] = t.value; save(); set(); };
+    var grow = function () { if (innerWidth <= 800) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 6 + 'px'; } };
+    if (t) { t.oninput = function () { S[k] = t.value; save(); set(); grow(); }; grow(); }
     on('go', go); on('here', function () { S.paper = false; save(); draw(); }); on('pap', function () { S.paper = true; save(); draw(); });
   }
   function marking(k) {
-    function sum() { $('#sc').textContent = total(ticks(k)) + ' of ' + Q.of + ' marks'; } sum();
+    function sum() { $('#sc').textContent = total(ticks(k)) + ' of ' + Q.of + ' marks'; $('#done').textContent = ticks(k).length ? 'Done' : 'Give 0 marks'; } sum();
+    on('open', function () { pane = 'm'; show(); scrollTo(0, 0); });
     $('.pts').onclick = function (e) {
       var x = e.target.closest('[data-n]'); if (!x) return; var n = +x.dataset.n, t = ticks(k), i = t.indexOf(n); i < 0 ? t.push(n) : t.splice(i, 1);
       $('.tick[data-n="' + n + '"]').setAttribute('aria-pressed', i < 0); save(); sum();
     };
     $('#key').onclick = function () { keyOpen = !keyOpen; this.setAttribute('aria-expanded', keyOpen); $('.keybox').hidden = !keyOpen; };
   }
+  main.addEventListener('click', function (e) { if (Date.now() - since < 400) { e.stopPropagation(); e.preventDefault(); } }, true);   // a double-click never skips a step
   main.addEventListener('click', function (e) { var p = e.target.closest('[data-p]'); if (p) { pane = p.dataset.p; show(); } });
-  function draw() { (V[S.step] || V.start)(); }
+  function draw() {
+    (V[S.step] || V.start)(); on('prev', BACK[S.step]);
+    on('stop', function () { if (S.step === 'compare') { S.step = S.n + 1 < Q.answers.length ? (S.n++, 'mark') : 'perfect'; save(); } location.href = document.getElementById('back').href; });
+  }
   draw();
 })();

@@ -1,6 +1,6 @@
 # The long-answer page: plan
 
-29 Dec 2026. Nothing is built yet. John's flow (28 Dec) is settled. The rest is our proposal.
+29 Dec 2026. The transformer question is built and waiting for John to try it; nothing links to it yet. Agreed with the other threads: the saved row (docs/hub.md, "Long-answer practice"), the K12 button, and the shared parts. Changed while building: the key to the mark scheme is its own short step the first time only, "Stop for now" is on every step, and "Where we agree" starts closed. John's flow (28 Dec) is settled. The rest is our proposal.
 
 ## Where it is
 
