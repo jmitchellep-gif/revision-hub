@@ -512,7 +512,7 @@ var MS_KEY = [
   [/\b(allow|accept|condone)\b/i, "allow, accept, condone", "this scores as well"],
   [/\bignore\b/i, "ignore", "no mark, but it does no harm"],
   [/\breject\b/i, "reject", "wrong: if you write it, you don\u2019t get that mark"],
-  [/\b(eq|owtte)\b/i, "eq", "any words that mean the same will score"],
+  [/\b(eq|owtte)\b/i, "eq", "equivalent, so any words that mean the same will score"],
   [/\b(O?RA)\b/, "RA", "the same point the other way round scores"],
   [/\becf\b/i, "ecf", "a wrong answer from an earlier part, used correctly here, can still score"],
   [/\bPOT\b/, "POT", "a power of ten error, such as forgetting to change kW to W: you usually lose one mark, not all of them"],
