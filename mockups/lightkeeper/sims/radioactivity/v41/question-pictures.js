@@ -6,8 +6,9 @@
 const using = (swap, draw) => { const old = {}; for(const k in swap){ old[k] = window[k]; window[k] = swap[k]; } try{ draw(); } finally { Object.assign(window, old); } };
 const redraw = (codes, fig) => { for(const c of codes.split(' ')){ const b = LAB_BANK[c], f = b.f; b.f = () => { const q = f(), was = q.fig; q.fig = () => fig(was); return q; }; } };
 
-/* what an alpha particle is made of is the answer, so the particle is a plain disc */
-const hidden = {drawParticle:(t, x, y, z = 1) => { y -= z < 2 ? 7 : 0; dot(x, y, 17*z, '#3a4a52', C.alpha, 2.5); fQ(x, y + 1, 20*z); }};
+/* what an alpha particle is made of is the answer, so the particle is a disc with its symbol, never a question mark (John, 29 Dec).
+   Learn steps keep the drawn particle, with its protons and neutrons */
+const hidden = {drawParticle:(t, x, y, z = 1) => { y -= z < 2 ? 7 : 0; dot(x, y, 17*z, '#0c171e', C.alpha, 2.5); txt('α', x, y, {size:24*z, w:800, color:C.alpha, align:'center'}); }};
 redraw('DS11 DE9 DS34 DE28', was => using(hidden, was));
 
 /* beta decay before the change: no nucleon picked out, and as many protons and neutrons as the label says */
@@ -15,8 +16,8 @@ const plainNucleus = drawNucleus;
 redraw('DS12 DE29', was => using({drawNucleus:(x, y, A, Z, b) => plainNucleus(x, y, A, Z, b, {})}, was));
 
 /* the trail of ions alone: the size of the nucleus pointed to the type of radiation */
-const anyPill = pill;
-redraw('DS23 DS24 DS25', was => using({drawNucleus:(x, y) => { srcPic(x, y, 84, 0); return 40; }, pill:(s, ...a) => s === 'Nucleus left behind' ? 0 : anyPill(s, ...a)}, was));
+const anyPill = pill, anySource = fSource; /* the lab's own source, until the new pictures are in */
+redraw('DS23 DS24 DS25', was => using({drawNucleus:(x, y) => { typeof srcPic === 'function' && srcPic(x, y, 84, 0) || anySource(x, y, C.alpha, ''); return 40; }, pill:(s, ...a) => s === 'Nucleus left behind' ? 0 : anyPill(s, ...a)}, was));
 
 /* any ionising radiation, not a wave that looks like gamma */
 const anyArrow = fArrow;
