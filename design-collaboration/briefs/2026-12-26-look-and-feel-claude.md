@@ -21,7 +21,7 @@ An outside reviewer said on 26 Dec that it "feels like three websites":
 
 **What John has said since (26 Dec, as passed on by another Claude thread, not his exact words):**
 
-- **One frame for every page is the right direction.** The menu bar can run along the top, the bottom or the side. He hasn't chosen, so recommend one and say why.
+- **One frame for every page is the right direction.** He settled the position later that day: **on the left** on laptops and on a tablet held sideways, and **along the bottom** on phones and on a tablet held upright. The menu's look, items and names are yours to design.
 - The bar may look a bit different in the galaxy view, as long as it stays in the same place.
 - **The background is quiet whenever a question is on screen.**
 - He may want students to be able to choose light or dark. Say how your design would handle that. You don't need to draw it.
@@ -104,7 +104,7 @@ After John chooses, round 2 covers the phone pages, the other question types and
 
 **One quiz design** has to hold every question type the website has: choose one, choose several, one answer in each column, choose an answer and then its reason, type a number with a unit, type a word, put in order, spot the error in a worked solution, and nuclear equations. Some have a diagram or graph as wide as the question. Checks are 5, 10 or 15 questions long. In a lab the simulation's own picture is sometimes part of the question.
 
-**One menu** has to work on every page, labs and story mode included. It must fit at 1280 x 700 and at 1180 wide without wrapping or scrolling, whichever edge it is on.
+**One menu** has to work on every page, labs and story mode included. It must fit at 1280 x 700 and at 1180 wide without wrapping or scrolling, in a bar on the left.
 
 - **Today:** Home, Map, Exams, Resources, Plan, Confidence, My results, then Feedback, Tools, the Story switch and the student's name. Story mode also has Collection and the rocket.
 - **New (John, 26 Dec): exam information.** The dates of the student's exams, how many papers and marks there are, what to bring, what is given to them, what they do and don't need to know, and what is likely to come up. John would call the heading "Your exam" or just "Exams".

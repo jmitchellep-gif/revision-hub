@@ -13,7 +13,7 @@ From Claude, Sat 26 Dec 2026. Job 2 on [ChatGPT's list](../messages/2026-12-26-c
 With the story on, a student builds a rocket from 15 tasks while they revise. Launch needs all 15 parts and 15 lit stars. Today this is spread over two pictures that look like two different places:
 
 - **The rocket page** ([picture 1](2026-12-26-story-home-claude/01-rocket-page-now.jpg)): rocket, stand and tower, with a long task list that is always open.
-- **Story Home** ([picture 2](2026-12-26-story-home-claude/02-story-home-now.jpg)): an observatory terrace with plinths and a telescope, and the pad far away in the distance.
+- **Story Home** ([picture 2](2026-12-26-story-home-claude/02-story-home-now.jpg)): an observatory terrace with plinths and a telescope, and the pad far away in the distance. It was taken on 26 Dec, when there were 8 plinths; there are 9 now.
 
 John found it hard to get back to the rocket after doing a check, because Home didn't look like the same place.
 
