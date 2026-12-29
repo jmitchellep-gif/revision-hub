@@ -454,8 +454,22 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .rqp{min-height:var(--tap);padding:0 16px;border-radius:10px;border:1px solid var(--lt-line);background:var(--lt-card);color:var(--ink);font:inherit;font-size:19px;white-space:nowrap;cursor:pointer}
 .rqp:hover{border-color:var(--dash-now)}
 .rqp.on{background:var(--dash-now);border-color:var(--dash-now);color:var(--dash-now-ink);font-weight:700}
-.rqmode{margin-left:8px}
-.rqpick .rqmode{display:none}
+.rqtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rqmode{margin-left:auto}
+.rqtabs button{min-height:var(--tap);min-width:110px;padding:0 18px;border:0;border-right:1px solid var(--change-edge);background:var(--change);color:var(--ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.rqtabs button:last-child{border-right:0}
+.rqtabs button.on{background:var(--dash-now);color:var(--dash-now-ink)}
+.rqgoals{align-items:center}
+.rqg{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:var(--tap);min-height:var(--tap);padding:0 10px;border-radius:10px;border:1px solid var(--lt-line);background:var(--lt-card);color:var(--ink);font:inherit;font-size:19px;font-weight:700;cursor:pointer}
+.rqg svg{width:18px;height:18px}
+.rqg.done{border-color:var(--lt-edge)}
+.rqg.on{background:var(--dash-now);border-color:var(--dash-now);color:var(--dash-now-ink)}
+.rqfind{margin:0 0 0 12px;font-family:var(--font-head);font-size:26px;color:var(--ink);display:flex;align-items:baseline;gap:16px;white-space:nowrap}
+.rqform{font-family:var(--font-body,inherit);font-size:20px;font-weight:400;color:var(--mut)}
+.rqform sup{font-size:.62em;vertical-align:.6em;line-height:0}
+.rql.form>span{color:var(--mut)}
+.rql.ans>span{color:var(--ink);font-weight:700}
+.rqt.hint{outline:3px dashed var(--dash-now);outline-offset:4px}
 .rqmode button{min-height:var(--tap);padding:0 16px;border:0;border-right:1px solid var(--change-edge);background:var(--change);color:var(--ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 .rqmode button:last-child{border-right:0}
 .rqmode button.on{background:var(--dash-now);color:var(--dash-now-ink)}
@@ -520,12 +534,12 @@ details.ritem summary .more{grid-column:4;grid-row:1}
   .rq{gap:10px}
   .rqpick{gap:6px}
   .rqp{font-size:16px;padding:0 10px}
-  .rqmode{margin-left:0}.rqmode button{padding:0 6px;font-size:16px}.rqtools{gap:6px}.rqbar{gap:6px}.rqbar .btn.ico{width:44px}
+  .rqmode button{padding:0 10px;font-size:16px}.rqtools{gap:6px}.rqbar{gap:6px}.rqbar .btn.ico{width:44px}
   .rqs{--rqf:30px;height:150px;column-gap:.15em}
   .rqs.stack{grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr 1fr;row-gap:6px}
   .rqs.stack .rqside[data-drop="L"]{grid-column:1/-1;justify-content:flex-start}
   .rqs.stack .rqside[data-drop="L"] .rqpv{right:auto;left:4px;transform-origin:left center}.rqs.stack .rqside[data-drop="L"] .rqin{transform-origin:left center}
-  .rqpick .rqmode{display:inline-flex;order:-1;width:100%}.rqpick .rqmode button{flex:1}.rqbar .rqmode{display:none}
+  .rqtabs button{min-width:0;padding:0 14px;font-size:16px}.rqfind{margin:4px 0 0;font-size:22px;width:100%}.rqform{font-size:17px}.rqg{min-width:36px;padding:0 6px;font-size:17px}.rqgoals{gap:6px}
   .rqside{padding:0 4px;border-radius:12px}
   .rqside[data-drop="L"] .rqpv{right:4px}.rqside[data-drop="R"] .rqpv{left:4px}
   .rqt{min-width:max(30px,1em);min-height:44px;padding:0 .08em;border-radius:8px}

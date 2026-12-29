@@ -85,6 +85,7 @@
     const pl = plan0(side, q, h);
     if (pl.op === '√' && CUR && (val(side, CUR) < -1e-9)) return Object.assign(pl, { no: 'This side is less than zero, and a number less than zero has no square root.' });
     if (pl.op === '√' && CUR && (val(otherOf(side), CUR) < -1e-9)) return Object.assign(pl, { no: 'The other side is less than zero, and a number less than zero has no square root.' });
+    if ((pl.op === '−' || pl.op === '+') && CUR && Math.abs(val(pl.part, CUR)) < 1e-9) return Object.assign(pl, { no: 'That is worth zero, so taking it away changes nothing.' });
     if (LONG(side, pl) || LONG(OTHER, pl)) return Object.assign(pl, { no: 'That would make the equation too long to show.' });
     if ((pl.op === '÷' || pl.op === '×') && ((fold(pl.part).k === 'n' && fold(pl.part).v === 0) || (CUR && Math.abs(val(pl.part, CUR)) < 1e-9))) return Object.assign(pl, { no: pl.op === '÷' ? 'That is worth zero, and you can’t divide by zero.' : 'Multiplying by zero loses the equation: 0 = 0.' });
     return pl;
@@ -160,7 +161,18 @@
     { id: 'ke', L: S('KE'), R: MUL(N(0.5), S('m'), SQ(S('v'))), unk: 'v', ans: 5, val: { KE: 50, m: 4 } },
     { id: 'suvs', L: SQ(S('v')), R: ADD(SQ(S('u')), MUL(N(2), S('a'), S('s'))), unk: 'u', ans: 7, val: { v: 13, a: 3, s: 20 } }
   ];
-  const EQ = id => EQS.find(e => e.id === id);
+  /* Learn: find the unknown, numbers in first as in the exam (formula, numbers in, rearrange, answer with its unit), simple to harder */
+  const GOALS = [
+    { id: 'g1', L: S('V'), R: MUL(S('I'), S('R')), unk: 'R', ans: 12, unit: 'Ω', val: { V: 24, I: 2 } },
+    { id: 'g2', L: S('P'), R: DIV(S('W'), S('t')), unk: 't', ans: 20, unit: 's', val: { P: 60, W: 1200 } },
+    { id: 'g3', L: S('ρ'), R: DIV(S('m'), S('V')), unk: 'V', ans: 3, unit: 'm³', val: { 'ρ': 800, m: 2400 } },
+    { id: 'g4', L: S('GPE'), R: MUL(S('m'), S('g'), S('h')), unk: 'h', ans: 12, unit: 'm', val: { GPE: 600, m: 5, g: 10 } },
+    { id: 'g5', L: S('a'), R: DIV(ADD(S('v'), NEG(S('u'))), S('t')), unk: 'u', ans: 8, unit: 'm/s', val: { a: 2, v: 20, t: 6 } },
+    { id: 'g6', L: S('KE'), R: MUL(N(0.5), S('m'), SQ(S('v'))), unk: 'v', ans: 5, unit: 'm/s', val: { KE: 100, m: 8 } },
+    { id: 'g7', L: SQ(S('v')), R: ADD(SQ(S('u')), MUL(N(2), S('a'), S('s'))), unk: 's', ans: 18, unit: 'm', val: { v: 13, u: 5, a: 4 } },
+    { id: 'g8', L: SQ(S('v')), R: ADD(SQ(S('u')), MUL(N(2), S('a'), S('s'))), unk: 'u', ans: 7, unit: 'm/s', val: { v: 13, a: 3, s: 20 } }
+  ];
+  const EQ = id => EQS.find(e => e.id === id) || GOALS.find(e => e.id === id);
   const put = (e, val) => e.k === 's' ? (e.v in val ? N(val[e.v]) : e) : e.k === 'n' ? e : e.k === 'mul' ? MUL(...e.a.map(f => put(f, val))) : e.k === 'div' ? DIV(put(e.n, val), put(e.d, val)) : e.k === 'add' ? { k: 'add', a: e.a.map(x => ({ s: x.s, e: put(x.e, val) })) } : { k: e.k, e: put(e.e, val) };
   const start = (id, letters) => { const e = EQ(id); return letters ? { L: e.L, R: e.R } : { L: put(e.L, e.val), R: put(e.R, e.val) }; };
   const isDone = (st, v) => (st.L.k === 's' && st.L.v === v && !has(st.R, v)) || (st.R.k === 's' && st.R.v === v && !has(st.L, v));
@@ -183,12 +195,17 @@
   }
 
   /* ---- state ---- */
-  const R = window.COSMOS_REARRANGE = { eq: 'vir', letters: false, st: null, msg: '' };
+  const R = window.COSMOS_REARRANGE = { tab: 'explore', eq: 'vir', letters: false, st: null, msg: '', g: 0 };
   const rowOf = (L, Rr, note, kind, pre) => ({ l: txt(L, 'top'), r: txt(Rr, 'top'), note: note || '', kind, at: kind === 'tidy' ? { L, R: Rr } : null, pre });
   const kept = {};   // each equation, in numbers and in letters, keeps its own work while the page is open
-  function open() { if (R.st) kept[R.st.id] = R.st; const id = R.eq + (R.letters ? 'L' : 'N'); if (kept[id]) { R.st = kept[id]; R.msg = ''; } else fresh(); }
-  function fresh() { const s = start(R.eq, R.letters); R.st = { id: R.eq + (R.letters ? 'L' : 'N'), L: s.L, R: s.R, hist: [], redo: [], rows: [rowOf(s.L, s.R, '', 'tidy')], old: [], moves: 0 }; R.msg = ''; }
-  const snap = st => ({ id: st.id, L: st.L, R: st.R, rows: st.rows.slice(), old: st.old.slice(), moves: st.moves });
+  function open() { if (R.st) kept[R.st.id] = R.st; const lt = R.tab === 'learn' ? false : R.letters, id = R.eq + (lt ? 'L' : 'N'); if (kept[id]) { R.st = kept[id]; R.msg = ''; } else fresh(); }
+  function fresh() {
+    const lt = R.tab === 'learn' ? false : R.letters, s = start(R.eq, lt), e = EQ(R.eq);
+    const rows = [rowOf(s.L, s.R, '', 'tidy')];
+    if (e.unit) rows.unshift({ l: txt(e.L, 'top'), r: txt(e.R, 'top'), note: '', kind: 'formula' });   // Learn: the formula first, then the numbers in, as on paper
+    R.st = { id: R.eq + (lt ? 'L' : 'N'), L: s.L, R: s.R, hist: [], redo: [], rows, old: [], moves: 0, hint: 0 }; R.msg = '';
+  }
+  const snap = st => ({ id: st.id, L: st.L, R: st.R, rows: st.rows.slice(), old: st.old.slice(), moves: st.moves, hint: st.hint });
   function keep() { const st = R.st; st.hist.push(snap(st)); st.redo = []; }
   function move(side, q, h) {
     const st = R.st, n = next(st, side, q, h), pl = n.pl;
@@ -199,7 +216,42 @@
     st.L = n.L; st.R = n.R; st.moves++;
     st.rows.push(rowOf(st.L, st.R, '', 'tidy'));
     R.msg = say(pl);
+    if (R.tab === 'learn') learnAfter();
   }
+  /* Learn: help fades in only when it's needed. Two moves more than the shortest route: a question. Four more: the piece to move is ringed. */
+  function bestMove(st) {
+    const v = EQ(R.eq).unk, key = x => txt(x.L, 'top') + '=' + txt(x.R, 'top');
+    let fr = [{ L: st.L, R: st.R, first: null }]; const seen = new Set([key(st)]);
+    for (let d = 1; d <= 5; d++) {
+      const nx = [];
+      for (const x of fr) for (const side of ['L', 'R']) for (const [q, h] of tilesOf(x[side], [])) {
+        const n = next(x, side, q, h, R.eq); if (n.pl.no) continue;
+        const k = key(n); if (seen.has(k)) continue; seen.add(k);
+        const first = x.first || [side, q, h];
+        if (isDone(n, v)) return { first, d };
+        nx.push({ L: n.L, R: n.R, first });
+      }
+      fr = nx; if (fr.length > 3000) break;
+    }
+    return null;
+  }
+  function learnAfter() {
+    const st = R.st, e = EQ(R.eq);
+    if (isDone(st, e.unk)) {
+      const ans = txt(st.L.k === 's' ? st.R : st.L, 'top');
+      st.rows.push({ l: e.unk, r: ans + ' ' + e.unit, note: '', kind: 'answer' });   // the answer with its unit, as the last line on paper
+      st.hint = 0; saveGoal(); return;
+    }
+    const f0 = fewest(R.eq, false) || 3;
+    st.hint = st.moves >= f0 + 4 ? 2 : st.moves >= f0 + 2 ? 1 : 0;
+  }
+  function saveGoal() {
+    if (!H || !H.setProg) return;
+    H.setProg(H.key, p => { p = p || {}; p.goals = Object.assign(p.goals || {}, { [R.eq]: H.today() }); return p; });
+    const got = (H.prog(H.key) || {}).goals || {};
+    if (GOALS.every(g => got[g.id])) H.recordLearned();
+  }
+  const goalDone = id => { try { return !!((H.prog(H.key) || {}).goals || {})[id]; } catch (_) { return false; } };
   function undo(back) {
     const st = R.st; if (!st) return;
     if (back && st.hist.length) { st.redo.push(snap(st)); Object.assign(st, st.hist.pop()); }
@@ -214,6 +266,8 @@
   }
   function reset() { const st = R.st; const h = st.hist.concat([snap(st)]); fresh(); R.st.hist = h; }   // Start again can be undone
   const done = () => R.st && isDone(R.st, EQ(R.eq).unk);
+  function setTab(t) { if (t === R.tab) return; if (R.st) kept[R.st.id] = R.st; R.tab = t; if (t === 'learn') { R.ex = R.eq; R.eq = GOALS[R.g].id; } else R.eq = R.ex || 'vir'; R.st = null; open(); }
+  function goTo(i) { R.g = i; R.eq = GOALS[i].id; open(); }
 
   /* ---- drawing ---- */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -239,7 +293,7 @@
   }
 
   function rowsHTML(st) {
-    const row = (r, i, cls) => '<div class="rql' + (r.kind === 'both' ? ' both' : '') + cls + '"' + (cls === '' && r.at && i < st.rows.length - 1 ? ' data-back="' + i + '" title="Go back to this line"' : '') + '><span class="l">' + supH(r.l) + '</span><span class="e">=</span><span class="r">' + supH(r.r) + '</span><span class="n">' + supH(r.note) + '</span></div>';
+    const row = (r, i, cls) => '<div class="rql' + (r.kind === 'both' ? ' both' : '') + (r.kind === 'answer' ? ' ans' : '') + (r.kind === 'formula' ? ' form' : '') + cls + '"' + (cls === '' && r.at && i < st.rows.length - 1 ? ' data-back="' + i + '" title="Go back to this line"' : '') + '><span class="l">' + supH(r.l) + '</span><span class="e">=</span><span class="r">' + supH(r.r) + '</span><span class="n">' + supH(r.note) + '</span></div>';
     return '<div class="rqw" data-check="working">' + st.rows.map((r, i) => row(r, i, i >= st.rows.length - 2 ? ' now' : '')).join('').replace(/ now"/, ' now"') +
       (st.old.length ? '<div class="rqcut"></div>' + st.old.map((r, i) => row(r, i, ' old')).join('') : '') + '</div>';
   }
@@ -251,7 +305,12 @@
   const OK = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
   const mod = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Cmd' : 'Ctrl';
   function msgHTML() {
-    const st = R.st, v = EQ(R.eq).unk;
+    const st = R.st, e = EQ(R.eq), v = e.unk;
+    if (R.tab === 'learn' && done()) {
+      const ans = txt(st.L.k === 's' && st.L.v === v ? st.R : st.L, 'top'), f = fewest(R.eq, false), more = f && st.moves > f;
+      return '<div class="rqmsg ok" role="status">' + OK + '<span><b>' + supH(v + ' = ' + ans + ' ' + e.unit) + '</b>' + (more ? '<span class="rqfew">' + st.moves + ' steps. Can you do it in ' + f + '?</span>' : '') + '</span></div>';
+    }
+    if (R.tab === 'learn' && st.hint && !R.msg.startsWith('That') && !/less than zero|worth zero/.test(R.msg)) return '<div class="rqmsg" role="status"><span>' + supH(st.hint === 1 ? 'What is furthest from ' + v + '?' : 'Try moving the ringed piece.') + '</span></div>';
     if (done()) {
       const ans = st.L.k === 's' && st.L.v === v ? txt(st.L, 'top') + ' = ' + txt(st.R, 'top') : txt(st.R, 'top') + ' = ' + txt(st.L, 'top');
       const f = fewest(R.eq, R.letters), more = f && st.moves > f;
@@ -261,15 +320,32 @@
   }
   const MODE = () => '<span class="seg rqmode" role="group" aria-label="Show"><button type="button" class="' + (R.letters ? '' : 'on') + '" data-rq-mode="n">Numbers</button><button type="button" class="' + (R.letters ? 'on' : '') + '" data-rq-mode="l">Letters</button></span>';
   let H = null;
+  const TABS = () => '<span class="seg rqtabs" role="tablist"><button type="button" role="tab" class="' + (R.tab === 'explore' ? 'on' : '') + '" data-rq-tab="explore">Explore</button><button type="button" role="tab" class="' + (R.tab === 'learn' ? 'on' : '') + '" data-rq-tab="learn">Practise</button></span>';
+  function learnHead() {
+    const e = EQ(R.eq);
+    return '<div class="rqtop">' + TABS() + '</div><div class="rqpick rqgoals" role="group" aria-label="Question">' + GOALS.map((g, i) => { const d = goalDone(g.id); return '<button type="button" class="rqg' + (R.eq === g.id ? ' on' : '') + (d ? ' done' : '') + '" data-rq-goal="' + i + '" aria-label="Question ' + (i + 1) + (d ? ', done' : '') + '">' + (d ? OK : '') + '<span>' + (i + 1) + '</span></button>'; }).join('') +
+      '<h3 class="rqfind">Find ' + supH(e.unk) + '<span class="rqform">' + supH(txt(e.L, 'top') + ' = ' + txt(e.R, 'top')) + '</span></h3></div>';
+  }
+  function ring() {   // Learn, still stuck: ring the piece the shortest route moves next
+    if (R.tab !== 'learn' || !R.st || R.st.hint < 2 || done()) return;
+    const b = bestMove(R.st); if (!b) return;
+    const [sd, q, h] = b.first, t = [...document.querySelectorAll('.rq .rqin .rqt[data-side="' + sd + '"]')].find(x => x.dataset.path === P(q) && !!x.dataset.h === !!h);
+    if (t) t.classList.add('hint');
+  }
   function view(h) {
-    H = h; if (!R.st) fresh(); requestAnimationFrame(fit);
-    const st = R.st;
-    const pick = '<div class="rqpick" role="group" aria-label="Equation">' + MODE() + EQS.map(e => { const s = start(e.id, R.letters); return '<button type="button" class="rqp' + (R.eq === e.id ? ' on' : '') + '" data-rq-eq="' + e.id + '">' + supH(txt(s.L, 'top') + ' = ' + txt(s.R, 'top')) + '</button>'; }).join('') +
+    H = h; if (!R.st) open(); requestAnimationFrame(() => { fit(); ring(); });
+    const st = R.st, learn = R.tab === 'learn', solved = learn && done(), last = learn && R.g === GOALS.length - 1;
+    const right = learn ? (solved ? (last ? '<button type="button" class="btn rqagain" data-rq="reset" title="Start again" aria-label="Start again">' + AGAIN + '<span>Start again</span></button>' : '<button type="button" class="btn main" data-rq="next">Next</button>') : '<button type="button" class="btn rqagain" data-rq="reset" title="Start again" aria-label="Start again">' + AGAIN + '<span>Start again</span></button>') : null;
+    if (learn) return '<div class="rq learn">' + learnHead() + '<div class="rqs" data-check="equation">' + side(st, 'L') + '<span class="rqeq">=</span>' + side(st, 'R') + '</div>' + msgHTML() +
+      '<div class="rqbar"><div class="rqtools"><button type="button" class="btn ico" data-rq="undo" title="Undo (' + mod + '+Z)" aria-label="Undo"' + (st.hist.length ? '' : ' disabled') + '>' + UNDO + '</button>' +
+      '<button type="button" class="btn ico" data-rq="redo" title="Redo (' + mod + '+Shift+Z)" aria-label="Redo"' + (st.redo.length ? '' : ' disabled') + '>' + REDO + '</button>' +
+      '<button type="button" class="btn ico" data-rq="swap" title="Swap sides" aria-label="Swap sides">' + SWAP + '</button></div><div class="rqnext">' + right + '</div></div>' + rowsHTML(st) + '</div>';
+    const pick = '<div class="rqtop">' + TABS() + MODE() + '</div><div class="rqpick" role="group" aria-label="Equation">' + EQS.map(e => { const s = start(e.id, R.letters); return '<button type="button" class="rqp' + (R.eq === e.id ? ' on' : '') + '" data-rq-eq="' + e.id + '">' + supH(txt(s.L, 'top') + ' = ' + txt(s.R, 'top')) + '</button>'; }).join('') +
       '</div>';
     return '<div class="rq">' + pick + '<div class="rqs" data-check="equation">' + side(st, 'L') + '<span class="rqeq">=</span>' + side(st, 'R') + '</div>' + msgHTML() +
       '<div class="rqbar"><div class="rqtools"><button type="button" class="btn ico" data-rq="undo" title="Undo (' + mod + '+Z)" aria-label="Undo"' + (st.hist.length ? '' : ' disabled') + '>' + UNDO + '</button>' +
       '<button type="button" class="btn ico" data-rq="redo" title="Redo (' + mod + '+Shift+Z)" aria-label="Redo"' + (st.redo.length ? '' : ' disabled') + '>' + REDO + '</button>' +
-      '<button type="button" class="btn ico" data-rq="swap" title="Swap sides" aria-label="Swap sides">' + SWAP + '</button></div>' + MODE() +
+      '<button type="button" class="btn ico" data-rq="swap" title="Swap sides" aria-label="Swap sides">' + SWAP + '</button></div>' +
       '<div class="rqnext"><button type="button" class="btn rqagain" data-rq="reset" title="Start again" aria-label="Start again">' + AGAIN + '<span>Start again</span></button></div></div>' + rowsHTML(st) + '</div>';
   }
 
@@ -385,11 +461,14 @@
     const q = e.target.closest('.rq'); if (!q) return;
     const t = e.target.closest('.rqin .rqt'); if (t) { if (!dragged) tap(t); return; }
     if (busy) { clearTimeout(busy); busy = false; hide(); }   // another control ends a tap's step without doing it
+    const tb = e.target.closest('[data-rq-tab]'); if (tb) { setTab(tb.dataset.rqTab); rerender(); return; }
+    const gl = e.target.closest('[data-rq-goal]'); if (gl) { goTo(+gl.dataset.rqGoal); rerender(); return; }
     const back = e.target.closest('[data-back]'); if (back) { goBack(+back.dataset.back); rerender(); return; }
     const p = e.target.closest('[data-rq-eq]'); if (p) { R.eq = p.dataset.rqEq; open(); rerender(); return; }
     const md = e.target.closest('[data-rq-mode]'); if (md) { const l = md.dataset.rqMode === 'l'; if (l !== R.letters) { R.letters = l; open(); rerender(); } return; }
     const b = e.target.closest('[data-rq]'); if (!b || b.disabled) return;
     const a = b.dataset.rq;
+    if (a === 'next') { goTo(Math.min(GOALS.length - 1, R.g + 1)); rerender(); return; }
     if (a === 'undo') undo(true); else if (a === 'redo') undo(false); else if (a === 'swap') swap(); else if (a === 'reset') reset();
     rerender();
   });
@@ -398,6 +477,6 @@
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(!e.shiftKey); rerender(); }
   });
 
-  R.engine = { EQS, plan, move, next, fold, txt, tilesOf, start, fewest, isDone, fresh, undo, swap, goBack, reset, done, S, N, MUL, DIV, ADD, NEG, SQ, RT };
+  R.engine = { EQS, GOALS, bestMove, setTab, goTo, plan, move, next, fold, txt, tilesOf, start, fewest, isDone, fresh, undo, swap, goBack, reset, done, S, N, MUL, DIV, ADD, NEG, SQ, RT };
   R.view = view;
 })();
