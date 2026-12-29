@@ -1,6 +1,6 @@
 # How we make a core skill lesson exceptional
 
-**DRAFT, waiting for John.** Proposed by the coordinator on 29 Dec 2026, after John said these lessons decide whether students use the site at all ("it has to be truly exceptional"). John called it "a really solid start" (29 Dec). Being used for Rearranging (K3) now; no other skill starts until John has tried Rearranging. Nothing here replaces a rule of John's: where they differ, his rule wins, and the difference goes to him.
+**AGREED by John for the Rearranging lesson (29 Dec 2026: "Okay, let's go ahead and build it").** Proposed by the coordinator the same day, after John said these lessons decide whether students use the site at all ("it has to be truly exceptional"). Whether it becomes the method for every core skill waits until John has tried Rearranging; no other skill starts before then. Nothing here replaces a rule of John's: where they differ, his rule wins, and the difference goes to him.
 
 ## Design
 
@@ -15,7 +15,7 @@
 
 ## The exam comes first (John, 29 Dec)
 
-In the exam we tell students, above all the weaker ones, to put the numbers in first and then rearrange. A lesson must never teach the opposite. For Rearranging this means (proposed, waiting for John):
+In the exam we tell students, above all the weaker ones, to put the numbers in first and then rearrange. A lesson must never teach the opposite. For Rearranging this means (agreed, 29 Dec):
 
 - Explore starts with numbers in place, such as 12 = 4 × R. A tap turns a number back into its letter, and the same move still works.
 - Learn uses the exam order every time: formula, numbers in, rearrange, answer with unit.
