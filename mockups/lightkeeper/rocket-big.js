@@ -55,7 +55,7 @@ window.RocketBig = (function () {
       if (s === 'built') o.push(ART.layer[id] ? '<image href="' + ART.layer[id] + '" width="' + A.w + '" height="' + A.h + '"/>' : '<g class="rb-part">' + P2[id] + '</g>');
       else o.push('<g class="rb-bp ' + s + '">' + P2[id] + '</g>');
     });
-    /* fuel: the same share of each tank, filled from its own bottom, with a bright level line on top */
+    /* fuel: the same share of each of the stage's tanks, filled from its own bottom, with a bright level line on top */
     if (st(tank) === 'built' && opt.fuel > 0) {
       o.push('<g class="rb-fuel">');
       ARTX.fuel[name].forEach(function (f) { var y = f[1] + (f[2] - f[1]) * (1 - opt.fuel); o.push('<g clip-path="url(#' + f[0] + ')"><rect x="0" y="' + y.toFixed(1) + '" width="' + A.w + '" height="' + (f[2] - y + 4).toFixed(1) + '" style="fill:url(#' + f[3] + ')"/><rect class="lvl" x="0" y="' + y.toFixed(1) + '" width="' + A.w + '" height="7"/></g>'); });
@@ -74,10 +74,11 @@ window.RocketBig = (function () {
     var max = 3, w = Math.min(220, vb[2] * max), h = Math.min(280, vb[3] * max), k = Math.min(w / vb[2], h / vb[3]);
     return '<div style="width:' + Math.round(vb[2] * k) + 'px;height:' + Math.round(vb[3] * k) + 'px">' + stageSVG(name, function (q) { return q === id ? (built ? 'built' : 'plan') : 'plan'; }, vb, { uid: 'p', fuel: 0 }) + '</div>';
   }
-  /* draw into box. T = the parts, state(t) = built, wip or plan; fuel 0 to 1; ready = every part built and the tanks full;
+  /* draw into box. T = the parts, state(t) = built, wip or plan; fuel = {booster, ship}, each 0 to 1 (the booster fills first, John 29 Dec); ready = every part built;
      pad = where the launch mount is in the box ({x, y, h}: its top centre and the rocket's height there), for the finished rocket */
   function draw(box, T, state, fuel, ready, pad) {
     var W = box.clientWidth, H = box.clientHeight, PH = innerWidth <= 600;
+    var fb = typeof fuel === 'object' ? fuel.booster : fuel, fs = typeof fuel === 'object' ? fuel.ship : fuel;
     var closeNow = false;
     if (wasReady !== ready) { closeNow = ready && wasReady === false; view = ready && !closeNow ? 'out' : ready ? 'in' : null; wasReady = ready; }
     var st = function (id) { return T[id] ? state(T[id]) : 'plan'; };
@@ -101,8 +102,8 @@ window.RocketBig = (function () {
     var outV = ready && view === 'out';
     document.body.classList.toggle('rpad', !!(outV && pad && !PH));
     o.push('<div class="rb' + (outV ? ' out' : '') + '" style="width:' + W + 'px;height:' + H + 'px">');
-    if (one !== 'booster') o.push('<div class="rb-st rb-ship" style="left:' + sx + 'px;top:' + sy + 'px;width:' + S.w * s + 'px;height:' + S.h * s + 'px">' + stageSVG('ship', st, [0, 0, S.w, S.h], { hits: !outV, fuel: fuel }) + '</div>');
-    if (one !== 'ship') o.push('<div class="rb-st rb-boost" style="left:' + bx + 'px;top:' + by + 'px;width:' + Bo.w * s + 'px;height:' + Bo.h * s + 'px">' + stageSVG('booster', st, [0, 0, Bo.w, Bo.h], { hits: !outV, fuel: fuel }) + '</div>');
+    if (one !== 'booster') o.push('<div class="rb-st rb-ship" style="left:' + sx + 'px;top:' + sy + 'px;width:' + S.w * s + 'px;height:' + S.h * s + 'px">' + stageSVG('ship', st, [0, 0, S.w, S.h], { hits: !outV, fuel: fs }) + '</div>');
+    if (one !== 'ship') o.push('<div class="rb-st rb-boost" style="left:' + bx + 'px;top:' + by + 'px;width:' + Bo.w * s + 'px;height:' + Bo.h * s + 'px">' + stageSVG('booster', st, [0, 0, Bo.w, Bo.h], { hits: !outV, fuel: fb }) + '</div>');
     if (ready) {
       /* the closed rocket: ship on the booster's staging ring, standing on the launch mount (or centred, on a phone) */
       var tall = S.oh + Bo.oh - 6, k2, cx, bottom;

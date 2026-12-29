@@ -13,8 +13,8 @@ Plan for John: [Rocket launch plan](https://claude.ai/artifact/81JyhWY47bJza2yD9
 - The booster fills first over 10 stars, then the ship over 5 (John: "10 and 5"). Each star says what it added in liquid oxygen and methane (ours: about 286 t + 79 t a booster star, 243 t + 67 t a ship star; ratio 3.6, approximate).
 - After the flight the page returns to the Earth view and the fuel is put back. No penalty.
 - Orbit without escape is said plainly: "You're in orbit, but there isn't enough fuel to escape Earth's gravity."
-- Ours, awaiting John: 15 stars = orbit, then "Tanks refilled in orbit", then escape. A full ship can't escape on what it has left; the real Starship is planned to refuel in orbit.
-- Outcomes (model, guessed masses): 1 to 11 stars fall back (highest point 50 km at 1, 363 km at 11); 12 to 14 reach orbit; 15 escapes after the refill.
+- John (29 Dec): 1 to 11 stars fall back, each landing further round the planet (42 km at 1, 13,436 km at 11); 12 coasts up and relights to reach orbit (219 by 638 km); 13 and 14 relight at the lowest point, along the direction of travel, into longer ellipses (out to about 7,800 and 12,400 km); 15 relights and escapes.
+- Simplified at 15: by our figures a full ship can't escape even with no cargo (about 3.1 of the 3.2 km/s needed), so that relight is given enough push, and one line says the real Starship is planned to refuel in orbit before deep-space trips.
 - Look: 2D side-on, zooming out from the pad to the whole Earth, dotted ship path, dashed booster path, hot staging, booster caught. ChatGPT designs the pictures and readout.
 
 ## Update 16 Dec, evening: core skills light the galaxy core; setup and first revision build the rocket (John)
