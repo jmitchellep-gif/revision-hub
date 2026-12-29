@@ -287,9 +287,9 @@ const B=[
  {n:'Launch and Pale Blue Dot',p:70,st:'hold',miss:['Launch and deck pictures wait for the new ship design']}
 ]},
 {n:'Rewards and artefacts',sum:'Artefacts, books, quotes and the big moments.',subs:[
- {n:'Artefacts (9)',p:92,st:'live',done:['Nine: the silicon-28 sphere for Core skills (your choice)','Nine short stories you said look good; cards cut to the story, the quote and one calculation'],miss:['The sphere and three others show plain placeholders until ChatGPT draws them (job 7)']},
+ {n:'Artefacts (9)',p:92,st:'live',done:['Nine: the silicon-28 sphere for Core skills (your choice)','Nine short stories you said look good; cards cut to the story, the quote and one calculation'],miss:['The sphere and three others show plain placeholders until ChatGPT draws them (job 6)']},
  {n:'Books',p:95,st:'live',done:['All 8 passages you pasted are in, word for word, with author and chapter']},
- {n:'Reward cards and Collection',p:70,st:'built',done:['Collection shelves for books, artefacts, space images, rocketry and moments','First draft of the 16 picture cards from real agency photos','Big moments end on their quote card and can be watched again'],miss:['Card design, wrapper and binder: ChatGPT (job 9)']},
+ {n:'Reward cards and Collection',p:70,st:'built',done:['Collection shelves for books, artefacts, space images, rocketry and moments','First draft of the 16 picture cards from real agency photos','Big moments end on their quote card and can be watched again'],miss:['Card design, wrapper and binder: ChatGPT (job 8)']},
  {n:'Rewards list',p:85,st:'doc',done:['Settled 25 Dec: what each reward is for'],links:[L('Open',GH+'docs/reward-paths.md')]}
 ]},
 {n:'Quality checks',sum:'How work is checked before you see it.',subs:[
@@ -329,9 +329,9 @@ const DEMO=[
  {n:'Dashboard and Home',p:90,was:83,need:'The dashboard is Home, inside the new menu, live; story Home has the nine plinths.'},
  {n:'Galaxy',p:89,was:85,need:'Star chart and colour galaxy work; the Map works on phones. Arm borders: your drag page is being built.'},
  {n:'Rocket view',p:85,was:85,need:'Setup tasks build parts; fuel from 15 lit stars. Cutaway waits for ChatGPT, from Tue 29 Dec afternoon.'},
- {n:'Rocket launch',p:70,was:70,need:'Launch and Pale Blue Dot work. Pictures wait for ChatGPT (jobs 4 and 5).'},
+ {n:'Rocket launch',p:70,was:70,need:'Launch and Pale Blue Dot work. Pictures wait for ChatGPT (jobs 3 and 4).'},
  {n:'Demo students',p:88,was:85,need:'Made-up students with results behind every star; God mode being built to change any grade or completion level.'},
- {n:'Artefacts on show',p:92,was:90,need:'All nine, with their stories. Four show placeholders until ChatGPT draws them (job 7).'}
+ {n:'Artefacts on show',p:92,was:90,need:'All nine, with their stories. Four show placeholders until ChatGPT draws them (job 6).'}
 ];
 document.getElementById('demo').innerHTML=DEMO.map(x=>`<div class="dcard"><b>${x.n}</b><div class="mini"><i style="width:${x.was}%"></i><i class="y" style="width:${x.p-x.was}%"></i></div><p>~${x.p}%${x.p>x.was?` (up from ~${x.was}%)`:''} · ${esc(x.need)}</p></div>`).join('');
 // status
