@@ -511,7 +511,8 @@
   function commit(m) { move(m.side, m.q, m.h); rerender(); }
   const piece = (side, q) => [...document.querySelectorAll('.rq .rqin .rqt[data-side="' + side + '"]')].filter(t => (Array.isArray(q) ? inPart(P(q), t.dataset.path) : t.dataset.path === P(q.h) && (t.dataset.h || t.classList.contains('grip'))));   // {h: path}: only the √ or ² and its brackets
   let pend = null;
-  function simpEnd() { const r = pend; pend = null; clearTimeout(busy); busy = false; R.keepLayout = true; simplify(r); rerender(); requestAnimationFrame(() => { const nw = piece(r.which, r.at); nw.forEach(t => t.classList.add('fresh')); setTimeout(() => nw.forEach(t => t.classList.remove('fresh')), 900); }); }
+  let nextAt = 0;
+  function simpEnd() { nextAt = Date.now() + 1000; const r = pend; pend = null; clearTimeout(busy); busy = false; R.keepLayout = true; simplify(r); rerender(); requestAnimationFrame(() => { const nw = piece(r.which, r.at); nw.forEach(t => t.classList.add('fresh')); setTimeout(() => nw.forEach(t => t.classList.remove('fresh')), 900); }); }
   function simpGo() {
     if (busy && pend) { simpEnd(); return; }
     if (busy) return;
@@ -519,7 +520,7 @@
     r.hit.forEach(q => piece(r.which, q).forEach(t => t.classList.add(r.kind === 'cancel' ? 'cx' : 'calc')));
     if (r.kind === 'work') document.querySelectorAll('.rq .rqside[data-drop="' + r.which + '"] .rqin .rqo').forEach(o => { if (r.hit.some(q => Array.isArray(q) && inPart(P(q), o.dataset.of) && o.dataset.of !== P(q))) o.classList.add('calc'); });   // the sign inside a sum being worked out goes with it
     const msg = document.querySelector('.rq .rqmsg'); if (msg) { msg.className = 'rqmsg'; msg.innerHTML = '<span>' + supH(r.say) + '</span>'; }
-    pend = r; busy = setTimeout(simpEnd, 1100);
+    pend = r; busy = setTimeout(simpEnd, 2000);   // long enough to read the reason while the marks show
   }
   const partTiles = (m) => [...document.querySelectorAll('.rq .rqin .rqt[data-side="' + m.side + '"]')].filter(t => m.h ? t.dataset.path === P(m.q) && t.dataset.h : inPart(P(m.q), t.dataset.path) && !t.dataset.h || (!m.h && P(m.q) !== '' && t.dataset.path === P(m.q)));
   function tap(t) {
@@ -576,6 +577,7 @@
     const md = e.target.closest('[data-rq-mode]'); if (md) { const l = md.dataset.rqMode === 'l'; if (l !== R.letters) { R.letters = l; open(); rerender(); } return; }
     const b = e.target.closest('[data-rq]'); if (!b || b.disabled) return;
     const a = b.dataset.rq;
+    if (a === 'next' && Date.now() < nextAt) return;   // Next has just taken Simplify's place: a quick extra press doesn't leave the answer unseen
     if (a === 'next') { goTo(Math.min(GOALS.length - 1, R.g + 1)); rerender(); return; }
     if (a === 'simp') { simpGo(); return; }
     if (a === 'undo') undo(true); else if (a === 'redo') undo(false); else if (a === 'swap') swap(); else if (a === 'reset') reset();
