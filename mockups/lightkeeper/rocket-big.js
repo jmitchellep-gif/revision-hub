@@ -34,7 +34,7 @@ window.RocketBig = (function () {
     layer: {}
   };
   var STAGE = { '7': 'ship', '11': 'ship', '15': 'ship', '14': 'ship', '10': 'ship', '13': 'ship', '8': 'ship', '9': 'ship', '12': 'ship', '6': 'ship', '5': 'ship', '4': 'booster', '3': 'booster', '2': 'booster', '1': 'booster' };
-  var view = null, wasReady = null;
+  var view = null, wasReady = null, topR = 0;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function bounds(rs) { return [Math.min.apply(0, rs.map(function (r) { return r[0]; })), Math.min.apply(0, rs.map(function (r) { return r[1]; })), Math.max.apply(0, rs.map(function (r) { return r[2]; })), Math.max.apply(0, rs.map(function (r) { return r[3]; }))]; }
   /* one stage as svg: hull outline and the space inside, each part's blueprint or its finished picture, hatching on the next part */
@@ -84,12 +84,14 @@ window.RocketBig = (function () {
     var S = ART.ship, Bo = ART.booster, o = [];
     var LW = PH ? 128 : 168, RW = PH ? 0 : 140, GAP = PH ? 0 : 140, M = 14, s, sx, sy, bx, by;
     /* a phone shows one stage at a time, the ship or the booster, fitted to the screen (the switch is on the page) */
+    topR = 0;
     if (PH && !api.phone) { api.phone = 'ship'; Object.keys(STAGE).some(function (id) { if (T[id] && state(T[id]) === 'wip') { api.phone = STAGE[id]; return true; } }); }
     var one = PH ? api.phone : null;
     if (PH) {
       H = Math.max(440, Math.round(innerHeight - box.getBoundingClientRect().top - 12)); box.style.height = H + 'px';
-      var A1 = ART[one]; s = Math.min((H - 2 * M) / A1.h, (W - LW - 2 * M) / A1.w);
-      sx = bx = LW + M + Math.max(0, (W - LW - 2 * M - A1.w * s) / 2) * .5; sy = by = (H - A1.h * s) / 2;
+      var A1 = ART[one], TOP = ready ? 52 : 0; topR = TOP; /* room for the Outside / Inside switch once the rocket is ready */
+      s = Math.min((H - 2 * M - TOP) / A1.h, (W - LW - 2 * M) / A1.w);
+      sx = bx = LW + M + Math.max(0, (W - LW - 2 * M - A1.w * s) / 2) * .5; sy = by = TOP + (H - TOP - A1.h * s) / 2;
     }
     else {
       s = Math.min((H - 2 * M) / Bo.h, (W - LW - RW - GAP - 4 * M) / (S.w + Bo.w));
@@ -143,7 +145,7 @@ window.RocketBig = (function () {
     ['L', 'S', 'R'].forEach(function (side) {
       var L = g.filter(function (a) { return side === 'L' ? a.L : !a.L && (STAGE[a.id] === 'ship') === (side === 'S'); }).sort(function (a, b) { return a.ay - b.ay; });
       function stack() {
-        var y = M - 6; L.forEach(function (a) { a.y = Math.max(a.ay - a.h / 2, y); y = a.y + a.h + 4; });
+        var y = M - 6 + topR; L.forEach(function (a) { a.y = Math.max(a.ay - a.h / 2, y); y = a.y + a.h + 4; });
         var over = y - 4 - (H - M + 6); if (over > 0) { y = H - M + 6; L.slice().reverse().forEach(function (a) { a.y = Math.min(a.y, y - a.h); y = a.y - 4; }); }
       }
       /* a name's line as drawn below; if two lines cross, the two names swap places (parts side by side at one height) */
