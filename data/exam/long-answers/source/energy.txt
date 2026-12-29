@@ -25,12 +25,12 @@ HEAD> 7 Relating to radiation
 7. (inner) shiny surface is poor absorber of infrared / radiation (allow idea that inner surface reflects heat)
 8. (outer) shiny surface is poor emitter of infrared / radiation
 9. energy transfer by radiation reduced/stopped
-WALK> 1 | report: Many students treated heat as a type of energy. Heating is a way of transferring energy, so write that energy is transferred, not that heat is.
+WALK> 1 | report: Many students treated heat as a type of energy. Write that energy is transferred, not that heat is.
 WALK> 2 | report: Some students wrote that a vacuum has “no medium”, or that it stops air. The answer needed was that it has no particles.
 WALK> 3 | one: There are no particles in the vacuum, so there is no conduction through the sides. | for: 2 and 3
 WALK> 6 | one: The lid traps the air above the drink, so convection decreases. | for: 5 and 6
 WALK> 7 | report: Some students wrote that shiny metal is a good conductor, and left out radiation. Being shiny affects radiation, not conduction.
-WALK> 8 | no: The shiny outer surface reflects infrared radiation. | yes: The shiny outer surface is a poor emitter of infrared radiation. | why: The energy is leaving through the outer surface, so what matters is how little it gives out.
+WALK> 8 | no: The shiny outer surface reflects infrared radiation. | yes: The shiny outer surface is a poor emitter of infrared radiation. | why: Energy leaves through the outer surface, so say that it is a poor emitter.
 ER> Some said that a vacuum has "no medium" or "stops air". The answer needed was that it has no particles. Some ignored radiation.
 @ A 6 | Short bullets can get full marks, because each one gives a part of the cup and what it does.
 - The plastic {4:lid is a poor conductor}.
@@ -95,9 +95,9 @@ CAPS> total=6
 7. (eventually all) energy is transferred to thermal store of spring/surroundings (condone heat for thermal)
 8. (mechanically) by friction between spring and surroundings
 AFTER> Points 1 to 3 can also be scored as: elastic energy converted to kinetic (on the way up), elastic energy converted to gravitational (on the way up), kinetic energy converted to gravitational (after the midway point).
-WALK> 1 | no: The stretched spring has energy in its elastic store. | yes: The energy in the elastic store decreases as the weight moves up. | why: A transfer is a change, so say whether the energy in the store increases or decreases.
+WALK> 1 | no: The stretched spring has energy in its elastic store. | yes: The energy in the elastic store decreases as the weight moves up. | why: Say whether the energy in the store increases or decreases.
 WALK> 3 | one: As the weight moves up, energy is transferred from the elastic store to the kinetic store and the gravitational store. | for: 1, 2 and 3
-WALK> 6 | no: The weight slows down as it gets near the top. | yes: The amplitude of the vibrations decreases over time. | why: The weight slows down near the top of every vibration, even the first. This point is about what changes from one vibration to the next.
+WALK> 6 | no: The weight slows down as it gets near the top. | yes: The amplitude of the vibrations decreases over time. | why: The weight slows down near the top of every vibration. Say how the vibrations change over time.
 WALK> 7 | one: Friction with the air transfers the energy to the thermal store of the surroundings. | for: 7 and 8
 ER> The first three points were within everyone's reach. The later ones needed what happens over time.
 @ A 5 | A very good answer that goes straight from vibrating to stopped. It never says that the amplitude of the vibrations decreases.
@@ -216,7 +216,7 @@ CAPS> total=6
 7. calculate a mean (condone average)
 8. safety guidance to avoid the hazard of burn/scald/electrocution, e.g. take care to avoid burns from heater, clean up water spillages
 WALK> 1 | one: Pour 200 cm³ of water at 20 °C into each bottle. | for: 1 and 4
-WALK> 2 | no: Put both bottles close to the heater. | yes: Put both bottles 20 cm from the heater. | why: “Close” could be two different distances. Give one distance, or say that it is the same.
+WALK> 2 | no: Put both bottles close to the heater. | yes: Put both bottles 20 cm from the heater. | why: “Close” could be two different distances.
 WALK> 5 | no: See which bottle gets hotter. | yes: After 10 minutes, measure the temperature of the water in both bottles. | why: Say what you measure and when.
 WALK> 6 | report: Students who didn’t use both bottles couldn’t get the marks for repeats and a mean.
 WALK> 8 | no: Be careful when you use the heater. | yes: Don’t touch the heater, because it could burn you. | why: Name the danger, and say how you would avoid it.

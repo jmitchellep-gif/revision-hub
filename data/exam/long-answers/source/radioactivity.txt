@@ -21,9 +21,9 @@ HEAD> 8 Plus any safety precaution from
 9. minimise exposure time
 10. use of shielding, e.g. keeping source in lead-lined box, use of lead apron / gloves, working in a different room from source
 WALK> 4 | one: Measure the count rate with no source, then with the source, and subtract the first from the second. | for: 2, 3 and 4
-WALK> 6 | no: Put paper and then aluminium in front of the source. | yes: The count rate hardly changes with paper or aluminium in front of the source. | why: Give the result as well as the method. It shows that the radiation isn’t alpha or beta.
+WALK> 6 | no: Put paper and then aluminium in front of the source. | yes: The count rate hardly changes with paper or aluminium in front of the source. | why: Give the result. It shows that the radiation isn’t alpha or beta.
 WALK> 7 | report: Some students mixed up the results for paper, aluminium and lead. Paper stops alpha, a few millimetres of aluminium stops beta, and it takes thick lead to reduce gamma a lot.
-WALK> 8 | no: Handle the source safely. | yes: Hold the source with long tongs. | why: Say what you would do. The report says that some precautions were too vague.
+WALK> 8 | no: Handle the source safely. | yes: Hold the source with long tongs. | why: Say exactly what you would do.
 ER> Some mixed up the results for paper, aluminium and lead. Some safety precautions were too vague.
 @ A 3 | Lead reduces beta too. To show it is gamma, you need how much, and what paper and aluminium do.
 - {1:Use a GM tube and counter.}
@@ -80,9 +80,9 @@ HEAD> 6 Precautions (max. 2)
 9. need to be suitably protected against damage, e.g. from earthquakes, overheating etc.
 10. special facilities required, not landfill, e.g. stored underground/underwater, measures to avoid leakage
 11. relatively short half-life means that very long-term storage is not necessary
-WALK> 4 | no: Cobalt-60 is radioactive. | yes: Cobalt-60 stays radioactive for years. | why: The question already tells you that it emits radiation. The hazard is how long that lasts.
+WALK> 4 | no: Cobalt-60 is radioactive. | yes: Cobalt-60 stays radioactive for years. | why: The hazard is how long it stays radioactive.
 WALK> 5 | one: It could leak into the water supply, and its radiation could give people cancer. | for: 1 and 5
-WALK> 8 | no: Keep it somewhere safe. | yes: Keep it behind a locked fence, so that the public can’t get to it. | why: “Safe” doesn’t say how.
+WALK> 8 | no: Keep it somewhere safe. | yes: Keep it behind a locked fence, so that the public can’t get to it. | why: Say how you would keep it safe.
 WALK> 10 | report: Answers about using a source in a laboratory scored poorly. The question is about getting rid of it.
 WALK> 11 | no: It has to be stored for thousands of years. | yes: Its half-life is only about 5 years, so it doesn’t have to be stored for thousands of years. | why: Some nuclear waste does need that long, but not cobalt-60.
 ER> Answers about using a source in a school laboratory scored poorly. The question is about disposal.
@@ -146,7 +146,7 @@ CAPS> total=4
 2. nucleus splits
 3. releasing (daughter) nuclei / neutrons (allow named daughter nuclei, e.g. krypton, barium etc.)
 4. fission process repeats (reject if reference to daughter nuclei splitting, allow idea that chain reaction occurs)
-WALK> 1 | no: A neutron is fired at a uranium nucleus. | yes: A uranium nucleus absorbs a neutron. | why: A neutron can hit a nucleus without causing fission. The nucleus has to take it in.
+WALK> 1 | no: A neutron is fired at a uranium nucleus. | yes: A uranium nucleus absorbs a neutron. | why: The nucleus has to absorb the neutron, not just be hit by it.
 WALK> 2 | report: Better answers wrote about the nucleus splitting, not the atom.
 WALK> 3 | one: The nucleus splits into two daughter nuclei and releases two or three neutrons. | for: 2 and 3
 WALK> 4 | no: The daughter nuclei go on to split as well. | yes: The neutrons are absorbed by other uranium nuclei, and the process repeats. | why: It is the neutrons that keep the reaction going.
@@ -191,7 +191,7 @@ HEAD> 4 Plus one from
 4. (so that nuclei will be) closer together / eq, e.g. closely packed
 5. (so that nuclei are) more likely to collide / eq, e.g. collide more frequently
 WALK> 2 | report: “High energy” was too vague to score. It has to be kinetic energy, or speed.
-WALK> 4 | no: A high pressure overcomes the repulsion between the nuclei. | yes: A high pressure pushes the nuclei closer together. | why: The first one repeats the question. Say what the pressure does to the nuclei.
+WALK> 4 | no: A high pressure overcomes the repulsion between the nuclei. | yes: A high pressure pushes the nuclei closer together. | why: Say what the pressure does to the nuclei.
 WALK> 5 | one: At a high pressure the nuclei collide more often. | for: 3 and 5
 ER> Many just repeated the question about repulsion. "High energy" on its own was ignored.
 @ A 2 | Both conditions are right. But "to overcome the repulsion" is in the question, so it can't be the reason.

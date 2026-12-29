@@ -21,9 +21,9 @@ CAPS> total=6
 7. current/force is reversed every half turn (when coil is vertical)
 WALK> 2 | report: Some students mixed up the motor with electromagnetic induction and wrote about cutting field lines. That is how a generator works.
 WALK> 3 | one: The magnetic field of the coil interacts with the field of the magnets, which produces a force on the coil. | for: 1, 2 and 3
-WALK> 4 | no: The brushes help the coil to turn. | yes: The brushes keep the coil connected to the supply while it turns. | why: “Help” doesn’t say how. Without the brushes, the circuit would be broken or the wires would twist.
-WALK> 5 | report: Some students said that the current changes, and not that it is reversed. A current that increases has changed too, but it hasn’t reversed.
-WALK> 6 | no: The commutator keeps the coil turning the same way. | yes: The commutator reverses the current, so the force on each side of the coil reverses too. | why: The first one is the result. The marks are for how it happens.
+WALK> 4 | no: The brushes help the coil to turn. | yes: The brushes keep the coil connected to the supply while it turns. | why: Say how they help: they keep the circuit complete.
+WALK> 5 | report: Some students said that the current changes, and not that it is reversed.
+WALK> 6 | no: The commutator keeps the coil turning the same way. | yes: The commutator reverses the current, so the force on each side of the coil reverses too. | why: Turning the same way is the result. Say what reverses to make it happen.
 ER> Many said that the current "changes" and not that it is reversed. Some explained a generator and not a motor.
 @ A 1 | This explains a generator. In a motor, a current goes in and a force comes out.
 - {x1:The power supply gives the coil a direct current.}
@@ -85,7 +85,7 @@ WALK> 2 | no: The current in the coil is alternating. | yes: The current keeps c
 WALK> 3 | report: Some students mixed this up with electromagnetic induction. Here the current comes first and causes the movement.
 WALK> 4 | one: The current gives the coil a magnetic field, which interacts with the magnet’s field and produces a force on the coil. | for: 1, 3 and 4
 WALK> 6 | one: The force keeps changing direction, so the cone moves backwards and forwards. | for: 5 and 6
-WALK> 7 | no: The cone vibrates and makes a sound. | yes: The cone vibrates and makes the air next to it vibrate. | why: The first one scores point 6. The sound wave is the vibrating air, so the air has to be in your answer.
+WALK> 7 | no: The cone vibrates and makes a sound. | yes: The cone vibrates and makes the air next to it vibrate. | why: The cone vibrating gets point 6. To get point 7, say that the air vibrates.
 ER> Most got some marks but missed steps. Some explained electromagnetic induction and not the motor effect.
 @ A 3 | The start is excellent. Then it jumps to the sound and misses the cone and the air.
 - {1:The current in the coil produces a magnetic field.}
@@ -129,10 +129,10 @@ CAPS> total=5
 5. less energy wasted
 6. step-down transformer used after transmission
 7. voltage is decreased after transmission **for safety** (allow larger current required for some household devices)
-WALK> 3 | one: Before transmission, a step-up transformer increases the voltage, so the current in the cables decreases. | for: 1, 2 and 3
-WALK> 4 | no: Less energy is wasted in the cables. | yes: There is less heating in the cables. | why: The first one is true, but it scores point 5, not this one.
-WALK> 5 | report: Very many students knew where each transformer is used. Some missed full marks because they left out the heating, the energy loss or the safety.
-WALK> 7 | no: The voltage is decreased before the electricity reaches homes. | yes: The voltage is decreased before the electricity reaches homes, so that it is safer. | why: The very high voltage in the power lines would be dangerous in a home.
+WALK> 3 | one: Before transmission, a step-up transformer increases the voltage, so the current in the cables decreases. | for: 1, 2 and 3 | why: Power = current × voltage. The power is the same, so when the voltage increases, the current decreases.
+WALK> 4 | no: Less energy is wasted in the cables. | yes: There is less heating in the cables. | why: Wasting less energy gets point 5. To get point 4, say that there is less heating.
+WALK> 5 | report: Some students missed full marks because they left out the heating, the energy loss or the safety.
+WALK> 7 | no: The voltage is decreased before the electricity reaches homes. | yes: The voltage is decreased before the electricity reaches homes, so that it is safer. | why: To get this point, you have to say why: for safety.
 ER> To get full marks, some still needed the heating, the energy loss, or the reason for stepping the voltage down.
 @ A 5 | Five short bullets and five marks, because each one is the next step.
 - {1:A step-up transformer is used at the power station, before transmission.}

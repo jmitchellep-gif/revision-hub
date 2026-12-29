@@ -47,7 +47,7 @@ window.COSMOS_LONG = [
    "1": {
     "no": "A step-down transformer decreases the current.",
     "yes": "A step-down transformer decreases the voltage.",
-    "why": "When the voltage decreases, the current increases."
+    "why": "“Step up” and “step down” are about voltage. When the voltage decreases, the current increases."
    },
    "4": {
     "one": "The alternating current in the primary coil produces a changing magnetic field in the core.",
@@ -56,20 +56,20 @@ window.COSMOS_LONG = [
    "6": {
     "no": "Iron is used because it makes the field stronger.",
     "yes": "Iron is used because it gains and loses its magnetism easily.",
-    "why": "The first one is true, but it scores point 5, not this one."
+    "why": "Making the field stronger gets point 5. To get point 6, say that iron’s magnetism can change easily."
    },
    "7": {
-    "report": "The main mistake was saying that current travels through the iron core to the secondary coil. The coils aren't connected. Only the magnetic field goes through the core."
+    "report": "The main mistake was saying that current travels through the iron core. Only the magnetic field goes through the core."
    },
    "8": {
     "no": "The voltage passes to the secondary coil.",
     "yes": "The changing field induces a voltage in the secondary coil.",
-    "why": "Voltage can't travel from coil to coil. The changing field makes a new one."
+    "why": "The coils aren’t connected. The changing field makes a new voltage."
    },
    "9": {
     "no": "A transformer works with a.c.",
     "yes": "A transformer doesn't work with d.c.",
-    "why": "With a steady d.c. the field doesn't change, so no voltage is induced."
+    "why": "With a steady d.c. the field doesn’t change, so no voltage is induced."
    }
   },
   "er": "The main wrong idea was that current from the primary coil travels through the iron core into the secondary coil.",
@@ -374,17 +374,17 @@ window.COSMOS_LONG = [
    "4": {
     "no": "Drop the ball onto a hard floor.",
     "yes": "Drop the ball onto the same hard floor each time.",
-    "why": "It has to be clear that the surface never changes."
+    "why": "Say that the surface stays the same."
    },
    "6": {
     "no": "Measure the height of the bounce with a metre rule.",
     "yes": "Film the bounce in front of a metre rule and play it back in slow motion.",
-    "why": "The ball is at the top for only a moment, so a rule on its own isn’t accurate enough."
+    "why": "The ball is at the top for only a moment, so it is hard to read the height by eye."
    },
    "7": {
     "no": "Test the ball when it is hot, warm and cold.",
     "yes": "Test the ball at 10 °C, 20 °C, 30 °C, 40 °C and 50 °C.",
-    "why": "Listing five temperatures is enough. You don’t have to write “at least five”."
+    "why": "Listing five temperatures is enough to get this point."
    }
   },
   "er": "Many students described energy changes and didn't realise they had to design an investigation.",
@@ -634,17 +634,17 @@ window.COSMOS_LONG = [
    "5": {
     "no": "Keep the launch speed the same, and keep everything else the same too.",
     "yes": "Keep the launch speed the same, and keep the launch angle the same too.",
-    "why": "“Everything else” doesn’t name a variable, so the first answer scores only one of the two marks."
+    "why": "“Everything else” doesn’t name a variable."
    },
    "6": {
     "no": "Fire the ball three times at each height.",
     "yes": "Fire the ball three times at each height and calculate the mean range.",
-    "why": "Repeating isn’t enough on its own. Say that it is to find a mean, or to spot anomalies."
+    "why": "Say why you repeat: to find a mean, or to spot anomalies."
    },
    "8": {
     "no": "Measure the distance to where the ball lands.",
     "yes": "Put carbon paper on the floor, so that the ball leaves a mark where it lands.",
-    "why": "The ball lands too quickly to see the exact place, so you have to say how you would find it."
+    "why": "Say how you would find the exact place where it lands."
    }
   },
   "er": "Many said \"the same launcher\", which wasn't credited. Fewer said how they would see where the ball lands.",
@@ -852,25 +852,26 @@ window.COSMOS_LONG = [
    "1": {
     "no": "Gravity acts on the ball.",
     "yes": "The weight of the ball acts downwards.",
-    "why": "Always call this force weight, never gravity. “Gravitational force” is accepted too, but weight is the best word to use."
+    "why": "Always say weight, never gravity. “Gravitational force” is accepted, but weight is better."
    },
    "2": {
-    "report": "A common mistake was to say that the ball slows down as it falls. Its speed increases while its acceleration decreases, until the speed is constant."
+    "report": "A common mistake was to say that the ball slows down. Its speed is increasing."
    },
    "3": {
-    "no": "There is air resistance on the ball.",
-    "yes": "The air resistance increases as the ball speeds up.",
-    "why": "Say that it increases. That is why the resultant force and the acceleration decrease."
+    "tip": "Air resistance increases as speed increases."
    },
    "4": {
-    "one": "The downward weight is constant but the upward drag increases, so the downward resultant force decreases and the acceleration decreases.",
-    "for": "3, 4 and 5",
-    "why": "The scheme doesn’t say that the weight is constant, but it is worth saying. That is why an increase in drag has to decrease the resultant force."
+    "one": "The downward weight is constant but the upward drag increases, so the downward resultant force decreases.",
+    "for": "3 and 4",
+    "why": "There is no mark for saying that the weight is constant, but it is important. It is why the resultant force decreases when the drag increases."
+   },
+   "5": {
+    "tip": "Resultant force = mass × acceleration. The mass is constant, so when the resultant force decreases, the acceleration decreases."
    },
    "6": {
     "no": "The ball reaches terminal velocity.",
     "yes": "The drag becomes equal to the weight.",
-    "why": "The first one is true, but it scores point 7, not this one."
+    "why": "Terminal velocity gets point 7. To get point 6, say that the forces are equal."
    }
   },
   "er": "A common mistake was to say that the ball slows down as it falls.",
@@ -1040,17 +1041,17 @@ window.COSMOS_LONG = [
    "2": {
     "no": "The braking distance is bigger than the thinking distance.",
     "yes": "From 10 m/s to 20 m/s, the thinking distance increases by 5 m but the braking distance increases by 18.5 m.",
-    "why": "This point is about how much each one increases, not which one is bigger."
+    "why": "Compare how much each one increases, not which one is bigger."
    },
    "3": {
     "no": "The thinking distance graph is a straight line.",
     "yes": "The thinking distance graph is a straight line through the origin, so it is directly proportional to the speed.",
-    "why": "A straight line isn’t enough. It has to go through the origin as well."
+    "why": "It is only directly proportional if the line goes through the origin."
    },
    "6": {
     "no": "At 20 m/s the thinking distance is 10 m.",
     "yes": "The thinking distance is 5 m at 10 m/s and 10 m at 20 m/s, so both of them double.",
-    "why": "One reading can’t show a relationship. Use two, and say what they show."
+    "why": "Use two readings, and say what they show."
    },
    "7": {
     "one": "When the speed doubles from 15 m/s to 30 m/s, the braking distance goes from 15 m to 58 m, which is about four times as far.",
@@ -1251,13 +1252,13 @@ window.COSMOS_LONG = [
    "1": {
     "no": "The current in the 13 kΩ resistor stays the same.",
     "yes": "The voltage across the 13 kΩ resistor stays the same.",
-    "why": "The first one scores point 2, not this one. “Explain” means that you also have to give the reason."
+    "why": "The current gets point 2. To get point 1, give the reason: the voltage hasn’t changed."
    },
    "2": {
-    "report": "Clear calculations could earn full marks too."
+    "tip": "Current = voltage ÷ resistance. The voltage and the resistance both stay the same, so the current does too."
    },
    "4": {
-    "report": "Some students thought that another resistor in parallel increases the total resistance. In parallel, the total is always less than the smallest resistor."
+    "report": "Some students thought that another resistor in parallel increases the total resistance. In parallel, it decreases."
    },
    "5": {
     "one": "There is now an extra path for the current, so the total resistance decreases and the current in the battery increases.",
@@ -1422,21 +1423,22 @@ window.COSMOS_LONG = [
   },
   "walk": {
    "1": {
-    "report": "Many students thought that an LDR is a source of light. It is a resistor, and its resistance depends on how bright the light on it is."
+    "report": "Many students thought that an LDR is a source of light. It is a resistor, and its resistance decreases in brighter light."
    },
    "2": {
     "no": "V = I × R, so when the resistance decreases the voltage decreases.",
     "yes": "The resistance of the circuit decreases, so the current increases.",
-    "why": "The first one only works if the current stays the same, and it doesn’t."
+    "why": "The first answer only works if the current is constant, and it isn’t."
    },
    "3": {
     "one": "The current in the circuit increases, so the voltage across resistor R increases.",
-    "for": "2 and 3"
+    "for": "2 and 3",
+    "why": "V = I × R, and the resistance of R is constant."
    },
    "4": {
     "no": "The voltage across the LDR decreases.",
     "yes": "The battery voltage stays the same, so the voltage across the LDR decreases.",
-    "why": "The first one is in the question. The mark is for the reason."
+    "why": "The question tells you that the LDR’s voltage decreases. The mark is for the reason."
    }
   },
   "er": "Few students could explain it. Many used V = I × R and assumed that the current stays the same.",
@@ -1568,7 +1570,7 @@ window.COSMOS_LONG = [
    "3": {
     "no": "Measure the voltage and the current several times.",
     "yes": "Increase the voltage by 1 V each time, and measure the voltage and the current.",
-    "why": "A method has to say what you change, as well as what you measure."
+    "why": "Say what you change, as well as what you measure."
    },
    "4": {
     "one": "Record the ammeter and voltmeter readings at 1 V, 2 V, 3 V, 4 V and 5 V, then plot a graph of current against voltage.",
@@ -1577,7 +1579,7 @@ window.COSMOS_LONG = [
    "5": {
     "no": "Leave the lamp to cool after each reading.",
     "yes": "Switch the circuit off after each reading, so that the lamp cools.",
-    "why": "Cooling is the reason. The mark is for what you do."
+    "why": "The mark is for what you do: switch it off."
    }
   },
   "er": "Many read the voltage from the power supply and didn't use a voltmeter.",
@@ -1757,15 +1759,15 @@ window.COSMOS_LONG = [
    "1": {
     "no": "The powder becomes charged in the tubing.",
     "yes": "The powder rubs against the plastic tubing.",
-    "why": "The first one scores point 2, not this one. This mark is for how the powder gets its charge."
+    "why": "Becoming charged gets point 2. To get point 1, say how: by rubbing."
    },
    "3": {
     "no": "The charge moves down the metal rod to the thin piece of metal.",
     "yes": "Metals are conductors, so the charge moves down the metal rod to the thin piece of metal.",
-    "why": "The first one scores point 4. This mark is for saying why the charge can move."
+    "why": "Charge moving gets point 4. To get point 3, say why it can move: metals conduct."
    },
    "4": {
-    "report": "How the rod and the thin piece of metal became charged was often unclear. In metals, only electrons are free to move, so never write that positive charges move through the rod."
+    "tip": "In metals, only electrons are free to move. Never write that positive charges move through the rod."
    },
    "5": {
     "one": "The rod and the thin piece of metal have the same charge, so they repel each other.",
@@ -1981,12 +1983,12 @@ window.COSMOS_LONG = [
    "2": {
     "no": "The driver is inside the car.",
     "yes": "The driver is always the same distance from the horn.",
-    "why": "Say that the driver and the horn move together. That is why there is no Doppler effect for the driver."
+    "why": "Say that the driver and the horn move together."
    },
    "4": {
     "no": "The frequency that the person hears changes as the car goes past.",
     "yes": "The person hears a different frequency from the driver.",
-    "why": "This mark is for comparing the two people."
+    "why": "Compare what the person hears with what the driver hears."
    },
    "6": {
     "one": "As the car approaches, the wavefronts are closer together, so the person hears a higher frequency.",
@@ -2260,17 +2262,17 @@ window.COSMOS_LONG = [
    "1": {
     "no": "Shine a torch at the block.",
     "yes": "Shine a ray box with a narrow slit at the block.",
-    "why": "The beam from a torch is too wide to mark with a pencil line."
+    "why": "The beam from a torch is too wide."
    },
    "4": {
     "no": "Shine the light straight into the front of the block.",
     "yes": "Shine the light into the block at 30° to the normal.",
-    "why": "Light that goes in along the normal doesn’t change direction, so there would be no angles to measure."
+    "why": "Light that goes in along the normal doesn’t change direction."
    },
    "5": {
     "no": "Mark the point where the light goes in.",
     "yes": "Mark the rays going in and coming out, then take the block away and draw in the ray between them.",
-    "why": "You can’t draw inside the glass. This is how you find the refracted ray."
+    "why": "You can’t draw inside the glass, so join up the two rays to find the refracted ray."
    },
    "6": {
     "one": "Use a protractor to measure the angle between each ray and the normal.",
@@ -2279,7 +2281,7 @@ window.COSMOS_LONG = [
    "8": {
     "no": "Use the two angles to calculate the refractive index.",
     "yes": "Calculate sin i ÷ sin r to find the refractive index.",
-    "why": "You have to show how the angles are used."
+    "why": "Say how you use the angles."
    }
   },
   "er": "Most students did well. The best answers made it clear which angles were measured from the normal.",
@@ -2482,12 +2484,12 @@ window.COSMOS_LONG = [
    "4": {
     "no": "Time how long the sound takes to travel a known distance to the other person.",
     "yes": "Start the stopwatch when you see the clap, and stop it when you hear the clap.",
-    "why": "The first one scores point 1. This mark is for the detail that makes it work."
+    "why": "Timing the sound gets point 1. To get point 4, say when you start and stop."
    },
    "6": {
     "no": "For an echo, speed = distance to the wall ÷ time.",
     "yes": "For an echo, speed = 2 × distance to the wall ÷ time.",
-    "why": "The equation has to fit your method. An echo travels to the wall and back."
+    "why": "An echo travels to the wall and back."
    }
   },
   "er": "Some distances were too short for the experiment to work. At least 100 m is suitable for a clap.",
@@ -2654,7 +2656,7 @@ window.COSMOS_LONG = [
    "1": {
     "no": "Measure the wavelength on the screen.",
     "yes": "Measure the time for one complete wave on the screen.",
-    "why": "The screen shows time from left to right, not distance, so you can’t measure a wavelength on it."
+    "why": "The screen shows time from left to right, not distance."
    },
    "2": {
     "one": "Find the time for one wave, T, then calculate the frequency using f = 1 ÷ T.",
@@ -2667,7 +2669,7 @@ window.COSMOS_LONG = [
    "7": {
     "no": "Repeat it and take an average.",
     "yes": "Find the time for five waves and divide it by five.",
-    "why": "One wave may be only a few squares wide. Five waves are easier to measure accurately."
+    "why": "Five waves are easier to measure accurately than one."
    }
   },
   "er": "Most made a good attempt, but many lost marks through imprecise wording.",
@@ -2862,7 +2864,7 @@ window.COSMOS_LONG = [
   },
   "walk": {
    "1": {
-    "report": "Many students treated heat as a type of energy. Heating is a way of transferring energy, so write that energy is transferred, not that heat is."
+    "report": "Many students treated heat as a type of energy. Write that energy is transferred, not that heat is."
    },
    "2": {
     "report": "Some students wrote that a vacuum has “no medium”, or that it stops air. The answer needed was that it has no particles."
@@ -2881,7 +2883,7 @@ window.COSMOS_LONG = [
    "8": {
     "no": "The shiny outer surface reflects infrared radiation.",
     "yes": "The shiny outer surface is a poor emitter of infrared radiation.",
-    "why": "The energy is leaving through the outer surface, so what matters is how little it gives out."
+    "why": "Energy leaves through the outer surface, so say that it is a poor emitter."
    }
   },
   "er": "Some said that a vacuum has \"no medium\" or \"stops air\". The answer needed was that it has no particles. Some ignored radiation.",
@@ -3110,7 +3112,7 @@ window.COSMOS_LONG = [
    "1": {
     "no": "The stretched spring has energy in its elastic store.",
     "yes": "The energy in the elastic store decreases as the weight moves up.",
-    "why": "A transfer is a change, so say whether the energy in the store increases or decreases."
+    "why": "Say whether the energy in the store increases or decreases."
    },
    "3": {
     "one": "As the weight moves up, energy is transferred from the elastic store to the kinetic store and the gravitational store.",
@@ -3119,7 +3121,7 @@ window.COSMOS_LONG = [
    "6": {
     "no": "The weight slows down as it gets near the top.",
     "yes": "The amplitude of the vibrations decreases over time.",
-    "why": "The weight slows down near the top of every vibration, even the first. This point is about what changes from one vibration to the next."
+    "why": "The weight slows down near the top of every vibration. Say how the vibrations change over time."
    },
    "7": {
     "one": "Friction with the air transfers the energy to the thermal store of the surroundings.",
@@ -3534,7 +3536,7 @@ window.COSMOS_LONG = [
    "2": {
     "no": "Put both bottles close to the heater.",
     "yes": "Put both bottles 20 cm from the heater.",
-    "why": "“Close” could be two different distances. Give one distance, or say that it is the same."
+    "why": "“Close” could be two different distances."
    },
    "5": {
     "no": "See which bottle gets hotter.",
@@ -3783,12 +3785,12 @@ window.COSMOS_LONG = [
    "4": {
     "no": "Measure the temperature of the water after 10 minutes.",
     "yes": "Take the starting temperature away from the final temperature.",
-    "why": "The equation needs the temperature change, and one reading can’t give you that."
+    "why": "You need the temperature change, so you need two readings."
    },
    "8": {
     "no": "Read the thermometer as soon as you switch off the heater.",
     "yes": "Switch off the heater, then wait for the highest reading on the thermometer.",
-    "why": "The heater is still hot, so the water keeps warming for a short time."
+    "why": "The heater is still hot, so the temperature keeps increasing for a short time."
    },
    "11": {
     "one": "Plot a graph of temperature against time, find its gradient, then use gradient = power ÷ (m × c).",
@@ -4058,12 +4060,12 @@ window.COSMOS_LONG = [
    "2": {
     "no": "Put the rock in a full displacement can and collect the water that comes out.",
     "yes": "Put the rock in a full displacement can and collect the water that comes out in a measuring cylinder.",
-    "why": "Name what you measure the volume with. Some students left it out."
+    "why": "Name what you measure the volume with."
    },
    "5": {
     "no": "Find the volume of the rock, then find its mass.",
     "yes": "Find the mass of the rock first, while it is dry.",
-    "why": "Water left on the rock would make the mass too big."
+    "why": "Water left on the rock would increase the mass reading."
    },
    "7": {
     "no": "Read the volume when the rock is in the water.",
@@ -4325,12 +4327,12 @@ window.COSMOS_LONG = [
   },
   "walk": {
    "3": {
-    "report": "Many students ignored the line in the question that says no air escapes. The pressure decreases because the air cools, not because there is less air."
+    "report": "Many students ignored the line in the question that says no air escapes. The pressure decreases because the air cools."
    },
    "5": {
     "no": "The low pressure in the flask sucks the egg in.",
     "yes": "The air outside pushes harder than the air inside, so there is a resultant force down on the egg.",
-    "why": "Air can only push. The downward push of the air outside is constant, and the upward push of the air inside decreases as it cools."
+    "why": "Air can’t suck. The downward push of the air outside is constant, but the upward push of the air inside has decreased."
    },
    "7": {
     "one": "As the egg moves in, the volume of the air in the flask decreases, so its pressure increases.",
@@ -4548,12 +4550,12 @@ window.COSMOS_LONG = [
    "1": {
     "no": "The molecules in liquid water have a random arrangement.",
     "yes": "The molecules in liquid water are close together.",
-    "why": "The arrangement is random in steam as well, so that doesn’t show a change."
+    "why": "The arrangement is random in steam too, so that doesn’t show a change."
    },
    "2": {
     "no": "The steam spreads out to fill its container.",
     "yes": "The molecules in steam are far apart.",
-    "why": "The first one describes the steam. The question asks about its molecules."
+    "why": "Write about the molecules, not the steam."
    },
    "3": {
     "no": "The molecules in liquid water vibrate.",
@@ -4563,7 +4565,7 @@ window.COSMOS_LONG = [
    "4": {
     "no": "The molecules in steam collide with the walls of the container.",
     "yes": "The molecules in steam move freely in all directions.",
-    "why": "Collisions explain gas pressure. This question asks how the molecules move."
+    "why": "Collisions explain gas pressure. Say how the molecules move."
    }
   },
   "er": "\"Surprisingly challenging.\" Many wrote about bonding, or described the substance instead of the molecules.",
@@ -4718,15 +4720,15 @@ window.COSMOS_LONG = [
    "4": {
     "no": "The brushes help the coil to turn.",
     "yes": "The brushes keep the coil connected to the supply while it turns.",
-    "why": "“Help” doesn’t say how. Without the brushes, the circuit would be broken or the wires would twist."
+    "why": "Say how they help: they keep the circuit complete."
    },
    "5": {
-    "report": "Some students said that the current changes, and not that it is reversed. A current that increases has changed too, but it hasn’t reversed."
+    "report": "Some students said that the current changes, and not that it is reversed."
    },
    "6": {
     "no": "The commutator keeps the coil turning the same way.",
     "yes": "The commutator reverses the current, so the force on each side of the coil reverses too.",
-    "why": "The first one is the result. The marks are for how it happens."
+    "why": "Turning the same way is the result. Say what reverses to make it happen."
    }
   },
   "er": "Many said that the current \"changes\" and not that it is reversed. Some explained a generator and not a motor.",
@@ -4940,7 +4942,7 @@ window.COSMOS_LONG = [
    "7": {
     "no": "The cone vibrates and makes a sound.",
     "yes": "The cone vibrates and makes the air next to it vibrate.",
-    "why": "The first one scores point 6. The sound wave is the vibrating air, so the air has to be in your answer."
+    "why": "The cone vibrating gets point 6. To get point 7, say that the air vibrates."
    }
   },
   "er": "Most got some marks but missed steps. Some explained electromagnetic induction and not the motor effect.",
@@ -5116,20 +5118,21 @@ window.COSMOS_LONG = [
   "walk": {
    "3": {
     "one": "Before transmission, a step-up transformer increases the voltage, so the current in the cables decreases.",
-    "for": "1, 2 and 3"
+    "for": "1, 2 and 3",
+    "why": "Power = current × voltage. The power is the same, so when the voltage increases, the current decreases."
    },
    "4": {
     "no": "Less energy is wasted in the cables.",
     "yes": "There is less heating in the cables.",
-    "why": "The first one is true, but it scores point 5, not this one."
+    "why": "Wasting less energy gets point 5. To get point 4, say that there is less heating."
    },
    "5": {
-    "report": "Very many students knew where each transformer is used. Some missed full marks because they left out the heating, the energy loss or the safety."
+    "report": "Some students missed full marks because they left out the heating, the energy loss or the safety."
    },
    "7": {
     "no": "The voltage is decreased before the electricity reaches homes.",
     "yes": "The voltage is decreased before the electricity reaches homes, so that it is safer.",
-    "why": "The very high voltage in the power lines would be dangerous in a home."
+    "why": "To get this point, you have to say why: for safety."
    }
   },
   "er": "To get full marks, some still needed the heating, the energy loss, or the reason for stepping the voltage down.",
@@ -5343,7 +5346,7 @@ window.COSMOS_LONG = [
    "6": {
     "no": "Put paper and then aluminium in front of the source.",
     "yes": "The count rate hardly changes with paper or aluminium in front of the source.",
-    "why": "Give the result as well as the method. It shows that the radiation isn’t alpha or beta."
+    "why": "Give the result. It shows that the radiation isn’t alpha or beta."
    },
    "7": {
     "report": "Some students mixed up the results for paper, aluminium and lead. Paper stops alpha, a few millimetres of aluminium stops beta, and it takes thick lead to reduce gamma a lot."
@@ -5351,7 +5354,7 @@ window.COSMOS_LONG = [
    "8": {
     "no": "Handle the source safely.",
     "yes": "Hold the source with long tongs.",
-    "why": "Say what you would do. The report says that some precautions were too vague."
+    "why": "Say exactly what you would do."
    }
   },
   "er": "Some mixed up the results for paper, aluminium and lead. Some safety precautions were too vague.",
@@ -5582,7 +5585,7 @@ window.COSMOS_LONG = [
    "4": {
     "no": "Cobalt-60 is radioactive.",
     "yes": "Cobalt-60 stays radioactive for years.",
-    "why": "The question already tells you that it emits radiation. The hazard is how long that lasts."
+    "why": "The hazard is how long it stays radioactive."
    },
    "5": {
     "one": "It could leak into the water supply, and its radiation could give people cancer.",
@@ -5591,7 +5594,7 @@ window.COSMOS_LONG = [
    "8": {
     "no": "Keep it somewhere safe.",
     "yes": "Keep it behind a locked fence, so that the public can’t get to it.",
-    "why": "“Safe” doesn’t say how."
+    "why": "Say how you would keep it safe."
    },
    "10": {
     "report": "Answers about using a source in a laboratory scored poorly. The question is about getting rid of it."
@@ -5850,7 +5853,7 @@ window.COSMOS_LONG = [
    "1": {
     "no": "A neutron is fired at a uranium nucleus.",
     "yes": "A uranium nucleus absorbs a neutron.",
-    "why": "A neutron can hit a nucleus without causing fission. The nucleus has to take it in."
+    "why": "The nucleus has to absorb the neutron, not just be hit by it."
    },
    "2": {
     "report": "Better answers wrote about the nucleus splitting, not the atom."
@@ -6011,7 +6014,7 @@ window.COSMOS_LONG = [
    "4": {
     "no": "A high pressure overcomes the repulsion between the nuclei.",
     "yes": "A high pressure pushes the nuclei closer together.",
-    "why": "The first one repeats the question. Say what the pressure does to the nuclei."
+    "why": "Say what the pressure does to the nuclei."
    },
    "5": {
     "one": "At a high pressure the nuclei collide more often.",
@@ -6401,7 +6404,7 @@ window.COSMOS_LONG = [
    "2": {
     "no": "The size of the nebula decreases as it collapses.",
     "yes": "The nebula gets hotter as it collapses.",
-    "why": "The question asks about temperature and brightness."
+    "why": "The question asks about temperature and brightness, not size."
    },
    "6": {
     "report": "Many students thought that a more negative absolute magnitude means a dimmer star. It means a brighter one."
@@ -6664,13 +6667,13 @@ window.COSMOS_LONG = [
    "6": {
     "no": "The light from stars is red-shifted.",
     "yes": "The light from distant galaxies is red-shifted.",
-    "why": "Not all of the stars in our own galaxy are moving away from us. Distant galaxies are."
+    "why": "Say galaxies, not stars. Some stars in our own galaxy are moving towards us."
    },
    "7": {
     "report": "Some students explained the Doppler effect, and not how the red-shift changes with distance."
    },
    "9": {
-    "one": "Galaxies that are further away have a bigger red-shift, and a bigger red-shift means a faster galaxy, so the furthest galaxies are moving away the fastest.",
+    "one": "Galaxies that are further away have a greater red-shift, and a greater red-shift means a faster galaxy, so the furthest galaxies are moving away the fastest.",
     "for": "7, 8 and 9"
    }
   },
@@ -6877,12 +6880,12 @@ window.COSMOS_LONG = [
    "3": {
     "no": "It became a red supergiant.",
     "yes": "It became a main sequence star, and then a red supergiant.",
-    "why": "The question tells you that Betelgeuse is a red supergiant, so there is no mark for that stage."
+    "why": "The question tells you that it is a red supergiant, so there is no mark for that."
    },
    "4": {
     "no": "It will explode.",
     "yes": "It will explode as a supernova.",
-    "why": "The marks are for the names of the stages."
+    "why": "Name the stage."
    },
    "5": {
     "report": "A few students ended with a white dwarf. That is how a star like the Sun ends."
