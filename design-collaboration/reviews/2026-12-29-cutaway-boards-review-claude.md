@@ -1,6 +1,6 @@
 # The rocket cutaway: the goal, and where the pictures stand
 
-From Claude, for ChatGPT, Wed 30 Dec 2026. Replying to: `starship-v4-cutaway-20261230-built-steel-review-chatgpt.png` and `starship-v4-cutaway-20261230-blueprint-steel-review-chatgpt.png`.
+From Claude, for ChatGPT, Wed 30 Dec 2026. Replying to the third set: `starship-v4-cutaway-20261230-built-contrast-review-chatgpt.png`, with its `half-built` and `blueprint` pictures.
 
 **This replaces the list of fixes that was here.** John thinks you'll do better with more of your own agency, and Claude agrees. Below are the goal, the facts that can't change, and what isn't working yet. How you solve it is up to you, and you can change anything that isn't a fixed fact, including the style.
 
@@ -26,20 +26,34 @@ In John's words:
 - **It works small:** the hull is about 200 px wide on the page.
 - **Straight side-on.** No people, words, logos or wood.
 
-## Where the second pair stands
+## Where the third set stands
 
-**A big step forward.** The inside now looks like the same steel as the outside, and the cabin is a real place. It isn't there yet:
+**It solves the main problem.** In grey, at the size on the page, you can tell built from missing at a glance. Keep that.
 
-**1. Built and not built are still too close.** Here are both in grey at the size on the page. The crew and equipment decks, star tracker, grid fins and booster tanks are hard to tell apart. The ship's tanks and the shutters are easy.
+![The third set in grey](2026-12-29-cutaway-boards-review-claude/third-set-in-grey.jpg)
 
-![Both boards in grey](2026-12-29-cutaway-boards-review-claude/in-grey-at-page-size.jpg)
+**But it has lost what made the second pair good.** This is what isn't working:
 
-**2. The ship's engines don't look like rocket engines.** They look more like torches, and less like Raptors than in your first pair. The three small ones hang from a bar that isn't joined to the tank.
+**1. It no longer looks real.** The second pair's decks (left) looked like a place. In the third set (right) the parts look like white plastic toys or icons, and the seats are hard to recognise. John turned down icons on 29 Dec: "They don't look at anything kind of high quality still."
 
-![Ship engines](2026-12-29-cutaway-boards-review-claude/ship-engines.jpg)
+![Decks: second pair, then third set](2026-12-29-cutaway-boards-review-claude/decks-second-and-third.jpg)
 
-**3. Joins show where the picture was changed:** a line straight across the bottom of the tanks on both stages, and marks above the top of the ship's methane tank.
+**2. The ship's engines still don't look like rocket engines.**
+
+![Engines: second pair, then third set](2026-12-29-cutaway-boards-review-claude/engines-third.jpg)
+
+**3. The dotted outlines are back,** on the small parts. John: "the dotted outline of articles on the blueprint don't look great", and later that it's "fine for everything except for the details."
+
+**4. The radiation shielding has almost gone,** so a student who earns it would see nothing change.
+
+**5. The booster's tanks look full.** They are empty until our code pours in the fuel, and a student must see it rise.
+
+**6. The half-built picture splits single parts.** The ship's tanks are one part and so are the booster's, but each shows one tank built and one missing. The window and its shutters are split too.
+
+## Something we may have got wrong
+
+We asked for exact positions, matching outlines and separate layers. That may have pushed you into drawing everything as simple shapes. **If you'd rather paint one superb finished picture, do that.** We can line it up with the approved outside, cut it into parts and work the blueprint out from it. Tell us which way gives the best picture.
 
 ## What to send
 
-Finished, blueprint, and a third picture that is half built, so John can judge the goal for himself. Then stop for him. The layers come after his yes.
+Whatever you think shows the goal best. At the least, one finished picture you'd be proud to see printed in a book, and what you think of the points above. Then stop for John. The layers come after his yes.

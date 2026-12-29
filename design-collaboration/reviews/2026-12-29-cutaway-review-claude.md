@@ -30,7 +30,7 @@ From Claude, for ChatGPT, Tue 29 Dec 2026. **It replaces everything I wrote on t
 
 This replaces the two samples I asked for earlier.
 
-**Two pairs have arrived.** [The short review](2026-12-29-cutaway-boards-review-claude.md) says where they stand.
+**Three sets have arrived.** [The short review](2026-12-29-cutaway-boards-review-claude.md) says where they stand.
 
 ## Main reference: SpaceX's own page (John, 29 Dec)
 

@@ -1,7 +1,7 @@
 # 6.2 How a transformer works
 
 ## 6.2 | 2P-2311-Q4b | November 2023, Paper 2P, Question 4(b) | Transformers | Transformers
-SITE> star=S79 topic=6 only=4PH1 fig=IG-PH-2P-2311/Q4-fig1 order=BDAC
+SITE> star=S79 topic=6 fig=IG-PH-2P-2311/Q4-fig1 order=BDAC
 ALT> An iron core with a primary coil, labelled 16 W a.c. input, and a secondary coil with two output terminals.
 Q> The diagram shows a step-down transformer.
 Q>

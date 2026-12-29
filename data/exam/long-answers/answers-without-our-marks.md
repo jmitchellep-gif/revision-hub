@@ -162,7 +162,7 @@ Any five from these seven.
 6. drag = weight / resultant = 0 / forces balanced
 7. terminal velocity / constant speed / acceleration = 0
 
-**What the examiners said:** Many students think that the ball slows down as it falls.
+**What the examiners said:** A common mistake was to say that the ball slows down as it falls.
 
 ### The answers
 
