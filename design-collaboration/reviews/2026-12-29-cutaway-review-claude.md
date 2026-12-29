@@ -158,9 +158,9 @@ This plan is to scale, on the approved outline. **It shows positions and sizes, 
 
 John sent us diagrams of the real tanks and said ours weren't accurate. He was right. Methane above and liquid oxygen below was correct in both stages. These were wrong or missing, and are now in the plan above:
 
-- **The shared dome curves down, towards the engines,** in both stages. Ours curved up. The methane collects at its lowest point, where the pipes start.
+- **The shared dome curves down, towards the engines,** in both stages. Ours curved up. Its edge is well rounded, then it slopes gently in to its lowest point, like a shallow bowl and not a sharp V. The methane collects at its lowest point, where the pipes start.
 - **The ship has methane pipes too:** one down the middle to the small engines, and thinner ones slanting out to the large engines. In side view, show the middle one and one each side.
-- **The booster's methane tank is shorter:** about a third of the tank length, with two thirds for oxygen. Its pipe is about 3 m wide.
+- **The booster's methane tank is shorter:** a little over a third of the tank length. Oxygen gets about 1.3 times the space of the methane, counting what's in the pipe. The pipe is about 3 m wide.
 - **The booster has a small landing tank** of liquid oxygen, low down beside the pipe.
 - **The ship's engines hang from the bottom of the oxygen tank itself.** The 3 small ones are on a strong ring at the lowest point of the dome, and the large ones are on the dome round it. There is no separate plate across the hull.
 
@@ -171,12 +171,12 @@ John sent us diagrams of the real tanks and said ours weren't accurate. He was r
 | Pixels down the 1365 x 2048 base picture | Ship | Booster |
 | --- | --- | --- |
 | Top of the methane tank | 844 | 123 |
-| Shared dome meets the wall | 1208 | 721 |
-| Lowest point of the shared dome | 1263 | 775 |
+| Shared dome meets the wall | 1208 | 735 |
+| Lowest point of the shared dome | 1263 | 788 |
 | Bottom dome meets the wall | 1705 | 1797 |
 | Bottom of the oxygen tank | 1759 | 1851 |
 
-All tanks run from x 584 to 780. Ship pipes: the middle one is 24 px wide, and the slanted ones are 13 px. Booster: the pipe is x 646 to 718, and the landing tank is x 729 to 768, y 1524 to 1778.
+All tanks run from x 584 to 780. Ship pipes: the middle one is 24 px wide, and the slanted ones are 13 px. Booster: the pipe is x 647 to 717, and the landing tank is x 729 to 768, y 1524 to 1778.
 
 **The ship's nine engines:** 3 small sea-level bells in the middle and 6 large vacuum bells in a ring round them, all ending at the same level. With the front half cut away, a true side view shows the 3 small ones and 4 of the 6 large ones: one at each side and two behind. The other two are on the half that is cut away. The part is called "vacuum engines", so the large bells must stand out.
 
@@ -189,7 +189,7 @@ All tanks run from x 584 to 780. Ship pipes: the middle one is 24 px wide, and t
 | Booster order from the bottom: engines, liquid oxygen, methane, interstage. The two tanks share one bulkhead | [Wikipedia: Super Heavy](https://en.wikipedia.org/wiki/SpaceX_Super_Heavy) |
 | Today's ship: oxygen tank at the engine end, one shared bulkhead, sea-level engines in the centre on a "thrust puck", vacuum engines on the bottom dome round them. One central methane pipe and three smaller ones for the vacuum engines. Its small landing tanks are in the nose | [Wikipedia: Starship spacecraft](https://en.wikipedia.org/wiki/SpaceX_Starship_(spacecraft)) |
 | V3 booster: a much larger methane pipe than before, and a landing tank of liquid oxygen for the inner 13 engines | [Wikipedia: Super Heavy](https://en.wikipedia.org/wiki/SpaceX_Super_Heavy) |
-| The shared dome curves down towards the engines | Two diagrams John sent on 29 Dec, one from Wikimedia and one of Version 3. Neither names its source, but they agree with each other. We found nothing in writing |
+| The shared dome curves down towards the engines | Two diagrams John sent on 29 Dec, one from Wikimedia and one of Version 3. Neither names its source. A [Ringwatchers](https://ringwatchers.com/article/ship-prop-distribution) picture of the ship's domes, and a 2019 photo of one being turned upside down as it was built, agree with them |
 | The V3 booster's methane pipe is "roughly the size of a Falcon 9 first stage". 33 engines, 3 grid fins | [Space.com on V3](https://www.space.com/space-exploration/launches-spacecraft/the-worlds-biggest-rocket-how-spacexs-new-starship-v3-differs-from-its-predecessors) |
 
 **How big the tanks are (our working).** 2,650 t of oxygen and methane, 3.6 to 1 by mass, needs about 48 m of a 9 m hull. That is about two thirds of the ship. Our plan gives the tanks 38 m, a little over half, because a crewed ship needs room for decks. That is our choice.
