@@ -36,12 +36,12 @@
   go.addEventListener('click', function () { if (list.classList.contains('done')) start(); else finish(); });
   start();
 
-  /* a numbered pin goes to its rule, and the rule's number goes back; both are framed, and the page moves only if the other end is out of sight */
+  /* a numbered pin goes to its rule, and the rule's number goes back; both are framed, with the words it is about, and the page moves only if the other end is out of sight */
   document.getElementById('main').addEventListener('click', function (e) {
     var a = e.target.closest('.pin'); if (!a) return; e.preventDefault();
     var n = a.getAttribute('href').slice(2), to = document.querySelector(a.getAttribute('href')), pin = to.classList.contains('rb') ? to.querySelector('.pin') : to;
     [].forEach.call(document.querySelectorAll('.on'), function (x) { x.classList.remove('on'); });
-    document.getElementById('r' + n).classList.add('on'); document.getElementById('s' + n).classList.add('on');
+    document.getElementById('r' + n).classList.add('on'); document.getElementById('s' + n).classList.add('on'); document.getElementById('b' + n).classList.add('on');
     var r = to.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 10) to.scrollIntoView({ block: 'center' });
     pin.focus({ preventScroll: true });
   });
