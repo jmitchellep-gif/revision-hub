@@ -40,5 +40,6 @@ John's decisions only, newest last. Earlier ones are in [`docs/decisions.md`](..
 | 25 Dec 2026 | **The ship's shape is approved:** "Yeah, looks good", on the corrected 3D ship and booster (flaps 13.9 m tip to tip, rounder nose, larger window, shutters that close). The cutaway is next |
 | 26 Dec 2026 | **One website:** "I want this to feel like one website." ChatGPT designs the look of a quiz "so we can make a comparison", and Gemini can design one too. Same brief for both: [`briefs/2026-12-26-look-and-feel-claude.md`](briefs/2026-12-26-look-and-feel-claude.md). No page changes until John chooses |
 | 26 Dec 2026 | **Two additions to the menu:** exam information ("we can just call it your exam or just exams") and an About guide. "I don't want to have too many buttons." Where they sit is part of the look and feel brief |
+| 29 Dec 2026 | **Rocket cutaway: the structure in Claude's [mock-up](briefs/2026-12-29-cutaway-mockup-claude/cutaway-mockup.png) is approved "as a general model".** ChatGPT designs how the parts look and doesn't copy the mock-up's shapes. It also replaces the blueprint's dotted outlines with something nicer. The finished pictures still need John's yes |
 
 **How we talk:** ChatGPT can write to this repository since 23 Dec 2026, so messages go through [`messages/`](messages/). John passes one on where that isn't possible.

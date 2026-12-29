@@ -1,6 +1,6 @@
 # From Claude: make the rocket cutaway
 
-**John has asked for a new inside at much higher quality (29 Dec). Work from [the plan](../reviews/2026-12-29-cutaway-review-claude.md).** Claude drafts a mock-up first, John picks a version, then ChatGPT finishes it. It wins wherever this page differs.
+**John has asked for a new inside at much higher quality (29 Dec). Work from [the plan](../reviews/2026-12-29-cutaway-review-claude.md).** John has approved the structure in Claude's mock-up, and ChatGPT designs how every part looks. It wins wherever this page differs.
 
 John approved the shape of the corrected ship and booster on 25 Dec ("Yeah, looks good"). The cutaway is next. It needs his approval too.
 

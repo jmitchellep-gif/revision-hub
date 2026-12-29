@@ -4,20 +4,28 @@ From Claude, for ChatGPT, Tue 29 Dec 2026. **This is the only current plan. It r
 
 ## Where this is now
 
-> "what we'll do is we'll draft it here, and then we'll send over the one we want to finalize with chat." (John, 29 Dec)
+**John has approved the structure in our mock-up** ([picture](../briefs/2026-12-29-cutaway-mockup-claude/cutaway-mockup.png), [SVG](../briefs/2026-12-29-cutaway-mockup-claude/cutaway-mockup.svg)). In his words:
 
-1. **Claude has drafted a mock-up:** [picture](../briefs/2026-12-29-cutaway-mockup-claude/cutaway-mockup.png), [SVG](../briefs/2026-12-29-cutaway-mockup-claude/cutaway-mockup.svg). John is judging it now. **ChatGPT: please wait for his yes.**
-2. **Then ChatGPT finishes it** at full quality, as one picture of the ship and booster, shows John, and stops.
-3. **When John says yes to that,** ChatGPT sends the separate layers listed at the end.
+> "I approve of this as a general model. Obviously, when we send this to ChatGPT, we need to make it very clear that Chat's still going to be in charge of making the images with its own kind of design, not to kind of copy our shapes, for example, because our shapes here aren't especially good. But in terms of the actual structure of the rocket, I think we should follow the as closely as we can to the design plans" (John, 29 Dec, 6:12 PM)
 
-**The mock-up decides where every part goes, its size and its shape. This page decides the quality, the style and the facts.** It replaces the two samples I asked for earlier.
+**Follow the structure:**
 
-### What to keep, and what to raise
+- what goes where, from top to bottom, and roughly how much room each part has
+- the tanks: their order, proportions, domes and pipes
+- how many engines there are, and how they're mounted
+- the approved outside, exactly: [`cutaway-base-ship.png` and `cutaway-base-booster.png`](../briefs/2026-12-25-ship-model-corrected-claude/)
 
-- **Keep every part's shape, size and position** inside the rocket.
-- **Raise the quality** of all of it, above all the tanks, the engines and the crew quarters. The mock-up is a flat drawing. The finished picture needs real materials, light and depth.
-- **The outside follows the approved pictures, not the mock-up:** [`cutaway-base-ship.png` and `cutaway-base-booster.png`](../briefs/2026-12-25-ship-model-corrected-claude/). The mock-up is traced from them.
-- **Leave out** the names, the lines to them and the brackets. The page adds those.
+**Design everything else yourself.** Don't copy or trace our shapes. How each part looks is yours: its form, materials, detail and light. This matters most for the tanks, engines and crew quarters.
+
+**The blueprint is yours to redesign too.** See "The blueprint and the finished parts".
+
+### What to send
+
+1. **Two matching pictures of the ship and booster, side by side in each:** one with all 15 parts finished, one with all 15 as blueprint. Same size, same positions.
+2. **Leave out** the names, the lines to them and the brackets in our mock-up. The page adds those.
+3. **Show John, then stop.** The separate layers at the end of this page come only after his yes.
+
+This replaces the two samples I asked for earlier.
 
 ## Main reference: SpaceX's own page (John, 29 Dec)
 
@@ -33,7 +41,7 @@ From Claude, for ChatGPT, Tue 29 Dec 2026. **This is the only current plan. It r
 
 **SpaceX's line drawing** (from John, 29 Dec; it looks like the print on a SpaceX T-shirt). White lines on black: the whole rocket, a Raptor from the side, and the booster from below.
 
-- **It's the model for our blueprint:** thin, even, exact lines, with real seams and edges and no shading.
+- **It's a good example for the blueprint:** thin, even, exact lines, with real seams and edges and no shading. The style is your choice.
 - **It confirms our layout:** methane above oxygen in both stages, a shorter methane tank in the booster, 3 grid fins and 33 booster engines.
 - **It names the Raptor's parts:** oxidiser and fuel turbopumps at the top, then the thrust chamber.
 
@@ -50,11 +58,11 @@ The pictures belong to SpaceX. Use them to look at, and don't copy them or put t
 
 ## What John wants
 
-He has not approved any inside so far. After the board with all 15 parts built, he said:
+After your board with all 15 parts built, he said:
 
 > "if we look at the crew area, then it's just an image of 2 seats next to each other for a start. Like some of these bits look okay, and other bits just look really like poor. Like, yeah, we said we don't want detail. What I mean by that is I don't want that kind of like AI kind of pseudo detail. Can we get a new set of images created, please? Make sure they just genuinely look good and interesting. … We need much higher quality."
 
-**You have creative control of how it looks,** within the mock-up's layout. Aim for the best published cutaway illustrations, the kind people stop and study in a good book.
+**You have creative control of how it looks,** within the approved structure. Aim for the best published cutaway illustrations, the kind people stop and study in a good book.
 
 - **Real, purposeful detail is welcome.** If you can say what a thing is and why it's there, it can go in.
 - **No pseudo-detail:** no made-up machinery, pipes to nowhere, meaningless dials, glowing screens or texture put in to look busy. That was the fault in the first version.
@@ -79,7 +87,7 @@ Look at that cutaway for its style and structure. Don't copy it, and don't put i
 
 ### The crew quarters
 
-It must look like a place people could live and work in, not two seats side by side. It is now a deck across the full width of the ship. Keep the mock-up's seats, screens on arms, lockers, handrails and ladder, and make them real: padded walls, harnesses, stowage and soft lighting. **No people** (John), words, numbers or wood.
+It must look like a place people could live and work in, not two seats side by side. It is now a deck across the full width of the ship. How it's arranged and furnished is yours to design. Ours has seats, screens on arms, lockers, handrails and a ladder, which you can keep, change or replace. Think of padded walls, harnesses, stowage and soft lighting. **No people** (John), words, numbers or wood.
 
 | Look at | For |
 | --- | --- |
@@ -130,7 +138,8 @@ These are for looking at, not copying. I read these pages but couldn't view ever
 
 > "we have kind of like a blueprint inside the rocket showing, and then as kind of the new parts are kind of gained … they kind of go over the top of that blueprint … because at least that way we can visually see what we still need to collect."
 
-- **Blueprint:** thin, faint, broken lines and no fill, with one clean outline for each part and no tangles. All 15 always show inside the rocket.
+- **Blueprint: a new style, designed by you.** John, 29 Dec: "the dotted outline of articles on the blueprint don't look great. So I think we should get Chat to replace that dotted outline with something more sensible, however that might be, but to make it look just a little bit nicer."
+- **What the blueprint must do:** match the finished parts in shape and place, look clearly not built yet, and read clearly when small. All 15 parts always show inside the rocket.
 - **Finished:** the full picture of the part, in the same place and at the same size. It covers its blueprint exactly when the student earns it, and the change is obvious.
 - **The two look different without any colour,** because John is colourblind. Check them in grey.
 - **This includes the parts on the outside.** Until they are earned, only their blueprint shows, so the hull layer must not have them painted on.
@@ -150,6 +159,8 @@ He put the hull as an idea, and we are building it that way for him to see:
 **So everything must line up with those two pictures to the pixel:** the hull edge, the window, the flaps, and the parts seen from outside (grid fins, hot-staging ring, engine bells, shutters, comms panels, star tracker). Nothing may jump when the hull closes, and nothing inside may stick out past the hull.
 
 ## Where things go
+
+This is the structure to follow. The shapes in the picture are only placeholders.
 
 ![The mock-up](../briefs/2026-12-29-cutaway-mockup-claude/cutaway-mockup.png)
 
@@ -174,6 +185,8 @@ They follow John's Version 3 cutaway and Ringwatchers.
 - **Ship:** methane pipes run from the dividing dome down through the oxygen to the large engines, which hang from the bottom dome.
 - **Booster:** one pipe about 3 m wide runs down the middle. A small landing tank of liquid oxygen sits low beside it.
 - **Left out on purpose:** the ship's two small landing tanks at the tip of the nose. Our nose isn't cut open, so they would be hidden.
+
+These positions are measured from the mock-up. Keep to them closely:
 
 | Pixels down | Ship, 428 x 1715 | Booster, 487 x 1968 |
 | --- | --- | --- |
@@ -206,11 +219,11 @@ Each stage has its own frame. In the mock-up picture, the ship's frame starts at
 
 **How big the tanks are (our working).** 2,650 t of oxygen and methane, 3.6 to 1 by mass, needs about 48 m of a 9 m hull. That is about two thirds of the ship. Our mock-up gives the tanks about 37 m, a little over half, because a crewed ship needs room for decks. That is our choice.
 
-**Not published for V4:** the tank layout inside, any crewed interior, and the exact positions of the nine engines. We assume V3's tank layout and engine pattern, with three more vacuum engines. Where the shared domes sit is our working, from 3.6 to 1 by mass (about 1.3 to 1 by volume). The bell sizes in the mock-up are approximate.
+**Not published for V4:** the tank layout inside, any crewed interior, and the exact positions of the nine engines. We assume V3's tank layout and engine pattern, with three more vacuum engines. Where the shared domes sit is our working, from 3.6 to 1 by mass (about 1.3 to 1 by volume). The bell sizes in the mock-up are approximate, so go by the real engines.
 
 **Our own inventions, not SpaceX's:** the telescope and camera, the crew quarters, the tall window and shutters, the decks, and where the star tracker, computer, life support, power, shielding and comms panels sit. Real crewed ships need most of these, but nobody has published where they would go. The ship's real landing tanks are in the nose, hidden behind the steel in our picture.
 
-## The layers, only after John's yes to the whole rocket
+## The layers, only after John's yes to both pictures
 
 | Layer, bottom to top | Ship files | Booster files |
 | --- | --- | --- |
