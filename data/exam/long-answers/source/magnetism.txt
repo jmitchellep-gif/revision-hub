@@ -3,6 +3,8 @@
 The transformer question (6.2) is the finished example, in its own file.
 
 ## 6.1 | 1P-2506-Q5 | June 2025, Paper 1P, Question 5 | The motor effect | The motor effect
+SITE> star=S48 topic=6 fig=IG-PH-1P-2506/Q5-fig1 order=CBA
+ALT> A coil between the poles of two magnets. The ends of the coil connect to a split-ring commutator, which touches two brushes. Arrows show direct current going into one brush and out of the other.
 Q> The diagram shows a simple direct current (d.c.) electric motor.
 Q>
 Q> *(Diagram: a coil between the poles of two magnets. The ends of the coil connect to a split-ring commutator, which touches two brushes. The brushes are connected to a d.c. supply.)*
@@ -17,6 +19,11 @@ CAPS> total=6
 5. split ring/commutator reverses the direction of the current (in the coil) (allow idea of swapping negative and positive charges / terminals)
 6. (which) reverses the direction of the force on (each side of) the coil
 7. current/force is reversed every half turn (when coil is vertical)
+WALK> 2 | report: Some students mixed up the motor with electromagnetic induction and wrote about cutting field lines. That is how a generator works.
+WALK> 3 | one: The magnetic field of the coil interacts with the field of the magnets, which produces a force on the coil. | for: 1, 2 and 3
+WALK> 4 | no: The brushes help the coil to turn. | yes: The brushes keep the coil connected to the supply while it turns. | why: “Help” doesn’t say how. Without the brushes, the circuit would be broken or the wires would twist.
+WALK> 5 | report: Some students said that the current changes, and not that it is reversed. A current that gets bigger has changed too, but it hasn’t reversed.
+WALK> 6 | no: The commutator keeps the coil turning the same way. | yes: The commutator reverses the current, so the force on each side of the coil reverses too. | why: The first one is the result. The marks are for how it happens.
 ER> Many said that the current "changes" and not that it is reversed. Some explained a generator and not a motor.
 @ A 1 | This explains a generator. In a motor, a current goes in and a force comes out.
 - {x1:The power supply gives the coil a direct current.}
@@ -54,6 +61,8 @@ PERFECT>
 - This reverses the direction of the force on each side of the coil, so the coil keeps turning the same way. (6)
 
 ## 6.3 | 1P-2111-Q7 | November 2021, Paper 1P, Question 7 | The motor effect | The motor effect
+SITE> star=S48 topic=6 fig=IG-PH-1P-2111/Q7-fig1 order=ACB
+ALT> A coil of wire on a paper tube. The tube fits over the middle pole of a magnet, which is a south pole, with north poles above and below it. The tube is attached to the loudspeaker cone. The coil is connected to an a.c. power supply.
 Q> The diagram shows the construction of a simple loudspeaker.
 Q>
 Q> *(Diagram: a coil of wire on a paper tube, between the poles of a magnet. The tube is attached to the loudspeaker cone. The coil is connected to an a.c. power supply.)*
@@ -72,6 +81,11 @@ CAPS> total=5
 5. direction of the force changes
 6. cone/coil/wire vibrates (allow cone moves in and out / backwards and forwards)
 7. air particles (next to the cone) are made to vibrate
+WALK> 2 | no: The current in the coil is alternating. | yes: The current keeps changing direction, so its magnetic field keeps changing direction too. | why: The question tells you that the current is alternating. Say what that does to the field.
+WALK> 3 | report: Some students mixed this up with electromagnetic induction. Here the current comes first and causes the movement.
+WALK> 4 | one: The current gives the coil a magnetic field, which interacts with the magnet’s field and produces a force on the coil. | for: 1, 3 and 4
+WALK> 6 | one: The force keeps changing direction, so the cone moves backwards and forwards. | for: 5 and 6
+WALK> 7 | no: The cone vibrates and makes a sound. | yes: The cone vibrates and makes the air next to it vibrate. | why: The first one scores point 6. The sound wave is the vibrating air, so the air has to be in your answer.
 ER> Most got some marks but missed steps. Some explained electromagnetic induction and not the motor effect.
 @ A 3 | The start is excellent. Then it jumps to the sound and misses the cone and the air.
 - {1:The current in the coil produces a magnetic field.}
@@ -102,10 +116,11 @@ PERFECT>
 - The cone makes the air particles next to it vibrate, which produces a sound wave. (7)
 
 ## 6.4 | 2P-2506-Q7b | June 2025, Paper 2P, Question 7(b) | Transformers | Transformers
+SITE> star=S79 topic=6 order=BAC
 Q> Explain how transformers are used in the efficient, large-scale transmission of electrical energy.
 Q>
 Q> You may draw a diagram to help your answer.
-RULE> Any five from these seven.
+RULE> Any five from these seven. Allow ideas shown in a diagram.
 CAPS> total=5
 1. step-up transformer used before transmission
 2. voltage is increased before transmission
@@ -114,6 +129,10 @@ CAPS> total=5
 5. less energy wasted
 6. step-down transformer used after transmission
 7. voltage is decreased after transmission **for safety** (allow larger current required for some household devices)
+WALK> 3 | one: Before transmission, a step-up transformer increases the voltage, which makes the current in the cables smaller. | for: 1, 2 and 3
+WALK> 4 | no: Less energy is wasted in the cables. | yes: There is less heating in the cables. | why: The first one is true, but it scores point 5, not this one.
+WALK> 5 | report: Very many students knew where each transformer is used. Some missed full marks because they left out the heating, the energy loss or the safety.
+WALK> 7 | no: The voltage is decreased before the electricity reaches homes. | yes: The voltage is decreased before the electricity reaches homes, so that it is safer. | why: The very high voltage in the power lines would be dangerous in a home.
 ER> To get full marks, some still needed the heating, the energy loss, or the reason for stepping the voltage down.
 @ A 5 | Five short bullets and five marks, because each one is the next step.
 - {1:A step-up transformer is used at the power station, before transmission.}

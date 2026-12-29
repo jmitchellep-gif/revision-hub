@@ -43,7 +43,7 @@ Relating to radiation
 8. (outer) shiny surface is poor emitter of infrared / radiation
 9. energy transfer by radiation reduced/stopped
 
-**What the examiners said:** Some said that a vacuum has "no medium" or "stops air". The answer needed was that it has no particles. Many ignored radiation.
+**What the examiners said:** Some said that a vacuum has "no medium" or "stops air". The answer needed was that it has no particles. Some ignored radiation.
 
 ### Answer A: 6 out of 6
 
@@ -142,7 +142,7 @@ Any six from these eight.
 
 Points 1 to 3 can also be scored as: elastic energy converted to kinetic (on the way up), elastic energy converted to gravitational (on the way up), kinetic energy converted to gravitational (after the midway point).
 
-**What the examiners said:** Many got the first three points, then didn't say what happens over time.
+**What the examiners said:** The first three points were within everyone's reach. The later ones needed what happens over time.
 
 ### Answer A: 5 out of 6
 

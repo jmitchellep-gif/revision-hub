@@ -472,7 +472,7 @@ In relation to the person at the side of the road (max. 5)
 9. speed of sound remains constant
 10. relevant mention of v = f × λ (must link to a previous point, not merely quoting the formula)
 
-**What the examiners said:** Many never mentioned the driver, although the question asks for it. Many didn't say that the speed of sound stays constant.
+**What the examiners said:** Marks were lost for leaving out the driver, although the question asks for it. Fewer students remembered v = f × λ and that the speed of sound stays constant.
 
 ### The answers
 
@@ -689,7 +689,7 @@ Relating to radiation
 8. (outer) shiny surface is poor emitter of infrared / radiation
 9. energy transfer by radiation reduced/stopped
 
-**What the examiners said:** Some said that a vacuum has "no medium" or "stops air". The answer needed was that it has no particles. Many ignored radiation.
+**What the examiners said:** Some said that a vacuum has "no medium" or "stops air". The answer needed was that it has no particles. Some ignored radiation.
 
 ### The answers
 
@@ -747,7 +747,7 @@ Any six from these eight.
 
 Points 1 to 3 can also be scored as: elastic energy converted to kinetic (on the way up), elastic energy converted to gravitational (on the way up), kinetic energy converted to gravitational (after the midway point).
 
-**What the examiners said:** Many got the first three points, then didn't say what happens over time.
+**What the examiners said:** The first three points were within everyone's reach. The later ones needed what happens over time.
 
 ### The answers
 
@@ -904,7 +904,7 @@ Any five from 1 to 10, plus one from 11 and 12.
 1. idea of mass of water = [mass of water and cup] − [mass of cup] (accept zeroing balance with cup present)
 2. mass found on balance (condone "weighing scales" or "scales", reject "scale")
 3. time measured on timer/stopwatch/stopclock (accept idea of a fixed amount of time)
-4. idea of finding temperature change, e.g. final temp − initial temp
+4. idea of finding temperature change, e.g. final temp − initial temp (accept idea of a defined temperature change, i.e. stop heating after a temp change of 20 degrees)
 5. energy supplied = voltmeter reading × ammeter reading × time (accept E = VIt, accept use of joulemeter)
 6. **whole experiment** repeated and averaged, i.e. get several values of c
 7. water stirred (throughout)
@@ -1212,7 +1212,7 @@ June 2025, Paper 2P, Question 7(b). 5 marks. Physics only.
 
 ### The mark scheme
 
-Any five from these seven.
+Any five from these seven. Allow ideas shown in a diagram.
 
 1. step-up transformer used before transmission
 2. voltage is increased before transmission

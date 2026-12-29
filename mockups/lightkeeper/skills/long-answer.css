@@ -42,7 +42,7 @@ main :is(.q,.ans,.nt1) :is(ul,ol),.best{padding-left:24px}main textarea{flex:1;w
 .cmp,.miss{list-style:none;padding:0;display:grid}.nn{font:800 calc(18px*var(--k))/1.3 var(--font-head)}
 /* laid out like Pearson's own (as on topic/mark-schemes.html): grey head, plain print, no lines between points. Our numbers, tick boxes and the yellow buttons that open a note sit outside the border */
 .sch .two{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
-.ms{--m:calc(28px*var(--k));--nt:calc(200px*var(--k));--mk:calc(70px*var(--k));--g:calc(44px*var(--k));font:400 calc(17px*var(--k))/1.35 "Trebuchet MS","Fira Sans",Arial,sans-serif;position:relative}.ms.tk{--m:calc(76px*var(--k))}
+.ms{--m:calc(28px*var(--k));--nt:calc(200px*var(--k));--mk:calc(70px*var(--k));--g:calc(44px*var(--k));font:400 calc(17px*var(--k))/1.35 "Trebuchet MS","Fira Sans",Arial,sans-serif;position:relative}.ms.tk{--m:calc(76px*var(--k))}.ms.few{--nt:calc(90px*var(--k))}
 .ms ol{list-style:none;padding:0;margin:0}.ms :is(.mh,.ru){display:grid;grid-template-columns:var(--m) minmax(0,1fr) var(--nt) var(--mk) var(--g)}
 .mh span,.ru span{border:solid var(--lt-ink);border-width:0 0 0 1.5px;padding:5px 10px}.mh span{background:var(--ms-head);border-width:1.5px 0 1.5px 1.5px;font-weight:700;text-align:center}:is(.mh,.ru) span:last-child{border-right-width:1.5px;text-align:center}
 .mp{display:grid;grid-template-columns:var(--m) minmax(0,1fr) var(--g)}.mg{display:flex;align-items:center;gap:calc(8px*var(--k))}.mg .nn{width:calc(20px*var(--k))}
@@ -101,13 +101,13 @@ ins{text-decoration:underline 2px var(--lt-main);text-underline-offset:4px;backg
 @media(max-width:800px){main .hd .stop{position:fixed;top:4px;right:10px;z-index:60;min-height:40px;background:var(--lt-white)}.top .crumb{max-width:calc(100vw - 210px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.begin .hd{display:block;min-height:0}}
 @media(max-width:800px){.top .crumb a{display:inline-block;max-width:calc(100vw - 210px);overflow:hidden;text-overflow:ellipsis;vertical-align:middle}}
 @media(min-width:801px) and (max-width:1399px){.write .ph{flex-wrap:nowrap}.write .ph h2{font-size:20px}.write .ph .clr,.write .seg.w button{font-size:16px;padding:0 8px;white-space:nowrap}}
-@media(max-width:800px){.sch .two{grid-template-columns:minmax(0,1fr)}.sch #right{padding:16px 6px}.sch .ph{padding:0 6px 0 10px}.ms{--m:24px;--nt:110px;--g:40px;font-size:16px}.ms.tk{--m:46px}.mg .nn{width:20px;font-size:17px}.tk .mg{flex-direction:column;justify-content:center;gap:1px;padding:4px 4px 4px 0}.tk .mg .nn{width:auto}.ms .tick{width:40px;height:40px}:is(.mh,.ru) span,.ln span{padding-left:7px;padding-right:5px}
+@media(max-width:800px){.sch .two{grid-template-columns:minmax(0,1fr)}.sch #right{padding:16px 6px}.sch .ph{padding:0 6px 0 10px}.ms{--m:24px;--nt:110px;--g:40px;font-size:16px}.ms.tk{--m:46px}.ms.few{--nt:64px}.mg .nn{width:20px;font-size:17px}.tk .mg{flex-direction:column;justify-content:center;gap:1px;padding:4px 4px 4px 0}.tk .mg .nn{width:auto}.ms .tick{width:40px;height:40px}:is(.mh,.ru) span,.ln span{padding-left:7px;padding-right:5px}
  /* no Marks column on a phone: the total is under the scheme, as on mark-schemes.html */
  .ms :is(.mh,.ru){grid-template-columns:var(--m) minmax(0,1fr) var(--nt) var(--g)}.ln{grid-template-columns:minmax(0,1fr) var(--nt) var(--g)}.ms :is(.mh,.ru,.ln) span:nth-of-type(3){display:none}.ms :is(.mh,.ru,.ln) span:nth-of-type(2){border-right-width:1.5px}.tot{display:block;text-align:right;padding-right:44px;font:400 16px/1.4 "Trebuchet MS","Fira Sans",Arial,sans-serif}
  .cv{width:34px;height:34px}.say{scroll-margin-bottom:96px;grid-column:2/-1;margin-right:40px;padding:8px 6px 12px 10px}.nb{padding:10px 12px 12px;margin-right:-42px;font-size:17px}.nb dl div{grid-template-columns:minmax(0,1fr);gap:0}}
 /* the list: topics in two columns, each question one line */
 .list{max-width:calc(1360px*var(--k));margin:0 auto;padding:22px 24px 40px;display:grid;gap:16px}.list h1{font:800 calc(30px*var(--k))/1.2 var(--font-head)}
-.tps{columns:2;column-gap:18px}.tp{break-inside:avoid;background:var(--lt-card);border-radius:var(--r);box-shadow:var(--lt-shadow);padding:14px 10px 8px;margin-bottom:18px}.tp h2{padding:0 12px 6px}.tp ul{list-style:none;padding:0}
+.tps{columns:3 340px;column-gap:18px}.tp{break-inside:avoid;background:var(--lt-card);border-radius:var(--r);box-shadow:var(--lt-shadow);padding:14px 10px 8px;margin-bottom:18px}.tp h2{padding:0 12px 6px}.tp ul{list-style:none;padding:0}
 .tp a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:9px 12px;border-top:1px solid var(--lt-line);color:var(--lt-ink);text-decoration:none;min-height:48px;align-content:center;line-height:1.35}.tp a b{font-weight:700}.mk{text-align:right;white-space:nowrap}
 .kn{color:var(--lt-soft);font-size:calc(17px*var(--k))}.ls{display:flex;gap:5px;align-items:center;justify-content:flex-end;font-weight:700;font-size:calc(17px*var(--k))}.hd2 span:nth-of-type(1){font-style:italic}
 @media(hover:hover){.tp a:hover{background:var(--lt-select);border-radius:10px}}.tp a:focus-visible{outline:3px solid var(--lt-main);outline-offset:-2px;border-radius:10px}
@@ -118,3 +118,8 @@ html.fr-skills>body.la>.top{padding:8px 24px 0;height:56px}html.fr-skills body.l
 html.fr-skills .la :is(.run,.one){height:calc(100dvh - 56px)}
 @media(max-width:800px){html.fr-skills>body.la>.top{position:sticky;top:0;z-index:5;padding:8px 12px 0;background:var(--lt-page)!important}html.fr-skills .la .top .crumb{max-width:calc(100vw - 120px)}html.fr-skills .la .top .crumb a{max-width:100%}html.fr-skills .la main .hd .stop{top:10px;border-color:var(--lt-edge)}html.fr-skills .la .tabs{top:62px;box-shadow:0 0 0 8px var(--lt-page)}html.fr-skills .la :is(.run,.one){height:auto;min-height:calc(100dvh - 56px)}}
 @media(min-width:801px){html.fr-skills>body.la.inq>.top{display:none}html.fr-skills .la.inq :is(.run,.one){height:100dvh}}
+/* a long title keeps to two lines beside the steps */
+@media(min-width:801px){.hd.lgn h1{font-size:calc(21px*var(--k))}}
+@media(max-width:800px){.ms:not(.few){--nt:128px}.ms span{overflow-wrap:break-word}.nt1{overflow-x:auto}.nt1 table :is(th,td){padding:4px 5px;font-size:16px;line-height:1.3}}
+.ms .ln span:nth-of-type(3){text-align:center}
+@media(max-width:800px){.eq{overflow-x:auto}.eq *{white-space:normal!important}}

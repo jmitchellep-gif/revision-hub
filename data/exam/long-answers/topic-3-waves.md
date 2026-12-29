@@ -43,7 +43,7 @@ In relation to the person at the side of the road (max. 5)
 9. speed of sound remains constant
 10. relevant mention of v = f × λ (must link to a previous point, not merely quoting the formula)
 
-**What the examiners said:** Many never mentioned the driver, although the question asks for it. Many didn't say that the speed of sound stays constant.
+**What the examiners said:** Marks were lost for leaving out the driver, although the question asks for it. Fewer students remembered v = f × λ and that the speed of sound stays constant.
 
 ### Answer A: 3 out of 6
 
