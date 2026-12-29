@@ -168,15 +168,15 @@ Any five from these seven.
 
 **Answer A**
 
-When the ball is dropped, its weight pulls it down. At the start there is hardly any air resistance, because the ball isn't moving very fast yet. As it falls it hits more and more air, so the air resistance gets bigger. A table tennis ball is very light, so the air resistance has a big effect on it. This makes the ball slow down as it falls. The air keeps on slowing it down more and more until it reaches the ground, so its speed has to be less than 16 m/s. If there was no air then nothing would slow it down and it would reach 16 m/s.
+When the ball is dropped, its weight pulls it down. At the start there is hardly any air resistance, because the ball isn't moving very fast yet. As it falls it hits more and more air, so the air resistance increases. A table tennis ball is very light, so the air resistance has a big effect on it. This makes the ball slow down as it falls. The air keeps on slowing it down more and more until it reaches the ground, so its speed has to be less than 16 m/s. If there was no air then nothing would slow it down and it would reach 16 m/s.
 
 **Answer B**
 
 - The ball has gravity.
 - It accelerates towards the ground.
 - As it speeds up, the air resistance on it increases.
-- This means that the resultant force on the ball gets smaller.
-- So the acceleration gets smaller too.
+- This means that the resultant force on the ball decreases.
+- So the acceleration decreases too.
 - It isn't speeding up as quickly, so it reaches the ground at less than 16 m/s.
 
 **Answer C**
@@ -222,7 +222,7 @@ Any five from these seven.
 
 **Answer A**
 
-The thinking distance increases as the initial speed increases. The line is straight and starts at the origin, so the thinking distance is directly proportional to the initial speed. For example, at 10 m/s it is 5 m and at 20 m/s it is 10 m, so when the speed doubles, the thinking distance doubles. This happens because the driver's reaction time stays the same, so the car travels further in that time if it is going faster. The braking distance goes up as well.
+The thinking distance increases as the initial speed increases. The line is straight and starts at the origin, so the thinking distance is directly proportional to the initial speed. For example, at 10 m/s it is 5 m and at 20 m/s it is 10 m, so when the speed doubles, the thinking distance doubles. This happens because the driver's reaction time stays the same, so the car travels further in that time if it is going faster. The braking distance increases as well.
 
 **Answer B**
 
@@ -234,7 +234,7 @@ The thinking distance increases as the initial speed increases. The line is stra
 
 **Answer C**
 
-- Both distances go up as the speed goes up.
+- Both distances increase as the speed increases.
 - The solid line is the thinking distance and the dashed line is the braking distance.
 - You can see this clearly on the graph.
 - This is why it is more dangerous to drive fast.
@@ -270,7 +270,7 @@ Battery
 4. (circuit) resistance is reduced (allow (total) resistance = 197 Ω, allow current through battery is sum of 2 currents)
 5. (therefore) current through battery increases (allow (new) current = 0.0294 A)
 
-**What the examiners said:** One of the hardest questions on its paper. Some thought that another resistor in parallel makes the total resistance go up.
+**What the examiners said:** One of the hardest questions on its paper. Some thought that another resistor in parallel increases the total resistance.
 
 ### The answers
 
@@ -284,15 +284,15 @@ Battery
 Battery:
 - The current in the battery increases.
 - This is because the battery has to work harder.
-- It is a bigger current than before the switch was closed.
+- It is a larger current than before the switch was closed.
 
 **Answer B**
 
-Closing the switch connects the 200 Ω resistor in parallel with the 13 kΩ resistor. The voltage across the 13 kΩ resistor stays at 5.8 V, because it is still connected straight across the battery. Its resistance hasn't changed either, so the current in it stays the same. For the battery, the total voltage is still 5.8 V, but there is now an extra path for the current. This means that the total resistance of the circuit is less than before. With the same voltage and a smaller resistance, the current in the battery increases. It is now equal to the two resistor currents added together.
+Closing the switch connects the 200 Ω resistor in parallel with the 13 kΩ resistor. The voltage across the 13 kΩ resistor stays at 5.8 V, because it is still connected straight across the battery. Its resistance hasn't changed either, so the current in it stays the same. For the battery, the total voltage is still 5.8 V, but there is now an extra path for the current. This means that the total resistance of the circuit decreases. The voltage stays the same and the resistance decreases, so the current in the battery increases. It is now equal to the two resistor currents added together.
 
 **Answer C**
 
-When the switch is closed there are two resistors in the circuit instead of one. More resistors always means more resistance, so the resistance of the circuit goes up. This makes it harder for the charge to flow, so the current in the battery decreases. The voltage across the 13 kΩ resistor doesn't change, because the resistors are in parallel, but its current goes down too because there is less current to go round.
+When the switch is closed there are two resistors in the circuit instead of one. More resistors always means more resistance, so the resistance of the circuit increases. This makes it harder for the charge to flow, so the current in the battery decreases. The voltage across the 13 kΩ resistor doesn't change, because the resistors are in parallel, but its current decreases too because there is less current to go round.
 
 ## 2.2 Voltage across an LDR
 
@@ -330,14 +330,14 @@ Pearson also gives a second way to the same four marks: (1) the resistance of th
 
 **Answer B**
 
-- When the light gets brighter, the LDR's resistance goes down.
-- This makes the total resistance of the circuit lower, so the current goes up.
-- This means that the voltage across the resistor goes up.
-- The total voltage from the battery doesn't change, so there is less voltage left for the LDR.
+- When the light gets brighter, the LDR's resistance decreases.
+- The total resistance of the circuit decreases, so the current increases.
+- This means that the voltage across the resistor increases.
+- The total voltage from the battery doesn't change, so the voltage across the LDR decreases.
 
 **Answer C**
 
-When the brightness increases, the resistance of the LDR decreases. This is because light gives more electrons the energy to move. The circuit is a series circuit, and the current is the same everywhere in a series circuit, so the current doesn't change when the light gets brighter. V = I × R, so the voltage across the LDR goes down.
+When the brightness increases, the resistance of the LDR decreases. This is because light gives more electrons the energy to move. The circuit is a series circuit, and the current is the same everywhere in a series circuit, so the current doesn't change when the light gets brighter. V = I × R, so the voltage across the LDR decreases.
 
 ## 2.3 Current and voltage for a lamp
 
@@ -376,7 +376,7 @@ A lamp has a thin metal filament inside it that gets hot and gives out light whe
 - Set the power supply to 1 V.
 - Write down the readings on the ammeter and the voltmeter.
 - Let the lamp cool down.
-- Turn the voltage up by 1 V and take the next pair of readings.
+- Increase the voltage by 1 V and take the next pair of readings.
 - Keep going until you get to 6 V.
 - Plot a graph with voltage on the x-axis and current on the y-axis.
 
@@ -697,7 +697,7 @@ Relating to radiation
 
 - The plastic lid is a poor conductor.
 - There are no particles in the vacuum, so there is no conduction through the sides.
-- The lid traps air above the drink, so there is less convection.
+- The lid traps air above the drink, so convection decreases.
 - The shiny inner surface is a poor absorber of infrared radiation.
 - The shiny outer surface is a poor emitter of infrared radiation.
 
@@ -820,7 +820,7 @@ The candle heats the air above it. The particles expand and the smoke becomes le
 
 **Answer C**
 
-The candle heats the air above it, so the air expands and becomes less dense. The hot air rises through tube B. Cool air is drawn in through tube A to replace it, and this carries the smoke down with it. This keeps repeating while the candle is burning.
+The candle heats the air above it, so the air expands and its density decreases. The hot air rises through tube B. Cool air is drawn in through tube A to replace it, and this carries the smoke down with it. This keeps repeating while the candle is burning.
 
 ## 4.4 Infrared and the two bottles
 
@@ -879,7 +879,7 @@ Any six from these eight.
 
 **Answer C**
 
-Fill the black bottle with water and put it 20 cm in front of the infrared heater. Measure the temperature of the water at the start. Switch the heater on for 10 minutes, and then measure the temperature of the water again. If it has gone up, this shows that the black bottle has absorbed infrared radiation. Do this three times and work out the mean. The heater gets very hot, so keep your hands away from it or you could get burned.
+Fill the black bottle with water and put it 20 cm in front of the infrared heater. Measure the temperature of the water at the start. Switch the heater on for 10 minutes, and then measure the temperature of the water again. If it has increased, this shows that the black bottle has absorbed infrared radiation. Do this three times and work out the mean. The heater gets very hot, so keep your hands away from it or you could get burned.
 
 # 5 Solids, liquids and gases
 
@@ -1054,7 +1054,7 @@ The pressure outside the flask is greater than the pressure inside it. This give
 
 **Answer C**
 
-The air in the flask cools, so its pressure decreases. The pressure outside is now greater than the pressure inside, so there is a resultant force that pushes the egg down. As the egg moves in, the air in the flask is squashed into a smaller volume, so its pressure increases. The egg stops when the resultant force on it is zero.
+The air in the flask cools, so its pressure decreases. The pressure outside is now greater than the pressure inside, so there is a resultant force that pushes the egg down. As the egg moves in, the volume of the air in the flask decreases, so its pressure increases. The egg stops when the resultant force on it is zero.
 
 ## 5.4 Molecules in water and steam
 
@@ -1194,7 +1194,7 @@ Any five from these seven.
 
 **Answer B**
 
-Loudspeakers are used in phones, televisions and headphones, and without them we couldn't listen to music. The sound starts off as an electrical signal, which goes along the wires to the coil. The coil turns into an electromagnet when there is a current in it. If you turn the volume up then the current is bigger, so the sound is louder. High notes have a higher frequency than low notes. The cone moves backwards and forwards and this makes the music that you hear. The cone is made of paper so that it is light. If there wasn't a magnet, there wouldn't be any sound.
+Loudspeakers are used in phones, televisions and headphones, and without them we couldn't listen to music. The sound starts off as an electrical signal, which goes along the wires to the coil. The coil turns into an electromagnet when there is a current in it. If you turn the volume up then the current increases, so the sound is louder. High notes have a higher frequency than low notes. The cone moves backwards and forwards and this makes the music that you hear. The cone is made of paper so that it is light. If there wasn't a magnet, there wouldn't be any sound.
 
 **Answer C**
 
@@ -1230,7 +1230,7 @@ Any five from these seven. Allow ideas shown in a diagram.
 
 - A step-up transformer is used at the power station, before transmission.
 - It increases the voltage.
-- This makes the current in the cables smaller.
+- The current in the cables decreases.
 - So the cables heat up less.
 - So less energy is wasted.
 
@@ -1238,7 +1238,7 @@ Any five from these seven. Allow ideas shown in a diagram.
 
 - A step-up transformer is used before the electricity goes into the power lines.
 - This increases the voltage to 400 000 V.
-- When the voltage goes up, the current goes down.
+- When the voltage increases, the current decreases.
 - This makes the transmission more efficient.
 - A step-down transformer is used at the other end.
 - This lowers the voltage for homes.
@@ -1609,7 +1609,7 @@ Red-shift (max. 4). Condone "star" for "galaxy" in 7 to 10.
 
 **Answer A**
 
-The first piece of evidence is the red-shift of stars. The light from the stars is moved towards the red end of the spectrum, because its wavelength has got longer. The further away a star is, the bigger its red-shift is. The stars are all moving apart from each other, so they must have come from a single point, and this was the Big Bang. The second piece of evidence is background radiation. Background radiation comes from rocks like granite, and there is some in our food as well. You can measure it with a Geiger counter, even when there isn't a source in the room. The Big Bang was a huge explosion, and this is the radiation that was left over from it.
+The first piece of evidence is the red-shift of stars. The light from the stars is moved towards the red end of the spectrum, because its wavelength has increased. The further away a star is, the bigger its red-shift is. The stars are all moving apart from each other, so they must have come from a single point, and this was the Big Bang. The second piece of evidence is background radiation. Background radiation comes from rocks like granite, and there is some in our food as well. You can measure it with a Geiger counter, even when there isn't a source in the room. The Big Bang was a huge explosion, and this is the radiation that was left over from it.
 
 **Answer B**
 

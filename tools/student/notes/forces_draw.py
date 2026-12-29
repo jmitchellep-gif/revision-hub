@@ -20,9 +20,9 @@ D['vectors']=svg('vectors',132,'Two cars with the same speed, 10 metres per seco
 
 # distance-time graph
 gx=lambda v:60+v*330
-D['dt']=svg('dt',214,'A distance–time graph. A straight sloping line shows constant speed, a flat line shows that the object is not moving, and a curve that gets steeper shows that it is getting faster.',
+D['dt']=svg('dt',214,'A distance–time graph. A straight sloping line shows constant speed, a flat line shows that the object is not moving, and a curve with an increasing gradient shows that its speed is increasing.',
  arrow(50,176,50,8)+arrow(50,176,408,176)+up(34,96,'Distance')+t(230,204,'Time','middle')+curve([(50,176),(150,104)])+curve([(150,104),(256,104)])+curve([(256+i,104-88*(i/124)**2) for i in range(0,125,4)])+
- t(112,164,'constant speed')+t(203,92,'not moving','middle')+t(330,120,'getting faster','middle') )
+ t(112,164,'constant speed')+t(203,92,'not moving','middle')+t(334,126,'speed increasing','middle') )
 
 # velocity-time graph with numbers
 X=lambda s:62+s*32; Y=lambda v:178-v*11.5
@@ -61,7 +61,7 @@ def vp(i):
     if i<128: return 1-math.exp(-i/21)
     if i<195: return .3+(vp(127)-.3)*math.exp(-(i-128)/10)
     return .3
-D['chute']=svg('chute',206,'A velocity–time graph for a parachutist. Velocity increases by less and less until it reaches terminal velocity, falls quickly when the parachute opens, then reaches a lower terminal velocity.',
+D['chute']=svg('chute',206,'A velocity–time graph for a parachutist. Velocity increases by less and less until it reaches terminal velocity, decreases quickly when the parachute opens, then reaches a lower terminal velocity.',
  arrow(50,170,50,8)+arrow(50,170,410,170)+up(34,92,'Velocity')+t(230,198,'Time','middle')+curve([(50+i*1.16,170-132*vp(i)) for i in range(0,300)])+
  t(140,26,'terminal velocity','middle')+line(199,40,199,170,SOFT,1.6,'stroke-dasharray="5 5"')+t(209,62,'parachute opens')+t(412,156,'lower terminal velocity','end',z=19))
 

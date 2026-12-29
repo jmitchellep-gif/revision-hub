@@ -28,10 +28,10 @@ HEAD> 3 In relation to the person at the side of the road (max. 5)
 9. speed of sound remains constant
 10. relevant mention of v = f × λ (must link to a previous point, not merely quoting the formula)
 WALK> 1 | report: Marks were lost for leaving out the driver. If you only write about the person, the most you can get is 5 out of 6.
-WALK> 2 | no: The driver is inside the car. | yes: The driver is always the same distance from the horn. | why: Say that the driver and the horn move together. That is why there is no Doppler effect for the driver.
-WALK> 4 | no: The frequency that the person hears changes as the car goes past. | yes: The person hears a different frequency from the driver. | why: This mark is for comparing the two people.
+WALK> 2 | no: The driver is inside the car. | yes: The driver is always the same distance from the horn. | why: Say that the driver and the horn move together.
+WALK> 4 | no: The frequency that the person hears changes as the car goes past. | yes: The person hears a different frequency from the driver. | why: Compare what the person hears with what the driver hears.
 WALK> 6 | one: As the car approaches, the wavefronts are closer together, so the person hears a higher frequency. | for: 5 and 6
-WALK> 10 | one: The speed of the sound stays the same and v = f × λ, so a shorter wavelength means a higher frequency. | for: 9 and 10
+WALK> 10 | one: The speed of the sound stays the same and v = f × λ, so when the wavelength decreases, the frequency increases. | for: 9 and 10
 ER> Marks were lost for leaving out the driver, although the question asks for it. Fewer students remembered v = f × λ and that the speed of sound stays constant.
 @ A 3 | The speed of sound doesn't change here. It is the wavelength that changes, and that changes the frequency.
 - {2:The driver moves along with the horn, so the distance between them never changes.}
@@ -76,7 +76,7 @@ The person at the side of the road:
 - As the car moves away, the person hears a lower frequency. (7)
 - This is because the wavefronts are further apart, so the wavelength is longer. (8)
 - The speed of sound stays constant. (9)
-- v = f × λ, so if v is constant, a shorter wavelength means a higher frequency. (10)
+- v = f × λ, so if v is constant, the frequency increases when the wavelength decreases. (10)
 
 ## 3.2 | 1P-2201-R-Q7a | January 2022, Paper 1PR, Question 7(a) | Refraction and refractive index | Refraction and refractive index
 SITE> star=S28 topic=3 order=CBA
@@ -101,11 +101,11 @@ HEAD> 3 Method
 7. repeat for different angles of incidence
 HEAD> 8 Plus
 8. graph of sin(i) and sin(r) with n found from gradient (allow simple use of n = sin(i)/sin(r))
-WALK> 1 | no: Shine a torch at the block. | yes: Shine a ray box with a narrow slit at the block. | why: The beam from a torch is too wide to mark with a pencil line.
-WALK> 4 | no: Shine the light straight into the front of the block. | yes: Shine the light into the block at 30° to the normal. | why: Light that goes in along the normal doesn’t change direction, so there would be no angles to measure.
-WALK> 5 | no: Mark the point where the light goes in. | yes: Mark the rays going in and coming out, then take the block away and draw in the ray between them. | why: You can’t draw inside the glass. This is how you find the refracted ray.
+WALK> 1 | no: Shine a torch at the block. | yes: Shine a ray box with a narrow slit at the block. | why: The beam from a torch is too wide.
+WALK> 4 | no: Shine the light straight into the front of the block. | yes: Shine the light into the block at 30° to the normal. | why: Light that goes in along the normal doesn’t change direction.
+WALK> 5 | no: Mark the point where the light goes in. | yes: Mark the rays going in and coming out, then take the block away and draw in the ray between them. | why: You can’t draw inside the glass, so join up the two rays to find the refracted ray.
 WALK> 6 | one: Use a protractor to measure the angle between each ray and the normal. | for: 2 and 6
-WALK> 8 | no: Use the two angles to calculate the refractive index. | yes: Calculate sin i ÷ sin r to find the refractive index. | why: You have to show how the angles are used.
+WALK> 8 | no: Use the two angles to calculate the refractive index. | yes: Calculate sin i ÷ sin r to find the refractive index. | why: Say how you use the angles.
 ER> Most students did well. The best answers made it clear which angles were measured from the normal.
 @ A 2 | Two pieces of apparatus, then a method too thin to follow.
 - {1:Ray box.}
@@ -158,8 +158,8 @@ CAPS> total=5
 6. correct formula for described method, e.g. speed = distance / time
 WALK> 2 | no: The two people stand 20 m apart. | yes: The two people stand 200 m apart. | why: Sound travels 20 m in about 0.06 s, which is too quick to time by hand.
 WALK> 3 | report: Some students used an oscilloscope like a stopwatch. In the wavelength method, it shows when the two microphones are one wavelength apart.
-WALK> 4 | no: Time how long the sound takes to travel a known distance to the other person. | yes: Start the stopwatch when you see the clap, and stop it when you hear the clap. | why: The first one scores point 1. This mark is for the detail that makes it work.
-WALK> 6 | no: For an echo, speed = distance to the wall ÷ time. | yes: For an echo, speed = 2 × distance to the wall ÷ time. | why: The equation has to fit your method. An echo travels to the wall and back.
+WALK> 4 | no: Time how long the sound takes to travel a known distance to the other person. | yes: Start the stopwatch when you see the clap, and stop it when you hear the clap. | why: Timing the sound gets point 1. To get point 4, say when you start and stop.
+WALK> 6 | no: For an echo, speed = distance to the wall ÷ time. | yes: For an echo, speed = 2 × distance to the wall ÷ time. | why: An echo travels to the wall and back.
 ER> Some distances were too short for the experiment to work. At least 100 m is suitable for a clap.
 @ A 5 | A realistic distance, a clear start and stop, and repeats with a mean. It makes all six points.
 - {1:Two people stand a long way apart and time how long a sound takes to travel between them.}
@@ -203,10 +203,10 @@ HEAD> 3 Plus any three from
 5. (by) counting the squares (for at least one wave)
 6. (and) multiplying number of squares by the time base / eq
 7. for two or more waves and averaging, e.g. find time for multiple waves and divide by number of waves (unqualified "repeat and average" does not score)
-WALK> 1 | no: Measure the wavelength on the screen. | yes: Measure the time for one complete wave on the screen. | why: The screen shows time from left to right, not distance, so you can’t measure a wavelength on it.
+WALK> 1 | no: Measure the wavelength on the screen. | yes: Measure the time for one complete wave on the screen. | why: The screen shows time from left to right, not distance.
 WALK> 2 | one: Find the time for one wave, T, then calculate the frequency using f = 1 ÷ T. | for: 1 and 2
 WALK> 6 | one: Count the squares across one complete wave and multiply by the time for each square. | for: 5 and 6
-WALK> 7 | no: Repeat it and take an average. | yes: Find the time for five waves and divide it by five. | why: One wave may be only a few squares wide. Five waves are easier to measure accurately.
+WALK> 7 | no: Repeat it and take an average. | yes: Find the time for five waves and divide it by five. | why: Five waves are easier to measure accurately than one.
 ER> Most made a good attempt, but many lost marks through imprecise wording.
 @ A 3 | The screen shows time across, not distance. So you measure the period, not the wavelength.
 - {3:Connect a microphone to the oscilloscope.}

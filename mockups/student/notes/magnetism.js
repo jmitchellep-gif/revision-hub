@@ -507,7 +507,7 @@
      "6.1",
      "6.20P"
     ],
-    "html": "A transformer cannot give out more power than it takes in. If it is 100% efficient, input power = output power, in watts (W). So when the voltage goes up, the current goes down."
+    "html": "A transformer cannot give out more power than it takes in. If it is 100% efficient, input power = output power, in watts (W). So when the voltage increases, the current decreases."
    }
   ],
   "diagrams": [

@@ -40,7 +40,7 @@ S.append(dict(star='S15',name='Resistance and Ohm’s law',definitions=[
  m('Using the battery’s voltage to find the resistance of one component in a series circuit.','Use the voltage <b>across that component</b>.','IG-PH-1P-2506-Q3aiv')]))
 S.append(dict(star='S16',name='Current–voltage graphs',definitions=[],formulas=[],
  notes=[n('2.9','<b>Wire or resistor</b> at a constant temperature: the resistance stays the same, so the graph is a straight line through the origin. The current is directly proportional to the voltage. This is <b>Ohm’s law</b>.'),
- n('2.9','<b>Filament lamp:</b> a larger current makes the filament hotter. The metal ions vibrate more, so electrons collide with them more often and the resistance increases. The current still increases with voltage, but by less each time, so the graph curves.'),
+ n('2.9','<b>Filament lamp:</b> as the current increases, the temperature of the filament increases. The metal ions vibrate more, so electrons collide with them more often and the resistance increases. The current still increases with voltage, but by less each time, so the graph curves.'),
  n('2.9','<b>Diode:</b> the resistance is very high in the reverse direction, so almost no current passes. In the forward direction the current increases steeply once the voltage is large enough.')],
  diagrams=[dia(0,'iv','How current varies with voltage')],
  practical=dict(title='Practical: how does current vary with voltage?',spec=['2.9'],svg=D['ivcircuit'],alt=alt(D['ivcircuit']),
@@ -50,10 +50,10 @@ S.append(dict(star='S16',name='Current–voltage graphs',definitions=[],formulas
  m('Connecting the voltmeter in series.','A voltmeter goes <b>in parallel</b>, across the component.','IG-PH-1P-1906-R-Q5b'),
  m('The lamp’s current decreases at higher voltages.','The current <b>still increases</b>, but by less for each extra volt.','IG-PH-1P-2306-Q2bi')]))
 S.append(dict(star='S17',name='LDRs and thermistors',definitions=[
- d('ldr','Light-dependent resistor (LDR)','What happens to the resistance of an LDR in brighter light?','An LDR is a resistor whose resistance *decreases* when the light intensity increases (the light gets brighter).'),
- d('thermistor','Thermistor','What happens to the resistance of a thermistor when it gets hotter?','A thermistor is a resistor whose resistance *decreases* when its temperature increases.')],formulas=[],
- notes=[n('2.11','Light or heat frees more electrons inside the component. More charge can flow, so the resistance is lower. Both graphs are curves, so the relationship is <b>non-linear</b>.'),
- n('2.11','<b>A thermistor in series with a fixed resistor.</b> The room gets colder, so:<ol><li>the resistance of the thermistor increases</li><li>the total resistance increases, so the current decreases</li><li>the voltage across the fixed resistor decreases, because V = I × R and R is fixed</li><li>the voltage across the thermistor increases, because the two add up to the battery’s voltage.</li></ol>')],
+ d('ldr','Light-dependent resistor (LDR)','What happens to the resistance of an LDR when the light intensity increases?','An LDR is a resistor whose resistance *decreases* when the light intensity increases (brighter light).'),
+ d('thermistor','Thermistor','What happens to the resistance of a thermistor when its temperature increases?','A thermistor is a resistor whose resistance *decreases* when its temperature increases.')],formulas=[],
+ notes=[n('2.11','Light or heat frees more electrons inside the component. More charge can flow, so the resistance decreases. Both graphs are curves, so the relationship is <b>non-linear</b>.'),
+ n('2.11','<b>A thermistor in series with a fixed resistor.</b> The temperature of the room decreases, so:<ol><li>the resistance of the thermistor increases</li><li>the total resistance increases, so the current decreases</li><li>the voltage across the fixed resistor decreases, because V = I × R and R is fixed</li><li>the voltage across the thermistor increases, because the two add up to the battery’s voltage.</li></ol>')],
  diagrams=[dia(0,'sensors','An LDR and a thermistor'),dia(1,'divider','The voltmeter is across the fixed resistor')],
  mistakes=[m('“The resistance increases when it gets colder.”','Say <b>which</b> resistance: “the resistance of the <b>thermistor</b> increases”.','IG-PH-1P-2201-Q7bii'),
  m('The resistance decreases, so the current decreases.','A lower resistance gives a <b>larger</b> current.','IG-PH-1P-2001-Q3d'),
@@ -83,7 +83,7 @@ S.append(dict(star='S19',name='Parallel circuits',definitions=[],
 S.append(dict(star='S20',name='Power, energy and fuses',definitions=[
  d('electrical-power','Power','What is power?','The *rate* of energy transfer (or the rate of doing work). One watt is one joule transferred each second.')],
  formulas=[f('power = current × voltage','P = I × V'),f('energy transferred = current × voltage × time','E = I × V × t')],
- notes=[n('2.3','Electrons moving through a resistor collide with its metal ions. The collisions transfer energy to the ions, so they vibrate more and the resistor gets hotter. Kettles, toasters, irons and electric heaters use this.'),
+ notes=[n('2.3','Electrons moving through a resistor collide with its metal ions. The collisions transfer energy to the ions, so they vibrate more and the temperature of the resistor increases. Kettles, toasters, irons and electric heaters use this.'),
  n('2.4','<b>Choosing a fuse:</b> calculate the normal current, then choose the next size up from 3 A, 5 A and 13 A. A smaller fuse would melt in normal use. A much larger one would let too much current pass.')],
  diagrams=[dia(0,'heating','Electrons colliding with metal ions')],
  example=dict(spec=['2.4','2.5'],ask='A 920 W toaster is connected to the 230 V mains for 2 minutes. Choose a fuse, 3 A, 5 A or 13 A, and calculate the energy transferred.',lines=[['P','I × V'],['920','I × 230'],['I','920 ÷ 230'],['','4.0 A, so the <b>5 A fuse</b>'],['t','2 × 60'],['','120 s'],['E','I × V × t'],['','4.0 × 230 × 120'],['','<b>110 000 J</b>']],end=''),

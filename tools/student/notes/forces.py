@@ -24,14 +24,14 @@ S.append(dict(star='S2',name='Speed',definitions=[],
 S.append(dict(star='S3',name='Distance–time graphs',definitions=[],
  formulas=[f('speed = gradient','of a distance–time graph')],
  notes=[n('1.3','The gradient is the change in distance divided by the change in time, which is the speed. So a <b>steeper</b> line means a higher speed.'),
- n('1.3','A straight sloping line has a constant gradient, so the speed is constant. A flat line has a gradient of zero, so the object is not moving. A curve that gets steeper shows that the object is accelerating.')],
+ n('1.3','A straight sloping line has a constant gradient, so the speed is constant. A flat line has a gradient of zero, so the object is not moving. A curve with an increasing gradient shows that the speed is increasing.')],
  diagrams=[dia(1,'dt','A distance–time graph')],
  mistakes=[m('“The line is a curve, so the speed changes”, and nothing more.','Say that the <b>gradient is the speed</b>, and that the gradient changes.','IG-PH-1P-2306-R-Q8bi'),
  m('A flat line on a velocity–time graph means that the object is not moving.','It means a <b>constant velocity</b>. Check the label on the axis first.','IG-PH-1P-2111-Q1a')]))
 S.append(dict(star='S4',name='Acceleration',definitions=[
  d('acceleration','Acceleration','What is acceleration?','The *change in velocity* of an object divided by the time taken. It tells you how much the velocity changes each second.','“Velocity ÷ time”')],
  formulas=[f('acceleration = change in velocity ÷ time','a = (v − u) ÷ t'),f('v² = u² + (2 × a × s)','u initial speed, v final speed, s distance')],
- notes=[n('1.6','An acceleration of 3 m/s² means that the velocity increases by 3 m/s every second. If an object slows down, v is less than u, so the acceleration is <b>negative</b>.'),
+ notes=[n('1.6','An acceleration of 3 m/s² means that the velocity increases by 3 m/s every second. If the velocity decreases, v is less than u, so the acceleration is <b>negative</b>.'),
  n('1.10','The second equation has no time in it. It is for questions that give or ask for a distance, when the acceleration is constant.')],
  diagrams=[],
  example=dict(spec=['1.6','1.10'],ask='A car accelerates from 8.0 m/s to 20 m/s in 4.0 s. Calculate its acceleration and the distance it travels.',lines=[['a','(v − u) ÷ t'],['','(20 − 8.0) ÷ 4.0'],['','<b>3.0 m/s²</b>'],['v²','u² + (2 × a × s)'],['20²','8.0² + (2 × 3.0 × s)'],['400','64 + (6.0 × s)'],['s','(400 − 64) ÷ 6.0'],['','<b>56 m</b>']],end=''),
@@ -39,7 +39,7 @@ S.append(dict(star='S4',name='Acceleration',definitions=[
  m('Giving v² as the final speed.','Take the <b>square root</b> at the end.','IG-PH-1P-1906-Q8b')]))
 S.append(dict(star='S5',name='Velocity–time graphs',definitions=[],
  formulas=[f('acceleration = gradient','of a velocity–time graph'),f('distance = area','under a velocity–time graph')],
- notes=[n('1.7','A straight sloping line means a constant acceleration. A flat line means a constant velocity. A line that slopes down means that the object is slowing down.'),
+ notes=[n('1.7','A straight sloping line means a constant acceleration. A flat line means a constant velocity. A line that slopes down means that the velocity is decreasing.'),
  n('1.8','The gradient is the change in velocity divided by the time, which is the acceleration.'),
  n('1.9','Split the area under the line into triangles and rectangles, then add them.')],
  diagrams=[dia(1,'vt','The shaded area is the distance')],
@@ -50,7 +50,7 @@ S.append(dict(star='S6',name='Types of force and friction',definitions=[
  d('friction','Friction','What is friction?','A force that *opposes motion*. It acts between surfaces that rub together. It also acts on objects moving through a liquid or gas, where it is called drag.||brakes rubbing on a wheel, air resistance on a parachutist (drag), water resistance on a swimmer (drag)')],formulas=[],
  notes=[n('1.11','A force can change an object’s <b>speed</b>, <b>direction</b> or <b>shape</b>.'),
  n('1.12',table(['Force','Where it acts'],[['Weight','on any mass, due to gravity'],['Electrostatic','between electric charges'],['Magnetic','between magnets, or on magnetic materials'],['Friction','between surfaces that rub'],['Drag, air resistance','on objects that move through a liquid or gas'],['Upthrust','upwards, on objects in a liquid or gas'],['Tension','in a stretched rope or spring'],['Normal reaction','at a right angle to a surface']])),
- n('1.16','Friction acts in the opposite direction to the motion, so it slows an object down and heats the surfaces.')],
+ n('1.16','Friction acts in the opposite direction to the motion, so it decreases the speed of an object and heats the surfaces.')],
  diagrams=[dia(3,'friction','Friction acts against the motion')],
  mistakes=[m('Labelling the downward force “gravity”.','The force is called <b>weight</b>.','IG-PH-1P-2206-Q6b')]))
 S.append(dict(star='S7',name='Resultant force',definitions=[
@@ -79,17 +79,17 @@ S.append(dict(star='S9',name='Weight',definitions=[
  m('Putting grams into W = m × g.','Change to <b>kilograms</b> first.','IG-PH-1P-2406-Q10a')]))
 S.append(dict(star='S10',name='Terminal velocity',definitions=[
  d('terminal-velocity','Terminal velocity','What is terminal velocity?','The *constant velocity* that a falling object reaches when the air resistance equals its weight, so the resultant force is zero.||a parachutist falling at a steady speed')],formulas=[],
- notes=[n('1.21','A falling object:<ol><li>At first only its <b>weight</b> acts, so it accelerates.</li><li>As it gets faster, the <b>air resistance</b> increases.</li><li>The <b>resultant force</b> decreases, so the acceleration decreases.</li><li>When air resistance equals weight, the resultant force is zero. It falls at a <b>constant velocity</b>, called terminal velocity.</li></ol>'),
- n('1.21','<b>A parachute opens:</b> the larger area makes air resistance much larger than weight. The resultant force is upwards, so the parachutist slows down. Air resistance then decreases until it equals weight again, at a lower terminal velocity.')],
+ notes=[n('1.21','A falling object:<ol><li>At first only its <b>weight</b> acts, so it accelerates.</li><li>As its speed increases, the upward <b>air resistance</b> increases.</li><li>The downward weight is constant, so as the air resistance increases, the downward <b>resultant force</b> decreases. So the acceleration decreases too.</li><li>When air resistance equals weight, the resultant force is zero. It falls at a <b>constant velocity</b>, called terminal velocity.</li></ol>'),
+ n('1.21','<b>A parachute opens:</b> the larger area makes air resistance much larger than weight. The resultant force is upwards, so the speed decreases. Air resistance then decreases until it equals weight again, at a lower terminal velocity.')],
  diagrams=[dia(1,'falling','The forces on a falling object'),dia(2,'chute','Before and after a parachute opens')],
- mistakes=[m('The object slows down as its air resistance increases.','It is <b>still getting faster</b>. Its <b>acceleration</b> decreases.','IG-PH-1P-2001-R-Q5b'),
- m('Just after the parachute opens, the two force arrows are equal.','The <b>air resistance</b> arrow is longer, because the parachutist is slowing down.','IG-PH-1P-1906-Q8ai')]))
+ mistakes=[m('The object slows down as its air resistance increases.','Its speed is <b>still increasing</b>. Its <b>acceleration</b> decreases.','IG-PH-1P-2001-R-Q5b'),
+ m('Just after the parachute opens, the two force arrows are equal.','The <b>air resistance</b> arrow is longer, because the parachutist’s speed is decreasing.','IG-PH-1P-1906-Q8ai')]))
 S.append(dict(star='S11',name='Stopping distances',definitions=[
  d('stopping-distance','Stopping distance','What is stopping distance?','The total distance a vehicle travels from when the driver sees a hazard until the vehicle stops. It is the sum of two distances.<br><b>Thinking distance</b> is the distance travelled during the driver’s *reaction time*.<br><b>Braking distance</b> is the distance travelled from when the *brakes are applied* until the vehicle stops.')],
  formulas=[f('stopping distance = thinking + braking distance','')],
  notes=[n('1.19 1.20',table(['','Increases with'],[['Thinking distance','a higher speed, or a longer reaction time: tiredness, alcohol, drugs, distractions'],['Braking distance','a higher speed, a larger mass, a wet or icy road, worn tyres or worn brakes']])),
  n('1.20','At twice the speed, the car travels twice as far in the reaction time, so the thinking distance <b>doubles</b>. With the same braking force, the braking distance becomes <b>four times</b> as long, because it depends on the initial speed squared: u² in <span class="tn-eq1">v² = u² + (2 × a × s)</span>, with v = 0.'),
- n('1.20','A wet or icy road gives less friction between the tyres and the road, so the braking force is smaller and the <b>braking distance</b> increases.')],
+ n('1.20','A wet or icy road gives less friction between the tyres and the road, so the braking force decreases and the <b>braking distance</b> increases.')],
  diagrams=[dia(2,'stopping','Stopping distances for one car')],
  mistakes=[m('Alcohol and tiredness increase the braking distance.','They increase the <b>reaction time</b>, so they increase the <b>thinking</b> distance.','IG-PH-1P-2506-R-Q1bii'),
  m('“The mass of the van”, when asked what <b>increases</b> its braking distance.','Say which way it changes: “a <b>larger</b> mass”.','IG-PH-1P-1906-R-Q10biv')]))
@@ -121,11 +121,11 @@ S.append(dict(star='S66',only='4PH1',name='Momentum',definitions=[
 S.append(dict(star='S67',only='4PH1',name='Momentum and safety',definitions=[],
  formulas=[f('force = change in momentum ÷ time','F = (mv − mu) ÷ t')],
  notes=[n('1.28','The same change in momentum over a longer time needs a smaller force.'),
- n('1.26','<b>Crumple zones, airbags, seat belts</b> and soft mats all work in the same way:<ol><li>They <b>increase the time</b> taken to stop.</li><li>The change in momentum is the same.</li><li>The <b>rate of change of momentum</b> decreases.</li><li>So the <b>force</b> on the person is smaller.</li></ol>')],
+ n('1.26','<b>Crumple zones, airbags, seat belts</b> and soft mats all work in the same way:<ol><li>They <b>increase the time</b> taken to stop.</li><li>The change in momentum is the same.</li><li>The <b>rate of change of momentum</b> decreases.</li><li>So the <b>force</b> on the person decreases.</li></ol>')],
  diagrams=[dia(1,'impact','The same change in momentum')],
  example=dict(spec=['1.28'],ask='A 0.40 kg ball moves at 10 m/s. A goalkeeper stops it in 0.080 s. Calculate the force on the ball.',lines=[['F','(mv − mu) ÷ t'],['','((0.40 × 0) − (0.40 × 10)) ÷ 0.080'],['','−4.0 ÷ 0.080'],['','<b>−50 N</b>']],end='The minus sign means that the force acts against the motion.'),
  mistakes=[m('An airbag decreases the change in momentum.','The change is the same. The airbag decreases the <b>rate of change</b> of momentum.','IG-PH-2P-2306-R-Q4c'),
- m('A carpet or crumple zone “absorbs the force”.','It <b>increases the time</b> of the impact, so the force is smaller.','IG-PH-2P-2206-Q2c'),
+ m('A carpet or crumple zone “absorbs the force”.','It <b>increases the time</b> of the impact, so the force decreases.','IG-PH-2P-2206-Q2c'),
  m('Using the velocity as the momentum.','<b>Multiply by the mass</b> first.','IG-PH-2P-2306-R-Q4b')]))
 S.append(dict(star='S68',only='4PH1',name='Newton’s third law',definitions=[
  d('newton-3','Newton’s third law','What is Newton’s third law?','When object A exerts a force on object B, object B exerts a force on object A that is *equal in size* and *opposite in direction*. The two forces are the same type.||a swimmer pushes the water back, and the water pushes the swimmer forward','“Every action has a reaction”',only='4PH1')],formulas=[],

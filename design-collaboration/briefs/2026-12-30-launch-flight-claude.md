@@ -49,24 +49,26 @@ It plays in about 40 seconds (our guess), with a Skip button. The view starts ab
 5. **The ship carries on** until it reaches orbit or runs out of fuel.
 6. **Ending:** one short line says what happened. Then it's back to Earth with the fuel returned.
 
-The booster's tanks fill first, over 10 stars, then the ship's, over 5. By our model, 1 to 11 stars falls back, 12 to 14 reaches orbit and 15 escapes. There is no refuelling in orbit (John, 30 Dec), which is a simplification: the real ship is planned to refuel there before trips into deep space.
+The booster's tanks fill first, over 10 stars, then the ship's, over 5. By our model, 1 to 11 stars falls back, 12 to 14 reaches orbit and 15 escapes.
 
 ## Our first idea of the pictures
 
 | Picture | What it must show | Where it's seen |
 | --- | --- | --- |
-| Launch site | Pad, tower and ground, with the deluge and its steam at launch. The booster is caught here too | Closest views, 0.5 to 5 km across |
+| Launch site | Pad, tower with its two catching arms, and ground | Closest views, 0.5 to 5 km across |
+| Steam cloud | The huge plume from the water deluge at lift-off | Closest views |
+| The catch | The booster held in the tower's arms | Closest views |
 | Earth's edge | A curved horizon and thin atmosphere | 5 to 3,000 km across |
 | Whole Earth | The full disc, lit from one side | 3,000 to 100,000 km across, so at least 4,096 px wide |
 | Full rocket in flight | Ship on booster, engines burning | About 20 to 120 px tall |
 | Ship alone | Engines burning, and coasting | About 10 to 80 px tall |
 | Booster alone | Grid fins out, engines burning and off | About 10 to 80 px tall |
 | Hot staging | The ship's engines lighting as the stages part | About 1 second, small |
-| Readouts | Our own design for the clock, speed, height, fuel, event names and which engines are lit, which the page builds. The speed dials also show the speeds needed to orbit and to escape | Bottom of the screen on laptops, top on phones |
+| Readouts | Our own design, which the page builds: a dial for each stage with its speed and height, rings showing which engines are lit, the clock, fuel and event names. The ship's dial also marks the speeds needed to orbit and to escape | Bottom of the screen on laptops, top on phones |
 
 The escape ending could reuse the picture of the ship heading for the galaxy (`l7-to-the-galaxy.jpg`), which then leads into the Pale Blue Dot.
 
-Claude is studying real launch footage, so this list may still change.
+You can try [the working version](https://jmitchellep-gif.github.io/revision-hub/mockups/lightkeeper/rocket.html?stars=12) (press Launch). Everything you see in it is a plain stand-in, there for you to react to.
 
 **Our own doubt:** in this plan the rocket is tiny for most of the flight. That shows the path well, but it may not feel like a launch stream. How would you give students both?
 
@@ -74,7 +76,9 @@ Claude is studying real launch footage, so this list may still change.
 
 - **Side-on and in two dimensions,** so the path, the orbit and the escape can be read.
 - **The rocket John approved** on 25 Dec ([pictures and 3D files](2026-12-25-ship-model-corrected-claude/)), closed up, with all the outside details of the finished one. The hot-staging ring stays on the booster. The window's shutters stay closed.
-- **The same pad and tower** as [story mode's Home](2026-12-26-story-home-claude.md). The tower is an open metal lattice, with the sky visible through it. The booster is caught by the tower and has no legs.
+- **The same pad and tower** as [story mode's Home](2026-12-26-story-home-claude.md). The tower is an open metal lattice with two catching arms, and the sky is visible through it. The booster is caught by the tower and has no legs.
+- **The engines:** 33 on the booster (3 in the centre, 10 in the middle ring, 20 in the outer ring), and 9 on the ship (3 small, 6 large).
+- **It mustn't look AI generated** (John, 30 Dec). [What he means](../README.md) is in the rules for every picture.
 - **One place and one light:** the launch site, the horizon and the whole Earth follow each other in a single zoom, so a student must believe it's the same Earth.
 - **The page draws** the sky darkening, the paths, the labels and every number. The rocket must turn to follow its path, so the rocket and its flames need transparent backgrounds.
 - **Nothing relies on colour alone.** John is colourblind.

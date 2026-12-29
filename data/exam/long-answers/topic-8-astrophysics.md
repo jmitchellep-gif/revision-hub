@@ -242,7 +242,7 @@ Red-shift (max. 4). Condone "star" for "galaxy" in 7 to 10.
 
 **What it teaches:** The evidence is the red-shift of galaxies, and the radiation is cosmic microwave background, not radiation from rocks.
 
-*The first piece of evidence is the red-shift of stars.* (✗6) The light from the stars is moved towards the red end of the spectrum, because its wavelength has got longer. **The further away a star is, the bigger its red-shift is.** (✓7) **The stars are all moving apart from each other, so they must have come from a single point** (✓10), and this was the Big Bang. *The second piece of evidence is background radiation.* (✗1) Background radiation comes from rocks like granite, and there is some in our food as well. You can measure it with a Geiger counter, even when there isn't a source in the room. The Big Bang was a huge explosion, and this is the radiation that was left over from it.
+*The first piece of evidence is the red-shift of stars.* (✗6) The light from the stars is moved towards the red end of the spectrum, because its wavelength has increased. **The further away a star is, the bigger its red-shift is.** (✓7) **The stars are all moving apart from each other, so they must have come from a single point** (✓10), and this was the Big Bang. *The second piece of evidence is background radiation.* (✗1) Background radiation comes from rocks like granite, and there is some in our food as well. You can measure it with a Geiger counter, even when there isn't a source in the room. The Big Bang was a huge explosion, and this is the radiation that was left over from it.
 
 **Points that didn't score**
 

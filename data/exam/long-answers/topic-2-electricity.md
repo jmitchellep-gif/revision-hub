@@ -35,11 +35,11 @@ Battery
 4. (circuit) resistance is reduced (allow (total) resistance = 197 Ω, allow current through battery is sum of 2 currents)
 5. (therefore) current through battery increases (allow (new) current = 0.0294 A)
 
-**What the examiners said:** One of the hardest questions on its paper. Some thought that another resistor in parallel makes the total resistance go up.
+**What the examiners said:** One of the hardest questions on its paper. Some thought that another resistor in parallel increases the total resistance.
 
 ### Answer A: 3 out of 5
 
-**What it teaches:** It is right about both currents, but it can't say why the battery current goes up.
+**What it teaches:** It is right about both currents, but it can't say why the battery current increases.
 
 13 kΩ resistor:
 - **The voltage across the 13 kΩ resistor is still 5.8 V.** (✓1)
@@ -49,24 +49,24 @@ Battery
 Battery:
 - **The current in the battery increases.** (✓5)
 - *This is because the battery has to work harder.* (✗4)
-- It is a bigger current than before the switch was closed.
+- It is a larger current than before the switch was closed.
 
 **Points that didn't score**
 
 - **3, no.** It never says that the battery's voltage stays the same, or that there is now another path for the current.
-- **4, no.** "Work harder" isn't a reason. "Because **the total resistance is smaller**" would score.
+- **4, no.** "Work harder" isn't a reason. "Because **the total resistance decreases**" would score.
 
 ### Answer B: 5 out of 5
 
 **What it teaches:** A long answer where every sentence does a job. It takes the resistor first, then the battery, with a reason for each.
 
-Closing the switch connects the 200 Ω resistor in parallel with the 13 kΩ resistor. **The voltage across the 13 kΩ resistor stays at 5.8 V** (✓1), because it is still connected straight across the battery. Its resistance hasn't changed either, so **the current in it stays the same** (✓2). For the battery, **the total voltage is still 5.8 V, but there is now an extra path for the current** (✓3). This means that **the total resistance of the circuit is less than before** (✓4). With the same voltage and a smaller resistance, **the current in the battery increases** (✓5). It is now equal to the two resistor currents added together.
+Closing the switch connects the 200 Ω resistor in parallel with the 13 kΩ resistor. **The voltage across the 13 kΩ resistor stays at 5.8 V** (✓1), because it is still connected straight across the battery. Its resistance hasn't changed either, so **the current in it stays the same** (✓2). For the battery, **the total voltage is still 5.8 V, but there is now an extra path for the current** (✓3). This means that **the total resistance of the circuit decreases** (✓4). The voltage stays the same and the resistance decreases, so **the current in the battery increases** (✓5). It is now equal to the two resistor currents added together.
 
 ### Answer C: 1 out of 5
 
-**What it teaches:** "More resistors means more resistance" is only true in series. In parallel, the total resistance goes down.
+**What it teaches:** "More resistors means more resistance" is only true in series. In parallel, the total resistance decreases.
 
-When the switch is closed there are two resistors in the circuit instead of one. *More resistors always means more resistance, so the resistance of the circuit goes up.* (✗4) This makes it harder for the charge to flow, so *the current in the battery decreases* (✗5). **The voltage across the 13 kΩ resistor doesn't change** (✓1), because the resistors are in parallel, but *its current goes down too* (✗2) because there is less current to go round.
+When the switch is closed there are two resistors in the circuit instead of one. *More resistors always means more resistance, so the resistance of the circuit increases.* (✗4) This makes it harder for the charge to flow, so *the current in the battery decreases* (✗5). **The voltage across the 13 kΩ resistor doesn't change** (✓1), because the resistors are in parallel, but *its current decreases too* (✗2) because there is less current to go round.
 
 **Points that didn't score**
 
@@ -128,10 +128,10 @@ Pearson also gives a second way to the same four marks: (1) the resistance of th
 
 **What it teaches:** An LDR is a resistor too, so "the resistor" isn't clear enough.
 
-- When the light gets brighter, **the LDR's resistance goes down** (✓1).
-- This makes the total resistance of the circuit lower, so **the current goes up** (✓2).
-- This means that *the voltage across the resistor goes up* (✗3).
-- **The total voltage from the battery doesn't change** (✓4), so there is less voltage left for the LDR.
+- When the light gets brighter, **the LDR's resistance decreases** (✓1).
+- The total resistance of the circuit decreases, so **the current increases** (✓2).
+- This means that *the voltage across the resistor increases* (✗3).
+- **The total voltage from the battery doesn't change** (✓4), so the voltage across the LDR decreases.
 
 **Points that didn't score**
 
@@ -141,19 +141,19 @@ Pearson also gives a second way to the same four marks: (1) the resistance of th
 
 **What it teaches:** The current is the same all the way round a series circuit, but that doesn't mean it can't change.
 
-**When the brightness increases, the resistance of the LDR decreases.** (✓1) This is because light gives more electrons the energy to move. The circuit is a series circuit, and the current is the same everywhere in a series circuit, so *the current doesn't change when the light gets brighter* (✗2). V = I × R, so the voltage across the LDR goes down.
+**When the brightness increases, the resistance of the LDR decreases.** (✓1) This is because light gives more electrons the energy to move. The circuit is a series circuit, and the current is the same everywhere in a series circuit, so *the current doesn't change when the light gets brighter* (✗2). V = I × R, so the voltage across the LDR decreases.
 
 **Points that didn't score**
 
-- **2, no.** The total resistance is lower, so the current **increases**.
+- **2, no.** The total resistance decreases, so the current **increases**.
 - **3, no.** It never mentions the fixed resistor.
 - **4, no.** It never says that the battery voltage stays the same.
 
 ### The perfect answer
 
 - The resistance of the LDR decreases as the light gets brighter. (1)
-- The total resistance of the circuit is lower, so the current increases. (2)
-- The current in the fixed resistor is larger and its resistance hasn't changed, so the voltage across the fixed resistor increases. (3)
+- The total resistance of the circuit decreases, so the current increases. (2)
+- The current in the fixed resistor increases and its resistance is constant, so the voltage across the fixed resistor increases. (3)
 - The battery voltage stays the same and is shared between the two, so the voltage across the LDR decreases. (4)
 
 ## 2.3 Current and voltage for a lamp
@@ -205,7 +205,7 @@ A lamp has a thin metal filament inside it that gets hot and gives out light whe
 - Set the power supply to 1 V.
 - **Write down the readings on the ammeter and the voltmeter.** (✓1)
 - *Let the lamp cool down.* (✗5)
-- **Turn the voltage up by 1 V** (✓3) and take the next pair of readings.
+- **Increase the voltage by 1 V** (✓3) and take the next pair of readings.
 - Keep going until you get to 6 V.
 - **Plot a graph with voltage on the x-axis and current on the y-axis.** (✓4)
 

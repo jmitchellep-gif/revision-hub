@@ -9,10 +9,11 @@ and stops, writing nothing, if a total isn't the one given or any point has neit
 It also writes the website's copy, mockups/lightkeeper/skills/long-answers-data.js, for the questions that have a SITE> line.
 SITE> star=S17,S18 names the notes to revise from (none for the planning questions); fig=a,b the pictures, with one ALT> line for each, in the same order.
 SITE> order=BDAC is the order students meet the answers in: the first two are for everyone, the rest are extras (FIRST in long-answer.js).
-WALK> lines are our notes on the mark scheme. A point has one only if it tells students something the scheme doesn't (John, 29 Dec); the others don't open. Three kinds:
+WALK> lines are our notes on the mark scheme. A point has one only if it tells students something the scheme doesn't (John, 29 Dec); the others don't open. Keep them short. Four kinds:
   WALK> 2 | no: an answer that misses the point | yes: one that scores it | why: the difference      (both answers are ours)
-  WALK> 4 | one: a sentence that scores several points | for: 2, 3 and 4
+  WALK> 4 | one: a sentence that scores several points | for: 2, 3 and 4      (| why: … if there is more to say)
   WALK> 7 | report: what the examiners' report for this question says. Never anything of ours
+  WALK> 3 | tip: one short piece of physics that helps with the point but isn't in the scheme (John, 30 Dec)
 The transformer question is the finished example John approved. Its .md file is written by hand, so the script checks that
 the words of its answers are the same in both.
 """
@@ -162,8 +163,8 @@ def for_site(q):
     """One question as the page reads it. Marks stay inside the answers: {3:words}, {x5:words}."""
     s = q["site"]
     for n, w in q["walk"].items():
-        if n not in q["points"] or set(w) not in ({"no", "yes", "why"}, {"one", "for"}, {"report"}):
-            raise SystemExit(f"{q['no']}: WALK> {n} isn't one of the three kinds of note")
+        if n not in q["points"] or set(w) not in ({"no", "yes", "why"}, {"one", "for"}, {"one", "for", "why"}, {"report"}, {"tip"}):
+            raise SystemExit(f"{q['no']}: WALK> {n} isn't one of the four kinds of note")
     if not q["walk"]:
         raise SystemExit(f"{q['no']}: needs at least one WALK> note")
     order = s.get("order", "".join(a["letter"] for a in q["answers"]))

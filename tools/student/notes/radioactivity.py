@@ -32,8 +32,8 @@ S.append(dict(star='S52',name='Alpha, beta, gamma and detection',definitions=[
  practical=dict(title='Practical: how penetrating is the radiation?',spec=['7.6'],svg=D['practical'],alt=re.search('aria-label="([^"]*)"',D['practical'])[1],
   steps=['Take the source away. Measure the background count for a set time.','Put the source close to the tube. Measure the count for the same time.','Repeat with paper, then aluminium, then lead in between.','Repeat each reading, find the mean, and subtract the background.','Hold the source with tongs, never point it at anyone, and keep it in a lead-lined box.'],
   variables=[['Independent','the absorber'],['Dependent','the count'],['Control','the distance and the time']],
-  results=[['Paper lowers the count','alpha'],['Aluminium lowers it more than paper does','beta'],['It is above background after aluminium, and thick lead lowers it','gamma']]),
- mistakes=[m('Alpha is stopped by paper, so the source is alpha.','<b>Use the results</b>: “Paper lowers the count a lot. Aluminium and lead make no more difference, so there is no beta or gamma.”','IG-PH-1P-2306-R-Q7biv'),
+  results=[['Paper decreases the count','alpha'],['Aluminium decreases it more than paper does','beta'],['It is above background after aluminium, and thick lead decreases it','gamma']]),
+ mistakes=[m('Alpha is stopped by paper, so the source is alpha.','<b>Use the results</b>: “Paper decreases the count a lot. Aluminium and lead make no more difference, so there is no beta or gamma.”','IG-PH-1P-2306-R-Q7biv'),
  m('A higher count rate means a better absorber.','A better absorber gives a <b>lower</b> count rate, because less radiation gets through.','IG-PH-1P-2001-Q9eiii'),
  m('Background radiation comes from alpha, beta and gamma.','Those are types of radiation. Name a <b>source</b>, such as radon gas.','IG-PH-1P-2301-Q4ai')]))
 def row(name,e,why,a,b): return f'<tr><th>{name}</th><td>{e}</td><td>{why}</td><td>{a}</td><td>{b}</td></tr>'
@@ -69,7 +69,7 @@ S.append(dict(star='S55',name='Activity and half-life',definitions=[
 S.append(dict(star='S56',name='Uses and dangers',definitions=[
  d('irradiation','Irradiation','What is irradiation?','When an object is *exposed* to radiation from a source outside it. The object does not become radioactive.||sterilising medical equipment with gamma rays','Saying that the object becomes radioactive'),
  d('contamination','Contamination','What is contamination?','When radioactive material gets *on or in* an object or a person. It keeps giving out radiation until it is removed or it decays.||breathing in radon gas')],formulas=[],
- notes=[n('7.14','<table class="tn-t"><tr><th>Use</th><th>Type</th><th>Why it works</th></tr><tr><th>Medical tracer</th><td>gamma</td><td>It passes out of the body to a detector. A short half‑life means the activity in the body soon falls.</td></tr><tr><th>Treating cancer</th><td>gamma</td><td>It kills cancer cells.</td></tr><tr><th>Sterilising</th><td>gamma</td><td>It passes through the packaging and kills bacteria on medical equipment or food.</td></tr><tr><th>Checking paper thickness</th><td>beta</td><td>Thicker paper absorbs more beta.</td></tr><tr><th>Smoke alarm</th><td>alpha</td><td>Smoke absorbs alpha, so the alarm sounds.</td></tr></table>'),
+ notes=[n('7.14','<table class="tn-t"><tr><th>Use</th><th>Type</th><th>Why it works</th></tr><tr><th>Medical tracer</th><td>gamma</td><td>It passes out of the body to a detector. A short half‑life means the activity in the body soon decreases.</td></tr><tr><th>Treating cancer</th><td>gamma</td><td>It kills cancer cells.</td></tr><tr><th>Sterilising</th><td>gamma</td><td>It passes through the packaging and kills bacteria on medical equipment or food.</td></tr><tr><th>Checking paper thickness</th><td>beta</td><td>Thicker paper absorbs more beta.</td></tr><tr><th>Smoke alarm</th><td>alpha</td><td>Smoke absorbs alpha, so the alarm sounds.</td></tr></table>'),
  n('7.15','Irradiation stops when you move away from the source. It does not make an object radioactive. Contamination goes on until the material is removed or has decayed.'),
  n('7.16','Radiation ionises atoms in cells. This can kill cells, damage tissue or cause <b>mutations</b>, which can lead to cancer. Alpha is the most dangerous inside the body, because it is the most ionising. Outside the body it does little harm, because skin or a few cm of air stops it.'),
  n('7.16','To reduce the risk, use tongs, keep your distance, keep the time short and use shielding.'),
@@ -91,7 +91,7 @@ S.append(dict(star='S58',name='Chain reactions and reactors',definitions=[d('cha
  notes=[n('7.20','One fission gives out two or three neutrons. If other uranium-235 nuclei absorb them, those nuclei split too, and the reaction keeps going.'),
  n('7.21','The <b>fuel rods</b> contain uranium-235, which undergoes fission.'),
  n('7.21','The <b>moderator</b> (water or graphite) <b>slows neutrons down</b>. Uranium-235 absorbs slow neutrons more easily than fast ones.'),
- n('7.21','The <b>control rods</b> (boron) <b>absorb neutrons</b>. Lowering them leaves fewer neutrons to cause fission, so the reaction slows down.'),
+ n('7.21','The <b>control rods</b> (boron) <b>absorb neutrons</b>. Lowering them leaves fewer neutrons to cause fission, so the rate of fission decreases.'),
  n('7.22','The <b>shielding</b> (thick concrete) <b>absorbs</b> neutrons and gamma rays, so they don’t escape from the reactor and harm people.')],
  diagrams=[dia(1,'chain','A chain reaction'),dia(5,'reactor','Inside a reactor')],
  mistakes=[m('Control rods slow the neutrons down.','Control rods <b>absorb</b> neutrons. The <b>moderator</b> slows them.','IG-PH-1P-1906-Q9a'),

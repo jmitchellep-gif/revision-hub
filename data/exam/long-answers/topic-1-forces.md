@@ -245,13 +245,13 @@ Any five from these seven.
 
 ### Answer A: 2 out of 5
 
-**What it teaches:** The ball doesn't slow down. Its acceleration gets smaller, but it is still speeding up.
+**What it teaches:** The ball doesn't slow down. Its acceleration decreases, but its speed is still increasing.
 
-When the ball is dropped, **its weight pulls it down** (✓1). At the start there is hardly any air resistance, because the ball isn't moving very fast yet. As it falls it hits more and more air, so **the air resistance gets bigger** (✓3). A table tennis ball is very light, so the air resistance has a big effect on it. *This makes the ball slow down as it falls.* (✗2) The air keeps on slowing it down more and more until it reaches the ground, so its speed has to be less than 16 m/s. If there was no air then nothing would slow it down and it would reach 16 m/s.
+When the ball is dropped, **its weight pulls it down** (✓1). At the start there is hardly any air resistance, because the ball isn't moving very fast yet. As it falls it hits more and more air, so **the air resistance increases** (✓3). A table tennis ball is very light, so the air resistance has a big effect on it. *This makes the ball slow down as it falls.* (✗2) The air keeps on slowing it down more and more until it reaches the ground, so its speed has to be less than 16 m/s. If there was no air then nothing would slow it down and it would reach 16 m/s.
 
 **Points that didn't score**
 
-- **2, no.** "Slows down" is rejected. "The ball **accelerates**, but by less and less" would score.
+- **2, no.** "Slows down" is rejected. "The ball **accelerates**, but its acceleration decreases" would score.
 - **4, no.** It never mentions the resultant force.
 - **5, no.** It never says the acceleration decreases.
 - **6 and 7, no.** It never says the forces balance or that the speed becomes constant.
@@ -263,8 +263,8 @@ When the ball is dropped, **its weight pulls it down** (✓1). At the start ther
 - *The ball has gravity.* (✗1)
 - **It accelerates towards the ground.** (✓2)
 - As it speeds up, **the air resistance on it increases** (✓3).
-- This means that **the resultant force on the ball gets smaller** (✓4).
-- So **the acceleration gets smaller too** (✓5).
+- This means that **the resultant force on the ball decreases** (✓4).
+- So **the acceleration decreases too** (✓5).
 - It isn't speeding up as quickly, so it reaches the ground at less than 16 m/s.
 
 **Points that didn't score**
@@ -283,8 +283,8 @@ When the ball is dropped, **its weight pulls it down** (✓1). At the start ther
 - The ball has weight, which acts downwards. (1)
 - At first the weight is much greater than the drag, so the ball accelerates downwards. (2)
 - As the ball speeds up, the drag on it increases. (3)
-- The drag acts upwards, so the resultant force decreases. (4)
-- This means that the acceleration decreases. The ball is still speeding up, but by less each second. (5)
+- The weight is constant and acts downwards. The drag acts upwards and increases, so the downward resultant force decreases. (4)
+- This means that the acceleration decreases. The speed is still increasing, but by less each second. (5)
 - The ball is very light, so the drag soon becomes equal to its weight and the resultant force is zero. (6)
 - The ball then falls at a constant speed, called its terminal velocity, which is less than 16 m/s. (7)
 
@@ -331,11 +331,11 @@ Any five from these seven.
 
 **What it teaches:** Two distances means two halves. Thinking distance is perfect, but braking distance only gets a mention.
 
-**The thinking distance increases as the initial speed increases.** (✓1) The line is straight and starts at the origin, so **the thinking distance is directly proportional to the initial speed** (✓3). For example, **at 10 m/s it is 5 m and at 20 m/s it is 10 m, so when the speed doubles, the thinking distance doubles** (✓6). This happens because the driver's reaction time stays the same, so the car travels further in that time if it is going faster. *The braking distance goes up as well.* (✗2)
+**The thinking distance increases as the initial speed increases.** (✓1) The line is straight and starts at the origin, so **the thinking distance is directly proportional to the initial speed** (✓3). For example, **at 10 m/s it is 5 m and at 20 m/s it is 10 m, so when the speed doubles, the thinking distance doubles** (✓6). This happens because the driver's reaction time stays the same, so the car travels further in that time if it is going faster. *The braking distance increases as well.* (✗2)
 
 **Points that didn't score**
 
-- **2, no.** It has to compare them. "The braking distance goes up **by more than the thinking distance**" would score.
+- **2, no.** It has to compare them. "The braking distance increases **by more than the thinking distance**" would score.
 - **4, no.** It doesn't describe the shape. "The braking distance graph is **a curve**, so it isn't proportional" would score.
 - **5, no.** Nothing about speed squared.
 - **7, no.** There is no data for braking distance.
@@ -352,21 +352,21 @@ Any five from these seven.
 
 **Points that didn't score**
 
-- **2, no.** It never compares how much each one goes up. It didn't need this mark.
+- **2, no.** It never compares how much each one increases. It didn't need this mark.
 - **5, no.** It never says the braking distance depends on speed squared. It didn't need this one either.
 
 ### Answer C: 1 out of 5
 
 **What it teaches:** One true sentence and three that say nothing. No shape and no numbers.
 
-- **Both distances go up as the speed goes up.** (✓1)
+- **Both distances increase as the speed increases.** (✓1)
 - The solid line is the thinking distance and the dashed line is the braking distance.
 - *You can see this clearly on the graph.* (✗6)
 - This is why it is more dangerous to drive fast.
 
 **Points that didn't score**
 
-- **2, no.** It doesn't say that one goes up by more than the other.
+- **2, no.** It doesn't say that one increases by more than the other.
 - **3, no.** It doesn't say that thinking distance is proportional to speed.
 - **4 and 5, no.** Nothing about the curve or speed squared.
 - **6 and 7, no.** "You can see this on the graph" isn't data. "**5 m at 10 m/s and 10 m at 20 m/s, so it doubles**" would score point 6.
@@ -379,4 +379,4 @@ Any five from these seven.
 - The braking distance isn't proportional to the speed, because its graph is a curve. (4)
 - It is 15 m at 15 m/s and 58 m at 30 m/s, so it is about four times as far when the speed doubles. (7)
 - This suggests that the braking distance is proportional to the speed squared. (5)
-- The braking distance goes up by more than the thinking distance for the same increase in speed. (2)
+- The braking distance increases by more than the thinking distance for the same increase in speed. (2)

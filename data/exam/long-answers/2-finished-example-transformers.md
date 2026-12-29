@@ -133,7 +133,7 @@ Transformers are really important because they are used all over the country in 
 - **The magnetic field lines cut through the secondary coil.** (✓7)
 - *This gives the secondary coil a voltage.* (✗8)
 
-- **1, no.** "Electricity" is too vague. Change it to "makes the **voltage** smaller".
+- **1, no.** "Electricity" is too vague. Change it to "decreases the **voltage**".
 - **4, no.** The field has to be in the core. Add "and **in the core**".
 - **6, no.** It never says why iron is chosen.
 - **8, no.** It has to be induced. Change it to "This **induces** a voltage in the secondary coil".

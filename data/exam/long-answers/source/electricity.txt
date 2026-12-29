@@ -19,12 +19,12 @@ HEAD> 3 Battery
 3. total voltage remains the same (allow current flows in 200 Ω resistor / additional path)
 4. (circuit) resistance is reduced (allow (total) resistance = 197 Ω, allow current through battery is sum of 2 currents)
 5. (therefore) current through battery increases (allow (new) current = 0.0294 A)
-WALK> 1 | no: The current in the 13 kΩ resistor stays the same. | yes: The voltage across the 13 kΩ resistor stays the same. | why: The first one scores point 2, not this one. “Explain” means that you also have to give the reason.
-WALK> 2 | report: Clear calculations could earn full marks too.
-WALK> 4 | report: Some students thought that another resistor in parallel makes the total resistance bigger. In parallel, the total is always less than the smallest resistor.
-WALK> 5 | one: There is now an extra path for the current, so the total resistance is smaller and the current in the battery is bigger. | for: 3, 4 and 5
-ER> One of the hardest questions on its paper. Some thought that another resistor in parallel makes the total resistance go up.
-@ A 3 | It is right about both currents, but it can't say why the battery current goes up.
+WALK> 1 | no: The current in the 13 kΩ resistor stays the same. | yes: The voltage across the 13 kΩ resistor stays the same. | why: The current gets point 2. To get point 1, give the reason: the voltage hasn’t changed.
+WALK> 2 | tip: Current = voltage ÷ resistance. The voltage and the resistance both stay the same, so the current does too.
+WALK> 4 | report: Some students thought that another resistor in parallel increases the total resistance. In parallel, it decreases.
+WALK> 5 | one: There is now an extra path for the current, so the total resistance decreases and the current in the battery increases. | for: 3, 4 and 5
+ER> One of the hardest questions on its paper. Some thought that another resistor in parallel increases the total resistance.
+@ A 3 | It is right about both currents, but it can't say why the battery current increases.
 13 kΩ resistor:
 - {1:The voltage across the 13 kΩ resistor is still 5.8 V.}
 - {2:So the current in it stays the same.}
@@ -33,13 +33,13 @@ ER> One of the hardest questions on its paper. Some thought that another resisto
 Battery:
 - {5:The current in the battery increases.}
 - {x4:This is because the battery has to work harder.}
-- It is a bigger current than before the switch was closed.
+- It is a larger current than before the switch was closed.
 - 3, no. It never says that the battery's voltage stays the same, or that there is now another path for the current.
-- 4, no. "Work harder" isn't a reason. "Because **the total resistance is smaller**" would score.
+- 4, no. "Work harder" isn't a reason. "Because **the total resistance decreases**" would score.
 @ B 5 | A long answer where every sentence does a job. It takes the resistor first, then the battery, with a reason for each.
-Closing the switch connects the 200 Ω resistor in parallel with the 13 kΩ resistor. {1:The voltage across the 13 kΩ resistor stays at 5.8 V}, because it is still connected straight across the battery. Its resistance hasn't changed either, so {2:the current in it stays the same}. For the battery, {3:the total voltage is still 5.8 V, but there is now an extra path for the current}. This means that {4:the total resistance of the circuit is less than before}. With the same voltage and a smaller resistance, {5:the current in the battery increases}. It is now equal to the two resistor currents added together.
-@ C 1 | "More resistors means more resistance" is only true in series. In parallel, the total resistance goes down.
-When the switch is closed there are two resistors in the circuit instead of one. {x4:More resistors always means more resistance, so the resistance of the circuit goes up.} This makes it harder for the charge to flow, so {x5:the current in the battery decreases}. {1:The voltage across the 13 kΩ resistor doesn't change}, because the resistors are in parallel, but {x2:its current goes down too} because there is less current to go round.
+Closing the switch connects the 200 Ω resistor in parallel with the 13 kΩ resistor. {1:The voltage across the 13 kΩ resistor stays at 5.8 V}, because it is still connected straight across the battery. Its resistance hasn't changed either, so {2:the current in it stays the same}. For the battery, {3:the total voltage is still 5.8 V, but there is now an extra path for the current}. This means that {4:the total resistance of the circuit decreases}. The voltage stays the same and the resistance decreases, so {5:the current in the battery increases}. It is now equal to the two resistor currents added together.
+@ C 1 | "More resistors means more resistance" is only true in series. In parallel, the total resistance decreases.
+When the switch is closed there are two resistors in the circuit instead of one. {x4:More resistors always means more resistance, so the resistance of the circuit increases.} This makes it harder for the charge to flow, so {x5:the current in the battery decreases}. {1:The voltage across the 13 kΩ resistor doesn't change}, because the resistors are in parallel, but {x2:its current decreases too} because there is less current to go round.
 - 2, no. The voltage and the resistance are the same, so the current **stays the same**.
 - 3, no. It never says that the battery's voltage stays the same, or that there is another path for the current.
 - 4, no. In parallel, the total resistance **decreases**.
@@ -69,10 +69,10 @@ CAPS> total=4
 3. voltage of **fixed resistor** increases (allow R, or resistor R, for fixed resistor)
 4. battery/total voltage remains constant (so voltage across LDR decreases) (allow circuit voltage for total voltage)
 AFTER> Pearson also gives a second way to the same four marks: (1) the resistance of the LDR decreases, (2) it is a smaller fraction of the total resistance, (3) the battery voltage is shared between the LDR and the resistor, (4) voltage is proportional to resistance. Quoting V = I × R is ignored.
-WALK> 1 | report: Many students thought that an LDR is a source of light. It is a resistor, and its resistance depends on how bright the light on it is.
-WALK> 2 | no: V = I × R, so when the resistance goes down the voltage goes down. | yes: The resistance of the circuit goes down, so the current goes up. | why: The first one only works if the current stays the same, and it doesn’t.
-WALK> 3 | one: The current in the circuit increases, so the voltage across resistor R increases. | for: 2 and 3
-WALK> 4 | no: The voltage across the LDR decreases. | yes: The battery voltage stays the same, so the voltage across the LDR decreases. | why: The first one is in the question. The mark is for the reason.
+WALK> 1 | report: Many students thought that an LDR is a source of light. It is a resistor, and its resistance decreases in brighter light.
+WALK> 2 | no: V = I × R, so when the resistance decreases the voltage decreases. | yes: The resistance of the circuit decreases, so the current increases. | why: The first answer only works if the current is constant, and it isn’t.
+WALK> 3 | one: The current in the circuit increases, so the voltage across resistor R increases. | for: 2 and 3 | why: V = I × R, and the resistance of R is constant.
+WALK> 4 | no: The voltage across the LDR decreases. | yes: The battery voltage stays the same, so the voltage across the LDR decreases. | why: The question tells you that the LDR’s voltage decreases. The mark is for the reason.
 ER> Few students could explain it. Many used V = I × R and assumed that the current stays the same.
 @ A 4 | Four short links in the right order. The question gives the end of the chain, so each step has to lead to it.
 - {1:The resistance of the LDR decreases} when the light is brighter.
@@ -80,20 +80,20 @@ ER> Few students could explain it. Many used V = I × R and assumed that the cur
 - So {3:the voltage across the fixed resistor increases}.
 - {4:The battery voltage stays the same}, so the voltage across the LDR decreases.
 @ B 3 | An LDR is a resistor too, so "the resistor" isn't clear enough.
-- When the light gets brighter, {1:the LDR's resistance goes down}.
-- This makes the total resistance of the circuit lower, so {2:the current goes up}.
-- This means that {x3:the voltage across the resistor goes up}.
-- {4:The total voltage from the battery doesn't change}, so there is less voltage left for the LDR.
+- When the light gets brighter, {1:the LDR's resistance decreases}.
+- The total resistance of the circuit decreases, so {2:the current increases}.
+- This means that {x3:the voltage across the resistor increases}.
+- {4:The total voltage from the battery doesn't change}, so the voltage across the LDR decreases.
 - 3, no. It has to say which one. Change it to "the voltage across the **fixed resistor**" (or "resistor R").
 @ C 1 | The current is the same all the way round a series circuit, but that doesn't mean it can't change.
-{1:When the brightness increases, the resistance of the LDR decreases.} This is because light gives more electrons the energy to move. The circuit is a series circuit, and the current is the same everywhere in a series circuit, so {x2:the current doesn't change when the light gets brighter}. V = I × R, so the voltage across the LDR goes down.
-- 2, no. The total resistance is lower, so the current **increases**.
+{1:When the brightness increases, the resistance of the LDR decreases.} This is because light gives more electrons the energy to move. The circuit is a series circuit, and the current is the same everywhere in a series circuit, so {x2:the current doesn't change when the light gets brighter}. V = I × R, so the voltage across the LDR decreases.
+- 2, no. The total resistance decreases, so the current **increases**.
 - 3, no. It never mentions the fixed resistor.
 - 4, no. It never says that the battery voltage stays the same.
 PERFECT>
 - The resistance of the LDR decreases as the light gets brighter. (1)
-- The total resistance of the circuit is lower, so the current increases. (2)
-- The current in the fixed resistor is larger and its resistance hasn't changed, so the voltage across the fixed resistor increases. (3)
+- The total resistance of the circuit decreases, so the current increases. (2)
+- The current in the fixed resistor increases and its resistance is constant, so the voltage across the fixed resistor increases. (3)
 - The battery voltage stays the same and is shared between the two, so the voltage across the LDR decreases. (4)
 
 ## 2.3 | 1P-1906-Q6aii | June 2019, Paper 1P, Question 6(a)(ii) | Investigating current and voltage | I-V graphs
@@ -111,9 +111,9 @@ CAPS> total=4
 4. plot a graph of voltage and current
 5. switch off current/circuit between readings (ignore "let lamp cool between readings")
 WALK> 1 | report: Many students thought it was enough to write down the voltage of the supply. It has to be measured with a voltmeter.
-WALK> 3 | no: Measure the voltage and the current several times. | yes: Turn the voltage up by 1 V each time, and measure the voltage and the current. | why: A method has to say what you change, as well as what you measure.
+WALK> 3 | no: Measure the voltage and the current several times. | yes: Increase the voltage by 1 V each time, and measure the voltage and the current. | why: Say what you change, as well as what you measure.
 WALK> 4 | one: Record the ammeter and voltmeter readings at 1 V, 2 V, 3 V, 4 V and 5 V, then plot a graph of current against voltage. | for: 1, 3 and 4
-WALK> 5 | no: Leave the lamp to cool after each reading. | yes: Switch the circuit off after each reading, so that the lamp cools. | why: Cooling is the reason. The mark is for what you do.
+WALK> 5 | no: Leave the lamp to cool after each reading. | yes: Switch the circuit off after each reading, so that the lamp cools. | why: The mark is for what you do: switch it off.
 ER> Many read the voltage from the power supply and didn't use a voltmeter.
 @ A 2 | Half of this describes a lamp and a circuit. The method is only a few lines, and it is missing the voltmeter.
 A lamp has a thin metal filament inside it that gets hot and gives out light when there is a current in it. The ammeter goes in series with the lamp, because the current is the same all the way round a series circuit. The wires should be made from a good conductor like copper so that the circuit works properly. {3:Turn the dial on the power supply to change the voltage}, starting at 1 V and going up to 6 V. {x1:Write down the number on the dial}, because the power supply tells you what the voltage is, and write down the number on the ammeter as well. When you have all of your numbers, {4:plot a graph of current against voltage}. Graphs are a good way of showing results because you can see the pattern.
@@ -126,7 +126,7 @@ A lamp has a thin metal filament inside it that gets hot and gives out light whe
 - Set the power supply to 1 V.
 - {1:Write down the readings on the ammeter and the voltmeter.}
 - {x5:Let the lamp cool down.}
-- {3:Turn the voltage up by 1 V} and take the next pair of readings.
+- {3:Increase the voltage by 1 V} and take the next pair of readings.
 - Keep going until you get to 6 V.
 - {4:Plot a graph with voltage on the x-axis and current on the y-axis.}
 - 2, no. Each voltage is only measured once.
@@ -166,9 +166,9 @@ CAPS> total=4
 4. charge is transferred to/from metal rod and thin piece of metal (allow electrons transferred)
 5. metal rod and thin piece of metal have the same charge
 6. therefore they repel / eq
-WALK> 1 | no: The powder becomes charged in the tubing. | yes: The powder rubs against the plastic tubing. | why: The first one scores point 2, not this one. This mark is for how the powder gets its charge.
-WALK> 3 | no: The charge moves down the metal rod to the thin piece of metal. | yes: Metals are conductors, so the charge moves down the metal rod to the thin piece of metal. | why: The first one scores point 4. This mark is for saying why the charge can move.
-WALK> 4 | report: How the rod and the thin piece of metal became charged was often unclear. In metals, only electrons are free to move, so never write that positive charges move through the rod.
+WALK> 1 | no: The powder becomes charged in the tubing. | yes: The powder rubs against the plastic tubing. | why: Becoming charged gets point 2. To get point 1, say how: by rubbing.
+WALK> 3 | no: The charge moves down the metal rod to the thin piece of metal. | yes: Metals are conductors, so the charge moves down the metal rod to the thin piece of metal. | why: Charge moving gets point 4. To get point 3, say why it can move: metals conduct.
+WALK> 4 | tip: In metals, only electrons are free to move. Never write that positive charges move through the rod.
 WALK> 5 | one: The rod and the thin piece of metal have the same charge, so they repel each other. | for: 5 and 6
 ER> Most knew that like charges repel. How the rod and the thin piece of metal became charged was often unclear.
 @ A 2 | It starts well, then jumps from the can to the end. The steps in between are worth the other marks.

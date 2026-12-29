@@ -265,7 +265,7 @@ Any four from these nine.
 - **3, no.** No air escapes. "The air cools, so **its pressure decreases**" would score.
 - **4, no.** It never compares the pressures inside and outside.
 - **5, no.** An empty space can't pull. "The higher pressure outside gives **a resultant force that pushes the egg down**" would score.
-- **6 and 7, no.** Nothing about the air being squashed into a smaller volume.
+- **6 and 7, no.** It never says that the volume of the air in the flask decreases.
 - **8 and 9, no.** "Far enough" isn't a reason. "**The resultant force is now zero**" would score.
 
 ### Answer B: 2 out of 4
@@ -277,14 +277,14 @@ Any four from these nine.
 **Points that didn't score**
 
 - **1, 2 and 3, no.** It doesn't say why the pressure inside is lower. "**The air in the flask cools**, so its pressure decreases" would score points 1 and 3.
-- **6 and 7, no.** Nothing about the air being squashed into a smaller volume.
+- **6 and 7, no.** It never says that the volume of the air in the flask decreases.
 - **8 and 9, no.** "As far as it can" isn't a reason. "**The pressures balance**, so the resultant force is zero" would score both.
 
 ### Answer C: 4 out of 4
 
 **What it teaches:** A chain of cause and effect: why it moves, then why it stops. It makes seven points, and four is the most it can score.
 
-**The air in the flask cools** (✓1), so **its pressure decreases** (✓3). **The pressure outside is now greater than the pressure inside** (✓4), so **there is a resultant force that pushes the egg down** (✓5). **As the egg moves in, the air in the flask is squashed into a smaller volume** (✓6), so **its pressure increases** (✓7). **The egg stops when the resultant force on it is zero.** (✓9)
+**The air in the flask cools** (✓1), so **its pressure decreases** (✓3). **The pressure outside is now greater than the pressure inside** (✓4), so **there is a resultant force that pushes the egg down** (✓5). **As the egg moves in, the volume of the air in the flask decreases** (✓6), so **its pressure increases** (✓7). **The egg stops when the resultant force on it is zero.** (✓9)
 
 **Points that didn't score**
 
@@ -297,7 +297,7 @@ Any four from these nine.
 - The molecules of the air slow down, so they hit the walls less hard and less often. (2)
 - So the pressure inside the flask decreases. (3)
 - The pressure outside the flask is now greater than the pressure inside. (4)
-- This gives a resultant force on the egg, which pushes it down into the neck. (5)
+- The downward force from the air outside is constant and the upward force from the air inside has decreased, so there is a resultant force downwards. This pushes the egg into the neck. (5)
 - As the egg moves down, the volume of the air in the flask decreases. (6)
 - This makes the pressure inside increase again. (7)
 - The egg stops when the pressures inside and outside balance. (8)

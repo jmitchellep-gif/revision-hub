@@ -81,7 +81,7 @@
   /** Our note on one point (WALK> in the source file says which kinds there are). A point without a note doesn't open. */
   function note(w) {
     function two(c, name, t) { return '<div class="' + c + '"><dt>' + (c === 'y' ? TICK : CROSS) + name + '</dt><dd>“' + rich(t) + '”</dd></div>'; }
-    return w.report ? '<b class="nt">From the examiners’ report</b><p>' + rich(w.report) + '</p>' : w.one ? '<b class="nt">One sentence that scores points ' + w['for'] + '</b><p>“' + rich(w.one) + '”</p>' :
+    return w.tip ? '<b class="nt">Worth knowing</b><p>' + rich(w.tip) + '</p>' : w.report ? '<b class="nt">From the examiners’ report</b><p>' + rich(w.report) + '</p>' : w.one ? '<b class="nt">One sentence that scores points ' + w['for'] + '</b><p>“' + rich(w.one) + '”</p>' + (w.why ? '<p>' + rich(w.why) + '</p>' : '') :
       '<b class="nt">Compare two answers</b><dl>' + two('n', 'Misses this point', w.no) + two('y', 'Scores this point', w.yes) + '</dl><p>' + rich(w.why) + '</p>';
   }
   /** The mark scheme, all of it, set out as Pearson sets out its own; our point numbers and the yellow buttons sit outside its border. A click on a point with a note opens it, and closes the one before.
@@ -158,8 +158,8 @@
     },
     check: function () { notes(b('go', 'Write my first draft', 'main'), own(S.blurt)); on('go', function () { to('write'); }); },
     write: function () { sheet('first', 'Write your first draft', 'Save first draft', function () { S.now = S.first; to('walk'); }); },
-    walk: function () {   // the whole scheme at once; points with a note open (John, 29 Dec). The first of them starts open, so it is clear that they do
-      openP = NOS.filter(function (n) { return Q.walk[n]; })[0]; pane = 'm';
+    walk: function () {   // the whole scheme at once; every note starts closed (John, 30 Dec)
+      openP = 0; pane = 'm';
       two([['a', 'Your draft', '<h2>Your first draft <small>saved</small></h2>' + (S.paper ? '<p class="onp">On paper</p>' : '<div class="ans">' + own(S.first) + '</div>')], ['q', 'Question', question()], ['m', 'Mark scheme', scheme()]], b('next', 'Mark ' + MUST + ' answers', 'main'), 'sch');
       schemeOn(); on('next', function () { to('mark', 0); });
     },

@@ -67,7 +67,7 @@ Any six from these seven.
 
 ### Answer C: 3 out of 6
 
-**What it teaches:** "Changes" isn't enough. The current could change by getting bigger. It has to be reversed.
+**What it teaches:** "Changes" isn't enough. The current could change by increasing. It has to be reversed.
 
 **The current in the coil gives the coil its own magnetic field.** (✓1) **The magnetic field of the coil interacts with the magnetic field of the permanent magnets.** (✓2) *This makes the coil start to spin.* (✗3) **The brushes keep the split ring connected to the power supply while it is spinning.** (✓4) *The split-ring commutator changes the current in the coil so that it doesn't stop.* (✗5) This means that the coil turns continuously in the same direction.
 
@@ -143,7 +143,7 @@ Any five from these seven.
 
 **What it teaches:** A lot about loudspeakers, not much about how this one works. The two marks are hidden in the middle.
 
-Loudspeakers are used in phones, televisions and headphones, and without them we couldn't listen to music. The sound starts off as an electrical signal, which goes along the wires to the coil. **The coil turns into an electromagnet** (✓1) when there is a current in it. If you turn the volume up then the current is bigger, so the sound is louder. High notes have a higher frequency than low notes. **The cone moves backwards and forwards** (✓6) and *this makes the music that you hear* (✗7). The cone is made of paper so that it is light. *If there wasn't a magnet, there wouldn't be any sound.* (✗3)
+Loudspeakers are used in phones, televisions and headphones, and without them we couldn't listen to music. The sound starts off as an electrical signal, which goes along the wires to the coil. **The coil turns into an electromagnet** (✓1) when there is a current in it. If you turn the volume up then the current increases, so the sound is louder. High notes have a higher frequency than low notes. **The cone moves backwards and forwards** (✓6) and *this makes the music that you hear* (✗7). The cone is made of paper so that it is light. *If there wasn't a magnet, there wouldn't be any sound.* (✗3)
 
 **Points that didn't score**
 
@@ -206,7 +206,7 @@ Any five from these seven. Allow ideas shown in a diagram.
 
 - **A step-up transformer is used at the power station, before transmission.** (✓1)
 - **It increases the voltage.** (✓2)
-- **This makes the current in the cables smaller.** (✓3)
+- **The current in the cables decreases.** (✓3)
 - **So the cables heat up less.** (✓4)
 - **So less energy is wasted.** (✓5)
 
@@ -220,7 +220,7 @@ Any five from these seven. Allow ideas shown in a diagram.
 
 - **A step-up transformer is used before the electricity goes into the power lines.** (✓1)
 - **This increases the voltage to 400 000 V.** (✓2)
-- **When the voltage goes up, the current goes down.** (✓3)
+- **When the voltage increases, the current decreases.** (✓3)
 - *This makes the transmission more efficient.* (✗5)
 - **A step-down transformer is used at the other end.** (✓6)
 - *This lowers the voltage for homes.* (✗7)
@@ -249,8 +249,8 @@ Transformers are used in the National Grid to send electrical energy all over th
 
 - A step-up transformer is used at the power station, before transmission. (1)
 - This increases the voltage. (2)
-- The same power is transmitted with a smaller current. (3)
-- A smaller current means less heating in the cables. (4)
+- The power is the same, so the current in the cables decreases. (3)
+- The current is smaller, so there is less heating in the cables. (4)
 - So less energy is wasted. (5)
 - A step-down transformer is used after transmission, near homes. (6)
 - This decreases the voltage for safety. (7)

@@ -31,8 +31,8 @@ S.append(dict(star='S24',definitions=[
  d('refraction','Refraction','What is refraction?','The *change in speed* of a wave when it passes from one material into another. The wave usually changes direction too.||light passing from air into glass')],formulas=[],
  notes=[n('3.8','A moving source follows the wavefronts it sends forwards, so the wavefronts in front are closer together. The wavelength there is shorter. The <b>wave speed does not change</b>, and v = f × λ, so the observed frequency is higher.'),
  n('3.8','Behind the source, the wavefronts are further apart. The wavelength is longer, so the observed frequency is lower.'),
- n('3.9','All waves can be <b>reflected</b> and <b>refracted</b>. When a wave crosses into a material where it is slower, its frequency stays the same, so its wavelength decreases. If it arrives at an angle, one end of each wavefront slows down first, as when water waves reach shallow water. That turns the wave towards the normal.')],
- diagrams=[dia(1,'doppler','Wavefronts from a moving siren'),dia(3,'fronts','Water waves refract as the water gets shallower')],
+ n('3.9','All waves can be <b>reflected</b> and <b>refracted</b>. When a wave crosses into a material where its speed decreases, its frequency stays the same, so its wavelength decreases. If it arrives at an angle, the speed of one end of each wavefront decreases first, as when water waves reach shallow water. That turns the wave towards the normal.')],
+ diagrams=[dia(1,'doppler','Wavefronts from a moving siren'),dia(3,'fronts','Water waves refract as the water depth decreases')],
  mistakes=[m('The wave travels faster when the source moves towards you.','The wave speed is <b>constant</b>. The wavelength is shorter, so the frequency is higher.','IG-PH-1P-2411-Q8b'),
  m('The Doppler effect happens because the source is close.','It happens because the source is <b>moving</b> relative to the observer.','IG-PH-1P-2011-Q11bii'),
  m('“Refraction is when a wave bends”, and nothing more.','Say when it happens: as the wave passes <b>from one material into another</b>.','IG-PH-1P-1906-Q7a')]))
@@ -78,7 +78,7 @@ S.append(dict(star='S28',definitions=[],
   steps=['Put a rectangular glass block on paper and draw round it. Draw a normal at one side.','Shine a thin ray from a ray box at the point where the normal meets the block.','Mark the ray going in and the ray coming out with small crosses.','Take the block away. Join the crosses with a ruler, and join the two points on the block to show the ray inside.','Measure i and r from the normal with a protractor. Repeat for other angles.','Plot sin i against sin r. The gradient of the straight line is the refractive index.'],
   variables=[['Independent','the angle of incidence'],['Dependent','the angle of refraction'],['Control','the block and the colour of the light']]),
  mistakes=[m('n = i ÷ r','Use the <b>sine</b> of each angle: n = sin i ÷ sin r.','IG-PH-1P-2301-R-Q7aii'),
- m('A ray bends towards the normal when it leaves the glass.','It speeds up, so it bends <b>away</b> from the normal.','IG-PH-1P-2411-Q6cii'),
+ m('A ray bends towards the normal when it leaves the glass.','Its speed increases, so it bends <b>away</b> from the normal.','IG-PH-1P-2411-Q6cii'),
  m('Measuring i and r from the surface of the block.','Measure both from the <b>normal</b>.','IG-PH-1P-2111-Q6biii')]))
 S.append(dict(star='S29',definitions=[
  d('critical','Critical angle','What is the critical angle?','The angle of incidence that gives an angle of refraction of *90°*, when light travels towards a material with a lower refractive index. Above this angle, the light is totally internally reflected.','“The angle where total internal reflection happens”'),

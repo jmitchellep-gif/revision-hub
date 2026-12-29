@@ -51,7 +51,7 @@ Relating to radiation
 
 - The plastic **lid is a poor conductor** (✓4).
 - **There are no particles in the vacuum** (✓2), so **there is no conduction through the sides** (✓3).
-- **The lid traps air above the drink** (✓5), so **there is less convection** (✓6).
+- **The lid traps air above the drink** (✓5), so **convection decreases** (✓6).
 - **The shiny inner surface is a poor absorber of infrared radiation.** (✓7)
 - **The shiny outer surface is a poor emitter of infrared radiation.** (✓8)
 
@@ -146,14 +146,14 @@ Points 1 to 3 can also be scored as: elastic energy converted to kinetic (on the
 
 ### Answer A: 5 out of 6
 
-**What it teaches:** A very good answer that goes straight from vibrating to stopped. It never says the vibrations get smaller.
+**What it teaches:** A very good answer that goes straight from vibrating to stopped. It never says that the amplitude of the vibrations decreases.
 
 **As the weight moves up, energy is transferred from the elastic store of the spring** (✓1) **to the kinetic store of the weight** (✓2) and **to its gravitational store** (✓3). **On the way back down, these transfers happen in reverse.** (✓4) This happens again each time the spring vibrates. When the spring has stopped, **the energy has been transferred to the thermal store of the surroundings** (✓7).
 
 **Points that didn't score**
 
 - **5, no.** It never says that the energy is transferred mechanically.
-- **6, no.** It needs what happens over time. Add "**the vibrations get smaller and smaller**".
+- **6, no.** It needs what happens over time. Add "**the amplitude of the vibrations decreases**".
 - **8, no.** It never mentions friction.
 
 ### Answer B: 3 out of 6
@@ -171,7 +171,7 @@ Points 1 to 3 can also be scored as: elastic energy converted to kinetic (on the
 
 - **4, no.** Nothing about the way down. "**On the way down, the transfers happen in reverse**" would score.
 - **5, no.** It never says that the energy is transferred mechanically.
-- **6, no.** "Stops" is in the question. "The vibrations **get smaller**" would score.
+- **6, no.** "Stops" is in the question. "The amplitude of the vibrations **decreases**" would score.
 - **7 and 8, no.** It doesn't say where the energy ends up, or mention friction.
 
 ### Answer C: 1 out of 6
@@ -189,7 +189,7 @@ Points 1 to 3 can also be scored as: elastic energy converted to kinetic (on the
 - **3, no.** It never mentions the gravitational store.
 - **4, no.** Nothing about the way down.
 - **5 and 8, no.** It never says that the energy is transferred mechanically, or mentions friction.
-- **6, no.** It never says that the vibrations get smaller.
+- **6, no.** It never says that the amplitude of the vibrations decreases.
 - **7, no.** Wasted isn't a store. "Energy is transferred to **the thermal store of the surroundings**" would score.
 
 ### The perfect answer
@@ -199,7 +199,7 @@ Points 1 to 3 can also be scored as: elastic energy converted to kinetic (on the
 - The energy in its gravitational store increases as it gets higher. (3)
 - The energy is transferred mechanically, by forces. (5)
 - As the weight moves back down, the transfers happen in reverse. (4)
-- The vibrations get smaller and smaller over time. (6)
+- The amplitude of the vibrations decreases over time. (6)
 - This is because of friction between the moving spring and the air. (8)
 - In the end, all the energy from the vibrations has been transferred to the thermal store of the spring and the surroundings. (7)
 
@@ -242,14 +242,14 @@ Any five from these six.
 
 ### Answer A: 2 out of 5
 
-**What it teaches:** It is the air that expands and gets less dense. The particles stay the same size, and the smoke is only carried along.
+**What it teaches:** It is the air that expands, and its density decreases. The particles stay the same size, and the smoke is only carried along.
 
 **The candle heats the air above it.** (✓1) *The particles expand* (✗2) and *the smoke becomes less dense* (✗3). **The hot air goes up and out through tube B.** (✓4) *Then the smoke goes down through tube A to fill the space that is left.* (✗5)
 
 **Points that didn't score**
 
 - **2, no.** Particles don't expand. Change it to "**The air** expands".
-- **3, no.** Change it to "**the air** becomes less dense".
+- **3, no.** Change it to "the density of **the air** decreases".
 - **5, no.** The question already says the smoke goes down. "**Cool air** is drawn in through tube A, and it carries the smoke with it" would score.
 - **6, no.** It never says that the process repeats.
 
@@ -273,13 +273,13 @@ Any five from these six.
 
 **What it teaches:** The whole cycle in four sentences, and every one of them is about the air.
 
-**The candle heats the air above it** (✓1), so **the air expands** (✓2) and **becomes less dense** (✓3). **The hot air rises through tube B.** (✓4) **Cool air is drawn in through tube A to replace it** (✓5), and this carries the smoke down with it. **This keeps repeating while the candle is burning.** (✓6)
+**The candle heats the air above it** (✓1), so **the air expands** (✓2) and **its density decreases** (✓3). **The hot air rises through tube B.** (✓4) **Cool air is drawn in through tube A to replace it** (✓5), and this carries the smoke down with it. **This keeps repeating while the candle is burning.** (✓6)
 
 ### The perfect answer
 
 - The candle heats the air under tube B. (1)
 - The heated air expands. (2)
-- So the hot air becomes less dense than the cool air around it. (3)
+- So the density of the hot air decreases, and it is less dense than the cool air around it. (3)
 - The hot air rises out of the box through tube B. (4)
 - Cool, denser air is drawn in through tube A to replace it, and this carries the smoke down with it. (5)
 - This air is heated by the candle in turn, so the process keeps repeating. (6)
@@ -360,7 +360,7 @@ Any six from these eight.
 
 **What it teaches:** The question is about colour, so you need two colours. One bottle gives you nothing to compare.
 
-Fill the black bottle with water and put it 20 cm in front of the infrared heater. **Measure the temperature of the water at the start.** (✓4) Switch the heater on for 10 minutes, and *then measure the temperature of the water again* (✗5). If it has gone up, this shows that the black bottle has absorbed infrared radiation. *Do this three times and work out the mean.* (✗6) **The heater gets very hot, so keep your hands away from it or you could get burned.** (✓8)
+Fill the black bottle with water and put it 20 cm in front of the infrared heater. **Measure the temperature of the water at the start.** (✓4) Switch the heater on for 10 minutes, and *then measure the temperature of the water again* (✗5). If it has increased, this shows that the black bottle has absorbed infrared radiation. *Do this three times and work out the mean.* (✗6) **The heater gets very hot, so keep your hands away from it or you could get burned.** (✓8)
 
 **Points that didn't score**
 

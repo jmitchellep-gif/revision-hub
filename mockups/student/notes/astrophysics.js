@@ -8,7 +8,7 @@
     "id": "galaxy",
     "term": "Galaxy",
     "q": "What is a galaxy?",
-    "text": "A large collection of <mark>billions of stars</mark>, held together by gravity.",
+    "text": "A large collection of <mark>billions of stars</mark>, held together by gravitational force.",
     "eg": "our galaxy, the Milky Way"
    },
    {
@@ -135,7 +135,7 @@
   "mistakes": [
    {
     "wrong": "Gravitational field strength keeps the Moon in orbit.",
-    "right": "Name the force: <b>gravitational force</b>, or gravity."
+    "right": "Name the force: <b>gravitational force</b>."
    },
    {
     "wrong": "The force on a star in a circular orbit points the way it is moving.",
@@ -288,7 +288,7 @@
     "id": "nebula",
     "term": "Nebula",
     "q": "What is a nebula?",
-    "text": "A large cloud of <mark>gas and dust</mark> in space. Stars form when gravity pulls the gas and dust together."
+    "text": "A large cloud of <mark>gas and dust</mark> in space. Stars form when gravitational force pulls the gas and dust together."
    }
   ],
   "formulas": [],
@@ -305,7 +305,7 @@
      "8.9",
      "8.10"
     ],
-    "html": "When the hydrogen in the core runs out, fusion there stops. The core <b>contracts</b> and gets hotter, until fusion of <b>helium</b> into heavier elements starts. The outer layers <b>expand and cool</b>. What happens next depends on the star’s <b>mass</b>."
+    "html": "When the hydrogen in the core runs out, fusion there stops. The core <b>contracts</b> and its temperature increases, until fusion of <b>helium</b> into heavier elements starts. The outer layers <b>expand and cool</b>. What happens next depends on the star’s <b>mass</b>."
    },
    {
     "spec": [

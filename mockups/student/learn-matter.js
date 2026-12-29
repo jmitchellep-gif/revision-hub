@@ -74,7 +74,7 @@ LEARN_TOPIC(5,[
  cards:[['A gas is squashed to half its volume at a constant temperature. What happens to its pressure?','It doubles.','','from 100 kPa at 60 cm³ to 200 kPa at 30 cm³'],
   ['Which unit of temperature do you use in '+eq('p₁ ÷ T₁ = p₂ ÷ T₂')+'?','Kelvin.','“°C”'],
   ['What must stay constant when you use '+eq('p₁ × V₁ = p₂ × V₂')+'?','The temperature, and the mass of gas.'],
-  ['What must stay constant when you use '+eq('p₁ ÷ T₁ = p₂ ÷ T₂')+'?','The volume, and the mass of gas.','','an aerosol can that gets hotter: its volume stays the same'],
+  ['What must stay constant when you use '+eq('p₁ ÷ T₁ = p₂ ÷ T₂')+'?','The volume, and the mass of gas.','','when the temperature of an aerosol can increases, its volume stays the same'],
   ['Why does the pressure of a gas decrease as it cools in a sealed container?','The molecules slow down, so they hit the walls less hard and less often.'],
   ['A gas is squashed at a constant temperature. What happens to the average speed of its molecules?','It stays the same.']],
  long:[['Heating a sealed gas','A gas is heated in a sealed container. Explain, in terms of particles, why its pressure increases. (3&nbsp;marks)',['The particles move faster','They collide with the walls more often','Each collision with the walls is harder']],

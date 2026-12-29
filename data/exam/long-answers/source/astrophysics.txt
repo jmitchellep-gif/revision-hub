@@ -90,7 +90,7 @@ CAPS> total=6
 8. red giant becomes white dwarf
 9. white dwarfs are **less bright** (than red giant / main sequence stars)
 10. white dwarfs are **hotter** (than red giant / most main sequence stars)
-WALK> 2 | no: The nebula gets smaller and denser as it collapses. | yes: The nebula gets hotter as it collapses. | why: The question asks about temperature and brightness.
+WALK> 2 | no: The size of the nebula decreases as it collapses. | yes: The nebula gets hotter as it collapses. | why: The question asks about temperature and brightness, not size.
 WALK> 6 | report: Many students thought that a more negative absolute magnitude means a dimmer star. It means a brighter one.
 WALK> 7 | no: Red giants are red. | yes: The surface of a red giant is cooler than most main sequence stars. | why: Red does mean cooler, but you have to say it.
 WALK> 10 | one: A white dwarf is hotter than a red giant, but it is less bright. | for: 9 and 10
@@ -156,12 +156,12 @@ HEAD> 6 Red-shift (max. 4). Condone "star" for "galaxy" in 7 to 10.
 10. galaxies moving apart from each other implies expansion from a single point or since the Big Bang (accept "relationship between speed and distance" for "galaxies moving apart from each other", allow singularity for single point)
 WALK> 1 | report: Some students confused this with the background radiation from sources on Earth.
 WALK> 3 | one: The cosmic microwave background radiation is the same in all directions, so everything in the universe must once have been in one place. | for: 1, 2 and 3
-WALK> 6 | no: The light from stars is red-shifted. | yes: The light from distant galaxies is red-shifted. | why: Not all of the stars in our own galaxy are moving away from us. Distant galaxies are.
+WALK> 6 | no: The light from stars is red-shifted. | yes: The light from distant galaxies is red-shifted. | why: Say galaxies, not stars. Some stars in our own galaxy are moving towards us.
 WALK> 7 | report: Some students explained the Doppler effect, and not how the red-shift changes with distance.
-WALK> 9 | one: Galaxies that are further away have a bigger red-shift, and a bigger red-shift means a faster galaxy, so the furthest galaxies are moving away the fastest. | for: 7, 8 and 9
+WALK> 9 | one: Galaxies that are further away have a greater red-shift, and a greater red-shift means a faster galaxy, so the furthest galaxies are moving away the fastest. | for: 7, 8 and 9
 ER> Some mixed up the CMBR with ionising background radiation on Earth. Not all linked the CMBR being the same in all directions to the universe starting from one point.
 @ A 2 | The evidence is the red-shift of galaxies, and the radiation is cosmic microwave background, not radiation from rocks.
-{x6:The first piece of evidence is the red-shift of stars.} The light from the stars is moved towards the red end of the spectrum, because its wavelength has got longer. {7:The further away a star is, the bigger its red-shift is.} {10:The stars are all moving apart from each other, so they must have come from a single point}, and this was the Big Bang. {x1:The second piece of evidence is background radiation.} Background radiation comes from rocks like granite, and there is some in our food as well. You can measure it with a Geiger counter, even when there isn't a source in the room. The Big Bang was a huge explosion, and this is the radiation that was left over from it.
+{x6:The first piece of evidence is the red-shift of stars.} The light from the stars is moved towards the red end of the spectrum, because its wavelength has increased. {7:The further away a star is, the bigger its red-shift is.} {10:The stars are all moving apart from each other, so they must have come from a single point}, and this was the Big Bang. {x1:The second piece of evidence is background radiation.} Background radiation comes from rocks like granite, and there is some in our food as well. You can measure it with a Geiger counter, even when there isn't a source in the room. The Big Bang was a huge explosion, and this is the radiation that was left over from it.
 - 1, no. It is the wrong radiation. "**Cosmic microwave** background radiation" would score.
 - 2 and 3, no. It never says that the CMBR is the same in all directions, or what this tells us.
 - 4 and 5, no. Nothing about its wavelength increasing, or the universe being hotter in the past.
@@ -208,8 +208,8 @@ CAPS> total=5
 4. supernova
 5. neutron star / black hole
 WALK> 2 | report: The protostar was the stage that students left out most often.
-WALK> 3 | no: It became a red supergiant. | yes: It became a main sequence star, and then a red supergiant. | why: The question tells you that Betelgeuse is a red supergiant, so there is no mark for that stage.
-WALK> 4 | no: It will explode. | yes: It will explode as a supernova. | why: The marks are for the names of the stages.
+WALK> 3 | no: It became a red supergiant. | yes: It became a main sequence star, and then a red supergiant. | why: The question tells you that it is a red supergiant, so there is no mark for that.
+WALK> 4 | no: It will explode. | yes: It will explode as a supernova. | why: Name the stage.
 WALK> 5 | report: A few students ended with a white dwarf. That is how a star like the Sun ends.
 ER> Done very well. The protostar was the stage most often left out. A few ended with a white dwarf.
 @ A 5 | Five stages in the right order, with a little about each.

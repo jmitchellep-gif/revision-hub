@@ -107,6 +107,7 @@
 | P26 | Highlight only the fundamental words of a definition, one or two; with half the text highlighted "it doesn't look as good" | 25 Dec |
 | P27 | Always "force due to gravity", never "force of gravity": the second leads to misconceptions. Quoted exam questions and lists of accepted answers stay as they are | 25 Dec |
 | P28 | An example that is not named in the specification and has never come up in a released paper gets one brief mention at most: no diagram and no run of questions about it (the paper thickness gauge) | 29 Dec |
+| P29 | When a quantity changes, write "increases" or "decreases", not "gets smaller", "gets faster" or "goes up". Call the force "weight", never "gravity". In free fall, say that the weight is constant and acts downwards | 29 Dec |
 
 ## Galaxy, ship and rewards
 
@@ -130,6 +131,7 @@ Claude's strands don't work on visuals, so use these to stop an old fault coming
 | G14 | No AI-written story text: real quotes, or John's own words | 16 Dec |
 | G15 | A cutaway or technical picture looks good and interesting, at the quality of a good printed book. Real, purposeful detail is welcome; AI pseudo-detail is not (invented pipes, dials or machinery). "Simple" never means flat icons. Accurate, seen from one angle, with the right number of each thing (the rocket cutaway) | 29 Dec |
 | G16 | Review a picture from ChatGPT strictly, at its real size on the page, before John sees it. Judge it by its purpose first: does it do its job at a glance? (the rough rocket layout, where built parts looked nearly the same as unbuilt ones). Then zoom in on every part: nothing floats, pokes through or sits off-centre (the engines, attached to nothing). Steps: `design-collaboration/README.md`, "The visual check" | 29 Dec |
+| G17 | A picture must not look AI generated: "these round edges with the bit of shadow and that kind of bit of reflection… that's what makes things look a bit AI". A definite style is fine, "as long as that style isn't AI" (the rocket master pictures) | 30 Dec |
 
 ## How we work
 
