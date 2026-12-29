@@ -473,7 +473,7 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .rqt{transition:box-shadow .7s,opacity .3s}
 .rqt.calc{border-color:var(--dash-now);box-shadow:0 0 0 .09em var(--dash-now)}
 .rqt.cx{position:relative;opacity:.55;border-color:var(--dash-now)}
-.rqt.cx::after{content:"";position:absolute;left:-8%;right:-8%;top:50%;border-top:max(3px,.09em) solid var(--ink);transform:rotate(-28deg)}
+.rqt.cx::after{content:"";position:absolute;left:-8%;right:-8%;top:50%;border-top:max(3px,.09em) solid currentColor;transform:rotate(-28deg)}
 .rqt.fresh{border-color:var(--dash-now);box-shadow:0 0 0 .09em var(--dash-now)}
 .rqbar .btn.rqsimp{width:136px;min-width:0;padding:0}
 .rqq{display:block;font-weight:700}.rqsay{display:block}
@@ -524,7 +524,7 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .rqtools{display:flex;gap:8px}
 .rqnext{margin-left:auto;display:flex;gap:10px}
 .rqnext .btn svg{margin-right:6px}
-.rqw{display:grid;grid-template-columns:max-content max-content max-content minmax(0,1fr);grid-auto-rows:minmax(1.5em,auto);align-content:start;align-items:stretch;column-gap:14px;font-size:24px;line-height:1.5em;border-top:1px solid var(--lt-line);padding:0;height:calc(var(--rows,5) * 1.5em + 1px);overflow:auto;position:relative}
+.rqw{display:grid;grid-template-columns:max-content max-content max-content minmax(0,1fr);grid-auto-rows:max-content;align-content:start;align-items:stretch;column-gap:14px;font-size:24px;line-height:1.5em;border-top:1px solid var(--lt-line);padding:0;height:calc(var(--rows,5) * 1.5em + 1px);overflow:auto;position:relative}
 .rqw.nb .rql .n{grid-column:1/-1;padding-left:1.2em}
 .rql.tall .l{grid-column:1/-1;text-align:left}.rql.tall .e{grid-column:2}
 .rql{display:contents}
@@ -580,7 +580,7 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .rqp .rqx .rqfr{font-size:.85em}.rqp{padding-top:3px;padding-bottom:3px}.rqp.on .rqo,.rqp.on .rqt{color:inherit}
 .rqx{gap:.04em}.rqx .rqt.pow{margin-left:-.04em}
 @media (max-width:760px){.rql .rqx .rqfr{font-size:.9em}.rqp .rqx .rqfr{font-size:1em}}
-.rql>span{display:flex;align-items:center}.rql .l{justify-content:flex-end}
+.rql>span{display:flex;align-items:center;min-height:1.5em}.rql .l{justify-content:flex-end}
 .nw{background:var(--dash-now)!important;color:var(--dash-now-ink)!important;border-color:var(--dash-now)!important;border-radius:.18em}
 .frbar.nw,.rqt.frbar.nw::before{height:max(6px,.13em);background:var(--dash-now)!important}
 .rqt.frbar.nw{background:transparent!important}

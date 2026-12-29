@@ -139,7 +139,7 @@
     if (pl.op === '√' && CUR && (val(side, CUR) < -1e-9)) return Object.assign(pl, { no: 'This side is less than zero, and a number less than zero has no square root.' });
     if (pl.op === '√' && CUR && (val(otherOf(side), CUR) < -1e-9)) return Object.assign(pl, { no: 'The other side is less than zero, and a number less than zero has no square root.' });
     if ((pl.op === '−' || pl.op === '+') && CUR && Math.abs(val(pl.part, CUR)) < 1e-9) return Object.assign(pl, { no: 'That is worth zero, so taking it away changes nothing.' });
-    if (LONG(side, pl) || LONG(OTHER, pl)) return Object.assign(pl, { no: 'That would make the equation too long to show.' + (simp1(side) || simp1(OTHER) ? ' Simplify it first.' : '') });
+    if ((pl.cancel ? false : LONG(side, pl)) || LONG(OTHER, pl))   // the side a piece leaves tidies itself straight away, so only the other side has to fit return Object.assign(pl, { no: 'That would make the equation too long to show.' + (simp1(side) || simp1(OTHER) ? ' Simplify it first.' : '') });
     if ((pl.op === '÷' || pl.op === '×') && !pl.half && isN(simpAll(pl.part), 1)) return Object.assign(pl, { no: pl.op === '÷' ? 'Dividing by 1 changes nothing.' : 'Multiplying by 1 changes nothing.' });
     if ((pl.op === '÷' || pl.op === '×') && ((fold(pl.part).k === 'n' && fold(pl.part).v === 0) || (CUR && Math.abs(val(pl.part, CUR)) < 1e-9))) return Object.assign(pl, { no: pl.op === '÷' ? 'That is worth zero, and you can’t divide by zero.' : 'Multiplying by zero loses the equation: 0 = 0.' });
     return pl;
@@ -329,10 +329,10 @@
     st.replay = null;
     R.msg = '';
   }
-  function swap() { const st = R.st; keep(); unAnswer(st); [st.L, st.R] = [st.R, st.L]; st.rows.push(rowOf(st.L, st.R, 'Sides swapped', 'tidy')); R.msg = ''; if (R.tab === 'learn') learnAfter(false); }
+  function swap() { const st = R.st; keep(); unAnswer(st); [st.L, st.R] = [st.R, st.L]; st.rows.push(rowOf(st.L, st.R, 'Sides swapped', 'tidy')); R.msg = ''; st.replay = null; if (R.tab === 'learn') learnAfter(false); }
   function goBack(i) {   // tap an earlier line: carry on from there; the route left behind stays, faint, to compare
     const st = R.st, row = st.rows[i]; if (!row || !row.at || i === st.rows.length - 1) return;
-    keep(); st.old = st.rows.slice(i + 1); st.rows = st.rows.slice(0, i + 1); st.L = row.at.L; st.R = row.at.R;
+    keep(); st.replay = null; st.old = st.rows.slice(i + 1); st.rows = st.rows.slice(0, i + 1); st.L = row.at.L; st.R = row.at.R;
     st.moves = st.rows.filter(r => r.kind === 'both').length; R.msg = '';
   }
   function reset() { const st = R.st; const h = st.hist.concat([snap(st)]); fresh(); R.st.hist = h; }   // Start again can be undone
@@ -370,7 +370,7 @@
   }
 
   function rowsHTML(st) {
-    const row = (r, i, cls) => '<div class="rql' + (r.kind === 'both' ? ' both' : '') + (r.kind === 'answer' ? ' ans' : '') + (r.kind === 'formula' ? ' form' : '') + cls + '"' + (cls === '' && r.at && r.kind !== 'formula' && i < st.rows.length - 1 ? ' data-back="' + i + '" title="Go back to this line"' : '') + '><span class="l">' + (r.at ? stat(r.at.L) : supH(r.l)) + '</span><span class="e">=</span><span class="r">' + (r.at ? stat(r.at.R) : supH(r.r)) + '</span><span class="n">' + supH(r.note) + '</span></div>';
+    const row = (r, i, cls) => '<div class="rql' + (r.kind === 'both' ? ' both' : '') + (r.kind === 'answer' ? ' ans' : '') + (r.kind === 'formula' ? ' form' : '') + cls + '"' + (cls === '' && r.at && r.kind !== 'formula' && i < st.rows.length - 1 ? ' data-back="' + i + '" title="Go back to this line"' : '') + '><span class="l">' + (r.at ? stat(r.at.L) : supH(r.l)) + '</span><span class="e">=</span><span class="r">' + (r.at ? stat(r.at.R) : supH(r.r)) + '</span><span class="n">' + (r.note ? '<span>' + supH(r.note) + '</span>' : '') + '</span></div>';
     return '<div class="rqw" data-check="working">' + st.rows.map((r, i) => row(r, i, i >= st.rows.length - 2 ? ' now' : '')).join('').replace(/ now"/, ' now"') +
       (st.old.length ? '<div class="rqcut"></div>' + st.old.map((r, i) => row(r, i, ' old')).join('') : '') + '</div>';
   }
@@ -394,7 +394,7 @@
       const f = fewest(R.eq, R.letters), more = f && st.moves > f;
       return '<div class="rqmsg ok" role="status">' + OK + '<span><b>' + supH(ans) + '</b>' + (more ? '<span class="rqfew">' + st.moves + ' steps. Can you do it in ' + f + '?</span>' : '') + '</span></div>';
     }
-    const two = R.msg.split('\n'), again = st.replay ? '<button type="button" class="btn rqre" data-rq="replay" title="Watch again" aria-label="Watch again">' + PLAY + '<span>Watch again</span></button>' : '';
+    const two = R.msg.split('\n'), again = st.replay && R.msg ? '<button type="button" class="btn rqre" data-rq="replay" title="Watch again" aria-label="Watch again">' + PLAY + '<span>Watch again</span></button>' : '';
     return '<div class="rqmsg" role="status"><span>' + (two.length > 1 ? '<span class="rqsay">' + supH(two[0]) + '</span><span class="rqq">' + supH(two[1]) + '</span>' : supH(R.msg)) + '</span>' + again + '</div>';
   }
   const MODE = () => '<span class="seg rqmode" role="group" aria-label="Show"><button type="button" class="' + (R.letters ? '' : 'on') + '" data-rq-mode="n">Numbers</button><button type="button" class="' + (R.letters ? 'on' : '') + '" data-rq-mode="l">Letters</button></span>';
@@ -447,10 +447,13 @@
   /** at rest: each side gets room in proportion to what it holds, and the equation is as big as fits (never under 16px); while a step shows nothing is resized */
   function fit() {
     const st = document.querySelector('.rq .rqs'); if (!st || st.classList.contains('pv')) return;
-    const wk0 = document.querySelector('.rq .rqw'), keepL = R.keepLayout && R.lay; R.keepLayout = false;
+    const wk0 = document.querySelector('.rq .rqw'), keepL = R.keepLayout && R.lay ? R.keepLayout : false; R.keepLayout = false;
     if (keepL) {   // while simplifying, the equation keeps its size and the = stays where it was, unless the new piece no longer fits
       st.style.fontSize = R.lay.fs; st.style.gridTemplateColumns = R.lay.cols; st.classList.toggle('stack', R.lay.stack); st.querySelectorAll('.rqin').forEach(i => { i.style.transform = ''; });
-      if (![...st.querySelectorAll('.rqside')].some(sd => sd.querySelector('.rqin').scrollWidth > sd.clientWidth - 2 * parseFloat(getComputedStyle(sd).paddingLeft) + 1 || sd.querySelector('.rqin').offsetHeight > sd.clientHeight - 6)) { if (wk0) fitWork(wk0); return; }
+      if (![...st.querySelectorAll('.rqside')].some(sd => sd.querySelector('.rqin').scrollWidth > sd.clientWidth - 2 * parseFloat(getComputedStyle(sd).paddingLeft) + 1 || sd.querySelector('.rqin').offsetHeight > sd.clientHeight - 6) || keepL === 'soft') {
+        st.querySelectorAll('.rqin').forEach(i => { const room = i.parentNode.clientWidth - 24, hr = i.parentNode.clientHeight - 6, k = Math.min(1, room / i.scrollWidth, hr / i.offsetHeight); if (k < 1) i.style.transform = 'scale(' + k.toFixed(3) + ')'; });   // for the moment a piece cancels: drawn smaller, nothing else moves
+        if (wk0) fitWork(wk0); return;
+      }
     }
     st.style.fontSize = ''; st.style.gridTemplateColumns = ''; st.classList.remove('stack'); st.querySelectorAll('.rqin').forEach(i => { i.style.transform = ''; });
     let fs = parseFloat(getComputedStyle(st).fontSize);
@@ -528,7 +531,7 @@
   /* ---- input: drag a tile (or a whole term by its sign or bracket) to the other side; a tap shows the step, then does it ---- */
   const rerender = () => { if (!H) return; const y = scrollY; H.render(); if (scrollY !== y) scrollTo(0, y); requestAnimationFrame(() => { if (scrollY !== y) scrollTo(0, y); }); };   // the page stays where it is after a step
   let busy = false, drag = null, dragged = false;
-  function commit(m) { const ok = move(m.side, m.q, m.h) !== false; rerender(); if (ok) requestAnimationFrame(afterMove); }
+  function commit(m) { const ok = move(m.side, m.q, m.h) !== false; if (ok && own(m.side, R.st.last.pl)) R.keepLayout = 'soft'; rerender(); if (ok) requestAnimationFrame(afterMove); }   // a move that cancels keeps the equation's size and the = where they were
   const piece = (side, q) => [...document.querySelectorAll('.rq .rqin .rqt[data-side="' + side + '"]')].filter(t => (Array.isArray(q) ? inPart(P(q), t.dataset.path) : t.dataset.path === P(q.h) && (t.dataset.h || t.classList.contains('grip'))));   // {h: path}: only the √ or ² and its brackets
   let pend = null, finish = null;
   let nextAt = 0;
