@@ -38,13 +38,13 @@ The page writes every word, so the pictures need none. "What it is" tells you wh
 | `life-support.png` | Life support | Air, water and temperature control for the crew |
 | `power-system.png` | Power system | The ship's batteries and power units. *Ours:* inside the hull, so no outside solar wings |
 | `flight-computer.png` | Flight computer | The guidance computer that steers the ship |
-| `camera-spectrometer.png` | Camera and spectrometer | The instrument that takes pictures and splits light into a spectrum |
-| `gold-mirror.png` | Main telescope | The ship's telescope, built inside the hull and looking out through a port. *The file keeps its old name; the picture must not be a gold mirror.* |
+| `crew-cabin.png` | Crew cabin | Where the crew sit for launch: two or three plain seats, with no people. *New on 29 Dec, with John's yes* |
+| `gold-mirror.png` | Telescope and camera | One part since 29 Dec: the ship's telescope with a camera at its eye end, built inside the hull and looking out through a port. *The file keeps its old name; the picture must not be a gold mirror.* |
 | `radiation-shielding.png` | Radiation shielding | Shielding layers in the hull wall that protect the crew |
 | `window-shutters.png` | Window blast shutters | The steel shutters that fold up and down over the one window. They are the same shutters as on the deck and in the shutters moment |
 | `solar-dish.png` | Flush comms panels | Communication panels set flush into the hull. *The file keeps its old name; the picture must not be a dish.* |
 
-The parts that are no longer on the rocket (`battery-packs`, `fuelling-vent`, `fusion-drive`, `ion-drive`, `landed-booster`, `launch-pad`, `nose-fairing`, `solar-sail`, `sunshield`, `telescope-deployed`, `warp-drive`) need nothing. Some may come back after launch. Don't draw them.
+The parts that are no longer on the rocket (`battery-packs`, `camera-spectrometer`, `fuelling-vent`, `fusion-drive`, `ion-drive`, `landed-booster`, `launch-pad`, `nose-fairing`, `solar-sail`, `sunshield`, `telescope-deployed`, `warp-drive`) need nothing. Some may come back after launch. Don't draw them.
 
 ## How the page uses them (fixed)
 

@@ -18,7 +18,7 @@ Both are 1365 x 2048 px at the same scale (hull 219 px wide), centred, with no p
 1. **Keep the outline exactly:** size, position, flaps, fins and window. Change only what's inside the hull. We join the two files in code, so any shift will show.
 2. **Cut the front of the hull away** like a museum model, with a clean edge. Keep a band of steel down each side.
 3. **Show all 15 parts as simple shapes that fit their space, each in its own clear area,** because each one lights up separately. The tanks come first: they fill most of both stages.
-   - Ship (11): vacuum engines, tanks, star tracker, life support, power system, flight computer, camera and spectrometer, main telescope, radiation shielding, window shutters, flush comms panels.
+   - Ship (11): vacuum engines, tanks, star tracker, life support, power system, flight computer, crew cabin, telescope and camera, radiation shielding, window shutters, flush comms panels.
    - Booster (4): engines, tanks, grid fins, hot-staging ring.
 4. **Leave the window, its frame and both shutters whole,** with the deck showing through the glass. The telescope and instruments are inside. Add nothing to the outside.
 5. **Draw the booster's tanks empty,** with straight walls and domed ends. Our code fills them as a student lights stars. The finished rocket on story mode's Home (job 3) uses this same cutaway, so it must also read well small.

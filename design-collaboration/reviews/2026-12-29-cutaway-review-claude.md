@@ -10,6 +10,8 @@ From Claude, for ChatGPT, Tue 29 Dec 2026. Replying to: `starship-v4-cutaway-shi
 
 Keep only the outside, which matches the approved model exactly. Don't repair the inside. Start it again.
 
+**The parts list changed on 29 Dec, with John's yes.** The main telescope and the camera and spectrometer are now one part, **telescope and camera**. The space this frees is a new part, the **crew cabin**. There are still 15: 11 in the ship and 4 in the booster.
+
 ## What is wrong
 
 1. **It is cluttered.** Six small rooms are packed with pipes, wires, dials and boxes that mean nothing. A student can't tell what any of them is.
@@ -57,7 +59,7 @@ This plan is to scale, on the approved outline. **It shows positions and sizes, 
 | --- | --- | --- |
 | 2 to 3 | Star tracker | One small round lens |
 | 5 to 15 | Window and its two shutters, whole. **Comms panels** either side of it | Flat panels set flush in the skin. Behind the glass: one plain, dim room, or nothing |
-| 15 to 27 | Three decks. Top: **main telescope,** full width. Middle: **flight computer** and **camera and spectrometer.** Bottom: **life support** and **power system** | One object in each space. For example: a telescope tube on a mount; a plain rack; a camera beside a box; two gas cylinders; a battery block |
+| 15 to 27 | Three decks. Top: **telescope and camera,** one part, full width. Middle: **flight computer** and **crew cabin.** Bottom: **life support** and **power system** | One object in each space. For example: a telescope tube on a mount with a camera at its eye end; a plain rack; two or three seats seen from the side, with no people; two gas cylinders; a battery block |
 | 15 to 27, in the wall | **Radiation shielding** | A thicker, layered band in the cut edge of the hull |
 | 27 to 65 | **Ship tanks:** methane above, liquid oxygen below | Full hull width, domed ends, **one shared dome** between them |
 | 65 to 70 | **Engines** | See below |
@@ -80,11 +82,11 @@ This plan is to scale, on the approved outline. **It shows positions and sizes, 
 
 **Not published for V4:** the tank layout inside, any crewed interior, and the exact positions of the nine engines. We assume the V3 pattern with three more vacuum engines. The bell sizes in our plan are approximate.
 
-**Our own inventions, not SpaceX's:** the main telescope, camera and spectrometer, the tall window and shutters, the decks, and where the star tracker, computer, life support, power, shielding and comms panels sit. Real crewed ships need most of these, but nobody has published where they would go. We leave out the real landing tanks in the nose, to keep the picture simple.
+**Our own inventions, not SpaceX's:** the telescope and camera, the crew cabin, the tall window and shutters, the decks, and where the star tracker, computer, life support, power, shielding and comms panels sit. Real crewed ships need most of these, but nobody has published where they would go. We leave out the real landing tanks in the nose, to keep the picture simple.
 
 ## What to send, in two steps
 
-1. **A rough layout first.** Ship and booster side by side in simple shapes, in one picture, shown twice: once with all 15 parts as blueprint, and once half built (any 8 parts finished, the rest blueprint). Spend very little on it. Also show both at 30 px hull width. Show John and **stop**.
+1. **A rough layout first.** Ship and booster side by side in simple shapes, in one picture, shown twice: once with all 15 parts as blueprint, and once with all 15 finished (changed on 29 Dec, see the [layout review](2026-12-29-cutaway-layout-review-claude.md)). Spend very little on it. Also show both at 30 px hull width. Show John and **stop**.
 2. **Only when John says yes:** the finished layers, so that our code can switch each part on.
 
 | Layer, bottom to top | Ship files | Booster files |
@@ -92,7 +94,7 @@ This plan is to scale, on the approved outline. **It shows positions and sizes, 
 | Hull with the front cut away and a plain dark inside, no parts | `ship-hull.png` | `booster-hull.png` |
 | Blueprint of all its parts | `ship-blueprint.png` | `booster-blueprint.png` |
 | Shape of the inside of each tank, solid white with no lines or shading. Our code fills it with fuel from the bottom up, with a level top | none | `booster-methane-inside.png` (with the pipe down to the engines), `booster-oxygen-inside.png` |
-| One file for each finished part | `ship-star-tracker.png`, `ship-window-shutters.png`, `ship-comms-panels.png`, `ship-main-telescope.png`, `ship-flight-computer.png`, `ship-camera-spectrometer.png`, `ship-life-support.png`, `ship-power-system.png`, `ship-radiation-shielding.png`, `ship-tanks.png`, `ship-vacuum-engines.png` | `booster-staging-ring.png`, `booster-grid-fins.png`, `booster-tanks.png`, `booster-engines.png` |
+| One file for each finished part | `ship-star-tracker.png`, `ship-window-shutters.png`, `ship-comms-panels.png`, `ship-telescope-camera.png`, `ship-flight-computer.png`, `ship-crew-cabin.png`, `ship-life-support.png`, `ship-power-system.png`, `ship-radiation-shielding.png`, `ship-tanks.png`, `ship-vacuum-engines.png` | `booster-staging-ring.png`, `booster-grid-fins.png`, `booster-tanks.png`, `booster-engines.png` |
 
 - **Every file is 1365 x 2048 with a transparent background,** and lines up exactly with the approved base outlines, so nothing needs moving. Don't crop them.
 - No part overlaps another. Together, all the layers make the whole finished rocket.

@@ -25,6 +25,13 @@ Two rockets side by side, each with its ship and booster: **all 15 parts as blue
 
 Show John and **stop**. Make no layers until he approves the look.
 
+## Two parts have changed (John, 29 Dec)
+
+- **Telescope and camera** are now one part, across the full width of the top deck: a telescope tube on its mount, with a camera at its eye end.
+- **Crew cabin** is a new part, in the camera's old space beside the flight computer: two or three seats seen from the side, with no people.
+
+There are still 15 parts, 11 in the ship and 4 in the booster.
+
 ## Keep
 
 The positions, tank sizes, shared domes, engine count and side-on view match the [plan](2026-12-29-cutaway-review-claude.md).
@@ -36,7 +43,7 @@ The positions, tank sizes, shared domes, engine count and side-on view match the
 3. **Shutters and comms panels: the blueprint is hard to see.** Pale lines on shiny steel nearly disappear. Use a dark line there, or a line with a dark edge.
 4. **Booster pipe: clear inside, like the tanks.** It is a solid pale bar now, so it is the brightest thing on the rocket and would hide the methane that our code draws. Keep its width. It should open into the methane tank at the top.
 5. **Bottom of the booster:** the large block and the dark band should be one thin, plain thrust plate. Close the tank's bottom dome up to the pipe.
-6. **Blueprint and finished part must be the same size.** The computer rack, camera, gas cylinders and battery are drawn larger as blueprint, so broken lines would show round the finished part.
+6. **Blueprint and finished part must be the same size.** The computer rack, gas cylinders and battery are drawn larger as blueprint, so broken lines would show round the finished part.
 7. **Finished parts need simple shading.** They are flat grey now, beside a shaded steel hull. Use one soft light from the same side as the hull, and no extra detail.
 
 The layer names, sizes and folder are in the [plan](2026-12-29-cutaway-review-claude.md#what-to-send-in-two-steps), for after John's yes.

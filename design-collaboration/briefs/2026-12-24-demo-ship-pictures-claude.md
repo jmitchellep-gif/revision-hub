@@ -50,7 +50,7 @@ Shape: the ship and booster John approved on 25 Dec, in [`2026-12-25-ship-model-
 - **Straight side-on, with no perspective,** the same light and steel in both, a small margin all round, and a plain dark background with no floor or shadow. The hull is 9 m wide in both: ship 70 m tall, booster 80 m.
 - **All 15 parts visible, each in its own clear area,** because each one lights up when a student earns it.
   - Booster (4): engines, tanks, grid fins, hot-staging ring.
-  - Ship (11): vacuum engines, tanks, star tracker, life support, power system, flight computer, camera and spectrometer, main telescope, radiation shielding, window shutters, flush comms panels.
+  - Ship (11): vacuum engines, tanks, star tracker, life support, power system, flight computer, crew cabin, telescope and camera, radiation shielding, window shutters, flush comms panels.
 - **The telescope and instruments are inside,** seen through the cut. Nothing is added outside.
 - **The deck shows behind the one window** and must look like the same room as the deck picture to come.
 
