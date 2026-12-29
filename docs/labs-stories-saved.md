@@ -25,3 +25,7 @@ The moving scenes use more of the pictures from 1 to 50. Pictures 109 to 121 wer
 ## A use for them
 
 Claude's idea, not agreed: each story unlocks when its star is complete, and is read in the Collection.
+
+## Forces Lab stories, hidden 29 Dec 2026
+
+The Forces Lab's stories are hidden too, because 124 of their 125 pictures are not drawn yet (coordinator's call, 29 Dec; John to be told). Nothing is deleted. Words, moving scenes and facts are in `mockups/lightkeeper/sims/forces-lab.html` (`BEY`, `BEYL`, `COMIC`), and the pictures wanted are listed in `docs/IMAGES-TO-REPLACE.md`, "Forces Lab", "Story panels". To bring them back, set `STORIES = true` in that file, just above the button's `renderTop`.

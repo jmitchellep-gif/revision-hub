@@ -176,7 +176,7 @@ First, a change that affects every lab after Radioactivity: John finds those lab
 Six more, live now with stand-ins drawn in code ([our stand-ins](2026-12-24-lab-pictures-chatgpt-brief/new-matter.webp), left to right: pressure in a gas, absolute zero, molecular speed, gas laws, changes of state, specific heat capacity).
 
 - **Teaches:** gas pressure comes from molecules hitting the walls; heating makes them faster; energy melts or warms a substance.
-- **Send, from the side:** a gas box with thick glass walls and a loose lid; a pressure gauge with an empty dial and a separate needle; a round flask in a water bath; a gas syringe with its piston separate; a sealed can; an electric heater plate; a beaker; ice cubes; a joulemeter with an empty display; blocks of aluminium, copper and iron, each with two holes; an immersion heater; an insulating jacket.
+- **Send, from the side:** a gas box with thick glass walls and a loose lid; a pressure gauge with an empty dial and a separate needle; a sealed glass flask inside a chamber that heats and cools it (it goes down to −273 °C, so never a water bath); a gas syringe with its piston separate; a sealed can; an electric heater plate; a beaker; ice cubes; a joulemeter with an empty display; blocks of aluminium, copper and iron, each with two holes; an immersion heater; an insulating jacket.
 - **Must stay right:** the page draws every molecule. The piston slides straight along the tube.
 
 ## 12. New simulations: magnetism

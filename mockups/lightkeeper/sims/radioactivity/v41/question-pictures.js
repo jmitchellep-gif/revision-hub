@@ -23,7 +23,8 @@ const anyArrow = fArrow;
 redraw('PS27', was => using({fArrow:(a, b, c, d, col, o) => anyArrow(a, b, c, d, '#eaf2f5', {...o, wave:false})}, was));
 
 redraw('UE18', () => figRT(boardBg('Radiotherapy'), 3, {dose:false}));
-redraw('UE24', () => figBody(boardBg('Inside the body'), 'in'));
+/* no arrows: short arrows into the nearest cells are the answer */
+redraw('UE24', () => using({fArrow:() => {}}, () => figBody(boardBg('Inside the body'), 'in')));
 redraw('FE21', () => figRepel());
 
 /* the element's name is left out: a different name says a different element */
