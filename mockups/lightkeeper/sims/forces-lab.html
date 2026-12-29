@@ -4301,7 +4301,7 @@ SIMS.push({
     ctx.fillStyle = '#4b5a60'; ctx.fillRect(sx - 110, top - 14, 10, H - 112 - top + 14); ctx.fillRect(sx - 110, top - 14, 130, 10); ctx.fillStyle = '#2b3438'; ctx.fillRect(sx - 150, H - 120, 120, 10);
     const endY = top + L0px + e*cmPx + bobY; /* the wire's stretch is drawn 40 times bigger (mm), and says so */
     ctx.strokeStyle = this.mat === 'band' ? '#c9935a' : wire ? '#d08a4a' : '#cfd8dc'; ctx.lineWidth = this.mat === 'band' ? 7 : wire ? 2 : 3; ctx.lineJoin = 'round';
-    if(this.mat === 'spring'){ const n = 16, cw = 16; ctx.beginPath(); ctx.moveTo(sx, top - 4); ctx.lineTo(sx, top + 8); for(let i = 0; i <= n; i++){ const yy = top + 8 + (endY - top - 16)*i/n; ctx.lineTo(sx + (i%2 ? cw : -cw), yy); } ctx.lineTo(sx, endY - 8); ctx.lineTo(sx, endY); ctx.stroke(); }
+    if(this.mat === 'spring'){ const n = 10, cw = 16; ctx.lineWidth = 1.8; /* few, thin turns: with no load the coil is about 32 px long and must still look like one */ ctx.beginPath(); ctx.moveTo(sx, top - 4); ctx.lineTo(sx, top + 4); for(let i = 0; i <= n; i++){ const yy = top + 4 + (endY - top - 8)*i/n; ctx.lineTo(sx + (i%2 ? cw : -cw), yy); } ctx.lineTo(sx, endY - 4); ctx.lineTo(sx, endY); ctx.stroke(); }
     else { ctx.beginPath(); ctx.moveTo(sx, top - 4); ctx.lineTo(sx, endY); ctx.stroke(); if(this.mat === 'band'){ ctx.beginPath(); ctx.moveTo(sx - 4, top); ctx.lineTo(sx - 4, endY); ctx.stroke(); } }
     /* the pointer and ruler */
     ctx.fillStyle = C.yellow; ctx.fillRect(sx, endY - 2, 46, 3);
