@@ -203,6 +203,15 @@ Ten simulations, live in the new layout ([our stand-ins](2026-12-24-lab-pictures
 - **Send, from the side:** Starship, using the ship John approved on 25 Dec; a Dragon capsule, alone and with its trunk; one drogue parachute and one main parachute, open; the space station's docking end; one person pushing, one skydiver spread out, head down and hanging; one astronaut pushing off; a crate; a car with its wheels separate; a spring stand; two track gliders; a beam and pivot; a bridge on two supports.
 - **Must stay right:** every arrow, number, graph and ruler stays in code. The spring, rubber band and wire stay in code too, because they stretch.
 
+## 15. Not a lab: the car safety pair
+
+Found by ChatGPT's picture check on 29 Dec. Two pictures sit one above the other in the momentum notes: [with an airbag](../../mockups/student/img/passenger-airbag.webp) and [without an airbag](../../mockups/student/img/passenger-no-airbag.webp).
+
+- **Teaches:** the change in momentum is the same, but an airbag makes the stop take longer (0.30 s, not 0.10 s), so the force is smaller (2000 N, not 6000 N).
+- **What is wrong:** they show different moments. With the airbag, the passenger is in the crash. Without it, they are sitting calmly before it.
+- **Send:** both redrawn as a pair at the same moment of the crash, with the same car, seat, seat belt and person. The passenger moves forward in both. One meets the airbag, and the other meets the dashboard. Nothing graphic: no injury.
+- **Must stay right:** the page draws the times, forces and arrows. Keep the style, the file names and 1200 x 800. The page crops a little off the top and bottom.
+
 ## Sending pictures back
 
 - SVG if you can, or PNG with a clear background at twice the size shown.

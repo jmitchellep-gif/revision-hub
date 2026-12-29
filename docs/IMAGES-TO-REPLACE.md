@@ -432,6 +432,12 @@ Everything is drawn in code as a stand-in. Same flat style as the other labs: cr
 | Pressure | Box on foam, drawing pin and thumb, student on snow: drawn in code | Box in three positions; thumb and pin; one student, side view, with snowshoes, boots and heels as separate pieces |
 | Pressure in liquids and gases | Tank, pressure sensor, bottle with holes on a stand: drawn in code | Glass tank and sensor (the sensor turns); bottle on a stand; water jets stay in code |
 
+The other six Matter simulations (changes of state, specific heat capacity, gas molecules and pressure, absolute zero, molecular speed, gas laws) also show stand-ins. What to draw is in section 11 of `design-collaboration/briefs/2026-12-24-lab-pictures-chatgpt-brief.md`.
+
+## Student notes (`mockups/student/img/`)
+
+`passenger-airbag.webp` and `passenger-no-airbag.webp` (momentum) show different moments of a crash. Redraw them as a matching pair: section 15 of the same brief.
+
 ## Magnetism Lab (`mockups/lightkeeper/sims/magnetism-lab.html`, 25 Dec 2026)
 
 Everything is drawn in code as a stand-in. Same flat style as the other labs. N is orange and S is blue everywhere. Field lines, filings, compass needles and arrows stay in code, because they are worked out. Parts that move must be separate pictures.
