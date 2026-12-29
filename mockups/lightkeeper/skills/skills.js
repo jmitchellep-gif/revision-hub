@@ -511,6 +511,8 @@
 
   function starLearn(k) {
     const LES = window.COSMOS_LESSONS && window.COSMOS_LESSONS[k.id];
+    if (LES && LES.rearrange && !S.practice && window.COSMOS_REARRANGE)   // Rearranging: Explore and Make it the subject (rearrange.js)
+      return '<section class="box lbox rqbox">' + window.COSMOS_REARRANGE.view({ prog, setProg, key: lessonKey(k.id), today, recordLearned: () => recordLearned(k), render, icon: I.ok }) + '</section>';
     if (LES && !S.practice) return '<section class="box lbox">' + lessonView(k, LES) + '</section>';
     if (!S.items) { S.items = k.items(rng(), counts(k, 5)); S.ans = {}; S.done = {}; S.i = 0; }
     let b;
