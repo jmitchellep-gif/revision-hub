@@ -66,15 +66,12 @@ The nine plinths, left to right: Core skills, Forces, Electricity, Waves, Energy
 | 1 | `sky-ground.jpg` | Night sky, horizon, ground and an empty pad. No galaxy, tower, rocket, telescope or plinths |
 | 2 | `galaxy.png` | The small galaxy, transparent around it |
 | 3 | `tower-stand.png` | Tower and stand, transparent. If the tower's arms pass in front of the rocket, send them as `tower-front.png` |
-| 4 | `rocket-outline.png` | The whole rocket, not yet built, transparent |
-| 5 | `rocket-built.png` | The whole rocket, finished and showing all 15 parts, transparent |
-| 6 | `telescope.png` | Transparent, with nothing in front of it |
-| 7 | `plinth.png` | **One** empty plinth, transparent, with a blank front plate. Our code places it nine times (in a row on wide screens, three by three on upright ones) and adds the artefact, the name and the lights |
+| 4 | None to send | The rocket. Our code uses the layers from your cutaway (job 1): the hull, the blueprint of all 15 parts, and each finished part on top as it is earned |
+| 5 | `telescope.png` | Transparent, with nothing in front of it |
+| 6 | `plinth.png` | **One** empty plinth, transparent, with a blank front plate. Our code places it nine times (in a row on wide screens, three by three on upright ones) and adds the artefact, the name and the lights |
 
 - **Every layer is the same size and lines up exactly:** 3840 × 2160, and nothing moves or changes scale from one to the next.
-- **Layers 4 and 5 match edge for edge.** Our code shows each part of layer 5 over layer 4 as it is earned, so each part needs its own area that doesn't overlap another. Use the same areas as your cutaway.
-- **The booster tank must read as empty in layer 5,** with straight walls and domed ends. Our code draws the fuel level, from 0 to 15 stars.
-- **The finished rocket should be your cutaway from job 1,** so the 15 parts look the same everywhere. If a cutaway looks wrong standing on a pad at night, say so and suggest something better.
+- **The rocket is your cutaway from job 1,** so the 15 parts look the same everywhere. Students always see the blueprint of what is left to collect. In your flat pictures, show the rocket half built. Leave its place on the stand empty in the other layers, and say where its base stands. If a cutaway looks wrong standing on a pad at night, say so and suggest something better.
 
 **Screens and the menu (settled by John, 26 Dec).** The site has one menu round every page: **a bar on the left on laptops and on an iPad held sideways, and along the bottom on an iPad held upright and on phones.** Nothing that matters may sit under it. Safe areas, measured from the live preview on 28 Dec:
 

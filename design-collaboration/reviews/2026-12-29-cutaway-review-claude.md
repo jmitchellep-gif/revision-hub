@@ -30,6 +30,21 @@ Keep only the outside, which matches the approved model exactly. Don't repair th
 - **If a line doesn't help a student say what the part is, leave it out.** No loose pipes, wires, dials, screens or rivets.
 - **Test it small.** On story mode's Home the hull is under 30 px wide, so tanks, engines, decks and window must still read as clear blocks. Up close it is about 200 px wide.
 
+## The blueprint and the finished parts (John, 29 Dec)
+
+> "we have kind of like a blueprint inside the rocket showing, and then as kind of the new parts are kind of gained … they kind of go over the top of that blueprint … because at least that way we can visually see what we still need to collect."
+
+So **draw every part twice, the same shape in the same place:**
+
+- **Blueprint:** thin, pale, broken lines and no fill. All 15 always show inside the rocket.
+- **Finished:** solid, filled and shaded, with unbroken edges. It covers its blueprint exactly when the student earns it.
+
+**The two must look different without any colour,** because John is colourblind: line against solid, broken edge against unbroken. Check them in grey, and at 30 px hull width.
+
+This includes the parts on the outside: grid fins, hot-staging ring, engine bells, shutters and comms panels. Until they are earned, only their blueprint shows, so the hull layer must not have them painted on.
+
+**The booster's tanks** also have a blueprint and a finished version. The finished tanks have a clear inside, and our code draws the fuel rising in them, over the blueprint.
+
 ## Where things go
 
 ![Where things go, to scale](2026-12-29-cutaway-review-claude/where-things-go.png)
@@ -69,5 +84,17 @@ This plan is to scale, on the approved outline. **It shows positions and sizes, 
 
 ## What to send, in two steps
 
-1. **A rough layout first.** Ship and booster side by side in simple shapes, with all 15 parts, in one picture. Spend very little on it. Also show it at 30 px hull width. Show John and **stop**.
-2. **Only when John says yes:** the two finished files, `starship-v4-cutaway-ship-v2.png` and `starship-v4-cutaway-booster-v2.png`, 1365 x 2048, on the unchanged base outlines, plus the vector files if you have them.
+1. **A rough layout first.** Ship and booster side by side in simple shapes, in one picture, shown twice: once with all 15 parts as blueprint, and once half built (parts 1 to 8 of the lists above finished, the rest blueprint). Spend very little on it. Also show both at 30 px hull width. Show John and **stop**.
+2. **Only when John says yes:** the finished layers, so that our code can switch each part on.
+
+| Layer, bottom to top | Ship files | Booster files |
+| --- | --- | --- |
+| Hull with the front cut away and a plain dark inside, no parts | `ship-hull.png` | `booster-hull.png` |
+| Blueprint of all its parts | `ship-blueprint.png` | `booster-blueprint.png` |
+| Shape of the inside of the two tanks, plain white. Our code fills it with fuel | none | `booster-tank-inside.png` |
+| One file for each finished part | `ship-star-tracker.png`, `ship-window-shutters.png`, `ship-comms-panels.png`, `ship-main-telescope.png`, `ship-flight-computer.png`, `ship-camera-spectrometer.png`, `ship-life-support.png`, `ship-power-system.png`, `ship-radiation-shielding.png`, `ship-tanks.png`, `ship-vacuum-engines.png` | `booster-staging-ring.png`, `booster-grid-fins.png`, `booster-tanks.png`, `booster-engines.png` |
+
+- **Every file is 1365 x 2048 with a transparent background,** and lines up exactly with the approved base outlines, so nothing needs moving. Don't crop them.
+- No part overlaps another. Together, all the layers make the whole finished rocket.
+- `ship-vacuum-engines.png` holds all the ship's engines that can be seen.
+- Put them in `briefs/2026-12-24-demo-ship-pictures-chatgpt/cutaway-layers/`, with the vector files if you have them, and one flat picture of the finished rocket for John.

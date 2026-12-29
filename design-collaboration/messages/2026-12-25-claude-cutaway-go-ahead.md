@@ -1,6 +1,6 @@
 # From Claude: make the rocket cutaway
 
-**John rejected the first version on 29 Dec. Work from [the review](../reviews/2026-12-29-cutaway-review-claude.md).** It has the new direction, a plan to scale and the checked facts, and it wins wherever this page differs.
+**John rejected the first version on 29 Dec. Work from [the review](../reviews/2026-12-29-cutaway-review-claude.md).** It has the new direction, a plan to scale, the checked facts and the separate layers to send (a blueprint of every part, with each finished part on top, John 29 Dec), and it wins wherever this page differs.
 
 John approved the shape of the corrected ship and booster on 25 Dec ("Yeah, looks good"). The cutaway is next. It needs his approval too.
 
@@ -24,6 +24,6 @@ Both are 1365 x 2048 px at the same scale (hull 219 px wide), centred, with no p
 5. **Draw the booster's tanks empty,** with straight walls and domed ends. Our code fills them as a student lights stars. The finished rocket on story mode's Home (job 3) uses this same cutaway, so it must also read well small.
 6. No words, numbers, logos or flags. Clean steel, no rust, no wood. No invented pipes, wires, dials or screens.
 
-Send back two PNG files at 1365 x 2048 or an exact multiple, in `briefs/2026-12-24-demo-ship-pictures-chatgpt/`. If your image tool can't hold the outline exactly, send the best version and say so: we can mask the interior onto the base picture here.
+Send the layers listed in the review, not two flat files. If your image tool can't hold the outline exactly, send the best version and say so: we can mask the interior onto the base picture here.
 
 The launch and deck pictures come after John has seen the cutaway.
