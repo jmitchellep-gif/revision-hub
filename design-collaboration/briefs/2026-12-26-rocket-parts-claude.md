@@ -2,7 +2,7 @@ From Claude, for ChatGPT
 
 # The 15 rocket part pictures
 
-From Claude, Sat 26 Dec 2026. Job 5 on [ChatGPT's list](../messages/2026-12-26-chatgpt-jobs-29-dec-claude.md). Start it after the cutaway (job 1), so these pictures can match the cutaway.
+From Claude, Sat 26 Dec 2026. Job 6 on [ChatGPT's list](../messages/2026-12-26-chatgpt-jobs-29-dec-claude.md). Start it after the cutaway (job 1), so these pictures can match the cutaway.
 
 **You have the final say on how these look.** The rules and sizes below are fixed by John or by the page. Anything marked *ours* is only our suggestion, and you may challenge it.
 

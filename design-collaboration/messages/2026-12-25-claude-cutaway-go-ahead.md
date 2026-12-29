@@ -19,7 +19,7 @@ Both are 1365 x 2048 px at the same scale (hull 219 px wide), centred, with no p
    - Ship (11): vacuum engines, tanks, star tracker, life support, power system, flight computer, camera and spectrometer, main telescope, radiation shielding, window shutters, flush comms panels.
    - Booster (4): engines, tanks, grid fins, hot-staging ring.
 4. **Leave the window, its frame and both shutters whole,** with the deck showing through the glass. The telescope and instruments are inside. Add nothing to the outside.
-5. **Draw the booster's tanks empty,** with a clear, straight-sided inside. Our code fills them as a student lights stars. The finished rocket on story mode's Home (job 2) uses this same cutaway, so it must also read well small.
+5. **Draw the booster's tanks empty,** with a clear, straight-sided inside. Our code fills them as a student lights stars. The finished rocket on story mode's Home (job 3) uses this same cutaway, so it must also read well small.
 6. No words, numbers, logos or flags. Clean steel, no rust, no wood.
 
 Send back two PNG files at 1365 x 2048 or an exact multiple, in `briefs/2026-12-24-demo-ship-pictures-chatgpt/`. If your image tool can't hold the outline exactly, send the best version and say so: we can mask the interior onto the base picture here.
