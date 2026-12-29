@@ -47,6 +47,19 @@ This includes the parts on the outside: grid fins, hot-staging ring, engine bell
 
 **The booster's tanks** also have a blueprint and a finished version. The finished tanks have a clear inside, and our code draws the fuel rising in them, over the blueprint. The ship's tanks don't fill.
 
+## The outer hull goes on last (John, 29 Dec)
+
+> "The whole point of this is that they're meant to be building parts of the rocket before we can launch it. … visually things need to be actually kind of changing. We should end up with a rocket that looks like the full Starship, correct? So maybe the actual kind of housing is the last piece we build."
+
+He put the hull as an idea, and we are building it that way for him to see:
+
+- **While building,** the front of the rocket is open and the parts appear inside it. Each new part must make a clear, visible change.
+- **When all 15 parts are built and the booster's tanks are full,** the hull closes over them. The finished rocket is the full Starship, ready to launch.
+
+**The closed hull is the approved outside,** [`cutaway-base-ship.png` and `cutaway-base-booster.png`](../briefs/2026-12-25-ship-model-corrected-claude/). You don't need to draw it. It isn't a sixteenth part.
+
+**So everything must line up with those two pictures to the pixel:** the hull edge, the window, the flaps, and the parts seen from outside (grid fins, hot-staging ring, engine bells, shutters, comms panels, star tracker). Nothing may jump when the hull closes, and nothing inside may stick out past the hull.
+
 ## Where things go
 
 ![Where things go, to scale](2026-12-29-cutaway-review-claude/where-things-go.png)

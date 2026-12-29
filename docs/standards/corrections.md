@@ -128,6 +128,7 @@ Claude's strands don't work on visuals, so use these to stop an old fault coming
 | G13 | No spoilers | 15 Dec |
 | G14 | No AI-written story text: real quotes, or John's own words | 16 Dec |
 | G15 | A cutaway or technical picture uses simple parts that fit their space, accurate, seen from one angle, with the right number of each thing. Nothing that looks AI-made: no invented pipes, dials or machinery (the rocket cutaway) | 29 Dec |
+| G16 | Review a picture from ChatGPT strictly, at its real size on the page, before John sees it. Judge it by its purpose first: does it do its job at a glance? (the rough rocket layout, where built parts looked nearly the same as unbuilt ones) | 29 Dec |
 
 ## How we work
 
