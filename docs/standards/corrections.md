@@ -107,6 +107,7 @@
 | P26 | Highlight only the fundamental words of a definition, one or two; with half the text highlighted "it doesn't look as good" | 25 Dec |
 | P27 | Always "force due to gravity", never "force of gravity": the second leads to misconceptions. Quoted exam questions and lists of accepted answers stay as they are | 25 Dec |
 | P28 | An example that is not named in the specification and has never come up in a released paper gets one brief mention at most: no diagram and no run of questions about it (the paper thickness gauge) | 29 Dec |
+| P29 | When a quantity changes, write "increases" or "decreases", not "gets smaller", "gets faster" or "goes up". Call the force "weight", never "gravity". In free fall, say that the weight is constant and acts downwards | 29 Dec |
 
 ## Galaxy, ship and rewards
 
