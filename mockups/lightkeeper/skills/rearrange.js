@@ -40,6 +40,11 @@
         return a.length === 1 ? a[0] : MUL(...a);
       }
       case 'div': {
+        {   // first cancel what is the same above and below, as written, before any numbers are worked out: (½ × 4 × v²) ÷ 4 is ½ × v²
+          const raw = x => (x.k === 'mul' ? x.a.slice() : [x]), rn = raw(e.n), rd = raw(e.d); let hit = false;
+          for (let i = rn.length - 1; i >= 0; i--) { if (rn[i].k === 'n' && rn[i].v === 1) continue; const j = rd.findIndex(f => same(f, rn[i])); if (j >= 0) { rn.splice(i, 1); rd.splice(j, 1); hit = true; } }
+          if (hit) { const g = a => (!a.length ? N(1) : a.length === 1 ? a[0] : MUL(...a)); return fold(DIV(g(rn), g(rd))); }
+        }
         let n = fold(e.n), d = fold(e.d);
         if (d.k === 'n' && d.v === 1) return n;
         if (n.k === 'n' && n.v === 0) return N(0);
@@ -78,14 +83,14 @@
   /** {op: '−'|'+'|'÷'|'×'|'√'|'²'|'neg', part, cancel (the step undoes how the part is joined to its side, so the two strike out)} */
   function plan(side, q, h) {
     const pl = plan0(side, q, h);
-    if (pl.op === '√' && CUR && (val(side, CUR) < -1e-9)) return Object.assign(pl, { no: 'This side is a negative number, and a negative number has no square root.' });
-    if (pl.op === '√' && CUR && (val(otherOf(side), CUR) < -1e-9)) return Object.assign(pl, { no: 'The other side is a negative number, and a negative number has no square root.' });
+    if (pl.op === '√' && CUR && (val(side, CUR) < -1e-9)) return Object.assign(pl, { no: R.letters ? 'For real values this side is negative, and a negative number has no square root.' : 'This side is negative, and a negative number has no square root.' });
+    if (pl.op === '√' && CUR && (val(otherOf(side), CUR) < -1e-9)) return Object.assign(pl, { no: R.letters ? 'For real values the other side is negative, and a negative number has no square root.' : 'The other side is negative, and a negative number has no square root.' });
     if (LONG(side, pl) || LONG(OTHER, pl)) return Object.assign(pl, { no: 'That makes the equation too long to show. Undo, or tap an earlier line to go back.' });
     if ((pl.op === '÷' || pl.op === '×') && fold(pl.part).k === 'n' && fold(pl.part).v === 0) return Object.assign(pl, { no: pl.op === '÷' ? 'You can’t divide by zero.' : 'Multiplying by zero loses the equation: 0 = 0.' });
     return pl;
   }
   let CUR = null, OTHER = null;
-  const LONG = (e, pl) => e && txt(fold(apply(e, pl.op, pl.part)), 'top').replace(/ /g, '').length > 26;   // past this a side can't be drawn big enough to read   // the letters' true values, so a square root of a negative side is refused
+  const LONG = (e, pl) => e && txt(fold(apply(e, pl.op, pl.part)), 'top').replace(/ /g, '').length > 20;   // past this a side can't be drawn big enough to read   // the letters' true values, so a square root of a negative side is refused
   const otherOf = sd => OTHER;
   function val(e, v) { switch (e.k) { case 's': return v[e.v]; case 'n': return e.v; case 'mul': return e.a.reduce((x, f) => x * val(f, v), 1); case 'div': return val(e.n, v) / val(e.d, v); case 'add': return e.a.reduce((x, t) => x + t.s * val(t.e, v), 0); case 'sq': return val(e.e, v) ** 2; case 'rt': return Math.sqrt(val(e.e, v)); } }
   function plan0(side, q, h) {
@@ -304,8 +309,8 @@
       mine.innerHTML = box.querySelector('.rqside[data-drop="' + m.side + '"] .rqin').innerHTML;
       const g = el => el.classList.add('gone');
       const lab = '<span class="rqop gone">' + supH(labelOf(pl)) + '</span>';
-      if (pl.op === '√') { mine.querySelectorAll('[data-h]').forEach(g); mine.insertAdjacentHTML('afterbegin', lab); }
-      else if (pl.op === '²') { mine.querySelectorAll('[data-h]').forEach(g); mine.insertAdjacentHTML('beforeend', lab); }
+      if (pl.op === '√') { mine.querySelectorAll('[data-h]').forEach(t => { if (t.dataset.path === key) g(t); }); mine.insertAdjacentHTML('afterbegin', lab); }
+      else if (pl.op === '²') { mine.querySelectorAll('[data-h]').forEach(t => { if (t.dataset.path === key) g(t); }); mine.insertAdjacentHTML('beforeend', lab); }
       else if (pl.op === 'neg') { mine.querySelectorAll('.sign').forEach(g); mine.insertAdjacentHTML('afterbegin', '<span class="rqop gone">−1 ×</span><span class="rqb">(</span>'); mine.insertAdjacentHTML('beforeend', '<span class="rqb">)</span>'); }
       else {
         const k2 = pl.op === '×' && !pl.half ? 'd' : key;
@@ -330,7 +335,7 @@
   }
 
   /* ---- input: drag a tile (or a whole term by its sign or bracket) to the other side; a tap shows the step, then does it ---- */
-  const rerender = () => H && H.render();
+  const rerender = () => { if (!H) return; const y = scrollY; H.render(); if (scrollY !== y) scrollTo(0, y); requestAnimationFrame(() => { if (scrollY !== y) scrollTo(0, y); }); };   // the page stays where it is after a step
   let busy = false, drag = null, dragged = false;
   function commit(m) { move(m.side, m.q, m.h); rerender(); }
   const partTiles = (m) => [...document.querySelectorAll('.rq .rqin .rqt[data-side="' + m.side + '"]')].filter(t => m.h ? t.dataset.path === P(m.q) && t.dataset.h : inPart(P(m.q), t.dataset.path) && !t.dataset.h || (!m.h && P(m.q) !== '' && t.dataset.path === P(m.q)));
@@ -349,7 +354,8 @@
     if (!drag.on && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) {
       drag.on = true;
       const node = at(R.st[drag.m.side], drag.m.q), g = document.createElement('div');   // what moves is what you see move: the whole term for a sign or a bracket
-      g.className = 'rqt rqghost'; g.innerHTML = drag.m.h ? (node.k === 'sq' ? '<sup>2</sup>' : '√') : supH(txt(node, 'top'));
+      g.className = 'rqt rqghost'; const par = drag.m.q.length ? at(R.st[drag.m.side], drag.m.q.slice(0, -1)) : null, neg = par && par.k === 'add' && par.a[drag.m.q[drag.m.q.length - 1]].s < 0;
+      g.innerHTML = drag.m.h ? (node.k === 'sq' ? '<sup>2</sup>' : '√') : supH((neg ? '−' : '') + txt(node, par && par.k === 'add' ? 'add' : 'top'));
       g.style.fontSize = getComputedStyle(document.querySelector('.rq .rqs')).fontSize; document.body.appendChild(g); drag.ghost = g;
       partTiles(drag.m).forEach(x => x.classList.add('lift'));
     }
