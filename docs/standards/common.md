@@ -135,7 +135,7 @@ The full set of quiz questions, the full set of exam questions, the new simulati
 ## Privacy and exam papers
 
 - **No real student data** in Claude, this repo or any shared file. Made-up students only.
-- **Embargoed papers never go in this repo:** Nov 2025 (`2511`) and June 2026 (`2606`), including the R papers. Everything else may (John, 16 Dec).
+- **Embargoed papers never go in this repo:** every 2026 series, June and November 2026 (`26xx`), including the R papers. Everything else may, Nov 2025 (`2511`) included (John, 16 Dec; 29 Dec).
 - The repo is public: anyone can read it. John supplies any in-copyright passage or recording himself.
 
 ## Git

@@ -18,7 +18,7 @@ import csv, json, os, re, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 P = lambda *a: os.path.join(ROOT, *a)
 MON = {"01": "Jan", "06": "Jun", "11": "Nov", "05": "May", "10": "Oct"}
-EMBARGO = re.compile(r"-(2606)(-R)?$")
+EMBARGO = re.compile(r"-(26\d\d)(-R)?$")
 TOPICS = {1: "forces", 2: "electricity", 3: "waves", 4: "energy", 5: "matter",
           6: "magnetism", 7: "radioactivity", 8: "astrophysics"}
 SLUG2T = {v: k for k, v in TOPICS.items()}
@@ -33,12 +33,12 @@ CAUSES = {k: v for k, v in json.load(open(P("data/exam/causes.json"), encoding="
 # John's difficulty ratings, 1 easiest to 5 hardest (data/exam/difficulty.json, from tools/topic/match_difficulty.py); none for June 2026
 _DIF = P("data/exam/difficulty.json")
 DIFFICULTY = {k: v["d"] for k, v in json.load(open(_DIF, encoding="utf-8")).items() if not k.startswith("_")} if os.path.exists(_DIF) else {}
-assert not any("2606" in k for k in DIFFICULTY), "difficulty.json: June 2026 is embargoed"
+assert not any(re.search(r"-26\d\d", k) for k in DIFFICULTY), "difficulty.json: June 2026 is embargoed"
 assert all(c in ("knowledge", "application", "technique") for v in CAUSES.values() for c in v.values())
 SKILL_NAMES = {r["Hub ID"]: r["Topic within skill"] for r in csv.DictReader(open(P("data/skill-spec-points.csv"), encoding="utf-8"))}
 SKILLS = {r["part_id"]: [c for c in r["skill_codes"].split(";") if c]
           for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data/exam/skill-tags/skill-tags.csv"), encoding="utf-8"))}
-assert not any(re.search(r"-(2606)", i) for i in SKILLS), "embargoed paper in the skill tags"
+assert not any(re.search(r"-(26\d\d)", i) for i in SKILLS), "embargoed paper in the skill tags"
 SPEC2STAR = {"4PH1:" + p[1:] + suf: s for s in STARS for p in s["pts"] for suf in ("", "P")}
 
 
@@ -135,11 +135,11 @@ def load():
 
 ALL_PARTS = {}
 EMPHASIS = {k: v for k, v in json.load(open(P("data/exam/scheme-emphasis.json"), encoding="utf-8")).items() if not k.startswith("_")}
-assert not any("-2606" in k for k in EMPHASIS), "embargoed"
+assert not any(re.search(r"-26\d\d", k) for k in EMPHASIS), "embargoed"
 
 
 NOTES = {k: v for k, v in json.load(open(P("data/exam/scheme-notes.json"), encoding="utf-8")).items() if not k.startswith("_")}
-assert not any("-2606" in k for k in NOTES), "embargoed"
+assert not any(re.search(r"-26\d\d", k) for k in NOTES), "embargoed"
 
 
 def notes(parts):
@@ -156,7 +156,7 @@ def notes(parts):
 
 
 UNDERLINE = {k: v for k, v in json.load(open(P("data/exam/scheme-underline.json"), encoding="utf-8")).items() if not k.startswith("_")}
-assert not any("-2606" in k for k in UNDERLINE), "embargoed"
+assert not any(re.search(r"-26\d\d", k) for k in UNDERLINE), "embargoed"
 
 
 def underline(parts):
@@ -194,7 +194,7 @@ NEWNUM = {}
 for _f in sorted(os.listdir(P("data/exam/new-numbers"))):
     if _f.endswith(".json"):
         NEWNUM.update({k: v for k, v in json.load(open(P("data/exam/new-numbers", _f), encoding="utf-8")).items() if not k.startswith("_")})
-assert not any("-2606" in k for k in NEWNUM), "embargoed"
+assert not any(re.search(r"-26\d\d", k) for k in NEWNUM), "embargoed"
 NN_USED = set()
 # parts versioned together because they share set-up numbers (question bank thread, 28 Dec): an earlier part shown beside
 # a later one is shown as its own version with the same number. Other earlier parts keep their original numbers.

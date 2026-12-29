@@ -12,7 +12,7 @@ import base64, io, json, os, re, sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-EMBARGO = re.compile(r"-(2606)(-R)?$")
+EMBARGO = re.compile(r"-(26\d\d)(-R)?$")
 OUT = os.path.join(ROOT, "mockups/lightkeeper/topic/fig")
 
 

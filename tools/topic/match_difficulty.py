@@ -10,14 +10,14 @@ Series words: Jan/January, Jun/June, May, Nov/November. "1PR"/"2PR" (or "R" afte
 A rating for a whole question or a bigger part (Q4(b)) goes on every part of ours inside it, unless that part has its own rating.
 A rating for a smaller part than ours (Q4(b)(i) when we hold Q4(b) whole) is averaged into ours and listed.
 
-EMBARGO: June 2026 (2606) ratings are never written, whatever the file says; they are counted and dropped.
+EMBARGO: 2026 series (26xx: June and November 2026) ratings are never written, whatever the file says; they are counted and dropped.
 Anything that can't be matched is listed, so nothing is lost silently. Our own parts left with no rating are listed too.
 """
 import csv, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-EMBARGO = "2606"
+EMBARGO = "26"   # any 2026 series (John, 29 Dec)
 MONTH = {"jan": "01", "january": "01", "may": "06", "jun": "06", "june": "06", "nov": "11", "november": "11"}
 LABEL = re.compile(r"\b(Jan(?:uary)?|June?|May|Nov(?:ember)?)\.?\s+(20\d\d)\s+(?:Paper\s+)?([12])\s*P\s*(R)?\b[\s,:-]*(?:Q(?:uestion)?\s*)?(\d{1,2})\s*((?:\(\s*[a-z]+\s*\)|[a-z]{1,4}\b)*)", re.I)
 RATING = re.compile(r"(?<![\w.])([1-5])(?![\w.])")
@@ -30,7 +30,7 @@ def part_key(sub):
 
 def ours():
     with open(ROOT / "data/exam/parts_index.csv", encoding="utf-8") as f:
-        return {r["part_id"]: r for r in csv.DictReader(f) if r["in_student_bank"] == "True" and EMBARGO not in r["part_id"]}
+        return {r["part_id"]: r for r in csv.DictReader(f) if r["in_student_bank"] == "True" and not re.search(r"-26\d\d", r["part_id"])}
 
 
 HEAD = re.compile(r"^#+ .*\((IG-PH-[12]P-(\d{4})(?:-R)?)\)")
@@ -48,7 +48,7 @@ def parse(text):
         if paper and r:
             item = {"line": n, "label": paper[0][6:] + " " + r.group(1) + r.group(2), "paper": paper[0], "q": int(r.group(1)), "sub": part_key(r.group(2)),
                     "d": int(r.group(3)) if r.group(3) else None, "why": r.group(4).strip(" |")[:300]}
-            (skipped if paper[1] == EMBARGO else out).append(item); continue
+            (skipped if str(paper[1]).startswith(EMBARGO) else out).append(item); continue
         if line.startswith("#"): paper = None
         m = LABEL.search(line)
         if not m: continue
@@ -58,7 +58,7 @@ def parse(text):
         code = yr[2:] + MONTH[mon.lower()]
         item = {"line": n, "label": m.group(0).strip(), "paper": f"IG-PH-{pp}P-{code}" + ("-R" if rr else ""), "q": int(q), "sub": part_key(sub or ""),
                 "d": int(r.group(1)) if r else None, "why": rest.strip(" |:-\t")[:300]}
-        if code == EMBARGO: skipped.append(item); continue
+        if str(code).startswith(EMBARGO): skipped.append(item); continue
         out.append(item)
     return out, skipped
 
@@ -100,7 +100,7 @@ def main(path, dry):
         for pid in missing: k = re.sub(r"-Q\d+[a-z]*$", "", pid); per[k] = per.get(k, 0) + 1
         print(f"\nOUR PARTS WITH NO RATING ({len(missing)}), by paper:"); print("  " + " · ".join(f"{k[6:]} {n}" for k, n in sorted(per.items())))
     if dry: return
-    assert not any(EMBARGO in k for k in result)
+    assert not any(re.search(r"-26\d\d", k) for k in result)
     out = {"_about": "John's difficulty ratings, 1 easiest to 5 hardest, per part (tools/topic/match_difficulty.py). Never June 2026."}
     out.update(dict(sorted(result.items())))
     (ROOT / "data/exam/difficulty.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
