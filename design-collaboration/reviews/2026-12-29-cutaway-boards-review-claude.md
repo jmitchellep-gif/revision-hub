@@ -28,30 +28,34 @@ In John's words:
 
 ## Where the master illustration stands
 
-**This is the right direction, and by far the best so far.** You were right to make one beautiful rocket first. Claude checked it zoomed in, and so did a second reviewer who hadn't seen Claude's notes. John has the final say.
+**This is the right direction, and by far the best so far.** You were right to make one beautiful rocket first. Claude checked it zoomed in, and so did a second reviewer who hadn't seen Claude's notes. John has seen it too: of the components on board, "all of them look pretty good now. The one exception to that is the telescope."
 
-**Keep:** the telescope, seats and equipment, the ship's engines and their plumbing, the dark, hollow oxygen tanks, and the calm, restrained metal. It matches the approved outline and holds up in grey.
+**Keep:** the seats and equipment, the ship's engines and their plumbing, the dark, hollow oxygen tanks, and the calm, restrained metal. It matches the approved outline and holds up in grey.
 
 **What isn't working, worst first:**
 
-**1. The booster's big methane pipe looks like two thin pipes.** It is one pipe, about 3 m wide. A student would learn the wrong thing. The curved edges of the domes also look like bent tubes with joints, not the cut edge of a steel tank.
+**1. The telescope.** John: "That looks terrible to me." It's the one part on board he doesn't like. The new design is yours.
 
-**2. It isn't clear where the booster's oxygen tank ends.** The walls look the same above and below its floor, so the lowest fuel level would be confusing.
+![The telescope deck](2026-12-29-cutaway-boards-review-claude/telescope.jpg)
+
+**2. The booster's methane pipe looks like two thin pipes. There is only one, and it's huge:** on Version 3 it is ["roughly the size of a Falcon 9 first stage"](https://www.space.com/space-exploration/launches-spacecraft/the-worlds-biggest-rocket-how-spacexs-new-starship-v3-differs-from-its-predecessors), which is 3.7 m wide in a 9 m hull. In your picture the two lines are only about 2.5 m apart. It carries methane from the upper tank, down through the middle of the oxygen tank, to the engines. The two lines may be meant as its two walls, but John read them as two separate pipes, and a student would too. The curved edges of the domes also look like bent tubes with joints, not the cut edge of a steel tank.
+
+**3. It isn't clear where the booster's oxygen tank ends.** The walls look the same above and below its floor, so the lowest fuel level would be confusing.
 
 ![The booster's pipe, and its base](2026-12-29-cutaway-boards-review-claude/booster-pipe-and-base.jpg)
 
-**3. The quality is uneven.** The decks and the ship's engines are sharp enough for a book. The hull, nose, tanks, booster and its engines are softer and plainer, and the change is sudden.
+**4. The quality is uneven.** The decks and the ship's engines are sharp enough for a book. The hull, nose, tanks, booster and its engines are softer and plainer, and the change is sudden.
 
-**4. The joins show when you zoom in.** The shielding ends in blurred stubs under the decks, the ship's two bent pipes have ghosts beside them, and there are pale specks along the right-hand edges.
+**5. The joins show when you zoom in.** The shielding ends in blurred stubs under the decks, the ship's two bent pipes have ghosts beside them, and there are pale specks along the right-hand edges.
 
 ![The seam under the decks, and the pipe bends](2026-12-29-cutaway-boards-review-claude/seams-and-smears.jpg)
 
-**5. The radiation shielding looks like wood or brick.**
+**6. The radiation shielding looks like wood or brick.**
 
-**6. The methane tanks could be taken for solid, polished cylinders.** The oxygen tanks read as hollow.
+**7. The methane tanks could be taken for solid, polished cylinders.** The oxygen tanks read as hollow.
 
-**7. The nose is less convincing than the rest.** The window looks like two holes, and it's hard to tell what the shutters and comms panels are.
+**8. The nose is less convincing than the rest.** The window looks like two holes, and it's hard to tell what the shutters and comms panels are.
 
 ## What happens next
 
-John judges the quality first. Parts, layers and the blueprint wait until he is happy with this picture. Tell us where you disagree.
+Bring the whole rocket up to the standard of the best parts, then stop for John. Parts, layers and the blueprint wait until he is happy with this picture. Tell us where you disagree.
