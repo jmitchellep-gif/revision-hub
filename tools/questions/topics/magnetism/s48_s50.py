@@ -362,8 +362,8 @@ for I, F in [("right", "top"), ("into", "left"), ("top", "out"), ("left", "into"
                  "opts": [
         SIDEANS[OPP[B]],
         (SIDEANS[B], "That is where the south pole is. The field points %s, and field lines go from the north pole to the south pole." % LOW[B]),
-        (SIDEANS[F], "The poles sit across the field, and the field is at right angles to the force as well as to the current."),
-        (SIDEANS[OPP[F]], "The poles sit across the field, and the field is at right angles to the force as well as to the current."),
+        (SIDEANS[F], "The field runs from one pole to the other, and it must be at right angles to the force as well as to the current."),
+        (SIDEANS[OPP[F]], "The field runs from one pole to the other, and it must be at right angles to the force as well as to the current."),
         (SIDEANS[I], "That is along the wire. The field, and so the line between the poles, is at right angles to the current."),
         (SIDEANS[OPP[I]], "That is along the wire. The field, and so the line between the poles, is at right angles to the current.")]})
 vmcq("S48-15", "P6.13", 3, "{txt} Where is the north pole of the magnet?", rows, "{fb}", ["Fleming's left-hand rule", "magnetic field"])

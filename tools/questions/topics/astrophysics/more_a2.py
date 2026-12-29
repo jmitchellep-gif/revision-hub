@@ -60,7 +60,7 @@ cols("S64-30", "P8.8", 2, "{b} is a blue star. {r} is a red star. Which is the m
       ("{r}", [o("About 3500 K", True),
                o("About 5800 K", why="About 5800 K is the Sun's surface temperature, and the Sun is yellow. Red stars are cooler than the Sun."),
                o("About 22 000 K", why="On a tap red means hot, but for stars red is the coolest colour. About 22 000 K is the temperature of a blue star.")])],
-     "Blue stars are the hottest, at about 10 000 K to over 20 000 K; red stars are the coolest, below about 4000 K. The yellow Sun is in between at about 5800 K.",
+     "Blue stars are the hottest, well above the 10 000 K of white stars; red stars are the coolest, below about 3700 K. The yellow Sun is in between at about 5800 K.",
      ["surface temperature", "colour", "kelvin"], variants=v, not_with=["S64-06"])
 
 mcq("S64-31", "P8.7", 3, "A student copies a table of four stars, their surface temperatures and their colour classes. "

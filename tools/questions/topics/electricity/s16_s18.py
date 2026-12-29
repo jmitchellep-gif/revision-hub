@@ -441,8 +441,12 @@ _split_by("S16-31", notes=("simple factor", "harder factor", "current in mA"))
 work("S16-31a S16-31b S16-31c", "At constant temperature the current is directly proportional to the voltage, so it changes by the same factor.\nI = {I1} × ({V2} ÷ {V1})\nI = {ans} {u}",
      lambda v: {"ans": g(v["answer"])})
 
-S16L = [("1.0", "0.50", "6.0", "1.5"), ("2.0", "0.40", "12.0", "1.2"), ("0.5", "0.10", "6.0", "0.30"), ("1.5", "0.30", "4.5", "0.50"),
-        ("2.0", "0.25", "6.0", "0.40"), ("1.0", "0.20", "3.0", "0.30"), ("3.0", "0.60", "12.0", "1.5"), ("0.6", "0.15", "2.4", "0.30")]
+# No version's first resistance may equal the increase (fresh check, 29 Dec): stopping after one step must never score.
+S16L = [("1.0", "0.50", "6.0", "1.2"), ("2.0", "0.40", "12.0", "1.0"), ("0.5", "0.10", "6.0", "0.30"), ("1.5", "0.30", "4.5", "0.50"),
+        ("2.0", "0.25", "6.0", "0.40"), ("1.0", "0.20", "3.0", "0.40"), ("3.0", "0.60", "12.0", "1.5"), ("0.6", "0.15", "2.4", "0.40")]
+for _v1, _i1, _v2, _i2 in S16L:
+    _ra, _rb = float(_v1) / float(_i1), float(_v2) / float(_i2)
+    assert abs(_ra - (_rb - _ra)) > 0.01 and abs(_rb - (_rb - _ra)) > 0.01, (_v1, _i1, _v2, _i2)
 numeric("S16-32", "P2.9", 3,
         "A filament lamp carries a current of {I1} A when the voltage across it is {V1} V, and {I2} A when the voltage is {V2} V. By how much does its resistance increase between these two voltages?", "Ω",
         [{"V1": v1, "I1": i1, "V2": v2, "I2": i2, "answer": _r(f(v2) / f(i2) - f(v1) / f(i1)),

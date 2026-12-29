@@ -1265,7 +1265,7 @@ mcq("S62-26", "P8.4", 2, "{s1} is a moon that orbits {big}. Which force keeps {s
 mcq("S62-27", "P8.5", 2, "Halley's Comet takes about 76 years to orbit the Sun once. The Earth takes 1 year. What is the main reason the comet's time period is so much longer?",
     [o("Its orbit takes it much further from the Sun.", True),
      o("It moves faster than the Earth all the way round.", why="Moving faster would make the time shorter, not longer. Far from the Sun the comet moves slowly."),
-     o("It orbits the Earth as well as the Sun.", why="Comets orbit the Sun only. Its long, very elliptical path takes it far beyond the planets."),
+     o("It orbits the Earth as well as the Sun.", why="Comets orbit the Sun only. Its long, very elliptical path takes it out beyond the orbit of Neptune."),
      o("The Sun's pull on it is always stronger.", why="Far from the Sun the pull on the comet is much weaker. Its long path far from the Sun is what makes the period long.")],
     "A comet's very elliptical orbit carries it far from the Sun, where it moves slowly. The long path and the slow speed far out give a long time period.",
     ["comet", "orbit", "time period"])
@@ -1679,7 +1679,7 @@ spot("S63-64", "P8.6", 2, "The Hubble Space Telescope has an orbital speed of 75
      [o("r = 7590 × 5730 ÷ (2 × π)", True),
       o("r = 2 × π × 7590 ÷ 5730", why="Multiply both sides by 5730 first: 7590 × 5730 = 2 × π × r. Then divide by 2 × π."),
       o("r = 7590 ÷ (2 × π × 5730)", why="5730 should multiply 7590, not divide it: 7590 × 5730 = 2 × π × r."),
-      o("r = 2 × π × 5730 ÷ 7590", why="That is upside down: divide 7590 × 5730 by 2 × π.")],
+      o("r = 2 × π × 5730 ÷ 7590", why="That divides by 7590 instead of multiplying by it, and multiplies by 2 × π instead of dividing: r = 7590 × 5730 ÷ (2 × π).")],
      "Multiply both sides of line 2 by 5730, then divide by 2 × π.\n7590 × 5730 = 2 × π × r\nr = 7590 × 5730 ÷ (2 × π)\nr = 6.92 × 10⁶ m\nA radius of 10⁻⁷ m is clearly not sensible for an orbit.",
      ["orbital radius", "rearranging"], carried=[3], practice=True)
 

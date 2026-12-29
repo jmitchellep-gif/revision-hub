@@ -11422,21 +11422,21 @@
      "V1": "1.0",
      "I1": "0.50",
      "V2": "6.0",
-     "I2": "1.5",
-     "answer": 2,
+     "I2": "1.2",
+     "answer": 3,
      "Ra": "2",
-     "Rb": "4",
-     "ans": "2"
+     "Rb": "5",
+     "ans": "3"
     },
     {
      "V1": "2.0",
      "I1": "0.40",
      "V2": "12.0",
-     "I2": "1.2",
-     "answer": 5,
+     "I2": "1.0",
+     "answer": 7,
      "Ra": "5",
-     "Rb": "10",
-     "ans": "5"
+     "Rb": "12",
+     "ans": "7"
     },
     {
      "V1": "0.5",
@@ -11472,11 +11472,11 @@
      "V1": "1.0",
      "I1": "0.20",
      "V2": "3.0",
-     "I2": "0.30",
-     "answer": 5,
+     "I2": "0.40",
+     "answer": 2.5,
      "Ra": "5",
-     "Rb": "10",
-     "ans": "5"
+     "Rb": "7.5",
+     "ans": "2.5"
     },
     {
      "V1": "3.0",
@@ -11492,11 +11492,11 @@
      "V1": "0.6",
      "I1": "0.15",
      "V2": "2.4",
-     "I2": "0.30",
-     "answer": 4,
+     "I2": "0.40",
+     "answer": 2,
      "Ra": "4",
-     "Rb": "8",
-     "ans": "4"
+     "Rb": "6",
+     "ans": "2"
     }
    ],
    "feedback": "Work out the resistance at each voltage, then subtract.\nAt {V1} V:\nV = I × R\n{V1} = {I1} × R\nR = {V1} ÷ {I1}\nR = {Ra} Ω\nAt {V2} V:\nV = I × R\n{V2} = {I2} × R\nR = {V2} ÷ {I2}\nR = {Rb} Ω\nIncrease = {Rb} − {Ra}\nIncrease = {ans} Ω\nDon't use the change in voltage ÷ the change in current: for a curve that isn't the resistance.",
@@ -26384,7 +26384,7 @@
    "spec": "P2.23",
    "type": "mcq",
    "level": 2,
-   "stem": "A student charges a rod and measures how far it pushes a hanging charged ball. She investigates whether {iv} changes this distance. Which of these must she keep the same to make it a fair test?",
+   "stem": "A student charges a rod and measures how far a hanging charged ball moves when the rod is brought near. She investigates whether {iv} changes this distance. Which of these must she keep the same to make it a fair test?",
    "options": [
     {
      "t": "{key}",

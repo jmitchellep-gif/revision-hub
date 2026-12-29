@@ -158,7 +158,7 @@ cols("S70-10", "P2.23", 2, "{stem} Choose one answer in each column.",
                {"stem": "A student tests how the number of rubs affects the charge on a polythene rod. After rubbing, she holds the rod 3 cm from a hanging charged ball and measures how far the ball moves.",
                 "iv": "The number of rubs", "dv": "How far the ball moves", "cv": "The rod-to-ball distance"}])
 
-mcq("S70-11", "P2.23", 2, "A student charges a rod and measures how far it pushes a hanging charged ball. She investigates whether {iv} changes this distance. Which of these must she keep the same to make it a fair test?",
+mcq("S70-11", "P2.23", 2, "A student charges a rod and measures how far a hanging charged ball moves when the rod is brought near. She investigates whether {iv} changes this distance. Which of these must she keep the same to make it a fair test?",
     [o("{key}", True),
      o("{ivc}", why="That is what she changes on purpose: the independent variable. It can't also be kept the same."),
      o("How far the hanging ball moves each time", why="That is what she measures: the dependent variable. It is her result, so it can't be kept the same."),

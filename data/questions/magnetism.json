@@ -8439,7 +8439,7 @@
     {
      "t": "The reading at 2 cm",
      "ok": false,
-     "why": "The field halves from 60 µT to 30 µT when the distance doubles from 1 cm to 2 cm. That fits: field × distance = 60 every time."
+     "why": "The field halves from 60 µT to 30 µT when the distance doubles from 1 cm to 2 cm. That fits: field × distance = 60, as it is for the other readings that fit."
     },
     {
      "t": "The reading at 3 cm",
@@ -10645,9 +10645,9 @@
      "o1": "Behind the page (further from you)",
      "y1": "That is where the south pole is. The field points into the page, and field lines go from the north pole to the south pole.",
      "o2": "Towards the top of the page",
-     "y2": "The poles sit across the field, and the field is at right angles to the force as well as to the current.",
+     "y2": "The field runs from one pole to the other, and it must be at right angles to the force as well as to the current.",
      "o3": "Towards the bottom of the page",
-     "y3": "The poles sit across the field, and the field is at right angles to the force as well as to the current.",
+     "y3": "The field runs from one pole to the other, and it must be at right angles to the force as well as to the current.",
      "o4": "To the right of the wire",
      "y4": "That is along the wire. The field, and so the line between the poles, is at right angles to the current.",
      "o5": "To the left of the wire",
@@ -10660,9 +10660,9 @@
      "o1": "Towards the bottom of the page",
      "y1": "That is where the south pole is. The field points towards the bottom of the page, and field lines go from the north pole to the south pole.",
      "o2": "To the left of the wire",
-     "y2": "The poles sit across the field, and the field is at right angles to the force as well as to the current.",
+     "y2": "The field runs from one pole to the other, and it must be at right angles to the force as well as to the current.",
      "o3": "To the right of the wire",
-     "y3": "The poles sit across the field, and the field is at right angles to the force as well as to the current.",
+     "y3": "The field runs from one pole to the other, and it must be at right angles to the force as well as to the current.",
      "o4": "Behind the page (further from you)",
      "y4": "That is along the wire. The field, and so the line between the poles, is at right angles to the current.",
      "o5": "In front of the page (nearer to you)",
@@ -10675,9 +10675,9 @@
      "o1": "To the left of the wire",
      "y1": "That is where the south pole is. The field points to the left, and field lines go from the north pole to the south pole.",
      "o2": "In front of the page (nearer to you)",
-     "y2": "The poles sit across the field, and the field is at right angles to the force as well as to the current.",
+     "y2": "The field runs from one pole to the other, and it must be at right angles to the force as well as to the current.",
      "o3": "Behind the page (further from you)",
-     "y3": "The poles sit across the field, and the field is at right angles to the force as well as to the current.",
+     "y3": "The field runs from one pole to the other, and it must be at right angles to the force as well as to the current.",
      "o4": "Towards the top of the page",
      "y4": "That is along the wire. The field, and so the line between the poles, is at right angles to the current.",
      "o5": "Towards the bottom of the page",
@@ -10690,9 +10690,9 @@
      "o1": "Towards the top of the page",
      "y1": "That is where the south pole is. The field points towards the top of the page, and field lines go from the north pole to the south pole.",
      "o2": "Behind the page (further from you)",
-     "y2": "The poles sit across the field, and the field is at right angles to the force as well as to the current.",
+     "y2": "The field runs from one pole to the other, and it must be at right angles to the force as well as to the current.",
      "o3": "In front of the page (nearer to you)",
-     "y3": "The poles sit across the field, and the field is at right angles to the force as well as to the current.",
+     "y3": "The field runs from one pole to the other, and it must be at right angles to the force as well as to the current.",
      "o4": "To the left of the wire",
      "y4": "That is along the wire. The field, and so the line between the poles, is at right angles to the current.",
      "o5": "To the right of the wire",
@@ -24210,7 +24210,7 @@
      {
       "t": "Ns = 20 × 400 ÷ 1000",
       "ok": false,
-      "why": "That swaps 1000 and 20. The primary turns must stay on top: Ns = 1000 × 20 ÷ 400, so more primary turns means more secondary turns."
+      "why": "That swaps 1000 and 400. The primary turns must stay on top: Ns = 1000 × 20 ÷ 400, so more primary turns means more secondary turns."
      },
      {
       "t": "Ns = 20 ÷ (1000 × 400)",

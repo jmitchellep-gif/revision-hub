@@ -9568,7 +9568,7 @@
     {
      "t": "It orbits the Earth as well as the Sun.",
      "ok": false,
-     "why": "Comets orbit the Sun only. Its long, very elliptical path takes it far beyond the planets."
+     "why": "Comets orbit the Sun only. Its long, very elliptical path takes it out beyond the orbit of Neptune."
     },
     {
      "t": "The Sun's pull on it is always stronger.",
@@ -16302,7 +16302,7 @@
      {
       "t": "r = 2 × π × 5730 ÷ 7590",
       "ok": false,
-      "why": "That is upside down: divide 7590 × 5730 by 2 × π."
+      "why": "That divides by 7590 instead of multiplying by it, and multiplies by 2 × π instead of dividing: r = 7590 × 5730 ÷ (2 × π)."
      }
     ]
    },
@@ -18214,7 +18214,7 @@
      {
       "t": "Bigger stars have hotter surfaces.",
       "ok": false,
-      "why": "Size doesn't decide surface temperature. Colour does, and red is the coolest colour.",
+      "why": "Size doesn't decide surface temperature. The colour shows the temperature, and red is the coolest colour.",
       "sup": "{r}"
      },
      {
@@ -18307,7 +18307,7 @@
      {
       "t": "It is much bigger, so its surface must be hotter.",
       "ok": false,
-      "why": "Size doesn't decide surface temperature. Colour does: red is the coolest.",
+      "why": "Size doesn't decide surface temperature. The colour shows the temperature: red is the coolest.",
       "sup": "The red giant"
      },
      {
@@ -19213,7 +19213,7 @@
      ]
     }
    ],
-   "feedback": "Blue stars are the hottest, at about 10 000 K to over 20 000 K; red stars are the coolest, below about 4000 K. The yellow Sun is in between at about 5800 K.",
+   "feedback": "Blue stars are the hottest, well above the 10 000 K of white stars; red stars are the coolest, below about 3700 K. The yellow Sun is in between at about 5800 K.",
    "key_terms": [
     "surface temperature",
     "colour",
