@@ -26,7 +26,7 @@ a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padd
    A teacher who opens a student's website gets it too, with a strip along the top. The teacher view is Teacher.html. */
 (function () {
   'use strict';
-  var app = document.getElementById('app'), START = null, AS = /*AS*/null;      // AS: the code of the student a teacher has opened, filled in by doGet
+  var app = document.getElementById('app'), START = null, AS = window.COSMOS_AS || null;      // AS: the code of the student a teacher has opened, filled in by doGet
   var ORIGIN = '*', SENT = false, SAVING = 0, AGAIN = null;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   /* Opened inside the teacher view (hub/teacher/source.js), which speaks to Google for it: COSMOS_CALL, and COSMOS_BACK closes it. */
@@ -95,7 +95,7 @@ a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padd
     (function on() { if (SAVING > 0 && Date.now() < until) return setTimeout(on, 200); SAVING = 0; if (window.COSMOS_BACK) COSMOS_BACK(); else a.click(); })();
   });
 
-  var WORK = /*WORK*/null;     // filled in by doGet when this student's work is ready
+  var WORK = window.COSMOS_WORK || null;     // filled in by doGet when this student's work is ready
   function start() {
     AGAIN = start; app.innerHTML = ''; frame();
     if (WORK) { var w = WORK; WORK = null; return openSite(w); }

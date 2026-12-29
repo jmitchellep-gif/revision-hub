@@ -41,10 +41,7 @@ var TEST_DOMAIN = '@example.test';
 function doGet(e) {
   if (timing_(e)) return HtmlService.createHtmlOutputFromFile('TimingPage').setTitle('30 at once');     // Timing.js: does nothing except for the Sheet's owner
   var p = page_(e && e.parameter || {}), html = HtmlService.createHtmlOutputFromFile(p.file).getContent();
-  if (p.have) html = withWork_(html, p.have);
-  if (p.classes) html = html.split('/*CLASSES*/null').join(inPage_(p.classes));
-  if (p.as) html = html.split('/*AS*/null').join(JSON.stringify(p.as));
-  return HtmlService.createHtmlOutput(html).setTitle('Cosmos')
+  return HtmlService.createHtmlOutput(withData_(html, p)).setTitle('Cosmos')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
@@ -65,14 +62,21 @@ function page_(q) {
 function api_site(code) {
   code = String(code); if (!isTeacher_()) throw new Error('This page is for teachers.');
   if (!/^[\w=-]{8,60}$/.test(code)) throw new Error('That student is not in the Students tab.');
-  var html = HtmlService.createHtmlOutputFromFile('Index').getContent().split('/*AS*/null').join(JSON.stringify(code)), have = null;
+  var html = HtmlService.createHtmlOutputFromFile('Index').getContent(), have = null;
   try { have = readyFor_(code); } catch (x) { Logger.log('Not ready: ' + x); }
-  return have ? withWork_(html, have) : html;
+  return withData_(html, { as: code, have: have });
 }
 
 /** Safe inside a script tag: nothing in a name can end it. */
 function inPage_(x) { return JSON.stringify(x).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'); }
-function withWork_(html, have) { return html.split('/*WORK*/null').join(inPage_(have)); }
+/** The page with what it needs to start: the student's code (as) and work (have), or the classes. They go in a script of their own at the top, never into a marked place in the page's code:
+    Google takes the comments out of a page before we get it, so a mark like that is never found (John's phone, 29 Dec: "Open the teacher view" in place of a student's website). */
+function withData_(html, p) {
+  if (!p.as && !p.have && !p.classes) return html;
+  var s = '<script>' + (p.as ? 'window.COSMOS_AS=' + inPage_(p.as) + ';' : '') + (p.have ? 'window.COSMOS_WORK=' + inPage_(p.have) + ';' : '') + (p.classes ? 'window.COSMOS_CLASSES=' + inPage_(p.classes) + ';' : '') + '</script>';
+  var at = /<head[^>]*>/i.exec(html) || /<!doctype[^>]*>/i.exec(html), n = at ? at.index + at[0].length : 0;
+  return html.slice(0, n) + s + html.slice(n);
+}
 
 /* ------------------------------------------------------------------ reading the Sheet */
 

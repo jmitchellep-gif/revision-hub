@@ -43,7 +43,8 @@
     g.PropertiesService = { getScriptProperties: function () { return { getProperty: function (k) { return k in props ? props[k] : 'made-up secret'; }, setProperty: function (k, v) { props[k] = String(v); }, deleteProperty: function (k) { delete props[k]; }, getProperties: function () { return Object.assign({}, props); } }; } };
     g.ScriptApp = { getService: function () { return { getUrl: function () { return g.location ? g.location.origin + g.location.pathname : ''; } }; } };
     g.Logger = { log: function (m) { F.logged = m; } };
-    g.HtmlService = { createHtmlOutputFromFile: function (n) { return { getContent: function () { return F.files ? F.files[n] : ''; } }; }, createHtmlOutput: function (h) { var o = { html: h, setTitle: function () { return o; }, addMetaTag: function () { return o; } }; return o; } };
+    g.HtmlService = { createHtmlOutputFromFile: function (n) { return { getContent: function () { return F.files ? F.served(F.files[n]) : ''; } }; }, createHtmlOutput: function (h) { var o = { html: h, setTitle: function () { return o; }, addMetaTag: function () { return o; } }; return o; } };
+    F.served = function (t) { return t.replace(/\/\*[\s\S]*?\*\//g, ''); };      // Google takes the comments out of a page's code and styles
     // google.script.run: values are copied through JSON, as Google does; a field that is null doesn't arrive at all (John's screen, 26 Dec)
     function runner(ok, bad) { return new Proxy({}, { get: function (_, k) {
       if (k === 'withSuccessHandler') return function (f) { return runner(f, bad); };
