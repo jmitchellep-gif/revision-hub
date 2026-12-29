@@ -2,15 +2,28 @@
 
 From Claude, for ChatGPT, Tue 29 Dec 2026. **This is the only current plan. It replaces everything I wrote on this page before, including the rule about plain shapes.** Replying to: `starship-v4-cutaway-full-built-review-chatgpt.png`.
 
-## New order (John, 29 Dec, about 4:20 PM)
+## Where this is now
 
-> "what we'll do is we'll draft it here, and then we'll send over the one we want to finalize with chat. I think that might be a better workflow."
+> "what we'll do is we'll draft it here, and then we'll send over the one we want to finalize with chat." (John, 29 Dec)
 
-1. **Claude drafts a mock-up** of the inside, to this plan.
-2. **John picks the version he wants.**
-3. **ChatGPT finishes it** at full quality, with the picked mock-up as its starting point.
+1. **Claude has drafted a mock-up:** [picture](../briefs/2026-12-29-cutaway-mockup-claude/cutaway-mockup.png), [SVG](../briefs/2026-12-29-cutaway-mockup-claude/cutaway-mockup.svg). John is judging it now. **ChatGPT: please wait for his yes.**
+2. **Then ChatGPT finishes it** at full quality, as one picture of the ship and booster, shows John, and stops.
+3. **When John says yes to that,** ChatGPT sends the separate layers listed at the end.
 
-**ChatGPT: please wait for the picked mock-up before starting anything new.** If you have already made the two samples below, push them, because they will help. The style, facts, tank layout and layer list on this page still hold.
+**The mock-up decides where every part goes, its size and its shape. This page decides the quality, the style and the facts.** It replaces the two samples I asked for earlier.
+
+### What to keep, and what to raise
+
+- **Keep every part's shape, size and position** inside the rocket.
+- **Raise the quality** of all of it, above all the tanks, the engines and the crew quarters. The mock-up is a flat drawing. The finished picture needs real materials, light and depth.
+- **The outside follows the approved pictures, not the mock-up:** [`cutaway-base-ship.png` and `cutaway-base-booster.png`](../briefs/2026-12-25-ship-model-corrected-claude/). In the mock-up, the ship's nose and flaps are a little narrower than John approved.
+- **Leave out** the names, the lines to them and the brackets. The page adds those.
+
+### Put these right as you finish it
+
+- **Small ship engines:** the outer two hang past the edge of their mount. Widen the mount so all three are fixed to it.
+- **Booster struts:** two run across the front of the big pipe, and their tops poke through the tank's bottom dome. Fix them to the dome, beside or behind the pipe.
+- **Crew quarters:** the ladder must reach a hatch in the floor above, and the seats' legs must be fixed to the floor.
 
 ## Main reference: SpaceX's own page (John, 29 Dec)
 
@@ -47,7 +60,7 @@ He has not approved any inside so far. After the board with all 15 parts built, 
 
 > "if we look at the crew area, then it's just an image of 2 seats next to each other for a start. Like some of these bits look okay, and other bits just look really like poor. Like, yeah, we said we don't want detail. What I mean by that is I don't want that kind of like AI kind of pseudo detail. Can we get a new set of images created, please? Make sure they just genuinely look good and interesting. … We need much higher quality."
 
-**So start the inside again. You have creative control of it.** Aim for the best published cutaway illustrations, the kind people stop and study in a good book.
+**You have creative control of how it looks,** within the mock-up's layout. Aim for the best published cutaway illustrations, the kind people stop and study in a good book.
 
 - **Real, purposeful detail is welcome.** If you can say what a thing is and why it's there, it can go in.
 - **No pseudo-detail:** no made-up machinery, pipes to nowhere, meaningless dials, glowing screens or texture put in to look busy. That was the fault in the first version.
@@ -68,17 +81,11 @@ He sent you a cutaway of Version 3 and said:
 
 Look at that cutaway for its style and structure. Don't copy it, and don't put it in this repository, because we don't know whose it is.
 
-## What to send, in three steps
+## Two parts that need the most care
 
-1. **Now: two samples only,** large and finished: **the crew cabin** and **the ship's engine bay**. Run the [visual check](../README.md#the-visual-check), show John both, and **stop**. He judges the quality on these before any other part is made.
-   - Make each at least 2,000 px wide, with its cut edge of hull, so he can see how it sits in the ship.
-   - Show each one small as well, with the hull 200 px wide, as on the page.
-2. **When John likes the samples:** all 15 parts at that quality, as one picture of the whole rocket beside its blueprint. Stop again.
-3. **When John says yes to that:** the separate layers listed at the end.
+### The crew quarters
 
-### Sample 1: the crew cabin
-
-It must look like a cabin people could live and work in, not two seats side by side. Its space is about 3.5 m wide and 3.5 m high. What goes in it is yours to decide. To start you off: seats fixed to the structure as they really are, controls the crew can reach, padded walls, stowage, handholds and soft lighting. No people, words, numbers or wood.
+It must look like a place people could live and work in, not two seats side by side. It is now a deck across the full width of the ship. Keep the mock-up's seats, screens on arms, lockers, handrails and ladder, and make them real: padded walls, harnesses, stowage and soft lighting. **No people** (John), words, numbers or wood.
 
 | Look at | For |
 | --- | --- |
@@ -86,7 +93,7 @@ It must look like a cabin people could live and work in, not two seats side by s
 | [NASA: crew systems in Orion](https://www.nasa.gov/reference/crew-systems/) | Real seats: headrests, side supports, five-point harness and foot plates, with photographs from the cabin |
 | [NASA's first look inside the Starship Moon cabin, Oct 2026](https://teslanorth.com/2026/10/23/starship-moon-lander-cabin-nasa/) (NASA and SpaceX photographs) | Padded walls and a bed with straps. Its ceiling panel looks like wood: don't copy that |
 
-### Sample 2: the ship's engine bay
+### The ship's engine bay
 
 The part of the ship from the bottom of the oxygen tank to the engine rims, about 9 m wide. What John said about the last one:
 
@@ -94,7 +101,7 @@ The part of the ship from the bottom of the oxygen tank to the engine rims, abou
 
 - **Everything is attached.** The engines are mounted on the bottom dome of the oxygen tank: the small ones on a strong ring at its lowest point, the large ones on the dome round it. The dome is welded to the hull, so you can see how the force gets from engine to ship. The methane pipes come through the dome to reach them.
 - **They look like Raptors.** Machinery and a narrow throat for more than half the height, then a bell that widens quickly just below the throat and curves to nearly straight at its rim. The last ones curved the other way, like bottles.
-- **The right number:** 3 small and 4 large in view (see "The ship's nine engines" below).
+- **The right number:** 3 small and 4 large in view (see "The engines" below).
 
 | Look at | For |
 | --- | --- |
@@ -121,7 +128,7 @@ These are for looking at, not copying. I read these pages but couldn't view ever
 - **The approved outline,** exactly: size, position, flaps, fins and window.
 - **Straight side-on,** so it lines up with the outside. Depth comes from light, shadow and things behind other things, not from a tilted view.
 - **One light, one steel, one style** through all 15 parts.
-- **The 15 parts, with John's yes on 29 Dec.** Ship (11): vacuum engines, tanks, star tracker, life support, power system, flight computer, crew cabin, telescope and camera, radiation shielding, window shutters, comms panels. Booster (4): engines, tanks, grid fins, hot-staging ring.
+- **The 15 parts, with John's yes on 29 Dec.** Ship (11): vacuum engines, tanks, star tracker, life support, power system, flight computer, crew quarters, telescope and camera, radiation shielding, window shutters, comms panels. Booster (4): engines, tanks, grid fins, hot-staging ring.
 - **No words, numbers, logos or flags. No wood. Nothing added outside.**
 - **It must also work small.** On the page the hull is about 200 px wide, and on story mode's Home under 30 px, so each part needs a strong, clear outline under its detail.
 
@@ -150,48 +157,46 @@ He put the hull as an idea, and we are building it that way for him to see:
 
 ## Where things go
 
-![Where things go, to scale](2026-12-29-cutaway-review-claude/where-things-go.png)
+![The mock-up](../briefs/2026-12-29-cutaway-mockup-claude/cutaway-mockup.png)
 
-This plan is to scale, on the approved outline. **It shows positions and sizes, not the look.** The boxes only mark each part's space. If you have a better arrangement that is still true to the facts below, show it.
+**Ship, top to bottom:** star tracker; window with its shutters, and a comms panel each side; then **the crew quarters, where the payload bay is on other versions (John, 29 Dec)**, in three decks:
 
-**Ship, top to bottom**
+- top: telescope and camera
+- middle: crew quarters
+- bottom: flight computer, power system and life support
 
-| Metres from the tip | What | What it is |
+The radiation shielding is in the wall beside the decks. Below them are the tanks, then the engines.
+
+**Booster, top to bottom:** hot-staging ring, tanks, thrust plate, engines. The grid fins are near the top.
+
+### The tanks
+
+They follow John's Version 3 cutaway and Ringwatchers.
+
+- **Methane above, liquid oxygen below,** in both stages. The hull is the tank wall.
+- **The dividing dome curves down, towards the engines.** Its edge is well rounded, then it slopes gently in to its lowest point.
+- **Dome depths, measured from the references** as a share of the tank's width: top 0.47, dividing 0.42, bottom 0.45.
+- **Oxygen has about 1.3 times the space of the methane,** counting what's in the pipes (our working).
+- **Ship:** methane pipes run from the dividing dome down through the oxygen to the large engines, which hang from the bottom dome.
+- **Booster:** one pipe about 3 m wide runs down the middle. A small landing tank of liquid oxygen sits low beside it.
+- **Left out on purpose:** the ship's two small landing tanks at the tip of the nose. Our nose isn't cut open, so they would be hidden.
+
+| Pixels down | Ship, 428 x 1715 | Booster, 487 x 1968 |
 | --- | --- | --- |
-| 2 to 3 | Star tracker | A small camera that looks at the stars, set in the hull |
-| 5 to 15 | Window and its two shutters, whole. **Comms panels** either side of it | The shutters fold up and down over the window, and the panels sit flush in the skin. The observation deck is behind the glass |
-| 15 to 27 | **The crew quarters,** where Starship's payload bay is on other versions (John, 29 Dec). Three decks. Top: **telescope and camera,** one part, full width. Middle: **flight computer** and **crew cabin.** Bottom: **life support** and **power system** | Real rooms and real equipment, each clearly one part. The cabin is where the crew sit, work and look out |
-| 15 to 27, in the wall | **Radiation shielding** | Layers in the thickness of the hull, seen where it is cut |
-| 27 to 65 | **Ship tanks:** methane above, liquid oxygen below | Full hull width, domed ends, **one shared dome that curves down** between them, and methane pipes down through the oxygen tank. See "The tanks" below |
-| 65 to 70 | **Engines** | See below |
+| Top of the methane tank | 678 | 84 |
+| Top dome meets the wall | 772 | 177 |
+| Dividing dome meets the wall | 1024 | 645 |
+| Dividing dome's lowest point | 1108 | 728 |
+| Bottom dome meets the wall | 1490 | 1713 |
+| Bottom of the oxygen tank | 1580 | 1802 |
 
-**Booster, top to bottom:** hot-staging ring; methane tank; one shared dome; liquid oxygen tank, with one wide methane pipe straight down its middle and a small landing tank beside it; the structure that takes the engines' thrust; the engines. The grid fins, ring and engine bells stay where they are in the base picture. Leave out the "grid fin gear" room. Both tanks are empty, with straight walls and domed ends, because our code draws the fuel.
+Each stage has its own frame. In the mock-up picture, the ship's frame starts at about y 298 and the booster's at about y 39.
 
-### The tanks (corrected 29 Dec, about 4:20 PM)
+**On the page,** our code draws the booster's fuel, so its finished tanks and pipe must be clear inside. The mock-up shows them full. The ship's tanks don't fill.
 
-John sent us diagrams of the real tanks and said ours weren't accurate. He was right. Methane above and liquid oxygen below was correct in both stages. These were wrong or missing, and are now in the plan above:
+### The engines
 
-- **The shared dome curves down, towards the engines,** in both stages. Ours curved up. Its edge is well rounded, then it slopes gently in to its lowest point, like a shallow bowl and not a sharp V. The methane collects at its lowest point, where the pipes start.
-- **The ship has methane pipes too:** one down the middle to the small engines, and thinner ones slanting out to the large engines. In side view, show the middle one and one each side.
-- **The booster's methane tank is shorter:** a little over a third of the tank length. Oxygen gets about 1.3 times the space of the methane, counting what's in the pipe. The pipe is about 3 m wide.
-- **The booster has a small landing tank** of liquid oxygen, low down beside the pipe.
-- **The ship's engines hang from the bottom of the oxygen tank itself.** The 3 small ones are on a strong ring at the lowest point of the dome, and the large ones are on the dome round it. There is no separate plate across the hull.
-
-**Cut both stages' tanks open,** so the domes and pipes show. The ship's tanks don't fill, so show the curved steel wall behind.
-
-**Left out on purpose:** the ship's two small landing tanks (oxygen at the very tip of the nose, methane just below). Our nose isn't cut open, so they would be hidden behind the steel.
-
-| Pixels down the 1365 x 2048 base picture | Ship | Booster |
-| --- | --- | --- |
-| Top of the methane tank | 844 | 123 |
-| Shared dome meets the wall | 1208 | 735 |
-| Lowest point of the shared dome | 1263 | 788 |
-| Bottom dome meets the wall | 1705 | 1797 |
-| Bottom of the oxygen tank | 1759 | 1851 |
-
-All tanks run from x 584 to 780. Ship pipes: the middle one is 24 px wide, and the slanted ones are 13 px. Booster: the pipe is x 647 to 717, and the landing tank is x 729 to 768, y 1524 to 1778.
-
-**The ship's nine engines:** 3 small sea-level bells in the middle and 6 large vacuum bells in a ring round them, all ending at the same level. With the front half cut away, a true side view shows the 3 small ones and 4 of the 6 large ones: one at each side and two behind. The other two are on the half that is cut away. The part is called "vacuum engines", so the large bells must stand out.
+**The ship has nine:** 3 small sea-level engines in the middle and 6 large vacuum engines round them, all ending at the same level. From the side you see the 3 small ones and 4 of the large ones, two of them behind. The other two are on the half that is cut away. **The booster's** 33 hang below the hull in a close, dark row.
 
 ## The facts, and what isn't known
 
@@ -205,11 +210,11 @@ All tanks run from x 584 to 780. Ship pipes: the middle one is 24 px wide, and t
 | The shared dome curves down towards the engines | Two diagrams John sent on 29 Dec, one from Wikimedia and one of Version 3. Neither names its source. A [Ringwatchers](https://ringwatchers.com/article/ship-prop-distribution) picture of the ship's domes, and a 2019 photo of one being turned upside down as it was built, agree with them |
 | The V3 booster's methane pipe is "roughly the size of a Falcon 9 first stage". 33 engines, 3 grid fins | [Space.com on V3](https://www.space.com/space-exploration/launches-spacecraft/the-worlds-biggest-rocket-how-spacexs-new-starship-v3-differs-from-its-predecessors) |
 
-**How big the tanks are (our working).** 2,650 t of oxygen and methane, 3.6 to 1 by mass, needs about 48 m of a 9 m hull. That is about two thirds of the ship. Our plan gives the tanks 38 m, a little over half, because a crewed ship needs room for decks. That is our choice.
+**How big the tanks are (our working).** 2,650 t of oxygen and methane, 3.6 to 1 by mass, needs about 48 m of a 9 m hull. That is about two thirds of the ship. Our mock-up gives the tanks about 37 m, a little over half, because a crewed ship needs room for decks. That is our choice.
 
-**Not published for V4:** the tank layout inside, any crewed interior, and the exact positions of the nine engines. We assume V3's tank layout and engine pattern, with three more vacuum engines. Where the shared domes sit is our working, from 3.6 to 1 by mass (about 1.3 to 1 by volume). The bell sizes in our plan are approximate.
+**Not published for V4:** the tank layout inside, any crewed interior, and the exact positions of the nine engines. We assume V3's tank layout and engine pattern, with three more vacuum engines. Where the shared domes sit is our working, from 3.6 to 1 by mass (about 1.3 to 1 by volume). The bell sizes in the mock-up are approximate.
 
-**Our own inventions, not SpaceX's:** the telescope and camera, the crew cabin, the tall window and shutters, the decks, and where the star tracker, computer, life support, power, shielding and comms panels sit. Real crewed ships need most of these, but nobody has published where they would go. The ship's real landing tanks are in the nose, hidden behind the steel in our picture.
+**Our own inventions, not SpaceX's:** the telescope and camera, the crew quarters, the tall window and shutters, the decks, and where the star tracker, computer, life support, power, shielding and comms panels sit. Real crewed ships need most of these, but nobody has published where they would go. The ship's real landing tanks are in the nose, hidden behind the steel in our picture.
 
 ## The layers, only after John's yes to the whole rocket
 
@@ -222,6 +227,7 @@ All tanks run from x 584 to 780. Ship pipes: the middle one is 24 px wide, and t
 
 - **Every file is 1365 x 2048 with a transparent background,** and lines up exactly with the approved base outlines, so nothing needs moving. Don't crop them.
 - **What goes in which file:** the window and its frame belong to `ship-window-shutters.png`, the pipe to `booster-tanks.png`, and the thrust structure to `booster-engines.png`.
+- **The crew quarters** go in `ship-crew-cabin.png` (the file keeps the earlier name).
 - **The closed hull needs no file.** Our code closes the approved outside pictures over the finished parts at the end (see "The outer hull goes on last"), so check your layers against them.
 - **No words, labels or background** in any layer.
 - No part overlaps another. Together, all the layers make the whole finished rocket.
