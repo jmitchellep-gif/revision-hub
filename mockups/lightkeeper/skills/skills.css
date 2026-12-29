@@ -517,8 +517,8 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 @media (max-width:760px){
   .rqbox{padding:14px 10px 16px}
   .rq{gap:10px}
-  .rqpick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
-  .rqp{font-size:17px}
+  .rqpick{gap:6px}
+  .rqp{font-size:16px;padding:0 10px}
   .rqmode{margin-left:0}.rqmode button{padding:0 6px;font-size:16px}.rqtools{gap:6px}.rqbar{gap:6px}.rqbar .btn.ico{width:44px}
   .rqs{--rqf:30px;height:96px;column-gap:.15em}
   .rqside{padding:0 4px;border-radius:12px}
