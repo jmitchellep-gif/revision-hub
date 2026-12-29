@@ -473,9 +473,10 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .rqt{transition:box-shadow .7s,opacity .3s}
 .rqt.calc{border-color:var(--dash-now);box-shadow:0 0 0 .09em var(--dash-now)}
 .rqt.cx{position:relative;opacity:.55;border-color:var(--dash-now)}
-.rqt.cx::after{content:"";position:absolute;left:-8%;right:-8%;top:50%;border-top:.09em solid var(--ink);transform:rotate(-28deg)}
+.rqt.cx::after{content:"";position:absolute;left:-8%;right:-8%;top:50%;border-top:max(3px,.09em) solid var(--ink);transform:rotate(-28deg)}
 .rqt.fresh{border-color:var(--dash-now);box-shadow:0 0 0 .09em var(--dash-now)}
-.rqsimp{min-width:120px}
+.rqbar .btn.rqsimp{width:136px;min-width:0;padding:0}
+.rqq{display:block;font-weight:700}.rqsay{display:block}
 .rqo.calc{color:var(--dash-now);font-weight:700}
 .rqmode button{min-height:var(--tap);padding:0 16px;border:0;border-right:1px solid var(--change-edge);background:var(--change);color:var(--ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 .rqmode button:last-child{border-right:0}
@@ -548,7 +549,7 @@ details.ritem summary .more{grid-column:4;grid-row:1}
   .rqs.stack{grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr 1fr;row-gap:6px}
   .rqs.stack .rqside[data-drop="L"]{grid-column:1/-1;justify-content:flex-start}
   .rqs.stack .rqside[data-drop="L"] .rqpv{right:auto;left:4px;transform-origin:left center}.rqs.stack .rqside[data-drop="L"] .rqin{transform-origin:left center}
-  .rqtabs button{min-width:0;padding:0 14px;font-size:16px}.rqfind{margin:4px 0 0;font-size:22px;width:100%}.rqform{font-size:17px}.rqg{width:34px;font-size:17px}.rqgoals{gap:5px}.rqbar .btn.rqsimp{min-width:0;padding:0 12px;font-size:17px}.rqnext{gap:6px}
+  .rqtabs button{min-width:0;padding:0 14px;font-size:16px}.rqfind{margin:4px 0 0;font-size:22px;width:100%}.rqform{font-size:17px}.rqg{width:34px;font-size:17px}.rqgoals{gap:5px}.rqbar .btn.rqsimp{width:92px;font-size:17px}.rqnext{gap:6px}
   .rqside{padding:0 4px;border-radius:12px}
   .rqside[data-drop="L"] .rqpv{right:4px}.rqside[data-drop="R"] .rqpv{left:4px}
   .rqt{min-width:max(30px,1em);min-height:44px;padding:0 .08em;border-radius:8px}
