@@ -12,6 +12,22 @@ From Claude, for ChatGPT, Tue 29 Dec 2026. **This is the only current plan. It r
 
 **ChatGPT: please wait for the picked mock-up before starting anything new.** If you have already made the two samples below, push them, because they will help. The style, facts, tank layout and layer list on this page still hold.
 
+## Main reference: SpaceX's own page (John, 29 Dec)
+
+**[spacex.com/vehicles/starship](https://www.spacex.com/vehicles/starship)** has large pictures of the whole rocket, the ship, the booster and the Raptor engine. John says they are 3D, so you can turn them right round. They come before every other source here. In his words:
+
+> "This is obviously version 3 but it's high quality images, and we can use these and extrapolate from them what version 4 is going to look like."
+
+**What they show:**
+
+- **Raptor, 1.3 m across and 2.9 m tall.** The machinery and throat take up more than half its height, and the bell is less than half. The bell widens fastest at the top and is nearly straight at its rim. All of it is dark, almost black metal, with a few bright steel parts. The page has a second tab for the vacuum engine, which we haven't seen: look at that for the large bells.
+- **Booster:** the ring's zigzag struts are joined to both bars, the grid fins are thin and dark, and the engines sit close together in a dark band at the base, with no gap.
+- **Light:** pale steel that falls smoothly into deep shadow. A good guide for our steel.
+
+**What they don't show:** the inside. The tanks still come from the Version 3 cutaway John likes. SpaceX's sizes (ship 52 m, booster 72 m, 6 ship engines) are Version 3's. Ours stay at Version 4's: 70 m, 80 m and 9.
+
+The pictures belong to SpaceX. Use them to look at, and don't copy them or put them in this repository.
+
 ## What John wants
 
 He has not approved any inside so far. After the board with all 15 parts built, he said:
@@ -64,14 +80,15 @@ The part of the ship from the bottom of the oxygen tank to the engine rims, abou
 > "just have a look at the, the engines. They're clearly wrong. On the ship, they don't actually attach. Like, I'm not saying we need to see all the piping, but like, visibly that just looks bad."
 
 - **Everything is attached.** The engines are mounted on the bottom dome of the oxygen tank: the small ones on a strong ring at its lowest point, the large ones on the dome round it. The dome is welded to the hull, so you can see how the force gets from engine to ship. The methane pipes come through the dome to reach them.
-- **They look like Raptors.** A compact block of machinery at the top, a narrow throat, then a bell that widens quickly just below the throat and curves to nearly straight at its rim. The last ones curved the other way, like bottles.
+- **They look like Raptors.** Machinery and a narrow throat for more than half the height, then a bell that widens quickly just below the throat and curves to nearly straight at its rim. The last ones curved the other way, like bottles.
 - **The right number:** 3 small and 4 large in view (see "The ship's nine engines" below).
 
 | Look at | For |
 | --- | --- |
+| **[SpaceX's Starship page](https://www.spacex.com/vehicles/starship), Raptor engines** | Look here first: both kinds of Raptor, large and from any side |
 | [Everyday Astronaut: Raptor 1 and 2 compared](https://everydayastronaut.com/spacex-raptor-engine-comparison/) | The engine's shape and machinery, and SpaceX's picture of a Starship's engine section |
 | [Three generations of Raptor](https://www.slashgear.com/1658725/space-x-raptor-3-engine-details-everything-we-know) | Raptor 3 is the one to follow. Its pipes and sensors are mostly built in, so it is clean without being plain |
-| [Wikipedia: SpaceX Raptor](https://en.wikipedia.org/wiki/SpaceX_Raptor) | Raptor 3 is about 3.1 m long and 1.3 m across. The vacuum engine's bell is much larger |
+| [Wikipedia: SpaceX Raptor](https://en.wikipedia.org/wiki/SpaceX_Raptor) | Raptor 3 is given as about 3.1 m long. SpaceX says 2.9 m, so use that. The vacuum engine's bell is much larger |
 
 These are for looking at, not copying. I read these pages but couldn't view every picture on them, so trust the pictures over my notes.
 
