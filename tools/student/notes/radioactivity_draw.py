@@ -82,13 +82,17 @@ g+=''.join(t(X(v),Y(0)+24,str(v),'middle') for v in(0,5,10,15,20))+''.join(t(77,
 g+=''.join(line(X(0),Y(a),X(b),Y(a),AL,2.4,'stroke-dasharray="6 5"')+line(X(b),Y(a),X(b),Y(0),AL,2.4,'stroke-dasharray="6 5"')+stop(X(b),Y(a),AL) for a,b in((320,5),(160,10),(80,15)))
 D['graph']=svg('gr',314,'Activity against time. It falls from 640 to 320 becquerels in 5 minutes, to 160 in 10 minutes and to 80 in 15 minutes.',
  g+f'<path d="{curve}" fill="none" stroke="{BE}" stroke-width="3.4"/>'+t((X(0)+X(20))/2,304,'Time (minutes)','middle')+f'<text transform="translate(22 {(Y(0)+Y(640))/2}) rotate(-90)" text-anchor="middle" font-size="20" fill="{INK}">Activity (Bq)</text>')
-# thickness
-D['thickness']=svg('th',270,'Beta particles pass from a source below moving paper to a detector above it. Some are absorbed by the paper.',
- ''.join(line(210+(i-2)*4,196,210+(i-2)*13,142,BE,2.6)+('' if i in(1,3) else line(210+(i-2)*13,134,210+(i-2)*21,88,BE,2.6,'marker-end="url(#@a)"')) for i in range(5))+
- '<rect x="20" y="134" width="380" height="7" fill="#fff" stroke="#70809A" stroke-width="1.4"/>'+
- ''.join(f'<circle cx="{x}" cy="{y}" r="20" fill="#D5DCE6" stroke="#70809A" stroke-width="1.6"/><circle cx="{x}" cy="{y}" r="4" fill="#5E687B"/>' for x in(75,) for y in(113,162))+arrow(318,120,360,120)+
- '<rect x="150" y="46" width="120" height="34" rx="6" fill="#39465C"/><rect x="180" y="198" width="60" height="30" rx="5" fill="#5E687B"/><rect x="200" y="192" width="20" height="8" rx="2" fill="#E69F00"/>'+
- t(210,34,'detector','middle')+t(210,254,'beta source','middle')+t(75,206,'rollers','middle')+t(210,0,'')+t(345,206,'paper','middle')+line(345,188,345,144))
+# sterilising: gamma goes through the sealed pack and out the other side
+syringe=('<rect x="-52" y="-13" width="78" height="26" rx="3" fill="#D9E6FA" stroke="#5E687B" stroke-width="2"/>'
+ +'<rect x="-26" y="-12" width="7" height="24" rx="1.5" fill="#39465C"/><rect x="-86" y="-4" width="60" height="8" fill="#8A93A6"/><rect x="-92" y="-15" width="8" height="30" rx="2.5" fill="#5E687B"/><rect x="-57" y="-20" width="7" height="40" rx="2.5" fill="#5E687B"/>'
+ +''.join(f'<path d="M{x} -12v9" stroke="#5E687B" stroke-width="1.8"/>' for x in(-10,0,10,20))
+ +'<path d="M26 -6L36 -3.500V3.500L26 6Z" fill="#5E687B"/><path d="M36 0H78" stroke="#5E687B" stroke-width="2.6" stroke-linecap="round"/>')
+D['sterilise']=svg('st',244,'Gamma radiation from a source passes through a sealed pack with a syringe inside, and out of the other side',
+ '<rect x="12" y="40" width="52" height="134" rx="6" fill="#5E687B"/><rect x="64" y="50" width="8" height="114" rx="2" fill="#E69F00"/>'
+ +'<rect x="180" y="14" width="136" height="188" rx="8" fill="#EAF1FC" stroke="#70809A" stroke-width="2"/><rect x="191" y="25" width="114" height="166" rx="4" fill="#FFFFFF" stroke="#70809A" stroke-width="1.4" stroke-dasharray="5 4"/>'
+ +''.join(wave(78,414,y,7,GA,24) for y in(51,104,157))
+ +'<g transform="translate(248 112) rotate(90) scale(.86)">'+syringe+'</g>'
+ +t(38,198,'gamma','middle')+t(38,222,'source','middle')+t(248,232,'syringe in a sealed pack','middle'))
 # fission
 def nt(x,y,r=7): return ball(x,y,r,'n')
 D['fission']=svg('fi',250,'A uranium-235 nucleus absorbs a neutron, then splits into two daughter nuclei and three neutrons',
