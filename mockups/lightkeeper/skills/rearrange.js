@@ -390,9 +390,9 @@
     }
     if (R.tab === 'learn' && st.hint && !/^That|less than zero|worth zero|changes nothing/.test(R.msg)) return '<div class="rqmsg" role="status"><span>' + (R.msg ? '<span class="rqsay">' + supH(R.msg.split('\n').pop()) + '</span>' : '') + '<span class="rqq">' + supH(hintQ(st, v)) + '</span></span></div>';
     if (done()) {
-      const ans = st.L.k === 's' && st.L.v === v ? txt(st.L, 'top') + ' = ' + txt(st.R, 'top') : txt(st.R, 'top') + ' = ' + txt(st.L, 'top');
+      const ans = '<span class="rqx">' + supH(v) + ' = </span>' + stat(st.L.k === 's' && st.L.v === v ? st.R : st.L);   // drawn as on paper: a fraction stacked
       const f = fewest(R.eq, R.letters), more = f && st.moves > f;
-      return '<div class="rqmsg ok" role="status">' + OK + '<span><b>' + supH(ans) + '</b>' + (more ? '<span class="rqfew">' + st.moves + ' steps. Can you do it in ' + f + '?</span>' : '') + '</span></div>';
+      return '<div class="rqmsg ok" role="status">' + OK + '<span><b class="rqans">' + ans + '</b>' + (more ? '<span class="rqfew">' + st.moves + ' steps. Can you do it in ' + f + '?</span>' : '') + '</span></div>';
     }
     const two = R.msg.split('\n'), again = st.replay && R.msg ? '<button type="button" class="btn rqre" data-rq="replay" title="Watch again" aria-label="Watch again">' + PLAY + '<span>Watch again</span></button>' : '';
     return '<div class="rqmsg" role="status"><span>' + (two.length > 1 ? '<span class="rqsay">' + supH(two[0]) + '</span><span class="rqq">' + supH(two[1]) + '</span>' : supH(R.msg)) + '</span>' + again + '</div>';
@@ -449,13 +449,10 @@
     const st = document.querySelector('.rq .rqs'); if (!st || st.classList.contains('pv')) return;
     const wk0 = document.querySelector('.rq .rqw'), keepL = R.keepLayout && R.lay ? R.keepLayout : false; R.keepLayout = false;
     if (keepL) {   // while simplifying, the equation keeps its size and the = stays where it was, unless the new piece no longer fits
-      st.style.fontSize = R.lay.fs; st.style.gridTemplateColumns = R.lay.cols; st.classList.toggle('stack', R.lay.stack); st.querySelectorAll('.rqin').forEach(i => { i.style.transform = ''; });
+      st.style.fontSize = R.lay.fs; st.style.gridTemplateColumns = R.lay.cols; st.classList.toggle('stack', R.lay.stack || innerWidth <= 760); st.querySelectorAll('.rqin').forEach(i => { i.style.transform = ''; });
       if (![...st.querySelectorAll('.rqside')].some(sd => sd.querySelector('.rqin').scrollWidth > sd.clientWidth - 2 * parseFloat(getComputedStyle(sd).paddingLeft) + 1 || sd.querySelector('.rqin').offsetHeight > sd.clientHeight - 14) || keepL === 'soft') {
         const scaleAll = () => { let lo = 1; st.querySelectorAll('.rqin').forEach(i => { i.style.transform = ''; const room = i.parentNode.clientWidth - 24, hr = i.parentNode.clientHeight - 14, k = Math.min(1, room / i.scrollWidth, hr / i.offsetHeight); lo = Math.min(lo, k); if (k < 1) i.style.transform = 'scale(' + k.toFixed(3) + ')'; }); return lo; };   // for the moment a piece cancels: drawn smaller, nothing else moves
-        if (scaleAll() < .8 && !st.classList.contains('stack')) {   // very crowded (a whole bracket cancelling): the crowded side gets more of the row, so it stays readable
-          const [a, b] = [...st.querySelectorAll('.rqin')].map(i => i.scrollWidth), fa = Math.min(.72, Math.max(.28, a / (a + b)));
-          st.style.gridTemplateColumns = 'minmax(0,' + fa + 'fr) auto minmax(0,' + (1 - fa) + 'fr)'; scaleAll(); R.lay.cols = st.style.gridTemplateColumns;
-        }
+        scaleAll();
         if (wk0) fitWork(wk0); return;
       }
     }
@@ -551,12 +548,13 @@
     if (r.kind === 'work') document.querySelectorAll('.rq .rqside[data-drop="' + r.which + '"] .rqin .rqo').forEach(o => { if (r.hit.some(q => Array.isArray(q) && inPart(P(q), o.dataset.of) && o.dataset.of !== P(q))) o.classList.add('calc'); });   // the sign inside a sum being worked out goes with it
   }
   function markNewLive(nw) { for (const k of ['L', 'R']) { const n = nw[k], key = P(n.q); document.querySelectorAll('.rq .rqside[data-drop="' + k + '"] .rqin [data-path], .rq .rqside[data-drop="' + k + '"] .rqin .rqo[data-of]').forEach(t => { const pth = t.dataset.path !== undefined ? t.dataset.path : t.dataset.of; if (n.h ? t.dataset.path === key && t.dataset.h : inPart(key, pth)) t.classList.add('nw'); }); } }
+  function rescale() { document.querySelectorAll('.rq .rqs .rqin').forEach(i => { i.style.transform = ''; const room = i.parentNode.clientWidth - 24, hr = i.parentNode.clientHeight - 14, k = Math.min(1, room / i.scrollWidth, hr / i.offsetHeight); if (k < 1) i.style.transform = 'scale(' + k.toFixed(3) + ')'; }); }
   function afterMove() {
     const st = R.st, lm = st.last; if (!lm) return;
     markNewLive(lm.nw);
     const r = own(lm.side, lm.pl);
     if (!r) { setTimeout(() => document.querySelectorAll('.rq .nw').forEach(t => t.classList.remove('nw')), AUTO); return; }
-    marks(r);
+    marks(r); rescale();
     const msg = document.querySelector('.rq .rqmsg'); if (msg) { msg.className = 'rqmsg'; msg.innerHTML = '<span><span class="rqsay">' + supH(say(lm.pl)) + '</span><span class="rqq">' + supH(r.say) + '</span></span>'; }
     pend = r; finish = simpEnd; busy = setTimeout(simpEnd, AUTO);
   }

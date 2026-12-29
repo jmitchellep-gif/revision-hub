@@ -597,3 +597,11 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 /* the mark scheme guide, under the questions of Explanations and extended answers */
 .btn.guide{margin-top:14px;gap:9px;text-decoration:none}.btn.guide svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .guide .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* fractions in the big equation: their parts a little smaller, as in print, so a fraction fits the box at full size */
+.rqs .rqfr{font-size:.8em}.rqs .rqfr .rqfr{font-size:1em}
+.rqs .rqt.cx{padding:0;border-color:transparent;box-shadow:none;min-width:0;background:transparent}
+.rqw::after{content:"";grid-column:1/-1;height:calc(var(--rows,5) * 1.5em)}
+@media (max-width:760px){.rqs{height:236px}.rqs .rqt{min-height:40px}.rqs .rqfr .rqt{min-height:36px}}
+.rqs .rqfr .rqt{min-height:max(30px,1.25em)}.rqs .rqt.frbar{height:12px;min-height:12px}
+.rqmsg.ok .frbar{background:currentColor}.rqmsg.ok .rqrad{border-top-color:currentColor}.rqans{display:inline-flex;align-items:center;gap:.25em}
