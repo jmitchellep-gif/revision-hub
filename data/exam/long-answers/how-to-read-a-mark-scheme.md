@@ -1,51 +1,69 @@
 # How to read a mark scheme
 
-What the student sees before the first mark scheme. After that, it stays one tap away beside every mark scheme.
+The text of the student page, `mockups/lightkeeper/topic/mark-schemes.html`. Change both together.
 
----
+A mark scheme lists the points that score. Each one is usually worth one mark.
 
-A mark scheme isn't a perfect answer. It is a list of points, and each point is worth a mark. Look for each point in the answer, one at a time.
+## A real mark scheme
 
-| You see | It means | Example | Scores | Doesn't score |
-|---|---|---|---|---|
-| **bold** | your answer must make this point clearly; using these exact words is the safest way | voltage of **fixed resistor** increases | the voltage across the fixed resistor increases, or the voltage across R increases | the voltage across the resistor increases |
-| (brackets) | helpful, but not needed for the mark | drag increases (while accelerating) | the drag increases | |
-| / or "or" | either one is enough | terminal velocity / constant speed | it falls at a constant speed | |
-| **AND** | both parts are needed | repeats **AND** average | repeat it and find the average | repeat it |
-| any five from | only five of the points count | seven points are listed | any five of them | a sixth one |
-| max. 2 | no more than two marks from this part | hazards (max. 2) | two hazards | a third hazard |
-| idea of | your own words are fine | idea that the process repeats | this keeps happening | |
-| e.g. | examples, not the only right answers | shielding, e.g. lead | thick concrete | |
-| allow, accept, condone | this scores as well | allow "air resistance" for "drag" | the air resistance increases | |
-| ignore | no mark, but it does no harm | ignore "let lamp cool" | | let the lamp cool down |
-| reject | wrong, so this point can't score | reject "has gravity" | the ball has weight | the ball has gravity |
+The firework makes a sound with constant frequency. As the firework moves upwards, people on the ground notice that the frequency of the sound they hear changes. This is called the Doppler effect.
 
-You may also see these:
+**Explain how the Doppler effect causes the observed frequency of sound to change for the people on the ground.** (4 marks)
 
-- **eq** or **owtte**: any words that mean the same will score.
-- **RA**: the same point the other way round scores. "The universe is cooler now" for "the universe was hotter long ago".
-- **ecf**: a wrong answer from an earlier part, used correctly here, can still score.
-- **DOP**: this mark only counts if you have the mark before it.
-- **POT**: a power of ten error, such as forgetting to change kW to W.
-- **MP1, MP2**: marking point 1, marking point 2 and so on.
-- <u>Underlined</u>: this exact word is needed.
+January 2023, Paper 1PR
 
-**Mark it like an examiner**
+| The scheme says | What it means |
+|---|---|
+| any FOUR from | **Any four from.** There are five points, but you can score four at most. |
+| 1. (observed) frequency decreases | **(Brackets).** Helpful, but not needed for the mark. |
+| 2. speed of **waves** constant | **Bold.** Your answer must make this point clearly. Using these exact words is the safest way. |
+| 3. wavefronts behind firework spread out/eq | **/ and eq.** A slash means either one scores. "eq" means any words that say the same thing. |
+| 4. causing an increased wavelength (at the observer) | **(Brackets).** Not needed here either. |
+| 5. reference to f = speed ÷ wavelength; allow any rearrangement | **Allow, accept, condone.** This scores as well. |
+| ignore references to region in front of rocket or an approaching rocket | **Ignore.** It doesn't score, but it doesn't lose you a mark. "Rocket" here is the firework. |
 
-1. Take one point at a time and find the words that earn it.
-2. If you can't put your finger on the words, there is no mark. Don't give marks for what the student probably meant.
-3. The same idea twice is still one mark.
-4. Check the limit, such as "any five from" or "max. 2".
+## In other mark schemes
 
-## Try it
+| The scheme says | What it means |
+|---|---|
+| ball has weight; reject "has gravity" | **Reject.** This is wrong. If you write it, you don't get that mark. |
+| repeats **AND** average | **AND.** You need both parts to get the mark. |
+| idea that the process repeats | **Idea of, idea that.** Your own words are fine. |
+| need for shielding e.g. lead, concrete | **e.g.** These are examples. Others can score too. |
+| precautions (max. 2) | **Max.** You can get two marks at most here, even if you give more. |
+| reference to <u>total internal reflection</u> | **Underlined.** You must use these exact words, unless the scheme allows something else. This is rare. |
 
-Point: **air** expands (ignore particles expand). Any five from six.
+## Mark it like an examiner
 
-| Answer | Mark? | Why |
-|---|---|---|
-| The air gets bigger and spreads out. | Yes | It says air, and it means expands. |
-| The particles expand. | No | It has to be the air. Particles stay the same size. |
-| It expands. | No | "It" could be anything. |
+1. **Take one point at a time.** Look for the words in the answer that make it.
+2. **No words, no mark.** Don't give a mark for what the student probably meant.
+3. **Same idea twice, one mark.** Saying it again doesn't score again.
+4. **Check the limit.** Stop at "any four from" or "max. 2".
+
+## Which points does this answer score?
+
+A student's answer to the firework question:
+
+> The people on the ground hear a lower frequency. The speed stays constant. The wavefronts behind the firework get more spread out, so the wavelength is longer.
+
+The student ticks points, then presses Done. This answer scores 3 out of 4.
+
+| Point | Result |
+|---|---|
+| (observed) frequency decreases | **This scores.** "A lower frequency" means the same. |
+| speed of **waves** constant | **This doesn't score.** The speed of what? It could mean the firework. Write "the speed of the **waves** stays constant". |
+| wavefronts behind firework spread out/eq | **This scores.** "Get more spread out" means the same. |
+| causing an increased wavelength (at the observer) | **This scores.** "The wavelength is longer" means the same. |
+| reference to f = speed ÷ wavelength | **This doesn't score.** The equation isn't in the answer. |
+
+## Short forms
+
+- **MP1, MP2**: Marking point 1, marking point 2, and so on.
+- **ecf**: Error carried forward. If an earlier answer was wrong but you use it correctly here, you can still score.
+- **POT**: A power of ten error, such as forgetting to change kW to W. You usually lose one mark, not all of them.
+- **DOP**: Dependent. You only get this mark if you got the one before it.
+- **RA**: Reverse argument. The same point the other way round scores: "beta is more ionising than gamma" for "gamma is less ionising than beta".
+- **owtte**: "Or words to that effect". The same as eq.
 
 ---
 
@@ -55,4 +73,5 @@ Point: **air** expands (ignore particles expand). Any five from six.
 - **Brackets** and **underlining** come from Pearson's own key in its A-level Physics mark scheme (9PH0, December 2021).
 - **Bold**: that same key says bold is for emphasis, such as "and" when both parts are needed. In the 4PH1 schemes it picks out the detail that the mark depends on, and another clear way of saying it can score. For "fixed resistor", the scheme also allows "R". "The resistor" doesn't score, because an LDR is a resistor too.
 - **Allow, accept, ignore, reject, e.g., idea of, eq, RA, ecf, DOP, POT and MP** aren't defined anywhere that I found. These meanings are the usual ones, checked against how the 32 schemes use them, so please check them.
-- The scheme lines come from the 32 schemes. The student answers are mine.
+- The scheme lines are from released schemes: the firework one is January 2023 Paper 1PR Q10(b), word for word. The student answer is mine.
+- **DOP** is explained as "dependent" because that is how the schemes use it. I found no Pearson page that spells the letters out.
