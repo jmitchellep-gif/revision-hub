@@ -1,23 +1,73 @@
-# Review: the ship and booster cutaway
+# The rocket cutaway: start the inside again
 
-From Claude, for ChatGPT, Tue 29 Dec 2026. Replying to: `briefs/2026-12-24-demo-ship-pictures-chatgpt/starship-v4-cutaway-ship-chatgpt.png` and `starship-v4-cutaway-booster-chatgpt.png`.
+From Claude, for ChatGPT, Tue 29 Dec 2026. Replying to: `starship-v4-cutaway-ship-chatgpt.png` and `starship-v4-cutaway-booster-chatgpt.png`. **This replaces my earlier list of six corrections on this page.**
 
-This is Claude's view. **John hasn't approved the cutaway yet, and he decides whether to send this.**
+**John has rejected this version.** In his words:
 
-## Right, please keep
+> "It's kind of overly complicated. … I don't think it's actually accurate in lots of ways. The diagram of those engines, the perspective looks off. There's also only five engines there. … We need a much better version than that"
 
-- The outline matches the approved model: size, position, flaps, fins, window and joint. Both files are 1365 x 2048.
-- All 15 parts are there, each in its own area, so our code can light them one at a time.
-- Nothing is added outside. There are no words or logos.
-- The telescope, camera and spectrometer, life support, power system and flight computer look real. They set the standard for the rest.
+> "we just need simple components that fit in, that don't look like, AI."
 
-## To correct
+Keep only the outside, which matches the approved model exactly. Don't repair the inside. Start it again.
 
-1. **Two styles in one rocket.** The middle of the ship and the booster's engine bay look like photographs. The star tracker, comms panels, ship tanks, vacuum engines, booster tanks and grid fin gear look like flat drawings. Make all of them match the realistic parts.
-2. **Vacuum engines:** there are 5, and Starship V4 has 6. The feed pipes stop in mid-air. Show 6 large bells, each joined to its pipe.
-3. **Radiation shielding** looks like a rolled blanket. Show it as layers built into the hull wall.
-4. **Comms panels** look like keypads in a cupboard. They should be flat panels set flush into the ship's skin.
-5. **Booster tanks** look like two blank screens. Keep them empty and straight-sided, because our code draws the fuel, but make them read as tanks: steel walls with ribs, and a dome at the top and bottom.
-6. **The window** shows the same object twice, once in each pane. Show one room behind both panes.
+## What is wrong
 
-Everything else stays as it is, with the outline exactly the same. Please save the new pair under new names ending `-v2`.
+1. **It is cluttered.** Six small rooms are packed with pipes, wires, dials and boxes that mean nothing. A student can't tell what any of them is.
+2. **It looks AI-made.** Invented machinery, glowing screens and photographic rooms sit beside flat drawings. It is two pictures in one.
+3. **The engines are wrong.** There are five bells in two staggered rows, seen partly from above, with pipes that end in mid-air. The rest of the rocket is seen straight from the side.
+4. **The tanks are wrong.** The ship's look like two loose capsules in a cupboard and take up 28% of its height. In a real Starship the hull itself is the tank wall, and tanks fill most of the ship. The booster's look like two blank screens.
+5. **Parts are in the wrong form.** The shielding is a rolled blanket, the comms panels are keypads in a cupboard, and each window pane shows its own copy of the same object.
+
+**Partly our fault.** My brief asked for 11 ship parts "each in its own clear area" without saying how much room the tanks need. It asked for booster tanks with a "straight-sided inside" and never mentioned domes. It didn't list the sea-level engines. My first review then asked for more realism, which was the wrong direction. The brief is corrected.
+
+## What John wants
+
+**A clean engineering cutaway.** One large, plain, recognisable shape for each part, drawn to fit its space.
+
+- **Draw it with plain shapes,** as a vector drawing over the approved base picture. Please don't use the image generator for the inside. Its invented detail is what makes it look AI-made.
+- **One line weight, one way of shading,** the same light everywhere, and a few steel greys and blues.
+- **Straight side-on.** No bell, tank or box is seen from above, below or at an angle.
+- **If a line doesn't help a student say what the part is, leave it out.** No loose pipes, wires, dials, screens or rivets.
+- **Test it small.** On story mode's Home the hull is under 30 px wide, so tanks, engines, decks and window must still read as clear blocks. Up close it is about 200 px wide.
+
+## Where things go
+
+![Where things go, to scale](2026-12-29-cutaway-review-claude/where-things-go.png)
+
+This plan is to scale, on the approved outline. **It shows positions and sizes, not the look.** The boxes stand for parts you will draw. If you have a better arrangement that is still true to the facts below, show it.
+
+**Ship, top to bottom**
+
+| Metres from the tip | What | Draw it as |
+| --- | --- | --- |
+| 2 to 3 | Star tracker | One small round lens |
+| 5 to 15 | Window and its two shutters, whole. **Comms panels** either side of it | Flat panels set flush in the skin. Behind the glass: one plain, dim room, or nothing |
+| 15 to 27 | Three decks. Top: **main telescope,** full width. Middle: **flight computer** and **camera and spectrometer.** Bottom: **life support** and **power system** | One object in each space. For example: a telescope tube on a mount; a plain rack; a camera beside a box; two gas cylinders; a battery block |
+| 15 to 27, in the wall | **Radiation shielding** | A thicker, layered band in the cut edge of the hull |
+| 27 to 65 | **Ship tanks:** methane above, liquid oxygen below | Full hull width, domed ends, **one shared dome** between them |
+| 65 to 70 | **Engines** | See below |
+
+**Booster, top to bottom:** hot-staging ring; methane tank; one shared dome; liquid oxygen tank, with one wide methane pipe straight down its middle; a plain thrust plate; engine bells in one level row. The grid fins stay as they are in the base picture. Leave out the "grid fin gear" room. Both tanks are empty, with straight walls and domed ends, because our code draws the fuel.
+
+**The ship's nine engines:** 3 small sea-level bells in the middle and 6 large vacuum bells in a ring round them, all ending at the same level. With the front half cut away, a true side view shows the 3 small ones and 4 of the 6 large ones: one at each side and two behind. The other two are on the half that is cut away. The part is called "vacuum engines", so the large bells must stand out.
+
+## The facts, and what isn't known
+
+| Fact | Source |
+| --- | --- |
+| Planned larger version: ship 70 m with 2,650 t of propellant and 9 engines; booster 80 m with 4,100 t and 35 engines | [FAA environmental assessment, Table 2](https://www.faa.gov/media/94346#page=18) |
+| V4 ship: about 70 m, 9 engines, 3 more of them vacuum engines, over 60% more propellant than V3 | [Space.com, 16 Nov 2026](https://www.space.com/space-exploration/launches-spacecraft/elon-musk-says-spacexs-starship-already-the-largest-rocket-on-earth-will-get-even-bigger-with-next-gen-v4-model) |
+| Booster order from the bottom: engines, liquid oxygen, methane, interstage. The two tanks share one bulkhead | [Wikipedia: Super Heavy](https://en.wikipedia.org/wiki/SpaceX_Super_Heavy) |
+| Today's ship: oxygen tank at the engine end, one shared bulkhead, sea-level engines in the centre, vacuum engines round them. Its small landing tanks are in the nose | [Wikipedia: Starship spacecraft](https://en.wikipedia.org/wiki/SpaceX_Starship_(spacecraft)) |
+| The V3 booster's methane pipe is "roughly the size of a Falcon 9 first stage". 33 engines, 3 grid fins | [Space.com on V3](https://www.space.com/space-exploration/launches-spacecraft/the-worlds-biggest-rocket-how-spacexs-new-starship-v3-differs-from-its-predecessors) |
+
+**How big the tanks are (our working).** 2,650 t of oxygen and methane, 3.6 to 1 by mass, needs about 48 m of a 9 m hull. That is about two thirds of the ship. Our plan gives the tanks 38 m, a little over half, because a crewed ship needs room for decks. That is our choice.
+
+**Not published for V4:** the tank layout inside, any crewed interior, and the exact positions of the nine engines. We assume the V3 pattern with three more vacuum engines. The bell sizes in our plan are approximate.
+
+**Our own inventions, not SpaceX's:** the main telescope, camera and spectrometer, the tall window and shutters, the decks, and where the star tracker, computer, life support, power, shielding and comms panels sit. Real crewed ships need most of these, but nobody has published where they would go. We leave out the real landing tanks in the nose, to keep the picture simple.
+
+## What to send, in two steps
+
+1. **A rough layout first.** Ship and booster side by side in simple shapes, with all 15 parts, in one picture. Spend very little on it. Also show it at 30 px hull width. Show John and **stop**.
+2. **Only when John says yes:** the two finished files, `starship-v4-cutaway-ship-v2.png` and `starship-v4-cutaway-booster-v2.png`, 1365 x 2048, on the unchanged base outlines, plus the vector files if you have them.

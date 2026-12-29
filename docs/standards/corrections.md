@@ -127,6 +127,7 @@ Claude's strands don't work on visuals, so use these to stop an old fault coming
 | G12 | A passage from the middle of a book opens in the middle, not at page 1 | 16 Dec |
 | G13 | No spoilers | 15 Dec |
 | G14 | No AI-written story text: real quotes, or John's own words | 16 Dec |
+| G15 | A cutaway or technical picture uses simple parts that fit their space, accurate, seen from one angle, with the right number of each thing. Nothing that looks AI-made: no invented pipes, dials or machinery (the rocket cutaway) | 29 Dec |
 
 ## How we work
 

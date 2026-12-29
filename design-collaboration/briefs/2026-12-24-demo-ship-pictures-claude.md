@@ -38,6 +38,8 @@ Technical: the page adds every word, and the motion between stills. Keep a clear
 
 ## The rocket cutaway: what the page needs (added 25 Dec)
 
+**New direction from John, 29 Dec:** simple shapes that fit their space, accurate, and nothing that looks AI-made. [The cutaway review](../reviews/2026-12-29-cutaway-review-claude.md) has the plan to scale and wins wherever this section differs.
+
 Shape: the ship and booster John approved on 25 Dec, in [`2026-12-25-ship-model-corrected-claude/`](2026-12-25-ship-model-corrected-claude/). Draw on the two `cutaway-base` pictures there. The page is built from this picture in code, so these are technical needs:
 
 - **Two image files: the ship alone, and the booster alone.** At true proportions a whole rocket in one image is under 100 px wide, too thin to show the parts. Portrait, about 1024 x 1536 or larger. We join them in code, so they must match:

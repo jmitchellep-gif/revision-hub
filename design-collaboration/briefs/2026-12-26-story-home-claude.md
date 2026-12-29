@@ -73,7 +73,7 @@ The nine plinths, left to right: Core skills, Forces, Electricity, Waves, Energy
 
 - **Every layer is the same size and lines up exactly:** 3840 × 2160, and nothing moves or changes scale from one to the next.
 - **Layers 4 and 5 match edge for edge.** Our code shows each part of layer 5 over layer 4 as it is earned, so each part needs its own area that doesn't overlap another. Use the same areas as your cutaway.
-- **The booster tank must read as empty in layer 5,** with a clear, straight-sided inside. Our code draws the fuel level, from 0 to 15 stars.
+- **The booster tank must read as empty in layer 5,** with straight walls and domed ends. Our code draws the fuel level, from 0 to 15 stars.
 - **The finished rocket should be your cutaway from job 1,** so the 15 parts look the same everywhere. If a cutaway looks wrong standing on a pad at night, say so and suggest something better.
 
 **Screens and the menu (settled by John, 26 Dec).** The site has one menu round every page: **a bar on the left on laptops and on an iPad held sideways, and along the bottom on an iPad held upright and on phones.** Nothing that matters may sit under it. Safe areas, measured from the live preview on 28 Dec:
