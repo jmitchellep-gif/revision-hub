@@ -26,57 +26,101 @@
   const same = (a, b) => txt(a, 'top') === txt(b, 'top');
   const has = (e, v) => e.k === 's' ? e.v === v : e.k === 'n' ? false : e.k === 'mul' ? e.a.some(f => has(f, v)) : e.k === 'div' ? has(e.n, v) || has(e.d, v) : e.k === 'add' ? e.a.some(x => has(x.e, v)) : has(e.e, v);
 
-  /* ---- tidying: fold numbers, cancel what undoes itself ---- */
+  /* ---- simplifying, one piece at a time, only when the student asks (John, 29 Dec: "leave it and then give the option to simplify, and really clearly show how") ----
+     Cancelling comes first (4 ÷ 4 = 1, 12 − 12 = 0, ½ × 2 = 1, a square root and a square), then working out numbers (12 ÷ 4 = 3, 13² = 169). */
   const tidyNum = v => Math.abs(v - Math.round(v * 1e4) / 1e4) < 1e-9;
-  function fold(e) {
+  const flatF = (e, p) => (e.k === 'mul' ? e.a.flatMap((f, i) => flatF(f, p.concat(i))) : [{ e, p }]);   // factors, with any bracket of factors opened
+  const flatT = (e, p) => e.a.flatMap((x, i) => (x.e.k === 'add' && x.s > 0 ? flatT(x.e, p.concat(i)) : [{ s: x.s, e: x.e, p: p.concat(i) }]));
+  const mkMul = l => (!l.length ? N(1) : l.length === 1 ? l[0] : MUL(...l));
+  const mkAdd = l => (!l.length ? N(0) : l.length === 1 && l[0].s > 0 ? l[0].e : { k: 'add', a: l.map(x => ({ s: x.s, e: x.e })) });
+  const isN = (e, v) => e.k === 'n' && (v === undefined || Math.abs(e.v - v) < 1e-12);
+  const tT = (s, e, first) => (first ? (s < 0 ? '−' : '') : s < 0 ? ' − ' : ' + ') + txt(e, 'add');
+  function setAt(e, p, v) {
+    if (!p.length) return v;
+    const h = p[0], t = p.slice(1);
     switch (e.k) {
-      case 'mul': {
-        let a = []; e.a.map(fold).forEach(f => (f.k === 'mul' ? a.push(...f.a) : a.push(f)));
-        if (a.some(f => f.k === 'n' && f.v === 0)) return N(0);
-        const dv = a.findIndex(f => f.k === 'div');
-        if (dv >= 0) { const q = a[dv], o = a.filter((_, k) => k !== dv); return fold(DIV(o.concat(q.n.k === 'n' && q.n.v === 1 ? [] : [q.n]).length > 1 ? MUL(...o, ...(q.n.k === 'n' && q.n.v === 1 ? [] : [q.n])) : o.concat(q.n.k === 'n' && q.n.v === 1 ? [] : [q.n])[0], q.d)); }   // (x ÷ d) × y = (x × y) ÷ d, so a factor that matches d cancels
-        const nums = a.filter(f => f.k === 'n'), rest = a.filter(f => f.k !== 'n'), p = nums.reduce((x, f) => x * f.v, 1);
-        a = (p === 1 && rest.length ? [] : nums.length > 1 && tidyNum(p) ? [N(p)] : nums).concat(rest);
-        return a.length === 1 ? a[0] : MUL(...a);
-      }
-      case 'div': {
-        {   // first cancel what is the same above and below, as written, before any numbers are worked out: (½ × 4 × v²) ÷ 4 is ½ × v²
-          const raw = x => (x.k === 'mul' ? x.a.slice() : [x]), rn = raw(e.n), rd = raw(e.d); let hit = false;
-          for (let i = rn.length - 1; i >= 0; i--) { if (rn[i].k === 'n' && rn[i].v === 1) continue; const j = rd.findIndex(f => same(f, rn[i])); if (j >= 0) { rn.splice(i, 1); rd.splice(j, 1); hit = true; } }
-          if (hit) { const g = a => (!a.length ? N(1) : a.length === 1 ? a[0] : MUL(...a)); return fold(DIV(g(rn), g(rd))); }
-        }
-        let n = fold(e.n), d = fold(e.d);
-        if (d.k === 'n' && d.v === 1) return n;
-        if (n.k === 'n' && n.v === 0) return N(0);
-        if (n.k === 'n' && d.k === 'n' && tidyNum(n.v / d.v)) return N(n.v / d.v);
-        if (d.k === 'n' && d.v === 0.5) return fold(MUL(N(2), n));   // ÷ ½ is × 2
-        if (same(n, d)) return N(1);
-        const nf = n.k === 'mul' ? n.a.slice() : [n], df = d.k === 'mul' ? d.a.slice() : [d];   // the same factor above and below cancels
-        for (let i = nf.length - 1; i >= 0; i--) { const j = df.findIndex(f => same(f, nf[i])); if (j >= 0) { nf.splice(i, 1); df.splice(j, 1); } }
-        if (nf.length + df.length < (n.k === 'mul' ? n.a.length : 1) + (d.k === 'mul' ? d.a.length : 1)) {
-          const nn = nf.length ? (nf.length === 1 ? nf[0] : MUL(...nf)) : N(1), dd = df.length ? (df.length === 1 ? df[0] : MUL(...df)) : N(1);
-          return fold(DIV(nn, dd));
-        }
-        if (n.k === 'div') return fold(DIV(n.n, MUL(n.d, d)));
-        if (d.k === 'div') return fold(DIV(MUL(n, d.d), d.n));
-        if (n.k === 'n' && d.k === 'n' && tidyNum(n.v / d.v)) return N(n.v / d.v);
-        return DIV(n, d);
-      }
-      case 'add': {
-        let a = []; e.a.forEach(x => { const f = fold(x.e); if (f.k === 'add' && x.s > 0) a.push(...f.a); else a.push({ s: x.s, e: f }); });
-        for (let i = a.length - 1; i >= 0; i--) { const j = a.findIndex((y, k) => k !== i && y.s === -a[i].s && same(y.e, a[i].e)); if (j >= 0) { a = a.filter((_, k) => k !== i && k !== j); i = a.length; } }
-        const nums = a.filter(x => x.e.k === 'n'), rest = a.filter(x => x.e.k !== 'n'), sum = nums.reduce((t, x) => t + x.s * x.e.v, 0);
-        if (nums.length > 1 || (nums.length === 1 && sum === 0)) a = (sum ? [{ s: sum < 0 ? -1 : 1, e: N(Math.abs(sum)) }] : []).concat(rest);
-        a = a.filter(x => x.s > 0).concat(a.filter(x => x.s < 0));   // a side never starts with a minus while it has a plus term
-        if (!a.length) return N(0);
-        return a.length === 1 && a[0].s > 0 ? a[0].e : { k: 'add', a };
-      }
-      case 'sq': { const b = fold(e.e); if (b.k === 'rt') return b.e; if (b.k === 'n' && tidyNum(b.v * b.v)) return N(b.v * b.v); return SQ(b); }
-      case 'rt': { const b = fold(e.e); if (b.k === 'sq') return b.e; if (b.k === 'n' && b.v >= 0 && tidyNum(Math.sqrt(b.v))) return N(Math.sqrt(b.v)); return RT(b); }   // the positive root only: a speed or a length
-      default: return e;
+      case 'mul': { const a = e.a.slice(); a[h] = setAt(a[h], t, v); return MUL(...a); }
+      case 'add': return { k: 'add', a: e.a.map((x, i) => (i === h ? { s: x.s, e: setAt(x.e, t, v) } : x)) };
+      case 'div': return h === 'n' ? DIV(setAt(e.n, t, v), e.d) : DIV(e.n, setAt(e.d, t, v));
+      default: return { k: e.k, e: setAt(e.e, t, v) };
     }
   }
-
+  /** one rule at one node: {e (the new node), hit (tiles taking part), say} */
+  function cancelAt(e, p) {
+    if (e.k === 'div') {
+      const fn = flatF(e.n, p.concat('n')), fd = flatF(e.d, p.concat('d'));
+      for (let i = 0; i < fn.length; i++) { if (isN(fn[i].e, 1)) continue; const j = fd.findIndex(f => same(f.e, fn[i].e)); if (j < 0) continue;
+        const rn = fn.filter((_, k) => k !== i).map(f => f.e), rd = fd.filter((_, k) => k !== j).map(f => f.e), w = txt(fn[i].e, 'den');
+        return { e: rd.length ? DIV(mkMul(rn), mkMul(rd)) : mkMul(rn), hit: [fn[i].p, fd[j].p], say: w + ' ÷ ' + w + ' = 1, so they cancel.' }; }
+    }
+    if (e.k === 'mul') {
+      const ff = flatF(e, p);
+      for (let k = 0; k < ff.length; k++) { const dv = ff[k].e; if (dv.k !== 'div') continue; const fd = flatF(dv.d, ff[k].p.concat('d'));
+        for (let j = 0; j < ff.length; j++) { if (j === k) continue; const m = fd.findIndex(f => same(f.e, ff[j].e)); if (m < 0) continue;
+          const rd = fd.filter((_, x) => x !== m).map(f => f.e), nd = rd.length ? DIV(dv.n, mkMul(rd)) : dv.n, w = txt(ff[j].e, 'den');
+          return { e: mkMul(ff.map((f, x) => (x === k ? nd : f.e)).filter((_, x) => x !== j)), hit: [ff[j].p, fd[m].p], say: w + ' ÷ ' + w + ' = 1, so they cancel.' }; } }
+      for (let i = 0; i < ff.length; i++) for (let j = i + 1; j < ff.length; j++) if (isN(ff[i].e) && isN(ff[j].e) && Math.abs(ff[i].e.v * ff[j].e.v - 1) < 1e-12)
+        return { e: mkMul(ff.filter((_, x) => x !== i && x !== j).map(f => f.e)), hit: [ff[i].p, ff[j].p], say: numTxt(ff[i].e.v) + ' × ' + numTxt(ff[j].e.v) + ' = 1, so they cancel.' };
+    }
+    if (e.k === 'add') {
+      const tt = flatT(e, p);
+      for (let i = 0; i < tt.length; i++) for (let j = i + 1; j < tt.length; j++) if (tt[i].s === -tt[j].s && same(tt[i].e, tt[j].e)) {
+        const pos = tt[i].s > 0 ? tt[i] : tt[j], w = txt(pos.e, 'add');
+        return { e: mkAdd(tt.filter((_, x) => x !== i && x !== j)), hit: [tt[i].p, tt[j].p], say: w + ' − ' + w + ' = 0, so they cancel.' }; }
+    }
+    if (e.k === 'sq' && e.e.k === 'rt') return { e: e.e.e, hit: [p], say: 'Squaring undoes the square root.' };
+    if (e.k === 'rt' && e.e.k === 'sq' && !(CUR && val(e.e.e, CUR) < 0)) return { e: e.e.e, hit: [p], say: 'The square root undoes the square.' };   // the positive root only: a speed or a length
+    return null;
+  }
+  function workAt(e, p) {
+    if (e.k === 'mul') {
+      const ff = flatF(e, p);
+      if (ff.some(f => isN(f.e, 0))) return { e: N(0), hit: [p], say: 'Anything × 0 = 0.' };
+      const one = ff.findIndex(f => isN(f.e, 1)); if (one >= 0) return { e: mkMul(ff.filter((_, x) => x !== one).map(f => f.e)), hit: [ff[one].p], say: '× 1 changes nothing.' };
+      for (let i = 0; i < ff.length; i++) for (let j = i + 1; j < ff.length; j++) if (isN(ff[i].e) && isN(ff[j].e) && tidyNum(ff[i].e.v * ff[j].e.v)) {
+        const v = ff[i].e.v * ff[j].e.v;
+        return { e: mkMul(ff.map((f, x) => (x === i ? N(v) : f.e)).filter((_, x) => x !== j)), hit: [ff[i].p, ff[j].p], say: numTxt(ff[i].e.v) + ' × ' + numTxt(ff[j].e.v) + ' = ' + numTxt(v) };
+      }
+    }
+    if (e.k === 'div') {
+      if (isN(e.d, 1)) return { e: e.n, hit: [p.concat('d')], say: '÷ 1 changes nothing.' };
+      if (isN(e.n, 0)) return { e: N(0), hit: [p], say: '0 ÷ anything = 0.' };
+      if (isN(e.n) && isN(e.d) && tidyNum(e.n.v / e.d.v)) return { e: N(e.n.v / e.d.v), hit: [p], say: numTxt(e.n.v) + ' ÷ ' + numTxt(e.d.v) + ' = ' + numTxt(e.n.v / e.d.v) };
+      const fn = flatF(e.n, p.concat('n')), fd = flatF(e.d, p.concat('d'));
+      for (let i = 0; i < fn.length; i++) for (let j = 0; j < fd.length; j++) if (isN(fn[i].e) && isN(fd[j].e) && tidyNum(fn[i].e.v / fd[j].e.v)) {
+        const v = fn[i].e.v / fd[j].e.v, rn = fn.map((f, x) => (x === i ? N(v) : f.e)), rd = fd.filter((_, x) => x !== j).map(f => f.e);
+        return { e: rd.length ? DIV(mkMul(rn), mkMul(rd)) : mkMul(rn), hit: [fn[i].p, fd[j].p], say: numTxt(fn[i].e.v) + ' ÷ ' + numTxt(fd[j].e.v) + ' = ' + numTxt(v) };
+      }
+    }
+    if (e.k === 'add') {
+      const tt = flatT(e, p);
+      const z = tt.findIndex(x => isN(x.e, 0)); if (z >= 0 && tt.length > 1) return { e: mkAdd(tt.filter((_, x) => x !== z)), hit: [tt[z].p], say: tt[z].s > 0 ? 'Adding 0 changes nothing.' : 'Taking away 0 changes nothing.' };
+      for (let i = 0; i < tt.length; i++) for (let j = i + 1; j < tt.length; j++) if (isN(tt[i].e) && isN(tt[j].e)) {
+        const v = tt[i].s * tt[i].e.v + tt[j].s * tt[j].e.v, l = tt.map((x, k) => (k === i ? { s: v < 0 ? -1 : 1, e: N(Math.abs(v)) } : x)).filter((_, k) => k !== j);
+        return { e: mkAdd(v === 0 ? l.filter((_, k) => k !== i) : l), hit: [tt[i].p, tt[j].p], say: tT(tt[i].s, tt[i].e, true) + tT(tt[j].s, tt[j].e) + ' = ' + numTxt(v) };
+      }
+    }
+    if (e.k === 'sq' && isN(e.e) && tidyNum(e.e.v * e.e.v)) return { e: N(e.e.v * e.e.v), hit: [p], say: numTxt(e.e.v) + '² = ' + numTxt(e.e.v * e.e.v) };
+    if (e.k === 'rt' && isN(e.e) && e.e.v >= 0 && tidyNum(Math.sqrt(e.e.v))) return { e: N(Math.sqrt(e.e.v)), hit: [p], say: '√' + numTxt(e.e.v) + ' = ' + numTxt(Math.sqrt(e.e.v)) };
+    return null;
+  }
+  const kids = (e, p) => e.k === 'mul' ? e.a.map((f, i) => [f, p.concat(i)]) : e.k === 'add' ? e.a.map((x, i) => [x.e, p.concat(i)]) : e.k === 'div' ? [[e.n, p.concat('n')], [e.d, p.concat('d')]] : e.k === 'sq' || e.k === 'rt' ? [[e.e, p.concat('e')]] : [];
+  function find(e, p, f, outer) {   // cancelling looks from the outside in; working out numbers from the inside out (2 × 3 first, then × 20)
+    if (outer) { const r = f(e, p); if (r) return Object.assign(r, { at: p }); }
+    for (const [c, q] of kids(e, p)) { const r = find(c, q, f, outer); if (r) return r; }
+    if (!outer) { const r = f(e, p); if (r) return Object.assign(r, { at: p }); }
+    return null;
+  }
+  /** the next piece to simplify on one side, or null; .side is the whole side afterwards */
+  function simp1(e) { const r = find(e, [], cancelAt, true) || find(e, [], workAt, false); if (r) r.side = setAt(e, r.at, r.e); return r; }
+  /** the next piece on either side: cancelling anywhere comes before working out numbers */
+  function simpStep(st) {
+    if (R.eq) { const q = EQ(R.eq); if (q) CUR = Object.assign({ [q.unk]: q.ans }, q.val); }
+    for (const f of [[cancelAt, true], [workAt, false]]) for (const k of ['L', 'R']) { const r = find(st[k], [], f[0], f[1]); if (r) { r.which = k; r.whole = setAt(st[k], r.at, r.e); r.kind = f[0] === cancelAt ? 'cancel' : 'work'; return r; } }
+    return null;
+  }
+  function simpAll(e) { for (let n = 0; n < 60; n++) { const r = simp1(e); if (!r) return e; e = r.side; } return e; }
+  const fold = simpAll;
 
   /* ---- a move: the tile at path q (h = the ² or √ handle) is carried to the other side ---- */
   const at = (e, p) => p.reduce((x, i) => (i === 'n' || i === 'd' || i === 'e' ? x[i] : x.k === 'add' ? x.a[i].e : x.a[i]), e);
@@ -86,12 +130,13 @@
     if (pl.op === '√' && CUR && (val(side, CUR) < -1e-9)) return Object.assign(pl, { no: 'This side is less than zero, and a number less than zero has no square root.' });
     if (pl.op === '√' && CUR && (val(otherOf(side), CUR) < -1e-9)) return Object.assign(pl, { no: 'The other side is less than zero, and a number less than zero has no square root.' });
     if ((pl.op === '−' || pl.op === '+') && CUR && Math.abs(val(pl.part, CUR)) < 1e-9) return Object.assign(pl, { no: 'That is worth zero, so taking it away changes nothing.' });
-    if (LONG(side, pl) || LONG(OTHER, pl)) return Object.assign(pl, { no: 'That would make the equation too long to show.' });
+    if (LONG(side, pl) || LONG(OTHER, pl)) return Object.assign(pl, { no: 'That would make the equation too long to show.' + (simp1(side) || simp1(OTHER) ? ' Simplify it first.' : '') });
+    if ((pl.op === '÷' || pl.op === '×') && !pl.half && isN(simpAll(pl.part), 1)) return Object.assign(pl, { no: pl.op === '÷' ? 'Dividing by 1 changes nothing.' : 'Multiplying by 1 changes nothing.' });
     if ((pl.op === '÷' || pl.op === '×') && ((fold(pl.part).k === 'n' && fold(pl.part).v === 0) || (CUR && Math.abs(val(pl.part, CUR)) < 1e-9))) return Object.assign(pl, { no: pl.op === '÷' ? 'That is worth zero, and you can’t divide by zero.' : 'Multiplying by zero loses the equation: 0 = 0.' });
     return pl;
   }
   let CUR = null, OTHER = null;
-  const LONG = (e, pl) => e && txt(fold(apply(e, pl.op, pl.part)), 'top').replace(/ /g, '').length > (typeof innerWidth !== 'undefined' && innerWidth <= 760 ? 15 : 20);   // past this a side can't be drawn big enough to read   // the letters' true values, so a square root of a negative side is refused
+  const LONG = (e, pl) => e && txt(apply(e, pl.op, pl.part), 'top').replace(/ /g, '').length > (typeof innerWidth !== 'undefined' && innerWidth <= 760 ? 15 : 22);   // past this a side can't be drawn big enough to read   // the letters' true values, so a square root of a negative side is refused
   const otherOf = sd => OTHER;
   function val(e, v) { switch (e.k) { case 's': return v[e.v]; case 'n': return e.v; case 'mul': return e.a.reduce((x, f) => x * val(f, v), 1); case 'div': return val(e.n, v) / val(e.d, v); case 'add': return e.a.reduce((x, t) => x + t.s * val(t.e, v), 0); case 'sq': return val(e.e, v) ** 2; case 'rt': return Math.sqrt(val(e.e, v)); } }
   function plan0(side, q, h) {
@@ -111,8 +156,8 @@
   /** both whole sides with the step done, before tidying */
   function apply(e, op, part) {
     switch (op) {
-      case '−': return ADD(e, NEG(part));
-      case '+': return ADD(e, part);
+      case '−': return e.k === 'add' ? { k: 'add', a: e.a.concat([NEG(part)]) } : ADD(e, NEG(part));
+      case '+': return e.k === 'add' ? { k: 'add', a: e.a.concat([{ s: 1, e: part }]) } : ADD(e, part);
       case '÷': return DIV(e, part);
       case '×': return MUL(e, part);
       case '√': return RT(e);
@@ -127,7 +172,7 @@
     if (op === '²') return ['', tok(e) ? txt(e) : '(' + txt(e, 'top') + ')', '²'];
     if (op === 'neg') return ['−1 × ', txt(e, 'mul'), ''];
     if (op === '÷' || op === '×') return ['', txt(e, 'mul'), ' ' + op + ' ' + p];
-    return ['', txt(e, e.k === 'mul' || e.k === 'div' ? 'add' : 'top'), ' ' + op + ' ' + p];
+    return ['', txt(e, e.k === 'mul' || e.k === 'div' ? 'add' : 'top'), ' ' + op + ' ' + p];   // matches apply(): a chain of + and − carries on without brackets
   }
   const wrote = (e, op, part) => wroteParts(e, op, part).join('');
   const SAY = { '−': p => 'Take away ' + p + ' from both sides.', '+': p => 'Add ' + p + ' to both sides.', '÷': p => 'Divide both sides by ' + p + '.', '×': p => 'Multiply both sides by ' + p + '.',
@@ -146,13 +191,14 @@
     }
     return out;
   }
-  function next(st, side, q, h, id) {   // the state after a move, tidied
+  function next(st, side, q, h, id) {   // the state after a move, as written: nothing is simplified until the student asks
     if (id || R.eq) { const e = EQ(id || R.eq); CUR = Object.assign({ [e.unk]: e.ans }, e.val); }
     OTHER = st[side === 'L' ? 'R' : 'L'];
     const pl = plan(st[side], q, h), o = side === 'L' ? 'R' : 'L';
     if (pl.no) return { pl, L: st.L, R: st.R, o };
-    return { pl, L: fold(apply(st.L, pl.op, pl.part)), R: fold(apply(st.R, pl.op, pl.part)), o };
+    return { pl, L: apply(st.L, pl.op, pl.part), R: apply(st.R, pl.op, pl.part), o };
   }
+  function nextS(st, side, q, h, id) { const n = next(st, side, q, h, id); if (!n.pl.no) { n.L = simpAll(n.L); n.R = simpAll(n.R); } return n; }   // a move and then every piece simplified: for finding the shortest route
 
   /* ---- the equations: from the 4PH1 / 4SD0 equation list, numbers in first (John, 29 Dec), simple to harder ---- */
   const EQS = [
@@ -175,17 +221,17 @@
   const EQ = id => EQS.find(e => e.id === id) || GOALS.find(e => e.id === id);
   const put = (e, val) => e.k === 's' ? (e.v in val ? N(val[e.v]) : e) : e.k === 'n' ? e : e.k === 'mul' ? MUL(...e.a.map(f => put(f, val))) : e.k === 'div' ? DIV(put(e.n, val), put(e.d, val)) : e.k === 'add' ? { k: 'add', a: e.a.map(x => ({ s: x.s, e: put(x.e, val) })) } : { k: e.k, e: put(e.e, val) };
   const start = (id, letters) => { const e = EQ(id); return letters ? { L: e.L, R: e.R } : { L: put(e.L, e.val), R: put(e.R, e.val) }; };
-  const isDone = (st, v) => (st.L.k === 's' && st.L.v === v && !has(st.R, v)) || (st.R.k === 's' && st.R.v === v && !has(st.L, v));
+  const isDone = (st, v) => (st.L.k === 's' && st.L.v === v && !has(st.R, v) && !simp1(st.R)) || (st.R.k === 's' && st.R.v === v && !has(st.L, v) && !simp1(st.L));   // finished once the other side is as simple as it gets
   /** fewest moves from the start to the unknown on its own (searched once per equation; moves that make a side longer than 40 characters are not followed) */
   const best = {};
   function fewest(id, letters) {
     const k = id + (letters ? 'L' : 'N'); if (k in best) return best[k];
-    const v = EQ(id).unk; let fr = [start(id, letters)]; const seen = new Set([txt(fr[0].L, 'top') + '=' + txt(fr[0].R, 'top')]);
+    const v = EQ(id).unk, s0 = start(id, letters); let fr = [{ L: simpAll(s0.L), R: simpAll(s0.R) }]; const seen = new Set([txt(fr[0].L, 'top') + '=' + txt(fr[0].R, 'top')]);
     for (let d = 1; d <= 6; d++) {
       const nx = [];
       for (const st of fr) for (const side of ['L', 'R']) for (const [q, h] of tilesOf(st[side], [])) {
-        const n = next(st, side, q, h, id), key = txt(n.L, 'top') + '=' + txt(n.R, 'top');
-        if (seen.has(key) || key.length > 80) continue; seen.add(key);
+        const n = nextS(st, side, q, h, id), key = txt(n.L, 'top') + '=' + txt(n.R, 'top');
+        if (n.pl.no || seen.has(key) || key.length > 80) continue; seen.add(key);
         if (isDone(n, v)) return (best[k] = d);
         nx.push({ L: n.L, R: n.R });
       }
@@ -196,7 +242,7 @@
 
   /* ---- state ---- */
   const R = window.COSMOS_REARRANGE = { tab: 'explore', eq: 'vir', letters: false, st: null, msg: '', g: 0 };
-  const rowOf = (L, Rr, note, kind, pre) => ({ l: txt(L, 'top'), r: txt(Rr, 'top'), note: note || '', kind, at: kind === 'tidy' ? { L, R: Rr } : null, pre });
+  const rowOf = (L, Rr, note, kind) => ({ l: txt(L, 'top'), r: txt(Rr, 'top'), note: note || '', kind, at: { L, R: Rr } });
   const kept = {};   // each equation, in numbers and in letters, keeps its own work while the page is open
   function open() { if (R.st) kept[R.st.id] = R.st; const lt = R.tab === 'learn' ? false : R.letters, id = R.eq + (lt ? 'L' : 'N'); if (kept[id]) { R.st = kept[id]; R.msg = ''; } else fresh(); }
   function fresh() {
@@ -205,27 +251,40 @@
     if (e.unit) rows.unshift({ l: txt(e.L, 'top'), r: txt(e.R, 'top'), note: '', kind: 'formula' });   // Learn: the formula first, then the numbers in, as on paper
     R.st = { id: R.eq + (lt ? 'L' : 'N'), L: s.L, R: s.R, hist: [], redo: [], rows, old: [], moves: 0, hint: 0 }; R.msg = '';
   }
-  const snap = st => ({ id: st.id, L: st.L, R: st.R, rows: st.rows.slice(), old: st.old.slice(), moves: st.moves, hint: st.hint });
+  const snap = st => ({ id: st.id, L: st.L, R: st.R, rows: st.rows.slice(), old: st.old.slice(), moves: st.moves, hint: st.hint, base: st.base });
   function keep() { const st = R.st; st.hist.push(snap(st)); st.redo = []; }
   function move(side, q, h) {
     const st = R.st, n = next(st, side, q, h), pl = n.pl;
     if (pl.no) { R.msg = pl.no; return false; }
     keep();
-    const both = { L: wrote(st.L, pl.op, pl.part), R: wrote(st.R, pl.op, pl.part) };
-    st.rows.push({ l: both.L, r: both.R, note: say(pl), kind: 'both' });
+    unAnswer(st);
+    if (R.tab === 'learn' && st.hint === 2) st.base = st.moves + 1;   // the ringed piece was moved: the help steps back
     st.L = n.L; st.R = n.R; st.moves++;
-    st.rows.push(rowOf(st.L, st.R, '', 'tidy'));
+    st.rows.push(rowOf(st.L, st.R, say(pl), 'both'));   // the step on both whole sides, left as it is until the student simplifies
     R.msg = say(pl);
-    if (R.tab === 'learn') learnAfter();
+    if (R.tab === 'learn') learnAfter(true);
+  }
+  const unAnswer = st => { if (st.rows.length && st.rows[st.rows.length - 1].kind === 'answer') st.rows.pop(); };
+  /** one piece simplified, in both the equation and the working (the line after a step is rewritten as it simplifies, as on paper) */
+  function simplify(r) {
+    const st = R.st; r = r || simpStep(st); if (!r) return null;
+    keep(); unAnswer(st);
+    st[r.which] = r.whole;
+    const row = rowOf(st.L, st.R, '', 'tidy'), last = st.rows[st.rows.length - 1]; row.simp = true;
+    if (last && last.simp) st.rows[st.rows.length - 1] = row; else st.rows.push(row);
+    R.msg = r.say;
+    if (R.tab === 'learn') learnAfter(false);
+    return r;
   }
   /* Learn: help fades in only when it's needed. Two moves more than the shortest route: a question. Four more: the piece to move is ringed. */
   function bestMove(st) {
+    if (simpStep(st)) return { simp: true };
     const v = EQ(R.eq).unk, key = x => txt(x.L, 'top') + '=' + txt(x.R, 'top');
     let fr = [{ L: st.L, R: st.R, first: null }]; const seen = new Set([key(st)]);
     for (let d = 1; d <= 5; d++) {
       const nx = [];
       for (const x of fr) for (const side of ['L', 'R']) for (const [q, h] of tilesOf(x[side], [])) {
-        const n = next(x, side, q, h, R.eq); if (n.pl.no) continue;
+        const n = nextS(x, side, q, h, R.eq); if (n.pl.no) continue;
         const k = key(n); if (seen.has(k)) continue; seen.add(k);
         const first = x.first || [side, q, h];
         if (isDone(n, v)) return { first, d };
@@ -235,14 +294,15 @@
     }
     return null;
   }
-  function learnAfter() {
+  function learnAfter(moved) {
     const st = R.st, e = EQ(R.eq);
     if (isDone(st, e.unk)) {
       const ans = txt(st.L.k === 's' ? st.R : st.L, 'top');
       st.rows.push({ l: e.unk, r: ans + ' ' + e.unit, note: '', kind: 'answer' });   // the answer with its unit, as the last line on paper
       st.hint = 0; saveGoal(); return;
     }
-    const f0 = fewest(R.eq, false) || 3;
+    if (!moved) return;
+    const f0 = st.base || fewest(R.eq, false) || 3;
     st.hint = st.moves >= f0 + 4 ? 2 : st.moves >= f0 + 2 ? 1 : 0;
   }
   function saveGoal() {
@@ -258,7 +318,7 @@
     else if (!back && st.redo.length) { st.hist.push(snap(st)); Object.assign(st, st.redo.pop()); }
     R.msg = '';
   }
-  function swap() { const st = R.st; keep(); [st.L, st.R] = [st.R, st.L]; st.rows.push(rowOf(st.L, st.R, 'Sides swapped', 'tidy')); R.msg = ''; }
+  function swap() { const st = R.st; keep(); unAnswer(st); [st.L, st.R] = [st.R, st.L]; st.rows.push(rowOf(st.L, st.R, 'Sides swapped', 'tidy')); R.msg = ''; }
   function goBack(i) {   // tap an earlier line: carry on from there; the route left behind stays, faint, to compare
     const st = R.st, row = st.rows[i]; if (!row || !row.at || i === st.rows.length - 1) return;
     keep(); st.old = st.rows.slice(i + 1); st.rows = st.rows.slice(0, i + 1); st.L = row.at.L; st.R = row.at.R;
@@ -310,7 +370,7 @@
       const ans = txt(st.L.k === 's' && st.L.v === v ? st.R : st.L, 'top'), f = fewest(R.eq, false), more = f && st.moves > f;
       return '<div class="rqmsg ok" role="status">' + OK + '<span><b>' + supH(v + ' = ' + ans + ' ' + e.unit) + '</b>' + (more ? '<span class="rqfew">' + st.moves + ' steps. Can you do it in ' + f + '?</span>' : '') + '</span></div>';
     }
-    if (R.tab === 'learn' && st.hint && !R.msg.startsWith('That') && !/less than zero|worth zero/.test(R.msg)) return '<div class="rqmsg" role="status"><span>' + supH(st.hint === 1 ? 'What is furthest from ' + v + '?' : 'Try moving the ringed piece.') + '</span></div>';
+    if (R.tab === 'learn' && st.hint && !/^That|less than zero|worth zero|changes nothing/.test(R.msg)) return '<div class="rqmsg" role="status"><span>' + supH(hintQ(st, v)) + '</span></div>';
     if (done()) {
       const ans = st.L.k === 's' && st.L.v === v ? txt(st.L, 'top') + ' = ' + txt(st.R, 'top') : txt(st.R, 'top') + ' = ' + txt(st.L, 'top');
       const f = fewest(R.eq, R.letters), more = f && st.moves > f;
@@ -326,16 +386,32 @@
     return '<div class="rqtop">' + TABS() + '</div><div class="rqpick rqgoals" role="group" aria-label="Question">' + GOALS.map((g, i) => { const d = goalDone(g.id); return '<button type="button" class="rqg' + (R.eq === g.id ? ' on' : '') + (d ? ' done' : '') + '" data-rq-goal="' + i + '" aria-label="Question ' + (i + 1) + (d ? ', done' : '') + '">' + (d ? OK : '') + '<span>' + (i + 1) + '</span></button>'; }).join('') +
       '<h3 class="rqfind">Find ' + supH(e.unk) + '<span class="rqform">' + supH(txt(e.L, 'top') + ' = ' + txt(e.R, 'top')) + '</span></h3></div>';
   }
+  /** a question that fits where the student is (John: "What is furthest from R?"); with a ring, the piece or button the shortest route uses next */
+  const count = (e, v) => (e.k === 's' ? +(e.v === v) : e.k === 'n' ? 0 : kids(e, []).reduce((t, [c]) => t + count(c, v), 0));
+  const under = (e, v) => (e.k === 'div' ? has(e.d, v) || under(e.n, v) : kids(e, []).some(([c]) => under(c, v)));
+  function hintQ(st, v) {
+    const r = st.hint === 2 ? RING : null;
+    if (r && r.simp) return 'Can anything be simplified?';
+    if (r) return 'Try moving the ringed piece.';
+    if (simpStep(st)) return 'Can anything be simplified?';
+    if (count(st.L, v) + count(st.R, v) > 1) return 'Could Undo take you back to a simpler line?';
+    if (under(st.L, v) || under(st.R, v)) return 'How can you get ' + v + ' off the bottom of the fraction?';
+    return 'What is furthest from ' + v + '?';
+  }
+  let RING = null;
   function ring() {   // Learn, still stuck: ring the piece the shortest route moves next
-    if (R.tab !== 'learn' || !R.st || R.st.hint < 2 || done()) return;
-    const b = bestMove(R.st); if (!b) return;
+    const b = RING; if (!b) return;
+    if (b.simp) { const s = document.querySelector('.rq [data-rq="simp"]'); if (s) s.classList.add('hint'); return; }
     const [sd, q, h] = b.first, t = [...document.querySelectorAll('.rq .rqin .rqt[data-side="' + sd + '"]')].find(x => x.dataset.path === P(q) && !!x.dataset.h === !!h);
     if (t) t.classList.add('hint');
   }
   function view(h) {
     H = h; if (!R.st) open(); requestAnimationFrame(() => { fit(); ring(); });
     const st = R.st, learn = R.tab === 'learn', solved = learn && done(), last = learn && R.g === GOALS.length - 1;
-    const right = learn ? (solved ? (last ? '<button type="button" class="btn rqagain" data-rq="reset" title="Start again" aria-label="Start again">' + AGAIN + '<span>Start again</span></button>' : '<button type="button" class="btn main" data-rq="next">Next</button>') : '<button type="button" class="btn rqagain" data-rq="reset" title="Start again" aria-label="Start again">' + AGAIN + '<span>Start again</span></button>') : null;
+    RING = learn && st.hint >= 2 && !solved ? bestMove(st) : null;
+    const again = '<button type="button" class="btn rqagain" data-rq="reset" title="Start again" aria-label="Start again">' + AGAIN + '<span>Start again</span></button>';
+    const simpB = '<button type="button" class="btn main rqsimp" data-rq="simp"' + (simpStep(st) ? '' : ' disabled') + '>Simplify</button>';
+    const right = learn && solved ? again + (last ? '' : '<button type="button" class="btn main" data-rq="next">Next</button>') : simpB + again;
     if (learn) return '<div class="rq learn">' + learnHead() + '<div class="rqs" data-check="equation">' + side(st, 'L') + '<span class="rqeq">=</span>' + side(st, 'R') + '</div>' + msgHTML() +
       '<div class="rqbar"><div class="rqtools"><button type="button" class="btn ico" data-rq="undo" title="Undo (' + mod + '+Z)" aria-label="Undo"' + (st.hist.length ? '' : ' disabled') + '>' + UNDO + '</button>' +
       '<button type="button" class="btn ico" data-rq="redo" title="Redo (' + mod + '+Shift+Z)" aria-label="Redo"' + (st.redo.length ? '' : ' disabled') + '>' + REDO + '</button>' +
@@ -346,7 +422,7 @@
       '<div class="rqbar"><div class="rqtools"><button type="button" class="btn ico" data-rq="undo" title="Undo (' + mod + '+Z)" aria-label="Undo"' + (st.hist.length ? '' : ' disabled') + '>' + UNDO + '</button>' +
       '<button type="button" class="btn ico" data-rq="redo" title="Redo (' + mod + '+Shift+Z)" aria-label="Redo"' + (st.redo.length ? '' : ' disabled') + '>' + REDO + '</button>' +
       '<button type="button" class="btn ico" data-rq="swap" title="Swap sides" aria-label="Swap sides">' + SWAP + '</button></div>' +
-      '<div class="rqnext"><button type="button" class="btn rqagain" data-rq="reset" title="Start again" aria-label="Start again">' + AGAIN + '<span>Start again</span></button></div></div>' + rowsHTML(st) + '</div>';
+      '<div class="rqnext">' + right + '</div></div>' + rowsHTML(st) + '</div>';
   }
 
   /** at rest: each side gets room in proportion to what it holds, and the equation is as big as fits (never under 16px); while a step shows nothing is resized */
@@ -365,7 +441,24 @@
       while (over() && fs > 16) { fs = Math.max(16, fs - 1); st.style.fontSize = fs + 'px'; }
     }
     ins.forEach(i => { i.style.transform = ''; const room = i.parentNode.clientWidth - 24; if (i.scrollWidth > room) i.style.transform = 'scale(' + (room / i.scrollWidth).toFixed(3) + ')'; });   // a very messy side: drawn smaller rather than spill
-    const wk = document.querySelector('.rq .rqw'); if (wk) { wk.style.fontSize = ''; let f = parseFloat(getComputedStyle(wk).fontSize); while (wk.scrollWidth > wk.clientWidth + 1 && f > 16) { f -= 1; wk.style.fontSize = f + 'px'; } const cur = wk.querySelectorAll('.rql.now .l'), lastRow = cur[cur.length - 1]; wk.scrollTop = lastRow ? lastRow.offsetTop + lastRow.offsetHeight - wk.clientHeight + 4 : wk.scrollHeight; }   // the newest line of the route being followed in view   // working lines never break: smaller, then scroll sideways
+    const wk = document.querySelector('.rq .rqw'); if (wk) fitWork(wk);
+  }
+  /** the working: as many whole lines as the window has room for (never a sliver of one), notes beside the lines or under them, never cut off */
+  function fitWork(wk) {
+    wk.style.fontSize = ''; wk.classList.remove('nb'); wk.querySelectorAll('.rql.tall').forEach(r => r.classList.remove('tall'));
+    const phone = innerWidth <= 760, notesCut = () => [...wk.querySelectorAll('.rql .n')].some(n => n.scrollWidth > n.clientWidth + 1);
+    let f = parseFloat(getComputedStyle(wk).fontSize);
+    while ((wk.scrollWidth > wk.clientWidth + 1 || notesCut()) && f > 16) { f -= 1; wk.style.fontSize = f + 'px'; }
+    if (wk.scrollWidth > wk.clientWidth + 1 || notesCut()) wk.classList.add('nb');   // still too wide: each note goes on its own line under its step
+    const rows = [...wk.querySelectorAll('.rql')];
+    for (let k = 0; k < rows.length && wk.scrollWidth > wk.clientWidth + 1; k++) {   // a line still too wide: = and the right side go on the next line, as on paper
+      const w = r => [...r.children].slice(0, 3).reduce((t, c) => t + c.scrollWidth, 0), r = rows.filter(x => !x.classList.contains('tall')).sort((x, y) => w(y) - w(x))[0]; if (!r) break; r.classList.add('tall');
+    }
+    const lh = parseFloat(getComputedStyle(wk).lineHeight) || f * 1.5;
+    if (!phone) { const top = wk.getBoundingClientRect().top + scrollY, box = wk.closest('.rqbox') || wk.parentNode, pad = box ? parseFloat(getComputedStyle(box).paddingBottom) : 20; wk.style.setProperty('--rows', Math.max(3, Math.min(9, Math.floor((innerHeight - top - pad - 24) / lh)))); }
+    else wk.style.setProperty('--rows', 6);
+    const cur = wk.querySelectorAll('.rql.now > span:last-child'), last = cur[cur.length - 1];   // the newest line of the route being followed in view, whole lines only
+    const end = last ? last.offsetTop + lh : wk.scrollHeight; wk.scrollTop = Math.max(0, Math.ceil((end - wk.clientHeight - 1) / lh) * lh);
   }
   addEventListener('resize', () => requestAnimationFrame(fit));
 
@@ -380,21 +473,7 @@
     if (pl.no) { box.classList.add('pv', 'no'); const msg = document.querySelector('.rq .rqmsg'); msg.className = 'rqmsg no'; msg.innerHTML = '<span>' + supH(pl.no) + '</span>'; return pl; }
     box.querySelector('.rqside[data-drop="' + o + '"] .rqpv').innerHTML = pvText(R.st[o], pl);
     const mine = box.querySelector('.rqside[data-drop="' + m.side + '"] .rqpv');
-    if (!pl.cancel) mine.innerHTML = pvText(R.st[m.side], pl);   // a messy step: written on the whole side, nothing cancels
-    else {   // the step undoes how the part is joined on: the part and the step strike out together
-      mine.innerHTML = box.querySelector('.rqside[data-drop="' + m.side + '"] .rqin').innerHTML;
-      const g = el => el.classList.add('gone');
-      const lab = '<span class="rqop gone">' + supH(labelOf(pl)) + '</span>';
-      if (pl.op === '√') { mine.querySelectorAll('[data-h]').forEach(t => { if (t.dataset.path === key) g(t); }); mine.insertAdjacentHTML('afterbegin', lab); }
-      else if (pl.op === '²') { mine.querySelectorAll('[data-h]').forEach(t => { if (t.dataset.path === key) g(t); }); mine.insertAdjacentHTML('beforeend', lab); }
-      else if (pl.op === 'neg') { mine.querySelectorAll('.sign').forEach(g); mine.insertAdjacentHTML('afterbegin', '<span class="rqop gone">−1 ×</span><span class="rqb">(</span>'); mine.insertAdjacentHTML('beforeend', '<span class="rqb">)</span>'); }
-      else {
-        const k2 = pl.op === '×' && !pl.half ? 'd' : key;
-        mine.querySelectorAll('[data-path]').forEach(t => { if (inPart(k2, t.dataset.path)) g(t); });
-        mine.querySelectorAll('[data-of]').forEach(t => { if (t.dataset.of === k2 || (m.q[0] === 0 && t.dataset.of2 === k2 && t.dataset.of === '1')) g(t); });
-        mine.insertAdjacentHTML('beforeend', lab);
-      }
-    }
+    mine.innerHTML = pvText(R.st[m.side], pl);   // the step written on both whole sides; nothing cancels until the student simplifies
     box.classList.add('pv');
     box.querySelectorAll('.rqpv').forEach(pv => {   // too long for its box: drawn smaller for the moment, never reflowed
       pv.style.transform = ''; const sd = pv.parentNode, room = sd.clientWidth - 20, wd = pv.offsetWidth;
@@ -407,6 +486,7 @@
     const box = document.querySelector('.rq .rqs'); if (!box) return;
     box.classList.remove('pv', 'no'); box.querySelectorAll('.rqpv').forEach(pv => { pv.innerHTML = ''; pv.style.transform = ''; });
     box.querySelectorAll('.rqside.over').forEach(s => s.classList.remove('over'));
+    box.querySelectorAll('.cx,.calc').forEach(t => t.classList.remove('cx', 'calc'));   // a simplify that was stopped part-way
     const m = document.querySelector('.rq .rqmsg'); if (m) m.outerHTML = msgHTML();
   }
 
@@ -414,6 +494,15 @@
   const rerender = () => { if (!H) return; const y = scrollY; H.render(); if (scrollY !== y) scrollTo(0, y); requestAnimationFrame(() => { if (scrollY !== y) scrollTo(0, y); }); };   // the page stays where it is after a step
   let busy = false, drag = null, dragged = false;
   function commit(m) { move(m.side, m.q, m.h); rerender(); }
+  const piece = (side, q) => [...document.querySelectorAll('.rq .rqin .rqt[data-side="' + side + '"]')].filter(t => inPart(P(q), t.dataset.path));
+  function simpGo() {
+    if (busy) return;
+    const r = simpStep(R.st); if (!r) return;
+    r.hit.forEach(q => piece(r.which, q).forEach(t => t.classList.add(r.kind === 'cancel' ? 'cx' : 'calc')));
+    if (r.kind === 'work') document.querySelectorAll('.rq .rqside[data-drop="' + r.which + '"] .rqin .rqo').forEach(o => { if (r.hit.some(q => inPart(P(q), o.dataset.of) && o.dataset.of !== P(q))) o.classList.add('calc'); });   // the sign inside a sum being worked out goes with it
+    const msg = document.querySelector('.rq .rqmsg'); if (msg) { msg.className = 'rqmsg'; msg.innerHTML = '<span>' + supH(r.say) + '</span>'; }
+    busy = setTimeout(() => { busy = false; simplify(r); rerender(); requestAnimationFrame(() => { const nw = piece(r.which, r.at); nw.forEach(t => t.classList.add('fresh')); setTimeout(() => nw.forEach(t => t.classList.remove('fresh')), 900); }); }, 1100);
+  }
   const partTiles = (m) => [...document.querySelectorAll('.rq .rqin .rqt[data-side="' + m.side + '"]')].filter(t => m.h ? t.dataset.path === P(m.q) && t.dataset.h : inPart(P(m.q), t.dataset.path) && !t.dataset.h || (!m.h && P(m.q) !== '' && t.dataset.path === P(m.q)));
   function tap(t) {
     if (busy) return;
@@ -469,6 +558,7 @@
     const b = e.target.closest('[data-rq]'); if (!b || b.disabled) return;
     const a = b.dataset.rq;
     if (a === 'next') { goTo(Math.min(GOALS.length - 1, R.g + 1)); rerender(); return; }
+    if (a === 'simp') { simpGo(); return; }
     if (a === 'undo') undo(true); else if (a === 'redo') undo(false); else if (a === 'swap') swap(); else if (a === 'reset') reset();
     rerender();
   });
@@ -477,6 +567,6 @@
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(!e.shiftKey); rerender(); }
   });
 
-  R.engine = { EQS, GOALS, bestMove, setTab, goTo, plan, move, next, fold, txt, tilesOf, start, fewest, isDone, fresh, undo, swap, goBack, reset, done, S, N, MUL, DIV, ADD, NEG, SQ, RT };
+  R.engine = { simpStep, simp1, simpAll, simplify, nextS, hintQ, EQS, GOALS, bestMove, setTab, goTo, plan, move, next, fold, txt, tilesOf, start, fewest, isDone, fresh, undo, swap, goBack, reset, done, S, N, MUL, DIV, ADD, NEG, SQ, RT };
   R.view = view;
 })();
