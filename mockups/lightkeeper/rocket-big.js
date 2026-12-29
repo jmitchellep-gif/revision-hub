@@ -15,10 +15,10 @@ window.RocketBig = (function () {
   function P(d) { return '<path d="' + d + '"/>'; }
   var ART = {
     ship: { w: 428, h: 1715, out: 'ship-out.webp', ow: 423, oh: 1707,
-      /* the steel: nose, body and flaps (measured from the plan, made symmetrical about x 212) */
-      hull: P('M212 4C236 12 262 70 282 145C300 215 318 300 323 402V1712H101V402C106 300 124 215 142 145C162 70 188 12 212 4Z') +
-        P('M276 122L381 200L383 259L309 266') + P('M148 122L43 200L41 259L115 266') +
-        P('M323 1312L410 1452L413 1460V1700L323 1706') + P('M101 1312L14 1452L11 1460V1700L101 1706'),
+      /* the steel: nose, body and flaps, traced from the approved outside picture ship-out.webp (29 Dec), symmetrical about x 212 */
+      hull: P('M212 6C216 6 219.4 6.7 224 10C228.6 13.3 236.1 21.7 239.5 26C242.9 30.3 242 31 244.5 36C247 41 251.7 49.3 254.5 56C257.3 62.7 259.3 69.3 261.5 76C263.7 82.7 265.5 89.3 267.5 96C269.5 102.7 270.8 107 273.5 116C276.2 125 280.6 137.5 284 150C287.4 162.5 291 177.7 294 191C297 204.3 299.8 217.5 302 230C304.2 242.5 305.8 255 307.5 266C309.2 277 310.8 284.3 312.5 296C314.2 307.7 316.1 323.3 317.5 336C318.9 348.7 320.1 361 321 372C321.9 383 322.7 390.7 323 402V1712H101V402C101.3 390.7 102.1 383 103 372C103.9 361 105.1 348.7 106.5 336C107.9 323.3 109.8 307.7 111.5 296C113.2 284.3 114.8 277 116.5 266C118.2 255 119.8 242.5 122 230C124.2 217.5 127 204.3 130 191C133 177.7 136.6 162.5 140 150C143.4 137.5 147.8 125 150.5 116C153.2 107 154.5 102.7 156.5 96C158.5 89.3 160.3 82.7 162.5 76C164.7 69.3 166.7 62.7 169.5 56C172.3 49.3 177 41 179.5 36C182 31 181.1 30.3 184.5 26C187.9 21.7 195.4 13.3 200 10C204.6 6.7 208 6 212 6Z') +
+        P('M274 118L382.5 204V263L306 242') + P('M150 118L41.5 204V263L118 242') +
+        P('M323 1308L423 1476V1702H323') + P('M101 1308L1 1476V1702H101'),
       parts: {
         '7': [[190, 48, 236, 94]], '11': [[172, 133, 252, 393]], '15': [[134, 228, 164, 302], [260, 228, 290, 302]],
         '14': [[127, 394, 297, 459]], '13': [[127, 465, 297, 595]],
@@ -100,7 +100,7 @@ window.RocketBig = (function () {
       if (pad && !PH) { k2 = pad.h / tall; cx = pad.x; bottom = pad.y; } else { k2 = Math.min((H - 2 * M) / tall, (W - 2 * M) / Bo.ow); cx = W / 2; bottom = (H + tall * k2) / 2; }
       var top = bottom - tall * k2;
       var shipOut = 'left:' + (cx - S.ow * k2 / 2) + 'px;top:' + top + 'px;width:' + S.ow * k2 + 'px', boostOut = 'left:' + (cx - Bo.ow * k2 / 2) + 'px;top:' + (top + (S.oh - 6) * k2) + 'px;width:' + Bo.ow * k2 + 'px';
-      var shipIn = 'left:' + (sx + (S.w - S.ow) * s / 2) + 'px;top:' + (sy + 6 * s) + 'px;width:' + S.ow * s + 'px', boostIn = 'left:' + (bx + (Bo.w - Bo.ow) * s / 2) + 'px;top:' + (by + 10 * s) + 'px;width:' + Bo.ow * s + 'px';
+      var shipIn = 'left:' + (sx + ((S.w - S.ow) / 2 - 2) * s) + 'px;top:' + (sy + 6 * s) + 'px;width:' + S.ow * s + 'px', boostIn = 'left:' + (bx + (Bo.w - Bo.ow) * s / 2) + 'px;top:' + (by + 10 * s) + 'px;width:' + Bo.ow * s + 'px';
       o.push('<img class="rb-out" alt="" src="' + IMG + S.out + '" style="' + (outV ? shipOut : shipIn) + '" data-in="' + shipIn + '" data-out="' + shipOut + '">');
       o.push('<img class="rb-out" alt="" src="' + IMG + Bo.out + '" style="' + (outV ? boostOut : boostIn) + '" data-in="' + boostIn + '" data-out="' + boostOut + '">');
       o.push('<div class="seg rb-view" role="group" aria-label="View"><button aria-pressed="' + outV + '" data-rbv="out">Outside</button><button aria-pressed="' + !outV + '" data-rbv="in">Inside</button></div>');
