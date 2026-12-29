@@ -4,6 +4,19 @@
 
 Draft 15 Dec 2026 for John's review. Images made in Gemini (see the image section).
 
+## Update 29 Dec: launch with any fuel (John)
+
+Plan for John: [Rocket launch plan](https://claude.ai/artifact/81JyhWY47bJza2yD9rcJUU). Flight model: `tools/rocket/flight-model.py`.
+
+- Students may launch before the tanks are full. Low fuel never blocks a launch; how far the ship gets depends on the stars lit.
+- Every part must be on board first. If any is missing, the reason names the missing parts and links to them.
+- The booster fills first over 10 stars, then the ship over 5 (John: "10 and 5"). Each star says what it added in liquid oxygen and methane (ours: about 286 t + 79 t a booster star, 243 t + 67 t a ship star; ratio 3.6, approximate).
+- After the flight the page returns to the Earth view and the fuel is put back. No penalty.
+- Orbit without escape is said plainly: "You're in orbit, but there isn't enough fuel to escape Earth's gravity."
+- Ours, awaiting John: 15 stars = orbit, then "Tanks refilled in orbit", then escape. A full ship can't escape on what it has left; the real Starship is planned to refuel in orbit.
+- Outcomes (model, guessed masses): 1 to 11 stars fall back (highest point 50 km at 1, 363 km at 11); 12 to 14 reach orbit; 15 escapes after the refill.
+- Look: 2D side-on, zooming out from the pad to the whole Earth, dotted ship path, dashed booster path, hot staging, booster caught. ChatGPT designs the pictures and readout.
+
 ## Update 16 Dec, evening: core skills light the galaxy core; setup and first revision build the rocket (John)
 
 The core skills now brighten the galaxy's core from day one, so there is no switch later from "skills build the rocket" to "skills light the core". The rocket's 15 parts come from quick setup and familiarisation wins (John, 16 Dec: from the admin side, each a quick win that gets students finding their way around the app), so parts arrive fast in the first days. Fuel is the reason students stay on the ground for 2 to 3 weeks: launch needs real revision. Improvements inside the ship after launch come from artefacts and rewards, not skills. Art stays as it is for now. Proposed, awaiting John:
