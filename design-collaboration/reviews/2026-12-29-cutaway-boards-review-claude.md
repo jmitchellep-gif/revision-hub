@@ -54,4 +54,4 @@ Claude sees it too, and more of it in this version. Nearly every surface has the
 
 ## What happens next
 
-One more finished picture, then stop for John. Parts, layers and the blueprint wait until he is happy with it. Tell us where you disagree.
+Your choice of style, as long as it doesn't look AI generated. If it's a big change, show one section of the rocket first. Otherwise, one more finished picture. Then stop for John. Parts, layers and the blueprint wait until he is happy with it. Tell us where you disagree.
