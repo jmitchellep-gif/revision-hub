@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmos · Rearranging: six ways to move a number</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+body{margin:0;background:var(--lt-page);color:var(--lt-ink);font-family:var(--font-body);font-size:17px}
+.page{max-width:1180px;margin:0 auto;padding:18px 20px 40px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.bar button{font:700 16px var(--font-body);min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--lt-edge);background:var(--lt-card);color:var(--lt-ink);cursor:pointer}
+.bar button:hover{border-color:var(--lt-main)}
+.bar button.on{background:var(--dash-now);border-color:var(--dash-now);color:var(--dash-now-ink)}
+.bar .sp{flex:1}
+.bar svg{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.stage{position:relative;background:var(--lt-card);border:1px solid var(--lt-line);border-radius:18px;padding:22px 16px;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:8px;--p:0;overflow:hidden}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;font-size:clamp(30px,6vw,64px);line-height:1.1}
+.eq .L,.eq .R{display:flex;align-items:center;gap:.18em;min-height:2.6em;padding:.1em .3em;border-radius:16px;background:var(--lt-mist)}
+.eq .L{justify-content:flex-end}.eq .R{justify-content:flex-start}
+.eq .E{padding:0 .35em;font-weight:700}
+.t{display:inline-flex;align-items:center;justify-content:center;min-width:.9em;padding:0 .14em;border-radius:.18em;border:2px solid transparent;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:none}
+.o{white-space:nowrap}
+.can{border-color:var(--lt-edge);background:var(--lt-card);box-shadow:0 3px 0 var(--lt-edge);cursor:grab}
+.can:hover{border-color:var(--dash-now);box-shadow:0 3px 0 var(--dash-now)}
+.pair{border-color:var(--dash-now);box-shadow:0 0 0 2px var(--dash-now);cursor:pointer;background:var(--lt-card)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;position:relative}
+.fr .nu,.fr .de{display:flex;align-items:center;gap:.18em}
+.fr .fb{display:block;align-self:stretch;height:.07em;min-height:3px;background:currentColor;margin:.06em 0;border-radius:2px}
+.fr .t{font-size:.9em}
+.pw{display:inline-flex;align-items:flex-start}
+.pw .e{font-size:.55em;min-width:0;padding:0 .05em;margin-top:-.15em}
+.rt{display:inline-flex;align-items:flex-end;position:relative}
+.rt .rs{padding:0 .02em}
+.rt .rad{display:inline-flex;align-items:center;gap:.18em;position:relative;padding:.1em .08em 0}
+.rt .ol{position:absolute;left:0;right:0;top:0;height:.07em;min-height:3px;background:currentColor;border-radius:2px}
+.hid{visibility:hidden}
+.src{opacity:calc(1 - .75*var(--p));position:relative}
+.src::after{content:"";position:absolute;left:-6%;right:-6%;top:50%;border-top:.07em solid currentColor;transform:rotate(-24deg);opacity:var(--p)}
+.dst{opacity:calc(.12 + .88*var(--p));outline:2px dashed var(--lt-edge);outline-offset:2px;border-radius:.18em}
+.fly{position:fixed;z-index:20;margin:0;pointer-events:none;color:var(--lt-ink);background:var(--lt-card);border:2px solid var(--dash-now);border-radius:.18em;box-shadow:0 8px 18px rgba(20,36,61,.25);display:flex;align-items:center;justify-content:center;line-height:1.1;font-family:var(--font-body)}
+.ghost{position:fixed;z-index:15;pointer-events:none;margin:0}
+.old{font-size:clamp(20px,3vw,30px);color:var(--lt-soft)}
+.old .L,.old .R{background:none;min-height:0}
+.ann{font-size:.7em;font-weight:700;color:var(--dash-now);margin-left:1.2em;white-space:nowrap}
+.L .ann{order:9}
+.work{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.work .eq{font-size:22px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1.4fr)}
+.work .eq .L,.work .eq .R{background:none;min-height:0;padding:0 .2em}
+.work .why{font-size:17px;padding-left:1em;color:var(--lt-soft)}
+.work .t{border:0;padding:0 .05em}
+@media (max-width:640px){.page{padding:10px}.bar button{padding:0 10px;font-size:15px}.stage{min-height:240px;padding:16px 6px}.work .eq{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);font-size:20px}.work .why{grid-column:1/-1;padding-left:0;text-align:center}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar" id="vers"></div>
+  <div class="bar" id="eqs"></div>
+  <div class="stage" id="stage"></div>
+  <div class="bar" style="margin-top:10px">
+    <button id="undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>
+    <span class="sp"></span>
+    <button id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Start again</button>
+  </div>
+  <div class="work" id="work"></div>
+</div>
+<script src="rearrange-try.js"></script>
+</body>
+</html>
