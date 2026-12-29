@@ -162,22 +162,23 @@ def computer():
     return ''.join(s)
 def life():
     s = []
-    for x in (194, 210):
-        s.append(R(x, 612, 13, 57, 6.5, 'ol', 'fill:url(#white)'))
-        s.append(R(x + 3.5, 606, 6, 7, 1, 'ol', 'fill:url(#steelD)'))
-    s.append(R(226, 608, 18, 61, 2, 'ol', 'fill:url(#box)'))
-    s.append(''.join(P(f'M229 {y}H241', 'seam') for y in range(614, 664, 5)))
-    s.append(P('M200.5 606V602H235V608', 'ol', 'stroke:#9aa5b0;stroke-width:2;fill:none'))
+    # two oxygen bottles and the carbon dioxide scrubber, joined by a feed line
+    for x in (254, 268):
+        s.append(R(x, 614, 12, 55, 6, 'ol', 'fill:url(#white)'))
+        s.append(R(x + 3, 609, 6, 6, 1, 'ol', 'fill:url(#steelD)'))
+    s.append(R(282, 609, 14, 60, 2, 'ol', 'fill:url(#box)'))
+    s.append(''.join(P(f'M284.5 {y}H293.5', 'seam') for y in range(615, 664, 5)))
+    s.append(P('M260 609V605H289V609', 'ol', 'stroke:#9aa5b0;stroke-width:2;fill:none'))
     return ''.join(s)
 def power():
     s = []
     # power distribution cabinet (switches) and two battery packs
-    s.append(R(254, 603, 16, 66, 2, 'ol', 'fill:url(#box)'))
-    s.append(''.join(R(257, y, 10, 6, 1, st='fill:#2a3138;stroke:#10161c;stroke-width:.6') for y in range(608, 664, 9)))
-    for y in (604, 637):
-        s.append(R(273, y, 23, 30, 3, 'ol', 'fill:url(#box)'))
-        s.append(R(276, y + 4, 9, 4, 1, st='fill:#c8a85a'))
-        s.append(''.join(P(f'M{x} {y+13}V{y+25}', 'seam') for x in range(277, 294, 4)))
+    s.append(R(194, 606, 15, 63, 2, 'ol', 'fill:url(#box)'))
+    s.append(''.join(R(197, y, 9, 6, 1, st='fill:#2a3138;stroke:#10161c;stroke-width:.6') for y in range(611, 664, 9)))
+    for y in (606, 638):
+        s.append(R(212, y, 32, 30, 3, 'ol', 'fill:url(#box)'))
+        s.append(R(215, y + 4, 10, 4, 1, st='fill:#c8a85a'))
+        s.append(''.join(P(f'M{x} {y+13}V{y+25}', 'seam') for x in range(216, 242, 4)))
     return ''.join(s)
 
 def tanks_ship():
@@ -198,8 +199,8 @@ def tanks_ship():
     s.append('</g>')
     # methane pipes: one down the middle, one slanting to each side's outer engines
     s.append(R(200.5, 1088, 23, 498, 4, 'ol', 'fill:url(#steel)'))
-    s.append(P('M196 1098H208L146 1548H134Z', 'ol', 'fill:url(#steel)'))
-    s.append(P('M228 1098H216L278 1548H290Z', 'ol', 'fill:url(#steel)'))
+    s.append(P('M196 1098H208L145.5 1556H133.5Z', 'ol', 'fill:url(#steel)'))
+    s.append(P('M228 1098H216L278.5 1556H290.5Z', 'ol', 'fill:url(#steel)'))
     return ''.join(s)
 def domeY(x): u = (x - 212) / 100; return 1527 + (1 - u * u) * 55 - 2
 def engines_ship():
@@ -253,8 +254,8 @@ def booster():
     s.append(R(210, 728, 70, 1102, 4, 'ol', 'fill:url(#steel)'))
     s.append(''.join(P(f'M210 {y}H280', 'seam') for y in range(800, 1800, 80)))
     # landing tank: a small oxygen tank low in the main one, beside the pipe
+    s.append(R(307.5, 1725, 4, 107, 1, 'ol', 'fill:url(#steelD)'))
     s.append(R(291, 1477, 37, 252, 18, 'ol', 'fill:url(#white)'))
-    s.append(P('M309.5 1729V1830', 'ol', 'stroke:url(#steelD);stroke-width:4'))
     # engine section: struts from the bottom dome to the thrust plate, every engine bolted to the plate
     s.append(P('M168 1782L174 1832M200 1797L204 1832M290 1797L286 1832M322 1782L316 1832', 'ol', 'stroke:url(#steelD);stroke-width:5'))
     s.append(R(150, 1830, 190, 26, 5, 'ol', 'fill:url(#steel)'))
@@ -289,7 +290,7 @@ SX, BX = 300, 760   # where each stage's own coordinates start on the page
 sh, bo = ship(), booster()
 L = labels([('Star tracker', 71, 198, 71), ('Window blast shutters', 180, 177, 180), ('Comms panels', 265, 137, 265),
             ('Telescope and camera', 420, 196, 425), ('Crew quarters', 530, 150, 540), ('Flight computer', 612, 130, 612), ('Radiation shielding', 664, 116, 664), ('Ship engines', 1660, 115, 1660)], 'L', 0, SX)
-Ls = labels([('Life support', 600, 216.5, 640), ('Power system', 650, 284, 650)], 'R', 400, SX) + bracket(678, 1586, -2, 'Ship tanks', 'L') + intext(212, 880, 'Liquid methane') + intext(143, 1262, 'Liquid', 'oxygen')
+Ls = labels([('Power system', 603, 228, 606), ('Life support', 640, 289, 640)], 'R', 400, SX) + bracket(678, 1586, -2, 'Ship tanks', 'L') + intext(212, 880, 'Liquid methane') + intext(143, 1262, 'Liquid', 'oxygen')
 Rb = labels([('Hot-staging ring', 37, 355, 37), ('Grid fins', 163, 486, 163), ('Landing tank', 1560, 328, 1560),
              ('Booster engines', 1910, 340, 1910)], 'R', 540, BX) + bracket(84, 1806, 392, 'Booster tanks', 'R') + intext(245, 420, 'Liquid methane') + intext(178, 1150, 'Liquid', 'oxygen')
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><style>{CSS}</style>'
