@@ -120,7 +120,7 @@ This plan is to scale, on the approved outline. **It shows positions and sizes, 
 | --- | --- | --- |
 | 2 to 3 | Star tracker | A small camera that looks at the stars, set in the hull |
 | 5 to 15 | Window and its two shutters, whole. **Comms panels** either side of it | The shutters fold up and down over the window, and the panels sit flush in the skin. The observation deck is behind the glass |
-| 15 to 27 | Three decks. Top: **telescope and camera,** one part, full width. Middle: **flight computer** and **crew cabin.** Bottom: **life support** and **power system** | Real rooms and real equipment, each clearly one part. The cabin is where the crew sit, work and look out |
+| 15 to 27 | **The crew quarters,** where Starship's payload bay is on other versions (John, 29 Dec). Three decks. Top: **telescope and camera,** one part, full width. Middle: **flight computer** and **crew cabin.** Bottom: **life support** and **power system** | Real rooms and real equipment, each clearly one part. The cabin is where the crew sit, work and look out |
 | 15 to 27, in the wall | **Radiation shielding** | Layers in the thickness of the hull, seen where it is cut |
 | 27 to 65 | **Ship tanks:** methane above, liquid oxygen below | Full hull width, domed ends, **one shared dome that curves down** between them, and methane pipes down through the oxygen tank. See "The tanks" below |
 | 65 to 70 | **Engines** | See below |
