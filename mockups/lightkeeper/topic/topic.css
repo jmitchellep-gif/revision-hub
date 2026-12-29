@@ -775,3 +775,4 @@ h2.sec .pnbtn[aria-expanded="true"]{background:var(--sel);border-color:var(--sel
 .nnmark b{font-weight:700}
 .againrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.againrow .btn{flex:0 0 auto}
 .aside .againrow{flex-basis:100%;flex-wrap:nowrap}.againrow .btn{padding-left:14px;padding-right:14px;white-space:nowrap}
+u.msu{text-decoration-line:underline;text-decoration-style:double;text-decoration-thickness:1px;text-underline-offset:3px}

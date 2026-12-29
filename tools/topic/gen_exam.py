@@ -129,6 +129,7 @@ def load():
     fixes(blocks, parts)
     notes(parts)
     emphasis(parts)
+    underline(parts)
     return rows, blocks, parts
 
 
@@ -152,6 +153,25 @@ def notes(parts):
             l = p.get(k) or []
             if isinstance(l, str): l = [l]
             p[k] = list(l) + [x for x in n.get(k, []) if x not in l]
+
+
+UNDERLINE = {k: v for k, v in json.load(open(P("data/exam/scheme-underline.json"), encoding="utf-8")).items() if not k.startswith("_")}
+assert not any("-2606" in k for k in UNDERLINE), "embargoed"
+
+
+def underline(parts):
+    """data/exam/scheme-underline.json (29 Dec): Pearson's underlining, as ++word++, on the line as emphasis() left it."""
+    for pid, pairs in UNDERLINE.items():
+        p = parts.get(pid)
+        if p is None:
+            continue
+        for was, now in pairs:
+            for k in ("ms", "accepted", "rejected"):
+                l = p.get(k)
+                if isinstance(l, list):
+                    p[k] = [now if x == was else x for x in l]
+                elif isinstance(l, str) and was in l:
+                    p[k] = l.replace(was, now)
 
 
 def emphasis(parts):
