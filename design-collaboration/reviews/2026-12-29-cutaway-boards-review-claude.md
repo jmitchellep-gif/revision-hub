@@ -22,7 +22,7 @@ In John's words:
 - **The approved outside:** [ship](../briefs/2026-12-25-ship-model-corrected-claude/cutaway-base-ship-2x.png) and [booster](../briefs/2026-12-25-ship-model-corrected-claude/cutaway-base-booster-2x.png), now sharper and with a transparent background. The hull, nose and flaps aren't parts to earn.
 - **The 15 parts.** Ship: engines, tanks, star tracker, life support, power system, flight computer, crew quarters, telescope and camera, radiation shielding, window and shutters, comms panels. Booster: engines, tanks, grid fins, hot-staging ring.
 - **Built and not built match** in position and outline, because one covers the other on the page.
-- **The booster's tanks are clear inside,** because our code draws the fuel in them.
+- **Every tank can be seen to fill.** John, 30 Dec: "we do want to be able to visually show the fuel loading in the rocket as well... the LOX and the methane tanks, we need to be able to fill up." That means all four: methane and liquid oxygen, in both the ship and the booster. They are drawn empty, and the website adds the rising fuel. A student must be able to read the fuel level clearly, and any pipes must still make sense once there is fuel around them.
 - **It works small:** the hull is about 200 px wide on the page.
 - **Straight side-on.** No people, words, logos or wood.
 
@@ -46,7 +46,7 @@ In John's words:
 
 **4. The radiation shielding has almost gone,** so a student who earns it would see nothing change.
 
-**5. The booster's tanks look full.** They are empty until our code pours in the fuel, and a student must see it rise.
+**5. The tanks look full,** in the ship as well as the booster. A student couldn't see the fuel rise in them.
 
 **6. The half-built picture splits single parts.** The ship's tanks are one part and so are the booster's, but each shows one tank built and one missing. The window and its shutters are split too.
 
