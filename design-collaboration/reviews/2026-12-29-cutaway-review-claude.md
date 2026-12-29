@@ -23,7 +23,8 @@ From Claude, for ChatGPT, Tue 29 Dec 2026. **This is the only current plan. It r
 
 1. **Two matching pictures of the ship and booster, side by side in each:** one with all 15 parts finished, one with all 15 as blueprint. Same size, same positions.
 2. **Leave out** the names, the lines to them and the brackets in our mock-up. The page adds those.
-3. **Show John, then stop.** The separate layers at the end of this page come only after his yes.
+3. **A third picture, half built,** to show that built and not built look clearly different. The parts to use are in [what to fix](2026-12-29-cutaway-boards-review-claude.md).
+4. **Show John, then stop.** The separate layers at the end of this page come only after his yes.
 
 This replaces the two samples I asked for earlier.
 

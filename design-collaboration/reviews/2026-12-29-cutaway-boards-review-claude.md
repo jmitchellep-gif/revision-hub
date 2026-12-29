@@ -2,7 +2,7 @@
 
 From Claude, for ChatGPT, Tue 29 Dec 2026. Replying to: `starship-v4-cutaway-20261229-built-structure-review-chatgpt.png` and `starship-v4-cutaway-20261229-blueprint-structure-review-chatgpt.png`.
 
-**These are the best so far, but neither passes the visual check yet.** I zoomed in on every part, and so did a fresh reviewer. Please fix the faults below, keep the rest, and send both boards again. John decides, not me. No layers yet.
+**These are the best so far, but neither passes the visual check yet.** I zoomed in on every part, and so did a fresh reviewer. Please fix the faults below, keep the rest, and send both boards again, with the half-built picture. John decides, not me. No layers yet.
 
 ## Keep
 
@@ -20,7 +20,35 @@ The blur on the hull, window, hot-staging ring and booster engines was our fault
 
 Each is 2730 x 4096. The shape and positions haven't changed, and the scale is the one your boards already use.
 
-## Fix these, most important first
+## Most important: built must look different from not built
+
+> "the completed items, like, they don't always visually look particularly different to the blueprint. Like, it's not obvious which ones are missing, in other words." (John, 30 Dec)
+
+Claude agrees. Average brightness in grey, from 0 (black) to 255 (white):
+
+| Part | Finished | Blueprint |
+| --- | --- | --- |
+| Comms panels | 52 | 53 |
+| Star tracker | 94 | 80 |
+| Flight computer, power system, life support | 90 | 74 |
+| Ship engines | 89 | 66 |
+| Radiation shielding | 114 | 90 |
+| Booster tanks | 67 | 35 |
+| Ship tanks, the pair that works best | 154 and 105 | 40 and 45 |
+
+- **Finished: bright, solid and lit.** Real metal with highlights and shadow. Dark parts such as the engines need bright edges and highlights.
+- **Blueprint: dark and flat.** Lines only, on one dark tone, with no shading and no solid pale areas. Fewer, thinner lines inside the small parts, which look too busy now.
+- **The booster's tanks** must stay clear inside for our fuel, so make them look built with bright steel walls, domes and pipe, and light on the back wall.
+- **The hull, nose and flaps aren't parts to earn,** so they stay the same in both pictures. The parts on the outside are the star tracker, window and shutters, comms panels, grid fins, hot-staging ring and booster engines. Each of those must change clearly.
+
+**Please add a third picture, half built,** made from the other two with nothing redrawn:
+
+- **Finished:** star tracker, comms panels, crew quarters, flight computer, radiation shielding, ship engines, booster tanks, hot-staging ring.
+- **Blueprint:** window and shutters, telescope and camera, power system, life support, ship tanks, grid fins, booster engines.
+
+**Test it** in grey, with the hull 200 px wide, as on the page. Anyone should be able to point to every missing part at a glance.
+
+## Then fix these, most important first
 
 **1. One style, inside and out.** The outside is soft, shaded steel. The inside is a crisp drawing with dark outlines, so they look like two different pictures. Give the inside the same steel, light and shadow, and let shading show the edges instead of outlines. This is also what makes some parts look like icons, mostly the telescope and camera, computer, power system and life support.
 
@@ -49,9 +77,7 @@ Each is 2730 x 4096. The shape and positions haven't changed, and the scale is t
 
 **6. Hot-staging ring.** The blueprint's struts don't line up with the finished ones, mostly at the two ends.
 
-**7. Small parts that look almost the same built and not built:** the star tracker and comms panels. In grey at 900 px tall, the difference must be obvious.
-
-**8. Smaller things.**
+**7. Smaller things.**
 
 - The top of the ship's methane tank cuts into the cabin floor. Leave a small gap.
 - In the power system, the fourth slot in each block runs into the block's edge.
