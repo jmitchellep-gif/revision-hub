@@ -83,14 +83,14 @@
   /** {op: '−'|'+'|'÷'|'×'|'√'|'²'|'neg', part, cancel (the step undoes how the part is joined to its side, so the two strike out)} */
   function plan(side, q, h) {
     const pl = plan0(side, q, h);
-    if (pl.op === '√' && CUR && (val(side, CUR) < -1e-9)) return Object.assign(pl, { no: R.letters ? 'For real values this side is negative, and a negative number has no square root.' : 'This side is negative, and a negative number has no square root.' });
-    if (pl.op === '√' && CUR && (val(otherOf(side), CUR) < -1e-9)) return Object.assign(pl, { no: R.letters ? 'For real values the other side is negative, and a negative number has no square root.' : 'The other side is negative, and a negative number has no square root.' });
-    if (LONG(side, pl) || LONG(OTHER, pl)) return Object.assign(pl, { no: 'That makes the equation too long to show. Undo, or tap an earlier line to go back.' });
-    if ((pl.op === '÷' || pl.op === '×') && fold(pl.part).k === 'n' && fold(pl.part).v === 0) return Object.assign(pl, { no: pl.op === '÷' ? 'You can’t divide by zero.' : 'Multiplying by zero loses the equation: 0 = 0.' });
+    if (pl.op === '√' && CUR && (val(side, CUR) < -1e-9)) return Object.assign(pl, { no: 'This side is less than zero, and a number less than zero has no square root.' });
+    if (pl.op === '√' && CUR && (val(otherOf(side), CUR) < -1e-9)) return Object.assign(pl, { no: 'The other side is less than zero, and a number less than zero has no square root.' });
+    if (LONG(side, pl) || LONG(OTHER, pl)) return Object.assign(pl, { no: 'That would make the equation too long to show.' });
+    if ((pl.op === '÷' || pl.op === '×') && ((fold(pl.part).k === 'n' && fold(pl.part).v === 0) || (CUR && Math.abs(val(pl.part, CUR)) < 1e-9))) return Object.assign(pl, { no: pl.op === '÷' ? 'That is worth zero, and you can’t divide by zero.' : 'Multiplying by zero loses the equation: 0 = 0.' });
     return pl;
   }
   let CUR = null, OTHER = null;
-  const LONG = (e, pl) => e && txt(fold(apply(e, pl.op, pl.part)), 'top').replace(/ /g, '').length > 20;   // past this a side can't be drawn big enough to read   // the letters' true values, so a square root of a negative side is refused
+  const LONG = (e, pl) => e && txt(fold(apply(e, pl.op, pl.part)), 'top').replace(/ /g, '').length > (typeof innerWidth !== 'undefined' && innerWidth <= 760 ? 15 : 20);   // past this a side can't be drawn big enough to read   // the letters' true values, so a square root of a negative side is refused
   const otherOf = sd => OTHER;
   function val(e, v) { switch (e.k) { case 's': return v[e.v]; case 'n': return e.v; case 'mul': return e.a.reduce((x, f) => x * val(f, v), 1); case 'div': return val(e.n, v) / val(e.d, v); case 'add': return e.a.reduce((x, t) => x + t.s * val(t.e, v), 0); case 'sq': return val(e.e, v) ** 2; case 'rt': return Math.sqrt(val(e.e, v)); } }
   function plan0(side, q, h) {
@@ -137,8 +137,8 @@
     out = out || [];
     switch (e.k) {
       case 's': case 'n': out.push([p, 0]); break;
-      case 'mul': e.a.forEach((f, i) => tilesOf(f, p.concat(i), out, 'mul')); break;
-      case 'div': tilesOf(e.n, p.concat('n'), out); tilesOf(e.d, p.concat('d'), out); break;
+      case 'mul': if (p.length) out.push([p, 0]); e.a.forEach((f, i) => tilesOf(f, p.concat(i), out, 'mul')); break;
+      case 'div': if (p.length) out.push([p, 0]); tilesOf(e.n, p.concat('n'), out); tilesOf(e.d, p.concat('d'), out); break;
       case 'add': e.a.forEach((x, i) => { if (!tok(x.e) && x.e.k !== 'sq' || x.s < 0 && i === 0) out.push([p.concat(i), 0]); tilesOf(x.e, p.concat(i), out, 'add'); }); break;   // a term's sign or bracket
       case 'sq': if (tok(e.e)) out.push([p, 0]); else tilesOf(e.e, p.concat('e'), out); out.push([p, 1]); break;
       case 'rt': out.push([p, 1]); tilesOf(e.e, p.concat('e'), out); break;
@@ -222,7 +222,7 @@
   /** a side as tiles: every letter and number is a tile; a term's sign and a bracket carry the whole term; the little ² and the √ are handles of their own */
   function tiles(e, side, path, ctx) {
     const b = (inner, p, cls, h) => '<button type="button" class="rqt' + (cls ? ' ' + cls : '') + '" data-side="' + side + '" data-path="' + P(p) + '"' + (h ? ' data-h="1"' : '') + '>' + inner + '</button>';
-    const br = (h, c, p) => (c ? '<span class="rqb" data-of="' + P(p) + '">(</span>' + h + '<span class="rqb" data-of="' + P(p) + '">)</span>' : h);
+    const br = (h, c, p) => (c ? b('(', p, 'grip') + h + b(')', p, 'grip') : h);   // every bracket is a handle for what it holds
     const grip = (h, p) => b('(', p, 'grip') + h + b(')', p, 'grip');   // a bracket round a term is a handle for the whole term
     switch (e.k) {
       case 's': return b(supH(e.v), path);
@@ -233,7 +233,7 @@
       }
       case 'div': { const inner = tiles(e.n, side, path.concat('n'), 'num') + '<span class="rqo" data-of="' + P(path.concat('d')) + '">÷</span>' + tiles(e.d, side, path.concat('d'), 'den'); return ctx === 'add' ? grip(inner, path) : br(inner, ctx && ctx !== 'top', path); }
       case 'add': return br(e.a.map((x, i) => (i || x.s < 0 ? b(x.s < 0 ? '−' : '+', path.concat(i), 'sign') : '') + tiles(x.e, side, path.concat(i), 'add')).join(''), ctx && ctx !== 'top', path);
-      case 'sq': return (tok(e.e) && !(e.e.k === 'n' && e.e.v < 0) ? b(e.e.k === 's' ? supH(e.e.v) : esc(numTxt(e.e.v)), path, e.e.k === 'n' ? 'num base' : 'base') : '<span class="rqb">(</span>' + tiles(e.e, side, path.concat('e'), 'top') + '<span class="rqb">)</span>') + b('2', path, 'pow', 1);
+      case 'sq': return (tok(e.e) && !(e.e.k === 'n' && e.e.v < 0) ? b(e.e.k === 's' ? supH(e.e.v) : esc(numTxt(e.e.v)), path, e.e.k === 'n' ? 'num base' : 'base') : b('(', path.concat('e'), 'grip') + tiles(e.e, side, path.concat('e'), 'top') + b(')', path.concat('e'), 'grip')) + b('2', path, 'pow', 1);
       case 'rt': return b('√', path, 'root', 1) + br(tiles(e.e, side, path.concat('e'), 'top'), !tok(e.e), path.concat('e'));
     }
   }
@@ -342,12 +342,13 @@
   function tap(t) {
     if (busy) return;
     const m = parse(t); show(m); partTiles(m).forEach(x => x.classList.add('lift'));
-    busy = true; setTimeout(() => { busy = false; commit(m); }, 900);
+    busy = setTimeout(() => { busy = false; commit(m); }, 900);
   }
   document.addEventListener('pointerdown', e => {
     const t = e.target.closest('.rq .rqin .rqt'); if (!t || e.button > 0 || busy) return;
     drag = { t, m: parse(t), x: e.clientX, y: e.clientY, on: false, ghost: null, id: e.pointerId, shown: false };
-    try { t.setPointerCapture(e.pointerId); } catch (_) {}   // the drag keeps going even if the finger leaves the tile
+    try { t.setPointerCapture(e.pointerId); } catch (_) {}
+    if (e.pointerType !== 'mouse') e.preventDefault();   // no focus scroll or page pan when a finger lands on a tile   // the drag keeps going even if the finger leaves the tile
   });
   document.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
@@ -383,7 +384,7 @@
   document.addEventListener('click', e => {
     const q = e.target.closest('.rq'); if (!q) return;
     const t = e.target.closest('.rqin .rqt'); if (t) { if (!dragged) tap(t); return; }
-    if (busy) return;
+    if (busy) { clearTimeout(busy); busy = false; hide(); }   // another control ends a tap's step without doing it
     const back = e.target.closest('[data-back]'); if (back) { goBack(+back.dataset.back); rerender(); return; }
     const p = e.target.closest('[data-rq-eq]'); if (p) { R.eq = p.dataset.rqEq; open(); rerender(); return; }
     const md = e.target.closest('[data-rq-mode]'); if (md) { const l = md.dataset.rqMode === 'l'; if (l !== R.letters) { R.letters = l; open(); rerender(); } return; }
