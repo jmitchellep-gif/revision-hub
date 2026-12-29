@@ -776,3 +776,5 @@ h2.sec .pnbtn[aria-expanded="true"]{background:var(--sel);border-color:var(--sel
 .againrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.againrow .btn{flex:0 0 auto}
 .aside .againrow{flex-basis:100%;flex-wrap:nowrap}.againrow .btn{padding-left:14px;padding-right:14px;white-space:nowrap}
 u.msu{text-decoration-line:underline;text-decoration-style:double;text-decoration-thickness:1px;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mskey-go{margin:2px 0 6px;text-align:right}.mskey-go[hidden]{display:none}.mskey-go a{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;font-weight:700;text-underline-offset:3px}
