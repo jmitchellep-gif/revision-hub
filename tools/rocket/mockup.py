@@ -161,6 +161,13 @@ def seats():
     for X in (172, 252):
         k = 1.3
         s.append(f'<g transform="translate({X - k*200:g} {595 - k*574:g}) scale({k})">{seat(200)}</g>')
+    # a flight display hung from the ceiling in front of each seat (blank glass: no made-up readings)
+    for X in (172, 252):
+        s.append(R(X - 1, 465, 3, 14, 1, 'ol', 'fill:url(#steelD)'))
+        s.append(f'<g transform="rotate(24 {X+2} 486)">' + R(X - 16, 479, 36, 15, 2, 'ol', 'fill:url(#box)') + R(X - 13, 481.5, 30, 10, 1, 'ol', 'fill:url(#glass)') + '</g>')
+    # a ladder up the right wall, from the equipment deck through a hatch to the telescope
+    s.append(R(283, 432, 2.5, 166, 1, 'ol', 'fill:url(#steel)') + R(294, 432, 2.5, 166, 1, 'ol', 'fill:url(#steel)'))
+    s.append(''.join(R(285, y, 9, 2, .5, 'ol', 'fill:url(#steel)') for y in range(440, 596, 12)))
     return ''.join(s)
 def computer():
     s = [R(128, 603, 56, 66, 3, 'ol', 'fill:#252c33')]
