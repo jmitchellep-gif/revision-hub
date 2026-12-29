@@ -80,10 +80,12 @@
     const pl = plan0(side, q, h);
     if (pl.op === '√' && CUR && (val(side, CUR) < -1e-9)) return Object.assign(pl, { no: 'This side is a negative number, and a negative number has no square root.' });
     if (pl.op === '√' && CUR && (val(otherOf(side), CUR) < -1e-9)) return Object.assign(pl, { no: 'The other side is a negative number, and a negative number has no square root.' });
+    if (LONG(side, pl) || LONG(OTHER, pl)) return Object.assign(pl, { no: 'That makes the equation too long to show. Undo, or tap an earlier line to go back.' });
     if ((pl.op === '÷' || pl.op === '×') && fold(pl.part).k === 'n' && fold(pl.part).v === 0) return Object.assign(pl, { no: pl.op === '÷' ? 'You can’t divide by zero.' : 'Multiplying by zero loses the equation: 0 = 0.' });
     return pl;
   }
-  let CUR = null, OTHER = null;   // the letters' true values, so a square root of a negative side is refused
+  let CUR = null, OTHER = null;
+  const LONG = (e, pl) => e && txt(fold(apply(e, pl.op, pl.part)), 'top').replace(/ /g, '').length > 26;   // past this a side can't be drawn big enough to read   // the letters' true values, so a square root of a negative side is refused
   const otherOf = sd => OTHER;
   function val(e, v) { switch (e.k) { case 's': return v[e.v]; case 'n': return e.v; case 'mul': return e.a.reduce((x, f) => x * val(f, v), 1); case 'div': return val(e.n, v) / val(e.d, v); case 'add': return e.a.reduce((x, t) => x + t.s * val(t.e, v), 0); case 'sq': return val(e.e, v) ** 2; case 'rt': return Math.sqrt(val(e.e, v)); } }
   function plan0(side, q, h) {
@@ -119,7 +121,7 @@
     if (op === '²') return ['', tok(e) ? txt(e) : '(' + txt(e, 'top') + ')', '²'];
     if (op === 'neg') return ['−1 × ', txt(e, 'mul'), ''];
     if (op === '÷' || op === '×') return ['', txt(e, 'mul'), ' ' + op + ' ' + p];
-    return ['', txt(e, e.k === 'mul' ? 'add' : 'top'), ' ' + op + ' ' + p];
+    return ['', txt(e, e.k === 'mul' || e.k === 'div' ? 'add' : 'top'), ' ' + op + ' ' + p];
   }
   const wrote = (e, op, part) => wroteParts(e, op, part).join('');
   const SAY = { '−': p => 'Take away ' + p + ' from both sides.', '+': p => 'Add ' + p + ' to both sides.', '÷': p => 'Divide both sides by ' + p + '.', '×': p => 'Multiply both sides by ' + p + '.',
@@ -178,8 +180,10 @@
   /* ---- state ---- */
   const R = window.COSMOS_REARRANGE = { eq: 'vir', letters: false, st: null, msg: '' };
   const rowOf = (L, Rr, note, kind, pre) => ({ l: txt(L, 'top'), r: txt(Rr, 'top'), note: note || '', kind, at: kind === 'tidy' ? { L, R: Rr } : null, pre });
-  function fresh() { const s = start(R.eq, R.letters); R.st = { L: s.L, R: s.R, hist: [], redo: [], rows: [rowOf(s.L, s.R, '', 'tidy')], old: [], moves: 0 }; R.msg = ''; }
-  const snap = st => ({ L: st.L, R: st.R, rows: st.rows.slice(), old: st.old.slice(), moves: st.moves });
+  const kept = {};   // each equation, in numbers and in letters, keeps its own work while the page is open
+  function open() { if (R.st) kept[R.st.id] = R.st; const id = R.eq + (R.letters ? 'L' : 'N'); if (kept[id]) { R.st = kept[id]; R.msg = ''; } else fresh(); }
+  function fresh() { const s = start(R.eq, R.letters); R.st = { id: R.eq + (R.letters ? 'L' : 'N'), L: s.L, R: s.R, hist: [], redo: [], rows: [rowOf(s.L, s.R, '', 'tidy')], old: [], moves: 0 }; R.msg = ''; }
+  const snap = st => ({ id: st.id, L: st.L, R: st.R, rows: st.rows.slice(), old: st.old.slice(), moves: st.moves });
   function keep() { const st = R.st; st.hist.push(snap(st)); st.redo = []; }
   function move(side, q, h) {
     const st = R.st, n = next(st, side, q, h), pl = n.pl;
@@ -250,30 +254,35 @@
     }
     return '<div class="rqmsg" role="status"><span>' + supH(R.msg) + '</span></div>';
   }
+  const MODE = () => '<span class="seg rqmode" role="group" aria-label="Show"><button type="button" class="' + (R.letters ? '' : 'on') + '" data-rq-mode="n">Numbers</button><button type="button" class="' + (R.letters ? 'on' : '') + '" data-rq-mode="l">Letters</button></span>';
   let H = null;
   function view(h) {
     H = h; if (!R.st) fresh(); requestAnimationFrame(fit);
     const st = R.st;
-    const pick = '<div class="rqpick" role="group" aria-label="Equation">' + EQS.map(e => { const s = start(e.id, R.letters); return '<button type="button" class="rqp' + (R.eq === e.id ? ' on' : '') + '" data-rq-eq="' + e.id + '">' + supH(txt(s.L, 'top') + ' = ' + txt(s.R, 'top')) + '</button>'; }).join('') +
+    const pick = '<div class="rqpick" role="group" aria-label="Equation">' + MODE() + EQS.map(e => { const s = start(e.id, R.letters); return '<button type="button" class="rqp' + (R.eq === e.id ? ' on' : '') + '" data-rq-eq="' + e.id + '">' + supH(txt(s.L, 'top') + ' = ' + txt(s.R, 'top')) + '</button>'; }).join('') +
       '</div>';
     return '<div class="rq">' + pick + '<div class="rqs" data-check="equation">' + side(st, 'L') + '<span class="rqeq">=</span>' + side(st, 'R') + '</div>' + msgHTML() +
       '<div class="rqbar"><div class="rqtools"><button type="button" class="btn ico" data-rq="undo" title="Undo (' + mod + '+Z)" aria-label="Undo"' + (st.hist.length ? '' : ' disabled') + '>' + UNDO + '</button>' +
       '<button type="button" class="btn ico" data-rq="redo" title="Redo (' + mod + '+Shift+Z)" aria-label="Redo"' + (st.redo.length ? '' : ' disabled') + '>' + REDO + '</button>' +
-      '<button type="button" class="btn ico" data-rq="swap" title="Swap sides" aria-label="Swap sides">' + SWAP + '</button></div>' + '<span class="seg rqmode" role="group" aria-label="Show"><button type="button" class="' + (R.letters ? '' : 'on') + '" data-rq-mode="n">Numbers</button><button type="button" class="' + (R.letters ? 'on' : '') + '" data-rq-mode="l">Letters</button></span>' +
+      '<button type="button" class="btn ico" data-rq="swap" title="Swap sides" aria-label="Swap sides">' + SWAP + '</button></div>' + MODE() +
       '<div class="rqnext"><button type="button" class="btn rqagain" data-rq="reset" title="Start again" aria-label="Start again">' + AGAIN + '<span>Start again</span></button></div></div>' + rowsHTML(st) + '</div>';
   }
 
   /** at rest: each side gets room in proportion to what it holds, and the equation is as big as fits (never under 16px); while a step shows nothing is resized */
   function fit() {
     const st = document.querySelector('.rq .rqs'); if (!st || st.classList.contains('pv')) return;
-    st.style.fontSize = ''; st.style.gridTemplateColumns = ''; st.querySelectorAll('.rqin').forEach(i => { i.style.transform = ''; });
+    st.style.fontSize = ''; st.style.gridTemplateColumns = ''; st.classList.remove('stack'); st.querySelectorAll('.rqin').forEach(i => { i.style.transform = ''; });
     let fs = parseFloat(getComputedStyle(st).fontSize);
     const ins = [...st.querySelectorAll('.rqin')], w = () => ins.map(i => i.scrollWidth);
     const room = () => st.clientWidth - st.querySelector('.rqeq').offsetWidth - 2 * parseFloat(getComputedStyle(st).columnGap) - 4 * 12;
     const share = () => { const [a, b] = w(), t = a + b || 1, fa = Math.min(.65, Math.max(.35, a / t)); st.style.gridTemplateColumns = 'minmax(0,' + fa + 'fr) auto minmax(0,' + (1 - fa) + 'fr)'; };
     const over = () => [...st.querySelectorAll('.rqside')].some(sd => sd.querySelector('.rqin').scrollWidth > sd.clientWidth - 2 * parseFloat(getComputedStyle(sd).paddingLeft) + 1);
-    share();
+    const fs0 = fs; share();
     while ((over() || w()[0] + w()[1] > room()) && fs > 16) { fs = Math.max(16, fs - 1); st.style.fontSize = fs + 'px'; share(); }
+    if (fs < 26 && innerWidth <= 760) {   // a phone: a long equation goes on two lines, = at the start of the second, as on paper, so the tiles stay big enough to hold
+      st.classList.add('stack'); st.style.gridTemplateColumns = ''; fs = fs0; st.style.fontSize = '';
+      while (over() && fs > 16) { fs = Math.max(16, fs - 1); st.style.fontSize = fs + 'px'; }
+    }
     ins.forEach(i => { i.style.transform = ''; const room = i.parentNode.clientWidth - 24; if (i.scrollWidth > room) i.style.transform = 'scale(' + (room / i.scrollWidth).toFixed(3) + ')'; });   // a very messy side: drawn smaller rather than spill
     const wk = document.querySelector('.rq .rqw'); if (wk) { wk.style.fontSize = ''; let f = parseFloat(getComputedStyle(wk).fontSize); while (wk.scrollWidth > wk.clientWidth + 1 && f > 16) { f -= 1; wk.style.fontSize = f + 'px'; } const cur = wk.querySelectorAll('.rql.now .l'), lastRow = cur[cur.length - 1]; wk.scrollTop = lastRow ? lastRow.offsetTop + lastRow.offsetHeight - wk.clientHeight + 4 : wk.scrollHeight; }   // the newest line of the route being followed in view   // working lines never break: smaller, then scroll sideways
   }
@@ -297,7 +306,7 @@
       const lab = '<span class="rqop gone">' + supH(labelOf(pl)) + '</span>';
       if (pl.op === '√') { mine.querySelectorAll('[data-h]').forEach(g); mine.insertAdjacentHTML('afterbegin', lab); }
       else if (pl.op === '²') { mine.querySelectorAll('[data-h]').forEach(g); mine.insertAdjacentHTML('beforeend', lab); }
-      else if (pl.op === 'neg') { mine.querySelectorAll('.sign').forEach(g); mine.insertAdjacentHTML('afterbegin', '<span class="rqop gone">−1 ×</span>'); }
+      else if (pl.op === 'neg') { mine.querySelectorAll('.sign').forEach(g); mine.insertAdjacentHTML('afterbegin', '<span class="rqop gone">−1 ×</span><span class="rqb">(</span>'); mine.insertAdjacentHTML('beforeend', '<span class="rqb">)</span>'); }
       else {
         const k2 = pl.op === '×' && !pl.half ? 'd' : key;
         mine.querySelectorAll('[data-path]').forEach(t => { if (inPart(k2, t.dataset.path)) g(t); });
@@ -370,8 +379,8 @@
     const t = e.target.closest('.rqin .rqt'); if (t) { if (!dragged) tap(t); return; }
     if (busy) return;
     const back = e.target.closest('[data-back]'); if (back) { goBack(+back.dataset.back); rerender(); return; }
-    const p = e.target.closest('[data-rq-eq]'); if (p) { R.eq = p.dataset.rqEq; fresh(); rerender(); return; }
-    const md = e.target.closest('[data-rq-mode]'); if (md) { const l = md.dataset.rqMode === 'l'; if (l !== R.letters) { R.letters = l; fresh(); rerender(); } return; }
+    const p = e.target.closest('[data-rq-eq]'); if (p) { R.eq = p.dataset.rqEq; open(); rerender(); return; }
+    const md = e.target.closest('[data-rq-mode]'); if (md) { const l = md.dataset.rqMode === 'l'; if (l !== R.letters) { R.letters = l; open(); rerender(); } return; }
     const b = e.target.closest('[data-rq]'); if (!b || b.disabled) return;
     const a = b.dataset.rq;
     if (a === 'undo') undo(true); else if (a === 'redo') undo(false); else if (a === 'swap') swap(); else if (a === 'reset') reset();

@@ -455,6 +455,7 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .rqp:hover{border-color:var(--dash-now)}
 .rqp.on{background:var(--dash-now);border-color:var(--dash-now);color:var(--dash-now-ink);font-weight:700}
 .rqmode{margin-left:8px}
+.rqpick .rqmode{display:none}
 .rqmode button{min-height:var(--tap);padding:0 16px;border:0;border-right:1px solid var(--change-edge);background:var(--change);color:var(--ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 .rqmode button:last-child{border-right:0}
 .rqmode button.on{background:var(--dash-now);color:var(--dash-now-ink)}
@@ -480,7 +481,7 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .rqt:hover,.rqt:focus-visible{border-color:var(--dash-now);box-shadow:0 3px 0 var(--dash-now);outline:none}
 .rqt.sign,.rqt.root,.rqt.grip{color:var(--mut)}
 .rqt.grip{min-width:0;padding:0 .08em}
-.rqt.pow{min-width:max(30px,.55em);min-height:max(30px,.62em);padding:0 .08em;font-size:.6em;align-self:flex-start;margin:.35em 0 0 -.02em;font-weight:700}
+.rqt.pow{min-width:max(30px,.55em);min-height:max(30px,.62em);padding:0 .08em;font-size:max(14px,.6em);align-self:flex-start;margin:.35em 0 0 -.02em;font-weight:700}
 .rqt.lift{opacity:.3}
 .rqghost.far{opacity:.4}
 .rqghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-130%);border-color:var(--dash-now);box-shadow:0 4px 0 var(--dash-now);white-space:nowrap;display:flex;align-items:center}
@@ -520,7 +521,11 @@ details.ritem summary .more{grid-column:4;grid-row:1}
   .rqpick{gap:6px}
   .rqp{font-size:16px;padding:0 10px}
   .rqmode{margin-left:0}.rqmode button{padding:0 6px;font-size:16px}.rqtools{gap:6px}.rqbar{gap:6px}.rqbar .btn.ico{width:44px}
-  .rqs{--rqf:30px;height:96px;column-gap:.15em}
+  .rqs{--rqf:30px;height:150px;column-gap:.15em}
+  .rqs.stack{grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr 1fr;row-gap:6px}
+  .rqs.stack .rqside[data-drop="L"]{grid-column:1/-1;justify-content:flex-start}
+  .rqs.stack .rqside[data-drop="L"] .rqpv{right:auto;left:4px;transform-origin:left center}.rqs.stack .rqside[data-drop="L"] .rqin{transform-origin:left center}
+  .rqpick .rqmode{display:inline-flex;order:-1;width:100%}.rqpick .rqmode button{flex:1}.rqbar .rqmode{display:none}
   .rqside{padding:0 4px;border-radius:12px}
   .rqside[data-drop="L"] .rqpv{right:4px}.rqside[data-drop="R"] .rqpv{left:4px}
   .rqt{min-width:max(30px,1em);min-height:44px;padding:0 .08em;border-radius:8px}
