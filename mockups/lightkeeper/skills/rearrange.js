@@ -450,8 +450,12 @@
     const wk0 = document.querySelector('.rq .rqw'), keepL = R.keepLayout && R.lay ? R.keepLayout : false; R.keepLayout = false;
     if (keepL) {   // while simplifying, the equation keeps its size and the = stays where it was, unless the new piece no longer fits
       st.style.fontSize = R.lay.fs; st.style.gridTemplateColumns = R.lay.cols; st.classList.toggle('stack', R.lay.stack); st.querySelectorAll('.rqin').forEach(i => { i.style.transform = ''; });
-      if (![...st.querySelectorAll('.rqside')].some(sd => sd.querySelector('.rqin').scrollWidth > sd.clientWidth - 2 * parseFloat(getComputedStyle(sd).paddingLeft) + 1 || sd.querySelector('.rqin').offsetHeight > sd.clientHeight - 6) || keepL === 'soft') {
-        st.querySelectorAll('.rqin').forEach(i => { const room = i.parentNode.clientWidth - 24, hr = i.parentNode.clientHeight - 6, k = Math.min(1, room / i.scrollWidth, hr / i.offsetHeight); if (k < 1) i.style.transform = 'scale(' + k.toFixed(3) + ')'; });   // for the moment a piece cancels: drawn smaller, nothing else moves
+      if (![...st.querySelectorAll('.rqside')].some(sd => sd.querySelector('.rqin').scrollWidth > sd.clientWidth - 2 * parseFloat(getComputedStyle(sd).paddingLeft) + 1 || sd.querySelector('.rqin').offsetHeight > sd.clientHeight - 14) || keepL === 'soft') {
+        const scaleAll = () => { let lo = 1; st.querySelectorAll('.rqin').forEach(i => { i.style.transform = ''; const room = i.parentNode.clientWidth - 24, hr = i.parentNode.clientHeight - 14, k = Math.min(1, room / i.scrollWidth, hr / i.offsetHeight); lo = Math.min(lo, k); if (k < 1) i.style.transform = 'scale(' + k.toFixed(3) + ')'; }); return lo; };   // for the moment a piece cancels: drawn smaller, nothing else moves
+        if (scaleAll() < .8 && !st.classList.contains('stack')) {   // very crowded (a whole bracket cancelling): the crowded side gets more of the row, so it stays readable
+          const [a, b] = [...st.querySelectorAll('.rqin')].map(i => i.scrollWidth), fa = Math.min(.72, Math.max(.28, a / (a + b)));
+          st.style.gridTemplateColumns = 'minmax(0,' + fa + 'fr) auto minmax(0,' + (1 - fa) + 'fr)'; scaleAll(); R.lay.cols = st.style.gridTemplateColumns;
+        }
         if (wk0) fitWork(wk0); return;
       }
     }
@@ -459,15 +463,15 @@
     let fs = parseFloat(getComputedStyle(st).fontSize);
     const ins = [...st.querySelectorAll('.rqin')], w = () => ins.map(i => i.scrollWidth);
     const room = () => st.clientWidth - st.querySelector('.rqeq').offsetWidth - 2 * parseFloat(getComputedStyle(st).columnGap) - 4 * 12;
-    const share = () => { const [a, b] = w(), t = a + b || 1, fa = Math.min(.65, Math.max(.35, a / t)); st.style.gridTemplateColumns = 'minmax(0,' + fa + 'fr) auto minmax(0,' + (1 - fa) + 'fr)'; };
-    const over = () => [...st.querySelectorAll('.rqside')].some(sd => sd.querySelector('.rqin').scrollWidth > sd.clientWidth - 2 * parseFloat(getComputedStyle(sd).paddingLeft) + 1 || sd.querySelector('.rqin').offsetHeight > sd.clientHeight - 6);   // too wide, or a fraction too tall
+    const share = () => { st.style.gridTemplateColumns = 'minmax(0,1fr) auto minmax(0,1fr)'; };   // the = always in the middle, so it never moves (on phones each side has a line of its own)
+    const over = () => [...st.querySelectorAll('.rqside')].some(sd => sd.querySelector('.rqin').scrollWidth > sd.clientWidth - 2 * parseFloat(getComputedStyle(sd).paddingLeft) + 1 || sd.querySelector('.rqin').offsetHeight > sd.clientHeight - 14);   // too wide, or a fraction too tall
     const fs0 = fs; share();
     while ((over() || w()[0] + w()[1] > room()) && fs > 16) { fs = Math.max(16, fs - 1); st.style.fontSize = fs + 'px'; share(); }
-    if (fs < 26 && innerWidth <= 760) {   // a phone: a long equation goes on two lines, = at the start of the second, as on paper, so the tiles stay big enough to hold
+    if (innerWidth <= 760) {   // a phone: a long equation goes on two lines, = at the start of the second, as on paper, so the tiles stay big enough to hold
       st.classList.add('stack'); st.style.gridTemplateColumns = ''; fs = fs0; st.style.fontSize = '';
       while (over() && fs > 16) { fs = Math.max(16, fs - 1); st.style.fontSize = fs + 'px'; }
     }
-    ins.forEach(i => { i.style.transform = ''; const room = i.parentNode.clientWidth - 24, hr = i.parentNode.clientHeight - 6, k = Math.min(1, room / i.scrollWidth, hr / i.offsetHeight); if (k < 1) i.style.transform = 'scale(' + k.toFixed(3) + ')'; });   // a very messy side: drawn smaller rather than spill
+    ins.forEach(i => { i.style.transform = ''; const room = i.parentNode.clientWidth - 24, hr = i.parentNode.clientHeight - 14, k = Math.min(1, room / i.scrollWidth, hr / i.offsetHeight); if (k < 1) i.style.transform = 'scale(' + k.toFixed(3) + ')'; });   // a very messy side: drawn smaller rather than spill
     R.lay = { fs: st.style.fontSize, cols: st.style.gridTemplateColumns, stack: st.classList.contains('stack') };
     const wk = document.querySelector('.rq .rqw'); if (wk) fitWork(wk);
   }

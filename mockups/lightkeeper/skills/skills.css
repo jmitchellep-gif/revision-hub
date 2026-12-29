@@ -590,7 +590,8 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 @media (max-width:760px){.rqmsg .rqre span{display:none}.rqmsg .rqre{width:44px;padding:0}.rqmsg .rqre svg{margin:0}}
 .rqrt{display:inline-flex;align-items:stretch}
 .rqrad{display:flex;align-items:center;gap:.1em;border-top:max(3px,.07em) solid var(--ink);padding:.06em .06em 0;margin-left:-.02em}
-.rqx .rqrad{border-top-width:max(2px,.06em);gap:.04em}
+.rqx .rqrad{border-top-width:max(2px,.06em);gap:.04em;padding-top:.14em;margin-top:.1em}
+.rql>span{padding:.08em 0}
 .rqt.root{align-self:center}
 .rqrt:has(> .rqt.root.cx)>.rqrad{border-top-style:dashed;border-top-color:var(--mut)}
 /* the mark scheme guide, under the questions of Explanations and extended answers */
