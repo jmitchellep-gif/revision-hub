@@ -76,8 +76,17 @@
     var s = section(at), w0 = win(shown); R.dataset.tone = w0 && w0.document.body && /\/sims\//.test(at) && w0.document.body.classList.contains('m-check') ? 'quiet' : tone(at);
     rail.querySelectorAll('[data-p]').forEach(function (a) { if (a.dataset.p === s) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); rail.querySelector('.more').classList.toggle('on', s === 'resources' || s === 'plan');
     var st = rail.querySelector('[data-do=story]'), w = win(dash), who = w && w.Stu && w.Stu.who || ''; if (st) st.setAttribute('aria-pressed', story());
-    rail.querySelector('.nm').textContent = who; rail.querySelector('.av').textContent = who.charAt(0);
+    rail.querySelector('.av').textContent = who.charAt(0); if (who !== named) { named = who; fitName(); }
   }
+  var named = '';
+  /** The name in the menu: all of it on up to two lines (one on a very short screen), a little smaller if it has to be, else the first name and an initial, else the first name cut with dots. The student's menu has it in full. */
+  function fitName() {
+    var e = rail.querySelector('.nm'), w = named.split(/\s+/), last = w[w.length - 1], over = function () { return e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 4; };
+    e.parentNode.title = ''; e.className = 'nm'; e.textContent = named; if (!over()) return; e.classList.add('sm'); if (!over()) return; e.parentNode.title = named;
+    if (w.length > 1) { e.textContent = w[0] + ' ' + (/^\d/.test(last) ? last : last.charAt(0) + '.'); if (!over()) return; }
+    e.classList.add('cut'); e.textContent = w[0];
+  }
+  addEventListener('resize', fitName); if (document.fonts) document.fonts.ready.then(fitName);
 
   /* ---- the pages inside ---- */
   /** A new page is arriving in this frame: dress it as soon as its head is there, before anything is drawn. */
@@ -155,10 +164,10 @@
   function closeMenu(e) { var m = $('.fmenu'); if (!m) return; var b = $('[data-do=me][aria-expanded=true]'); if (e && b) b.focus(); m.remove(); $('.fback').remove(); rail.querySelectorAll('[data-do=me]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); }
   function openMenu(b) {
     var S = win(dash).Stu, m = document.createElement('div'), k = document.createElement('div'), yr = S.mine.examYear; m.className = 'fmenu'; k.className = 'fback'; k.onclick = function () { closeMenu(); }; b.setAttribute('aria-expanded', 'true');
-    m.innerHTML = (DEMO && '<p class="only who">' + S.who + DEMO + '</p>') + (HUB ? '' : '<button data-do="god">God mode</button><hr>') + '<a class="only" href="#resources">Resources</a><a class="only" href="#plan">Plan</a><button class="only" data-do="tools">Tools</button>' + (able ? '<button class="only" data-do="story">Story<b>' + (story() ? 'On' : 'Off') + '</b></button>' : '') + '<hr class="only">' +
+    m.innerHTML = '<p class="who' + (DEMO ? ' only' : '') + '"><span></span>' + DEMO + '</p>' + (HUB ? '' : '<button data-do="god">God mode</button><hr>') + '<a class="only" href="#resources">Resources</a><a class="only" href="#plan">Plan</a><button class="only" data-do="tools">Tools</button>' + (able ? '<button class="only" data-do="story">Story<b>' + (story() ? 'On' : 'Off') + '</b></button>' : '') + '<hr class="only">' +
       '<button data-in="[data-act=target]">Target grade<b>' + (S.mine.target || '–') + '</b></button><button data-in="[data-act=examyear]">Exams<b>' + (yr ? 'Summer ' + yr : '–') + '</b></button><button data-in="[data-act=extra]">Extra time<b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button><a href="#school">Covered in school</a><hr>' +
       '<a href="#about">About</a><button data-do="feedback">Feedback</button>' + (HUB ? '<p class="only sv">' + $('.sav').textContent + '</p>' : '');
-    rail.after(k, m); [].filter.call(m.querySelectorAll('a,button'), function (x) { return x.offsetWidth; })[0].focus();
+    m.querySelector('.who span').textContent = S.who; rail.after(k, m); [].filter.call(m.querySelectorAll('a,button'), function (x) { return x.offsetWidth; })[0].focus();
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('a,button'); if (!b) return; var d = b.dataset, was = !!$('.fmenu');
