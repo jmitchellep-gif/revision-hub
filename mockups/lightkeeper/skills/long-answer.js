@@ -76,7 +76,7 @@
   }
   /** Two panels side by side on a laptop. On a phone, tabs. panes: [id, name, html]; the last one, m, is the right-hand panel. */
   var BACK = {   // one step back, from anywhere but Improve: the perfect answer stays closed while they write
-    mark: function () { S.n ? to('compare', S.n - 1) : to('walk'); }, walk: function () { S.w ? walkTo(S.w - 1) : to('write'); }, compare: function () { to('mark'); }, perfect: function () { to('compare'); }, final: function () { to('improve'); }, revise: function () { to('start'); } };
+    mark: function () { S.n ? to('compare', S.n - 1) : to('walk'); }, walk: function () { S.w ? walkTo(S.w - 1) : to('write'); }, compare: function () { to('mark'); }, perfect: function () { to('compare'); }, final: function () { to('improve'); }, revise: function () { to('start'); }, recall: function () { to('revise'); }, check: function () { to('recall'); }, write: function () { to('start'); } };
   function two(panes, foot, cls) {
     var left = panes.filter(function (p) { return p[0] !== 'm'; }), right = panes.filter(function (p) { return p[0] === 'm'; })[0];
     if (!panes.some(function (p) { return p[0] === pane; })) pane = panes[0][0];
@@ -92,7 +92,7 @@
     all('[data-pane]').forEach(function (d) { if (d !== main) d.hidden = d.dataset.pane !== l; });
     all('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.p === pane); }); all('.seg [data-p]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.p === l); });
   }
-  function one(html, foot) { main.className = 'one'; main.innerHTML = head() + '<div class="card">' + html + '</div>' + (foot ? '<div class="foot">' + foot + '</div>' : ''); }
+  function one(html, foot) { main.className = 'one'; main.innerHTML = head() + '<div class="card">' + html + '</div>' + (foot ? '<div class="foot">' + (BACK[S.step] ? b('prev', 'Back', 'goback') : '') + foot + '</div>' : ''); }
   function b(id, text, cls) { return '<button class="btn ' + (cls || '') + '" id="' + id + '">' + text + '</button>'; }
   function to(step, n) { since = Date.now(); S.step = step; if (n != null) S.n = n; pane = 'a'; save(); draw(); scrollTo(0, 0); var nw = step === 'walk' && all('.wk .now').pop(); if (nw && S.w) nw.scrollIntoView({ block: 'end' }); var h = $('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
   function on(id, f) { var e = document.getElementById(id); if (e) e.onclick = f; }
@@ -141,7 +141,7 @@
       marking(a.letter); on('done', function () { S.seen[a.letter] = 1; to('compare'); });
     },
     compare: function () {
-      var a = Q.answers[S.n], yes = ours(a), t = ticks(a.letter), mine = total(t, 0), next = S.n + 1 < MUST, left = Q.answers.length - S.n - 1;
+      pane = 'm'; var a = Q.answers[S.n], yes = ours(a), t = ticks(a.letter), mine = total(t, 0), next = S.n + 1 < MUST, left = Q.answers.length - S.n - 1;
       function row(n) {
         var y = yes.indexOf(n) >= 0, m = t.indexOf(n) >= 0, w = words(a, n).map(function (x) { return '“' + rich(x) + '”'; }).join(' and ');
         return '<li><b class="nn">' + n + '</b><div><p class="pt">' + rich(Q.points[n].replace(/ \((allow|condone|ignore)[^)]*\)$/, '')) + '</p><p class="vd ' + (y ? 'y' : 'n') + '">' + (y ? TICK + 'Scores' : CROSS + 'No mark') + (y === m ? '' : '<span>' + (y ? 'You missed this' : 'You gave a mark') + '</span>') + '</p><p>' + (y ? w : rich(why(a, n))) + '</p></div></li>';
@@ -200,8 +200,10 @@
     var t = $('#tx'), g = $('#go'), c = $('#clr'), was = null, set = function () { g.disabled = !S.paper && !S[k].trim(); if (c) { c.textContent = was == null ? 'Clear all' : 'Undo'; c.style.visibility = was == null && !S[k] ? 'hidden' : ''; } }; set();
     var grow = function () { if (innerWidth <= 800) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 6 + 'px'; } };
     if (t) { t.oninput = function () { was = null; S[k] = t.value; save(); set(); grow(); }; grow();
-      c.onclick = function () { var back = was; was = back == null ? S[k] : null; t.value = S[k] = back == null ? '' : back; save(); set(); grow(); t.focus(); };
-      t.onkeydown = function (e) { if (was != null && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); c.onclick(); } }; }
+      var at = 0; c.onclick = function () {   // as if typed, so that Ctrl+Z still brings the words back later; a double-click counts once
+        if (Date.now() - at < 400) return; at = Date.now(); var old = was, had = S[k], next = old == null ? '' : old; t.focus(); t.select();
+        try { document.execCommand(next ? 'insertText' : 'delete', false, next); } catch (e) {} if (t.value !== next) t.value = next;
+        was = old == null ? had : null; S[k] = next; save(); set(); grow(); }; }
     on('go', go); on('here', function () { S.paper = false; save(); draw(); }); on('pap', function () { S.paper = true; save(); draw(); });
   }
   function marking(k) {
@@ -218,14 +220,14 @@
   main.addEventListener('click', function (e) { var p = e.target.closest('[data-p]'); if (p) { pane = p.dataset.p; show(); } });
   /* ---- leaving part-way (John, 29 Dec): it never counts as completed, because only the final mark saves a row ---- */
   function id(x) { return document.getElementById(x); }
-  function begun() { return S.first.trim() || S.blurt.trim() || ['start', 'revise', 'recall', 'check', 'write', 'result'].indexOf(S.step) < 0; }
+  function begun() { return S.first.trim() || S.blurt.trim() || S.paper || ['start', 'revise', 'recall', 'check', 'write', 'result'].indexOf(S.step) < 0; }
   function ask(title, text, stay, act, f) {   // the site's pop-up: Esc or a click outside keeps things as they are
     var m = document.createElement('div'), from = document.activeElement; m.className = 'modal open lv';
     m.innerHTML = '<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="lvT"><div class="mbody"><h2 id="lvT">' + title + '</h2>' + text.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div><div class="mfoot">' + b('act', act) + b('stay', stay, 'main') + '</div></div>';
     document.body.appendChild(m);
     var end = function () { m.remove(); document.removeEventListener('keydown', key); if (from && from.focus) from.focus(); };
     var key = function (e) { if (e.key === 'Escape') end(); if (e.key === 'Tab') { e.preventDefault(); id(document.activeElement.id === 'stay' ? 'act' : 'stay').focus(); } };
-    document.addEventListener('keydown', key); m.onclick = function (e) { if (e.target === m) end(); };
+    var t0 = Date.now(); document.addEventListener('keydown', key); m.onclick = function (e) { if (e.target === m && Date.now() - t0 > 400) end(); };
     on('stay', end); on('act', function () { end(); f(); }); id('stay').focus();
   }
   function leave() {
@@ -241,7 +243,7 @@
     var at = { walk: 1, mark: 2, compare: 2, perfect: 3, improve: 3, final: 4 }[S.step] || 0;
     all('.st .steps li').forEach(function (li, i) { if (i < at) { li.className = 'past'; li.querySelector('i').innerHTML = TICK; } if (i === at) { li.className = 'now'; li.setAttribute('aria-current', 'step'); } });
     $('.acts').innerHTML = b('carry', 'Carry on', 'main') + b('anew', 'Start again');
-    on('carry', function () { since = Date.now(); draw(); }); on('leave', leave);
+    on('carry', function () { if (S.step === 'improve' && !S.now.trim()) S.now = S.first; since = Date.now(); draw(); }); on('leave', leave);
     on('anew', function () { ask('Start again?', [S.first.trim() && !S.paper ? 'Your draft will be deleted.' : 'You will go back to the beginning.'], 'Keep it', 'Start again', function () { S = fresh(S.past); to('start'); }); });
   }
   function draw() {

@@ -1,77 +1,97 @@
 # How to read a mark scheme
 
-The text of the student page, `mockups/lightkeeper/topic/mark-schemes.html`. Change both together.
+The text of the student page, `mockups/lightkeeper/topic/mark-schemes.html`. Change both together. The numbers in square brackets are the pins that link a scheme to its rules.
 
-A mark scheme lists the points that score. Each one is usually worth one mark.
+A mark scheme lists the points that score. We wrote these two to show the rules.
 
-## A real mark scheme
+## A written answer
 
-The firework makes a sound with constant frequency. As the firework moves upwards, people on the ground notice that the frequency of the sound they hear changes. This is called the Doppler effect.
+A student has a ray box, a protractor and a semicircular glass block.
 
-**Explain how the Doppler effect causes the observed frequency of sound to change for the people on the ground.** (4 marks)
-
-January 2023, Paper 1PR
+**Describe how the student can find the critical angle of the glass.** (5 marks)
 
 | Answer | Notes |
 |---|---|
-| any FOUR from: | ignore references to region in front of rocket or an approaching rocket |
-| MP1. (observed) frequency decreases; | |
-| MP2. speed of **waves** constant; | |
-| MP3. wavefronts behind firework spread out/eq; | |
-| MP4. causing an increased wavelength (at the observer); | |
-| MP5. reference to f = speed ÷ wavelength; | allow any rearrangement |
+| any FIVE from: [1] |  |
+| shine a ray (of light) [2] through the curved side, at the middle of the flat side; |  |
+| increase the angle of incidence slowly / gradually; [3] |  |
+| until the refracted ray is along the flat side/eq; [4] |  |
+| measure the angle between the incident ray and the **normal**; [5] | reject angle between the ray and the flat side [6] |
+| beyond this angle there is <u>total internal reflection</u>; [7] | allow TIR |
+| repeat **AND** find the mean; [8] | allow average [9] |
+| max. 2 [10] for details that improve accuracy, e.g. narrow ray, darkened room; [11] | ignore "be careful" [12] |
 
-## What it means
-
-| Name | The scheme says | What to do |
+| Number | Name | What to do |
 |---|---|---|
-| **Any four from** | any FOUR from: | Four marks at most, however many points you make. |
-| **Brackets** | (observed) frequency decreases | You don't need to say what's in the brackets. |
-| **Bold** | speed of **waves** constant | Your answer must make this point clearly. Using these exact words is the safest way. |
-| **eq** | wavefronts behind firework spread out/eq | Your own words score if they mean the same. "Idea of" and "owtte" tell you this too. |
-| **Allow** | allow any rearrangement | This scores too. "Accept" and "condone" mean the same. |
-| **Ignore** | ignore references to region in front of rocket or an approaching rocket | This earns nothing, but it doesn't lose you a mark. |
-
-## In other mark schemes
-
-| Name | The scheme says | What to do |
-|---|---|---|
-| **Slash** | vibrations / oscillations | Say either one. |
-| **AND** | repeats **AND** average | Say both. |
-| **Reject** | ball has weight / reject "has gravity" | Writing "has gravity" loses you the mark. |
-| **E.g.** | need for shielding e.g. lead, concrete | These are examples. Other right ones score too. |
-| **Max.** | precautions (max. 2) | Two marks at most for precautions. |
-| **Underlined** | reference to <u>total internal reflection</u> | Use these exact words, unless the scheme allows others. |
+| 1 | **Any five from** | Five marks at most, however many points you make. |
+| 2 | **Brackets** | You don't need to say what's in the brackets. |
+| 3 | **Slash** | Say either one. |
+| 4 | **eq** | Your own words score if they mean the same. "Idea of" and "owtte" (or words to that effect) tell you this too. |
+| 5 | **Bold** | Your answer must make this point clearly. Using these exact words is the safest way. |
+| 6 | **Reject** | Write this and you don't get this mark. |
+| 7 | **Underlined** | Use these exact words, unless the scheme allows others. |
+| 8 | **AND** | Say both. |
+| 9 | **Allow** | This scores too. "Accept" and "condone" mean the same. |
+| 10 | **Max.** | Two marks at most for these details. |
+| 11 | **E.g.** | These are examples. Other right ones score too. |
+| 12 | **Ignore** | This earns nothing, but it doesn't lose you a mark. |
 
 ## Mark it like an examiner
 
-1. **Take one point at a time.** Find the words that make it.
-2. **No words, no mark.** Don't guess what the student meant.
-3. **Same idea twice, one mark.**
-4. **Check the limit.** "Any four from" means four marks at most.
+- **Take one point at a time.** Find the words that make it.
+- **No words, no mark.** Don't guess what the student meant.
+- **Same idea twice, one mark.**
+- **Check the limit.** "Any five from" means five marks at most.
 
 ## Which points does this answer score?
 
-A student's answer to the firework question:
+> Shine a ray through the curved side of the block, at the middle of the flat side. Slowly increase the angle of incidence until the ray comes out along the flat side. Measure the angle between the ray and the flat side. Any bigger and all the light reflects inside. Repeat it three times. Do it in a dark room and be careful.
 
-> The people on the ground hear a lower frequency. The speed stays constant. The wavefronts behind the firework get more spread out, so the wavelength is longer.
-
-The student ticks points, then presses Done. This answer scores 3 out of 4.
+It scores 4 out of 5.
 
 | Point | Result |
 |---|---|
-| (observed) frequency decreases | **This scores.** "A lower frequency" means the same. |
-| speed of **waves** constant | **This doesn't score.** The speed of what? It could mean the firework. Write "the speed of the **waves** stays constant". |
-| wavefronts behind firework spread out/eq | **This scores.** "Get more spread out" means the same. |
-| causing an increased wavelength (at the observer) | **This scores.** "The wavelength is longer" means the same. |
-| reference to f = speed ÷ wavelength | **This doesn't score.** The equation isn't in the answer. |
+| shine a ray (of light) through the curved side, at the middle of the flat side | **This scores.** It doesn't say "of light", but that's in brackets. |
+| increase the angle of incidence slowly / gradually | **This scores.** It says "slowly". Either word scores. |
+| until the refracted ray is along the flat side/eq | **This scores.** "The ray comes out along the flat side" means the same. |
+| measure the angle between the incident ray and the **normal** | **This doesn't score.** The scheme rejects the angle between the ray and the flat side. |
+| beyond this angle there is <u>total internal reflection</u> | **This doesn't score.** It has to say "total internal reflection" or "TIR". |
+| repeat **AND** find the mean | **This doesn't score.** It says repeat, but not find the mean. |
+| max. 2 for details that improve accuracy, e.g. narrow ray, darkened room | **This scores.** The dark room scores one mark. "Be careful" is ignored. |
 
-## Short forms
+## A calculation
 
-- **MP1**: Marking point 1.
-- **ecf**: Error carried forward. A wrong answer from an earlier part, used correctly here, can still score.
-- **POT**: Power of ten error, such as forgetting to change kW to W. You usually lose one mark.
-- **DOP**: You only get this mark if you got the one before it.
+A kettle has a power of 2.2 kW. It is connected to the 230 V mains supply.
+
+**(a) Calculate the current in the kettle.** (3 marks)
+
+**(b) The kettle is switched on for 3.0 minutes. Calculate the charge that flows through it.** (3 marks)
+
+| Answer | Notes |
+|---|---|
+| **(a)** | |
+| MP1. substitution: 2200 = current × 230; [13] |  |
+| MP2. rearrangement: current = 2200 ÷ 230; |  |
+| MP3. evaluation: current = 9.6 (A); | −1 for POT error [14] |
+| **(b)** | |
+| MP1. conversion: 3.0 minutes = 180 (s); |  |
+| MP2. substitution: charge = 9.6 × 180; | allow ecf from (a) [15] |
+| MP3. evaluation: charge = 1700 (C); | allow 1728, 1722 |
+
+| Number | Name | What to do |
+|---|---|---|
+| 13 | **MP1, MP2** | Marking point 1, marking point 2. Each one is worth a mark. |
+| 14 | **POT** | Power of ten error, such as using 2.2 instead of 2200 for 2.2 kW. You lose one mark, not all three. |
+| 15 | **ecf** | Error carried forward. A wrong answer to (a), used correctly in (b), can still score. |
+
+**A student's answer**
+
+- (a) current = 2.2 ÷ 230 = 0.0096 A. **2 out of 3.** 2.2 kW is 2200 W. This is a POT error, so it loses one mark.
+- (b) charge = 0.0096 × 180 = 1.7 C. **3 out of 3.** The current is wrong, but it's used correctly. This is error carried forward.
+
+## Two more short forms
+
+- **DOP**: This mark depends on the one before it. You only get it if you got that one.
 - **RA**: Reverse argument. The same point the other way round scores: "beta is more ionising than gamma" for "gamma is less ionising than beta".
 
 ---
@@ -82,5 +102,5 @@ The student ticks points, then presses Done. This answer scores 3 out of 4.
 - **Brackets** and **underlining** come from Pearson's own key in its A-level Physics mark scheme (9PH0, December 2021).
 - **Bold**: that same key says bold is for emphasis, such as "and" when both parts are needed. In the 4PH1 schemes it picks out the detail that the mark depends on, and another clear way of saying it can score. For "fixed resistor", the scheme also allows "R". "The resistor" doesn't score, because an LDR is a resistor too.
 - **Allow, accept, ignore, reject, e.g., idea of, eq, RA, ecf, DOP, POT and MP** aren't defined anywhere that I found. These meanings are the usual ones, checked against how the 32 schemes use them, so please check them.
-- The scheme lines are from released schemes: the firework one is January 2023 Paper 1PR Q10(b), word for word. The student answer is mine.
+- Both questions, their mark schemes and the student answers are ours. No released scheme uses more than 7 of the 12 written rules. The calculation is laid out like Pearson's: substitution, rearrangement, evaluation, "-1 for POT error", "allow ecf from (a)".
 - **DOP** is explained as "dependent" because that is how the schemes use it. I found no Pearson page that spells the letters out.

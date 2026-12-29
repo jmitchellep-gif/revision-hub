@@ -43,9 +43,9 @@ window.COSMOS_LONG = [
    "4": "Where the changing field is: **in the core**.",
    "5": "What the core does to the field: it makes it stronger.",
    "6": "Why the core is made of iron.",
-   "7": "How the two coils are linked: by the magnetic field, not by a current.",
+   "7": "How the two coils are linked: by the magnetic field.",
    "8": "How the secondary coil gets its voltage: the changing field **induces** it.",
-   "9": "Why the supply can't be d.c."
+   "9": "What happens with a steady d.c. supply."
   },
   "er": "The main wrong idea was that current from the primary coil travels through the iron core into the secondary coil.",
   "answers": [

@@ -1,4 +1,4 @@
-/* How to read a mark scheme (mark-schemes.html). Each scheme line has its meaning beside it, or under it on a phone. */
+/* How to read a mark scheme (mark-schemes.html). Two schemes with numbered pins, and a block for each rule with the same number. */
 /* Bigger words on bigger screens (John, 29 Dec): every size on the page is multiplied by --k. */
 :root{--k:1;--w:1280px}
 @media(min-width:1400px){:root{--k:1.12;--w:1360px}}
@@ -15,15 +15,21 @@
 .msp .sheet{font-family:Arial,Helvetica,sans-serif;font-size:calc(18px*var(--k));line-height:1.45;background:var(--lt-white);border:1.5px solid var(--lt-ink);border-radius:0;color:var(--lt-ink)}
 .msp u{text-decoration:underline double 1px;text-underline-offset:3px}.msp strong{font-weight:800}
 .full{width:100%;border-collapse:collapse}.full th,.full td{border:1px solid var(--lt-edge);padding:9px 14px;text-align:left;vertical-align:top}.full th{background:var(--lt-track)}.full th:last-child{width:32%}.full td i{font-style:normal;display:inline-block;min-width:calc(56px*var(--k))}
-/* one block for each convention: its name, the piece of scheme, what to do */
-.kbs{min-width:0}.kbs h2{font:800 calc(31px*var(--k))/1.25 var(--font-head);margin:6px 0 16px}
-.kg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
-.kb{background:var(--lt-card);border-radius:var(--r);box-shadow:var(--lt-shadow);padding:22px 24px 24px;display:grid;grid-template-rows:auto auto 1fr;gap:14px;min-width:0}
-.kb h3{font:800 calc(24px*var(--k))/1.2 var(--font-head);margin:0}.kb p{margin:0}.kb .sheet{padding:10px 14px}.kb p:last-child{font-size:calc(20px*var(--k))}
-.mst{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.mst li{counter-increment:s}.mst li:before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--lt-main);color:var(--lt-white);font:800 calc(19px*var(--k))/1 var(--font-head);margin-bottom:10px}
+.full th:last-child{width:34%}.full .pt th{background:none;border-bottom:0;padding-bottom:2px}
+/* a numbered pin in the scheme, and the same number on its rule */
+.pin{display:inline-grid;place-items:center;width:calc(27px*var(--k));height:calc(27px*var(--k));border-radius:50%;background:var(--lt-main);color:var(--lt-white);font:800 calc(16px*var(--k))/1 var(--font-head);text-decoration:none;position:relative;vertical-align:1px;text-indent:0}
+.pin:after{content:"";position:absolute;inset:-9px}.pin:hover,.pin.on{box-shadow:0 0 0 3px var(--lt-white),0 0 0 6px var(--lt-main)}.pin:focus-visible{outline:3px solid var(--lt-ink);outline-offset:3px}
+/* the scheme stays in view on the left while its rules are read on the right */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}.side{position:sticky;top:70px}
+.rbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rb{background:var(--lt-card);border-radius:var(--r);box-shadow:var(--lt-shadow);border:2px solid transparent;padding:14px 18px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;align-content:start;min-width:0}
+.rb[data-wide]{grid-column:1/-1}.rb.on{border-color:var(--lt-main)}.rb h3,.wkd h3{font:800 calc(22px*var(--k))/1.2 var(--font-head);margin:0}.rb p{margin:0;grid-column:1/-1}.rb .sheet{display:none;padding:9px 12px}.rb .pin{width:calc(30px*var(--k));height:calc(30px*var(--k));font-size:calc(17px*var(--k))}
+.wkd{grid-column:1/-1;background:var(--lt-card);border-radius:var(--r);box-shadow:var(--lt-shadow);padding:18px 22px 20px;display:grid;gap:14px}.wkd p{margin:0}.wkd>div{display:grid;gap:8px}.wkd>div+div{border-top:1px solid var(--lt-line);padding-top:14px}
+.eqs{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;background:var(--lt-mist);border-radius:12px;padding:12px 16px}
+.mst{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.mst b{font-size:calc(20px*var(--k));margin-bottom:4px}
 .mst b,.mst li>span{display:block}
-.mtry{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto 1fr;gap:16px 26px;align-items:start}.mtk{scroll-margin-top:64px;grid-column:2;grid-row:1/3}
+.mtry{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto 1fr;gap:16px 26px;align-items:start}.mtry{scroll-margin-top:72px}.mtk{grid-column:2;grid-row:1/3}
 .mans h3{font:700 calc(18px*var(--k))/1.3 var(--font-body);margin:0 0 8px}.mans>p{font-size:calc(21px*var(--k));line-height:1.5;background:var(--lt-mist);border-radius:12px;padding:16px 18px}
 .mfin{display:flex;align-items:center;gap:16px;min-height:calc(84px*var(--k))}.mfin .btn{flex:none;width:calc(124px*var(--k));padding:0}
 .mtk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -36,15 +42,15 @@
 .mtk .vd.ok{color:var(--ans-right)}.mtk .vd.no{color:var(--ans-wrong)}
 .msf{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
 .msf div{display:grid;grid-template-columns:calc(100px*var(--k)) minmax(0,1fr);gap:12px}.msf dt{font-weight:800}.msf dd{margin:0}
-@media(max-width:1000px){.kg{grid-template-columns:repeat(2,minmax(0,1fr))}.mst{grid-template-columns:repeat(2,minmax(0,1fr))}.mtry{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.mtk{grid-column:1;grid-row:2}}
+@media(max-width:1000px){.duo{grid-template-columns:minmax(0,1fr)}.side{position:static}.rb .sheet{display:block}.mst{grid-template-columns:repeat(2,minmax(0,1fr))}.mtry{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.mtk{grid-column:1;grid-row:2}}
 @media(max-width:640px){
  .msp{padding:16px 12px 48px;gap:28px;font-size:calc(18px*var(--k))}.msp-h{padding:0 4px}.msp-h h1{font-size:calc(29px*var(--k))}.msp-h p{font-size:calc(19px*var(--k))}
  .msc{padding:18px 16px 20px}.msq,.mans>p{font-size:calc(20px*var(--k))}
- .kg{grid-template-columns:minmax(0,1fr);gap:28px}.kbs h2{margin:10px 4px 16px}.kb{padding:22px 20px 24px}
- .full td[data-n]:before{content:"Notes";display:block;font-weight:700}
+ .rbs{grid-template-columns:minmax(0,1fr);gap:20px}.rb{padding:18px 18px 20px;gap:12px}.rb p:last-child{font-size:calc(20px*var(--k))}.wkd{padding:18px 16px}
+ .full td+td:not(:empty):before{content:"Notes";display:block;font-weight:700}
  .mtry.scored .mfin{grid-row:2;scroll-margin-top:60px}.mtry.scored .mtk{grid-row:3}.msf div+div{border-top:1px solid var(--lt-line);padding-top:12px}
- .full,.full tbody,.full tr,.full td{display:block;width:auto}.full tr:first-child,.full td:empty{display:none}.full tr{border-top:1px solid var(--lt-edge);padding:9px 12px}.full tr:nth-child(2){border-top:0}.full td{border:0;padding:0}.full td+td{padding-left:calc(56px*var(--k));margin-top:4px}.full tr:nth-child(2) td+td{padding-left:0}.full td i{min-width:52px}.full td:first-child:has(i){padding-left:56px;text-indent:-56px}.full td i,.full td .nw{text-indent:0}.full td i{min-width:56px}
- .mst{grid-template-columns:minmax(0,1fr);gap:14px}.mst li{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:12px}.mst li:before{grid-row:1/3;margin:0}
+ .full,.full tbody,.full tr,.full td,.full .pt th{display:block;width:auto}.full tr:first-child,.full td:empty{display:none}.full tr{border-top:1px solid var(--lt-edge);padding:10px 12px}.full tr:nth-child(2){border-top:0}.full td,.full .pt th{border:0;padding:0}.full td+td{margin-top:8px}.full .pt+tr{border-top:0}
+ .mst{grid-template-columns:minmax(0,1fr);gap:14px}
  .msf{grid-template-columns:minmax(0,1fr)}.msf div{grid-template-columns:86px minmax(0,1fr)}
  .mtk li{grid-template-columns:44px minmax(0,1fr)}.mtk .vd{grid-column:2;justify-content:flex-end;flex-direction:row-reverse}
  .mtk .wy{grid-column:2}

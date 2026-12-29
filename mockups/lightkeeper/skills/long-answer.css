@@ -78,6 +78,10 @@ ins{text-decoration:underline 2px var(--lt-main);text-underline-offset:4px;backg
 }
 /* one line at the top on laptops: a long title gives way, not the steps or Leave */
 @media(min-width:801px){.hd{flex-wrap:nowrap}.hd h1{min-width:0}.hd .steps,.hd .stop{flex:none}}
-@media(min-width:801px) and (max-width:1399px){.hd{gap:18px}.hd .steps{gap:14px}.steps li{gap:6px}}
+@media(min-width:801px) and (max-width:1399px){.hd{gap:18px}.seg.w button{padding:0 9px}.ph{column-gap:8px}.ph .clr{padding:0 10px;min-width:96px}.hd .steps{gap:14px}.steps li{gap:6px}}
 /* the small box for leaving or starting again */
 .lv .mbody{display:grid;gap:10px;font-size:calc(19px*var(--k));line-height:1.45}.lv p{margin:0}.lv .mbox{width:min(calc(480px*var(--k)),100%)}.lv .mbody h2{font-size:calc(26px*var(--k))}.lv .btn{font-size:calc(18px*var(--k));font-weight:700;min-height:52px;min-width:130px}
+/* phones: Leave stays in the top bar, so it never scrolls away */
+@media(max-width:800px){main .hd .stop{position:fixed;top:4px;right:10px;z-index:60;min-height:40px;background:var(--lt-white)}.top .crumb{max-width:calc(100vw - 210px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.begin .hd{display:block;min-height:0}}
+@media(max-width:800px){.top .crumb a{display:inline-block;max-width:calc(100vw - 210px);overflow:hidden;text-overflow:ellipsis;vertical-align:middle}}
+@media(min-width:801px) and (max-width:1399px){.write .ph{flex-wrap:nowrap}.write .ph h2{font-size:20px}.write .ph .clr,.write .seg.w button{font-size:16px;padding:0 8px;white-space:nowrap}}
