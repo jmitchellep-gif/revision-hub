@@ -42,7 +42,7 @@ The part of the ship from the bottom of the oxygen tank to the engine rims, abou
 
 > "just have a look at the, the engines. They're clearly wrong. On the ship, they don't actually attach. Like, I'm not saying we need to see all the piping, but like, visibly that just looks bad."
 
-- **Everything is attached.** The engines push on a strong structure under the tank, joined to the hull. You can see how the force gets from engine to ship.
+- **Everything is attached.** The engines are mounted on the bottom dome of the oxygen tank: the small ones on a strong ring at its lowest point, the large ones on the dome round it. The dome is welded to the hull, so you can see how the force gets from engine to ship. The methane pipes come through the dome to reach them.
 - **They look like Raptors.** A compact block of machinery at the top, a narrow throat, then a bell that widens quickly just below the throat and curves to nearly straight at its rim. The last ones curved the other way, like bottles.
 - **The right number:** 3 small and 4 large in view (see "The ship's nine engines" below).
 
@@ -111,10 +111,34 @@ This plan is to scale, on the approved outline. **It shows positions and sizes, 
 | 5 to 15 | Window and its two shutters, whole. **Comms panels** either side of it | The shutters fold up and down over the window, and the panels sit flush in the skin. The observation deck is behind the glass |
 | 15 to 27 | Three decks. Top: **telescope and camera,** one part, full width. Middle: **flight computer** and **crew cabin.** Bottom: **life support** and **power system** | Real rooms and real equipment, each clearly one part. The cabin is where the crew sit, work and look out |
 | 15 to 27, in the wall | **Radiation shielding** | Layers in the thickness of the hull, seen where it is cut |
-| 27 to 65 | **Ship tanks:** methane above, liquid oxygen below | Full hull width, domed ends, **one shared dome** between them |
+| 27 to 65 | **Ship tanks:** methane above, liquid oxygen below | Full hull width, domed ends, **one shared dome that curves down** between them, and methane pipes down through the oxygen tank. See "The tanks" below |
 | 65 to 70 | **Engines** | See below |
 
-**Booster, top to bottom:** hot-staging ring; methane tank; one shared dome; liquid oxygen tank, with one wide methane pipe straight down its middle; the structure that takes the engines' thrust; the engines. The grid fins, ring and engine bells stay where they are in the base picture. Leave out the "grid fin gear" room. Both tanks are empty, with straight walls and domed ends, because our code draws the fuel.
+**Booster, top to bottom:** hot-staging ring; methane tank; one shared dome; liquid oxygen tank, with one wide methane pipe straight down its middle and a small landing tank beside it; the structure that takes the engines' thrust; the engines. The grid fins, ring and engine bells stay where they are in the base picture. Leave out the "grid fin gear" room. Both tanks are empty, with straight walls and domed ends, because our code draws the fuel.
+
+### The tanks (corrected 29 Dec, about 4:20 PM)
+
+John sent us diagrams of the real tanks and said ours weren't accurate. He was right. Methane above and liquid oxygen below was correct in both stages. These were wrong or missing, and are now in the plan above:
+
+- **The shared dome curves down, towards the engines,** in both stages. Ours curved up. The methane collects at its lowest point, where the pipes start.
+- **The ship has methane pipes too:** one down the middle to the small engines, and thinner ones slanting out to the large engines. In side view, show the middle one and one each side.
+- **The booster's methane tank is shorter:** about a third of the tank length, with two thirds for oxygen. Its pipe is about 3 m wide.
+- **The booster has a small landing tank** of liquid oxygen, low down beside the pipe.
+- **The ship's engines hang from the bottom of the oxygen tank itself.** The 3 small ones are on a strong ring at the lowest point of the dome, and the large ones are on the dome round it. There is no separate plate across the hull.
+
+**Cut both stages' tanks open,** so the domes and pipes show. The ship's tanks don't fill, so show the curved steel wall behind.
+
+**Left out on purpose:** the ship's two small landing tanks (oxygen at the very tip of the nose, methane just below). Our nose isn't cut open, so they would be hidden behind the steel.
+
+| Pixels down the 1365 x 2048 base picture | Ship | Booster |
+| --- | --- | --- |
+| Top of the methane tank | 844 | 123 |
+| Shared dome meets the wall | 1208 | 721 |
+| Lowest point of the shared dome | 1263 | 775 |
+| Bottom dome meets the wall | 1705 | 1797 |
+| Bottom of the oxygen tank | 1759 | 1851 |
+
+All tanks run from x 584 to 780. Ship pipes: the middle one is 24 px wide, and the slanted ones are 13 px. Booster: the pipe is x 646 to 718, and the landing tank is x 729 to 768, y 1524 to 1778.
 
 **The ship's nine engines:** 3 small sea-level bells in the middle and 6 large vacuum bells in a ring round them, all ending at the same level. With the front half cut away, a true side view shows the 3 small ones and 4 of the 6 large ones: one at each side and two behind. The other two are on the half that is cut away. The part is called "vacuum engines", so the large bells must stand out.
 
@@ -125,14 +149,16 @@ This plan is to scale, on the approved outline. **It shows positions and sizes, 
 | Planned larger version: ship 70 m with 2,650 t of propellant and 9 engines; booster 80 m with 4,100 t and 35 engines | [FAA environmental assessment, Table 2](https://www.faa.gov/media/94346#page=18) |
 | V4 ship: about 70 m, 9 engines, 3 more of them vacuum engines, over 60% more propellant than V3 | [Space.com, 16 Nov 2026](https://www.space.com/space-exploration/launches-spacecraft/elon-musk-says-spacexs-starship-already-the-largest-rocket-on-earth-will-get-even-bigger-with-next-gen-v4-model) |
 | Booster order from the bottom: engines, liquid oxygen, methane, interstage. The two tanks share one bulkhead | [Wikipedia: Super Heavy](https://en.wikipedia.org/wiki/SpaceX_Super_Heavy) |
-| Today's ship: oxygen tank at the engine end, one shared bulkhead, sea-level engines in the centre, vacuum engines round them. Its small landing tanks are in the nose | [Wikipedia: Starship spacecraft](https://en.wikipedia.org/wiki/SpaceX_Starship_(spacecraft)) |
+| Today's ship: oxygen tank at the engine end, one shared bulkhead, sea-level engines in the centre on a "thrust puck", vacuum engines on the bottom dome round them. One central methane pipe and three smaller ones for the vacuum engines. Its small landing tanks are in the nose | [Wikipedia: Starship spacecraft](https://en.wikipedia.org/wiki/SpaceX_Starship_(spacecraft)) |
+| V3 booster: a much larger methane pipe than before, and a landing tank of liquid oxygen for the inner 13 engines | [Wikipedia: Super Heavy](https://en.wikipedia.org/wiki/SpaceX_Super_Heavy) |
+| The shared dome curves down towards the engines | Two diagrams John sent on 29 Dec, one from Wikimedia and one of Version 3. Neither names its source, but they agree with each other. We found nothing in writing |
 | The V3 booster's methane pipe is "roughly the size of a Falcon 9 first stage". 33 engines, 3 grid fins | [Space.com on V3](https://www.space.com/space-exploration/launches-spacecraft/the-worlds-biggest-rocket-how-spacexs-new-starship-v3-differs-from-its-predecessors) |
 
 **How big the tanks are (our working).** 2,650 t of oxygen and methane, 3.6 to 1 by mass, needs about 48 m of a 9 m hull. That is about two thirds of the ship. Our plan gives the tanks 38 m, a little over half, because a crewed ship needs room for decks. That is our choice.
 
-**Not published for V4:** the tank layout inside, any crewed interior, and the exact positions of the nine engines. We assume the V3 pattern with three more vacuum engines. The bell sizes in our plan are approximate.
+**Not published for V4:** the tank layout inside, any crewed interior, and the exact positions of the nine engines. We assume V3's tank layout and engine pattern, with three more vacuum engines. Where the shared domes sit is our working, from 3.6 to 1 by mass (about 1.3 to 1 by volume). The bell sizes in our plan are approximate.
 
-**Our own inventions, not SpaceX's:** the telescope and camera, the crew cabin, the tall window and shutters, the decks, and where the star tracker, computer, life support, power, shielding and comms panels sit. Real crewed ships need most of these, but nobody has published where they would go. We leave out the real landing tanks in the nose, to keep the picture simple.
+**Our own inventions, not SpaceX's:** the telescope and camera, the crew cabin, the tall window and shutters, the decks, and where the star tracker, computer, life support, power, shielding and comms panels sit. Real crewed ships need most of these, but nobody has published where they would go. The ship's real landing tanks are in the nose, hidden behind the steel in our picture.
 
 ## The layers, only after John's yes to the whole rocket
 
