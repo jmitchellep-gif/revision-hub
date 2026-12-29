@@ -24,7 +24,13 @@ From Claude, for ChatGPT, Tue 29 Dec 2026. **This is the only current plan. It r
 - **Booster:** the ring's zigzag struts are joined to both bars, the grid fins are thin and dark, and the engines sit close together in a dark band at the base, with no gap.
 - **Light:** pale steel that falls smoothly into deep shadow. A good guide for our steel.
 
-**What they don't show:** the inside. The tanks still come from the Version 3 cutaway John likes. SpaceX's sizes (ship 52 m, booster 72 m, 6 ship engines) are Version 3's. Ours stay at Version 4's: 70 m, 80 m and 9.
+**SpaceX's line drawing** (from John, 29 Dec; it looks like the print on a SpaceX T-shirt). White lines on black: the whole rocket, a Raptor from the side, and the booster from below.
+
+- **It's the model for our blueprint:** thin, even, exact lines, with real seams and edges and no shading.
+- **It confirms our layout:** methane above oxygen in both stages, a shorter methane tank in the booster, 3 grid fins and 33 booster engines.
+- **It names the Raptor's parts:** oxidiser and fuel turbopumps at the top, then the thrust chamber.
+
+**What SpaceX's page doesn't show:** the inside. The tanks still come from the Version 3 cutaway John likes. SpaceX's sizes (ship 52 m, booster 72 m, 6 ship engines) are Version 3's. Ours stay at Version 4's: 70 m, 80 m and 9.
 
 The pictures belong to SpaceX. Use them to look at, and don't copy them or put them in this repository.
 
