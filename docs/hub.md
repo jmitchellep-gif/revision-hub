@@ -188,6 +188,15 @@ If you change or delete rows in `CosmosLog` by hand, run **forgetCopies** (in **
 
 It no longer asks for Drive access, because the labs now come from the website.
 
+### After an update: tabs left open
+A tab opened before an update can go on running the old version without saying so (John, 29 Dec: version 12 looked broken until the old tabs were closed). Close every Cosmos tab before testing an update.
+
+From the update after version 12, the student page and the teacher view notice it (built, not loaded yet):
+- `VERSION` in `Code.js` is the update's own number, sent with each page. `hub/version.json` on the website holds the number of the update that is live. When someone comes back to the tab, at most once a minute, the page reads that file. If it is behind, one line says "Cosmos has been updated", with **Reload**. It never reloads by itself.
+- Reload waits up to 4 seconds for unsaved work. If it can't be saved, the page stays and says so.
+- **For each update:** add 1 to `VERSION` before loading it. Once it is confirmed live, put the same number in `hub/version.json` and push. Never before: people would be told to reload for nothing.
+- Test: `hub/test/update.test.js`.
+
 ## The student site
 
 Signed in, a student gets the one menu for the whole website (`mockups/frame`, John, 28 Dec), with `mockups/student/dashboard.html` as Home inside it (24 Dec). Whether work is saved shows in the menu. There is no way to use the website without signing in, other than the demo's made-up students (John, 28 Dec). In tests, `hub/test/inside.js` finds the page on show inside the menu. Outside the hub it still runs on the five made-up students, and nothing about them has changed.

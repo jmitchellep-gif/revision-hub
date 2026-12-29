@@ -160,7 +160,7 @@ test('exam results a student adds: kept, changed, deleted, shown to the teacher,
 });
 test('a student\'s website inside the teacher view: only for teachers, and with that student\'s work', () => {
   const was = F.files; F.files = { Index: '<!DOCTYPE html><html><head><meta charset="utf-8"></head>' }; F.as(B); assert.throws(() => g.api_site(g.key_(A)), /for teachers/);
-  F.as('teacher@example.test'); assert.ok(g.api_site(g.key_(A)).startsWith('<!DOCTYPE html><html><head><script>window.COSMOS_AS="' + g.key_(A) + '";')); assert.ok(g.doGet({ parameter: { student: g.key_(A) } }).html.includes('window.COSMOS_AS="' + g.key_(A) + '"')); for (const x of [null, '', '<b>', A]) assert.throws(() => g.api_site(x)); F.files = was;
+  F.as('teacher@example.test'); assert.ok(g.api_site(g.key_(A)).startsWith('<!DOCTYPE html><html><head><script>window.COSMOS_VERSION=' + g.VERSION + ';window.COSMOS_AS="' + g.key_(A) + '";')); assert.ok(g.doGet({ parameter: { student: g.key_(A) } }).html.includes('window.COSMOS_AS="' + g.key_(A) + '"')); for (const x of [null, '', '<b>', A]) assert.throws(() => g.api_site(x)); F.files = was;
 });
 test('finished lessons: star and date only, each time kept, never a result or a stage', () => {
   F.as(A); const L = F.sheet('CosmosLog').rows, t = Date.now(), put = (star, at, o) => save([{ id: id(), t: at, type: 'lesson', star, ...o }], null).saved.length, d = () => J(g.api_start(null)), n = d().results.length;
@@ -305,8 +305,8 @@ test('ready work: right student only, never a teacher, never out of date, and sa
   // a long history goes in pieces
   const big = { a: 'é'.repeat(70000) }; g.cachePut_('big', big); assert.deepEqual(J(g.cacheGet_('big')), big);
   F.files = { Index: 'the student page', Teacher: 'the teacher view' }; const m = J(g.cacheGet_(g.FORMAT + 'me:' + A)); m.student.name = '</script><b>x $& \u2028'; g.cachePut_(g.FORMAT + 'me:' + A, m);
-  const h = g.doGet({ parameter: {} }).html; assert.equal(h.split('</script>').length, 2); assert.ok(!h.includes('\u2028')); assert.equal(JSON.parse(h.slice(h.indexOf('=') + 1, h.indexOf(';</script>'))).student.name, '</script><b>x');
-  F.as(T); { const t = g.doGet({ parameter: {} }).html; assert.ok(t.startsWith('<script>window.COSMOS_CLASSES={') && t.endsWith('</script>the teacher view')); } g.forgetCopies(); F.as(A); assert.equal(g.doGet({ parameter: {} }).html, F.files.Index);
+  const h = g.doGet({ parameter: {} }).html; assert.equal(h.split('</script>').length, 2); assert.ok(!h.includes('\u2028')); assert.equal(JSON.parse(h.slice(h.indexOf('COSMOS_WORK=') + 12, h.indexOf(';</script>'))).student.name, '</script><b>x');
+  F.as(T); { const t = g.doGet({ parameter: {} }).html; assert.ok(t.startsWith('<script>window.COSMOS_VERSION=' + g.VERSION + ';window.COSMOS_CLASSES={') && t.endsWith('</script>the teacher view')); } g.forgetCopies(); F.as(A); assert.equal(g.doGet({ parameter: {} }).html, '<script>window.COSMOS_VERSION=' + g.VERSION + ';</script>' + F.files.Index);
 g.keepReady(); assert.equal(g.ready_(A), null);      // a student can't set it off
   F.as(''); g.keepReady(); assert.ok(g.ready_(A));
   // a save while the copies are being made: that student's older copy is not written, even if Google has dropped the note of their last row

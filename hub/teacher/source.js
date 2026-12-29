@@ -28,6 +28,22 @@ var TeacherSource = (function () {
   function note() { if (!/^#site\//.test(location.hash)) try { sessionStorage.setItem(KEY, location.hash); } catch (e) {} }
   addEventListener('hashchange', function () { trouble(''); if (OPEN && location.hash !== '#site/' + encodeURIComponent(OPEN)) closeSite(); note(); save(); });
 
+  /* Cosmos updated since this tab was opened: one line and a Reload button, never by itself. Asked when they come back to the tab, once a minute at most. The student page has the same (Index.html). */
+  var LOOKED = 0;
+  function look() {
+    if (document.hidden || !ALL || !ALL.url || !window.COSMOS_VERSION || $('.t-new') || Date.now() - LOOKED < 60000) return; LOOKED = Date.now();
+    fetch(new URL('version.json', window.COSMOS_SITE || ALL.site), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+      if (!(v.hub > COSMOS_VERSION) || $('.t-new')) return;
+      var n = document.createElement('div'); n.className = 't-new'; n.setAttribute('role', 'status'); n.innerHTML = '<span>Cosmos has been updated</span><a target="_top" href="' + esc(ALL.url) + '">Reload</a>'; document.body.insertBefore(n, document.body.firstChild);
+      n.querySelector('a').onclick = function (e) {
+        var a = this, said = n.querySelector('span'), until = Date.now() + 4000, busy = function () { return saving || Object.keys(ticks).length; }; if (!busy()) return;
+        e.preventDefault(); if (said.textContent === 'Saving…') return; said.textContent = 'Saving…'; save();
+        (function on() { if (!busy()) return a.click(); if (Date.now() < until) return setTimeout(on, 200); said.textContent = 'Cosmos has been updated. Topics taught aren\'t saved yet.'; })();
+      };
+    }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', look); addEventListener('focus', look);
+
   /** Only the topics taught. */
   function some(s, taught) { var o = Object.assign({}, s, { cols: {} }); Object.keys(s.cols).forEach(function (k) { if (k.charAt(0) !== 't' || taught.indexOf(+k.slice(1)) >= 0) o.cols[k] = s.cols[k]; }); return o; }
   function view() { return { now: ALL.now, classes: ALL.classes.map(function (c) { return Object.assign(some(c, c.taught), { taught: c.taught.slice(), students: c.students.map(function (s) { return some(s, c.taught); }) }); }) }; }

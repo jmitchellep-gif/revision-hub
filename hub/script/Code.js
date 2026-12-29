@@ -38,6 +38,10 @@ var MAX_EVENTS = 100;
 var LOOK_BACK = 2000;     // rows checked for an event sent twice
 var TEST_DOMAIN = '@example.test';
 
+/** The number of this update. A page left open compares its own with hub/version.json on the website, which holds the number of the update that is live, and offers a reload when it is behind.
+    Add 1 here for each new update. Change hub/version.json to match only once that update is live. */
+var VERSION = 13;
+
 function doGet(e) {
   if (timing_(e)) return HtmlService.createHtmlOutputFromFile('TimingPage').setTitle('30 at once');     // Timing.js: does nothing except for the Sheet's owner
   var p = page_(e && e.parameter || {}), html = HtmlService.createHtmlOutputFromFile(p.file).getContent();
@@ -72,8 +76,7 @@ function inPage_(x) { return JSON.stringify(x).replace(/</g, '\\u003c').replace(
 /** The page with what it needs to start: the student's code (as) and work (have), or the classes. They go in a script of their own at the top, never into a marked place in the page's code:
     Google takes the comments out of a page before we get it, so a mark like that is never found (John's phone, 29 Dec: "Open the teacher view" in place of a student's website). */
 function withData_(html, p) {
-  if (!p.as && !p.have && !p.classes) return html;
-  var s = '<script>' + (p.as ? 'window.COSMOS_AS=' + inPage_(p.as) + ';' : '') + (p.have ? 'window.COSMOS_WORK=' + inPage_(p.have) + ';' : '') + (p.classes ? 'window.COSMOS_CLASSES=' + inPage_(p.classes) + ';' : '') + '</script>';
+  var s = '<script>window.COSMOS_VERSION=' + VERSION + ';' + (p.as ? 'window.COSMOS_AS=' + inPage_(p.as) + ';' : '') + (p.have ? 'window.COSMOS_WORK=' + inPage_(p.have) + ';' : '') + (p.classes ? 'window.COSMOS_CLASSES=' + inPage_(p.classes) + ';' : '') + '</script>';
   var at = /<head[^>]*>/i.exec(html) || /<!doctype[^>]*>/i.exec(html), n = at ? at.index + at[0].length : 0;
   return html.slice(0, n) + s + html.slice(n);
 }
