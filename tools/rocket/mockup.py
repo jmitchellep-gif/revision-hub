@@ -75,12 +75,11 @@ def ship():
     flapF = 'M276 122L381 200L383 259L309 266Z'; flapA = 'M323 1312L410 1452L413 1460V1700L323 1706Z'
     for f in (flapF, flapA):
         s.append(P(f, 'ol', 'fill:url(#steel)'))
-        s.append(f'<g transform="translate(424 0) scale(-1 1)">{P(f, "ol", "fill:url(#tile)")}</g>')
+        s.append(f'<g transform="translate(424 0) scale(-1 1)">{P(f, "ol", "fill:url(#steel)")}</g>')
     s.append(P(SHIP_HULL, 'ol', 'fill:url(#steel)'))
     # heat-shield tiles down the windward (left) side
     add_clip('shipL', P(SHIP_HULL))
-    s.append(f'<g clip-path="url(#shipL)">{P("M0 0H170C150 60 130 140 118 230C110 300 108 360 108 402V1720H0Z", st="fill:url(#tile)")}')
-    s.append(''.join(P(f'M100 {y}H108', 'seam') for y in range(420, 1712, 14)))
+    s.append('<g clip-path="url(#shipL)">')
     s.append(''.join(P(f'M100 {y}H330', 'seam') for y in (402, 672, 1037, 1586)))
     s.append('</g>')
     # the nose is closed: observation window with its three shutters, two antenna panels, star tracker at the tip
@@ -89,13 +88,13 @@ def ship():
         s.append(R(177, y, 70, h, 6, 'ol', 'fill:url(#steel)'))
         s.append(P(f'M182 {y+h/2:g}H242', 'seam'))
     for x in (137, 262):
-        s.append(R(x, 231, 25, 68, 3, 'ol', 'fill:#d9dee2'))
-        s.append(''.join(P(f'M{x+3} {y}H{x+22}', 'seam') for y in range(240, 296, 9)))
+        s.append(R(x, 231, 25, 68, 4, 'ol', 'fill:url(#steelD)'))
+        s.append(R(x + 4, 235, 17, 60, 3, st='fill:#1c2229;stroke:#10161c;stroke-width:.8'))
     s.append(C(213, 71, 15, 'ol', 'fill:url(#steelD)'))
     s.append(C(213, 71, 9, 'ol', 'fill:url(#glass)'))
     s.append(C(210, 68, 3, st='fill:#fff;opacity:.35'))
     # the cut: the hull opened from the deck down to the engine bay
-    CAV = 'M112 392H312V1704H112Z'
+    CAV = 'M112 392H312V1712H112Z'
     s.append(P(CAV, st='fill:url(#back)'))
     add_clip('shipC', P(CAV))
     s.append('<g clip-path="url(#shipC)">')
@@ -119,16 +118,18 @@ def ship():
 
 def telescope():
     s = []
-    # mount on the deck, the tube lying along the deck under the window, camera at its end
-    s.append(P('M190 482L200 452H228L238 482Z', 'ol', 'fill:url(#steelD)'))
-    s.append(R(205, 444, 18, 10, 2, 'ol', 'fill:url(#steel)'))
-    s.append(R(140, 414, 128, 34, 4, 'ol', 'fill:url(#white)'))
-    s.append(R(132, 410, 12, 42, 2, 'ol', 'fill:url(#white)'))
-    s.append(P('M132 414Q128 431 132 448', 'ol', 'fill:#06090c'))
-    s.append(''.join(P(f'M{x} 415V447', 'seam') for x in (170, 200, 236)))
-    s.append(R(268, 418, 22, 26, 3, 'ol', 'fill:url(#box)'))
-    s.append(R(272, 423, 9, 6, 1, st='fill:#0b0f13'))
-    s.append(P('M290 431C294 431 296 440 296 452V482', 'ol', 'stroke:#1a2027;stroke-width:2.5;fill:none'))
+    # mount on the deck; the tube tilted up so it looks out through the nose window; camera at its lower end
+    s.append(P('M196 482L204 462H226L234 482Z', 'ol', 'fill:url(#steelD)'))
+    s.append(R(209, 452, 12, 12, 2, 'ol', 'fill:url(#steel)'))
+    s.append('<g transform="translate(4 -7) rotate(-26 215 450)">')
+    s.append(R(158, 434, 112, 30, 4, 'ol', 'fill:url(#white)'))
+    s.append(R(266, 430, 12, 38, 2, 'ol', 'fill:url(#white)'))
+    s.append(P('M278 434Q282 449 278 464', 'ol', 'fill:#06090c'))
+    s.append(''.join(P(f'M{x} 435V463', 'seam') for x in (190, 222, 248)))
+    s.append(R(138, 438, 20, 22, 3, 'ol', 'fill:url(#box)'))
+    s.append(R(142, 443, 8, 5, 1, st='fill:#0b0f13'))
+    s.append('</g>')
+    s.append(P('M140 470C134 474 132 478 132 482', 'ol', 'stroke:#1a2027;stroke-width:2.5;fill:none'))
     return ''.join(s)
 def computer():
     s = [R(128, 490, 78, 82, 3, 'ol', 'fill:#252c33')]
@@ -161,9 +162,10 @@ def life():
 def power():
     s = []
     # folded solar array leaning on the wall, and two battery packs on the deck
-    s.append(R(218, 584, 30, 84, 2, 'ol', 'fill:url(#panel)'))
-    s.append(''.join(P(f'M218 {y}H248', 'seam', 'stroke:#9fb7d6;stroke-opacity:.35') for y in range(596, 668, 12)))
-    s.append(P('M233 584V668', 'seam', 'stroke:#9fb7d6;stroke-opacity:.35'))
+    # power distribution cabinet (switches and cable runs) and two battery packs
+    s.append(R(218, 584, 30, 84, 2, 'ol', 'fill:url(#box)'))
+    s.append(''.join(R(222, y, 22, 7, 1, st='fill:#2a3138;stroke:#10161c;stroke-width:.6') for y in range(590, 660, 11)))
+    s.append(P('M248 600H254M248 650H254', 'ol', 'stroke:#1a2027;stroke-width:2.5'))
     for y in (604, 636):
         s.append(R(254, y, 40, 28, 3, 'ol', 'fill:url(#box)'))
         s.append(R(258, y + 4, 14, 5, 1, st='fill:#c8a85a'))
@@ -175,21 +177,21 @@ def tanks_ship():
     one pipe down the middle and a thinner one slanting to each side (corrected plan, 29 Dec)"""
     s = []
     TANK = 'M112 735Q112 678 212 678Q312 678 312 735V1527Q312 1582 212 1582Q112 1582 112 1527Z'
-    ch4 = 'M112 735Q112 690 212 690L212 690Q312 690 312 735V1037Q212 1145 112 1037Z'
+    ch4 = 'M112 735Q112 678 212 678Q312 678 312 735V1037Q212 1145 112 1037Z'
     lox = 'M112 1037Q212 1145 312 1037V1527Q312 1582 212 1582Q112 1582 112 1527Z'
     add_clip('stCH4', P(ch4)); add_clip('stLOX', P(lox))
-    s.append(f'<g clip-path="url(#stCH4)">{R(112, 712, 200, 440, 0, st="fill:url(#ch4)")}{P("M112 712H312", st="stroke:#e6f2fb;stroke-width:2.5;opacity:.85")}</g>')
-    s.append(f'<g clip-path="url(#stLOX)">{R(112, 1072, 200, 520, 0, st="fill:url(#lox)")}{P("M112 1072H312", st="stroke:#cfe3f5;stroke-width:2.5;opacity:.85")}</g>')
+    s.append(f'<g clip-path="url(#stCH4)">{R(112, 670, 200, 480, 0, st="fill:url(#ch4)")}</g>')
+    s.append(f'<g clip-path="url(#stLOX)">{R(112, 1030, 200, 560, 0, st="fill:url(#lox)")}</g>')
+    s.append('<g clip-path="url(#shipC)">')
     s.append(''.join(P(f'M112 {y}Q212 {y+9} 312 {y}', 'rib', 'stroke:#fff;stroke-opacity:.12') for y in range(760, 1560, 40)))
-    s.append(P('M112 735Q112 678 212 678Q312 678 312 735', st='fill:none;stroke:url(#steel);stroke-width:7'))
-    s.append(P('M112 1037Q212 1145 312 1037', st='fill:none;stroke:url(#steel);stroke-width:7'))
-    s.append(P('M112 1527Q312 1527 312 1527', st='fill:none'))
-    s.append(P('M112 1527Q112 1582 212 1582Q312 1582 312 1527', st='fill:none;stroke:url(#steel);stroke-width:7'))
-    s.append(P(TANK, 'ol', 'fill:none'))
+    s.append(P('M108 735Q108 674 212 674Q316 674 316 735', st='fill:none;stroke:url(#steel);stroke-width:7'))
+    s.append(P('M108 1033Q212 1153 316 1033', st='fill:none;stroke:url(#steel);stroke-width:7'))
+    s.append(P('M108 1527Q108 1586 212 1586Q316 1586 316 1527', st='fill:none;stroke:url(#steel);stroke-width:7'))
+    s.append('</g>')
     # methane pipes: one down the middle, one slanting to each side's outer engines
     s.append(R(200.5, 1088, 23, 498, 4, 'ol', 'fill:url(#steel)'))
-    s.append(P('M196 1098H208L162 1560H150Z', 'ol', 'fill:url(#steel)'))
-    s.append(P('M228 1098H216L262 1560H274Z', 'ol', 'fill:url(#steel)'))
+    s.append(P('M196 1098H208L146 1548H134Z', 'ol', 'fill:url(#steel)'))
+    s.append(P('M228 1098H216L278 1548H290Z', 'ol', 'fill:url(#steel)'))
     return ''.join(s)
 def domeY(x): u = (x - 212) / 100; return 1527 + (1 - u * u) * 55 - 2
 def engines_ship():
@@ -200,7 +202,7 @@ def engines_ship():
     s.append(P('M182 1578L190 1594H234L242 1578Z', 'ol', 'fill:url(#steelD)'))
     for x in (192, 232): s.append(engine(x, 1592, 1702, 24, 'sl', back=True))
     s.append(engine(212, 1592, 1702, 26, 'sl'))
-    for x in (138, 286): s.append(engine(x, domeY(x), 1702, 50, 'vac'))
+    for x in (140, 284): s.append(engine(x, domeY(x), 1702, 50, 'vac'))
     return ''.join(s)
 
 # ---------------- the booster (same coordinates as rocket-big.js ART.booster) ----------------
@@ -232,12 +234,14 @@ def booster():
     ch4 = 'M146 136Q146 84 245 84Q344 84 344 136V679Q245 785 146 679Z'
     lox = 'M146 679Q245 785 344 679V1748Q344 1802 245 1802Q146 1802 146 1748Z'
     add_clip('bCH4', P(ch4)); add_clip('bLOX', P(lox))
-    s.append(f'<g clip-path="url(#bCH4)">{R(146, 116, 200, 680, 0, st="fill:url(#ch4)")}{P("M146 116H344", st="stroke:#e6f2fb;stroke-width:2.5;opacity:.85")}</g>')
-    s.append(f'<g clip-path="url(#bLOX)">{R(146, 726, 200, 1080, 0, st="fill:url(#lox)")}{P("M146 726H344", st="stroke:#cfe3f5;stroke-width:2.5;opacity:.85")}</g>')
+    s.append(f'<g clip-path="url(#bCH4)">{R(146, 80, 200, 720, 0, st="fill:url(#ch4)")}</g>')
+    s.append(f'<g clip-path="url(#bLOX)">{R(146, 672, 200, 1140, 0, st="fill:url(#lox)")}</g>')
+    s.append('<g clip-path="url(#bC)">')
     s.append(''.join(P(f'M146 {y}Q245 {y+9} 344 {y}', 'rib', 'stroke:#fff;stroke-opacity:.12') for y in range(160, 1780, 40)))
-    s.append(P('M146 136Q146 84 245 84Q344 84 344 136', st='fill:none;stroke:url(#steel);stroke-width:7'))
-    s.append(P('M146 679Q245 785 344 679', st='fill:none;stroke:url(#steel);stroke-width:7'))
-    s.append(P('M146 1748Q146 1802 245 1802Q344 1802 344 1748', st='fill:none;stroke:url(#steel);stroke-width:7'))
+    s.append(P('M142 136Q142 80 245 80Q348 80 348 136', st='fill:none;stroke:url(#steel);stroke-width:7'))
+    s.append(P('M142 675Q245 791 348 675', st='fill:none;stroke:url(#steel);stroke-width:7'))
+    s.append(P('M142 1748Q142 1806 245 1806Q348 1806 348 1748', st='fill:none;stroke:url(#steel);stroke-width:7'))
+    s.append('</g>')
     s.append(R(210, 728, 70, 1102, 4, 'ol', 'fill:url(#steel)'))
     s.append(''.join(P(f'M210 {y}H280', 'seam') for y in range(800, 1800, 80)))
     # landing tank: a small oxygen tank low in the main one, beside the pipe
@@ -263,16 +267,18 @@ def labels(items, side, x_edge, ox):
             s.append(f'<text class="lab" x="{x_edge+8}" y="{y_txt+5}">{name}</text>')
     return ''.join(s)
 
+def bracket(y0, y1, x, name):
+    m = (y0 + y1) / 2
+    return P(f'M{x-14} {y0}H{x}V{y1}H{x-14}', 'ld') + f'<text class="lab" x="{x+8}" y="{m+5}">{name}</text>'
 W, H = 1480, 2060
 SX, BX = 300, 760   # where each stage's own coordinates start on the page
 sh, bo = ship(), booster()
 L = labels([('Star tracker', 71, 198, 71), ('Window shutters', 180, 177, 180), ('Antennas', 265, 137, 265),
-            ('Telescope and camera', 431, 140, 431), ('Flight computer', 531, 128, 531), ('Life support', 628, 134, 628),
-            ('Radiation shielding', 720, 113, 650), ('Ship tanks', 900, 112, 900), ('Liquid methane', 950, 150, 950),
-            ('Liquid oxygen', 1300, 150, 1300), ('Ship engines', 1660, 115, 1660)], 'L', 0, SX)
-Ls = labels([('Crew quarters', 470, 286, 520), ('Power system', 640, 294, 640)], 'R', 400, SX)
-Rb = labels([('Hot-staging ring', 37, 355, 37), ('Grid fins', 163, 486, 163), ('Booster tanks', 420, 344, 420),
-             ('Liquid methane', 470, 320, 470), ('Liquid oxygen', 1150, 320, 1150), ('Landing tank', 1560, 328, 1560),
+            ('Telescope and camera', 431, 196, 446), ('Flight computer', 531, 128, 531), ('Life support', 628, 134, 628),
+            ('Radiation shielding', 664, 116, 664), ('Liquid methane tank', 880, 150, 880),
+            ('Liquid oxygen tank', 1300, 150, 1300), ('Ship engines', 1660, 115, 1660)], 'L', 0, SX)
+Ls = labels([('Power system', 640, 294, 640)], 'R', 400, SX) + bracket(392, 672, 400, 'Crew quarters')
+Rb = labels([('Hot-staging ring', 37, 355, 37), ('Grid fins', 163, 486, 163), ('Liquid methane tank', 420, 320, 420), ('Liquid oxygen tank', 1150, 320, 1150), ('Landing tank', 1560, 328, 1560),
              ('Booster engines', 1910, 340, 1910)], 'R', 540, BX)
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><style>{CSS}</style>'
        f'<defs>{DEFS}{"".join(CLIPS)}</defs><rect width="{W}" height="{H}" fill="#070b11"/>'
