@@ -257,7 +257,7 @@
   function fresh() {
     const lt = R.tab === 'learn' ? false : R.letters, s = start(R.eq, lt), e = EQ(R.eq);
     const rows = [rowOf(s.L, s.R, '', 'tidy')];
-    if (e.unit) rows.unshift({ l: txt(e.L, 'top'), r: txt(e.R, 'top'), note: '', kind: 'formula' });   // Learn: the formula first, then the numbers in, as on paper
+    if (e.unit) rows.unshift({ l: txt(e.L, 'top'), r: txt(e.R, 'top'), note: '', kind: 'formula', at: { L: e.L, R: e.R } });   // Learn: the formula first, then the numbers in, as on paper
     R.st = { id: R.eq + (lt ? 'L' : 'N'), L: s.L, R: s.R, hist: [], redo: [], rows, old: [], moves: 0, hint: 0 }; R.msg = '';
   }
   const snap = st => ({ id: st.id, L: st.L, R: st.R, rows: st.rows.slice(), old: st.old.slice(), moves: st.moves, hint: st.hint, base: st.base });
@@ -268,20 +268,21 @@
     keep();
     unAnswer(st);
     if (R.tab === 'learn' && st.hint === 2) st.base = st.moves + 1;   // the ringed piece was moved: the help steps back
+    st.last = { side, pl, nw: { L: newAt(st.L, pl), R: newAt(st.R, pl) } }; st.replay = null;
     st.L = n.L; st.R = n.R; st.moves++;
-    st.rows.push(rowOf(st.L, st.R, say(pl), 'both'));   // the step on both whole sides, left as it is until the student simplifies
+    st.rows.push(rowOf(st.L, st.R, say(pl), 'both'));   // the step on both whole sides
     R.msg = say(pl);
     if (R.tab === 'learn') learnAfter(true);
   }
   const unAnswer = st => { if (st.rows.length && st.rows[st.rows.length - 1].kind === 'answer') st.rows.pop(); };
   /** one piece simplified, in both the equation and the working (the line after a step is rewritten as it simplifies, as on paper) */
-  function simplify(r) {
+  function simplify(r, auto) {
     const st = R.st; r = r || simpStep(st); if (!r) return null;
-    keep(); unAnswer(st);
+    if (!auto) { keep(); st.replay = null; } unAnswer(st);
     st[r.which] = r.whole;
     const row = rowOf(st.L, st.R, '', 'tidy'), last = st.rows[st.rows.length - 1]; row.simp = true;
     if (last && last.simp) st.rows[st.rows.length - 1] = row; else st.rows.push(row);
-    R.msg = r.say;
+    R.msg = auto ? say(st.last.pl) + '\n' + r.say : r.say;
     if (R.tab === 'learn') learnAfter(false);
     return r;
   }
@@ -325,6 +326,7 @@
     const st = R.st; if (!st) return;
     if (back && st.hist.length) { st.redo.push(snap(st)); Object.assign(st, st.hist.pop()); }
     else if (!back && st.redo.length) { st.hist.push(snap(st)); Object.assign(st, st.redo.pop()); }
+    st.replay = null;
     R.msg = '';
   }
   function swap() { const st = R.st; keep(); unAnswer(st); [st.L, st.R] = [st.R, st.L]; st.rows.push(rowOf(st.L, st.R, 'Sides swapped', 'tidy')); R.msg = ''; if (R.tab === 'learn') learnAfter(false); }
@@ -343,8 +345,11 @@
   const supH = s => esc(s).replace(/²/g, '<sup>2</sup>').replace(/\bI\b/g, '<span class="ii">I</span>');   // a capital I with serifs, so it is never read as 1 or l
   const P = p => p.join('.');
   /** a side as tiles: every letter and number is a tile; a term's sign and a bracket carry the whole term; the little ² and the √ are handles of their own */
+  let STAT = false;
+  const stat = e => { STAT = true; const h = tiles(e, '', [], 'top'); STAT = false; return '<span class="rqx">' + h + '</span>'; };   // drawn, not draggable
   function tiles(e, side, path, ctx) {
-    const b = (inner, p, cls, h) => '<button type="button" class="rqt' + (cls ? ' ' + cls : '') + '" data-side="' + side + '" data-path="' + P(p) + '"' + (h ? ' data-h="1"' : '') + '>' + inner + '</button>';
+    const b = (inner, p, cls, h) => STAT ? '<span class="rqt' + (cls ? ' ' + cls : '') + '" data-path="' + P(p) + '"' + (h ? ' data-h="1"' : '') + '>' + inner + '</span>'
+      : '<button type="button" class="rqt' + (cls ? ' ' + cls : '') + '" data-side="' + side + '" data-path="' + P(p) + '"' + (h ? ' data-h="1"' : '') + '>' + inner + '</button>';
     const br = (h, c, p) => (c ? b('(', p, 'grip') + h + b(')', p, 'grip') : h);   // every bracket is a handle for what it holds
     const grip = (h, p) => b('(', p, 'grip') + h + b(')', p, 'grip');   // a bracket round a term is a handle for the whole term
     switch (e.k) {
@@ -352,17 +357,20 @@
       case 'n': return b(esc(numTxt(e.v)), path, 'num');
       case 'mul': {
         const inner = e.a.map((f, i) => (i ? '<span class="rqo" data-of="' + P(path.concat(i)) + '" data-of2="' + P(path.concat(i - 1)) + '">×</span>' : '') + tiles(f, side, path.concat(i), 'mul')).join('');
-        return ctx === 'add' ? grip(inner, path) : br(inner, ctx === 'mul' || ctx === 'den' || ctx === 'sq' || ctx === 'num', path);
+        return ctx === 'add' ? grip(inner, path) : br(inner, ctx === 'mul' || ctx === 'sq', path);
       }
-      case 'div': { const inner = tiles(e.n, side, path.concat('n'), 'num') + '<span class="rqo" data-of="' + P(path.concat('d')) + '">÷</span>' + tiles(e.d, side, path.concat('d'), 'den'); return ctx === 'add' ? grip(inner, path) : br(inner, ctx && ctx !== 'top', path); }
+      case 'div': {   // a stacked fraction, as on paper; its line is the handle for the whole fraction
+        const bar = path.length && !STAT ? b('', path, 'frbar') : '<span class="frbar rqo" data-of="' + P(path.concat('d')) + '"></span>';
+        return '<span class="rqfr"><span class="rqnu">' + tiles(e.n, side, path.concat('n'), 'top') + '</span>' + bar + '<span class="rqde">' + tiles(e.d, side, path.concat('d'), 'top') + '</span></span>';
+      }
       case 'add': return br(e.a.map((x, i) => (i || x.s < 0 ? b(x.s < 0 ? '−' : '+', path.concat(i), 'sign') : '') + tiles(x.e, side, path.concat(i), 'add')).join(''), ctx && ctx !== 'top', path);
-      case 'sq': return (tok(e.e) && !(e.e.k === 'n' && e.e.v < 0) ? b(e.e.k === 's' ? supH(e.e.v) : esc(numTxt(e.e.v)), path, e.e.k === 'n' ? 'num base' : 'base') : b('(', path.concat('e'), 'grip') + tiles(e.e, side, path.concat('e'), 'top') + b(')', path.concat('e'), 'grip')) + b('2', path, 'pow', 1);
-      case 'rt': return b('√', path, 'root', 1) + br(tiles(e.e, side, path.concat('e'), 'top'), !tok(e.e), path.concat('e'));
+      case 'sq': return (tok(e.e) && !(e.e.k === 'n' && e.e.v < 0) ? b(e.e.k === 's' ? supH(e.e.v) : esc(numTxt(e.e.v)), path, e.e.k === 'n' ? 'num base' : 'base') : b('(', path.concat('e'), 'grip') + tiles(e.e, side, path.concat('e'), 'top') + b(')', path.concat('e'), 'grip')) + (STAT ? '<sup class="rqt pow" data-path="' + P(path) + '" data-h="1">2</sup>' : b('2', path, 'pow', 1));
+      case 'rt': return '<span class="rqrt">' + b('√', path, 'root', 1) + '<span class="rqrad">' + tiles(e.e, side, path.concat('e'), 'top') + '</span></span>';   // the root's line runs over all it holds, as on paper
     }
   }
 
   function rowsHTML(st) {
-    const row = (r, i, cls) => '<div class="rql' + (r.kind === 'both' ? ' both' : '') + (r.kind === 'answer' ? ' ans' : '') + (r.kind === 'formula' ? ' form' : '') + cls + '"' + (cls === '' && r.at && i < st.rows.length - 1 ? ' data-back="' + i + '" title="Go back to this line"' : '') + '><span class="l">' + supH(r.l) + '</span><span class="e">=</span><span class="r">' + supH(r.r) + '</span><span class="n">' + supH(r.note) + '</span></div>';
+    const row = (r, i, cls) => '<div class="rql' + (r.kind === 'both' ? ' both' : '') + (r.kind === 'answer' ? ' ans' : '') + (r.kind === 'formula' ? ' form' : '') + cls + '"' + (cls === '' && r.at && r.kind !== 'formula' && i < st.rows.length - 1 ? ' data-back="' + i + '" title="Go back to this line"' : '') + '><span class="l">' + (r.at ? stat(r.at.L) : supH(r.l)) + '</span><span class="e">=</span><span class="r">' + (r.at ? stat(r.at.R) : supH(r.r)) + '</span><span class="n">' + supH(r.note) + '</span></div>';
     return '<div class="rqw" data-check="working">' + st.rows.map((r, i) => row(r, i, i >= st.rows.length - 2 ? ' now' : '')).join('').replace(/ now"/, ' now"') +
       (st.old.length ? '<div class="rqcut"></div>' + st.old.map((r, i) => row(r, i, ' old')).join('') : '') + '</div>';
   }
@@ -371,6 +379,7 @@
   const REDO = UNDO.replace('<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>', '<path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>');
   const SWAP = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>';
   const AGAIN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+  const PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   const OK = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
   const mod = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Cmd' : 'Ctrl';
   function msgHTML() {
@@ -379,13 +388,14 @@
       const ans = txt(st.L.k === 's' && st.L.v === v ? st.R : st.L, 'top'), f = fewest(R.eq, false), more = f && st.moves > f;
       return '<div class="rqmsg ok" role="status">' + OK + '<span><b>' + supH(v + ' = ' + ans + ' ' + e.unit) + '</b>' + (more ? '<span class="rqfew">' + st.moves + ' steps. Can you do it in ' + f + '?</span>' : '') + '</span></div>';
     }
-    if (R.tab === 'learn' && st.hint && !/^That|less than zero|worth zero|changes nothing/.test(R.msg)) return '<div class="rqmsg" role="status"><span>' + (R.msg ? '<span class="rqsay">' + supH(R.msg) + '</span>' : '') + '<span class="rqq">' + supH(hintQ(st, v)) + '</span></span></div>';
+    if (R.tab === 'learn' && st.hint && !/^That|less than zero|worth zero|changes nothing/.test(R.msg)) return '<div class="rqmsg" role="status"><span>' + (R.msg ? '<span class="rqsay">' + supH(R.msg.split('\n').pop()) + '</span>' : '') + '<span class="rqq">' + supH(hintQ(st, v)) + '</span></span></div>';
     if (done()) {
       const ans = st.L.k === 's' && st.L.v === v ? txt(st.L, 'top') + ' = ' + txt(st.R, 'top') : txt(st.R, 'top') + ' = ' + txt(st.L, 'top');
       const f = fewest(R.eq, R.letters), more = f && st.moves > f;
       return '<div class="rqmsg ok" role="status">' + OK + '<span><b>' + supH(ans) + '</b>' + (more ? '<span class="rqfew">' + st.moves + ' steps. Can you do it in ' + f + '?</span>' : '') + '</span></div>';
     }
-    return '<div class="rqmsg" role="status"><span>' + supH(R.msg) + '</span></div>';
+    const two = R.msg.split('\n'), again = st.replay ? '<button type="button" class="btn rqre" data-rq="replay" title="Watch again" aria-label="Watch again">' + PLAY + '<span>Watch again</span></button>' : '';
+    return '<div class="rqmsg" role="status"><span>' + (two.length > 1 ? '<span class="rqsay">' + supH(two[0]) + '</span><span class="rqq">' + supH(two[1]) + '</span>' : supH(R.msg)) + '</span>' + again + '</div>';
   }
   const MODE = () => '<span class="seg rqmode" role="group" aria-label="Show"><button type="button" class="' + (R.letters ? '' : 'on') + '" data-rq-mode="n">Numbers</button><button type="button" class="' + (R.letters ? 'on' : '') + '" data-rq-mode="l">Letters</button></span>';
   let H = null;
@@ -393,7 +403,7 @@
   function learnHead() {
     const e = EQ(R.eq);
     return '<div class="rqtop">' + TABS() + '</div><div class="rqpick rqgoals" role="group" aria-label="Question">' + GOALS.map((g, i) => { const d = goalDone(g.id); return '<button type="button" class="rqg' + (R.eq === g.id ? ' on' : '') + (d ? ' done' : '') + '" data-rq-goal="' + i + '" aria-label="Question ' + (i + 1) + (d ? ', done' : '') + '">' + (d ? OK : '') + '<span>' + (i + 1) + '</span></button>'; }).join('') +
-      '<h3 class="rqfind">Find ' + supH(e.unk) + '<span class="rqform">' + supH(txt(e.L, 'top') + ' = ' + txt(e.R, 'top')) + '</span></h3></div>';
+      '<h3 class="rqfind">Find ' + supH(e.unk) + '<span class="rqform">' + stat(e.L) + '<span>=</span>' + stat(e.R) + '</span></h3></div>';
   }
   /** a question that fits where the student is (John: "What is furthest from R?"); with a ring, the piece or button the shortest route uses next */
   const count = (e, v) => (e.k === 's' ? +(e.v === v) : e.k === 'n' ? 0 : kids(e, []).reduce((t, [c]) => t + count(c, v), 0));
@@ -425,7 +435,7 @@
       '<div class="rqbar"><div class="rqtools"><button type="button" class="btn ico" data-rq="undo" title="Undo (' + mod + '+Z)" aria-label="Undo"' + (st.hist.length ? '' : ' disabled') + '>' + UNDO + '</button>' +
       '<button type="button" class="btn ico" data-rq="redo" title="Redo (' + mod + '+Shift+Z)" aria-label="Redo"' + (st.redo.length ? '' : ' disabled') + '>' + REDO + '</button>' +
       '<button type="button" class="btn ico" data-rq="swap" title="Swap sides" aria-label="Swap sides">' + SWAP + '</button></div><div class="rqnext">' + right + '</div></div>' + rowsHTML(st) + '</div>';
-    const pick = '<div class="rqtop">' + TABS() + MODE() + '</div><div class="rqpick" role="group" aria-label="Equation">' + EQS.map(e => { const s = start(e.id, R.letters); return '<button type="button" class="rqp' + (R.eq === e.id ? ' on' : '') + '" data-rq-eq="' + e.id + '">' + supH(txt(s.L, 'top') + ' = ' + txt(s.R, 'top')) + '</button>'; }).join('') +
+    const pick = '<div class="rqtop">' + TABS() + MODE() + '</div><div class="rqpick" role="group" aria-label="Equation">' + EQS.map(e => { const s = start(e.id, R.letters); return '<button type="button" class="rqp' + (R.eq === e.id ? ' on' : '') + '" data-rq-eq="' + e.id + '">' + stat(s.L) + '<span>=</span>' + stat(s.R) + '</button>'; }).join('') +
       '</div>';
     return '<div class="rq">' + pick + '<div class="rqs" data-check="equation">' + side(st, 'L') + '<span class="rqeq">=</span>' + side(st, 'R') + '</div>' + msgHTML() +
       '<div class="rqbar"><div class="rqtools"><button type="button" class="btn ico" data-rq="undo" title="Undo (' + mod + '+Z)" aria-label="Undo"' + (st.hist.length ? '' : ' disabled') + '>' + UNDO + '</button>' +
@@ -440,21 +450,21 @@
     const wk0 = document.querySelector('.rq .rqw'), keepL = R.keepLayout && R.lay; R.keepLayout = false;
     if (keepL) {   // while simplifying, the equation keeps its size and the = stays where it was, unless the new piece no longer fits
       st.style.fontSize = R.lay.fs; st.style.gridTemplateColumns = R.lay.cols; st.classList.toggle('stack', R.lay.stack); st.querySelectorAll('.rqin').forEach(i => { i.style.transform = ''; });
-      if (![...st.querySelectorAll('.rqside')].some(sd => sd.querySelector('.rqin').scrollWidth > sd.clientWidth - 2 * parseFloat(getComputedStyle(sd).paddingLeft) + 1)) { if (wk0) fitWork(wk0); return; }
+      if (![...st.querySelectorAll('.rqside')].some(sd => sd.querySelector('.rqin').scrollWidth > sd.clientWidth - 2 * parseFloat(getComputedStyle(sd).paddingLeft) + 1 || sd.querySelector('.rqin').offsetHeight > sd.clientHeight - 6)) { if (wk0) fitWork(wk0); return; }
     }
     st.style.fontSize = ''; st.style.gridTemplateColumns = ''; st.classList.remove('stack'); st.querySelectorAll('.rqin').forEach(i => { i.style.transform = ''; });
     let fs = parseFloat(getComputedStyle(st).fontSize);
     const ins = [...st.querySelectorAll('.rqin')], w = () => ins.map(i => i.scrollWidth);
     const room = () => st.clientWidth - st.querySelector('.rqeq').offsetWidth - 2 * parseFloat(getComputedStyle(st).columnGap) - 4 * 12;
     const share = () => { const [a, b] = w(), t = a + b || 1, fa = Math.min(.65, Math.max(.35, a / t)); st.style.gridTemplateColumns = 'minmax(0,' + fa + 'fr) auto minmax(0,' + (1 - fa) + 'fr)'; };
-    const over = () => [...st.querySelectorAll('.rqside')].some(sd => sd.querySelector('.rqin').scrollWidth > sd.clientWidth - 2 * parseFloat(getComputedStyle(sd).paddingLeft) + 1);
+    const over = () => [...st.querySelectorAll('.rqside')].some(sd => sd.querySelector('.rqin').scrollWidth > sd.clientWidth - 2 * parseFloat(getComputedStyle(sd).paddingLeft) + 1 || sd.querySelector('.rqin').offsetHeight > sd.clientHeight - 6);   // too wide, or a fraction too tall
     const fs0 = fs; share();
     while ((over() || w()[0] + w()[1] > room()) && fs > 16) { fs = Math.max(16, fs - 1); st.style.fontSize = fs + 'px'; share(); }
     if (fs < 26 && innerWidth <= 760) {   // a phone: a long equation goes on two lines, = at the start of the second, as on paper, so the tiles stay big enough to hold
       st.classList.add('stack'); st.style.gridTemplateColumns = ''; fs = fs0; st.style.fontSize = '';
       while (over() && fs > 16) { fs = Math.max(16, fs - 1); st.style.fontSize = fs + 'px'; }
     }
-    ins.forEach(i => { i.style.transform = ''; const room = i.parentNode.clientWidth - 24; if (i.scrollWidth > room) i.style.transform = 'scale(' + (room / i.scrollWidth).toFixed(3) + ')'; });   // a very messy side: drawn smaller rather than spill
+    ins.forEach(i => { i.style.transform = ''; const room = i.parentNode.clientWidth - 24, hr = i.parentNode.clientHeight - 6, k = Math.min(1, room / i.scrollWidth, hr / i.offsetHeight); if (k < 1) i.style.transform = 'scale(' + k.toFixed(3) + ')'; });   // a very messy side: drawn smaller rather than spill
     R.lay = { fs: st.style.fontSize, cols: st.style.gridTemplateColumns, stack: st.classList.contains('stack') };
     const wk = document.querySelector('.rq .rqw'); if (wk) fitWork(wk);
   }
@@ -473,7 +483,9 @@
     if (!phone) { const top = wk.getBoundingClientRect().top + scrollY, box = wk.closest('.rqbox') || wk.parentNode, pad = box ? parseFloat(getComputedStyle(box).paddingBottom) : 20; wk.style.setProperty('--rows', Math.max(3, Math.min(9, Math.floor((innerHeight - top - pad - 24) / lh)))); }
     else wk.style.setProperty('--rows', 6);
     const vis = [...wk.querySelectorAll('.rql:not(.old) > span')].filter(x => x.offsetParent);   // the newest line of the route being followed in view, whole lines only
-    const end = vis.length ? Math.max(...vis.map(x => x.offsetTop)) + lh : wk.scrollHeight; wk.scrollTop = Math.max(0, Math.ceil((end - wk.clientHeight - 1) / lh) * lh);
+    const end = vis.length ? Math.max(...vis.map(x => x.offsetTop + x.offsetHeight)) : wk.scrollHeight;
+    const tops = [...new Set([...wk.querySelectorAll('.rql > span')].filter(x => x.offsetParent).map(x => x.offsetTop))].sort((a, b) => a - b);
+    wk.scrollTop = tops.find(t => end - t <= wk.clientHeight) || 0;
   }
   addEventListener('resize', () => requestAnimationFrame(fit));
 
@@ -486,16 +498,24 @@
     const box = document.querySelector('.rq .rqs'); if (!box) return null;
     const pl = next(R.st, m.side, m.q, m.h).pl, o = m.side === 'L' ? 'R' : 'L', key = P(m.q);
     if (pl.no) { box.classList.add('pv', 'no'); const msg = document.querySelector('.rq .rqmsg'); msg.className = 'rqmsg no'; msg.innerHTML = '<span>' + supH(pl.no) + '</span>'; return pl; }
-    box.querySelector('.rqside[data-drop="' + o + '"] .rqpv').innerHTML = pvText(R.st[o], pl);
-    const mine = box.querySelector('.rqside[data-drop="' + m.side + '"] .rqpv');
-    mine.innerHTML = pvText(R.st[m.side], pl);   // the step written on both whole sides; nothing cancels until the student simplifies
+    for (const k of ['L', 'R']) { const pv = box.querySelector('.rqside[data-drop="' + k + '"] .rqpv'); pv.innerHTML = stat(apply(R.st[k], pl.op, pl.part)); markNew(pv, R.st[k], pl); }   // the step on both whole sides, the piece it adds filled in
     box.classList.add('pv');
     box.querySelectorAll('.rqpv').forEach(pv => {   // too long for its box: drawn smaller for the moment, never reflowed
-      pv.style.transform = ''; const sd = pv.parentNode, room = sd.clientWidth - 20, wd = pv.offsetWidth;
-      if (wd > room) pv.style.transform = 'scale(' + (room / wd).toFixed(3) + ')';
+      pv.style.transform = ''; const sd = pv.parentNode, room = sd.clientWidth - 20, wd = pv.offsetWidth, k = Math.min(1, room / wd, (sd.clientHeight - 6) / pv.firstChild.offsetHeight);
+      if (k < 1) pv.style.transform = 'scale(' + k.toFixed(3) + ')';
     });
     const msg = document.querySelector('.rq .rqmsg'); msg.className = 'rqmsg'; msg.innerHTML = '<span>' + supH(say(pl)) + '</span>';
     return pl;
+  }
+  /** where a step adds its piece: under the line for ÷, at the end for ×, + and −, the √ or ² handle, the −1 in front */
+  function newAt(e, pl) {
+    switch (pl.op) { case '÷': return { q: ['d'] }; case '×': return { q: [1] }; case '√': case '²': return { q: [], h: 1 }; case 'neg': return { q: [0] };
+      default: return { q: [e.k === 'add' ? e.a.length : 1] }; }
+  }
+  function markNew(root, e, pl) {
+    const n = newAt(e, pl), k = P(n.q);
+    root.querySelectorAll('[data-path]').forEach(t => { if (n.h ? t.dataset.path === k && t.dataset.h : inPart(k, t.dataset.path)) t.classList.add('nw'); });
+    root.querySelectorAll('.rqo[data-of]').forEach(o => { if (!n.h && (o.dataset.of === k || inPart(k, o.dataset.of))) o.classList.add('nw'); });
   }
   function hide() {
     const box = document.querySelector('.rq .rqs'); if (!box) return;
@@ -508,19 +528,46 @@
   /* ---- input: drag a tile (or a whole term by its sign or bracket) to the other side; a tap shows the step, then does it ---- */
   const rerender = () => { if (!H) return; const y = scrollY; H.render(); if (scrollY !== y) scrollTo(0, y); requestAnimationFrame(() => { if (scrollY !== y) scrollTo(0, y); }); };   // the page stays where it is after a step
   let busy = false, drag = null, dragged = false;
-  function commit(m) { move(m.side, m.q, m.h); rerender(); }
+  function commit(m) { const ok = move(m.side, m.q, m.h) !== false; rerender(); if (ok) requestAnimationFrame(afterMove); }
   const piece = (side, q) => [...document.querySelectorAll('.rq .rqin .rqt[data-side="' + side + '"]')].filter(t => (Array.isArray(q) ? inPart(P(q), t.dataset.path) : t.dataset.path === P(q.h) && (t.dataset.h || t.classList.contains('grip'))));   // {h: path}: only the √ or ² and its brackets
-  let pend = null;
+  let pend = null, finish = null;
   let nextAt = 0;
-  function simpEnd() { nextAt = Date.now() + 1000; const r = pend; pend = null; clearTimeout(busy); busy = false; R.keepLayout = true; simplify(r); rerender(); requestAnimationFrame(() => { const nw = piece(r.which, r.at); nw.forEach(t => t.classList.add('fresh')); setTimeout(() => nw.forEach(t => t.classList.remove('fresh')), 900); }); }
+  const AUTO = 1800;   // how long the cancelling after a move takes to watch
+  function own(side, pl) {   // the piece moved and the step that undoes it, side by side where it was: they cancel (John, 29 Dec: "intuitively obvious what's happening to that number")
+    if (!pl.cancel) return null;
+    const e = R.st[side], r = pl.op === 'neg' ? workAt(e, []) : cancelAt(e, []);
+    if (!r) return null;
+    return Object.assign(r, { at: [], which: side, whole: r.e, kind: 'cancel', auto: true, before: e });
+  }
+  function marks(r) {
+    r.hit.forEach(q => piece(r.which, q).forEach(t => t.classList.add(r.kind === 'cancel' ? 'cx' : 'calc')));
+    if (r.kind === 'work') document.querySelectorAll('.rq .rqside[data-drop="' + r.which + '"] .rqin .rqo').forEach(o => { if (r.hit.some(q => Array.isArray(q) && inPart(P(q), o.dataset.of) && o.dataset.of !== P(q))) o.classList.add('calc'); });   // the sign inside a sum being worked out goes with it
+  }
+  function markNewLive(nw) { for (const k of ['L', 'R']) { const n = nw[k], key = P(n.q); document.querySelectorAll('.rq .rqside[data-drop="' + k + '"] .rqin [data-path], .rq .rqside[data-drop="' + k + '"] .rqin .rqo[data-of]').forEach(t => { const pth = t.dataset.path !== undefined ? t.dataset.path : t.dataset.of; if (n.h ? t.dataset.path === key && t.dataset.h : inPart(key, pth)) t.classList.add('nw'); }); } }
+  function afterMove() {
+    const st = R.st, lm = st.last; if (!lm) return;
+    markNewLive(lm.nw);
+    const r = own(lm.side, lm.pl);
+    if (!r) { setTimeout(() => document.querySelectorAll('.rq .nw').forEach(t => t.classList.remove('nw')), AUTO); return; }
+    marks(r);
+    const msg = document.querySelector('.rq .rqmsg'); if (msg) { msg.className = 'rqmsg'; msg.innerHTML = '<span><span class="rqsay">' + supH(say(lm.pl)) + '</span><span class="rqq">' + supH(r.say) + '</span></span>'; }
+    pend = r; finish = simpEnd; busy = setTimeout(simpEnd, AUTO);
+  }
+  function replay() {   // Watch again: the side as it was just after the move, the cancelling, then back
+    const st = R.st, rp = st.replay; if (!rp || busy) return;
+    const after = st[rp.which]; st[rp.which] = rp.before; R.keepLayout = true; rerender();
+    markNewLive(st.last.nw); marks(rp);
+    const back = () => { finish = null; clearTimeout(busy); busy = false; st[rp.which] = after; R.keepLayout = true; rerender(); };
+    finish = back; busy = setTimeout(back, AUTO);
+  }
+  function simpEnd() { nextAt = Date.now() + 1000; const r = pend; pend = null; finish = null; clearTimeout(busy); busy = false; R.keepLayout = true; simplify(r, r.auto); if (r.auto) R.st.replay = r; rerender(); requestAnimationFrame(() => { const nw = piece(r.which, r.at); nw.forEach(t => t.classList.add('fresh')); setTimeout(() => nw.forEach(t => t.classList.remove('fresh')), 900); }); }
   function simpGo() {
     if (busy && pend) { simpEnd(); return; }
     if (busy) return;
     const r = simpStep(R.st); if (!r) return;
-    r.hit.forEach(q => piece(r.which, q).forEach(t => t.classList.add(r.kind === 'cancel' ? 'cx' : 'calc')));
-    if (r.kind === 'work') document.querySelectorAll('.rq .rqside[data-drop="' + r.which + '"] .rqin .rqo').forEach(o => { if (r.hit.some(q => Array.isArray(q) && inPart(P(q), o.dataset.of) && o.dataset.of !== P(q))) o.classList.add('calc'); });   // the sign inside a sum being worked out goes with it
+    marks(r);
     const msg = document.querySelector('.rq .rqmsg'); if (msg) { msg.className = 'rqmsg'; msg.innerHTML = '<span>' + supH(r.say) + '</span>'; }
-    pend = r; busy = setTimeout(simpEnd, 2000);   // long enough to read the reason while the marks show
+    pend = r; finish = simpEnd; busy = setTimeout(simpEnd, 2000);   // long enough to read the reason while the marks show
   }
   const partTiles = (m) => [...document.querySelectorAll('.rq .rqin .rqt[data-side="' + m.side + '"]')].filter(t => m.h ? t.dataset.path === P(m.q) && t.dataset.h : inPart(P(m.q), t.dataset.path) && !t.dataset.h || (!m.h && P(m.q) !== '' && t.dataset.path === P(m.q)));
   function tap(t) {
@@ -529,6 +576,7 @@
     busy = setTimeout(() => { busy = false; commit(m); }, 900);
   }
   document.addEventListener('pointerdown', e => {
+    if (busy && finish && e.target.closest('.rq .rqin .rqt')) { finish(); return; }
     const t = e.target.closest('.rq .rqin .rqt'); if (!t || e.button > 0 || busy) return;
     drag = { t, m: parse(t), x: e.clientX, y: e.clientY, on: false, ghost: null, id: e.pointerId, shown: false };
     try { t.setPointerCapture(e.pointerId); } catch (_) {}
@@ -568,8 +616,9 @@
   document.addEventListener('click', e => {
     const q = e.target.closest('.rq'); if (!q) return;
     const t = e.target.closest('.rqin .rqt'); if (t) { if (!dragged) tap(t); return; }
-    if (busy && pend && e.target.closest('[data-rq="simp"]')) { simpGo(); return; }
-    if (busy) { clearTimeout(busy); busy = false; pend = null; hide(); }   // another control ends a tap's step without doing it
+    if (busy && pend && !pend.auto && e.target.closest('[data-rq="simp"]')) { simpGo(); return; }
+    if (busy && finish) finish();   // a cancel or a replay that is showing is finished first, never left half done
+    else if (busy) { clearTimeout(busy); busy = false; pend = null; hide(); }   // another control ends a tap's step without doing it
     const tb = e.target.closest('[data-rq-tab]'); if (tb) { setTab(tb.dataset.rqTab); rerender(); return; }
     const gl = e.target.closest('[data-rq-goal]'); if (gl) { goTo(+gl.dataset.rqGoal); rerender(); return; }
     const back = e.target.closest('[data-back]'); if (back) { goBack(+back.dataset.back); rerender(); return; }
@@ -580,6 +629,7 @@
     if (a === 'next' && Date.now() < nextAt) return;   // Next has just taken Simplify's place: a quick extra press doesn't leave the answer unseen
     if (a === 'next') { goTo(Math.min(GOALS.length - 1, R.g + 1)); rerender(); return; }
     if (a === 'simp') { simpGo(); return; }
+    if (a === 'replay') { replay(); return; }
     if (a === 'undo') undo(true); else if (a === 'redo') undo(false); else if (a === 'swap') swap(); else if (a === 'reset') reset();
     rerender();
   });
