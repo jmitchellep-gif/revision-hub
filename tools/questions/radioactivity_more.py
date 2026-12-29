@@ -177,15 +177,19 @@ cols("S59-47", "P7.23", 1, "What fuel does each process use? Choose one answer i
 # =====================================================================
 # S56 Uses and dangers
 # =====================================================================
-mcq("S56-21", "P7.14", 2, "Why does a smoke detector use an alpha source and not gamma?",
-    [o("Alpha ionises the air strongly.", True), o("Alpha is the most penetrating.", why="Alpha is the least penetrating. It's chosen because it ionises the air strongly."),
-     o("Alpha has the longest half-life.", why="Half-life belongs to an isotope, not a type of radiation."), o("Alpha passes easily through smoke.", why="Smoke absorbs alpha. That's how the detector works.")],
-    "Alpha ionises the air strongly, so a current flows. Smoke absorbs the alpha, the current falls and the alarm sounds.", ["smoke detector", "alpha", "ionising"])
+# Smoke alarms are never examined (John, 29 Dec): these replace S56-21 and S56-22.
+mcq("S56-90", "P7.14", 2, "In radiotherapy, a beam of gamma rays is aimed very carefully at a tumour. Why?",
+    [o("Gamma also damages healthy cells it passes through.", True),
+     o("Gamma only kills a tumour if it hits its centre.", why="Gamma damages any cells it passes through. Careful aiming keeps the dose to healthy cells low."),
+     o("Gamma makes the cells it misses radioactive.", why="Irradiation never makes cells radioactive. The risk is damage to healthy cells."),
+     o("Gamma is stopped by the skin if it is aimed badly.", why="Gamma is very penetrating, so skin does not stop it. It must be aimed because it damages healthy cells too.")],
+    "Gamma kills cancer cells, but it also damages healthy cells in its path, so the beam is aimed to give the tumour the highest dose while keeping the dose to healthy cells as low as possible.", ["radiotherapy", "gamma"])
 
-mcq("S56-22", "P7.14", 2, "In a smoke detector, what happens when smoke enters?",
-    [o("Smoke absorbs the alpha, so the current falls.", True), o("Smoke gives out alpha, so the current rises.", why="Smoke isn't radioactive. It absorbs the alpha."),
-     o("Smoke ionises the air, so the current rises.", why="Smoke doesn't ionise the air. It absorbs the alpha, so less air is ionised and the current falls."), o("Smoke slows the decay, so the current falls.", why="Smoke does not change the rate of decay. It absorbs the alpha.")],
-    "Smoke absorbs the alpha particles, so less air is ionised, the current falls, and the alarm sounds.", ["smoke detector", "alpha"])
+mcq("S56-51", "P7.14", 2, "Technetium-99m is a gamma tracer with a half-life of 6 hours. It is injected into a patient at 09:00. What fraction of its activity is left at 21:00?",
+    [o("A quarter", True), o("A half", why="12 hours is two half-lives, not one: halve, then halve again."),
+     o("An eighth", why="An eighth is left after three half-lives, 18 hours. From 09:00 to 21:00 is 12 hours, two half-lives."),
+     o("None of it", why="Each half-life halves what is left, so some is always left. After two half-lives a quarter remains.")],
+    "From 09:00 to 21:00 is 12 hours, which is 2 half-lives of 6 hours. 1 → 1/2 → 1/4, so a quarter of the activity is left.", ["tracer", "half-life"])
 
 typed("S56-25", "P7.14", 1, "Which isotope is used to date things that were once alive?", "Name and mass number",
       ["carbon 14", "c 14", "carbon14", "c14", "radiocarbon", "14c", "carbon 14 isotope", "carbon fourteen", "c 14 isotope", "c14 isotope", "carbon14 isotope", "radiocarbon 14"], ["carbon 12", "c 12", "carbon 13", "uranium 238", "carbon", "c", "carbon dioxide"],

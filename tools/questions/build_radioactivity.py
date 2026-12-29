@@ -745,6 +745,10 @@ EXTRA_FIELDS = {
 }
 for it in items:
     it.update(EXTRA_FIELDS.get(it["id"], {}))
+# S56-89 asks for the word "tracer": never in one check with a question whose text shows it.
+_tr = next(i for i in items if i["id"] == "S56-89")
+_tr["not_with"] = sorted(set(_tr.get("not_with", []) + [i["id"].rstrip("abc") for i in items
+                     if i["id"] != "S56-89" and "check" in i.get("use", []) and "tracer" in json.dumps(i).lower()]))
 for it in items:
     if it["id"] in EXTRA_NOT_WITH:
         it["not_with"] = sorted(set(it.get("not_with", []) + EXTRA_NOT_WITH[it["id"]]))

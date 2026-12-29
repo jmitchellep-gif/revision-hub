@@ -374,7 +374,7 @@ order("S56-81", "P7.14", 2, "Put the statements in order to explain how a smoke 
        ("Fewer ions are made, so the current falls and the alarm sounds.", "The circuit sounds the alarm when the current drops.")],
       "Alpha ionises the air so a current flows; smoke absorbs the alpha, the current falls and the alarm sounds. The source has a long half-life, so the alarm works for years. Alpha cannot get out through the case.",
       ["smoke alarm", "alpha particle", "ionising"])
-K(ORDER, ["S56-02", "S56-18", "S56-21", "S56-22"])
+K(ORDER, ["S56-02"])
 
 twotier("S56-82", "P7.15", 2,
         "A patient is given a tracer injection that gives out gamma rays. A nurse stands beside the patient for a few minutes but does not touch them.",

@@ -14255,53 +14255,6 @@
    "source": "original"
   },
   {
-   "id": "S56-18",
-   "star": "S56",
-   "spec": "P7.14",
-   "type": "typed",
-   "level": 2,
-   "stem": "Which of alpha, beta and gamma is used in a smoke detector?",
-   "answer_hint": "One word",
-   "accept": [
-    "alpha",
-    "alpha particles",
-    "alpha radiation",
-    "α",
-    "alfa"
-   ],
-   "reject": [
-    "beta",
-    "gamma"
-   ],
-   "tests": {
-    "right": [
-     "Alpha",
-     "alpha particles",
-     "alfa"
-    ],
-    "wrong": [
-     "beta",
-     "gamma",
-     "x-ray",
-     "neutron"
-    ]
-   },
-   "feedback": "Alpha ionises the air strongly and is stopped by smoke particles.",
-   "key_terms": [
-    "smoke detector",
-    "alpha"
-   ],
-   "reject_why": {
-    "beta": "Beta would pass through smoke.",
-    "gamma": "Gamma passes through smoke and would escape the detector."
-   },
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
    "id": "S56-19",
    "star": "S56",
    "spec": "P7.14",
@@ -14334,132 +14287,6 @@
    "key_terms": [
     "tracer",
     "gamma"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S56-20",
-   "star": "S56",
-   "spec": "P7.14",
-   "type": "mcq",
-   "level": 2,
-   "stem": "A tracer is added to a town's water pipes to find a leak. What half-life should it have?",
-   "options": [
-    {
-     "t": "A few hours",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "A few seconds",
-     "ok": false,
-     "why": "It would decay before the water carried it to the leak."
-    },
-    {
-     "t": "A few months",
-     "ok": false,
-     "why": "The tracer would stay active in the water for months, far longer than needed."
-    },
-    {
-     "t": "A few years",
-     "ok": false,
-     "why": "The tracer would stay active in the water for years, far longer than needed."
-    },
-    {
-     "t": "Thousands of years",
-     "ok": false,
-     "why": "The tracer would stay active in the environment for thousands of years."
-    }
-   ],
-   "feedback": "Long enough for the water to carry it to the leak, short enough that the water supply is safe again soon: hours.",
-   "key_terms": [
-    "tracer",
-    "half-life"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S56-21",
-   "star": "S56",
-   "spec": "P7.14",
-   "type": "mcq",
-   "level": 2,
-   "stem": "Why does a smoke detector use an alpha source and not gamma?",
-   "options": [
-    {
-     "t": "Alpha ionises the air strongly.",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Alpha is the most penetrating.",
-     "ok": false,
-     "why": "Alpha is the least penetrating. It's chosen because it ionises the air strongly."
-    },
-    {
-     "t": "Alpha has the longest half-life.",
-     "ok": false,
-     "why": "Half-life belongs to an isotope, not a type of radiation."
-    },
-    {
-     "t": "Alpha passes easily through smoke.",
-     "ok": false,
-     "why": "Smoke absorbs alpha. That's how the detector works."
-    }
-   ],
-   "feedback": "Alpha ionises the air strongly, so a current flows. Smoke absorbs the alpha, the current falls and the alarm sounds.",
-   "key_terms": [
-    "smoke detector",
-    "alpha",
-    "ionising"
-   ],
-   "use": [
-    "check",
-    "fix"
-   ],
-   "source": "original"
-  },
-  {
-   "id": "S56-22",
-   "star": "S56",
-   "spec": "P7.14",
-   "type": "mcq",
-   "level": 2,
-   "stem": "In a smoke detector, what happens when smoke enters?",
-   "options": [
-    {
-     "t": "Smoke absorbs the alpha, so the current falls.",
-     "ok": true,
-     "why": ""
-    },
-    {
-     "t": "Smoke gives out alpha, so the current rises.",
-     "ok": false,
-     "why": "Smoke isn't radioactive. It absorbs the alpha."
-    },
-    {
-     "t": "Smoke ionises the air, so the current rises.",
-     "ok": false,
-     "why": "Smoke doesn't ionise the air. It absorbs the alpha, so less air is ionised and the current falls."
-    },
-    {
-     "t": "Smoke slows the decay, so the current falls.",
-     "ok": false,
-     "why": "Smoke does not change the rate of decay. It absorbs the alpha."
-    }
-   ],
-   "feedback": "Smoke absorbs the alpha particles, so less air is ionised, the current falls, and the alarm sounds.",
-   "key_terms": [
-    "smoke detector",
-    "alpha"
    ],
    "use": [
     "check",
@@ -14830,6 +14657,86 @@
    "source": "original"
   },
   {
+   "id": "S56-51",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Technetium-99m is a gamma tracer with a half-life of 6 hours. It is injected into a patient at 09:00. What fraction of its activity is left at 21:00?",
+   "options": [
+    {
+     "t": "A quarter",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "A half",
+     "ok": false,
+     "why": "12 hours is two half-lives, not one: halve, then halve again."
+    },
+    {
+     "t": "An eighth",
+     "ok": false,
+     "why": "An eighth is left after three half-lives, 18 hours. From 09:00 to 21:00 is 12 hours, two half-lives."
+    },
+    {
+     "t": "None of it",
+     "ok": false,
+     "why": "Each half-life halves what is left, so some is always left. After two half-lives a quarter remains."
+    }
+   ],
+   "feedback": "From 09:00 to 21:00 is 12 hours, which is 2 half-lives of 6 hours. 1 → 1/2 → 1/4, so a quarter of the activity is left.",
+   "key_terms": [
+    "tracer",
+    "half-life"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-52",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "mcq",
+   "level": 2,
+   "stem": "Plastic syringes are sealed in packs, then sterilised with gamma rays instead of being boiled. Why is gamma a good choice?",
+   "options": [
+    {
+     "t": "It gets through the sealed pack without heating it",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "It makes the syringes radioactive, so bacteria can't grow",
+     "ok": false,
+     "why": "Gamma kills the bacteria. The syringes never become radioactive."
+    },
+    {
+     "t": "It is weakly penetrating, so it only reaches the surface",
+     "ok": false,
+     "why": "Gamma is the most penetrating. That is why it gets through the sealed pack."
+    },
+    {
+     "t": "It is strongly ionising, so it is safe to handle",
+     "ok": false,
+     "why": "Gamma is weakly ionising, and it is harmful: the source is used behind thick shielding."
+    }
+   ],
+   "feedback": "Gamma passes through the sealed pack and kills the bacteria without heating, so plastic that could soften or melt if boiled can be sterilised.",
+   "key_terms": [
+    "sterilising",
+    "gamma"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
    "id": "S56-61",
    "star": "S56",
    "spec": "P7.14",
@@ -15100,10 +15007,7 @@
    "source": "original",
    "kind": "Put in order",
    "not_with": [
-    "S56-02",
-    "S56-18",
-    "S56-21",
-    "S56-22"
+    "S56-02"
    ]
   },
   {
@@ -15319,6 +15223,129 @@
    "key_terms": [
     "radiotherapy",
     "uses of radioactivity"
+   ],
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "S56-89",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "typed",
+   "level": 2,
+   "stem": "A doctor injects a small amount of a gamma source into a patient, then uses a detector outside the body to follow where it goes. What is this kind of source called?",
+   "answer_hint": "One or two words",
+   "accept": [
+    "tracer",
+    "a tracer",
+    "medical tracer",
+    "radioactive tracer",
+    "a radioactive tracer",
+    "a medical tracer",
+    "tracers",
+    "radiotracer",
+    "gamma tracer",
+    "tracer source",
+    "a tracer source",
+    "radioactive tracer source",
+    "radio tracer",
+    "radioactive tracers",
+    "tracer isotope"
+   ],
+   "reject": [
+    "isotope",
+    "radioisotope",
+    "contrast",
+    "dye",
+    "x ray",
+    "scan",
+    "probe",
+    "marker"
+   ],
+   "tests": {
+    "right": [
+     "Tracer",
+     "a medical tracer",
+     "radioactive tracer",
+     "tracer.",
+     "trcer"
+    ],
+    "wrong": [
+     "isotope",
+     "x-ray",
+     "dye",
+     "scan"
+    ]
+   },
+   "feedback": "A radioactive tracer is followed from outside the body by the gamma rays it gives out.",
+   "key_terms": [
+    "tracer"
+   ],
+   "reject_why": {
+    "isotope": "It is an isotope, but the name for its job is a tracer.",
+    "radioisotope": "It is a radioisotope, but the name for its job is a tracer.",
+    "dye": "A dye is seen by eye or light. This source is followed by its gamma rays: a tracer.",
+    "x ray": "X-rays come from a machine outside the body. A source inside the body is a tracer.",
+    "contrast": "A contrast agent shows up on an X-ray. A gamma source followed through the body is a tracer.",
+    "scan": "The scan is what the detector does. The source itself is called a tracer.",
+    "probe": "The detector could be called a probe. The source inside the body is a tracer.",
+    "marker": "Close, but the name examiners use is a tracer."
+   },
+   "use": [
+    "check",
+    "fix"
+   ],
+   "source": "original",
+   "not_with": [
+    "S56-01",
+    "S56-17",
+    "S56-19",
+    "S56-34",
+    "S56-37",
+    "S56-51",
+    "S56-61",
+    "S56-82",
+    "S56-85",
+    "S56-86",
+    "S56-88"
+   ]
+  },
+  {
+   "id": "S56-90",
+   "star": "S56",
+   "spec": "P7.14",
+   "type": "mcq",
+   "level": 2,
+   "stem": "In radiotherapy, a beam of gamma rays is aimed very carefully at a tumour. Why?",
+   "options": [
+    {
+     "t": "Gamma also damages healthy cells it passes through.",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "t": "Gamma only kills a tumour if it hits its centre.",
+     "ok": false,
+     "why": "Gamma damages any cells it passes through. Careful aiming keeps the dose to healthy cells low."
+    },
+    {
+     "t": "Gamma makes the cells it misses radioactive.",
+     "ok": false,
+     "why": "Irradiation never makes cells radioactive. The risk is damage to healthy cells."
+    },
+    {
+     "t": "Gamma is stopped by the skin if it is aimed badly.",
+     "ok": false,
+     "why": "Gamma is very penetrating, so skin does not stop it. It must be aimed because it damages healthy cells too."
+    }
+   ],
+   "feedback": "Gamma kills cancer cells, but it also damages healthy cells in its path, so the beam is aimed to give the tumour the highest dose while keeping the dose to healthy cells as low as possible.",
+   "key_terms": [
+    "radiotherapy",
+    "gamma"
    ],
    "use": [
     "check",
