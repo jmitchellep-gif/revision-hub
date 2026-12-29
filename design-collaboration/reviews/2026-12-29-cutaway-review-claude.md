@@ -84,7 +84,7 @@ This plan is to scale, on the approved outline. **It shows positions and sizes, 
 
 ## What to send, in two steps
 
-1. **A rough layout first.** Ship and booster side by side in simple shapes, in one picture, shown twice: once with all 15 parts as blueprint, and once half built (parts 1 to 8 of the lists above finished, the rest blueprint). Spend very little on it. Also show both at 30 px hull width. Show John and **stop**.
+1. **A rough layout first.** Ship and booster side by side in simple shapes, in one picture, shown twice: once with all 15 parts as blueprint, and once half built (any 8 parts finished, the rest blueprint). Spend very little on it. Also show both at 30 px hull width. Show John and **stop**.
 2. **Only when John says yes:** the finished layers, so that our code can switch each part on.
 
 | Layer, bottom to top | Ship files | Booster files |
