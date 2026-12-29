@@ -403,13 +403,15 @@ Done very well, so a good one to start on. Massive stars come up 6 times.
 
 All 32 questions are now written. Question 6.2 is the finished example, and the other 31 are in the topic files. Fresh markers (other Claudes, not shown our marks) marked all 93 new answers from the mark schemes. They agreed with every total and all 702 decisions. Eight answers were then made clearer and marked blind again, with the same result.
 
-These five are the closest calls, so please look at them first:
+These were the five closest calls. They were checked against the original schemes again on 29 Dec, and all five stand. The marking is final.
 
-- **2.2 B, 3 out of 4.** "The voltage across the resistor goes up" is refused, because **fixed resistor** is in bold. The student does call the other one "the LDR".
+- **2.2 B, 3 out of 4.** "The voltage across the resistor goes up" is refused. An LDR is a resistor too, so it doesn't say which one. "The fixed resistor" or "R" would score.
 - **4.4 C, 2 out of 6.** Measuring the starting temperature scores, because the scheme allows it in those words. The student only used one bottle.
 - **6.4 B, 4 out of 5.** "More efficient" is refused for "less energy wasted", because efficient is in the question.
 - **7.3 B, 2 out of 4.** "A neutron hits a nucleus" is refused, because the scheme says absorbed.
-- **8.4 B, 3 out of 5.** Ending with a white dwarf loses the last two marks. We didn't take off another one for the sequence.
+- **8.4 B, 3 out of 5.** Ending with a white dwarf loses the last two marks. The three stages that score are in the right order, so there is nothing more to take off.
+
+Every point refused where the scheme has bold was checked again too, in the finished example as well. None was refused only for missing the exact word: each one leaves out the detail, or could mean something else.
 
 ## Questions left out
 

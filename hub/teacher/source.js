@@ -4,7 +4,7 @@
 var TeacherSource = (function () {
   'use strict';
   document.documentElement.className = 'dash'; document.body.className = 'p-home';      // Google may drop them from the tags
-  var HAVE = /*CLASSES*/null;      // doGet in Code.js can put the classes here, so that the page opens with them
+  var HAVE = window.COSMOS_CLASSES || null;      // doGet in Code.js can put the classes here, so that the page opens with them
   var ALL = null, ONE = {}, ASKED = {}, TICKED = {}, FB = null, DONE = false, GROUPS = [], WAIT = 0, DRAW = null, OPEN = '', $ = function (q) { return document.querySelector(q); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function wait(n) { WAIT += n; document.documentElement.classList.toggle('t-wait', WAIT > 0); }
@@ -27,6 +27,22 @@ var TeacherSource = (function () {
   try { if (!location.hash && sessionStorage.getItem(KEY)) history.replaceState(null, '', sessionStorage.getItem(KEY)); } catch (e) {}
   function note() { if (!/^#site\//.test(location.hash)) try { sessionStorage.setItem(KEY, location.hash); } catch (e) {} }
   addEventListener('hashchange', function () { trouble(''); if (OPEN && location.hash !== '#site/' + encodeURIComponent(OPEN)) closeSite(); note(); save(); });
+
+  /* Cosmos updated since this tab was opened: one line and a Reload button, never by itself. Asked when they come back to the tab, once a minute at most. The student page has the same (Index.html). */
+  var LOOKED = 0;
+  function look() {
+    if (document.hidden || !ALL || !ALL.url || !window.COSMOS_VERSION || $('.t-new') || Date.now() - LOOKED < 60000) return; LOOKED = Date.now();
+    fetch(new URL('version.json', window.COSMOS_SITE || ALL.site), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+      if (!(v.hub > COSMOS_VERSION) || $('.t-new')) return;
+      var n = document.createElement('div'); n.className = 't-new'; n.setAttribute('role', 'status'); n.innerHTML = '<span>Cosmos has been updated</span><a target="_top" href="' + esc(ALL.url) + '">Reload</a>'; document.body.insertBefore(n, document.body.firstChild);
+      n.querySelector('a').onclick = function (e) {
+        var a = this, said = n.querySelector('span'), until = Date.now() + 4000, busy = function () { return saving || Object.keys(ticks).length; }; if (!busy()) return;
+        e.preventDefault(); if (said.textContent === 'Saving…') return; said.textContent = 'Saving…'; save();
+        (function on() { if (!busy()) return a.click(); if (Date.now() < until) return setTimeout(on, 200); said.textContent = 'Cosmos has been updated. Topics taught aren\'t saved yet.'; })();
+      };
+    }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', look); addEventListener('focus', look);
 
   /** Only the topics taught. */
   function some(s, taught) { var o = Object.assign({}, s, { cols: {} }); Object.keys(s.cols).forEach(function (k) { if (k.charAt(0) !== 't' || taught.indexOf(+k.slice(1)) >= 0) o.cols[k] = s.cols[k]; }); return o; }
@@ -91,7 +107,8 @@ var TeacherSource = (function () {
     var id = decodeURIComponent(location.hash.split('/')[1] || ''); if (OPEN === id) return; closeSite(); OPEN = id; message('Opening their website…');
     call('api_site', [id], function (html) {
       if (OPEN !== id || $('.t-site')) return; var f = document.createElement('iframe'); f.className = 't-site'; f.title = 'Their website';
-      f.srcdoc = html.replace('<head>', '<head><script>COSMOS_SITE = parent.COSMOS_SITE; COSMOS_CALL = parent.COSMOS_CALL; COSMOS_BACK = parent.COSMOS_BACK;<\/script>'); document.body.appendChild(f);
+      var at = /<head[^>]*>/i.exec(html) || /<!doctype[^>]*>/i.exec(html), n = at ? at.index + at[0].length : 0;
+      f.srcdoc = html.slice(0, n) + '<script>COSMOS_AS = ' + JSON.stringify(id).replace(/</g, '') + '; COSMOS_SITE = parent.COSMOS_SITE; COSMOS_CALL = parent.COSMOS_CALL; COSMOS_BACK = parent.COSMOS_BACK;<\/script>' + html.slice(n); document.body.appendChild(f);
     }, function (e) { if (OPEN === id) message(e, function () { OPEN = ''; site(); }); });
   }
   /** Back to the teacher view, with what was done there meanwhile. */

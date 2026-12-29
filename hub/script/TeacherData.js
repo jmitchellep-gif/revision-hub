@@ -188,7 +188,7 @@ if (typeof module !== 'undefined') module.exports = TeacherRules;
 var TeacherData = (function () {
   'use strict';
   var DAY = 86400000, R = TeacherRules, NEED = 10, OLD = 28;      // NEED: exam marks before there is an exam bar, as on the student dashboard
-  var QUIZ = { 'Star check': 1, 'Lab check': 1, 'Diagnostic test': 1 }, WORK = { 'Star check': 'Quiz', 'Lab check': 'Simulation quiz', 'Diagnostic test': 'Diagnostic test', 'Exam question': 'Exam question', 'Topic review': 'Test paper', 'Mixed practice': 'Mixed practice' };
+  var QUIZ = { 'Star check': 1, 'Lab check': 1, 'Diagnostic test': 1 }, WORK = { 'Star check': 'Quiz', 'Lab check': 'Simulation quiz', 'Diagnostic test': 'Diagnostic test', 'Exam question': 'Exam question', 'Topic review': 'Test paper', 'Mixed practice': 'Mixed practice', 'Long answer': 'Long answer practice' };
   function mean(v) { return v.length ? v.reduce(function (a, x) { return a + x; }, 0) / v.length : null; }
   /** Papers as the exam questions in them, as the student website counts them. */
   function apart(results) {
@@ -197,8 +197,9 @@ var TeacherData = (function () {
       else out.push(r);
     }); return out;
   }
-  /** Done with the notes open: the marks stay out of every percentage, bar, lost mark and "tried" (26 Dec), but it is still work, and a paper still on the lists. */
-  function open(r) { return r.notes === true || r.kind === 'Topic review' && /-notes (timed|untimed|paused)/.test(r.part || ''); }
+  /** Done with the notes open: the marks stay out of every percentage, bar, lost mark and "tried" (26 Dec), but it is still work, and a paper still on the lists.
+      The same goes for long-answer practice, which the student marks after seeing a perfect answer (29 Dec). */
+  function open(r) { return r.notes === true || r.kind === 'Long answer' || r.kind === 'Topic review' && /-notes (timed|untimed|paused)/.test(r.part || ''); }
   function grade(G, pct) { for (var i = 0; i < G.pct.length; i++) if (pct >= G.pct[i]) return G.grades[i]; return 'U'; }
   /** The student dashboard's three bars, each 0 to 100 or null: confidence, the latest quiz on each key idea, and every exam question mark. */
   function bars(rows, own, levels) {
@@ -244,10 +245,10 @@ var TeacherData = (function () {
 
   /** One student. full adds what the student's own page needs: each key idea, the bars and the latest work. each adds only the key ideas. */
   function student(s, taught, now, lists, full, each) {
-    var stars = lists.stars.filter(function (x) { return !x.route || x.route === s.route; }), res = apart(s.results.filter(function (r) { return !open(r); })), core = apart(s.core || []), G = lists.grades[s.route];
+    var stars = lists.stars.filter(function (x) { return !x.route || x.route === s.route; }), res = apart(s.results.filter(function (r) { return !open(r); })), core = apart((s.core || []).filter(function (r) { return !open(r); })), G = lists.grades[s.route];
     var o = R.student({ id: s.id, name: s.name, cls: s.cls, target: s.target, ratings: s.ratings, results: res.concat(core) }, stars, taught, now), seen = {};
     res.concat(core).forEach(function (r) { seen[r.star] = 1; });      // tried = any result, a teacher's exam included, as on the student's own dashboard
-    (s.lessons || []).concat(s.results.filter(open).map(function (r) { return r.t; })).forEach(function (t) {      // a finished lesson is work too, and so is a test with notes
+    (s.lessons || []).concat(s.results.concat(s.core || []).filter(open).map(function (r) { return r.t; })).forEach(function (t) {      // a finished lesson is work too, and so is a test with notes
       if (t > (o.last || 0)) o.last = t; [0, 1].forEach(function (i) { var end = now - i * 7 * DAY; if (t > end - 7 * DAY && t <= end) o.weeks[i] = true; });
     });
     o.quiet = !o.last || now - o.last >= 14 * DAY;

@@ -60,7 +60,7 @@ Then the blurt: the notes close, the student writes down what they remember (up 
 
 The first time, the student sees [how to read a mark scheme](how-to-read-a-mark-scheme.md) before this. After that, it is one tap away beside every mark scheme.
 
-Any six from these nine. The bold is Pearson's, and those words are needed. Words in brackets aren't.
+Any six from these nine. The bold is Pearson's: the answer must make those points clearly, and using the exact words is the safest way. Words in brackets aren't needed.
 
 1. it steps up or steps down the **voltage** (allow increases, decreases or changes)
 2. current in (primary) coil **produces** magnetic field

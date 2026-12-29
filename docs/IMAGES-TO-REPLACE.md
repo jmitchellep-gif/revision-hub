@@ -144,6 +144,8 @@ Objects: alone on a transparent background, side-on, lit evenly, in one shared s
 
 ### Story panels ("Beyond the spec")
 
+**Hidden from students since 29 Dec** until the pictures are drawn (`docs/labs-stories-saved.md`). Not needed for January.
+
 One comic style for the whole set (the pages already use comic lettering). 124 panels are empty. Panels are cropped to between 256 × 316 and 420 × 316, and the caption covers the top quarter, so make each **1,260 × 950** with the subject in the middle and quiet space at the top. Real people need a likeness checked by John. Panel 72 is the only picture already in the file.
 
 | Panel | Story | What it must show | What it must get right |
@@ -431,6 +433,20 @@ Everything is drawn in code as a stand-in. Same flat style as the other labs: cr
 | Measuring density | Ruler, balance, measuring cylinder, displacement can, stone: drawn in code | One set of apparatus, side view, with no readings or scales in the picture (scales stay in code so they are exact) |
 | Pressure | Box on foam, drawing pin and thumb, student on snow: drawn in code | Box in three positions; thumb and pin; one student, side view, with snowshoes, boots and heels as separate pieces |
 | Pressure in liquids and gases | Tank, pressure sensor, bottle with holes on a stand: drawn in code | Glass tank and sensor (the sensor turns); bottle on a stand; water jets stay in code |
+| Changes of state | Beaker, ice, heater, thermometer: drawn in code | Beaker, ice cubes, electric heater plate, each separate; the thermometer's liquid and scale stay in code |
+| Specific heat capacity | Metal block, heater, joulemeter: drawn in code | Blocks of aluminium, copper and iron, each with two holes; immersion heater; insulating jacket; joulemeter with an empty display |
+| Pressure in a gas | Gas box and gauge: drawn in code | Gas box with thick glass walls and a loose lid; pressure gauge with an empty dial and a separate needle |
+| Absolute zero | Sealed box of gas in a chamber, gauge: drawn in code | Sealed glass flask inside a chamber that heats and cools it (it goes down to −273 °C, so never a water bath); the same gauge on a pipe |
+| Molecular speed | Gas box and thermometer: drawn in code | The same gas box; the thermometer stays in code |
+| Gas laws | Gas syringe, sealed can, gauge: drawn in code | Gas syringe with its piston separate (it slides straight along the tube); sealed can; the same gauge |
+
+In all six, the page draws every molecule, reading, scale and graph. The brief for these is section 11 of `design-collaboration/briefs/2026-12-24-lab-pictures-chatgpt-brief.md`.
+
+The other six Matter simulations (changes of state, specific heat capacity, gas molecules and pressure, absolute zero, molecular speed, gas laws) also show stand-ins. What to draw is in section 11 of `design-collaboration/briefs/2026-12-24-lab-pictures-chatgpt-brief.md`.
+
+## Student notes (`mockups/student/img/`)
+
+`passenger-airbag.webp` and `passenger-no-airbag.webp` (momentum) show different moments of a crash. Redraw them as a matching pair: section 15 of the same brief.
 
 ## Magnetism Lab (`mockups/lightkeeper/sims/magnetism-lab.html`, 25 Dec 2026)
 

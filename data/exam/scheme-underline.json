@@ -1,0 +1,301 @@
+{
+ "_about": "Pearson's underlining (this exact word must be said), put back from the original schemes (29 Dec) as ++word++; fraction and root bars left out. Each pair: [line as it stands after scheme-emphasis.json, line with ++underline++]. Applied by tools/topic/gen_exam.py underline(). Never June 2026.",
+ "IG-PH-1P-1906-R-Q2ai": [
+  [
+   "reduce the kinetic energy of neutrons (1)",
+   "reduce the kinetic energy of ++neutrons++ (1)"
+  ],
+  [
+   "slow down neutrons",
+   "slow down ++neutrons++"
+  ]
+ ],
+ "IG-PH-1P-1906-R-Q2biii": [
+  [
+   "(because) nuclei need to be close enough to collide (1)",
+   "(because) ++nuclei++ need to be close enough to collide (1)"
+  ],
+  [
+   "(since) nuclei repel each other (1)",
+   "(since) ++nuclei++ repel each other (1)"
+  ]
+ ],
+ "IG-PH-1P-1906-Q9a": [
+  [
+   "moderator function: slows neutrons / absorbs KE of neutrons (1)",
+   "moderator function: slows ++neutrons++ / absorbs KE of ++neutrons++ (1)"
+  ]
+ ],
+ "IG-PH-1P-1906-Q9bii": [
+  [
+   "fission is the **splitting** of a nucleus (1)",
+   "fission is the **splitting** of a ++nucleus++ (1)"
+  ],
+  [
+   "fusion is the **joining** of two nuclei (1)",
+   "fusion is the **joining** of two ++nuclei++ (1)"
+  ]
+ ],
+ "IG-PH-1P-2001-Q6": [
+  [
+   "idea that energy is trapped",
+   "idea that ++energy++ is trapped"
+  ]
+ ],
+ "IG-PH-1P-2011-Q3b": [
+  [
+   "stars use fusion, reactor uses fission; both needed (1)",
+   "stars use ++fusion++, reactor uses ++fission++; both needed (1)"
+  ]
+ ],
+ "IG-PH-1P-2101-R-Q8b": [
+  [
+   "idea of an **induced** voltage (1)",
+   "idea of an **induced** ++voltage++ (1)"
+  ]
+ ],
+ "IG-PH-1P-2101-Q8c": [
+  [
+   "any two from: this temperature is absolute zero; pressure/speed/kinetic energy of gas particles would be 0 at this temperature; idea that it is impossible to have a temperature lower than this (2)",
+   "any two from: this temperature is ++absolute zero++; pressure/speed/kinetic energy of gas particles would be 0 at this temperature; idea that it is impossible to have a temperature lower than this (2)"
+  ]
+ ],
+ "IG-PH-1P-2206-R-Q8b": [
+  [
+   "a convection current is formed (1)",
+   "a convection ++current++ is formed (1)"
+  ]
+ ],
+ "IG-PH-1P-2206-Q1aiii": [
+  [
+   "another contradictory cross drawn",
+   "another ++contradictory++ cross drawn"
+  ]
+ ],
+ "IG-PH-1P-2206-Q11a": [
+  [
+   "height is independent variable (1)",
+   "height is ++independent variable++ (1)"
+  ],
+  [
+   "range is dependent variable (1)",
+   "range is ++dependent variable++ (1)"
+  ]
+ ],
+ "IG-PH-1P-2301-R-Q5a": [
+  [
+   "fission is the **splitting** of a nucleus; allow breaking down, dividing (1)",
+   "fission is the **splitting** of a ++nucleus++; allow breaking down, dividing (1)"
+  ],
+  [
+   "fusion is the **joining** of (two) nuclei; allow fusing, combining; reject 'atom' for 'nucleus' (1)",
+   "fusion is the **joining** of (two) ++nuclei++; allow fusing, combining; reject 'atom' for 'nucleus' (1)"
+  ]
+ ],
+ "IG-PH-1P-2311-Q12a": [
+  [
+   "MP4 transferred mechanically (clear second reference; allow due to marble's weight) (1)",
+   "MP4 transferred mechanically (clear second reference; allow due to marble's ++weight++) (1)"
+  ]
+ ],
+ "IG-PH-1P-2406-R-Q10a": [
+  [
+   "voltage is induced (accept p.d. or potential difference; ignore current is induced) (1)",
+   "voltage is ++induced++ (accept p.d. or potential difference; ignore current is induced) (1)"
+  ]
+ ],
+ "IG-PH-1P-2506-R-Q7bii": [
+  [
+   "reference to total internal reflection (accept TIR) (1)",
+   "reference to ++total internal reflection++ (accept TIR) (1)"
+  ]
+ ],
+ "IG-PH-1P-2506-Q2biv": [
+  [
+   "idea that evolution depends on mass (1)",
+   "idea that evolution depends on ++mass++ (1)"
+  ]
+ ],
+ "IG-PH-1P-2506-Q4a": [
+  [
+   "(kinetic/thermal/heat) energy (1)",
+   "(kinetic/thermal/heat) ++energy++ (1)"
+  ]
+ ],
+ "IG-PH-2P-2001-Q5biii": [
+  [
+   "all plotting correct to nearest half square (1)",
+   "++all++ plotting correct to nearest half square (1)"
+  ]
+ ],
+ "IG-PH-2P-2001-Q7ai": [
+  [
+   "238 = number of nucleons / number of protons and neutrons (1)",
+   "238 = number of nucleons / number of protons ++and++ neutrons (1)"
+  ]
+ ],
+ "IG-PH-2P-2101-R-Q2aii": [
+  [
+   "newton scales",
+   "++newton++ scales"
+  ]
+ ],
+ "IG-PH-2P-2101-Q2c": [
+  [
+   "neutrons absorbed by another nucleus (1)",
+   "neutrons absorbed by another ++nucleus++ (1)"
+  ]
+ ],
+ "IG-PH-2P-2111-Q4b": [
+  [
+   "fission is the **splitting** of a nucleus (1)",
+   "fission is the **splitting** of a ++nucleus++ (1)"
+  ],
+  [
+   "fusion is the **joining** of two nuclei (1)",
+   "fusion is the **joining** of two ++nuclei++ (1)"
+  ]
+ ],
+ "IG-PH-2P-2201-R-Q2aii": [
+  [
+   "same force as in (a)(i) AND opposite direction (1)",
+   "same force as in (a)(i) AND ++opposite++ direction (1)"
+  ]
+ ],
+ "IG-PH-2P-2206-R-Q3b": [
+  [
+   "(sulfur) particles experience a (resultant) force (to the right) (1)",
+   "(sulfur) particles experience a (resultant) ++force++ (to the right) (1)"
+  ]
+ ],
+ "IG-PH-2P-2301-Q4b": [
+  [
+   "measurement from floor to bottom of ball; accept range 6.1 to 6.3 cm (1)",
+   "measurement from floor to ++bottom++ of ball; accept range 6.1 to 6.3 cm (1)"
+  ]
+ ],
+ "IG-PH-2P-2406-R-Q2b": [
+  [
+   "control rods absorb neutron(s) (1)",
+   "control rods absorb ++neutron(s)++ (1)"
+  ],
+  [
+   "moderator reduces speed of neutron(s) (1)",
+   "moderator reduces speed of ++neutron(s)++ (1)"
+  ]
+ ],
+ "IG-PH-2P-2406-R-Q6bii": [
+  [
+   "any one of: power/luminosity of lamp; amount of background light; brightness of lamp; light intensity of lamp (1)",
+   "any one of: power/luminosity of lamp; amount of background light; brightness of lamp; light intensity ++of lamp++ (1)"
+  ]
+ ],
+ "IG-PH-2P-2506-R-Q1ai": [
+  [
+   "(causing) transfer of electrons (1)",
+   "(causing) transfer of ++electrons++ (1)"
+  ]
+ ],
+ "IG-PH-2P-2506-R-Q6b": [
+  [
+   "because Universe is expanding (1)",
+   "because ++Universe++ is expanding (1)"
+  ]
+ ],
+ "IG-PH-2P-2506-Q5ci": [
+  [
+   "must be opposite(ly) charged; 'opposite charges attract' scores both marks (1)",
+   "must be ++opposite(ly)++ charged; 'opposite charges attract' scores both marks (1)"
+  ]
+ ],
+ "IG-PH-1P-1906-Q9biii": [
+  [
+   "star / fusion reactor / hydrogen bomb / red giant / supernova (1)",
+   "star / ++fusion++ reactor / hydrogen bomb / red giant / supernova (1)"
+  ]
+ ],
+ "IG-PH-1P-1906-Q9biv": [
+  [
+   "nuclei repel each other (1)",
+   "++nuclei++ repel each other (1)"
+  ],
+  [
+   "nuclei cannot get close enough / don't have chance to undergo fusion (1)",
+   "++nuclei++ cannot get close enough / don't have chance to undergo fusion (1)"
+  ]
+ ],
+ "IG-PH-1P-1906-Q12b": [
+  [
+   "any four from: mention of energy being transferred mechanically at any stage (1)",
+   "any four from: mention of energy being transferred ++mechanically++ at any stage (1)"
+  ]
+ ],
+ "IG-PH-1P-2001-Q9ei": [
+  [
+   "all bar plotting correct to nearest half square (1)",
+   "++all++ bar plotting correct to nearest half square (1)"
+  ]
+ ],
+ "IG-PH-1P-2101-R-Q12cii": [
+  [
+   "all plotting correct to nearest half square (1)",
+   "++all++ plotting correct to nearest half square (1)"
+  ]
+ ],
+ "IG-PH-1P-2106-Q3aii": [
+  [
+   "nucleus/nuclei splitting (1)",
+   "++nucleus/nuclei++ splitting (1)"
+  ]
+ ],
+ "IG-PH-1P-2111-Q11bii": [
+  [
+   "use of voltage = current $\\times$ resistance (1)",
+   "++use++ of voltage = current $\\times$ resistance (1)"
+  ]
+ ],
+ "IG-PH-1P-2206-Q6b": [
+  [
+   "labelled air resistance / drag / air friction (dependent on arrow, but allow if arrow pointing to the left) (1)",
+   "labelled air resistance / drag / ++air++ friction (dependent on arrow, but allow if arrow pointing to the left) (1)"
+  ]
+ ],
+ "IG-PH-2P-1906-Q7b": [
+  [
+   "CMBR, MAX TWO from:",
+   "++CMBR++, MAX TWO from:"
+  ],
+  [
+   "Red shift of galaxies, MAX TWO from:",
+   "++Red shift of galaxies++, MAX TWO from:"
+  ]
+ ],
+ "IG-PH-2P-2201-R-Q7b": [
+  [
+   "curve drawn above original (1)",
+   "++curve++ drawn above original (1)"
+  ]
+ ],
+ "IG-PH-2P-2306-R-Q5bii": [
+  [
+   "any one from: energy also heating boiling tube (allow thermometer, support); energy is being transferred to / lost to / gained from surroundings (allow air); stearic acid may be impure (ignore human error) (1)",
+   "any one from: ++energy++ also heating boiling tube (allow thermometer, support); energy is being transferred to / lost to / gained from surroundings (allow air); stearic acid may be impure (ignore human error) (1)"
+  ]
+ ],
+ "IG-PH-2P-2406-R-Q1a": [
+  [
+   "y-axis: luminosity or absolute magnitude or power (1)",
+   "y-axis: luminosity or ++absolute++ magnitude or power (1)"
+  ],
+  [
+   "allow magnitude absolute",
+   "allow magnitude ++absolute++"
+  ]
+ ],
+ "IG-PH-2P-2406-R-Q4b": [
+  [
+   "reduces energy loss (to the surroundings) (1)",
+   "reduces ++energy++ loss (to the surroundings) (1)"
+  ]
+ ]
+}

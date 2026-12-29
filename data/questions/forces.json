@@ -391,7 +391,13 @@
     "which way it points",
     "which way it goes",
     "which way it moves",
-    "which way"
+    "which way",
+    "direction not just size",
+    "direction not only size",
+    "vectors have direction but scalars do not",
+    "vectors have direction but scalars dont",
+    "vectors have direction and scalars do not",
+    "a vector has direction but a scalar does not"
    ],
    "reject": [
     "size",
@@ -430,7 +436,13 @@
      "the way it points",
      "the way it acts",
      "heading",
-     "a heading"
+     "a heading",
+     "direction not just size",
+     "direction not only size",
+     "vectors have direction but scalars do not",
+     "vectors have direction but scalars dont",
+     "vectors have direction and scalars do not",
+     "a vector has direction but a scalar does not"
     ],
     "wrong": [
      "size",
@@ -1144,7 +1156,8 @@
     "magnetic field strength",
     "electric field strength",
     "velocity of a car",
-    "the acceleration of a car"
+    "the acceleration of a car",
+    "impulse"
    ],
    "reject": [
     "force",
@@ -1187,7 +1200,8 @@
      "velocity of a car",
      "velocity of a ball falling",
      "acceleration due to gravity",
-     "a car's velocity"
+     "a car's velocity",
+     "impulse"
     ],
     "wrong": [
      "weight",
@@ -1263,6 +1277,9 @@
     [
      "field",
      "strength"
+    ],
+    [
+     "impulse"
     ]
    ],
    "reject_words": [
@@ -1345,7 +1362,12 @@
     "pd",
     "p.d.",
     "electric charge",
-    "electrical charge"
+    "electrical charge",
+    "depth",
+    "width",
+    "radius",
+    "diameter",
+    "amplitude"
    ],
    "reject": [
     "mass",
@@ -1393,7 +1415,13 @@
      "the temperature of a room",
      "pd",
      "p.d.",
-     "electric charge"
+     "electric charge",
+     "the depth",
+     "depth",
+     "width",
+     "radius",
+     "diameter",
+     "amplitude"
     ],
     "wrong": [
      "mass",
@@ -1409,7 +1437,9 @@
      "speed to the north",
      "energy level",
      "energy levels",
-     "frictional force"
+     "frictional force",
+     "water resistance",
+     "fluid resistance"
     ]
    },
    "feedback": "Scalars have a size only: speed, distance, time, energy, temperature, power and others. Weight is a force, so it is a vector, even though mass is a scalar.",
@@ -1495,6 +1525,21 @@
     ],
     [
      "pressure"
+    ],
+    [
+     "depth"
+    ],
+    [
+     "width"
+    ],
+    [
+     "radius"
+    ],
+    [
+     "diameter"
+    ],
+    [
+     "amplitude"
     ]
    ],
    "reject_words": [
@@ -1518,7 +1563,9 @@
     "level",
     "levels",
     "not",
-    "mass"
+    "mass",
+    "water",
+    "fluid"
    ],
    "model": "speed",
    "use": [
@@ -3056,7 +3103,8 @@
     "towards the earths core",
     "in the direction of gravity",
     "down not up",
-    "downwards not upwards"
+    "downwards not upwards",
+    "to the earth"
    ],
    "reject": [
     "up",
@@ -3102,7 +3150,8 @@
      "down, not up",
      "downwards, not up",
      "down to the floor",
-     "the way gravity pulls"
+     "the way gravity pulls",
+     "to the earth"
     ],
     "wrong": [
      "parallel to the ground",
@@ -3116,7 +3165,10 @@
      "not down",
      "up and down",
      "away from the earth",
-     "horizontally"
+     "horizontally",
+     "in the opposite direction to gravity",
+     "against the direction of gravity",
+     "perpendicular to the ground"
     ]
    },
    "feedback": "Weight is the force due to gravity on the ball. It always acts downwards, towards the centre of the Earth, whichever way the ball is moving.",
@@ -3202,6 +3254,10 @@
     [
      "gravity",
      "pulls"
+    ],
+    [
+     "to",
+     "earth"
     ]
    ],
    "reject_words": [
@@ -3219,7 +3275,10 @@
     "parallel",
     "up",
     "upwards",
-    "upward"
+    "upward",
+    "opposite",
+    "against",
+    "perpendicular"
    ],
    "model": "downwards",
    "use": [
@@ -8870,7 +8929,13 @@
     "the distance is the same",
     "the distance is constant",
     "the distance is not changing",
-    "distance stays constant"
+    "distance stays constant",
+    "no change in distance",
+    "there is no change in distance",
+    "motionless",
+    "static",
+    "not in motion",
+    "it is not in motion"
    ],
    "reject": [
     "its speed is not zero",
@@ -8903,7 +8968,10 @@
     "hasnt stopped",
     "it hasnt stopped",
     "moving slowly",
-    "it is moving slowly"
+    "it is moving slowly",
+    "no change in speed",
+    "it has no change in speed",
+    "it is moving but its speed is not changing"
    ],
    "tests": {
     "right": [
@@ -8940,7 +9008,13 @@
      "it stayed still",
      "it stood still",
      "the speed is zero metres per second",
-     "it is stationary for 10 seconds"
+     "it is stationary for 10 seconds",
+     "no change in distance",
+     "there is no change in distance",
+     "motionless",
+     "static",
+     "not in motion",
+     "it is not in motion"
     ],
     "wrong": [
      "never stationary",
@@ -8963,7 +9037,12 @@
      "it covers the same distance per second",
      "the distance it moves each second is the same",
      "same distance each second",
-     "the distance is the same every second"
+     "the distance is the same every second",
+     "it has no acceleration, constant speed",
+     "zero acceleration, constant speed",
+     "no change in speed",
+     "it has no change in speed",
+     "it is moving but its speed is not changing"
     ]
    },
    "feedback": "A horizontal line means the distance isn't changing, so the object is stationary. On a velocity-time graph a horizontal line means constant speed: don't mix them up.",
@@ -9181,6 +9260,21 @@
      "isnt",
      "going",
      "anywhere"
+    ],
+    [
+     "no",
+     "change",
+     "distance"
+    ],
+    [
+     "motionless"
+    ],
+    [
+     "static"
+    ],
+    [
+     "not",
+     "motion"
     ]
    ],
    "reject_words": [
@@ -9195,7 +9289,9 @@
     "faster",
     "slower",
     "quickly",
-    "then"
+    "then",
+    "acceleration",
+    "but"
    ],
    "use": [
     "check",
@@ -9236,7 +9332,11 @@
     "speed up",
     "it gets quicker",
     "speed rises",
-    "getting quicker"
+    "getting quicker",
+    "the object's speed is going up",
+    "speed goes up",
+    "its speed goes up",
+    "its speed is going up"
    ],
    "reject": [
     "slowing down",
@@ -9283,7 +9383,11 @@
      "it gets quicker",
      "speed rises",
      "the speed is getting higher",
-     "it goes faster and faster"
+     "it goes faster and faster",
+     "the object's speed is going up",
+     "speed goes up",
+     "its speed goes up",
+     "its speed is going up"
     ],
     "wrong": [
      "the distance is increasing",
@@ -9389,6 +9493,16 @@
     ],
     [
      "quicker"
+    ],
+    [
+     "speed",
+     "going",
+     "up"
+    ],
+    [
+     "speed",
+     "goes",
+     "up"
     ]
    ],
    "reject_words": [
@@ -13501,7 +13615,12 @@
     "less",
     "getting less",
     "dropping",
-    "reduces"
+    "reduces",
+    "slowing down at a constant rate",
+    "it is slowing down at a constant rate",
+    "slows down at a constant rate",
+    "decelerating at a constant rate",
+    "it is decelerating at a constant rate"
    ],
    "reject": [
     "speeding up",
@@ -13544,7 +13663,12 @@
      "it is decreasing",
      "decelerating",
      "it's decelerating",
-     "decreasing by 2 m/s every second"
+     "decreasing by 2 m/s every second",
+     "slowing down at a constant rate",
+     "it is slowing down at a constant rate",
+     "slows down at a constant rate",
+     "decelerating at a constant rate",
+     "it is decelerating at a constant rate"
     ],
     "wrong": [
      "slowing down to zero immediately",
@@ -13565,7 +13689,8 @@
      "it is increasing",
      "accelerating",
      "negative",
-     "it stops"
+     "it stops",
+     "its acceleration is decreasing"
     ]
    },
    "feedback": "A negative acceleration on a car moving forwards means it is slowing down: its speed drops by 2 m/s every second.",
@@ -13666,7 +13791,8 @@
     "same",
     "backwards",
     "reverse",
-    "reversing"
+    "reversing",
+    "acceleration"
    ],
    "model": "It decreases at a constant rate",
    "use": [
@@ -13684,7 +13810,7 @@
    "stem": "A cyclist is speeding up with a constant acceleration of 3 m/s². What does this tell you?",
    "options": [
     {
-     "t": "Each second, her velocity goes up by 3 m/s.",
+     "t": "Each second, her velocity increases by 3 m/s.",
      "ok": true,
      "why": ""
     },
@@ -13694,7 +13820,7 @@
      "why": "An acceleration adds the same amount of velocity each second: 3 m/s more every second, not 3 times as much."
     },
     {
-     "t": "Each metre, her velocity goes up by 3 m/s.",
+     "t": "Each metre, her velocity increases by 3 m/s.",
      "ok": false,
      "why": "Acceleration is per second, not per metre: a = change in velocity ÷ time."
     },
@@ -14011,7 +14137,7 @@
    "lines": [
     "Its velocity changes by 3 m/s every second.",
     "The minus sign shows that the car is moving backwards.",
-    "So its speed backwards goes up by 3 m/s every second.",
+    "So its speed backwards increases by 3 m/s every second.",
     "So after 2 s it is reversing at 6 m/s."
    ],
    "wrong": 1,
@@ -14031,12 +14157,12 @@
      {
       "t": "It is still moving forwards: the minus sign means its acceleration is falling.",
       "ok": false,
-      "why": "The acceleration stays at −3 m/s². The minus sign means the velocity is going down: the car is slowing down."
+      "why": "The acceleration stays at −3 m/s². The minus sign means the velocity is decreasing: the car is slowing down."
      },
      {
       "t": "It is still moving forwards: the minus sign means the engine is switched off.",
       "ok": false,
-      "why": "Brakes, friction or a hill could all slow it. The minus sign only tells you its velocity is going down: it is slowing down."
+      "why": "Brakes, friction or a hill could all slow it. The minus sign only tells you its velocity is decreasing: it is slowing down."
      }
     ]
    },
@@ -15642,7 +15768,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The braking distance goes up with the speed squared.",
+      "t": "The braking distance increases with the speed squared.",
       "ok": true,
       "why": "",
       "sup": "160 m"
@@ -15979,7 +16105,7 @@
       {
        "t": "Speeding up at a constant rate",
        "ok": false,
-       "why": "The distance goes up by the same amount each second: that is a constant speed, not speeding up."
+       "why": "The distance increases by the same amount each second: that is a constant speed, not speeding up."
       },
       {
        "t": "Stationary",
@@ -15999,7 +16125,7 @@
       {
        "t": "Moving at a constant speed",
        "ok": false,
-       "why": "This is the common mix-up: here the velocity itself goes up steadily, so it is accelerating at a constant rate."
+       "why": "This is the common mix-up: here the velocity itself increases steadily, so it is accelerating at a constant rate."
       },
       {
        "t": "Stationary",
@@ -16771,7 +16897,8 @@
     "acceleration or deceleration",
     "acceleration in m/s²",
     "accleration",
-    "accelaration"
+    "accelaration",
+    "acceleration in metres per second squared"
    ],
    "reject": [
     "velocity",
@@ -16793,7 +16920,10 @@
     "acceleration divided by time",
     "rate of velocity",
     "constant acceleration",
-    "zero acceleration"
+    "zero acceleration",
+    "rate of change of acceleration",
+    "the rate of change of acceleration",
+    "change in acceleration"
    ],
    "tests": {
     "right": [
@@ -16815,7 +16945,8 @@
      "change in speed over time",
      "how fast the speed changes",
      "the change in speed per second",
-     "how quickly the velocity changes with time"
+     "how quickly the velocity changes with time",
+     "acceleration in metres per second squared"
     ],
     "wrong": [
      "constant acceleration",
@@ -16838,7 +16969,11 @@
      "rate of change of displacement",
      "change in distance per second",
      "how fast it goes",
-     "terminal acceleration"
+     "terminal acceleration",
+     "change in velocity multiplied by time",
+     "rate of change of acceleration",
+     "the rate of change of acceleration",
+     "change in acceleration"
     ]
    },
    "feedback": "The gradient is the acceleration: change in velocity ÷ time. Above the time axis, a steeper line means a greater acceleration and a line sloping down means slowing down.",
@@ -16946,7 +17081,8 @@
     "terminal",
     "constant",
     "zero",
-    "squared"
+    "multiplied",
+    "times"
    ],
    "use": [
     "check",
@@ -17585,7 +17721,7 @@
      "cause": "knowledge"
     }
    ],
-   "feedback": "The gradient of a velocity-time graph is the acceleration. 3 m/s² means the velocity goes up by 3 m/s in every second.",
+   "feedback": "The gradient of a velocity-time graph is the acceleration. 3 m/s² means the velocity increases by 3 m/s in every second.",
    "key_terms": [
     "gradient",
     "acceleration",
@@ -17758,7 +17894,8 @@
     "distance gone",
     "the distance",
     "distance travelled in m",
-    "distance it travels"
+    "distance it travels",
+    "change in displacement"
    ],
    "reject": [
     "acceleration",
@@ -17773,7 +17910,9 @@
     "the velocity",
     "force",
     "momentum",
-    "distance per second"
+    "distance per second",
+    "distance over time",
+    "change in distance over time"
    ],
    "tests": {
     "right": [
@@ -17787,7 +17926,8 @@
      "total distance travelled",
      "the distance moved by the object",
      "distance gone",
-     "distance travelled (m)"
+     "distance travelled (m)",
+     "change in displacement"
     ],
     "wrong": [
      "distance divided by time",
@@ -17801,7 +17941,9 @@
      "the acceleration",
      "average speed",
      "not distance",
-     "distance per second"
+     "distance per second",
+     "distance over time",
+     "change in distance over time"
     ]
    },
    "feedback": "The area under a velocity-time graph is the distance travelled. Split it into rectangles and triangles; the gradient gives the acceleration.",
@@ -17849,7 +17991,8 @@
     "gradient",
     "divided",
     "squared",
-    "change"
+    "change",
+    "over"
    ],
    "model": "distance travelled",
    "use": [
@@ -19255,7 +19398,11 @@
      "the object's shape",
      "it changes shape",
      "change its size",
-     "change its volume and shape"
+     "change its volume and shape",
+     "stretching it",
+     "squashing",
+     "bending it",
+     "compression"
     ],
     "wrong": [
      "mass",
@@ -19337,6 +19484,42 @@
     ],
     [
      "dimensions"
+    ],
+    [
+     "stretching"
+    ],
+    [
+     "stretches"
+    ],
+    [
+     "squashing"
+    ],
+    [
+     "squashes"
+    ],
+    [
+     "bending"
+    ],
+    [
+     "bends"
+    ],
+    [
+     "twisting"
+    ],
+    [
+     "twists"
+    ],
+    [
+     "compressing"
+    ],
+    [
+     "compresses"
+    ],
+    [
+     "compression"
+    ],
+    [
+     "deforming"
     ]
    ],
    "reject_words": [
@@ -20614,7 +20797,10 @@
     "air resistance",
     "friction",
     "push",
-    "propulsion"
+    "propulsion",
+    "up thrust",
+    "the up thrust",
+    "up thrust force"
    ],
    "tests": {
     "right": [
@@ -20639,7 +20825,9 @@
      "drag",
      "up thrust",
      "not thrust",
-     "reaction force"
+     "reaction force",
+     "the up thrust",
+     "up thrust force"
     ]
    },
    "feedback": "Engines, propellers and jets produce a driving force called thrust. Upthrust is something different: the upward push of a liquid or gas.",
@@ -20723,7 +20911,11 @@
      "air drag",
      "wind resistance",
      "friction",
-     "air friction"
+     "air friction",
+     "air resistance force",
+     "the drag",
+     "force of air resistance",
+     "friction with the air"
     ],
     "wrong": [
      "upthrust",
@@ -20731,7 +20923,8 @@
      "gravity",
      "thrust",
      "lift",
-     "air pressure"
+     "air pressure",
+     "not air resistance"
     ]
    },
    "feedback": "The air pushes back on anything moving through it: air resistance, also called drag. It is a type of friction and acts against the motion.",
@@ -20759,7 +20952,31 @@
     "check",
     "fix"
    ],
-   "source": "original"
+   "source": "original",
+   "accept_if": [
+    [
+     "air",
+     "resistance"
+    ],
+    [
+     "wind",
+     "resistance"
+    ],
+    [
+     "drag"
+    ],
+    [
+     "air",
+     "friction"
+    ]
+   ],
+   "reject_words": [
+    "not",
+    "upthrust",
+    "thrust",
+    "weight",
+    "lift"
+   ]
   },
   {
    "id": "S6-29",
@@ -24182,7 +24399,14 @@
     "no net force since the velocity doesnt change",
     "no net force since its speed isnt changing",
     "no net force since the car is not accelerating",
-    "no net force since the car isnt accelerating"
+    "no net force since the car isnt accelerating",
+    "no resultant force acts on it",
+    "there isnt a resultant force",
+    "there is not a resultant force",
+    "zero because the forwards and backwards forces are equal",
+    "zero because the forward and backward forces are equal",
+    "the forwards and backwards forces are equal",
+    "the forward and backward forces are equal"
    ],
    "reject": [
     "forwards",
@@ -24248,7 +24472,14 @@
      "equal and opposite forces",
      "0 because the car isn't accelerating",
      "zero since its velocity doesn't change",
-     "zero because there is no acceleration"
+     "zero because there is no acceleration",
+     "no resultant force acts on it",
+     "there isnt a resultant force",
+     "there is not a resultant force",
+     "zero because the forwards and backwards forces are equal",
+     "zero because the forward and backward forces are equal",
+     "the forwards and backwards forces are equal",
+     "the forward and backward forces are equal"
     ],
     "wrong": [
      "greater than zero",
@@ -24275,7 +24506,8 @@
      "the forces are not equal",
      "it is never zero",
      "it doesnt balance",
-     "equal to the driving force"
+     "equal to the driving force",
+     "zero because no forces act on it"
     ]
    },
    "feedback": "Constant speed in a straight line means the forces are balanced: the resultant force is zero.",
@@ -25016,7 +25248,9 @@
      "against its velocity",
      "opposite to the way the car is going",
      "backwards because it is slowing down",
-     "against the way it moves"
+     "against the way it moves",
+     "opposite to its movement",
+     "against its movement"
     ],
     "wrong": [
      "forwards",
@@ -25171,6 +25405,14 @@
     [
      "opposite",
      "moves"
+    ],
+    [
+     "opposite",
+     "movement"
+    ],
+    [
+     "against",
+     "movement"
     ]
    ],
    "reject_words": [
@@ -28977,7 +29219,10 @@
     "triple",
     "it is 3 times bigger",
     "it increases three times",
-    "it goes up 3 times"
+    "it goes up 3 times",
+    "x 3",
+    "× 3",
+    "it is x 3"
    ],
    "reject": [
     "it decreases",
@@ -29019,7 +29264,10 @@
      "it increases threefold",
      "multiply by 3",
      "multiply by three",
-     "it is multiplied by three"
+     "it is multiplied by three",
+     "x 3",
+     "× 3",
+     "it is x 3"
     ],
     "wrong": [
      "it decreases",
@@ -29031,7 +29279,11 @@
      "it does not triple",
      "it is divided by 3",
      "one third as big",
-     "it increases by 3"
+     "it increases by 3",
+     "3 times slower",
+     "reduces by a factor of 3",
+     "decreased 3 times",
+     "3 times lower"
     ]
    },
    "feedback": "F = m × a. With the same mass, the acceleration is proportional to the resultant force: three times the force gives three times the acceleration.",
@@ -29128,7 +29380,17 @@
     "same",
     "half",
     "halves",
-    "doubles"
+    "doubles",
+    "slower",
+    "slow",
+    "lower",
+    "reduces",
+    "reduced",
+    "decreased",
+    "decreasing",
+    "divide",
+    "doesnt",
+    "isnt"
    ],
    "model": "It triples",
    "use": [
@@ -31517,7 +31779,9 @@
      "mass",
      "gravitational strength",
      "gravity strength",
-     "strength of gravity"
+     "strength of gravity",
+     "magnetic field strength",
+     "electric field strength"
     ]
    },
    "feedback": "g is the gravitational field strength: the force due to gravity on each kilogram, in N/kg. Examiners don't accept 'gravity' for g.",
@@ -31557,7 +31821,10 @@
     "pull",
     "energy",
     "acceleration",
-    "not"
+    "not",
+    "magnetic",
+    "electric",
+    "electrostatic"
    ],
    "use": [
     "check",
@@ -33279,7 +33546,7 @@
     {
      "t": "12.5 N/kg",
      "ok": false,
-     "why": "Don't add. Her mass is the same, so W = m × g goes up by the same factor as g.",
+     "why": "Don't add. Her mass is the same, so W = m × g increases by the same factor as g.",
      "cause": "application"
     },
     {
@@ -36172,9 +36439,6 @@
     "fix",
     "practice"
    ],
-   "carried": [
-    3
-   ],
    "source": "original"
   },
   {
@@ -38648,7 +38912,11 @@
     "loaded car",
     "towing a trailer",
     "more kinetic energy",
-    "fully loaded"
+    "fully loaded",
+    "there is less friction between the tyres and the road surface",
+    "decreased friction",
+    "friction decreases",
+    "decreased grip"
    ],
    "reject": [
     "speed",
@@ -38681,7 +38949,17 @@
     "bad weather",
     "drunk driver",
     "tired driver",
-    "more friction"
+    "more friction",
+    "no ice on the road",
+    "no rain",
+    "faster braking",
+    "heavy braking",
+    "less speed",
+    "less weight",
+    "less load",
+    "less worn tyres",
+    "less worn brakes",
+    "less worn"
    ],
    "tests": {
     "right": [
@@ -38738,7 +39016,14 @@
      "towing a trailer",
      "the car is fully loaded",
      "more kinetic energy",
-     "higher speed of the car"
+     "higher speed of the car",
+     "the car is going faster",
+     "a heavy load in the boot",
+     "less friction between the tyres and the road surface",
+     "there is less friction between the tyres and the road surface",
+     "decreased friction",
+     "friction decreases",
+     "decreased grip"
     ],
     "wrong": [
      "less worn tyres",
@@ -38765,7 +39050,16 @@
      "lower velocity",
      "unloaded car",
      "new tyres",
-     "higher tyre pressure"
+     "higher tyre pressure",
+     "no ice on the road",
+     "no rain",
+     "faster braking",
+     "heavy braking",
+     "less mass",
+     "less speed",
+     "less load",
+     "less worn brakes",
+     "less worn"
     ]
    },
    "feedback": "Braking distance increases with a higher speed, a bigger mass, a wet or icy road, and worn tyres or brakes. Examiners want the direction: 'a larger mass', not just 'mass'.",
@@ -38811,12 +39105,6 @@
     "S11-13"
    ],
    "accept_if": [
-    [
-     "fast"
-    ],
-    [
-     "faster"
-    ],
     [
      "higher",
      "speed"
@@ -38867,9 +39155,6 @@
     [
      "more",
      "passengers"
-    ],
-    [
-     "heavy"
     ],
     [
      "wet"
@@ -39068,10 +39353,81 @@
     [
      "greater",
      "kinetic"
+    ],
+    [
+     "faster",
+     "car"
+    ],
+    [
+     "car",
+     "faster"
+    ],
+    [
+     "driving",
+     "faster"
+    ],
+    [
+     "going",
+     "faster"
+    ],
+    [
+     "travelling",
+     "faster"
+    ],
+    [
+     "faster",
+     "speed"
+    ],
+    [
+     "heavy",
+     "load"
+    ],
+    [
+     "heavy",
+     "car"
+    ],
+    [
+     "heavy",
+     "vehicle"
+    ],
+    [
+     "decreased",
+     "friction"
+    ],
+    [
+     "decreases",
+     "friction"
+    ],
+    [
+     "decrease",
+     "friction"
+    ],
+    [
+     "reduces",
+     "friction"
+    ],
+    [
+     "friction",
+     "decreases"
+    ],
+    [
+     "decreased",
+     "grip"
+    ],
+    [
+     "decreases",
+     "grip"
+    ],
+    [
+     "reduces",
+     "grip"
+    ],
+    [
+     "less",
+     "grip"
     ]
    ],
    "reject_words": [
-    "less",
     "removing",
     "remove",
     "removed",
@@ -39093,7 +39449,9 @@
     "reaction",
     "sleepy",
     "asleep",
-    "unloaded"
+    "unloaded",
+    "no",
+    "braking"
    ],
    "use": [
     "check",
@@ -41416,7 +41774,7 @@
      {
       "t": "A curve not through the origin",
       "ok": false,
-      "why": "The length goes up by the same amount for each newton, so the line is straight."
+      "why": "The length increases by the same amount for each newton, so the line is straight."
      },
      {
       "t": "A curve through the origin",
@@ -42680,7 +43038,7 @@
     {
      "t": "It more than doubles.",
      "ok": false,
-     "why": "Only the extension doubles; the original length doesn't grow. So the length goes up by less than double."
+     "why": "Only the extension doubles; the original length doesn't grow. So the length increases, but to less than double its value before."
     },
     {
      "t": "It stays the same as before.",
@@ -42688,7 +43046,7 @@
      "why": "A bigger force stretches the spring more, so its length increases."
     }
    ],
-   "feedback": "Hooke's law is about extension. Length is the original length plus the extension, so when the extension doubles the length goes up by less than double.",
+   "feedback": "Hooke's law is about extension. Length is the original length plus the extension, so when the extension doubles the length increases, but to less than double its value before.",
    "key_terms": [
     "Hooke's law",
     "extension",
@@ -44659,7 +45017,10 @@
     "they are not going in the same direction",
     "they are not going in the same directions",
     "they do not move in the same direction",
-    "they are not moving the same way"
+    "they are not moving the same way",
+    "momentum has both size and direction",
+    "same speeds but opposite directions",
+    "equal masses and speeds but different directions"
    ],
    "reject": [
     "momentum is a scalar",
@@ -44732,7 +45093,10 @@
      "a vector",
      "its a vector quantity",
      "the same speed but opposite directions",
-     "they don't travel in the same direction"
+     "they don't travel in the same direction",
+     "momentum has both size and direction",
+     "same speeds but opposite directions",
+     "equal masses and speeds but different directions"
     ],
     "wrong": [
      "both have negative momentum",
@@ -47622,7 +47986,11 @@
     "it is absorbed",
     "absorbed",
     "it halves",
-    "halves"
+    "halves",
+    "bigger force as less time",
+    "a bigger force as less time",
+    "bigger force because less time",
+    "more force as less time"
    ],
    "tests": {
     "right": [
@@ -47649,7 +48017,8 @@
      "it is not as big",
      "not as large",
      "it's not as big",
-     "not as much"
+     "not as much",
+     "decreases as the time increases"
     ],
     "wrong": [
      "decreases to zero",
@@ -47667,7 +48036,11 @@
      "it remains the same",
      "larger",
      "greater",
-     "increase"
+     "increase",
+     "bigger force as less time",
+     "a bigger force as less time",
+     "bigger force because less time",
+     "more force as less time"
     ]
    },
    "feedback": "F = change in momentum ÷ time. The change in momentum is the same, so a longer time means a smaller force on the head.",
@@ -50771,7 +51144,7 @@
      "xA": "5"
     }
    ],
-   "feedback": "First the change in momentum.\nF = (mv − mu) ÷ t\n{Fs} = (mv − mu) ÷ {ts_}\nmv − mu = {Fs} × {ts_}\nmv − mu = {dp} kg m/s\nThe change in momentum is the mass × the change in velocity. The braking force slows it down, so this is a fall in speed.\n{dp} = {ms} × fall in speed\nFall in speed = {dp} ÷ {ms}\nFall in speed = {dv} m/s\nFinal speed = {u} − {dv}\nFinal speed = {xA} m/s",
+   "feedback": "First the change in momentum. The braking force slows it down, so the momentum decreases: use the size of the change.\nForce = size of the change in momentum ÷ time\n{Fs} = size of the change in momentum ÷ {ts_}\nSize of the change in momentum = {Fs} × {ts_}\nSize of the change in momentum = {dp} kg m/s\nThe change in momentum is the mass × the change in velocity, and here that is a fall in speed.\n{dp} = {ms} × fall in speed\nFall in speed = {dp} ÷ {ms}\nFall in speed = {dv} m/s\nFinal speed = {u} − {dv}\nFinal speed = {xA} m/s",
    "key_terms": [
     "change in momentum",
     "force",
@@ -51133,13 +51506,13 @@
      "cause": "knowledge"
     },
     {
-     "t": "It goes up steadily",
+     "t": "It increases steadily",
      "ok": false,
      "why": "Momentum changes only when there is a resultant force, and here there is none.",
      "cause": "knowledge"
     },
     {
-     "t": "It goes down steadily",
+     "t": "It decreases steadily",
      "ok": false,
      "why": "Momentum changes only when there is a resultant force, and here there is none.",
      "cause": "knowledge"
@@ -52977,7 +53350,9 @@
      "equal in size but in the other direction",
      "same size, reverse direction",
      "the same size but the other way",
-     "equal in size, reversed in direction"
+     "equal in size, reversed in direction",
+     "the same force in the opposite direction",
+     "the same amount of force but opposite"
     ],
     "wrong": [
      "equal",
@@ -53088,6 +53463,16 @@
      "same",
      "size",
      "reversed"
+    ],
+    [
+     "same",
+     "force",
+     "opposite"
+    ],
+    [
+     "same",
+     "amount",
+     "opposite"
     ]
    ],
    "reject_words": [
@@ -53405,7 +53790,9 @@
     "right angles",
     "at right angles",
     "right angle",
-    "at a right angle"
+    "at a right angle",
+    "towards the alpha",
+    "towards the gold nucleus"
    ],
    "tests": {
     "right": [
@@ -53426,7 +53813,9 @@
      "right not left",
      "away from alpha",
      "away from the alpha",
-     "right, away from alpha"
+     "right, away from alpha",
+     "it pushes it towards the right",
+     "towards the right side"
     ],
     "wrong": [
      "left",
@@ -53442,7 +53831,10 @@
      "at right angles",
      "right angle",
      "upwards at a right angle",
-     "towards alpha"
+     "towards alpha",
+     "towards the alpha",
+     "towards the nucleus",
+     "towards the gold nucleus"
     ]
    },
    "feedback": "Third-law forces are equal in size and opposite in direction. The nucleus pushes the alpha particle to the left, so the alpha particle pushes the nucleus to the right.",
@@ -53500,7 +53892,6 @@
     "left",
     "not",
     "doesnt",
-    "towards",
     "angle",
     "angles",
     "up",
@@ -55729,7 +56120,9 @@
     "centre of gravity (centre of mass)",
     "centre of mass or centre of gravity",
     "gravitational centre",
-    "centre of gravity of the object"
+    "centre of gravity of the object",
+    "com",
+    "c of m"
    ],
    "reject": [
     "centre",
@@ -55765,7 +56158,9 @@
      "centre of gravity (CoG)",
      "its centre of gravity",
      "the object's centre of gravity",
-     "centre of gravity or centre of mass"
+     "centre of gravity or centre of mass",
+     "com",
+     "c of m"
     ],
     "wrong": [
      "centre of gravity is always the geometric centre",

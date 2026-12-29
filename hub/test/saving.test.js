@@ -30,6 +30,10 @@ const { chromium } = require('playwright'), assert = require('assert'), { outer,
   }
   r = await step('skill', () => add('skills', 'S2.6', 'Skill test', { part: '8.3' })); assert.equal(r.length, 1); ok('topic reviews, Star checks, labs and core skills each save one row, with or without an id');
 
+  const long = () => add('skills', 'K12', 'Long answer', { got: 5, of: 6, auto: false, part: 'IG-PH-2P-2311-Q4b', who: 'hub' }), can = on => f().evaluate(x => { const m = JSON.parse(sessionStorage.getItem('hub:meta')); m.student.long = x; sessionStorage.setItem('hub:meta', JSON.stringify(m)); }, on);
+  r = await step('long-answer practice', long); assert.deepEqual(r.map(x => [x.what, x.star, x.got, x.of]), [['Long answer', 'K12', 5, 6]]);
+  await can(false); r = await step('the same with an older script', long); assert.equal(r.length, 0); assert.equal((await saved()).refused, 0); await can(true); ok('long-answer practice saves one row, and an older script is not asked to keep it');
+
   // finished lessons
   r = await step('lesson finished', () => f().evaluate(() => localStorage.setItem('lk-learned', JSON.stringify([{ id: 'lesson-0001', star: 'S55', t: Date.now() }])))); assert.deepEqual(r.map(x => [x.what, x.star]), [['Lesson', 'S55']]);
   await visit(p, S + 'hub/start.html'); await W(2500); assert.deepEqual(JSON.parse(await f().evaluate(() => localStorage.getItem('lk-learned'))).map(x => x.star), ['S55']); ok('a finished lesson is saved and comes back');

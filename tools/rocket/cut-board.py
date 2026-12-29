@@ -1,0 +1,65 @@
+"""Cut the rocket's large view out of ChatGPT's review board (29 Dec), as STAND-INS for the preview only (rocket.html?big=1).
+John has not approved the board (engines don't attach): replace these files with the corrected layers when they come.
+Board: design-collaboration/briefs/2026-12-24-demo-ship-pictures-chatgpt/starship-v4-cutaway-full-built-review-chatgpt.png
+Left half = every part as blueprint, right half = every part built, 1330 px to the right, same places.
+Writes mockups/lightkeeper/img/rocket/big/: ship-parts, booster-parts (the finished parts, no steel skin),
+
+Run: python3 tools/rocket/cut-board.py  (from the repo root)"""
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+R = 'design-collaboration/briefs/'
+B = np.asarray(Image.open(R + '2026-12-24-demo-ship-pictures-chatgpt/starship-v4-cutaway-full-built-review-chatgpt.png').convert('RGB')).astype(float)
+OUT = 'mockups/lightkeeper/img/rocket/big/'
+TMP = '/tmp/rocket-cut/'  # the plain cut-outs, only used to make the files below
+DX = 1330
+BGS = [np.array(c, float) for c in [(55, 63, 72), (57, 66, 76)]]
+SHIP = (128, 325, 556, 2040)
+BOOST = (655, 200, 1142, 2168)
+def clear(a, blank=()):
+    d = np.min([np.abs(a - c).sum(2) for c in BGS], 0)
+    al = np.clip((d - 5) / 12, 0, 1)
+    for x0, y0, x1, y1 in blank: al[y0:y1, x0:x1] = 0
+    return np.dstack([a, al * 255]).astype(np.uint8)
+def cut(box, dx, blank=()):
+    x0, y0, x1, y1 = box
+    a = B[y0:y1, x0 + dx:x1 + dx]
+    return clear(a, [(bx0 - x0, by0 - y0, bx1 - x0, by1 - y0) for bx0, by0, bx1, by1 in blank])
+# the "30 px hull test" thumbnails and their words sit beside each stage: keep them out
+SHIP_BLANK = [(541, 1520, 556, 2040)]
+BOOST_BLANK = [(655, 1500, 760, 2168)]
+import os; os.makedirs(OUT, exist_ok=True); os.makedirs(TMP, exist_ok=True)
+for name, box, bl in [('ship', SHIP, SHIP_BLANK), ('booster', BOOST, BOOST_BLANK)]:
+    for k, dx in [('plan', 0), ('built', DX)]:
+        Image.fromarray(cut(box, dx, bl), 'RGBA').save(TMP + f'{name}-{k}.webp', quality=90, method=6)
+        print(name, k, box[2] - box[0], box[3] - box[1])
+# (the booster fuel shapes are drawn in rocket-big.js since 29 Dec, from the corrected tank layout)
+# the approved outside pictures (25 Dec): trimmed to the rocket, background made clear
+for name, f in [('ship', 'cutaway-base-ship.png'), ('booster', 'cutaway-base-booster.png')]:
+    a = np.asarray(Image.open(R + '2026-12-25-ship-model-corrected-claude/' + f).convert('RGB')).astype(float)
+    bg = a[5, 5]; d = np.abs(a - bg).sum(2); al = np.clip((d - 5) / 12, 0, 1)
+    ys = np.where((al > .5).any(1))[0]; xs = np.where((al > .5).any(0))[0]
+    im = np.dstack([a, al * 255]).astype(np.uint8)[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1]
+    Image.fromarray(im, 'RGBA').save(OUT + f'{name}-out.webp', quality=90, method=6)
+    print(name, 'out', im.shape[1], im.shape[0], 'bbox', xs[0], ys[0], xs[-1], ys[-1])
+
+# The hull goes on last (John, 29 Dec): the blueprint (hull outline, inside, every part) is drawn as clean lines in rocket-big.js.
+# Here only the finished parts: *-parts.webp = the board's finished picture with the steel skin taken out, so each part stands
+# on its own inside the drawn outline. Parts on the skin (star tracker, window, comms) keep only what differs from the blueprint.
+KEEP_ALL = {'ship': [(111, 392, 126, 672), (298, 392, 314, 672),  # the radiation shielding is the deck's walls: keep it whole
+                     (190, 48, 236, 94), (172, 133, 252, 393), (134, 228, 164, 302), (260, 228, 290, 302)],  # parts on the skin: rocket-big.js clips them to clean shapes
+            'booster': []}
+for name in ['ship', 'booster']:
+    plan = np.asarray(Image.open(TMP + f'{name}-plan.webp').convert('RGBA')).astype(float)
+    built = np.asarray(Image.open(TMP + f'{name}-built.webp').convert('RGBA')).astype(float)
+    lum = plan[..., :3].mean(2); blue = plan[..., 2] - plan[..., 0]
+    navy = ndimage.binary_opening((blue > 18) & (lum < 90) & (plan[..., 3] > 128), iterations=2)
+    inside = ndimage.binary_fill_holes(ndimage.binary_closing(navy, iterations=4))
+    diff = np.abs(built[..., :3] - plan[..., :3]).sum(2) > 40
+    diff = ndimage.binary_closing(ndimage.binary_opening(diff, iterations=1), iterations=2)
+    keep = (inside | diff).astype(float)
+    for x0, y0, x1, y1 in KEEP_ALL[name]: keep[y0:y1, x0:x1] = 1
+    keep = ndimage.gaussian_filter(keep, .6)
+    parts = built.copy(); parts[..., 3] = parts[..., 3] * np.clip(keep, 0, 1)
+    Image.fromarray(parts.astype(np.uint8), 'RGBA').save(OUT + f'{name}-parts.webp', quality=92, method=6)
+    print(name, 'parts')

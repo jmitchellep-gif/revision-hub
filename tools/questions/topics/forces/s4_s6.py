@@ -203,9 +203,9 @@ typed("S4-11", "P1.6", 2, "A car is moving forwards along a straight road. Its a
       reject_words=["immediately", "instantly", "not", "isnt", "increasing", "increases", "increase", "accelerating", "accelerates", "faster", "speeding", "up", "constant", "same", "backwards", "reverse", "reversing"], model="It decreases at a constant rate")
 
 mcq("S4-12", "P1.6", 1, "A cyclist is speeding up with a constant acceleration of 3 m/s². What does this tell you?",
-    [o("Each second, her velocity goes up by 3 m/s.", True),
+    [o("Each second, her velocity increases by 3 m/s.", True),
      o("Each second, her velocity is multiplied by 3.", why="An acceleration adds the same amount of velocity each second: 3 m/s more every second, not 3 times as much."),
-     o("Each metre, her velocity goes up by 3 m/s.", why="Acceleration is per second, not per metre: a = change in velocity ÷ time."),
+     o("Each metre, her velocity increases by 3 m/s.", why="Acceleration is per second, not per metre: a = change in velocity ÷ time."),
      o("Each metre, her velocity is multiplied by 3.", why="Two slips: acceleration is per second, not per metre, and it adds 3 m/s each second rather than multiplying.")],
     "An acceleration of 3 m/s² means the velocity increases by 3 m/s in every second.",
     ["acceleration", "m/s²"], not_with=["S4-01"])
@@ -425,10 +425,10 @@ mcq("S5-02", "P1.7", 2, "The graph shows how the velocity of a cyclist changes. 
 _V3 = ["Moving at a constant speed", "Speeding up at a constant rate", "Stationary"]
 cols("S5-03", "P1.7", 2, "Two graphs each show a straight line sloping upwards from the origin. One is a distance-time graph and the other is a velocity-time graph. What does each graph show? Choose one answer in each column.",
      [("Distance-time graph", [o(_V3[0], True),
-                               o(_V3[1], why="The distance goes up by the same amount each second: that is a constant speed, not speeding up."),
+                               o(_V3[1], why="The distance increases by the same amount each second: that is a constant speed, not speeding up."),
                                o(_V3[2], why="Stationary is a flat line on a distance-time graph. This one slopes, so the distance is changing.")]),
       ("Velocity-time graph", [o(_V3[1], True),
-                               o(_V3[0], why="This is the common mix-up: here the velocity itself goes up steadily, so it is accelerating at a constant rate."),
+                               o(_V3[0], why="This is the common mix-up: here the velocity itself increases steadily, so it is accelerating at a constant rate."),
                                o(_V3[2], why="The velocity is rising from zero, so the object is moving faster and faster.")])],
      "The same shape means different things on the two graphs. Distance-time: the gradient is the speed, so a straight slope is a constant speed. Velocity-time: the gradient is the acceleration, so a straight slope is a constant acceleration.",
      ["velocity-time graph", "distance-time graph"])

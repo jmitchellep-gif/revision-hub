@@ -15,7 +15,7 @@ button,select{font-family:inherit;font-size:16px;font-weight:700;line-height:1.2
 button:hover,select:hover{border-color:var(--sel-edge)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .strip{display:flex;align-items:center;gap:14px;padding:6px 16px;background:var(--panel2);border-bottom:1px solid var(--edge2)}
-.strip span{flex:1}.strip a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--change-edge);background:var(--change);color:var(--ink);font-weight:700;text-decoration:none}.strip a:hover{border-color:var(--sel-edge)}.strip.bad{color:var(--warn);font-weight:700;padding:12px 24px}
+.strip span{flex:1}.strip a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--change-edge);background:var(--change);color:var(--ink);font-weight:700;text-decoration:none}.strip a:hover{border-color:var(--sel-edge)}.strip+.strip{border-top:0}.strip.bad{color:var(--warn);font-weight:700;padding:12px 24px}
 a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padding:0 20px;border-radius:12px;background:var(--main);color:var(--main-ink);font-weight:800;text-decoration:none}
 </style>
 </head>
@@ -26,7 +26,7 @@ a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padd
    A teacher who opens a student's website gets it too, with a strip along the top. The teacher view is Teacher.html. */
 (function () {
   'use strict';
-  var app = document.getElementById('app'), START = null, AS = /*AS*/null;      // AS: the code of the student a teacher has opened, filled in by doGet
+  var app = document.getElementById('app'), START = null, AS = window.COSMOS_AS || null;      // AS: the code of the student a teacher has opened, filled in by doGet
   var ORIGIN = '*', SENT = false, SAVING = 0, AGAIN = null;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   /* Opened inside the teacher view (hub/teacher/source.js), which speaks to Google for it: COSMOS_CALL, and COSMOS_BACK closes it. */
@@ -54,6 +54,22 @@ a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padd
     START = d;
     if (READY) begin();
   }
+  /* Cosmos updated since this tab was opened: one line and a Reload button, never by itself. Asked when they come back to the tab, once a minute at most. */
+  var ASKED = 0, GO = null;
+  function look() {
+    if (document.hidden || !START || !window.COSMOS_VERSION || document.getElementById('new') || Date.now() - ASKED < 60000) return; ASKED = Date.now();
+    fetch(new URL('version.json', SITE), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+      if (!(v.hub > COSMOS_VERSION) || !document.getElementById('site') || document.getElementById('new')) return;
+      var n = document.createElement('div'); n.id = 'new'; n.className = 'strip'; n.setAttribute('role', 'status');
+      n.innerHTML = '<span>Cosmos has been updated</span><a class="reload" target="_top" href="' + esc(START.url) + '">Reload</a>'; app.insertBefore(n, app.firstChild);
+    }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', look); window.addEventListener('focus', look);
+  /** Reload waits for the website to say that everything is in the Sheet. After 4 seconds without that (no connection, say) the page stays as it is. */
+  function reload(a) {
+    if (GO) return; var said = document.querySelector('#new span'), end = setTimeout(function () { GO = null; said.textContent = 'Cosmos has been updated. Your latest work isn\'t saved yet.'; }, 4000);
+    GO = function () { clearTimeout(end); GO = null; a.dataset.ok = 1; a.click(); delete a.dataset.ok; }; said.textContent = 'Saving…'; tell({ type: 'settle' });
+  }
   function begin() { SENT = true; tell({ type: 'start', data: { student: START.student, ratings: START.ratings, rated: START.rated, set: START.set, results: START.results, skills: START.skills, core: START.core, tests: START.tests, added: START.added, learned: START.learned, lost: START.lost, flags: START.flags, off: START.off, aside: START.aside, exams: START.exams, kept: START.kept, now: START.now } }); }
   function tell(msg) { var f = document.getElementById('site'); if (f) { msg.cosmos = 1; msg.who = START.student.key; f.contentWindow.postMessage(msg, ORIGIN); } }
   window.addEventListener('message', function (e) {
@@ -68,6 +84,7 @@ a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padd
       }
     }
     if (!START) return;
+    if (e.data.type === 'settled' && e.data.who === START.student.key && GO) return GO();
     if (e.data.type === 'answers' && e.data.who === START.student.key) {      // the student's own earlier answers, to set beside new ones
       var ask = e.data.ask, back = function (l) { if (document.getElementById('site') === f) tell({ type: 'answers', ask: ask, list: Array.isArray(l) ? l : [] }); };
       call('api_answers', [e.data.parts || [], e.data.before, AS, START.student.key], back, function () { back([]); });
@@ -90,12 +107,13 @@ a.go{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;padd
 
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-act=again]')) return AGAIN();
-    var a = e.target.closest('a.back'); if (!a || !SAVING && !window.COSMOS_BACK) return;
+    var a = e.target.closest('a.reload'); if (a) { if (!a.dataset.ok) { e.preventDefault(); reload(a); } return; }
+    a = e.target.closest('a.back'); if (!a || !SAVING && !window.COSMOS_BACK) return;
     e.preventDefault(); var until = Date.now() + 2000;      // work on its way to the Sheet lands first, so the teacher view includes it
     (function on() { if (SAVING > 0 && Date.now() < until) return setTimeout(on, 200); SAVING = 0; if (window.COSMOS_BACK) COSMOS_BACK(); else a.click(); })();
   });
 
-  var WORK = /*WORK*/null;     // filled in by doGet when this student's work is ready
+  var WORK = window.COSMOS_WORK || null;     // filled in by doGet when this student's work is ready
   function start() {
     AGAIN = start; app.innerHTML = ''; frame();
     if (WORK) { var w = WORK; WORK = null; return openSite(w); }

@@ -45,7 +45,7 @@ function rich(t){
   t = esc(delatex(t, true)).replace(/\u0005([^\u0006]*)\u0006([^\u0007]*)\u0007/g, '<span class="frac"><span>$1</span><span>$2</span></span>').replace(/\u0001([^\u0002]*)\u0002/g, "<sup>$1</sup>").replace(/\u0003([^\u0004]*)\u0004/g, "<sub>$1</sub>");
   var NUC = "\\[\\[[^\\]]+\\]\\]", TERM = "(?:(?:\\d+|[a-z]) )?(?:" + NUC + "|\\?)";
   t = t.replace(new RegExp("(?:" + TERM + ")(?:\\s*(?:\\+|→)\\s*" + TERM + ")+", "g"), function(m){ return '<span class="eq">' + m + '</span>'; });
-  t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\+\+([^+]+)\+\+/g, '<u class="msu">$1</u>');   // Pearson's underlining: this exact word
   // an equation never breaks across lines (John): a formula or value given in square brackets stays whole, and so do the sides of "="
   t = t.replace(/(^|[^\[])\[([^\[\]]{2,120} = [^\[\]]{1,120})\](?!\])/g, function(m, a, f){ var r = f.replace(/^.*? = /, "").replace(/<[^>]+>/g, ""), v = /^[\d−\-]/.test(r) && !r.split(/\s+/).some(function(w){ return /[a-z]{3,}/i.test(w); });
     return a + (v ? "[" + f.replace(/ (\S+) = (.*)$/, function(_, w, r){ return ' <span class="nobr">' + w + " = " + r + "]</span>"; }).replace(/^(?!.*nobr)/, "") : '<span class="eq weq">[' + f + "]</span>"); }).replace(/(\S) = (?=[^\s_])/g, "$1&nbsp;=&nbsp;");
@@ -498,11 +498,12 @@ function afterBtns0(s, nx, run){ return nx ? '<a class="btn main" href="#' + nx.
    "Teach 6-mark answers with exemplars" (/mnt/project-files/long-answers/how-to-read-a-mark-scheme.md). The 4PH1 schemes have no key of
    their own; bold is Pearson's key-word bold, put back from the original schemes (data/exam/scheme-emphasis.json). */
 var MS_KEY = [
-  [/\*\*(?!and\*\*)[^*]+\*\*/i, "bold", "these words must be there"],
+  [/\+\+[^+]+\+\+/, "underlined", "this exact word must be there"],
+  [/\*\*(?!and\*\*)[^*]+\*\*/i, "bold", "your answer must make this point clearly. Using these exact words is the safest way"],
   // not a part label "(b)(ii)", a unit or letter "(s)", "(A)", or a marker's note "(allow pulsar)"
-  [/\((?!\d\)|(?:[a-h]|i{1,3}|iv|vi{0,3}|[A-Z]|[a-z]{1,3}\d?|m\/s2?|ms-?\d|\d[^)]*)\))(?!\s*(?:allow|accept|condone|ignore|reject|ecf|max)\b)[^)]*[A-Za-z]{3}[^)]*\)/i, "(brackets)", "helpful, but not needed for the mark"],
+  [/\((?!\d\)|(?:[a-h]|i{1,3}|iv|vi{0,3}|[A-Z]|[a-z]{1,3}\d?|m\/s2?|ms-?\d|\d[^)]*)\))(?!\s*(?:allow|accept|condone|ignore|reject|ecf|max)\b)[^)]*[A-Za-z]{3}[^)]*\)/i, "(brackets)", "you don\u2019t need to say what\u2019s in the brackets"],
   // "/" between words, not a unit (m/s) or a division in an equation
-  [/(?:^|\n)(?![^\n]*=)[^\n]*(?:[A-Za-z)]{2} ?\/ ?(?!s\b|s2|h\b|kg\b|m\b|m2|m3|cm|°C|K\b)[A-Za-z(]{2})|\bor\b/, "/ or \u201cor\u201d", "either one is enough"],
+  [/(?:^|\n)(?![^\n]*=)[^\n]*(?:[A-Za-z)]{2} ?\/ ?(?!s\b|s2|h\b|kg\b|m\b|m2|m3|cm|°C|K\b)[A-Za-z(]{2})|\bor\b/, "/ or \u201cor\u201d", "either one scores"],
   [/\bAND\b/, "AND", "both parts are needed"],
   [/\bany (one|two|three|four|five|six|seven|\d)\b/i, "any five from", "only that many of the points count"],
   [/\bmax\.? ?(?:\d|one\b|two\b|three\b|four\b|five\b)|\b\d marks? max\b|\(max\b/i, "max. 2", "no more than that many marks from this part"],
@@ -510,13 +511,14 @@ var MS_KEY = [
   [/\be\.\s?g\.?/i, "e.g.", "examples, not the only right answers"],
   [/\b(allow|accept|condone)\b/i, "allow, accept, condone", "this scores as well"],
   [/\bignore\b/i, "ignore", "no mark, but it does no harm"],
-  [/\breject\b/i, "reject", "wrong, so this point can\u2019t score"],
+  [/\breject\b/i, "reject", "wrong: if you write it, you don\u2019t get that mark"],
   [/\b(eq|owtte)\b/i, "eq", "any words that mean the same will score"],
   [/\b(O?RA)\b/, "RA", "the same point the other way round scores"],
   [/\becf\b/i, "ecf", "a wrong answer from an earlier part, used correctly here, can still score"],
-  [/\bPOT\b/, "POT", "a power of ten error, such as forgetting to change kW to W"],
+  [/\bPOT\b/, "POT", "a power of ten error, such as forgetting to change kW to W: you usually lose one mark, not all of them"],
   [/\bMP\d\b/, "MP1, MP2", "marking point 1, marking point 2 and so on"],
   [/\bDOP\b/, "DOP", "this mark only counts if you have the mark before it"]];
+window.COSMOS_MS_KEY = function(p, guided){ return msKey({id: p.id, ms: p.ms || [], accepted: p.accepted || [], rejected: p.rejected || []}, guided !== false); };   // [button, key] for other pages (the 6-mark answers page)
 var KEY_OPEN = {}, KEY_AUTO = null;     // which parts' keys are open; the very first key a student meets opens by itself
 function keySeen(){ try { return !!localStorage.getItem("lk-ms-key"); } catch(e){ return true; } }
 function msKey(p, g){
@@ -527,7 +529,7 @@ function msKey(p, g){
   var on = !!KEY_OPEN[p.id];
   return ['<button class="mskey-b" data-mskey="' + esc(p.id) + '" aria-expanded="' + on + '">How to read this</button>',
     '<dl class="mskey"' + (on ? '' : ' hidden') + '>' + rows.map(function(k){ var own = /^any/.test(k[1]) ? k[0].exec(t)[0] : "";     // "any six from" as this scheme says it
-    return '<div><dt>' + (k[1] === "bold" ? '<b>bold</b>' : esc(/^any/i.test(own) ? (own + " from").toLowerCase() : k[1])) + '</dt><dd>' + esc(k[2]) + '</dd></div>'; }).join("") + '</dl>'];
+    return '<div><dt>' + (k[1] === "bold" ? '<b>bold</b>' : k[1] === "underlined" ? '<u class="msu">underlined</u>' : esc(/^any/i.test(own) ? (own + " from").toLowerCase() : k[1])) + '</dt><dd>' + esc(k[2]) + '</dd></div>'; }).join("") + '</dl>'];
 }
 document.addEventListener("click", function(e){ var b = e.target.closest("[data-mskey]"); if (!b) return; var on = KEY_OPEN[b.dataset.mskey] = b.getAttribute("aria-expanded") !== "true";
   b.setAttribute("aria-expanded", on); var d = b.closest(".mhead").nextElementSibling; if (d && d.matches(".mskey")) d.hidden = !on; });
@@ -569,7 +571,7 @@ function repeatsOf(p){ if (p.again) return []; return (window.COSMOS_REPEATS || 
 // the words are found in the scheme's own text, before it is set out, then marked: \u000e and \u000f stand for the marks meanwhile
 function earns(p, i, raw){ var t = String(raw), low = t.toLowerCase();
   repeatsOf(p).forEach(function(r){ r.parts[p.id].forEach(function(x){ if (x[0] !== i) return; var w = String(x[2]), k = t.indexOf(w), n = w.length; if (k < 0) k = low.indexOf(w.toLowerCase());
-    if (k < 0) { var m = new RegExp(w.split("").map(function(c){ return c.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&"); }).join("(?:\\*\\*)?"), "i").exec(t); if (m) { k = m.index; n = m[0].length; } }     // Pearson's bold (**word**) may sit inside the words
+    if (k < 0) { var m = new RegExp(w.split("").map(function(c){ return c.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&"); }).join("(?:\\*\\*|\\+\\+)?"), "i").exec(t); if (m) { k = m.index; n = m[0].length; } }     // Pearson's bold (**word**) may sit inside the words
     if (k < 0 || /[\u000e\u000f]/.test(t.slice(k, k + n))) return;
     t = t.slice(0, k) + "\u000e" + t.slice(k, k + n) + "\u000f" + t.slice(k + n); low = t.toLowerCase(); }); });
   // a mark never spans a tag the setting-out added (a fraction, an equation): it closes before each tag and opens again after
@@ -966,7 +968,8 @@ function moreCue(){
     e.appendChild(cue);   // kept last, after anything moved in
     // more = the last real content ends below the box's visible foot
     var set = function(){ var last = cue.previousElementSibling, r = e.getBoundingClientRect();
-      e.classList.toggle("more", !!last && last.getBoundingClientRect().bottom > r.bottom - (parseFloat(getComputedStyle(e).paddingBottom) || 0) + 2); };
+      // and not when 40px or less is left to scroll: the cue would sit on the last line (a graph's axis label) rather than point to more
+      e.classList.toggle("more", !!last && last.getBoundingClientRect().bottom > r.bottom - (parseFloat(getComputedStyle(e).paddingBottom) || 0) + 2 && e.scrollHeight - e.clientHeight - e.scrollTop > 40); };
     if (!e._cue){ e._cue = 1; e.addEventListener("scroll", set, {passive: true}); }
     set();
   });

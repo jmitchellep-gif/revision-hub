@@ -10,7 +10,7 @@ Q>
 Q> Refer to methods of energy transfer in your answer.
 RULE> Any six from these nine.
 CAPS> total=6
-1. cup slows down/stops energy transfer to surroundings (allow idea that energy is trapped, ignore "heat is trapped")
+1. cup slows down/stops energy transfer to surroundings (allow idea that ++energy++ is trapped, ignore "heat is trapped")
 HEAD> 2 Relating to conduction
 2. vacuum contains no particles
 3. reducing/stopping conduction (through the sides)

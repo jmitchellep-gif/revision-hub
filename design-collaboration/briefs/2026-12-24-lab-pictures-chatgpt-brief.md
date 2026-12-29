@@ -176,7 +176,7 @@ First, a change that affects every lab after Radioactivity: John finds those lab
 Six more, live now with stand-ins drawn in code ([our stand-ins](2026-12-24-lab-pictures-chatgpt-brief/new-matter.webp), left to right: pressure in a gas, absolute zero, molecular speed, gas laws, changes of state, specific heat capacity).
 
 - **Teaches:** gas pressure comes from molecules hitting the walls; heating makes them faster; energy melts or warms a substance.
-- **Send, from the side:** a gas box with thick glass walls and a loose lid; a pressure gauge with an empty dial and a separate needle; a round flask in a water bath; a gas syringe with its piston separate; a sealed can; an electric heater plate; a beaker; ice cubes; a joulemeter with an empty display; blocks of aluminium, copper and iron, each with two holes; an immersion heater; an insulating jacket.
+- **Send, from the side:** a gas box with thick glass walls and a loose lid; a pressure gauge with an empty dial and a separate needle; a sealed glass flask inside a chamber that heats and cools it (it goes down to −273 °C, so never a water bath); a gas syringe with its piston separate; a sealed can; an electric heater plate; a beaker; ice cubes; a joulemeter with an empty display; blocks of aluminium, copper and iron, each with two holes; an immersion heater; an insulating jacket.
 - **Must stay right:** the page draws every molecule. The piston slides straight along the tube.
 
 ## 12. New simulations: magnetism
@@ -202,6 +202,15 @@ Ten simulations, live in the new layout ([our stand-ins](2026-12-24-lab-pictures
 - **Teaches:** how forces change motion, stretch things and turn them.
 - **Send, from the side:** Starship, using the ship John approved on 25 Dec; a Dragon capsule, alone and with its trunk; one drogue parachute and one main parachute, open; the space station's docking end; one person pushing, one skydiver spread out, head down and hanging; one astronaut pushing off; a crate; a car with its wheels separate; a spring stand; two track gliders; a beam and pivot; a bridge on two supports.
 - **Must stay right:** every arrow, number, graph and ruler stays in code. The spring, rubber band and wire stay in code too, because they stretch.
+
+## 15. Not a lab: the car safety pair
+
+Found by ChatGPT's picture check on 29 Dec. Two pictures sit one above the other in the momentum notes: [with an airbag](../../mockups/student/img/passenger-airbag.webp) and [without an airbag](../../mockups/student/img/passenger-no-airbag.webp).
+
+- **Teaches:** the change in momentum is the same, but an airbag makes the stop take longer (0.30 s, not 0.10 s), so the force is smaller (2000 N, not 6000 N).
+- **What is wrong:** they show different moments. With the airbag, the passenger is in the crash. Without it, they are sitting calmly before it.
+- **Send:** both redrawn as a pair at the same moment of the crash, with the same car, seat, seat belt and person. The passenger moves forward in both. One meets the airbag, and the other meets the dashboard. Nothing graphic: no injury.
+- **Must stay right:** the page draws the times, forces and arrows. Keep the style, the file names and 1200 x 800. The page crops a little off the top and bottom.
 
 ## Sending pictures back
 

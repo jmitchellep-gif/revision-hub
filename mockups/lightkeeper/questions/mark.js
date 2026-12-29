@@ -62,12 +62,21 @@
     }
     return true;
   }
+  // Filler a student may put round an answer: "it is up thrust", "I think it triples", "because it slows down".
+  // An answer with only filler added counts as the same answer, for listed right and wrong answers alike
+  // (fresh blind check, 29 Dec: "it is up thrust" scored where "up thrust" was refused).
+  var FILLER_START = /^(?:(?:i think|i believe|i would say|the answer is|answer|because|its|it is|it|they are|this is|that is|so|the|a|an) )+/, FILLER_END = /(?: (?:i think|probably))+$/;
+  function core(a) { return a.replace(FILLER_START, "").replace(FILLER_END, ""); }
   function matchesList(answer, list) {
-    var a = normText(answer), a2 = a.replace(/ /g, "");
+    var a = normText(answer), a2 = a.replace(/ /g, ""), c = core(a), c2 = c.replace(/ /g, "");
     if (!a) return null;
     for (var i = 0; i < (list || []).length; i++) {
-      var t = normText(list[i]);
-      if (a === t || a2 === t.replace(/ /g, "")) return { exact: true, to: list[i] };
+      var t = normText(list[i]), t2 = t.replace(/ /g, "");
+      if (a === t || a2 === t2) return { exact: true, to: list[i] };
+    }
+    for (i = 0; i < (list || []).length; i++) {
+      t = core(normText(list[i])); t2 = t.replace(/ /g, "");
+      if (c && (c === t || c2 === t2)) return { exact: true, to: list[i] };
     }
     for (i = 0; i < (list || []).length; i++) {
       if (phraseMatch(a, normText(list[i]))) return { exact: false, to: list[i] };

@@ -38,6 +38,8 @@ Technical: the page adds every word, and the motion between stills. Keep a clear
 
 ## The rocket cutaway: what the page needs (added 25 Dec)
 
+**New direction from John, 29 Dec:** a new inside that looks good and interesting, at the quality of the best published cutaways, accurate, with real detail and no AI pseudo-detail. John has approved the structure in our mock-up; ChatGPT designs the parts and the blueprint. Two matching pictures come first, all finished and all blueprint. Every part is drawn as a blueprint and as a finished part, on separate layers. [The cutaway review](../reviews/2026-12-29-cutaway-review-claude.md) has the plan to scale and wins wherever this section differs.
+
 Shape: the ship and booster John approved on 25 Dec, in [`2026-12-25-ship-model-corrected-claude/`](2026-12-25-ship-model-corrected-claude/). Draw on the two `cutaway-base` pictures there. The page is built from this picture in code, so these are technical needs:
 
 - **Two image files: the ship alone, and the booster alone.** At true proportions a whole rocket in one image is under 100 px wide, too thin to show the parts. Portrait, about 1024 x 1536 or larger. We join them in code, so they must match:
@@ -48,7 +50,7 @@ Shape: the ship and booster John approved on 25 Dec, in [`2026-12-25-ship-model-
 - **Straight side-on, with no perspective,** the same light and steel in both, a small margin all round, and a plain dark background with no floor or shadow. The hull is 9 m wide in both: ship 70 m tall, booster 80 m.
 - **All 15 parts visible, each in its own clear area,** because each one lights up when a student earns it.
   - Booster (4): engines, tanks, grid fins, hot-staging ring.
-  - Ship (11): vacuum engines, tanks, star tracker, life support, power system, flight computer, camera and spectrometer, main telescope, radiation shielding, window shutters, flush comms panels.
+  - Ship (11): vacuum engines, tanks, star tracker, life support, power system, flight computer, crew quarters, telescope and camera, radiation shielding, window shutters, flush comms panels.
 - **The telescope and instruments are inside,** seen through the cut. Nothing is added outside.
 - **The deck shows behind the one window** and must look like the same room as the deck picture to come.
 

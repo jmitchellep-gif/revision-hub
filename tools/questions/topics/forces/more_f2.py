@@ -544,8 +544,10 @@ _wk("S67-22", {"a": _S67_22, "b": "{Fs} is {FN} N.\n" + _S67_22, "c": "{ts} is {
     lambda v: {"FN": _nf(v["F"]), "tsec": _nf(v["t"])})
 
 _wk("S67-24",
-    "First the change in momentum.\nF = (mv − mu) ÷ t\n{Fs} = (mv − mu) ÷ {ts_}\nmv − mu = {Fs} × {ts_}\nmv − mu = {dp} kg m/s\n"
-    "The change in momentum is the mass × the change in velocity. The braking force slows it down, so this is a fall in speed.\n"
+    "First the change in momentum. The braking force slows it down, so the momentum decreases: use the size of the change.\n"
+    "Force = size of the change in momentum ÷ time\n{Fs} = size of the change in momentum ÷ {ts_}\n"
+    "Size of the change in momentum = {Fs} × {ts_}\nSize of the change in momentum = {dp} kg m/s\n"
+    "The change in momentum is the mass × the change in velocity, and here that is a fall in speed.\n"
     "{dp} = {ms} × fall in speed\nFall in speed = {dp} ÷ {ms}\nFall in speed = {dv} m/s\nFinal speed = {u} − {dv}\nFinal speed = {xA} m/s",
     lambda v: {"ts_": _nf(v["t"]), "dp": _wn(v["F"] * v["t"]), "dv": _wn(v["F"] * v["t"] / v["m"])})
 

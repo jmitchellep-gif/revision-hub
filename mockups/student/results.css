@@ -52,7 +52,7 @@ i.r-was{display:block;width:4px;height:24px;border-radius:2px;background:var(--l
 /* a topic part-way in school: a tick box after each rating */
 @media(min-width:901px){.r-rt.r-lt{grid-template-columns:minmax(0,1fr) minmax(0,.5fr) auto auto;gap:14px}}
 .r-ny{display:flex;align-items:center;gap:8px;min-height:48px;font-size:16px;line-height:20px;font-weight:600;white-space:nowrap;cursor:pointer}.r-ny input{width:24px;height:24px;margin:0;accent-color:var(--dash-now);cursor:pointer}.r-ny:hover span{text-decoration:underline}
-.r-off .rate{opacity:.4}.r-off .r-br{visibility:hidden}.r-off .r-nm b{color:var(--lt-soft)}
+.r-off .rate:not(:hover,:focus-within){opacity:.5}.r-off .r-br{visibility:hidden}.r-off .r-nm b{color:var(--lt-soft)}
 @media(max-width:900px){.r-off .r-br{display:none}.r-ny{order:3}}
 
 /* the end of a session: a rating for each idea it covered, beside today's score */

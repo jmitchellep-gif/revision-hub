@@ -76,9 +76,9 @@ Q> - how the range will be measured accurately
 RULE> Two marks at most from 1 to 3, two at most from 4 to 6, then one each for 7 and 8.
 CAPS> 1,2,3=2 4,5,6=2 7,8=2 total=6
 HEAD> 1 Any two from
-1. height is the independent variable
+1. height is the ++independent variable++
 2. at least five different heights tested
-3. range is the dependent variable
+3. range is the ++dependent variable++
 HEAD> 4 With any two from
 4. one control variable named, e.g. launch speed or launch force, angle of launch, same ball
 5. second control variable named

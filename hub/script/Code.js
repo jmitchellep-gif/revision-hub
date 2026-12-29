@@ -21,7 +21,7 @@
 
 var LOG = 'CosmosLog';
 var LOG_HEAD = ['Saved at', 'Event ID', 'Student email', 'Done at', 'What', 'Star', 'Spec points', 'Item', 'Score', 'Max', 'Marked by', 'Level', 'Details'];
-var KINDS = ['Star check', 'Exam question', 'Topic review', 'Lab check', 'Diagnostic test', 'Mixed practice'];
+var KINDS = ['Star check', 'Exam question', 'Topic review', 'Lab check', 'Diagnostic test', 'Mixed practice', 'Long answer'];      // Long answer: core skill practice the student marks after seeing a perfect answer. Kept, but never moves a star, a score or a grade (star-rules.js, teacher-data.js)
 var SKILL_KINDS = ['Skill learn', 'Skill test'];   // core skills before 24 Dec: kept, but they never light a star. Core skill stars save the same kinds as any other star
 var SKILL_ID = /^S[1-4]\.[1-9][0-9]?$/;            // S2.6 is a skill point; S26 is a star
 var FEEDBACK = 'Feedback';      // what students send from the Feedback box, one row each. Made by the first one that arrives
@@ -38,13 +38,14 @@ var MAX_EVENTS = 100;
 var LOOK_BACK = 2000;     // rows checked for an event sent twice
 var TEST_DOMAIN = '@example.test';
 
+/** The number of this update. A page left open compares its own with hub/version.json on the website, which holds the number of the update that is live, and offers a reload when it is behind.
+    Add 1 here for each new update. Change hub/version.json to match only once that update is live. */
+var VERSION = 14;
+
 function doGet(e) {
   if (timing_(e)) return HtmlService.createHtmlOutputFromFile('TimingPage').setTitle('30 at once');     // Timing.js: does nothing except for the Sheet's owner
   var p = page_(e && e.parameter || {}), html = HtmlService.createHtmlOutputFromFile(p.file).getContent();
-  if (p.have) html = withWork_(html, p.have);
-  if (p.classes) html = html.split('/*CLASSES*/null').join(inPage_(p.classes));
-  if (p.as) html = html.split('/*AS*/null').join(JSON.stringify(p.as));
-  return HtmlService.createHtmlOutput(html).setTitle('Cosmos')
+  return HtmlService.createHtmlOutput(withData_(html, p)).setTitle('Cosmos')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
@@ -65,14 +66,20 @@ function page_(q) {
 function api_site(code) {
   code = String(code); if (!isTeacher_()) throw new Error('This page is for teachers.');
   if (!/^[\w=-]{8,60}$/.test(code)) throw new Error('That student is not in the Students tab.');
-  var html = HtmlService.createHtmlOutputFromFile('Index').getContent().split('/*AS*/null').join(JSON.stringify(code)), have = null;
+  var html = HtmlService.createHtmlOutputFromFile('Index').getContent(), have = null;
   try { have = readyFor_(code); } catch (x) { Logger.log('Not ready: ' + x); }
-  return have ? withWork_(html, have) : html;
+  return withData_(html, { as: code, have: have });
 }
 
 /** Safe inside a script tag: nothing in a name can end it. */
 function inPage_(x) { return JSON.stringify(x).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'); }
-function withWork_(html, have) { return html.split('/*WORK*/null').join(inPage_(have)); }
+/** The page with what it needs to start: the student's code (as) and work (have), or the classes. They go in a script of their own at the top, never into a marked place in the page's code:
+    Google takes the comments out of a page before we get it, so a mark like that is never found (John's phone, 29 Dec: "Open the teacher view" in place of a student's website). */
+function withData_(html, p) {
+  var s = '<script>window.COSMOS_VERSION=' + VERSION + ';' + (p.as ? 'window.COSMOS_AS=' + inPage_(p.as) + ';' : '') + (p.have ? 'window.COSMOS_WORK=' + inPage_(p.have) + ';' : '') + (p.classes ? 'window.COSMOS_CLASSES=' + inPage_(p.classes) + ';' : '') + '</script>';
+  var at = /<head[^>]*>/i.exec(html) || /<!doctype[^>]*>/i.exec(html), n = at ? at.index + at[0].length : 0;
+  return html.slice(0, n) + s + html.slice(n);
+}
 
 /* ------------------------------------------------------------------ reading the Sheet */
 
@@ -471,6 +478,7 @@ function start_(s, u, exams, site, readOnly, plan) {
     name: firstName_(s.name),
     added: true,      // tells the website that this script can keep exam results the student adds
     answers: true,      // tells the website that this script can keep written answers
+    long: true,      // tells the website that this script can keep long-answer practice
     box: 2,      // tells the website that this script can keep a difficulty and a spot from the Feedback box
     cls: s.cls, route: s.route, exam: s.exam, readOnly: readOnly,
     target: u.profile.target || null, extra: !!u.profile.extra, extraPct: u.profile.extraPct || 25, story: u.profile.story !== false,
@@ -901,6 +909,7 @@ function row_(e, student, now) {
     var star = starFor_(e.star, student);
     var got = Number(e.got), of = Number(e.of);
     if (!star || KINDS.indexOf(e.kind) < 0 || !(of > 0 && of <= 200) || !(got >= 0 && got <= of)) return null;
+    if (e.kind === 'Long answer' && !isCore_(star.id)) return null;
     var part = String(e.part || '');
     if (part && !/^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,60}$/.test(part)) return null;
     var more = {}, miss = (Array.isArray(e.miss) ? e.miss : []).filter(function (x) { return star.pts.indexOf(x) >= 0; });
@@ -913,7 +922,7 @@ function row_(e, student, now) {
     var ans = answer_(e.ans);
     if (ans) more.ans = ans;
     row[4] = e.kind; row[5] = star.id; row[7] = part; row[8] = got; row[9] = of;
-    row[10] = e.auto === false || e.kind === 'Topic review' && e.auto !== true ? 'student' : 'site';
+    row[10] = e.auto === false || e.kind === 'Long answer' || e.kind === 'Topic review' && e.auto !== true ? 'student' : 'site';
     row[12] = Object.keys(more).length ? JSON.stringify(more) : '';
     return row;
   }

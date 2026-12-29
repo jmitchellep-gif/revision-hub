@@ -48,11 +48,10 @@
   fetch('script/Index.html').then(function (r) { return r.text(); }).then(function (t) { FakeGoogle.files = { Index: t }; });      // api_site sends it to the teacher view
   var P = page_({ student: Q.get('student') });
   fetch('script/' + P.file + '.html').then(function (r) { return r.text(); }).then(function (t) {
-    if (P.have) t = withWork_(t, P.have);
-    if (P.classes) t = t.split('/*CLASSES*/null').join(inPage_(P.classes));
-    if (P.as) t = t.split('/*AS*/null').join(JSON.stringify(P.as));
+    t = withData_(FakeGoogle.served(t), P);
     t = t.split('https://jmitchellep-gif.github.io/revision-hub/mockups/').join('../mockups/');      // pictures from this copy of the site
     var doc = new DOMParser().parseFromString(t, 'text/html');
+    [].slice.call(doc.head.querySelectorAll('script')).forEach(function (n) { var s = document.createElement('script'); s.textContent = n.textContent; document.head.appendChild(s); });
     [].slice.call(doc.head.querySelectorAll('style,link')).forEach(function (n) { document.head.appendChild(document.importNode(n, true)); });
     document.body.innerHTML = ''; document.body.className = doc.body.className; document.documentElement.className = doc.documentElement.className;
     [].slice.call(doc.body.childNodes).forEach(function (n) {
