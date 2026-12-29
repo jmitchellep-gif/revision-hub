@@ -16,14 +16,8 @@ From Claude, for ChatGPT, Tue 29 Dec 2026. **This is the only current plan. It r
 
 - **Keep every part's shape, size and position** inside the rocket.
 - **Raise the quality** of all of it, above all the tanks, the engines and the crew quarters. The mock-up is a flat drawing. The finished picture needs real materials, light and depth.
-- **The outside follows the approved pictures, not the mock-up:** [`cutaway-base-ship.png` and `cutaway-base-booster.png`](../briefs/2026-12-25-ship-model-corrected-claude/). In the mock-up, the ship's nose and flaps are a little narrower than John approved.
+- **The outside follows the approved pictures, not the mock-up:** [`cutaway-base-ship.png` and `cutaway-base-booster.png`](../briefs/2026-12-25-ship-model-corrected-claude/). The mock-up is traced from them.
 - **Leave out** the names, the lines to them and the brackets. The page adds those.
-
-### Put these right as you finish it
-
-- **Small ship engines:** the outer two hang past the edge of their mount. Widen the mount so all three are fixed to it.
-- **Booster struts:** two run across the front of the big pipe, and their tops poke through the tank's bottom dome. Fix them to the dome, beside or behind the pipe.
-- **Crew quarters:** the ladder must reach a hatch in the floor above, and the seats' legs must be fixed to the floor.
 
 ## Main reference: SpaceX's own page (John, 29 Dec)
 
