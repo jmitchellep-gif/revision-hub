@@ -11,7 +11,7 @@ SITE> star=S17,S18 names the notes to revise from (none for the planning questio
 SITE> order=BDAC is the order students meet the answers in: the first two are for everyone, the rest are extras (FIRST in long-answer.js).
 WALK> lines are our notes on the mark scheme. A point has one only if it tells students something the scheme doesn't (John, 29 Dec); the others don't open. Three kinds:
   WALK> 2 | no: an answer that misses the point | yes: one that scores it | why: the difference      (both answers are ours)
-  WALK> 4 | one: a sentence that scores several points | for: 2, 3 and 4
+  WALK> 4 | one: a sentence that scores several points | for: 2, 3 and 4      (| why: … if there is more to say)
   WALK> 7 | report: what the examiners' report for this question says. Never anything of ours
 The transformer question is the finished example John approved. Its .md file is written by hand, so the script checks that
 the words of its answers are the same in both.
@@ -162,7 +162,7 @@ def for_site(q):
     """One question as the page reads it. Marks stay inside the answers: {3:words}, {x5:words}."""
     s = q["site"]
     for n, w in q["walk"].items():
-        if n not in q["points"] or set(w) not in ({"no", "yes", "why"}, {"one", "for"}, {"report"}):
+        if n not in q["points"] or set(w) not in ({"no", "yes", "why"}, {"one", "for"}, {"one", "for", "why"}, {"report"}):
             raise SystemExit(f"{q['no']}: WALK> {n} isn't one of the three kinds of note")
     if not q["walk"]:
         raise SystemExit(f"{q['no']}: needs at least one WALK> note")

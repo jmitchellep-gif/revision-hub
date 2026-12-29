@@ -81,7 +81,7 @@
   /** Our note on one point (WALK> in the source file says which kinds there are). A point without a note doesn't open. */
   function note(w) {
     function two(c, name, t) { return '<div class="' + c + '"><dt>' + (c === 'y' ? TICK : CROSS) + name + '</dt><dd>“' + rich(t) + '”</dd></div>'; }
-    return w.report ? '<b class="nt">From the examiners’ report</b><p>' + rich(w.report) + '</p>' : w.one ? '<b class="nt">One sentence that scores points ' + w['for'] + '</b><p>“' + rich(w.one) + '”</p>' :
+    return w.report ? '<b class="nt">From the examiners’ report</b><p>' + rich(w.report) + '</p>' : w.one ? '<b class="nt">One sentence that scores points ' + w['for'] + '</b><p>“' + rich(w.one) + '”</p>' + (w.why ? '<p>' + rich(w.why) + '</p>' : '') :
       '<b class="nt">Compare two answers</b><dl>' + two('n', 'Misses this point', w.no) + two('y', 'Scores this point', w.yes) + '</dl><p>' + rich(w.why) + '</p>';
   }
   /** The mark scheme, all of it, set out as Pearson sets out its own; our point numbers and the yellow buttons sit outside its border. A click on a point with a note opens it, and closes the one before.

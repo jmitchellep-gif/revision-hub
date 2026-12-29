@@ -31,7 +31,7 @@ WALK> 1 | report: Marks were lost for leaving out the driver. If you only write 
 WALK> 2 | no: The driver is inside the car. | yes: The driver is always the same distance from the horn. | why: Say that the driver and the horn move together. That is why there is no Doppler effect for the driver.
 WALK> 4 | no: The frequency that the person hears changes as the car goes past. | yes: The person hears a different frequency from the driver. | why: This mark is for comparing the two people.
 WALK> 6 | one: As the car approaches, the wavefronts are closer together, so the person hears a higher frequency. | for: 5 and 6
-WALK> 10 | one: The speed of the sound stays the same and v = f × λ, so a shorter wavelength means a higher frequency. | for: 9 and 10
+WALK> 10 | one: The speed of the sound stays the same and v = f × λ, so when the wavelength decreases, the frequency increases. | for: 9 and 10
 ER> Marks were lost for leaving out the driver, although the question asks for it. Fewer students remembered v = f × λ and that the speed of sound stays constant.
 @ A 3 | The speed of sound doesn't change here. It is the wavelength that changes, and that changes the frequency.
 - {2:The driver moves along with the horn, so the distance between them never changes.}
@@ -76,7 +76,7 @@ The person at the side of the road:
 - As the car moves away, the person hears a lower frequency. (7)
 - This is because the wavefronts are further apart, so the wavelength is longer. (8)
 - The speed of sound stays constant. (9)
-- v = f × λ, so if v is constant, a shorter wavelength means a higher frequency. (10)
+- v = f × λ, so if v is constant, the frequency increases when the wavelength decreases. (10)
 
 ## 3.2 | 1P-2201-R-Q7a | January 2022, Paper 1PR, Question 7(a) | Refraction and refractive index | Refraction and refractive index
 SITE> star=S28 topic=3 order=CBA

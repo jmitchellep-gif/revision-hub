@@ -90,7 +90,7 @@ CAPS> total=6
 8. red giant becomes white dwarf
 9. white dwarfs are **less bright** (than red giant / main sequence stars)
 10. white dwarfs are **hotter** (than red giant / most main sequence stars)
-WALK> 2 | no: The nebula gets smaller and denser as it collapses. | yes: The nebula gets hotter as it collapses. | why: The question asks about temperature and brightness.
+WALK> 2 | no: The size of the nebula decreases as it collapses. | yes: The nebula gets hotter as it collapses. | why: The question asks about temperature and brightness.
 WALK> 6 | report: Many students thought that a more negative absolute magnitude means a dimmer star. It means a brighter one.
 WALK> 7 | no: Red giants are red. | yes: The surface of a red giant is cooler than most main sequence stars. | why: Red does mean cooler, but you have to say it.
 WALK> 10 | one: A white dwarf is hotter than a red giant, but it is less bright. | for: 9 and 10
@@ -161,7 +161,7 @@ WALK> 7 | report: Some students explained the Doppler effect, and not how the re
 WALK> 9 | one: Galaxies that are further away have a bigger red-shift, and a bigger red-shift means a faster galaxy, so the furthest galaxies are moving away the fastest. | for: 7, 8 and 9
 ER> Some mixed up the CMBR with ionising background radiation on Earth. Not all linked the CMBR being the same in all directions to the universe starting from one point.
 @ A 2 | The evidence is the red-shift of galaxies, and the radiation is cosmic microwave background, not radiation from rocks.
-{x6:The first piece of evidence is the red-shift of stars.} The light from the stars is moved towards the red end of the spectrum, because its wavelength has got longer. {7:The further away a star is, the bigger its red-shift is.} {10:The stars are all moving apart from each other, so they must have come from a single point}, and this was the Big Bang. {x1:The second piece of evidence is background radiation.} Background radiation comes from rocks like granite, and there is some in our food as well. You can measure it with a Geiger counter, even when there isn't a source in the room. The Big Bang was a huge explosion, and this is the radiation that was left over from it.
+{x6:The first piece of evidence is the red-shift of stars.} The light from the stars is moved towards the red end of the spectrum, because its wavelength has increased. {7:The further away a star is, the bigger its red-shift is.} {10:The stars are all moving apart from each other, so they must have come from a single point}, and this was the Big Bang. {x1:The second piece of evidence is background radiation.} Background radiation comes from rocks like granite, and there is some in our food as well. You can measure it with a Geiger counter, even when there isn't a source in the room. The Big Bang was a huge explosion, and this is the radiation that was left over from it.
 - 1, no. It is the wrong radiation. "**Cosmic microwave** background radiation" would score.
 - 2 and 3, no. It never says that the CMBR is the same in all directions, or what this tells us.
 - 4 and 5, no. Nothing about its wavelength increasing, or the universe being hotter in the past.

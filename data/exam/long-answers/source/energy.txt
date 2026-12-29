@@ -28,14 +28,14 @@ HEAD> 7 Relating to radiation
 WALK> 1 | report: Many students treated heat as a type of energy. Heating is a way of transferring energy, so write that energy is transferred, not that heat is.
 WALK> 2 | report: Some students wrote that a vacuum has “no medium”, or that it stops air. The answer needed was that it has no particles.
 WALK> 3 | one: There are no particles in the vacuum, so there is no conduction through the sides. | for: 2 and 3
-WALK> 6 | one: The lid traps the air above the drink, so there is less convection. | for: 5 and 6
+WALK> 6 | one: The lid traps the air above the drink, so convection decreases. | for: 5 and 6
 WALK> 7 | report: Some students wrote that shiny metal is a good conductor, and left out radiation. Being shiny affects radiation, not conduction.
 WALK> 8 | no: The shiny outer surface reflects infrared radiation. | yes: The shiny outer surface is a poor emitter of infrared radiation. | why: The energy is leaving through the outer surface, so what matters is how little it gives out.
 ER> Some said that a vacuum has "no medium" or "stops air". The answer needed was that it has no particles. Some ignored radiation.
 @ A 6 | Short bullets can get full marks, because each one gives a part of the cup and what it does.
 - The plastic {4:lid is a poor conductor}.
 - {2:There are no particles in the vacuum}, so {3:there is no conduction through the sides}.
-- {5:The lid traps air above the drink}, so {6:there is less convection}.
+- {5:The lid traps air above the drink}, so {6:convection decreases}.
 - {7:The shiny inner surface is a poor absorber of infrared radiation.}
 - {8:The shiny outer surface is a poor emitter of infrared radiation.}
 - 1, no. It never says that the whole cup slows down energy transfer. It didn't need this mark.
@@ -95,15 +95,15 @@ CAPS> total=6
 7. (eventually all) energy is transferred to thermal store of spring/surroundings (condone heat for thermal)
 8. (mechanically) by friction between spring and surroundings
 AFTER> Points 1 to 3 can also be scored as: elastic energy converted to kinetic (on the way up), elastic energy converted to gravitational (on the way up), kinetic energy converted to gravitational (after the midway point).
-WALK> 1 | no: The stretched spring has energy in its elastic store. | yes: The energy in the elastic store decreases as the weight moves up. | why: A transfer is a change, so say whether the energy goes up or down.
+WALK> 1 | no: The stretched spring has energy in its elastic store. | yes: The energy in the elastic store decreases as the weight moves up. | why: A transfer is a change, so say whether the energy in the store increases or decreases.
 WALK> 3 | one: As the weight moves up, energy is transferred from the elastic store to the kinetic store and the gravitational store. | for: 1, 2 and 3
-WALK> 6 | no: The weight slows down as it gets near the top. | yes: Each vibration is smaller than the one before. | why: The weight slows down near the top of every vibration, even the first. This point is about what changes from one vibration to the next.
+WALK> 6 | no: The weight slows down as it gets near the top. | yes: The amplitude of the vibrations decreases over time. | why: The weight slows down near the top of every vibration, even the first. This point is about what changes from one vibration to the next.
 WALK> 7 | one: Friction with the air transfers the energy to the thermal store of the surroundings. | for: 7 and 8
 ER> The first three points were within everyone's reach. The later ones needed what happens over time.
-@ A 5 | A very good answer that goes straight from vibrating to stopped. It never says the vibrations get smaller.
+@ A 5 | A very good answer that goes straight from vibrating to stopped. It never says that the amplitude of the vibrations decreases.
 {1:As the weight moves up, energy is transferred from the elastic store of the spring} {2:to the kinetic store of the weight} and {3:to its gravitational store}. {4:On the way back down, these transfers happen in reverse.} This happens again each time the spring vibrates. When the spring has stopped, {7:the energy has been transferred to the thermal store of the surroundings}.
 - 5, no. It never says that the energy is transferred mechanically.
-- 6, no. It needs what happens over time. Add "**the vibrations get smaller and smaller**".
+- 6, no. It needs what happens over time. Add "**the amplitude of the vibrations decreases**".
 - 8, no. It never mentions friction.
 @ B 3 | It describes the first trip up very well, then stops. The question says "until the spring stops vibrating".
 - At the bottom, the spring is stretched, so it has energy in its elastic store.
@@ -114,7 +114,7 @@ ER> The first three points were within everyone's reach. The later ones needed w
 - {x6:Later on, the spring stops vibrating.}
 - 4, no. Nothing about the way down. "**On the way down, the transfers happen in reverse**" would score.
 - 5, no. It never says that the energy is transferred mechanically.
-- 6, no. "Stops" is in the question. "The vibrations **get smaller**" would score.
+- 6, no. "Stops" is in the question. "The amplitude of the vibrations **decreases**" would score.
 - 7 and 8, no. It doesn't say where the energy ends up, or mention friction.
 @ C 1 | Two general facts about energy don't describe this spring.
 - {2:As the weight moves up, it gains kinetic energy.}
@@ -125,7 +125,7 @@ ER> The first three points were within everyone's reach. The later ones needed w
 - 3, no. It never mentions the gravitational store.
 - 4, no. Nothing about the way down.
 - 5 and 8, no. It never says that the energy is transferred mechanically, or mentions friction.
-- 6, no. It never says that the vibrations get smaller.
+- 6, no. It never says that the amplitude of the vibrations decreases.
 - 7, no. Wasted isn't a store. "Energy is transferred to **the thermal store of the surroundings**" would score.
 PERFECT>
 - As the weight moves up, the energy in the elastic store of the spring decreases. (1)
@@ -133,7 +133,7 @@ PERFECT>
 - The energy in its gravitational store increases as it gets higher. (3)
 - The energy is transferred mechanically, by forces. (5)
 - As the weight moves back down, the transfers happen in reverse. (4)
-- The vibrations get smaller and smaller over time. (6)
+- The amplitude of the vibrations decreases over time. (6)
 - This is because of friction between the moving spring and the air. (8)
 - In the end, all the energy from the vibrations has been transferred to the thermal store of the spring and the surroundings. (7)
 
@@ -162,14 +162,14 @@ CAPS> total=5
 5. idea that **cool air** is drawn in (through tube A to replace air that has left box) (ignore smoke moving through tube A)
 6. idea that the process repeats
 WALK> 1 | report: Very often, students described the smoke and not the air. Some treated the smoke as the cause of the movement.
-WALK> 2 | no: The air particles get bigger. | yes: The air expands, because its particles move further apart. | why: The particles stay the same size. Only the gaps between them get bigger.
-WALK> 3 | one: The heated air becomes less dense, so the hot air rises through tube B. | for: 3 and 4
+WALK> 2 | no: The air particles get bigger. | yes: The air expands, because its particles move further apart. | why: The particles stay the same size. Only the gaps between them increase.
+WALK> 3 | one: The density of the heated air decreases, so the hot air rises through tube B. | for: 3 and 4
 WALK> 6 | report: Only a small number of students said that the process repeats.
 ER> Many described the smoke and not the air. Only a few said that the process repeats.
-@ A 2 | It is the air that expands and gets less dense. The particles stay the same size, and the smoke is only carried along.
+@ A 2 | It is the air that expands, and its density decreases. The particles stay the same size, and the smoke is only carried along.
 {1:The candle heats the air above it.} {x2:The particles expand} and {x3:the smoke becomes less dense}. {4:The hot air goes up and out through tube B.} {x5:Then the smoke goes down through tube A to fill the space that is left.}
 - 2, no. Particles don't expand. Change it to "**The air** expands".
-- 3, no. Change it to "**the air** becomes less dense".
+- 3, no. Change it to "the density of **the air** decreases".
 - 5, no. The question already says the smoke goes down. "**Cool air** is drawn in through tube A, and it carries the smoke with it" would score.
 - 6, no. It never says that the process repeats.
 @ B 3 | "Hot air rises" is what happens, not why. The reason is the density.
@@ -182,11 +182,11 @@ ER> Many described the smoke and not the air. Only a few said that the process r
 - 3, no. It never says why the hot air rises. Add "because **the hot air is less dense**".
 - 6, no. It never says that the process repeats.
 @ C 5 | The whole cycle in four sentences, and every one of them is about the air.
-{1:The candle heats the air above it}, so {2:the air expands} and {3:becomes less dense}. {4:The hot air rises through tube B.} {5:Cool air is drawn in through tube A to replace it}, and this carries the smoke down with it. {6:This keeps repeating while the candle is burning.}
+{1:The candle heats the air above it}, so {2:the air expands} and {3:its density decreases}. {4:The hot air rises through tube B.} {5:Cool air is drawn in through tube A to replace it}, and this carries the smoke down with it. {6:This keeps repeating while the candle is burning.}
 PERFECT>
 - The candle heats the air under tube B. (1)
 - The heated air expands. (2)
-- So the hot air becomes less dense than the cool air around it. (3)
+- So the density of the hot air decreases, and it is less dense than the cool air around it. (3)
 - The hot air rises out of the box through tube B. (4)
 - Cool, denser air is drawn in through tube A to replace it, and this carries the smoke down with it. (5)
 - This air is heated by the candle in turn, so the process keeps repeating. (6)
@@ -243,7 +243,7 @@ ER> Control variables were often missed. Without both bottles, the marks for rep
 - {8:Don't touch the heater, because it could burn you.}
 - 3, no. It never says that the heater setting stays the same. It didn't need this mark.
 @ C 2 | The question is about colour, so you need two colours. One bottle gives you nothing to compare.
-Fill the black bottle with water and put it 20 cm in front of the infrared heater. {4:Measure the temperature of the water at the start.} Switch the heater on for 10 minutes, and {x5:then measure the temperature of the water again}. If it has gone up, this shows that the black bottle has absorbed infrared radiation. {x6:Do this three times and work out the mean.} {8:The heater gets very hot, so keep your hands away from it or you could get burned.}
+Fill the black bottle with water and put it 20 cm in front of the infrared heater. {4:Measure the temperature of the water at the start.} Switch the heater on for 10 minutes, and {x5:then measure the temperature of the water again}. If it has increased, this shows that the black bottle has absorbed infrared radiation. {x6:Do this three times and work out the mean.} {8:The heater gets very hot, so keep your hands away from it or you could get burned.}
 - 1, 2 and 3, no. There is only one bottle, so nothing is being kept the same for both.
 - 5, no. It has to be **both bottles**.
 - 6 and 7, no. Repeats and a mean only count if **both bottles** are tested.

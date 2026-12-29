@@ -45,9 +45,9 @@ window.COSMOS_LONG = [
   },
   "walk": {
    "1": {
-    "no": "A step-down transformer makes the current smaller.",
-    "yes": "A step-down transformer makes the voltage smaller.",
-    "why": "When the voltage is stepped down, the current gets bigger."
+    "no": "A step-down transformer decreases the current.",
+    "yes": "A step-down transformer decreases the voltage.",
+    "why": "When the voltage decreases, the current increases."
    },
    "4": {
     "one": "The alternating current in the primary coil produces a changing magnetic field in the core.",
@@ -93,7 +93,7 @@ window.COSMOS_LONG = [
       [
        1
       ],
-      "\"Electricity\" is too vague. Change it to \"makes the **voltage** smaller\"."
+      "\"Electricity\" is too vague. Change it to \"decreases the **voltage**\"."
      ],
      [
       [
@@ -849,17 +849,23 @@ window.COSMOS_LONG = [
    "7": "terminal velocity / constant speed / acceleration = 0"
   },
   "walk": {
+   "1": {
+    "no": "Gravity acts on the ball.",
+    "yes": "The weight of the ball acts downwards.",
+    "why": "Always call this force weight, never gravity. “Gravitational force” is accepted too, but weight is the best word to use."
+   },
    "2": {
-    "report": "A common mistake was to say that the ball slows down as it falls. It speeds up, but by less and less, until its speed is constant."
+    "report": "A common mistake was to say that the ball slows down as it falls. Its speed increases while its acceleration decreases, until the speed is constant."
    },
    "3": {
     "no": "There is air resistance on the ball.",
     "yes": "The air resistance increases as the ball speeds up.",
-    "why": "Say that it increases. That is why the resultant force and the acceleration change."
+    "why": "Say that it increases. That is why the resultant force and the acceleration decrease."
    },
    "4": {
-    "one": "The drag increases, so the resultant force gets smaller and the acceleration gets smaller too.",
-    "for": "3, 4 and 5"
+    "one": "The downward weight is constant but the upward drag increases, so the downward resultant force decreases and the acceleration decreases.",
+    "for": "3, 4 and 5",
+    "why": "The scheme doesn’t say that the weight is constant, but it is worth saying. That is why an increase in drag has to decrease the resultant force."
    },
    "6": {
     "no": "The ball reaches terminal velocity.",
@@ -879,8 +885,8 @@ window.COSMOS_LONG = [
      "- {x1:The ball has gravity.}",
      "- {2:It accelerates towards the ground.}",
      "- As it speeds up, {3:the air resistance on it increases}.",
-     "- This means that {4:the resultant force on the ball gets smaller}.",
-     "- So {5:the acceleration gets smaller too}.",
+     "- This means that {4:the resultant force on the ball decreases}.",
+     "- So {5:the acceleration decreases too}.",
      "- It isn't speeding up as quickly, so it reaches the ground at less than 16 m/s."
     ],
     "why": [
@@ -903,16 +909,16 @@ window.COSMOS_LONG = [
     "letter": "A",
     "mark": 2,
     "penalty": 0,
-    "teaches": "The ball doesn't slow down. Its acceleration gets smaller, but it is still speeding up.",
+    "teaches": "The ball doesn't slow down. Its acceleration decreases, but its speed is still increasing.",
     "text": [
-     "When the ball is dropped, {1:its weight pulls it down}. At the start there is hardly any air resistance, because the ball isn't moving very fast yet. As it falls it hits more and more air, so {3:the air resistance gets bigger}. A table tennis ball is very light, so the air resistance has a big effect on it. {x2:This makes the ball slow down as it falls.} The air keeps on slowing it down more and more until it reaches the ground, so its speed has to be less than 16 m/s. If there was no air then nothing would slow it down and it would reach 16 m/s."
+     "When the ball is dropped, {1:its weight pulls it down}. At the start there is hardly any air resistance, because the ball isn't moving very fast yet. As it falls it hits more and more air, so {3:the air resistance increases}. A table tennis ball is very light, so the air resistance has a big effect on it. {x2:This makes the ball slow down as it falls.} The air keeps on slowing it down more and more until it reaches the ground, so its speed has to be less than 16 m/s. If there was no air then nothing would slow it down and it would reach 16 m/s."
     ],
     "why": [
      [
       [
        2
       ],
-      "\"Slows down\" is rejected. \"The ball **accelerates**, but by less and less\" would score."
+      "\"Slows down\" is rejected. \"The ball **accelerates**, but its acceleration decreases\" would score."
      ],
      [
       [
@@ -966,13 +972,13 @@ window.COSMOS_LONG = [
     ]
    ],
    [
-    "The drag acts upwards, so the resultant force decreases.",
+    "The weight is constant and acts downwards. The drag acts upwards and increases, so the downward resultant force decreases.",
     [
      4
     ]
    ],
    [
-    "This means that the acceleration decreases. The ball is still speeding up, but by less each second.",
+    "This means that the acceleration decreases. The speed is still increasing, but by less each second.",
     [
      5
     ]
@@ -1033,8 +1039,8 @@ window.COSMOS_LONG = [
   "walk": {
    "2": {
     "no": "The braking distance is bigger than the thinking distance.",
-    "yes": "From 10 m/s to 20 m/s, the thinking distance goes up by 5 m but the braking distance goes up by 18.5 m.",
-    "why": "This point is about how much each one goes up, not which one is bigger."
+    "yes": "From 10 m/s to 20 m/s, the thinking distance increases by 5 m but the braking distance increases by 18.5 m.",
+    "why": "This point is about how much each one increases, not which one is bigger."
    },
    "3": {
     "no": "The thinking distance graph is a straight line.",
@@ -1060,14 +1066,14 @@ window.COSMOS_LONG = [
     "penalty": 0,
     "teaches": "Two distances means two halves. Thinking distance is perfect, but braking distance only gets a mention.",
     "text": [
-     "{1:The thinking distance increases as the initial speed increases.} The line is straight and starts at the origin, so {3:the thinking distance is directly proportional to the initial speed}. For example, {6:at 10 m/s it is 5 m and at 20 m/s it is 10 m, so when the speed doubles, the thinking distance doubles}. This happens because the driver's reaction time stays the same, so the car travels further in that time if it is going faster. {x2:The braking distance goes up as well.}"
+     "{1:The thinking distance increases as the initial speed increases.} The line is straight and starts at the origin, so {3:the thinking distance is directly proportional to the initial speed}. For example, {6:at 10 m/s it is 5 m and at 20 m/s it is 10 m, so when the speed doubles, the thinking distance doubles}. This happens because the driver's reaction time stays the same, so the car travels further in that time if it is going faster. {x2:The braking distance increases as well.}"
     ],
     "why": [
      [
       [
        2
       ],
-      "It has to compare them. \"The braking distance goes up **by more than the thinking distance**\" would score."
+      "It has to compare them. \"The braking distance increases **by more than the thinking distance**\" would score."
      ],
      [
       [
@@ -1106,7 +1112,7 @@ window.COSMOS_LONG = [
       [
        2
       ],
-      "It never compares how much each one goes up. It didn't need this mark."
+      "It never compares how much each one increases. It didn't need this mark."
      ],
      [
       [
@@ -1122,7 +1128,7 @@ window.COSMOS_LONG = [
     "penalty": 0,
     "teaches": "One true sentence and three that say nothing. No shape and no numbers.",
     "text": [
-     "- {1:Both distances go up as the speed goes up.}",
+     "- {1:Both distances increase as the speed increases.}",
      "- The solid line is the thinking distance and the dashed line is the braking distance.",
      "- {x6:You can see this clearly on the graph.}",
      "- This is why it is more dangerous to drive fast."
@@ -1132,7 +1138,7 @@ window.COSMOS_LONG = [
       [
        2
       ],
-      "It doesn't say that one goes up by more than the other."
+      "It doesn't say that one increases by more than the other."
      ],
      [
       [
@@ -1195,7 +1201,7 @@ window.COSMOS_LONG = [
     ]
    ],
    [
-    "The braking distance goes up by more than the thinking distance for the same increase in speed.",
+    "The braking distance increases by more than the thinking distance for the same increase in speed.",
     [
      2
     ]
@@ -1251,21 +1257,21 @@ window.COSMOS_LONG = [
     "report": "Clear calculations could earn full marks too."
    },
    "4": {
-    "report": "Some students thought that another resistor in parallel makes the total resistance bigger. In parallel, the total is always less than the smallest resistor."
+    "report": "Some students thought that another resistor in parallel increases the total resistance. In parallel, the total is always less than the smallest resistor."
    },
    "5": {
-    "one": "There is now an extra path for the current, so the total resistance is smaller and the current in the battery is bigger.",
+    "one": "There is now an extra path for the current, so the total resistance decreases and the current in the battery increases.",
     "for": "3, 4 and 5"
    }
   },
-  "er": "One of the hardest questions on its paper. Some thought that another resistor in parallel makes the total resistance go up.",
+  "er": "One of the hardest questions on its paper. Some thought that another resistor in parallel increases the total resistance.",
   "off": false,
   "answers": [
    {
     "letter": "A",
     "mark": 3,
     "penalty": 0,
-    "teaches": "It is right about both currents, but it can't say why the battery current goes up.",
+    "teaches": "It is right about both currents, but it can't say why the battery current increases.",
     "text": [
      "13 kΩ resistor:",
      "- {1:The voltage across the 13 kΩ resistor is still 5.8 V.}",
@@ -1274,7 +1280,7 @@ window.COSMOS_LONG = [
      "Battery:",
      "- {5:The current in the battery increases.}",
      "- {x4:This is because the battery has to work harder.}",
-     "- It is a bigger current than before the switch was closed."
+     "- It is a larger current than before the switch was closed."
     ],
     "why": [
      [
@@ -1287,7 +1293,7 @@ window.COSMOS_LONG = [
       [
        4
       ],
-      "\"Work harder\" isn't a reason. \"Because **the total resistance is smaller**\" would score."
+      "\"Work harder\" isn't a reason. \"Because **the total resistance decreases**\" would score."
      ]
     ]
    },
@@ -1297,7 +1303,7 @@ window.COSMOS_LONG = [
     "penalty": 0,
     "teaches": "A long answer where every sentence does a job. It takes the resistor first, then the battery, with a reason for each.",
     "text": [
-     "Closing the switch connects the 200 Ω resistor in parallel with the 13 kΩ resistor. {1:The voltage across the 13 kΩ resistor stays at 5.8 V}, because it is still connected straight across the battery. Its resistance hasn't changed either, so {2:the current in it stays the same}. For the battery, {3:the total voltage is still 5.8 V, but there is now an extra path for the current}. This means that {4:the total resistance of the circuit is less than before}. With the same voltage and a smaller resistance, {5:the current in the battery increases}. It is now equal to the two resistor currents added together."
+     "Closing the switch connects the 200 Ω resistor in parallel with the 13 kΩ resistor. {1:The voltage across the 13 kΩ resistor stays at 5.8 V}, because it is still connected straight across the battery. Its resistance hasn't changed either, so {2:the current in it stays the same}. For the battery, {3:the total voltage is still 5.8 V, but there is now an extra path for the current}. This means that {4:the total resistance of the circuit decreases}. The voltage stays the same and the resistance decreases, so {5:the current in the battery increases}. It is now equal to the two resistor currents added together."
     ],
     "why": []
    },
@@ -1305,9 +1311,9 @@ window.COSMOS_LONG = [
     "letter": "C",
     "mark": 1,
     "penalty": 0,
-    "teaches": "\"More resistors means more resistance\" is only true in series. In parallel, the total resistance goes down.",
+    "teaches": "\"More resistors means more resistance\" is only true in series. In parallel, the total resistance decreases.",
     "text": [
-     "When the switch is closed there are two resistors in the circuit instead of one. {x4:More resistors always means more resistance, so the resistance of the circuit goes up.} This makes it harder for the charge to flow, so {x5:the current in the battery decreases}. {1:The voltage across the 13 kΩ resistor doesn't change}, because the resistors are in parallel, but {x2:its current goes down too} because there is less current to go round."
+     "When the switch is closed there are two resistors in the circuit instead of one. {x4:More resistors always means more resistance, so the resistance of the circuit increases.} This makes it harder for the charge to flow, so {x5:the current in the battery decreases}. {1:The voltage across the 13 kΩ resistor doesn't change}, because the resistors are in parallel, but {x2:its current decreases too} because there is less current to go round."
     ],
     "why": [
      [
@@ -1419,8 +1425,8 @@ window.COSMOS_LONG = [
     "report": "Many students thought that an LDR is a source of light. It is a resistor, and its resistance depends on how bright the light on it is."
    },
    "2": {
-    "no": "V = I × R, so when the resistance goes down the voltage goes down.",
-    "yes": "The resistance of the circuit goes down, so the current goes up.",
+    "no": "V = I × R, so when the resistance decreases the voltage decreases.",
+    "yes": "The resistance of the circuit decreases, so the current increases.",
     "why": "The first one only works if the current stays the same, and it doesn’t."
    },
    "3": {
@@ -1442,10 +1448,10 @@ window.COSMOS_LONG = [
     "penalty": 0,
     "teaches": "An LDR is a resistor too, so \"the resistor\" isn't clear enough.",
     "text": [
-     "- When the light gets brighter, {1:the LDR's resistance goes down}.",
-     "- This makes the total resistance of the circuit lower, so {2:the current goes up}.",
-     "- This means that {x3:the voltage across the resistor goes up}.",
-     "- {4:The total voltage from the battery doesn't change}, so there is less voltage left for the LDR."
+     "- When the light gets brighter, {1:the LDR's resistance decreases}.",
+     "- The total resistance of the circuit decreases, so {2:the current increases}.",
+     "- This means that {x3:the voltage across the resistor increases}.",
+     "- {4:The total voltage from the battery doesn't change}, so the voltage across the LDR decreases."
     ],
     "why": [
      [
@@ -1462,14 +1468,14 @@ window.COSMOS_LONG = [
     "penalty": 0,
     "teaches": "The current is the same all the way round a series circuit, but that doesn't mean it can't change.",
     "text": [
-     "{1:When the brightness increases, the resistance of the LDR decreases.} This is because light gives more electrons the energy to move. The circuit is a series circuit, and the current is the same everywhere in a series circuit, so {x2:the current doesn't change when the light gets brighter}. V = I × R, so the voltage across the LDR goes down."
+     "{1:When the brightness increases, the resistance of the LDR decreases.} This is because light gives more electrons the energy to move. The circuit is a series circuit, and the current is the same everywhere in a series circuit, so {x2:the current doesn't change when the light gets brighter}. V = I × R, so the voltage across the LDR decreases."
     ],
     "why": [
      [
       [
        2
       ],
-      "The total resistance is lower, so the current **increases**."
+      "The total resistance decreases, so the current **increases**."
      ],
      [
       [
@@ -1507,13 +1513,13 @@ window.COSMOS_LONG = [
     ]
    ],
    [
-    "The total resistance of the circuit is lower, so the current increases.",
+    "The total resistance of the circuit decreases, so the current increases.",
     [
      2
     ]
    ],
    [
-    "The current in the fixed resistor is larger and its resistance hasn't changed, so the voltage across the fixed resistor increases.",
+    "The current in the fixed resistor increases and its resistance is constant, so the voltage across the fixed resistor increases.",
     [
      3
     ]
@@ -1561,7 +1567,7 @@ window.COSMOS_LONG = [
    },
    "3": {
     "no": "Measure the voltage and the current several times.",
-    "yes": "Turn the voltage up by 1 V each time, and measure the voltage and the current.",
+    "yes": "Increase the voltage by 1 V each time, and measure the voltage and the current.",
     "why": "A method has to say what you change, as well as what you measure."
    },
    "4": {
@@ -1588,7 +1594,7 @@ window.COSMOS_LONG = [
      "- Set the power supply to 1 V.",
      "- {1:Write down the readings on the ammeter and the voltmeter.}",
      "- {x5:Let the lamp cool down.}",
-     "- {3:Turn the voltage up by 1 V} and take the next pair of readings.",
+     "- {3:Increase the voltage by 1 V} and take the next pair of readings.",
      "- Keep going until you get to 6 V.",
      "- {4:Plot a graph with voltage on the x-axis and current on the y-axis.}"
     ],
@@ -1987,7 +1993,7 @@ window.COSMOS_LONG = [
     "for": "5 and 6"
    },
    "10": {
-    "one": "The speed of the sound stays the same and v = f × λ, so a shorter wavelength means a higher frequency.",
+    "one": "The speed of the sound stays the same and v = f × λ, so when the wavelength decreases, the frequency increases.",
     "for": "9 and 10"
    }
   },
@@ -2190,7 +2196,7 @@ window.COSMOS_LONG = [
     ]
    ],
    [
-    "v = f × λ, so if v is constant, a shorter wavelength means a higher frequency.",
+    "v = f × λ, so if v is constant, the frequency increases when the wavelength decreases.",
     [
      10
     ]
@@ -2866,7 +2872,7 @@ window.COSMOS_LONG = [
     "for": "2 and 3"
    },
    "6": {
-    "one": "The lid traps the air above the drink, so there is less convection.",
+    "one": "The lid traps the air above the drink, so convection decreases.",
     "for": "5 and 6"
    },
    "7": {
@@ -2935,7 +2941,7 @@ window.COSMOS_LONG = [
     "text": [
      "- The plastic {4:lid is a poor conductor}.",
      "- {2:There are no particles in the vacuum}, so {3:there is no conduction through the sides}.",
-     "- {5:The lid traps air above the drink}, so {6:there is less convection}.",
+     "- {5:The lid traps air above the drink}, so {6:convection decreases}.",
      "- {7:The shiny inner surface is a poor absorber of infrared radiation.}",
      "- {8:The shiny outer surface is a poor emitter of infrared radiation.}"
     ],
@@ -3104,7 +3110,7 @@ window.COSMOS_LONG = [
    "1": {
     "no": "The stretched spring has energy in its elastic store.",
     "yes": "The energy in the elastic store decreases as the weight moves up.",
-    "why": "A transfer is a change, so say whether the energy goes up or down."
+    "why": "A transfer is a change, so say whether the energy in the store increases or decreases."
    },
    "3": {
     "one": "As the weight moves up, energy is transferred from the elastic store to the kinetic store and the gravitational store.",
@@ -3112,7 +3118,7 @@ window.COSMOS_LONG = [
    },
    "6": {
     "no": "The weight slows down as it gets near the top.",
-    "yes": "Each vibration is smaller than the one before.",
+    "yes": "The amplitude of the vibrations decreases over time.",
     "why": "The weight slows down near the top of every vibration, even the first. This point is about what changes from one vibration to the next."
    },
    "7": {
@@ -3153,7 +3159,7 @@ window.COSMOS_LONG = [
       [
        6
       ],
-      "\"Stops\" is in the question. \"The vibrations **get smaller**\" would score."
+      "\"Stops\" is in the question. \"The amplitude of the vibrations **decreases**\" would score."
      ],
      [
       [
@@ -3168,7 +3174,7 @@ window.COSMOS_LONG = [
     "letter": "A",
     "mark": 5,
     "penalty": 0,
-    "teaches": "A very good answer that goes straight from vibrating to stopped. It never says the vibrations get smaller.",
+    "teaches": "A very good answer that goes straight from vibrating to stopped. It never says that the amplitude of the vibrations decreases.",
     "text": [
      "{1:As the weight moves up, energy is transferred from the elastic store of the spring} {2:to the kinetic store of the weight} and {3:to its gravitational store}. {4:On the way back down, these transfers happen in reverse.} This happens again each time the spring vibrates. When the spring has stopped, {7:the energy has been transferred to the thermal store of the surroundings}."
     ],
@@ -3183,7 +3189,7 @@ window.COSMOS_LONG = [
       [
        6
       ],
-      "It needs what happens over time. Add \"**the vibrations get smaller and smaller**\"."
+      "It needs what happens over time. Add \"**the amplitude of the vibrations decreases**\"."
      ],
      [
       [
@@ -3234,7 +3240,7 @@ window.COSMOS_LONG = [
       [
        6
       ],
-      "It never says that the vibrations get smaller."
+      "It never says that the amplitude of the vibrations decreases."
      ],
      [
       [
@@ -3277,7 +3283,7 @@ window.COSMOS_LONG = [
     ]
    ],
    [
-    "The vibrations get smaller and smaller over time.",
+    "The amplitude of the vibrations decreases over time.",
     [
      6
     ]
@@ -3346,10 +3352,10 @@ window.COSMOS_LONG = [
    "2": {
     "no": "The air particles get bigger.",
     "yes": "The air expands, because its particles move further apart.",
-    "why": "The particles stay the same size. Only the gaps between them get bigger."
+    "why": "The particles stay the same size. Only the gaps between them increase."
    },
    "3": {
-    "one": "The heated air becomes less dense, so the hot air rises through tube B.",
+    "one": "The density of the heated air decreases, so the hot air rises through tube B.",
     "for": "3 and 4"
    },
    "6": {
@@ -3363,7 +3369,7 @@ window.COSMOS_LONG = [
     "letter": "A",
     "mark": 2,
     "penalty": 0,
-    "teaches": "It is the air that expands and gets less dense. The particles stay the same size, and the smoke is only carried along.",
+    "teaches": "It is the air that expands, and its density decreases. The particles stay the same size, and the smoke is only carried along.",
     "text": [
      "{1:The candle heats the air above it.} {x2:The particles expand} and {x3:the smoke becomes less dense}. {4:The hot air goes up and out through tube B.} {x5:Then the smoke goes down through tube A to fill the space that is left.}"
     ],
@@ -3378,7 +3384,7 @@ window.COSMOS_LONG = [
       [
        3
       ],
-      "Change it to \"**the air** becomes less dense\"."
+      "Change it to \"the density of **the air** decreases\"."
      ],
      [
       [
@@ -3400,7 +3406,7 @@ window.COSMOS_LONG = [
     "penalty": 0,
     "teaches": "The whole cycle in four sentences, and every one of them is about the air.",
     "text": [
-     "{1:The candle heats the air above it}, so {2:the air expands} and {3:becomes less dense}. {4:The hot air rises through tube B.} {5:Cool air is drawn in through tube A to replace it}, and this carries the smoke down with it. {6:This keeps repeating while the candle is burning.}"
+     "{1:The candle heats the air above it}, so {2:the air expands} and {3:its density decreases}. {4:The hot air rises through tube B.} {5:Cool air is drawn in through tube A to replace it}, and this carries the smoke down with it. {6:This keeps repeating while the candle is burning.}"
     ],
     "why": []
    },
@@ -3452,7 +3458,7 @@ window.COSMOS_LONG = [
     ]
    ],
    [
-    "So the hot air becomes less dense than the cool air around it.",
+    "So the density of the hot air decreases, and it is less dense than the cool air around it.",
     [
      3
     ]
@@ -3618,7 +3624,7 @@ window.COSMOS_LONG = [
     "penalty": 0,
     "teaches": "The question is about colour, so you need two colours. One bottle gives you nothing to compare.",
     "text": [
-     "Fill the black bottle with water and put it 20 cm in front of the infrared heater. {4:Measure the temperature of the water at the start.} Switch the heater on for 10 minutes, and {x5:then measure the temperature of the water again}. If it has gone up, this shows that the black bottle has absorbed infrared radiation. {x6:Do this three times and work out the mean.} {8:The heater gets very hot, so keep your hands away from it or you could get burned.}"
+     "Fill the black bottle with water and put it 20 cm in front of the infrared heater. {4:Measure the temperature of the water at the start.} Switch the heater on for 10 minutes, and {x5:then measure the temperature of the water again}. If it has increased, this shows that the black bottle has absorbed infrared radiation. {x6:Do this three times and work out the mean.} {8:The heater gets very hot, so keep your hands away from it or you could get burned.}"
     ],
     "why": [
      [
@@ -4319,15 +4325,15 @@ window.COSMOS_LONG = [
   },
   "walk": {
    "3": {
-    "report": "Many students ignored the line in the question that says no air escapes. The pressure falls because the air cools, not because there is less air."
+    "report": "Many students ignored the line in the question that says no air escapes. The pressure decreases because the air cools, not because there is less air."
    },
    "5": {
     "no": "The low pressure in the flask sucks the egg in.",
     "yes": "The air outside pushes harder than the air inside, so there is a resultant force down on the egg.",
-    "why": "Air can only push. It can’t suck."
+    "why": "Air can only push. The downward push of the air outside is constant, and the upward push of the air inside decreases as it cools."
    },
    "7": {
-    "one": "As the egg moves in, the air in the flask has a smaller volume, so its pressure goes up.",
+    "one": "As the egg moves in, the volume of the air in the flask decreases, so its pressure increases.",
     "for": "6 and 7"
    },
    "9": {
@@ -4360,7 +4366,7 @@ window.COSMOS_LONG = [
        6,
        7
       ],
-      "Nothing about the air being squashed into a smaller volume."
+      "It never says that the volume of the air in the flask decreases."
      ],
      [
       [
@@ -4377,7 +4383,7 @@ window.COSMOS_LONG = [
     "penalty": 0,
     "teaches": "A chain of cause and effect: why it moves, then why it stops. It makes seven points, and four is the most it can score.",
     "text": [
-     "{1:The air in the flask cools}, so {3:its pressure decreases}. {4:The pressure outside is now greater than the pressure inside}, so {5:there is a resultant force that pushes the egg down}. {6:As the egg moves in, the air in the flask is squashed into a smaller volume}, so {7:its pressure increases}. {9:The egg stops when the resultant force on it is zero.}"
+     "{1:The air in the flask cools}, so {3:its pressure decreases}. {4:The pressure outside is now greater than the pressure inside}, so {5:there is a resultant force that pushes the egg down}. {6:As the egg moves in, the volume of the air in the flask decreases}, so {7:its pressure increases}. {9:The egg stops when the resultant force on it is zero.}"
     ],
     "why": [
      [
@@ -4436,7 +4442,7 @@ window.COSMOS_LONG = [
        6,
        7
       ],
-      "Nothing about the air being squashed into a smaller volume."
+      "It never says that the volume of the air in the flask decreases."
      ],
      [
       [
@@ -4474,7 +4480,7 @@ window.COSMOS_LONG = [
     ]
    ],
    [
-    "This gives a resultant force on the egg, which pushes it down into the neck.",
+    "The downward force from the air outside is constant and the upward force from the air inside has decreased, so there is a resultant force downwards. This pushes the egg into the neck.",
     [
      5
     ]
@@ -4715,7 +4721,7 @@ window.COSMOS_LONG = [
     "why": "“Help” doesn’t say how. Without the brushes, the circuit would be broken or the wires would twist."
    },
    "5": {
-    "report": "Some students said that the current changes, and not that it is reversed. A current that gets bigger has changed too, but it hasn’t reversed."
+    "report": "Some students said that the current changes, and not that it is reversed. A current that increases has changed too, but it hasn’t reversed."
    },
    "6": {
     "no": "The commutator keeps the coil turning the same way.",
@@ -4730,7 +4736,7 @@ window.COSMOS_LONG = [
     "letter": "C",
     "mark": 3,
     "penalty": 0,
-    "teaches": "\"Changes\" isn't enough. The current could change by getting bigger. It has to be reversed.",
+    "teaches": "\"Changes\" isn't enough. The current could change by increasing. It has to be reversed.",
     "text": [
      "{1:The current in the coil gives the coil its own magnetic field.} {2:The magnetic field of the coil interacts with the magnetic field of the permanent magnets.} {x3:This makes the coil start to spin.} {4:The brushes keep the split ring connected to the power supply while it is spinning.} {x5:The split-ring commutator changes the current in the coil so that it doesn't stop.} This means that the coil turns continuously in the same direction."
     ],
@@ -5002,7 +5008,7 @@ window.COSMOS_LONG = [
     "penalty": 0,
     "teaches": "A lot about loudspeakers, not much about how this one works. The two marks are hidden in the middle.",
     "text": [
-     "Loudspeakers are used in phones, televisions and headphones, and without them we couldn't listen to music. The sound starts off as an electrical signal, which goes along the wires to the coil. {1:The coil turns into an electromagnet} when there is a current in it. If you turn the volume up then the current is bigger, so the sound is louder. High notes have a higher frequency than low notes. {6:The cone moves backwards and forwards} and {x7:this makes the music that you hear}. The cone is made of paper so that it is light. {x3:If there wasn't a magnet, there wouldn't be any sound.}"
+     "Loudspeakers are used in phones, televisions and headphones, and without them we couldn't listen to music. The sound starts off as an electrical signal, which goes along the wires to the coil. {1:The coil turns into an electromagnet} when there is a current in it. If you turn the volume up then the current increases, so the sound is louder. High notes have a higher frequency than low notes. {6:The cone moves backwards and forwards} and {x7:this makes the music that you hear}. The cone is made of paper so that it is light. {x3:If there wasn't a magnet, there wouldn't be any sound.}"
     ],
     "why": [
      [
@@ -5109,7 +5115,7 @@ window.COSMOS_LONG = [
   },
   "walk": {
    "3": {
-    "one": "Before transmission, a step-up transformer increases the voltage, which makes the current in the cables smaller.",
+    "one": "Before transmission, a step-up transformer increases the voltage, so the current in the cables decreases.",
     "for": "1, 2 and 3"
    },
    "4": {
@@ -5137,7 +5143,7 @@ window.COSMOS_LONG = [
     "text": [
      "- {1:A step-up transformer is used before the electricity goes into the power lines.}",
      "- {2:This increases the voltage to 400 000 V.}",
-     "- {3:When the voltage goes up, the current goes down.}",
+     "- {3:When the voltage increases, the current decreases.}",
      "- {x5:This makes the transmission more efficient.}",
      "- {6:A step-down transformer is used at the other end.}",
      "- {x7:This lowers the voltage for homes.}"
@@ -5171,7 +5177,7 @@ window.COSMOS_LONG = [
     "text": [
      "- {1:A step-up transformer is used at the power station, before transmission.}",
      "- {2:It increases the voltage.}",
-     "- {3:This makes the current in the cables smaller.}",
+     "- {3:The current in the cables decreases.}",
      "- {4:So the cables heat up less.}",
      "- {5:So less energy is wasted.}"
     ],
@@ -5241,13 +5247,13 @@ window.COSMOS_LONG = [
     ]
    ],
    [
-    "The same power is transmitted with a smaller current.",
+    "The power is the same, so the current in the cables decreases.",
     [
      3
     ]
    ],
    [
-    "A smaller current means less heating in the cables.",
+    "The current is smaller, so there is less heating in the cables.",
     [
      4
     ]
@@ -6393,7 +6399,7 @@ window.COSMOS_LONG = [
   },
   "walk": {
    "2": {
-    "no": "The nebula gets smaller and denser as it collapses.",
+    "no": "The size of the nebula decreases as it collapses.",
     "yes": "The nebula gets hotter as it collapses.",
     "why": "The question asks about temperature and brightness."
    },
@@ -6677,7 +6683,7 @@ window.COSMOS_LONG = [
     "penalty": 0,
     "teaches": "The evidence is the red-shift of galaxies, and the radiation is cosmic microwave background, not radiation from rocks.",
     "text": [
-     "{x6:The first piece of evidence is the red-shift of stars.} The light from the stars is moved towards the red end of the spectrum, because its wavelength has got longer. {7:The further away a star is, the bigger its red-shift is.} {10:The stars are all moving apart from each other, so they must have come from a single point}, and this was the Big Bang. {x1:The second piece of evidence is background radiation.} Background radiation comes from rocks like granite, and there is some in our food as well. You can measure it with a Geiger counter, even when there isn't a source in the room. The Big Bang was a huge explosion, and this is the radiation that was left over from it."
+     "{x6:The first piece of evidence is the red-shift of stars.} The light from the stars is moved towards the red end of the spectrum, because its wavelength has increased. {7:The further away a star is, the bigger its red-shift is.} {10:The stars are all moving apart from each other, so they must have come from a single point}, and this was the Big Bang. {x1:The second piece of evidence is background radiation.} Background radiation comes from rocks like granite, and there is some in our food as well. You can measure it with a Geiger counter, even when there isn't a source in the room. The Big Bang was a huge explosion, and this is the radiation that was left over from it."
     ],
     "why": [
      [

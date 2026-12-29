@@ -172,9 +172,9 @@ CAPS> total=4
 7. (so) pressure inside flask increases (as volume decreases)
 8. (eventually) pressure inside and outside balance (allow higher level arguments including weight of egg, friction with neck, etc.)
 9. (so) resultant force is now zero (so egg stops moving down)
-WALK> 3 | report: Many students ignored the line in the question that says no air escapes. The pressure falls because the air cools, not because there is less air.
-WALK> 5 | no: The low pressure in the flask sucks the egg in. | yes: The air outside pushes harder than the air inside, so there is a resultant force down on the egg. | why: Air can only push. It can’t suck.
-WALK> 7 | one: As the egg moves in, the air in the flask has a smaller volume, so its pressure goes up. | for: 6 and 7
+WALK> 3 | report: Many students ignored the line in the question that says no air escapes. The pressure decreases because the air cools, not because there is less air.
+WALK> 5 | no: The low pressure in the flask sucks the egg in. | yes: The air outside pushes harder than the air inside, so there is a resultant force down on the egg. | why: Air can only push. The downward push of the air outside is constant, and the upward push of the air inside decreases as it cools.
+WALK> 7 | one: As the egg moves in, the volume of the air in the flask decreases, so its pressure increases. | for: 6 and 7
 WALK> 9 | one: The egg stops when the pressures inside and outside are equal, because there is then no resultant force on it. | for: 8 and 9
 ER> Many ignored the line in the question that says no air escapes.
 @ A 1 | Read the question again: no air escapes. Nothing is sucked either. The air outside pushes.
@@ -187,15 +187,15 @@ ER> Many ignored the line in the question that says no air escapes.
 - 3, no. No air escapes. "The air cools, so **its pressure decreases**" would score.
 - 4, no. It never compares the pressures inside and outside.
 - 5, no. An empty space can't pull. "The higher pressure outside gives **a resultant force that pushes the egg down**" would score.
-- 6 and 7, no. Nothing about the air being squashed into a smaller volume.
+- 6 and 7, no. It never says that the volume of the air in the flask decreases.
 - 8 and 9, no. "Far enough" isn't a reason. "**The resultant force is now zero**" would score.
 @ B 2 | It explains one step twice. It never says why the pressure is lower inside, or why the egg stops.
 {4:The pressure outside the flask is greater than the pressure inside it.} {5:This gives a resultant force on the egg, which pushes it down into the neck of the flask.} The egg is soft without its shell, so it can change shape and fit through the narrow part. It is the pressure difference that makes the egg move and not the heat. {x9:After a while the egg stops moving, because it has gone as far as it can.}
 - 1, 2 and 3, no. It doesn't say why the pressure inside is lower. "**The air in the flask cools**, so its pressure decreases" would score points 1 and 3.
-- 6 and 7, no. Nothing about the air being squashed into a smaller volume.
+- 6 and 7, no. It never says that the volume of the air in the flask decreases.
 - 8 and 9, no. "As far as it can" isn't a reason. "**The pressures balance**, so the resultant force is zero" would score both.
 @ C 4 | A chain of cause and effect: why it moves, then why it stops. It makes seven points, and four is the most it can score.
-{1:The air in the flask cools}, so {3:its pressure decreases}. {4:The pressure outside is now greater than the pressure inside}, so {5:there is a resultant force that pushes the egg down}. {6:As the egg moves in, the air in the flask is squashed into a smaller volume}, so {7:its pressure increases}. {9:The egg stops when the resultant force on it is zero.}
+{1:The air in the flask cools}, so {3:its pressure decreases}. {4:The pressure outside is now greater than the pressure inside}, so {5:there is a resultant force that pushes the egg down}. {6:As the egg moves in, the volume of the air in the flask decreases}, so {7:its pressure increases}. {9:The egg stops when the resultant force on it is zero.}
 - 2, no. Nothing about the molecules. It didn't need this mark.
 - 8, no. It never says that the pressures balance. It didn't need this one either.
 PERFECT>
@@ -203,7 +203,7 @@ PERFECT>
 - The molecules of the air slow down, so they hit the walls less hard and less often. (2)
 - So the pressure inside the flask decreases. (3)
 - The pressure outside the flask is now greater than the pressure inside. (4)
-- This gives a resultant force on the egg, which pushes it down into the neck. (5)
+- The downward force from the air outside is constant and the upward force from the air inside has decreased, so there is a resultant force downwards. This pushes the egg into the neck. (5)
 - As the egg moves down, the volume of the air in the flask decreases. (6)
 - This makes the pressure inside increase again. (7)
 - The egg stops when the pressures inside and outside balance. (8)

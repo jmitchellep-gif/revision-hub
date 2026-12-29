@@ -157,14 +157,15 @@ CAPS> total=5
 5. (so) acceleration decreases
 6. drag = weight / resultant = 0 / forces balanced
 7. terminal velocity / constant speed / acceleration = 0
-WALK> 2 | report: A common mistake was to say that the ball slows down as it falls. It speeds up, but by less and less, until its speed is constant.
-WALK> 3 | no: There is air resistance on the ball. | yes: The air resistance increases as the ball speeds up. | why: Say that it increases. That is why the resultant force and the acceleration change.
-WALK> 4 | one: The drag increases, so the resultant force gets smaller and the acceleration gets smaller too. | for: 3, 4 and 5
+WALK> 1 | no: Gravity acts on the ball. | yes: The weight of the ball acts downwards. | why: Always call this force weight, never gravity. “Gravitational force” is accepted too, but weight is the best word to use.
+WALK> 2 | report: A common mistake was to say that the ball slows down as it falls. Its speed increases while its acceleration decreases, until the speed is constant.
+WALK> 3 | no: There is air resistance on the ball. | yes: The air resistance increases as the ball speeds up. | why: Say that it increases. That is why the resultant force and the acceleration decrease.
+WALK> 4 | one: The downward weight is constant but the upward drag increases, so the downward resultant force decreases and the acceleration decreases. | for: 3, 4 and 5 | why: The scheme doesn’t say that the weight is constant, but it is worth saying. That is why an increase in drag has to decrease the resultant force.
 WALK> 6 | no: The ball reaches terminal velocity. | yes: The drag becomes equal to the weight. | why: The first one is true, but it scores point 7, not this one.
 ER> A common mistake was to say that the ball slows down as it falls.
-@ A 2 | The ball doesn't slow down. Its acceleration gets smaller, but it is still speeding up.
-When the ball is dropped, {1:its weight pulls it down}. At the start there is hardly any air resistance, because the ball isn't moving very fast yet. As it falls it hits more and more air, so {3:the air resistance gets bigger}. A table tennis ball is very light, so the air resistance has a big effect on it. {x2:This makes the ball slow down as it falls.} The air keeps on slowing it down more and more until it reaches the ground, so its speed has to be less than 16 m/s. If there was no air then nothing would slow it down and it would reach 16 m/s.
-- 2, no. "Slows down" is rejected. "The ball **accelerates**, but by less and less" would score.
+@ A 2 | The ball doesn't slow down. Its acceleration decreases, but its speed is still increasing.
+When the ball is dropped, {1:its weight pulls it down}. At the start there is hardly any air resistance, because the ball isn't moving very fast yet. As it falls it hits more and more air, so {3:the air resistance increases}. A table tennis ball is very light, so the air resistance has a big effect on it. {x2:This makes the ball slow down as it falls.} The air keeps on slowing it down more and more until it reaches the ground, so its speed has to be less than 16 m/s. If there was no air then nothing would slow it down and it would reach 16 m/s.
+- 2, no. "Slows down" is rejected. "The ball **accelerates**, but its acceleration decreases" would score.
 - 4, no. It never mentions the resultant force.
 - 5, no. It never says the acceleration decreases.
 - 6 and 7, no. It never says the forces balance or that the speed becomes constant.
@@ -172,8 +173,8 @@ When the ball is dropped, {1:its weight pulls it down}. At the start there is ha
 - {x1:The ball has gravity.}
 - {2:It accelerates towards the ground.}
 - As it speeds up, {3:the air resistance on it increases}.
-- This means that {4:the resultant force on the ball gets smaller}.
-- So {5:the acceleration gets smaller too}.
+- This means that {4:the resultant force on the ball decreases}.
+- So {5:the acceleration decreases too}.
 - It isn't speeding up as quickly, so it reaches the ground at less than 16 m/s.
 - 1, no. "Has gravity" is rejected. Change it to "The ball has **weight**".
 - 6 and 7, no. It never says that the forces balance or that the ball reaches terminal velocity. Either one would have made it 5.
@@ -183,8 +184,8 @@ PERFECT>
 - The ball has weight, which acts downwards. (1)
 - At first the weight is much greater than the drag, so the ball accelerates downwards. (2)
 - As the ball speeds up, the drag on it increases. (3)
-- The drag acts upwards, so the resultant force decreases. (4)
-- This means that the acceleration decreases. The ball is still speeding up, but by less each second. (5)
+- The weight is constant and acts downwards. The drag acts upwards and increases, so the downward resultant force decreases. (4)
+- This means that the acceleration decreases. The speed is still increasing, but by less each second. (5)
 - The ball is very light, so the drag soon becomes equal to its weight and the resultant force is zero. (6)
 - The ball then falls at a constant speed, called its terminal velocity, which is less than 16 m/s. (7)
 
@@ -213,14 +214,14 @@ CAPS> total=5
 5. idea that braking distance is proportional to (initial) speed squared, e.g. when initial speed doubles, the braking distance is four times greater
 6. suitable use of data to justify thinking distance relationship, e.g. two values of initial speed, showing both increase by the same factor
 7. suitable use of data to justify braking distance relationship, e.g. two values of initial speed, showing they do not increase by the same factor
-WALK> 2 | no: The braking distance is bigger than the thinking distance. | yes: From 10 m/s to 20 m/s, the thinking distance goes up by 5 m but the braking distance goes up by 18.5 m. | why: This point is about how much each one goes up, not which one is bigger.
+WALK> 2 | no: The braking distance is bigger than the thinking distance. | yes: From 10 m/s to 20 m/s, the thinking distance increases by 5 m but the braking distance increases by 18.5 m. | why: This point is about how much each one increases, not which one is bigger.
 WALK> 3 | no: The thinking distance graph is a straight line. | yes: The thinking distance graph is a straight line through the origin, so it is directly proportional to the speed. | why: A straight line isn’t enough. It has to go through the origin as well.
 WALK> 6 | no: At 20 m/s the thinking distance is 10 m. | yes: The thinking distance is 5 m at 10 m/s and 10 m at 20 m/s, so both of them double. | why: One reading can’t show a relationship. Use two, and say what they show.
 WALK> 7 | one: When the speed doubles from 15 m/s to 30 m/s, the braking distance goes from 15 m to 58 m, which is about four times as far. | for: 5 and 7
 ER> Nearly everyone got the first mark. Far fewer used data from the graph, although the question asks for it.
 @ A 3 | Two distances means two halves. Thinking distance is perfect, but braking distance only gets a mention.
-{1:The thinking distance increases as the initial speed increases.} The line is straight and starts at the origin, so {3:the thinking distance is directly proportional to the initial speed}. For example, {6:at 10 m/s it is 5 m and at 20 m/s it is 10 m, so when the speed doubles, the thinking distance doubles}. This happens because the driver's reaction time stays the same, so the car travels further in that time if it is going faster. {x2:The braking distance goes up as well.}
-- 2, no. It has to compare them. "The braking distance goes up **by more than the thinking distance**" would score.
+{1:The thinking distance increases as the initial speed increases.} The line is straight and starts at the origin, so {3:the thinking distance is directly proportional to the initial speed}. For example, {6:at 10 m/s it is 5 m and at 20 m/s it is 10 m, so when the speed doubles, the thinking distance doubles}. This happens because the driver's reaction time stays the same, so the car travels further in that time if it is going faster. {x2:The braking distance increases as well.}
+- 2, no. It has to compare them. "The braking distance increases **by more than the thinking distance**" would score.
 - 4, no. It doesn't describe the shape. "The braking distance graph is **a curve**, so it isn't proportional" would score.
 - 5, no. Nothing about speed squared.
 - 7, no. There is no data for braking distance.
@@ -230,14 +231,14 @@ ER> Nearly everyone got the first mark. Far fewer used data from the graph, alth
 - {6:It goes from 5 m at 10 m/s to 10 m at 20 m/s, so it doubles when the speed doubles.}
 - {4:The braking distance isn't proportional to the speed, because its graph is a curve.}
 - {7:It goes from 26 m at 20 m/s to 58 m at 30 m/s, so it more than doubles even though the speed doesn't double.}
-- 2, no. It never compares how much each one goes up. It didn't need this mark.
+- 2, no. It never compares how much each one increases. It didn't need this mark.
 - 5, no. It never says the braking distance depends on speed squared. It didn't need this one either.
 @ C 1 | One true sentence and three that say nothing. No shape and no numbers.
-- {1:Both distances go up as the speed goes up.}
+- {1:Both distances increase as the speed increases.}
 - The solid line is the thinking distance and the dashed line is the braking distance.
 - {x6:You can see this clearly on the graph.}
 - This is why it is more dangerous to drive fast.
-- 2, no. It doesn't say that one goes up by more than the other.
+- 2, no. It doesn't say that one increases by more than the other.
 - 3, no. It doesn't say that thinking distance is proportional to speed.
 - 4 and 5, no. Nothing about the curve or speed squared.
 - 6 and 7, no. "You can see this on the graph" isn't data. "**5 m at 10 m/s and 10 m at 20 m/s, so it doubles**" would score point 6.
@@ -248,4 +249,4 @@ PERFECT>
 - The braking distance isn't proportional to the speed, because its graph is a curve. (4)
 - It is 15 m at 15 m/s and 58 m at 30 m/s, so it is about four times as far when the speed doubles. (7)
 - This suggests that the braking distance is proportional to the speed squared. (5)
-- The braking distance goes up by more than the thinking distance for the same increase in speed. (2)
+- The braking distance increases by more than the thinking distance for the same increase in speed. (2)

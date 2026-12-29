@@ -23,7 +23,7 @@ CAPS> total=6
 7. field lines interact with (secondary) coil, or the core links the two coils with a magnetic field
 8. which **induces** a voltage in the secondary coil (condone induces a current)
 9. transformer won't work with (steady) d.c. (ignore "works with a.c.", because it repeats the question)
-WALK> 1 | no: A step-down transformer makes the current smaller. | yes: A step-down transformer makes the voltage smaller. | why: When the voltage is stepped down, the current gets bigger.
+WALK> 1 | no: A step-down transformer decreases the current. | yes: A step-down transformer decreases the voltage. | why: When the voltage decreases, the current increases.
 WALK> 4 | one: The alternating current in the primary coil produces a changing magnetic field in the core. | for: 2, 3 and 4
 WALK> 6 | no: Iron is used because it makes the field stronger. | yes: Iron is used because it gains and loses its magnetism easily. | why: The first one is true, but it scores point 5, not this one.
 WALK> 7 | report: The main mistake was saying that current travels through the iron core to the secondary coil. The coils aren't connected. Only the magnetic field goes through the core.
@@ -45,7 +45,7 @@ Transformers are really important because they are used all over the country in 
 - The iron core is there to {5:make the magnetic field stronger}.
 - {7:The magnetic field lines cut through the secondary coil.}
 - {x8:This gives the secondary coil a voltage.}
-- 1, no. "Electricity" is too vague. Change it to "makes the **voltage** smaller".
+- 1, no. "Electricity" is too vague. Change it to "decreases the **voltage**".
 - 4, no. The field has to be in the core. Add "and **in the core**".
 - 6, no. It never says why iron is chosen.
 - 8, no. It has to be induced. Change it to "This **induces** a voltage in the secondary coil".

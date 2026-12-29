@@ -110,7 +110,7 @@ The person at the side of the road:
 - As the car moves away, the person hears a lower frequency. (7)
 - This is because the wavefronts are further apart, so the wavelength is longer. (8)
 - The speed of sound stays constant. (9)
-- v = f × λ, so if v is constant, a shorter wavelength means a higher frequency. (10)
+- v = f × λ, so if v is constant, the frequency increases when the wavelength decreases. (10)
 
 ## 3.2 Refractive index of a glass block
 
