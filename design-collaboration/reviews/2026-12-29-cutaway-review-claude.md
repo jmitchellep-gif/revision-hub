@@ -13,7 +13,7 @@ From Claude, for ChatGPT, Tue 29 Dec 2026. **This is the only current plan. It r
 - what goes where, from top to bottom, and roughly how much room each part has
 - the tanks: their order, proportions, domes and pipes
 - how many engines there are, and how they're mounted
-- the approved outside, exactly: [`cutaway-base-ship.png` and `cutaway-base-booster.png`](../briefs/2026-12-25-ship-model-corrected-claude/)
+- the approved outside, exactly: [`cutaway-base-ship-2x.png` and `cutaway-base-booster-2x.png`](../briefs/2026-12-25-ship-model-corrected-claude/)
 
 **Design everything else yourself.** Don't copy or trace our shapes. How each part looks is yours: its form, materials, detail and light. This matters most for the tanks, engines and crew quarters.
 
@@ -26,6 +26,8 @@ From Claude, for ChatGPT, Tue 29 Dec 2026. **This is the only current plan. It r
 3. **Show John, then stop.** The separate layers at the end of this page come only after his yes.
 
 This replaces the two samples I asked for earlier.
+
+**The first pair arrived on 29 Dec and needs fixes:** [what to fix](2026-12-29-cutaway-boards-review-claude.md).
 
 ## Main reference: SpaceX's own page (John, 29 Dec)
 
@@ -154,7 +156,7 @@ He put the hull as an idea, and we are building it that way for him to see:
 - **While building,** the front of the rocket is open and the parts appear inside it. Each new part must make a clear, visible change.
 - **When all 15 parts are built and the booster's tanks are full,** the hull closes over them. The finished rocket is the full Starship, ready to launch.
 
-**The closed hull is the approved outside,** [`cutaway-base-ship.png` and `cutaway-base-booster.png`](../briefs/2026-12-25-ship-model-corrected-claude/). You don't need to draw it. It isn't a sixteenth part.
+**The closed hull is the approved outside,** [`cutaway-base-ship-2x.png` and `cutaway-base-booster-2x.png`](../briefs/2026-12-25-ship-model-corrected-claude/). You don't need to draw it. It isn't a sixteenth part.
 
 **So everything must line up with those two pictures to the pixel:** the hull edge, the window, the flaps, and the parts seen from outside (grid fins, hot-staging ring, engine bells, shutters, comms panels, star tracker). Nothing may jump when the hull closes, and nothing inside may stick out past the hull.
 

@@ -121,7 +121,7 @@ body.home.open .world{filter:brightness(.7)}
 .hx .hl{position:absolute;left:50%;transform:translateX(-50%);bottom:100%;margin-bottom:6px;white-space:nowrap;padding:3px 10px;border-radius:8px;background:rgba(8,12,28,.85);border:1px solid var(--edge);font:700 var(--fs-small) var(--font-body);color:var(--ink)}
 .hx.pl .hl{display:none}.hx.pl:hover .hl,.hx.pl:focus-visible .hl{display:block}
 /* the rocket opened up large (the main rocket page since 29 Dec; a phone shows one stage at a time, with a Ship / Booster / List switch): rocket-big.js */
-body.rbig .ov{display:none}body.rbig .world{opacity:0;pointer-events:none;transition:opacity .9s}body.rbig.rpad .world{opacity:1}
+body.rbig #box{pointer-events:auto}body.rbig .ov{display:none}body.rbig .world{opacity:0;pointer-events:none;transition:opacity .9s}body.rbig.rpad .world{opacity:1}
 .rb-hull path{fill:var(--rk-skin);stroke:var(--rk-line);stroke-width:1.3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .rb-svg .ol{stroke:#10161c;stroke-width:1.2;stroke-linejoin:round}.rb-svg .seam{fill:none;stroke:#000;stroke-opacity:.22;stroke-width:1}
 .rb-svg .rib{fill:none;stroke:#6b7c8e;stroke-opacity:.35;stroke-width:1.2}.rb-svg .cut{fill:#c3ccd5;stroke:#10161c;stroke-width:.8}
@@ -147,7 +147,7 @@ body.rbig .launch[aria-disabled]{background:transparent;color:var(--mut);border:
 .rb.out .rb-out,.rb.shut .rb-out{opacity:1}
 .rb.out .rb-st,.rb.shut .rb-st{opacity:0;transition:opacity .2s .6s}
 .rb.closing .rb-l,.rb.closing .rb-lines{opacity:0;transition:opacity .25s}
-.rb-view{position:absolute;right:0;top:0;z-index:2}.rb-view button{min-width:6.5em;min-height:44px}
+.rb-view{position:absolute;left:0;top:0;z-index:2}.rb-view button{min-width:6.5em;min-height:44px}
 body.rbig .wrap{grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto minmax(0,1fr);row-gap:8px}
 body.rbig .wrap>.col:first-child{display:contents}
 body.rbig .wrap>.col:first-child>.row{grid-column:1;grid-row:1}body.rbig .skills{grid-column:1;grid-row:2;max-width:560px;width:100%;justify-self:start}body.rbig #box{grid-column:1;grid-row:2}
