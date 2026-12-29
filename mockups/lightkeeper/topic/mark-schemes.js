@@ -1,5 +1,5 @@
 /* "Which points does this answer score?" on mark-schemes.html. One made-up answer to the firework question; the student ticks the points it makes, then Done
-   shows which points score and why. Nothing is saved. Space for the reasons is kept from the start, so nothing moves (P16). */
+   shows which points score and why. Nothing is saved. The rows grow to hold the reasons after Done; on a phone, where Done is under them, the page goes back to the first row. */
 (function () {
   'use strict';
   // [the scheme's point, does the answer score it, why]
@@ -27,7 +27,7 @@
       v.className = 'vd ' + (ok ? 'ok' : 'no'); v.innerHTML = '<span>' + (ok ? 'You were right' : P[i][1] ? 'You missed this' : 'You gave a mark') + '</span>' + (ok ? TICK : CROSS);
       li.querySelector('.wy').removeAttribute('aria-hidden');
     });
-    list.classList.add('done'); go.textContent = 'Try again';
+    list.classList.add('done'); if (list.getBoundingClientRect().top < 64) list.scrollIntoView(); go.textContent = 'Try again';
     score.innerHTML = '<b>This answer scores ' + right + ' out of 4.</b> You were right on ' + agree + ' of the ' + P.length + ' points.';
   }
   list.addEventListener('click', function (e) { var b = e.target.closest('.tick'); if (!b || b.disabled) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); go.disabled = !list.querySelector('[aria-pressed=true]'); });
