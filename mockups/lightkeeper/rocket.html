@@ -123,19 +123,17 @@ body.home.open .world{filter:brightness(.7)}
 /* the rocket opened up large (preview ?big=1, 29 Dec): rocket-big.js */
 body.rbig .ov{display:none}body.rbig .world{opacity:0;pointer-events:none;transition:opacity .9s}body.rbig.rpad .world{opacity:1}
 .rb-hull path{fill:var(--rk-skin);stroke:var(--rk-line);stroke-width:1.3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.rb-inside rect{fill:var(--rk-cavity);stroke:var(--rk-line);stroke-opacity:.6;stroke-width:1;vector-effect:non-scaling-stroke}
-.rb-frame path{fill:none;stroke:var(--rk-line);stroke-opacity:.45;stroke-width:1;vector-effect:non-scaling-stroke}
-.rb-solid .sv-wall{fill:var(--g1);stroke:var(--rk-steel);stroke-width:1.6;vector-effect:non-scaling-stroke}.rb-solid .sv-dark{fill:var(--g2);stroke:var(--rk-steel);stroke-width:1.6;vector-effect:non-scaling-stroke}
-.rb-solid .sv-line{fill:none;stroke:var(--rk-steel);stroke-width:2.2;vector-effect:non-scaling-stroke}.rb-solid .sv-wall+.sv-line{stroke:var(--rk-steel2)}
-.rb-solid .sv-pipe *{fill:var(--g1);stroke:var(--rk-steel2);stroke-width:1;vector-effect:non-scaling-stroke}
-.rb-solid .sv-eng *{fill:var(--g1);stroke:var(--rk-steel2);stroke-width:1;vector-effect:non-scaling-stroke}
-.rb-bp *{fill:none;stroke:var(--rk-line);stroke-width:1.2;stroke-dasharray:4 3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rb-svg .ol{stroke:#10161c;stroke-width:1.2;stroke-linejoin:round}.rb-svg .seam{fill:none;stroke:#000;stroke-opacity:.22;stroke-width:1}
+.rb-svg .rib{fill:none;stroke:#6b7c8e;stroke-opacity:.35;stroke-width:1.2}.rb-svg .cut{fill:#c3ccd5;stroke:#10161c;stroke-width:.8}
+.rb-struct .ol,.rb-struct .cut{fill:none!important;stroke:var(--rk-line);stroke-opacity:.6;stroke-width:1;vector-effect:non-scaling-stroke}
+.rb-bp .seam,.rb-bp .rib,.rb-bp .glint,.rb-bp .lat{display:none}
+.rb-bp *{fill:none!important;stroke:var(--rk-line)!important;stroke-width:1.2!important;stroke-dasharray:4 3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 body.rbig .launch[aria-disabled]{background:transparent;color:var(--mut);border:2px dashed var(--edge2);box-shadow:none;opacity:1}
 .rb{position:relative}.rb-st{position:absolute;transition:opacity .4s}.rb-st svg{width:100%;height:100%;display:block}
 .rb-hit rect{fill:transparent;cursor:pointer}
 .rb-hit.hi rect{fill:rgba(255,255,255,.07);stroke:var(--main);stroke-width:2;vector-effect:non-scaling-stroke}
 .rb-wip{opacity:.5}
-.rb-fuel rect{fill:var(--rk-fuel);opacity:.85}.rb-fuel rect.lvl{fill:var(--ink);opacity:1}
+.rb-fuel rect.lvl{fill:var(--ink);opacity:.9}
 .rb-l{position:absolute;display:flex;align-items:center;gap:6px;max-width:162px;min-height:0;padding:2px 5px;border:0;border-radius:6px;background:none;font:700 var(--fs-cap)/1.15 var(--font-body);color:var(--ink);text-align:left;cursor:pointer;filter:none}
 .rb-l.L{flex-direction:row-reverse;text-align:right}
 .rb-l .ico{width:15px;height:15px}
@@ -183,7 +181,7 @@ body.rbig .pcard{grid-template-columns:240px 1fr}
  <div class="fin" id="fin"><div class="kick">Lift-off complete</div><h2 style="font-size:2rem;margin:6px 0 10px">You're on board</h2><p class="mut" style="margin:0 0 18px">The ship is clear of Earth. The blast shutters are still closed.</p><button class="done" id="finDone">Done</button></div>
 </div>
 
-<script src="rocket-parts.js"></script><script src="student.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="rocket-big.js"></script>
+<script src="rocket-parts.js"></script><script src="student.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="rocket-art.js"></script><script src="rocket-big.js"></script>
 <script>
 "use strict";
 const HOME=/[?&]home=1/.test(location.search);if(HOME)document.body.classList.add("home");

@@ -13,76 +13,24 @@ window.RocketBig = (function () {
   function R(x, y, w, h, r) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r || 0) + '"/>'; }
   function C(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"/>'; }
   function P(d) { return '<path d="' + d + '"/>'; }
-  function bell(cx, y0, y1, w0, w1) { return P('M' + (cx - w0 / 2) + ' ' + y0 + 'H' + (cx + w0 / 2) + 'L' + (cx + w1 / 2) + ' ' + y1 + 'H' + (cx - w1 / 2) + 'Z'); }
-  function seat(x) { return P('M' + x + ' 506L' + (x + 7) + ' 540H' + (x + 27) + 'M' + (x + 4) + ' 520L' + (x + 9) + ' 545H' + (x + 29) + 'M' + (x + 17) + ' 545V560M' + (x + 6) + ' 561H' + (x + 28)); }
-  function zig(x0, x1, y0, y1, n) { var d = 'M' + x0 + ' ' + y1, w = (x1 - x0) / n; for (var i = 0; i < n; i++) d += 'L' + (x0 + w * (i + .5)) + ' ' + y0 + 'L' + (x0 + w * (i + 1)) + ' ' + y1; return P(d); }
-  /* the tanks (corrected 29 Dec from John's diagrams, design-collaboration/reviews/2026-12-29-cutaway-review-claude.md, "The tanks"):
-     methane above, liquid oxygen below, one shared dome curving DOWN; the methane goes down to the engines in pipes through the oxygen tank */
-  var SHIPTANK = 'M118 732Q118 678 212 678Q306 678 306 732V1527Q306 1580 212 1580Q118 1580 118 1527Z', SHIPDOME = 'M118 1037Q212 1145 306 1037';
-  var SHIPPIPES = R(200.5, 1091, 23, 489, 4) + P('M196 1100H208L160 1556H148Z') + P('M228 1100H216L264 1556H276Z');
-  var BTANK = 'M150 136Q150 84 245 84Q340 84 340 136V1748Q340 1802 245 1802Q150 1802 150 1748Z', BDOME = 'M150 679Q245 785 340 679';
-  var BMETH = 'M150 136Q150 84 245 84Q340 84 340 136V679Q245 785 150 679Z', BLOX = 'M150 679Q245 785 340 679V1748Q340 1802 245 1802Q150 1802 150 1748Z';
-  /* the ship's nine engines hang from the oxygen tank's bottom dome: 3 small sea-level bells on a ring at its lowest point, 6 large
-     vacuum bells round them. Side on, 4 large show (one each side, two behind) and the 3 small; all end at the same level */
-  function domeY(x) { var u = (x - 212) / 94; return 1527 + (1 - u * u) * 53; }
-  var SHIPENG = [[168, 12, 28], [256, 12, 28], [136, 14, 34], [288, 14, 34]].map(function (b) { var y = domeY(b[0]); return P('M' + (b[0] - 3) + ' ' + (y - 4) + 'V' + (y + 8) + 'M' + (b[0] + 3) + ' ' + (y - 4) + 'V' + (y + 8)) + bell(b[0], y + 8, 1702, b[1], b[2]); }).join('') +
-    R(186, 1578, 52, 14, 3) + [196, 212, 228].map(function (x) { return bell(x, 1592, 1702, 7, 14); }).join('');
-  /* the booster's engines: a thrust plate under the tank, held by struts from the bottom dome, with every bell bolted to the plate */
-  var BENG = P('M170 1784V1832M208 1797V1832M282 1797V1832M320 1784V1832') + R(150, 1832, 190, 40, 6) + [161, 182, 203, 224, 245, 266, 287, 308, 329].map(function (x) { return bell(x, 1872, 1960, 9, 18); }).join('');
   var ART = {
-    ship: { w: 428, h: 1715, built: 'ship-parts.webp', out: 'ship-out.webp', ow: 423, oh: 1707,
+    ship: { w: 428, h: 1715, out: 'ship-out.webp', ow: 423, oh: 1707,
       /* the steel: nose, body and flaps (measured from the plan, made symmetrical about x 212) */
       hull: P('M212 4C236 12 262 70 282 145C300 215 318 300 323 402V1712H101V402C106 300 124 215 142 145C162 70 188 12 212 4Z') +
         P('M276 122L381 200L383 259L309 266') + P('M148 122L43 200L41 259L115 266') +
         P('M323 1312L410 1452L413 1460V1700L323 1706') + P('M101 1312L14 1452L11 1460V1700L101 1706'),
-      inside: [[112, 392, 200, 1312]],
-      lines: P('M112 485H312M112 577H312M212 485V672M112 672H312M112 1586H312'),
-      bp: {
-        '7': C(213, 71, 15) + C(213, 71, 6),
-        '11': R(177, 137, 70, 64, 8) + R(174, 207, 76, 118, 10) + R(181, 214, 28, 104, 6) + R(215, 214, 28, 104, 6) + R(177, 330, 70, 56, 8),
-        '15': R(137, 231, 25, 68, 5) + R(262, 231, 25, 68, 5),
-        '14': R(142, 410, 110, 40, 7) + P('M160 410V450M234 410V450') + R(256, 417, 28, 26, 5) + P('M190 452H234L248 479H176Z'),
-        '10': R(141, 496, 60, 72, 6) + R(148, 505, 46, 15, 3) + R(148, 525, 46, 15, 3) + R(148, 545, 46, 15, 3),
-        '13': seat(228) + seat(262),
-        '8': R(141, 594, 24, 64, 11) + R(171, 594, 24, 64, 11) + R(147, 587, 12, 7, 2) + R(177, 587, 12, 7, 2),
-        '9': R(228, 601, 29, 57, 4) + R(260, 601, 29, 57, 4) + R(234, 594, 17, 7, 2) + R(266, 594, 17, 7, 2),
-        '12': R(113, 395, 11, 275, 2) + R(300, 395, 11, 275, 2),
-        '6': P(SHIPTANK) + P(SHIPDOME) + SHIPPIPES,
-        '5': SHIPENG
-      },
-      /* built tanks and engines are drawn here (the stand-in pictures have the old layout): back goes behind the fuel, front in front */
-      solid: {
-        '6': { back: '<path class="sv-wall" d="' + SHIPTANK + '"/><path class="sv-line" d="' + SHIPDOME + '"/>', front: '<g class="sv-pipe">' + SHIPPIPES + '</g>' },
-        '5': { back: '<g class="sv-eng">' + SHIPENG + '</g>', front: '' }
-      },
-      /* parts on the steel skin are cut to clean shapes (their blueprint's outline) rather than a box */
-      clip: { '7': C(213, 71, 16), '11': R(177, 137, 70, 64, 8) + R(174, 207, 76, 118, 10) + R(177, 330, 70, 56, 8), '15': R(137, 231, 25, 68, 5) + R(262, 231, 25, 68, 5) },
       parts: {
         '7': [[190, 48, 236, 94]], '11': [[172, 133, 252, 393]], '15': [[134, 228, 164, 302], [260, 228, 290, 302]],
-        '14': [[127, 398, 297, 485]], '10': [[127, 485, 211, 575]], '13': [[213, 485, 298, 575]],
-        '8': [[127, 577, 211, 670]], '9': [[213, 577, 298, 670]],
+        '14': [[127, 394, 297, 459]], '13': [[127, 465, 297, 595]],
+        '10': [[127, 601, 186, 670]], '9': [[192, 601, 246, 670]], '8': [[252, 601, 297, 670]],
         '12': [[111, 392, 126, 672], [298, 392, 314, 672]], '6': [[111, 672, 314, 1586]], '5': [[111, 1586, 314, 1706]]
       } },
-    booster: { w: 487, h: 1968, built: 'booster-parts.webp', out: 'booster-out.webp', ow: 475, oh: 1953,
+    booster: { w: 487, h: 1968, out: 'booster-out.webp', ow: 475, oh: 1953,
       hull: P('M134.5 72H355.5V1335L378.5 1420V1880L356 1904H134L111.5 1880V1420L134.5 1335Z'),
-      inside: [[146, 76, 198, 1826]],
-      lines: '',
-      bp: {
-        '4': R(135, 8, 220, 9, 2) + R(135, 58, 220, 9, 2) + zig(140, 350, 17, 58, 5),
-        '3': R(8, 152, 126, 22, 4) + R(356, 152, 126, 22, 4) + P('M40 152V174M72 152V174M104 152V174M388 152V174M420 152V174M452 152V174'),
-        '2': P(BTANK) + P(BDOME) + R(210, 732, 70, 1098, 4) + R(291, 1477, 37, 252, 18),
-        '1': BENG
-      },
       parts: {
         '4': [[130, 3, 359, 72]], '3': [[5, 146, 141, 180], [346, 146, 486, 180]],
-        '2': [[141, 72, 347, 1830]], '1': [[133, 1830, 361, 1966]]
-      },
-      solid: {
-        '1': { back: '<g class="sv-eng">' + BENG + '</g>', front: '' },
-        '2': { back: '<path class="sv-dark" d="' + BTANK + '"/>', front: '<path class="sv-line" d="' + BDOME + '"/><g class="sv-pipe">' + R(210, 732, 70, 1098, 4) + R(291, 1477, 37, 252, 18) + '</g>' }
-      },
-      /* fuel: each tank fills from its own bottom (methane down into the dome) */
-      fuel: [[BMETH, 84, 732], [BLOX, 679, 1802]] },
+        '2': [[141, 72, 347, 1830]], '1': [[133, 1830, 361, 1936]]
+      } },
     layer: {}
   };
   var STAGE = { '7': 'ship', '11': 'ship', '15': 'ship', '14': 'ship', '10': 'ship', '13': 'ship', '8': 'ship', '9': 'ship', '12': 'ship', '6': 'ship', '5': 'ship', '4': 'booster', '3': 'booster', '2': 'booster', '1': 'booster' };
@@ -91,34 +39,29 @@ window.RocketBig = (function () {
   function bounds(rs) { return [Math.min.apply(0, rs.map(function (r) { return r[0]; })), Math.min.apply(0, rs.map(function (r) { return r[1]; })), Math.max.apply(0, rs.map(function (r) { return r[2]; })), Math.max.apply(0, rs.map(function (r) { return r[3]; }))]; }
   /* one stage as svg: hull outline and the space inside, each part's blueprint or its finished picture, hatching on the next part */
   function stageSVG(name, st, viewBox, opt) {
-    var A = ART[name], o = [], k = 'rb' + name + (opt.uid || '');
+    var A = ART[name], ARTX = window.ROCKET_ART, o = [], k = 'rb' + name + (opt.uid || '');
     o.push('<svg class="rb-svg" viewBox="' + viewBox.join(' ') + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs>');
     o.push('<clipPath id="' + k + 'v">' + R(viewBox[0], viewBox[1], viewBox[2], viewBox[3]) + '</clipPath>');
     o.push('<pattern id="' + k + 'h" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="14" fill="var(--scaf)"/></pattern>');
-    Object.keys(A.parts).forEach(function (id) { o.push('<clipPath id="' + k + 'c' + id + '">' + (A.clip && A.clip[id] ? A.clip[id] : A.parts[id].map(function (r) { return R(r[0], r[1], r[2] - r[0], r[3] - r[1]); }).join('')) + '</clipPath>'); });
-    o.push('<linearGradient id="' + k + 'g1"><stop offset="0" style="stop-color:var(--rk-steel2)"/><stop offset=".45" style="stop-color:var(--rk-steel)"/><stop offset="1" style="stop-color:var(--rk-steel2)"/></linearGradient>');
-    o.push('<linearGradient id="' + k + 'g2"><stop offset="0" style="stop-color:var(--rk-cavity)"/><stop offset=".45" style="stop-color:var(--rk-cavity2)"/><stop offset="1" style="stop-color:var(--rk-cavity)"/></linearGradient>');
-    if (A.fuel) A.fuel.forEach(function (f, i) { o.push('<clipPath id="' + k + 'f' + i + '"><path d="' + f[0] + '"/></clipPath>'); });
-    o.push('</defs><g clip-path="url(#' + k + 'v)" style="--g1:url(#' + k + 'g1);--g2:url(#' + k + 'g2)">');
+    o.push(ARTX.defs + '</defs><g clip-path="url(#' + k + 'v)">');
     o.push('<g class="rb-hull">' + A.hull + '</g>');
-    o.push('<g class="rb-inside">' + A.inside.map(function (r) { return R(r[0], r[1], r[2], r[3]); }).join('') + '</g>');
-    if (A.lines) o.push('<g class="rb-frame">' + A.lines + '</g>');
-    var solid = A.solid || {}, fronts = [];
+    o.push('<g class="rb-struct">' + ARTX.struct[name] + '</g>');
+    /* every part is drawn from the one outline in rocket-art.js: dashed lines until it is built, then the finished drawing.
+       The tanks are drawn after the fuel inside them, so the pipes and domes sit in front of it */
+    var tank = name === 'ship' ? '6' : '2', P2 = ARTX.parts[name];
     Object.keys(A.parts).forEach(function (id) {
+      if (id === tank) return;
       var s = st(id);
-      if (s === 'built') {
-        if (ART.layer[id]) o.push('<image href="' + ART.layer[id] + '" width="' + A.w + '" height="' + A.h + '"/>');
-        else if (solid[id]) { o.push('<g class="rb-solid">' + solid[id].back + '</g>'); fronts.push(solid[id].front); }
-        else o.push('<image href="' + IMG + A.built + '" width="' + A.w + '" height="' + A.h + '" clip-path="url(#' + k + 'c' + id + ')"/>');
-      } else o.push('<g class="rb-bp ' + s + '">' + A.bp[id] + '</g>');
+      if (s === 'built') o.push(ART.layer[id] ? '<image href="' + ART.layer[id] + '" width="' + A.w + '" height="' + A.h + '"/>' : '<g class="rb-part">' + P2[id] + '</g>');
+      else o.push('<g class="rb-bp ' + s + '">' + P2[id] + '</g>');
     });
     /* fuel: the same share of each tank, filled from its own bottom, with a bright level line on top */
-    if (A.fuel && st('2') === 'built' && opt.fuel > 0) {
+    if (st(tank) === 'built' && opt.fuel > 0) {
       o.push('<g class="rb-fuel">');
-      A.fuel.forEach(function (f, i) { var y = f[1] + (f[2] - f[1]) * (1 - opt.fuel); o.push('<g clip-path="url(#' + k + 'f' + i + ')">' + R(0, y.toFixed(1), A.w, (f[2] - y + 2).toFixed(1)) + '<rect class="lvl" x="0" y="' + y.toFixed(1) + '" width="' + A.w + '" height="6"/></g>'); });
+      ARTX.fuel[name].forEach(function (f) { var y = f[1] + (f[2] - f[1]) * (1 - opt.fuel); o.push('<g clip-path="url(#' + f[0] + ')"><rect x="0" y="' + y.toFixed(1) + '" width="' + A.w + '" height="' + (f[2] - y + 4).toFixed(1) + '" style="fill:url(#' + f[3] + ')"/><rect class="lvl" x="0" y="' + y.toFixed(1) + '" width="' + A.w + '" height="5"/></g>'); });
       o.push('</g>');
     }
-    if (fronts.length) o.push('<g class="rb-solid">' + fronts.join('') + '</g>');
+    o.push(st(tank) === 'built' ? '<g class="rb-part">' + P2[tank] + '</g>' : '<g class="rb-bp ' + st(tank) + '">' + P2[tank] + '</g>');
     Object.keys(A.parts).forEach(function (id) { if (st(id) === 'wip') A.parts[id].forEach(function (r) { o.push('<rect class="rb-wip" x="' + r[0] + '" y="' + r[1] + '" width="' + (r[2] - r[0]) + '" height="' + (r[3] - r[1]) + '" fill="url(#' + k + 'h)"/>'); }); });
     if (opt.hits) Object.keys(A.parts).forEach(function (id) { o.push('<g class="rb-hit" data-t="' + id + '">' + A.parts[id].map(function (r) { return R(r[0], r[1], r[2] - r[0], r[3] - r[1], 6); }).join('') + '</g>'); });
     o.push('</g></svg>');
@@ -128,7 +71,7 @@ window.RocketBig = (function () {
   function pic(id, built) {
     var name = STAGE[id], A = ART[name], b = bounds(A.parts[id]), pad = Math.max(10, .08 * Math.max(b[2] - b[0], b[3] - b[1]));
     var vb = [Math.max(0, b[0] - pad), Math.max(0, b[1] - pad)]; vb.push(Math.min(A.w, b[2] + pad) - vb[0], Math.min(A.h, b[3] + pad) - vb[1]);
-    var max = built && !ART.layer[id] ? 1.5 : 4, w = Math.min(220, vb[2] * max), h = Math.min(280, vb[3] * max), k = Math.min(w / vb[2], h / vb[3]);
+    var max = 3, w = Math.min(220, vb[2] * max), h = Math.min(280, vb[3] * max), k = Math.min(w / vb[2], h / vb[3]);
     return '<div style="width:' + Math.round(vb[2] * k) + 'px;height:' + Math.round(vb[3] * k) + 'px">' + stageSVG(name, function (q) { return q === id ? (built ? 'built' : 'plan') : 'plan'; }, vb, { uid: 'p', fuel: 0 }) + '</div>';
   }
   /* draw into box. T = the parts, state(t) = built, wip or plan; fuel 0 to 1; ready = every part built and the tanks full;
@@ -149,7 +92,7 @@ window.RocketBig = (function () {
     var outV = ready && view === 'out';
     document.body.classList.toggle('rpad', !!(outV && pad && !PH));
     o.push('<div class="rb' + (outV ? ' out' : '') + '" style="width:' + W + 'px;height:' + H + 'px">');
-    o.push('<div class="rb-st rb-ship" style="left:' + sx + 'px;top:' + sy + 'px;width:' + S.w * s + 'px;height:' + S.h * s + 'px">' + stageSVG('ship', st, [0, 0, S.w, S.h], { hits: !outV }) + '</div>');
+    o.push('<div class="rb-st rb-ship" style="left:' + sx + 'px;top:' + sy + 'px;width:' + S.w * s + 'px;height:' + S.h * s + 'px">' + stageSVG('ship', st, [0, 0, S.w, S.h], { hits: !outV, fuel: fuel }) + '</div>');
     o.push('<div class="rb-st rb-boost" style="left:' + bx + 'px;top:' + by + 'px;width:' + Bo.w * s + 'px;height:' + Bo.h * s + 'px">' + stageSVG('booster', st, [0, 0, Bo.w, Bo.h], { hits: !outV, fuel: fuel }) + '</div>');
     if (ready) {
       /* the closed rocket: ship on the booster's staging ring, standing on the launch mount (or centred, on a phone) */
@@ -165,7 +108,7 @@ window.RocketBig = (function () {
     if (!outV) {
       o.push('<svg class="rb-lines" width="' + W + '" height="' + H + '" aria-hidden="true"></svg>');
       Object.keys(STAGE).forEach(function (id) {
-        var t = T[id]; if (!t) return; var k = st(id), name = STAGE[id], left = PH || (name === 'ship' && id !== '13' && id !== '9');
+        var t = T[id]; if (!t) return; var k = st(id), name = STAGE[id], left = PH || (name === 'ship' && id !== '13' && id !== '8');
         o.push('<button class="rb-l ' + k + (left ? ' L' : ' R') + '" data-t="' + id + '" aria-label="' + esc(t.part) + ', ' + (k === 'built' ? 'built' : k === 'wip' ? 'next to build' : 'not built yet') + '">' + (window.RB_ICON ? RB_ICON[k] : '') + '<span>' + (k === 'wip' ? '<em>Next</em>' : '') + esc(t.part) + (k === 'wip' ? '<small>' + esc(t.n) + '</small>' : '') + '</span></button>');
       });
     }
