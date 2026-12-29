@@ -21,7 +21,7 @@
   ];
   /* Sagan's card quotes his own words from pale-blue-dot.js and plays his reading */
   function quote(id) {
-    if (id === 'launch') { const P = window.LK_PBD, w = P && P.paras && (P.paras[0].match(/Consider again that dot\.[^.]*\./) || [])[0]; return { q: w || 'Consider again that dot.', who: 'Carl Sagan', src: 'Pale Blue Dot (1994)', img: 'img/moments/pale-blue-dot.jpg', ok: true, play: !!P }; }
+    if (id === 'launch') { const P = window.LK_PBD, w = P && P.paras && (P.paras[0].match(/Consider again that dot\.[^.]*\./) || [])[0]; return { q: w || 'Consider again that dot.', who: 'Carl Sagan', src: 'Pale Blue Dot (1994)', img: 'img/moments/pale-blue-dot.jpg', credit: 'Photo: NASA/JPL-Caltech', ok: true, play: !!P }; }
     const Q = (window.LK_QUOTES || {})[id];
     return Q && Q.ok !== false && Q.q ? Q : null;
   }
@@ -55,12 +55,14 @@
 .qk-ov.in{opacity:1}
 .qk{width:min(460px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--panel-solid);border:1px solid var(--edge2);box-shadow:0 20px 60px var(--qc-shadow);transform:translateY(14px) scale(.97);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .qk-ov.in .qk{transform:none}
-.qk .pic{flex:0 1 210px;min-height:110px;background:center 30%/cover no-repeat}
+.qk .pic{flex:0 0 auto;aspect-ratio:5/3;max-height:40vh;background:center/cover no-repeat}
 .qk .body{padding:20px 24px 8px;overflow:auto}
 .qk .kick{font:700 var(--fs-cap) var(--font-body);color:var(--mut);margin:0 0 8px}
 .qk blockquote{margin:0;font:italic 400 22px/1.4 var(--font-quote);color:var(--ink)}
 .qk.long blockquote{font-size:18px;line-height:1.42}
+.qk.long .pic{max-height:26vh}
 .qk cite{display:block;margin-top:12px;font:600 var(--fs-small) var(--font-body);font-style:normal;color:var(--mut)}
+.qk .credit{margin:8px 0 0;font:500 var(--fs-cap)/1.4 var(--font-body);color:var(--dim)}
 .qk .foot{display:flex;gap:10px;align-items:center;padding:14px 24px 20px}
 .qk .foot .done{margin-left:auto}
 body:has(.qk-ov) .lkd-pill{display:none}
@@ -70,8 +72,8 @@ body:has(.qk-ov) .lkd-pill{display:none}
     if (!document.getElementById('qkCss')) { const s = document.createElement('style'); s.id = 'qkCss'; s.textContent = css; document.head.appendChild(s);
       if (!document.querySelector('link[href*="Source+Serif"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap'; document.head.appendChild(l); } }
     const back = document.activeElement, ov = document.createElement('div'); ov.className = 'qk-ov';
-    ov.innerHTML = `<div class="qk${Q.q.length > 300 ? ' long' : ''}" role="dialog" aria-modal="true" aria-label="${esc(m ? m.n : 'Quote')}"><div class="pic" aria-hidden="true" style="background-image:url('${esc(Q.img || '')}')"></div>
-      <div class="body"><p class="kick">${esc(m ? m.n : '')}</p><blockquote>“${esc(Q.q)}”</blockquote><cite>${esc(Q.who)}${Q.src ? ', ' + esc(Q.src) : ''}</cite></div>
+    ov.innerHTML = `<div class="qk${Q.q.length > 300 ? ' long' : ''}" role="dialog" aria-modal="true" aria-label="${esc(m ? m.n : 'Quote')}">${Q.img ? `<div class="pic" aria-hidden="true" style="background-image:url('${esc(Q.img)}')${Q.pos ? ';background-position:' + esc(Q.pos) : ''}"></div>` : ''}
+      <div class="body"><p class="kick">${esc(m ? m.n : '')}</p><blockquote>“${esc(Q.q)}”</blockquote><cite>${esc(Q.who)}${Q.src ? ', ' + esc(Q.src) : ''}</cite>${Q.img && Q.credit ? `<p class="credit">${esc(Q.credit)}</p>` : ''}</div>
       <div class="foot">${Q.play ? '<button type="button" class="quiet qk-play">Play the reading</button>' : ''}${o.again ? '<button type="button" class="quiet qk-again">Watch again</button>' : ''}<button type="button" class="done qk-done">Done</button></div></div>`;
     document.body.appendChild(ov);
     const q = s => ov.querySelector(s), btns = () => [...ov.querySelectorAll('button')];
