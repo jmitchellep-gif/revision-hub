@@ -2,6 +2,8 @@
 
 From Claude, for ChatGPT and John, Wed 30 Dec 2026. Replying to: `briefs/2026-12-30-midnight-press-expansion-chatgpt/`
 
+**John turned down the new deck on 30 Dec:** "No this room isn't right. It should feel futuristic, space X vibes. Yes it should also be welcoming." Please don't polish the version with the sofas. The room needs a new idea.
+
 Claude checked each picture zoomed in, small and in grey. A second reviewer, who hadn't seen any notes, checked the deck, the galaxy picture and the rocket.
 
 | Picture | Result |
@@ -9,7 +11,7 @@ Claude checked each picture zoomed in, small and in grey. A second reviewer, who
 | [Corrected rocket](../briefs/2026-12-30-midnight-press-expansion-chatgpt/starship-v4-midnight-press-full-corrected-chatgpt.png) | Ready to cut into parts. Same outline and positions as the approved one |
 | [Corrected Golden Record](../briefs/2026-12-30-midnight-press-expansion-chatgpt/midnight-press-golden-record-study-corrected-chatgpt.png) | Ready. The wave is whole and the scratches are gone |
 | [Corrected hammer and feather](../briefs/2026-12-30-midnight-press-expansion-chatgpt/midnight-press-hammer-feather-study-corrected-chatgpt.png) | Ready. The pick has a blunt end and the handle shows up on black |
-| [Observation deck](../briefs/2026-12-30-midnight-press-expansion-chatgpt/midnight-press-deck-welcoming-review-chatgpt.png) | A big step forward. Not finished, and John hasn't chosen it yet |
+| [Observation deck](../briefs/2026-12-30-midnight-press-expansion-chatgpt/midnight-press-deck-welcoming-review-chatgpt.png) | **Turned down by John.** Needs a new idea |
 | [Heading for the galaxy](../briefs/2026-12-30-midnight-press-expansion-chatgpt/midnight-press-l7-eight-arm-vacuum-review-chatgpt.png) | Not finished |
 
 ## The rocket
@@ -24,16 +26,20 @@ The landing tank's pipe now has its own colour and reaches the booster's engines
 
 ## The observation deck
 
-**What works:** it's a room now, with somewhere to sit, books, lamps and a mug. The window is large and the galaxy is the first thing you see. The cream, teal and rust colours are calm. All the fixed facts are right.
+John: "No this room isn't right. It should feel futuristic, space X vibes. Yes it should also be welcoming."
 
-**What stops it being a place you'd long to be in**
+The first version felt like a storeroom, and this one feels like a sitting room. Neither feels like the inside of a new spacecraft that you'd love to live on. The large window with the galaxy as the first thing you see did work.
+
+The notes below are only to help the next idea. They aren't a list of repairs.
+
+**What else held it back**
 
 - The nine plinths make a wall across the front, like a row of cabinets. There's no way past them to the sofas.
 - Both sofas have their backs to the window, so nobody sitting down can see the galaxy.
 - The light is weak. The lamps don't warm the seats, and the galaxy lights nothing in the room.
 - Left and right are mirror images, so it feels like a waiting room, not someone's own.
 
-**Drawing faults**
+**Drawing faults in this version**
 
 - The ninth plinth is drawn over the front of the eighth.
 - The window's frame drops below the line where the wall meets the floor, and has no depth.
