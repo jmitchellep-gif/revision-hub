@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<!-- the ship's new Home, a try-out (30 Dec, from the v6 mock-ups); today's Home (home-7.html) stays for everyone. Opened by itself: inside the one menu -->
+<script>if(self===top&&!/^(localhost|127\.)/.test(location.hostname)&&!/[?&]alone\b/.test(location.search)){location.replace('../frame/#~lightkeeper/home-7-ship.html'+location.search+location.hash);document.write('<plaintext hidden>')}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmos · Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="tools.css">
+<style>
+body{overflow:hidden;background:var(--bg)}
+body{background:#07060a}
+.lcol .nx-k .tag{font-size:12px;letter-spacing:.04em}
+.hello{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:1400px){.hello span{display:none}}
+.room{position:fixed;left:0;top:var(--nav);width:100vw;height:calc(100vh - var(--nav));overflow:hidden;z-index:0;background:#0a0807}
+.stage{position:absolute;left:0;top:0;width:1344px;height:756px;transform-origin:0 0}
+.stage .sky{position:absolute;left:250px;top:-130px;width:844px;height:530px;border:0;pointer-events:none;clip-path:ellipse(415px 255px at 422px 265px);background:none}
+.stage img.rm{position:absolute;inset:0;width:1344px;height:756px;pointer-events:none;user-select:none}
+.stage::before{content:"";position:absolute;right:100%;top:0;bottom:0;width:600px;background:linear-gradient(90deg,#0a0807,#1a120c)}
+.hot{position:absolute;border:0;background:none;cursor:pointer;border-radius:18px;padding:0;color:#fff;font-size:18px}
+.hl{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;padding:7px 14px;border-radius:10px;background:rgba(6,9,24,.92);border:1px solid rgba(245,179,1,.55);font:800 19px var(--font-head);opacity:0;transition:opacity .15s;pointer-events:none;z-index:3}
+.hot:hover,.hot:focus-visible{box-shadow:0 0 0 3px rgba(245,179,1,.8),0 0 40px rgba(245,179,1,.35);outline:0}
+.hot:hover .lbl,.hot:focus-visible .hl{opacity:1}
+.hot.win{border-radius:50%}.hot.win .hl{bottom:auto;top:66%}
+.hot.win:hover,.hot.win:focus-visible{box-shadow:0 0 0 4px rgba(245,179,1,.6),0 0 80px rgba(120,170,255,.35)}
+/* plinths: one per topic */
+.pl{position:absolute;width:84px;border-radius:14px}
+.pl .glow{position:absolute;left:50%;top:46px;width:60px;height:60px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen}
+.pl .obj{-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent);position:absolute;left:50%;top:44px;width:54px;height:54px;transform:translate(-50%,-50%) scale(var(--s));object-fit:contain;mix-blend-mode:screen;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,220,150,.5))}
+.pl .plq{position:absolute;left:50%;top:var(--mid);transform:translate(-50%,-50%) scale(var(--s));transform-origin:50% 50%;min-width:58px;max-width:92px;padding:3px 4px 3px;letter-spacing:-.015em;border-radius:4px;background:linear-gradient(180deg,#e3c37a 0%,#b88d44 55%,#9c7434 100%);color:#24170a;text-align:center;font:800 11.5px/1.1 var(--font-head);box-shadow:0 1px 0 rgba(255,240,200,.5) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 3px 6px rgba(0,0,0,.65);pointer-events:none;white-space:nowrap}
+.pl .plq small{display:block;font:800 15px/1.05 var(--font-head);white-space:normal}.pl .plq small .fd{display:inline-block}
+.pl .plq .fd{font:800 13px var(--font-head);color:#7a3000}
+.pl .gems{position:absolute;left:50%;top:calc(var(--mid) + 24px);transform:translateX(-50%) scale(var(--s));transform-origin:50% 0;display:flex;gap:7px;pointer-events:none}
+.pl .gem{width:10px;height:10px;transform:rotate(45deg);border:1.5px solid var(--gem-edge);background:var(--gem-off);border-radius:2px}
+.pl .gem.half{background:linear-gradient(135deg,transparent 50%,var(--gem-gold) 50%)}
+.pl .gem.on{background:var(--gem-gold);box-shadow:0 0 6px 2px var(--gem-gold),0 0 14px 4px rgba(255,216,74,.45)}
+.pl .ticks{position:absolute;left:50%;top:calc(var(--cap) + 2px);transform:translateX(-50%) scale(var(--s));transform-origin:50% 0;display:flex;gap:2px;pointer-events:none}.pl .ticks.t2{top:calc(var(--cap) + 11px)}
+.pl .ticks i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.plain .room{display:none}
+.ui{position:relative;z-index:2;height:calc(100vh - var(--nav));display:grid;grid-template-columns:var(--lw,360px) minmax(0,1fr);grid-template-rows:56px minmax(0,1fr) auto;gap:0 14px;padding:0 0 12px 16px;pointer-events:none}
+.ui>*{pointer-events:auto}
+.top6{grid-column:1/3;background:linear-gradient(180deg,rgba(6,5,10,.85),rgba(6,5,10,0));margin-left:-16px;padding:0 18px}
+.lcol{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;gap:10px;min-height:0;padding-bottom:0}
+.lcol .nx,.strip7,.chip7,.ppan{background:rgba(12,9,8,.9);border:1px solid rgba(214,170,90,.5);box-shadow:0 16px 40px rgba(0,0,0,.5);backdrop-filter:blur(6px)}
+.lcol .nx{border-radius:20px;padding:16px 18px}
+.lcol .nx-t{font-size:1.75rem;margin:4px 0 8px;line-height:1.1}
+.lcol .nx-a{flex-wrap:wrap;margin-top:12px;gap:8px}
+.lcol .nx-a .btn{flex:1 1 100%;justify-content:center}
+.lcol .nx-a .or-btn{flex:1 1 100%;max-width:none;min-height:48px}
+.lcol h3{font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:#d9c3a0;margin:4px 0 0 4px;text-shadow:0 1px 3px #000}
+.chip7{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:14px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;line-height:1.2}
+.chip7:hover{border-color:rgba(245,179,1,.85)}
+.chip7 .grow{min-width:0}.chip7 .cap2{display:block;font-weight:600}
+.strip7{grid-column:2;grid-row:3;justify-self:start;width:var(--sw,640px);margin-left:var(--sx,0px);border-radius:18px;padding:8px 12px 10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+.tabs7{display:flex;flex-direction:column;gap:3px}
+.tabs7 button{min-height:30px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--mut);font:800 13px var(--font-head);cursor:pointer;text-align:left}
+.tabs7 button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.tabs7 button[aria-selected=true]{background:var(--sel);color:#fff}
+.srow{display:flex;align-items:center;gap:10px;min-width:0;height:100%}
+.strip7.tight .srow{flex-wrap:wrap;gap:6px 14px}.strip7.tight .srow>.st7{flex:0 1 auto}.strip7.tight .srow>:not(.st7){flex:1 1 100%;min-width:0}.strip7.tight .srow>.spk{flex:0 0 120px;align-self:stretch;min-height:44px}.strip7.tight .dials{grid-template-columns:repeat(4,minmax(0,1fr))}.strip7.tight .dials>a>div{width:auto}.strip7.tight .skb{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.st7{display:flex;flex-direction:column;min-width:0}
+.st7 b{font:800 22px/1 var(--font-head)}.st7 b small{font-size:13px;color:var(--mut)}
+.st7 span{font-size:12px;font-weight:700;white-space:nowrap}.st7 i{font-style:normal;font-size:11px;color:var(--mut);white-space:nowrap}
+.sep{width:1px;align-self:stretch;background:var(--edge)}
+.cf{display:flex;flex-direction:column;gap:3px;min-width:230px;flex:1;font-size:12px}
+.cf a{display:grid;grid-template-columns:auto 10px auto minmax(40px,1fr) auto;gap:6px;align-items:center;color:inherit;text-decoration:none;white-space:nowrap}
+.cf .lab{font:800 10px var(--font-head);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.cf .dot{width:9px;height:9px;border-radius:50%}.cf .cbar{width:auto!important;height:8px}.cf .n{color:var(--mut)}
+.dials{display:grid;grid-template-columns:repeat(4,auto);gap:4px 4px;align-items:end}
+.dials>a{display:block;color:inherit;text-decoration:none;border-radius:8px}.dials>a:hover,.dials>a:focus-visible{background:var(--ed-hover-bg)}
+.dials>a>div{text-align:center;font-size:var(--fs-cap);color:var(--mut);line-height:1.1;width:96px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.spk{flex:1;min-width:90px;height:52px}
+.skb{display:flex;gap:10px;flex:1;min-width:0}
+.skb>div{flex:1;min-width:0;font-size:11.5px;color:var(--mut)}.skb b{display:block;color:var(--ink);font-size:13px}
+.ppan{grid-column:2;grid-row:2;align-self:start;margin-top:10px;max-width:520px;border-radius:18px;padding:12px 14px;display:none}
+.plain .ppan{display:block}
+.plain .lcol .nx,.plain .strip7,.plain .chip7,.plain .ppan{background:var(--panel);border-color:var(--edge)}
+/* full galaxy */
+.gview{position:fixed;inset:var(--nav) 0 0 0;z-index:40;background:#000;clip-path:ellipse(30% 26% at 55% 18%);opacity:0;pointer-events:none;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s}
+.gview.open{clip-path:ellipse(100% 100% at 50% 50%);opacity:1;pointer-events:auto}
+.gview iframe{width:100%;height:100%;border:0}
+.gview.chart iframe{position:absolute;left:0;right:0;bottom:0;top:62px;height:calc(100% - 62px)}
+.gview .back,.cview7 .back{position:absolute;left:18px;top:14px;z-index:2}
+@media (prefers-reduced-motion:reduce){.gview{transition:none}}
+/* collection */
+.cview7{position:fixed;inset:var(--nav) 0 0 0;z-index:40;display:none;background:radial-gradient(ellipse at 50% 0%,#3a2618,#140c08 70%);padding:66px 40px 22px}
+.cview7.open{display:flex;flex-direction:column;gap:12px}
+.cview7 h2{position:absolute;left:50%;top:16px;transform:translateX(-50%);margin:0;font-size:1.5rem}
+.cgrid{flex:2.2;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.cgrid .shelf7{min-height:0}.cgrid .it{height:auto;flex:1 1 0;max-width:76px;aspect-ratio:3/4}
+.shelf7 h3 span{color:var(--mut);letter-spacing:0;text-transform:none;font-weight:700;margin-left:6px}
+.it.got{display:grid;place-items:center;border:2px solid var(--edge2);border-radius:8px;background:var(--panel-solid)}
+.cview7 .cnt{position:absolute;right:24px;top:22px;color:#d9c3a0;font-weight:700;font-size:14px}
+.shelf7{flex:1;min-height:0;display:flex;flex-direction:column}
+.shelf7 h3{margin:0 0 4px 6px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:#d9c3a0}
+.shelf7 .row{flex:1;min-height:0;display:flex;align-items:flex-end;gap:14px;padding:0 18px;border-bottom:14px solid #5b3a22;box-shadow:0 12px 0 -4px #2b1a10;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1))}
+.it{position:relative;height:90%;aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;border-radius:4px;transition:transform .15s;color:var(--ink)}
+.it:hover{transform:translateY(-6px)}
+.it img{width:100%;height:100%;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:4px 6px 14px rgba(0,0,0,.6)}
+.it.art img{object-fit:contain;border-radius:0;box-shadow:none;mix-blend-mode:screen}
+.it.card img{border-radius:8px;background:#000;border:3px solid #c9ccd6}
+.it.card.rare img{border-color:#e7b9ff}.it.card.gold img{border-color:#e9c35b}
+.it.lock{cursor:default;border:2px dashed rgba(217,195,160,.35);border-radius:8px;display:grid;place-items:center;color:#d9c3a0;font-size:12px;font-weight:700;line-height:1.25;text-align:center;padding:6px}
+.it.lock:hover{transform:none}
+.it.tool{aspect-ratio:auto;width:230px;height:auto;min-height:56px;align-self:center;border-radius:12px;background:linear-gradient(180deg,#24314f,#141b30);border:1px solid #4a5a85;display:grid;grid-template-columns:30px 1fr;gap:0 10px;align-items:center;padding:8px 12px;text-align:left;font-family:var(--font-head);font-weight:800;font-size:15px}
+.it.tool svg{grid-row:1/3}.it.tool span{font-family:inherit;font-weight:600;font-size:12px;color:var(--mut);line-height:1.2}
+@media (max-width:1300px){.st7.wk7{display:none}}
+.plain .strip7{width:auto;margin-left:0;justify-self:stretch;max-width:860px}
+@media (max-height:720px){.lcol .nx{padding:12px 16px}.lcol .nx-t{font-size:1.5rem}.lcol .nx-why,.guide .bub{font-size:13.5px}.guide .bub{padding:5px 10px}.lcol .nx-a{margin-top:8px}.lcol .nx-a .btn.big{min-height:48px}.lcol .nx-a .or-btn{min-height:44px}.chip7{min-height:42px;padding:4px 12px}.lcol .chip7 .cap2{display:none}}
+/* readable sizes (layout check, 22 Dec): student text 16 px, captions and labels 14 px (--fs-cap) */
+.lcol .nx-k .tag,.gsw,.cf .n,.lcol .or-btn .cap2,.chip7 .cap2,.st7 span,.st7 i,.cf,.cf .lab,.skb>div,.it.lock,.it.tool span,.st7 b small{font-size:var(--fs-cap)}
+.lcol .nx-why,.guide .bub,.chip7,.tabs7 button,.skb b{font-size:var(--fs-small)}
+.dials>a>div{font-size:var(--fs-cap);width:96px}
+@media (max-height:720px){.lcol .nx-why,.guide .bub{font-size:var(--fs-small)}}
+.chip7{line-height:1.3}.lcol .or-btn b.ell{white-space:normal;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+.cf a>*{min-width:max-content}
+@media (max-width:1300px){.cf a{grid-template-columns:auto 10px auto 1fr auto}.cf .cbar{display:none!important}}
+/* simpler Home (22 Dec): the scene fills the whole window (a soft copy of it behind), progress line, other options folded away */
+.room::before{content:"";position:absolute;inset:-40px;background:var(--roombg) center bottom/cover no-repeat;filter:blur(18px) brightness(.55);z-index:0}
+.room .stage{z-index:1}
+.prog7{margin:0 0 8px 4px;font:700 var(--fs-small) var(--font-body);color:#e9dcc4;text-shadow:0 1px 3px #000}.prog7 b{font:800 20px var(--font-head);color:#fff}
+.lcol:not(.more) .nx-a .or-btn{display:none}
+.or-more{display:block;width:max-content;text-align:left;margin:6px 0 4px 4px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--info);font:700 var(--fs-small) var(--font-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lcol.more .or-more{display:none}
+.lcol .gsw{white-space:nowrap;flex:none}.lcol .nx-k{flex-wrap:wrap;row-gap:6px}
+@media (max-width:1300px) and (min-width:601px){.lcol .nx-k .nxw{display:none}}
+.st7 i{white-space:nowrap}
+/* phones (22 Dec): one scrolling column; the room scene steps back to a soft backdrop and the plinths become the plain topic list */
+/* phones, upright or sideways: there's no room for the scene beside the panels, so it becomes one scrolling column */
+@media (max-width:600px),(max-height:450px){
+ body{overflow:auto}
+ .room{top:0;height:100vh}.room .stage{display:none}
+ .ui{height:auto;min-height:calc(100vh - var(--nav));display:flex;flex-direction:column;gap:12px;padding:0 12px 24px}
+ .top6{margin:0 -12px;padding:10px 12px;flex-wrap:wrap;gap:8px;background:rgba(6,5,10,.88)}
+ .top6 .hello{flex:1 1 100%;white-space:normal}
+ .lcol{gap:10px}
+ .ppan{display:block;max-width:none;margin:0}
+ .strip7{width:auto!important;margin:0!important;grid-template-columns:minmax(0,1fr)}
+ .tabs7{flex-direction:row;flex-wrap:wrap}
+ .srow{flex-wrap:wrap;gap:12px 16px}.srow>.st7{flex:1 1 26%}.srow>:not(.st7){flex:1 1 100%;min-width:0}
+}
+/* Earth: the rocket pad underneath (rocket.html?home=1); it comes to the front while its task list is open */
+iframe.pad{position:fixed;left:0;top:0;width:100vw;height:100vh;border:0;z-index:0;background:var(--rk-bg3)}
+body.pad .room{background:none}body.pad .room::before,body.pad .stage::before{display:none}
+body.pad-open iframe.pad{z-index:60}
+/* the plaques: each topic name on one line (the plinths stand in two staggered rows so long names have room) */
+body.pad .pl .plq{max-width:none;padding:3px 7px}
+body.pad .pl .ticks{top:calc(var(--cap) - 1px)}body.pad .pl .ticks.t2{top:calc(var(--cap) + 7px)}
+@media (max-width:600px),(max-height:450px){iframe.pad{display:none}}
+.pgrid{display:none}
+@media (max-width:600px),(max-height:450px){
+ .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .ppan{display:none}
+ .pg{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-height:120px;padding:10px 6px 8px;border-radius:14px;border:1px solid rgba(214,170,90,.5);background:rgba(12,9,8,.9);color:var(--ink);cursor:pointer}
+ .pg-o{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,255,255,.06),transparent 70%);box-shadow:inset 0 0 0 1.5px rgba(217,195,160,.25)}
+ .pg-o img{width:54px;height:54px;object-fit:contain;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}
+ .pg .plq{padding:3px 7px;border-radius:4px;background:linear-gradient(180deg,#e3c37a 0%,#b88d44 55%,#9c7434 100%);color:#24170a;font:800 13px/1.15 var(--font-head);text-align:center;white-space:nowrap}
+ .pg-t{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:66px}.pg-t i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+ @media (max-height:450px){.pgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+}
+/* phones: Rocket, Galaxy and Collection fit on one line (30 Dec) */
+@media (max-width:600px){#top .pill{padding:0 10px;gap:6px}}
+/* the Collection on a phone, upright or sideways: one scrolling column, the tools as a list, as many to a shelf as fit */
+@media (max-width:600px),(max-height:450px){
+ .cview7{overflow-y:auto;padding:12px 12px 24px}
+ .cview7.open{display:block}
+ .cview7 .back{position:static;margin:0 0 10px}
+ .cview7 h2{position:static;transform:none;margin:0 0 12px 4px;font-size:1.35rem}
+ .cgrid{display:block}
+ .shelf7{margin-bottom:18px}
+ .shelf7 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:10px;padding:10px 10px 0;align-items:end}
+ .shelf7 .row .it{width:auto;max-width:none;height:auto;aspect-ratio:3/4}
+ .shelf7 .row:has(.tool){grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding:0;border-bottom:0;box-shadow:none;background:none}
+ .shelf7 .row .it.tool{aspect-ratio:auto;width:auto}
+}
+body.pad .room,body.pad .stage{pointer-events:none}body.pad .stage .hot{pointer-events:auto}
+/* the ship's new Home, try-out (30 Dec): v6 mock-ups in /mnt/project-files/design/midnight-press-expansion-30-dec/deck-directions/ */
+body.dk{background:var(--dk-bg);overflow:hidden}
+body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
+#scene{position:absolute;left:0;top:0;width:100%;overflow:hidden;background:var(--dk-bg)}
+.phone #scene{position:relative;border-radius:0}
+.im{position:absolute;overflow:hidden;pointer-events:none}.im img{position:absolute;left:0;top:0;display:block;user-select:none}
+#sky7{position:absolute;border:0;pointer-events:none;background:#000}
+.doors{position:absolute;overflow:hidden;pointer-events:none}
+.doors i{position:absolute;top:0;height:100%;background-repeat:no-repeat;transition:transform 3.4s cubic-bezier(.55,0,.35,1)}
+@media (prefers-reduced-motion:reduce){.doors i{transition:none}}
+.dk .hot{position:absolute;border:0;background:none;cursor:pointer;border-radius:22px;padding:0}
+.dk .hot:hover,.dk .hot:focus-visible{box-shadow:0 0 0 3px rgba(245,179,1,.8),0 0 40px rgba(245,179,1,.3);outline:0}
+#ring7{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.dp{position:absolute;width:108px;height:46px;transform-origin:50% 100%;border:0;background:none;padding:0;cursor:pointer;color:#fff}
+.dp .b{position:absolute;left:0;top:0;width:108px;display:block}
+.dp .o{position:absolute;left:50%;transform:translateX(-50%);filter:drop-shadow(0 3px 3px #000a);pointer-events:none}
+.dp .g{position:absolute;left:-26px;top:-84px;width:160px;height:130px;background:radial-gradient(closest-side,#ffd9a038,#0000);pointer-events:none}
+.dp .s{position:absolute;left:-2px;bottom:-10px;width:112px;height:22px;background:radial-gradient(closest-side,#000c,#0000);pointer-events:none}
+.dp .n{position:absolute;left:8px;width:92px;top:14px;height:29px;border-radius:3px;background:var(--dk-plaque);font:700 13px/19px var(--font-head);text-align:center;white-space:nowrap;letter-spacing:-.01em}
+.dp .n i{position:absolute;left:7px;right:7px;bottom:4px;height:4px;border-radius:2px;background:var(--dk-bar-off);overflow:hidden}.dp .n i b{display:block;height:100%;background:var(--dk-bar)}
+.dp:hover .n,.dp:focus-visible .n{box-shadow:0 0 0 2px rgba(245,179,1,.85),0 0 18px rgba(245,179,1,.45)}.dp:focus-visible{outline:0}
+/* the top bar sits over the room */
+#top.top6{position:absolute;left:0;right:0;top:0;z-index:5;margin:0;padding:6px 12px 0 18px;background:linear-gradient(180deg,rgba(6,5,10,.7),rgba(6,5,10,0));display:flex;align-items:center;gap:10px;height:60px}
+#top .hello{text-shadow:0 1px 4px #000}
+/* panels */
+#panels{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;display:flex;gap:12px;align-items:stretch}
+.pn{background:var(--dk-panel);border:1px solid var(--dk-edge);border-radius:16px;color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.45);min-width:0}
+.kick{font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--dk-kick);margin:0 0 4px}
+#lcol.pn{flex:1.12 1 0;padding:12px 16px;display:flex;flex-direction:column;align-self:flex-end}
+#lcol .nx{background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none;border-radius:0}
+#lcol .nx-t{font-size:1.4rem;margin:2px 0 6px;line-height:1.15}
+#lcol .guide .em{display:none}#lcol .guide .bub{background:none;border:0;padding:0;margin:0;font-size:var(--fs-small);line-height:1.35}#lcol .guide .bub b{display:inline;margin-right:6px;color:var(--dk-kick)}
+#lcol .nx-a{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}
+#lcol .nx-a .btn{flex:0 0 auto;min-width:190px;justify-content:center}
+#lcol .nx-a .or-btn{flex:1 1 100%;max-width:none;min-height:48px}
+#lcol:not(.more) .nx-a .or-btn{display:none}
+#lcol .or-more{margin:0;min-height:44px}
+#needs.pn{flex:1 1 0;padding:12px 16px}
+#needs .chip7{background:none;border:0;box-shadow:none;backdrop-filter:none;border-top:1px solid rgba(255,255,255,.11);border-radius:0;padding:8px 2px;min-height:56px}
+#needs .chip7:hover{background:rgba(255,255,255,.04)}
+#strip.pn{flex:1 1 0;padding:10px 14px;display:block;width:auto;margin:0}
+#strip .tabs7{flex-direction:row;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+#strip .srow{height:auto}
+#shelf7,#pfloor{display:none}
+.wide #panels>*{max-height:none}
+/* tall: tablet upright, a page that scrolls */
+.tall #panels,.phone #panels{position:relative;left:auto;right:auto;bottom:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 24px;margin-top:-6px}
+.tall #lcol.pn,.phone #lcol.pn{align-self:stretch}
+.tall #shelf7,.phone #shelf7{display:block}
+#shelf7{position:relative;height:100%;min-height:150px;border-radius:18px;border:6px solid var(--dk-shelf);background:radial-gradient(200px 90px at 50% 0,var(--dk-shelf-hi),var(--dk-shelf-lo));box-shadow:inset 0 0 12px #000;cursor:pointer;padding:0;overflow:hidden}
+#shelf7 img{position:absolute;bottom:0}
+#shelf7:hover,#shelf7:focus-visible{box-shadow:inset 0 0 12px #000,0 0 0 3px rgba(245,179,1,.8);outline:0}
+/* phones: one column */
+.phone #top.top6{position:relative;height:auto;flex-wrap:wrap;padding:10px 12px 8px;background:var(--dk-bg)}
+.phone #top .hello{flex:1 1 100%;white-space:normal}
+.phone #top .pill{padding:0 12px;gap:6px}
+.phone #panels{grid-template-columns:1fr;padding:12px 12px 24px;margin:0}
+.phone #pfloor{display:block;position:relative;overflow:hidden;margin:0 -12px}
+.phone #lcol .guide .em{display:grid}
+.phone #lcol .nx-a .btn{flex:1 1 100%}
+.tall #scene{position:relative}
+.wide #panels{align-items:flex-end}.wide #panels>.pn{min-height:var(--ph,150px)}
+#needs[hidden]{display:none}
+/* light on the plinths (v10 mock-up): .lamp or .halo on the wrapper */
+.dp .pad,.dp .beam{position:absolute;pointer-events:none;display:none}
+.lamp .dp .pad{display:block;left:15px;width:78px;top:1px;height:11px;border-radius:50%;background:radial-gradient(closest-side,var(--dk-lamp-hi),var(--dk-lamp) 60%,var(--dk-lamp-lo));box-shadow:0 0 9px 2px var(--dk-lamp-shine)}
+.lamp .dp .beam{display:block;left:4px;width:100px;top:-46px;height:62px;background:radial-gradient(50px 56px at 50% 100%,var(--dk-beam),var(--dk-beam-mid) 45%,var(--dk-beam-end) 100%)}
+.lamp .dp .g{left:-6px;top:-70px;width:120px;height:120px;background:radial-gradient(closest-side,var(--dk-lamp-glow),transparent)}
+.lamp .dp .o{filter:brightness(1.1) drop-shadow(0 2px 2px #0006) drop-shadow(0 0 5px var(--dk-lamp-edge))}
+.halo .dp .g{left:-6px;top:-78px;width:120px;height:120px;background:radial-gradient(closest-side,var(--dk-halo-1) 0,var(--dk-halo-2) 38%,var(--dk-halo-3) 70%,transparent)}
+.halo .dp .o{filter:brightness(1.1) drop-shadow(0 0 1.5px var(--dk-halo-rim)) drop-shadow(0 0 7px var(--dk-halo-glow))}
+#panels>*{grid-column:auto;grid-row:auto;justify-self:stretch}
+#strip .srow>.st7{flex:1 1 0;min-width:64px}#strip .st7 i{white-space:normal}#strip .st7.wk7{display:none}
+@media (max-width:1300px) and (min-width:601px){#lcol .nx-k .nxw{display:none}}#strip.nar .st7 i{display:none}#lcol .nxw{margin-right:.3em}.phone #lcol .nx-k{flex-wrap:wrap}
+/* short laptop screens: the panels keep to their essentials so the room keeps its height */
+@media (max-height:760px){.wide #lcol .guide{display:none}.wide #needs .grow .cap2{display:none}.wide #needs .chip7{min-height:48px}.wide #strip .st7 i{display:none}.wide #strip .cf>a+a+*{display:none}}#lcol .nx-k{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}#lcol .nx-k .tag{white-space:nowrap;margin:0}#lcol .gsw{white-space:nowrap;flex:none;margin-left:auto}
+.phone #top .pill{padding:0 10px;gap:5px}.phone #top{gap:8px}
+
+</style></head><body class="dk">
+<header class="top6" id="top"></header>
+<div id="scene"><div id="sceneA"></div><div id="sceneB" class="lit"></div></div>
+<div id="panels"><section class="pn" id="lcol" aria-label="Next step"></section><section class="pn" id="needs" aria-label="Needs you"></section><div id="pfloor" class="lit" aria-label="Plinths"></div><button id="shelf7" data-door="shelf" aria-label="Bookshelf: collection and tools"></button><section class="strip7 pn" id="strip" aria-label="Your progress"></section></div>
+<div class="gview" id="gview" role="dialog" aria-label="Your galaxy"></div>
+<div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
+<script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script>
+{
+const {esc,ic}=HK;
+const LAUNCHED=true,EARTH=false,L=window.LK_STUDENT||{};
+const DRIVE=L.drive||0,IMG="img/deck-trial/";
+/* the doors: the student's own state (open once their shutters have opened); the demo can ask for ?doors=closed, opening or open */
+const DQ=(location.search.match(/[?&]doors=(closed|opening|open)/)||[])[1];
+let DOORS=DQ||(L.shutters?"open":"closed");
+/* the plinths: Core skills in the middle, the eight topics round it in order; stand-in pictures until ChatGPT draws the finished ones */
+const OBJ=[["sphere",36],["hammer",58],["coil",36],["telescope",70],["shield",44],["gauge",50],["compass",52],["notebook",48],["record",46]];
+/* John, 30 Dec (v7): eight plinths 45 degrees apart, Core skills in the centre; laptops and tablets leave a gap at 12 o'clock, the phone puts Waves there; on laptops and tablets the angles are cheated a little so no plinth stands straight above another (v12) */
+const E8=[-55,-20,20,55,105,155,205,255],O8=[-90,-45,0,45,90,135,180,225];
+/* the spiral: one thin, faint gold line per arm, running into the Core skills plinth (John, 30 Dec; v11 mock-up) */
+const TONE="gold";
+/* light on the plinths: one class on their wrapper, "lamp" for now; ?light=halo shows the other one */
+const LIGHT=(location.search.match(/[?&]light=(lamp|halo)/)||[])[1]||"lamp";
+function pdata(){const A=(window.LK_ARTEFACTS||[]).find(a=>a.t===0),core=L.core||{},cf=!!(A&&window.LK_CORE_FOUND&&LK_CORE_FOUND());
+ const out=[{t:"s1",n:"Core skills",f:core.level!=null?core.level:0,got:cf,lab:"Core skills"+(cf?": artefact found":"")}];
+ HK.TOPICS.forEach(t=>{const got=LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact);out.push({t:t.i,n:t.short,f:t.total?t.lit/t.total:0,got,lab:`${t.n}: ${t.lit} of ${t.total} lit${got?", artefact found":""}`})});return out}
+function plinth(d,i,x,base,z){const [f,w]=OBJ[i];
+ return `<button class="dp" data-door="topic" data-t="${d.t}" style="left:${(x-54).toFixed(1)}px;top:${(base-46).toFixed(1)}px;transform:scale(${z.toFixed(3)})" aria-label="${esc(d.lab)}"><span class="g"></span><span class="s"></span><img class="b" src="${IMG}pl.webp" alt=""><span class="beam"></span><span class="pad"></span>${d.got?`<img class="o" style="width:${(w*1.12).toFixed(1)}px;bottom:${f==="shield"||f==="record"?37:38}px" src="${IMG}${f}.webp" alt="">${f==="coil"?`<img class="o" style="width:${(w*1.12).toFixed(1)}px;bottom:79px;filter:none" src="${IMG}spark.webp" alt="">`:""}`:""}<span class="n">${esc(d.n)}<i><b style="width:${Math.round(d.f*100)}%"></b></i></span></button>`}
+/* one floor: every point goes through the same view; r = 1 is the circle, th in degrees clockwise from 12 o'clock (v7.js) */
+const PT=(R,r,th)=>{const a=th*Math.PI/180,c=-Math.cos(a)*r,p=1/(1-R.k*c);return[R.cx+R.rx*Math.sin(a)*r*p,R.cy+R.ry*c*p,p]};
+const poly=a=>"M"+a.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")+"Z";
+const loop=(R,r)=>{const a=[];for(let t=0;t<360;t+=4)a.push(PT(R,r,t));return poly(a)};
+const defs=`<defs><filter id="q" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="8"/></filter><filter id="q3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>`;
+const swirl=R=>{const c=`var(--dk-${TONE})`,gl=`var(--dk-${TONE}-glow)`;let l="",g="";
+ for(const t of R.A){const arm=(dt,wd,r1)=>{const L=[],M=[],n=60,r0=.1;for(let i=0;i<=n;i++){const r=r0+(r1-r0)*i/n,th=t+dt*(1-r)-R.sw*Math.log(1/r)/Math.log(1/r0);
+   /* the line rises a little towards the centre, so it meets the Core skills plinth rather than its foot */
+   const J=(r,th)=>{const [x,y]=PT(R,r,th);return [x,y-(R.ry>150?24:15)*(1-r)]},[x,y]=J(r,th),r2=r+.004,[X,Y]=J(r2,t+dt*(1-r2)-R.sw*Math.log(1/r2)/Math.log(1/r0)),d=Math.hypot(X-x,Y-y)||1,q=wd*Math.pow(Math.sin(Math.PI*(.1+.75*i/n)),.7);L.push([x-(Y-y)/d*q,y+(X-x)/d*q]);M.unshift([x+(Y-y)/d*q,y-(X-x)/d*q])}return poly(L.concat(M))};
+  l+=`<path d="${arm(0,.6,1)}"/>`;g+=`<path d="${arm(0,1.3,1)}"/>`}
+ return `<path d="${loop(R,.2)}" style="fill:${gl}" opacity=".35" filter="url(#q3)"/><g style="fill:${gl}" opacity=".3" filter="url(#q)">${g}</g><g style="fill:${c}" opacity=".62">${l}</g>`};
+const floorSVG=(R,w,h)=>`<svg id="ring7" width="${w}" height="${h}">${defs}${swirl(R)}</svg>`;
+/* the plinths stand on the same floor, nearer ones larger; drawn back to front */
+const stand=(P,R,z)=>[...R.A.map((t,i)=>[i+1,PT(R,1,t)]),[0,PT(R,0,0)]].sort((a,b)=>a[1][1]-b[1][1]).map(([i,[x,y,p]])=>{const q=z*p;return plinth(P[i],i,x,y+15*q,q)}).join("");
+/* one room picture, 1080 x 608 units: the top (walls and window) scales evenly, the floor below 372 stretches to the height it is given */
+const G={glass:[411,136,844,340],doors:[365,132,885,349],seam:629,shelf:[915,176,1068,370]};
+function room(k,sc,ox,oy,fl){const w=1080*sc;return `<div class="im" style="left:${ox}px;top:${oy}px;width:${w}px;height:${372*sc}px"><img src="${IMG}room-${k}.webp" style="width:${w}px;height:${608*sc}px" alt=""></div><div class="im" style="left:${ox}px;top:${oy+372*sc}px;width:${w}px;height:${fl}px"><img src="${IMG}room-${k}.webp" style="width:${w}px;height:${608*fl/236}px;top:${-372*fl/236}px" alt=""></div>`}
+const R0=(b,sc,ox,oy)=>`left:${ox+b[0]*sc}px;top:${oy+b[1]*sc}px;width:${(b[2]-b[0])*sc}px;height:${(b[3]-b[1])*sc}px`;
+function windowHTML(sc,ox,oy){/* the doors are painted on the closed picture: two halves of it, which slide apart */const g=G.glass,d=G.doors,sh=DOORS!=="closed";
+ const half=(a,b,cl)=>`<i class="${cl}" style="left:${(a-d[0])*sc}px;width:${(b-a)*sc}px;background-image:url(${IMG}room-closed.webp);background-size:${1080*sc}px ${608*sc}px;background-position:${-a*sc}px ${-d[1]*sc}px"></i>`;
+ sky(sh?`${R0(g,sc,ox,oy)};border-radius:${22*sc}px`:null);
+ return (DOORS==="open"?"":`<div class="doors" id="doors" style="${R0(d,sc,ox,oy)};border-radius:${30*sc}px">${half(d[0],G.seam,"l")}${half(G.seam,d[2],"r")}</div>`)
+  +`<button class="hot win" data-door="galaxy" style="${R0(g,sc,ox,oy)}" aria-label="Your galaxy: open the map"></button>`}
+/* the galaxy through the window: one frame kept between layouts, so a resize or a tab change doesn't reload it */
+function sky(css){let f=document.getElementById("sky7");if(!css){if(f)f.style.display="none";return}
+ if(!f){f=document.createElement("iframe");f.id="sky7";f.tabIndex=-1;f.title="";f.src=`map.html?bg=1&win=1&drive=${DRIVE}`;document.getElementById("scene").insertBefore(f,document.getElementById("sceneB"))}f.style.cssText=css}
+function layout(){const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05&&H>450?"wide":"tall";
+ document.body.classList.remove("wide","tall","phone");document.body.classList.add("dk",mode);
+ const sc0=document.getElementById("scene"),pf=document.getElementById("pfloor"),P=pdata(),top=document.getElementById("top");let h="",A="";
+ if(mode==="wide"){const pnl=document.getElementById("panels"),lc=document.getElementById("lcol"),mo=lc.classList.contains("more");pnl.style.setProperty("--ph","0px");if(mo)lc.classList.remove("more");
+  const pn=Math.max(146,...[...pnl.children].filter(e=>e.offsetParent).map(e=>e.offsetHeight));if(mo)lc.classList.add("more");pnl.style.setProperty("--ph",pn+"px");
+  const y0=H-12-pn,ry=Math.max(96,Math.min(135,H*.145)),LAP=!matchMedia("(pointer:coarse)").matches,R={cx:W/2,cy:y0-ry*1.075-14,rx:(LAP?.397:.387)*W,ry,k:.07,A:E8,sw:105};
+  /* the plinths close to the window: the glass ends a little above the back of the circle */
+  const sc=W/898,ox=W/2-627*sc,oy=Math.min(0,R.cy-ry*.935-50-340*sc),ft=oy+372*sc,z=LAP?Math.max(H<760?1.05:1.1,1.33*W/1374):Math.max(1.07,W/1350);/* laptops: bigger plinths (John, 30 Dec; v13) */
+  A=room(DOORS==="closed"?"closed":"open",sc,ox,oy,H-ft);h=windowHTML(sc,ox,oy)+`<button class="hot" data-door="shelf" style="${R0(G.shelf,sc,ox,oy)}" aria-label="Bookshelf: collection and tools"></button>`+floorSVG(R,W,H)+stand(P,R,z);sc0.style.height=H+"px"}
+ else if(mode==="tall"){const sc=W/546,ox=W/2-627*sc,oy=70-136*sc,gb=oy+340*sc,ry=.161*W,R={cx:W/2,cy:gb+50+ry*.935,rx:.41*W,ry,k:.07,A:E8,sw:105},hs=Math.round(R.cy+ry*1.075+56),ft=oy+372*sc,z=Math.max(1.07,W/860);
+  A=room(DOORS==="closed"?"closed":"open",sc,ox,oy,hs-ft);h=windowHTML(sc,ox,oy)+floorSVG(R,W,hs)+stand(P,R,z)+`<div class="im" style="left:0;top:${hs-50}px;width:${W}px;height:50px;background:linear-gradient(transparent,var(--dk-bg))"></div>`;sc0.style.height=hs+"px"}
+ else{/* phone: the window at the top; the plinths further down, Waves at 12 o'clock */
+  const sc=W/560,ox=W/2-627*sc,oy=-92*sc,hs=Math.round(300*sc);A=room(DOORS==="closed"?"closed":"open",sc,ox,oy,200);h=windowHTML(sc,ox,oy);sc0.style.height=hs+"px";
+  const k=W/390,fh=508*k,R={cx:W/2,cy:294*k,rx:131*k,ry:180*k,k:.02,A:O8,sw:120,w:3.6,r1:.99,ci:.5};
+  pf.innerHTML=`<div class="im" style="left:0;top:0;width:${W}px;height:${fh}px;background:radial-gradient(${260*k}px ${300*k}px at 50% 58%,var(--dk-pool),transparent)">${Array.from({length:70},(_,i)=>`<i style="position:absolute;left:${((i*137.5)%390)*k}px;top:${((i*89.3)%508)*k}px;width:${i%7?1:2}px;height:${i%7?1:2}px;border-radius:2px;background:#fff;opacity:${(.15+(i%5)*.09).toFixed(2)}"></i>`).join("")}</div>`+floorSVG(R,W,fh)+stand(P,R,Math.max(1,k));pf.style.height=fh+"px"}
+ document.querySelectorAll(".lit").forEach(e=>{e.classList.remove("lamp","halo");e.classList.add(LIGHT)});
+ document.getElementById("sceneA").innerHTML=A;document.getElementById("sceneB").innerHTML=h;
+ const sh=document.getElementById("shelf7");if(sh){const w=sh.clientWidth,k2=w/366,hs=[106,98,102,95,100,106,96,102,103];sh.innerHTML=hs.map((v,i)=>`<img src="${IMG}sp${i}.webp" style="left:${(22+i*33+(i===8?16:0))*k2}px;width:${(i===8?38:29)*k2}px;height:${v}px" alt="">`).join("")}
+ if(DOORS==="opening")requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(openDoors,1200)))}
+/* the doors part to the sides, once, then stay open */
+function openDoors(){const d=document.getElementById("doors");if(!d)return;const l=d.querySelector(".l"),r=d.querySelector(".r");l.style.transform=`translateX(${-l.offsetWidth-2}px)`;r.style.transform=`translateX(${r.offsetWidth+2}px)`;
+ setTimeout(()=>{DOORS="open";const x=document.getElementById("doors");if(x)x.remove()},3600)}
+
+let TAB="progress";try{TAB=localStorage.getItem("lk-home7-tab")||TAB}catch(e){}
+function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p.h||[]).forEach(h=>{(c[h[1]]=c[h[1]]||new Set()).add(h[0]);if(h[0]>=72)(wk[h[1]]=wk[h[1]]||new Set()).add(h[0])}));
+ /* a signed-in student's own totals (LK_STUDENT.home.glance, from the hub) when there are some, else counted from the demo evidence */
+ const G=(window.LK_STUDENT&&LK_STUDENT.home&&LK_STUDENT.home.glance)||{},o=(v,d)=>v!=null?v:d;
+ const n=k=>c[k]?c[k].size:0,w=k=>wk[k]?wk[k].size:0,sims=window.LK.sims,lab=sims.filter(x=>x.best!=null).length,ex=o(G.exam,P.reduce((a,p)=>a+(p.h||[]).filter(h=>h[1]==="exam"||h[1]==="past paper").length,0));
+ const tabs=`<div class="tabs7" role="tablist">${[["progress","Progress"],["practice","Practice"],["skills","Skills"]].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${TAB===k}">${l}</button>`).join("")}</div>`;
+ let row;
+ if(TAB==="progress"){/* most and least sure only among topics the student has started: a topic never begun isn't "least sure", just not started */
+  const T=HK.TOPICS.filter(t=>t.stars&&(t.stars.some(x=>x.stage>=1)||window.LK_STUDENT&&LK_STUDENT.id==="god")).map(t=>({t,s:HKP.topicStats(t)})).filter(x=>x.s.n>=5).sort((a,b)=>b.s.avg-a.s.avg),cf=(l,x)=>`<a href="#" data-hk="topic" data-t="${x.t.i}" title="${x.s.g} green, ${x.s.a} amber, ${x.s.r} red · results ${x.s.res}%"><span class="lab">${l}</span><i class="dot" style="background:${st?x.t.hue:"var(--info)"}"></i><b>${esc(x.t.short)}</b>${HKP.confBar(x.s,1)}<span class="n">${x.s.g}·${x.s.a}·${x.s.r}</span></a>`;
+  row=`<div class="st7"><b>${o(G.quiz,n("quiz"))}</b><span>Quizzes</span><i>+${o(G.quizWeek,w("quiz"))} this week</i></div><div class="st7"><b>${lab}<small>/${sims.length}</small></b><span>Labs tried</span><i>${(r=>r+(r===1?" run":" runs"))(o(G.labRuns,sims.reduce((a,x)=>a+(x.tries||0),0)))}</i></div><div class="st7"><b>${ex}</b><span>Exam Qs</span><i>${(k=>k+(k===1?" full paper":" full papers"))(o(G.papers,n("past paper")))}</i></div><div class="st7 wk7"><b>${HK.weekNow()}<small>/3</small></b><span>Reviews</span><i>this week</i></div><span class="sep"></span><div class="cf">${T.length?cf("Most sure",T[0])+(T.length>1?cf("Least sure",T[T.length-1]):""):`<span class="n">No ratings yet</span>`}${T.length?`<span class="n" style="font-size:var(--fs-cap);white-space:nowrap">counts: green · amber · red ratings</span>`:""}</div>`}
+ else if(TAB==="practice")row=`<div class="dials">${HKC.simGrid().match(/<div title[\s\S]*?<\/div>/g).map((d,i)=>`<a href="${esc((window.LK.sims[i]||{}).href||"#")}">${d}</a>`).join("")}</div><span class="sep"></span>${HKC.EXV.length?`<div class="st7"><b>${HKC.EXV[HKC.EXV.length-1]}%</b><span>Exam practice</span><i>${HKC.EXV.length>1?"up from "+HKC.EXV[0]+"%":"last paper"}</i></div><div class="spk" data-draw="exam"></div>`:`<div class="st7"><b>0</b><span>Exam questions</span><i>none answered yet</i></div>`}`;
+ else row=`<div class="skb">${HK.SK.map(k=>`<div><b>${k.v<50?HK.warn+" ":""}${k.v}%</b>${esc(k.n)}${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</div>`).join("")}</div>`;
+ return tabs+`<div class="srow">${row}</div>`}
+function render(){const st=HK.story;if(!st){location.replace(LK_STUDENT.offURL());return}
+ const ABOUT=((window.LK_STUDENT&&(LK_STUDENT.planURL||LK_STUDENT.offURL&&LK_STUDENT.offURL()))||"../student/dashboard.html").replace(/#.*$/,"").replace(/^([^?]*)(\?|$)/,(m,a,q)=>a+"?story=on"+(q?"&":""))+"#about";
+ document.getElementById("top").innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`${st?`<a class="pill" href="rocket.html">${ic("rocket")}Rocket</a><button class="pill" data-door="galaxy">${ic("map")}Galaxy</button><button class="pill" data-door="shelf">${ic("book")}Collection</button>`:`<button class="pill" data-hk="go" data-d="map">${ic("map")}${esc(HK.W("map"))}</button>`}<button class="pill" data-hkp-open>${ic("clock")}Plan</button><a class="pill ab" href="${esc(ABOUT)}" title="About" aria-label="About">${ic("info")}<span class="w">About</span></a><button class="pill" data-hk="tools">`);
+ const done=HK.TOPICS.filter(t=>t.total&&t.lit===t.total).length,s0=HK.step(0),nOr=HK.ors().length,
+  needs=HKC.NEEDS().filter(x=>!(s0.rule===2&&x.or===2)).slice(0,2);
+ const lc=document.getElementById("lcol"),was=lc.classList.contains("more");
+ lc.innerHTML=`${HKC.nextHTML()}${nOr?`<button class="or-more" data-ormore aria-expanded="false">${nOr} other ${nOr===1?"option":"options"}</button>`:""}`;
+ {const b=lc.querySelector(".nx-a .btn.main"),o=lc.querySelector("[data-ormore]");if(b&&o)b.after(o)}
+ const om=lc.querySelector("[data-ormore]");if(om)om.onclick=()=>{const o=lc.classList.toggle("more");om.setAttribute("aria-expanded",o);layout()};
+ const nd=document.getElementById("needs");nd.hidden=!needs.length;
+ nd.innerHTML=`<h3 class="kick">Needs you</h3>`+needs.map(x=>`<a class="chip7" href="#" data-hk="need" data-or="${x.or}"${x.go?` data-task="${HK.esc(JSON.stringify(x.go))}"`:""}><span style="color:${x.col}">${ic(x.ic,20)}</span><span class="grow"><span>${esc(x.t)}</span><span class="cap2">${esc(x.d)}</span></span><span class="cap2" style="color:var(--ink)">${esc(x.btn)}</span>${ic("go",16)}</a>`).join("");
+ const s=document.getElementById("strip");s.classList.add("tight");s.classList.toggle("nar",innerWidth>600&&innerWidth*.32<400);
+ s.innerHTML=strip().replace('<div class="srow"><div class="st7">',`<div class="srow"><div class="st7"><b>${HK.lit}<small>/${HK.S.length}</small></b><span>Stars lit</span><i>${done} ${done===1?"topic":"topics"} finished</i></div><div class="st7">`);
+ layout();requestAnimationFrame(()=>HKC.drawIn(s))}
+const BOOKS=[["hitchhikers-guide","The Hitchhiker's Guide to the Galaxy"],["all-systems-red","All Systems Red"],["the-martian","The Martian"],["we-are-legion","We Are Legion (We Are Bob)"],["enders-game","Ender's Game"],["hpmor","Harry Potter and the Methods of Rationality"],["foundation","Prelude to Foundation"],["northern-lights","Northern Lights"]];
+function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Build the story, rewards and artefacts"): an artefact with a topic's
+ first lit star, a space image when every star in a topic is lit, a book when every one is Main-sequence, rocketry from the core skills.
+ Each set shows its earned slots, then "?" (its need is the hover name); the next need is beside the shelf name. Moments come from moments.js. */
+ const SL=window.LK_SLOTS||[],has=x=>window.LK_EARNED?!!LK_EARNED(x):false,MOS=window.LK_MOMENTS?LK_MOMENTS.list():[];
+ const BOOKN={};BOOKS.forEach(([f,t],i)=>BOOKN[i+1]=[f,t]);
+ /* "in 6 topics" read as six more: say the total and how many are done now (a topic all lit for a space image, all Main-sequence for a book) */
+ const TT=HK.TOPICS.filter(t=>t.total),dn={image:TT.filter(t=>t.lit>=t.total).length,book:TT.filter(t=>t.bright>=t.total).length};
+ const need=x=>{const m=String(x.need||"").match(/^(.*) in (\d+) topics$/);return m&&dn[x.set]!=null?`${m[1]} in ${+m[2]===TT.length?"all "+TT.length:m[2]+" of "+TT.length} topics (${dn[x.set]} done)`:x.need};
+ const slot=(x,first)=>{if(has(x)){
+   if(x.set==="book"){const [f,t]=BOOKN[x.n];return `<button class="it" data-go="${x.href}" title="${esc(t)}"><img src="img/books/${f}.png" alt="${esc(t)}"></button>`}
+   if(x.set==="artefact")return `<button class="it art" data-go="${x.href}" title="${esc(x.short)}"><img src="${x.img}" loading="lazy" decoding="async" alt="${esc(x.short)} artefact"></button>`;
+   return `<button class="it got" data-go="card.html?c=${encodeURIComponent(x.id)}" title="${esc(x.name)}">${x.img?`<img src="${x.img}" loading="lazy" decoding="async" alt="${esc(x.name)}">`:ic(x.set==="rocketry"?"skills":"map",22)}</button>`}
+  return `<span class="it lock" title="${esc(need(x))}">?</span>`};
+ const shelf=(set,name)=>{const xs=SL.filter(x=>x.set===set);let nx=true;const n=xs.filter(has).length,nx1=xs.find(x=>!has(x));
+  return `<div class="shelf7"><h3>${name} <span>${n} of ${xs.length}${nx1?" · Next: "+esc(need(nx1)):""}</span></h3><div class="row">${xs.map(x=>{const g=has(x),f=!g&&nx;if(f)nx=false;return slot(x,f)}).join("")}</div></div>`};
+ const nm=MOS.filter(m=>m.got).length;
+ return `<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><h2>Collection and tools</h2>
+ <div class="shelf7" style="flex:.8"><h3>Tools</h3><div class="row">${[["calc","Calculator","Fractions, powers and roots as written"],["paper","Equations","Pearson's list, words and symbols"],["book","Specification","Every point, with your ratings"]].map(([i,n,d],k)=>`<button class="it tool" data-tool-open="${k}">${ic(i,26)}${n}<span>${d}</span></button>`).join("")}</div></div>
+ <div class="cgrid">${shelf("book","Books")}${shelf("artefact","Artefacts")}${shelf("image","Space images")}${shelf("rocketry","Rocketry")}</div>
+ <div class="shelf7"><h3>Moments <span>${nm} of ${MOS.length}${(m=>m?" · Next: "+esc(m.earn):"")(MOS.find(m=>!m.got))}</span></h3><div class="row">${MOS.map(m=>m.got?`<button class="it card" data-moment="${m.id}" title="${esc(m.n)}"><img src="${esc(m.pic)}" alt="${esc(m.n)}"></button>`:`<span class="it lock" title="${esc(m.earn)}">?</span>`).join("")}</div></div>`}
+let VIEW=null,PUSHED=false;
+/* the Collection has its own address (#collection): Back closes it, and a reload or bookmark reopens it */
+function show(v,t){const was=VIEW;VIEW=v;
+ if(v==="shelf"&&location.hash!=="#collection"){PUSHED=true;location.hash="collection"}
+ else if(was==="shelf"&&v!=="shelf"&&location.hash==="#collection"){if(PUSHED){PUSHED=false;history.back()}else history.replaceState(null,"",location.pathname+location.search)}const g=document.getElementById("gview"),c=document.getElementById("cview");
+ if(v==="galaxy"){g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe src="${LAUNCHED?"map.html":"chart.html"}${t?"#topic-"+t:""}" title="${LAUNCHED?"Your galaxy":"Your star chart"}"></iframe>`}
+ g.classList.toggle("open",v==="galaxy");g.classList.toggle("chart",!LAUNCHED);c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(!VIEW)g.innerHTML=""},600)}
+document.addEventListener("click",e=>{const d=e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;if(k==="scope")window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used("scope");
+  if(k==="close"){const f=document.querySelector("#gview iframe");try{if(d.closest("#gview")&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic"){/* Earth (John, 28 Dec): the whole plinth opens its topic, or the core skills, in the Map; the artefact is seen up close from there or the Collection */
+   if(EARTH||d.dataset.t==="s1"){const L=window.LK_STUDENT,b=L&&L.planURL?L.planURL.replace(/#.*$/,""):L&&L.offURL?L.offURL().replace(/#.*$/,""):"../student/dashboard.html";location.href=b+"#map/"+d.dataset.t}else show("galaxy",d.dataset.t)}else if(k==="plan"){if(window.LK_STUDENT&&LK_STUDENT.planURL)location.href=LK_STUDENT.planURL;else HKP.open()}else if(k==="rocket"){if(EARTH&&innerWidth>600&&innerHeight>450)document.getElementById("pad").contentWindow.postMessage({rocketOpen:true},location.origin);else location.href="rocket.html"}return}
+ const to=e.target.closest("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
+ const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-home7-tab",TAB)}catch(x){}render();return}
+ const gl=e.target.closest("[data-go]");if(gl){location.href=gl.dataset.go;return}
+ /* a moment: its quote card, with Watch again; one with no quote yet plays straight away */
+ const mo=e.target.closest("[data-moment]");if(mo){const m=LK_MOMENTS.list().find(x=>x.id===mo.dataset.moment);if(m.quote)LK_MOMENTS.card(m.id,{again:m.again});else location.href=m.again;return}
+ const it=e.target.closest("[data-item]");if(it)HK.uc(it.dataset.item.replace(/^./,c=>c.toUpperCase()))});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW&&!document.querySelector(".qk-ov,.pbd-ov")){const f=document.querySelector("#gview iframe");try{if(VIEW==="galaxy"&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}});
+/* back from watching a moment again: the Collection; otherwise a big moment just reached plays now */
+if(location.hash==="#collection")show("shelf");
+HK.openTopic=t=>show("galaxy",t);HK.on(render);addEventListener("resize",render);
+/* the book reader links back here with #collection; Back from the Collection takes the address off again */
+addEventListener("hashchange",()=>{if(location.hash==="#collection"){if(VIEW!=="shelf")show("shelf")}else if(VIEW==="shelf"){PUSHED=false;show(null)}});
+
+}
+</script>
+</body></html>
