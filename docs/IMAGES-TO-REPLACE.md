@@ -12,6 +12,7 @@
 | Crash pictures in the student notes | The Radioactivity Lab's picture style, as in their brief (our reading) |
 | Space and rocketry cards, galaxies and nebulae | Real photos |
 | Book covers | No change: real hardback covers |
+| Book spines | **To be redrawn** (John, 30 Dec: "They don't look great"), each matching its cover; see Books, below |
 | The galaxy painting on the Map | Stays. Not to be redrawn |
 
 Pictures already on the site stay until John has approved their replacements.
@@ -22,7 +23,7 @@ Placeholders made by Claude so the mock-up works. Replace each one with final ar
 | --- | --- | --- | --- |
 | `mockups/lightkeeper/img/books/foundation.png` | Book 7, Prelude to Foundation | The Foundation cover (planet-wide city under a galaxy) reused, since Prelude is also set on Trantor | Can stay, or remake for Prelude: Trantor's domed city and the Imperial Palace grounds |
 
-Done (16 Dec 2026, ChatGPT "Create Sci Fi Covers" chat): final covers for We Are Legion, HPMOR and Northern Lights
+Made 16 Dec 2026 (ChatGPT "Create Sci Fi Covers" chat), **the spines now to be redrawn (30 Dec, see Books below)**: final covers for We Are Legion, HPMOR and Northern Lights
 (trimmed to 345 x 439 by removing plain cloth rows), the 8 shelf spines (`img/books/spines/`), and the open-book
 template (`img/books/open/`, recoloured per book from `img/books/cloth/` swatches). Source images are in the project files
 (`revision-hub/books/`).
@@ -92,7 +93,23 @@ The *Discoverers* and *Leaving Earth* sets will need 8 photos each once John agr
 
 ### Books
 
-The 8 covers, spines and open-book images are final (see above). Only the Prelude to Foundation cover is still borrowed from Foundation.
+**All 8 spines are to be redrawn; the 8 covers are final.** John, 30 Dec 2026, about the spines on the ship's shelf: "These book covers are just placeholders I assume. They don't look great." The open-book pages stay. The Prelude to Foundation cover is still borrowed from *Foundation*, as before.
+
+| File in `img/books/spines/` (same name as its cover in `img/books/`) | Book |
+| --- | --- |
+| `hitchhikers-guide.png` | *The Hitchhiker's Guide to the Galaxy*, Douglas Adams |
+| `all-systems-red.png` | *All Systems Red*, Martha Wells |
+| `the-martian.png` | *The Martian*, Andy Weir |
+| `we-are-legion.png` | *We Are Legion (We Are Bob)*, Dennis E. Taylor |
+| `enders-game.png` | *Ender's Game*, Orson Scott Card |
+| `hpmor.png` | *Harry Potter and the Methods of Rationality*, Eliezer Yudkowsky |
+| `foundation.png` | *Prelude to Foundation*, Isaac Asimov (the present cover was made for *Foundation*) |
+| `northern-lights.png` | *Northern Lights*, Philip Pullman |
+
+- **John's rules:** real hardback bindings in cloth or embossed boards, no dust jackets, no copied cover art, no spoilers.
+- **Where they're seen:** standing together on the ship's bookshelf, about 17 px wide and 72 px tall each on a laptop (30 Dec try-out page).
+- **What John saw:** the try-out page has plain, blank stand-in books, part of the room picture. They aren't the spines in this folder, and don't match the covers.
+- **Problems with the spines in this folder:** all eight are the same design in a different colour, with nearly the same size. The cover picture is shrunk to a speck and none has a title, so at shelf size only colour tells them apart.
 
 ## Home, galaxy, star chart, rocket, launch and opening (strand 1, 22 Dec 2026)
 
