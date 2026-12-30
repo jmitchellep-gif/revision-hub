@@ -240,9 +240,8 @@ Use 16px axis titles and tick labels, 2.5px data lines and 8px markers. Give a l
 - **Earth.** Show the coastal observatory at night. Use stone, glass, amber cabin light, a distant launch site and a deep blue-black sky.
 - **Ship.** Use satin metal, glass, dark instrument housings and restrained warm lighting. No wood anywhere, the deck included (John, 22 Dec). Give the galaxy uninterrupted prominence.
 - **Rocket.** Keep the approved exterior intact. Use an illustrated environment without a photographic backdrop.
-- **Collection.** Use museum lighting, believable materials and carefully controlled reflections.
 
-Use a dominant light source and plausible reflected light. Preserve shadow detail. Keep interfaces off busy artwork unless supported by shading or a panel.
+Preserve shadow detail. Keep interfaces off busy artwork unless supported by shading or a panel.
 
 ### Galaxy
 
