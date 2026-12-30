@@ -353,15 +353,16 @@
     }
     /* the launch tower: an open steel lattice, so the sky shows through it, with the catching arms, which swing shut round the booster as it comes down */
     function tower(t) {
-      var x0 = X(12), x1 = X(24), yb = Y(0), yt = Y(146), lw = Math.max(1, 1.6 / cam.sc * 1.2);
+      var TOP = 178, x0 = X(12), x1 = X(24), yb = Y(0), yt = Y(TOP), lw = Math.max(1, 1.6 / cam.sc * 1.2);
       ctx.save(); ctx.strokeStyle = C.tower; ctx.lineWidth = Math.max(1.2, lw * 1.6); ctx.beginPath(); ctx.moveTo(x0, yb); ctx.lineTo(x0, yt); ctx.moveTo(x1, yb); ctx.lineTo(x1, yt); ctx.stroke();
       ctx.lineWidth = Math.max(0.8, lw); ctx.beginPath();
-      for (var y = 0; y < 146; y += 12) { var a = Y(y), b = Y(Math.min(146, y + 12)); ctx.moveTo(x0, a); ctx.lineTo(x1, b); ctx.moveTo(x1, a); ctx.lineTo(x0, b); ctx.moveTo(x0, a); ctx.lineTo(x1, a); }
+      for (var y = 0; y < TOP; y += 12) { var a = Y(y), b = Y(Math.min(TOP, y + 12)); ctx.moveTo(x0, a); ctx.lineTo(x1, b); ctx.moveTo(x1, a); ctx.lineTo(x0, b); ctx.moveTo(x0, a); ctx.lineTo(x1, a); }
       ctx.moveTo(x0, yt); ctx.lineTo(x1, yt); ctx.stroke();
       /* the arms, seen side on: swung open they look short; shut, they reach across the booster just under its grid fins */
-      var c = F.B.length ? sm((t - (tC - 2.5)) / 3) : 0, reach = 12 - (4.4 + 12.6 * c);
-      ctx.fillStyle = C.tower; ctx.fillRect(X(reach), Y(98), x0 - X(reach), Math.max(1.5, 3.5 / cam.sc));
-      ctx.fillRect(x0, Y(100), x1 - x0, Math.max(1.5, 5 / cam.sc));
+      /* on the pad they wait up by the ship's nose, as on the real pad (Flight 16 photos, Dec 2026); after lift-off the carriage runs down to catching height */
+      var c = F.B.length ? sm((t - (tC - 2.5)) / 3) : 0, reach = 12 - (4.4 + 12.6 * c), ah = 160 - 62 * sm((t - 20) / 60);
+      ctx.fillStyle = C.tower; ctx.fillRect(X(reach), Y(ah), x0 - X(reach), Math.max(1.5, 3.5 / cam.sc));
+      ctx.fillRect(x0, Y(ah + 2), x1 - x0, Math.max(1.5, 5 / cam.sc));
       /* the launch mount and the water deluge plate under it */
       ctx.fillRect(X(-8), Y(20), Math.max(2, 16 / cam.sc), Math.max(1.5, 3 / cam.sc));
       ctx.lineWidth = Math.max(1, 2 / cam.sc); ctx.beginPath(); [-7, 7].forEach(function (x) { ctx.moveTo(X(x), Y(20)); ctx.lineTo(X(x * 1.3), Y(0)); }); ctx.stroke();

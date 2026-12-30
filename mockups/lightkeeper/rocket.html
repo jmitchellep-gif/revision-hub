@@ -176,6 +176,7 @@ body.rbig .wrap>.col:first-child>.row{grid-column:1;grid-row:1}body.rbig .skills
 body.rbig .wrap>.col:last-child{grid-column:2;grid-row:1/3}
 body.rbig:not(.rlist) .skills,body.rbig.rlist #box{display:none}
 .rv{margin-left:auto}.rv button{min-width:6em;min-height:44px}.rvp{display:none}
+@media (min-width:601px) and (max-width:900px){body.rbig .wrap .row h1{display:none}.rv button{min-width:5em}} /* upright tablets: the Rocket / List switch stays in full view */
 .rb-l small{display:block;font-weight:600;color:var(--mut);margin-top:1px}
 @media (max-width:1300px){body.rbig .wrap{grid-template-columns:minmax(0,1fr) 300px}}
 body.rbig .pcard{grid-template-columns:240px 1fr}
@@ -291,7 +292,8 @@ function drawScene(){if(HOME){const sc=$("#scene");sc.setAttribute("viewBox","-1
  for(let y=T[1];y<G;y+=22)lat+=`<path d="M${tx+4} ${y}L${tx+tw-4} ${y+22}M${tx+tw-4} ${y}L${tx+4} ${y+22}" stroke="var(--sc-steel)" stroke-width="2.6"/><path d="M${tx+3} ${y}H${tx+tw-3}" stroke="var(--sc-steel)" stroke-width="3"/>`;
  lat+=`<path d="M${tx+.5} ${T[1]}V${G}M${tx+tw-.5} ${T[1]}V${G}" stroke="var(--sc-edge)" stroke-width="1"/><rect x="${tx+tw/2-1}" y="${T[1]-34}" width="2" height="34" fill="var(--sc-steel)"/>`;
  const arm=(y)=>`<path d="M${tx} ${y}H702V${y+9}H${tx}Z" fill="var(--sc-steel)"/><path d="M${tx} ${y+4.5}H704" stroke="var(--sc-edge)" stroke-width="1"/>`;
- lat+=arm(318)+arm(336)+`<rect x="${tx-10}" y="310" width="12" height="40" fill="var(--sc-steel)"/>`;
+ /* the catching arms wait up by the ship's nose while it stands on the pad (real Flight 16 photos, Dec 2026) */
+ lat+=arm(140)+arm(158)+`<rect x="${tx-10}" y="132" width="12" height="40" fill="var(--sc-steel)"/>`;
  [[tx+8,150],[tx+30,230],[tx+12,330],[tx+34,430],[tx+10,520],[tx+30,600]].forEach(([x,y])=>lat+=`<circle cx="${x}" cy="${y}" r="2.2" fill="var(--sc-lamp)"/><circle cx="${x}" cy="${y}" r="9" fill="url(#lampg)"/>`);
  const mount=`<rect x="633" y="578" width="76" height="10" fill="var(--sc-steel)"/><path d="M633 578.5H709" stroke="var(--sc-edge)" stroke-width="1.4"/>`+[637,655,681,699].map(x=>`<rect x="${x}" y="588" width="6" height="${G-588}" fill="var(--sc-steel)"/>`).join("")+`<path d="M640 600L702 634M702 600L640 634" stroke="var(--sc-steel)" stroke-width="2.5"/>`;
  $("#scene").innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sc-sky1)"/><stop offset=".5" stop-color="var(--sc-sky2)"/><stop offset=".84" stop-color="var(--sc-sky3)"/><stop offset=".95" stop-color="var(--sc-mauve)"/><stop offset="1" stop-color="var(--sc-dawn)"/></linearGradient>

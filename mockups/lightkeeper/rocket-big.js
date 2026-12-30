@@ -126,6 +126,13 @@ window.RocketBig = (function () {
       s = Math.min((H - 2 * M - TOP) / A1.h, (W - LW - 2 * M) / A1.w);
       sx = bx = LW + M + Math.max(0, (W - LW - 2 * M - A1.w * s) / 2) * .5; sy = by = TOP + (H - TOP - A1.h * s) / 2;
     }
+    else if (W < 700) {
+      /* a narrow, tall box (an upright tablet): the ship stands above the booster, as on the pad, with the labels either side */
+      var GV = 28; LW = 150; RW = 130;
+      s = Math.min((H - 2 * M - GV) / (S.h + Bo.h), (W - LW - RW - 2 * M) / Math.max(S.w, Bo.w));
+      var top = Math.max(M, (H - (S.h + Bo.h) * s - GV) / 2), cx = LW + M + (W - LW - RW - 2 * M) / 2;
+      sx = cx - S.w * s / 2; sy = top; bx = cx - Bo.w * s / 2; by = top + S.h * s + GV;
+    }
     else {
       s = Math.min((H - 2 * M) / Bo.h, (W - LW - RW - GAP - 4 * M) / (S.w + Bo.w));
       var used = LW + RW + GAP + 2 * M + (S.w + Bo.w) * s, x = Math.max(0, (W - used) / 2);
