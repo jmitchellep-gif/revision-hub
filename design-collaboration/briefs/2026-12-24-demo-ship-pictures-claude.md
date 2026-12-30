@@ -23,6 +23,12 @@ Cosmos is an IGCSE Physics revision website for students aged 14 to 16. With the
 - **The launch** is the reward for weeks of revision. It should feel like it.
 - **How the deck should feel (John, 30 Dec):** "No this room isn't right. It should feel futuristic, space X vibes. Yes it should also be welcoming." He has turned down two versions: one "doesn't look inviting. It's not a nice space", and one with sofas, books and lamps. So it needs a new idea, not a repair of either.
 - **Your newest direction (John, 30 Dec, 11:19 AM):** "The new direction chosen by ChatGPT is much better for the kind of inside of the rocket. We don't yet have anywhere to put the plinths. I think we should still have a dedicated kind of location for them, not just have them randomly dotted around the shelves. The reason for that is like it's our kind of quick access into the different units. So we need to design that in, but the overall feel is much better." He likes the feel. It isn't approved as finished. **The plinths' job:** each one opens its topic. All nine must be easy to find and tap on a laptop and a phone, with room for an artefact, a name and progress, and nothing blocking the window.
+- **Your three newest rooms (John, 30 Dec, 12:07 PM):** "I don't think they're quite right, but the feel is good now." So keep the feel. None of the three is approved.
+- **The next room (John, 30 Dec, 12:09 PM):** "Yes but without the sofa. We also don't want things like throws. We need plinths, book shelf etc for artefacts."
+  - No sofa, and no throws or soft furnishings like them.
+  - Dedicated plinths for the nine artefacts, and a bookshelf.
+  - **Being tried, not settled:** this room in Midnight Press, and the wide window from your three rooms. Don't change the outside of the ship to match yet.
+  - The hammer is metal, handle included.
 - **The deck** is a place they come back to every day. It must be somewhere they want to be, and show their progress at a glance.
 
 [The rocket page](https://jmitchellep-gif.github.io/revision-hub/mockups/lightkeeper/rocket.html) plays the launch today, with outline stand-ins.
@@ -55,13 +61,13 @@ All are 16:9, as large as you can. They go in `mockups/lightkeeper/img/`.
 
 - It is the ship and booster John approved on 25 Dec ([pictures and 3D files](2026-12-25-ship-model-corrected-claude/)), in every picture. In space, only the ship is shown: the booster and its hot-staging ring stay behind.
 - Nothing is added outside: no dish, antennae, mirror or telescope. Comms are flush panels.
-- It has one tall window with a thick centre bar, and shutters that fold up and down. They stay closed all through the launch. The view from outside and the deck are the same room.
+- Seen from outside, it has one tall window with a thick centre bar (a wide window is being tried for the room, see above), and shutters that fold up and down. They stay closed all through the launch. The view from outside and the deck are the same room.
 - No wood on board.
 
 **The deck**
 
-- Behind the glass is pure black, because the page draws the galaxy there.
-- There are 9 empty plinths, all the same size and in one row, in the same places in both pictures. Each needs a clear space for an artefact, a blank front for its name, and room for a few small lights. The page adds all of those.
+- Behind the glass is pure black in the final file, because the page draws the galaxy there.
+- There are 9 plinths, all the same size and in one dedicated place, in the same positions in both pictures. The room must make sense while they are empty. Each needs a clear space for an artefact, a blank front for its name, and room for a few small lights. The page adds all of those.
 - The window is about 2.6 m wide on the approved ship, and nine plinths need far more than that. Tell us where the plinths end up and we'll move the code.
 
 **Every picture**

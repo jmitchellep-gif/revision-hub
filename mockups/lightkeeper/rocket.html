@@ -311,7 +311,7 @@ function layout(){const W=innerWidth,bx=$("#box").getBoundingClientRect(),PH=W<=
  /* in Home, drawn to Home's own scale and place, so its plinths and telescope line up with the pad */
  if(HOME&&STAGE&&!PH){[K,OX,OY]=STAGE}
  /* a phone, the finished rocket (approved picture): the pad scene scrolls with the page, sized so the whole rocket stands on the mount above the Launch button */
- if(BIG&&PH&&window.RocketBig&&RocketBig.v4&&BUILT()){const top=bx.top+scrollY,Hb=Math.max(440,Math.round(innerHeight-bx.top-12-84)),my=top+Hb-36;K=(Hb-52-14-36)/473;OX=W/2-PAD.mx*K;OY=my-PAD.my*K}
+ if(BIG&&PH&&window.RocketBig&&RocketBig.v4&&BUILT()){const top=bx.top+scrollY,Hb=Math.max(440,Math.round(innerHeight-top-12-84)),my=top+Hb-36;K=(Hb-52-14-36)/473;OX=W/2-PAD.mx*K;OY=my-PAD.my*K}
  $("#world").style.transform=`translate(${OX}px,${OY}px) scale(${K})`;const inn=$("#inner");inn.style.left=RL+"px";inn.style.top=RT+"px";inn.style.transform=`scale(${RS})`;tags()}
 const px=(x,y)=>[OX+K*(RL+RS*x),OY+K*(RT+RS*y)];
 function tags(){const ov=$("#ov");ov.innerHTML='<div class="tip" id="tip"></div>';
@@ -336,7 +336,7 @@ function drawTower(){const miss=ALLID.filter(id=>!P.has(id)),built=!miss.length,
 
 const BUILT=()=>ALLID.every(id=>P.has(id)),READY=()=>BUILT()&&D.lit>0;
 /* the finished rocket stands on the pad scene's launch mount: where that is in the box, and how tall the rocket is there */
-function bigDraw(){let pad=null;if(BUILT()){layout();const b=$("#box").getBoundingClientRect();pad={x:OX+K*PAD.mx-b.left,y:OY+K*PAD.my-b.top,h:473*K}}RocketBig.draw($("#box"),T,state,{booster:FB(),ship:P.has("6")?FS():0},BUILT(),pad)}
+function bigDraw(){let pad=null;if(BUILT()){layout();const b=$("#box").getBoundingClientRect();const sy=innerWidth<=600?scrollY:0;pad={x:OX+K*PAD.mx-b.left,y:OY+K*PAD.my-(b.top+sy),h:473*K}}RocketBig.draw($("#box"),T,state,{booster:FB(),ship:P.has("6")?FS():0},BUILT(),pad)}
 /* which view button is pressed: Rocket or List on a laptop; Ship, Booster or List on a phone */
 function rvSync(){const l=document.body.classList.contains("rlist");document.querySelectorAll("[data-rv]").forEach(b=>{const v=b.dataset.rv;b.setAttribute("aria-pressed",String(v==="list"?l:!l&&(v==="rocket"||v===RocketBig.phone)))})}
 function draw(){TANK();drawScene();if(BIG){bigDraw();rvSync()}else drawRocket();drawSkills();drawTower()}
@@ -387,7 +387,7 @@ document.addEventListener("click",e=>{const lv=e.target.closest("[data-rv]");if(
  if(HOME&&document.body.classList.contains("open")&&!e.target.closest(".pan,.modal,.seq,.tag")){panels(false);return}
  if(e.target.closest("[data-close]")||e.target.closest("#mClose")||e.target===$("#modal")){closeModal();return}
  const sk=e.target.closest("[data-sk]");if(sk){const s=SK.find(x=>x.id===sk.dataset.sk);const t=s.t.find(t=>!P.has(t.id))||s.t[0];openTopic(t.id);return}
- const d=e.target.closest("[data-demo]");if(d){D=DEMO[d.dataset.demo];P=new Set(D.p);draw();return}
+ const d=e.target.closest("[data-demo]");if(d){D=DEMO[d.dataset.demo];P=new Set(D.p);if(innerWidth<=600)scrollTo(0,0);draw();return}   /* a phone: back up to the rocket, to see it change */
  const bd=e.target.closest("[data-build]");if(bd){const id=bd.dataset.build,u=GO[id];
   /* a part is built when its task is done in its own place (opening a page never builds one, John 26 Dec) */
   if(u){NAV(u);return}closeModal();draw();return}
