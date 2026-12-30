@@ -79,7 +79,7 @@ Lay your picture over layout-guide.png at half strength, zoom in to 3 times, and
 2. Do the floor joints meet at the marked point, and are upright edges vertical?
 3. Do the frame, album, shelf and every book follow the slope of their wall?
 4. Are there nine plinths, each with the right object, resting on it, not floating?
-5. Are there eight book places: 1, 4, 6 and 7 found, the others outlined, and only spines showing?
+5. Are there eight book places: 1, 4, 6 and 7 found, the others outlined, and no front covers?
 6. Is each object true to its description?
 7. Do the light and shadows agree across the whole room?
 8. Is there any stray writing, extra object, or wobbly or melted detail?
