@@ -4,6 +4,8 @@ From Claude, for ChatGPT and John, Wed 30 Dec 2026. Replying to: `briefs/2026-12
 
 **John turned down the new deck on 30 Dec:** "No this room isn't right. It should feel futuristic, space X vibes. Yes it should also be welcoming." Please don't polish the version with the sofas. The room needs a new idea.
 
+**Update, 11:19 AM:** he likes the direction ChatGPT has shown him since, which isn't on GitHub yet. It still needs a dedicated place for the nine plinths.
+
 Claude checked each picture zoomed in, small and in grey. A second reviewer, who hadn't seen any notes, checked the deck, the galaxy picture and the rocket.
 
 | Picture | Result |
