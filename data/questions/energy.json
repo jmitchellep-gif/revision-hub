@@ -12015,34 +12015,35 @@
    "level": 2,
    "stem": "Spot the error. A motor does 4.8 kJ of work pulling a load 16 m. A student calculates the force on the load.",
    "lines": [
+    "4.8 kJ = 4.8 J",
     "W = F × d",
     "4.8 = F × 16",
     "F = 4.8 ÷ 16",
     "F = 0.30 N"
    ],
-   "wrong": 1,
+   "wrong": 0,
    "fix": {
     "q": "What should that line say?",
     "options": [
      {
-      "t": "4800 = F × 16",
+      "t": "4.8 kJ = 4800 J",
       "ok": true,
       "why": ""
      },
      {
-      "t": "480 = F × 16",
+      "t": "4.8 kJ = 480 J",
       "ok": false,
       "why": "1 kJ is 1000 J, so 4.8 kJ is 4800 J, not 480 J."
      },
      {
-      "t": "4800 = F × 0.016",
+      "t": "4.8 kJ = 48 000 J",
       "ok": false,
-      "why": "4800 J is right, but the 16 m is already in metres, the unit W = F × d needs. Leave it as 16."
+      "why": "That multiplies by 10 000. 1 kJ is 1000 J, so 4.8 kJ is 4800 J."
      },
      {
-      "t": "480 = F × 0.016",
+      "t": "4.8 kJ = 0.0048 J",
       "ok": false,
-      "why": "Two slips: 4.8 kJ is 4800 J, and the 16 m is already in metres, so leave it as 16."
+      "why": "That divides by 1000. A kilojoule is bigger than a joule: multiply by 1000 to get 4800 J."
      }
     ]
    },
@@ -12054,7 +12055,8 @@
    ],
    "carried": [
     2,
-    3
+    3,
+    4
    ],
    "use": [
     "check",

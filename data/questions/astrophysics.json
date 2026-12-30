@@ -22530,9 +22530,9 @@
      "why": "Size isn't what decides it: the Sun will be enormous as a red giant but will never explode. Mass decides how a star ends."
     },
     {
-     "t": "Its colour compared with the Sun's",
+     "t": "Its age compared with the Sun's",
      "ok": false,
-     "why": "Colour shows surface temperature now. How a star ends depends on its mass."
+     "why": "Age tells you how far through its life a star is, not how that life ends. How a star ends depends on its mass."
     },
     {
      "t": "How bright it looks from the Earth",

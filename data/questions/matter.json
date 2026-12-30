@@ -5031,7 +5031,7 @@
      "why": "The marks on a beaker are far apart and only rough. Collect the water in a measuring cylinder and read that."
     },
     {
-     "t": "Collect the overflow in a large measuring cylinder so none is lost",
+     "t": "Collect the overflow from a small stone in a 1 litre cylinder",
      "ok": false,
      "why": "A large cylinder has big gaps between its marks, so a small volume is read less precisely. Use the smallest cylinder that holds the water."
     }

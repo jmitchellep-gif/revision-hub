@@ -166,13 +166,13 @@ spot("S34-06", "P4.11", 2, "A drawer is pulled open with a steady force of 15 N.
      ["work done", "unit conversion"], carried=[2, 3], not_with=["S34-61"])
 
 spot("S34-07", "P4.11", 2, "A motor does 4.8 kJ of work pulling a load 16 m. A student calculates the force on the load.",
-     ["W = F × d", "4.8 = F × 16", "F = 4.8 ÷ 16", "F = 0.30 N"], 1,
-     [o("4800 = F × 16", True),
-      o("480 = F × 16", why="1 kJ is 1000 J, so 4.8 kJ is 4800 J, not 480 J."),
-      o("4800 = F × 0.016", why="4800 J is right, but the 16 m is already in metres, the unit W = F × d needs. Leave it as 16."),
-      o("480 = F × 0.016", why="Two slips: 4.8 kJ is 4800 J, and the 16 m is already in metres, so leave it as 16.")],
+     ["4.8 kJ = 4.8 J", "W = F × d", "4.8 = F × 16", "F = 4.8 ÷ 16", "F = 0.30 N"], 0,
+     [o("4.8 kJ = 4800 J", True),
+      o("4.8 kJ = 480 J", why="1 kJ is 1000 J, so 4.8 kJ is 4800 J, not 480 J."),
+      o("4.8 kJ = 48 000 J", why="That multiplies by 10 000. 1 kJ is 1000 J, so 4.8 kJ is 4800 J."),
+      o("4.8 kJ = 0.0048 J", why="That divides by 1000. A kilojoule is bigger than a joule: multiply by 1000 to get 4800 J.")],
      "Change kJ to J before you substitute.\n4.8 kJ = 4800 J\nW = F × d\n4800 = F × 16\nF = 4800 ÷ 16\nF = 300 N\nNot converting kJ to J is the most common way marks are lost here.",
-     ["work done", "force", "unit conversion"], carried=[2, 3])
+     ["work done", "force", "unit conversion"], carried=[2, 3, 4])
 
 spot("S34-08", "P4.11", 2, "A horse pulls a cart with a steady force of 350 N. The cart moves 1200 m in the direction of the pull. A student calculates the work done, in kJ.",
      ["W = F × d", "= 350 × 1200", "= 420 000 J", "= 42 kJ"], 3,

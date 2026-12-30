@@ -14894,9 +14894,9 @@
       "why": ""
      },
      {
-      "t": "Or I could use a bigger magnet.",
+      "t": "Or I could use a heavier magnet.",
       "ok": false,
-      "why": "A bigger magnet isn't always stronger. Say a stronger magnet, which is already in line 3."
+      "why": "The mass of the magnet doesn't matter: a stronger magnet does, and that is already in line 3."
      },
      {
       "t": "Or I could use thicker wire in the coil.",

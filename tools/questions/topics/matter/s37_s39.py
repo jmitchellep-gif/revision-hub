@@ -554,7 +554,7 @@ multi("S38-09", "P5.4", 2, "A student uses a displacement can and a measuring cy
        o("Read the cylinder with your eye level with the bottom of the meniscus", True),
        o("Fill the can only up to the bottom of the spout, so none is spilt", why="Then the object must first raise the water up to the spout, so less water overflows than its volume. Fill the can until water runs out of the spout, and wait for the dripping to stop."),
        o("Collect the overflow in a beaker and read the scale on its side", why="The marks on a beaker are far apart and only rough. Collect the water in a measuring cylinder and read that."),
-       o("Collect the overflow in a large measuring cylinder so none is lost", why="A large cylinder has big gaps between its marks, so a small volume is read less precisely. Use the smallest cylinder that holds the water.")],
+       o("Collect the overflow from a small stone in a 1 litre cylinder", why="A large cylinder has big gaps between its marks, so a small volume is read less precisely. Use the smallest cylinder that holds the water.")],
       "Fill the can until it overflows and stops dripping, lower the object slowly on a thread so nothing splashes, collect the water in a small measuring cylinder and read it at eye level at the bottom of the meniscus.",
       ["displacement can", "meniscus"], not_with=["S38-22", "S38-10", "S38-11", "S38-23", "S38-15"])
 
