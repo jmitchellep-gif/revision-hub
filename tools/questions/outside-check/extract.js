@@ -9,7 +9,10 @@ for(const lab of LABS){ const p=await b.newPage(); p.on('dialog',d=>d.dismiss())
   const ans=a=>{ if(!a) return {type:'none'}; const t=a.type;
     if(t==='num'||t==='own') return {type:'num',v:a.v,unit:a.unit||'',label:a.label||'',tol:a.tol,wv:a.wv||{}};
     if(t==='mc') return {type:'mc',o:(a.o||[]).map((x,i)=>({t:strip(x),ok:i===a.c,why:strip((a.w||{})[i]||'')}))};
-    if(t==='dd'){ const z={}; (a.zones||[]).forEach(q=>z[q.id]=strip(q.name)); return {type:'dd',mode:a.mode,cards:(a.cards||[]).map(c=>({t:strip(c.t),ok:c.ok,z:c.z==null?null:(z[c.z]||c.z)})),zones:(a.zones||[]).map(q=>strip(q.name)),order:a.order}; }
+    if(t==='dd'){ const z={}, word=a.mode==='word'; (a.zones||[]).forEach((q,i)=>z[q.id]=word?'gap '+(i+1):strip(q.name));
+      const r={type:'dd',mode:a.mode,cards:(a.cards||[]).map(c=>({t:strip(c.t),ok:c.ok,z:c.z==null?null:(z[c.z]||c.z)})),zones:(a.zones||[]).map(q=>z[q.id]),order:a.order};
+      if(word){ let n=0; r.text=strip((a.parts||[]).map(p=>typeof p==='string'?p:'[gap '+(++n)+']').join('')); r.typed=!!a.typed; if(a.typed) r.gaps=(a.zones||[]).map(q=>(q.gap&&q.gap.ans)||[]); }
+      return r; }
     return {type:t,raw:JSON.stringify(a).slice(0,300)}; };
   const one=x=>({kind:x.kind,q:strip(x.q),sub:strip(x.sub||''),a:ans(x.a),why:strip(x.why||''),hint:strip(x.hint||''),plain:typeof EMPTY!=='undefined'&&EMPTY.test(String(x.fig)),fig:String(x.fig||'').slice(0,200)});
   for(const s of SIMS){ const stars=(typeof TEST!=='undefined'&&TEST[s.id])||[];

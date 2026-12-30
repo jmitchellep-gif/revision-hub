@@ -125,8 +125,13 @@ def lab_part(p, ans, key):
             c = a["cards"]; out.append("*Tick every correct statement.*\n\n" + "\n".join("- %s. %s" % (L[j], x["t"]) for j, x in enumerate(c)))
             CUR.append({"k": "opts", "right": [L[j] for j, x in enumerate(c) if x.get("ok")]})
             if ans: out.append("**Answer:** " + ", ".join(L[j] for j, x in enumerate(c) if x.get("ok")))
+        elif a["mode"] == "word" and a.get("typed"):
+            out.append("*Sentence:* " + a["text"] + "\n\n*Type one word in each gap.*")
+            CUR.append({"k": "gaps", "right": a["gaps"]})
+            if ans: out.append("**Answer:** " + "; ".join("gap %d → %s" % (i + 1, " or ".join(g)) for i, g in enumerate(a["gaps"])))
         else:
             c = a["cards"]; CUR.append({"k": "match", "right": {x["t"]: x["z"] for x in c}})
+            if a["mode"] == "word": out.append("*Sentence:* " + a["text"] + "\n\n*Put a card in each gap. Some cards are not used.*")
             out.append("*Cards:* " + "; ".join(x["t"] for x in c) + ("\n\n*Boxes:* " + "; ".join(a["zones"]) if a["zones"] else ""))
             if ans: out.append("**Answer:** " + "; ".join("%s → %s" % (x["t"], x["z"] or "not used") for x in c))
     else:
@@ -181,7 +186,7 @@ for base, rs in groups.items():
             if "<svg" in r["rec"]["fig"] or "<canvas" in r["rec"]["fig"] or r["rec"]["type"] == "place": left["Core skills"].append(r["code"]); continue
             core[r["skill"]].append((r, n)); continue
         tp = FILEOF[r["lab"]]; text = (r.get("do") or "") + " " + " ".join(p.get("q", "") for p in r["parts"])
-        need = any(p["kind"] == "sim" or p["a"]["type"] in ("goal", "nums", "none") or (p["a"]["type"] == "num" and p["a"].get("v") is None) for p in r["parts"]) or \
+        need = any(p["kind"] == "sim" or p["a"]["type"] in ("goal", "nums", "none") or (p["a"]["type"] == "dd" and p["a"].get("mode") == "label" and not all(p["a"].get("zones") or [""])) or (p["a"]["type"] == "num" and p["a"].get("v") is None) for p in r["parts"]) or \
                (r["part"].startswith("Learn") and SCREEN.search(text)) or (r["part"] == "Check" and not all(p.get("plain") for p in r["parts"]) and SCREEN.search(text)) or \
                any(re.search(r"\?\s*$", p.get("q", "")) and re.search(r"marked \?|is \?", p.get("q", "")) for p in r["parts"])
         if need: left[TOPIC[tp] + " lab"].append(r["code"]); continue
