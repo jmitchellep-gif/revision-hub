@@ -12,7 +12,7 @@ const ITEMS = {}; for (const f of fs.readdirSync(ROOT + '/data/questions').filte
 let args = process.argv.slice(2), out = CHECK + '/results/comparison.md'; const oi = args.indexOf('--out'); if (oi >= 0) { out = args[oi + 1]; args.splice(oi, 2); }
 const files = args.flatMap(a => fs.statSync(a).isDirectory() ? fs.readdirSync(a).map(f => path.join(a, f)) : [a]).filter(f => /\.(txt|md)$/i.test(f));
 
-const num = t => { t = String(t).replace(/[−–]/g, '-').replace(/\u00a0|,(?=\d{3})/g, '').replace(/×\s*10\^?\s*([-+]?\d+)|x\s*10\^\s*([-+]?\d+)/i, (m, a, b) => 'e' + (a || b)).replace(/×\s*10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/, (m, p) => 'e' + [...p].map(c => '-0123456789'['⁻⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)]).join(''));
+const num = t => { t = String(t).replace(/[−–]/g, '-').replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '$1').replace(/\u00a0|,(?=\d{3})/g, '').replace(/×\s*10\^?\s*([-+]?\d+)|x\s*10\^\s*([-+]?\d+)/i, (m, a, b) => 'e' + (a || b)).replace(/×\s*10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/, (m, p) => 'e' + [...p].map(c => '-0123456789'['⁻⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)]).join(''));
   const m = t.match(/[-+]?\d*\.?\d+(?:e[-+]?\d+)?/i); return m ? parseFloat(m[0]) : NaN; };
 const letters = t => (String(t).toUpperCase().match(/\b[A-J]\b/g) || []).sort().join(',');
 const close = (a, b, tol) => !isNaN(a) && (tol != null ? Math.abs(a - b) <= tol + 1e-9 : Math.abs(a - b) <= Math.abs(b) * 0.005 + 1e-12);

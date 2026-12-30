@@ -14558,7 +14558,7 @@
      "why": "500 g is 0.50 kg, so this one gains 0.50 × 10 × 10 = 50 J, not 50 000 J. The 1.5 kg bag gains 75 J."
     }
    ],
-   "feedback": "GPE = m × g × h, with the mass in kg: 1.5 kg × 5.0 m gives 75 J; 2.0 kg × 3.0 m gives 60 J; 0.50 kg × 10 m gives 50 J; 4.0 kg × 1.0 m gives 40 J.",
+   "feedback": "GPE = m × g × h, with the mass in kg: 1.5 × 10 × 5.0 = 75 J; 2.0 × 10 × 3.0 = 60 J; 0.50 × 10 × 10 = 50 J; 4.0 × 10 × 1.0 = 40 J.",
    "key_terms": [
     "gravitational potential energy"
    ],
