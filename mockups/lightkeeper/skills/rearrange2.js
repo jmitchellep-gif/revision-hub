@@ -125,7 +125,11 @@
   }
   function phone() { return innerWidth <= 760; }
   function deep(e) { return e.k === "div" ? 1 + Math.max(deep(e.n), deep(e.d)) : e.k === "s" || e.k === "n" ? 0 : e.k === "mul" ? Math.max.apply(null, e.a.map(deep)) : e.k === "add" ? Math.max.apply(null, e.a.map(function (x) { return deep(x.e); })) : deep(e.e); }
-  function long(s) { if (Math.max(deep(s.L), deep(s.R)) > 3) return true; return phone() || matchMedia("(min-width:761px) and (max-height:1000px)").matches ? wide(s.L) + wide(s.R) > 22 : Math.max(wide(s.L), wide(s.R)) > 20; }   // phones share the row between the sides; laptops give each side half
+  function long(s) {   // too deep, or wider than the board can draw at a readable size (judged on the board's real width)
+    if (Math.max(deep(s.L), deep(s.R)) > 3) return true;
+    var bw = stage ? stage.clientWidth : 900, shared = phone() || matchMedia("(min-width:761px) and (max-height:1000px)").matches;
+    return shared ? wide(s.L) + wide(s.R) > Math.max(22, bw / 20) : Math.max(wide(s.L), wide(s.R)) > 20;
+  }
   function spread(e) {   // (a + b) ÷ 4 written as a ÷ 4 + b ÷ 4
     if (e.k !== "div" || e.n.k !== "add") return e;
     return { k: "add", a: e.n.a.map(function (x, i) { return { s: x.s, e: DIV(x.e, i ? clone(e.d) : e.d) }; }) };
@@ -255,7 +259,9 @@
     q.style.fontSize = "";
     var fs = parseFloat(getComputedStyle(q).fontSize), n = 0;
     while (n++ < 40 && fs > MINF(q) && (q.scrollWidth > q.clientWidth + 1 || [].some.call(q.children, tight))) { fs -= 2; q.style.fontSize = fs + "px"; }
+    if (stage.contains(q)) BIG = q.scrollWidth > q.clientWidth + 1 || [].some.call(q.children, tight);   // still doesn't fit at the smallest readable size
   }
+  var BIG = false;
   function fitH(q, room) {   // a fraction inside a fraction is tall: it shrinks to fit the board's height too
     var fs = parseFloat(getComputedStyle(q).fontSize), n = 0;
     while (n++ < 40 && fs > MINF(q) && tall(q) > room - 6) { fs -= 2; q.style.fontSize = fs + "px"; }
@@ -470,6 +476,7 @@
         if (t) { var tr = t.getBoundingClientRect(); drag.fly.innerHTML = t.innerHTML; drag.fly.style.fontSize = getComputedStyle(t).fontSize; drag.fly.style.minWidth = tr.width + "px"; drag.fly.style.height = tr.height + "px"; }
       }
       aim(ev.clientX, ev.clientY);
+      drag.big = across && BIG;
     }
   };
   function startDrag() {
@@ -515,6 +522,11 @@
     }
     var fr = d.fly.getBoundingClientRect(), cx = fr.left + fr.width / 2, cy = fr.top + fr.height / 2;
     var other = d.m && (live4() ? d.across : (st.v === 4 && overEquals(ev.clientX, ev.clientY)) || there(d, ev.clientX, ev.clientY));
+    if (other && d.big) {   // what it would make can't be drawn big enough to read here
+      say("That would make the equation too long to show.");
+      flyBack(d, function () { go(function () { draw(); }, { dur: 220 }); });
+      return;
+    }
     if (other) {
       d.fly.remove();
       if (st.v === 2) stage.style.setProperty("--p", 1);
@@ -597,9 +609,13 @@
     var w = work; if (w) {
       if (phone()) w.style.maxHeight = "none";
       else {   // laptops: the working fills what is left of the window, so the page doesn't scroll, and shows only whole lines
-        var room = Math.max(60, innerHeight - (w.getBoundingClientRect().top + scrollY) - 34), rows = [].slice.call(w.children), gap = parseFloat(getComputedStyle(w).rowGap) || 0, pad = parseFloat(getComputedStyle(w).paddingTop) || 0, hgt = pad;
-        for (var i = rows.length - 1; i >= 0; i--) { var rh = rowBox(rows[i]) + (i < rows.length - 1 ? gap : 0); if (hgt + rh > room && i < rows.length - 1) break; hgt += rh; }
-        w.style.maxHeight = Math.ceil(hgt) + 1 + "px";
+        w.style.maxHeight = "none";
+        var room = Math.max(60, innerHeight - (w.getBoundingClientRect().top + scrollY) - 34), rows = [].slice.call(w.children), pad = parseFloat(getComputedStyle(w).paddingTop) || 0, wt = w.getBoundingClientRect().top, bot = 0, hgt = 0;
+        var top = function (q) { var t = 1e9; [].forEach.call(q.children, function (c) { var r = c.getBoundingClientRect(); if (r.height) t = Math.min(t, r.top); }); return t - wt; }, btm = function (q) { var b = 0; [].forEach.call(q.children, function (c) { var r = c.getBoundingClientRect(); if (r.height) b = Math.max(b, r.bottom); }); return b - wt; };
+        if (rows.length) bot = btm(rows[rows.length - 1]);
+        for (var i = rows.length - 1; i >= 0; i--) { var h2 = bot - top(rows[i]) + pad + 2; if (h2 > room && i < rows.length - 1) break; hgt = h2; }   // whole lines only: measured from where they really are
+
+        w.style.maxHeight = Math.ceil(hgt) + "px";
       }
       w.scrollTop = w.scrollHeight;
       w.classList.toggle("more", w.scrollTop > 2);
