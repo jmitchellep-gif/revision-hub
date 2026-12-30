@@ -338,7 +338,7 @@ function sky(css){let f=document.getElementById("sky7");if(!css){if(f)f.style.di
 const R3ON=!/[?&]art=old/.test(location.search)&&!!window.R3_PLACES,R3D="img/room3d/",RP=window.R3_PLACES||{};
 const PICK=(location.search.match(/[?&]pic=(blueprint|painting)/)||[])[1]||"blueprint";   /* the framed picture: the blueprint until the starters are chosen */
 /* the window's glass in each picture (measured by eye, 30 Dec), page pixels at the picture's own size */
-const GLASS3={laptop:[[500,65],[1062,65],[1105,100],[1105,328],[1062,362],[500,362],[455,328],[455,100]],"tablet-sideways":[[405,97],[860,97],[900,135],[900,315],[860,350],[405,350],[365,315],[365,135]],"tablet-upright":[[147,110],[673,110],[708,145],[708,348],[673,382],[147,382],[112,348],[112,145]],phone:[[52,28],[338,28],[353,43],[353,163],[338,178],[52,178],[37,163],[37,43]]};
+const GLASS3={"laptop":[[500.4,66.6],[1065.6,66.6],[1108.2,109.2],[1108.2,323.9],[1065.6,366.6],[500.4,366.6],[457.8,323.9],[457.8,109.2]],"tablet-sideways":[[401.0,105.0],[863.0,105.0],[897.8,139.8],[897.8,315.3],[863.0,350.2],[401.0,350.2],[366.2,315.3],[366.2,139.8]],"tablet-upright":[[152.6,109.7],[667.4,109.7],[706.2,148.5],[706.2,344.1],[667.4,382.9],[152.6,382.9],[113.8,344.1],[113.8,148.5]],"phone":[[58.1,33.4],[331.9,33.4],[352.6,54.0],[352.6,158.1],[331.9,178.7],[58.1,178.7],[37.4,158.1],[37.4,54.0]]};
 const slug=n=>n.toLowerCase().replace(/\s+/g,"-");
 const bookGot=()=>{const SL=window.LK_SLOTS||[];return BOOKS.map(([f,t],i)=>{const x=SL.find(x=>x.id==="book-"+(i+1));return {f,t,x,got:!!(x&&window.LK_EARNED&&LK_EARNED(x))}})};
 const cardsGot=()=>{const SL=window.LK_SLOTS||[];return SL.filter(x=>x.set==="image"&&window.LK_EARNED&&LK_EARNED(x)).length};
