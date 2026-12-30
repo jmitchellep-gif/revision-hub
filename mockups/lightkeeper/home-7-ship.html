@@ -247,7 +247,7 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 #strip .srow>.st7{flex:1 1 0;min-width:64px}#strip .st7 i{white-space:normal}#strip .st7.wk7{display:none}
 @media (max-width:1300px) and (min-width:601px){#lcol .nx-k .nxw{display:none}}#strip.nar .st7 i{display:none}#lcol .nxw{margin-right:.3em}.phone #lcol .nx-k{flex-wrap:wrap}
 /* laptops and sideways tablets: compact cards so the whole window stays in view (coordinator, 30 Dec) */
-.wide #strip .st7 i{display:none}.wide #strip .tabs7{margin-bottom:6px}.wide #strip .tabs7 button{min-height:30px}.wide #strip .srow{gap:6px 14px}
+.wide #strip[data-tab=progress] .st7 i{display:none}.wide #strip .tabs7{margin-bottom:6px}.wide #strip .tabs7 button{min-height:30px}.wide #strip .srow{gap:6px 14px}
 .wide #lcol .nx-t{font-size:1.3rem;margin:2px 0 4px}.wide #lcol .guide .bub{font-size:var(--fs-cap);line-height:1.3}.wide #lcol .nx-a{margin-top:8px}.wide #lcol .nx-a .btn.big{min-height:48px}
 .wide #needs .chip7{min-height:50px;padding:6px 2px}
 /* short laptop screens: the panels keep to their essentials so the room keeps its height */
@@ -357,7 +357,7 @@ function render(){const st=HK.story;if(!st){location.replace(LK_STUDENT.offURL()
  const om=lc.querySelector("[data-ormore]");if(om)om.onclick=()=>{const o=lc.classList.toggle("more");om.setAttribute("aria-expanded",o);layout()};
  const nd=document.getElementById("needs");nd.hidden=!needs.length;
  nd.innerHTML=`<h3 class="kick">Needs you</h3>`+needs.map(x=>`<a class="chip7" href="#" data-hk="need" data-or="${x.or}"${x.go?` data-task="${HK.esc(JSON.stringify(x.go))}"`:""}><span style="color:${x.col}">${ic(x.ic,20)}</span><span class="grow"><span>${esc(x.t)}</span><span class="cap2">${esc(x.d)}</span></span><span class="cap2" style="color:var(--ink)">${esc(x.btn)}</span>${ic("go",16)}</a>`).join("");
- const s=document.getElementById("strip");s.classList.add("tight");s.classList.toggle("nar",innerWidth>600&&innerWidth*.32<400);
+ const s=document.getElementById("strip");s.classList.add("tight");s.dataset.tab=TAB;s.classList.toggle("nar",innerWidth>600&&innerWidth*.32<400);
  s.innerHTML=strip().replace('<div class="srow"><div class="st7">',`<div class="srow"><div class="st7"><b>${HK.lit}<small>/${HK.S.length}</small></b><span>Stars lit</span><i>${done} ${done===1?"topic":"topics"} finished</i></div><div class="st7">`);
  layout();requestAnimationFrame(()=>HKC.drawIn(s))}
 const BOOKS=[["hitchhikers-guide","The Hitchhiker's Guide to the Galaxy"],["all-systems-red","All Systems Red"],["the-martian","The Martian"],["we-are-legion","We Are Legion (We Are Bob)"],["enders-game","Ender's Game"],["hpmor","Harry Potter and the Methods of Rationality"],["foundation","Prelude to Foundation"],["northern-lights","Northern Lights"]];
