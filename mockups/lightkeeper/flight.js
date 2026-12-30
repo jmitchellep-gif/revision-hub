@@ -424,7 +424,11 @@
     }
     function label(pt, txt, len, colr, below, left) {
       ctx.save(); ctx.font = '700 ' + (PH ? 13 : 15) + 'px "Exo 2", system-ui, sans-serif'; ctx.fillStyle = colr; ctx.textBaseline = 'middle';
-      var x = X(pt[0]) + 14 + len * 0.2, y = Y(pt[1]) + (below ? 0.5 : -0.5) * len, tw = ctx.measureText(txt).width; if (left || x + tw > W - 8) { x = X(pt[0]) - 14 - len * 0.2 - tw; } ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 4; ctx.fillText(txt, x, y); ctx.restore();
+      var sg = below ? -1 : 1, ang = pt[2] || 0, cx = X(pt[0]) + sg * Math.sin(ang) * len / 2, cy = Y(pt[1]) - sg * Math.cos(ang) * len / 2; /* beside the middle of the body, off its side */
+      var nx = Math.cos(ang), ny = Math.sin(ang); if (left ? nx > 0 : nx < 0) { nx = -nx; ny = -ny; }
+      var x = cx + nx * (14 + len * 0.06), y = cy + ny * (14 + len * 0.06), tw = ctx.measureText(txt).width;
+      ctx.textAlign = nx > 0.35 ? 'left' : nx < -0.35 ? 'right' : 'center'; var xl = ctx.textAlign === 'left' ? x : ctx.textAlign === 'right' ? x - tw : x - tw / 2;
+      if (xl + tw > W - 8) { x -= xl + tw - (W - 8); } if (xl < 8) { x += 8 - xl; } if (Math.abs(nx) <= 0.35) y += ny > 0 ? 6 : -6; ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 4; ctx.fillText(txt, x, y); ctx.restore();
     }
     function frame(now) {
       var dt = Math.min(0.1, (now - last) / 1000); last = now; if (!ended) p = Math.min(TL.total, p + dt);
@@ -441,8 +445,8 @@
       if (t > lastBurn && F.kind !== 'escape' && !(t >= F.S[F.S.length - 1].t)) path(F.S, t, C.ship, [0.1, 7], 0.32, s.i, true);
       if (F.kind === 'fall' && n > 1 && t >= F.tmax) { var top = at(F.S, F.tmax); ctx.save(); ctx.fillStyle = C.ship; ctx.beginPath(); ctx.arc(X(top.x), Y(top.y), 4, 0, 7); ctx.fill(); ctx.font = '600 ' + (PH ? 13 : 15) + 'px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.shadowColor = '#000'; ctx.shadowBlur = 4; ctx.fillText('Highest point ' + fmt(F.maxh / 1000) + ' km', X(top.x), Y(top.y) - 14); ctx.restore(); }
       if (sepd) {
-        var bq = at(F.B, t), lb = sprite([bq.x, bq.y], bq, 'booster'); if (t < tC + 8) label([bq.x, bq.y], t >= Bend ? 'Booster, caught' : 'Booster', lb, C.boost, true, t > tC - 60);
-        var lsh = sprite(ds, s, 'ship'); glow(ds, t, lsh); label(ds, 'Ship', lsh, C.ship);
+        var bq = at(F.B, t), lb = sprite([bq.x, bq.y], bq, 'booster'); if (t < tC + 8) label([bq.x, bq.y, bq.a], t >= Bend ? 'Booster, caught' : 'Booster', lb, C.boost, true, t > tC - 60);
+        var lsh = sprite(ds, s, 'ship'); glow(ds, t, lsh); label([ds[0], ds[1], s.a], 'Ship', lsh, C.ship);
       } else sprite(ds, s, 'stack');
       hudSet(t, s, sepd ? at(F.B, t) : null);
       if (p >= TL.total && !ended) end();
