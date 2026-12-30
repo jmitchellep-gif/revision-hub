@@ -11,7 +11,8 @@
 | Everything inside the simulations, all eight topics, and their story panels | The Radioactivity Lab's picture style (our reading; John said "potentially") |
 | Crash pictures in the student notes | The Radioactivity Lab's picture style, as in their brief (our reading) |
 | Space and rocketry cards, galaxies and nebulae | Real photos |
-| Book covers and spines | **To be redrawn** (John, 30 Dec: "They don't look great"). Real hardback bindings; see Books, below |
+| Book covers | No change: real hardback covers |
+| Book spines | **To be redrawn** (John, 30 Dec: "They don't look great"), each matching its cover; see Books, below |
 | The galaxy painting on the Map | Stays. Not to be redrawn |
 
 Pictures already on the site stay until John has approved their replacements.
@@ -20,9 +21,9 @@ Placeholders made by Claude so the mock-up works. Replace each one with final ar
 
 | Image | Used for | What it is now | What the final art should show |
 | --- | --- | --- | --- |
-| `mockups/lightkeeper/img/books/foundation.png` | Book 7, Prelude to Foundation | The Foundation cover (planet-wide city under a galaxy) reused, since Prelude is also set on Trantor | To be redrawn with the other seven (30 Dec, see Books below) |
+| `mockups/lightkeeper/img/books/foundation.png` | Book 7, Prelude to Foundation | The Foundation cover (planet-wide city under a galaxy) reused, since Prelude is also set on Trantor | Can stay, or remake for Prelude: Trantor's domed city and the Imperial Palace grounds |
 
-Made 16 Dec 2026 (ChatGPT "Create Sci Fi Covers" chat), **covers and spines now to be redrawn (30 Dec, see Books below)**: covers for We Are Legion, HPMOR and Northern Lights
+Made 16 Dec 2026 (ChatGPT "Create Sci Fi Covers" chat), **the spines now to be redrawn (30 Dec, see Books below)**: final covers for We Are Legion, HPMOR and Northern Lights
 (trimmed to 345 x 439 by removing plain cloth rows), the 8 shelf spines (`img/books/spines/`), and the open-book
 template (`img/books/open/`, recoloured per book from `img/books/cloth/` swatches). Source images are in the project files
 (`revision-hub/books/`).
@@ -92,9 +93,9 @@ The *Discoverers* and *Leaving Earth* sets will need 8 photos each once John agr
 
 ### Books
 
-**All 8 front covers and all 8 spines are to be redrawn.** John, 30 Dec 2026: "These book covers are just placeholders I assume. They don't look great." They were listed as final on 16 Dec, and aren't. The open-book pages stay, recoloured to match the new covers.
+**All 8 spines are to be redrawn; the 8 covers are final.** John, 30 Dec 2026, about the spines on the ship's shelf: "These book covers are just placeholders I assume. They don't look great." The open-book pages stay. The Prelude to Foundation cover is still borrowed from *Foundation*, as before.
 
-| Files in `img/books/` (cover) and `img/books/spines/` (spine) | Book |
+| File in `img/books/spines/` (same name as its cover in `img/books/`) | Book |
 | --- | --- |
 | `hitchhikers-guide.png` | *The Hitchhiker's Guide to the Galaxy*, Douglas Adams |
 | `all-systems-red.png` | *All Systems Red*, Martha Wells |
@@ -106,8 +107,9 @@ The *Discoverers* and *Leaving Earth* sets will need 8 photos each once John agr
 | `northern-lights.png` | *Northern Lights*, Philip Pullman |
 
 - **John's rules:** real hardback bindings in cloth or embossed boards, no dust jackets, no copied cover art, no spoilers.
-- **Where they're seen:** covers at about 60 px wide in the Collection on a phone, and larger when a book is opened. Spines on the ship's bookshelf.
-- **Problems now:** all eight share one layout, and at 60 px the pictures turn to specks. No cover or spine has a title, so only the colour and a tiny picture tell them apart. The HPMOR cover seems to give away the end of the passage students read (chapter 45).
+- **Where they're seen:** standing together on the ship's bookshelf, about 17 px wide and 72 px tall each on a laptop (30 Dec try-out page).
+- **What John saw:** the try-out page has plain, blank stand-in books, part of the room picture. They aren't the spines in this folder, and don't match the covers.
+- **Problems with the spines in this folder:** all eight are the same design in a different colour, with nearly the same size. The cover picture is shrunk to a speck and none has a title, so at shelf size only colour tells them apart.
 
 ## Home, galaxy, star chart, rocket, launch and opening (strand 1, 22 Dec 2026)
 
