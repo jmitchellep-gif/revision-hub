@@ -234,17 +234,18 @@
     var room = stage.clientHeight - parseFloat(getComputedStyle(stage).paddingTop) - parseFloat(getComputedStyle(stage).paddingBottom);
     [].forEach.call(stage.querySelectorAll(".eq"), function (q) {
       fitW(q); fitH(q, room);
-      if (phone() && q.style.gridTemplateColumns.indexOf("auto auto") < 0 && parseFloat(getComputedStyle(q).fontSize) < 26) { q.style.gridTemplateColumns = "auto auto auto"; fitW(q); fitH(q, room); }   // the = stays still while a piece is held, unless that would make the pieces too small
+      if (phone() && q.style.gridTemplateColumns !== "auto auto auto" && parseFloat(getComputedStyle(q).fontSize) < (drag && drag.on ? 26 : 30)) { q.style.gridTemplateColumns = "auto auto auto"; fitW(q); fitH(q, room); }   // phones: the = stays in the middle (and still while a piece is held) unless that would make the pieces too small
     });
   }
+  function MINF(q) { return phone() && stage.contains(q) ? 20 : 14; }
   function fitW(q) {
     q.style.fontSize = "";
     var fs = parseFloat(getComputedStyle(q).fontSize), n = 0;
-    while (n++ < 40 && fs > 14 && (q.scrollWidth > q.clientWidth + 1 || [].some.call(q.children, tight))) { fs -= 2; q.style.fontSize = fs + "px"; }
+    while (n++ < 40 && fs > MINF(q) && (q.scrollWidth > q.clientWidth + 1 || [].some.call(q.children, tight))) { fs -= 2; q.style.fontSize = fs + "px"; }
   }
   function fitH(q, room) {   // a fraction inside a fraction is tall: it shrinks to fit the board's height too
     var fs = parseFloat(getComputedStyle(q).fontSize), n = 0;
-    while (n++ < 40 && fs > 14 && tall(q) > room - 6) { fs -= 2; q.style.fontSize = fs + "px"; }
+    while (n++ < 40 && fs > MINF(q) && tall(q) > room - 6) { fs -= 2; q.style.fontSize = fs + "px"; }
   }
 
   function draw(state, o) {
@@ -252,7 +253,7 @@
     var h = "";
     if (st.v === 5) st.hist.forEach(function (s) { if (!s.joined) h += line(s, { live: false }, { cls: "old", ann: s.ann }); });
     stage.innerHTML = h + line(state, o);
-    if (phone()) { var q0 = stage.querySelector(".eq"); q0.style.gridTemplateColumns = drag && drag.cols ? drag.cols : "auto auto auto"; q0.style.justifyContent = "center"; }   // phones: each side as wide as it needs, so a long side isn't squeezed into half the row
+    if (phone()) { var q0 = stage.querySelector(".eq"); q0.style.gridTemplateColumns = drag && drag.on && drag.auto ? "auto auto auto" : "minmax(0,1fr) auto minmax(0,1fr)"; q0.style.justifyContent = "center"; }
     stage.classList.toggle("solved", solved());
     var w = "";
     pre().forEach(function (s) { w += line(s, { live: false, open: true }, { cls: "form" }); });   // the formula as the equation sheet writes it
@@ -380,7 +381,7 @@
     if (hasTight && !shownTight) {   // the first time 4R appears: it is shown as 4 × R, then the × closes up (John, 30 Dec)
       shownTight = true;
       draw(null, { live: true, open: true }); say("4R means 4 × R.");
-      chain = setTimeout(closeIntro, 2600);   // it closes up by itself, or as soon as a piece is touched
+      chain = setTimeout(closeIntro, 4000);   // it closes up by itself, or as soon as a piece is touched
     }
   }
 
@@ -460,7 +461,7 @@
   };
   function startDrag() {
     drag.on = true;
-    if (phone()) { var cw = getComputedStyle(stage.querySelector(".eq:last-child")).gridTemplateColumns.split(" "); drag.cols = cw[0] + " auto " + cw[2]; }   // the = stays where it is while the piece is held
+    if (phone()) drag.auto = stage.querySelector(".eq:last-child").style.gridTemplateColumns === "auto auto auto";   // the layout it was picked up in is kept while it is held
     var el = drag.el, cs = getComputedStyle(el), r = drag.r0, f = document.createElement("div");
     f.className = "rq2fly" + (el.classList.contains("rs") ? " rs" : el.classList.contains("e") ? " e" : ""); f.innerHTML = el.innerHTML; drag.label = el.innerHTML; drag.fs0 = cs.fontSize;
     f.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;min-width:" + r.width + "px;height:" + r.height + "px;font-size:" + cs.fontSize + ";font-weight:" + cs.fontWeight + ";padding:0 " + cs.paddingRight;
@@ -623,9 +624,10 @@
     var f = document.activeElement;
     if ((ev.key === "Enter" || ev.key === " ") && f && f.matches && stage.contains(f) && f.matches(".eq:last-child .t[data-id]") && !drag && Date.now() >= busyTill) {   // keyboard: Enter carries the piece across (a click or tap can't); Space puts it together with its neighbour, as a tap does
       ev.preventDefault();
-      if (ev.key === " ") {
+      if (ev.key === " ") {   // Space only ever puts numbers together
         var op = options(st.cur).filter(function (o) { return o.ids.indexOf(f.dataset.id) >= 0; })[0];
         if (op) { var was = idsOf(st.cur); combine(op); var nw = Object.keys(idsOf(st.cur)).filter(function (k) { return !was[k] && /^n/.test(k); })[0], ne = nw && stage.querySelector('.eq:last-child [data-id="' + nw + '"]'); if (ne) ne.focus(); return; }
+        return;
       }
       var i = tileInfo(f), m = planMove(st.cur, i.side, i.q, i.h), id = f.dataset.id;
       if (m.no) { say(m.no); return; }
