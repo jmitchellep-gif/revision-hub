@@ -32,6 +32,10 @@ Getting it wrong is part of it (John, 29 Dec: "through play, work out what the c
 - At the answer, the student's route is shown and, if there is a shorter one, "Can you do it in fewer steps?" is offered as an invitation, not a score.
 - In Learn, after two or three messy moves, a hint asks a question ("What is furthest from R?") rather than giving the move.
 
+How it is written (John, 30 Dec): a number times a letter is written 4R, the way it usually is, so students get used to it ("that's how it would typically be written"). The very first time 4R appears, the student sees it written 4 × R; then the × closes up into 4R, with one short line, "4R means 4 × R." After that, 4R everywhere: the equation, the working and the reasons. Two numbers multiplied keep the ×. Letter × letter (m × a) is not decided yet, so it keeps the ×. The 4 stays its own piece to drag, and dragging it back brings 4R back.
+
+The move itself (John, 30 Dec, picked from six versions on the try-out page): the equation changes as the piece is dragged, and always shows what is true for where it is held: over its own side, the equation as it was; over the other side, the result, with an outline where the piece will land. Dropping a factor on another term of its own side does the same as dropping it on the other side (the 4 in 26 = 4R + 6 onto the + 6 gives 26/4 = R + 6/4). Nothing runs on a timer. The working builds up underneath, one line per move, so the equation never moves down the screen.
+
 Square roots (John, 29 Dec): students drag the "squared" itself, which has its own handle; while they drag it, a square root appears over both whole sides. Only the positive root is used (a speed or a length). Taking the root before the other parts are cleared is allowed and shown, because it is legal but messier.
 
 ## Proof, before anyone relies on it

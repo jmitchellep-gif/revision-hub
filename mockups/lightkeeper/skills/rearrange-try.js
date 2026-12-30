@@ -138,7 +138,8 @@
       case "mul": return e.a.map(function (f, i) {
         var x = draw1(f, o, p.concat(i), side);
         if (f.k === "add" || f.k === "mul" || (f.k === "n" && f.v < 0)) x = br(f, x, o);
-        var tight = i && e.a[i - 1].k === "n" && e.a[i - 1].v > 0 && f.k === "s";   // a number times a letter is written 4R (John, 30 Dec)
+        var tight = !o.open && i && e.a[i - 1].k === "n" && e.a[i - 1].v > 0 && f.k === "s";   // a number times a letter is written 4R (John, 30 Dec)
+        if (tight) hasTight = true;
         if (tight) x = x.replace('class="t', 'class="t jn');
         return (i && !tight ? bit("o", "x" + f.id, "×", o) : "") + x;
       }).join("");
@@ -159,6 +160,7 @@
     }
     return "";
   }
+  var hasTight = false, shownTight = false;
   function line(s, o, extra) {
     extra = extra || {};
     return '<div class="eq' + (extra.cls ? " " + extra.cls : "") + '"><div class="L">' + draw1(s.L, o, [], "L") + '</div><div class="E">=</div><div class="R">' + draw1(s.R, o, [], "R") +
@@ -194,7 +196,7 @@
     if (st.v === 5) st.hist.forEach(function (s) { if (!s.joined) h += line(s, { live: false }, { cls: "old", ann: s.ann }); });
     stage.innerHTML = h + line(state, o);
     var w = "";
-    if (st.v !== 5) st.hist.concat([st.cur]).forEach(function (s, j, all) { w += line(s, { live: false }, { why: j ? all[j - 1].next : "" }); });
+    if (st.v !== 5) st.hist.concat([st.cur]).forEach(function (s, j, all) { w += line(s, { live: false, open: o.open }, { why: j ? all[j - 1].next : "" }); });
     work.innerHTML = w;
     document.getElementById("undo").disabled = !st.hist.length;
     fit();
@@ -294,7 +296,16 @@
     st.cur = { L: h.L, R: h.R }; say("");
     go(function () { draw(); });
   }
-  function reset() { stopChain(); dropDrag(); var q = EQS[st.e]; st.cur = normSt({ L: clone(q.L), R: clone(q.R) }); st.hist = []; say(""); draw(); }
+  function reset() {
+    stopChain(); dropDrag(); var q = EQS[st.e]; st.cur = normSt({ L: clone(q.L), R: clone(q.R) }); st.hist = []; say("");
+    hasTight = false; draw();
+    if (hasTight && !shownTight) {   // the first time 4R appears: it is shown as 4 × R, then the × closes up (John, 30 Dec)
+      shownTight = true;
+      draw(null, { live: true, open: true });
+      busy(1500);
+      chain = setTimeout(function () { chain = 0; go(function () { draw(); }, { dur: 520 }); say("4R means 4 × R."); }, 900);
+    }
+  }
 
   /* ---------- dragging ---------- */
   var drag = null;
