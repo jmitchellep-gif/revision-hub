@@ -100,6 +100,7 @@
     out.B = stage ? boosterPath(stage) : [];
     if (stage) { ev.push({ t: out.tBB, n: 'Boostback' }); ev.push({ t: out.tLB, n: 'Booster landing burn' }); ev.push({ t: out.tC, n: 'Booster caught' }); }
     ev.sort(function (a, b) { return a.t - b.t; });
+    ev.forEach(function (e) { e.keep = /^(Orbit|Escaping Earth)$/.test(e.n); });
     return out;
 
     /* the booster's way home is drawn, not modelled: a smooth curve from where it let go, then a slow landing burn into the tower's arms.
@@ -130,18 +131,20 @@
   /* ---------- playback (John, 30 Dec): told in shots, each at its own pace, with the speed easing from one to the next so it never jumps.
      sig(t) is how many flight seconds pass in one second on screen. ---------- */
   function timeline(F) {
-    var S = F.S, tS = F.B.length ? F.B[0].t : 1e9, tC = F.B.length ? F.tC : -1e9, tL = F.B.length ? F.tLB - 8 : -1e9, tP = Math.max(F.tEnd, tC + 10), aft = Math.max(15, tC + 8);
+    var S = F.S, tS = F.B.length ? F.B[0].t : 1e9, tC = F.B.length ? F.tC : -1e9, tL = F.B.length ? F.tLB - 8 : -1e9, tP = Math.max(F.tEnd, tC + 34), aft = Math.max(15, tC + 14); /* at least a few seconds of the ship after the catch */
     var K = [0]; for (var i = 1; i < S.length; i++) if (S[i].e !== S[i - 1].e) K.push(S[i].t);
     K.push(tP); K = K.filter(function (v, i, a) { return i === 0 || v > a[i - 1] + 0.01; });
     function segOf(t) { for (var j = 0; j < K.length - 2; j++) if (t < K[j + 1]) return j; return K.length - 2; }
     function sig(t) {
       if (t < 15) return 1.5;                                   /* lift-off and the steam */
+      if (t > tS - 2 && t < tS + 4) return 1;                   /* the moment of separation, at real speed */
       if (t > tS - 6 && t < tS + 16) return 2;                  /* hot staging, close up */
-      if (t > tL && t < tC + 8) return Math.max(2.5, (tC + 8 - tL) / 14);                    /* the landing burn and the catch, close up */
-      if (t < tS - 6) return Math.max(3, (tS - 21) / 9);        /* the climb, about 9 s */
-      if (t < tL) return Math.max(4, (tL - tS - 16) / 10);      /* the booster heading back, about 10 s */
+      if (t >= tC - 1 && t < tC + 14) return 2.6;                /* the booster held in the arms */
+      if (t > tL && t < tC + 14) return Math.max(2.5, (tC - tL) / 11);                    /* the landing burn and the catch, close up */
+      if (t < tS - 6) return Math.max(3, (tS - 21) / 8);        /* the climb, about 8 s */
+      if (t < tL) return Math.max(4, (tL - tS - 16) / 8.5);      /* the booster heading back, about 10 s */
       var j = segOf(t), a = Math.max(K[j], aft), b = K[j + 1], len = Math.max(1, b - a), on = at(S, (a + b) / 2).e;
-      return Math.max(4, len / (on ? Math.max(2.5, Math.min(6, len / 20)) : Math.max(3, Math.min(5, len / 150))));
+      return Math.max(4, len / (on ? Math.max(2.5, Math.min(6, len / 20)) : Math.max(3, Math.min(4.5, len / 150))));
     }
     /* the speed follows sig smoothly (a damped spring on its logarithm), looking a little ahead so it has slowed by the time a close-up starts */
     var T = [0], P = [0], t = 0, p = 0, lc = Math.log(sig(0)), vl = 0, dp = 1 / 60, w = 3.2;
@@ -356,7 +359,7 @@
       for (var y = 0; y < 146; y += 12) { var a = Y(y), b = Y(Math.min(146, y + 12)); ctx.moveTo(x0, a); ctx.lineTo(x1, b); ctx.moveTo(x1, a); ctx.lineTo(x0, b); ctx.moveTo(x0, a); ctx.lineTo(x1, a); }
       ctx.moveTo(x0, yt); ctx.lineTo(x1, yt); ctx.stroke();
       /* the arms, seen side on: swung open they look short; shut, they reach across the booster just under its grid fins */
-      var c = F.B.length ? sm((t - (tC - 3)) / 3.5) : 0, reach = 12 - (4.4 + 12.6 * c);
+      var c = F.B.length ? sm((t - (tC - 2.5)) / 3) : 0, reach = 12 - (4.4 + 12.6 * c);
       ctx.fillStyle = C.tower; ctx.fillRect(X(reach), Y(98), x0 - X(reach), Math.max(1.5, 3.5 / cam.sc));
       ctx.fillRect(x0, Y(100), x1 - x0, Math.max(1.5, 5 / cam.sc));
       /* the launch mount and the water deluge plate under it */
@@ -438,14 +441,14 @@
       var s = at(F.S, t), ds = D(s), skyF = Math.min(1, Math.max(0, s.h / 60e3));
       ctx.fillStyle = mix(C.sky0, C.sky1, skyF); ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = C.star; stars.forEach(function (z) { ctx.globalAlpha = z[2] * (0.15 + 0.85 * skyF); ctx.fillRect(z[0] * W, z[1] * H, 1.4, 1.4); }); ctx.globalAlpha = 1;
-      drawEarth(); if (cam.sc < 60) tower(t); steam(t);
+      drawEarth(); if (cam.sc < 12) tower(t); steam(t);
       var sepd = F.B.length && t >= tS;
       if (F.B.length) path(F.B, Math.max(tS, Math.min(t, Bend)), C.boost, [9, 7], 1);
       path(F.S, t, C.ship, [0.1, 7], 1, 0, true);
       if (t > lastBurn && F.kind !== 'escape' && !(t >= F.S[F.S.length - 1].t)) path(F.S, t, C.ship, [0.1, 7], 0.32, s.i, true);
       if (F.kind === 'fall' && n > 1 && t >= F.tmax) { var top = at(F.S, F.tmax); ctx.save(); ctx.fillStyle = C.ship; ctx.beginPath(); ctx.arc(X(top.x), Y(top.y), 4, 0, 7); ctx.fill(); ctx.font = '600 ' + (PH ? 13 : 15) + 'px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.shadowColor = '#000'; ctx.shadowBlur = 4; ctx.fillText('Highest point ' + fmt(F.maxh / 1000) + ' km', X(top.x), Y(top.y) - 14); ctx.restore(); }
       if (sepd) {
-        var bq = at(F.B, t), lb = sprite([bq.x, bq.y], bq, 'booster'); if (t < tC + 8) label([bq.x, bq.y, bq.a], t >= Bend ? 'Booster, caught' : 'Booster', lb, C.boost, true, t > tC - 60);
+        var bq = at(F.B, t), lb = t >= Bend && cam.sc > 8 ? 0 : sprite([bq.x, bq.y], bq, 'booster'); if (t < tC + 14) label([bq.x, bq.y, bq.a], t >= Bend ? 'Booster, caught' : 'Booster', lb, C.boost, true, t > tC - 60);
         var lsh = sprite(ds, s, 'ship'); glow(ds, t, lsh); label([ds[0], ds[1], s.a], 'Ship', lsh, C.ship);
       } else sprite(ds, s, 'stack');
       hudSet(t, s, sepd ? at(F.B, t) : null);
@@ -468,12 +471,13 @@
       setStage(bEl, 'booster', b || s, b ? b.bf : (s.bf == null ? 0 : s.bf), b ? b.e : s.e);
       bEl.parentNode.classList.toggle('off', !!b && t >= Bend);
       var k = -1; F.ev.forEach(function (e, i) { if (e.t <= t) k = i; });
-      /* the latest event, fainter once it is a few seconds old */
-      var old = k >= 0 && p - TL.pAt(F.ev[k].t) >= 7, key = k + (old ? 'o' : '');
-      if (!ended && key !== evShown) { evShown = key; evEl.textContent = k >= 0 ? F.ev[k].n : ''; evEl.classList.toggle('old', old); }
+      /* the latest event, for a few seconds (states that stay true, such as being in orbit, stay up) */
+      var gone = k >= 0 && p - TL.pAt(F.ev[k].t) >= (F.ev[k].keep ? 1e9 : 5), key = gone ? -1 : k;
+      if (!ended && key !== evShown) { evShown = key; evEl.textContent = key >= 0 ? F.ev[key].n : ''; }
     }
     function end() {
       camFrom = cam ? { cx: cam.cx, cy: cam.cy, sc: cam.sc, my: cam.my } : null; endAt = performance.now(); ended = true; p = TL.total; skip.style.display = 'none';
+      var last = F.ev[F.ev.length - 1]; evEl.textContent = last && last.keep ? last.n : ''; evShown = -2;
       if (F.kind === 'escape') { setTimeout(close, 1800); return; }
       hud.style.display = 'none';
       var o = F.orbit || {}, title, line, facts;

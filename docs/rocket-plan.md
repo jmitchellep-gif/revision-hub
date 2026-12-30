@@ -206,3 +206,10 @@ Same layout and rules, six new items: 1) a dark-blue solar panel on a short arm 
 4. **Fuelling rule: DROPPED (John, 24 Dec).** Launch needs the 15 parts and 15 lit stars in any topics. Nothing has to be up to date with reviews.
 5. **The window (replaces "the dome"):** there is no dome. The deck's one big observation window exists only on the ship: it is not available on Earth. Its blast shutters stay closed through launch and open in space on the sharp galaxy, which is the student's first view from the window. The old rewards-plan idea "dome opens at 25%" is retired; launch is the big moment.
 6. **Images:** DONE 16 Dec (Gemini), files in rocket/img.
+
+### 30 Dec, later (coordinator's four points)
+- The catch holds: the arms close as the booster stops, then the view stays on it for about 6 s before moving to the ship. The moment of separation in hot staging plays at real speed.
+- Captions show for about 5 s, then clear. "Orbit" and "Escaping Earth" stay, because they stay true.
+- The escape ending no longer shows the old placeholder drawing behind the Sagan card.
+- In whole-Earth views the tower and the caught booster are not drawn (they showed as a white stub).
+- Play lengths now: 1 star 47 s, 9 stars 68, 12 stars 83, 15 stars 99.
