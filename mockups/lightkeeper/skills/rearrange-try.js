@@ -66,11 +66,14 @@
   /* ---------- a move: both whole sides get the step ---------- */
   function planMove(st, side, q, h) {
     RQ.eq = EQS[window.TRY ? window.TRY.st.e : 0].id;
+    var sqm = !h && q.length && q[q.length - 1] === "e" && at(st[side], q.slice(0, -1)).k === "sq" && tok(at(st[side], q)) && sqMove(st, side, q);
+    if (sqm) return sqm;
     var n = G.next(st, side, q, h), pl = n.pl;
     if (pl.no) return { no: pl.no };
     var o = side === "L" ? "R" : "L", node = at(st[side], q), part = pl.part;
     var mine = !h && part === node;   // the piece itself travels; otherwise (½, −1, √, ²) a new piece arrives
     var dst = G.apply(st[o], pl.op, mine ? clone(part, true) : part ? clone(part) : null);
+    if (pl.op === "×" && mine && part.k === "s" && st[o].k === "s" && st[o].v === part.v) dst = { k: "sq", e: st[o], id: part.id };   // v × v lands as v²: the moved v becomes the ²
     if (h) dst = Object.assign({}, dst, { id: node.id });   // the ² is the √ that lands over the other side
     var src0 = mine || h ? strip(st[side], q, !!h) : st[side];
     var src = G.apply(src0, pl.op, part ? clone(part) : null);
@@ -87,6 +90,23 @@
       if (r) { after = {}; after[side] = r.e; after[o] = both[o]; after = normSt(after); }
     }
     return { pl: pl, side: side, o: o, both: both, after: after, piece: h ? [node.id] : mine ? leaves(node) : [], why: SAY[pl.op](part ? G.txt(part, "top") : "") };
+  }
+  /* the v in v² (John, 30 Dec): v² is v × v, so dragging the v divides both sides by v and one v stays (v = 49 ÷ v); the ² is the square root move */
+  function sqMove(st, side, q) {
+    var o = side === "L" ? "R" : "L", sqp = q.slice(0, -1), sq = at(st[side], sqp), v = sq.e;
+    for (var k = 0; k < sqp.length; k++) { var nk = at(st[side], sqp.slice(0, k)).k; if (!(nk === "mul" || (k === 0 && nk === "add"))) return null; }   // only a v² standing in a product, or in a term of a sum
+    var pl = { op: "÷", part: v, cancel: false };
+    var dst = spread(G.apply(st[o], "÷", clone(v, true)));
+    var keepV = { k: v.k, v: v.v };   // the v that stays
+    var parentAdd = sqp.length && st[side].k === "add";
+    var src;
+    if (parentAdd) {   // every term is divided; the one with v² loses one v
+      src = spread(G.apply(st[side], "÷", clone(v)));
+      var ti = sqp[0];
+      src = G.setAt(src, [ti], G.setAt(at(st[side], [ti]), sqp.slice(1), keepV));
+    } else src = G.setAt(st[side], sqp, keepV);
+    var after = {}; after[side] = src; after[o] = dst; after = normSt(after);
+    return { pl: pl, side: side, o: o, both: after, after: after, piece: [v.id], why: SAY["÷"](v.v) };
   }
   function spread(e) {   // (a + b) ÷ 4 written as a ÷ 4 + b ÷ 4
     if (e.k !== "div" || e.n.k !== "add") return e;
