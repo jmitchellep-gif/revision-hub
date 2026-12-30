@@ -263,13 +263,28 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 /* the Map waits out of sight between visits: hidden from the keyboard too until it opens */
 .gview{visibility:hidden;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s,visibility 0s .55s}.gview.open{visibility:visible;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s,visibility 0s}
 @media (prefers-reduced-motion:reduce){.gview,.gview.open{transition:none}}
+
+/* THE 3D ROOM (John, 30 Dec: "Ok go"): our own room as a stand-in until ChatGPT's final art; ?art=old brings back the earlier pictures */
+.st3{position:absolute;transform-origin:0 0}.st3>img,.st3>.p3 img{position:absolute;display:block;pointer-events:none;user-select:none}
+.p3{position:absolute;border:0;background:none;padding:0;cursor:pointer;color:#fff;border-radius:6px}
+.p3 .n3{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:3px;font-family:var(--font-head);font-weight:700;color:#fff;white-space:nowrap;letter-spacing:-.01em;pointer-events:none}
+.p3 .n3 i{position:absolute;left:9%;right:9%;bottom:14%;height:9%;min-height:3px;border-radius:2px;background:var(--dk-bar-off);overflow:hidden}.p3 .n3 i b{display:block;height:100%;background:var(--dk-bar)}
+.p3:hover .n3,.p3:focus-visible .n3{box-shadow:0 0 0 2px rgba(245,179,1,.85),0 0 18px rgba(245,179,1,.45)}.p3:focus-visible{outline:0}
+.bk3{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:2px}.bk3 img{width:100%;height:100%;display:block}.bk3:hover,.bk3:focus-visible{outline:2px solid rgba(245,179,1,.85);outline-offset:1px}
+.hot3{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:8px}.hot3:hover,.hot3:focus-visible{box-shadow:0 0 0 3px rgba(245,179,1,.7);outline:0}
+.dr3{position:absolute;overflow:hidden;z-index:2;pointer-events:none}.dr3 i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,var(--dk-shelf-lo),var(--dk-shelf-hi) 50%,var(--dk-shelf-lo));transition:transform 2.4s cubic-bezier(.6,0,.3,1)}.dr3 .l{left:0;box-shadow:inset -2px 0 0 #0008}.dr3 .r{right:0;box-shadow:inset 2px 0 0 #0008}
+.r3 #wall7,.r3 #shelf7{display:none}
+.r3.phone #wall7,.r3.phone #shelf7,.r3.tall #shelf7{display:block;position:relative;border:0;border-radius:0;background:none;box-shadow:none;padding:0;min-height:0;height:auto;overflow:visible}
+.r3 #shelf7:hover{box-shadow:none}
+.r3.phone #pfloor .dp3{position:absolute;border:0;background:none;padding:0;cursor:pointer;color:#fff;transform-origin:50% 100%}
+.r3.phone #pfloor .dp3 img{width:100%;height:100%;display:block;pointer-events:none}
 </style></head><body class="dk">
 <header class="top6" id="top"></header>
 <div id="scene"><div id="sceneA"></div><div id="sceneB" class="lit"></div></div>
-<div id="panels"><section class="pn" id="lcol" aria-label="Next step"></section><section class="pn" id="needs" aria-label="Needs you"></section><div id="pfloor" class="lit" aria-label="Plinths"></div><div id="shelf7" data-door="shelf" aria-label="Bookshelf"></div><section class="strip7 pn" id="strip" aria-label="Your progress"></section></div>
+<div id="panels"><section class="pn" id="lcol" aria-label="Next step"></section><section class="pn" id="needs" aria-label="Needs you"></section><div id="pfloor" class="lit" aria-label="Plinths"></div><div id="wall7" aria-hidden="true"></div><div id="shelf7" data-door="shelf" aria-label="Bookshelf"></div><section class="strip7 pn" id="strip" aria-label="Your progress"></section></div>
 <div class="gview" id="gview" role="dialog" aria-label="Your galaxy"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
-<script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script src="img/room3d/places.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
 <script>
 {
 const {esc,ic}=HK;
@@ -319,7 +334,68 @@ function windowHTML(sc,ox,oy){/* the doors are painted on the closed picture: tw
 /* the galaxy through the window: one frame kept between layouts, so a resize or a tab change doesn't reload it */
 function sky(css){let f=document.getElementById("sky7");if(!css){if(f)f.style.display="none";return}
  if(!f){f=document.createElement("iframe");f.id="sky7";f.tabIndex=-1;f.title="";f.src=`map.html?bg=1&win=1&drive=${DRIVE}`;document.getElementById("scene").insertBefore(f,document.getElementById("sceneB"))}f.style.cssText=css}
-function layout(){const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05&&H>450?"wide":"tall";
+/* ---- THE 3D ROOM (John, 30 Dec "Ok go"): a stand-in until ChatGPT's final art; the pieces and their places come from "Make the ship view truly stunning" (img/room3d/, places.js) ---- */
+const R3ON=!/[?&]art=old/.test(location.search)&&!!window.R3_PLACES,R3D="img/room3d/",RP=window.R3_PLACES||{};
+const PICK=(location.search.match(/[?&]pic=(blueprint|painting)/)||[])[1]||"blueprint";   /* the framed picture: the blueprint until the starters are chosen */
+/* the window's glass in each picture (measured by eye, 30 Dec), page pixels at the picture's own size */
+const GLASS3={laptop:[[500,65],[1062,65],[1105,100],[1105,328],[1062,362],[500,362],[455,328],[455,100]],"tablet-sideways":[[405,97],[860,97],[900,135],[900,315],[860,350],[405,350],[365,315],[365,135]],"tablet-upright":[[147,110],[673,110],[708,145],[708,348],[673,382],[147,382],[112,348],[112,145]],phone:[[52,28],[338,28],[353,43],[353,163],[338,178],[52,178],[37,163],[37,43]]};
+const slug=n=>n.toLowerCase().replace(/\s+/g,"-");
+const bookGot=()=>{const SL=window.LK_SLOTS||[];return BOOKS.map(([f,t],i)=>{const x=SL.find(x=>x.id==="book-"+(i+1));return {f,t,x,got:!!(x&&window.LK_EARNED&&LK_EARNED(x))}})};
+const cardsGot=()=>{const SL=window.LK_SLOTS||[];return SL.filter(x=>x.set==="image"&&window.LK_EARNED&&LK_EARNED(x)).length};
+/* the window: the student's own galaxy behind the glass (sky7), the shutters over it until they open, and the button that opens the Map */
+function glass3(kind,s,ox,oy){const g=GLASS3[kind],xs=g.map(p=>p[0]),ys=g.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,box=`left:${ox+x0*s}px;top:${oy+y0*s}px;width:${w*s}px;height:${h*s}px`;
+ const clip=`clip-path:polygon(${g.map(p=>`${((p[0]-x0)/w*100).toFixed(2)}% ${((p[1]-y0)/h*100).toFixed(2)}%`).join(",")})`;
+ sky(DOORS!=="closed"?`${box};${clip}`:null);
+ return (DOORS==="open"?"":`<div class="dr3" id="doors" style="${box};${clip}"><i class="l"></i><i class="r"></i></div>`)+`<button class="hot win" data-door="galaxy" style="${box}" aria-label="Your galaxy: open the map"></button>`}
+/* the laptop and both tablets: one room picture, then each earned object on its plinth, each found book, the framed picture and the album's cards */
+function stage3(kind,s,ox,oy,P){const R=RP[kind],[cw,ch]=R.css,d=R3D+kind+"/",B=bookGot(),nc=cardsGot();let h=`<img src="${d}room-day-one.webp" style="left:0;top:0;width:${cw}px;height:${ch}px" alt="">`,btn="";
+ R.pieces.forEach(q=>{const at=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`,src=d+q.file.replace(/\.png$/,".webp");
+  if(q.topic){const pd=P.find(x=>slug(x.n)===slug(q.topic));if(!pd)return;if(pd.got)h+=`<img src="${src}" style="${at}" alt="">`;const [a,b,c,e]=q.plate,pw=c-a,ph=e-b,top=Math.max(q.y,b-pw*1.05);
+   btn+=`<button class="p3" data-door="topic" data-t="${pd.t}" style="left:${a-6}px;top:${top}px;width:${pw+12}px;height:${e+8-top}px" aria-label="${esc(pd.lab)}"><span class="n3" style="left:6px;top:${b-top}px;width:${pw}px;height:${ph}px;font-size:${(ph*.4).toFixed(1)}px;padding-bottom:${(ph*.12).toFixed(1)}px">${esc(pd.n)}<i><b style="width:${Math.round(pd.f*100)}%"></b></i></span></button>`}
+  else if(q.book){const bk=B.find(x=>x.f===q.book);if(bk&&bk.got){h+=`<img src="${src}" style="${at}" alt="">`;btn+=`<button class="bk3" data-go="${esc(bk.x.href)}" style="${at}" title="${esc(bk.t)}" aria-label="${esc(bk.t)}"></button>`}}
+  else if(q.picture){if(q.picture===PICK)h+=`<img src="${src}" style="${at}" alt="">`}
+  else if(q.card){if(nc>=q.card)h+=`<img src="${src}" style="${at}" alt="">`}});
+ /* the shelf and the album as a whole open the Collection (a found book opens itself) */
+ const bb=(qs)=>{const xs=qs.flat().map(p=>p[0]),ys=qs.flat().map(p=>p[1]);return [Math.min(...xs)-8,Math.min(...ys)-8,Math.max(...xs)+8,Math.max(...ys)+8]};
+ if(R.bookOutlines){const [a,b,c,e]=bb(Object.values(R.bookOutlines));btn=`<button class="hot3" data-door="shelf" style="left:${a}px;top:${b}px;width:${c-a}px;height:${e-b}px" aria-label="Bookshelf: ${B.filter(x=>x.got).length} of 8 books"></button>`+btn}
+ if(R.albumCards){const [a,b,c,e]=bb(R.albumCards);btn+=`<button class="hot3" data-album style="left:${a}px;top:${b}px;width:${c-a}px;height:${e-b}px" aria-label="Album of cards" title="Cards"></button>`}
+ return `<div class="st3" style="left:${ox}px;top:${oy}px;width:${cw}px;height:${ch}px;transform:scale(${s})">${h}</div><div class="st3" style="left:${ox}px;top:${oy}px;width:${cw}px;height:${ch}px;transform:scale(${s});z-index:3">${btn}</div>`}
+/* a strip drawn at its own size (the upright tablet's shelf; the phone's wall and shelf), fitted to the width of its box */
+function strip3(el,key,dir,bg){const R=RP[key];if(!el||!R)return;const [cw,ch]=R.css,k=el.clientWidth/cw,B=bookGot(),nc=cardsGot();let h=`<img src="${R3D+dir}${bg}" style="left:0;top:0;width:${cw}px;height:${ch}px" alt="">`,btn="";
+ R.pieces.forEach(q=>{const at=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`,src=R3D+dir+q.file.replace(/\.png$/,".webp");
+  if(q.book){const bk=B.find(x=>x.f===q.book);if(bk&&bk.got){h+=`<img src="${src}" style="${at}" alt="">`;btn+=`<button class="bk3" data-go="${esc(bk.x.href)}" style="${at}" title="${esc(bk.t)}" aria-label="${esc(bk.t)}"></button>`}}
+  else if(/album-cards/.test(q.file)){if(nc>0)h+=`<img src="${src}" style="${at}" alt="">`;btn+=`<button class="hot3" data-album style="${at}" aria-label="Album of cards" title="Cards"></button>`}
+  else if(/picture-/.test(q.file))h+=`<img src="${src}" style="${at}" alt="">`});
+ el.style.height=ch*k+"px";el.innerHTML=`<div class="st3" style="left:0;top:0;width:${cw}px;height:${ch}px;transform:scale(${k})">${h}${btn}</div>`;
+ if(key!=="phone/wall")el.setAttribute("aria-label",`Bookshelf: ${B.filter(x=>x.got).length} of 8 books`)}
+/* the phone's plinths: each is one picture, empty until its object is found, with the name plate written on it */
+function plinth3(d,x,base,z){const f=slug(d.n),pp=RP["phone/plate"]||{x0:.145,x1:.855,y0:.678,y1:.919},w=122,h=130,ph=(pp.y1-pp.y0)*h;
+ return `<button class="dp3" data-door="topic" data-t="${d.t}" style="left:${(x-w/2).toFixed(1)}px;top:${(base-h).toFixed(1)}px;width:${w}px;height:${h}px;transform:scale(${z.toFixed(3)})" aria-label="${esc(d.lab)}"><img src="${R3D}phone/plinths/${d.got?"with-object":"empty"}-${f}.webp" alt=""><span class="p3" style="position:absolute;inset:0;pointer-events:none"><span class="n3" style="left:${pp.x0*w}px;top:${pp.y0*h}px;width:${(pp.x1-pp.x0)*w}px;height:${ph}px;font-size:${Math.min(13.5,ph*.42).toFixed(1)}px;padding-bottom:${(ph*.14).toFixed(1)}px">${esc(d.n)}<i><b style="width:${Math.round(d.f*100)}%"></b></i></span></span></button>`}
+const stand3=(P,R,z)=>[...R.A.map((t,i)=>[i+1,PT(R,1,t)]),[0,PT(R,0,0)]].sort((a,b)=>a[1][1]-b[1][1]).map(([i,[x,y,p]])=>plinth3(P[i],x,y+12*z*p,z*p)).join("");
+/* which picture fits the screen best: the nearest shape */
+const kind3=(W,H)=>{const a=W/H;return a<1?"tablet-upright":Math.abs(a-1470/840)<Math.abs(a-1180/820)?"laptop":"tablet-sideways"};
+function layout3(){const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05&&H>450?"wide":"tall";
+ document.body.classList.remove("wide","tall","phone");document.body.classList.add("dk","r3",mode);
+ const sc0=document.getElementById("scene"),pf=document.getElementById("pfloor"),P=pdata();let h="",A="";
+ /* the picture is drawn for the whole window, the menu included: where this page sits in it */
+ let NX=0;try{if(frameElement)NX=Math.max(0,frameElement.getBoundingClientRect().left)}catch(x){}
+ if(mode==="wide"){const pnl=document.getElementById("panels"),lc=document.getElementById("lcol"),mo=lc.classList.contains("more");pnl.style.setProperty("--ph","0px");if(mo)lc.classList.remove("more");
+  const pn=Math.max(146,...[...pnl.children].filter(e=>e.offsetParent).map(e=>e.offsetHeight));if(mo)lc.classList.add("more");pnl.style.setProperty("--ph",pn+"px");
+  /* as big as the window allows, with the front name plates just clear of the cards */const kd=kind3(W+NX,H),[cw,ch]=RP[kd].css,WW=W+NX,pt=H-12-pn,mp=Math.max(...RP[kd].pieces.filter(q=>q.plate).map(q=>q.plate[3])),s=Math.min(WW/cw,(pt-10)/mp),ox=(WW-cw*s)/2-NX,oy=0;
+  A=`<div class="im blur" style="left:0;top:0;width:${W}px;height:${H}px;background:url(${R3D}${kd}/room-day-one.webp) center/cover"></div>`;
+  h=stage3(kd,s,ox,oy,P)+glass3(kd,s,ox,oy);sc0.style.height=H+"px"}
+ else if(mode==="tall"){const kd="tablet-upright",[cw,ch]=RP[kd].css,s=W/cw,hs=Math.round(735*s);
+  h=stage3(kd,s,0,0,P)+glass3(kd,s,0,0)+`<div class="im" style="left:0;top:${hs-60}px;width:${W}px;height:60px;background:linear-gradient(transparent,var(--dk-bg));z-index:2;pointer-events:none"></div>`;sc0.style.height=hs+"px"}
+ else{const tb=0,s=W/390,wh=205*s;
+  A=`<img src="${R3D}phone/window.webp" style="position:absolute;left:0;top:${tb}px;width:${W}px;height:${wh}px" alt="">`;h=glass3("phone",s,0,tb);sc0.style.height=(tb+wh)+"px";
+  const k=W/390,fh=508*k,R={cx:W/2,cy:294*k,rx:131*k,ry:180*k,k:.02,A:O8,sw:120,w:3.6,r1:.99,ci:.5};
+  pf.innerHTML=`<div class="im" style="left:0;top:0;width:${W}px;height:${fh}px;background:radial-gradient(${260*k}px ${300*k}px at 50% 58%,var(--dk-pool),transparent)">${Array.from({length:70},(_,i)=>`<i style="position:absolute;left:${((i*137.5)%390)*k}px;top:${((i*89.3)%508)*k}px;width:${i%7?1:2}px;height:${i%7?1:2}px;border-radius:2px;background:#fff;opacity:${(.15+(i%5)*.09).toFixed(2)}"></i>`).join("")}</div>`+floorSVG(R,W,fh)+stand3(P,R,.86*k);pf.style.height=fh+"px"}
+ document.getElementById("sceneA").innerHTML=A;document.getElementById("sceneB").innerHTML=h;
+ if(mode==="tall")strip3(document.getElementById("shelf7"),"tablet-upright/shelf","tablet-upright/shelf/","shelf-empty.webp");
+ if(mode==="phone"){strip3(document.getElementById("wall7"),"phone/wall","phone/wall/","wall-empty.webp");strip3(document.getElementById("shelf7"),"phone/shelf","phone/shelf/","shelf-empty.webp")}
+ if(DOORS==="opening")requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(openDoors,1200)))}
+
+function layout(){if(R3ON)return layout3();const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05&&H>450?"wide":"tall";
  document.body.classList.remove("wide","tall","phone");document.body.classList.add("dk",mode);
  const sc0=document.getElementById("scene"),pf=document.getElementById("pfloor"),P=pdata(),top=document.getElementById("top");let h="",A="";
  if(mode==="wide"){const pnl=document.getElementById("panels"),lc=document.getElementById("lcol"),mo=lc.classList.contains("more");pnl.style.setProperty("--ph","0px");if(mo)lc.classList.remove("more");
@@ -412,12 +488,12 @@ function show(v,t){const was=VIEW;VIEW=v;
 /* the Map is loaded ahead, out of sight, once Home has settled, and kept: a tap on a plinth, the window or Galaxy shows it at once (John, 30 Dec) */
 function preMap(){const g=document.getElementById("gview");let f=g.querySelector("iframe[data-pre]");if(!f){g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe data-pre="1" src="map.html?pre=1" title="Your galaxy"></iframe>`;f=g.querySelector("iframe");f.addEventListener("load",()=>{f.dataset.ready=1},{once:true})}return f}
 addEventListener("load",()=>{if(LAUNCHED)(window.requestIdleCallback||setTimeout)(()=>{if(!document.querySelector("#gview iframe"))preMap()},{timeout:2500})});
-document.addEventListener("click",e=>{const d=e.target.closest(".spine:not(.todo),.album")?null:e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;if(k==="scope")window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used("scope");
+document.addEventListener("click",e=>{const d=e.target.closest(".spine:not(.todo),.album,.bk3,[data-album]")?null:e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;if(k==="scope")window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used("scope");
   if(k==="close"){const f=document.querySelector("#gview iframe");try{if(!GDIRECT&&d.closest("#gview")&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic"){/* Earth (John, 28 Dec): the whole plinth opens its topic, or the core skills, in the Map; the artefact is seen up close from there or the Collection */
    if(EARTH||d.dataset.t==="s1"){const L=window.LK_STUDENT,b=L&&L.planURL?L.planURL.replace(/#.*$/,""):L&&L.offURL?L.offURL().replace(/#.*$/,""):"../student/dashboard.html";location.href=b+"#map/"+d.dataset.t}else show("galaxy",d.dataset.t)}else if(k==="plan"){if(window.LK_STUDENT&&LK_STUDENT.planURL)location.href=LK_STUDENT.planURL;else HKP.open()}else if(k==="rocket"){if(EARTH&&innerWidth>600&&innerHeight>450)document.getElementById("pad").contentWindow.postMessage({rocketOpen:true},location.origin);else location.href="rocket.html"}return}
  const to=e.target.closest("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
  const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-home7-tab",TAB)}catch(x){}render();return}
- const al=e.target.closest("[data-album]");if(al){show("shelf");const c=document.getElementById("cview"),m=[...c.querySelectorAll(".shelf7 h3")].find(h=>/^Moments/.test(h.textContent));if(m)m.scrollIntoView({block:"start"});return}
+ const al=e.target.closest("[data-album]");if(al){show("shelf");const c=document.getElementById("cview"),m=[...c.querySelectorAll(".shelf7 h3")].find(h=>/^Space images/.test(h.textContent));if(m)m.scrollIntoView({block:"start"});return}
  const gl=e.target.closest("[data-go]");if(gl){location.href=gl.dataset.go;return}
  /* a moment: its quote card, with Watch again; one with no quote yet plays straight away */
  const mo=e.target.closest("[data-moment]");if(mo){const m=LK_MOMENTS.list().find(x=>x.id===mo.dataset.moment);if(m.quote)LK_MOMENTS.card(m.id,{again:m.again});else location.href=m.again;return}
