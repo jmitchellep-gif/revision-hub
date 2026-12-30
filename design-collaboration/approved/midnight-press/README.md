@@ -1,0 +1,16 @@
+# Midnight Press: the style for Cosmos pictures
+
+Created by ChatGPT. Approved by John on Wed 30 Dec 2026, "for the moment":
+
+> "I really like this midnight press, actually. I'm happy to kind of go with it for the moment. I'd be interested to see the other images it can create from this style. Even like the golden disc, I think that's cool. I like it. Yeah. So let's get it to build the rest in this style."
+
+| Ship section | Telescope | Golden Record |
+| --- | --- | --- |
+| ![Ship section](ship-section.png) | ![Telescope](telescope.png) | ![Golden Record](golden-record.png) |
+
+In ChatGPT's words, "a new edition of a scientific atlas printed in ink in the middle of the night". Its [full description](../../briefs/2026-12-30-cosmos-visual-identity-chatgpt/README.md) and [board](../../briefs/2026-12-30-cosmos-visual-identity-chatgpt/midnight-press-style-board.png) are the reference for every new picture.
+
+- **The style is approved, not these three drawings.** Each finished picture still needs John's yes. What isn't right in them yet is in [the review](../../reviews/2026-12-30-midnight-press-review-claude.md).
+- **It is ChatGPT's to develop.** This page isn't a recipe.
+- **It replaces any other look** described in an older brief or picture list. The purpose and facts in those still hold.
+- **Not decided by this** (Claude's reading; John can change it): real photographs, book covers and the pictures inside the simulations stay as they are.

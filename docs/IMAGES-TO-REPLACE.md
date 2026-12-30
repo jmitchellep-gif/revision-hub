@@ -1,5 +1,7 @@
 # Images to replace
 
+**Style (John, 30 Dec 2026):** new pictures use [Midnight Press](../design-collaboration/approved/midnight-press/README.md), "for the moment". It replaces any other look described below, such as "realistic museum-object photo style". What each picture must show, its size and its file name still hold. Real photographs, book covers and the pictures inside the simulations aren't changed by this.
+
 Placeholders made by Claude so the mock-up works. Replace each one with final art in the same style, then delete its line here.
 
 | Image | Used for | What it is now | What the final art should show |
