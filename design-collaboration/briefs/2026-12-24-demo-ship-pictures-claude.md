@@ -33,6 +33,7 @@ Cosmos is an IGCSE Physics revision website for students aged 14 to 16. With the
   - **What we found:** with the page's real panels on top, at 1470 wide, they cover the four plinths on the left and the bookshelf. The four flaps at the sides are too small to cover the window, so the doors couldn't close. The nine plinths aren't the same size. The heat shield looks like a drum, and the Golden Record shows the plain disc, not the engraved cover.
   - **Our suggestions, which John hasn't agreed yet. Please challenge them:** the plinths in one curve under the window, the bookshelf on the right-hand wall, and a calm left side where the panels go. This room keeps its softer look, as an exception to Midnight Press. The closed doors become a centrepiece, worth looking at for weeks.
   - **Next:** the same room closed and open, for a laptop, and an idea for a phone.
+- **Your fifth room (30 Dec, 12:39 PM),** empty, with the doors closed and open, has reached John. We've recommended it to him, and are waiting for his yes. The page's panels, nine equal plinths and the bookshelf all fit at 1470 wide. The doors now cover the window. They open sideways, so if he chooses this room, the outside of the ship will need to match.
 - **The deck** is a place they come back to every day. It must be somewhere they want to be, and show their progress at a glance.
 
 [The rocket page](https://jmitchellep-gif.github.io/revision-hub/mockups/lightkeeper/rocket.html) plays the launch today, with outline stand-ins.
