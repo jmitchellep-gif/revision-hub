@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<!-- Home on Earth, before launch: a try-out (30 Dec, from the ground-view mock-ups John chose); today's Home (home-7.html) stays for everyone. Opened by itself: inside the one menu -->
+<script>if(self===top&&!/^(localhost|127\.)/.test(location.hostname)&&!/[?&]alone\b/.test(location.search)){location.replace('../frame/#~lightkeeper/home-7-ground.html'+location.search+location.hash);document.write('<plaintext hidden>')}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmos · Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="tools.css">
+<style>
+.lcol .nx-k .tag{font-size:12px;letter-spacing:.04em}
+.hello{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:1400px){.hello span{display:none}}
+.top6{grid-column:1/3;background:linear-gradient(180deg,rgba(6,5,10,.85),rgba(6,5,10,0));margin-left:-16px;padding:0 18px}
+.lcol .nx,.chip7{background:rgba(12,9,8,.9);border:1px solid rgba(214,170,90,.5);box-shadow:0 16px 40px rgba(0,0,0,.5);backdrop-filter:blur(6px)}
+.lcol .nx{border-radius:20px;padding:16px 18px}
+.lcol .nx-t{font-size:1.75rem;margin:4px 0 8px;line-height:1.1}
+.lcol .nx-a{flex-wrap:wrap;margin-top:12px;gap:8px}
+.lcol .nx-a .btn{flex:1 1 100%;justify-content:center}
+.lcol .nx-a .or-btn{flex:1 1 100%;max-width:none;min-height:48px}
+.lcol h3{font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:#d9c3a0;margin:4px 0 0 4px;text-shadow:0 1px 3px #000}
+.chip7{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:14px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;line-height:1.2}
+.chip7:hover{border-color:rgba(245,179,1,.85)}
+.chip7 .grow{min-width:0}.chip7 .cap2{display:block;font-weight:600}
+/* full galaxy */
+.gview{position:fixed;inset:var(--nav) 0 0 0;z-index:40;background:#000;clip-path:ellipse(30% 26% at 55% 18%);opacity:0;pointer-events:none;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s}
+.gview.open{clip-path:ellipse(100% 100% at 50% 50%);opacity:1;pointer-events:auto}
+.gview iframe{width:100%;height:100%;border:0}
+.gview.chart iframe{position:absolute;left:0;right:0;bottom:0;top:62px;height:calc(100% - 62px)}
+.gview .back,.cview7 .back{position:absolute;left:18px;top:14px;z-index:2}
+@media (prefers-reduced-motion:reduce){.gview{transition:none}}
+/* collection */
+.cview7{position:fixed;inset:var(--nav) 0 0 0;z-index:40;display:none;background:radial-gradient(ellipse at 50% 0%,#3a2618,#140c08 70%);padding:66px 40px 22px}
+.cview7.open{display:flex;flex-direction:column;gap:12px}
+.cview7 h2{position:absolute;left:50%;top:16px;transform:translateX(-50%);margin:0;font-size:1.5rem}
+.cgrid{flex:2.2;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.cgrid .shelf7{min-height:0}.cgrid .it{height:auto;flex:1 1 0;max-width:76px;aspect-ratio:3/4}
+.shelf7 h3 span{color:var(--mut);letter-spacing:0;text-transform:none;font-weight:700;margin-left:6px}
+.it.got{display:grid;place-items:center;border:2px solid var(--edge2);border-radius:8px;background:var(--panel-solid)}
+.shelf7{flex:1;min-height:0;display:flex;flex-direction:column}
+.shelf7 h3{margin:0 0 4px 6px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:#d9c3a0}
+.shelf7 .row{flex:1;min-height:0;display:flex;align-items:flex-end;gap:14px;padding:0 18px;border-bottom:14px solid #5b3a22;box-shadow:0 12px 0 -4px #2b1a10;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1))}
+.it{position:relative;height:90%;aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;border-radius:4px;transition:transform .15s;color:var(--ink)}
+.it:hover{transform:translateY(-6px)}
+.it img{width:100%;height:100%;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:4px 6px 14px rgba(0,0,0,.6)}
+.it.art img{object-fit:contain;border-radius:0;box-shadow:none;mix-blend-mode:screen}
+.it.card img{border-radius:8px;background:#000;border:3px solid #c9ccd6}
+.it.card.rare img{border-color:#e7b9ff}.it.card.gold img{border-color:#e9c35b}
+.it.lock{cursor:default;border:2px dashed rgba(217,195,160,.35);border-radius:8px;display:grid;place-items:center;color:#d9c3a0;font-size:12px;font-weight:700;line-height:1.25;text-align:center;padding:6px}
+.it.lock:hover{transform:none}
+.it.tool{aspect-ratio:auto;width:230px;height:auto;min-height:56px;align-self:center;border-radius:12px;background:linear-gradient(180deg,#24314f,#141b30);border:1px solid #4a5a85;display:grid;grid-template-columns:30px 1fr;gap:0 10px;align-items:center;padding:8px 12px;text-align:left;font-family:var(--font-head);font-weight:800;font-size:15px}
+.it.tool svg{grid-row:1/3}.it.tool span{font-family:inherit;font-weight:600;font-size:12px;color:var(--mut);line-height:1.2}
+/* readable sizes (layout check, 22 Dec): student text 16 px, captions and labels 14 px (--fs-cap) */
+.lcol .nx-k .tag,.gsw,.cf .n,.lcol .or-btn .cap2,.chip7 .cap2,.st7 span,.st7 i,.cf,.cf .lab,.skb>div,.it.lock,.it.tool span,.st7 b small{font-size:var(--fs-cap)}
+.lcol .nx-why,.guide .bub,.chip7,.tabs7 button,.skb b{font-size:var(--fs-small)}
+.chip7{line-height:1.3}.lcol .or-btn b.ell{white-space:normal;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+.lcol:not(.more) .nx-a .or-btn{display:none}
+.or-more{display:block;width:max-content;text-align:left;margin:6px 0 4px 4px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--info);font:700 var(--fs-small) var(--font-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lcol.more .or-more{display:none}
+.lcol .gsw{white-space:nowrap;flex:none}.lcol .nx-k{flex-wrap:wrap;row-gap:6px}
+@media (max-width:600px),(max-height:450px){
+ body{overflow:auto}
+ .top6{margin:0 -12px;padding:10px 12px;flex-wrap:wrap;gap:8px;background:rgba(6,5,10,.88)}
+ .top6 .hello{flex:1 1 100%;white-space:normal}
+ .lcol{gap:10px}
+}
+/* phones: Rocket, Galaxy and Collection fit on one line (30 Dec) */
+@media (max-width:600px){#top .pill{padding:0 10px;gap:6px}}
+/* the Collection on a phone, upright or sideways: one scrolling column, the tools as a list, as many to a shelf as fit */
+@media (max-width:600px),(max-height:450px){
+ .cview7{overflow-y:auto;padding:12px 12px 24px}
+ .cview7.open{display:block}
+ .cview7 .back{position:static;margin:0 0 10px}
+ .cview7 h2{position:static;transform:none;margin:0 0 12px 4px;font-size:1.35rem}
+ .cgrid{display:block}
+ .shelf7{margin-bottom:18px}
+ .shelf7 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:10px;padding:10px 10px 0;align-items:end}
+ .shelf7 .row .it{width:auto;max-width:none;height:auto;aspect-ratio:3/4}
+ .shelf7 .row:has(.tool){grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding:0;border-bottom:0;box-shadow:none;background:none}
+ .shelf7 .row .it.tool{aspect-ratio:auto;width:auto}
+}
+body.dk{background:var(--dk-bg);overflow:hidden}
+body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
+#scene{position:absolute;left:0;top:0;width:100%;overflow:hidden;background:var(--dk-bg)}
+.phone #scene{position:relative;border-radius:0}
+/* the top bar sits over the room */
+#top.top6{position:absolute;left:0;right:0;top:0;z-index:5;margin:0;padding:6px 12px 0 18px;background:linear-gradient(180deg,rgba(6,5,10,.7),rgba(6,5,10,0));display:flex;align-items:center;gap:10px;height:60px}
+#top .hello{text-shadow:0 1px 4px #000}
+/* panels */
+#panels{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;display:flex;gap:12px;align-items:stretch}
+.pn{background:var(--dk-panel);border:1px solid var(--dk-edge);border-radius:16px;color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.45);min-width:0}
+.kick{font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--dk-kick);margin:0 0 4px}
+#lcol.pn{flex:1.12 1 0;padding:12px 16px;display:flex;flex-direction:column;align-self:flex-end}
+#lcol .nx{background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none;border-radius:0}
+#lcol .nx-t{font-size:1.4rem;margin:2px 0 6px;line-height:1.15}
+#lcol .guide .em{display:none}#lcol .guide .bub{background:none;border:0;padding:0;margin:0;font-size:var(--fs-small);line-height:1.35}#lcol .guide .bub b{display:inline;margin-right:6px;color:var(--dk-kick)}
+#lcol .nx-a{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}
+#lcol .nx-a .btn{flex:0 0 auto;min-width:190px;justify-content:center}
+#lcol .nx-a .or-btn{flex:1 1 100%;max-width:none;min-height:48px}
+#lcol:not(.more) .nx-a .or-btn{display:none}
+#lcol .or-more{margin:0;min-height:44px}
+#needs.pn{flex:1 1 0;padding:12px 16px}
+#needs .chip7{background:none;border:0;box-shadow:none;backdrop-filter:none;border-top:1px solid rgba(255,255,255,.11);border-radius:0;padding:8px 2px;min-height:56px}
+#needs .chip7:hover{background:rgba(255,255,255,.04)}
+.wide #panels>*{max-height:none}
+/* tall: tablet upright, a page that scrolls */
+.tall #panels,.phone #panels{position:relative;left:auto;right:auto;bottom:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 24px;margin-top:-6px}
+.tall #lcol.pn,.phone #lcol.pn{align-self:stretch}
+/* phones: one column */
+.phone #top.top6{position:relative;height:auto;flex-wrap:wrap;padding:10px 12px 8px;background:var(--dk-bg)}
+.phone #top .hello{flex:1 1 100%;white-space:normal}
+.phone #top .pill{padding:0 12px;gap:6px}
+.phone #panels{grid-template-columns:1fr;padding:12px 12px 24px;margin:0}
+.phone #pfloor{display:block;position:relative;overflow:hidden;margin:0 -12px}
+.phone #lcol .guide .em{display:grid}
+.phone #lcol .nx-a .btn{flex:1 1 100%}
+.tall #scene{position:relative}
+.wide #panels{align-items:flex-end}.wide #panels>.pn{min-height:var(--ph,150px)}
+#needs[hidden]{display:none}
+#panels>*{grid-column:auto;grid-row:auto;justify-self:stretch}
+@media (max-width:1300px) and (min-width:601px){#lcol .nx-k .nxw{display:none}}#strip.nar .st7 i{display:none}#lcol .nxw{margin-right:.3em}.phone #lcol .nx-k{flex-wrap:wrap}
+.wide #lcol .nx-t{font-size:1.3rem;margin:2px 0 4px}.wide #lcol .guide .bub{font-size:var(--fs-cap);line-height:1.3}.wide #lcol .nx-a{margin-top:8px}.wide #lcol .nx-a .btn.big{min-height:48px}
+.wide #needs .chip7{min-height:50px;padding:6px 2px}
+.phone #top .pill{padding:0 10px;gap:5px}.phone #top{gap:8px}
+/* the Map waits out of sight between visits: hidden from the keyboard too until it opens */
+.gview{visibility:hidden;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s,visibility 0s .55s}.gview.open{visibility:visible;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s,visibility 0s}
+@media (prefers-reduced-motion:reduce){.gview,.gview.open{transition:none}}
+.p3{position:absolute;border:0;background:none;padding:0;cursor:pointer;color:#fff;border-radius:6px}
+.p3 .n3{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:3px;font-family:var(--font-head);font-weight:700;color:#fff;white-space:nowrap;letter-spacing:-.01em;pointer-events:none}
+.p3 .n3 i{position:absolute;left:9%;right:9%;bottom:14%;height:9%;min-height:3px;border-radius:2px;background:var(--dk-bar-off);overflow:hidden}.p3 .n3 i b{display:block;height:100%;background:var(--dk-bar)}
+.p3:hover .n3,.p3:focus-visible .n3{box-shadow:0 0 0 2px rgba(245,179,1,.85),0 0 18px rgba(245,179,1,.45)}.p3:focus-visible{outline:0}
+.pk3-g button{display:flex;flex-direction:column;gap:6px;padding:6px;min-height:48px;border-radius:12px;border:1px solid var(--edge2);background:none;color:var(--ink);font:600 14px inherit;cursor:pointer;text-align:left}
+.pk3-g button img{width:100%;aspect-ratio:7/4;object-fit:cover;border-radius:7px;display:block}
+/* ---- Home on Earth, before launch ---- */
+body.dk{background:var(--gd-bg)}#scene{background:var(--gd-bg)}
+.sc,.sc>img.bg,.sc>svg.arms{position:absolute}.sc{transform-origin:0 0}.sc>img.bg{display:block;pointer-events:none;user-select:none}.sc>svg.arms{left:0;top:0;overflow:visible;pointer-events:none}
+#scene .far{position:absolute;inset:-40px;filter:blur(24px) brightness(.8);background:center/cover no-repeat}
+#scene .foot{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--gd-bg));pointer-events:none}
+.phone #scene{background:var(--gd-bg)}
+/* the rocket: the approved picture, part by part (rocket-big.js padStage) */
+.rkt{position:absolute;filter:drop-shadow(0 0 9px var(--gd-rocket-glow)) brightness(1.06);pointer-events:none}.rkt>div{position:absolute}
+.v4{position:absolute;inset:0;overflow:hidden}.v4in{position:absolute}.v4in>*{position:absolute;display:block}
+.v4bp{background:var(--gd-line);-webkit-mask-size:100% 100%;mask-size:100% 100%;filter:drop-shadow(0 0 0 var(--gd-line))}
+.v4fuel{-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.v4fuel.oxygen,.v4fuel.landing{background:linear-gradient(90deg,var(--rk-lox1),var(--rk-lox2) 30%,var(--rk-lox3) 70%,var(--rk-lox4))}
+.v4fuel.methane{background:linear-gradient(90deg,color-mix(in srgb,var(--rk-ch4) 70%,var(--rk-lox1)),var(--rk-ch4) 30%,var(--rk-ch4) 70%,color-mix(in srgb,var(--rk-ch4) 65%,var(--rk-lox4)))}
+.rkhit{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:14px}.rkhit:hover,.rkhit:focus-visible{outline:0;box-shadow:0 0 0 2px var(--gd-gold),0 0 34px var(--gd-gold-soft)}
+.rk-ring{position:absolute;border-radius:5px;border:1.6px solid var(--gd-gold);box-shadow:0 0 8px var(--gd-gold-soft),0 0 26px 6px var(--gd-gold-soft);pointer-events:none}
+.rk-lead{position:absolute;height:1px;background:var(--gd-gold);pointer-events:none}
+.rk-next{position:absolute;display:block;text-decoration:none;border:0;background:none;padding:4px 7px;cursor:pointer;text-align:right;white-space:nowrap;color:var(--ink);font:400 calc(14px*var(--iv,1))/1.25 var(--font-body);text-shadow:0 1px 5px #000,0 0 3px #000;border-radius:8px}
+.rk-next b{display:block;font:800 calc(16px*var(--iv,1))/1.25 var(--font-head)}.rk-next:hover,.rk-next:focus-visible{background:var(--gd-hover);outline:0}
+/* the telescope and its button open the Map */
+.scope{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:18px}.scope:hover,.scope:focus-visible{outline:0;box-shadow:0 0 0 2px var(--gd-gold),0 0 34px var(--gd-gold-soft)}
+.mapbtn{position:absolute;height:44px;padding:0 15px 0 12px;border-radius:22px;background:var(--dk-panel);border:1.6px solid var(--gd-gold);box-shadow:0 0 14px var(--gd-gold-soft);display:flex;align-items:center;gap:8px;font:800 16px var(--font-head);color:var(--ink);white-space:nowrap;cursor:pointer;z-index:3}.mapbtn svg{color:var(--gd-gold)}
+.mapbtn:hover,.mapbtn:focus-visible{background:var(--gd-btn-on);outline:0;box-shadow:0 0 0 2px var(--gd-gold),0 0 20px var(--gd-gold-soft)}
+/* the plinths: the ship view's own, lit once their object is found, empty and quieter until then */
+.gp{position:absolute;border:0;background:none;padding:0;cursor:pointer;color:#fff}.gp img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+.gp .rf{transform:scaleY(-1);opacity:.28;filter:blur(1.5px) brightness(.8);-webkit-mask-image:linear-gradient(transparent 62%,#000);mask-image:linear-gradient(transparent 62%,#000)}
+.gp .pool{position:absolute;pointer-events:none;background:radial-gradient(closest-side,var(--gd-pool),transparent)}.gp .halo{position:absolute;pointer-events:none;background:radial-gradient(closest-side,var(--gd-halo),transparent)}
+.gp.off .im1{filter:brightness(.5) saturate(.8)}.gp.off .rf{opacity:.14}
+.gp.off .n3{color:var(--gd-quiet)}.gp:focus-visible{outline:0}
+.gp .n3{z-index:1}
+/* cards */
+#rk.pn{flex:.92 1 0;padding:12px 16px}
+.pr7{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:var(--fs-small);margin-top:6px;white-space:nowrap}.pr7 b{font:800 19px/1.1 var(--font-head)}.pr7 small{font:600 var(--fs-cap) var(--font-body);color:var(--dk-sub)}
+.seg7{display:flex;gap:3px;height:12px}.seg7 i{flex:1;border-radius:2px;box-shadow:inset 0 0 0 1px var(--gd-seg)}.seg7 i.on{background:var(--dk-bar);box-shadow:none}
+.np7{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;margin:2px 0 -6px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;font:400 var(--fs-small) var(--font-body);text-decoration:none;white-space:nowrap;border-radius:8px}.np7 span{color:var(--dk-sub)}.np7 b{font-weight:800}.np7:hover b,.np7:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+.go7{min-height:44px;padding:0 18px}
+.wide #lcol .nx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 18px;align-items:center}.wide #lcol .nx-k,.wide #lcol .nx-t,.wide #lcol .guide,.wide #lcol .nx-why{grid-column:1}.wide #lcol .nx-a{grid-column:2;grid-row:1/5;margin:0;flex-direction:column;flex-wrap:nowrap;gap:2px;max-width:250px}.wide #lcol .nx-a .btn{min-width:0;width:100%;padding:0 18px;white-space:nowrap}
+.wide #lcol.pn{flex:1.32 1 0;justify-content:center}.wide #lcol .or-more{align-self:center}
+.wide #lcol.more .nx{display:block}.wide #lcol.more .nx-a{max-width:none;flex-direction:row;flex-wrap:wrap;margin-top:10px;gap:8px 16px}.wide #lcol.more .nx-a .btn{width:auto}
+#top .who7{min-width:0;flex:1}#top .who7 p{margin:1px 0 0;font:400 var(--fs-small) var(--font-body);text-shadow:0 1px 5px #000;white-space:nowrap}#top .who7 p b{font:800 18px var(--font-head)}
+.wide #top.top6,.tall #top.top6{height:66px;background:none}
+.tall #lcol.pn{grid-column:1/-1}.tall #panels{margin-top:-56px;z-index:4}.tall #needs[hidden]+#pfloor+#rk{grid-column:1/-1}
+.phone #scene{margin-top:0}.phone #panels{margin-top:-14px;z-index:4;padding-top:0}.phone #top.top6{position:absolute;background:linear-gradient(var(--gd-top),transparent)}
+.phone #top .who7{flex:1 1 100%}.phone #top .who7 p{display:none}.phone #rk .kick,.phone #rk .pr7{display:none}.phone #rk.pn{padding:2px 16px}.phone #rk .np7{margin:0;min-height:50px}
+.cnt7{position:absolute;text-shadow:0 1px 6px #000;font-size:var(--fs-small)}.cnt7 b{font:800 34px/1 var(--font-head)}.cnt7 .seg7{margin:7px 0 10px}
+#lcol .nx-k{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}#lcol .nx-k .tag{display:block;margin:0;white-space:nowrap}#lcol .gsw{display:none}#lcol.more .gsw{display:inline-flex;margin-left:auto;white-space:nowrap}
+.wide #needs .chip7 .grow>span:first-child{font-size:15px}.wide #needs.pn{flex:1.12 1 0;padding:12px 16px 6px}.wide #needs .kick{margin:0 0 2px}.wide #needs .chip7{min-height:48px;padding:5px 0;line-height:1.2}.wide #needs .chip7>span:first-child{display:none}
+.wide #rk.pn{flex:0 0 clamp(256px,22%,320px)}.wide #lcol .guide .bub,.wide #lcol .nx-why{font-size:var(--fs-cap);line-height:1.3;margin:0}
+/* the rocket's 15 tasks, at the side: the rocket stays in view */
+#rkback{position:fixed;inset:0;z-index:29}#rkback[hidden],#rkp[hidden]{display:none}
+#rkp{position:fixed;z-index:30;right:12px;top:12px;bottom:12px;width:min(540px,44vw);overflow-y:auto;background:var(--gd-sheet);border:1px solid var(--dk-edge);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.6);padding:14px 20px 16px;color:var(--ink)}
+#rkp header{display:flex;align-items:center;gap:14px}#rkp header h2{margin:0;font:800 1.35rem var(--font-head)}#rkp header p{margin:0;flex:1;white-space:nowrap}#rkp header p b{font:800 19px var(--font-head)}
+#rkp .kick{margin:10px 0 2px}
+.tk{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:11px;min-height:40px;padding:0 10px;margin:0 -10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:var(--fs-small);cursor:pointer}
+.tk:hover,.tk:focus-visible{background:var(--gd-hover);outline:0}.tk .t{font-weight:700;line-height:1.2}.tk.ok .t{font-weight:500}.tk .p{font-size:var(--fs-cap);color:var(--dk-sub);text-align:right}
+.tk .m{width:20px;height:20px;border-radius:5px;border:1.5px dashed var(--gd-line);display:grid;place-items:center}.tk.ok .m{border:0;background:var(--dk-bar);color:var(--gd-ink)}
+.tk.nw{border:1px solid var(--gd-gold);background:var(--gd-hover);min-height:58px}.tk.nw .p{display:flex;align-items:center;gap:12px}.tk .go{display:inline-grid;place-items:center;min-width:60px;height:38px;border-radius:9px;background:var(--main);color:var(--gd-ink);font:800 16px var(--font-head)}
+#rkp footer{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:12px}
+.tall #rkp{width:min(400px,47vw)}.tall .tk{min-height:50px;gap:0 11px;align-content:center;grid-template-columns:22px minmax(0,1fr)}.tall .tk .m{grid-row:1/3}.tall .tk .p{text-align:left;grid-column:2}.tall .tk.nw{padding:8px 10px}.tall .tk.nw .p{justify-content:space-between}
+.phone #rkp{left:92px;right:0;top:0;bottom:0;width:auto;border-radius:18px 0 0 18px;padding:12px 14px 16px 16px}.phone #rkp header{flex-wrap:wrap;gap:0 14px}.phone #rkp header h2{flex:1}.phone #rkp header p{order:3;flex:1 1 100%}.phone .tk{min-height:50px;gap:0 11px;align-content:center;grid-template-columns:22px minmax(0,1fr)}.phone .tk .m{grid-row:1/3}.phone .tk .p{grid-column:2;text-align:left}.phone .tk.nw{padding:8px 10px}.phone .tk.nw .p{justify-content:space-between}
+#rkside{display:none}.phone.rk-open #rkside{display:block;position:fixed;left:0;top:0;bottom:0;width:92px;background:var(--gd-bg);z-index:30}
+@media (min-width:601px) and (max-height:830px){.tk{min-height:36px}#rkp .kick{margin:6px 0 0}}
+.sc>svg.arms path{fill:none;stroke:var(--gd-arm);stroke-width:.9;opacity:.2}.sc>svg.arms path.on{stroke-width:1.5;opacity:.82}
+.wide #pfloor,.tall #pfloor{display:none}
+#lcol .nx-t,.chip7 .grow>span:first-child{text-wrap:balance}#lcol .nxw{margin-right:0}
+.wide #lcol .nx-t{font-size:1.25rem}@media (max-width:1200px){.wide #lcol .nx-t{font-size:1.15rem}.wide #lcol.pn{flex:1.5 1 0}.wide #rk .seg7{gap:2px}.wide #rk .pr7{gap:6px 9px}}
+.tall #rkp{bottom:auto;max-height:calc(100% - 24px)}
+.phone #scene .foot{height:30px}
+@media (max-width:385px){.phone #top .pill{padding:0 9px;gap:0}.phone #top .pill svg{display:none}.phone #top .pill{flex:1;justify-content:center}}
+/* short laptop windows: the cards keep to their essentials so the scene keeps its height */
+@media (max-height:760px){.wide #lcol .guide,.wide #lcol .nx-why,.wide #needs .grow .cap2{display:none}.wide #needs .chip7{min-height:44px}.wide .pn{padding-top:8px!important}}
+.phone.ready #rk{order:-1}
+.chip7 .grow>span:first-child{display:block}.phone #rkback{background:var(--gd-bg)}
+.tall #lcol .nx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;align-items:center}.tall #lcol .nx>*{grid-column:1}.tall #lcol .nx-a{grid-column:2;grid-row:1/5;margin:0;flex-direction:column;gap:0}.tall #lcol.more .nx{display:block}.tall #lcol.more .nx-a{flex-direction:row;margin-top:10px;gap:8px 16px}
+</style></head><body class="dk">
+<header class="top6" id="top"></header>
+<div id="scene"></div>
+<div id="panels"><section class="pn" id="lcol" aria-label="Next step"></section><section class="pn" id="needs" aria-label="Needs you"></section><div id="pfloor" aria-label="Plinths"></div><section class="pn" id="rk" aria-label="Your rocket"></section></div>
+<div id="rkback" hidden></div><section id="rkp" role="dialog" aria-label="Your rocket" hidden></section>
+<div class="gview" id="gview" role="dialog" aria-label="Your star chart"></div>
+<div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
+<script src="img/ground/ground.js"></script><script src="img/rocket/v4/v4.js"></script><script>window.RB_V4=true</script><script src="rocket-parts.js"></script><script src="rocket-big.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script>
+{
+const {esc,ic}=HK;
+const LS=window.LK_STUDENT||{},L=LS;
+/* once the rocket has launched, Home is the ship */
+if(LS.launched)location.replace("home-7-ship.html"+location.search.replace(/([?&])launched=1&?/,"$1")+location.hash);
+const PARTS=window.LK_PARTS||[],G7=window.LK_GROUND,GD="img/ground/",PLD="img/room3d/phone/plinths/";
+/* each drawn part's name (as on the rocket page) */
+const PNAME={"10":"Flight computer","7":"Star tracker","8":"Life support","2":"Booster tanks","1":"Booster engines","3":"Grid fins","9":"Power system","13":"Crew quarters","15":"Comms panels","12":"Radiation shielding","14":"Telescope and camera","4":"Hot-staging ring","5":"Ship engines","6":"Ship tanks","11":"Window shutters"};
+const DASH=(LS.planURL||LS.offURL&&LS.offURL()||"../student/dashboard.html").replace(/#.*$/,"");
+const slug=n=>n.toLowerCase().replace(/\s+/g,"-");
+const RK=()=>{const r=LS.rocket||{p:[],lit:0},has=k=>r.p.includes(k.id),todo=PARTS.filter(k=>!has(k));return {r,has,n:PARTS.length-todo.length,next:todo[0]||null,lit:Math.min(15,r.lit)}};
+function pdata(){const A=(window.LK_ARTEFACTS||[]).find(a=>a.t===0),core=L.core||{},cf=!!(A&&window.LK_CORE_FOUND&&LK_CORE_FOUND());
+ const out=[{t:"s1",n:"Core skills",f:core.level!=null?core.level:0,got:cf,lab:"Core skills"+(cf?": artefact found":"")}];
+ HK.TOPICS.forEach(t=>{const got=LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact);out.push({t:t.i,n:t.short,f:t.total?t.lit/t.total:0,got,lab:`${t.n}: ${t.lit} of ${t.total} lit${got?", artefact found":""}`})});return out}
+/* ---- the phone's floor: the ship view's own spiral ---- */
+const PT=(R,r,th)=>{const a=th*Math.PI/180,c=-Math.cos(a)*r,p=1/(1-R.k*c);return[R.cx+R.rx*Math.sin(a)*r*p,R.cy+R.ry*c*p,p]};
+const poly=a=>"M"+a.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")+"Z";
+const loop=(R,r)=>{const a=[];for(let t=0;t<360;t+=4)a.push(PT(R,r,t));return poly(a)};
+const defs=`<defs><filter id="q" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="8"/></filter><filter id="q3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>`;
+const swirl=R=>{const c=`var(--dk-${TONE})`,gl=`var(--dk-${TONE}-glow)`;let l="",g="";
+ for(const t of R.A){const arm=(dt,wd,r1)=>{const L=[],M=[],n=60,r0=.1;for(let i=0;i<=n;i++){const r=r0+(r1-r0)*i/n,th=t+dt*(1-r)-R.sw*Math.log(1/r)/Math.log(1/r0);
+   /* the line rises a little towards the centre, so it meets the Core skills plinth rather than its foot */
+   const J=(r,th)=>{const [x,y]=PT(R,r,th);return [x,y-(R.ry>150?24:15)*(1-r)]},[x,y]=J(r,th),r2=r+.004,[X,Y]=J(r2,t+dt*(1-r2)-R.sw*Math.log(1/r2)/Math.log(1/r0)),d=Math.hypot(X-x,Y-y)||1,q=wd*Math.pow(Math.sin(Math.PI*(.1+.75*i/n)),.7);L.push([x-(Y-y)/d*q,y+(X-x)/d*q]);M.unshift([x+(Y-y)/d*q,y-(X-x)/d*q])}return poly(L.concat(M))};
+  l+=`<path d="${arm(0,.6,1)}"/>`;g+=`<path d="${arm(0,1.3,1)}"/>`}
+ return `<path d="${loop(R,.2)}" style="fill:${gl}" opacity=".35" filter="url(#q3)"/><g style="fill:${gl}" opacity=".3" filter="url(#q)">${g}</g><g style="fill:${c}" opacity=".62">${l}</g>`};
+const floorSVG=(R,w,h)=>`<svg id="ring7" width="${w}" height="${h}">${defs}${swirl(R)}</svg>`;
+const O8=[-90,-45,0,45,90,135,180,225],TONE="gold";
+/* one plinth: x, y = the middle of its foot; z = its size; the picture and its name plate are the ship view's (img/room3d) */
+const PLATE={x0:.1445,x1:.8555,y0:.6777,y1:.9192};
+function plinth(d,x,y,z){const w=138*z,h=w*408/384,L=x-w/2,T=y-h*.964,pw=(PLATE.x1-PLATE.x0)*w,ph=(PLATE.y1-PLATE.y0)*h,src=`${PLD}${d.got?"with-object":"empty"}-${slug(d.n)}.webp`;
+ return `<button class="gp p3 ${d.got?"":"off"}" data-door="topic" data-t="${d.t}" style="left:${L.toFixed(1)}px;top:${T.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px" aria-label="${esc(d.lab)}">${d.got?`<span class="pool" style="left:-32%;top:72%;width:164%;height:52%"></span><span class="halo" style="left:-8%;top:-4%;width:116%;height:92%"></span>`:""}<img class="rf" style="top:${(h*.925).toFixed(1)}px" src="${src}" alt=""><img class="im1" src="${src}" alt=""><span class="n3" style="left:${PLATE.x0*w}px;top:${PLATE.y0*h}px;width:${pw}px;height:${ph}px;font-size:${Math.min(15,ph*.42).toFixed(1)}px;padding-bottom:${(ph*.14).toFixed(1)}px">${esc(d.n)}<i><b style="width:${Math.round(d.f*100)}%"></b></i></span></button>`}
+const stand=(P,R,z)=>[...R.A.map((t,i)=>[i+1,PT(R,1,t)]),[0,PT(R,0,0)]].sort((a,b)=>a[1][1]-b[1][1]).map(([i,[x,y,p]])=>plinth(P[i],x,y+12*z*p,z*p)).join("");
+/* the rocket in its state: ship over booster in one picture 500 x 3668 (the approved cutaway's own pixels, halved) */
+const RW=500,RH=3668,SH=[33,0,431,1717],BO=[8,1709,484,1959];
+function rocket(x,y,h){const k=h/RH,s=RK(),st=id=>s.r.p.includes(id)?"built":"plan",fb=Math.min(10,s.lit)/10,fs=Math.max(0,s.lit-10)/5,at=b=>`left:${b[0]*k}px;top:${b[1]*k}px;width:${b[2]*k}px;height:${b[3]*k}px`;
+ return `<div class="rkt" style="left:${x-RW*k/2}px;top:${y}px;width:${RW*k}px;height:${h}px"><div style="${at(BO)}">${RocketBig.padStage("booster",st,fb,s.n===15)}</div><div style="${at(SH)}">${RocketBig.padStage("ship",st,fs,s.n===15)}</div></div>`}
+/* where one part sits on that picture */
+function partBox(id){const S=RB_V4_META.stages,n=S.ship.hit[id]?"ship":"booster",o=n==="ship"?SH:BO,r=S[n].hit[id];return [Math.min(...r.map(q=>q[0]))+o[0],Math.min(...r.map(q=>q[1]))+o[1],Math.max(...r.map(q=>q[2]))+o[0],Math.max(...r.map(q=>q[3]))+o[1]]}
+const SCOPE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l12-7 3 5-12 7zM15 6l3-2 4 7-3 1M11 15l-3 7M12 14l4 8"/></svg>';
+const seg=n=>`<div class="seg7" aria-hidden="true">${Array.from({length:15},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>`;
+/* one scene, drawn at the size of its own layout and scaled into place */
+function scene(kind,P,sf){/* on a small window the words and plinths are drawn a little larger, so they stay readable */const iv=Math.max(1,1/sf),pz=Math.min(1.1,Math.pow(iv,.75));const K=G7[kind],[pw,ph,ol,ot]=K.pic,[cw,ch]=K.css,[rx,by,ppm,sd]=K.rocket,h=150*ppm,rt=by-sd*ppm-h,k=h/RH,rl=rx-RW*k/2,s=RK(),byN=Object.fromEntries(P.map(d=>[d.n,d]));
+ const arms=K.arms.map((a,i)=>{const d=byN[K.plinths[i][0]];return `<path d="M${a.map(p=>p.join(" ")).join("L")}" class="${d&&d.got?"on":""}"/>`}).join("");
+ let h1=`<img class="bg" src="${GD}${kind}.webp" style="left:${-ol}px;top:${-ot}px;width:${pw}px;height:${ph}px" alt="">`;
+ if(arms)h1+=`<svg class="arms" width="${cw}" height="${ch}"><defs><radialGradient id="am" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(${rx+13*ppm} ${by-2}) scale(${28*ppm} ${7*ppm})"><stop offset=".72" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="amk" maskUnits="userSpaceOnUse" x="-400" y="0" width="2400" height="1200"><rect x="-400" y="0" width="2400" height="1200" fill="url(#am)"/></mask></defs><g mask="url(#amk)">${arms}</g></svg>`;
+ h1+=rocket(rx,rt,h);
+ h1+=`<button class="rkhit" data-rk style="left:${rl-6}px;top:${rt-8}px;width:${RW*k+12}px;height:${h+sd*ppm+10}px" aria-label="Your rocket: ${s.n} of 15 parts built. See the 15 tasks"></button>`;
+ if(s.next){const b=partBox(s.next.id),pd=3,x0=rl+b[0]*k-pd,x1=rl+b[2]*k+pd,y0=rt+b[1]*k-pd,y1=rt+b[3]*k+pd,cy=Math.round((y0+y1)/2),ex=rx-Math.max(ppm*8,24);
+  h1+=`<span class="rk-ring" style="left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px"></span>`;
+  if(kind!=="phone")h1+=`<span class="rk-lead" style="left:${ex-9}px;top:${cy}px;width:${x0-ex+9}px"></span><button class="rk-next" data-rk style="right:${cw-ex+10}px;top:${Math.max(4,cy-31*iv)}px;--iv:${iv.toFixed(3)}">Next part<b>${esc(PNAME[s.next.id])}</b>${esc(s.next.task)} ›</button>`}
+ else if(kind!=="phone")h1+=`<a class="rk-next" href="rocket.html" style="right:${cw-rx+Math.max(ppm*8,24)+6}px;top:${rt+h*.09}px;--iv:${iv.toFixed(3)}">Every part on board<b>Ready to launch ›</b></a>`;
+ const [sx,sy,sz]=K.scope;h1+=`<button class="scope" data-door="galaxy" style="left:${sx-62*sz}px;top:${sy-128*sz}px;width:${124*sz}px;height:${134*sz}px" aria-label="Telescope: open the Map" tabindex="-1"></button><button class="mapbtn" data-door="galaxy" style="left:${K.btn[0]}px;top:${K.btn[1]-3}px;transform:scale(${iv.toFixed(3)});transform-origin:100% 130%">${SCOPE}Open Map</button>`;
+ h1+=K.plinths.slice().sort((a,b)=>a[2]-b[2]).map(([n,x,y,z])=>byN[n]?plinth(byN[n],x,y,z*pz):"").join("");
+ return h1}
+/* which picture fits the screen best: the nearest shape */
+const kind7=(W,H)=>Math.abs(W/H-1470/840)<Math.abs(W/H-1180/820)?"laptop":"tablet-sideways";
+function layout(){const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05&&H>450?"wide":"tall",P=pdata(),sc=document.getElementById("scene"),pf=document.getElementById("pfloor");
+ document.body.classList.remove("wide","tall","phone");document.body.classList.add(mode);
+ /* the picture is drawn for the whole window, the menu included: where this page sits in it */
+ let NX=0;try{if(frameElement)NX=Math.max(0,frameElement.getBoundingClientRect().left)}catch(x){}
+ const put=(kind,s,ox,oy)=>`<div class="sc" style="left:${ox}px;top:${oy}px;width:${G7[kind].css[0]}px;height:${G7[kind].css[1]}px;transform:scale(${s})">${scene(kind,P,s)}</div>`;
+ pf.innerHTML="";pf.style.height="";
+ if(mode==="wide"){const pnl=document.getElementById("panels"),lc=document.getElementById("lcol"),mo=lc.classList.contains("more");pnl.style.setProperty("--ph","0px");if(mo)lc.classList.remove("more");
+  const pn=Math.max(126,...[...pnl.children].filter(e=>e.offsetParent).map(e=>e.offsetHeight));if(mo)lc.classList.add("more");pnl.style.setProperty("--ph",pn+"px");
+  /* the front plinths stand just clear of the cards, the rocket's nose just under the window's edge */
+  const WW=W+NX,kd=kind7(WW,H),K=G7[kd],[cw]=K.css,bot=Math.max(...K.plinths.map(p=>p[2]))+9,pt=H-12-pn,s=Math.min(WW/cw,(pt-4)/(bot-3)),ox=(WW-cw*s)/2-NX,oy=pt-2-bot*s;
+  sc.style.height=H+"px";sc.innerHTML=((K.pic[0]*s<WW||oy>K.pic[3]*s)?`<div class="far" style="background-image:url(${GD}${kd}.webp)"></div>`:"")+put(kd,s,ox,oy)+`<div class="foot"></div>`}
+ else if(mode==="tall"){const s=W/820;sc.style.height=900*s+"px";sc.innerHTML=put("tablet-upright",s,0,0)+`<div class="foot"></div>`}
+ else{const s=W/390,k=s,r=RK(),fh=570*k,R={cx:W/2,cy:328*k,rx:133*k,ry:212*k,k:.02,A:O8,sw:120};
+  sc.style.height=470*s+"px";sc.innerHTML=put("phone",s,0,0)+`<div class="cnt7" style="left:${196*s}px;top:${196*s}px;width:${180*s}px"><b>${r.n}</b> of 15 parts${seg(r.n)}<b>${r.lit}</b> of 15 fuel stars${seg(r.lit)}</div><div class="foot"></div>`;
+  pf.innerHTML=floorSVG(R,W,fh)+stand(P,R,.86*k);pf.style.height=fh+"px"}
+ if(!document.getElementById("rkp").hidden)side()}
+/* ---- the 15 tasks ---- */
+const TICK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg>';
+function side(){let e=document.getElementById("rkside");if(!document.body.classList.contains("phone")){if(e)e.remove();return}if(!e){e=document.createElement("div");e.id="rkside";document.body.appendChild(e)}const h=Math.min(innerHeight-40,560);e.innerHTML=rocket(46,(innerHeight-h)/2,h)}
+function openRocket(v){const p=document.getElementById("rkp"),b=document.getElementById("rkback");p.hidden=b.hidden=!v;document.body.classList.toggle("rk-open",v);if(!v){const e=document.getElementById("rkside");if(e)e.remove();return}
+ const s=RK(),row=k=>{const ok=s.has(k),nw=s.next===k;return `<a class="tk ${ok?"ok":""} ${nw?"nw":""}" href="#" data-task7="${k.id}" title="${esc(k.d)}"><span class="m">${ok?TICK:""}</span><span class="t">${esc(k.task)}</span><span class="p">${esc(PNAME[k.id])}${nw?`<span class="go">Go</span>`:""}</span>${ok?`<span style="position:absolute;clip-path:inset(50%)">, built</span>`:""}</a>`};
+ p.innerHTML=`<header><h2>Your rocket</h2><p><b>${s.n}</b> of 15 parts</p><button class="btn quiet" data-rkclose>Done</button></header>${[...new Set(PARTS.map(k=>k.group))].map(g=>`<h3 class="kick">${esc(g)}</h3>${PARTS.filter(k=>k.group===g).map(row).join("")}`).join("")}<footer><a class="btn quiet" href="rocket.html">${ic("rocket",18)}${s.n===15?"Go to the launch":"See it full size"}</a></footer>`;
+ p.scrollTop=0;side();const d=p.querySelector("[data-rkclose]");d.focus({preventScroll:true})}
+function goTask(id){const k=PARTS.find(k=>k.id===id);if(!k)return;openRocket(false);if(k.key==="profile"){LKP.open();return}location.href=DASH+k.go}
+function render(){if(!HK.story){location.replace(LS.offURL());return}
+ const ABOUT=DASH.replace(/^([^?]*)(\?|$)/,(m,a,q)=>a+"?story=on"+(q?"&":""))+"#about",r=RK(),top=document.getElementById("top");
+ top.innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`<a class="pill" href="rocket.html">${ic("rocket")}Rocket</a><button class="pill" data-door="galaxy">${ic("map")}Galaxy</button><button class="pill" data-door="shelf">${ic("book")}Collection</button><button class="pill" data-hkp-open>${ic("clock")}Plan</button><a class="pill ab" href="${esc(ABOUT)}" title="About" aria-label="About">${ic("info")}<span class="w">About</span></a><button class="pill" data-hk="tools">`);
+ document.body.classList.toggle("ready",!r.next);
+ const done=HK.TOPICS.filter(t=>t.total&&t.lit===t.total).length,hl=top.querySelector(".hello");
+ if(hl){const w=document.createElement("div");w.className="who7";hl.replaceWith(w);w.append(hl);w.insertAdjacentHTML("beforeend",`<p><b>${HK.lit}</b> of ${HK.S.length} stars lit${done?` · <b>${done}</b> ${done===1?"topic":"topics"} finished`:""}</p>`)}
+ const s0=HK.step(0),nOr=HK.ors().length,needs=r.n||HK.lit?HKC.NEEDS().filter(x=>!(s0.rule===2&&x.or===2)&&!/^Nothing/.test(x.t)).slice(0,2):[];
+ const lc=document.getElementById("lcol");
+ lc.innerHTML=`${HKC.nextHTML()}${nOr?`<button class="or-more" data-ormore aria-expanded="false">${nOr} other ${nOr===1?"option":"options"}</button>`:""}`;
+ {const b=lc.querySelector(".nx-a .btn.main"),o=lc.querySelector("[data-ormore]");if(b&&o)b.after(o)}
+ const om=lc.querySelector("[data-ormore]");if(om)om.onclick=()=>{const o=lc.classList.toggle("more");om.setAttribute("aria-expanded",o);layout()};
+ const nd=document.getElementById("needs");nd.hidden=!needs.length;
+ nd.innerHTML=`<h3 class="kick">Needs you</h3>`+needs.map(x=>`<a class="chip7" href="#" data-hk="need" data-or="${x.or}"${x.go?` data-task="${HK.esc(JSON.stringify(x.go))}"`:""}><span style="color:${x.col}">${ic(x.ic,20)}</span><span class="grow"><span>${esc(x.t)}</span><span class="cap2">${esc(x.d)}</span></span><span class="cap2" style="color:var(--ink)">${esc(x.btn)}</span>${ic("go",16)}</a>`).join("");
+ document.getElementById("rk").innerHTML=`<h3 class="kick">Your rocket</h3><div class="pr7"><span>Parts built</span>${seg(r.n)}<span><b>${r.n}</b> <small>of 15</small></span><span>Fuel stars</span>${seg(r.lit)}<span><b>${r.lit}</b> <small>of 15</small></span></div>${r.next?`<button class="np7" data-rk><span>Next part</span><b>${esc(PNAME[r.next.id])} ›</b></button>`:`<a class="np7" href="rocket.html"><span>All built</span><b>Go to the launch ›</b></a>`}`;
+ layout()}
+const BOOKS=[["hitchhikers-guide","The Hitchhiker's Guide to the Galaxy"],["all-systems-red","All Systems Red"],["the-martian","The Martian"],["we-are-legion","We Are Legion (We Are Bob)"],["enders-game","Ender's Game"],["hpmor","Harry Potter and the Methods of Rationality"],["foundation","Prelude to Foundation"],["northern-lights","Northern Lights"]];
+function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Build the story, rewards and artefacts"): an artefact with a topic's
+ first lit star, a space image when every star in a topic is lit, a book when every one is Main-sequence, rocketry from the core skills.
+ Each set shows its earned slots, then "?" (its need is the hover name); the next need is beside the shelf name. Moments come from moments.js. */
+ const SL=window.LK_SLOTS||[],has=x=>window.LK_EARNED?!!LK_EARNED(x):false,MOS=window.LK_MOMENTS?LK_MOMENTS.list():[];
+ const BOOKN={};BOOKS.forEach(([f,t],i)=>BOOKN[i+1]=[f,t]);
+ /* "in 6 topics" read as six more: say the total and how many are done now (a topic all lit for a space image, all Main-sequence for a book) */
+ const TT=HK.TOPICS.filter(t=>t.total),dn={image:TT.filter(t=>t.lit>=t.total).length,book:TT.filter(t=>t.bright>=t.total).length};
+ const need=x=>{const m=String(x.need||"").match(/^(.*) in (\d+) topics$/);return m&&dn[x.set]!=null?`${m[1]} in ${+m[2]===TT.length?"all "+TT.length:m[2]+" of "+TT.length} topics (${dn[x.set]} done)`:x.need};
+ const slot=(x,first)=>{if(has(x)){
+   if(x.set==="book"){const [f,t]=BOOKN[x.n];return `<button class="it" data-go="${x.href}" title="${esc(t)}"><img src="img/books/${f}.webp" alt="${esc(t)}"></button>`}
+   if(x.set==="artefact")return `<button class="it art" data-go="${x.href}" title="${esc(x.short)}"><img src="${x.img}" loading="lazy" decoding="async" alt="${esc(x.short)} artefact"></button>`;
+   return `<button class="it got" data-go="card.html?c=${encodeURIComponent(x.id)}" title="${esc(x.name)}">${x.img?`<img src="${x.img}" loading="lazy" decoding="async" alt="${esc(x.name)}">`:ic(x.set==="rocketry"?"skills":"map",22)}</button>`}
+  return `<span class="it lock" title="${esc(need(x))}">?</span>`};
+ const shelf=(set,name)=>{const xs=SL.filter(x=>x.set===set);let nx=true;const n=xs.filter(has).length,nx1=xs.find(x=>!has(x));
+  return `<div class="shelf7"><h3>${name} <span>${n} of ${xs.length}${nx1?" · Next: "+esc(need(nx1)):""}</span></h3><div class="row">${xs.map(x=>{const g=has(x),f=!g&&nx;if(f)nx=false;return slot(x,f)}).join("")}</div></div>`};
+ const nm=MOS.filter(m=>m.got).length;
+ return `<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><h2>Collection and tools</h2>
+ <div class="shelf7" style="flex:.8"><h3>Tools</h3><div class="row">${[["calc","Calculator","Fractions, powers and roots as written"],["paper","Equations","Pearson's list, words and symbols"],["book","Specification","Every point, with your ratings"]].map(([i,n,d],k)=>`<button class="it tool" data-tool-open="${k}">${ic(i,26)}${n}<span>${d}</span></button>`).join("")}</div></div>
+ <div class="cgrid">${shelf("book","Books")}${shelf("artefact","Artefacts")}${shelf("image","Space images")}${shelf("rocketry","Rocketry")}</div>
+ <div class="shelf7"><h3>Moments <span>${nm} of ${MOS.length}${(m=>m?" · Next: "+esc(m.earn):"")(MOS.find(m=>!m.got))}</span></h3><div class="row">${MOS.map(m=>m.got?`<button class="it card" data-moment="${m.id}" title="${esc(m.n)}"><img src="${esc(m.pic)}" alt="${esc(m.n)}"></button>`:`<span class="it lock" title="${esc(m.earn)}">?</span>`).join("")}</div></div>`}
+let VIEW=null,PUSHED=false;
+/* the Collection has its own address (#collection): Back closes it, and a reload or bookmark reopens it */
+/* the galaxy view also has its own step in the history (#galaxy), so the phone's own back button closes it (John, 30 Dec); GL0 = the history length before it */
+let GL0=0,GDIRECT=false;
+/* the galaxy on a phone tells Home when an arm is open or it is zoomed in, so the button says where it leads (30 Dec) */
+window.LK_GAL=inside=>{const b=document.querySelector("#gview .back");if(b)b.lastChild.textContent=inside&&!GDIRECT?"Whole galaxy":"Back to Home"};
+function show(v){const was=VIEW,g=document.getElementById("gview"),c=document.getElementById("cview");VIEW=v;if(v)openRocket(false);
+ if(v==="galaxy"&&was!=="galaxy"){if(location.hash!=="#galaxy"){GL0=history.length;location.hash="galaxy"}}
+ else if(was==="galaxy"&&v!=="galaxy"&&location.hash==="#galaxy"){if(GL0){const n=history.length-GL0;GL0=0;history.go(-Math.max(1,n))}else history.replaceState(null,"",location.pathname+location.search)}
+ if(v==="shelf"&&location.hash!=="#collection"){PUSHED=true;location.hash="collection"}
+ else if(was==="shelf"&&v!=="shelf"&&location.hash==="#collection"){if(PUSHED){PUSHED=false;history.back()}else history.replaceState(null,"",location.pathname+location.search)}
+ if(v==="galaxy")g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe src="chart.html" title="Your star chart"></iframe>`;
+ g.classList.add("chart");g.classList.toggle("open",v==="galaxy");c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(!VIEW)g.innerHTML=""},600)}
+window.show=show;
+document.addEventListener("click",e=>{const q=s=>e.target.closest(s);
+ if(q("[data-rk]")){openRocket(true);return}
+ if(q("[data-rkclose]")||e.target.id==="rkback"){openRocket(false);return}
+ const tk=q("[data-task7]");if(tk){e.preventDefault();goTask(tk.dataset.task7);return}
+ const d=q("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;
+  if(k==="close")show(null);else if(k==="galaxy"||k==="shelf")show(k);
+  /* Earth (John, 28 Dec): a plinth opens its topic, or the core skills, in the Map */
+  else if(k==="topic")location.href=DASH+"#map/"+d.dataset.t;return}
+ const to=q("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
+ const gl=q("[data-go]");if(gl){location.href=gl.dataset.go;return}
+ const mo=q("[data-moment]");if(mo){const m=LK_MOMENTS.list().find(x=>x.id===mo.dataset.moment);if(m.quote)LK_MOMENTS.card(m.id,{again:m.again});else location.href=m.again}});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".qk-ov,.pbd-ov"))return;if(!document.getElementById("rkp").hidden)openRocket(false);else if(VIEW)show(null)});
+if(location.hash==="#collection")show("shelf");else if(location.hash==="#galaxy")history.replaceState(null,"",location.pathname+location.search);
+HK.openTopic=t=>{location.href=DASH+"#map/"+t};HK.on(render);addEventListener("resize",render);
+const padHash=()=>{if(location.hash==="#rocket"){history.replaceState(null,"",location.pathname+location.search);openRocket(true)}};padHash();
+addEventListener("hashchange",()=>{padHash();if(location.hash==="#collection"){if(VIEW!=="shelf")show("shelf")}else if(VIEW==="shelf"){PUSHED=false;show(null)}else if(VIEW==="galaxy"&&location.hash!=="#galaxy"){GL0=0;show(null)}});
+/* this tab is trying the ground Home: Home and Back to Home elsewhere lead back here (frame.js, dashboard.js, student.js); today's Home clears it */
+try{sessionStorage.setItem("lk-ship-home","home-7-ground.html")}catch(x){}
+
+}
+</script>
+</body></html>

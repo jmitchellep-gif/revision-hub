@@ -216,7 +216,8 @@ const HOME=/[?&]home=1/.test(location.search);if(HOME)document.body.classList.ad
 /* the rocket opened up large (John, 29 Dec: the main rocket page), rocket-big.js; Home's pad (?home=1) keeps the small rocket */
 const BIG=!HOME;if(BIG){document.body.classList.add("rbig");const r=document.querySelector(".wrap .row");r.insertAdjacentHTML("beforeend",'<div class="seg rv" role="group" aria-label="View"><button aria-pressed="true" data-rv="rocket">Rocket</button><button aria-pressed="false" data-rv="list">List</button></div>');r.insertAdjacentHTML("afterend",'<div class="seg rvp" role="group" aria-label="View"><button aria-pressed="false" data-rv="ship">Ship</button><button aria-pressed="false" data-rv="booster">Booster</button><button aria-pressed="false" data-rv="list">List</button></div>')}
 /* in Home a link changes the whole page, not just the picture */
-const NAV=u=>{(HOME?parent:window).location.href=u};
+/* a tab trying one of the new Homes goes back to that one (lk-ship-home, set by home-7-ship.html and home-7-ground.html) */
+const NAV=u=>{let m=null;try{m=sessionStorage.getItem("lk-ship-home")}catch(e){}if(m)u=u.replace(/^home-7\.html/,/^home-7-/.test(m)?m:"home-7-ship.html");(HOME?parent:window).location.href=u};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* 4 skills = 4 ship systems; each topic builds one part. Rects are in the cutaway image's pixels (756 x 1344).
    Rungs: [code, name, Mk]. A part is built when every Mk I rung of its topic is passed (the topic reaches Young). */

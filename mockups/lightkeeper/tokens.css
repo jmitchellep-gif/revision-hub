@@ -118,6 +118,9 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --dk-lamp-hi:#fffaf0; --dk-lamp:#ffe3b0; --dk-lamp-lo:#ffc878; --dk-lamp-shine:#ffc46ecc; --dk-beam:#ffe9c2c8; --dk-beam-mid:#ffd28c60; --dk-beam-end:#ffc87000;
  --dk-lamp-glow:#ffd9a050; --dk-lamp-edge:#ffd49a90; --dk-halo-1:#ffe2b08c; --dk-halo-2:#ffd08a55; --dk-halo-3:#ffc06a1c; --dk-halo-rim:#ffe9c4cc; --dk-halo-glow:#ffcf8ab0;
  --rk-fuel:#56B4E9;        /* fuel in the booster tanks (John, 26 Dec: the first star brings the tank, every star fills it) */
+ /* Home on Earth, try-out (home-7-ground.html, 30 Dec) */
+ --gd-bg:#070b17; --gd-top:#070b17e0; --gd-sheet:#0a0b16; --gd-line:#c4e3ff; --gd-rocket-glow:#bfe0ff55; --gd-gold:#ffd06a; --gd-gold-soft:#ffc95c59; --gd-hover:#ffc4551f; --gd-btn-on:#2a2214;
+ --gd-pool:#ffa64d4d; --gd-halo:#ffce8a4d; --gd-quiet:#d9d7d2; --gd-seg:#ffffff59; --gd-ink:#231703; --gd-arm:#ffc77a;
  /* the launch flight (flight.js, 29 Dec): stand-ins until ChatGPT's pictures. Ship path dotted and light, booster path dashed and darker, each labelled */
  --fl-sky-low:#1c2d5c; --fl-sky-high:#02040b; --fl-earth:#0d2a47; --fl-earth2:#163d63; --fl-air:#56B4E9;
  --fl-steam:#e6ebf2; --fl-tower:#8b96ad; --fl-ship:#eef3ff; --fl-boost:#E69F00; --fl-plume:#ffd98a; --fl-hud:rgba(3,5,13,.84);

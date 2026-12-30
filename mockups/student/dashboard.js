@@ -15,7 +15,7 @@ window.Dash = (function () {
   /* ---- the top bar ---- */
   /** The student's own story setting. The dashboard is drawn with the story off either way; with it on, the way back is story mode's Home. */
   function storyOn() { if (window.COSMOS_HUB) return COSMOS_HUB.storyOn(); try { return localStorage.getItem('lk-game') === 'on'; } catch (e) { return false; } }
-  function storyHome() { var pg = 'home-7.html'; try { if (sessionStorage.getItem('lk-ship-home')) pg = 'home-7-ship.html'; } catch (e) {} return '../lightkeeper/' + pg + (window.COSMOS_HUB ? '' : '?student=' + ({ sam: 'new', leo: 'halfway', maya: 'ready', ella: 'evidence', god: 'god' }[S.id] || 'discovering') + '&as=' + S.id + '&course=' + LK_ROUTE); }
+  function storyHome() { var pg = 'home-7.html'; try { var m = sessionStorage.getItem('lk-ship-home'); if (m) pg = /^home-7-/.test(m) ? m : 'home-7-ship.html'; } catch (e) {} return '../lightkeeper/' + pg + (window.COSMOS_HUB ? '' : '?student=' + ({ sam: 'new', leo: 'halfway', maya: 'ready', ella: 'evidence', god: 'god' }[S.id] || 'discovering') + '&as=' + S.id + '&course=' + LK_ROUTE); }
   function bar(on) {
     var L = [['home', 'Home'], ['map', 'Map'], ['exams', 'Exams'], ['resources', 'Resources'], ['plan', 'Plan'], ['results/conf', 'Confidence'], ['results', 'My results']];
     if (/^(topics|skills)$/.test(on)) on = 'map'; if (/^#(notes|cards)\b/.test(location.hash)) on = 'resources'; if (/^#results\/conf/.test(location.hash)) on = 'results/conf';
