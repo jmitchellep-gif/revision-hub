@@ -69,7 +69,7 @@ spot("S53-25", "P7.8", 3, "A student works out how many alpha and beta particles
       "= 80",
       "Betas = 88 − 80 = 8"], 3,
      [o("Z after alphas = 92 − (3 × 2)", True),
-      o("Z after alphas = 92 + (3 × 2)", why="Each alpha particle carries 2 protons away, so the atomic number goes down, not up."),
+      o("Z after alphas = 92 + (3 × 2)", why="Each alpha particle carries 2 protons away, so the atomic number decreases, not increases."),
       o("Z after alphas = 92 − 2", why="That allows for only one alpha particle. There are 3, each taking 2 off: 92 − (3 × 2)."),
       o("Z after alphas = 92 + 2", why="Two things are wrong: there are 3 alpha particles, not 1, and each lowers the atomic number by 2: 92 − (3 × 2) = 86.")],
      "Each alpha lowers the atomic number by 2 (its 4 is the mass number). 92 − 6 = 86, and radium is 88, so there are 2 beta particles, each adding 1.",

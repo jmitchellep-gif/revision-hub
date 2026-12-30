@@ -709,12 +709,12 @@
       {
        "t": "Lower",
        "ok": false,
-       "why": "Two north poles facing each other repel, so the top magnet pushes the bottom one down onto the balance. The reading goes up."
+       "why": "Two north poles facing each other repel, so the top magnet pushes the bottom one down onto the balance. The reading increases."
       },
       {
        "t": "No change",
        "ok": false,
-       "why": "Magnetic forces act without contact. The top magnet repels the bottom one, pushing it down harder onto the balance, so the reading goes up."
+       "why": "Magnetic forces act without contact. The top magnet repels the bottom one, pushing it down harder onto the balance, so the reading increases."
       },
       {
        "t": "Higher",
@@ -734,17 +734,17 @@
       {
        "t": "No change",
        "ok": false,
-       "why": "Magnetic forces act without contact. The top magnet attracts the bottom one upwards, so it presses on the balance less and the reading goes down."
+       "why": "Magnetic forces act without contact. The top magnet attracts the bottom one upwards, so it presses on the balance less and the reading decreases."
       },
       {
        "t": "Higher",
        "ok": false,
-       "why": "A south pole above a north pole attracts it, pulling the bottom magnet upwards. Less force acts on the balance, so the reading goes down."
+       "why": "A south pole above a north pole attracts it, pulling the bottom magnet upwards. Less force acts on the balance, so the reading decreases."
       }
      ]
     }
    ],
-   "feedback": "Magnetic forces act at a distance. Like poles repel, so the top magnet pushes the bottom one down and the reading goes up. Unlike poles attract, so it pulls the bottom one up and the reading goes down.",
+   "feedback": "Magnetic forces act at a distance. Like poles repel, so the top magnet pushes the bottom one down and the reading increases. Unlike poles attract, so it pulls the bottom one up and the reading decreases.",
    "key_terms": [
     "like poles",
     "unlike poles",
@@ -6508,7 +6508,7 @@
     {
      "t": "Adding 1 cm to the distance lowers the field by 60 µT.",
      "ok": false,
-     "why": "Only the first centimetre gives a 60 µT drop. From 2 cm to 3 cm the field falls by 20 µT, and the drops keep getting smaller. Each doubling of the distance halves the field."
+     "why": "Only the first centimetre gives a 60 µT drop. From 2 cm to 3 cm the field falls by 20 µT, and the drops keep decreasing. Each doubling of the distance halves the field."
     },
     {
      "t": "Doubling the distance lowers the field by 60 µT.",
@@ -11217,7 +11217,7 @@
       {
        "t": "The same size, but reversed",
        "ok": false,
-       "why": "The current still flows the same way, so the force does too. It just gets bigger."
+       "why": "The current still flows the same way, so the force does too. It just increases."
       },
       {
        "t": "Bigger, in the same direction",
@@ -12094,7 +12094,7 @@
      "why": "Swapping the poles reverses the field, so it reverses the force, but its size stays the same."
     }
    ],
-   "feedback": "The force on the wire gets bigger with a bigger current or a stronger field. Reversing the current or the field reverses the force without changing its size, and a wire lying along the field has no force on it.",
+   "feedback": "The force on the wire increases with a bigger current or a stronger field. Reversing the current or the field reverses the force without changing its size, and a wire lying along the field has no force on it.",
    "key_terms": [
     "motor effect",
     "current",
@@ -12195,9 +12195,9 @@
      "why": "Reversing the current would reverse the force. Switching it off leaves no current, so there is no force."
     },
     {
-     "t": "It gets bigger",
+     "t": "It increases",
      "ok": false,
-     "why": "The force gets bigger with a bigger current. With no current at all, there is no force."
+     "why": "The force increases with a bigger current. With no current at all, there is no force."
     }
    ],
    "feedback": "The force on the wire comes from the interaction between the field of the current and the field of the magnet. With no current, there is no field around the wire, so the force disappears.",
@@ -14619,7 +14619,7 @@
     {
      "t": "The Earth's gravity pulls charge round the swinging wire.",
      "ok": false,
-     "why": "Gravity pulls on the wire, but it doesn't drive charge round the circuit or reverse with each swing. The moving wire cuts the Earth's magnetic field lines."
+     "why": "The wire has weight, but that doesn't drive charge round the circuit or reverse with each swing. The moving wire cuts the Earth's magnetic field lines."
     },
     {
      "t": "The wire's own field interacts with the Earth's field.",
@@ -17669,7 +17669,7 @@
     "more turns": "That changes the dynamo. Without changing it, the cyclist must ride faster.",
     "add a battery": "That adds a battery rather than a bigger induced voltage. Ride faster.",
     "use a battery": "That adds a battery rather than a bigger induced voltage. Ride faster.",
-    "brake": "Braking slows the wheel, so the voltage gets smaller. Ride faster.",
+    "brake": "Braking slows the wheel, so the voltage decreases. Ride faster.",
     "slow down": "Slower means a smaller voltage and a dimmer lamp. Ride faster.",
     "ride slower": "Slower means a smaller voltage and a dimmer lamp. Ride faster.",
     "pedal more": "Pedalling more doesn't say how fast. Say ride faster.",
@@ -17885,7 +17885,7 @@
     "Turning the coil faster makes its sides cut field lines faster.",
     "So the peak voltage stays the same.",
     "Each side also moves up and down through the field more often.",
-    "So the frequency of the output gets higher."
+    "So the frequency of the output increases."
    ],
    "wrong": 1,
    "fix": {
@@ -20514,17 +20514,17 @@
     "q": "What happens to the proton's speed while it is in the field?",
     "options": [
      {
-      "t": "It stays the same",
+      "t": "It's the same",
       "ok": true,
       "why": ""
      },
      {
-      "t": "It gets larger",
+      "t": "It increases",
       "ok": false,
       "why": "The force is at right angles to the motion, so it can't push the proton forwards. It changes the direction, not the speed."
      },
      {
-      "t": "It gets smaller",
+      "t": "It decreases",
       "ok": false,
       "why": "The force is at right angles to the motion, so it can't hold the proton back. It changes the direction, not the speed."
      }
@@ -20537,31 +20537,31 @@
       "t": "The force is always at right angles to its motion.",
       "ok": true,
       "why": "",
-      "sup": "It stays the same"
+      "sup": "It's the same"
      },
      {
       "t": "The force pushes it along its direction of motion.",
       "ok": false,
       "why": "The force is at right angles to the motion, not along it.",
-      "sup": "It gets larger"
+      "sup": "It increases"
      },
      {
       "t": "The field gets stronger as it moves further in.",
       "ok": false,
       "why": "The field is uniform: it is the same strength everywhere in the region.",
-      "sup": "It gets larger"
+      "sup": "It increases"
      },
      {
       "t": "The force acts against its motion, like friction.",
       "ok": false,
       "why": "The force is at right angles to the motion, not against it.",
-      "sup": "It gets smaller"
+      "sup": "It decreases"
      },
      {
       "t": "The force is too small to change its speed.",
       "ok": false,
       "why": "The force can be large: it bends the path. It can't change the speed because it is always at right angles to the motion.",
-      "sup": "It stays the same"
+      "sup": "It's the same"
      }
     ]
    },
@@ -21513,7 +21513,7 @@
       {
        "t": "It decreases",
        "ok": false,
-       "why": "The secondary coil has more turns than the primary, so the voltage goes up by the turns ratio, 800 ÷ 200 = 4."
+       "why": "The secondary coil has more turns than the primary, so the voltage increases by the turns ratio, 800 ÷ 200 = 4."
       }
      ]
     },
@@ -21523,12 +21523,12 @@
       {
        "t": "It increases",
        "ok": false,
-       "why": "Power in equals power out (Vp × Ip = Vs × Is), so if the voltage goes up the current must go down."
+       "why": "Power in equals power out (Vp × Ip = Vs × Is), so if the voltage increases the current must decrease."
       },
       {
        "t": "It stays the same",
        "ok": false,
-       "why": "The voltage goes up, and power in = power out, so the current must go down."
+       "why": "The voltage increases, and power in = power out, so the current must decrease."
       },
       {
        "t": "It decreases",
@@ -21538,7 +21538,7 @@
      ]
     }
    ],
-   "feedback": "More turns on the secondary coil means a higher output voltage (step-up). Power in = power out, so the current goes down by the same factor: here voltage × 4, current ÷ 4.",
+   "feedback": "More turns on the secondary coil means a higher output voltage (step-up). Power in = power out, so the current decreases by the same factor: here voltage × 4, current ÷ 4.",
    "key_terms": [
     "step-up transformer",
     "turns",
@@ -21571,7 +21571,7 @@
       {
        "t": "It increases",
        "ok": false,
-       "why": "The secondary coil has fewer turns than the primary, so the voltage goes down by the turns ratio, 1500 ÷ 300 = 5."
+       "why": "The secondary coil has fewer turns than the primary, so the voltage decreases by the turns ratio, 1500 ÷ 300 = 5."
       },
       {
        "t": "It stays the same",
@@ -21596,17 +21596,17 @@
       {
        "t": "It stays the same",
        "ok": false,
-       "why": "The voltage goes down, and power in = power out, so the current must go up."
+       "why": "The voltage decreases, and power in = power out, so the current must increase."
       },
       {
        "t": "It decreases",
        "ok": false,
-       "why": "Power in equals power out (Vp × Ip = Vs × Is), so if the voltage goes down the current must go up."
+       "why": "Power in equals power out (Vp × Ip = Vs × Is), so if the voltage decreases the current must increase."
       }
      ]
     }
    ],
-   "feedback": "Fewer turns on the secondary coil means a lower output voltage (step-down). Power in = power out, so the current goes up by the same factor: here voltage ÷ 5, current × 5.",
+   "feedback": "Fewer turns on the secondary coil means a lower output voltage (step-down). Power in = power out, so the current increases by the same factor: here voltage ÷ 5, current × 5.",
    "key_terms": [
     "step-down transformer",
     "turns",
@@ -22213,7 +22213,7 @@
      {
       "t": "It stays the same",
       "ok": false,
-      "why": "Power = current × voltage. If the voltage goes up and the power stays the same, the current must go down."
+      "why": "Power = current × voltage. If the voltage increases and the power stays the same, the current must decrease."
      }
     ]
    },
@@ -23167,7 +23167,7 @@
      {
       "t": "A smaller current makes the voltage across the cables larger.",
       "ok": false,
-      "why": "With a smaller current the voltage across the cables gets smaller, not larger (V = I × R). The point is less heating."
+      "why": "With a smaller current the voltage across the cables decreases, not increases (V = I × R). The point is less heating."
      },
      {
       "t": "A smaller current makes the cables carry less power.",
@@ -25068,7 +25068,7 @@
     {
      "t": "{Frac} as large",
      "ok": false,
-     "why": "That is how the voltage changes. Power in = power out, so when the voltage goes down the current goes up by the same factor."
+     "why": "That is how the voltage changes. Power in = power out, so when the voltage decreases the current increases by the same factor."
     },
     {
      "t": "The same size",
@@ -25081,7 +25081,7 @@
      "why": "Vp × Ip = Vs × Is: the current changes by the same factor as the voltage, {n}, not by {n} squared."
     }
    ],
-   "feedback": "Vp × Ip = Vs × Is. The voltage goes down by a factor of {n}, so the current goes up by a factor of {n}.",
+   "feedback": "Vp × Ip = Vs × Is. The voltage decreases by a factor of {n}, so the current increases by a factor of {n}.",
    "key_terms": [
     "input power",
     "output power",
@@ -25134,7 +25134,7 @@
     {
      "t": "{n} times as large",
      "ok": false,
-     "why": "That is how the voltage changes. Power in = power out, so when the voltage goes up the current goes down by the same factor."
+     "why": "That is how the voltage changes. Power in = power out, so when the voltage increases the current decreases by the same factor."
     },
     {
      "t": "The same size",
@@ -25147,7 +25147,7 @@
      "why": "Power in = power out, so a higher voltage means a smaller current, not a larger one."
     }
    ],
-   "feedback": "Vp × Ip = Vs × Is. The voltage goes up by a factor of {n}, so the current goes down by a factor of {n}: it is {frac} of the input current.",
+   "feedback": "Vp × Ip = Vs × Is. The voltage increases by a factor of {n}, so the current decreases by a factor of {n}: it is {frac} of the input current.",
    "key_terms": [
     "input power",
     "output power",

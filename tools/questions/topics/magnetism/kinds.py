@@ -352,7 +352,7 @@ mcq("S48-83", "P6.14", 1,
        why="A wire lying along the field lines has no force on it at all."),
      o("Swapping the poles of the magnet round",
        why="Swapping the poles reverses the field, so it reverses the force, but its size stays the same.")],
-    "The force on the wire gets bigger with a bigger current or a stronger field. Reversing the current or the field reverses the force without changing its size, and a wire lying along the field has no force on it.",
+    "The force on the wire increases with a bigger current or a stronger field. Reversing the current or the field reverses the force without changing its size, and a wire lying along the field has no force on it.",
     ["motor effect", "current", "force"])
 K(None, ["S48-19", "S48-21", "S48-22", "S48-62"])
 
@@ -417,7 +417,7 @@ mcq("S48-87", "P6.14", 1,
     [o("It disappears", True),
      o("It stays the same", why="The force comes from the current's own magnetic field interacting with the magnet's field. With no current, there is no force."),
      o("It reverses", why="Reversing the current would reverse the force. Switching it off leaves no current, so there is no force."),
-     o("It gets bigger", why="The force gets bigger with a bigger current. With no current at all, there is no force.")],
+     o("It increases", why="The force increases with a bigger current. With no current at all, there is no force.")],
     "The force on the wire comes from the interaction between the field of the current and the field of the magnet. With no current, there is no field around the wire, so the force disappears.",
     ["motor effect", "current", "force"])
 K(None, [])

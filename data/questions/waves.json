@@ -6754,7 +6754,7 @@
      {
       "t": "v = f × λ, so a slower wave has a longer λ.",
       "ok": false,
-      "why": "In v = f × λ, if v gets smaller and f stays the same, λ must get smaller too: a slower wave with the same f has a shorter λ.",
+      "why": "In v = f × λ, if v decreases and f stays the same, λ must decrease too: a slower wave with the same f has a shorter λ.",
       "sup": "It increases"
      }
     ]
@@ -8963,7 +8963,7 @@
       "sup": "Wave Q"
      },
      {
-      "t": "Frequency goes up with the time period, as both measure the wave.",
+      "t": "Frequency increases with the time period, as both measure the wave.",
       "ok": false,
       "why": "They change in opposite ways: f = 1 ÷ T, so a longer time period means a lower frequency.",
       "sup": "Wave Q"
@@ -10690,7 +10690,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "v = f × λ: v gets bigger while f is unchanged.",
+      "t": "v = f × λ: v increases while f is unchanged.",
       "ok": true,
       "why": "",
       "sup": "It increases"
@@ -10704,13 +10704,13 @@
      {
       "t": "Water is denser, so the waves are squashed together.",
       "ok": false,
-      "why": "Sound travels faster in water than in air. With f fixed, v = f × λ means λ gets bigger.",
+      "why": "Sound travels faster in water than in air. With f fixed, v = f × λ means λ increases.",
       "sup": "It decreases"
      },
      {
       "t": "v = f × λ, so a faster wave has a shorter λ.",
       "ok": false,
-      "why": "In v = f × λ, if v gets bigger and f stays the same, λ must get bigger too: a faster wave with the same f has a longer λ.",
+      "why": "In v = f × λ, if v increases and f stays the same, λ must increase too: a faster wave with the same f has a longer λ.",
       "sup": "It decreases"
      }
     ]
@@ -10956,7 +10956,7 @@
      {
       "t": "f = 5.0 × 10⁻¹⁵ Hz",
       "ok": false,
-      "why": "Dividing by 10⁻⁷ is the same as multiplying by 10⁷, so the power goes up. 3.0 ÷ 6.0 is 0.5, and 0.5 × 10¹⁵ is 5.0 × 10¹⁴."
+      "why": "Dividing by 10⁻⁷ is the same as multiplying by 10⁷, so the power increases. 3.0 ÷ 6.0 is 0.5, and 0.5 × 10¹⁵ is 5.0 × 10¹⁴."
      },
      {
       "t": "f = 2.0 × 10¹⁴ Hz",
@@ -11724,7 +11724,7 @@
    "stem": "A buzzer on a string is swung round in a horizontal circle at a steady speed. A student stands a few metres outside the circle, level with it. What does she hear as the buzzer goes round once?",
    "options": [
     {
-     "t": "The pitch goes up and then down once in each turn.",
+     "t": "The pitch increases and then decreases once in each turn.",
      "ok": true,
      "why": ""
     },
@@ -11741,7 +11741,7 @@
     {
      "t": "The pitch rises steadily for as long as the buzzer keeps turning.",
      "ok": false,
-     "why": "The buzzer moves towards her for half of each turn and away for the other half, so the pitch goes up and then down."
+     "why": "The buzzer moves towards her for half of each turn and away for the other half, so the pitch increases and then decreases."
     }
    ],
    "feedback": "For part of each turn the buzzer moves towards her (higher frequency), and for part it moves away (lower frequency). Being closer makes it louder, not higher.",
@@ -16007,7 +16007,7 @@
      "why": "True, but it is the same for both, so it isn't a difference."
     }
    ],
-   "feedback": "From microwaves to x-rays, the wavelength gets shorter and the frequency gets higher. A comparison should say which one is shorter or higher.",
+   "feedback": "From microwaves to x-rays, the wavelength gets shorter and the frequency increases. A comparison should say which one is shorter or higher.",
    "key_terms": [
     "wavelength",
     "frequency",
@@ -26476,7 +26476,7 @@
     {
      "t": "The light meets the side along the normal, so it passes straight out.",
      "ok": false,
-     "why": "It would have to hit the side head-on for that. At a sharp bend the angle of incidence gets smaller, and once it is below the critical angle some light refracts out."
+     "why": "It would have to hit the side head-on for that. At a sharp bend the angle of incidence decreases, and once it is below the critical angle some light refracts out."
     },
     {
      "t": "The glass at the bend has a lower refractive index, so light escapes.",
@@ -28388,24 +28388,24 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "A smaller refractive index gives a bigger critical angle: as n gets smaller, 1 ÷ n gets bigger.",
+      "t": "A smaller refractive index gives a bigger critical angle: as n decreases, 1 ÷ n increases.",
       "ok": true,
       "why": ""
      },
      {
       "t": "A smaller refractive index gives a bigger critical angle: light is slower in a material with a smaller n.",
       "ok": false,
-      "why": "Light travels faster in a material with a smaller n. The critical angle is bigger because 1 ÷ n gets bigger as n gets smaller."
+      "why": "Light travels faster in a material with a smaller n. The critical angle is bigger because 1 ÷ n increases as n decreases."
      },
      {
       "t": "A smaller refractive index gives a bigger critical angle: a smaller n means light bends more.",
       "ok": false,
-      "why": "A smaller n means light bends less. The critical angle is bigger because 1 ÷ n gets bigger as n gets smaller."
+      "why": "A smaller n means light bends less. The critical angle is bigger because 1 ÷ n increases as n decreases."
      },
      {
       "t": "A smaller refractive index gives a bigger critical angle: it is measured from the surface.",
       "ok": false,
-      "why": "The critical angle is measured from the normal. It is bigger because 1 ÷ n gets bigger as n gets smaller."
+      "why": "The critical angle is measured from the normal. It is bigger because 1 ÷ n increases as n decreases."
      }
     ]
    },
@@ -33028,7 +33028,7 @@
       "sup": "It doubles"
      },
      {
-      "t": "The speed of sound goes up over a longer distance.",
+      "t": "The speed of sound increases over a longer distance.",
       "ok": false,
       "why": "The speed of sound is set by the air, not by the distance. Twice as far at the same speed takes twice as long.",
       "sup": "It stays the same"
@@ -38784,12 +38784,12 @@
     "q": "What happens to the trace?",
     "options": [
      {
-      "t": "The amplitude gets smaller, and the time period stays the same",
+      "t": "The amplitude decreases, and the time period stays the same",
       "ok": true,
       "why": ""
      },
      {
-      "t": "The amplitude gets smaller, and the time period gets longer",
+      "t": "The amplitude decreases, and the time period gets longer",
       "ok": false,
       "why": "A smaller amplitude is right: the sound is quieter further away. But the note is the same, so the frequency and the time period don't change."
      },
@@ -38812,18 +38812,18 @@
       "t": "It is quieter there, but the loudspeaker still vibrates just as often.",
       "ok": true,
       "why": "",
-      "sup": "The amplitude gets smaller, and the time period stays the same"
+      "sup": "The amplitude decreases, and the time period stays the same"
      },
      {
       "t": "The sound loses energy as it travels, so its frequency falls.",
       "ok": false,
       "why": "Frequency is set by the source and doesn't change as the sound travels. Losing energy makes the sound quieter: a smaller amplitude.",
-      "sup": "The amplitude gets smaller, and the time period gets longer"
+      "sup": "The amplitude decreases, and the time period gets longer"
      },
      {
       "t": "The sound has further to travel, so each wave takes longer to arrive.",
       "ok": false,
-      "why": "Every wave takes the same extra time to arrive, so they are still the same time apart. The time period doesn't change; the amplitude gets smaller.",
+      "why": "Every wave takes the same extra time to arrive, so they are still the same time apart. The time period doesn't change; the amplitude decreases.",
       "sup": "The amplitude stays the same, and the time period gets longer"
      },
      {

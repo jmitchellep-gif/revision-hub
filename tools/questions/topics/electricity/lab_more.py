@@ -20,7 +20,7 @@ v = []
 for dV, dI in [("3.0", "0.25"), ("2.0", "0.40"), ("1.5", "0.050"), ("4.0", "0.20"), ("6.0", "0.12"), ("2.4", "0.20")]:
     R = float(dV) / float(dI)
     v.append({"dV": dV, "dI": dI, "dVn": float(dV), "dIn": float(dI), "ans": _g(round(R, 6)), "answer": round(R, 6)})
-numeric("S15-31", "P2.13", 3, "The voltage across a resistor goes up by {dV} V. The current through it goes up by {dI} A. Its resistance stays the same. What is its resistance?", "Ω", v,
+numeric("S15-31", "P2.13", 3, "The voltage across a resistor increases by {dV} V. The current through it increases by {dI} A. Its resistance stays the same. What is its resistance?", "Ω", v,
         "V = I × R\n{dV} = {dI} × R\nR = {dV} ÷ {dI}\nR = {ans} Ω\nThe rises fit V = I × R because R stays the same.",
         ["resistance", "voltage", "current"], wrong_from=["dVn*dIn", "dIn/dVn", "dVn-dIn"])
 
@@ -93,7 +93,7 @@ mcq("S72-47", "P2.27", 2, "A tanker lorry is connected to the ground by a metal 
 cols("S72-48", "P2.27", 2, "In a flour mill, fine flour dust is blown along a plastic pipe. Choose one answer in each column.",
      [("What charges the dust", [o("Friction", True),
                                 o("Magnetism", why="Magnetism plays no part. Charge builds up when two materials rub together.", cause="knowledge"),
-                                o("Gravity", why="Gravity pulls the dust down, but it doesn't move charge. Rubbing on the pipe does.", cause="knowledge")]),
+                                o("Gravity", why="The dust's weight acts down, but it doesn't move charge. Rubbing on the pipe does.", cause="knowledge")]),
       ("A safer pipe", [o("Earthed metal", True),
                         o("Unearthed metal", why="Charge still builds up on a metal pipe if it has no path to the ground. It must be earthed.", cause="application"),
                         o("Thicker plastic", why="Thicker plastic still insulates, so charge still builds up on it.", cause="application")])],

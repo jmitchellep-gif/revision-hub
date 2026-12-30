@@ -80,10 +80,10 @@ sp("S53-61", "P7.8", 2, "A student completes [[238|92|X]] → [[A|Z|Y]] + [[4|2|
     o("Z = 91", why="The alpha particle carries away 2 protons, not 1, so 92 − 2 = 90.")],
    "92 − 2 = 90. Alpha decay lowers the atomic number by 2.", ["atomic number", "alpha"])
 sp("S53-62", "P7.7", 2, "A student describes beta decay of [[14|6|X]].",
-   ["A neutron changes into a proton and an electron.", "The electron leaves as a beta particle.", "The atomic number goes down by 1, to 5.", "The mass number stays at 14."], 2,
-   [o("The atomic number goes up by 1, to 7.", True), o("The atomic number stays the same, at 6.", why="A proton is gained, so it goes up."),
-    o("The atomic number goes up by 2, to 8.", why="One neutron becomes one proton."), o("The atomic number goes down by 2, to 4.", why="That's alpha decay.")],
-   "Beta decay: a neutron becomes a proton, so the atomic number goes up by 1.", ["beta decay", "atomic number"])
+   ["A neutron changes into a proton and an electron.", "The electron leaves as a beta particle.", "The atomic number decreases by 1, to 5.", "The mass number stays at 14."], 2,
+   [o("The atomic number increases by 1, to 7.", True), o("The atomic number stays the same, at 6.", why="A proton is gained, so it goes up."),
+    o("The atomic number increases by 2, to 8.", why="One neutron becomes one proton."), o("The atomic number decreases by 2, to 4.", why="That's alpha decay.")],
+   "Beta decay: a neutron becomes a proton, so the atomic number increases by 1.", ["beta decay", "atomic number"])
 sp("S53-63", "P7.8", 2, "A student works out the mass number A and the atomic number Z of particle P in [[60|27|X]] → [[60|28|Y]] + [[A|Z|P]].",
    ["Mass numbers: 60 = 60 + A", "A = 0", "Atomic numbers: 27 + Z = 28", "Z = 28 − 27", "= +1"], 2,
    [o("Atomic numbers: 27 = 28 + Z", True),

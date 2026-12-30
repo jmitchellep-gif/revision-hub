@@ -402,7 +402,7 @@ twotier("S63-31", "P8.6", 3, "Two satellites orbit the Earth. Satellite Y's orbi
         [o("Y travels 4 times as far but takes 8 times as long.", True, sup="Half of X's"),
          o("A larger orbital radius always means a greater orbital speed.", why="Speed depends on the time period too: Y's orbit takes 8 times as long.", sup="4 times X's"),
          o("Only the time period matters, and Y's is 8 times as long.", why="Speed depends on the distance round the orbit too: Y goes 4 times as far, so it is only half as fast, not one-eighth.", sup="One-eighth of X's"),
-         o("Speed goes up with radius and with time period, so multiply 4 by 8.", why="v = 2πr ÷ T: T is on the bottom, so a longer time period makes v smaller.", sup="32 times X's")],
+         o("Speed increases with radius and with time period, so multiply 4 by 8.", why="v = 2πr ÷ T: T is on the bottom, so a longer time period makes v smaller.", sup="32 times X's")],
         "v = 2πr ÷ T. Radius × 4 makes v 4 times bigger; time period × 8 makes it 8 times smaller.\nOverall 4 ÷ 8 = ½: satellites further out move more slowly.",
         ["orbital speed", "orbital radius", "time period"], not_with=["S63-13"])
 

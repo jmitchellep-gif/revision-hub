@@ -83,7 +83,7 @@ mcq("S2-33", "P1.5", 1, "A student times a toy car between a start line and a fi
 mcq("S2-34", "P1.5", 3, "A student times a toy car with a stopwatch. Why is her time more accurate over 5 m than over 0.5 m?",
     [o("Her reaction time is a smaller part of the total", True),
      o("The car speeds up, so it is easier to see", why="The car's motion doesn't change her reaction time. Over a longer time, the same delay matters less.", cause="application"),
-     o("Her reaction time is shorter over long distances", why="Her reaction time stays about the same. It is the total time that gets bigger.", cause="knowledge"),
+     o("Her reaction time is shorter over long distances", why="Her reaction time stays about the same. It is the total time that increases.", cause="knowledge"),
      o("A tape measure is more accurate than a ruler", why="The question is about the timing. The stopwatch error comes from her reaction time.", cause="application")],
     "Her reaction time adds about the same error each run. Over a longer distance the total time is bigger, so that error is a smaller fraction of it.",
     ["reaction time", "accuracy", "stopwatch"], not_with=["S2-22"])
@@ -174,10 +174,10 @@ mcq("S67-34", "P1.28", 1, "The resultant force on a moving object is zero. What 
 
 mcq("S67-35", "P1.28", 2, "A car moving east slows down. Which way does its change in momentum point?",
     [o("West, against its motion", True),
-     o("East, the way it moves", why="Its momentum east is getting smaller, so the change points the other way: west.", cause="application"),
+     o("East, the way it moves", why="Its momentum east is decreasing, so the change points the other way: west.", cause="application"),
      o("Down, towards the road", why="The car slows along the road, so its momentum changes along the road, not downwards.", cause="application"),
      o("It has no direction", why="Momentum is a vector, so a change in momentum has a direction too.", cause="knowledge")],
-    "Momentum is a vector. The car's momentum east is getting smaller, so the change in momentum points west. The resultant force on it points west too.",
+    "Momentum is a vector. The car's momentum east is decreasing, so the change in momentum points west. The resultant force on it points west too.",
     ["momentum", "vector", "resultant force"])
 
 # ---------------- S8 Force, mass and acceleration ----------------
@@ -355,7 +355,7 @@ mcq("S1-42", "P1.13", 3, "A car is moving forwards and slowing down. Which way d
      o("Forwards, the way the car is moving", why="Forwards acceleration would make the car go faster. It is slowing down, so the acceleration acts backwards.", cause="application"),
      o("It has no direction, because it is negative", why="Acceleration is a vector, so it always has a direction. Negative here means backwards.", cause="knowledge"),
      o("Upwards, away from the road", why="The change in velocity is along the road. Slowing down means the acceleration acts backwards.", cause="application")],
-    "Acceleration is a vector. A car slowing down while moving forwards has its velocity getting smaller, so its acceleration acts backwards, opposite to its velocity.",
+    "Acceleration is a vector. A car slowing down while moving forwards has its velocity decreasing, so its acceleration acts backwards, opposite to its velocity.",
     ["acceleration", "vector", "velocity"])
 
 

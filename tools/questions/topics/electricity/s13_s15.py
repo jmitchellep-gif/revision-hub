@@ -605,13 +605,13 @@ multi("S14-21", "P2.21", 2, "Which of these transfer 60 J of energy? Choose all 
 # ---------------- P2.10 ----------------
 twotier("S15-01", "P2.10", 1, "A circuit has a battery and a resistor in series. The resistor is replaced with one of smaller resistance. The battery is not changed.",
         "What happens to the current?",
-        [o("It increases", True), o("It decreases", why="A smaller resistance lets more charge through each second, so the current goes up."),
+        [o("It increases", True), o("It decreases", why="A smaller resistance lets more charge through each second, so the current increases."),
          o("It stays the same", why="The current depends on the resistance. With less resistance, the same voltage drives a bigger current.")],
         "Why?",
         [o("The same voltage drives more charge each second through a smaller resistance.", True, sup="It increases"),
          o("A smaller resistance uses up less of the current, so more is left.", why="Current is never used up. It is bigger because the whole circuit has less resistance.", sup="It increases"),
          o("The current is the same everywhere in a series circuit, so it can't change.", why="It is the same at every point, but its size depends on the total resistance. Less resistance, bigger current everywhere.", sup="It stays the same"),
-         o("Current is directly proportional to resistance, so it gets smaller.", why="At a fixed voltage, current is inversely proportional to resistance: less resistance, more current.", sup="It decreases")],
+         o("Current is directly proportional to resistance, so it decreases.", why="At a fixed voltage, current is inversely proportional to resistance: less resistance, more current.", sup="It decreases")],
         "For the same voltage, less resistance means more current. More resistance means less current.",
         ["resistance", "current"])
 
@@ -619,7 +619,7 @@ mcq("S15-02", "P2.10", 2, "A fixed resistor is connected to a constant-voltage s
     [o("The total resistance is higher, so the current is smaller.", True),
      o("The electrons have further to go, so they take longer to arrive.", why="Examiners reject this. The charge is already all round the circuit; the higher resistance makes the current smaller."),
      o("The longer leads use up more of the current before the resistor.", why="Current is never used up. The higher resistance makes the current smaller everywhere in the circuit."),
-     o("The resistor's own resistance has gone up.", why="The resistor hasn't changed. The longer leads add resistance, so the total resistance is higher.")],
+     o("The resistor's own resistance has increased.", why="The resistor hasn't changed. The longer leads add resistance, so the total resistance is higher.")],
     "At a constant supply voltage, increasing the total resistance reduces the current everywhere in the series circuit.",
     ["resistance", "current"])
 
@@ -658,10 +658,10 @@ multi("S15-05", "P2.10", 2, "A cell and a resistor are connected in series. Whic
       [o("Replace the resistor with one of lower resistance", True),
        o("Replace the cell with one of higher voltage", True),
        o("Put another identical cell in series, facing the same way", True),
-       o("Add a second resistor in series with the first", why="Resistors in series add up, so the total resistance goes up and the current goes down."),
+       o("Add a second resistor in series with the first", why="Resistors in series add up, so the total resistance increases and the current decreases."),
        o("Swap the positions of the cell and the resistor", why="The voltage and the total resistance are unchanged, so the current is the same."),
        o("Turn the cell round so it faces the other way", why="The current flows the other way round the circuit, but its size is the same.")],
-      "Current goes up if the voltage goes up or the total resistance goes down. Adding resistors in series increases the resistance.",
+      "Current increases if the voltage increases or the total resistance decreases. Adding resistors in series increases the resistance.",
       ["resistance", "current", "voltage"])
 
 mcq("S15-06", "P2.10", 2, "A student puts the same voltage across four components in turn and measures the current. P: 0.20 A. Q: 0.50 A. R: 0.05 A. S: 1.20 A. Which component has the highest resistance?",
@@ -684,7 +684,7 @@ spot("S15-07", "P2.10", 2, "A circuit has a battery and a lamp in series. A stud
 
 cols("S15-08", "P2.10", 1, "A lamp, a variable resistor and a battery are connected in series. The resistance of the variable resistor is increased. Choose one answer in each column.",
      [("The current", [o("Decreases", True), o("Increases", why="More resistance with the same voltage gives a smaller current."),
-                       o("Stays the same", why="The current depends on the total resistance, which has gone up.")]),
+                       o("Stays the same", why="The current depends on the total resistance, which has increased.")]),
       ("The lamp", [o("Gets dimmer", True), o("Gets brighter", why="A smaller current through the lamp makes it dimmer."),
                     o("Stays as bright", why="The current through the lamp is smaller, so it is dimmer.")])],
      "More resistance, same voltage: smaller current, so the lamp is dimmer.", ["resistance", "current", "variable resistor"], not_with=["S15-07", "S15-63"])

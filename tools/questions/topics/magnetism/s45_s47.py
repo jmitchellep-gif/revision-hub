@@ -111,13 +111,13 @@ twotier("S45-06", "P6.2", 2, "Two grey metal bars, X and Y, look the same. One i
         variants=[{"p": "north"}, {"p": "south"}])
 
 cols("S45-07", "P6.2", 3, "A magnet sits on a top-pan balance with its north pole facing up. A second magnet is clamped just above it, not touching it. How does the balance reading change? Choose one answer in each column.",
-     [("Top magnet's north pole faces down", [o("Lower", why="Two north poles facing each other repel, so the top magnet pushes the bottom one down onto the balance. The reading goes up."),
-         o("No change", why="Magnetic forces act without contact. The top magnet repels the bottom one, pushing it down harder onto the balance, so the reading goes up."),
+     [("Top magnet's north pole faces down", [o("Lower", why="Two north poles facing each other repel, so the top magnet pushes the bottom one down onto the balance. The reading increases."),
+         o("No change", why="Magnetic forces act without contact. The top magnet repels the bottom one, pushing it down harder onto the balance, so the reading increases."),
          o("Higher", True)]),
       ("Top magnet's south pole faces down", [o("Lower", True),
-         o("No change", why="Magnetic forces act without contact. The top magnet attracts the bottom one upwards, so it presses on the balance less and the reading goes down."),
-         o("Higher", why="A south pole above a north pole attracts it, pulling the bottom magnet upwards. Less force acts on the balance, so the reading goes down.")])],
-     "Magnetic forces act at a distance. Like poles repel, so the top magnet pushes the bottom one down and the reading goes up. Unlike poles attract, so it pulls the bottom one up and the reading goes down.",
+         o("No change", why="Magnetic forces act without contact. The top magnet attracts the bottom one upwards, so it presses on the balance less and the reading decreases."),
+         o("Higher", why="A south pole above a north pole attracts it, pulling the bottom magnet upwards. Less force acts on the balance, so the reading decreases.")])],
+     "Magnetic forces act at a distance. Like poles repel, so the top magnet pushes the bottom one down and the reading increases. Unlike poles attract, so it pulls the bottom one up and the reading decreases.",
      ["like poles", "unlike poles", "non-contact force"], scale=True)
 
 mcq("S45-08", "P6.2", 1, "Two trolleys each carry a bar magnet. The {p} poles of the magnets face each other. The trolleys are held close together on a flat bench and then let go. What happens?",
@@ -1087,7 +1087,7 @@ WIRE_STEM = "The graph shows the magnetic field measured at different distances 
 mcq("S47-09", "P6.8", 3, WIRE_STEM + " Which statement describes the pattern?",
     [o("Doubling the distance halves the field.", True),
      o("Adding 1 cm to the distance halves the field.", why="That works from 1 cm to 2 cm, but from 2 cm to 3 cm the field falls from 60 µT to 40 µT, not to 30 µT. The field halves each time the distance doubles."),
-     o("Adding 1 cm to the distance lowers the field by 60 µT.", why="Only the first centimetre gives a 60 µT drop. From 2 cm to 3 cm the field falls by 20 µT, and the drops keep getting smaller. Each doubling of the distance halves the field."),
+     o("Adding 1 cm to the distance lowers the field by 60 µT.", why="Only the first centimetre gives a 60 µT drop. From 2 cm to 3 cm the field falls by 20 µT, and the drops keep decreasing. Each doubling of the distance halves the field."),
      o("Doubling the distance lowers the field by 60 µT.", why="That works from 1 cm to 2 cm (120 µT to 60 µT), but from 2 cm to 4 cm the field falls only 30 µT. Each doubling halves the field."),
     ],
     "The field gets weaker with distance from the wire. Readings such as 120 µT at 1 cm, 60 µT at 2 cm and 30 µT at 4 cm show that doubling the distance halves the field.",

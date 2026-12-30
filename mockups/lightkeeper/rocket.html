@@ -349,7 +349,7 @@ let TM=[];
 /* the flight (flight.js): any amount of fuel. Short of escape it ends on its own card and comes back here with the fuel put back;
    an escape goes on to the Pale Blue Dot and on board */
 function launch(){if(!window.LK_FLIGHT){lookBack();return}LK_FLIGHT.run({stars:Math.min(NEED,D.lit),onDone:k=>{if(k!=="escape"){draw();$("#launch").focus();return}
- const q=$("#seq");q.querySelectorAll("img").forEach(i=>i.remove());const i=new Image();i.src="img/rocket/l7-to-the-galaxy.jpg";i.alt="";i.className="on";q.insertBefore(i,q.firstChild);q.classList.add("open");$("#fin").classList.remove("on");lookBack()}})}
+ const q=$("#seq");q.querySelectorAll("img").forEach(i=>i.remove());/* no still here: the old one was a placeholder drawing; the Pale Blue Dot follows on the dark */q.classList.add("open");$("#fin").classList.remove("on");lookBack()}})}
 /* the launch ends on its quote card, Sagan's Pale Blue Dot, which plays his reading over the photo (John, 25 Dec); then on board.
    Skip leaves the pictures but still gives the card. ?watch=1 (from the Collection) plays it again and goes back there, changing nothing */
 const WATCH=/[?&]watch=1/.test(location.search);

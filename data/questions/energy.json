@@ -2256,7 +2256,7 @@
       "why": "The pendulum's stores do run down, but the energy goes to the thermal store of the surroundings. Energy can't be destroyed, so the total stays the same."
      },
      {
-      "t": "It gets larger",
+      "t": "It increases",
       "ok": false,
       "why": "Energy can't be created. The thermal energy of the surroundings came from the pendulum's stores, so the total stays the same."
      }
@@ -2287,7 +2287,7 @@
       "t": "Friction makes new thermal energy, which adds to the energy it started with.",
       "ok": false,
       "why": "Friction doesn't make new energy. The thermal energy comes from the pendulum's stores, so the total stays the same.",
-      "sup": "It gets larger"
+      "sup": "It increases"
      }
     ]
    },
@@ -2327,7 +2327,7 @@
      "why": "The ball's elastic store fills as it squashes, but empties again as it springs back. The energy that doesn't come back is in thermal stores."
     },
     {
-     "t": "It has been used up by the force due to gravity pulling the ball down.",
+     "t": "It has been used up by the ball's weight pulling it down.",
      "ok": false,
      "why": "Gravity transfers energy between the gravitational and kinetic stores. It doesn't use energy up."
     }
@@ -4806,7 +4806,7 @@
     {
      "t": "Supplying more energy to it each second",
      "ok": false,
-     "why": "More energy in doesn't change the fraction that is useful. Efficiency goes up only if less of each joule is wasted."
+     "why": "More energy in doesn't change the fraction that is useful. Efficiency increases only if less of each joule is wasted."
     },
     {
      "t": "Running it for a longer time",
@@ -4816,7 +4816,7 @@
     {
      "t": "Covering it to keep its heat in",
      "ok": false,
-     "why": "Trapping the heat doesn't make that energy useful: it still isn't moving the load. Efficiency goes up only if less energy is wasted."
+     "why": "Trapping the heat doesn't make that energy useful: it still isn't moving the load. Efficiency increases only if less energy is wasted."
     }
    ],
    "feedback": "Efficiency rises when a smaller fraction of the energy supplied is wasted. Oil reduces friction (less heating); tight parts don't rattle (less energy wasted by sound and heating).",
@@ -6208,7 +6208,7 @@
    "stem": "The graph shows the temperature of hot water in a mug as it cools in a room at 20 °C. How does the rate of cooling change, and why?",
    "options": [
     {
-     "t": "It slows down, as the temperature difference with the room gets smaller.",
+     "t": "It slows down, as the temperature difference with the room decreases.",
      "ok": true,
      "why": ""
     },
@@ -6218,7 +6218,7 @@
      "why": "Cooling does slow, but the rate depends on the temperature difference between the water and the room, not on how much energy is left."
     },
     {
-     "t": "It speeds up, as the temperature difference with the room gets smaller.",
+     "t": "It speeds up, as the temperature difference with the room decreases.",
      "ok": false,
      "why": "The curve gets less steep, so cooling slows down. A smaller temperature difference means slower transfer."
     },
@@ -6666,14 +6666,14 @@
     "convection"
    ],
    "reject_why": {
-    "increases": "Heated air expands, so the same mass takes up more space: its density goes down.",
-    "it increases": "Heated air expands, so the same mass takes up more space: its density goes down.",
+    "increases": "Heated air expands, so the same mass takes up more space: its density decreases.",
+    "it increases": "Heated air expands, so the same mass takes up more space: its density decreases.",
     "more dense": "Heated air expands, so it becomes less dense, not more.",
     "denser": "Heated air expands, so it becomes less dense, not denser.",
     "it gets denser": "Heated air expands, so it becomes less dense, not denser.",
-    "higher": "Heated air expands, so its density gets lower, not higher.",
-    "stays the same": "Heated air expands, so the same mass takes up more space: its density goes down.",
-    "the same": "Heated air expands, so the same mass takes up more space: its density goes down.",
+    "higher": "Heated air expands, so its density decreases, not increases.",
+    "stays the same": "Heated air expands, so the same mass takes up more space: its density decreases.",
+    "the same": "Heated air expands, so the same mass takes up more space: its density decreases.",
     "particles become less dense": "The particles themselves don't change. The air becomes less dense because its particles move further apart.",
     "the particles become less dense": "The particles themselves don't change. The air becomes less dense because its particles move further apart.",
     "particles get less dense": "The particles themselves don't change. The air becomes less dense because its particles move further apart.",
@@ -12998,16 +12998,16 @@
     "friction"
    ],
    "reject_why": {
-    "kinetic and thermal": "Only one of their stores increases. The bike's kinetic store goes down; the thermal store of the brakes and wheels goes up.",
-    "thermal and kinetic": "Only one of their stores increases. The bike's kinetic store goes down; the thermal store of the brakes and wheels goes up.",
-    "kinetic and heat": "Only one of their stores increases. The bike's kinetic store goes down; the thermal store of the brakes and wheels goes up.",
+    "kinetic and thermal": "Only one of their stores increases. The bike's kinetic store decreases; the thermal store of the brakes and wheels increases.",
+    "thermal and kinetic": "Only one of their stores increases. The bike's kinetic store decreases; the thermal store of the brakes and wheels increases.",
+    "kinetic and heat": "Only one of their stores increases. The bike's kinetic store decreases; the thermal store of the brakes and wheels increases.",
     "thermal store of the surroundings": "The question asks about the brakes and wheels. Their thermal store increases first; some energy later spreads to the surroundings.",
     "thermal store of the air": "The question asks about the brakes and wheels. Their thermal store increases first; some energy later spreads to the air.",
     "thermal energy of the air": "The question asks about the brakes and wheels. Their thermal store increases first; some energy later spreads to the air.",
     "thermal energy of the surroundings": "The question asks about the brakes and wheels. Their thermal store increases first; some energy later spreads to the surroundings.",
-    "kinetic": "The bike's kinetic store goes down as it stops. That energy goes into the thermal stores of the brakes and wheels.",
-    "kinetic store": "The bike's kinetic store goes down as it stops. That energy goes into the thermal stores of the brakes and wheels.",
-    "kinetic energy": "The bike's kinetic store goes down as it stops. That energy goes into the thermal stores of the brakes and wheels.",
+    "kinetic": "The bike's kinetic store decreases as it stops. That energy goes into the thermal stores of the brakes and wheels.",
+    "kinetic store": "The bike's kinetic store decreases as it stops. That energy goes into the thermal stores of the brakes and wheels.",
+    "kinetic energy": "The bike's kinetic store decreases as it stops. That energy goes into the thermal stores of the brakes and wheels.",
     "chemical": "Braking doesn't fill a chemical store. The brakes and wheels get warmer: their thermal store increases.",
     "chemical store": "Braking doesn't fill a chemical store. The brakes and wheels get warmer: their thermal store increases.",
     "chemical energy": "Braking doesn't fill a chemical store. The brakes and wheels get warmer: their thermal store increases.",
@@ -14607,7 +14607,7 @@
      {
       "t": "A steady speed means that none of the car's energy stores change.",
       "ok": false,
-      "why": "A steady speed keeps the kinetic store the same, but the fuel's chemical store goes down. The gravitational store stays the same because the height doesn't change.",
+      "why": "A steady speed keeps the kinetic store the same, but the fuel's chemical store decreases. The gravitational store stays the same because the height doesn't change.",
       "sup": "It stays the same"
      },
      {
@@ -14952,9 +14952,9 @@
       "sup": "Book P"
      },
      {
-      "t": "Book P is further from the Earth, so gravity pulls on it more strongly.",
+      "t": "Book P is further from the Earth, so its weight is bigger.",
       "ok": false,
-      "why": "Gravity is the same on the shelf as on the table: g is about 10 N/kg for both. P gained more because it was lifted higher.",
+      "why": "The books have the same weight on the shelf as on the table: g is about 10 N/kg for both. P gained more because it was lifted higher.",
       "sup": "Book P"
      },
      {
@@ -14964,9 +14964,9 @@
       "sup": "Both the same"
      },
      {
-      "t": "Book Q is nearer the ground, so gravity pulls on it harder.",
+      "t": "Book Q is nearer the ground, so its weight is bigger.",
       "ok": false,
-      "why": "Gravity pulls just as hard on both: g is about 10 N/kg near the ground. P gained more because it was lifted higher.",
+      "why": "The books have the same weight at both heights: g is about 10 N/kg near the ground. P gained more because it was lifted higher.",
       "sup": "Book Q"
      }
     ]
@@ -17976,15 +17976,15 @@
       "sup": "The 1.0 kg ball is faster"
      },
      {
-      "t": "Gravity pulls equally hard on both balls, so the speeds are equal.",
+      "t": "Both balls have the same weight, so the speeds are equal.",
       "ok": false,
-      "why": "The speeds are equal, but gravity pulls 10 times harder on the 1.0 kg ball. It also has 10 times the mass to speed up, so each kilogram gains the same KE.",
+      "why": "The speeds are equal, but the 1.0 kg ball's weight is 10 times bigger. It also has 10 times the mass to speed up, so each kilogram gains the same KE.",
       "sup": "Both have the same speed"
      },
      {
       "t": "The 0.10 kg ball is easier to speed up, so it reaches a higher speed.",
       "ok": false,
-      "why": "It is easier to speed up, but gravity pulls on it 10 times less, in the same ratio. Both reach the same speed.",
+      "why": "It is easier to speed up, but its weight is only a tenth as big, in the same ratio. Both reach the same speed.",
       "sup": "The 0.10 kg ball is faster"
      }
     ]
@@ -23233,7 +23233,7 @@
      {
       "t": "Uranium nuclei split, so the fuel's thermal store decreases.",
       "ok": false,
-      "why": "Splitting nuclei makes the fuel hotter, so its thermal store goes up. The store that decreases is the nuclear store."
+      "why": "Splitting nuclei makes the fuel hotter, so its thermal store increases. The store that decreases is the nuclear store."
      },
      {
       "t": "The uranium burns, so the fuel's nuclear store decreases.",

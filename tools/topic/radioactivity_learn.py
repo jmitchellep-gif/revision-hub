@@ -74,7 +74,7 @@ CARDS = {
           steps=["mass number = 226 − 4", " = 222",
                  "atomic number = 88 − 2", " = 86"]),
   wrong="Describing the beta particle, or writing 'a neutron turns into a proton' without giving the changes in the numbers.",
-  right="State both numbers: in beta decay the atomic number goes up by 1 and the mass number stays the same."),
+  right="State both numbers: in beta decay the atomic number increases by 1 and the mass number stays the same."),
 "P7.8": dict(
   key=["In a nuclear equation the mass (nucleon) numbers add up to the same total on both sides.",
        "The atomic (proton) numbers also balance: this balances the charge. For example, in [[14|6|C]] → [[14|7|N]] + [[0|−1|β]], 14 = 14 + 0 and 6 = 7 + (−1).",

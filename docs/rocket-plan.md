@@ -4,6 +4,19 @@
 
 Draft 15 Dec 2026 for John's review. Images made in Gemini (see the image section).
 
+## Update 30 Dec: smoother, slower, with close-ups (John)
+
+John, 30 Dec: the concept is right, but it was "a bit jerky", especially the zooms, and too fast to see anything. He wanted to see the booster catch, hot staging and the ship, with the booster's readout and the ship's readout apart. Built in `mockups/lightkeeper/flight.js`:
+
+- **Shots:** lift-off and steam (real time and a half), the climb (about 9 s), hot staging close up (flight time at twice real speed), the booster heading back (about 10 s), the landing burn and catch close up, then the ship to its ending. The ship's part has a shot for each long burn or coast.
+- **Camera:** one camera that eases between shots along the smoothest zoom-and-pan path (van Wijk and Nuij), taking longer for bigger zooms (up to about 5 s). The playback speed eases too, and slows before a close-up starts. Falls end on the whole arc since staging; orbits keep the whole Earth in view; the escape only ever widens.
+- **Play length:** about 45 s (1 star), 63 s (5), 64 s (9), 68 s (11), 80 s (12), 86 s (13), 96 s (15). Skip still goes to the end.
+- **Booster:** drawn path after separation, then a landing burn (13 engines, then 3) slowing it to a stop with its top between the tower's arms, which swing shut under its grid fins. Ours, not modelled.
+- **Readouts:** the clock and latest event at the top (fainter once a few seconds old); the booster's panel bottom left, the ship's bottom right (on phones, side by side under the clock). Both dials use one scale, 0 to 45,000 km/h; the ship's shows marks for the speeds needed for orbit and escape at its height, with the numbers written underneath. Heights under 1 km show in metres; the booster's is its base.
+- **Stand-ins:** grid fins and a vented ring on the booster, flaps on the ship, a glow as the ship's engines light against the booster. Pictures still to come from ChatGPT.
+- **Words:** "Hot staging: ship engines light", "Max-Q: the air pushes hardest", "Booster landing burn", "Booster caught".
+- Booster speeds at separation are higher than the real Super Heavy's (our masses are guesses), and the 15-star escape still gets the simplified extra push (see above).
+
 ## Update 29 Dec: launch with any fuel (John)
 
 Plan for John: [Rocket launch plan](https://claude.ai/artifact/81JyhWY47bJza2yD9rcJUU). Flight model: `tools/rocket/flight-model.py`.
@@ -193,3 +206,10 @@ Same layout and rules, six new items: 1) a dark-blue solar panel on a short arm 
 4. **Fuelling rule: DROPPED (John, 24 Dec).** Launch needs the 15 parts and 15 lit stars in any topics. Nothing has to be up to date with reviews.
 5. **The window (replaces "the dome"):** there is no dome. The deck's one big observation window exists only on the ship: it is not available on Earth. Its blast shutters stay closed through launch and open in space on the sharp galaxy, which is the student's first view from the window. The old rewards-plan idea "dome opens at 25%" is retired; launch is the big moment.
 6. **Images:** DONE 16 Dec (Gemini), files in rocket/img.
+
+### 30 Dec, later (coordinator's four points)
+- The catch holds: the arms close as the booster stops, then the view stays on it for about 6 s before moving to the ship. The moment of separation in hot staging plays at real speed.
+- Captions show for about 5 s, then clear. "Orbit" and "Escaping Earth" stay, because they stay true.
+- The escape ending no longer shows the old placeholder drawing behind the Sagan card.
+- In whole-Earth views the tower and the caught booster are not drawn (they showed as a white stub).
+- Play lengths now: 1 star 47 s, 9 stars 68, 12 stars 83, 15 stars 99.

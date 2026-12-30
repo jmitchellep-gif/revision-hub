@@ -173,24 +173,24 @@ K(MISC, ["S52-08", "S52-14", "S52-21", "S52-29", "S52-36"])
 order("S53-81", "P7.7", 2,
       "A nucleus decays in three steps: alpha, then beta, then beta. Every nucleus is shown as X. Put the four nuclei in order, from the first to the last.",
       [("[[238|92|X]]", "The nucleus that starts the chain."),
-       ("[[234|90|X]]", "Alpha: the mass number goes down by 4 and the atomic number by 2."),
-       ("[[234|91|X]]", "Beta: the atomic number goes up by 1; the mass number stays the same."),
-       ("[[234|92|X]]", "Beta again: the atomic number goes up by 1 more.")],
+       ("[[234|90|X]]", "Alpha: the mass number decreases by 4 and the atomic number by 2."),
+       ("[[234|91|X]]", "Beta: the atomic number increases by 1; the mass number stays the same."),
+       ("[[234|92|X]]", "Beta again: the atomic number increases by 1 more.")],
       "Alpha takes 4 off the mass number and 2 off the atomic number. Each beta adds 1 to the atomic number. After the two betas the atomic number is back to 92: an isotope of the starting element.",
       ["alpha decay", "beta decay", "decay chain"])
 K(ORDER, ["S53-01", "S53-02", "S53-05", "S53-08", "S53-18"])
 
 twotier("S53-82", "P7.7", 2, "A nucleus of [[90|38|X]] emits a beta particle.",
         "What happens to its atomic number?",
-        [o("It goes up by 1", True),
-         o("It goes down by 1", why="The nucleus gains a proton, so the atomic number goes up."),
+        [o("It increases by 1", True),
+         o("It decreases by 1", why="The nucleus gains a proton, so the atomic number increases."),
          o("It stays the same", why="The beta particle comes from the nucleus, where a neutron becomes a proton. That changes the atomic number.")],
         "Why?",
-        [o("A neutron in the nucleus changes into a proton.", True, sup="It goes up by 1"),
-         o("A proton in the nucleus changes into a neutron.", why="It is the other way round: a neutron becomes a proton and an electron, and the electron leaves.", sup="It goes down by 1"),
-         o("An electron stored in the nucleus is thrown out.", why="There are no electrons stored in the nucleus. The electron is made when a neutron changes into a proton, so the atomic number goes up.", sup="It stays the same"),
+        [o("A neutron in the nucleus changes into a proton.", True, sup="It increases by 1"),
+         o("A proton in the nucleus changes into a neutron.", why="It is the other way round: a neutron becomes a proton and an electron, and the electron leaves.", sup="It decreases by 1"),
+         o("An electron stored in the nucleus is thrown out.", why="There are no electrons stored in the nucleus. The electron is made when a neutron changes into a proton, so the atomic number increases.", sup="It stays the same"),
          o("An electron leaves one of the shells around the nucleus.", why="A beta particle comes from the nucleus, not the shells.", sup="It stays the same")],
-        "In beta decay a neutron changes into a proton and an electron, and the electron leaves as the beta particle. The atomic number goes up by 1 and the mass number stays the same.",
+        "In beta decay a neutron changes into a proton and an electron, and the electron leaves as the beta particle. The atomic number increases by 1 and the mass number stays the same.",
         ["beta decay", "atomic number", "neutron"])
 K(TWO, ["S52-64", "S53-02", "S53-05", "S53-06", "S53-08", "S53-13", "S53-28", "S53-62"])
 
@@ -206,7 +206,7 @@ misc("S53-83", "P7.8", 2, "A student works out the new nucleus when sodium-24 de
         why="Neutron emission changes the mass number too. Beta leaves it alone because an electron is not a nucleon."),
       o("The mass number stays 24, as the nucleus takes in another electron to replace it.",
         why="The nucleus takes nothing in. An electron is not a nucleon, so the mass number stays 24.")],
-     "A beta particle has mass number 0, so the mass number stays 24 and the atomic number goes up by 1: [[24|11|Na]] → [[24|12|Mg]] + [[0|−1|β]].",
+     "A beta particle has mass number 0, so the mass number stays 24 and the atomic number increases by 1: [[24|11|Na]] → [[24|12|Mg]] + [[0|−1|β]].",
      ["beta decay", "mass number", "nuclear equation"])
 K(MISC, ["S52-06", "S52-30", "S52-64", "S53-02", "S53-05", "S53-08", "S53-11", "S53-13", "S53-15", "S53-82"])
 

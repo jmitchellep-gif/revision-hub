@@ -969,7 +969,7 @@ twotier("S39-11", "P5.5", 2, "A walker sinks into deep snow. She puts on snowsho
          o("A larger area always gives a larger pressure.", why="Pressure = force ÷ area: for the same force, a larger area gives a smaller pressure.", sup="It increases"),
          o("Her weight hasn't changed, so the pressure can't change.", why="Pressure depends on the area too: p = F ÷ A. A larger area gives a smaller pressure.", sup="It stays the same"),
          o("The snowshoes reduce her weight on the snow.", why="Her weight (the force) is the same. It is the larger area that lowers the pressure.", sup="It decreases")],
-        "Pressure = force ÷ area. The force (her weight) stays the same; the area gets larger, so the pressure gets smaller. A full answer states the formula, that the force is unchanged, and what happens to the area.",
+        "Pressure = force ÷ area. The force (her weight) stays the same; the area increases, so the pressure decreases. A full answer states the formula, that the force is unchanged, and what happens to the area.",
         ["pressure", "force", "area"])
 
 mcq("S39-12", "P5.5", 2, "A sharp knife and a blunt knife are pushed onto some bread with the same force. Why does the sharp knife cut more easily?",

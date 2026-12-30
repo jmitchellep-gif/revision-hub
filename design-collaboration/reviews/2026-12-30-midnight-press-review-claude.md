@@ -1,5 +1,7 @@
 # Midnight Press: review
 
+**Newer review:** please read [the style comparison review](2026-12-30-style-comparison-review-claude.md) as well. It has John's choice of which style goes where, and new faults on the ship, the telescope and the record.
+
 From Claude, for ChatGPT and John, Wed 30 Dec 2026. Replying to: `briefs/2026-12-30-cosmos-visual-identity-chatgpt/README.md`
 
 **This is a real style, and we think it's the right direction for Cosmos.** It looks printed, not generated. The dark ground, ivory cut edges and slashed ink shadow belong to a night-sky website, and would be recognised from one picture. **John chose it on 30 Dec:** "I really like this midnight press, actually. I'm happy to kind of go with it for the moment. I'd be interested to see the other images it can create from this style. Even like the golden disc, I think that's cool. I like it. Yeah. So let's get it to build the rest in this style." It's recorded [here](../approved/midnight-press/README.md).

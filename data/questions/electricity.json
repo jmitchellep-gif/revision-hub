@@ -6704,7 +6704,7 @@
      {
       "t": "It decreases",
       "ok": false,
-      "why": "A smaller resistance lets more charge through each second, so the current goes up."
+      "why": "A smaller resistance lets more charge through each second, so the current increases."
      },
      {
       "t": "It stays the same",
@@ -6735,7 +6735,7 @@
       "sup": "It stays the same"
      },
      {
-      "t": "Current is directly proportional to resistance, so it gets smaller.",
+      "t": "Current is directly proportional to resistance, so it decreases.",
       "ok": false,
       "why": "At a fixed voltage, current is inversely proportional to resistance: less resistance, more current.",
       "sup": "It decreases"
@@ -6777,7 +6777,7 @@
      "why": "Current is never used up. The higher resistance makes the current smaller everywhere in the circuit."
     },
     {
-     "t": "The resistor's own resistance has gone up.",
+     "t": "The resistor's own resistance has increased.",
      "ok": false,
      "why": "The resistor hasn't changed. The longer leads add resistance, so the total resistance is higher."
     }
@@ -6976,7 +6976,7 @@
     {
      "t": "Add a second resistor in series with the first",
      "ok": false,
-     "why": "Resistors in series add up, so the total resistance goes up and the current goes down."
+     "why": "Resistors in series add up, so the total resistance increases and the current decreases."
     },
     {
      "t": "Swap the positions of the cell and the resistor",
@@ -6989,7 +6989,7 @@
      "why": "The current flows the other way round the circuit, but its size is the same."
     }
    ],
-   "feedback": "Current goes up if the voltage goes up or the total resistance goes down. Adding resistors in series increases the resistance.",
+   "feedback": "Current increases if the voltage increases or the total resistance decreases. Adding resistors in series increases the resistance.",
    "key_terms": [
     "resistance",
     "current",
@@ -7123,7 +7123,7 @@
       {
        "t": "Stays the same",
        "ok": false,
-       "why": "The current depends on the total resistance, which has gone up."
+       "why": "The current depends on the total resistance, which has increased."
       }
      ]
     },
@@ -7403,7 +7403,7 @@
    "stem": "A lamp, a variable resistor and a battery are in series. Turning the knob up makes the lamp dimmer. A student explains why. Which statements would score marks? Choose all that apply.",
    "options": [
     {
-     "t": "The total resistance of the circuit goes up.",
+     "t": "The total resistance of the circuit increases.",
      "ok": true,
      "why": ""
     },
@@ -7415,7 +7415,7 @@
     {
      "t": "The variable resistor uses up some of the current.",
      "ok": false,
-     "why": "Current is never used up. The current falls because the total resistance goes up."
+     "why": "Current is never used up. The current falls because the total resistance increases."
     },
     {
      "t": "The current is smaller after the variable resistor than before it.",
@@ -7423,7 +7423,7 @@
      "why": "In series the current is the same everywhere. It falls at every point, not just after the variable resistor."
     },
     {
-     "t": "The battery voltage falls as the resistance goes up.",
+     "t": "The battery voltage falls as the resistance increases.",
      "ok": false,
      "why": "The battery voltage stays the same. A bigger resistance means it drives a smaller current."
     },
@@ -8791,7 +8791,7 @@
    "spec": "P2.13",
    "type": "numeric",
    "level": 3,
-   "stem": "The voltage across a resistor goes up by {dV} V. The current through it goes up by {dI} A. Its resistance stays the same. What is its resistance?",
+   "stem": "The voltage across a resistor increases by {dV} V. The current through it increases by {dI} A. Its resistance stays the same. What is its resistance?",
    "unit": {
     "show": "Ω"
    },
@@ -10657,7 +10657,7 @@
    "spec": "P2.9",
    "type": "typed",
    "level": 2,
-   "stem": "The resistance of a filament lamp rises as the current through it rises. Which property of the filament goes up and causes this?",
+   "stem": "The resistance of a filament lamp rises as the current through it rises. Which property of the filament increases and causes this?",
    "answer_hint": "One word or a short phrase",
    "accept": [
     "temperature",
@@ -11773,7 +11773,7 @@
      "why": "So the graph gets less steep as the voltage rises."
     }
    ],
-   "feedback": "More voltage gives more current, which heats the filament. The hotter ions vibrate more and get in the way of the electrons, so the resistance rises and the current goes up by less for each extra volt.",
+   "feedback": "More voltage gives more current, which heats the filament. The hotter ions vibrate more and get in the way of the electrons, so the resistance rises and the current increases by less for each extra volt.",
    "key_terms": [
     "filament lamp",
     "resistance",
@@ -11885,7 +11885,7 @@
      {
       "t": "It more than doubles",
       "ok": false,
-      "why": "At a constant temperature the resistance stays the same, so the current goes up by the same factor as the voltage."
+      "why": "At a constant temperature the resistance stays the same, so the current increases by the same factor as the voltage."
      },
      {
       "t": "It less than doubles",
@@ -11910,7 +11910,7 @@
       "sup": "It more than doubles"
      },
      {
-      "t": "The current goes up with the square of the voltage across the fixed resistor.",
+      "t": "The current increases with the square of the voltage across the fixed resistor.",
       "ok": false,
       "why": "For a fixed resistor at a constant temperature, the current is directly proportional to the voltage.",
       "sup": "It more than doubles"
@@ -12029,7 +12029,7 @@
       {
        "t": "Increases",
        "ok": false,
-       "why": "An LDR's resistance goes down as the light gets brighter."
+       "why": "An LDR's resistance decreases as the light gets brighter."
       },
       {
        "t": "Stays the same",
@@ -12049,7 +12049,7 @@
       {
        "t": "Increases",
        "ok": false,
-       "why": "A thermistor's resistance goes down as its temperature goes up. (A filament lamp is the one whose resistance rises when hot.)"
+       "why": "A thermistor's resistance decreases as its temperature increases. (A filament lamp is the one whose resistance rises when hot.)"
       },
       {
        "t": "Stays the same",
@@ -12515,7 +12515,7 @@
     {
      "t": "It drops by the same amount each time the light doubles.",
      "ok": false,
-     "why": "The falls get smaller: 2.0 kΩ, then 0.8 kΩ, then 0.4 kΩ."
+     "why": "The falls decrease: 2.0 kΩ, then 0.8 kΩ, then 0.4 kΩ."
     },
     {
      "t": "It falls by the same percentage each time the light doubles.",
@@ -12681,7 +12681,7 @@
     {
      "t": "It falls steadily, by the same amount each time.",
      "ok": false,
-     "why": "The falls get smaller: 4500 Ω, then 1280 Ω, then 420 Ω, then 160 Ω."
+     "why": "The falls decrease: 4500 Ω, then 1280 Ω, then 420 Ω, then 160 Ω."
     },
     {
      "t": "It halves for each 25 °C rise.",
@@ -13024,7 +13024,7 @@
      ]
     }
    ],
-   "feedback": "Warmer thermistor: resistance down, current up, and its share of the voltage down (the fixed resistor's share goes up).",
+   "feedback": "Warmer thermistor: its resistance decreases, the current increases, and its share of the voltage decreases (the fixed resistor's share increases).",
    "key_terms": [
     "thermistor",
     "series",
@@ -13230,7 +13230,7 @@
      {
       "t": "So the current in the circuit stays the same.",
       "ok": false,
-      "why": "The current is the same at every point in series, but it gets smaller when the total resistance rises."
+      "why": "The current is the same at every point in series, but it decreases when the total resistance rises."
      },
      {
       "t": "So the voltage across the LDR decreases.",
@@ -14246,7 +14246,7 @@
      {
       "t": "So the resistance falls faster and faster as the light increases.",
       "ok": false,
-      "why": "The falls get smaller, not bigger: 4.0 kΩ from level 1 to 2, then only 1.5 kΩ from level 2 to 4."
+      "why": "The falls decrease, not increase: 4.0 kΩ from level 1 to 2, then only 1.5 kΩ from level 2 to 4."
      },
      {
       "t": "So the resistance would be zero in very bright light.",
@@ -14313,7 +14313,7 @@
      {
       "t": "Its resistance halves.",
       "ok": false,
-      "why": "Cooling raises a thermistor's resistance. Nothing here gives an exact factor, and it goes up, not down."
+      "why": "Cooling raises a thermistor's resistance. Nothing here gives an exact factor, and it increases, not decreases."
      }
     ]
    },
@@ -14402,7 +14402,7 @@
    "lines": [
     "An LDR works like a solar cell: light falling on it makes it give out a voltage.",
     "The torch is bright, so the LDR adds a big voltage to the circuit.",
-    "So the total voltage driving the current goes up.",
+    "So the total voltage driving the current increases.",
     "So a bigger current flows, and the lamp gets brighter."
    ],
    "wrong": 0,
@@ -14628,7 +14628,7 @@
      "why": "Charge can't pile up or vanish anywhere in a single loop, so the current is the same at every point."
     },
     {
-     "t": "It gets smaller after each component it passes.",
+     "t": "It decreases after each component it passes.",
      "ok": false,
      "why": "Current isn't used up by components. Energy is transferred, but the current is the same all the way round."
     },
@@ -14673,7 +14673,7 @@
      {
       "t": "It stays the same",
       "ok": false,
-      "why": "The current is the same at every point, but its size depends on the total resistance, which has gone up."
+      "why": "The current is the same at every point, but its size depends on the total resistance, which has increased."
      },
      {
       "t": "It increases",
@@ -14700,7 +14700,7 @@
      {
       "t": "The battery's voltage hasn't changed, so the current can't change.",
       "ok": false,
-      "why": "The voltage is the same, but the total resistance has gone up, so the current falls (V = I × R).",
+      "why": "The voltage is the same, but the total resistance has increased, so the current falls (V = I × R).",
       "sup": "It stays the same"
      },
      {
@@ -14871,7 +14871,7 @@
       {
        "t": "Stays the same",
        "ok": false,
-       "why": "The total resistance goes up, so the current goes down."
+       "why": "The total resistance increases, so the current decreases."
       }
      ]
     },
@@ -27667,17 +27667,17 @@
     "q": "What happens to the number of protons in the rod?",
     "options": [
      {
-      "t": "It stays the same",
+      "t": "It's the same",
       "ok": true,
       "why": ""
      },
      {
-      "t": "It gets bigger",
+      "t": "It increases",
       "ok": false,
       "why": "The protons stay bound in the nuclei. Only the number of electrons changes."
      },
      {
-      "t": "It gets smaller",
+      "t": "It decreases",
       "ok": false,
       "why": "The protons stay bound in the nuclei. Only the number of electrons changes."
      }
@@ -27690,25 +27690,25 @@
       "t": "Protons are held in the nuclei of atoms and can't move.",
       "ok": true,
       "why": "",
-      "sup": "It stays the same"
+      "sup": "It's the same"
      },
      {
       "t": "Rubbing can move protons in metals, but not in insulators.",
       "ok": false,
       "why": "Protons don't move in metals either. In solids, only electrons are transferred.",
-      "sup": "It stays the same"
+      "sup": "It's the same"
      },
      {
       "t": "Rubbing moves protons onto the rod from the cloth.",
       "ok": false,
       "why": "When these materials are rubbed together, the protons stay bound in their nuclei. Only electrons move.",
-      "sup": "It gets bigger"
+      "sup": "It increases"
      },
      {
       "t": "Rubbing moves protons off the rod onto the cloth.",
       "ok": false,
       "why": "When these materials are rubbed together, the protons stay bound in their nuclei. Only electrons move.",
-      "sup": "It gets smaller"
+      "sup": "It decreases"
      }
     ]
    },
@@ -29965,9 +29965,9 @@
       "why": "The thread plays no part. A charged rod attracts uncharged objects as well as opposite charges."
      },
      {
-      "t": "The ball need not be positive: gravity pulls the ball towards the rod.",
+      "t": "The ball need not be positive: its weight pulls it towards the rod.",
       "ok": false,
-      "why": "Gravity pulls the ball down, not sideways to the rod. A charged rod attracts uncharged objects as well as opposite charges."
+      "why": "The ball's weight acts down, not sideways to the rod. A charged rod attracts uncharged objects as well as opposite charges."
      }
     ]
    },
@@ -31985,7 +31985,7 @@
       {
        "t": "Gravity",
        "ok": false,
-       "why": "Gravity pulls the dust down, but it doesn't move charge. Rubbing on the pipe does.",
+       "why": "The dust's weight acts down, but it doesn't move charge. Rubbing on the pipe does.",
        "cause": "knowledge"
       }
      ]
@@ -32785,7 +32785,7 @@
      }
     ]
    },
-   "feedback": "The force on a charged drop between the plates gets bigger when its charge is bigger. With the same mass and speed, the drop with more charge is deflected more.",
+   "feedback": "The force on a charged drop between the plates increases when its charge is bigger. With the same mass and speed, the drop with more charge is deflected more.",
    "key_terms": [
     "inkjet printer"
    ],

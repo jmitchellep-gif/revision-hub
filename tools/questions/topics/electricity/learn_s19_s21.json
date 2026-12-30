@@ -22,7 +22,7 @@
    "Components connected in parallel have the same voltage across them.",
    "A component connected straight across a battery has the full battery voltage across it. Parallel branches do not share the voltage: that happens in series.",
    "A voltmeter is connected in parallel with a component, so it has the same voltage across it as the component.",
-   "Adding another branch in parallel doesn't change the voltage across the other branches, but the supply current goes up because the new branch adds its own current."
+   "Adding another branch in parallel doesn't change the voltage across the other branches, but the supply current increases because the new branch adds its own current."
   ],
   "ex": {
    "q": "A 6.0 V battery is connected across a 4 Ω resistor and a 12 Ω resistor in parallel. What is the current in the 12 Ω resistor?",

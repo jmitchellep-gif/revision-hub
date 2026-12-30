@@ -8366,7 +8366,7 @@
      }
     ]
    },
-   "feedback": "Pressure = force ÷ area. The force (her weight) stays the same; the area gets larger, so the pressure gets smaller. A full answer states the formula, that the force is unchanged, and what happens to the area.",
+   "feedback": "Pressure = force ÷ area. The force (her weight) stays the same; the area increases, so the pressure decreases. A full answer states the formula, that the force is unchanged, and what happens to the area.",
    "key_terms": [
     "pressure",
     "force",
@@ -12932,7 +12932,7 @@
       "sup": "Smaller on the Moon"
      },
      {
-      "t": "Water is less dense on the Moon, as gravity pulls on it less.",
+      "t": "Water is less dense on the Moon, as its weight is less.",
       "ok": false,
       "why": "Density is mass ÷ volume, and gravity doesn't change either. The water has less weight, as g is smaller.",
       "sup": "Smaller on the Moon"
@@ -13198,7 +13198,7 @@
       "sup": "Every wall equally often"
      },
      {
-      "t": "Gravity pulls on each molecule, so more of them head for the base.",
+      "t": "Each molecule has weight, so more of them head for the base.",
       "ok": false,
       "why": "Gravity has almost no effect on fast-moving gas molecules in a small container. Their motion is random, so every direction is equally likely.",
       "sup": "The base, more often than the rest"
@@ -13914,7 +13914,7 @@
      {
       "t": "It decreases",
       "ok": false,
-      "why": "More molecules in the same space means more of them hitting the inside surface each second, so the pressure goes up."
+      "why": "More molecules in the same space means more of them hitting the inside surface each second, so the pressure increases."
      },
      {
       "t": "It stays the same",
@@ -14232,7 +14232,7 @@
     {
      "t": "Molecules moving in fewer directions, so fewer of them hit each wall",
      "ok": false,
-     "why": "Ordered motion doesn't add hits on the walls. Pressure goes up when more molecules hit each square metre each second."
+     "why": "Ordered motion doesn't add hits on the walls. Pressure increases when more molecules hit each square metre each second."
     }
    ],
    "feedback": "Pressure is the total force on each square metre of wall. More hits on each square metre every second means more force on it, so a greater pressure.",
@@ -14281,7 +14281,7 @@
       "why": "Random motion has no favourite direction: moving sideways is just as likely as moving up or down."
      },
      {
-      "t": "Gravity pulls on them, so moving down is the most likely.",
+      "t": "They have weight, so moving down is the most likely.",
       "ok": false,
       "why": "Gravity has almost no effect on fast gas molecules in a container. Their motion is random, so no direction is more likely than another."
      },
@@ -16035,9 +16035,9 @@
      "why": ""
     },
     {
-     "t": "Gravity pulling it down towards the base",
+     "t": "Its weight pulling it down towards the base",
      "ok": false,
-     "why": "Gravity has almost no effect on a gas molecule's path. It changes direction only when it hits another molecule or a wall."
+     "why": "A gas molecule's weight has almost no effect on its path. It changes direction only when it hits another molecule or a wall."
     },
     {
      "t": "Slowing down as it crosses the box",
@@ -16820,7 +16820,7 @@
      "why": "0 °C is only the freezing point of water. Gas molecules keep moving well below 0 °C, slowing down all the way to absolute zero."
     },
     {
-     "t": "They get smaller and smaller.",
+     "t": "They decrease and smaller.",
      "ok": false,
      "why": "Molecules don't change size when cooled. They move more slowly."
     },
@@ -17130,7 +17130,7 @@
    "stem": "A student writes about absolute zero.",
    "lines": [
     "As a gas is cooled, its particles move more and more slowly.",
-    "So the particles' kinetic energy gets less and less.",
+    "So the particles' kinetic energy keeps decreasing.",
     "Scientists have cooled gases to within a tiny fraction of a degree of absolute zero.",
     "No one has cooled anything below absolute zero yet, but a better freezer could."
    ],
@@ -17963,7 +17963,7 @@
      }
     ]
    },
-   "feedback": "Change to kelvin.\n20 °C = 293 K\n40 °C = 313 K\nThe kelvin temperature has gone up by only 20 K, far less than double. Doubling a Celsius temperature doesn't double the kelvin temperature.",
+   "feedback": "Change to kelvin.\n20 °C = 293 K\n40 °C = 313 K\nThe kelvin temperature has increased by only 20 K, far less than double. Doubling a Celsius temperature doesn't double the kelvin temperature.",
    "key_terms": [
     "kelvin",
     "Celsius"
@@ -19462,7 +19462,7 @@
     "q": "Why do the molecules move faster when the gas is warmed?",
     "options": [
      {
-      "t": "Their kinetic energy goes up, while their mass stays the same.",
+      "t": "Their kinetic energy increases, while their mass stays the same.",
       "ok": true,
       "why": "",
       "sup": "Their kinetic energy stores"
@@ -19781,7 +19781,7 @@
      {
       "t": "Speed squared is proportional to temperature, so doubling it quadruples the speed.",
       "ok": false,
-      "why": "It works the other way: if speed² doubles, the speed goes up by less than double (about 1.4 times), not four times.",
+      "why": "It works the other way: if speed² doubles, the speed increases by less than double (about 1.4 times), not four times.",
       "sup": "Four times as fast"
      }
     ]
@@ -22494,7 +22494,7 @@
      }
     ]
    },
-   "feedback": "The gas is hotter, so the new average kinetic energy, KE₂, must go up.\nKE₂ = 6.2 × 10⁻²¹ × 600 ÷ 300\n= 1.24 × 10⁻²⁰ J\nAn answer smaller than the starting energy for a heated gas should look wrong.",
+   "feedback": "The gas is hotter, so the new average kinetic energy, KE₂, must increase.\nKE₂ = 6.2 × 10⁻²¹ × 600 ÷ 300\n= 1.24 × 10⁻²⁰ J\nAn answer smaller than the starting energy for a heated gas should look wrong.",
    "key_terms": [
     "kinetic energy",
     "kelvin"
@@ -22602,12 +22602,12 @@
      {
       "t": "It decreases",
       "ok": false,
-      "why": "Warmer molecules move faster, so they hit the walls more often and harder. The pressure goes up."
+      "why": "Warmer molecules move faster, so they hit the walls more often and harder. The pressure increases."
      },
      {
       "t": "It stays the same",
       "ok": false,
-      "why": "The volume is fixed, but the molecules move faster, so they hit the walls more often and harder. The pressure goes up."
+      "why": "The volume is fixed, but the molecules move faster, so they hit the walls more often and harder. The pressure increases."
      }
     ]
    },
@@ -22861,12 +22861,12 @@
      {
       "t": "It decreases",
       "ok": false,
-      "why": "The same molecules are in a smaller space, so they hit each square metre of wall more often. The pressure goes up."
+      "why": "The same molecules are in a smaller space, so they hit each square metre of wall more often. The pressure increases."
      },
      {
       "t": "It stays the same",
       "ok": false,
-      "why": "The temperature is the same, but the molecules hit each square metre of wall more often, so the pressure goes up."
+      "why": "The temperature is the same, but the molecules hit each square metre of wall more often, so the pressure increases."
      }
     ]
    },
@@ -23311,7 +23311,7 @@
     {
      "t": "It stays the same",
      "ok": false,
-     "why": "The volume is fixed, but the molecules move faster and hit the walls more often and harder, so the pressure goes up."
+     "why": "The volume is fixed, but the molecules move faster and hit the walls more often and harder, so the pressure increases."
     },
     {
      "t": "It becomes four times as large",
@@ -25155,7 +25155,7 @@
       {
        "t": "÷ 2",
        "ok": false,
-       "why": "A smaller volume means more hits on each square metre of wall, so the pressure goes up: p₁V₁ = p₂V₂ gives × 2."
+       "why": "A smaller volume means more hits on each square metre of wall, so the pressure increases: p₁V₁ = p₂V₂ gives × 2."
       },
       {
        "t": "× 3",
@@ -25180,7 +25180,7 @@
       {
        "t": "× 3",
        "ok": false,
-       "why": "A larger volume means fewer hits on each square metre of wall, so the pressure goes down: ÷ 3."
+       "why": "A larger volume means fewer hits on each square metre of wall, so the pressure decreases: ÷ 3."
       },
       {
        "t": "× 2",
@@ -25205,7 +25205,7 @@
       {
        "t": "÷ 3",
        "ok": false,
-       "why": "A smaller volume means more hits on each square metre of wall, so the pressure goes up: × 3."
+       "why": "A smaller volume means more hits on each square metre of wall, so the pressure increases: × 3."
       },
       {
        "t": "× 2",
@@ -25493,7 +25493,7 @@
      {
       "t": "p₂ = 3.3 × 10⁴ Pa",
       "ok": false,
-      "why": "That divides by 3. Squeezing the air makes the pressure go up: 3.0 × 10⁵ Pa."
+      "why": "That divides by 3. Squeezing the air makes the pressure increase: 3.0 × 10⁵ Pa."
      },
      {
       "t": "p₂ = 3.0 × 10² Pa",
@@ -31650,7 +31650,7 @@
      {
       "t": "Final temperature = 20 − 30",
       "ok": false,
-      "why": "The block is heated, so its temperature goes up: add the rise to the start."
+      "why": "The block is heated, so its temperature increases: add the rise to the start."
      }
     ]
    },
