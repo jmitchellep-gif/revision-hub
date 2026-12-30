@@ -16,7 +16,7 @@
 
 **Done standard**
 - [ ] Fits its place on the page and leaves the space the controls need; sharp at its largest size on screen, checked at its real size
-- [ ] One style across the set, realistic, rich in colour
+- [ ] One style across the set: the right one for the place, from `docs/visual-guide.md`, section 8 (John, 30 Dec)
 - [ ] Physically honest: one spike direction, no rocket add-ons, no wood on the ship, no glowing notebook
 - [ ] Every fact listed for it in `docs/IMAGES-TO-REPLACE.md` is right
 - [ ] No text, logos or watermarks in the image

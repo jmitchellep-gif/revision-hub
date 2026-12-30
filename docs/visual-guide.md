@@ -233,18 +233,25 @@ Use 16px axis titles and tick labels, 2.5px data lines and 8px markers. Give a l
 
 ## 8. Artwork
 
-**Use real photographs or realistic paintings. Every set must share a recognisable visual world.**
+**Every set must share a recognisable visual world.** Which style goes where (John, 30 Dec, after seeing [both styles side by side](../design-collaboration/briefs/2026-12-30-cosmos-style-comparison-chatgpt/cosmos-style-comparison-review-board.png)):
+
+1. **[Midnight Press](../design-collaboration/approved/midnight-press/README.md)** for the rocket, its parts, the launch, all artefacts and the site's other illustrations.
+2. **The Radioactivity Lab's picture style** for people, such as on the quote cards: bold purple outlines, orange accents, ivory fill. John said "might" about the cards, so he sees one finished card with a person before any others are made. The same style for everything inside the simulations, in all eight topics, and their stories (Claude's reading; John said "potentially").
+3. **Real photos** where the real thing matters, such as galaxies and nebulae.
+
+One exception: the galaxy painting on the Map stays as it is.
 
 ### Environments
 
 - **Earth.** Show the coastal observatory at night. Use stone, glass, amber cabin light, a distant launch site and a deep blue-black sky.
 - **Ship.** Use satin metal, glass, dark instrument housings and restrained warm lighting. No wood anywhere, the deck included (John, 22 Dec). Give the galaxy uninterrupted prominence.
 - **Rocket.** Keep the approved exterior intact. Use an illustrated environment without a photographic backdrop.
-- **Collection.** Use museum lighting, believable materials and carefully controlled reflections.
 
-Use a dominant light source and plausible reflected light. Preserve shadow detail. Keep interfaces off busy artwork unless supported by shading or a panel.
+Preserve shadow detail. Keep interfaces off busy artwork unless supported by shading or a panel.
 
 ### Galaxy
+
+**The galaxy painting on the Map stays as it is, a named exception to Midnight Press. Nobody redraws it.** John, 30 Dec: "even if it's a bit of an exception to the rule, I think it's so central to the theme and I like it. So yeah, we'll keep it."
 
 1. Before launch, use white stars on black with greys only. Never reveal the coloured galaxy early.
 2. Place stars on the brightest part of their own arm. Align every diffraction spike.

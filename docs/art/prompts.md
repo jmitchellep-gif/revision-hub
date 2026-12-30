@@ -17,7 +17,7 @@ Status key: **Done** · **To brief** (nothing sent to ChatGPT yet) · **Waiting*
 
 ## Shared rules (every brief)
 
-- Real images and realistic painting, rich colour, one style per set; special things look special.
+- Midnight Press for the rocket, its parts, the launch, all artefacts and the site's other illustrations; the Radioactivity Lab's picture style for people, such as on the quote cards, and for everything inside the simulations; real photos where the real thing matters, such as galaxies and nebulae. The galaxy painting on the Map stays (John, 30 Dec; [which style goes where](../visual-guide.md#8-artwork) replaces the looks described in the prompts below). One style per set; special things look special.
 - Physical honesty: one diffraction-spike orientation; no add-ons on the ship (no dish, antennae, gold mirror or outside telescope; comms are flush panels); in-space views show the upper stage only; **no wood on the ship**; the deck window seen from outside looks into the same room as the interior.
 - No text, numbers, logos, flags or watermarks in any image.
 - Book covers: real hardcover cloth or embossed boards, no dust jacket.

@@ -31,7 +31,7 @@ Each section says what its picture has to teach, what must stay true, and which 
 
 ## What can't change, in every lab
 
-- **The Radioactivity Lab's house style is John's:** bold purple outlines, orange accents, ivory fill, no real photographs. Astrophysics may be the exception (section 13). If you'd change the style, make the case and we'll ask him.
+- **The Radioactivity Lab's house style is John's:** bold purple outlines, orange accents, ivory fill, no near-photographic drawings. It's for every topic's lab and their stories, not Midnight Press (30 Dec, our reading of John's words). The one place for real photographs is where the real thing matters, such as galaxies and nebulae in Astrophysics (section 13).
 - **Colours with a meaning:** in the Radioactivity Lab, alpha is orange, beta blue and gamma pink, so nothing there should look like radiation when it isn't. In every lab, never colour alone, and never red against green.
 - **The page draws** every word, number, arrow, ray, reading and particle.
 - **Apparatus on a bench is seen straight from the side,** because the page moves things along a line. Where a section says otherwise, go by that.

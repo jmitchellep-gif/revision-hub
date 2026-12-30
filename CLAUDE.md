@@ -43,7 +43,7 @@ Order of precedence: what John asks now → this project's own rules (below, plu
 
 Kept from the style-guide v4 block this project has worked to since 14 Dec, minus lines that now say the same as a core rule.
 
-- Artwork: real images (photos, realistic painting) over clip art, realism with rich colour, one style per set. Special things look special (frame, finish, number, rarity). Progress visibly grows, not just numbers.
+- Artwork: Midnight Press for the rocket, its parts, the launch, all artefacts and the site's other illustrations; the Radioactivity Lab's picture style for people, such as on the quote cards, and for everything inside the simulations; real photos where the real thing matters, such as galaxies and nebulae. The galaxy painting on the Map stays (John, 30 Dec; Midnight Press is in `design-collaboration/approved/midnight-press/`). One style per set. Special things look special (frame, finish, number, rarity). Progress visibly grows, not just numbers.
 - Start from the jobs; mock up the whole thing at real size before building; match existing parts.
 - Clean: no visible instructions (hover names, empty-box hints, small info link only), no decorative emoji or stripes, still by default (except the agreed twinkle on the whole galaxy view).
 - Colour: never colour alone (the RAG confidence bands are the agreed exception); never red vs green (use blue/orange); no pale tints carrying meaning; one colour = one meaning; Okabe-Ito; all colours in tokens.css only.
