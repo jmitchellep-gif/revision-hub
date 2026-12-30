@@ -174,7 +174,7 @@
     return '<span class="t' + (o.live ? " can" : "") + (extra ? " " + extra : "") + marks(id, o) + '"' + (o.live ? ' tabindex="0" data-id="' + id + '" data-s="' + side + '" data-q="' + q.join(".") + '"' + (h ? ' data-h="1"' : "") : "") + ">" + text + "</span>";
   }
   function bit(cl, id, text, o) { return '<span class="' + cl + marks(id, o) + '"' + (o.live ? ' data-id="' + id + '"' : "") + ">" + text + "</span>"; }
-  function br(e, inner, o) { return bit("o", "l" + e.id, "(", o) + inner + bit("o", "r" + e.id, ")", o); }
+  function br(e, inner, o) { return bit("o ob", "l" + e.id, "(", o) + inner + bit("o cb", "r" + e.id, ")", o); }
   function draw1(e, o, p, side) {
     switch (e.k) {
       case "s": case "n": return tile(e.id, LT(e), o, p, 0, side);

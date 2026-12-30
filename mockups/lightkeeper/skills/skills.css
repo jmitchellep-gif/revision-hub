@@ -718,3 +718,4 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 }
 @media (min-width:761px) and (min-height:861px) and (max-height:1000px){.rq2 .rq2stage{height:250px}}
 .rq2 .rqbar .rqnext{margin-left:20px}   /* Start again and Next sit just after Undo and Redo, so they stay put when the board narrows */
+.rq2 .rqform .ob{margin-right:-.3em}.rq2 .rqform .cb{margin-left:-.3em}   /* brackets hug what they hold, "(2 × a × s)", as in the working; keeps question 8's formula beside the buttons at 1180 wide */
