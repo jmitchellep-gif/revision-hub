@@ -56,6 +56,7 @@ body{background:#07060a}
 .tabs7 button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .tabs7 button[aria-selected=true]{background:var(--sel);color:#fff}
 .srow{display:flex;align-items:center;gap:10px;min-width:0;height:100%}
+.strip7.tight .srow{flex-wrap:wrap;gap:6px 14px}.strip7.tight .srow>.st7{flex:0 1 auto}.strip7.tight .srow>:not(.st7){flex:1 1 100%;min-width:0}.strip7.tight .srow>.spk{flex:0 0 120px;align-self:stretch;min-height:44px}.strip7.tight .dials{grid-template-columns:repeat(4,minmax(0,1fr))}.strip7.tight .dials>a>div{width:auto}.strip7.tight .skb{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
 .st7{display:flex;flex-direction:column;min-width:0}
 .st7 b{font:800 22px/1 var(--font-head)}.st7 b small{font-size:13px;color:var(--mut)}
 .st7 span{font-size:12px;font-weight:700;white-space:nowrap}.st7 i{font-style:normal;font-size:11px;color:var(--mut);white-space:nowrap}
@@ -238,7 +239,10 @@ function fit(){{const rm=document.querySelector(".rm");if(rm)document.querySelec
  /* the strip sits on the floor between the left column and the lectern */
  const sx=Math.max(0,X+262*S-lw-30),ex=X+1050*S-lw-30;ui.style.setProperty("--sx",sx+"px");ui.style.setProperty("--sw",Math.max(420,ex-sx)+"px");
  /* Earth: the strip keeps its full width under the pad, starting at the left column */
- if(EARTH){ui.style.setProperty("--sx","0px");ui.style.setProperty("--sw",Math.min(W-lw-90,760)+"px")}}
+ if(EARTH){ui.style.setProperty("--sx","0px");ui.style.setProperty("--sw",Math.min(W-lw-90,760)+"px")}
+ /* tablets (30 Dec, small fix until the ship's new Home): a narrow strip puts its figures on two lines, and the deck rises so its plinths sit above the strip */
+ const sp=document.querySelector(".strip7");if(sp&&innerWidth>600&&innerHeight>450){sp.classList.toggle("tight",sp.offsetWidth<700);
+  if(!EARTH){const lim=sp.getBoundingClientRect().top-r.getBoundingClientRect().top-10-700*S;if(Y>lim){Y=lim;document.getElementById("stage").style.transform=`translate(${X}px,${Y}px) scale(${S})`;STG=[S,X,Y+r.getBoundingClientRect().top]}}}}
 /* the core's plinth, first on Earth and on the deck: its artefact once found (rewards thread: the core entry of LK_ARTEFACTS, earned by LK_CORE_FOUND); until then empty, with its label */
 function corePlinth(){const g=GEO[0],A=(window.LK_ARTEFACTS||[]).find(a=>a.t===0),got=!!(A&&window.LK_CORE_FOUND&&LK_CORE_FOUND());
  return `<button class="hot pl" data-door="topic" data-t="s1" style="left:${g[0]-42}px;top:${g[1]-10}px;height:${g[4]-g[1]+10}px;--s:${g[5]};--cap:${g[2]-g[1]+10}px;--mid:${g[3]-g[1]+10}px" aria-label="Core skills${got?": artefact found":""}">
