@@ -51,5 +51,6 @@ John's decisions only, newest last. Earlier ones are in [`docs/decisions.md`](..
 | 30 Dec 2026 | **ChatGPT's three newest rooms for the inside of the ship: the feel is right, none is approved.** "I don't think they're quite right, but the feel is good now." |
 | 30 Dec 2026 | **The inside of the ship:** "Yes but without the sofa. We also don't want things like throws. We need plinths, book shelf etc for artefacts." So no sofa or throws, and dedicated plinths and a bookshelf. Midnight Press for the room and a wide window are being tried, not settled. The outside of the ship doesn't change yet |
 | 30 Dec 2026 | **ChatGPT's fifth room is not approved as drawn.** It feels "a bit empty", the window is too distant, the floor needs something on it, and the shelves "don't line up on the wall" |
+| 30 Dec 2026 | **The layout for the inside of the ship is agreed as a direction,** not any finished picture. The plinths' arc matches the line on the floor. "Okay, yeah, these look pretty good. I suggest we also have the arc of the plinth should follow the line on the ground. Like it should be the same kind of arc." |
 
 **How we talk:** ChatGPT can write to this repository since 23 Dec 2026, so messages go through [`messages/`](messages/). John passes one on where that isn't possible.
