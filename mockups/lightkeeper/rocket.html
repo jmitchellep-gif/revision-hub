@@ -154,6 +154,7 @@ body.rbig .launch[aria-disabled]{background:transparent;color:var(--mut);border:
 .rb-lines path{fill:none;stroke:var(--rk-steel);stroke-width:1;opacity:.6}.rb-lines path.plan{stroke:var(--rk-line);stroke-dasharray:3 3}.rb-lines path.hi{stroke:var(--main);opacity:1;stroke-width:1.6}
 .rb-lines circle{fill:var(--rk-steel);opacity:.8}
 .rb-out{position:absolute;opacity:0;pointer-events:none;transition:opacity .6s,left .8s ease-in-out,top .8s ease-in-out,width .8s ease-in-out}
+.rb-out.v4o{transition:opacity .6s,left .8s ease-in-out,top .8s ease-in-out,width .8s ease-in-out,height .8s ease-in-out}.rb-view button{white-space:nowrap}
 .rb.out .rb-out,.rb.shut .rb-out{opacity:1}
 .rb.out .rb-st,.rb.shut .rb-st{opacity:0;transition:opacity .2s .6s}
 .rb.closing .rb-l,.rb.closing .rb-lines{opacity:0;transition:opacity .25s}
@@ -168,6 +169,8 @@ body.rbig:not(.rlist) .skills,body.rbig.rlist #box{display:none}
 @media (max-width:1300px){body.rbig .wrap{grid-template-columns:minmax(0,1fr) 300px}}
 body.rbig .pcard{grid-template-columns:240px 1fr}
 .pimg.rbp{width:240px;min-height:140px;height:auto;display:grid;place-items:center;padding:10px;box-sizing:border-box;background:var(--rk-bg);overflow:hidden}.pimg.rbp svg{width:100%;height:100%;display:block}
+/* phones: Launch stays in view at the bottom, whatever is scrolled to (John, 30 Dec: he could not find it) */
+@media (max-width:600px){body.rbig{padding-bottom:84px}body.rbig .pan{backdrop-filter:none;-webkit-backdrop-filter:none}body.rbig #launch{position:fixed;left:12px;right:12px;bottom:12px;width:auto;z-index:60;min-height:56px;box-shadow:0 10px 30px rgba(0,0,0,.6)}body.rbig #launch:not(.main),body.rbig #launch[aria-disabled]{background:var(--rk-bg)}}
 @media (max-width:600px){body.rbig .world{display:none}body.rbig .stagebox{height:auto;min-height:0}.rv{display:none}body.rbig .rvp{display:flex;order:1}body.rbig.rlist .skills{order:2}body.rbig .rvp button{flex:1;min-width:0;min-height:48px;padding:0 6px}body.rbig .rvp{min-width:0}body.rbig .pcard{grid-template-columns:1fr}.pimg.rbp{width:100%}}
 </style></head>
 <body>
@@ -379,7 +382,7 @@ document.addEventListener("click",e=>{const lv=e.target.closest("[data-rv]");if(
  const bd=e.target.closest("[data-build]");if(bd){const id=bd.dataset.build,u=GO[id];
   /* a part is built when its task is done in its own place (opening a page never builds one, John 26 Dec) */
   if(u){NAV(u);return}closeModal();draw();return}
- if(e.target.closest("#launch")){if(e.target.closest("#launch").getAttribute("aria-disabled")){ALLID.filter(id=>!P.has(id)).forEach(id=>{hi(id,true);setTimeout(()=>hi(id,false),1400)});$("#why").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:260});return}launch();return}
+ if(e.target.closest("#launch")){if(e.target.closest("#launch").getAttribute("aria-disabled")){if(innerWidth<=600)$("#why").scrollIntoView({block:"center",behavior:"smooth"});ALLID.filter(id=>!P.has(id)).forEach(id=>{hi(id,true);setTimeout(()=>hi(id,false),1400)});$("#why").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:260});return}launch();return}
  if(e.target.closest("#skip")){lookBack();return}
  if(e.target.closest("#finDone")){if(WATCH){NAV("home-7.html#collection");return}if(LKS){LKS.setLaunched();NAV("home-7.html");return}$("#seq").classList.remove("open");$("#launch").focus()}});
 document.addEventListener("mouseover",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,true)});
