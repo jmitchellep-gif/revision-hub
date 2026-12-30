@@ -14,5 +14,6 @@ In ChatGPT's words, "a new edition of a scientific atlas printed in ink in the m
 - **It is ChatGPT's to develop.** This page isn't a recipe.
 - **It replaces any other look** described in an older brief or picture list. The purpose and facts in those still hold.
 - **Where it's used** (John, 30 Dec): "we can use this now throughout the whole site. But where we are trying to use photos, we'll use real photos." We read that as every illustration, including the nine artefacts.
+- **One named exception: the galaxy painting on the Map stays as it is. Please don't redraw it.** John, 30 Dec: "even if it's a bit of an exception to the rule, I think it's so central to the theme and I like it. So yeah, we'll keep it."
 - **Pictures inside the simulations and book covers stay as they are** until John says otherwise (our reading).
 - **Pictures already on the site stay** until John has approved their replacements.

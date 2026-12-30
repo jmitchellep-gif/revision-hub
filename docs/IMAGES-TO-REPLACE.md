@@ -1,6 +1,6 @@
 # Images to replace
 
-**Style (John, 30 Dec 2026):** new pictures use [Midnight Press](../design-collaboration/approved/midnight-press/README.md), "for the moment". It replaces any other look described below, such as "realistic museum-object photo style". What each picture must show, its size and its file name still hold. Where the real thing matters, such as galaxies and nebulae, use real photos. Book covers and the pictures inside the simulations aren't changed by this. Pictures already on the site stay until John has approved their replacements.
+**Style (John, 30 Dec 2026):** new pictures use [Midnight Press](../design-collaboration/approved/midnight-press/README.md), "for the moment". It replaces any other look described below, such as "realistic museum-object photo style". What each picture must show, its size and its file name still hold. Where the real thing matters, such as galaxies and nebulae, use real photos. Book covers and the pictures inside the simulations aren't changed by this. The galaxy painting on the Map stays for good (John, 30 Dec). Other pictures already on the site stay until John has approved their replacements.
 
 Placeholders made by Claude so the mock-up works. Replace each one with final art in the same style, then delete its line here.
 

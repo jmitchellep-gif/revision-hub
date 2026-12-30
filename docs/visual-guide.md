@@ -245,6 +245,8 @@ Preserve shadow detail. Keep interfaces off busy artwork unless supported by sha
 
 ### Galaxy
 
+**The galaxy painting on the Map stays as it is, a named exception to Midnight Press. Nobody redraws it.** John, 30 Dec: "even if it's a bit of an exception to the rule, I think it's so central to the theme and I like it. So yeah, we'll keep it."
+
 1. Before launch, use white stars on black with greys only. Never reveal the coloured galaxy early.
 2. Place stars on the brightest part of their own arm. Align every diffraction spike.
 3. Draw no trails, constellation lines, bubbles, dark halos or lighthouse beams over the painting.
