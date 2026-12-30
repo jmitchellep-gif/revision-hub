@@ -81,6 +81,7 @@
       var ti = q[0], te = both[side].a[ti].e, rc = G.cancelAt(te, []);
       if (rc) { after = {}; after[side] = G.setAt(both[side], [ti], rc.e); after[o] = both[o]; after = normSt(after); }
     }
+    if (!q.length && !h && pl.op === "−") pl = Object.assign({}, pl, { cancel: true });   // a whole side carried across leaves 0 behind, as a term does
     if (pl.cancel) {   // the piece and its undoing step meet where it was, and cancel
       var r = pl.op === "neg" ? G.workAt(both[side], []) : G.cancelAt(both[side], []);
       if (r) { after = {}; after[side] = r.e; after[o] = both[o]; after = normSt(after); }
@@ -123,7 +124,7 @@
   /* ---------- drawing ---------- */
   var NUM = function (v) { return v === 0.5 ? "½" : String(+(+v).toPrecision(10)).replace("-", "−"); };
   var LT = function (e) { return e.k === "s" ? e.v : NUM(e.v); };
-  var ROOT = '<svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.4 12.2 L2.6 10.9 L5.2 19.2 L9.4 0.8 L10 0.8"/></svg><i class="sr">√</i>';
+  var ROOT = '<svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.4 12.2 L2.6 10.9 L5.2 19.2 L9.4 0 L10 0"/></svg><i class="sr">√</i>';
   function tok(e) { return e.k === "s" || e.k === "n"; }
   function marks(id, o) { var c = ""; if (o.live) { if (o.src && o.src[id]) c += " src"; if (o.dst && o.dst[id]) c += " dst"; if (o.hide && o.hide[id]) c += " slot"; } return c; }
   function tile(id, text, o, q, h, side, extra) {
@@ -179,7 +180,7 @@
     return hi - lo > cr.width - 22;
   }
   function fit() {
-    stage.querySelectorAll(".eq").forEach(function (q) {
+    [].slice.call(stage.querySelectorAll(".eq")).concat([].slice.call(work.querySelectorAll(".eq"))).forEach(function (q) {
       q.style.fontSize = "";
       var fs = parseFloat(getComputedStyle(q).fontSize), n = 0;
       while (n++ < 40 && fs > 14 && [].some.call(q.children, tight)) { fs -= 2; q.style.fontSize = fs + "px"; }
@@ -300,7 +301,7 @@
   function onOther(x, from) { var c = eqX(); return from === "R" ? x < c : x > c; }
   function termRects(d) {   // where the other terms of its own side are when it is picked up (they stay the targets while things move)
     var i = d.info, sd = st.cur[i.side], out = [];
-    if (sd.k !== "add" || !i.q.length) return out;
+    if (sd.k !== "add" || i.q.length < 2 || i.h) return out;   // a factor inside a term: 4 in 4 × R + 6
     var own = String(i.q[0]);
     stage.querySelectorAll('.eq:last-child [data-s="' + i.side + '"][data-q]').forEach(function (el) {
       if (el.dataset.q.split(".")[0] !== own) out.push(el.getBoundingClientRect());
@@ -400,7 +401,7 @@
       return;
     }
     if (d.no && onOther(ev.clientX, d.info.side)) say(d.no);
-    var pt = st.v === 2 || live4() ? null : partnerAt(d, cx, cy);
+    var pt = st.v === 2 || (live4() && d.across) ? null : partnerAt(d, cx, cy);
     if (pt) { d.fly.remove(); var from = {}; from[d.id] = fr; combine(pt, from); return; }
     flyBack(d, function () { stage.style.setProperty("--p", 0); if (live4() && d.m) go(function () { draw(); }, { dur: 220 }); else draw(); });
   }
