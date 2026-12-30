@@ -276,8 +276,10 @@
     { var q0 = stage.querySelector(".eq"); q0.style.gridTemplateColumns = drag && drag.on && drag.auto ? "auto auto auto" : "minmax(0,1fr) auto minmax(0,1fr)"; q0.style.justifyContent = "center"; }
     stage.classList.toggle("solved", solved());
     var w = "";
-    pre().forEach(function (s) { w += line(s, { live: false, open: true, sheet: true }, { cls: "form" }); });   // the formula as the equation sheet writes it
-    st.hist.concat([st.cur]).forEach(function (s, j, all) { w += line(s, { live: false, open: o.open }, { why: j ? all[j - 1].next : "", cls: j === all.length - 1 ? "now" : "" }); });
+    var forms = pre();
+    forms.forEach(function (s) { w += line(s, { live: false, open: true, sheet: true }, { cls: "form" }); });   // the formula as the equation sheet writes it
+    st.hist.concat([st.cur]).forEach(function (s, j, all) { var asSheet = forms.length && !j;   // the numbers go in as the sheet writes it: 13² = 5² + (2 × 4 × s), as in the Star check
+      w += line(s, { live: false, open: o.open || asSheet, sheet: asSheet }, { why: j ? all[j - 1].next : "", cls: j === all.length - 1 ? "now" : "" }); });
     w += answerLine();
     work.innerHTML = w;
     fit();
@@ -461,6 +463,13 @@
 
   ON.pointerdown = function (ev) {
     var el = ev.target.closest(".eq:last-child .t[data-id]");
+    if (!el && stage.contains(ev.target)) {   // a near miss picks up the closest piece (within 24 px)
+      var best = 24;
+      stage.querySelectorAll(".eq:last-child .t[data-id]").forEach(function (t) {
+        var r = t.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - ev.clientX, 0, ev.clientX - r.right), Math.max(r.top - ev.clientY, 0, ev.clientY - r.bottom));
+        if (d < best) { best = d; el = t; }
+      });
+    }
     if (el && chain) { var keep = el.dataset.id; closeIntro(true); el = stage.querySelector('.eq:last-child .t[data-id="' + keep + '"]'); }
     if (!el || drag || Date.now() < busyTill) return;
     ev.preventDefault();
