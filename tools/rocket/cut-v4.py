@@ -6,7 +6,7 @@ Writes mockups/lightkeeper/img/rocket/v4/:
   {stage}-{id}.webp     each finished part, cut to its own box; hull = the outer steel (goes on last)
   {stage}-{id}-bp.webp  each part's blueprint: its outlines only, as a white mask (the page colours it from tokens.css)
   {stage}-fuel-{tank}.webp  where fuel shows inside each tank (methane, oxygen, landing) (white mask); pipes and the column in front stay in front
-  v4.json               the size of each stage and where every layer goes, in the output's pixels"""
+  v4.json, v4.js        the size of each stage and where every layer goes, in the output's pixels"""
 import json, os, sys
 import numpy as np
 from PIL import Image
@@ -120,6 +120,9 @@ for sname, S in CFG['stages'].items():
                 q = (slice(int(by0 + ty0 / K), int(by0 + (ty0 + th) / K)), slice(int(bx0 + tx0 / K), int(bx0 + (tx0 + tw) / K)))
                 save_mask(f[q], OUT + '%s-fuel-%s.webp' % (sname, tank), tw, th)
                 st['fuel'].append({'tank': tank, 'box': [tx0, ty0, tw, th]})  # filled from the bottom of its box
+    # where each part can be pointed at or clicked on the rocket page: its boxes, in the output's pixels
+    st['hit'] = {pid: [[round((max(x0, bx0) - bx0) * K), round((max(y0, by0) - by0) * K), round((min(x1, bx1) - bx0) * K), round((min(y1, by1) - by0) * K)] for x0, y0, x1, y1 in S['parts'][pid]['boxes']] for pid in S['order'] if pid != 'hull'}
     meta['stages'][sname] = st
 json.dump(meta, open(OUT + 'v4.json', 'w'), indent=1)
+open(OUT + 'v4.js', 'w').write('/* made by tools/rocket/cut-v4.py: do not edit */\nwindow.RB_V4_META = ' + json.dumps(meta) + ';\n')
 print(json.dumps(meta))
