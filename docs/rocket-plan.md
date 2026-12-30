@@ -150,7 +150,9 @@ Every topic is represented except Radioactivity (see the next section for why th
 | Ion drive | Real (the Dawn probe used one) | All 6 Calculations stars lit | Outer arms: star nurseries and dying stars | Life cycle of stars |
 | Solar sail | Real (Japan's IKAROS flew one) | All 4 Data and graphs stars lit | Galactic core: the central black hole with stars racing round it | Orbits, v = 2πr/T |
 | Fusion drive | Theoretical | All 5 Practical skills and Exam technique stars lit | Large Magellanic Cloud: Supernova 1987A | How massive stars end |
-| Warp drive | Science fiction | The core ignites: all 15 core stars at main sequence | Andromeda, moving towards us so its light is blue-shifted | Red-shift and the Big Bang |
+| Relativistic drive (antimatter, steady 1 g; replaced warp, John 22 Dec) | Allowed by known physics, but nobody can build one | The core ignites: all 15 core stars at main sequence | Andromeda, moving towards us so its light is blue-shifted (29 years on board, 2.5 million on Earth) | Red-shift and the Big Bang |
+
+**Relativistic drive (30 Dec).** Not one of the 15 launch parts: it is fitted after launch. Try-out: rocket.html?newdrive=1 (a row under the Launch button and its own card). Times at a steady 1 g, speeding up half way and slowing the rest, checked by hand (c/g = 0.969 years): Proxima Centauri 3.5 / 5.9 years, centre of our galaxy 20 / 26,000 years, Large Magellanic Cloud 23 / 160,000 years, Andromeda 29 / 2.5 million years (on board / on Earth). Even a perfect engine needs a mass ratio of about 7 x 10^12 for Andromeda. Picture: placeholder until ChatGPT's.
 
 **A visit takes about a minute:** a real image, two or three lines of physics, and one optional question that counts as evidence for the matching Astrophysics star. Then back to revision. It is not a free-roaming side game.
 
