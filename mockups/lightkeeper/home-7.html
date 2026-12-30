@@ -296,7 +296,7 @@ function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Bui
  const TT=HK.TOPICS.filter(t=>t.total),dn={image:TT.filter(t=>t.lit>=t.total).length,book:TT.filter(t=>t.bright>=t.total).length};
  const need=x=>{const m=String(x.need||"").match(/^(.*) in (\d+) topics$/);return m&&dn[x.set]!=null?`${m[1]} in ${+m[2]===TT.length?"all "+TT.length:m[2]+" of "+TT.length} topics (${dn[x.set]} done)`:x.need};
  const slot=(x,first)=>{if(has(x)){
-   if(x.set==="book"){const [f,t]=BOOKN[x.n];return `<button class="it" data-go="${x.href}" title="${esc(t)}"><img src="img/books/${f}.png" alt="${esc(t)}"></button>`}
+   if(x.set==="book"){const [f,t]=BOOKN[x.n];return `<button class="it" data-go="${x.href}" title="${esc(t)}"><img src="img/books/${f}.webp" alt="${esc(t)}"></button>`}
    if(x.set==="artefact")return `<button class="it art" data-go="${x.href}" title="${esc(x.short)}"><img src="${x.img}" loading="lazy" decoding="async" alt="${esc(x.short)} artefact"></button>`;
    return `<button class="it got" data-go="card.html?c=${encodeURIComponent(x.id)}" title="${esc(x.name)}">${x.img?`<img src="${x.img}" loading="lazy" decoding="async" alt="${esc(x.name)}">`:ic(x.set==="rocketry"?"skills":"map",22)}</button>`}
   return `<span class="it lock" title="${esc(need(x))}">?</span>`};

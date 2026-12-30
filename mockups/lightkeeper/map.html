@@ -100,7 +100,7 @@ let ST={};const sig=()=>NODES.map(n=>stage(n.s)+(fading(n.s)?"f":"")).join("");
 function snap(){NODES.forEach(n=>{n.st=stage(n.s);n.fd=fading(n.s);if(LK_LAYOUT.forced(n)){n.st=3;n.fd=false}});TOP.forEach(T=>{T.L=-1;T.nodes.forEach(n=>{if(n.st>=1)T.L=n.j});T.lit=T.nodes.filter(n=>n.st>=2).length});TOP.forEach(T=>T.done=LK_LAYOUT.done(T));
  SUBS.forEach(sb=>{sb.done=sb.stars.every(s=>stage(s)>=2)})}
 /* --- plates: dark nebula, with the lit galaxy showing through only where explored --- */
-const LIT=new Image(),DARK=new Image(),AMAP=new Image();let ready=0,nload=0;LIT.onload=DARK.onload=AMAP.onload=()=>{if(++nload===3){readArmMap();ready=2;bakeVeil();bakeMask();compose();bakeBG();dirty=1}};/* the 4K painting only where it can be zoomed into; the Home backdrop uses a 1600 px copy */LIT.src=BG?"img/thumb/plate-lit-1600.webp":"img/plate-lit-4k.jpg";DARK.src=BG?"img/thumb/plate-dark-1600.webp":"img/plate-dark-4k.jpg";AMAP.src="img/arm-outlines.webp?v=john2";
+const LIT=new Image(),DARK=new Image(),AMAP=new Image();let ready=0,nload=0;LIT.onload=DARK.onload=AMAP.onload=()=>{if(++nload===3){readArmMap();ready=2;bakeVeil();bakeMask();compose();bakeBG();dirty=1}};/* the 4K painting only where it can be zoomed into; the Home backdrop uses a 1600 px copy *//* a phone gets the 2688 px copy: a third of the pixels to fetch and prepare (30 Dec) */const SMALL=Math.min(screen.width,screen.height)<=600;LIT.src=BG?"img/thumb/plate-lit-1600.webp":SMALL?"img/plate-lit.jpg":"img/plate-lit-4k.jpg";DARK.src=BG?"img/thumb/plate-dark-1600.webp":SMALL?"img/plate-dark.jpg":"img/plate-dark-4k.jpg";AMAP.src="img/arm-outlines.webp?v=john2";
 /* the arm map (traced from the painting): for every pixel, which arm it belongs to, how far out along that arm it is (0 core .. 1 tip), and how fully it is inside the arm.
    Light spreads through these true shapes, never as round blobs (John, 16 Dec). A soft noise makes a spreading edge look like light moving through gas. */
 let AM=null;
@@ -165,7 +165,7 @@ const calmS=()=>{const q=calmBox(),h=q.b-q.t;return CALMQ<3?Math.min(W/(IH*.92),
 const calmHome=()=>{const q=calmBox(),s=calmS(),up=(H/2-(q.t+q.b)/2)/s;return CALMQ<3?{x:IW/2+up,y:IH/2-6,s,r:Math.PI/2}:{x:IW/2+20,y:IH/2+up,s,r:0}};
 const homeS=()=>CALM()?calmS():Math.min(Math.max(W/IW,H/IH),Math.min(W/IW,H/IH)*1.18);
 function home(){if(BG&&WIN){const DRV=+((location.search.match(/[?&]drive=(\d)/)||[])[1]||0);/* the galaxy stays small and distant until drives bring the ship closer (John, 16 Dec) */const s=Math.max(W/IW,H/IH)*[.72,.85,1,1.15,1.3][Math.min(4,DRV)];goal={x:IW/2,y:IH/2,s};return}if(BG){const s=Math.max(W/IW,H/IH);goal={x:W/s/2+.62*(IW-W/s),y:H/s/2+.45*(IH-H/s),s};return}goal=CALM()?calmHome():{x:IW/2,y:IH/2,s:homeS()}}
-function resize(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;if(CALMQ)calmUI();ctx.setTransform(d,0,0,d,0,0);bakeBG();if(!userMoved){home();cam={...goal}}dirty=1}
+function resize(){const d=Math.min(2,devicePixelRatio||1);/* sharper than 2 costs a phone far more drawing than it shows */W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;if(CALMQ)calmUI();ctx.setTransform(d,0,0,d,0,0);bakeBG();if(!userMoved){home();cam={...goal}}dirty=1}
 new ResizeObserver(resize).observe(cv);
 /* world -> screen, with the view's turn (a focused arm is turned to stand upright) */
 const SC=(x,y)=>{const dx=(x-cam.x)*cam.s,dy=(y-cam.y)*cam.s,c=Math.cos(cam.r),s=Math.sin(cam.r);return[dx*c-dy*s+W/2,dx*s+dy*c+H/2]};
@@ -382,7 +382,7 @@ addEventListener("message",e=>{const d=e.data;if(d&&d.lkCelebrate)celebrate(d.lk
 /* draw only when something changes: still by default, light on Chromebooks */
 /* the galaxy can never be dragged off screen: it fills the view, or stays centred when smaller than it */
 function clampCam(o){if(CALM()&&FOC<0){const h=calmHome(),k=Math.max(0,1-h.s/o.s),mx=IW*.5*k,my=IH*.5*k;o.x=Math.max(h.x-mx,Math.min(h.x+mx,o.x));o.y=Math.max(h.y-my,Math.min(h.y+my,o.y));return o}if(Math.abs(o.r||0)>.01)return o;const hw=W/(2*o.s),hh=H/(2*o.s);o.x=IW*o.s>=W?Math.max(hw,Math.min(IW-hw,o.x)):IW/2;o.y=IH*o.s>=H?Math.max(hh,Math.min(IH-hh,o.y)):IH/2;return o}
-function frame(now){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;
+function frame(now){if(PAUSED){RAFOFF=true;return}requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;
  /* turning the view is a timed, eased swing (John, 17 Dec: slower, never jerky); the further it turns, the longer it takes */
  if(goal!==TWG){TWG=goal;const dr=Math.atan2(Math.sin((goal.r||0)-cam.r),Math.cos((goal.r||0)-cam.r));TW=Math.abs(dr)>.02&&!RM?{t0:now,dur:1300+1100*Math.abs(dr)/Math.PI,f:{x:cam.x,y:cam.y,s:cam.s,r:cam.r},dr}:null}
  if(TW){const u=Math.min(1,(now-TW.t0)/TW.dur),e=(1-Math.cos(Math.PI*u))/2,f=TW.f;
@@ -392,13 +392,19 @@ function frame(now){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let mo
  for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}}
  if(IGN.length){bakeMask();compose();if(IGN.every(f=>now-f.t0>1400))IGN.length=0;moving=true}
  {if(CALMQ)document.documentElement.classList.toggle("open",FOC>=0);const tg=FOC>=0?1:0;if(FOC>=0)FOCI=FOC;const dA=tg-FOCA;if(Math.abs(dA)>.005){FOCA+=dA*(RM?1:.12);moving=true}else FOCA=tg}
- if(FX.length||(TWZ>.01&&!RM)||CEL)moving=true;if(moving||dirty){draw(now);dirty=0}}
+ if(FX.length||CEL)moving=true;/* the twinkle alone redraws 20 times a second, not 60, which keeps phones quick (30 Dec) */const tw=TWZ>.01&&!RM;if(moving||dirty||tw&&now-LASTD>=50){draw(now);dirty=0;LASTD=now}}
+let LASTD=0;
 /* --- refresh from the dashboard; a star that went up a stage since last look ignites --- */
-let last="";function refresh(first){const s=sig();if(s===last&&!first)return;last=s;snap();
- let seen={};try{seen=JSON.parse(localStorage.getItem("lk-map-seen")||"{}")}catch(e){}
- if(!RM&&GAME)NODES.forEach(n=>{const was=seen[n.s.id];if(was!=null&&n.st>was){IGN.push({x:n.x,y:n.y,t0:performance.now()});FX.push({x:n.x,y:n.y,t0:performance.now()})}});
- NODES.forEach(n=>seen[n.s.id]=n.st);try{localStorage.setItem("lk-map-seen",JSON.stringify(seen))}catch(e){}
+/* ?pre=1: Home loads the Map ahead, out of sight, so a tap opens it at once (John, 30 Dec: "incredibly slow"); LK_SHOW() when it comes into view */
+let PRE=/[?&]pre=1/.test(location.search),PAUSED=PRE,RAFOFF=false;
+/* out of sight it draws nothing, so Home stays quick */
+window.LK_SHOW=()=>{PAUSED=false;if(RAFOFF){RAFOFF=false;requestAnimationFrame(frame)}dirty=1;if(PRE){PRE=false;flares()}};window.LK_HIDE=()=>{PAUSED=true};
+let last="";function refresh(first){const s=sig();if(s===last&&!first)return;last=s;snap();flares();
  bakeMask();compose();if(CALMQ)calmUI();dirty=1}
+/* a star that went up a stage since the last look flares; loaded ahead and out of sight, the flares wait until it is shown */
+function flares(){if(PRE)return;let seen={};try{seen=JSON.parse(localStorage.getItem("lk-map-seen")||"{}")}catch(e){}
+ if(!RM&&GAME)NODES.forEach(n=>{const was=seen[n.s.id];if(was!=null&&n.st>was){IGN.push({x:n.x,y:n.y,t0:performance.now()});FX.push({x:n.x,y:n.y,t0:performance.now()})}});
+ NODES.forEach(n=>seen[n.s.id]=n.st);try{localStorage.setItem("lk-map-seen",JSON.stringify(seen))}catch(e){}}
 if(BG){snap();bakeMask();compose();dirty=1}else{refresh(true);setInterval(refresh,1500);addEventListener("focus",()=>refresh())}
 /* key for the star markers (full check, 22 Dec: the colour galaxy had none) */
 if(!BG){const K=document.getElementById("mkey"),main=ctx,rows=[[0,false],[1,false],[2,false],[3,false],[3,true]];

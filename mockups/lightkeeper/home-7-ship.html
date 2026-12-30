@@ -221,10 +221,11 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 .tall #panels,.phone #panels{position:relative;left:auto;right:auto;bottom:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 24px;margin-top:-6px}
 .tall #lcol.pn,.phone #lcol.pn{align-self:stretch}
 #shelf7{position:relative;height:100%;min-height:150px;border-radius:18px;border:6px solid var(--dk-shelf);background:radial-gradient(200px 90px at 50% 0,var(--dk-shelf-hi),var(--dk-shelf-lo));box-shadow:inset 0 0 12px #000;cursor:pointer;padding:0;overflow:hidden}
-#shelf7{display:none;align-items:flex-end;justify-content:space-between;padding:0 18px 8px}
+#shelf7{display:none;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 18px 8px}
 .tall #shelf7,.phone #shelf7{display:flex}.phone #shelf7{min-height:206px}
 #shelf7 .bk7{display:flex;align-items:flex-end;gap:2px}
 #shelf7 .spine,#shelf7 .album{padding:0;border:0;border-radius:2px;background:none;min-height:0;display:block;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.5),4px 0 8px rgba(0,0,0,.45)}
+#shelf7 .spine.todo{box-shadow:none;border:2px dashed var(--dk-sub);border-radius:3px;opacity:.75}
 #shelf7 img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 #shelf7 .spine:hover,#shelf7 .album:hover,#shelf7 .spine:focus-visible,#shelf7 .album:focus-visible{outline:3px solid rgba(245,179,1,.85);outline-offset:1px;filter:brightness(1.1)}
 /* phones: one column */
@@ -259,6 +260,9 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 
 /* every figure in Your progress lines up along the top, whatever wraps beneath it (30 Dec, found at phone size) */
 #strip .st7{align-self:start;align-content:start;justify-content:flex-start}#strip .st7 b{height:26px;line-height:26px;white-space:nowrap}
+/* the Map waits out of sight between visits: hidden from the keyboard too until it opens */
+.gview{visibility:hidden;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s,visibility 0s .55s}.gview.open{visibility:visible;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s,visibility 0s}
+@media (prefers-reduced-motion:reduce){.gview,.gview.open{transition:none}}
 </style></head><body class="dk">
 <header class="top6" id="top"></header>
 <div id="scene"><div id="sceneA"></div><div id="sceneB" class="lit"></div></div>
@@ -333,9 +337,11 @@ function layout(){const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05&
  document.querySelectorAll(".lit").forEach(e=>{e.classList.remove("lamp","halo");e.classList.add(LIGHT)});
  document.getElementById("sceneA").innerHTML=A;document.getElementById("sceneB").innerHTML=h;
  /* the bookshelf (phone, upright tablet): the real spines of the books this student has earned, each opening its book; the album opens the Collection at its cards; the empty shelf opens the Collection (John, 30 Dec) */
- const sh=document.getElementById("shelf7");if(sh){const SL=window.LK_SLOTS||[],got=BOOKS.map(([f,t],i)=>({f,t,x:SL.find(x=>x.id==="book-"+(i+1))})).filter(b=>b.x&&window.LK_EARNED&&LK_EARNED(b.x));
-  const w=sh.clientWidth-24,aw=Math.min(56,w*.15),bw=Math.max(30,Math.min(46,(w-aw-14-2*got.length)/Math.max(1,got.length))),bh=Math.round(Math.min(bw/.196,sh.clientHeight-22));
-  sh.innerHTML=`<div class="bk7">${got.map(b=>`<button class="spine" data-go="${esc(b.x.href)}" title="${esc(b.t)}" aria-label="${esc(b.t)}" style="width:${bw.toFixed(1)}px;height:${bh}px"><img src="img/books/spines/${b.f}.webp" alt=""></button>`).join("")}</div><button class="album" data-album title="Cards" aria-label="Album of cards" style="width:${aw.toFixed(1)}px;height:${Math.round(bh*.8)}px"><img src="${IMG}sp8.webp" alt=""></button>`}
+ const sh=document.getElementById("shelf7");if(sh){const SL=window.LK_SLOTS||[],all=BOOKS.map(([f,t],i)=>{const x=SL.find(x=>x.id==="book-"+(i+1));return {f,t,x,got:!!(x&&window.LK_EARNED&&LK_EARNED(x))}});
+  /* every book has its place: a collected one is its spine, one still to collect is a dotted outline (John, 30 Dec: "there are other books to collect") */
+  const w=sh.clientWidth-24,aw=Math.min(44,w*.12),bw=Math.max(28,Math.min(46,(w-aw-12-2*all.length)/all.length)),bh=Math.round(Math.min(bw/.196,sh.clientHeight-22));
+  sh.innerHTML=`<div class="bk7">${all.map(b=>b.got?`<button class="spine" data-go="${esc(b.x.href)}" title="${esc(b.t)}" aria-label="${esc(b.t)}" style="width:${bw.toFixed(1)}px;height:${bh}px"><img src="img/books/spines/${b.f}.webp" alt=""></button>`:`<span class="spine todo" aria-hidden="true" style="width:${bw.toFixed(1)}px;height:${bh}px"></span>`).join("")}</div><button class="album" data-album title="Cards" aria-label="Album of cards" style="width:${aw.toFixed(1)}px;height:${Math.round(bh*.8)}px"><img src="${IMG}sp8.webp" alt=""></button>`;
+  sh.setAttribute("aria-label",`Bookshelf: ${all.filter(b=>b.got).length} of ${all.length} books`)}
  if(DOORS==="opening")requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(openDoors,1200)))}
 /* the doors part to the sides, once, then stay open */
 function openDoors(){const d=document.getElementById("doors");if(!d)return;const l=d.querySelector(".l"),r=d.querySelector(".r");l.style.transform=`translateX(${-l.offsetWidth-2}px)`;r.style.transform=`translateX(${r.offsetWidth+2}px)`;
@@ -378,7 +384,7 @@ function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Bui
  const TT=HK.TOPICS.filter(t=>t.total),dn={image:TT.filter(t=>t.lit>=t.total).length,book:TT.filter(t=>t.bright>=t.total).length};
  const need=x=>{const m=String(x.need||"").match(/^(.*) in (\d+) topics$/);return m&&dn[x.set]!=null?`${m[1]} in ${+m[2]===TT.length?"all "+TT.length:m[2]+" of "+TT.length} topics (${dn[x.set]} done)`:x.need};
  const slot=(x,first)=>{if(has(x)){
-   if(x.set==="book"){const [f,t]=BOOKN[x.n];return `<button class="it" data-go="${x.href}" title="${esc(t)}"><img src="img/books/${f}.png" alt="${esc(t)}"></button>`}
+   if(x.set==="book"){const [f,t]=BOOKN[x.n];return `<button class="it" data-go="${x.href}" title="${esc(t)}"><img src="img/books/${f}.webp" alt="${esc(t)}"></button>`}
    if(x.set==="artefact")return `<button class="it art" data-go="${x.href}" title="${esc(x.short)}"><img src="${x.img}" loading="lazy" decoding="async" alt="${esc(x.short)} artefact"></button>`;
    return `<button class="it got" data-go="card.html?c=${encodeURIComponent(x.id)}" title="${esc(x.name)}">${x.img?`<img src="${x.img}" loading="lazy" decoding="async" alt="${esc(x.name)}">`:ic(x.set==="rocketry"?"skills":"map",22)}</button>`}
   return `<span class="it lock" title="${esc(need(x))}">?</span>`};
@@ -398,9 +404,13 @@ function show(v,t){const was=VIEW;VIEW=v;
  else if(was==="galaxy"&&v!=="galaxy"&&location.hash==="#galaxy"){if(GL0){const n=history.length-GL0;GL0=0;history.go(-Math.max(1,n))}else history.replaceState(null,"",location.pathname+location.search)}
  if(v==="shelf"&&location.hash!=="#collection"){PUSHED=true;location.hash="collection"}
  else if(was==="shelf"&&v!=="shelf"&&location.hash==="#collection"){if(PUSHED){PUSHED=false;history.back()}else history.replaceState(null,"",location.pathname+location.search)}const g=document.getElementById("gview"),c=document.getElementById("cview");
- if(v==="galaxy"){g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe src="${LAUNCHED?"map.html":"chart.html"}${t?"#topic-"+t:""}" title="${LAUNCHED?"Your galaxy":"Your star chart"}"></iframe>`}
- g.classList.toggle("open",v==="galaxy");g.classList.toggle("chart",!LAUNCHED);c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(!VIEW)g.innerHTML=""},600)}
-document.addEventListener("click",e=>{const d=e.target.closest(".spine,.album")?null:e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;if(k==="scope")window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used("scope");
+ if(v==="galaxy"){const f=LAUNCHED&&preMap();if(f){const go=()=>{const w=f.contentWindow;try{w.LK_SHOW&&w.LK_SHOW();if(t)w.focusOn(+t-1);else w.LK_BACK&&w.LK_BACK()}catch(x){}};if(f.dataset.ready)setTimeout(go,40);else f.onload=()=>{f.dataset.ready=1;go()}}
+  else g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe src="${LAUNCHED?"map.html":"chart.html"}${t?"#topic-"+t:""}" title="${LAUNCHED?"Your galaxy":"Your star chart"}"></iframe>`}
+ g.classList.toggle("open",v==="galaxy");g.classList.toggle("chart",!LAUNCHED);c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(VIEW)return;const f=g.querySelector("iframe[data-pre]");if(f){try{f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK()}catch(x){}setTimeout(()=>{try{if(!VIEW)f.contentWindow.LK_HIDE()}catch(x){}},2500)}else g.innerHTML=""},600)}
+/* the Map is loaded ahead, out of sight, once Home has settled, and kept: a tap on a plinth, the window or Galaxy shows it at once (John, 30 Dec) */
+function preMap(){const g=document.getElementById("gview");let f=g.querySelector("iframe[data-pre]");if(!f){g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe data-pre="1" src="map.html?pre=1" title="Your galaxy"></iframe>`;f=g.querySelector("iframe");f.addEventListener("load",()=>{f.dataset.ready=1},{once:true})}return f}
+addEventListener("load",()=>{if(LAUNCHED)(window.requestIdleCallback||setTimeout)(()=>{if(!document.querySelector("#gview iframe"))preMap()},{timeout:2500})});
+document.addEventListener("click",e=>{const d=e.target.closest(".spine:not(.todo),.album")?null:e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;if(k==="scope")window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used("scope");
   if(k==="close"){const f=document.querySelector("#gview iframe");try{if(!GDIRECT&&d.closest("#gview")&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic"){/* Earth (John, 28 Dec): the whole plinth opens its topic, or the core skills, in the Map; the artefact is seen up close from there or the Collection */
    if(EARTH||d.dataset.t==="s1"){const L=window.LK_STUDENT,b=L&&L.planURL?L.planURL.replace(/#.*$/,""):L&&L.offURL?L.offURL().replace(/#.*$/,""):"../student/dashboard.html";location.href=b+"#map/"+d.dataset.t}else show("galaxy",d.dataset.t)}else if(k==="plan"){if(window.LK_STUDENT&&LK_STUDENT.planURL)location.href=LK_STUDENT.planURL;else HKP.open()}else if(k==="rocket"){if(EARTH&&innerWidth>600&&innerHeight>450)document.getElementById("pad").contentWindow.postMessage({rocketOpen:true},location.origin);else location.href="rocket.html"}return}
  const to=e.target.closest("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}

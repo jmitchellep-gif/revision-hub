@@ -75,9 +75,11 @@ function body(bk){const ps=bk.text?bk.text.split(/\n\n+/):[bk.from+" …"];
  return h+'<p class="end">⁂</p>'}
 /* page slots: opening book = [plate, p0], [p1,p2], ...; mid book = [p0,p1], [p2,p3], ... */
 function slots(k,bk){if(isOpening(bk)){if(k===0)return[null,0];return[2*k-1,2*k]}return[2*k,2*k+1]}
-function draw(){const bk=LIST[cur],src="img/books/"+bk.cover,n=bk.sample?"Sample from the reserve shelf":"Book "+(cur+1)+" of 8";
+/* the pictures as webp (30 Dec, John: "incredibly slow"): about a twentieth of the size of the png copies */
+const WP=c=>c.replace(/\.png$/,".webp");
+function draw(){const bk=LIST[cur],src="img/books/"+WP(bk.cover),n=bk.sample?"Sample from the reserve shelf":"Book "+(cur+1)+" of 8";
  const B=document.getElementById("book");B.className="ob-book";open=false;sp=0;
- B.style.setProperty("--open","url('img/books/open/"+bk.cover+"')");B.style.setProperty("--mid","url('img/books/"+(isOpening(bk)?"early":"mid")+"/"+bk.cover+"')");
+ B.style.setProperty("--open","url('img/books/open/"+WP(bk.cover)+"')");B.style.setProperty("--mid","url('img/books/"+(isOpening(bk)?"early":"mid")+"/"+WP(bk.cover)+"')");
  const strip='<div class="ob-strip">'+body(bk)+'</div>';
  B.innerHTML='<div class="ob-page" id="pr"><div class="ob-head r" id="hr"></div><div class="ob-win r" id="wr">'+strip+'</div><canvas class="ob-cv" id="cr" aria-hidden="true"></canvas></div>'+
   '<div class="ob-cover" id="cv" role="button" tabindex="0" aria-label="Open '+esc(bk.t)+'"><div class="ob-face ob-front"><img src="'+src+'" alt="'+esc(bk.t)+': cloth cover"></div>'+
@@ -144,7 +146,7 @@ function ctrl(){const bk=LIST[cur],C=document.getElementById("ctrl");
  document.getElementById("cl").onclick=()=>setOpen(false);document.getElementById("pv").onclick=()=>turn(-1);document.getElementById("nx").onclick=()=>turn(1);
  document.getElementById("rd").onclick=()=>{if(bk.url)window.open(bk.url,"_blank","noopener")}}
 function setOpen(o){open=o;if(!o){sp=0;show()}document.getElementById("book").classList.toggle("ob-open",o);ctrl()}
-document.getElementById("shelf").innerHTML=LIST.map((b,i)=>'<button title="'+esc(b.t)+'" aria-label="'+esc(b.t)+'" data-i="'+i+'"><img src="img/books/'+b.cover+'" alt=""></button>').join("")+(DONE?BOOKS.slice(LIST.length).map(()=>'<span class="ob-lock" aria-hidden="true"></span>').join(""):"");
+document.getElementById("shelf").innerHTML=LIST.map((b,i)=>'<button title="'+esc(b.t)+'" aria-label="'+esc(b.t)+'" data-i="'+i+'"><img src="img/books/'+WP(b.cover)+'" alt="" loading="lazy" decoding="async"></button>').join("")+(DONE?BOOKS.slice(LIST.length).map(()=>'<span class="ob-lock" aria-hidden="true"></span>').join(""):"");
 if(DONE){document.getElementById("mocknote").hidden=true}
 document.querySelectorAll("#shelf button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false);if(open&&e.key==="ArrowRight")turn(1);if(open&&e.key==="ArrowLeft")turn(-1)});
