@@ -463,7 +463,7 @@
 
   ON.pointerdown = function (ev) {
     var el = ev.target.closest(".eq:last-child .t[data-id]");
-    if (!el && stage.contains(ev.target)) {   // a near miss picks up the closest piece (within 24 px)
+    if (!el && ev.pointerType !== "touch" && stage.contains(ev.target)) {   // a near miss picks up the closest piece (within 24 px); not for touch, where the page must still scroll
       var best = 24;
       stage.querySelectorAll(".eq:last-child .t[data-id]").forEach(function (t) {
         var r = t.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - ev.clientX, 0, ev.clientX - r.right), Math.max(r.top - ev.clientY, 0, ev.clientY - r.bottom));
