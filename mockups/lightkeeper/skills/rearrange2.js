@@ -216,8 +216,8 @@
   function say(t) { SAID = t || ""; showMsg(); }
 
   function tight(c) {
-    var ph = phone() && c.closest(".rq2stage");   // on phones the bigger touch areas round the pieces stick out on purpose, so only the pieces themselves are measured
-    if (!ph && c.scrollWidth > c.clientWidth + 1) return true;
+    var ph = c.closest(".rq2stage") && (phone() || c.parentNode.style.gridTemplateColumns === "auto auto auto");   // sides sized to what they hold are measured exactly; on phones the bigger touch areas round the pieces stick out on purpose
+    if (!(ph && phone()) && c.scrollWidth > c.clientWidth + 1) return true;
     var k = c.children; if (!k.length || c.classList.contains("E")) return false;
     var cr = c.getBoundingClientRect(), lo = 1e9, hi = -1e9;
     [].forEach.call(k, function (x) { var r = x.getBoundingClientRect(); lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); });
@@ -230,14 +230,20 @@
     return hi > lo ? hi - lo : 0;
   }
   function fit() {
-    [].slice.call(work.querySelectorAll(".eq")).forEach(fitW);
+    fitWork();
     var room = stage.clientHeight - parseFloat(getComputedStyle(stage).paddingTop) - parseFloat(getComputedStyle(stage).paddingBottom);
     [].forEach.call(stage.querySelectorAll(".eq"), function (q) {
       fitW(q); fitH(q, room);
-      if (phone() && q.style.gridTemplateColumns !== "auto auto auto" && parseFloat(getComputedStyle(q).fontSize) < (drag && drag.on ? 26 : 30)) { q.style.gridTemplateColumns = "auto auto auto"; fitW(q); fitH(q, room); }   // phones: the = stays in the middle (and still while a piece is held) unless that would make the pieces too small
+      if (q.style.gridTemplateColumns !== "auto auto auto" && parseFloat(getComputedStyle(q).fontSize) < (drag && drag.on ? (phone() ? 26 : 26) : (phone() ? 30 : 32))) { q.style.gridTemplateColumns = "auto auto auto"; fitW(q); fitH(q, room); }   // the = stays in the middle (and still while a piece is held) unless that would make the pieces too small; then each side takes the room it needs
     });
   }
-  function MINF(q) { return phone() && stage.contains(q) ? 20 : 14; }
+  function fitWork() {   // the whole working shrinks together, so its = signs stay in one column
+    work.style.fontSize = "";
+    var fs = parseFloat(getComputedStyle(work).fontSize), n = 0;
+    while (n++ < 20 && fs > 15 && work.scrollWidth > work.clientWidth + 1) { fs -= 1; work.style.fontSize = fs + "px"; }
+  }
+  function rowBox(q) { var lo = 1e9, hi = -1e9; [].forEach.call(q.children, function (c) { var r = c.getBoundingClientRect(); if (r.height) { lo = Math.min(lo, r.top); hi = Math.max(hi, r.bottom); } }); return hi > lo ? hi - lo : 0; }
+  function MINF(q) { return stage.contains(q) ? (phone() ? 20 : 16) : 16; }
   function fitW(q) {
     q.style.fontSize = "";
     var fs = parseFloat(getComputedStyle(q).fontSize), n = 0;
@@ -253,7 +259,7 @@
     var h = "";
     if (st.v === 5) st.hist.forEach(function (s) { if (!s.joined) h += line(s, { live: false }, { cls: "old", ann: s.ann }); });
     stage.innerHTML = h + line(state, o);
-    if (phone()) { var q0 = stage.querySelector(".eq"); q0.style.gridTemplateColumns = drag && drag.on && drag.auto ? "auto auto auto" : "minmax(0,1fr) auto minmax(0,1fr)"; q0.style.justifyContent = "center"; }
+    { var q0 = stage.querySelector(".eq"); q0.style.gridTemplateColumns = drag && drag.on && drag.auto ? "auto auto auto" : "minmax(0,1fr) auto minmax(0,1fr)"; q0.style.justifyContent = "center"; }
     stage.classList.toggle("solved", solved());
     var w = "";
     pre().forEach(function (s) { w += line(s, { live: false, open: true }, { cls: "form" }); });   // the formula as the equation sheet writes it
@@ -461,7 +467,7 @@
   };
   function startDrag() {
     drag.on = true;
-    if (phone()) drag.auto = stage.querySelector(".eq:last-child").style.gridTemplateColumns === "auto auto auto";   // the layout it was picked up in is kept while it is held
+    drag.auto = stage.querySelector(".eq:last-child").style.gridTemplateColumns === "auto auto auto";   // the layout it was picked up in is kept while it is held
     var el = drag.el, cs = getComputedStyle(el), r = drag.r0, f = document.createElement("div");
     f.className = "rq2fly" + (el.classList.contains("rs") ? " rs" : el.classList.contains("e") ? " e" : ""); f.innerHTML = el.innerHTML; drag.label = el.innerHTML; drag.fs0 = cs.fontSize;
     f.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;min-width:" + r.width + "px;height:" + r.height + "px;font-size:" + cs.fontSize + ";font-weight:" + cs.fontWeight + ";padding:0 " + cs.paddingRight;
@@ -585,7 +591,7 @@
       if (phone()) w.style.maxHeight = "none";
       else {   // laptops: the working fills what is left of the window, so the page doesn't scroll, and shows only whole lines
         var room = Math.max(60, innerHeight - (w.getBoundingClientRect().top + scrollY) - 34), rows = [].slice.call(w.children), gap = parseFloat(getComputedStyle(w).rowGap) || 0, pad = parseFloat(getComputedStyle(w).paddingTop) || 0, hgt = pad;
-        for (var i = rows.length - 1; i >= 0; i--) { var rh = rows[i].offsetHeight + (i < rows.length - 1 ? gap : 0); if (hgt + rh > room && i < rows.length - 1) break; hgt += rh; }
+        for (var i = rows.length - 1; i >= 0; i--) { var rh = rowBox(rows[i]) + (i < rows.length - 1 ? gap : 0); if (hgt + rh > room && i < rows.length - 1) break; hgt += rh; }
         w.style.maxHeight = Math.ceil(hgt) + 1 + "px";
       }
       w.scrollTop = w.scrollHeight;
