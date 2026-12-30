@@ -29,7 +29,10 @@ Cosmos is an IGCSE Physics revision website for students aged 14 to 16. With the
   - Dedicated plinths for the nine artefacts, and a bookshelf.
   - **Being tried, not settled:** this room in Midnight Press, and the wide window from your three rooms. Don't change the outside of the ship to match yet.
   - The hammer is metal, handle included.
-- **Your fourth room (30 Dec, 12:28 PM),** with eight lit niches, a central plinth and a low bookshelf, has reached John. He hasn't commented on it yet, so it isn't approved.
+- **Your fourth room (John, 30 Dec, 12:29 PM):** "With the area we've got, do we have enough space there to still have like you know, recommended revision and our buttons along the side, etc.? ... How do we feel about where the plinths are and the bookshelf? ... Also, what's it going to look like before the blast doors open? Because although the blast doors will be there, we still want it to be something not ugly." It isn't approved.
+  - **What we found:** with the page's real panels on top, at 1470 wide, they cover the four plinths on the left and the bookshelf. The four flaps at the sides are too small to cover the window, so the doors couldn't close. The nine plinths aren't the same size. The heat shield looks like a drum, and the Golden Record shows the plain disc, not the engraved cover.
+  - **Our suggestions, which John hasn't agreed yet. Please challenge them:** the plinths in one curve under the window, the bookshelf on the right-hand wall, and a calm left side where the panels go. This room keeps its softer look, as an exception to Midnight Press. The closed doors become a centrepiece, worth looking at for weeks.
+  - **Next:** the same room closed and open, for a laptop, and an idea for a phone.
 - **The deck** is a place they come back to every day. It must be somewhere they want to be, and show their progress at a glance.
 
 [The rocket page](https://jmitchellep-gif.github.io/revision-hub/mockups/lightkeeper/rocket.html) plays the launch today, with outline stand-ins.
