@@ -1,0 +1,387 @@
+{
+ "_": "Where each of the 15 parts is in ChatGPT's whole-rocket picture (30 Dec). Boxes are [x0, y0, x1, y1] in the source picture's pixels. A pixel belongs to the first part in 'order' whose boxes hold it. 'objects' = only the shapes with a dark outline inside the boxes (things set into the hull). 'fill' = what shows there before the part is built: 'wall' (the bay's back wall), 'dark' (the space inside the rocket) or 'none'. Anything left over that is not hull is structure, always shown. Rerun: python3 tools/rocket/cut-v4.py [picture]",
+ "source": "design-collaboration/briefs/2026-12-30-midnight-press-expansion-chatgpt/starship-v4-midnight-press-full-chatgpt.png",
+ "scale": 0.5,
+ "colours": {
+  "wall": [
+   610,
+   1600
+  ],
+  "dark": [
+   1580,
+   315
+  ]
+ },
+ "stages": {
+  "ship": {
+   "box": [
+    200,
+    570,
+    1062,
+    4004
+   ],
+   "order": [
+    "7",
+    "15",
+    "11",
+    "14",
+    "13",
+    "10",
+    "9",
+    "8",
+    "12",
+    "5",
+    "6",
+    "hull"
+   ],
+   "parts": {
+    "7": {
+     "boxes": [
+      [
+       590,
+       670,
+       675,
+       745
+      ]
+     ],
+     "objects": true,
+     "fill": "none"
+    },
+    "11": {
+     "boxes": [
+      [
+       500,
+       830,
+       760,
+       1350
+      ]
+     ],
+     "objects": true,
+     "fill": "none"
+    },
+    "15": {
+     "boxes": [
+      [
+       500,
+       1040,
+       552,
+       1190
+      ],
+      [
+       704,
+       1040,
+       758,
+       1190
+      ]
+     ],
+     "objects": true,
+     "fill": "none"
+    },
+    "14": {
+     "boxes": [
+      [
+       466,
+       1362,
+       800,
+       1488
+      ]
+     ],
+     "fill": "wall"
+    },
+    "13": {
+     "boxes": [
+      [
+       466,
+       1500,
+       800,
+       1745
+      ]
+     ],
+     "fill": "wall"
+    },
+    "10": {
+     "boxes": [
+      [
+       470,
+       1762,
+       574,
+       1922
+      ]
+     ],
+     "fill": "wall"
+    },
+    "9": {
+     "boxes": [
+      [
+       582,
+       1762,
+       682,
+       1922
+      ]
+     ],
+     "fill": "wall"
+    },
+    "8": {
+     "boxes": [
+      [
+       690,
+       1762,
+       800,
+       1922
+      ]
+     ],
+     "fill": "wall"
+    },
+    "12": {
+     "boxes": [
+      [
+       440,
+       1352,
+       466,
+       1935
+      ],
+      [
+       800,
+       1352,
+       828,
+       1935
+      ]
+     ],
+     "fill": "dark"
+    },
+    "5": {
+     "boxes": [
+      [
+       440,
+       3660,
+       522,
+       3998
+      ],
+      [
+       745,
+       3660,
+       830,
+       3998
+      ],
+      [
+       522,
+       3735,
+       745,
+       3998
+      ]
+     ],
+     "fill": "none"
+    },
+    "6": {
+     "boxes": [
+      [
+       444,
+       1935,
+       824,
+       3745
+      ]
+     ],
+     "fill": "dark",
+     "fuel": {
+      "methane": [
+       [
+        600,
+        2300
+       ],
+       [
+        480,
+        2300
+       ],
+       [
+        790,
+        2300
+       ]
+      ],
+      "oxygen": [
+       [
+        465,
+        3300
+       ],
+       [
+        520,
+        3300
+       ],
+       [
+        630,
+        3300
+       ],
+       [
+        735,
+        3300
+       ],
+       [
+        800,
+        3300
+       ]
+      ]
+     }
+    },
+    "hull": {
+     "boxes": [
+      [
+       200,
+       570,
+       1062,
+       1352
+      ],
+      [
+       200,
+       1340,
+       444,
+       4004
+      ],
+      [
+       824,
+       1340,
+       1062,
+       4004
+      ]
+     ],
+     "fill": "none"
+    }
+   }
+  },
+  "booster": {
+   "box": [
+    1275,
+    88,
+    2242,
+    4006
+   ],
+   "order": [
+    "3",
+    "4",
+    "1",
+    "2",
+    "hull"
+   ],
+   "parts": {
+    "3": {
+     "boxes": [
+      [
+       1275,
+       380,
+       1538,
+       440
+      ],
+      [
+       1982,
+       380,
+       2242,
+       440
+      ]
+     ],
+     "fill": "none"
+    },
+    "4": {
+     "boxes": [
+      [
+       1530,
+       88,
+       1990,
+       230
+      ]
+     ],
+     "fill": "none"
+    },
+    "1": {
+     "boxes": [
+      [
+       1530,
+       3830,
+       1990,
+       4006
+      ]
+     ],
+     "fill": "none"
+    },
+    "2": {
+     "boxes": [
+      [
+       1562,
+       230,
+       1957,
+       3830
+      ]
+     ],
+     "fill": "dark",
+     "fuel": {
+      "methane": [
+       [
+        1620,
+        600
+       ],
+       [
+        1900,
+        600
+       ]
+      ],
+      "oxygen": [
+       [
+        1600,
+        2500
+       ],
+       [
+        1900,
+        2500
+       ],
+       [
+        1580,
+        3500
+       ]
+      ],
+      "landing": [
+       [
+        1890,
+        3150
+       ],
+       [
+        1890,
+        3300
+       ],
+       [
+        1890,
+        3500
+       ]
+      ]
+     }
+    },
+    "hull": {
+     "boxes": [
+      [
+       1530,
+       225,
+       1562,
+       3920
+      ],
+      [
+       1957,
+       225,
+       1990,
+       3920
+      ],
+      [
+       1275,
+       2700,
+       1562,
+       4006
+      ],
+      [
+       1957,
+       2700,
+       2242,
+       4006
+      ]
+     ],
+     "fill": "none"
+    }
+   }
+  }
+ },
+ "_fuel": "fuel: each tank's seed points; the tank is everything of about the same brightness joined to them. Each tank fills from its own bottom by the same share."
+}

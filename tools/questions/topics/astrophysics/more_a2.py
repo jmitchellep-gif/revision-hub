@@ -197,7 +197,7 @@ multi("S65-34", "P8.10", 3, "Which of these happen in the life of a star much mo
 mcq("S65-35", "P8.10", 2, "A star is on the main sequence. Which one piece of information would let you predict how its life will end?",
     [o("Its mass compared with the Sun's", True),
      o("Its size compared with the Sun's", why="Size isn't what decides it: the Sun will be enormous as a red giant but will never explode. Mass decides how a star ends."),
-     o("Its colour compared with the Sun's", why="Colour shows surface temperature now. How a star ends depends on its mass."),
+     o("Its age compared with the Sun's", why="Age tells you how far through its life a star is, not how that life ends. How a star ends depends on its mass."),
      o("How bright it looks from the Earth", why="How bright a star looks depends on its distance as well. How a star ends depends on its mass.")],
     "Mass decides how a star ends: a star with about the Sun's mass ends as a white dwarf; a star with much more mass than the Sun ends in a supernova, leaving a neutron star or a black hole. Say mass, not size, and compare it with the Sun.",
     ["mass"], not_with=["S65-19", "S65-20"])

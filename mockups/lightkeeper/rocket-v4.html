@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The rocket, in the approved picture (try-out)</title>
+<!-- TRY-OUT (30 Dec): ChatGPT's whole-rocket picture, approved by John, cut into the 15 parts by tools/rocket/cut-v4.py.
+     Not linked from anywhere and not the live rocket page. ?parts=0..15 &stars=0..15 &stage=ship|booster (phones) -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
+<style>
+html,body{height:100%;margin:0}
+body{overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,var(--rk-bg2),var(--rk-bg3))}
+#box{position:absolute;inset:0}
+.st{position:absolute}
+.st>*{position:absolute}
+.st img{display:block}
+/* a part not built yet: its outlines only, in the blueprint colour */
+.bp{background:var(--rk-line);-webkit-mask-size:100% 100%;mask-size:100% 100%;opacity:.85}
+/* the next part to build: its blueprint with scaffolding hatch over its shape */
+.wip{background:repeating-linear-gradient(135deg,var(--scaf) 0 3px,transparent 3px 10px);-webkit-mask-size:100% 100%;mask-size:100% 100%;opacity:.6}
+/* fuel: each tank fills from its own bottom; methane lighter than oxygen (the landing tank holds oxygen), a bright level line on top */
+.fuel{overflow:hidden}
+.fuel>i{position:absolute;left:0;right:0;bottom:0;transition:height .8s ease;-webkit-mask-size:100% auto;mask-size:100% auto;-webkit-mask-position:0 100%;mask-position:0 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.fuel>i::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ink);opacity:.85}
+.fuel.oxygen>i,.fuel.landing>i{background:linear-gradient(90deg,var(--rk-lox1),var(--rk-lox2) 30%,var(--rk-lox3) 70%,var(--rk-lox4))}
+.fuel.methane>i{background:linear-gradient(90deg,color-mix(in srgb,var(--rk-ch4) 70%,var(--rk-lox1)),var(--rk-ch4) 30%,var(--rk-ch4) 70%,color-mix(in srgb,var(--rk-ch4) 65%,var(--rk-lox4)))}
+.on{transition:opacity .5s ease}
+.ctl{position:fixed;left:18px;top:14px;z-index:5;display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:var(--r);background:rgba(8,12,28,.88);border:1px solid var(--edge);width:250px}
+.v4r{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.v4r b{white-space:nowrap;font:800 var(--fs-cap) var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{min-width:44px;min-height:44px;padding:0;font-size:1.3rem}
+.step output{min-width:2.2em;text-align:center;font:800 1.1rem var(--font-head)}
+.nx{font-size:var(--fs-small);color:var(--mut);min-height:1.3em}.nx em{font-style:normal;color:var(--ink);font-weight:700}
+.seg.ph{display:none}
+@media (max-width:600px){
+ .ctl{left:8px;right:8px;top:8px;width:auto;display:grid;grid-template-columns:1fr 1fr;padding:8px 10px;gap:6px 10px;box-sizing:border-box}
+ .ctl .v4r{flex-direction:column;align-items:flex-start;gap:2px}.nx,.seg.ph{grid-column:1/-1}
+ .seg.ph{display:inline-flex}.seg.ph button{flex:1;min-width:0;min-height:44px}
+}
+</style></head><body>
+<div class="ctl" role="group" aria-label="Try-out controls">
+  <div class="v4r"><b>Parts</b><span class="step"><button class="quiet" data-d="parts,-1" aria-label="One part fewer">−</button><output id="np">0</output><button class="quiet" data-d="parts,1" aria-label="One part more">+</button></span></div>
+  <div class="v4r"><b>Lit stars</b><span class="step"><button class="quiet" data-d="stars,-1" aria-label="One star fewer">−</button><output id="ns">0</output><button class="quiet" data-d="stars,1" aria-label="One star more">+</button></span></div>
+  <div class="nx" id="nx"></div>
+  <div class="seg ph" role="group" aria-label="Stage"><button data-stage="ship">Ship</button><button data-stage="booster">Booster</button></div>
+</div>
+<div id="box"></div>
+<script src="rocket-parts.js"></script>
+<script>
+(function(){
+'use strict';
+var D='img/rocket/v4/', M=null, q=new URLSearchParams(location.search);
+var S={parts:+(q.get('parts')||0), stars:+(q.get('stars')||0), stage:q.get('stage')||'ship'};
+/* part names, by the id each part has on the rocket page */
+var NAME={'1':'Booster engines','2':'Booster tanks','3':'Grid fins','4':'Hot-staging ring','5':'Ship engines','6':'Ship tanks','7':'Star tracker','8':'Life support','9':'Power system','10':'Flight computer','11':'Window blast shutters','12':'Radiation shielding','13':'Crew quarters','14':'Telescope and camera','15':'Comms panels'};
+var STAGE={'1':'booster','2':'booster','3':'booster','4':'booster'};
+var ORDER=LK_PARTS.map(function(p){return p.id});              /* the order the tasks build them in (rocket-parts.js) */
+function state(id){var i=ORDER.indexOf(id);return i<S.parts?'built':i===S.parts?'wip':'plan'}
+function px(r,s){return 'left:'+r[0]*s+'px;top:'+r[1]*s+'px;width:'+r[2]*s+'px;height:'+r[3]*s+'px'}
+function mask(u){return '-webkit-mask-image:url('+u+');mask-image:url('+u+')'}
+function stage(name,s){
+  var T=M.stages[name],o=[],L=T.layers,tank=name==='ship'?'6':'2';
+  o.push('<img src="'+D+name+'-base.webp" alt="" style="left:0;top:0;width:'+T.w*s+'px">');
+  function part(id){
+    var k=id==='hull'?(S.parts>=15?'built':'plan'):state(id),f=D+name+'-'+id;
+    if(k==='built')o.push('<img src="'+f+'.webp" alt="" style="'+px(L[id],s)+'">');
+    else{o.push('<div class="bp" style="'+px(L[id],s)+';'+mask(f+'-bp.webp')+'"></div>');
+      if(k==='wip')o.push('<div class="wip" style="'+px(L[id],s)+';'+mask(f+'.webp')+'"></div>')}
+  }
+  /* the tanks first, then the fuel inside them, then everything else, the hull last */
+  part(tank);
+  var share=name==='booster'?Math.min(S.stars,10)/10:Math.max(0,S.stars-10)/5;
+  if(state(tank)==='built')T.fuel.forEach(function(t){var b=t.box;
+    o.push('<div class="fuel '+t.tank+'" style="'+px(b,s)+'"><i style="height:'+(share*100)+'%;'+mask(D+name+'-fuel-'+t.tank+'.webp')+';-webkit-mask-size:'+b[2]*s+'px '+b[3]*s+'px;mask-size:'+b[2]*s+'px '+b[3]*s+'px"></i></div>')});
+  Object.keys(L).forEach(function(id){if(id!==tank&&id!=='hull')part(id)});
+  part('hull');
+  return o.join('');
+}
+function draw(){
+  var box=document.getElementById('box'),W=innerWidth,H=innerHeight,PH=W<=600,Sh=M.stages.ship,Bo=M.stages.booster,o=[];
+  /* the same room as on the rocket page: names to the left and right of the rocket */
+  var LW=PH?0:168,RW=PH?0:140,GAP=PH?0:140,MG=14,TOP=PH?document.querySelector('.ctl').offsetHeight+8:0,s;
+  if(PH){var A=M.stages[S.stage];s=Math.min((H-TOP-2*MG)/A.h,(W-2*MG)/A.w);
+    o.push('<div class="st" style="left:'+(W-A.w*s)/2+'px;top:'+(TOP+MG+(H-TOP-2*MG-A.h*s)/2)+'px;width:'+A.w*s+'px;height:'+A.h*s+'px">'+stage(S.stage,s)+'</div>')}
+  else{s=Math.min((H-2*MG)/Bo.h,(W-LW-RW-GAP-4*MG)/(Sh.w+Bo.w));
+    var used=LW+RW+GAP+2*MG+(Sh.w+Bo.w)*s,x=Math.max(0,(W-used)/2),sx=x+LW+MG,bx=sx+Sh.w*s+GAP,by=(H-Bo.h*s)/2,sy=by+(Bo.h-Sh.h)*s;
+    o.push('<div class="st" style="left:'+sx+'px;top:'+sy+'px;width:'+Sh.w*s+'px;height:'+Sh.h*s+'px">'+stage('ship',s)+'</div>');
+    o.push('<div class="st" style="left:'+bx+'px;top:'+by+'px;width:'+Bo.w*s+'px;height:'+Bo.h*s+'px">'+stage('booster',s)+'</div>')}
+  box.innerHTML=o.join('');
+  document.getElementById('np').textContent=S.parts;document.getElementById('ns').textContent=S.stars;
+  var nid=ORDER[S.parts];document.getElementById('nx').innerHTML=S.parts>=15?'Every part built: hull on':'Next: <em>'+NAME[nid]+'</em>';
+  document.querySelectorAll('[data-stage]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.stage===S.stage))});
+}
+document.addEventListener('click',function(e){
+  var d=e.target.closest('[data-d]');if(d){var a=d.dataset.d.split(',');S[a[0]]=Math.max(0,Math.min(15,S[a[0]]+ +a[1]));
+    if(PHONE()&&a[0]==='parts'){var id=ORDER[Math.max(0,S.parts-(+a[1]>0?1:0))];S.stage=STAGE[id]||'ship'}draw();return}
+  var g=e.target.closest('[data-stage]');if(g){S.stage=g.dataset.stage;draw()}
+});
+function PHONE(){return innerWidth<=600}
+addEventListener('resize',draw);
+fetch(D+'v4.json').then(function(r){return r.json()}).then(function(j){M=j;draw()});
+})();
+</script>
+</body></html>

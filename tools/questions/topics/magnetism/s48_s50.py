@@ -1036,7 +1036,7 @@ spot("S49-62", "P6.15", 2, "A student plans how to get a bigger induced voltage 
       "Or I could use a stronger magnet.",
       "Or I could pass a bigger current through the coil."], 3,
      [o("Or I could use a coil with more turns.", True),
-      o("Or I could use a bigger magnet.", why="A bigger magnet isn't always stronger. Say a stronger magnet, which is already in line 3."),
+      o("Or I could use a heavier magnet.", why="The mass of the magnet doesn't matter: a stronger magnet does, and that is already in line 3."),
       o("Or I could use thicker wire in the coil.", why="Thicker wire doesn't change the induced voltage. More turns do."),
       o("Or I could move the magnet further in.", why="Moving further at the same speed doesn't cut field lines any faster.")],
      "Passing a current through the coil is the motor effect, not induction. More turns give a bigger induced voltage, because each turn adds its own.",

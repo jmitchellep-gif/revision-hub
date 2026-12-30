@@ -33,12 +33,44 @@ window.RocketBig = (function () {
       } },
     layer: {}
   };
+  /* THE APPROVED PICTURE (John, 30 Dec): ChatGPT's whole-rocket cutaway, cut into the parts by tools/rocket/cut-v4.py (img/rocket/v4/).
+     On when the page sets window.RB_V4 (rocket.html, ART_V4). Each part is its finished picture or its outlines (the blueprint);
+     the tanks fill from their own bottoms; the steel hull goes on last. No closed outside view in this style yet, so none is shown */
+  var V4 = window.RB_V4 && window.RB_V4_META ? window.RB_V4_META : null, V4D = 'img/rocket/v4/', readyNow = false;
+  if (V4) ['ship', 'booster'].forEach(function (n) { var m = V4.stages[n]; ART[n].w = m.w; ART[n].h = m.h; ART[n].parts = m.hit; });
+  function pct(r, A) { return 'left:' + (r[0] / A.w * 100) + '%;top:' + (r[1] / A.h * 100) + '%;width:' + (r[2] / A.w * 100) + '%;height:' + (r[3] / A.h * 100) + '%'; }
+  function msk(u) { return '-webkit-mask-image:url(' + u + ');mask-image:url(' + u + ')'; }
+  function v4Stage(name, st, viewBox, opt) {
+    var A = ART[name], T = V4.stages[name], L = T.layers, tank = name === 'ship' ? '6' : '2', o = [];
+    /* the whole stage, placed so that viewBox fills the box it is drawn in */
+    o.push('<div class="v4" aria-hidden="true"><div class="v4in" style="left:' + (-viewBox[0] / viewBox[2] * 100) + '%;top:' + (-viewBox[1] / viewBox[3] * 100) + '%;width:' + (A.w / viewBox[2] * 100) + '%;height:' + (A.h / viewBox[3] * 100) + '%">');
+    o.push('<img src="' + V4D + name + '-base.webp" alt="" style="left:0;top:0;width:100%;height:100%">');
+    function part(id) {
+      var k = id === 'hull' ? (readyNow ? 'built' : 'plan') : st(id), f = V4D + name + '-' + id;
+      if (k === 'built') o.push('<img src="' + f + '.webp" alt="" style="' + pct(L[id], A) + '">');
+      else { o.push('<i class="v4bp" style="' + pct(L[id], A) + ';' + msk(f + '-bp.webp') + '"></i>'); if (k === 'wip') o.push('<i class="v4wip" style="' + pct(L[id], A) + ';' + msk(f + '.webp') + '"></i>'); }
+    }
+    part(tank);
+    if (st(tank) === 'built' && opt.fuel > 0) T.fuel.forEach(function (t) {
+      o.push('<i class="v4fuel ' + t.tank + '" style="' + pct(t.box, A) + ';' + msk(V4D + name + '-fuel-' + t.tank + '.webp') + ';clip-path:inset(' + ((1 - opt.fuel) * 100).toFixed(2) + '% 0 0 0)"></i>');
+    });
+    Object.keys(L).forEach(function (id) { if (id !== tank && id !== 'hull') part(id); });
+    part('hull');
+    o.push('</div></div>');
+    if (opt.hits) {
+      /* the bigger parts first, so a small part set into a bigger one (the comms panels in the window's frame) stays clickable */
+      var ids = Object.keys(A.parts).sort(function (a, b) { var ar = function (id) { var r = bounds(A.parts[id]); return (r[2] - r[0]) * (r[3] - r[1]); }; return ar(b) - ar(a); });
+      o.push('<svg class="rb-svg v4hits" viewBox="0 0 ' + A.w + ' ' + A.h + '">' + ids.map(function (id) { return '<g class="rb-hit" data-t="' + id + '">' + A.parts[id].map(function (r) { return R(r[0], r[1], r[2] - r[0], r[3] - r[1], 4); }).join('') + '</g>'; }).join('') + '</svg>');
+    }
+    return o.join('');
+  }
   var STAGE = { '7': 'ship', '11': 'ship', '15': 'ship', '14': 'ship', '10': 'ship', '13': 'ship', '8': 'ship', '9': 'ship', '12': 'ship', '6': 'ship', '5': 'ship', '4': 'booster', '3': 'booster', '2': 'booster', '1': 'booster' };
   var view = null, wasReady = null, topR = 0;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function bounds(rs) { return [Math.min.apply(0, rs.map(function (r) { return r[0]; })), Math.min.apply(0, rs.map(function (r) { return r[1]; })), Math.max.apply(0, rs.map(function (r) { return r[2]; })), Math.max.apply(0, rs.map(function (r) { return r[3]; }))]; }
   /* one stage as svg: hull outline and the space inside, each part's blueprint or its finished picture, hatching on the next part */
   function stageSVG(name, st, viewBox, opt) {
+    if (V4) return v4Stage(name, st, viewBox, opt);
     var A = ART[name], ARTX = window.ROCKET_ART, o = [], k = 'rb' + name + (opt.uid || '');
     o.push('<svg class="rb-svg" viewBox="' + viewBox.join(' ') + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs>');
     o.push('<clipPath id="' + k + 'v">' + R(viewBox[0], viewBox[1], viewBox[2], viewBox[3]) + '</clipPath>');
@@ -71,15 +103,16 @@ window.RocketBig = (function () {
   function pic(id, built) {
     var name = STAGE[id], A = ART[name], b = bounds(A.parts[id]), pad = Math.max(10, .08 * Math.max(b[2] - b[0], b[3] - b[1]));
     var vb = [Math.max(0, b[0] - pad), Math.max(0, b[1] - pad)]; vb.push(Math.min(A.w, b[2] + pad) - vb[0], Math.min(A.h, b[3] + pad) - vb[1]);
-    var max = 3, w = Math.min(220, vb[2] * max), h = Math.min(280, vb[3] * max), k = Math.min(w / vb[2], h / vb[3]);
-    return '<div style="width:' + Math.round(vb[2] * k) + 'px;height:' + Math.round(vb[3] * k) + 'px">' + stageSVG(name, function (q) { return q === id ? (built ? 'built' : 'plan') : 'plan'; }, vb, { uid: 'p', fuel: 0 }) + '</div>';
+    var max = V4 ? 1.6 : 3, w = Math.min(220, vb[2] * max), h = Math.min(280, vb[3] * max), k = Math.min(w / vb[2], h / vb[3]);
+    return '<div style="position:relative;width:' + Math.round(vb[2] * k) + 'px;height:' + Math.round(vb[3] * k) + 'px">' + stageSVG(name, function (q) { return q === id ? (built ? 'built' : 'plan') : 'plan'; }, vb, { uid: 'p', fuel: 0 }) + '</div>';
   }
   /* draw into box. T = the parts, state(t) = built, wip or plan; fuel = {booster, ship}, each 0 to 1 (the booster fills first, John 29 Dec); ready = every part built;
      pad = where the launch mount is in the box ({x, y, h}: its top centre and the rocket's height there), for the finished rocket */
   function draw(box, T, state, fuel, ready, pad) {
     var W = box.clientWidth, H = box.clientHeight, PH = innerWidth <= 600;
     var fb = typeof fuel === 'object' ? fuel.booster : fuel, fs = typeof fuel === 'object' ? fuel.ship : fuel;
-    var closeNow = false;
+    var closeNow = false; readyNow = !!ready;
+    if (V4) ready = false;   /* nothing to close over the cutaway yet: the hull goes on in place */
     if (wasReady !== ready) { closeNow = ready && wasReady === false; view = ready && !closeNow ? 'out' : ready ? 'in' : null; wasReady = ready; }
     var st = function (id) { return T[id] ? state(T[id]) : 'plan'; };
     var S = ART.ship, Bo = ART.booster, o = [];

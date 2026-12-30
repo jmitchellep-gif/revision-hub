@@ -133,6 +133,14 @@ body.rbig #box{pointer-events:auto}body.rbig .ov{display:none}body.rbig .world{o
 body.rbig .launch[aria-disabled]{background:transparent;color:var(--mut);border:2px dashed var(--edge2);box-shadow:none;opacity:1}
 .rb{position:relative}.rb-st{position:absolute;transition:opacity .4s}.rb-st svg{width:100%;height:100%;display:block}
 .rb-hit rect{fill:transparent;cursor:pointer}
+/* the approved picture (rocket-big.js, v4Stage): finished parts as pictures, a part not built as its outlines, the next part hatched, fuel per tank */
+.v4{position:absolute;inset:0;overflow:hidden}.v4in{position:absolute}.v4in>*{position:absolute;display:block}
+.v4bp{background:var(--rk-line);-webkit-mask-size:100% 100%;mask-size:100% 100%;opacity:.85}
+.v4wip{background:repeating-linear-gradient(135deg,var(--scaf) 0 3px,transparent 3px 10px);-webkit-mask-size:100% 100%;mask-size:100% 100%;opacity:.6}
+.v4fuel{-webkit-mask-size:100% 100%;mask-size:100% 100%;transition:clip-path .8s ease;border-top:0}
+.v4fuel.oxygen,.v4fuel.landing{background:linear-gradient(90deg,var(--rk-lox1),var(--rk-lox2) 30%,var(--rk-lox3) 70%,var(--rk-lox4))}
+.v4fuel.methane{background:linear-gradient(90deg,color-mix(in srgb,var(--rk-ch4) 70%,var(--rk-lox1)),var(--rk-ch4) 30%,var(--rk-ch4) 70%,color-mix(in srgb,var(--rk-ch4) 65%,var(--rk-lox4)))}
+.v4hits{position:absolute;inset:0;width:100%;height:100%}
 .rb-hit.hi rect{fill:rgba(255,255,255,.07);stroke:var(--main);stroke-width:2;vector-effect:non-scaling-stroke}
 .rb-wip{opacity:.5}
 .rb-fuel rect.lvl{fill:var(--ink);opacity:.9}[id$="ra-lox"] stop:nth-child(1){stop-color:var(--rk-lox1)}[id$="ra-lox"] stop:nth-child(2){stop-color:var(--rk-lox2)}[id$="ra-lox"] stop:nth-child(3){stop-color:var(--rk-lox3)}[id$="ra-lox"] stop:nth-child(4){stop-color:var(--rk-lox4)}
@@ -183,7 +191,10 @@ body.rbig .pcard{grid-template-columns:240px 1fr}
  <div class="fin" id="fin"><div class="kick">Lift-off complete</div><h2 style="font-size:2rem;margin:6px 0 10px">You're on board</h2><p class="mut" style="margin:0 0 18px">The ship is clear of Earth. The blast shutters are still closed.</p><button class="done" id="finDone">Done</button></div>
 </div>
 
-<script src="rocket-parts.js"></script><script src="student.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="rocket-art.js"></script><script src="rocket-big.js"></script><script src="flight.js"></script>
+<script src="rocket-parts.js"></script><script src="student.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script>/* ART_V4: the rocket drawn from John's approved picture (30 Dec, img/rocket/v4/, tools/rocket/cut-v4.py). For now only with ?art=v4.
+   To make it the rocket for everyone: set ART_V4 to true. To bring the old drawing back: set it to false (or add ?art=old) */
+const ART_V4=false;window.RB_V4=new URLSearchParams(location.search).get("art")==="v4"||(ART_V4&&new URLSearchParams(location.search).get("art")!=="old");</script>
+<script src="img/rocket/v4/v4.js"></script><script src="rocket-art.js"></script><script src="rocket-big.js"></script><script src="flight.js"></script>
 <script>
 "use strict";
 const HOME=/[?&]home=1/.test(location.search);if(HOME)document.body.classList.add("home");
