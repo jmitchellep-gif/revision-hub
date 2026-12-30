@@ -311,6 +311,8 @@ let VIEW=null,PUSHED=false;
 /* the Collection has its own address (#collection): Back closes it, and a reload or bookmark reopens it */
 /* the galaxy view also has its own step in the history (#galaxy), so the phone's own back button closes it (John, 30 Dec); GL0 = the history length before it */
 let GL0=0,GDIRECT=false;
+/* the galaxy on a phone tells Home when an arm is open or it is zoomed in, so the button says where it leads (30 Dec) */
+window.LK_GAL=inside=>{const b=document.querySelector("#gview .back");if(b)b.lastChild.textContent=inside&&!GDIRECT?"Whole galaxy":"Back to Home"};
 function show(v,t){const was=VIEW;VIEW=v;
  if(v==="galaxy"&&was!=="galaxy"){GDIRECT=!!t;if(location.hash!=="#galaxy"){GL0=history.length;location.hash="galaxy"}}
  else if(was==="galaxy"&&v!=="galaxy"&&location.hash==="#galaxy"){if(GL0){const n=history.length-GL0;GL0=0;history.go(-Math.max(1,n))}else history.replaceState(null,"",location.pathname+location.search)}

@@ -16,26 +16,20 @@ canvas.hot{cursor:pointer}canvas:active{cursor:grabbing}
 .bg .ctl,.bg .tip{display:none}.bg canvas{pointer-events:none;cursor:default}
 .tip small{display:block;font-weight:600;color:var(--mut)}
 #cv:focus-visible{outline:3px solid var(--info);outline-offset:-3px}.kring{position:fixed;width:34px;height:34px;border-radius:50%;border:3px solid var(--info);pointer-events:none;display:none;z-index:5}
-/* ?calm=1|2|3: three calmer phone versions for John to choose from (30 Dec). Without it, and above 600 px wide, nothing here applies. */
+/* phones (John, 30 Dec): the galaxy lies sideways with the topic names underneath, each beside a small picture of its arm; no names, key or zoom buttons on the picture */
 .calm .ctl,.calm .mkey{display:none}
-.cbar{position:absolute;z-index:3;left:12px;right:12px;bottom:14px;display:none;font-family:var(--font-body);color:var(--ink)}.calm .cbar{display:block}.calm.open .cbar{display:none}
-.cbar button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:1px solid var(--edge);background:var(--panel)}
-.cbar button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.cbar .one{display:flex;align-items:center;gap:8px;padding:6px;border-radius:16px;background:var(--panel-solid);border:1px solid var(--edge)}
-.cbar .one .st{flex:none;width:48px;font-size:34px;padding:0 0 5px;line-height:1;border-color:transparent;background:none}
-.cbar .nm{flex:1;min-width:0;line-height:1.25}.cbar b{display:block;font:700 18px/1.2 var(--font-head)}.cbar small{display:block;font-size:14px;color:var(--mut)}
-.cbar .one .go{flex:none;padding:0 18px;font-weight:800;background:var(--change);border-color:var(--change-edge)}
-.cbar .all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.cbar .all button{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 10px;min-height:56px;line-height:1.25}
-.cbar .all i{flex:none;width:20px;text-align:center;font:700 18px/1 var(--font-head);color:var(--ink)}.cbar .all b{font-size:16px}.cbar .all small{white-space:nowrap}@media (max-width:380px){.cbar:has(.pic){left:8px;right:8px}.cbar .pic canvas{width:36px;height:23px}.cbar .pic b{font-size:15px}.cbar .pic small{letter-spacing:-.25px}.cbar .one .go{padding:0 14px}.cbar .one{gap:4px}.cbar .one small{white-space:nowrap}.cbar .all button{gap:6px;padding:7px 8px}}@media (max-width:340px){.cbar .pic button{padding:4px 3px 4px 0;gap:4px}.cbar .pic canvas{width:30px;height:19px}.cbar .pic b{font-size:13.5px}.cbar .pic small{white-space:normal}.cbar .all i{width:14px}.cbar .all button{gap:5px;padding:7px 5px}.cbar .all small{font-size:13px;letter-spacing:-.2px}.cbar .one{gap:4px;padding:6px 2px}.cbar .one .st{width:40px}.cbar .one .go{padding:0 12px}.cbar .one b{font-size:16px}.cbar .one small{font-size:13px;white-space:nowrap}.cfade{right:8px;padding:0 12px 0 10px}}
-.cbar .pic button{border-color:transparent;padding:4px 4px 4px 2px;min-height:54px;gap:5px}.cbar .pic small{font-size:13px;letter-spacing:-.1px}.cbar .pic canvas{position:static;inset:auto;flex:none;width:50px;height:32px;mix-blend-mode:screen;cursor:pointer;touch-action:auto}
-.cbar .col button{border-color:transparent;min-height:54px;gap:12px}.cbar .col i{width:12px;height:36px;border-radius:6px}.cbar .all .on{background:var(--change);border-color:var(--ink)}
-.cfade{position:absolute;z-index:3;right:12px;top:14px;display:none;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 12px;border-radius:24px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);font:700 16px/1 var(--font-body);cursor:pointer}
-.calm .cfade.on{display:flex}.calm.open .cfade{display:none}.cfade:focus-visible{outline:3px solid var(--focus);outline-offset:2px}</style></head>
+.cbar{position:absolute;z-index:3;left:12px;right:12px;bottom:14px;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-family:var(--font-body);color:var(--ink)}.calm .cbar{display:grid}.calm.open .cbar{display:none}
+.cbar button{display:flex;align-items:center;gap:5px;min-height:54px;padding:4px 4px 4px 2px;border-radius:12px;border:1px solid transparent;background:var(--panel);font:inherit;line-height:1.25;color:inherit;text-align:left;cursor:pointer}
+.cbar button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.cbar .on{background:var(--change);border-color:var(--ink)}
+.cbar b{display:block;font:700 16px/1.2 var(--font-head)}.cbar small{display:block;font-size:13px;letter-spacing:-.1px;white-space:nowrap;color:var(--mut)}
+.cbar canvas{position:static;inset:auto;flex:none;width:50px;height:32px;mix-blend-mode:screen;cursor:pointer;touch-action:auto}
+@media (max-width:380px){.cbar{left:8px;right:8px}.cbar canvas{width:36px;height:23px}.cbar b{font-size:15px}.cbar small{letter-spacing:-.25px}}
+@media (max-width:340px){.cbar button{padding:4px 3px 4px 0;gap:4px}.cbar canvas{width:30px;height:19px}.cbar b{font-size:13.5px}.cbar small{white-space:normal}}
+</style></head>
 <body>
 <canvas id="cv" role="img" aria-label="Galaxy map: a painted spiral galaxy hidden in dark nebula. Colour appears along the arms you have explored. The list view has the same information as text."></canvas>
 <div class="ctl"><button id="zin" title="Zoom in" aria-label="Zoom in">+</button><button id="zout" title="Zoom out" aria-label="Zoom out">−</button><button id="homeb" title="Whole galaxy" aria-label="Whole galaxy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button></div>
-<button class="cfade" id="cfade"></button><div class="cbar" id="cbar"></div><div class="tip" id="tip"></div><div class="mkey" id="mkey" aria-label="Key"></div>
+<div class="cbar" id="cbar" role="group" aria-label="Topics"></div><div class="tip" id="tip"></div><div class="mkey" id="mkey" aria-label="Key"></div>
 <script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="palette.js"></script><script src="galaxy-layout.js"></script>
 <script>
 "use strict";
@@ -75,9 +69,8 @@ function bakeCore(){const k=2,w=IW/k,h=IH/k,P=CORE_SHAPE.map(q=>[q[0]/k,q[1]/k])
   const d=ins?-dm:dm;if(d>=F)continue;let t=Math.max(0,Math.min(1,(F-d)/(F+IN)));t=t*t*(3-2*t);const o=(y*w+x)*4;
   a.data[o]=255;a.data[o+1]=236;a.data[o+2]=200;a.data[o+3]=Math.round(255*Math.pow(t,1.6));b.data[o]=3;b.data[o+1]=5;b.data[o+2]=13;b.data[o+3]=Math.round(255*Math.min(1,t*1.25))}
  g1.getContext("2d").putImageData(a,0,0);g2.getContext("2d").putImageData(b,0,0);COREGLOW=g1;COREDARK=g2}
-/* the calm phone versions: 1 names only, 2 one topic at a time in a bar, 3 numbers on the galaxy and the names below it,
-   4 names below, matched to the arms by colour (John, 30 Dec), 5 the same with a small picture of each arm */
-const CALMQ=BG?0:+((location.search.match(/[?&]calm=([1-5])/)||[])[1]||0);let SEL=-1,FDI=0;const CALM=()=>W&&W<=600?CALMQ:0;
+/* CALM: a phone, held upright (600 px wide or less, and tall enough for the names underneath). SEL: the arm lit by a tap, just before it opens */
+let SEL=-1;const CALM=()=>!BG&&W>0&&W<=600&&H>=480;
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,IW=1344,IH=756,RS=3840/1344,CORE=[672,368];
 const ARMC=PAL.arm,TOPN=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"];
 /* arm spines traced from the painted galaxy (galaxy-layout.js), in topic order */
@@ -114,7 +107,7 @@ function readArmMap(){const c=document.createElement("canvas");c.width=IW;c.heig
  for(let y=0;y<IH;y++)for(let x=0;x<IW;x++){const fx=x/IW*GX,fy=y/IH*GY,ix=fx|0,iy=fy|0,u=fx-ix,v=fy-iy,a=r[iy*(GX+1)+ix],b=r[iy*(GX+1)+ix+1],c2=r[(iy+1)*(GX+1)+ix],e=r[(iy+1)*(GX+1)+ix+1],su=u*u*(3-2*u),sv=v*v*(3-2*v);noi[y*IW+x]=(a+(b-a)*su)*(1-sv)+(c2+(e-c2)*su)*sv}
  /* a half-size copy for animation masks */
  const HW=IW>>1,HH=IH>>1,hl=[];for(let k=0;k<8;k++)hl.push([]);for(let y=0;y<HH;y++)for(let x=0;x<HW;x++){const i=(y*2)*IW+x*2;if(lab[i]>0&&al[i]>.02)hl[lab[i]-1].push(y*HW+x,i)}
- AM={lab,prog,al,noi,HW,HH,hl:hl.map(a=>Int32Array.from(a))};if(CALMQ===5)calmUI()}
+ AM={lab,prog,al,noi,HW,HH,hl:hl.map(a=>Int32Array.from(a))};calmUI()}
 const MASK=document.createElement("canvas"),COMP=document.createElement("canvas");MASK.width=IW;MASK.height=IH;COMP.width=IW*RS;COMP.height=IH*RS;
 const STR=[0,.6,.85,1];
 function blob(g,x,y,r,a){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.55,`rgba(255,255,255,${a*.6})`);q.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
@@ -161,14 +154,12 @@ let BGC=null;function bakeBG(){if(ready<2||!W)return;BGC=document.createElement(
 /* --- camera --- */
 let W=0,H=0,cam={x:IW/2,y:IH/2,s:1,r:0},goal={...cam},userMoved=false,dirty=1;
 /* the clear space for the galaxy: under the Back button, above what is at the bottom */
-const calmBox=()=>{const e=document.getElementById("cbar"),b=CALMQ===1?0:(e&&e.dataset.h?+e.dataset.h:CALMQ===2?62:248)+14;return{t:CALMQ>=3?66:70,b:H-b-(CALMQ===1?14:8)}};
-/* versions 1 and 2 turn the galaxy a quarter, as the Map tab does on a phone, so it fills the tall screen; 3 keeps it lying down */
-const HR=()=>CALM()&&CALMQ<3?Math.PI/2:0;
-const calmS=()=>{const q=calmBox(),h=q.b-q.t;return CALMQ<3?Math.min(W/(IH*.92),h/(IW*.86)):Math.min(W/(IW*.80),h/(IH*.92))};
-const calmHome=()=>{const q=calmBox(),s=calmS(),up=(H/2-(q.t+q.b)/2)/s;return CALMQ<3?{x:IW/2+up,y:IH/2-6,s,r:Math.PI/2}:{x:IW/2+20,y:IH/2+up,s,r:0}};
+const calmBox=()=>({t:66,b:H-(+document.getElementById("cbar").dataset.h||240)-22});
+const calmS=()=>{const q=calmBox();return Math.min(W/(IW*.80),(q.b-q.t)/(IH*.92))};
+const calmHome=()=>{const q=calmBox(),s=calmS();return{x:IW/2+20,y:IH/2+(H/2-(q.t+q.b)/2)/s,s}};
 const homeS=()=>CALM()?calmS():Math.min(Math.max(W/IW,H/IH),Math.min(W/IW,H/IH)*1.18);
 function home(){if(BG&&WIN){const DRV=+((location.search.match(/[?&]drive=(\d)/)||[])[1]||0);/* the galaxy stays small and distant until drives bring the ship closer (John, 16 Dec) */const s=Math.max(W/IW,H/IH)*[.72,.85,1,1.15,1.3][Math.min(4,DRV)];goal={x:IW/2,y:IH/2,s};return}if(BG){const s=Math.max(W/IW,H/IH);goal={x:W/s/2+.62*(IW-W/s),y:H/s/2+.45*(IH-H/s),s};return}goal=CALM()?calmHome():{x:IW/2,y:IH/2,s:homeS()}}
-function resize(){const d=Math.min(2,devicePixelRatio||1);/* sharper than 2 costs a phone far more drawing than it shows */W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;if(CALMQ)calmUI();ctx.setTransform(d,0,0,d,0,0);bakeBG();if(!userMoved){home();cam={...goal}}dirty=1}
+function resize(){const d=Math.min(2,devicePixelRatio||1);/* sharper than 2 costs a phone far more drawing than it shows */W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;calmUI();ctx.setTransform(d,0,0,d,0,0);bakeBG();if(!userMoved){home();cam={...goal}}dirty=1}
 new ResizeObserver(resize).observe(cv);
 /* world -> screen, with the view's turn (a focused arm is turned to stand upright) */
 const SC=(x,y)=>{const dx=(x-cam.x)*cam.s,dy=(y-cam.y)*cam.s,c=Math.cos(cam.r),s=Math.sin(cam.r);return[dx*c-dy*s+W/2,dx*s+dy*c+H/2]};
@@ -190,7 +181,7 @@ function pill(x,y,txt,c,size,align,opt){ctx.font=`700 ${size}px ${HEADF}`;const 
  /* star names sit on a dark panel so they read over the bright arm */
  if(opt==="star"){ctx.fillStyle=PAL.panel;ctx.globalAlpha=.82;ctx.beginPath();ctx.roundRect(bx+3,by+2,w-6,h-4,8);ctx.fill();ctx.globalAlpha=1}ctx.shadowColor="rgba(0,0,0,.95)";ctx.shadowBlur=8;ctx.lineJoin="round";ctx.lineWidth=3.5;ctx.strokeStyle="rgba(3,5,13,.75)";ctx.strokeText(txt,tx,ty);ctx.fillStyle=c;ctx.fillText(txt,tx,ty);ctx.restore();return[bx,by,w,h]}
 const IGN=[],FX=[];
-/* the whole galaxy on a calm phone (John, 30 Dec: the main-sequence stars were so bright that the others were hard to see). A finished star keeps the
+/* the whole galaxy on a phone (John, 30 Dec: the main-sequence stars were so bright that the others were hard to see). A finished star keeps the
    brightest centre and its points, but short ones, with no glare round it, so no star near it is hidden. Stages differ by size and shape, not colour alone:
    Main-sequence = crisp star with four short points, Igniting = smaller round star, no points, Protostar = soft cloud with no star in it yet, Nebula = empty ring; fading adds a dashed ring. */
 function calmStar(n,x,y){const st=n.st,A=ctx.globalAlpha,dot=(r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()},
@@ -216,27 +207,7 @@ function drawStar(n,x,y,k,c){const st=n.st;if(st===0&&CALM()){ctx.strokeStyle="#
  if(n.fd){ctx.strokeStyle=PAL.fade;ctx.lineWidth=2;ctx.setLineDash([5,3]);ctx.beginPath();ctx.arc(x,y,13*k,0,7);ctx.stroke();ctx.setLineDash([]);
   /* warning triangle so fading never relies on colour alone */
   const tx=x+11*k,ty=y-11*k,s=6;ctx.fillStyle=PAL.fade;ctx.beginPath();ctx.moveTo(tx,ty-s);ctx.lineTo(tx+s,ty+s*.8);ctx.lineTo(tx-s,ty+s*.8);ctx.closePath();ctx.fill();ctx.fillStyle="#1a1205";ctx.fillRect(tx-.8,ty-2.5,1.6,3.6);ctx.fillRect(tx-.8,ty+1.8,1.6,1.4)}}
-/* names on the calm galaxy: plain white text in the clearest spot by the outer end of its own arm (never colour alone); version 3 uses the topic's course number */
-let CNP=null,CNK="";
-function calmNames(q){TOP.forEach(T=>T.lab=null);if(q===2||q>3)return;const h=calmHome(),still=cam.s<h.s*1.02&&Math.abs(cam.x-h.x)<1&&Math.abs(cam.y-h.y)<1&&Math.abs(cam.r-h.r)<.01&&FOCA<.02;
- if(!still&&FOCA>.02)return;const key=[W,H,!!AM,sig()].join("|");if(CNK!==key&&still){CNP=calmPlace(q);CNK=key}if(!CNP)return;const u=cam.s/h.s;
- CNP.forEach((p,i)=>{const T=TOP[i],[ax,ay]=SC(p.ax,p.ay),x=ax+p.dx*u,y=ay+p.dy*u;if(p.lead){ctx.strokeStyle="rgba(232,236,255,.6)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ax,ay+6);ctx.lineTo(ax,y-11);ctx.stroke()}ctx.font=`700 16px ${HEADF}`;ctx.textAlign="center";ctx.save();ctx.globalAlpha=T.L<0?.72:1;ctx.lineJoin="round";ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=6;ctx.lineWidth=3.5;ctx.strokeStyle="rgba(3,5,13,.8)";ctx.strokeText(p.t,x,y+5.5);ctx.shadowBlur=0;ctx.fillStyle="#fff";ctx.fillText(p.t,x,y+5.5);ctx.restore();
-  const hw=Math.max(p.w,44)/2;T.lab=[x-hw,y-22,hw*2,44]})}
-function calmPlace(q){ctx.font=`700 16px ${HEADF}`;const b=calmBox(),out=[],put=[];
- TOP.map((T,i)=>i).forEach(i=>{const T=TOP[i],t=q===3?String(i+1):T.n,w=ctx.measureText(t).width+6,h=20,ends=[...T.nodes].sort((a,c)=>c.d-a.d).slice(0,q===3?1:4);let best=null;
-  ends.forEach((n,e)=>{const [ax,ay]=SC(n.x,n.y);for(let r=12;r<=64;r+=6)for(let a=0;a<24;a++){const an=a*Math.PI/12,dx=Math.cos(an)*(r+(w/2)*Math.abs(Math.cos(an))),dy=Math.sin(an)*(r+4),x=ax+dx,y=ay+dy,R=[x-w/2,y-h/2,w,h];
-   if(R[0]<8||R[0]+w>W-8||R[1]<b.t||R[1]+h>b.b)continue;let c=r*1.2+e*45;if(put.some(p=>overlaps(p,[R[0]-6,R[1]-4,w+12,h+8])))c+=4000;let dO=1e9,dX=1e9;
-   NODES.forEach(m=>{const [mx,my]=SC(m.x,m.y),ex=Math.max(R[0]-mx,0,mx-R[0]-w),ey=Math.max(R[1]-my,0,my-R[1]-h),d=Math.hypot(ex,ey);if(d<(m.fd?12:5))c+=m.ti===i?160:260;if(m.ti===i)dO=Math.min(dO,d);else dX=Math.min(dX,d)});
-   /* a name sits nearer its own arm's stars than any other arm's */
-   if(dX<dO+4)c+=300+(dO-dX)*10;
-   /* and lies over its own arm or dark sky, not over another arm */
-   if(AM)for(let u=0;u<=4;u++)for(let v=0;v<=1;v++){const [fx,fy]=SCi(R[0]+w*u/4,R[1]+3+(h-6)*v),X=Math.round(fx),Y=Math.round(fy);if(X>=0&&Y>=0&&X<IW&&Y<IH){const p=Y*IW+X;if(AM.lab[p]&&AM.lab[p]!==i+1)c+=14*AM.al[p]}}
-   if(!best||c<best.c)best={c,t,w,ax:n.x,ay:n.y,dx,dy,R}}});
-  /* no clear spot beside the arm (Astrophysics, whose tip is close to Forces and the edge): below its tip, tied to it by a fine line, as on the Map tab */
-  if(best.c>200&&q!==3){const n=ends[0],[ax,ay]=SC(n.x,n.y),x=Math.min(W-8-w/2,Math.max(8+w/2,ax));let alt=null;for(let dy=28;dy<=80;dy+=4){const R=[x-w/2,ay+dy-h/2,w,h];if(R[1]+h>b.b)break;
-    const near=NODES.reduce((m,k)=>{const [mx,my]=SC(k.x,k.y);return Math.min(m,Math.hypot(Math.max(R[0]-mx,0,mx-R[0]-w),Math.max(R[1]-my,0,my-R[1]-h)))},1e9);if(near>=8&&!put.some(p=>overlaps(p,R))){alt={c:dy,t,w,ax:n.x,ay:n.y,dx:x-ax,dy,R,lead:1};break}}if(alt)best=alt}
-  out[i]=best;put.push(best.R)});return out}
-/* an opened arm on a calm phone: every name in full. A long name runs on to the second line, with its stage after it. On the shortest phones, where two lines can't fit, the names alone. */
+/* an opened arm on a phone: every name in full. A long name runs on to the second line, with its stage after it. On the shortest phones, where two lines can't fit, the names alone. */
 function calmList(F,k){const T=TOP[F],ns=T.nodes.filter(n=>n.vis);if(!ns.length)return;const top=124,bot=H-26,gap=Math.min(44,ns.length>1?(bot-top)/(ns.length-1):44),two=gap>=31,gx=Math.round(W*(two?.36:.31))+10,max=W-gx-8,off=gap>=40?18:15,ys=[];
  ns.forEach((n,j)=>ys.push(Math.max(n.sy,j?ys[j-1]+gap:top)));if(ys[ys.length-1]>bot){ys[ys.length-1]=bot;for(let j=ys.length-2;j>=0;j--)ys[j]=Math.min(ys[j],ys[j+1]-gap)}
  const put=(t,x,y,f,c)=>{ctx.font=f;ctx.strokeText(t,x,y);ctx.fillStyle=c;ctx.fillText(t,x,y);return ctx.measureText(t).width};
@@ -264,7 +235,7 @@ function draw(now){
  const dimA=LOOK==="dim"?.24:LOOK==="twinkle"?.24*(1-TWZ):0;if(dimA>.005){ctx.fillStyle=`rgba(3,5,13,${dimA})`;ctx.fillRect(0,0,W,H)}
  /* a clicked arm comes into focus: the other arms sink back and its own glow dims a little, so its stars stand out (John, 17 Dec) */
  if(FOCA>.01&&FOCI>=0&&AM){ctx.globalAlpha=FOCA;IMG(muteOf(FOCI));ctx.globalAlpha=1}
- if((CQ===2||CQ>3)&&SEL>=0&&FOCA<.99&&AM){ctx.globalAlpha=(CQ>3?1:.8)*(1-FOCA);IMG(muteOf(SEL));ctx.globalAlpha=1}
+ if(CQ&&SEL>=0&&FOCA<.99&&AM){ctx.globalAlpha=1-FOCA;IMG(muteOf(SEL));ctx.globalAlpha=1}
  const C=celState(now);
  /* the core: core skills brighten it from day one (each skill Mk I to III, John 16 Dec); finishing every arm ignites it fully */
  {if(!COREGLOW)bakeCore();const CL=coreLevel(),lit=C&&C.core?C.core.lit:0,cd=(TOP.every(T=>T.done)&&!(CEL&&CEL.v==="core")?0:.56*(1-CL))*(1-lit),gl=C&&C.core?lit:CL;
@@ -301,10 +272,10 @@ function draw(now){
    if(FOCA>.01&&FOCI>=0){if(i===FOCI)kk*=1+.3*FOCA;else{al*=1-.85*FOCA;kk*=1-.3*FOCA}}
    /* beside an opened arm the other arms keep their quiet stars */const cs=CQ&&FOCA>.01&&i!==FOCI?1:CS;if(cs<1){ctx.globalAlpha=al*(1-cs);drawStar(n,x,y,kk,T.c)}if(cs>0){ctx.globalAlpha=al*cs*(SEL>=0&&SEL!==i?.3:1);calmStar(n,x,y)}ctx.globalAlpha=1});
   /* a warm glow deeper in the dark marks where the arm continues */
-  T.tease=null;/* not on the calm phone versions, where it could be taken for a protostar */if(!CQ&&L<T.nodes.length-3){const m=T.nodes[Math.min(T.nodes.length-1,Math.floor((L+1+T.nodes.length)/2))],[x,y]=SC(m.x,m.y),r=30*cam.s;
+  T.tease=null;/* not on phones, where it could be taken for a protostar */if(!CQ&&L<T.nodes.length-3){const m=T.nodes[Math.min(T.nodes.length-1,Math.floor((L+1+T.nodes.length)/2))],[x,y]=SC(m.x,m.y),r=30*cam.s;
    const q=ctx.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,"rgba(255,200,140,.32)");q.addColorStop(.4,T.c+"44");q.addColorStop(1,T.c+"00");ctx.fillStyle=q;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();T.tease=[x,y,r]}});
  /* labels last, so they sit above everything: topic names first, then star names where they fit */
- PLACED=[];if(CQ){if(FOC<0||FOCA<.3)calmNames(CQ);else TOP.forEach(T=>T.lab=null)}else TOP.forEach(T=>{const L=T.L,tip=LK_LAYOUT.tip(T,at),[lx,ly]=SC(tip.x,tip.y),c=Math.cos(tip.a),sn=Math.sin(tip.a),dim=L<0;
+ PLACED=[];if(CQ)TOP.forEach(T=>T.lab=null);else TOP.forEach(T=>{const L=T.L,tip=LK_LAYOUT.tip(T,at),[lx,ly]=SC(tip.x,tip.y),c=Math.cos(tip.a),sn=Math.sin(tip.a),dim=L<0;
   /* names live at the outer end of each arm; unexplored arms are muted */
   const other=FOCA>.01&&FOCI>=0&&TOP.indexOf(T)!==FOCI;if(other&&FOCA>.6){T.lab=null;return}if(!other&&FOC>=0&&FOCA>.3&&TOP.indexOf(T)===FOC)return;ctx.globalAlpha=(dim?.6:1)*(other?1-FOCA/.6:1);T.lab=pill(lx+c*22,ly+sn*22,(L>=0?`${T.n} · ${T.lit} of ${T.nodes.length}`:T.n),dim?"#c9cde0":T.c,dim?14:15,c>.35?"left":c<-.35?"right":"center");ctx.globalAlpha=1});
  NODES.forEach(n=>n.lab=null);
@@ -391,6 +362,7 @@ addEventListener("message",e=>{const d=e.data;if(d&&d.lkCelebrate)celebrate(d.lk
 /* draw only when something changes: still by default, light on Chromebooks */
 /* the galaxy can never be dragged off screen: it fills the view, or stays centred when smaller than it */
 function clampCam(o){if(CALM()&&FOC<0){const h=calmHome(),k=Math.max(0,1-h.s/o.s),mx=IW*.5*k,my=IH*.5*k;o.x=Math.max(h.x-mx,Math.min(h.x+mx,o.x));o.y=Math.max(h.y-my,Math.min(h.y+my,o.y));return o}if(Math.abs(o.r||0)>.01)return o;const hw=W/(2*o.s),hh=H/(2*o.s);o.x=IW*o.s>=W?Math.max(hw,Math.min(IW-hw,o.x)):IW/2;o.y=IH*o.s>=H?Math.max(hh,Math.min(IH-hh,o.y)):IH/2;return o}
+let OPENED=false,INNER=false;
 function frame(now){if(PAUSED){RAFOFF=true;return}requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;
  /* turning the view is a timed, eased swing (John, 17 Dec: slower, never jerky); the further it turns, the longer it takes */
  if(goal!==TWG){TWG=goal;const dr=Math.atan2(Math.sin((goal.r||0)-cam.r),Math.cos((goal.r||0)-cam.r));TW=Math.abs(dr)>.02&&!RM?{t0:now,dur:1300+1100*Math.abs(dr)/Math.PI,f:{x:cam.x,y:cam.y,s:cam.s,r:cam.r},dr}:null}
@@ -400,7 +372,7 @@ function frame(now){if(PAUSED){RAFOFF=true;return}requestAnimationFrame(frame);i
  else{const d=Math.atan2(Math.sin((goal.r||0)-cam.r),Math.cos((goal.r||0)-cam.r));if(Math.abs(d)>1e-3){cam.r+=d*(RM?1:.06);moving=true}else cam.r=goal.r||0
  for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}}
  if(IGN.length){bakeMask();compose();if(IGN.every(f=>now-f.t0>1400))IGN.length=0;moving=true}
- {if(CALMQ)document.documentElement.classList.toggle("open",FOC>=0);const tg=FOC>=0?1:0;if(FOC>=0)FOCI=FOC;const dA=tg-FOCA;if(Math.abs(dA)>.005){FOCA+=dA*(RM?1:.12);moving=true}else FOCA=tg}
+ {if(CALM()){const o=FOC>=0;if(o!==OPENED){OPENED=o;document.documentElement.classList.toggle("open",o)}/* Home's button says where it leads */const z=LK_IN();if(z!==INNER){INNER=z;try{parent.LK_GAL&&parent.LK_GAL(z)}catch(e){}}}const tg=FOC>=0?1:0;if(FOC>=0)FOCI=FOC;const dA=tg-FOCA;if(Math.abs(dA)>.005){FOCA+=dA*(RM?1:.12);moving=true}else FOCA=tg}
  if(FX.length||CEL)moving=true;/* the twinkle alone redraws 20 times a second, not 60, which keeps phones quick (30 Dec) */const tw=TWZ>.01&&!RM;if(moving||dirty||tw&&now-LASTD>=50){draw(now);dirty=0;LASTD=now}}
 let LASTD=0;
 /* --- refresh from the dashboard; a star that went up a stage since last look ignites --- */
@@ -409,7 +381,7 @@ let PRE=/[?&]pre=1/.test(location.search),PAUSED=PRE,RAFOFF=false;
 /* out of sight it draws nothing, so Home stays quick */
 window.LK_SHOW=()=>{PAUSED=false;if(RAFOFF){RAFOFF=false;requestAnimationFrame(frame)}dirty=1;if(PRE){PRE=false;flares()}};window.LK_HIDE=()=>{PAUSED=true};
 let last="";function refresh(first){const s=sig();if(s===last&&!first)return;last=s;snap();flares();
- bakeMask();compose();if(CALMQ)calmUI();dirty=1}
+ bakeMask();compose();calmUI();dirty=1}
 /* a star that went up a stage since the last look flares; loaded ahead and out of sight, the flares wait until it is shown */
 function flares(){if(PRE)return;let seen={};try{seen=JSON.parse(localStorage.getItem("lk-map-seen")||"{}")}catch(e){}
  if(!RM&&GAME)NODES.forEach(n=>{const was=seen[n.s.id];if(was!=null&&n.st>was){IGN.push({x:n.x,y:n.y,t0:performance.now()});FX.push({x:n.x,y:n.y,t0:performance.now()})}});
@@ -455,7 +427,7 @@ cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.
  /* while an arm is in focus, a click anywhere that isn't that arm (its stars, names or body) goes back to the whole galaxy */
  if(FOC>=0&&!(h&&((h.star&&h.star.s.t-1===FOC)||(h.topic&&h.topic.i===FOC)))){userMoved=false;FOC=-1;home();dirty=1;return}
  if(!h)return;
- if(CALM()&&FOC<0&&!(cam.s>homeS()*1.6)){const t=h.star?h.star.ti:h.topic?h.topic.i:-1;if(t<0)return;if(CALMQ===2&&SEL!==t){SEL=t;calmUI();dirty=1}else if(CALMQ>3)lightThen(t);else focusOn(t);return}
+ if(CALM()&&FOC<0&&!(cam.s>homeS()*1.6)){const t=h.star?h.star.ti:h.topic?h.topic.i:-1;if(t>=0)lightThen(t);return}
  if(FOC<0&&h.star){focusOn(h.star.s.t-1);pend("#star-"+h.star.s.id);return}
  if(h.star)nav("#star-"+h.star.s.id);else if(h.disc)nav(GAME?"#codex":"#realm-"+h.disc.t);else if(h.topic){if(FOC===h.topic.i&&h.title)nav("#realm-"+(h.topic.i+1));else{focusOn(h.topic.i);if(h.title)pend("#realm-"+(h.topic.i+1))}}});
 cv.addEventListener("wheel",e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:.87,e.clientX-b.left,e.clientY-b.top)},{passive:false});
@@ -464,8 +436,8 @@ document.getElementById("homeb").onclick=()=>{userMoved=false;FOC=-1;home()};
 /* Home's back button steps back once: from a zoomed or opened arm to the whole galaxy, and only then out (John, 26 Dec) */
 /* true while Back would only return to the whole galaxy */
 const ZOOMED=()=>CALM()?goal.s>homeS()*1.02:userMoved;window.LK_IN=()=>FOC>=0||ZOOMED();
-window.LK_BACK=()=>{if(CALMQ>3&&SEL>=0){const o=FOC>=0;lightOff();if(!o)return true}if(FOC>=0||ZOOMED()){userMoved=false;FOC=-1;home();return true}if(CALM()&&SEL>=0){SEL=-1;calmUI();dirty=1;return true}return false};
-addEventListener("keydown",e=>{if(e.key==="+"||e.key==="=")zoomAt(1.25);else if(e.key==="-")zoomAt(.8);else if(e.key==="0"||e.key==="Escape"){if(CALMQ>3)lightOff();userMoved=false;FOC=-1;home()}});
+window.LK_BACK=()=>{if(CALM()&&SEL>=0){const o=FOC>=0;lightOff();if(!o)return true}if(FOC>=0||ZOOMED()){userMoved=false;FOC=-1;home();return true}return false};
+addEventListener("keydown",e=>{if(e.key==="+"||e.key==="=")zoomAt(1.25);else if(e.key==="-")zoomAt(.8);else if(e.key==="0"||e.key==="Escape"){if(CALM())lightOff();userMoved=false;FOC=-1;home()}});
 /* #topic-N in the map's own address focuses an arm */
 function focusHash(){const m=location.hash.match(/topic-(\d)/);if(m)focusOn(+m[1]-1)}
 /* one arm at a time (same as chart.html) */
@@ -474,27 +446,17 @@ let HOV=null,FOC=-1,FOCI=-1,FOCA=0,TWZ=1,TURN=false,TW=null,TWG=null,FOCS=0;cons
 function muteOf(i){if(MUTES[i])return MUTES[i];const c=document.createElement("canvas");c.width=IW;c.height=IH;const g=c.getContext("2d");g.fillStyle="rgba(3,5,13,.72)";g.fillRect(0,0,IW,IH);
  const id=g.createImageData(IW,IH),d=id.data,{lab,al}=AM;for(let p=0;p<lab.length;p++)if(lab[p]===i+1){const o=p*4;d[o]=d[o+1]=d[o+2]=255;d[o+3]=Math.min(1,al[p]*1.6)*255*.7}
  const m=document.createElement("canvas");m.width=IW;m.height=IH;m.getContext("2d").putImageData(id,0,0);g.globalCompositeOperation="destination-out";try{g.filter="blur(10px)"}catch(e){}g.drawImage(m,0,0);g.filter="none";g.globalCompositeOperation="source-over";return MUTES[i]=c}
-function focusArm(z){if(FOC>=0&&!TW&&goal.s<FOCS*.8&&goal.s<=homeS()*1.12){FOC=-1;goal={...goal,r:HR()}}if(FOC>=0)return FOC;if(z<1.6)return -1;let best=-1,bd=1e9;NODES.forEach(n=>{if(!n.vis)return;const d=Math.hypot(n.sx-W/2,n.sy-H/2);if(d<bd){bd=d;best=n.s.t-1}});return best}
+function focusArm(z){if(FOC>=0&&!TW&&goal.s<FOCS*.8&&goal.s<=homeS()*1.12){FOC=-1;goal={...goal,r:0}}if(FOC>=0)return FOC;if(z<1.6)return -1;let best=-1,bd=1e9;NODES.forEach(n=>{if(!n.vis)return;const d=Math.hypot(n.sx-W/2,n.sy-H/2);if(d<bd){bd=d;best=n.s.t-1}});return best}
 const lightOff=()=>{clearTimeout(LTT);SEL=-1;dirty=1;document.querySelectorAll("#cbar .on").forEach(b=>b.classList.remove("on"))};
-/* versions 4 and 5: a tapped name or arm lights the arm and its name together for a moment, then the arm opens */
+/* phones: a tapped name or arm lights the arm and its name together for a moment, then the arm opens */
 let LTT=0;function lightThen(i,key){clearTimeout(LTT);SEL=i;dirty=1;document.querySelectorAll("#cbar button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));LTT=setTimeout(()=>{focusOn(i);LTT=setTimeout(lightOff,900);/* opened from the keyboard: the keyboard carries on in the galaxy */if(key)cv.focus()},650)}
-/* the colour beside each name in version 4, taken from the painted arms and brightened, because the site's topic colours don't match the painting (Matter's is nearer Electricity's arm).
-   They differ in lightness as well as hue. If John picks this version they move to tokens.css. */
-const SWATCH=["#4f97e6","#2fb585","#b5689c","#8468f0","#a3c2b8","#b4b4ec","#ef6a50","#c99a4e"];
-/* what sits at the bottom of the calm versions */
-function calmUI(){const on=!!CALM(),D=document.documentElement;D.classList.toggle("calm",on);if(!on)return;const e=document.getElementById("cbar"),f=document.getElementById("cfade"),fd=NODES.filter(n=>n.fd),E=t=>t.replace(/&/g,"&amp;");
- if(CALMQ===1){f.className="cfade"+(fd.length?" on":"");f.innerHTML=`<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="3" fill="currentColor"/><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>${fd.length} fading`;
-  /* opens the arms with fading stars, one after another */f.onclick=()=>{const a=[...new Set(fd.map(n=>n.ti))];if(a.length)focusOn(a[FDI++%a.length])};return}
- const cnt=T=>{const k=T.nodes.filter(n=>n.fd).length;return`${T.lit} of ${T.nodes.length} lit${k?` · ${k} fading`:""}`};
- if(CALMQ===2){const T=TOP[SEL],lit=TOP.reduce((a,t)=>a+t.lit,0),go=d=>{SEL=((SEL<0?(d>0?-1:0):SEL)+d+8)%8;calmUI();dirty=1},was=document.activeElement&&document.activeElement.id;
-  e.innerHTML=`<div class="one"><button class="st" id="cprev" aria-label="Previous topic">‹</button><div class="nm" aria-live="polite"><b>${T?E(T.n):"Your galaxy"}</b><small>${T?cnt(T):`${lit} of ${NODES.length} lit${fd.length?` · ${fd.length} fading`:""}`}</small></div>${T?'<button class="go" id="cgo">Open</button>':""}<button class="st" id="cnext" aria-label="Next topic">›</button></div>`;
-  document.getElementById("cprev").onclick=()=>go(-1);document.getElementById("cnext").onclick=()=>go(1);if(T)document.getElementById("cgo").onclick=()=>focusOn(SEL);if(was&&document.getElementById(was))document.getElementById(was).focus()}
-
- else if(CALMQ===4){e.innerHTML=`<div class="all col">${TOP.map((T,i)=>`<button data-i="${i}"><i style="background:${SWATCH[i]}"></i><span><b>${E(T.n)}</b><small>${cnt(T).replace(" lit","")}</small></span></button>`).join("")}</div>`;e.querySelectorAll("button").forEach(b=>b.onclick=ev=>lightThen(+b.dataset.i,!ev.detail))}
- else if(CALMQ===5){e.innerHTML=`<div class="all pic">${TOP.map((T,i)=>`<button data-i="${i}" style="--c:${T.c}"><canvas width="174" height="111" aria-hidden="true"></canvas><span><b>${E(T.n)}</b><small>${cnt(T).replace(" lit","")}</small></span></button>`).join("")}</div>`;
-  e.querySelectorAll("button").forEach(b=>{const i=+b.dataset.i;b.onclick=ev=>lightThen(i,!ev.detail);
-   if(AM&&LIT.complete){const g=b.querySelector("canvas").getContext("2d"),k=174/(IW*.86),x=87-690*k,y=55-IH/2*k;g.globalAlpha=.22;g.drawImage(LIT,x,y,IW*k,IH*k);g.globalAlpha=1;g.drawImage(flareOf(i),x,y,IW*k,IH*k);g.globalCompositeOperation="lighter";g.globalAlpha=.4;g.drawImage(flareOf(i),x,y,IW*k,IH*k)}})}
- else{e.innerHTML=`<div class="all">${TOP.map((T,i)=>`<button data-i="${i}"><i>${i+1}</i><span><b>${E(T.n)}</b><small>${cnt(T).replace(" lit","")}</small></span></button>`).join("")}</div>`;e.querySelectorAll("button").forEach(b=>b.onclick=()=>focusOn(+b.dataset.i))}
+/* phones: the topic names under the galaxy, each with a picture of its arm cut from the painting, so name and arm match by shape as well as colour */
+function calmUI(){const on=CALM();document.documentElement.classList.toggle("calm",on);if(!on)return;const e=document.getElementById("cbar");
+ /* redrawn only when something on it has changed, so the keyboard never loses its place */
+ const key=sig()+!!AM;if(e.dataset.k!==key){e.dataset.k=key;const f=T=>T.nodes.filter(n=>n.fd).length;
+  e.innerHTML=TOP.map((T,i)=>`<button data-i="${i}"><canvas width="174" height="111" aria-hidden="true"></canvas><span><b>${T.n}</b><small>${T.lit} of ${T.nodes.length}${f(T)?` · ${f(T)} fading`:""}</small></span></button>`).join("");
+  e.querySelectorAll("button").forEach(b=>{const i=+b.dataset.i;b.onclick=ev=>lightThen(i,!ev.detail);if(!AM)return;
+   const g=b.querySelector("canvas").getContext("2d"),k=174/(IW*.86),x=87-690*k,y=55-IH/2*k,P=im=>g.drawImage(im,x,y,IW*k,IH*k);g.globalAlpha=.22;P(LIT);g.globalAlpha=1;P(flareOf(i));g.globalCompositeOperation="lighter";g.globalAlpha=.4;P(flareOf(i))})}
  if(e.offsetHeight)e.dataset.h=e.offsetHeight}
 function focusOn(i){FOC=i;if(!W){setTimeout(()=>focusOn(i),60);return}
  /* the arm is turned to hang down from the core (core at the top, John 17 Dec), so its stars run up the screen and their names can sit in a list beside them (John, 17 Dec) */
