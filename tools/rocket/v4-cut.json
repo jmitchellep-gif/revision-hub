@@ -1,6 +1,6 @@
 {
  "_": "Where each of the 15 parts is in ChatGPT's whole-rocket picture (30 Dec). Boxes are [x0, y0, x1, y1] in the source picture's pixels. A pixel belongs to the first part in 'order' whose boxes hold it. 'objects' = only the shapes with a dark outline inside the boxes (things set into the hull). 'fill' = what shows there before the part is built: 'wall' (the bay's back wall), 'dark' (the space inside the rocket) or 'none'. Anything left over that is not hull is structure, always shown. Rerun: python3 tools/rocket/cut-v4.py [picture]",
- "source": "design-collaboration/briefs/2026-12-30-midnight-press-expansion-chatgpt/starship-v4-midnight-press-full-chatgpt.png",
+ "source": "design-collaboration/briefs/2026-12-30-midnight-press-expansion-chatgpt/starship-v4-midnight-press-full-corrected-chatgpt.png",
  "scale": 0.5,
  "colours": {
   "wall": [

@@ -21,6 +21,8 @@ If you think a fixed point is wrong, say so and we'll put it to John.
 Cosmos is an IGCSE Physics revision website for students aged 14 to 16. With the story on, each student builds a rocket on Earth, fuels it by revising, and launches. From then on they live on board, and the ship's observation deck is their Home.
 
 - **The launch** is the reward for weeks of revision. It should feel like it.
+- **How the deck should feel (John, 30 Dec):** "No this room isn't right. It should feel futuristic, space X vibes. Yes it should also be welcoming." He has turned down two versions: one "doesn't look inviting. It's not a nice space", and one with sofas, books and lamps. So it needs a new idea, not a repair of either.
+- **Your newest direction (John, 30 Dec, 11:19 AM):** "The new direction chosen by ChatGPT is much better for the kind of inside of the rocket. We don't yet have anywhere to put the plinths. I think we should still have a dedicated kind of location for them, not just have them randomly dotted around the shelves. The reason for that is like it's our kind of quick access into the different units. So we need to design that in, but the overall feel is much better." He likes the feel. It isn't approved as finished. **The plinths' job:** each one opens its topic. All nine must be easy to find and tap on a laptop and a phone, with room for an artefact, a name and progress, and nothing blocking the window.
 - **The deck** is a place they come back to every day. It must be somewhere they want to be, and show their progress at a glance.
 
 [The rocket page](https://jmitchellep-gif.github.io/revision-hub/mockups/lightkeeper/rocket.html) plays the launch today, with outline stand-ins.

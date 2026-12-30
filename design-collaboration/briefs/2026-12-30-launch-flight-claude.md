@@ -81,6 +81,7 @@ You can try [the working version](https://jmitchellep-gif.github.io/revision-hub
 - **It mustn't look AI generated** (John, 30 Dec). [What he means](../README.md) is in the rules for every picture.
 - **One place and one light:** the launch site, the horizon and the whole Earth follow each other in a single zoom, so a student must believe it's the same Earth.
 - **The exhaust changes with height.** In the air, at lift-off and on the climb, it shows Mach diamonds (John, 30 Dec: "what it actually should look like"). As the air thins it spreads out, and in space it's a wide, faint plume with no diamonds.
+- **The galaxy has no colour yet** (John, 16 Dec). It first appears in colour when the shutters open, later than the launch.
 - **The page draws** the sky darkening, the paths, the labels and every number. The rocket must turn to follow its path, so the rocket and its flames need transparent backgrounds.
 - **Nothing relies on colour alone.** John is colourblind.
 - **Our own design:** no SpaceX branding or copied layout. No text, numbers, logos, flags or people in the pictures.
