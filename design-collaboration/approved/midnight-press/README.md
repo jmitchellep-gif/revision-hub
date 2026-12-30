@@ -17,5 +17,5 @@ In ChatGPT's words, "a new edition of a scientific atlas printed in ink in the m
 - **One named exception: the galaxy painting on the Map stays as it is. Please don't redraw it.** John, 30 Dec: "even if it's a bit of an exception to the rule, I think it's so central to the theme and I like it. So yeah, we'll keep it."
 - **Not for people.** People, such as on the quote cards, use [the Radioactivity Lab](https://jmitchellep-gif.github.io/revision-hub/mockups/lightkeeper/sims/radioactivity-lab.html)'s picture style: bold purple outlines, orange accents, ivory fill. He said "might", so he sees one finished card before any others are made.
 - **Not inside the simulations** (our reading; he said "potentially"). They and their stories use the Radioactivity Lab's style too.
-- **Book covers** stay as they are (our reading).
+- **Book covers** are to be redrawn (John, 30 Dec) as real hardback bindings. Their style isn't settled.
 - **Pictures already on the site stay** until John has approved their replacements.

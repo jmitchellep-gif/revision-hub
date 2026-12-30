@@ -11,7 +11,7 @@
 | Everything inside the simulations, all eight topics, and their story panels | The Radioactivity Lab's picture style (our reading; John said "potentially") |
 | Crash pictures in the student notes | The Radioactivity Lab's picture style, as in their brief (our reading) |
 | Space and rocketry cards, galaxies and nebulae | Real photos |
-| Book covers | No change: real hardback covers |
+| Book covers and spines | **To be redrawn** (John, 30 Dec: "They don't look great"). Real hardback bindings; see Books, below |
 | The galaxy painting on the Map | Stays. Not to be redrawn |
 
 Pictures already on the site stay until John has approved their replacements.
@@ -20,9 +20,9 @@ Placeholders made by Claude so the mock-up works. Replace each one with final ar
 
 | Image | Used for | What it is now | What the final art should show |
 | --- | --- | --- | --- |
-| `mockups/lightkeeper/img/books/foundation.png` | Book 7, Prelude to Foundation | The Foundation cover (planet-wide city under a galaxy) reused, since Prelude is also set on Trantor | Can stay, or remake for Prelude: Trantor's domed city and the Imperial Palace grounds |
+| `mockups/lightkeeper/img/books/foundation.png` | Book 7, Prelude to Foundation | The Foundation cover (planet-wide city under a galaxy) reused, since Prelude is also set on Trantor | To be redrawn with the other seven (30 Dec, see Books below) |
 
-Done (16 Dec 2026, ChatGPT "Create Sci Fi Covers" chat): final covers for We Are Legion, HPMOR and Northern Lights
+Made 16 Dec 2026 (ChatGPT "Create Sci Fi Covers" chat), **covers and spines now to be redrawn (30 Dec, see Books below)**: covers for We Are Legion, HPMOR and Northern Lights
 (trimmed to 345 x 439 by removing plain cloth rows), the 8 shelf spines (`img/books/spines/`), and the open-book
 template (`img/books/open/`, recoloured per book from `img/books/cloth/` swatches). Source images are in the project files
 (`revision-hub/books/`).
@@ -92,7 +92,22 @@ The *Discoverers* and *Leaving Earth* sets will need 8 photos each once John agr
 
 ### Books
 
-The 8 covers, spines and open-book images are final (see above). Only the Prelude to Foundation cover is still borrowed from Foundation.
+**All 8 front covers and all 8 spines are to be redrawn.** John, 30 Dec 2026: "These book covers are just placeholders I assume. They don't look great." They were listed as final on 16 Dec, and aren't. The open-book pages stay, recoloured to match the new covers.
+
+| Files in `img/books/` (cover) and `img/books/spines/` (spine) | Book |
+| --- | --- |
+| `hitchhikers-guide.png` | *The Hitchhiker's Guide to the Galaxy*, Douglas Adams |
+| `all-systems-red.png` | *All Systems Red*, Martha Wells |
+| `the-martian.png` | *The Martian*, Andy Weir |
+| `we-are-legion.png` | *We Are Legion (We Are Bob)*, Dennis E. Taylor |
+| `enders-game.png` | *Ender's Game*, Orson Scott Card |
+| `hpmor.png` | *Harry Potter and the Methods of Rationality*, Eliezer Yudkowsky |
+| `foundation.png` | *Prelude to Foundation*, Isaac Asimov (the present cover was made for *Foundation*) |
+| `northern-lights.png` | *Northern Lights*, Philip Pullman |
+
+- **John's rules:** real hardback bindings in cloth or embossed boards, no dust jackets, no copied cover art, no spoilers.
+- **Where they're seen:** covers at about 60 px wide in the Collection on a phone, and larger when a book is opened. Spines on the ship's bookshelf.
+- **Problems now:** all eight share one layout, and at 60 px the pictures turn to specks. No cover or spine has a title, so only the colour and a tiny picture tell them apart. The HPMOR cover seems to give away the end of the passage students read (chapter 45).
 
 ## Home, galaxy, star chart, rocket, launch and opening (strand 1, 22 Dec 2026)
 
