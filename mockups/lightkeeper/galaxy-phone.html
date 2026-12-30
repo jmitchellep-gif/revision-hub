@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Your galaxy · Cosmos</title>
+<!-- For John to choose from (30 Dec): the galaxy as it opens from the ship Home on a phone, in three calmer versions. ?v=1, 2 or 3, or 0 for today's. The drawing is map.html?calm=N. -->
+<link rel="stylesheet" href="tokens.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#000}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}.back{position:fixed;left:18px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;border-radius:24px;border:1px solid var(--edge2);background:var(--panel);color:var(--ink);font:700 16px/1 var(--font-body);cursor:pointer}.back:focus-visible{outline:3px solid var(--focus);outline-offset:2px}</style></head>
+<body><button class="btn back" id="b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="t">Back to Home</span></button><iframe id="f" title="Your galaxy"></iframe>
+<script>
+{const q=new URLSearchParams(location.search),v=/^[0-3]$/.test(q.get("v"))?q.get("v"):"1",s=q.get("student")||"ready",f=document.getElementById("f");
+f.src="map.html?student="+encodeURIComponent(s)+(q.get("route")?"&route="+encodeURIComponent(q.get("route")):"")+(v==="0"?"":"&calm="+v);
+/* with an arm open, or zoomed in, the button goes back to the whole galaxy, and says so */
+if(v!=="0")setInterval(()=>{try{const o=f.contentWindow.LK_IN(),t=o?"Whole galaxy":"Back to Home",e=document.getElementById("t");if(e.textContent!==t)e.textContent=t}catch(e){}},150);
+document.getElementById("b").onclick=()=>{try{if(f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(e){}location.href="home-7-ship.html?student="+encodeURIComponent(s)+"&as=maya"}}
+</script></body></html>

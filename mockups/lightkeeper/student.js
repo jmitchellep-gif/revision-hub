@@ -333,3 +333,6 @@ function build(){
 }
 if(document.body)build();else addEventListener("DOMContentLoaded",build);
 })();
+
+/* the ship Home try-out (home-7-ship.html, 30 Dec): while this tab is trying it, any link to today's Home leads back to the try-out instead (today's Home clears the mark) */
+try{if(sessionStorage.getItem("lk-ship-home")&&!/home-7\.html$/.test(location.pathname))document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]"),h=a&&a.getAttribute("href");if(h&&/(^|\/)home-7\.html(?=[?#]|$)/.test(h))a.setAttribute("href",h.replace(/home-7\.html/,"home-7-ship.html"))},true)}catch(x){}

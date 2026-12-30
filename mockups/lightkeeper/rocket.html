@@ -75,6 +75,17 @@ h1{font-size:1.8rem}
 .gauge u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
 .launch[aria-disabled]{opacity:.45;cursor:not-allowed;filter:none}
 .launch{min-height:64px;font:800 1.35rem var(--font-head);letter-spacing:.04em;width:100%;margin-top:auto}
+/* try-out (?newdrive=1, 30 Dec): the relativistic drive, fitted after launch */
+.drv{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:10px;background:rgba(160,180,255,.06);border:1px dashed var(--rk-line);color:var(--ink);font-weight:600}
+.drv:hover{background:rgba(160,180,255,.12);filter:none}.drv.got{border-style:solid;border-color:var(--edge2)}
+.drv .t{display:flex;justify-content:space-between;gap:8px;font:800 1rem var(--font-head)}.drv .t span:last-child{font:700 var(--fs-cap) var(--font-body);color:var(--mut)}
+.drv .s{font-size:var(--fs-cap);color:var(--mut);margin-top:2px}
+.badge7{display:inline-block;margin:2px 0 10px;padding:3px 9px;border-radius:6px;border:1px solid var(--edge2);font-weight:700;font-size:var(--fs-small)}
+.tt7{width:100%;border-collapse:collapse;margin:6px 0 4px;font-variant-numeric:tabular-nums}.tt7 th,.tt7 td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--edge)}.tt7 th:first-child,.tt7 td:first-child{text-align:left}
+body .pcard.dcard,body.rbig .pcard.dcard{grid-template-columns:120px 1fr}.dcard .pimg{width:120px;height:120px}.dcard .pimg svg{width:auto;height:55%}.tt7 td+td,.tt7 th+th{white-space:nowrap}
+@media (max-width:600px){body .pcard.dcard,body.rbig .pcard.dcard{grid-template-columns:1fr}.dcard .pimg{width:100%;height:72px}.tt7{font-size:var(--fs-small)}.tt7 th,.tt7 td{padding:4px 4px}}
+.tt7 th{font-size:var(--fs-cap);color:var(--mut);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.dnote{font-size:var(--fs-small);color:var(--mut);margin:4px 0 0}
 .why{text-align:center;color:var(--mut);font-size:var(--fs-small);min-height:1.5em}
 .why .lnk{background:none;border:0;padding:0;min-height:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .fuel .frow{display:grid;grid-template-columns:4.6em 1fr 3.6em;align-items:center;gap:8px;margin-top:4px;font-size:var(--fs-small)}.fuel .frow b{font:800 1rem var(--font-head)}.fuel .frow:first-child{margin-top:0}.fuel .frow span{text-align:right;color:var(--mut)}.fuel .frow .gauge{margin:0}.fuel .fadd{font-size:var(--fs-cap);color:var(--mut);margin-top:6px;line-height:1.3}
@@ -332,7 +343,25 @@ function drawTower(){const miss=ALLID.filter(id=>!P.has(id)),built=!miss.length,
  const names=miss.slice(0,2).map(id=>`<button class="lnk" data-t="${id}">${esc(T[id].part)}</button>`).join(", ")+(miss.length>2?` and ${miss.length-2} more`:"");
  $("#tower").innerHTML=`<div class="kick">Launch tower</div>${SK.map(s=>{const b=s.t.filter(t=>P.has(t.id)).length,done=b===s.t.length;return `<button class="plq" data-sk="${s.id}"><div class="t"><span>${esc(s.n)}</span>${done?`<span class="mk">Ready ✓</span>`:""}</div><div class="s">${esc(s.sys)}</div><div class="pips">${s.t.map(t=>`<i class="${state(t)}"></i>`).join("")}<em>${b} of ${s.t.length} part${s.t.length===1?"":"s"}</em></div></button>`}).join("")}
  <div class="fuel">${gauge("Booster",nb,NB,nb>=NB?"Full":`${nb} of ${NB}`,true)}${gauge("Ship",ns,NS,ns>=NS&&shipTank?"Full":`${ns} of ${NS}`,shipTank)}${last?`<div class="fadd">${last}</div>`:""}</div>
- <button class="${LKS&&LKS.launched?"quiet":"main"} launch" id="launch" ${ready?"":"aria-disabled=\"true\""}>${LKS&&LKS.launched?"Watch the launch again":"Launch"}</button><div class="why" id="why">${ready?"":!built?`Not on board yet: ${names}`:"Light a star to add fuel"}</div>`}
+ <button class="${LKS&&LKS.launched?"quiet":"main"} launch" id="launch" ${ready?"":"aria-disabled=\"true\""}>${LKS&&LKS.launched?"Watch the launch again":"Launch"}</button><div class="why" id="why">${ready?"":!built?`Not on board yet: ${names}`:"Light a star to add fuel"}</div>`;if(NEWDRIVE)$("#tower").insertAdjacentHTML("beforeend",driveRow())}
+
+/* TRY-OUT (?newdrive=1, 30 Dec, for John): the drive that takes the ship out of our galaxy, the relativistic one he agreed (22 Dec, replacing warp).
+   Fitted after launch, not one of the 15 launch parts; earned when the core ignites (every core skill star main-sequence). Picture: a placeholder until ChatGPT's.
+   Times: steady 1 g, speeding up for half the way and slowing for the rest; tau = 2(c/g)acosh(1+gd/2c^2), t = 2(c/g)sinh(...), c/g = 0.969 yr (checked 30 Dec) */
+const NEWDRIVE=/[?&]newdrive=1/.test(location.search);
+const DRIVE_TT=[["Proxima Centauri","4.2 light years","3.5 years","5.9 years"],["Centre of our galaxy","26,000 light years","20 years","26,000 years"],["Large Magellanic Cloud","160,000 light years","23 years","160,000 years"],["Andromeda","2.5 million light years","29 years","2.5 million years"]];
+const coreMS=()=>window.LK_STUDENT&&LK_STUDENT.core?LK_STUDENT.core.ms:0;
+const driveGot=()=>coreMS()>=15;
+const DRVPH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l-2 9H8z"/><path d="M8 13l-3 7h14l-3-7"/><path d="M12 20v2"/></svg>';
+function driveRow(){const g=driveGot();return `<button class="drv${g?" got":""}" data-drive><div class="t"><span>Relativistic drive</span><span>${g?"Fitted":`${coreMS()} of 15`}</span></div><div class="s">${g?"Out of our galaxy":"After launch · core skills ignite"}</div></button>`}
+function openDrive(){const g=driveGot();
+ openModal("Relativistic drive",`<div class="pcard dcard"><div class="pimg ph" role="img" aria-label="Relativistic drive">${DRVPH}</div><div><div class="kick">${g?"Fitted after launch":`After launch · core skills ${coreMS()} of 15`}</div><span class="badge7">Allowed by known physics, but nobody can build one</span>
+ <p style="margin:0">Matter and antimatter destroy each other, pushing the ship at a steady 1 g: faster for half the trip, slower for the rest. Near the speed of light, time on board runs slow.</p>
+ <table class="tt7"><thead><tr><th>To</th><th>On board</th><th>On Earth</th></tr></thead><tbody>${DRIVE_TT.map(r=>`<tr><td>${r[0]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table>
+ <p class="dnote">For Andromeda, even a perfect engine needs about 7 million million tonnes of fuel per tonne of ship, half of it antimatter. All the antimatter ever made is under a millionth of a gram.</p>
+ <p style="margin:10px 0 0;font-weight:700">${g?"Earned: every core skill star is main-sequence.":"Earned when every core skill star is main-sequence."}</p></div></div>`,
+ g?`<button class="done" data-close>Done</button>`:`<button class="quiet" data-close>Close</button><button class="main" data-core>Go to core skills</button>`)}
+if(NEWDRIVE)document.addEventListener("click",e=>{if(e.target.closest("[data-drive]")){openDrive();return}if(e.target.closest("[data-core]"))NAV(DASH+"#map/s1")});
 
 const BUILT=()=>ALLID.every(id=>P.has(id)),READY=()=>BUILT()&&D.lit>0;
 /* the finished rocket stands on the pad scene's launch mount: where that is in the box, and how tall the rocket is there */

@@ -26,7 +26,9 @@
 
   /** Story on or off is the student's choice, so the frame holds it: a page opening for a new made-up student turns lk-game on by itself. */
   function story(v) { if (!able) return false; if (v !== undefined) chose = v; if (!HUB || v !== undefined) key('lk-game', chose ? 'on' : 'off'); return chose; }
-  function storyHome() { if (HUB) return HUB.facts().momentopening ? '~lightkeeper/home-7.html' : '~lightkeeper/moment.html?m=opening'; var id = (win(dash).Stu || {}).id || q; if (!id) try { id = JSON.parse(key('cs-who')); } catch (e) {} id = id || 'chloe'; if (window.God) God.sync(); return '~lightkeeper/home-7.html?student=' + ({ sam: 'new', leo: 'halfway', maya: 'ready', ella: 'evidence', god: 'god' }[id] || 'discovering') + '&as=' + id; }
+  /* the ship Home try-out (home-7-ship.html, 30 Dec) marks this tab, so Home and Back to Home lead back to it; today's Home clears the mark */
+  function shipHome() { try { return sessionStorage.getItem('lk-ship-home') ? 'home-7-ship.html' : 'home-7.html'; } catch (e) { return 'home-7.html'; } }
+  function storyHome() { if (HUB) return HUB.facts().momentopening ? '~lightkeeper/home-7.html' : '~lightkeeper/moment.html?m=opening'; var id = (win(dash).Stu || {}).id || q; if (!id) try { id = JSON.parse(key('cs-who')); } catch (e) {} id = id || 'chloe'; if (window.God) God.sync(); return '~lightkeeper/' + shipHome() + '?student=' + ({ sam: 'new', leo: 'halfway', maya: 'ready', ella: 'evidence', god: 'god' }[id] || 'discovering') + '&as=' + id; }
 
   /* ---- places ---- */
   function placeOf(url) {
