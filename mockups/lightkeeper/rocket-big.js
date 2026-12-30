@@ -121,7 +121,7 @@ window.RocketBig = (function () {
     if (PH && !api.phone) { api.phone = 'ship'; Object.keys(STAGE).some(function (id) { if (T[id] && state(T[id]) === 'wip') { api.phone = STAGE[id]; return true; } }); }
     var one = PH ? api.phone : null;
     if (PH) {
-      H = Math.max(440, Math.round(innerHeight - box.getBoundingClientRect().top - 12 - 84));   /* 84: room for the Launch button fixed at the bottom (rocket.html) */ box.style.height = H + 'px'; box.style.marginBottom = '100px';   /* the Launch button's place, so it never sits over the launch tower when the page opens */
+      H = Math.max(440, Math.round(innerHeight - (box.getBoundingClientRect().top + scrollY) - 12 - 84));   /* 84: room for the Launch button fixed at the bottom (rocket.html) */ box.style.height = H + 'px'; box.style.marginBottom = '100px';   /* the Launch button's place, so it never sits over the launch tower when the page opens */
       var A1 = ART[one], TOP = ready ? 52 : 0; topR = TOP; /* room for the Outside / Inside switch once the rocket is ready */
       s = Math.min((H - 2 * M - TOP) / A1.h, (W - LW - 2 * M) / A1.w);
       sx = bx = LW + M + Math.max(0, (W - LW - 2 * M - A1.w * s) / 2) * .5; sy = by = TOP + (H - TOP - A1.h * s) / 2;
