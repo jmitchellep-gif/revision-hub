@@ -24,3 +24,12 @@ tfix("S30-15", accept=["thermal store of the water in the pan", "the thermal sto
 tfix("S31-24", accept=["the thermal store of the surroundings, by heating", "thermal store of the surroundings by heating"])
 # S36-02: "work done over time" stays refused, as "energy over time" already is (strict: say "per second" or "divided by time").
 tfix("S36-02", accept=["the total energy transferred per second", "total energy transferred per second"])
+
+# ChatGPT check, 30 Dec: a store-name answer with a second, wrong store or "destroyed" added must not score.
+_OTHER = ["kinetic", "thermal", "chemical", "gravitational", "elastic", "nuclear", "magnetic", "electrostatic", "electrical", "electric", "sound", "light", "destroyed", "created", "disappeared"]
+for _id, _store in [("S30-08", "elastic"), ("S30-15", "thermal"), ("S30-28", "thermal"), ("S31-24", "thermal"), ("S34-14", "thermal"), ("S75-07", "thermal")]:
+    tfix(_id, add_rw=[w for w in _OTHER if w != _store and not (_id == "S30-28" and w == "kinetic")], wrong=[_store + " and electrical", _store + " energy is destroyed"])
+# ChatGPT check, 30 Dec: "force per kg of fuel" must not score for g; "air resistance as it falls towards the ground" must.
+tfix("S35-07", add_rw=["fuel", "friction", "frictional", "drag", "air", "magnetic"], wrong=["force per kg of fuel", "frictional force per unit mass"])
+tfix("S35-22", drop_rw=["ground", "floor", "surface"], reject=["friction with the ground", "friction from the ground", "friction with the floor", "friction on the ground"],
+     right=["air resistance as it falls towards the ground"], wrong=["friction with the ground"])

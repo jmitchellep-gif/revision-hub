@@ -11819,9 +11819,9 @@
       "why": "The depth is now in metres, but g has been left out. p = h × ρ × g needs all three."
      },
      {
-      "t": "= 4.5 × 1000",
+      "t": "= 4.5 × 1000 ÷ 10",
       "ok": false,
-      "why": "Two slips: 45 cm is 0.45 m (÷ 100), and g = 10 N/kg must be multiplied in."
+      "why": "Two slips: 45 cm is 0.45 m (÷ 100), and g = 10 N/kg is multiplied in, not divided."
      }
     ]
    },

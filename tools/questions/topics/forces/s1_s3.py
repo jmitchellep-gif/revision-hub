@@ -1106,7 +1106,7 @@ spot("S2-64", "P1.5", 2, "A student times a toy car four times and works out the
      [o("Mean = (2.4 + 2.5 + 2.6) ÷ 3", True),
       o("Mean = (2.4 + 2.5 + 2.6) ÷ 4", why="With 3.9 s left out there are three times, so divide by 3."),
       o("Mean = (2.4 + 2.5 + 3.9 + 2.6) ÷ 3", why="The anomalous 3.9 s must be left out of the total as well as the count."),
-      o("Mean = (2.4 + 2.6) ÷ 2", why="Only the anomalous result is left out. Use all three of the others.")],
+      o("Mean = (2.4 + 2.5) ÷ 2", why="Only the anomalous result is left out. Use all three of the others.")],
      "Leave out the anomalous result, then add the rest and divide by how many there are: (2.4 + 2.5 + 2.6) ÷ 3 = 2.5 s.",
      ["mean", "anomalous"], carried=[3], practice=True)
 

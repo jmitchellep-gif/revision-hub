@@ -391,7 +391,7 @@ spot("S40-21", "P5.7", 2, "A student calculates the pressure difference between 
      [o("= 0.45 × 1000 × 10", True),
       o("= 4.5 × 1000 × 10", why="That divides by 10. There are 100 cm in 1 m, so 45 cm = 0.45 m."),
       o("= 0.45 × 1000", why="The depth is now in metres, but g has been left out. p = h × ρ × g needs all three."),
-      o("= 4.5 × 1000", why="Two slips: 45 cm is 0.45 m (÷ 100), and g = 10 N/kg must be multiplied in.")],
+      o("= 4.5 × 1000 ÷ 10", why="Two slips: 45 cm is 0.45 m (÷ 100), and g = 10 N/kg is multiplied in, not divided.")],
      "The depth must be in metres.\n45 cm = 0.45 m\np = h × ρ × g\n= 0.45 × 1000 × 10\n= 4500 Pa\nNot converting cm to m is the most common way marks are lost here.",
      ["pressure difference", "unit conversion"], carried=[2], not_with=["S40-09"])
 

@@ -810,7 +810,9 @@
      "not elastic",
      "plastic",
      "plastic store",
-     "strain"
+     "strain",
+     "elastic and electrical",
+     "elastic energy is destroyed"
     ]
    },
    "feedback": "Stretching or squashing an object stores energy in its elastic store. Letting go transfers it out again, for example to a kinetic store.",
@@ -856,7 +858,19 @@
     "not",
     "gravitational",
     "kinetic",
-    "plastic"
+    "plastic",
+    "thermal",
+    "chemical",
+    "nuclear",
+    "magnetic",
+    "electrostatic",
+    "electrical",
+    "electric",
+    "sound",
+    "light",
+    "destroyed",
+    "created",
+    "disappeared"
    ],
    "use": [
     "check",
@@ -1308,7 +1322,9 @@
      "the gas's thermal store",
      "the gas heats the water",
      "gas",
-     "heats up"
+     "heats up",
+     "thermal and electrical",
+     "thermal energy is destroyed"
     ]
    },
    "feedback": "The water gets hotter, so its thermal store increases. The energy comes from the chemical store of the gas (and oxygen) and reaches the water by heating.",
@@ -1365,7 +1381,18 @@
     "gravitational",
     "pan",
     "burner",
-    "air"
+    "air",
+    "elastic",
+    "nuclear",
+    "magnetic",
+    "electrostatic",
+    "electrical",
+    "electric",
+    "sound",
+    "light",
+    "destroyed",
+    "created",
+    "disappeared"
    ],
    "use": [
     "check",
@@ -2503,7 +2530,9 @@
      "it heats the air",
      "the brakes get warm",
      "the brakes heat up",
-     "the brakes get hot"
+     "the brakes get hot",
+     "thermal and electrical",
+     "thermal energy is destroyed"
     ]
    },
    "feedback": "The energy hasn't disappeared: friction in the brakes transfers it mechanically to the thermal store of the brakes, which then heats the surroundings. Energy can't be destroyed.",
@@ -2565,7 +2594,15 @@
     "nowhere",
     "isnt",
     "lost",
-    "sound"
+    "sound",
+    "nuclear",
+    "magnetic",
+    "electrostatic",
+    "electrical",
+    "electric",
+    "light",
+    "created",
+    "disappeared"
    ],
    "use": [
     "check",
@@ -4716,7 +4753,9 @@
      "heat lost to the surroundings",
      "thermal and sound",
      "heat and sound",
-     "lost as heat"
+     "lost as heat",
+     "thermal and electrical",
+     "thermal energy is destroyed"
     ]
    },
    "feedback": "Wasted energy is dissipated: it spreads out, mostly into the thermal store of the surroundings, which warm up slightly. It still exists, but it is too spread out to be useful.",
@@ -4773,7 +4812,17 @@
     "destroyed",
     "isnt",
     "lost",
-    "sound"
+    "sound",
+    "gravitational",
+    "elastic",
+    "nuclear",
+    "magnetic",
+    "electrostatic",
+    "electrical",
+    "electric",
+    "light",
+    "created",
+    "disappeared"
    ],
    "use": [
     "check",
@@ -11940,7 +11989,7 @@
      }
     ]
    },
-   "feedback": "There are 100 cm in 1 m.\n40 cm = 0.40 m\nW = F × d\n= 15 × 0.40\n= 6.0 J\nNot converting the distance to metres is a common exam mistake.",
+   "feedback": "There are 100 cm in 1 m.\n40 cm = 0.40 m\nW = F × d\n= 15 × 0.40\n= 6.0 J\nDividing by 10 instead of 100 when changing cm to m is a common exam mistake.",
    "key_terms": [
     "work done",
     "unit conversion"
@@ -12988,7 +13037,9 @@
      "thermal and sound",
      "heat and sound",
      "lost as heat",
-     "thermal and light"
+     "thermal and light",
+     "thermal and electrical",
+     "thermal energy is destroyed"
     ]
    },
    "feedback": "The friction force does work on the brakes and wheels, transferring energy mechanically from the bike's kinetic store to the thermal stores of the brakes and wheels: they get warmer.",
@@ -13064,7 +13115,12 @@
     "sound",
     "light",
     "lost",
-    "wasted"
+    "wasted",
+    "electrical",
+    "electric",
+    "destroyed",
+    "created",
+    "disappeared"
    ],
    "use": [
     "check",
@@ -13151,7 +13207,7 @@
    "spec": "P4.12",
    "type": "numeric",
    "level": 3,
-   "stem": "{txt} Calculate the size of the friction force.",
+   "stem": "{txt} The ground is level. Calculate the size of the friction force.",
    "unit": {
     "show": "N"
    },
@@ -13423,7 +13479,7 @@
    "spec": "P4.12",
    "type": "spot",
    "level": 3,
-   "stem": "Spot the error. A sledge has 480 J in its kinetic store. A steady friction force stops it in 16 m. A student calculates the friction force.",
+   "stem": "Spot the error. A sledge has 480 J in its kinetic store. On level ground, a steady friction force stops it in 16 m. A student calculates the friction force.",
    "lines": [
     "Work done by friction = 480 J",
     "W = F × d",
@@ -13574,15 +13630,15 @@
       "sup": "4 times as far"
      },
      {
-      "t": "Q has twice the speed, so it needs twice the work to stop.",
+      "t": "Q has twice the speed, so twice the kinetic energy and twice the distance.",
       "ok": false,
       "why": "Kinetic energy goes with speed squared, so Q has 4 times the kinetic energy and the brakes must do 4 times the work. With the same force, that takes 4 times the distance.",
       "sup": "Twice as far"
      },
      {
-      "t": "Q has twice the speed, so twice the kinetic energy and twice the work done.",
+      "t": "Q takes twice as long to stop, so it travels twice as far.",
       "ok": false,
-      "why": "Kinetic energy depends on speed squared: twice the speed means 4 times the kinetic energy.",
+      "why": "Q does take twice as long, but its average speed is twice as big too, so it travels 4 times as far. Q has 4 times the kinetic energy, so the brakes do 4 times the work.",
       "sup": "Twice as far"
      },
      {
@@ -13647,7 +13703,7 @@
     {
      "t": "Energy is transferred from the car's kinetic store to an elastic store in the brake pads.",
      "ok": false,
-     "why": "The brake pads aren't stretched or squashed to store it. The energy goes to thermal stores of the brakes and the air."
+     "why": "The energy isn't stored elastically in the brake pads. It goes to thermal stores of the brakes and the air."
     }
    ],
    "feedback": "As the car slows down, the friction force from the brakes does work on the wheels. Work done is equal to energy transferred, so energy goes from the car's kinetic store to thermal stores of the brakes and the surroundings.",
@@ -14509,9 +14565,9 @@
       "why": "Right mass in kg, but g = 10 N/kg must be in the equation too."
      },
      {
-      "t": "= 4.0 × 1.5",
+      "t": "= 0.40 × 10 ÷ 1.5",
       "ok": false,
-      "why": "Two slips: divide by 1000 to change 400 g to 0.40 kg, and g = 10 N/kg must be in the equation."
+      "why": "Right mass in kg, but GPE = m × g × h: multiply by the height, don't divide."
      }
     ]
    },
@@ -14742,7 +14798,9 @@
      "grams",
      "acceleration",
      "gravitational potential energy",
-     "gravitational pull"
+     "gravitational pull",
+     "force per kg of fuel",
+     "frictional force per unit mass"
     ]
    },
    "feedback": "g is the gravitational field strength: 10 N/kg on Earth, the force due to gravity on each kilogram. Examiners don't accept 'gravity' for g.",
@@ -14853,7 +14911,12 @@
    "reject_words": [
     "electric",
     "magnetic",
-    "not"
+    "not",
+    "fuel",
+    "friction",
+    "frictional",
+    "drag",
+    "air"
    ],
    "use": [
     "check",
@@ -15855,7 +15918,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The car's speed is double the van's, and the speed is squared.",
+      "t": "Doubling the speed multiplies KE by 4, outweighing the doubled mass.",
       "ok": true,
       "why": "",
       "sup": "The car"
@@ -15897,7 +15960,7 @@
    "spec": "P4.14",
    "type": "columns",
    "level": 3,
-   "stem": "How many times bigger does a trolley's kinetic energy become in each case? Choose one answer in each column.",
+   "stem": "By what factor does a trolley's kinetic energy change in each case? Choose one answer in each column.",
    "columns": [
     {
      "q": "Its mass is doubled; its speed stays the same",
@@ -16529,7 +16592,7 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "It doesn't double: kinetic energy depends on speed squared, so it is 4 times bigger.",
+      "t": "It doesn't double: kinetic energy depends on speed squared, so it becomes 4 times the size.",
       "ok": true,
       "why": ""
      },
@@ -17157,7 +17220,7 @@
      "xA": "0.45"
     }
    ],
-   "feedback": "At the top the ball stops for an instant, so all its kinetic energy has become gravitational potential energy.\nKE lost = GPE gained\n½ × m × v² = m × g × h\n½ × {mkg} × {vm}² = {mkg} × 10 × h\n{Ek_} = {mg} × h\nh = {Ek_} ÷ {mg}\nh = {xA} m",
+   "feedback": "At the top the ball stops for an instant (KE = 0 J), so all its kinetic energy has become gravitational potential energy.\nKE lost = GPE gained\n½ × m × v² = m × g × h\n½ × {mkg} × {vm}² = {mkg} × 10 × h\n{Ek_} = {mg} × h\nh = {Ek_} ÷ {mg}\nh = {xA} m",
    "key_terms": [
     "conservation of energy",
     "kinetic energy",
@@ -17776,7 +17839,10 @@
     "energy lost",
     "air",
     "thrust",
-    "mass"
+    "mass",
+    "friction from the ground",
+    "friction with the floor",
+    "friction on the ground"
    ],
    "tests": {
     "right": [
@@ -17790,7 +17856,8 @@
      "the drag force",
      "drag from the air",
      "wind resistance",
-     "wind resistence"
+     "wind resistence",
+     "air resistance as it falls towards the ground"
     ],
     "wrong": [
      "friction with the window",
@@ -17805,7 +17872,10 @@
      "the ball's weight",
      "no air resistance",
      "not air resistance",
-     "tension"
+     "tension",
+     "friction from the ground",
+     "friction with the floor",
+     "friction on the ground"
     ]
    },
    "feedback": "Air resistance (drag) does work against the ball as it falls, transferring some energy to thermal stores of the ball and air. So less of the GPE becomes KE, and the ball lands more slowly than predicted.",
@@ -17863,11 +17933,8 @@
     "weight",
     "upthrust",
     "window",
-    "ground",
     "hand",
-    "floor",
-    "table",
-    "surface"
+    "table"
    ],
    "use": [
     "check",
@@ -17951,12 +18018,12 @@
      {
       "t": "The 1.0 kg ball is faster",
       "ok": false,
-      "why": "It has 10 times the GPE, but it needs 10 times the KE to reach each speed, so the speeds come out the same."
+      "why": "It has 10 times the GPE, but at any given speed it has 10 times the KE, so the speeds come out the same."
      },
      {
       "t": "The 0.10 kg ball is faster",
       "ok": false,
-      "why": "It has less mass to speed up, but also 10 times less GPE to turn into KE, so the speeds are the same."
+      "why": "It has less mass to speed up, but also only a tenth of the GPE to turn into KE, so the speeds are the same."
      }
     ]
    },
@@ -17972,7 +18039,7 @@
      {
       "t": "The 1.0 kg ball loses more GPE, so it reaches a higher final speed.",
       "ok": false,
-      "why": "It loses 10 times the GPE, but it needs 10 times the KE for each m/s. Its speed ends up the same.",
+      "why": "It loses 10 times the GPE, but at any given speed it has 10 times the KE. Its speed ends up the same.",
       "sup": "The 1.0 kg ball is faster"
      },
      {
@@ -18046,7 +18113,7 @@
      }
     ]
    },
-   "feedback": "Lines 1 to 5 are right: at the top all the KE has become GPE. Divide both sides by 0.20 × 10.\n6.4 = 0.20 × 10 × h\nh = 6.4 ÷ (0.20 × 10)\nh = 3.2 m",
+   "feedback": "Lines 1 to 5 are right: at the top the ball stops for an instant (KE = 0 J), so all the KE has become GPE. Divide both sides by 0.20 × 10.\n6.4 = 0.20 × 10 × h\nh = 6.4 ÷ (0.20 × 10)\nh = 3.2 m",
    "key_terms": [
     "conservation of energy",
     "gravitational potential energy"
@@ -18097,9 +18164,9 @@
       "why": "Right mass in kg, but GPE = m × g × h needs g (10 N/kg) too."
      },
      {
-      "t": "= 0.50 × 5.0",
+      "t": "= 0.050 × 10 ÷ 5.0",
       "ok": false,
-      "why": "Two slips: 50 g is 0.050 kg, and g = 10 N/kg must be in the equation."
+      "why": "Right mass in kg, but GPE = m × g × h: multiply by the height, don't divide."
      }
     ]
    },
@@ -22540,7 +22607,9 @@
      "kinetic store of the steam",
      "potential",
      "the water's thermal store",
-     "thermal energy of the steam"
+     "thermal energy of the steam",
+     "thermal and electrical",
+     "thermal energy is destroyed"
     ]
    },
    "feedback": "Hot rocks have a large thermal store. The water is heated by the rocks, boils, and the steam turns a turbine that drives a generator.",
@@ -22615,7 +22684,17 @@
     "kinetic",
     "chemical",
     "nuclear",
-    "gravitational"
+    "gravitational",
+    "elastic",
+    "magnetic",
+    "electrostatic",
+    "electrical",
+    "electric",
+    "sound",
+    "light",
+    "destroyed",
+    "created",
+    "disappeared"
    ],
    "use": [
     "check",
