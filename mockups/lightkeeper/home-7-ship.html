@@ -262,6 +262,8 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 const {esc,ic}=HK;
 const LAUNCHED=true,EARTH=false,L=window.LK_STUDENT||{};
 const DRIVE=L.drive||0,IMG="img/deck-trial/";
+/* the room picture, a stand-in: swap the two files (room-open, room-closed: 1080 x 608 units, window and doors where G says) when the finished room arrives */
+const ROOM=k=>`${IMG}room-${k}.webp`;
 /* the doors: the student's own state (open once their shutters have opened); the demo can ask for ?doors=closed, opening or open */
 const DQ=(location.search.match(/[?&]doors=(closed|opening|open)/)||[])[1];
 let DOORS=DQ||(L.shutters?"open":"closed");
@@ -294,10 +296,10 @@ const floorSVG=(R,w,h)=>`<svg id="ring7" width="${w}" height="${h}">${defs}${swi
 const stand=(P,R,z)=>[...R.A.map((t,i)=>[i+1,PT(R,1,t)]),[0,PT(R,0,0)]].sort((a,b)=>a[1][1]-b[1][1]).map(([i,[x,y,p]])=>{const q=z*p;return plinth(P[i],i,x,y+15*q,q)}).join("");
 /* one room picture, 1080 x 608 units: the top (walls and window) scales evenly, the floor below 372 stretches to the height it is given */
 const G={glass:[411,136,844,340],doors:[365,132,885,349],seam:629,shelf:[915,176,1068,370]};
-function room(k,sc,ox,oy,fl){const w=1080*sc;return `<div class="im" style="left:${ox}px;top:${oy}px;width:${w}px;height:${372*sc}px"><img src="${IMG}room-${k}.webp" style="width:${w}px;height:${608*sc}px" alt=""></div><div class="im" style="left:${ox}px;top:${oy+372*sc}px;width:${w}px;height:${fl}px"><img src="${IMG}room-${k}.webp" style="width:${w}px;height:${608*fl/236}px;top:${-372*fl/236}px" alt=""></div>`}
+function room(k,sc,ox,oy,fl){const w=1080*sc;return `<div class="im" style="left:${ox}px;top:${oy}px;width:${w}px;height:${372*sc}px"><img src="${ROOM(k)}" style="width:${w}px;height:${608*sc}px" alt=""></div><div class="im" style="left:${ox}px;top:${oy+372*sc}px;width:${w}px;height:${fl}px"><img src="${ROOM(k)}" style="width:${w}px;height:${608*fl/236}px;top:${-372*fl/236}px" alt=""></div>`}
 const R0=(b,sc,ox,oy)=>`left:${ox+b[0]*sc}px;top:${oy+b[1]*sc}px;width:${(b[2]-b[0])*sc}px;height:${(b[3]-b[1])*sc}px`;
 function windowHTML(sc,ox,oy){/* the doors are painted on the closed picture: two halves of it, which slide apart */const g=G.glass,d=G.doors,sh=DOORS!=="closed";
- const half=(a,b,cl)=>`<i class="${cl}" style="left:${(a-d[0])*sc}px;width:${(b-a)*sc}px;background-image:url(${IMG}room-closed.webp);background-size:${1080*sc}px ${608*sc}px;background-position:${-a*sc}px ${-d[1]*sc}px"></i>`;
+ const half=(a,b,cl)=>`<i class="${cl}" style="left:${(a-d[0])*sc}px;width:${(b-a)*sc}px;background-image:url(${ROOM("closed")});background-size:${1080*sc}px ${608*sc}px;background-position:${-a*sc}px ${-d[1]*sc}px"></i>`;
  sky(sh?`${R0(g,sc,ox,oy)};border-radius:${22*sc}px`:null);
  return (DOORS==="open"?"":`<div class="doors" id="doors" style="${R0(d,sc,ox,oy)};border-radius:${30*sc}px">${half(d[0],G.seam,"l")}${half(G.seam,d[2],"r")}</div>`)
   +`<button class="hot win" data-door="galaxy" style="${R0(g,sc,ox,oy)}" aria-label="Your galaxy: open the map"></button>`}
