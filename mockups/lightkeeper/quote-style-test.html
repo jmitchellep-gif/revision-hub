@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quote card picture test</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
+<!-- A test for John (30 Dec 2026), not linked from the site: the live quote card (moments.js) three ways, over the real Home page.
+     A: Jocelyn Bell Burnell with the drawn portrait from the Radioactivity Lab (sims/radioactivity/img/j01.webp).
+     B: the same quote with the photo it has now (Cassiopeia A). C: a card that has a real portrait today (Feynman).
+     The card's CSS is copied from moments.js; the live cards are unchanged. -->
+<style>
+html,body{margin:0;height:100%;background:#07060a}
+#bg{position:fixed;inset:0;width:100%;height:100%;border:0}
+.qk-ov{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--qc-veil)}
+.qk{width:min(460px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--panel-solid);border:1px solid var(--edge2);box-shadow:0 20px 60px var(--qc-shadow);}
+.qk-ov.in .qk{transform:none}
+.qk .pic{flex:0 0 auto;aspect-ratio:5/3;max-height:40vh;background:center/cover no-repeat}
+.qk .body{padding:20px 24px 8px;overflow:auto}
+.qk .kick{font:700 var(--fs-cap) var(--font-body);color:var(--mut);margin:0 0 8px}
+.qk blockquote{margin:0;font:italic 400 22px/1.4 var(--font-quote);color:var(--ink)}
+.qk.long blockquote{font-size:18px;line-height:1.42}
+.qk.long .pic{max-height:26vh}
+.qk cite{display:block;margin-top:12px;font:600 var(--fs-small) var(--font-body);font-style:normal;color:var(--mut)}
+.qk .credit{margin:8px 0 0;font:500 var(--fs-cap)/1.4 var(--font-body);color:var(--dim)}
+.qk .foot{display:flex;gap:10px;align-items:center;padding:14px 24px 20px}
+.qk .foot .done{margin-left:auto}
+body:has(.qk-ov) .lkd-pill{display:none}
+@media (prefers-reduced-motion: reduce){.qk-ov,.qk{transition:none}}
+.qk-ov{gap:22px;align-items:flex-start;justify-content:center;overflow:auto;flex-wrap:wrap;align-content:flex-start;padding-top:16px}
+.qk{max-height:none;flex:0 0 auto;width:min(420px,100%)}
+.qk .pic.drawn{background:var(--panel-solid) url("sims/radioactivity/img/j01.webp") center 12px/auto 150% no-repeat}
+.row0{flex:0 0 100%;display:flex;justify-content:center}
+.tag{margin:0;padding:6px 12px;border-radius:12px;background:var(--panel-solid);border:1px solid var(--edge2);font:700 var(--fs-cap) var(--font-body);color:var(--mut);letter-spacing:.04em;text-align:center}
+.lab{display:block;font:800 var(--fs-cap) var(--font-body);color:var(--acc-gold);margin:0 0 6px;letter-spacing:.06em}
+</style></head><body>
+<iframe id="bg" src="home-7.html?student=ready&alone" title="" aria-hidden="true" tabindex="-1"></iframe>
+<div class="qk-ov">
+ <div class="row0"><p class="tag">Test: which picture suits a quote card? Live cards are unchanged.</p></div>
+ <div class="qk"><div class="pic drawn" aria-hidden="true"></div><div class="body"><span class="lab">A · DRAWN PORTRAIT</span><p class="kick">Every star lit</p><blockquote>“There is stardust in your veins, we are literally, ultimately children of the stars.”</blockquote><cite>Jocelyn Bell Burnell, Euroscience Open Forum, Dublin, 2012</cite><p class="credit">Drawing made for the Radioactivity Lab</p></div><div class="foot"><button type="button" class="done">Done</button></div></div>
+ <div class="qk"><div class="pic" aria-hidden="true" style="background-image:url('img/quotes/qc-sagan-casa.jpg')"></div><div class="body"><span class="lab">B · PHOTO, AS NOW</span><p class="kick">Every star lit</p><blockquote>“There is stardust in your veins, we are literally, ultimately children of the stars.”</blockquote><cite>Jocelyn Bell Burnell, Euroscience Open Forum, Dublin, 2012</cite><p class="credit">Photo: Cassiopeia A, NASA/JPL-Caltech, false colour, public domain</p></div><div class="foot"><button type="button" class="done">Done</button></div></div>
+ <div class="qk long"><div class="pic" aria-hidden="true" style="background-image:url('img/quotes/qc-feynman.jpg')"></div><div class="body"><span class="lab">C · REAL PORTRAIT, AS NOW</span><p class="kick">Every star at main-sequence</p><blockquote>“Poets say science takes away from the beauty of the stars—mere globs of gas atoms. Nothing is “mere.” I too can see the stars on a desert night, and feel them. But do I see less or more? … A vast pattern—of which I am a part—perhaps my stuff was belched from some forgotten star, as one is belching there. … It does not do harm to the mystery to know a little about it. For far more marvelous is the truth than any artists of the past imagined!”</blockquote><cite>Richard Feynman, The Feynman Lectures on Physics, 1963</cite><p class="credit">Photo: Los Alamos National Laboratory, public domain</p></div><div class="foot"><button type="button" class="done">Done</button></div></div>
+</div>
+</body></html>
