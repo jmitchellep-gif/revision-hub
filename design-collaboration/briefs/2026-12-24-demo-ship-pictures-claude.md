@@ -37,9 +37,10 @@ Cosmos is an IGCSE Physics revision website for students aged 14 to 16. With the
   - **What worked:** the page's panels, nine equal plinths and the bookshelf all fit at 1470 wide, and the doors now cover the window. They open sideways, so if John chooses this kind of window, the outside of the ship will need to match.
   - **Next:** a closer, grander window, something on the floor, shelves that line up with the wall, and bigger plinths, all the same size. Show the furnished room with the doors open and closed, then an idea for a phone.
 - **The layout (John, 30 Dec, 12:58 PM),** on our mock-up of your fifth room with the page's panels, the nine artefacts, the books and a ring of light on the floor: "Okay, yeah, these look pretty good. I suggest we also have the arc of the plinth should follow the line on the ground. Like it should be the same kind of arc." So the direction of the layout is agreed. No finished picture is.
-  - The plinths stand in an arc that matches the line of light on the floor.
+  - **A full circle of light stays on the floor, and the plinths stand on it** (John, 1:02 PM): "let's keep the circle on the ground, and then we're just going to align the plinths on that circle... On the tablet view, we could still have a circle on the ground and have them kind of around that circle instead of having two arcs." And: "I like the phone view."
   - The room, the plinths and the lines of light need to work as separate pieces, because the plinths are arranged differently on each screen.
-  - **Our idea, not agreed yet:** one arc on a laptop, two on a tablet (five and four), three on a phone.
+  - **Phone:** three rows of plinths. John likes this one as it is.
+  - **Laptop and tablet, our redrawing, not agreed yet:** along the back of the circle on a laptop, and all the way round it on a tablet, both ways up.
 - **The deck** is a place they come back to every day. It must be somewhere they want to be, and show their progress at a glance.
 
 [The rocket page](https://jmitchellep-gif.github.io/revision-hub/mockups/lightkeeper/rocket.html) plays the launch today, with outline stand-ins.
