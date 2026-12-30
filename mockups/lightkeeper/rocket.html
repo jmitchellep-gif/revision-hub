@@ -191,9 +191,9 @@ body.rbig .pcard{grid-template-columns:240px 1fr}
  <div class="fin" id="fin"><div class="kick">Lift-off complete</div><h2 style="font-size:2rem;margin:6px 0 10px">You're on board</h2><p class="mut" style="margin:0 0 18px">The ship is clear of Earth. The blast shutters are still closed.</p><button class="done" id="finDone">Done</button></div>
 </div>
 
-<script src="rocket-parts.js"></script><script src="student.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script>/* ART_V4: the rocket drawn from John's approved picture (30 Dec, img/rocket/v4/, tools/rocket/cut-v4.py). For now only with ?art=v4.
+<script src="rocket-parts.js"></script><script src="student.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script>/* ART_V4: the rocket drawn from John's approved picture (30 Dec, img/rocket/v4/, tools/rocket/cut-v4.py). On for everyone since 30 Dec (ChatGPT's corrected file); ?art=v4 still forces it.
    To make it the rocket for everyone: set ART_V4 to true. To bring the old drawing back: set it to false (or add ?art=old) */
-const ART_V4=false;window.RB_V4=new URLSearchParams(location.search).get("art")==="v4"||(ART_V4&&new URLSearchParams(location.search).get("art")!=="old");</script>
+const ART_V4=true;window.RB_V4=new URLSearchParams(location.search).get("art")==="v4"||(ART_V4&&new URLSearchParams(location.search).get("art")!=="old");</script>
 <script src="img/rocket/v4/v4.js"></script><script src="rocket-art.js"></script><script src="rocket-big.js"></script><script src="flight.js"></script>
 <script>
 "use strict";
