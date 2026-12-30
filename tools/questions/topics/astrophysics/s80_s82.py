@@ -874,7 +874,7 @@ numeric("S81-26", "P8.17", 3, "The change in wavelength of a spectral line is di
 
 mcq("S81-25", "P8.17", 2, "The graph shows the change in wavelength of one spectral line in light from galaxies at different distances. What does it show?",
     [o("The change in wavelength is directly proportional to distance.", True),
-     o("The change in wavelength gets smaller as distance increases.", why="The line slopes upwards: more distant galaxies have larger changes in wavelength."),
+     o("The change in wavelength decreases as distance increases.", why="The line slopes upwards: more distant galaxies have larger changes in wavelength."),
      o("The change in wavelength is the same at every distance.", why="A flat line would show that. This line rises, so more distant galaxies have larger changes."),
      o("The change in wavelength only begins beyond a certain distance.", why="The line starts at zero and rises steadily from the origin: every galaxy shows a change in proportion to its distance.")],
     "A straight line through the origin shows the change in wavelength (red-shift) is directly proportional to distance: twice as far, twice the red-shift, so twice the speed away from us.",
@@ -1502,7 +1502,7 @@ spot("S82-63", "P8.14", 2, "A student explains how CMB radiation supports the Bi
      ["CMB radiation reaches us from every direction in space.", "It is left over from when the universe was very hot and dense.",
       "As the universe expanded, the wavelength of the radiation got shorter.", "So today it is detected as microwaves."], 2,
      [o("As the universe expanded, the wavelength of the radiation got longer.", True),
-      o("As the universe expanded, the frequency of the radiation got higher.", why="Stretched waves have a longer wavelength and a lower frequency, not a higher one."),
+      o("As the universe expanded, the frequency of the radiation increased.", why="Stretched waves have a longer wavelength and a lower frequency, not a higher one."),
       o("As the universe cooled, the wavelength of the radiation got shorter.", why="Shorter waves couldn't become microwaves, which have longer wavelengths. Expansion stretched the radiation to longer wavelengths."),
       o("As the universe contracted, the wavelength of the radiation got shorter.", why="The universe has been expanding since the Big Bang, not contracting. The expansion stretched the radiation to longer wavelengths.")],
      "Expansion stretches the radiation to longer wavelengths. That is why radiation given out at short wavelengths is now detected as microwaves.",

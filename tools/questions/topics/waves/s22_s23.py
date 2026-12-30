@@ -649,7 +649,7 @@ twotier("S23-05", "P3.5", 3, "Light passes from air into a glass block. It slows
         [o("v = f × λ, and v falls while f stays the same.", True, sup="It decreases"),
          o("Glass is denser, so the light waves are squashed.", why="'Denser' on its own doesn't explain it, and examiners report answers like this scoring nothing. The reason is v = f × λ: the speed falls and f stays the same, so λ falls.", sup="It decreases"),
          o("The frequency is set by the source, so λ cannot change.", why="The frequency is set by the source, but the speed isn't: it falls in glass. v = f × λ, so λ falls too.", sup="It stays the same"),
-         o("v = f × λ, so a slower wave has a longer λ.", why="In v = f × λ, if v gets smaller and f stays the same, λ must get smaller too: a slower wave with the same f has a shorter λ.", sup="It increases")],
+         o("v = f × λ, so a slower wave has a longer λ.", why="In v = f × λ, if v decreases and f stays the same, λ must decrease too: a slower wave with the same f has a shorter λ.", sup="It increases")],
         "When a wave crosses into a new material its frequency stays the same. v = f × λ, so if the speed falls, the wavelength falls in proportion.",
         ["wavelength", "wave speed", "frequency"], not_with=["S23-64", "S23-23"])
 
@@ -889,10 +889,10 @@ twotier("S23-23", "P3.7", 3, "A sound wave passes from air into water. Its speed
          o("It decreases", why="v = f × λ. The speed rises and the frequency stays the same, so the wavelength rises."),
          o("It stays the same", why="v = f × λ. The speed changes and the frequency doesn't, so the wavelength must change.")],
         "Why?",
-        [o("v = f × λ: v gets bigger while f is unchanged.", True, sup="It increases"),
+        [o("v = f × λ: v increases while f is unchanged.", True, sup="It increases"),
          o("The frequency is set by the source, so λ cannot change.", why="The frequency is set by the source, but the speed isn't: it rises in water. v = f × λ, so λ rises too.", sup="It stays the same"),
-         o("Water is denser, so the waves are squashed together.", why="Sound travels faster in water than in air. With f fixed, v = f × λ means λ gets bigger.", sup="It decreases"),
-         o("v = f × λ, so a faster wave has a shorter λ.", why="In v = f × λ, if v gets bigger and f stays the same, λ must get bigger too: a faster wave with the same f has a longer λ.", sup="It decreases")],
+         o("Water is denser, so the waves are squashed together.", why="Sound travels faster in water than in air. With f fixed, v = f × λ means λ increases.", sup="It decreases"),
+         o("v = f × λ, so a faster wave has a shorter λ.", why="In v = f × λ, if v increases and f stays the same, λ must increase too: a faster wave with the same f has a longer λ.", sup="It decreases")],
         "When a wave crosses into a new material its frequency stays the same. v = f × λ, so with f fixed a faster wave has a longer wavelength: in water, 1500 ÷ 340 ≈ 4.4 times longer.",
         ["wavelength", "wave speed", "frequency", "sound"], not_with=["S23-05"])
 
@@ -928,7 +928,7 @@ spot("S23-26", "P3.7", 2, "A student claps in front of a cliff and hears the ech
 spot("S23-27", "P3.7", 3, "Light has a wavelength of 6.0 × 10⁻⁷ m. Its speed is 3.0 × 10⁸ m/s. A student works out its frequency.",
      ["v = f × λ", "3.0 × 10⁸ = f × (6.0 × 10⁻⁷)", "f = (3.0 × 10⁸) ÷ (6.0 × 10⁻⁷)", "f = 5.0 Hz"], 3,
      [o("f = 5.0 × 10¹⁴ Hz", True),
-      o("f = 5.0 × 10⁻¹⁵ Hz", why="Dividing by 10⁻⁷ is the same as multiplying by 10⁷, so the power goes up. 3.0 ÷ 6.0 is 0.5, and 0.5 × 10¹⁵ is 5.0 × 10¹⁴."),
+      o("f = 5.0 × 10⁻¹⁵ Hz", why="Dividing by 10⁻⁷ is the same as multiplying by 10⁷, so the power increases. 3.0 ÷ 6.0 is 0.5, and 0.5 × 10¹⁵ is 5.0 × 10¹⁴."),
       o("f = 2.0 × 10¹⁴ Hz", why="6.0 ÷ 3.0 = 2.0 is upside down. The line above divides 3.0 by 6.0, which gives 0.5."),
       o("f = 2.0 × 10⁻¹⁵ Hz", why="That is the wavelength ÷ the speed, upside down. The line above gives 5.0 × 10¹⁴ Hz.")],
      "f = (3.0 × 10⁸) ÷ (6.0 × 10⁻⁷)\nf = 0.5 × 10¹⁵\nf = 5.0 × 10¹⁴ Hz\nPut standard form into the calculator with the ×10ˣ key, and check the size: visible light is about 10¹⁴ Hz, not 5 Hz.",

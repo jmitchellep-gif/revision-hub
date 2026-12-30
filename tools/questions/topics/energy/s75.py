@@ -672,7 +672,7 @@ spot("S75-62", "P4.18", 2, "A student describes the energy transfers in a nuclea
       "The steam turns the turbine, so the turbine's kinetic store increases.",
       "The generator transfers the energy electrically to the grid."], 0,
      [o("Uranium nuclei split, so the fuel's nuclear store decreases.", True),
-      o("Uranium nuclei split, so the fuel's thermal store decreases.", why="Splitting nuclei makes the fuel hotter, so its thermal store goes up. The store that decreases is the nuclear store."),
+      o("Uranium nuclei split, so the fuel's thermal store decreases.", why="Splitting nuclei makes the fuel hotter, so its thermal store increases. The store that decreases is the nuclear store."),
       o("The uranium burns, so the fuel's nuclear store decreases.", why="Nuclear store is right, but uranium isn't burned. Its nuclei split."),
       o("The uranium burns, so the fuel's thermal store decreases.", why="Uranium isn't burned, and the fuel gets hotter, not cooler. Its nuclei split, so its nuclear store decreases.")],
      "In a nuclear reactor nothing burns: uranium nuclei split, releasing energy from the fuel's nuclear store. That energy heats the water to make steam, which turns the turbine and generator.",

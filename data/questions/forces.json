@@ -2501,7 +2501,7 @@
      "cause": "application"
     }
    ],
-   "feedback": "Acceleration is a vector. A car slowing down while moving forwards has its velocity getting smaller, so its acceleration acts backwards, opposite to its velocity.",
+   "feedback": "Acceleration is a vector. A car slowing down while moving forwards has its velocity decreasing, so its acceleration acts backwards, opposite to its velocity.",
    "key_terms": [
     "acceleration",
     "vector",
@@ -2597,7 +2597,7 @@
      {
       "t": "The runner's velocity keeps increasing all the way round.",
       "ok": false,
-      "why": "The speed stays at 6 m/s, so the velocity doesn't get bigger. Its direction keeps changing."
+      "why": "The speed stays at 6 m/s, so the velocity doesn't increase. Its direction keeps changing."
      },
      {
       "t": "The runner's speed keeps changing all the way round.",
@@ -7025,7 +7025,7 @@
     {
      "t": "Her reaction time is shorter over long distances",
      "ok": false,
-     "why": "Her reaction time stays about the same. It is the total time that gets bigger.",
+     "why": "Her reaction time stays about the same. It is the total time that increases.",
      "cause": "knowledge"
     },
     {
@@ -8545,25 +8545,25 @@
     "q": "How does the graph show this?",
     "options": [
      {
-      "t": "Its gradient keeps getting bigger.",
+      "t": "Its gradient keeps increasing.",
       "ok": true,
       "why": "",
       "sup": "It is increasing"
      },
      {
-      "t": "Its distance keeps getting bigger.",
+      "t": "Its distance keeps increasing.",
       "ok": false,
       "why": "Distance increases at any speed, even a constant one. It is the increasing gradient that shows the speed increasing.",
       "sup": "It is increasing"
      },
      {
-      "t": "Its gradient keeps getting smaller.",
+      "t": "Its gradient keeps decreasing.",
       "ok": false,
-      "why": "The line gets steeper, so its gradient is getting bigger, not smaller.",
+      "why": "The line gets steeper, so its gradient is increasing, not decreasing.",
       "sup": "It is decreasing"
      },
      {
-      "t": "It goes up by the same distance every second.",
+      "t": "Its distance increases by the same amount every second.",
       "ok": false,
       "why": "It doesn't: 4 m in the first 2 s but 36 m in the last 2 s. Equal distances each second would be a straight line.",
       "sup": "It is constant"
@@ -9731,7 +9731,7 @@
      "why": "2.4 m at 8 s fits 0.3 m/s, like 0.6 m and 1.2 m. The point at 6 s should be 1.8 m, not 2.0 m."
     }
    ],
-   "feedback": "At a steady speed the distance goes up by the same amount every 2 s (0.6 m), so the points lie on a straight line through the origin. 2.0 m at 6 s is off the line (it should be 1.8 m): draw the line of best fit and ignore that point.",
+   "feedback": "At a steady speed the distance increases by the same amount every 2 s (0.6 m), so the points lie on a straight line through the origin. 2.0 m at 6 s is off the line (it should be 1.8 m): draw the line of best fit and ignore that point.",
    "key_terms": [
     "distance-time graph",
     "anomalous"
@@ -9761,7 +9761,7 @@
       {
        "t": "Curve getting steeper",
        "ok": false,
-       "why": "Getting steeper means speeding up. Slowing down: the gradient gets smaller."
+       "why": "Getting steeper means speeding up. Slowing down: the gradient decreases."
       },
       {
        "t": "Horizontal line",
@@ -9811,7 +9811,7 @@
       {
        "t": "Curve getting less steep",
        "ok": false,
-       "why": "Getting less steep means slowing down. Speeding up: the gradient gets bigger."
+       "why": "Getting less steep means slowing down. Speeding up: the gradient increases."
       },
       {
        "t": "Horizontal line",
@@ -12046,9 +12046,9 @@
       "sup": "It slows down, then stops"
      },
      {
-      "t": "The distance keeps going up, so the speed keeps rising.",
+      "t": "The distance keeps increasing, so the speed keeps rising.",
       "ok": false,
-      "why": "The distance does go up, but by less each second. The gradient, not the height of the line, shows the speed.",
+      "why": "The distance does increase, but by less each second. The gradient, not the height of the line, shows the speed.",
       "sup": "It speeds up, then moves steadily"
      },
      {
@@ -13699,7 +13699,7 @@
     "deceleration"
    ],
    "reject_why": {
-    "speeding up": "That would need a positive acceleration. The minus sign means the velocity is going down.",
+    "speeding up": "That would need a positive acceleration. The minus sign means the velocity is decreasing.",
     "constant": "A constant speed means zero acceleration. Here the speed changes by 2 m/s every second.",
     "staying the same": "A constant speed means zero acceleration. Here the speed changes by 2 m/s every second.",
     "it stays the same": "A constant speed means zero acceleration. Here the speed changes by 2 m/s every second.",
@@ -16007,12 +16007,12 @@
     {
      "t": "Slowing down, and her deceleration is decreasing",
      "ok": false,
-     "why": "The velocity keeps going up, so she is speeding up. On a velocity-time graph, height is velocity."
+     "why": "The velocity keeps increasing, so she is speeding up. On a velocity-time graph, height is velocity."
     },
     {
      "t": "Slowing down, and her deceleration is increasing",
      "ok": false,
-     "why": "The velocity keeps going up, so she is speeding up, and the line gets less steep, so her acceleration is falling."
+     "why": "The velocity keeps increasing, so she is speeding up, and the line gets less steep, so her acceleration is falling."
     }
    ],
    "feedback": "On a velocity-time graph the height is the velocity and the gradient is the acceleration. A rising line that gets less steep means speeding up with a decreasing acceleration.",
@@ -16577,7 +16577,7 @@
      {
       "t": "From 20 s to 30 s the line is horizontal, so the car is accelerating at a decreasing rate.",
       "ok": false,
-      "why": "The acceleration got smaller from 10 s to 20 s, but a horizontal line has zero gradient: no acceleration, so the velocity stays the same."
+      "why": "The acceleration decreased from 10 s to 20 s, but a horizontal line has zero gradient: no acceleration, so the velocity stays the same."
      }
     ]
    },
@@ -19984,7 +19984,7 @@
     "drag": "Drag acts against motion through water. The upward push holding the boat up is upthrust.",
     "friction": "Friction acts along a surface against motion. The upward push of the water is upthrust.",
     "weight": "Weight acts downwards on the boat. The water's upward push is upthrust.",
-    "gravity": "Gravity pulls the boat down (its weight). The water's upward push is upthrust.",
+    "gravity": "The boat's weight acts down. The water's upward push is upthrust.",
     "air resistance": "The force is from the water, pushing up: upthrust.",
     "pressure": "Water pressure causes the push, but name the force: upthrust.",
     "water pressure": "Water pressure causes the push, but name the force: upthrust.",
@@ -20086,7 +20086,7 @@
    ],
    "reject_why": {
     "weight": "Weight is the Earth's pull on the lamp, acting down. The cable pulls up: tension.",
-    "gravity": "Gravity pulls the lamp down (its weight). The cable pulls up: tension.",
+    "gravity": "The lamp's weight acts down. The cable pulls up: tension.",
     "upthrust": "Upthrust is the push of a liquid or gas. A stretched cable pulls with tension.",
     "normal reaction": "Normal reaction is the push of a surface that something rests on. A cable pulls with tension.",
     "reaction": "Normal reaction is the push of a surface that something rests on. A cable pulls with tension.",
@@ -20201,7 +20201,7 @@
     "upthrust": "Upthrust is the push of a liquid or gas. A solid floor pushes up with the normal reaction.",
     "friction": "Friction acts along the floor and only when something slides or tries to. The upward push is the normal reaction.",
     "weight": "Weight is the Earth's pull on the box, acting down. The floor pushes up: the normal reaction.",
-    "gravity": "Gravity pulls the box down (its weight). The floor pushes up: the normal reaction.",
+    "gravity": "The box's weight acts down. The floor pushes up: the normal reaction.",
     "tension": "Tension acts in a stretched rope. The floor pushes up with the normal reaction.",
     "thrust": "Thrust is a driving force from an engine. The floor pushes up with the normal reaction.",
     "lift": "Lift is the force on a wing. The floor pushes up with the normal reaction.",
@@ -20469,7 +20469,7 @@
       {
        "t": "Gravitational",
        "ok": false,
-       "why": "Gravity pulls down, not north. The needle is a magnet, turned by the Earth's magnetic field."
+       "why": "The needle's weight acts down, not north. The needle is a magnet, turned by the Earth's magnetic field."
       }
      ]
     },
@@ -20622,7 +20622,7 @@
      {
       "t": "Gravitational",
       "ok": false,
-      "why": "Gravity pulls the water straight down. The sideways pull comes from the charged comb."
+      "why": "The water's weight acts straight down. The sideways pull comes from the charged comb."
      }
     ]
    },
@@ -20842,7 +20842,7 @@
     "reaction": "It is the reaction to the rocket pushing the gas out, but the force has a name: thrust.",
     "reaction force": "It is the reaction to the rocket pushing the gas out, but the force has a name: thrust.",
     "weight": "Weight pulls the rocket down. The engines' upward push is thrust.",
-    "gravity": "Gravity pulls the rocket down (its weight). The engines' upward push is thrust.",
+    "gravity": "The rocket's weight acts down. The engines' upward push is thrust.",
     "drag": "Drag acts against motion through air. The engines' push is thrust.",
     "air resistance": "Air resistance acts against motion. The engines' push is thrust.",
     "friction": "Friction acts against motion. The engines' push is thrust.",
@@ -20936,7 +20936,7 @@
     "upthrust": "Upthrust pushes up on an object in a fluid. The force against her motion is air resistance (drag).",
     "wind": "There is a force even on a still day: air resistance (drag), caused by her moving through the air.",
     "weight": "Weight pulls down. The force against her motion is air resistance (drag).",
-    "gravity": "Gravity pulls down. The force against her motion is air resistance (drag).",
+    "gravity": "Her weight acts down. The force against her motion is air resistance (drag).",
     "thrust": "Thrust is a driving force. The force against her motion is air resistance (drag).",
     "tension": "Tension acts in a stretched rope. The force against her motion is air resistance (drag).",
     "lift": "Lift is the upward force on a wing. The force against her motion is air resistance (drag).",
@@ -28641,7 +28641,7 @@
      ]
     }
    ],
-   "feedback": "F = m × a. Acceleration is proportional to the resultant force, and gets smaller when the mass gets bigger.",
+   "feedback": "F = m × a. Acceleration is proportional to the resultant force, and decreases when the mass increases.",
    "key_terms": [
     "acceleration",
     "resultant force",
@@ -30179,7 +30179,7 @@
      {
       "t": "It increases",
       "ok": false,
-      "why": "The ball speeds up, but its acceleration is set by the resultant force, which gets smaller as air resistance grows."
+      "why": "The ball speeds up, but its acceleration is set by the resultant force, which decreases as air resistance grows."
      },
      {
       "t": "It stays the same",
@@ -30192,7 +30192,7 @@
     "q": "Why?",
     "options": [
      {
-      "t": "The resultant force on it gets smaller.",
+      "t": "The resultant force on it decreases.",
       "ok": true,
       "why": "",
       "sup": "It decreases"
@@ -30212,7 +30212,7 @@
      {
       "t": "Its weight doesn't change, so neither does its acceleration.",
       "ok": false,
-      "why": "The acceleration depends on the resultant force: weight − air resistance. That gets smaller.",
+      "why": "The acceleration depends on the resultant force: weight − air resistance. That decreases.",
       "sup": "It stays the same"
      }
     ]
@@ -30755,7 +30755,7 @@
       "why": "The question gives the resultant force, so friction is already counted. The same force has more mass to speed up."
      },
      {
-      "t": "The loaded trolley accelerates less: the force on it is shared out and gets smaller.",
+      "t": "The loaded trolley accelerates less: the force on it is shared out and decreases.",
       "ok": false,
       "why": "The resultant force is the same on both. With more mass to speed up, the same force gives less acceleration."
      }
@@ -31929,17 +31929,17 @@
     "q": "What happens to her mass on the Moon?",
     "options": [
      {
-      "t": "It stays the same",
+      "t": "It's the same",
       "ok": true,
       "why": ""
      },
      {
-      "t": "It gets smaller",
+      "t": "It decreases",
       "ok": false,
       "why": "Only her weight is smaller, because g is smaller on the Moon. Her mass doesn't change."
      },
      {
-      "t": "It gets larger",
+      "t": "It increases",
       "ok": false,
       "why": "Mass doesn't depend on where she is. It stays the same."
      }
@@ -31952,25 +31952,25 @@
       "t": "Mass is the amount of matter in her, which does not change.",
       "ok": true,
       "why": "",
-      "sup": "It stays the same"
+      "sup": "It's the same"
      },
      {
       "t": "W = m × g, so a smaller weight means a smaller mass.",
       "ok": false,
       "why": "Her weight is smaller because g is smaller, not because her mass has changed.",
-      "sup": "It gets smaller"
+      "sup": "It decreases"
      },
      {
       "t": "Weight and mass are two names for the same thing.",
       "ok": false,
       "why": "Weight is a force, in N; mass is the amount of matter, in kg. They are different.",
-      "sup": "It gets smaller"
+      "sup": "It decreases"
      },
      {
       "t": "W = m × g, so with a smaller g her mass must be larger.",
       "ok": false,
       "why": "Her weight falls by the same factor as g, so her mass is unchanged.",
-      "sup": "It gets larger"
+      "sup": "It increases"
      }
     ]
    },
@@ -32632,7 +32632,7 @@
      "why": "g is not a distance per second, and it isn't about whole objects. It is the force due to gravity on each kilogram: 10 N."
     }
    ],
-   "feedback": "N/kg means newtons per kilogram: on Earth, gravity pulls on each kilogram with a force of 10 N.",
+   "feedback": "N/kg means newtons per kilogram: on Earth, each kilogram has a weight of 10 N.",
    "key_terms": [
     "gravitational field strength"
    ],
@@ -33959,7 +33959,7 @@
      {
       "t": "It does have weight: weight and mass are the same thing.",
       "ok": false,
-      "why": "Mass is in kg and weight is a force in N. The hammer has weight because the Moon's gravity pulls on its mass."
+      "why": "Mass is in kg and weight is a force in N. The hammer has weight on the Moon because the Moon's gravitational field acts on its mass."
      }
     ]
    },
@@ -34212,7 +34212,7 @@
    "spec": "P1.21",
    "type": "typed",
    "level": 1,
-   "stem": "A ball falls through the air. Name the upward force on it that gets bigger as the ball falls faster.",
+   "stem": "A ball falls through the air. Name the upward force on it that increases as the ball falls faster.",
    "answer_hint": "One or two words",
    "accept": [
     "air resistance",
@@ -34284,7 +34284,7 @@
      "upthrust from the air"
     ]
    },
-   "feedback": "The air pushes back on anything moving through it. This force is called air resistance or drag, and it gets bigger as the object goes faster.",
+   "feedback": "The air pushes back on anything moving through it. This force is called air resistance or drag, and it increases as the object goes faster.",
    "key_terms": [
     "air resistance",
     "drag"
@@ -34292,7 +34292,7 @@
    "reject_why": {
     "upthrust": "Upthrust from air is tiny and doesn't depend on speed. The force that grows as the ball falls faster is air resistance (drag).",
     "lift": "Lift acts on wings. The force from the air on a falling ball is air resistance (drag).",
-    "gravity": "Gravity pulls the ball down. The question asks for the upward force from the air: air resistance (drag).",
+    "gravity": "The ball's weight acts down. The question asks for the upward force from the air: air resistance (drag).",
     "weight": "Weight acts downwards. The upward force from the air is air resistance (drag).",
     "gravitational force": "That acts downwards. The upward force from the air is air resistance (drag).",
     "reaction": "A reaction force comes from a surface the ball touches. The force from the air is air resistance (drag).",
@@ -34603,7 +34603,7 @@
      {
       "t": "It increases",
       "ok": false,
-      "why": "Its speed increases, but its acceleration gets smaller, because the resultant force gets smaller."
+      "why": "Its speed increases, but its acceleration decreases, because the resultant force decreases."
      },
      {
       "t": "It stays the same",
@@ -36264,7 +36264,7 @@
      {
       "t": "As it falls, the air resistance increases, so its acceleration increases.",
       "ok": false,
-      "why": "More air resistance makes the resultant force smaller, so the acceleration gets smaller, not bigger."
+      "why": "More air resistance makes the resultant force smaller, so the acceleration decreases, not increases."
      },
      {
       "t": "As it falls, its weight decreases, so its acceleration decreases.",
@@ -36274,11 +36274,11 @@
      {
       "t": "As it falls, its weight decreases, so its acceleration increases.",
       "ok": false,
-      "why": "The ball's weight doesn't change as it falls, and its acceleration gets smaller, not bigger."
+      "why": "The ball's weight doesn't change as it falls, and its acceleration decreases, not increases."
      }
     ]
    },
-   "feedback": "The ball keeps speeding up until terminal velocity. Air resistance grows, so the resultant force and the acceleration get smaller. Examiners reject 'it slows down'.",
+   "feedback": "The ball keeps speeding up until terminal velocity. Air resistance grows, so the resultant force and the acceleration decrease. Examiners reject 'it slows down'.",
    "key_terms": [
     "acceleration",
     "air resistance",
@@ -42318,7 +42318,7 @@
     "similar": "The word is proportional.",
     "opposite": "The word is proportional: both increase together, in the same ratio.",
     "inversely proportional": "For inverse proportionality, doubling one quantity halves the other. Here doubling the force doubles the extension: directly proportional.",
-    "inverse": "Both go up together: directly proportional.",
+    "inverse": "Both increase together: directly proportional.",
     "relative": "The word is proportional.",
     "increasing": "Examiners don't credit just 'increases'. The law says proportional: double the force, double the extension.",
     "linear": "A linear graph is the result, but the law's word is proportional.",
@@ -42775,7 +42775,7 @@
       "sup": "Yes"
      },
      {
-      "t": "Above 4 N, the extension goes up by the same amount for each newton.",
+      "t": "Above 4 N, the extension increases by the same amount for each newton.",
       "ok": false,
       "why": "Read the graph: from 4 N to 5 N it rises about 4.5 cm, from 6 N to 7 N only about 1 cm. The line still curves.",
       "sup": "Only above 4 N"
@@ -51546,7 +51546,7 @@
     {
      "t": "East, the way it moves",
      "ok": false,
-     "why": "Its momentum east is getting smaller, so the change points the other way: west.",
+     "why": "Its momentum east is decreasing, so the change points the other way: west.",
      "cause": "application"
     },
     {
@@ -51562,7 +51562,7 @@
      "cause": "knowledge"
     }
    ],
-   "feedback": "Momentum is a vector. The car's momentum east is getting smaller, so the change in momentum points west. The resultant force on it points west too.",
+   "feedback": "Momentum is a vector. The car's momentum east is decreasing, so the change in momentum points west. The resultant force on it points west too.",
    "key_terms": [
     "momentum",
     "vector",
@@ -54383,7 +54383,7 @@
     "friction": "Friction from the floor would slow him down, not push him away. The wall pushes him.",
     "momentum": "Momentum isn't a force. The force on him is the wall's push.",
     "his muscles": "His muscles push his hands against the wall. The force on him comes from the wall pushing back.",
-    "gravity": "Gravity pulls him down, not away from the wall. The wall pushes him.",
+    "gravity": "His weight acts down, not away from the wall. The wall pushes him.",
     "the earth": "The Earth pulls him down, not away from the wall. The wall pushes him.",
     "the boy pushes the wall": "That force acts on the wall. The force on him is the wall pushing back.",
     "he pushes the wall": "That force acts on the wall. The force on him is the wall pushing back.",

@@ -3256,7 +3256,7 @@
     {
      "t": "The source is running out.",
      "ok": false,
-     "why": "The counts do not keep falling. They go up and down because decay is random."
+     "why": "The counts do not keep falling. They increase and decrease because decay is random."
     },
     {
      "t": "The activity rises and falls regularly.",
@@ -6064,12 +6064,12 @@
     "q": "What happens to the count rate?",
     "options": [
      {
-      "t": "It goes up",
+      "t": "It increases",
       "ok": true,
       "why": ""
      },
      {
-      "t": "It goes down",
+      "t": "It decreases",
       "ok": false,
       "why": "Closer to the source, more of the radiation enters the tube."
      },
@@ -6087,19 +6087,19 @@
       "t": "More of the radiation spreading out from the source enters the tube.",
       "ok": true,
       "why": "",
-      "sup": "It goes up"
+      "sup": "It increases"
      },
      {
       "t": "The source's activity rises when the tube is near it.",
       "ok": false,
       "why": "Activity depends only on the source. The tube just catches more of the radiation.",
-      "sup": "It goes up"
+      "sup": "It increases"
      },
      {
       "t": "The tube shields the source, so less radiation is given out.",
       "ok": false,
       "why": "The tube doesn't change what the source gives out. Closer, more radiation enters it.",
-      "sup": "It goes down"
+      "sup": "It decreases"
      },
      {
       "t": "The source gives out the same radiation, so the count rate can't change.",
@@ -8122,17 +8122,17 @@
      "q": "Mass number",
      "options": [
       {
-       "t": "Goes down by 4",
+       "t": "Decreases by 4",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Goes down by 2",
+       "t": "Decreases by 2",
        "ok": false,
        "why": "An alpha particle has 4 nucleons."
       },
       {
-       "t": "Goes up by 1",
+       "t": "Increases by 1",
        "ok": false,
        "why": "A nucleus loses particles in alpha decay."
       },
@@ -8147,17 +8147,17 @@
      "q": "Atomic number",
      "options": [
       {
-       "t": "Goes down by 2",
+       "t": "Decreases by 2",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Goes down by 4",
+       "t": "Decreases by 4",
        "ok": false,
        "why": "Alpha has 2 protons, so the atomic number falls by 2."
       },
       {
-       "t": "Goes up by 1",
+       "t": "Increases by 1",
        "ok": false,
        "why": "That happens in beta decay."
       },
@@ -8201,17 +8201,17 @@
        "why": ""
       },
       {
-       "t": "Goes down by 4",
+       "t": "Decreases by 4",
        "ok": false,
        "why": "That's alpha decay."
       },
       {
-       "t": "Goes up by 1",
+       "t": "Increases by 1",
        "ok": false,
        "why": "The number of nucleons doesn't change in beta decay."
       },
       {
-       "t": "Goes down by 1",
+       "t": "Decreases by 1",
        "ok": false,
        "why": "That's neutron emission."
       }
@@ -8221,22 +8221,22 @@
      "q": "Atomic number",
      "options": [
       {
-       "t": "Goes up by 1",
+       "t": "Increases by 1",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Goes down by 2",
+       "t": "Decreases by 2",
        "ok": false,
        "why": "That's alpha decay."
       },
       {
        "t": "Stays the same",
        "ok": false,
-       "why": "A neutron becomes a proton, so the atomic number goes up."
+       "why": "A neutron becomes a proton, so the atomic number increases."
       },
       {
-       "t": "Goes down by 1",
+       "t": "Decreases by 1",
        "ok": false,
        "why": "A neutron changes into a proton: one more proton."
       }
@@ -8274,17 +8274,17 @@
        "why": ""
       },
       {
-       "t": "Goes down by 4",
+       "t": "Decreases by 4",
        "ok": false,
        "why": "A gamma ray carries away energy, not protons or neutrons."
       },
       {
-       "t": "Goes up by 1",
+       "t": "Increases by 1",
        "ok": false,
        "why": "A gamma ray carries away energy, not protons or neutrons."
       },
       {
-       "t": "Goes down by 1",
+       "t": "Decreases by 1",
        "ok": false,
        "why": "A gamma ray carries away energy, not protons or neutrons."
       }
@@ -8299,17 +8299,17 @@
        "why": ""
       },
       {
-       "t": "Goes down by 2",
+       "t": "Decreases by 2",
        "ok": false,
        "why": "Gamma has no charge."
       },
       {
-       "t": "Goes up by 1",
+       "t": "Increases by 1",
        "ok": false,
        "why": "Gamma has no charge."
       },
       {
-       "t": "Goes down by 1",
+       "t": "Decreases by 1",
        "ok": false,
        "why": "Gamma has no charge."
       }
@@ -8342,12 +8342,12 @@
      "q": "Mass number",
      "options": [
       {
-       "t": "Goes down by 1",
+       "t": "Decreases by 1",
        "ok": true,
        "why": ""
       },
       {
-       "t": "Goes down by 4",
+       "t": "Decreases by 4",
        "ok": false,
        "why": "Only one nucleon leaves."
       },
@@ -8357,7 +8357,7 @@
        "why": "A neutron is a nucleon, so the mass number falls by 1."
       },
       {
-       "t": "Goes up by 4",
+       "t": "Increases by 4",
        "ok": false,
        "why": "The nucleus loses a neutron."
       }
@@ -8372,17 +8372,17 @@
        "why": ""
       },
       {
-       "t": "Goes down by 1",
+       "t": "Decreases by 1",
        "ok": false,
        "why": "A neutron is not a proton."
       },
       {
-       "t": "Goes up by 1",
+       "t": "Increases by 1",
        "ok": false,
        "why": "No proton is added."
       },
       {
-       "t": "Goes down by 2",
+       "t": "Decreases by 2",
        "ok": false,
        "why": "No protons leave."
       }
@@ -8406,7 +8406,7 @@
    "spec": "P7.7",
    "type": "mcq",
    "level": 2,
-   "stem": "A nucleus decays. Its atomic number goes up by 1 and its mass number stays the same. What did it emit?",
+   "stem": "A nucleus decays. Its atomic number increases by 1 and its mass number stays the same. What did it emit?",
    "options": [
     {
      "t": "A beta particle",
@@ -8539,7 +8539,7 @@
    "spec": "P7.7",
    "type": "typed",
    "level": 2,
-   "stem": "A nucleus emits a particle. Its mass number goes down by 4 and its atomic number goes down by 2. Name the particle.",
+   "stem": "A nucleus emits a particle. Its mass number decreases by 4 and its atomic number decreases by 2. Name the particle.",
    "answer_hint": "One or two words",
    "accept": [
     "alpha",
@@ -8612,7 +8612,7 @@
      "why": "Gamma changes neither number, so the element stays the same."
     },
     {
-     "t": "Its mass number goes down by one.",
+     "t": "Its mass number decreases by one.",
      "ok": false,
      "why": "A gamma ray carries away energy, not protons or neutrons, so the mass number stays the same."
     },
@@ -8895,7 +8895,7 @@
    "lines": [
     "A neutron changes into a proton and an electron.",
     "The electron leaves as a beta particle.",
-    "The atomic number goes down by 1, to 5.",
+    "The atomic number decreases by 1, to 5.",
     "The mass number stays at 14."
    ],
    "wrong": 2,
@@ -8903,7 +8903,7 @@
     "q": "What should that line say?",
     "options": [
      {
-      "t": "The atomic number goes up by 1, to 7.",
+      "t": "The atomic number increases by 1, to 7.",
       "ok": true,
       "why": ""
      },
@@ -8913,18 +8913,18 @@
       "why": "A proton is gained, so it goes up."
      },
      {
-      "t": "The atomic number goes up by 2, to 8.",
+      "t": "The atomic number increases by 2, to 8.",
       "ok": false,
       "why": "One neutron becomes one proton."
      },
      {
-      "t": "The atomic number goes down by 2, to 4.",
+      "t": "The atomic number decreases by 2, to 4.",
       "ok": false,
       "why": "That's alpha decay."
      }
     ]
    },
-   "feedback": "Beta decay: a neutron becomes a proton, so the atomic number goes up by 1.",
+   "feedback": "Beta decay: a neutron becomes a proton, so the atomic number increases by 1.",
    "key_terms": [
     "beta decay",
     "atomic number"
@@ -9009,15 +9009,15 @@
     },
     {
      "t": "[[234|90|X]]",
-     "why": "Alpha: the mass number goes down by 4 and the atomic number by 2."
+     "why": "Alpha: the mass number decreases by 4 and the atomic number by 2."
     },
     {
      "t": "[[234|91|X]]",
-     "why": "Beta: the atomic number goes up by 1; the mass number stays the same."
+     "why": "Beta: the atomic number increases by 1; the mass number stays the same."
     },
     {
      "t": "[[234|92|X]]",
-     "why": "Beta again: the atomic number goes up by 1 more."
+     "why": "Beta again: the atomic number increases by 1 more."
     }
    ],
    "feedback": "Alpha takes 4 off the mass number and 2 off the atomic number. Each beta adds 1 to the atomic number. After the two betas the atomic number is back to 92: an isotope of the starting element.",
@@ -9051,14 +9051,14 @@
     "q": "What happens to its atomic number?",
     "options": [
      {
-      "t": "It goes up by 1",
+      "t": "It increases by 1",
       "ok": true,
       "why": ""
      },
      {
-      "t": "It goes down by 1",
+      "t": "It decreases by 1",
       "ok": false,
-      "why": "The nucleus gains a proton, so the atomic number goes up."
+      "why": "The nucleus gains a proton, so the atomic number increases."
      },
      {
       "t": "It stays the same",
@@ -9074,18 +9074,18 @@
       "t": "A neutron in the nucleus changes into a proton.",
       "ok": true,
       "why": "",
-      "sup": "It goes up by 1"
+      "sup": "It increases by 1"
      },
      {
       "t": "A proton in the nucleus changes into a neutron.",
       "ok": false,
       "why": "It is the other way round: a neutron becomes a proton and an electron, and the electron leaves.",
-      "sup": "It goes down by 1"
+      "sup": "It decreases by 1"
      },
      {
       "t": "An electron stored in the nucleus is thrown out.",
       "ok": false,
-      "why": "There are no electrons stored in the nucleus. The electron is made when a neutron changes into a proton, so the atomic number goes up.",
+      "why": "There are no electrons stored in the nucleus. The electron is made when a neutron changes into a proton, so the atomic number increases.",
       "sup": "It stays the same"
      },
      {
@@ -9096,7 +9096,7 @@
      }
     ]
    },
-   "feedback": "In beta decay a neutron changes into a proton and an electron, and the electron leaves as the beta particle. The atomic number goes up by 1 and the mass number stays the same.",
+   "feedback": "In beta decay a neutron changes into a proton and an electron, and the electron leaves as the beta particle. The atomic number increases by 1 and the mass number stays the same.",
    "key_terms": [
     "beta decay",
     "atomic number",
@@ -9155,7 +9155,7 @@
       {
        "A": 242,
        "Z": 94,
-       "why": "The nucleus loses the alpha particle, so both numbers go down."
+       "why": "The nucleus loses the alpha particle, so both numbers decrease."
       }
      ]
     },
@@ -9182,7 +9182,7 @@
       {
        "A": 230,
        "Z": 90,
-       "why": "The nucleus loses the alpha particle, so both numbers go down."
+       "why": "The nucleus loses the alpha particle, so both numbers decrease."
       }
      ]
     },
@@ -9209,7 +9209,7 @@
       {
        "A": 214,
        "Z": 86,
-       "why": "The nucleus loses the alpha particle, so both numbers go down."
+       "why": "The nucleus loses the alpha particle, so both numbers decrease."
       }
      ]
     },
@@ -9236,7 +9236,7 @@
       {
        "A": 245,
        "Z": 97,
-       "why": "The nucleus loses the alpha particle, so both numbers go down."
+       "why": "The nucleus loses the alpha particle, so both numbers decrease."
       }
      ]
     },
@@ -9263,7 +9263,7 @@
       {
        "A": 234,
        "Z": 92,
-       "why": "The nucleus loses the alpha particle, so both numbers go down."
+       "why": "The nucleus loses the alpha particle, so both numbers decrease."
       }
      ]
     },
@@ -9290,7 +9290,7 @@
       {
        "A": 243,
        "Z": 96,
-       "why": "The nucleus loses the alpha particle, so both numbers go down."
+       "why": "The nucleus loses the alpha particle, so both numbers decrease."
       }
      ]
     }
@@ -10069,7 +10069,7 @@
     {
      "t": "Total number of particles",
      "ok": false,
-     "why": "In alpha decay one nucleus becomes two particles, so the number of particles goes up."
+     "why": "In alpha decay one nucleus becomes two particles, so the number of particles increases."
     }
    ],
    "feedback": "The mass numbers balance and the atomic numbers balance. The beta particle's −1 is what makes the atomic numbers balance in beta decay.",
@@ -10130,7 +10130,7 @@
      "xA": "27"
     }
    ],
-   "feedback": "Mass numbers balance: the neutron has mass number 1, so the mass number goes down by 1.\n{A} = ? + 1\n? = {A} − 1\n? = {xA}",
+   "feedback": "Mass numbers balance: the neutron has mass number 1, so the mass number decreases by 1.\n{A} = ? + 1\n? = {A} − 1\n? = {xA}",
    "key_terms": [
     "nuclear equation",
     "neutron"
@@ -10657,7 +10657,7 @@
      {
       "t": "Z after alphas = 92 + (3 × 2)",
       "ok": false,
-      "why": "Each alpha particle carries 2 protons away, so the atomic number goes down, not up."
+      "why": "Each alpha particle carries 2 protons away, so the atomic number decreases, not increases."
      },
      {
       "t": "Z after alphas = 92 − 2",
@@ -10943,7 +10943,7 @@
      }
     ]
    },
-   "feedback": "A beta particle has mass number 0, so the mass number stays 24 and the atomic number goes up by 1: [[24|11|Na]] → [[24|12|Mg]] + [[0|−1|β]].",
+   "feedback": "A beta particle has mass number 0, so the mass number stays 24 and the atomic number increases by 1: [[24|11|Na]] → [[24|12|Mg]] + [[0|−1|β]].",
    "key_terms": [
     "beta decay",
     "mass number",
@@ -11146,7 +11146,7 @@
    "spec": "P7.11",
    "type": "mcq",
    "level": 2,
-   "stem": "Why does the activity of a radioactive source go down over time?",
+   "stem": "Why does the activity of a radioactive source decrease over time?",
    "options": [
     {
      "t": "There are fewer unstable nuclei left to decay.",
@@ -11191,7 +11191,7 @@
    "spec": "P7.11",
    "type": "mcq",
    "level": 2,
-   "stem": "A student measures the count rate from a source every minute. The readings go up and down a little around a smooth curve. What is the best explanation?",
+   "stem": "A student measures the count rate from a source every minute. The readings vary a little above and below a smooth curve. What is the best explanation?",
    "options": [
     {
      "t": "Radioactive decay is a random process.",
@@ -11206,7 +11206,7 @@
     {
      "t": "The source is getting weaker over time.",
      "ok": false,
-     "why": "That explains the curve going down, not the readings going up and down around it."
+     "why": "That explains the curve decreasing, not the readings scattering above and below it."
     },
     {
      "t": "The half-life changes from minute to minute.",
@@ -11241,7 +11241,7 @@
    "stem": "Which statements are true as time passes for a radioactive source? Choose all that apply.",
    "options": [
     {
-     "t": "The number of undecayed nuclei goes down.",
+     "t": "The number of undecayed nuclei decreases.",
      "ok": true,
      "why": ""
     },
@@ -11263,7 +11263,7 @@
     {
      "t": "Its activity falls by the same amount every hour.",
      "ok": false,
-     "why": "It falls by the same fraction in each half-life, so the drop gets smaller over time."
+     "why": "It falls by the same fraction in each half-life, so the drop decreases over time."
     },
     {
      "t": "The number of undecayed nuclei reaches zero after two half-lives.",
@@ -11651,7 +11651,7 @@
     "radiation": "Too vague for the mark. Say the activity: the number of decays each second.",
     "nuclei": "Say what about the nuclei halves: the activity, or the number of nuclei.",
     "atoms": "Say what about the atoms halves: the activity, or the number of atoms.",
-    "number of decayed nuclei": "The number of decayed nuclei goes up, not down. Say the activity.",
+    "number of decayed nuclei": "The number of decayed nuclei increases, not decreases. Say the activity.",
     "reactivity": "Reactivity is about chemical reactions. Here it is the activity: the number of decays each second.",
     "actively": "The word needed is the activity: the number of decays each second."
    },
@@ -11979,7 +11979,7 @@
    "lines": [
     "After one half-life, half of the unstable nuclei have decayed.",
     "After two half-lives, the other half have decayed too.",
-    "So the activity has gone down."
+    "So the activity has decreased."
    ],
    "wrong": 1,
    "fix": {
@@ -12191,7 +12191,7 @@
     "radiation": "Too vague for the mark. Say the activity: the number of decays each second.",
     "nuclei": "Say what about the nuclei halves: the activity, or the number of nuclei.",
     "atoms": "Say what about the atoms halves: the activity, or the number of atoms.",
-    "number of decayed nuclei": "The number of decayed nuclei goes up, not down. Say the activity.",
+    "number of decayed nuclei": "The number of decayed nuclei increases, not decreases. Say the activity.",
     "reactivity": "Reactivity is about chemical reactions. Here it is the activity: the number of decays each second.",
     "actively": "The word needed is the activity: the number of decays each second."
    },
@@ -16667,24 +16667,24 @@
    "stem": "A worker swaps short tongs for longer ones to handle a sealed gamma source for the same time. What changes?",
    "options": [
     {
-     "t": "The dose to the hand goes down.",
+     "t": "The dose to the hand decreases.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "The activity of the source goes down.",
+     "t": "The activity of the source decreases.",
      "ok": false,
      "why": "Tongs don't change the source. They keep it further from the hand."
     },
     {
-     "t": "The half-life of the source goes up.",
+     "t": "The half-life of the source increases.",
      "ok": false,
-     "why": "Tongs don't change the half-life. The hand is further away, so its dose goes down."
+     "why": "Tongs don't change the half-life. The hand is further away, so its dose decreases."
     },
     {
      "t": "The gamma rays become less penetrating.",
      "ok": false,
-     "why": "The gamma rays are the same. The hand is further away, so its dose goes down."
+     "why": "The gamma rays are the same. The hand is further away, so its dose decreases."
     }
    ],
    "feedback": "More distance means a smaller dose to the hand. The source itself is unchanged.",
@@ -21104,7 +21104,7 @@
       "sup": "It increases"
      },
      {
-      "t": "The rods give out more neutrons, so the rate goes up.",
+      "t": "The rods give out more neutrons, so the rate increases.",
       "ok": false,
       "why": "Control rods never give out neutrons. They absorb them.",
       "sup": "It increases"

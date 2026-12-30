@@ -560,7 +560,7 @@ typed("S29-10", "P3.20", 2, "Complete the sentence. For total internal reflectio
 
 mcq("S29-11", "P3.20", 3, "An optical fibre is bent very sharply. Some light escapes through the side of the fibre at the bend. Why?",
     [o("Its angle of incidence falls below the critical angle, so some refracts out.", True),
-     o("The light meets the side along the normal, so it passes straight out.", why="It would have to hit the side head-on for that. At a sharp bend the angle of incidence gets smaller, and once it is below the critical angle some light refracts out."),
+     o("The light meets the side along the normal, so it passes straight out.", why="It would have to hit the side head-on for that. At a sharp bend the angle of incidence decreases, and once it is below the critical angle some light refracts out."),
      o("The glass at the bend has a lower refractive index, so light escapes.", why="Bending the fibre doesn't change the glass, so its refractive index stays the same. What changes is the angle at which the light meets the side."),
      o("The light is going too fast to follow the bend, so it carries straight on.", why="Light isn't steered round a bend: it stays in only by total internal reflection. At a sharp bend the angle of incidence falls below the critical angle, so some refracts out.")],
     "At a sharp bend, light meets the side at a smaller angle of incidence. If this is less than the critical angle, the light is no longer totally internally reflected and some refracts out.",

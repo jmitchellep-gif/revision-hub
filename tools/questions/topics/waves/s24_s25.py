@@ -157,10 +157,10 @@ mcq("S24-08", "P3.8", 3, "A communications satellite orbits above the equator on
     ["Doppler effect"], not_with=["S24-18"])
 
 mcq("S24-09", "P3.8", 3, "A buzzer on a string is swung round in a horizontal circle at a steady speed. A student stands a few metres outside the circle, level with it. What does she hear as the buzzer goes round once?",
-    [o("The pitch goes up and then down once in each turn.", True),
+    [o("The pitch increases and then decreases once in each turn.", True),
      o("The pitch stays steady, but the sound gets louder and quieter.", why="The pitch doesn't stay steady: it is higher while the buzzer moves towards her and lower while it moves away."),
      o("The pitch is highest when the buzzer is at the point nearest her.", why="Being close makes the sound louder, not higher. At the nearest point the buzzer is moving sideways, neither towards nor away from her. The pitch is highest while it moves towards her."),
-     o("The pitch rises steadily for as long as the buzzer keeps turning.", why="The buzzer moves towards her for half of each turn and away for the other half, so the pitch goes up and then down.")],
+     o("The pitch rises steadily for as long as the buzzer keeps turning.", why="The buzzer moves towards her for half of each turn and away for the other half, so the pitch increases and then decreases.")],
     "For part of each turn the buzzer moves towards her (higher frequency), and for part it moves away (lower frequency). Being closer makes it louder, not higher.",
     ["Doppler effect", "frequency"], not_with=["S24-10"])
 

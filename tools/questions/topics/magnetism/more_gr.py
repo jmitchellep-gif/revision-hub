@@ -116,7 +116,7 @@ typed("S49-26", "P6.15", 2, "A student drops a bar magnet through a coil connect
 mcq("S49-27", "P6.15", 3, "Two students swing a long wire like a skipping rope. Its ends are connected to a sensitive voltmeter, which shows a small voltage that keeps changing direction. There is no magnet nearby. What induces the voltage?",
     [o("The wire cuts the Earth's magnetic field lines.", True),
      o("Friction with the air gives the wire a static charge.", why="Static charge doesn't give a voltage that reverses with each swing. The moving wire cuts the Earth's magnetic field lines."),
-     o("The Earth's gravity pulls charge round the swinging wire.", why="Gravity pulls on the wire, but it doesn't drive charge round the circuit or reverse with each swing. The moving wire cuts the Earth's magnetic field lines."),
+     o("The Earth's gravity pulls charge round the swinging wire.", why="The wire has weight, but that doesn't drive charge round the circuit or reverse with each swing. The moving wire cuts the Earth's magnetic field lines."),
      o("The wire's own field interacts with the Earth's field.", why="The wire has no field of its own until a current flows. Interacting fields is the motor effect. Here the moving wire cuts field lines.")],
     "The Earth has a magnetic field. A wire moving through any magnetic field cuts its field lines, so a voltage is induced. Each half swing the wire moves the other way, so the voltage reverses.",
     ["induced voltage", "cutting field lines"])
@@ -238,7 +238,7 @@ typed("S50-29", "P6.16", 2, "A bicycle dynamo lights the bicycle's lamp. Without
           "more turns": "That changes the dynamo. Without changing it, the cyclist must ride faster.",
           "add a battery": "That adds a battery rather than a bigger induced voltage. Ride faster.",
           "use a battery": "That adds a battery rather than a bigger induced voltage. Ride faster.",
-          "brake": "Braking slows the wheel, so the voltage gets smaller. Ride faster.",
+          "brake": "Braking slows the wheel, so the voltage decreases. Ride faster.",
           "slow down": "Slower means a smaller voltage and a dimmer lamp. Ride faster.",
           "ride slower": "Slower means a smaller voltage and a dimmer lamp. Ride faster.",
           "pedal more": "Pedalling more doesn't say how fast. Say ride faster.",

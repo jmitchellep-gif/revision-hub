@@ -996,7 +996,7 @@ spot("S77-61", "P5.13", 2, "A 2.0 kg aluminium block is given 54 kJ of energy. S
      [o("Final temperature = 20 + 30", True),
       o("Final temperature = 30", why="30 °C is the rise, not the final temperature. Add it to the starting temperature: 20 + 30."),
       o("Final temperature = 303 K", why="That changes the rise to kelvin. No kelvin is needed: the final temperature is the start plus the rise, 20 + 30."),
-      o("Final temperature = 20 − 30", why="The block is heated, so its temperature goes up: add the rise to the start.")],
+      o("Final temperature = 20 − 30", why="The block is heated, so its temperature increases: add the rise to the start.")],
      "ΔQ = m × c × ΔT gives the rise, 30 °C.\nThe final temperature is the start plus the rise: 20 + 30 = 50 °C. Stopping at the change is a common exam slip.",
      ["specific heat capacity", "temperature change"], carried=[6], practice=True)
 

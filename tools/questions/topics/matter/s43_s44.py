@@ -155,7 +155,7 @@ twotier("S43-03", "P5.18", 2, "A heater gently warms the gas inside a sealed fla
          o("Their potential energy stores", why="Gas molecules are far apart and hardly pull on each other, so warming a gas doesn't fill their potential energy stores. The energy goes into their kinetic energy stores."),
          o("Their chemical energy stores", why="Gently warming a gas doesn't change its molecules chemically. The energy goes into their kinetic energy stores.")],
         "Why do the molecules move faster when the gas is warmed?",
-        [o("Their kinetic energy goes up, while their mass stays the same.", True, sup="Their kinetic energy stores"),
+        [o("Their kinetic energy increases, while their mass stays the same.", True, sup="Their kinetic energy stores"),
          o("Their potential energy rises, so they move apart faster.", why="Warming a gas doesn't fill the potential energy stores of its molecules. Their kinetic energy rises, and with the same mass that means a higher speed.", sup="Their potential energy stores"),
          o("Energy stored in their bonds is released as they move about.", why="Warming a gas doesn't store energy in its molecules' bonds or release it. The energy goes into their kinetic energy stores.", sup="Their chemical energy stores"),
          o("Each molecule becomes heavier, so it carries more kinetic energy.", why="Heating doesn't change the mass of a molecule. With the same mass, more kinetic energy means more speed.", sup="Their kinetic energy stores")],
@@ -212,7 +212,7 @@ twotier("S43-08", "P5.18", 3, "A sealed tank of gas is heated from 300 K to 600 
         [o("The average kinetic energy doubles, and kinetic energy depends on speed squared.", True, sup="Less than twice as fast"),
          o("The average speed is directly proportional to the kelvin temperature.", why="It is the average kinetic energy that is proportional to the kelvin temperature, not the speed.", sup="Exactly twice as fast"),
          o("The molecules collide with each other more often, so they slow each other down.", why="Collisions between gas molecules don't lose kinetic energy overall, so they don't slow the gas down. The speed rises by less than double because kinetic energy depends on speed squared.", sup="Less than twice as fast"),
-         o("Speed squared is proportional to temperature, so doubling it quadruples the speed.", why="It works the other way: if speed² doubles, the speed goes up by less than double (about 1.4 times), not four times.", sup="Four times as fast")],
+         o("Speed squared is proportional to temperature, so doubling it quadruples the speed.", why="It works the other way: if speed² doubles, the speed increases by less than double (about 1.4 times), not four times.", sup="Four times as fast")],
         "The kelvin temperature doubles, so the average kinetic energy of the molecules doubles. Kinetic energy is ½ × mass × speed². For the same mass, doubling the kinetic energy raises the speed by less than double (about 1.4 times).",
         ["kinetic energy", "average speed", "kelvin"], not_with=["S43-03", "S43-12", "S43-13"])
 
@@ -427,7 +427,7 @@ spot("S43-63", "P5.19", 3, "The average kinetic energy of the molecules in a gas
       o("KE₂ = 6.2 × 10⁻²¹ × 327 ÷ 27", why="The temperatures are already in kelvin on the lines above. Use them: 600 ÷ 300."),
       o("KE₂ = 6.2 × 10⁻²¹ × (600 − 300)", why="The energy is proportional to the kelvin temperature, so multiply by the ratio 600 ÷ 300, not by the rise in temperature."),
       o("KE₂ = 6.2 × 10⁻²¹ × 300 × 600", why="The energy changes by the factor T₂ ÷ T₁, which is 600 ÷ 300 = 2.")],
-     "The gas is hotter, so the new average kinetic energy, KE₂, must go up.\nKE₂ = 6.2 × 10⁻²¹ × 600 ÷ 300\n= 1.24 × 10⁻²⁰ J\nAn answer smaller than the starting energy for a heated gas should look wrong.",
+     "The gas is hotter, so the new average kinetic energy, KE₂, must increase.\nKE₂ = 6.2 × 10⁻²¹ × 600 ÷ 300\n= 1.24 × 10⁻²⁰ J\nAn answer smaller than the starting energy for a heated gas should look wrong.",
      ["kinetic energy", "kelvin"], carried=[5], practice=True)
 
 spot("S43-64", "P5.18", 2, "A student explains what happens to the air in a sealed can when it is put in a freezer.",
@@ -449,8 +449,8 @@ spot("S43-64", "P5.18", 2, "A student explains what happens to the air in a seal
 twotier("S44-01", "P5.20", 2, "A sealed, rigid steel tank of gas is left in hot sunshine and warms up. Its volume doesn't change.",
         "What happens to the pressure of the gas?",
         [o("It increases", True),
-         o("It decreases", why="Warmer molecules move faster, so they hit the walls more often and harder. The pressure goes up."),
-         o("It stays the same", why="The volume is fixed, but the molecules move faster, so they hit the walls more often and harder. The pressure goes up.")],
+         o("It decreases", why="Warmer molecules move faster, so they hit the walls more often and harder. The pressure increases."),
+         o("It stays the same", why="The volume is fixed, but the molecules move faster, so they hit the walls more often and harder. The pressure increases.")],
         "Why?",
         [o("Faster molecules hit the walls more often and with more force.", True, sup="It increases"),
          o("The molecules expand, so they press harder on the walls of the tank.", why="Molecules don't expand when heated. They move faster, so they hit the walls more often and harder.", sup="It increases"),
@@ -494,8 +494,8 @@ cols("S44-03", "P5.20", 2, "A fixed mass of gas expands into a larger volume. It
 twotier("S44-04", "P5.20", 2, "Air is trapped in a sealed syringe. The plunger is pushed in slowly, so the volume of air decreases and its temperature stays the same.",
         "What happens to the pressure of the air?",
         [o("It increases", True),
-         o("It decreases", why="The same molecules are in a smaller space, so they hit each square metre of wall more often. The pressure goes up."),
-         o("It stays the same", why="The temperature is the same, but the molecules hit each square metre of wall more often, so the pressure goes up.")],
+         o("It decreases", why="The same molecules are in a smaller space, so they hit each square metre of wall more often. The pressure increases."),
+         o("It stays the same", why="The temperature is the same, but the molecules hit each square metre of wall more often, so the pressure increases.")],
         "Why?",
         [o("The molecules hit each square metre of wall more often, but no harder.", True, sup="It increases"),
          o("The molecules move faster, so each of their hits on the wall is harder.", why="The temperature is the same, so the molecules move just as fast. Each hit is no harder; there are just more of them.", sup="It increases"),
@@ -582,7 +582,7 @@ multi("S44-09", "P5.20", 2, "A fixed mass of gas is in a container. Which of the
 mcq("S44-10", "P5.20", 1, "A fixed mass of gas is kept at constant volume. Its temperature in kelvin is doubled. What happens to its pressure?",
     [o("It doubles", True),
      o("It rises, but by less than double", why="That is true of the average speed of the molecules. But faster molecules hit the walls both more often and harder, and the pressure is proportional to the kelvin temperature, so it doubles."),
-     o("It stays the same", why="The volume is fixed, but the molecules move faster and hit the walls more often and harder, so the pressure goes up."),
+     o("It stays the same", why="The volume is fixed, but the molecules move faster and hit the walls more often and harder, so the pressure increases."),
      o("It becomes four times as large", why="At constant volume the pressure is proportional to the kelvin temperature, so doubling the temperature doubles the pressure.")],
     "For a fixed mass of gas at constant volume, the pressure is proportional to the kelvin temperature: p₁ ÷ T₁ = p₂ ÷ T₂. Double the kelvin temperature and the pressure doubles.",
     ["pressure", "kelvin", "proportional"], not_with=["S44-01", "S44-06", "S44-14", "S44-17"])
@@ -775,13 +775,13 @@ numeric("S44-21", "P5.22", 3, "The graph shows how the pressure of a fixed mass 
 
 cols("S44-22", "P5.22", 2, "A fixed mass of gas is kept at constant temperature. What happens to its pressure in each case? Choose one answer in each column.",
      [("Volume halved",
-       [o("× 2", True), o("÷ 2", why="A smaller volume means more hits on each square metre of wall, so the pressure goes up: p₁V₁ = p₂V₂ gives × 2."),
+       [o("× 2", True), o("÷ 2", why="A smaller volume means more hits on each square metre of wall, so the pressure increases: p₁V₁ = p₂V₂ gives × 2."),
         o("× 3", why="p₁V₁ = p₂V₂: halving the volume doubles the pressure."), o("÷ 3", why="p₁V₁ = p₂V₂: halving the volume doubles the pressure.")]),
       ("Volume tripled",
-       [o("÷ 3", True), o("× 3", why="A larger volume means fewer hits on each square metre of wall, so the pressure goes down: ÷ 3."),
+       [o("÷ 3", True), o("× 3", why="A larger volume means fewer hits on each square metre of wall, so the pressure decreases: ÷ 3."),
         o("× 2", why="p₁V₁ = p₂V₂: tripling the volume divides the pressure by 3."), o("÷ 2", why="p₁V₁ = p₂V₂: tripling the volume divides the pressure by 3.")]),
       ("Volume divided by 3",
-       [o("× 3", True), o("÷ 3", why="A smaller volume means more hits on each square metre of wall, so the pressure goes up: × 3."),
+       [o("× 3", True), o("÷ 3", why="A smaller volume means more hits on each square metre of wall, so the pressure increases: × 3."),
         o("× 2", why="p₁V₁ = p₂V₂: dividing the volume by 3 multiplies the pressure by 3."), o("÷ 2", why="p₁V₁ = p₂V₂: dividing the volume by 3 multiplies the pressure by 3.")])],
      "At constant temperature p × V stays the same for a fixed mass of gas. Divide the volume by a number and the pressure is multiplied by it; multiply the volume and the pressure is divided.",
      ["pressure", "volume"], not_with=["S44-12"])
@@ -851,7 +851,7 @@ spot("S44-62", "P5.22", 2, "Air in a syringe has a volume of 6.0 × 10⁻⁵ m³
      ["p₁ = 100 kPa", "= 100 000 Pa", "p₁V₁ = p₂V₂", "100 000 × 6.0 × 10⁻⁵ = p₂ × 2.0 × 10⁻⁵", "6.0 = p₂ × 2.0 × 10⁻⁵", "p₂ = 6.0 ÷ (2.0 × 10⁻⁵)", "p₂ = 3.0 × 10³ Pa"], 6,
      [o("p₂ = 3.0 × 10⁵ Pa", True),
       o("p₂ = 3.0 × 10⁻⁵ Pa", why="Check the size: squeezing the air to a third of its volume should triple 100 000 Pa, giving 300 000 Pa."),
-      o("p₂ = 3.3 × 10⁴ Pa", why="That divides by 3. Squeezing the air makes the pressure go up: 3.0 × 10⁵ Pa."),
+      o("p₂ = 3.3 × 10⁴ Pa", why="That divides by 3. Squeezing the air makes the pressure increase: 3.0 × 10⁵ Pa."),
       o("p₂ = 3.0 × 10² Pa", why="That is the answer in kPa labelled as Pa. In pascals it is 3.0 × 10⁵ Pa.")],
      "The volume falls to a third, so the pressure triples.\np₂ = 3 × 100 000\n= 300 000 Pa\n= 3.0 × 10⁵ Pa\nPowers of ten are an easy place to lose the mark; check the size of your answer.",
      ["pressure", "volume"], practice=True)

@@ -555,7 +555,7 @@ cols("S8-09", "P1.17", 2, "How does the acceleration of a trolley change in each
       ("The mass is doubled; the resultant force stays the same", [o("It halves", True),
                                                                     o("It doubles", why="More mass is harder to speed up: F = m × a, so with the same force, doubling m halves a."),
                                                                     o("It stays the same", why="F = m × a. With the same force, doubling m halves a.")])],
-     "F = m × a. Acceleration is proportional to the resultant force, and gets smaller when the mass gets bigger.",
+     "F = m × a. Acceleration is proportional to the resultant force, and decreases when the mass increases.",
      ["acceleration", "resultant force", "mass"], not_with=["S8-10", "S8-18"])
 
 twotier("S8-10", "P1.17", 2,
@@ -856,14 +856,14 @@ cols("S9-07", "P1.18", 1, "Which description goes with each quantity? Choose one
 twotier("S9-08", "P1.18", 2,
         "An astronaut's weight on the Moon is less than her weight on Earth.",
         "What happens to her mass on the Moon?",
-        [o("It stays the same", True),
-         o("It gets smaller", why="Only her weight is smaller, because g is smaller on the Moon. Her mass doesn't change."),
-         o("It gets larger", why="Mass doesn't depend on where she is. It stays the same.")],
+        [o("It's the same", True),
+         o("It decreases", why="Only her weight is smaller, because g is smaller on the Moon. Her mass doesn't change."),
+         o("It increases", why="Mass doesn't depend on where she is. It stays the same.")],
         "Why?",
-        [o("Mass is the amount of matter in her, which does not change.", True, sup="It stays the same"),
-         o("W = m × g, so a smaller weight means a smaller mass.", why="Her weight is smaller because g is smaller, not because her mass has changed.", sup="It gets smaller"),
-         o("Weight and mass are two names for the same thing.", why="Weight is a force, in N; mass is the amount of matter, in kg. They are different.", sup="It gets smaller"),
-         o("W = m × g, so with a smaller g her mass must be larger.", why="Her weight falls by the same factor as g, so her mass is unchanged.", sup="It gets larger")],
+        [o("Mass is the amount of matter in her, which does not change.", True, sup="It's the same"),
+         o("W = m × g, so a smaller weight means a smaller mass.", why="Her weight is smaller because g is smaller, not because her mass has changed.", sup="It decreases"),
+         o("Weight and mass are two names for the same thing.", why="Weight is a force, in N; mass is the amount of matter, in kg. They are different.", sup="It decreases"),
+         o("W = m × g, so with a smaller g her mass must be larger.", why="Her weight falls by the same factor as g, so her mass is unchanged.", sup="It increases")],
         "Mass is the amount of matter and is the same everywhere. Weight = m × g, so it is smaller where g is smaller.",
         ["mass", "weight"], not_with=["S9-05", "S9-19", "S9-64"])
 
@@ -974,7 +974,7 @@ mcq("S9-18", "P1.18", 2, "On Earth, g = 10 N/kg. What does this mean?",
      o("Each kilogram of mass falls 10 m every second.", why="g is not a distance per second. It is the force due to gravity on each kilogram: 10 N."),
      o("Every object has a weight of 10 N.", why="Weight depends on mass: W = m × g. A 3 kg object weighs 30 N. It is each kilogram that has a weight of 10 N."),
      o("Every object falls 10 m every second.", why="g is not a distance per second, and it isn't about whole objects. It is the force due to gravity on each kilogram: 10 N.")],
-    "N/kg means newtons per kilogram: on Earth, gravity pulls on each kilogram with a force of 10 N.",
+    "N/kg means newtons per kilogram: on Earth, each kilogram has a weight of 10 N.",
     ["gravitational field strength"])
 
 multi("S9-19", "P1.18", 2,

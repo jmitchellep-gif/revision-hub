@@ -531,15 +531,15 @@ mcq("S65-05", "P8.9", 2, "Stars form in a nebula. What first pulls the dust and 
     ["nebula", "gravity"], not_with=["S65-14", "S65-06", "S65-07"])
 
 cols("S65-06", "P8.9", 3, "Gravity pulls gas in a nebula together to form a protostar. As the gas falls inwards, before any fusion starts, what happens to the energy in each store of the gas? Choose one answer in each column.",
-     [("Gravitational store", [o("Increases", why="The gas falls inwards, closer together, so its gravitational store goes down, like a ball falling."),
-                               o("Stays the same", why="The gas moves closer together, so its gravitational store changes: it goes down."),
+     [("Gravitational store", [o("Increases", why="The gas falls inwards, closer together, so its gravitational store decreases, like a ball falling."),
+                               o("Stays the same", why="The gas moves closer together, so its gravitational store changes: it decreases."),
                                o("Decreases", True)]),
       ("Thermal store", [o("Increases", True),
-                         o("Stays the same", why="The falling gas speeds up and its particles collide, so it gets hotter: its thermal store goes up."),
+                         o("Stays the same", why="The falling gas speeds up and its particles collide, so it gets hotter: its thermal store increases."),
                          o("Decreases", why="Energy from the gravitational store goes to the thermal store: the gas gets hotter.")]),
       ("Nuclear store", [o("Increases", why="Nothing adds to the nuclear store. No nuclei are joining yet."),
                          o("Stays the same", True),
-                         o("Decreases", why="The nuclear store only goes down when fusion releases energy, and fusion hasn't started yet.")])],
+                         o("Decreases", why="The nuclear store only decreases when fusion releases energy, and fusion hasn't started yet.")])],
      "As the gas falls together, energy moves from its gravitational store to its thermal store, so the protostar heats up. No fusion has started, so its nuclear store doesn't change. Mixing up the nuclear and chemical stores here is a common exam mistake.",
      ["protostar", "gravitational store", "thermal store", "nuclear store"], not_with=["S65-05", "S65-14"], scale=True)
 
@@ -579,7 +579,7 @@ multi("S65-10", "P8.9", 2, "A red giant and a white dwarf are two stages in the 
 
 cols("S65-11", "P8.9", 2, "When the Sun becomes a red giant, how will its surface temperature and its brightness change? Choose one answer in each column.",
      [("Surface temperature", [o("Increases", why="The outer layers expand and cool, so the surface gets cooler and looks red."),
-                               o("Stays the same", why="The outer layers expand and cool, so the surface temperature goes down."),
+                               o("Stays the same", why="The outer layers expand and cool, so the surface temperature decreases."),
                                o("Decreases", True)]),
       ("Brightness", [o("Increases", True),
                       o("Stays the same", why="The star becomes hugely larger, so it gives out far more light."),

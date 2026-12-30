@@ -112,7 +112,7 @@
  "P6.20": {
   "key": [
    "For a 100% efficient transformer, input power = output power: Vp × Ip = Vs × Is.",
-   "If the voltage goes down, the current goes up by the same factor, and the other way round.",
+   "If the voltage decreases, the current increases by the same factor, and the other way round.",
    "If the number of turns is given, you may need the turns equation first to find a voltage, then this one for the current."
   ],
   "ex": {

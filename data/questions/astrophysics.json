@@ -4504,7 +4504,7 @@
      {
       "t": "Exactly the same",
       "ok": false,
-      "why": "g gets smaller as you go further from the Earth's centre. At 400 km up it is about 9 N/kg."
+      "why": "g decreases as you go further from the Earth's centre. At 400 km up it is about 9 N/kg."
      },
      {
       "t": "A little larger",
@@ -4598,7 +4598,7 @@
      {
       "t": "g falls as the distance rises, which is what inversely proportional means.",
       "ok": false,
-      "why": "Inversely proportional means more than 'one goes down as the other goes up': doubling one must halve the other.",
+      "why": "Inversely proportional means more than 'one decreases as the other increases': doubling one must halve the other.",
       "sup": "Yes"
      },
      {
@@ -6603,12 +6603,12 @@
      {
       "t": "So g is multiplied by 4.",
       "ok": false,
-      "why": "Further from the centre, g gets smaller. Doubling the distance makes distance² four times bigger, so g is divided by 4."
+      "why": "Further from the centre, g decreases. Doubling the distance makes distance² four times bigger, so g is divided by 4."
      },
      {
       "t": "So g is multiplied by 2.",
       "ok": false,
-      "why": "Further from the centre, g gets smaller, not bigger. And with distance² in the rule, doubling the distance divides g by 4."
+      "why": "Further from the centre, g decreases, not increases. And with distance² in the rule, doubling the distance divides g by 4."
      },
      {
       "t": "So g stays the same.",
@@ -15828,7 +15828,7 @@
       "sup": "One-eighth of X's"
      },
      {
-      "t": "Speed goes up with radius and with time period, so multiply 4 by 8.",
+      "t": "Speed increases with radius and with time period, so multiply 4 by 8.",
       "ok": false,
       "why": "v = 2πr ÷ T: T is on the bottom, so a longer time period makes v smaller.",
       "sup": "32 times X's"
@@ -20161,12 +20161,12 @@
       {
        "t": "Increases",
        "ok": false,
-       "why": "The gas falls inwards, closer together, so its gravitational store goes down, like a ball falling."
+       "why": "The gas falls inwards, closer together, so its gravitational store decreases, like a ball falling."
       },
       {
        "t": "Stays the same",
        "ok": false,
-       "why": "The gas moves closer together, so its gravitational store changes: it goes down."
+       "why": "The gas moves closer together, so its gravitational store changes: it decreases."
       },
       {
        "t": "Decreases",
@@ -20186,7 +20186,7 @@
       {
        "t": "Stays the same",
        "ok": false,
-       "why": "The falling gas speeds up and its particles collide, so it gets hotter: its thermal store goes up."
+       "why": "The falling gas speeds up and its particles collide, so it gets hotter: its thermal store increases."
       },
       {
        "t": "Decreases",
@@ -20211,7 +20211,7 @@
       {
        "t": "Decreases",
        "ok": false,
-       "why": "The nuclear store only goes down when fusion releases energy, and fusion hasn't started yet."
+       "why": "The nuclear store only decreases when fusion releases energy, and fusion hasn't started yet."
       }
      ]
     }
@@ -20444,7 +20444,7 @@
       {
        "t": "Stays the same",
        "ok": false,
-       "why": "The outer layers expand and cool, so the surface temperature goes down."
+       "why": "The outer layers expand and cool, so the surface temperature decreases."
       },
       {
        "t": "Decreases",
@@ -28602,7 +28602,7 @@
      "why": ""
     },
     {
-     "t": "The change in wavelength gets smaller as distance increases.",
+     "t": "The change in wavelength decreases as distance increases.",
      "ok": false,
      "why": "The line slopes upwards: more distant galaxies have larger changes in wavelength."
     },
@@ -31104,7 +31104,7 @@
       "why": ""
      },
      {
-      "t": "As the universe expanded, the frequency of the radiation got higher.",
+      "t": "As the universe expanded, the frequency of the radiation increased.",
       "ok": false,
       "why": "Stretched waves have a longer wavelength and a lower frequency, not a higher one."
      },

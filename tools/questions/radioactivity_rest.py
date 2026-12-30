@@ -209,26 +209,26 @@ twotier("S52-21", "P7.5", 2, "Beta particles are more penetrating than alpha par
 # S53 Nuclear equations (P7.7 effect of each decay, P7.8 balancing)
 # =====================================================================
 cols("S53-01", "P7.7", 1, "How does alpha decay change a nucleus? Choose one answer in each column.",
-     [("Mass number", [o("Goes down by 4", True), o("Goes down by 2", why="An alpha particle has 4 nucleons."), o("Goes up by 1", why="A nucleus loses particles in alpha decay."), o("Stays the same", why="It loses 4 nucleons.")]),
-      ("Atomic number", [o("Goes down by 2", True), o("Goes down by 4", why="Alpha has 2 protons, so the atomic number falls by 2."), o("Goes up by 1", why="That happens in beta decay."), o("Stays the same", why="It loses 2 protons.")])],
+     [("Mass number", [o("Decreases by 4", True), o("Decreases by 2", why="An alpha particle has 4 nucleons."), o("Increases by 1", why="A nucleus loses particles in alpha decay."), o("Stays the same", why="It loses 4 nucleons.")]),
+      ("Atomic number", [o("Decreases by 2", True), o("Decreases by 4", why="Alpha has 2 protons, so the atomic number falls by 2."), o("Increases by 1", why="That happens in beta decay."), o("Stays the same", why="It loses 2 protons.")])],
      "Alpha decay: mass number − 4; atomic number − 2.", ["alpha decay", "mass number", "atomic number"])
 
 cols("S53-02", "P7.7", 1, "How does beta decay change a nucleus? Choose one answer in each column.",
-     [("Mass number", [o("Stays the same", True), o("Goes down by 4", why="That's alpha decay."), o("Goes up by 1", why="The number of nucleons doesn't change in beta decay."), o("Goes down by 1", why="That's neutron emission.")]),
-      ("Atomic number", [o("Goes up by 1", True), o("Goes down by 2", why="That's alpha decay."), o("Stays the same", why="A neutron becomes a proton, so the atomic number goes up."), o("Goes down by 1", why="A neutron changes into a proton: one more proton.")])],
+     [("Mass number", [o("Stays the same", True), o("Decreases by 4", why="That's alpha decay."), o("Increases by 1", why="The number of nucleons doesn't change in beta decay."), o("Decreases by 1", why="That's neutron emission.")]),
+      ("Atomic number", [o("Increases by 1", True), o("Decreases by 2", why="That's alpha decay."), o("Stays the same", why="A neutron becomes a proton, so the atomic number increases."), o("Decreases by 1", why="A neutron changes into a proton: one more proton.")])],
      "Beta decay: a neutron becomes a proton. Mass number unchanged, atomic number + 1.", ["beta decay", "atomic number"])
 
 cols("S53-03", "P7.7", 1, "How does gamma emission change a nucleus? Choose one answer in each column.",
-     [("Mass number", [o("Stays the same", True), o("Goes down by 4", why="A gamma ray carries away energy, not protons or neutrons."), o("Goes up by 1", why="A gamma ray carries away energy, not protons or neutrons."), o("Goes down by 1", why="A gamma ray carries away energy, not protons or neutrons.")]),
-      ("Atomic number", [o("Stays the same", True), o("Goes down by 2", why="Gamma has no charge."), o("Goes up by 1", why="Gamma has no charge."), o("Goes down by 1", why="Gamma has no charge.")])],
+     [("Mass number", [o("Stays the same", True), o("Decreases by 4", why="A gamma ray carries away energy, not protons or neutrons."), o("Increases by 1", why="A gamma ray carries away energy, not protons or neutrons."), o("Decreases by 1", why="A gamma ray carries away energy, not protons or neutrons.")]),
+      ("Atomic number", [o("Stays the same", True), o("Decreases by 2", why="Gamma has no charge."), o("Increases by 1", why="Gamma has no charge."), o("Decreases by 1", why="Gamma has no charge.")])],
      "Gamma is energy given out as a wave: no change to mass number or atomic number.", ["gamma"])
 
 cols("S53-04", "P7.7", 2, "How does neutron emission change a nucleus? Choose one answer in each column.",
-     [("Mass number", [o("Goes down by 1", True), o("Goes down by 4", why="Only one nucleon leaves."), o("Stays the same", why="A neutron is a nucleon, so the mass number falls by 1."), o("Goes up by 4", why="The nucleus loses a neutron.")]),
-      ("Atomic number", [o("Stays the same", True), o("Goes down by 1", why="A neutron is not a proton."), o("Goes up by 1", why="No proton is added."), o("Goes down by 2", why="No protons leave.")])],
+     [("Mass number", [o("Decreases by 1", True), o("Decreases by 4", why="Only one nucleon leaves."), o("Stays the same", why="A neutron is a nucleon, so the mass number falls by 1."), o("Increases by 4", why="The nucleus loses a neutron.")]),
+      ("Atomic number", [o("Stays the same", True), o("Decreases by 1", why="A neutron is not a proton."), o("Increases by 1", why="No proton is added."), o("Decreases by 2", why="No protons leave.")])],
      "Neutron emission: mass number − 1, atomic number unchanged.", ["neutron", "mass number"])
 
-mcq("S53-05", "P7.7", 2, "A nucleus decays. Its atomic number goes up by 1 and its mass number stays the same. What did it emit?",
+mcq("S53-05", "P7.7", 2, "A nucleus decays. Its atomic number increases by 1 and its mass number stays the same. What did it emit?",
     [o("A beta particle", True), o("An alpha particle", why="Alpha lowers the mass number by 4."),
      o("A gamma ray", why="Gamma changes neither number."), o("A neutron", why="Neutron emission lowers the mass number by 1.")],
     "Atomic number + 1 with no change in mass number: beta decay.", ["beta decay"])
@@ -254,7 +254,7 @@ add(id="S53-08a", star="S53", spec="P7.8", type="nuclide", errors={"swap": "The 
     variants=[{"A": a, "Z": z, "X": x, "Y": y, "answer": {"A": a - 4, "Z": z - 2},
                "common": [{"A": a - 2, "Z": z - 4, "why": "The 4 comes off the mass number and the 2 off the atomic number."},
                           {"A": a - 4, "Z": z, "why": "Alpha takes 2 protons, so the atomic number falls by 2 as well."},
-                          {"A": a + 4, "Z": z + 2, "why": "The nucleus loses the alpha particle, so both numbers go down."}]} for a, z, x, y in ALPHA],
+                          {"A": a + 4, "Z": z + 2, "why": "The nucleus loses the alpha particle, so both numbers decrease."}]} for a, z, x, y in ALPHA],
     feedback="Mass numbers must add up on both sides, and so must atomic numbers: A − 4 and Z − 2.", key_terms=["nuclear equation", "alpha decay"])
 add(id="S53-08b", star="S53", spec="P7.8", type="nuclide", errors={"swap": "The numbers are the wrong way round: the mass number goes on top and the atomic number below."}, level=2, band="beta decay",
     stem="[[{A}|{Z}|{X}]] → ? + [[0|−1|β]]. Complete the symbol for the new nucleus.", symbol="{Y}",
@@ -327,10 +327,10 @@ multi("S53-17", "P7.8", 2, "Which totals are the same on both sides of every bal
       [o("Total mass number", True), o("Total atomic number", True),
        o("Total neutron number", why="In beta decay a neutron turns into a proton, so the number of neutrons falls by 1."),
        o("Total number of protons", why="In beta decay a neutron turns into a proton, so there is one more proton after. The atomic numbers still balance because the beta particle counts as −1."),
-       o("Total number of particles", why="In alpha decay one nucleus becomes two particles, so the number of particles goes up.")],
+       o("Total number of particles", why="In alpha decay one nucleus becomes two particles, so the number of particles increases.")],
       "The mass numbers balance and the atomic numbers balance. The beta particle's −1 is what makes the atomic numbers balance in beta decay.", ["nuclear equation"])
 
-typed("S53-18", "P7.7", 2, "A nucleus emits a particle. Its mass number goes down by 4 and its atomic number goes down by 2. Name the particle.", "One or two words",
+typed("S53-18", "P7.7", 2, "A nucleus emits a particle. Its mass number decreases by 4 and its atomic number decreases by 2. Name the particle.", "One or two words",
       ["alpha", "alpha particle", "alpha particles", "α", "helium nucleus", "alfa", "alfa particle", "helium 4 nucleus", "helium four nucleus", "4he nucleus"], ["beta", "beta particle", "neutron", "gamma"],
       ["alpha", "Alpha particle", "alfa", "helium-4 nucleus"], ["beta", "gamma", "neutron", "proton", "helium-3 nucleus"],
       "Losing 4 nucleons and 2 protons: an alpha particle.", ["alpha decay"],
@@ -770,7 +770,7 @@ twotier("S58-14", "P7.21", 2, "The control rods in a reactor are pulled further 
          o("It stays the same", why="Moving the rods changes how many neutrons are absorbed, so the rate changes.")],
         "Why?",
         [o("The rods absorb fewer neutrons, so more cause fission.", True, sup="It increases"),
-         o("The rods give out more neutrons, so the rate goes up.", why="Control rods never give out neutrons. They absorb them.", sup="It increases"),
+         o("The rods give out more neutrons, so the rate increases.", why="Control rods never give out neutrons. They absorb them.", sup="It increases"),
          o("The rods slow down fewer neutrons, so the rate falls.", why="Slowing neutrons is the moderator's job. Control rods absorb neutrons.", sup="It decreases"),
          o("The rods only shield the core, so nothing changes.", why="Control rods absorb neutrons inside the core, so moving them changes the rate.", sup="It stays the same")],
         "Rods out: fewer neutrons absorbed, so more neutrons cause fission and the rate rises.", ["control rods"])
@@ -904,23 +904,23 @@ typed("S59-16", "P7.25", 2, "Which element is made when hydrogen nuclei fuse in 
 mcq("S53-19", "P7.7", 2, "A nucleus emits a gamma ray. Which statement is true?",
     [o("It is the same isotope, with less energy.", True),
      o("It becomes a nucleus of a different element.", why="Gamma changes neither number, so the element stays the same."),
-     o("Its mass number goes down by one.", why="A gamma ray carries away energy, not protons or neutrons, so the mass number stays the same."),
+     o("Its mass number decreases by one.", why="A gamma ray carries away energy, not protons or neutrons, so the mass number stays the same."),
      o("It loses one electron from its shells.", why="Gamma comes from the nucleus. It carries away energy only.")],
     "Gamma emission changes neither number: the nucleus just loses energy.", ["gamma", "nucleus"])
 
 numeric("S53-20", "P7.8", 1, "A nucleus emits a neutron: [[{A}|{Z}|X]] → [[?|{Z}|X]] + [[1|0|n]]. What is the missing mass number?", "",
         [{"A": a, "Z": z, "answer": a - 1} for a, z in [(5, 2), (7, 2), (10, 3), (13, 4), (25, 8), (28, 9)]],
-        "Mass numbers balance: {A} = ? + 1, so the mass number goes down by 1.", ["nuclear equation", "neutron"], wrong_from=["A", "A-4"])
-work("S53-20", "Mass numbers balance: the neutron has mass number 1, so the mass number goes down by 1.\n{A} = ? + 1\n? = {A} − 1\n? = {xA}")
+        "Mass numbers balance: {A} = ? + 1, so the mass number decreases by 1.", ["nuclear equation", "neutron"], wrong_from=["A", "A-4"])
+work("S53-20", "Mass numbers balance: the neutron has mass number 1, so the mass number decreases by 1.\n{A} = ? + 1\n? = {A} − 1\n? = {xA}")
 
 twotier("S54-17", "P7.9", 1, "A Geiger-Müller tube is moved closer to a radioactive source.",
         "What happens to the count rate?",
-        [o("It goes up", True), o("It goes down", why="Closer to the source, more of the radiation enters the tube."),
+        [o("It increases", True), o("It decreases", why="Closer to the source, more of the radiation enters the tube."),
          o("It stays the same", why="The source gives out the same radiation, but more of it reaches the tube when it is closer.")],
         "Why?",
-        [o("More of the radiation spreading out from the source enters the tube.", True, sup="It goes up"),
-         o("The source's activity rises when the tube is near it.", why="Activity depends only on the source. The tube just catches more of the radiation.", sup="It goes up"),
-         o("The tube shields the source, so less radiation is given out.", why="The tube doesn't change what the source gives out. Closer, more radiation enters it.", sup="It goes down"),
+        [o("More of the radiation spreading out from the source enters the tube.", True, sup="It increases"),
+         o("The source's activity rises when the tube is near it.", why="Activity depends only on the source. The tube just catches more of the radiation.", sup="It increases"),
+         o("The tube shields the source, so less radiation is given out.", why="The tube doesn't change what the source gives out. Closer, more radiation enters it.", sup="It decreases"),
          o("The source gives out the same radiation, so the count rate can't change.", why="The activity is the same, but more of the radiation reaches the tube when it is closer.", sup="It stays the same")],
         "Radiation spreads out from the source. Closer to it, more of the radiation enters the tube, so the count rate rises. The activity doesn't change.", ["count rate", "Geiger-Müller tube"])
 

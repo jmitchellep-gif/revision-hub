@@ -180,7 +180,7 @@ twotier("S3-81", "P1.3", 2,
          o("It moves steadily, then stops", why="A steady speed gives a straight sloping line. This line curves, so the speed is changing.")],
         "Why?",
         [o("The gradient keeps falling until it is zero.", True, sup="It slows down, then stops"),
-         o("The distance keeps going up, so the speed keeps rising.", why="The distance does go up, but by less each second. The gradient, not the height of the line, shows the speed.", sup="It speeds up, then moves steadily"),
+         o("The distance keeps increasing, so the speed keeps rising.", why="The distance does increase, but by less each second. The gradient, not the height of the line, shows the speed.", sup="It speeds up, then moves steadily"),
          o("A curved line shows a steady speed.", why="A steady speed gives a straight line. A curve means the speed is changing.", sup="It moves steadily, then stops"),
          o("A horizontal line shows a steady speed.", why="On a distance-time graph a horizontal line means the distance isn't changing: the ball has stopped.", sup="It speeds up, then moves steadily")],
         "The gradient of a distance-time graph is the speed. Here it falls steadily to zero, so the ball slows down and stops.",
@@ -462,7 +462,7 @@ misc("S8-82", "P1.17", 2, "The same resultant force acts on an empty trolley and
         why="On a flat track the weight acts downwards, not against the push. The same force has more mass to speed up."),
       o("The loaded trolley accelerates less: more friction acts on it as it moves.",
         why="The question gives the resultant force, so friction is already counted. The same force has more mass to speed up."),
-      o("The loaded trolley accelerates less: the force on it is shared out and gets smaller.",
+      o("The loaded trolley accelerates less: the force on it is shared out and decreases.",
         why="The resultant force is the same on both. With more mass to speed up, the same force gives less acceleration.")],
      "F = m × a: with the same resultant force, twice the mass gives half the acceleration. Heavy objects are harder to speed up.",
      ["force", "mass", "acceleration"], carried=[2, 3])
@@ -498,7 +498,7 @@ misc("S9-81", "P1.18", 2, "An astronaut lets go of a hammer above the Moon's sur
       o("It does have weight: the Earth's air still reaches it.",
         why="Gravity doesn't need air. The Moon's mass pulls on the hammer, even in a vacuum."),
       o("It does have weight: weight and mass are the same thing.",
-        why="Mass is in kg and weight is a force in N. The hammer has weight because the Moon's gravity pulls on its mass.")],
+        why="Mass is in kg and weight is a force in N. The hammer has weight on the Moon because the Moon's gravitational field acts on its mass.")],
      "Gravity doesn't need air. On the Moon, g = 1.6 N/kg, so the hammer has a weight (W = m × g) and falls, speeding up all the way, as nothing slows it.",
      ["weight", "gravitational field strength"], carried=[3])
 K(MISC, ["S6-18", "S6-83", "S9-05", "S9-08", "S9-19", "S10-18"])

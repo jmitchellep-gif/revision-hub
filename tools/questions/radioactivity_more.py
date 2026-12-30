@@ -356,8 +356,8 @@ twotier("S56-45", "P7.16", 3, "Two waste samples have the same activity now. Sam
         "A long half-life means the activity falls slowly, so the waste stays dangerous for longer.", ["half-life", "radioactive waste"])
 
 mcq("S56-46", "P7.16", 1, "A worker swaps short tongs for longer ones to handle a sealed gamma source for the same time. What changes?",
-    [o("The dose to the hand goes down.", True), o("The activity of the source goes down.", why="Tongs don't change the source. They keep it further from the hand."),
-     o("The half-life of the source goes up.", why="Tongs don't change the half-life. The hand is further away, so its dose goes down."), o("The gamma rays become less penetrating.", why="The gamma rays are the same. The hand is further away, so its dose goes down.")],
+    [o("The dose to the hand decreases.", True), o("The activity of the source decreases.", why="Tongs don't change the source. They keep it further from the hand."),
+     o("The half-life of the source increases.", why="Tongs don't change the half-life. The hand is further away, so its dose decreases."), o("The gamma rays become less penetrating.", why="The gamma rays are the same. The hand is further away, so its dose decreases.")],
     "More distance means a smaller dose to the hand. The source itself is unchanged.", ["safety", "dose"])
 
 spot("S56-47", "P7.16", 2, "A student explains the dangers of radiation.",
@@ -673,7 +673,7 @@ spot("S52-26", "P7.4", 1, "A student describes radioactive decay.",
 
 mcq("S52-27", "P7.4", 1, "A Geiger counter near a source records 47, 53, 46 and 54 counts in four 10-second intervals. Nothing is moved. What does this show?",
     [o("Decay is random.", True), o("The counter is faulty.", why="Counts that vary like this are expected: decay is random."),
-     o("The source is running out.", why="The counts do not keep falling. They go up and down because decay is random."),
+     o("The source is running out.", why="The counts do not keep falling. They increase and decrease because decay is random."),
      o("The activity rises and falls regularly.", why="There is no regular pattern. The counts vary because decay is random.")],
     "Equal intervals give different counts because decay is random.", ["random", "Geiger-Müller tube"])
 
