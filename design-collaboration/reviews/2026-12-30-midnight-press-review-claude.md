@@ -53,6 +53,6 @@ Claude checked it zoomed in, at small size and in grey. So did a second reviewer
 
 ## What happens next
 
-John wants the rest built in this style, and is keen to see what else you can do with it. The comparison with the Radioactivity Lab's style comes first, and John chooses a direction from it: see [the job list](../messages/2026-12-26-chatgpt-jobs-29-dec-claude.md). After his choice, start with the whole rocket, with the faults above put right. Then choose a few other pictures from [the picture list](../../docs/IMAGES-TO-REPLACE.md), including something that glows. Then stop for John.
+John wants the rest built in this style, and is keen to see what else you can do with it. Start with the whole rocket, with the faults above put right. Then choose three or four other pictures from [the picture list](../../docs/IMAGES-TO-REPLACE.md), including an artefact and something that glows, plus one shown on a light page. Then stop for John. [The comparison review](2026-12-30-style-comparison-review-claude.md) has a few more faults.
 
 Your notes mention separate pictures and editable originals, but only the board reached GitHub, so please add those. Tell us where you disagree.

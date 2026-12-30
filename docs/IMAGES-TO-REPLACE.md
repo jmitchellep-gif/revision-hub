@@ -1,6 +1,20 @@
 # Images to replace
 
-**Style (John, 30 Dec 2026):** new pictures use [Midnight Press](../design-collaboration/approved/midnight-press/README.md), "for the moment". It replaces any other look described below, such as "realistic museum-object photo style". What each picture must show, its size and its file name still hold. Where the real thing matters, such as galaxies and nebulae, use real photos. Book covers and the pictures inside the simulations aren't changed by this. The galaxy painting on the Map stays for good (John, 30 Dec). Other pictures already on the site stay until John has approved their replacements.
+**Which style each waiting picture needs (John, 30 Dec 2026).** This replaces any other look described below, such as "realistic museum-object photo style". What each picture must show, its size and its file name still hold.
+
+| Pictures below | Style |
+| --- | --- |
+| Rocket, its 15 parts, launch, story Home, observation deck, shutters, big moment scenes | [Midnight Press](../design-collaboration/approved/midnight-press/README.md) |
+| All nine plinth artefacts | Midnight Press |
+| Card frames, backs and packs | Midnight Press (our reading) |
+| People on the quote cards | The Radioactivity Lab's picture style. John said "might", so he sees one finished card before any others are made |
+| Everything inside the simulations, all eight topics, and their story panels | The Radioactivity Lab's picture style (our reading; John said "potentially") |
+| Crash pictures in the student notes | The Radioactivity Lab's picture style, as in their brief (our reading) |
+| Space and rocketry cards, galaxies and nebulae | Real photos |
+| Book covers | No change: real hardback covers |
+| The galaxy painting on the Map | Stays. Not to be redrawn |
+
+Pictures already on the site stay until John has approved their replacements.
 
 Placeholders made by Claude so the mock-up works. Replace each one with final art in the same style, then delete its line here.
 
@@ -66,7 +80,7 @@ These are drawn in CSS now as placeholders. Card size on screen 268 × 430 px, s
 
 ### Photos to find (real photos, not generated)
 
-Quote cards use real photos (public domain or open licence, credit kept). Crop to 600 × 360 px, saved in `img/quotes/`. For the draft *Looking up* set of 8 (`docs/quote-sets.md`), these are missing:
+**Portraits wait** for John's look at one finished card with a drawn person (30 Dec). Otherwise, quote cards use real photos (public domain or open licence, credit kept). Crop to 600 × 360 px, saved in `img/quotes/`. For the draft *Looking up* set of 8 (`docs/quote-sets.md`), these are missing:
 
 | Card | Photo to find | Licence to check |
 | --- | --- | --- |

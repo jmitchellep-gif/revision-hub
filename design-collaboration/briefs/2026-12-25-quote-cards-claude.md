@@ -34,6 +34,8 @@ On tying each quote to a big moment: "these are much cooler… they really kind 
 
 On artefacts: "we keep them as artifacts that show up on the plinth because… visually that's going to be how we are showing the progress". So there are no artefact cards.
 
+**People, 30 Dec:** "I think we can go with the midnight press for all of the artifacts, all of the rocket parts, etc. When we're looking at the cards, I think we might choose to use the other style for the people. I just think it looks better still for people." So people on the cards are drawn in the Radioactivity Lab's picture style. He said "might", so make one finished card with a person, and stop for him before any others.
+
 ## What we need
 
 1. **The card,** front and back. One family for all three kinds, where each kind can be told apart without relying on colour. The quote cards mark the 8 big moments, so they should feel special. Show it with the shortest quote (Wilde), the longest (Feynman), and one with no picture (Curie).

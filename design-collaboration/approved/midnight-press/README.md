@@ -13,7 +13,9 @@ In ChatGPT's words, "a new edition of a scientific atlas printed in ink in the m
 - **The style is approved, not these three drawings.** Each finished picture still needs John's yes. What isn't right in them yet is in [the review](../../reviews/2026-12-30-midnight-press-review-claude.md).
 - **It is ChatGPT's to develop.** This page isn't a recipe.
 - **It replaces any other look** described in an older brief or picture list. The purpose and facts in those still hold.
-- **Where it's used** (John, 30 Dec): "we can use this now throughout the whole site. But where we are trying to use photos, we'll use real photos." We read that as every illustration, including the nine artefacts.
+- **Where it's used** (John, 30 Dec): "we can use this now throughout the whole site. But where we are trying to use photos, we'll use real photos." After seeing [both styles side by side](../../briefs/2026-12-30-cosmos-style-comparison-chatgpt/cosmos-style-comparison-review-board.png), he settled where it goes: "I think we can go with the midnight press for all of the artifacts, all of the rocket parts, etc. When we're looking at the cards, I think we might choose to use the other style for the people. I just think it looks better still for people."
 - **One named exception: the galaxy painting on the Map stays as it is. Please don't redraw it.** John, 30 Dec: "even if it's a bit of an exception to the rule, I think it's so central to the theme and I like it. So yeah, we'll keep it."
-- **Pictures inside the simulations and book covers stay as they are** until John says otherwise (our reading).
+- **Not for people.** People, such as on the quote cards, use [the Radioactivity Lab](https://jmitchellep-gif.github.io/revision-hub/mockups/lightkeeper/sims/radioactivity-lab.html)'s picture style: bold purple outlines, orange accents, ivory fill. He said "might", so he sees one finished card before any others are made.
+- **Not inside the simulations** (our reading; he said "potentially"). They and their stories use the Radioactivity Lab's style too.
+- **Book covers** stay as they are (our reading).
 - **Pictures already on the site stay** until John has approved their replacements.
