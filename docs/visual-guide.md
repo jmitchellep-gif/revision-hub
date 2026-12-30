@@ -233,13 +233,7 @@ Use 16px axis titles and tick labels, 2.5px data lines and 8px markers. Give a l
 
 ## 8. Artwork
 
-**Every set must share a recognisable visual world.** Which style goes where (John, 30 Dec):
-
-1. **Midnight Press** for the site's illustrations, such as the rocket, the launch and the artefacts. [The style](../design-collaboration/approved/midnight-press/README.md).
-2. **The Radioactivity Lab's picture style** for everything inside the simulations, in all eight topics, and their stories: bold purple outlines, orange accents, ivory fill.
-3. **Real photos** where the real thing matters, such as galaxies and nebulae.
-
-One exception: the galaxy painting on the Map stays as it is.
+**Use Midnight Press for illustrations, and real photos where the real thing matters, such as galaxies and nebulae. Every set must share a recognisable visual world.** (John, 30 Dec. The style: [Midnight Press](../design-collaboration/approved/midnight-press/README.md).)
 
 ### Environments
 

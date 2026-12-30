@@ -25,7 +25,7 @@ A car drives along a road drawn to scale, while its graphs draw underneath. In a
 
 ## What John has said
 
-- He turned down an earlier near-photographic car and mountains, because they didn't belong with his Radioactivity Lab: "there needs to be some consistency" (23 Dec). On 30 Dec he settled that pictures inside every lab use the Radioactivity Lab's style, not Midnight Press.
+- He turned down an earlier near-photographic car and mountains, because they didn't belong with his Radioactivity Lab: "there needs to be some consistency" (23 Dec).
 - He prefers the new Motion graphs page to the old one (26 Dec).
 
 ## What can't change
