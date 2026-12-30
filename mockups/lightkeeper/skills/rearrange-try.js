@@ -9,11 +9,11 @@
   var S = G.S, N = G.N, MUL = G.MUL, DIV = G.DIV, ADD = G.ADD, SQ = G.SQ;
 
   var EQS = [
-    { name: "12 = 4 × R", L: N(12), R: MUL(N(4), S("R")), unk: "R", ans: 3 },
+    { name: "12 = 4R", L: N(12), R: MUL(N(4), S("R")), unk: "R", ans: 3 },
     { name: "R ÷ 4 = 2", L: DIV(S("R"), N(4)), R: N(2), unk: "R", ans: 8 },
     { name: "20 = u + 8", L: N(20), R: ADD(S("u"), N(8)), unk: "u", ans: 12 },
     { name: "v² = 49", L: SQ(S("v")), R: N(49), unk: "v", ans: 7 },
-    { name: "26 = 4 × R + 6", L: N(26), R: ADD(MUL(N(4), S("R")), N(6)), unk: "R", ans: 5 }
+    { name: "26 = 4R + 6", L: N(26), R: ADD(MUL(N(4), S("R")), N(6)), unk: "R", ans: 5 }
   ];
   EQS.forEach(function (q, k) { q.id = "try" + k; q.val = {}; G.EQS.push(q); });   // the lesson's rules judge a move on the true values (no square root of a side below zero)
   var VERS = ["1 Moves, then combines", "2 Moves, you combine", "3 Both sides as you drag", "4 Changes as you drag", "5 Drop on the =", "6 New line each move", "Changes as you drag, working below"];
@@ -138,7 +138,9 @@
       case "mul": return e.a.map(function (f, i) {
         var x = draw1(f, o, p.concat(i), side);
         if (f.k === "add" || f.k === "mul" || (f.k === "n" && f.v < 0)) x = br(f, x, o);
-        return (i ? bit("o", "x" + f.id, "×", o) : "") + x;
+        var tight = i && e.a[i - 1].k === "n" && e.a[i - 1].v > 0 && f.k === "s";   // a number times a letter is written 4R (John, 30 Dec)
+        if (tight) x = x.replace('class="t', 'class="t jn');
+        return (i && !tight ? bit("o", "x" + f.id, "×", o) : "") + x;
       }).join("");
       case "div": return '<span class="fr"><span class="nu">' + draw1(e.n, o, p.concat("n"), side) + "</span>" + bit("fb", "b" + e.id, "", o) + '<span class="de">' + draw1(e.d, o, p.concat("d"), side) + "</span></span>";
       case "add": return e.a.map(function (x, i) {
