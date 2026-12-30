@@ -148,7 +148,7 @@
   function tok(e) { return e.k === "s" || e.k === "n"; }
   function marks(id, o) { var c = ""; if (o.live) { if (o.src && o.src[id]) c += " src"; if (o.dst && o.dst[id]) c += " dst"; if (o.hide && o.hide[id]) c += " slot"; } return c; }
   function tile(id, text, o, q, h, side, extra) {
-    return '<span class="t' + (o.live ? " can" : "") + (extra ? " " + extra : "") + marks(id, o) + '"' + (o.live ? ' data-id="' + id + '" data-s="' + side + '" data-q="' + q.join(".") + '"' + (h ? ' data-h="1"' : "") : "") + ">" + text + "</span>";
+    return '<span class="t' + (o.live ? " can" : "") + (extra ? " " + extra : "") + marks(id, o) + '"' + (o.live ? ' tabindex="0" data-id="' + id + '" data-s="' + side + '" data-q="' + q.join(".") + '"' + (h ? ' data-h="1"' : "") : "") + ">" + text + "</span>";
   }
   function bit(cl, id, text, o) { return '<span class="' + cl + marks(id, o) + '"' + (o.live ? ' data-id="' + id + '"' : "") + ">" + text + "</span>"; }
   function br(e, inner, o) { return bit("o", "l" + e.id, "(", o) + inner + bit("o", "r" + e.id, ")", o); }
@@ -430,12 +430,9 @@
   function end(ev) {
     if (!drag || ev.pointerId !== drag.pid) return;
     var d = drag; drag = null;
-    if (!d.on) {   // a tap: combine it with something if it can be, otherwise carry it across
+    if (!d.on) {   // a tap combines it with something if it can be; it never moves it (John, 30 Dec: "it's better when we actually do drag it")
       var op = options(st.cur).filter(function (o) { return o.ids.indexOf(d.id) >= 0; })[0];
-      if (op) { combine(op); return; }
-      var m = planMove(st.cur, d.info.side, d.info.q, d.info.h);
-      if (m.no) { say(m.no); return; }
-      commitMove(m, d.r0, st.v === 4);
+      if (op) combine(op);
       return;
     }
     var fr = d.fly.getBoundingClientRect(), cx = fr.left + fr.width / 2, cy = fr.top + fr.height / 2;
@@ -469,6 +466,15 @@
     try { history.replaceState(null, "", "#v" + (st.v + 1) + "e" + (st.e + 1)); } catch (e) {}
   });
   document.addEventListener("keydown", function (ev) {
+    var f = document.activeElement;
+    if ((ev.key === "Enter" || ev.key === " ") && f && f.matches && f.matches(".eq:last-child .t[data-id]") && !drag && Date.now() >= busyTill) {   // keyboard: Enter carries the piece across (a click or tap can't)
+      ev.preventDefault();
+      var i = tileInfo(f), m = planMove(st.cur, i.side, i.q, i.h), id = f.dataset.id;
+      if (m.no) { say(m.no); return; }
+      commitMove(m, f.getBoundingClientRect(), st.v === 4);
+      var nf = stage.querySelector('.eq:last-child [data-id="' + (m.piece[0] || id) + '"]'); if (nf) nf.focus();
+      return;
+    }
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") { ev.preventDefault(); undo(); }
     if (ev.key === "Escape" && drag && drag.on) { var d = drag; drag = null; stage.style.setProperty("--p", 0); flyBack(d, function () { draw(); }); }
   });
