@@ -62,7 +62,7 @@ This covers all image work.
 - **The design is ChatGPT's,** including how to solve a problem. Claude says what isn't working and why, never how to fix it.
 - **John's standing rules for pictures still apply:** real things rather than clip art, one style in each set, special things look special, no AI pseudo-detail, and nothing that relies on colour alone.
 - **It mustn't look AI generated.** John, 30 Dec: "these round edges with the bit of shadow and that kind of bit of reflection, it's okay, but that's what makes things look a bit AI", and "I think it's okay for us to have a style as long as that style isn't AI." This applies to every picture.
-- **The style is [Midnight Press](approved/midnight-press/README.md),** created by ChatGPT and approved by John on 30 Dec "for the moment". Every new picture uses it, and every brief points there. It is ChatGPT's to develop, and each picture still needs John's yes.
+- **The style is [Midnight Press](approved/midnight-press/README.md),** created by ChatGPT and approved by John on 30 Dec "for the moment". It's for the site's illustrations. Pictures inside the simulations, and their stories, use the Radioactivity Lab's picture style. Where the real thing matters, use real photos. The galaxy painting on the Map stays. It is ChatGPT's to develop, and each picture still needs John's yes.
 - **ChatGPT checks the perspective of everything it makes** (John, 30 Dec): "it has to always check perspective on everything it makes."
 - **Leave out** fix lists, style recipes, and measurements ChatGPT doesn't need.
 - **If ChatGPT thinks a fixed point is wrong,** its case goes to John.

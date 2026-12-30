@@ -13,7 +13,8 @@ In ChatGPT's words, "a new edition of a scientific atlas printed in ink in the m
 - **The style is approved, not these three drawings.** Each finished picture still needs John's yes. What isn't right in them yet is in [the review](../../reviews/2026-12-30-midnight-press-review-claude.md).
 - **It is ChatGPT's to develop.** This page isn't a recipe.
 - **It replaces any other look** described in an older brief or picture list. The purpose and facts in those still hold.
-- **Where it's used** (John, 30 Dec): "we can use this now throughout the whole site. But where we are trying to use photos, we'll use real photos." We read that as every illustration, including the nine artefacts.
+- **Where it's used** (John, 30 Dec): "we can use this now throughout the whole site. But where we are trying to use photos, we'll use real photos." That means the site's illustrations, such as the rocket, the launch and the nine artefacts.
 - **One named exception: the galaxy painting on the Map stays as it is. Please don't redraw it.** John, 30 Dec: "even if it's a bit of an exception to the rule, I think it's so central to the theme and I like it. So yeah, we'll keep it."
-- **Pictures inside the simulations and book covers stay as they are** until John says otherwise (our reading).
+- **Not inside the simulations.** Everything inside them, in all eight topics, and their stories use [the Radioactivity Lab](https://jmitchellep-gif.github.io/revision-hub/mockups/lightkeeper/sims/radioactivity-lab.html)'s picture style: bold purple outlines, orange accents, ivory fill. John, 30 Dec: "we'd have the radioactivity one for any kind of story elements within, or potentially for any of the simulations within."
+- **Book covers** stay as they are (our reading).
 - **Pictures already on the site stay** until John has approved their replacements.
