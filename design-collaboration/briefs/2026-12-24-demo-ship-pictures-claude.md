@@ -29,6 +29,7 @@ Cosmos is an IGCSE Physics revision website for students aged 14 to 16. With the
   - Dedicated plinths for the nine artefacts, and a bookshelf.
   - **Being tried, not settled:** this room in Midnight Press, and the wide window from your three rooms. Don't change the outside of the ship to match yet.
   - The hammer is metal, handle included.
+- **Your fourth room (30 Dec, 12:28 PM),** with eight lit niches, a central plinth and a low bookshelf, has reached John. He hasn't commented on it yet, so it isn't approved.
 - **The deck** is a place they come back to every day. It must be somewhere they want to be, and show their progress at a glance.
 
 [The rocket page](https://jmitchellep-gif.github.io/revision-hub/mockups/lightkeeper/rocket.html) plays the launch today, with outline stand-ins.
