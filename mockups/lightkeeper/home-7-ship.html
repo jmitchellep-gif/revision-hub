@@ -271,6 +271,15 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 .p3 .n3 i{position:absolute;left:9%;right:9%;bottom:14%;height:9%;min-height:3px;border-radius:2px;background:var(--dk-bar-off);overflow:hidden}.p3 .n3 i b{display:block;height:100%;background:var(--dk-bar)}
 .p3:hover .n3,.p3:focus-visible .n3{box-shadow:0 0 0 2px rgba(245,179,1,.85),0 0 18px rgba(245,179,1,.45)}.p3:focus-visible{outline:0}
 .bk3{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:2px}.bk3 img{width:100%;height:100%;display:block}.bk3:hover,.bk3:focus-visible{outline:2px solid rgba(245,179,1,.85);outline-offset:1px}
+.q3{position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:0 0;background:center/cover no-repeat;pointer-events:none}
+.q3.pic{box-shadow:inset 0 0 8px var(--dk-bg);filter:brightness(.9)}.q3.card{box-shadow:inset 0 0 0 5px var(--dk-gold),0 2px 5px var(--dk-bg)}
+.pk3{width:min(640px,calc(100vw - 24px));height:auto;max-height:min(680px,calc(100vh - 24px))}
+.pk3 .hkp-b{display:block;overflow:auto;padding:4px 22px 6px}
+.pk3-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.pk3-g button{display:flex;flex-direction:column;gap:6px;padding:6px;min-height:48px;border-radius:12px;border:1px solid var(--edge2);background:none;color:var(--ink);font:600 14px inherit;cursor:pointer;text-align:left}
+.pk3-g button img{width:100%;aspect-ratio:7/4;object-fit:cover;border-radius:7px;display:block}
+.pk3-g button[aria-pressed=true]{background:var(--sel);box-shadow:inset 0 0 0 2px var(--sel-edge)}
+.pk3 .hkp-f{display:flex;justify-content:space-between;padding:12px 22px 16px}
 .hot3{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:8px}.hot3:hover,.hot3:focus-visible{box-shadow:0 0 0 3px rgba(245,179,1,.7);outline:0}
 .dr3{position:absolute;overflow:hidden;z-index:2;pointer-events:none}.dr3 i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,var(--dk-shelf-lo),var(--dk-shelf-hi) 50%,var(--dk-shelf-lo));transition:transform 2.4s cubic-bezier(.6,0,.3,1)}.dr3 .l{left:0;box-shadow:inset -2px 0 0 #0008}.dr3 .r{right:0;box-shadow:inset 2px 0 0 #0008}
 .r3 #wall7,.r3 #shelf7{display:none}
@@ -336,7 +345,20 @@ function sky(css){let f=document.getElementById("sky7");if(!css){if(f)f.style.di
  if(!f){f=document.createElement("iframe");f.id="sky7";f.tabIndex=-1;f.title="";f.src=`map.html?bg=1&win=1&drive=${DRIVE}`;document.getElementById("scene").insertBefore(f,document.getElementById("sceneB"))}f.style.cssText=css}
 /* ---- THE 3D ROOM (John, 30 Dec "Ok go"): a stand-in until ChatGPT's final art; the pieces and their places come from "Make the ship view truly stunning" (img/room3d/, places.js) ---- */
 const R3ON=!/[?&]art=old/.test(location.search)&&!!window.R3_PLACES,R3D="img/room3d/",RP=window.R3_PLACES||{};
-const PICK=(location.search.match(/[?&]pic=(blueprint|painting)/)||[])[1]||"blueprint";   /* the framed picture: the blueprint until the starters are chosen */
+/* the framed picture (John, 30 Dec): everyone starts with the blueprint and can swap it for three starters; each space-image card earned adds its picture */
+const PICS0=[["blueprint","Blueprint",R3D+"phone/wall/picture-blueprint.webp"],["starry-night","The Starry Night",R3D+"pictures/starry-night.webp","Vincent van Gogh, 1889, Museum of Modern Art, New York (public domain)"],["milky-way","The Milky Way",R3D+"pictures/milky-way.webp","ESO/S. Brunier (CC BY 4.0)"],["pale-blue-dot","Pale Blue Dot",R3D+"pictures/pale-blue-dot.webp","NASA/JPL-Caltech"]];
+const cardsEarned=()=>(window.LK_SLOTS||[]).filter(x=>x.set==="image"&&x.img&&window.LK_EARNED&&LK_EARNED(x));
+const pics3=()=>[...PICS0,...cardsEarned().map(c=>[c.id,c.name,c.img,c.credit])];
+const PKEY="lk-frame-"+(new URLSearchParams(location.search).get("as")||"me");
+const picNow=()=>{const all=pics3();let id=(location.search.match(/[?&]pic=([\w-]+)/)||[])[1];try{id=id||localStorage.getItem(PKEY)}catch(e){}return all.find(p=>p[0]===id)||all[0]};
+/* an image laid on four corners (top left, top right, bottom right, bottom left) with a CSS matrix3d */
+function quad3(src,Q,cls){const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=Q,dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/den,h=(dx1*sy-sx*dy1)/den;
+ const a=x1-x0+g*x1,b=x3-x0+h*x3,d=y1-y0+g*y1,e=y3-y0+h*y3,m=[a/100,d/100,0,g/100,b/100,e/100,0,h/100,0,0,1,0,x0,y0,0,1];
+ return `<i class="q3 ${cls||""}" style="transform:matrix3d(${m.map(v=>+v.toFixed(7)).join(",")});background-image:url('${src}')"></i>`}
+const box3=Q=>{const xs=Q.map(p=>p[0]),ys=Q.map(p=>p[1]),a=Math.min(...xs),b=Math.min(...ys);return `left:${a}px;top:${b}px;width:${Math.max(...xs)-a}px;height:${Math.max(...ys)-b}px`};
+/* the phone wall is drawn face on: the frame's opening and the album's two pages, measured on its picture */
+const PHONE_PIC=[[18.5,38],[181.5,38],[181.5,135],[18.5,135]],PHONE_CARDS=[[[227,60.4],[277,58.7],[281.4,113],[229.7,113]],[[287,58.7],[335.4,61],[344.7,113],[293,113]]];
+const frameBtn=Q=>{const p=picNow();return `<button class="hot3" data-frame style="${box3(Q)}" title="Change the picture" aria-label="Picture: ${esc(p[1])}. Change it"></button>`};
 /* the window's glass in each picture (measured by eye, 30 Dec), page pixels at the picture's own size */
 const GLASS3={"laptop":[[500.4,66.6],[1065.6,66.6],[1108.2,109.2],[1108.2,323.9],[1065.6,366.6],[500.4,366.6],[457.8,323.9],[457.8,109.2]],"tablet-sideways":[[401.0,105.0],[863.0,105.0],[897.8,139.8],[897.8,315.3],[863.0,350.2],[401.0,350.2],[366.2,315.3],[366.2,139.8]],"tablet-upright":[[152.6,109.7],[667.4,109.7],[706.2,148.5],[706.2,344.1],[667.4,382.9],[152.6,382.9],[113.8,344.1],[113.8,148.5]],"phone":[[58.1,33.4],[331.9,33.4],[352.6,54.0],[352.6,158.1],[331.9,178.7],[58.1,178.7],[37.4,158.1],[37.4,54.0]]};
 const slug=n=>n.toLowerCase().replace(/\s+/g,"-");
@@ -353,8 +375,10 @@ function stage3(kind,s,ox,oy,P){const R=RP[kind],[cw,ch]=R.css,d=R3D+kind+"/",B=
   if(q.topic){const pd=P.find(x=>slug(x.n)===slug(q.topic));if(!pd)return;if(pd.got)h+=`<img src="${src}" style="${at}" alt="">`;const [a,b,c,e]=q.plate,pw=c-a,ph=e-b,top=Math.max(q.y,b-pw*1.05);
    btn+=`<button class="p3" data-door="topic" data-t="${pd.t}" style="left:${a-6}px;top:${top}px;width:${pw+12}px;height:${e+8-top}px" aria-label="${esc(pd.lab)}"><span class="n3" style="left:6px;top:${b-top}px;width:${pw}px;height:${ph}px;font-size:${(ph*.4).toFixed(1)}px;padding-bottom:${(ph*.12).toFixed(1)}px">${esc(pd.n)}<i><b style="width:${Math.round(pd.f*100)}%"></b></i></span></button>`}
   else if(q.book){const bk=B.find(x=>x.f===q.book);if(bk&&bk.got){h+=`<img src="${src}" style="${at}" alt="">`;btn+=`<button class="bk3" data-go="${esc(bk.x.href)}" style="${at}" title="${esc(bk.t)}" aria-label="${esc(bk.t)}"></button>`}}
-  else if(q.picture){if(q.picture===PICK)h+=`<img src="${src}" style="${at}" alt="">`}
-  else if(q.card){if(nc>=q.card)h+=`<img src="${src}" style="${at}" alt="">`}});
+  else if(q.picture){if(q.picture==="blueprint"&&picNow()[0]==="blueprint")h+=`<img src="${src}" style="${at}" alt="">`}});
+ if(R.picture){const p=picNow();if(p[0]!=="blueprint")h+=quad3(p[2],R.picture,"pic");btn+=frameBtn(R.picture)}
+ /* the album shows only cards actually earned (John, 30 Dec) */
+ if(R.albumCards)cardsEarned().slice(0,R.albumCards.length).forEach((c,i)=>h+=quad3(c.img,R.albumCards[i],"card"));
  /* the shelf and the album as a whole open the Collection (a found book opens itself) */
  const bb=(qs)=>{const xs=qs.flat().map(p=>p[0]),ys=qs.flat().map(p=>p[1]);return [Math.min(...xs)-8,Math.min(...ys)-8,Math.max(...xs)+8,Math.max(...ys)+8]};
  if(R.bookOutlines){const [a,b,c,e]=bb(Object.values(R.bookOutlines));btn=`<button class="hot3" data-door="shelf" style="left:${a}px;top:${b}px;width:${c-a}px;height:${e-b}px" aria-label="Bookshelf: ${B.filter(x=>x.got).length} of 8 books"></button>`+btn}
@@ -364,8 +388,8 @@ function stage3(kind,s,ox,oy,P){const R=RP[kind],[cw,ch]=R.css,d=R3D+kind+"/",B=
 function strip3(el,key,dir,bg){const R=RP[key];if(!el||!R)return;const [cw,ch]=R.css,k=el.clientWidth/cw,B=bookGot(),nc=cardsGot();let h=`<img src="${R3D+dir}${bg}" style="left:0;top:0;width:${cw}px;height:${ch}px" alt="">`,btn="";
  R.pieces.forEach(q=>{const at=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`,src=R3D+dir+q.file.replace(/\.png$/,".webp");
   if(q.book){const bk=B.find(x=>x.f===q.book);if(bk&&bk.got){h+=`<img src="${src}" style="${at}" alt="">`;btn+=`<button class="bk3" data-go="${esc(bk.x.href)}" style="${at}" title="${esc(bk.t)}" aria-label="${esc(bk.t)}"></button>`}}
-  else if(/album-cards/.test(q.file)){if(nc>0)h+=`<img src="${src}" style="${at}" alt="">`;btn+=`<button class="hot3" data-album style="${at}" aria-label="Album of cards" title="Cards"></button>`}
-  else if(/picture-/.test(q.file))h+=`<img src="${src}" style="${at}" alt="">`});
+  else if(/album-cards/.test(q.file)){cardsEarned().slice(0,2).forEach((c,i)=>h+=quad3(c.img,PHONE_CARDS[i],"card"));btn+=`<button class="hot3" data-album style="${at}" aria-label="Album of cards" title="Cards"></button>`}
+  else if(/picture-/.test(q.file)){const p=picNow();h+=p[0]==="blueprint"?`<img src="${src}" style="${at}" alt="">`:quad3(p[2],PHONE_PIC,"pic");btn+=frameBtn(PHONE_PIC)}});
  el.style.height=ch*k+"px";el.innerHTML=`<div class="st3" style="left:0;top:0;width:${cw}px;height:${ch}px;transform:scale(${k})">${h}${btn}</div>`;
  if(key!=="phone/wall")el.setAttribute("aria-label",`Bookshelf: ${B.filter(x=>x.got).length} of 8 books`)}
 /* the phone's plinths: each is one picture, empty until its object is found, with the name plate written on it */
@@ -501,6 +525,18 @@ document.addEventListener("click",e=>{const d=e.target.closest(".spine:not(.todo
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW&&!document.querySelector(".qk-ov,.pbd-ov")){const f=document.querySelector("#gview iframe");try{if(!GDIRECT&&VIEW==="galaxy"&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}});
 /* back from watching a moment again: the Collection; otherwise a big moment just reached plays now */
 if(location.hash==="#collection")show("shelf");else if(location.hash==="#galaxy")history.replaceState(null,"",location.pathname+location.search);
+/* choosing the framed picture: one pop-up, Cancel left, Done right; closes on click outside or Esc */
+let PK=null;
+function picker3(){const el=document.getElementById("pk3")||document.body.appendChild(Object.assign(document.createElement("div"),{id:"pk3"}));
+ if(!PK){el.innerHTML="";return}
+ el.innerHTML=`<div class="hkp-back" data-pk="cancel"></div><div class="hkp pk3" role="dialog" aria-modal="true" aria-labelledby="pk3T"><header class="hkp-h"><h2 id="pk3T">Picture on the wall</h2></header>
+ <div class="hkp-b"><div class="pk3-g">${pics3().map(p=>`<button data-pk-id="${p[0]}" title="${esc(p[3]||"")}" aria-pressed="${p[0]===PK}"><img src="${p[2]}" alt="" loading="lazy">${esc(p[1])}</button>`).join("")}</div></div>
+ <footer class="hkp-f"><button class="btn quiet" data-pk="cancel">Cancel</button><button class="btn done" data-pk="done">Done</button></footer></div>`;
+ const b=el.querySelector('[aria-pressed=true]');if(b)b.focus()}
+document.addEventListener("click",e=>{if(e.target.closest("[data-frame]")){e.preventDefault();PK=picNow()[0];picker3();return}
+ if(!PK)return;const t=e.target.closest("[data-pk-id]");if(t){PK=t.dataset.pkId;picker3();return}
+ const a=e.target.closest("[data-pk]");if(a){if(a.dataset.pk==="done"){try{localStorage.setItem(PKEY,PK)}catch(x){}PK=null;picker3();render()}else{PK=null;picker3()}}});
+document.addEventListener("keydown",e=>{if(!PK)return;if(e.key==="Escape"){PK=null;picker3()}else if(e.key==="Enter")document.querySelector("[data-pk=done]").click()});
 HK.openTopic=t=>show("galaxy",t);HK.on(render);addEventListener("resize",render);
 /* the book reader links back here with #collection; Back from the Collection takes the address off again */
 addEventListener("hashchange",()=>{if(location.hash==="#collection"){if(VIEW!=="shelf")show("shelf")}else if(VIEW==="shelf"){PUSHED=false;show(null)}else if(VIEW==="galaxy"&&location.hash!=="#galaxy"){GL0=0;show(null)}});
