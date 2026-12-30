@@ -74,6 +74,7 @@
     var o = side === "L" ? "R" : "L", node = at(st[side], q), part = pl.part;
     var mine = !h && part === node;   // the piece itself travels; otherwise (½, −1, √, ²) a new piece arrives
     var dst = G.apply(st[o], pl.op, mine ? clone(part, true) : part ? clone(part) : null);
+    if (pl.op === "×" && dst.k === "mul" && part && part.k === "n") dst = Object.assign({}, dst, { a: dst.a.filter(function (f) { return f.k === "n"; }).concat(dst.a.filter(function (f) { return f.k !== "n"; })) });   // numbers go first: dragging the 4 back gives 4R again (John, 30 Dec)
     if (pl.op === "×" && mine && part.k === "s" && st[o].k === "s" && st[o].v === part.v) dst = { k: "sq", e: st[o], id: part.id };   // v × v lands as v²: the moved v becomes the ²
     if (h) dst = Object.assign({}, dst, { id: node.id });   // the ² is the √ that lands over the other side
     var src0 = mine || h ? strip(st[side], q, !!h) : st[side];
@@ -345,6 +346,7 @@
   function push(next, ann, joined) { st.redo = []; st.prev = null; st.hist.push({ L: st.cur.L, R: st.cur.R, next: next, ann: ann || "", joined: !!joined }); }
   function commitMove(m, rect, stamp, target) {
     var from = {}; if (target) from[target] = rect; else m.piece.forEach(function (id) { from[id] = rect; });
+    var redoKeep = st.redo;
     push(m.why, ANN(m.pl));
     st.moves++;
     say("");
@@ -355,8 +357,15 @@
       go(function () { draw(); }, { from: from });
       return;
     }
+    var before = st.cur, redo0 = redoKeep;
     st.cur = m.after;
     go(function () { draw(); }, { from: from });
+    if (BIG) {   // it can't be drawn big enough to read here after all: it goes back as it was
+      st.hist.pop(); st.moves--; st.cur = before; st.redo = redo0;
+      go(function () { draw(); }, { dur: 220 });
+      say("That would make the equation too long to show.");
+      return;
+    }
     checked();
     if (st.v === 0) {   // John's idea: it lands, then combines with the number there, in one movement
       var c = options(st.cur).filter(function (op) { return !op.cancel && op.side === m.o && op.ids.some(function (id) { return m.piece.indexOf(id) >= 0; }); })[0];

@@ -717,3 +717,4 @@ details.ritem summary .more{grid-column:4;grid-row:1}
   .rq2 .rq2work .rwhy{grid-column:1/-1;text-align:center;padding-left:0;font-size:max(14px,.82em);margin-bottom:3px}
 }
 @media (min-width:761px) and (min-height:861px) and (max-height:1000px){.rq2 .rq2stage{height:250px}}
+.rq2 .rqbar .rqnext{margin-left:20px}   /* Start again and Next sit just after Undo and Redo, so they stay put when the board narrows */
