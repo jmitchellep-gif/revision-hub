@@ -612,3 +612,81 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .rqmsg.ok .rqx .rqfr{font-size:.8em}
 .rqnu>.rqfr,.rqde>.rqfr{margin:0 .3em}
 .rqmsg.ok .rqx .rqfr{font-size:.7em}
+
+/* ---- Rearranging, the chosen way (rearrange2.js, John 30 Dec): the board from the try-out page, kept to this box ---- */
+.rq2 .rq2stage{position:relative;background:var(--lt-card);border:1px solid var(--lt-line);border-radius:18px;padding:22px 16px;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:8px;--p:0;overflow:hidden}
+.rq2 .eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;font-size:clamp(30px,6vw,64px);line-height:1.1}
+.rq2 .eq .L,.rq2 .eq .R{display:flex;align-items:center;gap:.08em;min-height:2.6em;padding:.1em .3em;border-radius:16px;background:var(--lt-mist)}
+.rq2 .eq .L{justify-content:flex-end}
+.rq2 .eq .R{justify-content:flex-start}
+.rq2 .eq .E{padding:0 .35em;font-weight:700}
+.rq2 .t{display:inline-flex;align-items:center;justify-content:center;min-width:.7em;padding:0 .12em;border-radius:.16em;border:1.5px solid transparent;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:none}
+.rq2 .t.jn{margin-left:-.08em;padding-left:.03em}
+.rq2 .t:has(+ .t.jn){padding-right:.03em}
+.rq2 .rq2work .t.jn{margin-left:-.08em}
+.rq2 .o{white-space:nowrap;padding:0 .12em;font-weight:400}
+.rq2 .can{border-color:transparent;background:rgba(255,255,255,.6);cursor:grab}
+.rq2 .rt .rs.can,.rq2 .pw .e.can{background:none}
+.rq2 .can:focus-visible{outline:3px solid var(--dash-now);outline-offset:2px}
+.rq2 .can:hover{border-color:var(--dash-now);background:var(--lt-card)}
+.rq2 .slot{color:transparent;background:none;border:1.5px dashed var(--lt-edge)}
+.rq2 .rt .rs.slot{color:var(--lt-ink);border:0;opacity:.35}
+.rq2 .rt .ol.slot{background:var(--lt-ink);border:0;opacity:.35}
+.rq2 .fr{display:inline-flex;flex-direction:column;align-items:center;position:relative;margin:0 .08em;vertical-align:middle}
+.rq2 .fr .nu,.rq2 .fr .de{display:flex;align-items:center;gap:.08em;padding:0 .12em}
+.rq2 .fr .fbar{display:block;align-self:stretch;height:max(2px,.055em);background:currentColor;margin:.08em 0}
+.rq2 .fr .t{font-size:.92em}
+.rq2 .fr .fr .t{font-size:1em}
+.rq2 .pw{display:inline-flex;align-items:flex-start}
+.rq2 .pw>.t:first-child{padding-right:0;min-width:0}
+.rq2 .pw .e{font-size:.58em;min-width:0;padding:0 .06em;margin:-.14em 0 0 -.02em}
+.rq2 .rt{display:inline-flex;align-items:stretch;position:relative;margin:0 .05em}
+.rq2 .rt .rs{padding:0;border:0;border-radius:.1em;width:.62em;min-width:0;align-self:stretch}
+.rq2 .rt .rs svg{display:block;width:100%;height:100%;overflow:visible;transform:translateY(calc(max(2px,.055em) / 2))}
+.rq2 .rt .rs svg path,.rq2 .rq2fly svg path{fill:none;stroke:currentColor;stroke-width:max(2px,.055em);stroke-linejoin:miter;stroke-linecap:butt;vector-effect:non-scaling-stroke}
+.rq2 .rt .rs .sr,.rq2 .rq2fly .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rq2 .rt .rad{display:inline-flex;align-items:center;gap:.08em;position:relative;padding:.06em .1em 0 .06em}
+.rq2 .rt .ol{position:absolute;left:-1px;right:0;top:0;height:max(2px,.055em);background:currentColor}
+.rq2 .rq2fly.rs{width:.62em}
+.rq2 .rq2fly.rs svg{width:100%;height:100%}
+.rq2 .hid{visibility:hidden}
+.rq2 .src{opacity:calc(1 - .75*var(--p));position:relative}
+.rq2 .src::after{content:"";position:absolute;left:-6%;right:-6%;top:50%;border-top:.07em solid currentColor;transform:rotate(-24deg);opacity:var(--p)}
+.rq2 .dst{opacity:calc(.12 + .88*var(--p));outline:2px dashed var(--lt-edge);outline-offset:2px;border-radius:.18em}
+.rq2 .rq2fly{position:fixed;z-index:20;margin:0;pointer-events:none;color:var(--lt-ink);background:var(--lt-card);border:2px solid var(--dash-now);border-radius:.18em;box-shadow:0 8px 18px rgba(20,36,61,.25);display:flex;align-items:center;justify-content:center;line-height:1.1;font-family:var(--font-body)}
+.rq2 .rq2ghost{position:fixed;z-index:15;pointer-events:none;margin:0}
+.rq2 .old{font-size:clamp(20px,3vw,30px);color:var(--lt-soft)}
+.rq2 .old .L,.rq2 .old .R{background:none;min-height:0}
+.rq2 .ann{font-size:.7em;font-weight:700;color:var(--dash-now);margin-left:1.2em;white-space:nowrap}
+.rq2 .L .ann{order:9}
+.rq2 .rq2work{margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.rq2 .rq2work .eq{font-size:22px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1.4fr)}
+.rq2 .rq2work .eq .L,.rq2 .rq2work .eq .R{background:none;border-radius:0;min-height:0;padding:0 .2em;min-width:0;overflow:hidden}
+.rq2 .rq2work .rwhy{font-size:17px;padding-left:1em;color:var(--lt-soft)}
+.rq2 .rq2work .t{border:0;padding:0 .04em;background:none}
+.rq2 .can{position:relative}
+@media (max-width:640px){.rq2 .can::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}.rq2 .pw .e.can{padding:0 .14em}.rq2 .pw .e.can::before{left:-2px;right:-6px;top:-12px;bottom:-4px}.rq2 .rq2stage{min-height:240px;padding:16px 6px}.rq2 .rq2work .eq{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);font-size:20px}.rq2 .rq2work .rwhy{grid-column:1/-1;padding-left:0;text-align:center}}
+.rq2{color:var(--ink)}
+.rq2 .rq2stage{min-height:0;height:clamp(190px,26vh,260px);padding:14px 12px}
+.rq2 .rq2stage .eq{font-size:clamp(34px,4.2vw,62px)}
+.rq2 .rq2work{margin-top:0;gap:4px;max-height:calc(5 * 34px);overflow:auto;border-top:1px solid var(--lt-line);padding-top:8px}
+.rq2 .rq2work .eq{line-height:1.3}
+.rq2 .rq2work .eq.form{color:var(--mut)}
+.rq2 .rq2work .eq:not(.now):not(.ans){color:var(--mut)}
+.rq2 .rq2work .eq.form .L,.rq2 .rq2work .eq.form .R{color:var(--mut)}
+.rq2 .rq2work .eq.ans{font-weight:700;color:var(--ink)}
+.rq2 .rq2work .u{margin-left:.3em}
+.rq2x{display:inline-flex;align-items:center;gap:.2em}
+.rq2x .t.jn{margin-left:-.2em}
+.rq2x .fr .nu,.rq2x .fr .de{gap:.2em}
+.rq2x .t{border:0;padding:0 .03em;min-width:0}
+.rq2x .fr .t{font-size:.86em}
+.rq2x .pw .e{font-size:.62em;margin-top:-.3em}
+.rq2q{margin:0 .3em}
+.rqp .rq2x,.rqform .rq2x{line-height:1.05}
+@media (min-width:761px) and (max-height:740px){.rq2 .rq2stage{height:156px}.rq2 .rq2top{gap:9px}.rq2 .rq2stage .eq{font-size:clamp(30px,3.6vw,52px)}}
+@media (max-width:760px){.rq2 .rq2stage{height:190px;padding:10px 4px}.rq2 .rq2stage .eq{font-size:34px}.rq2 .rq2stage .eq .L,.rq2 .rq2stage .eq .R{padding:.1em .12em}}
+.rq2 .rq2nx[hidden]{display:none}
+.rq2 .rq2top{display:flex;flex-direction:column;gap:14px}
+.rq2 .rq2work>.eq{flex:none}
+.rq2 .rq2work{max-height:max(100px,calc(100vh - 730px))}

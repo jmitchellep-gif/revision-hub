@@ -262,3 +262,5 @@
 
 /* The new hands-on lesson (rearrange.js, John 29 Dec) is tried at its own address, ?rq=new, until John is happy; this lesson stays the one students see until then. */
 if (/[?&]rq=new\b/.test(location.search)) window.COSMOS_LESSONS.K3.rearrange = true;
+/* John chose how pieces move on 30 Dec; the lesson rebuilt that way (rearrange2.js) is at ?rq=new too, and replaces the 29 Dec board there. */
+if (/[?&]rq=new\b/.test(location.search)) window.COSMOS_LESSONS.K3.rearrange2 = true;
