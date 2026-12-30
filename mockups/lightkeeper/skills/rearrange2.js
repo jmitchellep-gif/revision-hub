@@ -191,7 +191,7 @@
         var q = p.concat(i), sg = i ? (x.s < 0 ? "− " : "+ ") : x.s < 0 ? "−" : "";
         if (tok(x.e)) return tile(x.e.id, sg + LT(x.e), o, q, 0, side);
         var inner = draw1(x.e, o, q, side);
-        if (x.e.k === "add") inner = br(x.e, inner, o);
+        if (x.e.k === "add" || (o.sheet && x.e.k === "mul")) inner = br(x.e, inner, o);   // the equation sheet brackets a product in a sum: v² = u² + (2 × a × s)
         return (sg ? bit("o", "g" + x.e.id, sg.trim(), o) : "") + inner;
       }).join("");
       case "sq": {
@@ -276,7 +276,7 @@
     { var q0 = stage.querySelector(".eq"); q0.style.gridTemplateColumns = drag && drag.on && drag.auto ? "auto auto auto" : "minmax(0,1fr) auto minmax(0,1fr)"; q0.style.justifyContent = "center"; }
     stage.classList.toggle("solved", solved());
     var w = "";
-    pre().forEach(function (s) { w += line(s, { live: false, open: true }, { cls: "form" }); });   // the formula as the equation sheet writes it
+    pre().forEach(function (s) { w += line(s, { live: false, open: true, sheet: true }, { cls: "form" }); });   // the formula as the equation sheet writes it
     st.hist.concat([st.cur]).forEach(function (s, j, all) { w += line(s, { live: false, open: o.open }, { why: j ? all[j - 1].next : "", cls: j === all.length - 1 ? "now" : "" }); });
     w += answerLine();
     work.innerHTML = w;
@@ -579,7 +579,7 @@
     if (GOALS.every(function (x) { return goalDone(x.id); }) && H.recordLearned) H.recordLearned();
     top();
   }
-  function stat(e, open) { return '<span class="rq2x">' + draw1(norm(clone(e), {}), { live: false, open: !!open }, [], "") + "</span>"; }
+  function stat(e, open) { return '<span class="rq2x">' + draw1(norm(clone(e), {}), { live: false, open: !!open, sheet: !!open }, [], "") + "</span>"; }
   var OK = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
   var UNDO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>';
   var REDO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg>';
