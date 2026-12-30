@@ -258,8 +258,8 @@
 
   /* ---------- doing things ---------- */
   function push(next, ann, joined) { st.hist.push({ L: st.cur.L, R: st.cur.R, next: next, ann: ann || "", joined: !!joined }); }
-  function commitMove(m, rect, stamp) {
-    var from = {}; m.piece.forEach(function (id) { from[id] = rect; });
+  function commitMove(m, rect, stamp, target) {
+    var from = {}; if (target) from[target] = rect; else m.piece.forEach(function (id) { from[id] = rect; });
     push(m.why, ANN(m.pl));
     say("");
     if (stamp) {   // dropped on the =: both whole sides get the step; what is left over waits for the student
@@ -320,7 +320,20 @@
     return { src: src, dst: dst };
   }
   function half(m, across) { return across ? m.after : st.cur; }   // held over its own side: the equation as it was; over the other side: as it will be
-  function hideOf(m) { var h = {}; m.piece.forEach(function (id) { h[id] = 1; }); return h; }
+  function hideOf(m) { var h = {}; m.piece.forEach(function (id) { h[id] = 1; h["o" + id] = 1; }); return h; }
+  function aim(x, y) {   // the copy of the piece nearest the pointer is the one shown as an outline: it lands there (26/4 or 6/4)
+    var m = drag.m, t0 = m.piece.length === 1 && stage.querySelector('.eq:last-child [data-id="' + m.piece[0] + '"]');
+    if (!t0 || !drag.across) { drag.target = null; return; }
+    var was = drag.was || (drag.was = idsOf(st.cur)), txt = t0.textContent, best = null, bd = 1e9;
+    stage.querySelectorAll(".eq:last-child .t[data-id]").forEach(function (el) {
+      var id = el.dataset.id; if (el.textContent !== txt || (was[id] && id !== m.piece[0])) return;
+      var r = el.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y);
+      if (d < bd) { bd = d; best = el; }
+    });
+    if (!best) return;
+    stage.querySelectorAll(".eq:last-child .t.slot").forEach(function (el) { el.classList.remove("slot"); });
+    best.classList.add("slot"); drag.target = best.dataset.id;
+  }
 
   stage.addEventListener("pointerdown", function (ev) {
     var el = ev.target.closest(".eq:last-child .t[data-id]");
@@ -346,6 +359,7 @@
         var t = m.piece[0] && stage.querySelector('.eq:last-child [data-id="' + m.piece[0] + '"]');
         if (t) { var tr = t.getBoundingClientRect(); drag.fly.innerHTML = t.innerHTML; drag.fly.style.fontSize = getComputedStyle(t).fontSize; drag.fly.style.minWidth = tr.width + "px"; drag.fly.style.height = tr.height + "px"; }
       }
+      aim(ev.clientX, ev.clientY);
     }
   });
   function startDrag() {
@@ -396,7 +410,7 @@
     if (other) {
       d.fly.remove();
       if (st.v === 2) stage.style.setProperty("--p", 1);
-      commitMove(d.m, fr, st.v === 4);
+      commitMove(d.m, fr, st.v === 4, live4() ? d.target : null);
       stage.style.setProperty("--p", 0);
       return;
     }
