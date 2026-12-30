@@ -643,6 +643,6 @@
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(!e.shiftKey); rerender(); }
   });
 
-  R.engine = { simpStep, simp1, simpAll, simplify, nextS, hintQ, EQS, GOALS, bestMove, setTab, goTo, plan, move, next, fold, txt, tilesOf, start, fewest, isDone, fresh, undo, swap, goBack, reset, done, S, N, MUL, DIV, ADD, NEG, SQ, RT };
+  R.engine = { cancelAt, workAt, apply, setAt, simpStep, simp1, simpAll, simplify, nextS, hintQ, EQS, GOALS, bestMove, setTab, goTo, plan, move, next, fold, txt, tilesOf, start, fewest, isDone, fresh, undo, swap, goBack, reset, done, S, N, MUL, DIV, ADD, NEG, SQ, RT };
   R.view = view;
 })();

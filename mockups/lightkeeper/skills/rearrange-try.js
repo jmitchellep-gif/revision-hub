@@ -1,150 +1,175 @@
-/* Rearranging: six ways to move a number across the equals sign (try-out page for John, 29 Dec).
-   Every visible bit (number, sign, fraction line, root line) is a leaf with data-id, so a move
-   can be animated from where each bit was to where it ends up. Nothing waits on a timer. */
+/* Rearranging: six ways to move a number across the equals sign (try-out page for John, 29-30 Dec).
+   Any number, letter or little ² can be moved, in any order (John, 30 Dec: "the chance to get things wrong"): the move is done to both whole
+   sides with the lesson's own rules (rearrange.js), however messy that makes it, and numbers combine when the student taps or drops one on another.
+   Every visible bit has a data-id that it keeps from one state to the next, so each move is animated from where things were. No timers. */
 (function () {
   "use strict";
-  var T = function (x, id) { return { t: "n", x: x, id: id }; };
-  var O = function (x, id) { return { t: "o", x: x, id: id }; };
-  var F = function (n, d, id) { return { t: "f", n: n, d: d, id: id }; };
-  var RT = function (leaf, items, id) { return { t: "r", leaf: leaf, items: items, id: id }; };
-  var PW = function (base, e) { return { t: "p", base: base, e: e }; };
+  var G = window.COSMOS_REARRANGE.engine;
+  var RQ = window.COSMOS_REARRANGE;
+  var S = G.S, N = G.N, MUL = G.MUL, DIV = G.DIV, ADD = G.ADD, SQ = G.SQ;
 
   var EQS = [
-    { name: "12 = 4 × R", s: [
-        { L: [T("12", "k")], R: [T("4", "p"), O("×", "x"), T("R", "r")] },
-        { L: [F([T("12", "k")], [T("4", "p")], "f")], R: [T("R", "r")] },
-        { L: [T("3", "m")], R: [T("R", "r")] }],
-      steps: [
-        { k: "move", piece: "p", tied: ["x"], from: "R", op: "÷ 4", why: "Divide both sides by 4.", pair: ["ps", "q"],
-          both: { L: [F([T("12", "k")], [T("4", "p")], "f")], R: [F([T("4", "ps"), O("×", "x"), T("R", "r")], [T("4", "q")], "f2")] } },
-        { k: "comb", pair: ["k", "p"], res: "m", why: "12 ÷ 4 = 3" }] },
-    { name: "R ÷ 4 = 2", s: [
-        { L: [F([T("R", "r")], [T("4", "p")], "f")], R: [T("2", "k")] },
-        { L: [T("R", "r")], R: [T("2", "k"), O("×", "xo"), T("4", "p")] },
-        { L: [T("R", "r")], R: [T("8", "m")] }],
-      steps: [
-        { k: "move", piece: "p", tied: [], from: "L", op: "× 4", why: "Multiply both sides by 4.", pair: ["ps", "q"],
-          both: { L: [F([T("R", "r")], [T("4", "ps")], "f"), O("×", "xq"), T("4", "q")], R: [T("2", "k"), O("×", "xo"), T("4", "p")] } },
-        { k: "comb", pair: ["k", "p"], res: "m", why: "2 × 4 = 8" }] },
-    { name: "20 = u + 8", s: [
-        { L: [T("20", "k")], R: [T("u", "r"), T("+ 8", "p")] },
-        { L: [T("20", "k"), T("− 8", "p")], R: [T("u", "r")] },
-        { L: [T("12", "m")], R: [T("u", "r")] }],
-      steps: [
-        { k: "move", piece: "p", tied: [], from: "R", op: "− 8", why: "Take 8 from both sides.", pair: ["ps", "q"],
-          both: { L: [T("20", "k"), T("− 8", "p")], R: [T("u", "r"), T("+ 8", "ps"), T("− 8", "q")] } },
-        { k: "comb", pair: ["k", "p"], res: "m", why: "20 − 8 = 12" }] },
-    { name: "v² = 49", s: [
-        { L: [PW([T("v", "r")], T("2", "p"))], R: [T("49", "k")] },
-        { L: [T("v", "r")], R: [RT("p", [T("49", "k")], "rc")] },
-        { L: [T("v", "r")], R: [T("7", "m")] }],
-      steps: [
-        { k: "move", piece: "p", tied: [], from: "L", op: "√", why: "Square root both sides.", pair: ["ps", "q"],
-          both: { L: [RT("q", [PW([T("v", "r")], T("2", "ps"))], "rq")], R: [RT("p", [T("49", "k")], "rc")] } },
-        { k: "comb", pair: ["p", "k"], res: "m", why: "√49 = 7" }] },
-    { name: "26 = 4 × R + 6", s: [
-        { L: [T("26", "k")], R: [T("4", "a"), O("×", "x"), T("R", "r"), T("+ 6", "p")] },
-        { L: [T("26", "k"), T("− 6", "p")], R: [T("4", "a"), O("×", "x"), T("R", "r")] },
-        { L: [T("20", "m")], R: [T("4", "a"), O("×", "x"), T("R", "r")] },
-        { L: [F([T("20", "m")], [T("4", "a")], "f")], R: [T("R", "r")] },
-        { L: [T("5", "n")], R: [T("R", "r")] }],
-      steps: [
-        { k: "move", piece: "p", tied: [], from: "R", op: "− 6", why: "Take 6 from both sides.", pair: ["ps", "q"],
-          both: { L: [T("26", "k"), T("− 6", "p")], R: [T("4", "a"), O("×", "x"), T("R", "r"), T("+ 6", "ps"), T("− 6", "q")] } },
-        { k: "comb", pair: ["k", "p"], res: "m", why: "26 − 6 = 20" },
-        { k: "move", piece: "a", tied: ["x"], from: "R", op: "÷ 4", why: "Divide both sides by 4.", pair: ["as", "q"],
-          both: { L: [F([T("20", "m")], [T("4", "a")], "f")], R: [F([T("4", "as"), O("×", "x"), T("R", "r")], [T("4", "q")], "f2")] } },
-        { k: "comb", pair: ["m", "a"], res: "n", why: "20 ÷ 4 = 5" }] }
+    { name: "12 = 4 × R", L: N(12), R: MUL(N(4), S("R")), unk: "R", ans: 3 },
+    { name: "R ÷ 4 = 2", L: DIV(S("R"), N(4)), R: N(2), unk: "R", ans: 8 },
+    { name: "20 = u + 8", L: N(20), R: ADD(S("u"), N(8)), unk: "u", ans: 12 },
+    { name: "v² = 49", L: SQ(S("v")), R: N(49), unk: "v", ans: 7 },
+    { name: "26 = 4 × R + 6", L: N(26), R: ADD(MUL(N(4), S("R")), N(6)), unk: "R", ans: 5 }
   ];
-  var VERS = [
-    "1 Moves, then combines",
-    "2 Moves, you combine",
-    "3 Both sides as you drag",
-    "4 Changes as you drag",
-    "5 Drop on the =",
-    "6 New line each move"
-  ];
+  EQS.forEach(function (q, k) { q.id = "try" + k; q.val = {}; G.EQS.push(q); });   // the lesson's rules judge a move on the true values (no square root of a side below zero)
+  var VERS = ["1 Moves, then combines", "2 Moves, you combine", "3 Both sides as you drag", "4 Changes as you drag", "5 Drop on the =", "6 New line each move", "Changes as you drag, working below"];
+  var ORDER = [6, 0, 1, 2, 3, 4, 5];
+  function live4() { return st.v === 3 || st.v === 6; }   // the equation is always what is true for where the piece is held (John, 30 Dec)
+  var SAY = { "−": function (p) { return "Take away " + p + " from both sides."; }, "+": function (p) { return "Add " + p + " to both sides."; },
+    "÷": function (p) { return "Divide both sides by " + p + "."; }, "×": function (p) { return "Multiply both sides by " + p + "."; },
+    "√": function () { return "Square root both sides."; }, "²": function () { return "Square both sides."; }, neg: function () { return "Multiply both sides by −1."; } };
+  var ANN = function (pl) { return pl.op === "√" ? "√" : pl.op === "²" ? "²" : pl.op === "neg" ? "× (−1)" : pl.op + " " + G.txt(pl.part, "den"); };
 
-  var st = { v: 0, e: 0, i: 0, rest: null, hist: [] };
-  var stage = document.getElementById("stage"), work = document.getElementById("work");
-  var MOVE = 340, MERGE = 300, busyTill = 0, chain = 0;
-  function busy(ms) { busyTill = Math.max(busyTill, Date.now() + ms); }
-  function stopChain() { clearTimeout(chain); chain = 0; busyTill = 0; }
+  /* ---------- trees that keep their ids ---------- */
+  var uid = 0;
+  function nid() { return "n" + (++uid); }
+  function norm(e, seen) {
+    var n;
+    if (e.k === "s" || e.k === "n") {
+      if (!e.id) { e.id = nid(); seen[e.id] = 1; return e; }   // a fresh piece: give it a name
+      if (seen[e.id]) { n = { k: e.k, v: e.v, id: nid() }; seen[n.id] = 1; return n; }
+      seen[e.id] = 1; return e;
+    }
+    if (e.k === "mul") n = { k: "mul", a: e.a.map(function (f) { return norm(f, seen); }) };
+    else if (e.k === "div") n = { k: "div", n: norm(e.n, seen), d: norm(e.d, seen) };
+    else if (e.k === "add") n = { k: "add", a: e.a.map(function (x) { return { s: x.s, e: norm(x.e, seen) }; }) };
+    else n = { k: e.k, e: norm(e.e, seen) };
+    n.id = e.id && !seen[e.id] ? e.id : nid(); seen[n.id] = 1;
+    return n;
+  }
+  function normSt(st) { var seen = {}; return { L: norm(st.L, seen), R: norm(st.R, seen) }; }
+  function clone(e, keep) {   // keep: the same ids (the piece that moves); otherwise new ones
+    var n;
+    if (e.k === "s" || e.k === "n") { n = { k: e.k, v: e.v }; if (keep) n.id = e.id; return n; }
+    if (e.k === "mul") n = { k: "mul", a: e.a.map(function (f) { return clone(f, keep); }) };
+    else if (e.k === "div") n = { k: "div", n: clone(e.n, keep), d: clone(e.d, keep) };
+    else if (e.k === "add") n = { k: "add", a: e.a.map(function (x) { return { s: x.s, e: clone(x.e, keep) }; }) };
+    else n = { k: e.k, e: clone(e.e, keep) };
+    if (keep) n.id = e.id;
+    return n;
+  }
+  function at(e, p) { return p.reduce(function (x, i) { return i === "n" || i === "d" || i === "e" ? x[i] : x.k === "add" ? x.a[i].e : x.a[i]; }, e); }
+  function strip(e, p, handle) {   // the node at p gets new names, so the copy that moves can keep the old ones
+    if (!p.length) { if (handle) { var c = Object.assign({}, e); delete c.id; return c; } return clone(e, false); }
+    var h = p[0], t = p.slice(1), n;
+    if (e.k === "mul") { n = { k: "mul", a: e.a.slice() }; n.a[h] = strip(e.a[h], t, handle); }
+    else if (e.k === "add") { n = { k: "add", a: e.a.map(function (x, i) { return i === h ? { s: x.s, e: strip(x.e, t, handle) } : x; }) }; }
+    else if (e.k === "div") { n = h === "n" ? { k: "div", n: strip(e.n, t, handle), d: e.d } : { k: "div", n: e.n, d: strip(e.d, t, handle) }; }
+    else n = { k: e.k, e: strip(e.e, t, handle) };
+    n.id = e.id; return n;
+  }
+
+  /* ---------- a move: both whole sides get the step ---------- */
+  function planMove(st, side, q, h) {
+    RQ.eq = EQS[window.TRY ? window.TRY.st.e : 0].id;
+    var n = G.next(st, side, q, h), pl = n.pl;
+    if (pl.no) return { no: pl.no };
+    var o = side === "L" ? "R" : "L", node = at(st[side], q), part = pl.part;
+    var mine = !h && part === node;   // the piece itself travels; otherwise (½, −1, √, ²) a new piece arrives
+    var dst = G.apply(st[o], pl.op, mine ? clone(part, true) : part ? clone(part) : null);
+    if (h) dst = Object.assign({}, dst, { id: node.id });   // the ² is the √ that lands over the other side
+    var src0 = mine || h ? strip(st[side], q, !!h) : st[side];
+    var src = G.apply(src0, pl.op, part ? clone(part) : null);
+    if (pl.op === "÷") { dst = spread(dst); src = spread(src); }   // every term is divided, so students see it all gets divided (John, 30 Dec)
+    var both = {}; both[side] = src; both[o] = dst; both = normSt(both);
+    var after = both;
+    if (pl.op === "÷" && both[side].k === "add" && st[side].k === "add" && q.length > 1) {   // the term the piece came from: it cancels there
+      var ti = q[0], te = both[side].a[ti].e, rc = G.cancelAt(te, []);
+      if (rc) { after = {}; after[side] = G.setAt(both[side], [ti], rc.e); after[o] = both[o]; after = normSt(after); }
+    }
+    if (pl.cancel) {   // the piece and its undoing step meet where it was, and cancel
+      var r = pl.op === "neg" ? G.workAt(both[side], []) : G.cancelAt(both[side], []);
+      if (r) { after = {}; after[side] = r.e; after[o] = both[o]; after = normSt(after); }
+    }
+    return { pl: pl, side: side, o: o, both: both, after: after, piece: h ? [node.id] : mine ? leaves(node) : [], why: SAY[pl.op](part ? G.txt(part, "top") : "") };
+  }
+  function spread(e) {   // (a + b) ÷ 4 written as a ÷ 4 + b ÷ 4
+    if (e.k !== "div" || e.n.k !== "add") return e;
+    return { k: "add", a: e.n.a.map(function (x, i) { return { s: x.s, e: DIV(x.e, i ? clone(e.d) : e.d) }; }) };
+  }
+  function leaves(e) {
+    if (e.k === "s" || e.k === "n") return [e.id];
+    var k = e.k === "mul" ? e.a : e.k === "add" ? e.a.map(function (x) { return x.e; }) : e.k === "div" ? [e.n, e.d] : [e.e];
+    var out = e.k === "sq" || e.k === "rt" ? [e.id] : [];
+    k.forEach(function (c) { out = out.concat(leaves(c)); });
+    return out;
+  }
+  /* ---------- combining: every rule that applies anywhere ---------- */
+  function kids(e, p) {
+    return e.k === "mul" ? e.a.map(function (f, i) { return [f, p.concat(i)]; }) : e.k === "add" ? e.a.map(function (x, i) { return [x.e, p.concat(i)]; }) :
+      e.k === "div" ? [[e.n, p.concat("n")], [e.d, p.concat("d")]] : e.k === "sq" || e.k === "rt" ? [[e.e, p.concat("e")]] : [];
+  }
+  function options(st) {
+    var out = [];
+    ["L", "R"].forEach(function (sd) {
+      (function walk(e, p) {
+        [G.cancelAt, G.workAt].forEach(function (f) {
+          var r = f(e, p); if (!r) return;
+          var ids = [];
+          r.hit.forEach(function (hp) { if (hp && hp.h) ids.push(at(st[sd], hp.h).id); else ids = ids.concat(leaves(at(st[sd], hp))); });
+          out.push({ side: sd, at: p, e: r.e, ids: ids, say: r.say, cancel: f === G.cancelAt });
+        });
+        kids(e, p).forEach(function (c) { walk(c[0], c[1]); });
+      })(st[sd], []);
+    });
+    return out;
+  }
+  function doOption(st, op) { var n = { L: st.L, R: st.R }; n[op.side] = G.setAt(st[op.side], op.at, op.e); return normSt(n); }
 
   /* ---------- drawing ---------- */
-  function html(items, o) { return items.map(function (it) { return one(it, o); }).join(""); }
-  function cls(id, o) {
-    var c = [];
-    if (!o.live) return "";
-    if (o.can && o.can.indexOf(id) >= 0) c.push("can");
-    if (o.pair && o.pair.indexOf(id) >= 0) c.push("pair");
-    if (o.src && o.src.indexOf(id) >= 0) c.push("src");
-    if (o.dst && o.dst.indexOf(id) >= 0) c.push("dst");
-    if (o.hide && o.hide.indexOf(id) >= 0) c.push("hid");
-    return c.length ? " " + c.join(" ") : "";
+  var NUM = function (v) { return v === 0.5 ? "½" : String(+(+v).toPrecision(10)).replace("-", "−"); };
+  var LT = function (e) { return e.k === "s" ? e.v : NUM(e.v); };
+  var ROOT = '<svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.4 12.2 L2.6 10.9 L5.2 19.2 L9.4 0.8 L10 0.8"/></svg><i class="sr">√</i>';
+  function tok(e) { return e.k === "s" || e.k === "n"; }
+  function marks(id, o) { var c = ""; if (o.live) { if (o.src && o.src[id]) c += " src"; if (o.dst && o.dst[id]) c += " dst"; if (o.hide && o.hide[id]) c += " slot"; } return c; }
+  function tile(id, text, o, q, h, side, extra) {
+    return '<span class="t' + (o.live ? " can" : "") + (extra ? " " + extra : "") + marks(id, o) + '"' + (o.live ? ' data-id="' + id + '" data-s="' + side + '" data-q="' + q.join(".") + '"' + (h ? ' data-h="1"' : "") : "") + ">" + text + "</span>";
   }
-  function attr(id, o) { return o.live ? ' data-id="' + id + '"' : ""; }
-  function one(it, o) {
-    if (it.t === "n") return '<span class="t' + cls(it.id, o) + '"' + attr(it.id, o) + ">" + it.x + "</span>";
-    if (it.t === "o") return '<span class="o' + cls(it.id, o) + '"' + attr(it.id, o) + ">" + it.x + "</span>";
-    if (it.t === "f") return '<span class="fr"><span class="nu">' + html(it.n, o) + '</span><span class="fb' + cls("b" + it.id, o) + '"' + attr("b" + it.id, o) + '></span><span class="de">' + html(it.d, o) + "</span></span>";
-    if (it.t === "r") return '<span class="rt"><span class="t rs' + cls(it.leaf, o) + '"' + attr(it.leaf, o) + '>√</span><span class="rad"><span class="ol' + cls("o" + it.id, o) + '"' + attr("o" + it.id, o) + "></span>" + html(it.items, o) + "</span></span>";
-    if (it.t === "p") return '<span class="pw">' + html(it.base, o) + '<span class="t e' + cls(it.e.id, o) + '"' + attr(it.e.id, o) + ">" + it.e.x + "</span></span>";
+  function bit(cl, id, text, o) { return '<span class="' + cl + marks(id, o) + '"' + (o.live ? ' data-id="' + id + '"' : "") + ">" + text + "</span>"; }
+  function br(e, inner, o) { return bit("o", "l" + e.id, "(", o) + inner + bit("o", "r" + e.id, ")", o); }
+  function draw1(e, o, p, side) {
+    switch (e.k) {
+      case "s": case "n": return tile(e.id, LT(e), o, p, 0, side);
+      case "mul": return e.a.map(function (f, i) {
+        var x = draw1(f, o, p.concat(i), side);
+        if (f.k === "add" || f.k === "mul" || (f.k === "n" && f.v < 0)) x = br(f, x, o);
+        return (i ? bit("o", "x" + f.id, "×", o) : "") + x;
+      }).join("");
+      case "div": return '<span class="fr"><span class="nu">' + draw1(e.n, o, p.concat("n"), side) + "</span>" + bit("fb", "b" + e.id, "", o) + '<span class="de">' + draw1(e.d, o, p.concat("d"), side) + "</span></span>";
+      case "add": return e.a.map(function (x, i) {
+        var q = p.concat(i), sg = i ? (x.s < 0 ? "− " : "+ ") : x.s < 0 ? "−" : "";
+        if (tok(x.e)) return tile(x.e.id, sg + LT(x.e), o, q, 0, side);
+        var inner = draw1(x.e, o, q, side);
+        if (x.e.k === "add") inner = br(x.e, inner, o);
+        return (sg ? bit("o", "g" + x.e.id, sg.trim(), o) : "") + inner;
+      }).join("");
+      case "sq": {
+        var b = draw1(e.e, o, p.concat("e"), side);
+        if (!tok(e.e)) b = br(e.e, b, o);
+        return '<span class="pw">' + b + tile(e.id, "2", o, p, 1, side, "e") + "</span>";
+      }
+      case "rt": return '<span class="rt">' + tile(e.id, ROOT, o, p, 1, side, "rs") + '<span class="rad">' + bit("ol", "o" + e.id, "", o) + draw1(e.e, o, p.concat("e"), side) + "</span></span>";
+    }
     return "";
   }
   function line(s, o, extra) {
     extra = extra || {};
-    return '<div class="eq' + (extra.cls ? " " + extra.cls : "") + '"><div class="L">' + html(s.L, o) + '</div><div class="E">=</div><div class="R">' + html(s.R, o) + (extra.ann ? '<span class="ann">' + extra.ann + " both sides</span>" : "") + "</div>" + (extra.why ? '<div class="why">' + extra.why + "</div>" : "") + "</div>";
+    return '<div class="eq' + (extra.cls ? " " + extra.cls : "") + '"><div class="L">' + draw1(s.L, o, [], "L") + '</div><div class="E">=</div><div class="R">' + draw1(s.R, o, [], "R") +
+      (extra.ann ? '<span class="ann">' + extra.ann + " both sides</span>" : "") + "</div>" + (extra.why ? '<div class="why">' + extra.why + "</div>" : "") + "</div>";
   }
-  function strip(items, ids) {
-    var out = [];
-    items.forEach(function (it) {
-      if ((it.t === "n" || it.t === "o") && ids.indexOf(it.id) >= 0) return;
-      if (it.t === "f") { var n = strip(it.n, ids), d = strip(it.d, ids); if (!d.length) out.push.apply(out, n); else out.push(F(n, d, it.id)); return; }
-      if (it.t === "p" && ids.indexOf(it.e.id) >= 0) { out.push.apply(out, it.base); return; }
-      out.push(it);
-    });
-    return out;
-  }
-  function find(items, id) {
-    for (var k = 0; k < items.length; k++) {
-      var it = items[k];
-      if ((it.t === "n" || it.t === "o") && it.id === id) return it.x;
-      if (it.t === "r" && it.leaf === id) return "√";
-      if (it.t === "p" && it.e.id === id) return it.e.x;
-      var sub = it.t === "f" ? it.n.concat(it.d) : it.t === "r" ? it.items : it.t === "p" ? it.base : [];
-      var r = find(sub, id); if (r) return r;
-    }
-    return null;
-  }
+  function idsOf(s) { var m = {}; (line(s, { live: true }).match(/data-id="[^"]+"/g) || []).forEach(function (x) { m[x.slice(9, -1)] = 1; }); return m; }
 
-  function E() { return EQS[st.e]; }
-  function step() { return E().steps[st.i]; }
-  function liveOpts(extra) {
-    var s = step(), o = { live: true, can: [], pair: [] };
-    if (s && st.rest === "both") o.pair = s.pair.slice();
-    else if (s && s.k === "move") o.can = [s.piece];
-    else if (s && s.k === "comb") o.pair = s.pair.slice();
-    for (var k in extra) o[k] = extra[k];
-    return o;
-  }
-  function draw(state, o) {
-    state = state || (st.rest === "both" ? step().both : E().s[st.i]);
-    o = o || liveOpts();
-    var h = "";
-    if (st.v === 5) {
-      for (var k = 0; k < st.i; k++) {
-        var sk = E().steps[k];
-        h += line(E().s[k], { live: false }, { cls: "old", ann: sk.k === "move" ? sk.op : "" });
-      }
-    }
-    stage.innerHTML = h + line(state, o);
-    var w = "";
-    if (st.v !== 5) for (var j = 0; j <= st.i; j++) w += line(E().s[j], { live: false }, { why: j ? E().steps[j - 1].why : "" });
-    work.innerHTML = w;
-    fit();
-    document.getElementById("undo").disabled = !st.hist.length;
-  }
+  /* ---------- state ---------- */
+  var st = { v: 6, e: 0, cur: null, hist: [] };   // hist: earlier states {L, R, next (what was done to it), ann}
+  var stage = document.getElementById("stage"), work = document.getElementById("work"), msgEl = document.getElementById("msg");
+  var MOVE = 340, MERGE = 300, busyTill = 0, chain = 0;
+  function busy(ms) { busyTill = Math.max(busyTill, Date.now() + ms); }
+  function stopChain() { clearTimeout(chain); chain = 0; busyTill = 0; }
+  function say(t) { msgEl.textContent = t || ""; }
 
   function tight(c) {
     if (c.scrollWidth > c.clientWidth + 1) return true;
@@ -157,39 +182,43 @@
     stage.querySelectorAll(".eq").forEach(function (q) {
       q.style.fontSize = "";
       var fs = parseFloat(getComputedStyle(q).fontSize), n = 0;
-      while (n++ < 30 && fs > 16 && [].some.call(q.children, tight)) { fs -= 2; q.style.fontSize = fs + "px"; }
+      while (n++ < 40 && fs > 14 && [].some.call(q.children, tight)) { fs -= 2; q.style.fontSize = fs + "px"; }
     });
   }
+  function draw(state, o) {
+    state = state || st.cur; o = o || { live: true };
+    var h = "";
+    if (st.v === 5) st.hist.forEach(function (s) { if (!s.joined) h += line(s, { live: false }, { cls: "old", ann: s.ann }); });
+    stage.innerHTML = h + line(state, o);
+    var w = "";
+    if (st.v !== 5) st.hist.concat([st.cur]).forEach(function (s, j, all) { w += line(s, { live: false }, { why: j ? all[j - 1].next : "" }); });
+    work.innerHTML = w;
+    document.getElementById("undo").disabled = !st.hist.length;
+    fit();
+  }
+
   /* ---------- animation ---------- */
   function snap() {
     var m = {};
-    stage.querySelectorAll("[data-id]").forEach(function (el) {
-      if (el.classList.contains("hid")) return;
-      m[el.dataset.id] = { r: el.getBoundingClientRect(), el: el };
-    });
+    stage.querySelectorAll("[data-id]").forEach(function (el) { if (!el.classList.contains("hid") && !el.classList.contains("slot")) m[el.dataset.id] = { r: el.getBoundingClientRect(), el: el }; });
     return m;
   }
   function ghost(el, r) {
-    var g = el.cloneNode(true);
-    g.classList.add("ghost"); g.classList.remove("can", "pair", "src", "dst");
-    var cs = getComputedStyle(el);
-    g.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;font-size:" + cs.fontSize + ";font-weight:" + cs.fontWeight + ";line-height:" + cs.lineHeight + ";color:" + cs.color + ";opacity:" + cs.opacity + ";background:transparent;box-sizing:border-box;display:flex;align-items:center;justify-content:center";
+    var g = el.cloneNode(true), cs = getComputedStyle(el), line = el.classList.contains("fb") || el.classList.contains("ol");
+    g.classList.add("ghost"); g.classList.remove("can", "src", "dst");
+    g.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;font-size:" + cs.fontSize + ";font-weight:" + cs.fontWeight + ";line-height:" + cs.lineHeight + ";color:" + cs.color + ";opacity:" + cs.opacity + ";background:" + (line ? cs.backgroundColor : "transparent") + ";box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-color:transparent;box-shadow:none";
     document.body.appendChild(g);
     return g;
   }
-  /* go: redraw, then move every bit from where it was. opt.from = {id: rect} overrides;
-     opt.merge = {ids:[..], into:id|null} pulls those bits together and lets the result grow out of them. */
+  function avg(rs, k, w) { var s = 0; rs.forEach(function (r) { s += r[k] + r[w] / 2; }); return rs.length ? s / rs.length : 0; }
+  /* go: redraw, then move every bit from where it was. opt.from = {id: rect}; opt.merge = {ids, into} pulls those bits together into the new one */
   function go(redraw, opt) {
     opt = opt || {};
     if (!drag) busy((opt.dur || MOVE) + (opt.merge ? 160 : 0));
     var before = snap(), from = opt.from || {};
     Object.keys(from).forEach(function (id) { before[id] = { r: from[id], el: before[id] ? before[id].el : null }; });
-    var ghosts = {};
-    Object.keys(before).forEach(function (id) { if (before[id].el) ghosts[id] = { el: before[id].el.cloneNode(true), cs: getComputedStyle(before[id].el) }; });
     var gs = {};
-    Object.keys(before).forEach(function (id) {
-      if (before[id].el) { var g = ghost(before[id].el, before[id].r); g.style.visibility = "hidden"; gs[id] = g; }
-    });
+    Object.keys(before).forEach(function (id) { if (before[id].el) { var g = ghost(before[id].el, before[id].r); g.style.visibility = "hidden"; gs[id] = g; } });
     redraw();
     var after = snap(), merge = opt.merge, target = null;
     if (merge) {
@@ -205,8 +234,7 @@
       }
       var b = before[id];
       if (b && !(merge && merge.ids.indexOf(id) >= 0)) {
-        var dx = b.r.left - a.left, dy = b.r.top - a.top;
-        var sx = a.width ? b.r.width / a.width : 1, sy = a.height ? b.r.height / a.height : 1;
+        var dx = b.r.left - a.left, dy = b.r.top - a.top, sx = a.width ? b.r.width / a.width : 1, sy = a.height ? b.r.height / a.height : 1;
         if (Math.abs(dx) + Math.abs(dy) + Math.abs(sx - 1) + Math.abs(sy - 1) < 0.5) return;
         el.style.transformOrigin = "0 0";
         el.animate([{ transform: "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")" }, { transform: "none" }], { duration: opt.dur || MOVE, easing: "cubic-bezier(.25,.8,.25,1)" });
@@ -215,127 +243,121 @@
       }
     });
     Object.keys(gs).forEach(function (id) {
-      var g = gs[id], b = before[id];
-      var leaving = !after[id] || (merge && merge.ids.indexOf(id) >= 0);
-      if (!leaving) { g.remove(); return; }
+      var g = gs[id], b = before[id], merging = merge && merge.ids.indexOf(id) >= 0;
+      if (after[id] && !merging) { g.remove(); return; }
       g.style.visibility = "visible";
       var an;
-      if (merge && merge.ids.indexOf(id) >= 0) {
+      if (merging) {
         var dx = target.x - (b.r.left + b.r.width / 2), dy = target.y - (b.r.top + b.r.height / 2);
         an = g.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.6)", opacity: .8, offset: .6 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.3)", opacity: 0 }], { duration: MERGE, easing: "ease-in" });
-      } else {
-        an = g.animate([{ opacity: g.style.opacity || 1 }, { opacity: 0 }], { duration: 140 });
-      }
+      } else an = g.animate([{ opacity: g.style.opacity || 1 }, { opacity: 0 }], { duration: 140 });
       an.onfinish = function () { g.remove(); };
     });
   }
-  function avg(rs, k, w) { var s = 0; rs.forEach(function (r) { s += r[k] + r[w] / 2; }); return rs.length ? s / rs.length : 0; }
 
-  /* ---------- moves ---------- */
-  function push() { st.hist.push({ i: st.i, rest: st.rest }); }
-  function commitMove(rect) {
-    var s = step(), from = {}; from[s.piece] = rect;
-    push();
-    if (st.v === 4) { // drop on the =: both sides get it, the student clears the pair
-      var orig = stage.querySelector('[data-id="' + s.piece + '"]');
-      var or = orig ? orig.getBoundingClientRect() : rect;
-      from[s.pair[0]] = or; from[s.pair[1]] = rect;
-      st.rest = "both";
+  /* ---------- doing things ---------- */
+  function push(next, ann, joined) { st.hist.push({ L: st.cur.L, R: st.cur.R, next: next, ann: ann || "", joined: !!joined }); }
+  function commitMove(m, rect, stamp) {
+    var from = {}; m.piece.forEach(function (id) { from[id] = rect; });
+    push(m.why, ANN(m.pl));
+    say("");
+    if (stamp) {   // dropped on the =: both whole sides get the step; what is left over waits for the student
+      var now = idsOf(m.both), was = idsOf(st.cur);
+      Object.keys(now).forEach(function (id) { if (!was[id] && !from[id] && /^n/.test(id)) from[id] = rect; });
+      st.cur = m.both;
       go(function () { draw(); }, { from: from });
       return;
     }
-    st.i++; st.rest = null;
+    st.cur = m.after;
     go(function () { draw(); }, { from: from });
-    if (st.v === 0 && step() && step().k === "comb") { // John's idea: lands, then combines in one movement
-      var c = step();
-      busy(MOVE + 60 + MERGE + 160);
-      chain = setTimeout(function () { chain = 0; st.i++; go(function () { draw(); }, { merge: { ids: c.pair, into: c.res } }); }, MOVE + 40);
+    if (st.v === 0) {   // John's idea: it lands, then combines with the number there, in one movement
+      var c = options(st.cur).filter(function (op) { return !op.cancel && op.side === m.o && op.ids.some(function (id) { return m.piece.indexOf(id) >= 0; }); })[0];
+      if (c) { busy(MOVE + 60 + MERGE + 160); chain = setTimeout(function () { chain = 0; combine(c, null, true); }, MOVE + 40); }
     }
   }
-  function combine() {
-    var c = step(); push(); st.i++; st.rest = null;
-    go(function () { draw(); }, { merge: { ids: c.pair, into: c.res } });
-  }
-  function cancelPair() {
-    var s = step(); push(); st.i++; st.rest = null;
-    go(function () { draw(); }, { merge: { ids: s.pair, into: null } });
+  function combine(op, from, joined) {
+    var was = idsOf(st.cur);
+    push(op.say, "", joined);
+    st.cur = doOption(st.cur, op);
+    var now = idsOf(st.cur), fresh = Object.keys(now).filter(function (id) { return !was[id] && /^n/.test(id); });
+    say("");
+    go(function () { draw(); }, { from: from || {}, merge: { ids: op.ids, into: fresh.length === 1 ? fresh[0] : null } });
   }
   function undo() {
     if (!st.hist.length || drag) return;
-    if (chain) { stopChain(); }
-    var h = st.hist.pop(); st.i = h.i; st.rest = h.rest;
+    stopChain();
+    var h = st.hist.pop();
+    if (h.joined && st.hist.length) h = st.hist.pop();   // version 1 moved and combined in one go, so Undo takes back both
+    st.cur = { L: h.L, R: h.R }; say("");
     go(function () { draw(); });
   }
-  function reset() { stopChain(); dropDrag(); st.i = 0; st.rest = null; st.hist = []; draw(); }
+  function reset() { stopChain(); dropDrag(); var q = EQS[st.e]; st.cur = normSt({ L: clone(q.L), R: clone(q.R) }); st.hist = []; say(""); draw(); }
 
   /* ---------- dragging ---------- */
   var drag = null;
-  function eqX() { var e = stage.querySelector(".eq:last-child .E").getBoundingClientRect(); return e.left + e.width / 2; }
+  function eqEl() { return stage.querySelector(".eq:last-child .E"); }
+  function eqX() { var e = eqEl().getBoundingClientRect(); return e.left + e.width / 2; }
   function onOther(x, from) { var c = eqX(); return from === "R" ? x < c : x > c; }
-  function overEquals(x, y) { var e = stage.querySelector(".eq:last-child .E").getBoundingClientRect(); return x > e.left - 24 && x < e.right + 24 && y > e.top - 60 && y < e.bottom + 60; }
+  function termRects(d) {   // where the other terms of its own side are when it is picked up (they stay the targets while things move)
+    var i = d.info, sd = st.cur[i.side], out = [];
+    if (sd.k !== "add" || !i.q.length) return out;
+    var own = String(i.q[0]);
+    stage.querySelectorAll('.eq:last-child [data-s="' + i.side + '"][data-q]').forEach(function (el) {
+      if (el.dataset.q.split(".")[0] !== own) out.push(el.getBoundingClientRect());
+    });
+    return out;
+  }
+  function overTerm(d, x, y) {   // the 4 in 4 × R + 6 dropped on the + 6 does the same as dropping it on the other side
+    return (d.terms || []).some(function (r) { return x > r.left - 14 && x < r.right + 14 && y > r.top - 30 && y < r.bottom + 30; });
+  }
+  function there(d, x, y) { return onOther(x, d.info.side) || overTerm(d, x, y); }
+  function overEquals(x, y) { var e = eqEl().getBoundingClientRect(); return x > e.left - 24 && x < e.right + 24 && y > e.top - 60 && y < e.bottom + 60; }
+  function tileInfo(el) { return { side: el.dataset.s, q: el.dataset.q ? el.dataset.q.split(".").map(function (x) { return /^\d+$/.test(x) ? +x : x; }) : [], h: !!el.dataset.h }; }
+  function ghostSets(m) {   // what fades out on the side it leaves, and what arrives
+    var b = idsOf(m.both), a = idsOf(m.after), was = idsOf(st.cur), src = {}, dst = {};
+    Object.keys(b).forEach(function (id) { if (!a[id]) src[id] = 1; else if (!was[id] || m.piece.indexOf(id) >= 0) dst[id] = 1; });
+    return { src: src, dst: dst };
+  }
+  function half(m, across) { return across ? m.after : st.cur; }   // held over its own side: the equation as it was; over the other side: as it will be
+  function hideOf(m) { var h = {}; m.piece.forEach(function (id) { h[id] = 1; }); return h; }
 
   stage.addEventListener("pointerdown", function (ev) {
-    var el = ev.target.closest("[data-id]");
+    var el = ev.target.closest(".eq:last-child .t[data-id]");
     if (!el || drag || Date.now() < busyTill) return;
-    var id = el.dataset.id, s = step();
-    if (!s) return;
-    var kind = null;
-    if (st.rest === "both") { if (s.pair.indexOf(id) >= 0) kind = "cancel"; }
-    else if (s.k === "move" && id === s.piece) kind = "move";
-    else if (s.k === "comb" && s.pair.indexOf(id) >= 0) kind = "comb";
-    if (!kind) return;
     ev.preventDefault();
-    drag = { kind: kind, id: id, el: el, x0: ev.clientX, y0: ev.clientY, r0: el.getBoundingClientRect(), on: false, across: false, pid: ev.pointerId };
+    drag = { el: el, id: el.dataset.id, info: tileInfo(el), x0: ev.clientX, y0: ev.clientY, r0: el.getBoundingClientRect(), on: false, across: false, pid: ev.pointerId };
+    drag.terms = termRects(drag);
     try { stage.setPointerCapture(ev.pointerId); } catch (e) {}
   });
   stage.addEventListener("pointermove", function (ev) {
     if (!drag || ev.pointerId !== drag.pid) return;
     var dx = ev.clientX - drag.x0, dy = ev.clientY - drag.y0;
-    if (!drag.on) {
-      if (Math.abs(dx) + Math.abs(dy) < 7 || drag.kind === "cancel") return;
-      startDrag();
-    }
+    if (!drag.on) { if (Math.abs(dx) + Math.abs(dy) < 7) return; startDrag(); }
     drag.fly.style.left = (drag.r0.left + dx) + "px";
     drag.fly.style.top = (drag.r0.top + dy) + "px";
-    if (drag.kind !== "move") return;
-    var s = step();
-    if (st.v === 2) { // both sides as you drag
-      var c = eqX(), sx = drag.x0, p = (ev.clientX - sx) / (c - sx);
-      stage.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(3));
-    }
-    if (st.v === 3) { // changes as you drag
-      var across = onOther(ev.clientX, s.from);
+    var m = drag.m; if (!m) return;
+    if (st.v === 2) { var c = eqX(), p = (ev.clientX - drag.x0) / (c - drag.x0); stage.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(3)); }
+    if (live4()) {
+      var across = there(drag, ev.clientX, ev.clientY);
       if (across !== drag.across) {
         drag.across = across;
-        var nx = across ? find(E().s[st.i + 1].L.concat(E().s[st.i + 1].R), s.piece) : drag.label;
-        go(function () {
-          if (across) draw(E().s[st.i + 1], liveOpts({ hide: [s.piece], can: [] }));
-          else draw(liftState(), liveOpts({ can: [] }));
-        }, { dur: 220 });
-        drag.fly.textContent = nx;
-        if (!drag.fs0) drag.fs0 = drag.fly.style.fontSize;
-        drag.fly.style.fontSize = across ? getComputedStyle(stage.querySelector(".eq:last-child")).fontSize : drag.fs0;
+        go(function () { draw(half(m, across), { live: true, hide: hideOf(m) }); }, { dur: 220 });
+        var t = m.piece[0] && stage.querySelector('.eq:last-child [data-id="' + m.piece[0] + '"]');
+        if (t) { var tr = t.getBoundingClientRect(); drag.fly.innerHTML = t.innerHTML; drag.fly.style.fontSize = getComputedStyle(t).fontSize; drag.fly.style.minWidth = tr.width + "px"; drag.fly.style.height = tr.height + "px"; }
       }
     }
   });
-  function liftState() {
-    var s = step(), cur = E().s[st.i], ids = [s.piece].concat(s.tied);
-    return { L: strip(cur.L, ids), R: strip(cur.R, ids) };
-  }
   function startDrag() {
     drag.on = true;
-    var el = drag.el, cs = getComputedStyle(el), r = drag.r0;
-    var f = document.createElement("div");
-    f.className = "fly";
-    f.textContent = el.textContent;
-    drag.label = el.textContent;
+    var el = drag.el, cs = getComputedStyle(el), r = drag.r0, f = document.createElement("div");
+    f.className = "fly" + (el.classList.contains("rs") ? " rs" : el.classList.contains("e") ? " e" : ""); f.innerHTML = el.innerHTML; drag.label = el.innerHTML; drag.fs0 = cs.fontSize;
     f.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;min-width:" + r.width + "px;height:" + r.height + "px;font-size:" + cs.fontSize + ";font-weight:" + cs.fontWeight + ";padding:0 " + cs.paddingRight;
     document.body.appendChild(f);
     drag.fly = f;
-    var s = step();
-    if (drag.kind !== "move") { el.classList.add("hid"); return; }
-    if (st.v === 2) { stage.style.setProperty("--p", 0); draw(s.both, liveOpts({ can: [], pair: [], src: s.pair, dst: [s.piece] })); }
-    else if (st.v === 3) go(function () { draw(liftState(), liveOpts({ can: [] })); }, { dur: 220 });
+    var i = drag.info, m = planMove(st.cur, i.side, i.q, i.h);
+    drag.m = m.no ? null : m; drag.no = m.no;
+    if (drag.m && st.v === 2) { stage.style.setProperty("--p", 0); var g = ghostSets(m); draw(m.both, { live: true, src: g.src, dst: g.dst }); }
+    else if (drag.m && live4()) draw(half(m, false), { live: true, hide: hideOf(m) });
     else el.classList.add("hid");
   }
   function flyBack(d, done) {
@@ -343,40 +365,50 @@
     var a = f.animate([{ transform: "none" }, { transform: "translate(" + (r.left - fr.left) + "px," + (r.top - fr.top) + "px)" }], { duration: 200, easing: "ease-out" });
     a.onfinish = function () { f.remove(); done(); };
   }
+  function partnerAt(d, x, y) {   // something it can combine with, under the point where it was let go
+    var best = null;
+    options(st.cur).filter(function (op) { return op.ids.indexOf(d.id) >= 0; }).forEach(function (op) {
+      op.ids.forEach(function (id) {
+        if (id === d.id || best) return;
+        var e = stage.querySelector('.eq:last-child [data-id="' + id + '"]'); if (!e) return;
+        var r = e.getBoundingClientRect();
+        if (x > r.left - 24 && x < r.right + 24 && y > r.top - 24 && y < r.bottom + 24) best = op;
+      });
+    });
+    return best;
+  }
   stage.addEventListener("pointerup", end);
-  stage.addEventListener("pointercancel", function () { if (drag) { var d = drag; if (d.fly) flyBack(d, function () { draw(); }); drag = null; } });
+  stage.addEventListener("pointercancel", function () { if (drag) { var d = drag; drag = null; stage.style.setProperty("--p", 0); if (d.fly) flyBack(d, function () { draw(); }); } });
   function end(ev) {
     if (!drag || ev.pointerId !== drag.pid) return;
     var d = drag; drag = null;
-    if (!d.on) { // a tap
-      if (d.kind === "move") commitMove(d.r0);
-      else if (d.kind === "comb") combine();
-      else cancelPair();
+    if (!d.on) {   // a tap: combine it with something if it can be, otherwise carry it across
+      var op = options(st.cur).filter(function (o) { return o.ids.indexOf(d.id) >= 0; })[0];
+      if (op) { combine(op); return; }
+      var m = planMove(st.cur, d.info.side, d.info.q, d.info.h);
+      if (m.no) { say(m.no); return; }
+      commitMove(m, d.r0, st.v === 4);
       return;
     }
-    var s = step(), fr = d.fly.getBoundingClientRect();
-    if (d.kind === "move") {
-      var ok = st.v === 4 ? (overEquals(ev.clientX, ev.clientY) || onOther(ev.clientX, s.from)) : onOther(ev.clientX, s.from);
-      if (ok) { d.fly.remove(); if (st.v === 2) stage.style.setProperty("--p", 1); commitMove(fr); stage.style.setProperty("--p", 0); }
-      else flyBack(d, function () { stage.style.setProperty("--p", 0); if (st.v === 3) go(function () { draw(); }, { dur: 220 }); else draw(); });
+    var fr = d.fly.getBoundingClientRect(), cx = fr.left + fr.width / 2, cy = fr.top + fr.height / 2;
+    var other = d.m && (live4() ? d.across : (st.v === 4 && overEquals(ev.clientX, ev.clientY)) || there(d, ev.clientX, ev.clientY));
+    if (other) {
+      d.fly.remove();
+      if (st.v === 2) stage.style.setProperty("--p", 1);
+      commitMove(d.m, fr, st.v === 4);
+      stage.style.setProperty("--p", 0);
       return;
     }
-    // combining: drop it on its partner
-    var other = s.pair[0] === d.id ? s.pair[1] : s.pair[0];
-    var oe = stage.querySelector('[data-id="' + other + '"]'), orr = oe && oe.getBoundingClientRect();
-    var cx = fr.left + fr.width / 2, cy = fr.top + fr.height / 2;
-    if (orr && cx > orr.left - 30 && cx < orr.right + 30 && cy > orr.top - 30 && cy < orr.bottom + 30) {
-      d.fly.remove(); d.el.classList.remove("hid");
-      var from = {}; from[d.id] = fr;
-      push(); st.i++; st.rest = null;
-      go(function () { draw(); }, { from: from, merge: { ids: s.pair, into: s.res } });
-    } else flyBack(d, function () { draw(); });
+    if (d.no && onOther(ev.clientX, d.info.side)) say(d.no);
+    var pt = st.v === 2 || live4() ? null : partnerAt(d, cx, cy);
+    if (pt) { d.fly.remove(); var from = {}; from[d.id] = fr; combine(pt, from); return; }
+    flyBack(d, function () { stage.style.setProperty("--p", 0); if (live4() && d.m) go(function () { draw(); }, { dur: 220 }); else draw(); });
   }
-
   function dropDrag() { if (drag) { if (drag.fly) drag.fly.remove(); drag = null; } stage.style.setProperty("--p", 0); }
+
   /* ---------- controls ---------- */
   function bar() {
-    document.getElementById("vers").innerHTML = VERS.map(function (n, k) { return '<button data-v="' + k + '" class="' + (k === st.v ? "on" : "") + '">' + n + "</button>"; }).join("");
+    document.getElementById("vers").innerHTML = ORDER.map(function (k) { return '<button data-v="' + k + '" class="' + (k === st.v ? "on" : "") + '">' + VERS[k] + "</button>"; }).join("");
     document.getElementById("eqs").innerHTML = EQS.map(function (q, k) { return '<button data-e="' + k + '" class="' + (k === st.e ? "on" : "") + '">' + q.name + "</button>"; }).join("");
   }
   document.addEventListener("click", function (ev) {
@@ -385,6 +417,7 @@
     else if (b.dataset.e) { st.e = +b.dataset.e; bar(); reset(); }
     else if (b.id === "undo") undo();
     else if (b.id === "reset") reset();
+    else return;
     try { history.replaceState(null, "", "#v" + (st.v + 1) + "e" + (st.e + 1)); } catch (e) {}
   });
   document.addEventListener("keydown", function (ev) {
@@ -393,10 +426,10 @@
   });
   function fromHash() {
     var m = /v(\d)e(\d)/.exec(location.hash);
-    if (m) { st.v = Math.max(0, Math.min(5, m[1] - 1)); st.e = Math.max(0, Math.min(4, m[2] - 1)); }
+    if (m) { st.v = Math.max(0, Math.min(6, m[1] - 1)); st.e = Math.max(0, Math.min(4, m[2] - 1)); }
     bar(); reset();
   }
   window.addEventListener("hashchange", fromHash);
   fromHash();
-  window.TRY = { st: st, EQS: EQS };
+  window.TRY = { st: st, EQS: EQS, options: options, planMove: planMove, txt: function (s) { return G.txt(s.L, "top") + " = " + G.txt(s.R, "top"); } };
 })();
