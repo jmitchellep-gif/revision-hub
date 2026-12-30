@@ -1,7 +1,7 @@
 """Write every text-only question (bank, labs' own, core) as Markdown batches for outside checking."""
 # Steps: start a server on mockups/lightkeeper (port 8765), run node tools/questions/outside-check/extract.js (labs and core, writes /tmp/qx/live.json), then python3 tools/questions/outside-check/make_batches.py.
 import json, glob, re, random, os, sys, collections, zipfile, shutil
-ROOT = "/home/user/revision-hub"; OUT = "/mnt/project-files/question-check/"
+ROOT = "/home/user/revision-hub"; OUT = os.environ.get("QOUT", "/mnt/project-files/question-check/")
 _t = open(ROOT + "/mockups/lightkeeper/stars.js").read(); _t = _t[_t.index("["):]
 STARS = {s["id"]: s for s in json.JSONDecoder().raw_decode(_t)[0]}
 TOPIC = {1: "Forces", 2: "Electricity", 3: "Waves", 4: "Energy", 5: "Matter", 6: "Magnetism", 7: "Radioactivity", 8: "Astrophysics"}
@@ -193,12 +193,13 @@ RULES = """Rules we chose on purpose (do not report these as faults):
 - Students have Pearson's equation list, so equations are used, not recalled. Take g = 10 N/kg unless the question says otherwise.
 - Typed numbers are marked right within 0.5% (3 significant figures). A unit is marked only when the question asks for one.
 - Working is set out as formula, then numbers substituted, then rearranged, then the answer with its unit. Products inside a sum are bracketed: 0.5 + (6 × 0.05). A value of 0 (from rest, at rest, stationary) is always stated.
-- Spot the error: the answer is the FIRST wrong line. Later lines that only carry that error on are listed as knock-on lines and are not separate errors.
-- Wrong options are written to be the same length and shape as the right one, so that the answer can't be picked by its look. Easier, medium and harder versions of one question are separate questions on purpose.
-- Words: "the force due to gravity"; "increases" and "decreases", not "goes up" or "goes down"; definitions use the mark schemes' wording (half-life uses activity).
+- Spot the error: the answer is the FIRST wrong line. Later lines that only carry that error on are listed as knock-on lines and are not separate errors. Students pick the line first and only then see the fix options, so the fix options can't give the line away.
+- Wrong options are written to be the same length and shape as the right one, so that the answer can't be picked by its look. Easier, medium and harder versions of one question are separate questions on purpose, and so is the same idea asked in a different kind of question (a calculation and a Spot the error, say). Report only near-identical questions.
+- Words: the force on a mass due to gravity is called "weight"; changes are "increases" and "decreases", never "goes up" or "goes down"; definitions use the mark schemes' wording (half-life uses activity).
+- Marking is strict on purpose, so that students learn the exact words that score: a borderline wording is refused and the feedback teaches the phrase to use (for power, "energy transferred per second", not "in one second"). Anything Pearson's mark schemes accept must still be marked right: report a refused answer only if a mark scheme would credit it.
 - Keep to IGCSE level: don't add university-level caveats.
 - Some questions show "Version 1" of several: only the numbers or names change.
-- Typed answers are marked like this: a refused answer always loses; then an accepted answer, or one with every word of an accepted group (small spelling slips allowed), wins unless it also has a refused word. Words are compared after lower-casing and removing punctuation, so "won't" is "wont".
+- Typed answers are marked in this order: an answer on the refused list loses; an answer on the accepted list wins (small spelling slips allowed); any other answer wins only if it has every word of one accepted group and none of the "unless" words. So the "unless" words never refuse an answer that is on the accepted list. Words are compared after lower-casing and removing punctuation, so "won't" is "wont".
 - Option letters are shuffled for students; the letters here are fixed for this check."""
 P1 = """# Checking prompt, pass 1 (answer blind)
 

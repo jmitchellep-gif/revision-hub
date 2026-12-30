@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmos: galaxy effects</title>
+<meta name="claude:search" content="Galaxy effects on John's own arm and core shapes (30 Dec): the core unlit, part lit, lit and igniting; an arm lighting up; a finished arm; the whole galaxy lighting; the shutters opening. Each button plays or replays one.">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* For John (30 Dec): every galaxy effect we have, drawn on his arm and core shapes, one button each; pressing a button again replays it. */
+html,body{margin:0;height:100%;background:#03050d;overflow:hidden;font-family:var(--font-body);color:var(--ink)}
+iframe{position:absolute;left:0;right:0;top:0;width:100%;height:calc(100% - 76px);border:0;display:block}
+.low{position:absolute;left:0;right:0;bottom:0;height:76px;box-sizing:border-box;display:flex;gap:12px;align-items:center;justify-content:center;padding:0 12px;background:var(--panel-solid);border-top:1px solid var(--edge2)}
+.seg{display:flex;flex:none}
+.seg .cap{height:var(--tap);display:flex;align-items:center;padding:0 10px 0 14px;border:1px solid var(--edge2);border-right:0;border-radius:12px 0 0 12px;color:var(--mut);font:800 var(--fs-cap)/1 var(--font-head);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.seg button{height:var(--tap);padding:0 14px;border:1px solid var(--edge2);background:var(--panel-solid);color:var(--ink);font:700 var(--fs-small)/1 var(--font-body);cursor:pointer;margin-left:-1px;white-space:nowrap}
+.seg button:last-child{border-radius:0 12px 12px 0}
+.seg button[aria-pressed="true"]{background:var(--change);border-color:var(--change-edge)}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(max-width:1380px){.seg button{padding:0 10px}.low{gap:8px}}
+@media(max-width:1100px){.low{justify-content:flex-start;overflow-x:auto}}
+@media(max-width:600px){iframe{height:calc(100% - 176px)}.low{height:176px;flex-wrap:wrap;align-content:center;gap:8px;overflow:visible;justify-content:center}.seg .cap{display:none}.seg button{padding:0 10px;font-size:14px}.seg button:first-of-type{border-radius:12px 0 0 12px}}
+</style></head>
+<body>
+<iframe id="fr" title="Galaxy"></iframe>
+<div class="low" role="toolbar" aria-label="Galaxy effects">
+ <div class="seg" role="group" aria-label="Core"><span class="cap">Core</span><button data-e="core0">Unlit</button><button data-e="core5">Part lit</button><button data-e="core1">Lit</button><button data-e="ignite">Ignites</button></div>
+ <div class="seg" role="group" aria-label="One arm"><span class="cap">One arm</span><button data-e="armlight">Lights up</button><button data-e="armdone">Finished</button></div>
+ <div class="seg" role="group" aria-label="Whole galaxy"><span class="cap">Whole galaxy</span><button data-e="spiral">Round the spiral</button><button data-e="together">All at once</button><button data-e="shutters">Shutters open</button></div>
+</div>
+<script>
+"use strict";
+/* each effect is the real page with a setting: map.html (the story galaxy) or moment.html (the shutters). Arm 7 is Radioactivity. */
+{const E={core0:"map.html?core=0",core5:"map.html?core=0.5",core1:"map.html?core=1",ignite:"map.html?core=0&const=all&celebrate=core",
+  armlight:"map.html?bright=1&celebrate=waveflare&arm=7",armdone:"map.html?bright=1,7",spiral:"map.html?const=all&celebrate=arms",together:"map.html?const=all&celebrate=armsflare",shutters:"moment.html?m=shutters"};
+ const fr=document.getElementById("fr"),q=new URLSearchParams(location.search);let cur=q.get("e")in E?q.get("e"):"core5";
+ function go(e){cur=e;fr.src=E[e]+(E[e].includes("?")?"&":"?")+"r="+Date.now();document.querySelectorAll("[data-e]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.e===e));history.replaceState(null,"","?e="+e)}
+ document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>go(b.dataset.e));go(cur)}
+</script>
+</body></html>

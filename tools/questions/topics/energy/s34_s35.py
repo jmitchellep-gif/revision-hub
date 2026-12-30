@@ -504,7 +504,7 @@ mcq("S35-05", "P4.13", 2, "Each object is lifted straight up. Take g = 10 N/kg. 
      o("A 2.0 kg bag lifted 3.0 m", why="2.0 × 10 × 3.0 gives 60 J. The 1.5 kg bag lifted 5.0 m gains 1.5 × 10 × 5.0, which is 75 J."),
      o("A 4.0 kg bag lifted 1.0 m", why="The heaviest bag isn't lifted far: 4.0 × 10 × 1.0 = 40 J. The 1.5 kg bag lifted 5.0 m gains 75 J."),
      o("A 500 g bag lifted 10 m", why="500 g is 0.50 kg, so this one gains 0.50 × 10 × 10 = 50 J, not 50 000 J. The 1.5 kg bag gains 75 J.")],
-    "GPE = m × g × h, with the mass in kg: 1.5 kg × 5.0 m gives 75 J; 2.0 kg × 3.0 m gives 60 J; 0.50 kg × 10 m gives 50 J; 4.0 kg × 1.0 m gives 40 J.",
+    "GPE = m × g × h, with the mass in kg: 1.5 × 10 × 5.0 = 75 J; 2.0 × 10 × 3.0 = 60 J; 0.50 × 10 × 10 = 50 J; 4.0 × 10 × 1.0 = 40 J.",
     ["gravitational potential energy"])
 
 twotier("S35-06", "P4.13", 2, "A car drives along a level road at a steady speed.",
