@@ -37,7 +37,7 @@ window.RocketBig = (function () {
      On when the page sets window.RB_V4 (rocket.html, ART_V4). Each part is its finished picture or its outlines (the blueprint);
      the tanks fill from their own bottoms; the steel hull goes on last. No closed outside view in this style yet, so none is shown */
   var V4 = window.RB_V4 && window.RB_V4_META ? window.RB_V4_META : null, V4D = 'img/rocket/v4/', readyNow = false;
-  if (V4) ['ship', 'booster'].forEach(function (n) { var m = V4.stages[n]; ART[n].w = m.w; ART[n].h = m.h; ART[n].parts = m.hit; });
+  if (V4) ['ship', 'booster'].forEach(function (n) { var m = V4.stages[n]; ART[n].w = ART[n].ow = m.w; ART[n].h = ART[n].oh = m.h; ART[n].parts = m.hit; });
   function pct(r, A) { return 'left:' + (r[0] / A.w * 100) + '%;top:' + (r[1] / A.h * 100) + '%;width:' + (r[2] / A.w * 100) + '%;height:' + (r[3] / A.h * 100) + '%'; }
   function msk(u) { return '-webkit-mask-image:url(' + u + ');mask-image:url(' + u + ')'; }
   function v4Stage(name, st, viewBox, opt) {
@@ -112,7 +112,6 @@ window.RocketBig = (function () {
     var W = box.clientWidth, H = box.clientHeight, PH = innerWidth <= 600;
     var fb = typeof fuel === 'object' ? fuel.booster : fuel, fs = typeof fuel === 'object' ? fuel.ship : fuel;
     var closeNow = false; readyNow = !!ready;
-    if (V4) ready = false;   /* nothing to close over the cutaway yet: the hull goes on in place */
     if (wasReady !== ready) { closeNow = ready && wasReady === false; view = ready && !closeNow ? 'out' : ready ? 'in' : null; wasReady = ready; }
     var st = function (id) { return T[id] ? state(T[id]) : 'plan'; };
     var S = ART.ship, Bo = ART.booster, o = [];
@@ -122,7 +121,7 @@ window.RocketBig = (function () {
     if (PH && !api.phone) { api.phone = 'ship'; Object.keys(STAGE).some(function (id) { if (T[id] && state(T[id]) === 'wip') { api.phone = STAGE[id]; return true; } }); }
     var one = PH ? api.phone : null;
     if (PH) {
-      H = Math.max(440, Math.round(innerHeight - box.getBoundingClientRect().top - 12)); box.style.height = H + 'px';
+      H = Math.max(440, Math.round(innerHeight - box.getBoundingClientRect().top - 12 - 84));   /* 84: room for the Launch button fixed at the bottom (rocket.html) */ box.style.height = H + 'px'; box.style.marginBottom = '100px';   /* the Launch button's place, so it never sits over the launch tower when the page opens */
       var A1 = ART[one], TOP = ready ? 52 : 0; topR = TOP; /* room for the Outside / Inside switch once the rocket is ready */
       s = Math.min((H - 2 * M - TOP) / A1.h, (W - LW - 2 * M) / A1.w);
       sx = bx = LW + M + Math.max(0, (W - LW - 2 * M - A1.w * s) / 2) * .5; sy = by = TOP + (H - TOP - A1.h * s) / 2;
@@ -133,21 +132,32 @@ window.RocketBig = (function () {
       sx = x + LW + M; bx = sx + S.w * s + GAP; by = (H - Bo.h * s) / 2; sy = by + (Bo.h - S.h) * s;
     }
     var outV = ready && view === 'out';
-    document.body.classList.toggle('rpad', !!(outV && pad && !PH));
+    document.body.classList.toggle('rpad', !!(outV && pad && (!PH || V4)));
     o.push('<div class="rb' + (outV ? ' out' : '') + '" style="width:' + W + 'px;height:' + H + 'px">');
     if (one !== 'booster') o.push('<div class="rb-st rb-ship" style="left:' + sx + 'px;top:' + sy + 'px;width:' + S.w * s + 'px;height:' + S.h * s + 'px">' + stageSVG('ship', st, [0, 0, S.w, S.h], { hits: !outV, fuel: fs }) + '</div>');
     if (one !== 'ship') o.push('<div class="rb-st rb-boost" style="left:' + bx + 'px;top:' + by + 'px;width:' + Bo.w * s + 'px;height:' + Bo.h * s + 'px">' + stageSVG('booster', st, [0, 0, Bo.w, Bo.h], { hits: !outV, fuel: fb }) + '</div>');
     if (ready) {
       /* the closed rocket: ship on the booster's staging ring, standing on the launch mount (or centred, on a phone) */
       var tall = S.oh + Bo.oh - 6, k2, cx, bottom;
-      if (pad && !PH) { k2 = pad.h / tall; cx = pad.x; bottom = pad.y; } else { k2 = Math.min((H - 2 * M) / tall, (W - 2 * M) / Bo.ow); cx = W / 2; bottom = (H + tall * k2) / 2; }
+      if (pad && (!PH || V4)) { k2 = pad.h / tall; cx = pad.x; bottom = pad.y; } else { k2 = Math.min((H - topR - 2 * M) / tall, (W - 2 * M) / Bo.ow); cx = W / 2; bottom = topR + (H - topR + tall * k2) / 2; }
       var top = bottom - tall * k2;
       var shipOut = 'left:' + (cx - S.ow * k2 / 2) + 'px;top:' + top + 'px;width:' + S.ow * k2 + 'px', boostOut = 'left:' + (cx - Bo.ow * k2 / 2) + 'px;top:' + (top + (S.oh - 6) * k2) + 'px;width:' + Bo.ow * k2 + 'px';
       var shipIn = 'left:' + (sx + ((S.w - S.ow) / 2 - 2) * s) + 'px;top:' + (sy + 6 * s) + 'px;width:' + S.ow * s + 'px', boostIn = 'left:' + (bx + (Bo.w - Bo.ow) * s / 2) + 'px;top:' + (by + 10 * s) + 'px;width:' + Bo.ow * s + 'px';
       if (one === 'ship') boostIn = boostOut; else if (one === 'booster') shipIn = shipOut;   /* the stage not shown just fades in where it ends up */
+      if (V4) {
+        /* the approved picture has no closed outside yet (ChatGPT, asked 30 Dec): the cutaway with its hull on stands on the pad, ship on the booster */
+        var hS = function (st, h) { return st + ';height:' + h + 'px'; };
+        shipOut = hS(shipOut, S.oh * k2); boostOut = hS(boostOut, Bo.oh * k2);
+        shipIn = one === 'booster' ? shipOut : 'left:' + sx + 'px;top:' + sy + 'px;width:' + S.w * s + 'px;height:' + S.h * s + 'px';
+        boostIn = one === 'ship' ? boostOut : 'left:' + bx + 'px;top:' + by + 'px;width:' + Bo.w * s + 'px;height:' + Bo.h * s + 'px';
+        var full = function () { return 'built'; };
+        o.push('<div class="rb-out v4o" style="' + (outV ? shipOut : shipIn) + '" data-in="' + shipIn + '" data-out="' + shipOut + '">' + v4Stage('ship', full, [0, 0, S.w, S.h], { fuel: fs }) + '</div>');
+        o.push('<div class="rb-out v4o" style="' + (outV ? boostOut : boostIn) + '" data-in="' + boostIn + '" data-out="' + boostOut + '">' + v4Stage('booster', full, [0, 0, Bo.w, Bo.h], { fuel: fb }) + '</div>');
+      } else {
       o.push('<img class="rb-out" alt="" src="' + IMG + S.out + '" style="' + (outV ? shipOut : shipIn) + '" data-in="' + shipIn + '" data-out="' + shipOut + '">');
       o.push('<img class="rb-out" alt="" src="' + IMG + Bo.out + '" style="' + (outV ? boostOut : boostIn) + '" data-in="' + boostIn + '" data-out="' + boostOut + '">');
-      o.push('<div class="seg rb-view" role="group" aria-label="View"><button aria-pressed="' + outV + '" data-rbv="out">Outside</button><button aria-pressed="' + !outV + '" data-rbv="in">Inside</button></div>');
+      }
+      o.push('<div class="seg rb-view" role="group" aria-label="View"><button aria-pressed="' + outV + '" data-rbv="out">' + (V4 ? 'On the pad' : 'Outside') + '</button><button aria-pressed="' + !outV + '" data-rbv="in">' + (V4 ? 'Parts' : 'Inside') + '</button></div>');
     }
     if (!outV) {
       o.push('<svg class="rb-lines" width="' + W + '" height="' + H + '" aria-hidden="true"></svg>');
@@ -214,6 +224,8 @@ window.RocketBig = (function () {
       requestAnimationFrame(function () { rb.classList.add('shut'); setTimeout(function () { imgs.forEach(function (im) { im.style.cssText = im.dataset.out; }); }, 700); setTimeout(redraw, 1500); });
     } else redraw();
   }
-  var api = { draw: draw, pic: pic, setView: setView, ART: ART, phone: null };
+  /* the rocket standing on Home's pad (rocket.html?home=1): one stage's layers, at the student's build stage (state(id) = built, wip or plan) */
+  function padStage(name, state, fuel, ready) { readyNow = !!ready; return v4Stage(name, state, [0, 0, ART[name].w, ART[name].h], { fuel: fuel }); }
+  var api = { draw: draw, pic: pic, setView: setView, ART: ART, phone: null, v4: V4, padStage: padStage };
   return api;
 })();

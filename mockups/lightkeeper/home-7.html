@@ -155,6 +155,8 @@ body.pad .pl .ticks{top:calc(var(--cap) - 1px)}body.pad .pl .ticks.t2{top:calc(v
  .pg-t{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:66px}.pg-t i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
  @media (max-height:450px){.pgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 }
+/* phones: Rocket, Galaxy and Collection fit on one line (30 Dec) */
+@media (max-width:600px){#top .pill{padding:0 10px;gap:6px}}
 /* the Collection on a phone, upright or sideways: one scrolling column, the tools as a list, as many to a shelf as fit */
 @media (max-width:600px),(max-height:450px){
  .cview7{overflow-y:auto;padding:12px 12px 24px}
@@ -269,7 +271,7 @@ function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p
 function render(){const st=HK.story;if(!st){location.replace(LK_STUDENT.offURL());return}
  /* About (26 Dec): the dashboard's guide page, for the same student; story=on shows its "Your rocket" part and a Home button back here */
  const ABOUT=((window.LK_STUDENT&&(LK_STUDENT.planURL||LK_STUDENT.offURL&&LK_STUDENT.offURL()))||"../student/dashboard.html").replace(/#.*$/,"").replace(/^([^?]*)(\?|$)/,(m,a,q)=>a+"?story=on"+(q?"&":""))+"#about";
- document.getElementById("top").innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`${st?`<button class="pill" data-door="galaxy">${ic("map")}Galaxy</button><button class="pill" data-door="shelf">${ic("book")}Collection</button>`:`<button class="pill" data-hk="go" data-d="map">${ic("map")}${esc(HK.W("map"))}</button>`}<button class="pill" data-hkp-open>${ic("clock")}Plan</button><a class="pill ab" href="${esc(ABOUT)}" title="About" aria-label="About">${ic("info")}<span class="w">About</span></a><button class="pill" data-hk="tools">`);
+ document.getElementById("top").innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`${st?`<a class="pill" href="rocket.html">${ic("rocket")}Rocket</a><button class="pill" data-door="galaxy">${ic("map")}Galaxy</button><button class="pill" data-door="shelf">${ic("book")}Collection</button>`:`<button class="pill" data-hk="go" data-d="map">${ic("map")}${esc(HK.W("map"))}</button>`}<button class="pill" data-hkp-open>${ic("clock")}Plan</button><a class="pill ab" href="${esc(ABOUT)}" title="About" aria-label="About">${ic("info")}<span class="w">About</span></a><button class="pill" data-hk="tools">`);
  /* simpler Home (John 22 Dec, from the visual audit): progress first, one next step with its other options folded away,
     and at most two "Needs you" items that don't repeat the next step */
  const done=HK.TOPICS.filter(t=>t.total&&t.lit===t.total).length,s0=HK.step(0),nOr=HK.ors().length,
