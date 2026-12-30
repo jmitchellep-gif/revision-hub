@@ -345,13 +345,16 @@ document.addEventListener("click",e=>{const q=s=>e.target.closest(s);
  if(q("[data-rkclose]")||e.target.id==="rkback"){openRocket(false);return}
  const tk=q("[data-task7]");if(tk){e.preventDefault();goTask(tk.dataset.task7);return}
  const d=q("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;
-  if(k==="close")show(null);else if(k==="galaxy"||k==="shelf")show(k);
+  if(k==="close"){if(d.closest("#gview")&&inBack())return;show(null)}else if(k==="galaxy"||k==="shelf")show(k);
   /* Earth (John, 28 Dec): a plinth opens its topic, or the core skills, in the Map */
   else if(k==="topic")location.href=DASH+"#map/"+d.dataset.t;return}
  const to=q("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
  const gl=q("[data-go]");if(gl){location.href=gl.dataset.go;return}
  const mo=q("[data-moment]");if(mo){const m=LK_MOMENTS.list().find(x=>x.id===mo.dataset.moment);if(m.quote)LK_MOMENTS.card(m.id,{again:m.again});else location.href=m.again}});
-document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".qk-ov,.pbd-ov"))return;if(!document.getElementById("rkp").hidden)openRocket(false);else if(VIEW)show(null)});
+window.LK_GAL_ALL=true;/* the button says "Whole galaxy" while an arm is open, at every size */
+/* the chart steps back from an opened arm to the whole galaxy first, then out to Home (as home-7.html) */
+const inBack=()=>{try{const f=document.querySelector("#gview iframe");return!GDIRECT&&!!(f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())}catch(x){return false}};
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".qk-ov,.pbd-ov"))return;if(!document.getElementById("rkp").hidden)openRocket(false);else if(VIEW){if(VIEW==="galaxy"&&inBack())return;show(null)}});
 if(location.hash==="#collection")show("shelf");else if(location.hash==="#galaxy")history.replaceState(null,"",location.pathname+location.search);
 HK.openTopic=t=>{location.href=DASH+"#map/"+t};HK.on(render);addEventListener("resize",render);
 const padHash=()=>{if(location.hash==="#rocket"){history.replaceState(null,"",location.pathname+location.search);openRocket(true)}};padHash();

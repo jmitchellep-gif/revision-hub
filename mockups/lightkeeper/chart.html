@@ -21,11 +21,21 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .night body,.night{background:var(--night-desk)}
 .night .tip{background:var(--panel-solid);border-color:var(--edge2);color:var(--ink)}.night .tip small,.night .tip li i{color:var(--mut)}
 .bg .ctl,.bg .tip{display:none}.bg canvas{pointer-events:none;cursor:default}
-#cv:focus-visible{outline:3px solid var(--info);outline-offset:-3px}.kring{position:fixed;width:34px;height:34px;border-radius:50%;border:3px solid var(--info);pointer-events:none;display:none;z-index:5}</style></head>
+#cv:focus-visible{outline:3px solid var(--info);outline-offset:-3px}.kring{position:fixed;width:34px;height:34px;border-radius:50%;border:3px solid var(--info);pointer-events:none;display:none;z-index:5}/* phones held upright: the whole galaxy fits the screen, with the topic names underneath, each beside a small picture of its arm (the layout John chose for map.html, 30 Dec) */
+.calm .ctl{display:none}
+.cbar{position:absolute;z-index:3;left:12px;right:12px;bottom:14px;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.calm .cbar{display:grid}.calm.open .cbar{display:none}
+.cbar button{display:flex;align-items:center;gap:6px;min-height:54px;padding:4px 4px 4px 3px;border-radius:10px;border:1px solid var(--night-grid);background:var(--night-halo);color:var(--ink);text-align:left;cursor:pointer}
+.cbar .on{border-color:var(--night-ink);background:var(--change)}
+.cbar span{min-width:0}
+.cbar b{display:block;font:400 18px/1.15 var(--font-chart-sc);color:var(--info);white-space:nowrap}.cbar small{display:block;font:italic 15px/1.2 var(--font-chart);white-space:nowrap;color:var(--night-ink)}
+.cbar canvas{position:static;inset:auto;flex:none;width:50px;height:32px;cursor:pointer;touch-action:auto}
+@media (max-width:380px){.cbar{left:8px;right:8px}.cbar canvas{width:38px;height:24px}.cbar b{font-size:17px}.cbar small{font-size:14px}}
+@media (max-width:340px){.cbar button{gap:4px}.cbar canvas{width:28px;height:18px}.cbar b{font-size:15px}.cbar small{white-space:normal}}
+</style></head>
 <body>
 <canvas id="cv" role="img" aria-label="Star chart: a hand-drawn map of the physics galaxy on aged paper. Eight spiral arms, one per topic, each with its stars. The list view has the same information as text."></canvas>
 <div class="ctl"><button id="zin" title="Zoom in" aria-label="Zoom in">+</button><button id="zout" title="Zoom out" aria-label="Zoom out">−</button><button id="homeb" title="Whole chart" aria-label="Whole chart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button></div>
-<div class="tip" id="tip"></div>
+<div class="cbar" id="cbar" role="group" aria-label="Topics"></div><div class="tip" id="tip"></div>
 <script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="palette.js"></script><script src="galaxy-layout.js"></script>
 <script>
 "use strict";
@@ -85,7 +95,7 @@ const mk=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;r
 /* --- the paper plate. If Gemini's plate (img/chart/plate.jpg) exists it is used; until then code draws a stand-in --- */
 const PLATE=mk(SW*RES,SH*RES),INK=mk(SW*RES,SH*RES);
 const toP=(g)=>{g.setTransform(RES,0,0,RES,-SX*RES,-SY*RES)};
-const PIMG=new Image();let plateImg=false;PIMG.onload=()=>{plateImg=true;bakePlate();dirty=1};if(!NIGHT)PIMG.src="img/chart/plate.jpg?v=1";
+const PIMG=new Image();let plateImg=false,PNEED=true;PIMG.onload=()=>{plateImg=true;PNEED=true;dirty=1};if(!NIGHT)PIMG.src="img/chart/plate.jpg?v=1";
 const AIMG=new Image();let armImg=false;AIMG.onload=()=>{armImg=true;bakeArms();dirty=1};if(!NIGHT)AIMG.src="img/chart/arms.jpg?v=1";
 function bakePlate(){const g=PLATE.getContext("2d"),W2=SW*RES,H2=SH*RES;g.setTransform(1,0,0,1,0,0);
  if(plateImg){g.drawImage(PIMG,0,0,W2,H2);toP(g);if(W>600)cartoText(g);g.setTransform(1,0,0,1,0,0);return}
@@ -183,14 +193,23 @@ function armsFromImage(g){g.setTransform(1,0,0,1,0,0);const W2=INK.width,H2=INK.
  g.globalAlpha=1}
 
 /* --- camera (as map.html) --- */
-let W=0,H=0,cam={x:IW/2,y:IH/2,s:1},goal={...cam},userMoved=false,dirty=1;
+/* CALM: a phone held upright (600 px wide or less, and tall enough for the names underneath). SEL: the arm lit by a tap, just before it opens. FOCA: how far an arm has opened, 0 to 1 */
+const CALM=()=>!BG&&!REF&&NIGHT&&W>0&&W<=600&&H>=400;let SEL=-1,FOCA=0,WASC=false,OPENED=false,INNER=false;const SAYB=(()=>{try{return parent!==window&&parent.LK_GAL_ALL}catch(e){return false}})();
+let W=0,H=0,cam={x:IW/2,y:IH/2,s:1,r:0},goal={...cam},userMoved=false,dirty=1;
 /* FIT < 1 shrinks the home view (and slides it left) just enough that the key never sits on a topic label on wide, short screens */
-let FIT=1;const homeS=()=>(W<=600?Math.min(W/SW*1.9,H/SH):Math.min(W/SW,H/SH)*1.02)*FIT; /* phones: zoom in and pan sideways, so labels have room */
-function home(){goal=clampCam({x:SX+SW/2,y:SY+SH/2,s:homeS()})}
-function resize(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);if(!userMoved){FIT=1;home();cam={...goal}}dirty=1}
+/* phones: the clear space for the galaxy, above the names */
+const calmBox=()=>({t:14,b:H-(+document.getElementById("cbar").dataset.h||240)-26});
+const calmS=()=>{const q=calmBox();return Math.min(W/(IW*.82),(q.b-q.t)/(IH*.94))};
+let FIT=1;const homeS=()=>CALM()?calmS():(W<=600?Math.min(W/SW*1.9,H/SH):Math.min(W/SW,H/SH)*1.02)*FIT; /* small windows too short for the names underneath: zoom in and pan sideways, so labels have room */
+const calmHome=()=>{const q=calmBox(),s=calmS();return{x:IW/2+20,y:IH/2+(H/2-(q.t+q.b)/2)/s,s,r:0}};
+function home(){if(CALM()){goal=calmHome();return}goal=clampCam({x:SX+SW/2,y:SY+SH/2,s:homeS(),r:0})}
+function resize(){W=cv.clientWidth;H=cv.clientHeight;const d=CALM()?Math.min(2,devicePixelRatio||1):devicePixelRatio||1;calmUI();if(CALM()!==WASC){WASC=CALM();if(FOC>=0){userMoved=false;FOC=-1;FOCA=0}}cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);if(!userMoved){FIT=1;home();cam={...goal}}dirty=1}
 new ResizeObserver(resize).observe(cv);
-const SC=(x,y)=>[(x-cam.x)*cam.s+W/2,(y-cam.y)*cam.s+H/2];
-function clampCam(o){const hw=W/(2*o.s),hh=H/(2*o.s);o.x=SW*o.s>=W?Math.max(SX+hw,Math.min(SX+SW-hw,o.x)):SX+SW/2+(FIT<1?Math.max(0,(W-SW*o.s)/2-12)/o.s:0);o.y=SH*o.s>=H?Math.max(SY+hh,Math.min(SY+SH-hh,o.y)):SY+SH/2;return o}
+/* chart -> screen, with the view's turn (on a phone an opened arm is turned to hang down the page) */
+const SC=(x,y)=>{const dx=(x-cam.x)*cam.s,dy=(y-cam.y)*cam.s;if(!cam.r)return[dx+W/2,dy+H/2];const c=Math.cos(cam.r),q=Math.sin(cam.r);return[dx*c-dy*q+W/2,dx*q+dy*c+H/2]};
+/* a screen offset turned back into chart axes */
+const UNROT=(dx,dy)=>{const c=Math.cos(cam.r),q=Math.sin(cam.r);return[dx*c+dy*q,-dx*q+dy*c]};
+function clampCam(o){if(CALM()){if(FOC<0&&o.s<=homeS()*1.02){const h=calmHome();o.x=h.x;o.y=h.y}else{o.x=Math.max(-300,Math.min(IW+300,o.x));o.y=Math.max(-300,Math.min(IH+300,o.y))}return o}const hw=W/(2*o.s),hh=H/(2*o.s);o.x=SW*o.s>=W?Math.max(SX+hw,Math.min(SX+SW-hw,o.x)):SX+SW/2+(FIT<1?Math.max(0,(W-SW*o.s)/2-12)/o.s:0);o.y=SH*o.s>=H?Math.max(SY+hh,Math.min(SY+SH-hh,o.y)):SY+SH/2;return o}
 const clampS=s=>Math.max(homeS()*.9,Math.min(homeS()*4,s));
 
 /* --- labels: ink lettering with a paper halo, never overlapping --- */
@@ -232,10 +251,61 @@ function key(){const [x,y]=keyR();if(!SHOW.stars)return;ctx.save();ctx.globalAlp
  [0,1,2,3].forEach((st,i)=>{drawStar({st,fd:false},x+30,y+48+i*28,.85);ctx.fillStyle=C.ink;ctx.font=`italic 16px ${FONT}`;ctx.fillText(STN[st],x+56,y+53+i*28)});
  drawStar({st:2,fd:true},x+30,y+48+4*28+4,.7);ctx.fillStyle=C.ink;ctx.font=`italic 16px ${FONT}`;ctx.fillText(GAME?"Fading: due for review":"Needs review",x+56,y+53+4*28+4);ctx.restore()}
 
-function draw(){if(REF){ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);const s=W/IW;ctx.drawImage(INK,(-SX)*RES,(-SY)*RES,IW*RES,IH*RES,0,0,W,IH*s);return}
+/* --- phones --- */
+/* the sky behind the galaxy fills the screen: the chart's faint grid and background stars, with no border to run off the edges */
+let SKY=null;function sky(){const d=cv.width/W,k=W+"x"+H+"x"+d;if(SKY&&SKY.k===k)return SKY.c;const c=mk(cv.width,cv.height),g=c.getContext("2d"),r=rng(7);g.scale(d,d);g.fillStyle=C.paper;g.fillRect(0,0,W,H);
+ g.strokeStyle=C.pencil;g.lineWidth=.6;g.globalAlpha=.6;const st=W/8;for(let x=st/2;x<W;x+=st){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=st/2;y<H;y+=st){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+ g.fillStyle=C.sepia;for(let i=0;i<260;i++){const m=Math.pow(r(),3);g.globalAlpha=.15+.45*m;g.beginPath();g.arc(r()*W,r()*H,.35+m*.7,0,7);g.fill()}SKY={k,c};return c}
+/* one arm cut from the drawn arms along its own centre-line, on a canvas of any size: k = its pixels per chart pixel, x0,y0 = the chart point at its corner */
+function armCut(c,i,k,x0,y0){const g=c.getContext("2d"),A=TOP[i].arm;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="source-over";g.globalAlpha=1;g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,-x0*k,-y0*k);
+ /* soft round dabs along the arm, not a blurred line: Safari has no canvas blur */
+ for(let d=0;d<A.len;d+=6){const [x,y]=at(A,d),r=62-24*d/A.len,q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,"rgba(255,255,255,.4)");q.addColorStop(.6,"rgba(255,255,255,.25)");q.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+ g.globalCompositeOperation="source-in";g.imageSmoothingQuality="high";g.drawImage(INK,SX,SY,SW,SH);return c}
+let ONE=null;const oneArm=i=>{if(!ONE||ONE.i!==i||ONE.k!==last)ONE={i,k:last,c:armCut(ONE?ONE.c:mk(SW,SH),i,1,SX,SY)};return ONE.c};
+/* the whole galaxy on a phone: small marks, so no star hides its neighbour. Size and shape say the stage, never colour */
+function calmStar(n,x,y,k){const st=n.st,dot=r=>{ctx.beginPath();ctx.arc(x,y,r*k,0,7);ctx.fill()},ringOf=r=>{ctx.beginPath();ctx.arc(x,y,r*k,0,7);ctx.stroke()};
+ /* a dark gap keeps each mark clear of the star cloud behind it */
+ ctx.fillStyle=C.paper;dot(st===0?3:st===1?4.4:3.4);ctx.fillStyle=ctx.strokeStyle=C.ink;
+ if(st===0){ctx.strokeStyle=C.sepia;ctx.lineWidth=1.1;ringOf(2.7)}
+ else if(st===1){ctx.lineWidth=1.2;ringOf(3.6);dot(1.2)}
+ else if(st===2)dot(2.3);
+ else{dot(2.7);ctx.lineWidth=1.2;[[1,0],[0,1],[-1,0],[0,-1]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(x+a*2.4*k,y+b*2.4*k);ctx.lineTo(x+a*6.6*k,y+b*6.6*k);ctx.stroke()})}
+ if(n.fd){ctx.lineWidth=1.4;ctx.setLineDash([3.2,2.4]);ringOf(8.4);ctx.setLineDash([])}}
+/* an opened arm on a phone: every star's name in full beside it, tied to its star by a fine line, with its stage underneath */
+function calmList(F){const T=TOP[F],ns=T.nodes;const top=92,bot=H-28,gap=Math.min(48,ns.length>1?(bot-top)/(ns.length-1):48),two=gap>=37,gx=Math.round(W*(two?.36:.33))+10,max=W-gx-8,off=gap>=42?18:16,fs=two?17:16,ys=[],stgOf=n=>STN[n.st]+(n.fd?(GAME?" · fading":" · needs review"):"");
+ /* the list sits level with the middle of its arm, so the lines stay short */{const tall=gap*(ns.length-1),mid=ns.reduce((a,n)=>a+n.sy,0)/ns.length,y0=Math.max(top,Math.min(bot-tall,mid-tall/2));ns.forEach((n,j)=>ys.push(y0+j*gap))}
+ const wide=(t,f)=>{ctx.font=f;return ctx.measureText(t).width},put=(t,x,y,f,c)=>{ctx.font=f;ctx.strokeText(t,x,y);ctx.fillStyle=c;ctx.fillText(t,x,y);return ctx.measureText(t).width};
+ ctx.save();ctx.globalAlpha=Math.min(1,(FOCA-.3)/.5);ctx.textAlign="left";ctx.textBaseline="middle";ctx.lineJoin="round";ctx.strokeStyle=C.sepia;ctx.lineWidth=.8;
+ ns.forEach((n,j)=>{ctx.beginPath();const x0=n.sx+(n.fd?16:n.st===3?15:8);if(x0>gx-10)return;ctx.moveTo(x0,n.sy);if(x0<gx-26)ctx.lineTo(gx-20,ys[j]);ctx.lineTo(gx-6,ys[j]);ctx.stroke()});
+ ctx.lineWidth=4;ctx.strokeStyle=C.halo;
+ {const f=`24px ${FONTSC}`,f2=`italic 17px ${FONT}`;let t2=T.L<0?"not yet explored":`${T.lit} of ${ns.length} lit`;const w=wide(T.n,f);if(gx+w+10+wide(t2,f2)>W-6)t2=`${T.lit} of ${ns.length} lit`;const w2=wide(t2,f2),x=Math.min(gx,W-w-w2-20),y=Math.max(30,ys[0]-46);put(T.n,x,y,f,LAB);put(t2,x+w+10,y+1,f2,C.ink);T.lab=[x-8,y-24,w+w2+26,48]}
+ ns.forEach((n,j)=>{const y=ys[j]-(two?off/2:0),nm=n.s.n;let f=fs,a=nm,b="";const F1=()=>`${f}px ${FONT}`;
+  if(wide(nm,F1())>max){if(two){/* a bracket, such as (F = ma), is never split */const q=nm.match(/\([^)]*\)|\S+/g);let i=q.length;while(i>1&&wide(q.slice(0,i).join(" "),F1())>max)i--;a=q.slice(0,i).join(" ");b=q.slice(i).join(" ")}else while(f>12&&wide(nm,F1())>max)f-=.5}
+  const aw=put(a,gx,y,F1(),C.ink);
+  if(!two){const SF=`italic 14px ${FONT}`,g=[stgOf(n),n.fd?(GAME?"Fading":"Needs review"):STN[n.st].replace(" star","")].find(t=>gx+aw+10+wide(t,SF)<=W-6);if(g)put(g,gx+aw+10,y+1,SF,C.sepia)}
+  if(two){let x=gx;if(b)x+=put(b,x,y+off,F1(),C.ink)+8;const SF=`italic 15px ${FONT}`;let g=stgOf(n);if(x+wide(g,SF)>W-6)g=n.fd?(GAME?"Fading":"Needs review"):STN[n.st].replace(" star","");put(g,x,y+off,SF,C.sepia)}
+  n.lab=[gx-8,ys[j]-gap/2,W-gx+8,gap]});ctx.restore()}
+/* phones: a tapped name or arm lights the arm and its name together for a moment, then the arm opens */
+const lightOff=()=>{clearTimeout(LTT);SEL=-1;dirty=1;document.querySelectorAll("#cbar .on").forEach(b=>b.classList.remove("on"))};
+let LTT=0;function lightThen(i,key){clearTimeout(LTT);SEL=i;dirty=1;document.querySelectorAll("#cbar button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));LTT=setTimeout(()=>{focusOn(i);LTT=setTimeout(lightOff,900);/* opened from the keyboard: the keyboard carries on in the chart */if(key)cv.focus()},650)}
+/* phones: the topic names under the galaxy, each with a picture of its arm, so name and arm match by shape */
+function calmUI(){const on=CALM();document.documentElement.classList.toggle("calm",on);if(!on){document.documentElement.classList.remove("open");OPENED=false;return}const e=document.getElementById("cbar");
+ /* redrawn only when something on it has changed, so the keyboard never loses its place */
+ if(e.dataset.k!==last){e.dataset.k=last;const had=e.contains(document.activeElement)?document.activeElement.dataset.i:null;const f=T=>T.nodes.filter(n=>n.fd).length,fw=GAME?"fading":"to review";
+  e.innerHTML=TOP.map((T,i)=>`<button data-i="${i}"><canvas width="150" height="96" aria-hidden="true"></canvas><span><b>${T.n}</b><small>${T.L<0?"not yet explored":`${T.lit} of ${T.nodes.length}${f(T)?` · ${f(T)} ${fw}`:" lit"}`}</small></span></button>`).join("");
+  const k=150/(IW*.86),x0=690-75/k,y0=IH/2-48/k;
+  e.querySelectorAll("button").forEach(b=>{const i=+b.dataset.i;b.onclick=ev=>lightThen(i,!ev.detail);const g=b.querySelector("canvas").getContext("2d");g.imageSmoothingQuality="high";
+   /* the other arms stay as a faint ghost; this arm is solid along its centre-line, so its shape reads at this size even before it is explored */
+   const line=(A,w,al)=>{g.globalAlpha=al;g.strokeStyle=C.ink;g.lineCap="round";for(let d=0;d<A.len;d+=20){g.lineWidth=w*(1-.6*d/A.len);g.beginPath();for(let q=d;q<=Math.min(A.len,d+20);q+=5){const [x,y]=at(A,q),X=(x-x0)*k,Y=(y-y0)*k;q===d?g.moveTo(X,Y):g.lineTo(X,Y)}g.stroke()}};
+   TOP.forEach(T=>{if(T.i!==i)line(T.arm,4,.13)});g.globalAlpha=.35;g.fillStyle=C.ink;g.beginPath();g.arc((CORE[0]-x0)*k,(CORE[1]-y0)*k,7,0,7);g.fill();line(TOP[i].arm,9,.95);g.globalAlpha=1});if(had!=null)e.querySelector(`[data-i="${had}"]`).focus()}
+ if(e.offsetHeight)e.dataset.h=e.offsetHeight}
+
+function draw(){if(PNEED&&W&&!CALM()){PNEED=false;bakePlate()}if(REF){ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);const s=W/IW;ctx.drawImage(INK,(-SX)*RES,(-SY)*RES,IW*RES,IH*RES,0,0,W,IH*s);return}
+ const CQ=CALM();if(CQ){ctx.drawImage(sky(),0,0,W,H);const Z=SEL>=0?SEL:FOCI,dimd=SEL>=0?Math.max(.75,FOCA):FOCA,G=(im,a)=>{ctx.save();ctx.globalAlpha=a;ctx.globalCompositeOperation="lighter";ctx.translate(W/2,H/2);ctx.rotate(cam.r);ctx.drawImage(im,(SX-cam.x)*cam.s,(SY-cam.y)*cam.s,SW*cam.s,SH*cam.s);ctx.restore()};
+  ctx.imageSmoothingQuality="high";G(INK,1-.78*(Z>=0?dimd:0));if(Z>=0&&dimd>.01)G(oneArm(Z),.78*dimd+.22*(SEL>=0?1:0))}else{
  ctx.fillStyle=C.desk;ctx.fillRect(0,0,W,H);
  const [ox,oy]=SC(SX,SY);ctx.save();ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=30;ctx.shadowOffsetY=8;ctx.drawImage(PLATE,ox,oy,SW*cam.s,SH*cam.s);ctx.restore();
- ctx.imageSmoothingQuality="high";if(SHOW.arms){ctx.globalCompositeOperation=NIGHT?"lighter":"multiply";ctx.drawImage(INK,ox,oy,SW*cam.s,SH*cam.s);ctx.globalCompositeOperation="source-over"}
+ ctx.imageSmoothingQuality="high";if(SHOW.arms){ctx.globalCompositeOperation=NIGHT?"lighter":"multiply";ctx.drawImage(INK,ox,oy,SW*cam.s,SH*cam.s);ctx.globalCompositeOperation="source-over"}}
  /* the core: core skills brighten it from day one (Mk I to III on each of the 4 skills, John 16 Dec); same rule as the colour map */
  if(SHOW.arms){const c=window.LK_STUDENT&&LK_STUDENT.core,CL=c?c.level:3/12,[cx,cy]=SC(CORE[0],CORE[1]),r=150*cam.s;
   const q=ctx.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,`rgba(3,5,13,${.5*(1-CL)})`);q.addColorStop(.6,`rgba(3,5,13,${.22*(1-CL)})`);q.addColorStop(1,"rgba(3,5,13,0)");ctx.fillStyle=q;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
@@ -243,48 +313,59 @@ function draw(){if(REF){ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);const s=W/IW
  if(BG)return;
  const z=cam.s/homeS(),k=Math.max(.9,Math.min(1.8,z*.95));
  const F=focusArm(z);
- NODES.forEach(n=>{const [x,y]=SC(n.x,n.y);n.sx=x;n.sy=y;n.vis=SHOW.stars&&(!ARMSET||ARMSET.has(n.ti+1));if(n.vis){ctx.save();if(F>=0&&n.ti!==F)ctx.globalAlpha=.45;drawStar(n,x,y,k);ctx.restore()}});
+ NODES.forEach(n=>{const [x,y]=SC(n.x,n.y);n.sx=x;n.sy=y;n.vis=SHOW.stars&&(!ARMSET||ARMSET.has(n.ti+1));if(n.vis){ctx.save();if(CQ){const on=SEL>=0?n.ti===SEL:FOCI<0||n.ti===FOCI;ctx.globalAlpha=on?1:1-(SEL>=0?Math.max(.72,.88*FOCA):.88*FOCA);if(FOCA>.5&&n.ti===FOCI)drawStar(n,x,y,.95);else calmStar(n,x,y,Math.max(1,Math.min(1.5,z)))}else{if(F>=0&&n.ti!==F)ctx.globalAlpha=.45;drawStar(n,x,y,k)}ctx.restore()}});
+ if(CQ){NODES.forEach(n=>n.lab=null);TOP.forEach(T=>T.lab=null);if(FOC>=0&&FOCA>.3)calmList(FOC)}else{
  RES_R=[...(SHOW.stars?[keyR()]:[]),[W-84,0,84,260]];PLACED=[...RES_R];
  /* topic names keep off the open arm's stars */
  SOFT=NODES.filter(n=>n.vis&&(F<0||n.ti===F)).map(n=>[n.sx-9,n.sy-9,18,18]);
  TOP.forEach(T=>{T.lab=null;if(!SHOW.topics||(ARMSET&&!ARMSET.has(T.i+1)))return;const tipn=LK_LAYOUT.tip(T,at),[lx,ly]=SC(tipn.x,tipn.y),c=Math.cos(tipn.a),sn=Math.sin(tipn.a);
   const PH=W<=600,lines=[[T.n,`${Math.round((PH?16:22)*Math.min(1.25,Math.max(1,z*.8)))}px ${FONTSC}`,LAB]];if(SHOW.stars)lines.push([T.L<0?"not yet explored":`${T.lit} of ${T.nodes.length} lit`,`italic ${PH?14:15}px ${FONT}`,C.sepia]);
   T.lab=letter(lines,lx+c*26,ly+sn*26,c>.35?"left":c<-.35?"right":"center",true)});
- NODES.forEach(n=>n.lab=null);
+ NODES.forEach(n=>n.lab=null)}
  if(FL.length){const now=performance.now();ctx.save();ctx.globalCompositeOperation="lighter";FL.forEach(f=>{const u=Math.min(1,(now-f.t0)/1600),[x,y]=SC(f.n.x,f.n.y),k=Math.max(.9,Math.min(1.8,cam.s/homeS()*.95));
   const g=ctx.createRadialGradient(x,y,0,x,y,40*k);g.addColorStop(0,`rgba(255,255,255,${.85*(1-u)})`);g.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,40*k,0,7);ctx.fill();
   ctx.strokeStyle=`rgba(255,255,255,${.7*(1-u)})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,(10+50*u)*k,0,7);ctx.stroke()});ctx.restore();
   for(let i=FL.length-1;i>=0;i--)if(now-FL[i].t0>1600)FL.splice(i,1);dirty=1}
+ if(CQ)return;
  key();
  if(!userMoved&&SHOW.stars&&FIT>.7){const kr=[W-262,H-196,248,182];if(TOP.some(T=>T.lab&&overlaps(T.lab,kr,4))){FIT-=.03;home();cam={...goal};dirty=1}}}
 
 /* --- one arm at a time: star names show only for the arm being looked at (John, 16 Dec).
    An arm is chosen by clicking its title or its star cloud (#topic-N too); zoomed in without a choice, the arm nearest the centre shows its names. --- */
-let FOC=-1;const LAB=NIGHT?PAL.info:C.ink;
-function focusArm(z){if(z<1.12&&FOC>=0&&userMoved&&goal.s<=homeS()*1.12)FOC=-1;if(FOC>=0)return FOC;if(z<1.6)return -1;
+let FOC=-1,FOCI=-1;const LAB=NIGHT?PAL.info:C.ink;
+function focusArm(z){if(z<1.12&&FOC>=0&&userMoved&&goal.s<=homeS()*1.12){FOC=-1;goal={...goal,r:0}}if(FOC>=0)return FOC;if(z<1.6)return -1;
  let best=-1,bd=1e9;NODES.forEach(n=>{if(ARMSET&&!ARMSET.has(n.ti+1))return;const [x,y]=SC(n.x,n.y),d=Math.hypot(x-W/2,y-H/2);if(d<bd){bd=d;best=n.ti}});return best}
-function focusOn(i){FOC=i;window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used("arm");if(!W){setTimeout(()=>focusOn(i),60);return}const ps=TOP[i].nodes,xs=ps.map(n=>n.x),ys=ps.map(n=>n.y),x0=Math.min(...xs)-60,x1=Math.max(...xs)+60,y0=Math.min(...ys)-50,y1=Math.max(...ys)+50;
+function focusOn(i){FOC=i;window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used("arm");if(!W){setTimeout(()=>focusOn(i),60);return}
+ if(CALM()){/* the arm is turned to hang down from the core, in the left third, with its stars' names beside it */
+  const ns=TOP[i].nodes,a=ns[0],b=ns[ns.length-1];let r=Math.PI/2-Math.atan2(b.y-a.y,b.x-a.x);r=Math.atan2(Math.sin(r),Math.cos(r));const c=Math.cos(r),q=Math.sin(r),P=ns.map(n=>[n.x*c-n.y*q,n.x*q+n.y*c]),X=P.map(p=>p[0]),Y=P.map(p=>p[1]),x0=Math.min(...X)-50,x1=Math.max(...X)+50,y0=Math.min(...Y),y1=Math.max(...Y);
+  const s=clampS(Math.max(homeS()*1.3,Math.min(W*.31/(x1-x0),(H-130)/(y1-y0)))),ux=(x0+x1)/2+W*.32/s,uy=(y0+y1)/2-(32/s);userMoved=true;goal={x:ux*c+uy*q,y:-ux*q+uy*c,s,r};dirty=1;return}
+ const ps=TOP[i].nodes,xs=ps.map(n=>n.x),ys=ps.map(n=>n.y),x0=Math.min(...xs)-60,x1=Math.max(...xs)+60,y0=Math.min(...ys)-50,y1=Math.max(...ys)+50;
  const kr=keyR(),L=40,R=W>600?Math.min(W-90,kr[0]-16):W-16,T0=40,B=W>600?H-40:Math.min(H-40,kr[1]-12),aw=Math.max(200,R-L),ah=Math.max(200,B-T0);
- userMoved=true;const sc=clampS(Math.max(homeS()*1.3,Math.min(aw/(x1-x0),ah/(y1-y0))));goal={x:(x0+x1)/2-((L+R)/2-W/2)/sc,y:(y0+y1)/2-((T0+B)/2-H/2)/sc,s:sc};dirty=1}
+ userMoved=true;const sc=clampS(Math.max(homeS()*1.3,Math.min(aw/(x1-x0),ah/(y1-y0))));goal={x:(x0+x1)/2-((L+R)/2-W/2)/sc,y:(y0+y1)/2-((T0+B)/2-H/2)/sc,s:sc,r:0};dirty=1}
 /* --- frame loop: draw only when something changes (still by default) --- */
-function frame(){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;for(const q of["x","y","s"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}if(moving||dirty){dirty=0;draw()}}
+function frame(){requestAnimationFrame(frame);if(W&&!BG)clampCam(goal);let moving=false;if(CALM()){const o=FOC>=0;if(o!==OPENED){OPENED=o;document.documentElement.classList.toggle("open",o)}}
+ /* Home's button says where it leads */
+ {const z=(FOC>=0||userMoved)&&(CALM()||!!SAYB);if(z!==INNER){INNER=z;try{parent.LK_GAL&&parent.LK_GAL(z)}catch(e){}}}
+ if(CALM()&&FOC<0&&userMoved&&goal.s<=homeS()*1.02&&!ptrs.size){userMoved=false;home()}
+ if(FOC>=0)FOCI=FOC;{const dA=(FOC>=0?1:0)-FOCA;if(Math.abs(dA)>.005){FOCA+=dA*(RM?1:.12);moving=true}else FOCA=FOC>=0?1:0}
+ for(const q of["x","y","s","r"]){const d=goal[q]-cam[q];if(Math.abs(d)>(q==="s"||q==="r"?1e-4:.05)){cam[q]+=d*(RM?1:.14);moving=true}else cam[q]=goal[q]}if(moving||dirty){dirty=0;draw()}}
 /* a star that went up a stage since the student last looked (either galaxy view) flares once: a soft glow and one widening ink ring */
 const FL=[];
-let last="";function refresh(first){const s=sig();if(s===last&&!first)return;last=s;snap();bakeArms();
+let last="";function refresh(first){const s=sig();if(s===last&&!first)return;last=s;snap();bakeArms();calmUI();
  let seen={};try{seen=JSON.parse(localStorage.getItem("lk-map-seen")||"{}")}catch(e){}
  if(!RM&&!BG)NODES.forEach(n=>{const was=seen[n.s.id];if(was!=null&&n.st>was)FL.push({n,t0:performance.now()})});
  NODES.forEach(n=>seen[n.s.id]=n.st);try{localStorage.setItem("lk-map-seen",JSON.stringify(seen))}catch(e){}
  dirty=1}
-bakePlate();refresh(true);if(!BG){setInterval(refresh,1500);addEventListener("focus",()=>refresh())}
-document.fonts&&document.fonts.ready.then(()=>{bakePlate();dirty=1});
+refresh(true);if(!BG){setInterval(refresh,1500);addEventListener("focus",()=>refresh())}
+document.fonts&&document.fonts.ready.then(()=>{PNEED=true;dirty=1});
 requestAnimationFrame(frame);
 
 /* --- interaction: drag to pan, wheel/pinch or buttons to zoom, click a star or a title to open it --- */
-function zoomAt(f,px=W/2,py=H/2){const wx=(px-W/2)/cam.s+cam.x,wy=(py-H/2)/cam.s+cam.y,ns=clampS(goal.s*f);goal={x:wx-(px-W/2)/ns,y:wy-(py-H/2)/ns,s:ns};userMoved=true}
-let drag=null;const ptrs=new Map();const dist=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
-cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,cx:goal.x,cy:goal.y,m:0,d0:ptrs.size===2?dist():0,s0:goal.s}});
+function zoomAt(f,px=W/2,py=H/2){if(CALM()&&FOC>=0)return;const [u,v]=UNROT(px-W/2,py-H/2),wx=u/cam.s+cam.x,wy=v/cam.s+cam.y,ns=clampS(goal.s*f);goal={x:wx-u/ns,y:wy-v/ns,s:ns,r:goal.r||0};userMoved=true}
+let drag=null,MULTI=false;/* two fingers down: nothing counts as a tap until every finger has lifted */const ptrs=new Map();const dist=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);MULTI=ptrs.size>1;drag={x:e.clientX,y:e.clientY,cx:goal.x,cy:goal.y,m:0,d0:ptrs.size===2?dist():0,s0:goal.s}});
 const inR=(r,x,y)=>r&&x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3];
-function hitTest(x,y){let best=null,bd=22;NODES.forEach(n=>{if(!n.vis)return;let d=Math.hypot(n.sx-x,n.sy-y);if(inR(n.lab,x,y))d=0;if(d<bd){bd=d;best=n}});if(best)return{star:best};
+function hitTest(x,y){let best=null,bd=22;if(CALM()&&FOC>=0){const n=TOP[FOC].nodes.find(n=>inR(n.lab,x,y));if(n)return{star:n};if(inR(TOP[FOC].lab,x,y))return{topic:TOP[FOC],title:true}}NODES.forEach(n=>{if(!n.vis)return;let d=Math.hypot(n.sx-x,n.sy-y);if(inR(n.lab,x,y))d=0;if(d<bd){bd=d;best=n}});if(best)return{star:best};
  const tl=TOP.find(T=>inR(T.lab,x,y));if(tl)return{topic:tl,title:true};
  /* anywhere on an arm's star cloud picks that arm */
  let ba=null,bdist=1e9;TOP.forEach(T=>{if(ARMSET&&!ARMSET.has(T.i+1))return;T.arm.pts.forEach((p,i)=>{const [px,py]=SC(p[0],p[1]),d=Math.hypot(px-x,py-y),wd=(40-26*(T.arm.L[i]/T.arm.len))*cam.s;if(d<wd&&d<bdist&&T.arm.L[i]>40){bdist=d;ba=T}})});return ba?{topic:ba}:null}
@@ -296,13 +377,17 @@ function showTip(h,x,y){if(h&&h.star){const n=h.star;tip.innerHTML=`<b>${esc(n.s
  if(h){tip.style.display="block";const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(W-tw-8,x+16))+"px";tip.style.top=Math.max(8,Math.min(H-th-8,y-30))+"px"}else tip.style.display="none"}
 let PEND=null;/* a star whose arm just opened: until the pointer moves, its name box stays and a click opens it */
 cv.addEventListener("pointermove",e=>{if(PEND){if(Math.hypot(e.clientX-PEND.x,e.clientY-PEND.y)<6)return;PEND=null}const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
- if(drag){ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2&&drag.d0){goal.s=clampS(drag.s0*dist()/drag.d0);userMoved=true;return}
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=1;if(drag.m){goal.x=drag.cx-dx/cam.s;goal.y=drag.cy-dy/cam.s;clampCam(goal);cam.x=goal.x;cam.y=goal.y;userMoved=true;dirty=1;tip.style.display="none"}return}
+ if(drag){ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(CALM()&&FOC>=0){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8)drag.m=1;return}
+  if(ptrs.size===2&&drag.d0){const s0=goal.s;goal.s=clampS(drag.s0*dist()/drag.d0);/* phones: zoom about the middle of the galaxy, which sits above the middle of the screen */if(CALM()){const q=calmBox(),m=H/2-(q.t+q.b)/2;goal.y+=m/goal.s-m/s0}userMoved=true;return}
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=1;if(drag.m){if(CALM()&&FOC<0&&goal.s<=homeS()*1.02)return;const [u,v]=UNROT(dx,dy);goal.x=drag.cx-u/cam.s;goal.y=drag.cy-v/cam.s;clampCam(goal);cam.x=goal.x;cam.y=goal.y;userMoved=true;dirty=1;tip.style.display="none"}return}
  const h=hitTest(x,y);cv.classList.toggle("hot",!!h);
- showTip(h,x,y)});
+ if(!CALM())showTip(h,x,y)});
+cv.addEventListener("pointercancel",e=>{ptrs.delete(e.pointerId);drag=null});
 cv.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")tip.style.display="none"});
-cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m;drag=null;if(m||ptrs.size)return;if(PEND&&Math.hypot(e.clientX-PEND.x,e.clientY-PEND.y)<6){const g=PEND.n?"#star-"+PEND.n.s.id:PEND.go;PEND=null;nav(g);return}PEND=null;
+cv.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);const m=drag&&drag.m||MULTI;drag=null;if(m||ptrs.size)return;if(PEND&&Math.hypot(e.clientX-PEND.x,e.clientY-PEND.y)<6){const g=PEND.n?"#star-"+PEND.n.s.id:PEND.go;PEND=null;nav(g);return}PEND=null;
  const b=cv.getBoundingClientRect(),h=hitTest(e.clientX-b.left,e.clientY-b.top);if(!h)return;
+ /* phones: the whole galaxy: a tap anywhere on an arm lights it, then opens it. An arm open: its names are all showing, so one tap opens the star */
+ if(CALM()){if(FOC<0){lightThen(h.star?h.star.ti:h.topic.i);return}if(h.star&&h.star.ti===FOC)nav("#star-"+h.star.s.id);else if(h.title)nav("#realm-"+(FOC+1));return}
  /* first click on another arm's star opens that arm; the star's name box follows it to its new place, so the next click opens the star it names */
  if(h.star&&FOC!==h.star.ti){const n=h.star;focusOn(n.ti);PEND={n,x:e.clientX,y:e.clientY};tip.style.display="none";setTimeout(()=>{if(PEND&&PEND.n===n)showTip({star:n},n.sx,n.sy)},RM?60:700);return}
  if(h.star){if(e.pointerType==="touch"&&TAPPED!==h.star){TAPPED=h.star;showTip(h,e.clientX-b.left,e.clientY-b.top);return}nav("#star-"+h.star.s.id)}else if(h.topic){if(FOC===h.topic.i&&h.title)nav("#realm-"+(h.topic.i+1));else{focusOn(h.topic.i);if(h.title)PEND={go:"#realm-"+(h.topic.i+1),x:e.clientX,y:e.clientY}}}});
@@ -310,8 +395,8 @@ cv.addEventListener("wheel",e=>{e.preventDefault();const b=cv.getBoundingClientR
 document.getElementById("zin").onclick=()=>zoomAt(1.35);document.getElementById("zout").onclick=()=>zoomAt(1/1.35);
 document.getElementById("homeb").onclick=()=>{userMoved=false;FOC=-1;home()};
 /* Home's back button steps back once: from a zoomed or opened arm to the whole galaxy, and only then out (John, 26 Dec) */
-window.LK_BACK=()=>{if(FOC>=0||userMoved){userMoved=false;FOC=-1;home();return true}return false};
-addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("button"))return;if(e.key==="+"||e.key==="=")zoomAt(1.25);else if(e.key==="-")zoomAt(.8);else if(e.key==="0"||e.key==="Escape"){userMoved=false;FOC=-1;home()}});
+window.LK_BACK=()=>{if(SEL>=0&&FOC<0){lightOff();return true}if(FOC>=0||userMoved){userMoved=false;FOC=-1;home();return true}return false};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&SEL>=0&&FOC<0){lightOff();return}if(e.target.closest&&e.target.closest("button"))return;if(e.key==="+"||e.key==="=")zoomAt(1.25);else if(e.key==="-")zoomAt(.8);else if(e.key==="0"||e.key==="Escape"){if(SEL>=0&&FOC<0)lightOff();userMoved=false;FOC=-1;home()}});
 function focusHash(){const m=location.hash.match(/topic-(\d)/);if(m)focusOn(+m[1]-1)}
 addEventListener("hashchange",focusHash);setTimeout(focusHash,50);
 
@@ -323,10 +408,10 @@ addEventListener("hashchange",focusHash);setTimeout(focusHash,50);
  const follow=()=>{if(!KN){ring.style.display="none";return}const r=cv.getBoundingClientRect();ring.style.display="block";ring.style.left=(r.left+KN.sx-17)+"px";ring.style.top=(r.top+KN.sy-17)+"px";requestAnimationFrame(follow)};
  let KT=-1,KS=-1;const stn=n=>STN[n.st]+(n.fd?(GAME?", fading":", needs review"):"");const clr=()=>{KN=null;tip.style.display="none"};
  const arm=i=>NODES.filter(n=>n.ti===i&&n.vis);
- cv.addEventListener("keydown",e=>{const N=TOP.length;
+ cv.addEventListener("keydown",e=>{const N=TOP.length;if(FOC>=0&&KT!==FOC){KT=FOC;KS=-1}
   if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();KN=null;e.stopPropagation();const d=e.key==="ArrowRight"?1:-1;KT=KT<0?(FOC>=0?(FOC+d+N)%N:(d>0?0:N-1)):(KT+d+N)%N;KS=-1;focusOn(KT);clr();live.textContent=TOP[KT].n;return}
   if((e.key==="ArrowDown"||e.key==="ArrowUp")&&KT>=0){e.preventDefault();const ns=arm(KT);if(!ns.length)return;KS=(KS+(e.key==="ArrowDown"?1:-1)+ns.length)%ns.length;const n=ns[KS];if(!KN){KN=n;follow()}KN=n;
-   setTimeout(()=>{showTip({star:n},n.sx,n.sy);if(W<=600){tip.style.maxWidth=(W-100)+"px";tip.style.left="8px";tip.style.top="8px";return}const k=keyR(),t=tip.getBoundingClientRect();if(t.right>k[0]&&t.left<k[0]+k[2]&&t.bottom>k[1])tip.style.top=Math.max(8,k[1]-t.height-8)+"px"},RM?0:450);live.textContent=n.s.n+", "+stn(n);return}
+   setTimeout(()=>{if(CALM()&&n.lab){tip.style.display="none";return}showTip({star:n},n.sx,n.sy);if(W<=600){tip.style.maxWidth=(W-100)+"px";tip.style.left="8px";tip.style.top="8px";return}const k=keyR(),t=tip.getBoundingClientRect();if(t.right>k[0]&&t.left<k[0]+k[2]&&t.bottom>k[1])tip.style.top=Math.max(8,k[1]-t.height-8)+"px"},RM?0:450);live.textContent=n.s.n+", "+stn(n);return}
   if(e.key==="Enter"&&KT>=0){e.preventDefault();const ns=arm(KT);if(KS>=0&&ns[KS])nav("#star-"+ns[KS].s.id);else nav("#realm-"+(KT+1));return}
   if(e.key==="Escape"){KT=-1;KS=-1;clr()}});
  cv.addEventListener("blur",clr)}
