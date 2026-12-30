@@ -694,7 +694,7 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .rq2 .rq2work.more{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px);mask-image:linear-gradient(to bottom,transparent 0,#000 18px)}
 @media (max-width:760px){.rq2 .rq2stage .eq{font-size:42px}}
 /* short laptop screens: the working goes beside the board, so the whole route stays in view */
-@media (min-width:761px) and (max-height:760px){
+@media (min-width:761px) and (max-height:1000px){
   .rq2{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:18px;row-gap:9px;align-items:start}
   .rq2>.rq2top{grid-column:1/-1}
   .rq2>.rq2stage,.rq2>.rqmsg,.rq2>.rqbar{grid-column:1}
@@ -712,7 +712,8 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .rq2 .rq2work .eq{display:contents;font-size:inherit}
 .rq2 .rq2work .eq .L{grid-column:2;overflow:visible}.rq2 .rq2work .eq .E{grid-column:3}.rq2 .rq2work .eq .R{grid-column:4;overflow:visible}
 .rq2 .rq2work .rwhy{grid-column:5;font-size:.78em}
-@media (max-width:760px),(min-width:761px) and (max-height:760px){
+@media (max-width:760px),(min-width:761px) and (max-height:1000px){
   .rq2 .rq2work{grid-template-columns:minmax(0,1fr) max-content auto max-content minmax(0,1fr);font-size:19px}
-  .rq2 .rq2work .rwhy{grid-column:1/-1;text-align:center;padding-left:0;font-size:.82em;margin-bottom:3px}
+  .rq2 .rq2work .rwhy{grid-column:1/-1;text-align:center;padding-left:0;font-size:max(14px,.82em);margin-bottom:3px}
 }
+@media (min-width:761px) and (min-height:861px) and (max-height:1000px){.rq2 .rq2stage{height:250px}}

@@ -125,7 +125,7 @@
   }
   function phone() { return innerWidth <= 760; }
   function deep(e) { return e.k === "div" ? 1 + Math.max(deep(e.n), deep(e.d)) : e.k === "s" || e.k === "n" ? 0 : e.k === "mul" ? Math.max.apply(null, e.a.map(deep)) : e.k === "add" ? Math.max.apply(null, e.a.map(function (x) { return deep(x.e); })) : deep(e.e); }
-  function long(s) { if (Math.max(deep(s.L), deep(s.R)) > 3) return true; return phone() ? wide(s.L) + wide(s.R) > 22 : Math.max(wide(s.L), wide(s.R)) > 20; }   // phones share the row between the sides; laptops give each side half
+  function long(s) { if (Math.max(deep(s.L), deep(s.R)) > 3) return true; return phone() || matchMedia("(min-width:761px) and (max-height:1000px)").matches ? wide(s.L) + wide(s.R) > 22 : Math.max(wide(s.L), wide(s.R)) > 20; }   // phones share the row between the sides; laptops give each side half
   function spread(e) {   // (a + b) ÷ 4 written as a ÷ 4 + b ÷ 4
     if (e.k !== "div" || e.n.k !== "add") return e;
     return { k: "add", a: e.n.a.map(function (x, i) { return { s: x.s, e: DIV(x.e, i ? clone(e.d) : e.d) }; }) };
@@ -229,8 +229,15 @@
     [].forEach.call(q.querySelectorAll(".t,.fbar,.o"), function (x) { var r = x.getBoundingClientRect(); if (r.height) { lo = Math.min(lo, r.top); hi = Math.max(hi, r.bottom); } });
     return hi > lo ? hi - lo : 0;
   }
+  function side() { return root && getComputedStyle(root).display === "grid"; }   // short laptop screens: the working is a column beside the board
   function fit() {
+    if (root) root.style.gridTemplateColumns = "";
     fitWork();
+    if (side() && work.scrollWidth > work.clientWidth + 1) {   // a long line: the working column takes what it needs (up to half the box) rather than cut it off or go tiny
+      var cs = getComputedStyle(work), need = work.scrollWidth + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2;
+      root.style.gridTemplateColumns = "minmax(0,1fr) " + Math.min(need, root.clientWidth * 0.45) + "px";
+      fitWork();
+    }
     var room = stage.clientHeight - parseFloat(getComputedStyle(stage).paddingTop) - parseFloat(getComputedStyle(stage).paddingBottom);
     [].forEach.call(stage.querySelectorAll(".eq"), function (q) {
       fitW(q); fitH(q, room);
@@ -240,7 +247,7 @@
   function fitWork() {   // the whole working shrinks together, so its = signs stay in one column
     work.style.fontSize = "";
     var fs = parseFloat(getComputedStyle(work).fontSize), n = 0;
-    while (n++ < 20 && fs > 15 && work.scrollWidth > work.clientWidth + 1) { fs -= 1; work.style.fontSize = fs + "px"; }
+    while (n++ < 20 && fs > 16 && work.scrollWidth > work.clientWidth + 1) { fs -= 1; work.style.fontSize = fs + "px"; }
   }
   function rowBox(q) { var lo = 1e9, hi = -1e9; [].forEach.call(q.children, function (c) { var r = c.getBoundingClientRect(); if (r.height) { lo = Math.min(lo, r.top); hi = Math.max(hi, r.bottom); } }); return hi > lo ? hi - lo : 0; }
   function MINF(q) { return stage.contains(q) ? (phone() ? 20 : 16) : 16; }
