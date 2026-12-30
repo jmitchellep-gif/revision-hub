@@ -80,6 +80,7 @@ You can try [the working version](https://jmitchellep-gif.github.io/revision-hub
 - **The engines:** 33 on the booster (3 in the centre, 10 in the middle ring, 20 in the outer ring), and 9 on the ship (3 small, 6 large).
 - **It mustn't look AI generated** (John, 30 Dec). [What he means](../README.md) is in the rules for every picture.
 - **One place and one light:** the launch site, the horizon and the whole Earth follow each other in a single zoom, so a student must believe it's the same Earth.
+- **The exhaust changes with height.** In the air, at lift-off and on the climb, it shows Mach diamonds (John, 30 Dec: "what it actually should look like"). As the air thins it spreads out, and in space it's a wide, faint plume with no diamonds.
 - **The page draws** the sky darkening, the paths, the labels and every number. The rocket must turn to follow its path, so the rocket and its flames need transparent backgrounds.
 - **Nothing relies on colour alone.** John is colourblind.
 - **Our own design:** no SpaceX branding or copied layout. No text, numbers, logos, flags or people in the pictures.
