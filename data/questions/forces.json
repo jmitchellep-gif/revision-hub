@@ -7134,7 +7134,7 @@
       "why": "The anomalous 3.9 s must be left out of the total as well as the count."
      },
      {
-      "t": "Mean = (2.4 + 2.6) ÷ 2",
+      "t": "Mean = (2.4 + 2.5) ÷ 2",
       "ok": false,
       "why": "Only the anomalous result is left out. Use all three of the others."
      }

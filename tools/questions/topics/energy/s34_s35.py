@@ -162,7 +162,7 @@ spot("S34-06", "P4.11", 2, "A drawer is pulled open with a steady force of 15 N.
       o("d = 0.040 m", why="That divides by 1000, which changes mm to m. There are 100 cm in a metre, so 40 cm = 0.40 m."),
       o("d = 0.0040 m", why="That divides by 10 000. There are 100 cm in 1 m, so divide by 100: 40 cm = 0.40 m."),
       o("d = 40 m", why="That leaves the distance in centimetres. 40 cm is less than a metre: divide by 100 to get 0.40 m.")],
-     "There are 100 cm in 1 m.\n40 cm = 0.40 m\nW = F × d\n= 15 × 0.40\n= 6.0 J\nNot converting the distance to metres is a common exam mistake.",
+     "There are 100 cm in 1 m.\n40 cm = 0.40 m\nW = F × d\n= 15 × 0.40\n= 6.0 J\nDividing by 10 instead of 100 when changing cm to m is a common exam mistake.",
      ["work done", "unit conversion"], carried=[2, 3], not_with=["S34-61"])
 
 spot("S34-07", "P4.11", 2, "A motor does 4.8 kJ of work pulling a load 16 m. A student calculates the force on the load.",
@@ -368,7 +368,7 @@ for txt, E, Ek, d in [("A sledge has 1200 J in its kinetic store. A steady frict
                       ("A cyclist and bike have 6.4 kJ in their kinetic store. The brakes give a steady friction force that stops them in 80 m.", 6.4, 1000, 80)]:
     import re as _re
     v.append({"txt": txt, "E": E, "Ek": Ek, "d": d, "answer": r6(E * Ek / d), "EJ": gp(E * Ek), "d0": _re.search(r"in ([\d.]+) m", txt).group(1), "ans": fa(E * Ek / d)})
-numeric("S34-16", "P4.12", 3, "{txt} Calculate the size of the friction force.", "N", v,
+numeric("S34-16", "P4.12", 3, "{txt} The ground is level. Calculate the size of the friction force.", "N", v,
         "The friction force does work equal to the energy it transfers: all the kinetic energy, in joules (1 kJ = 1000 J).\nW = {EJ} J\nW = F × d\n{EJ} = F × {d0}\nF = {EJ} ÷ {d0}\nF = {ans} N",
         ["work done", "energy transferred", "friction"], wrong_from=["E/d", "E*Ek*d", "d/(E*Ek)", "E*d", "E*Ek/d/2", "2*E*Ek/d"],
         not_with=["S34-64"])
@@ -433,7 +433,7 @@ spot("S34-63", "P4.11", 2, "A shopper pushes a trolley with a steady force of 25
      "The 40 s is a time, not a distance.\nSpeed = distance ÷ time\n0.80 = d ÷ 40\nd = 0.80 × 40\nd = 32 m\nW = F × d\n= 25 × 32\n= 800 J",
      ["work done", "distance moved"], carried=[3, 4], practice=True)
 
-spot("S34-64", "P4.12", 3, "A sledge has 480 J in its kinetic store. A steady friction force stops it in 16 m. A student calculates the friction force.",
+spot("S34-64", "P4.12", 3, "A sledge has 480 J in its kinetic store. On level ground, a steady friction force stops it in 16 m. A student calculates the friction force.",
      ["Work done by friction = 480 J", "W = F × d", "480 = F × 16", "F = 480 × 16", "F = 7680 N"], 3,
      [o("F = 480 ÷ 16", True),
       o("F = 16 ÷ 480", why="That is upside down. Divide both sides of 480 = F × 16 by 16, so the 480 J goes on top."),
@@ -495,7 +495,7 @@ spot("S35-04", "P4.13", 2, "A 400 g book is lifted 1.5 m onto a shelf. Take g = 
      [o("= 0.40 × 10 × 1.5", True),
       o("= 4.0 × 10 × 1.5", why="That divides by 100. There are 1000 g in 1 kg, so 400 g = 0.40 kg."),
       o("= 0.40 × 1.5", why="Right mass in kg, but g = 10 N/kg must be in the equation too."),
-      o("= 4.0 × 1.5", why="Two slips: divide by 1000 to change 400 g to 0.40 kg, and g = 10 N/kg must be in the equation.")],
+      o("= 0.40 × 10 ÷ 1.5", why="Right mass in kg, but GPE = m × g × h: multiply by the height, don't divide.")],
      "The mass must be in kilograms.\n400 g = 0.40 kg\nGPE = m × g × h\n= 0.40 × 10 × 1.5\n= 6.0 J\nNot converting grams to kilograms is a common exam mistake.",
      ["gravitational potential energy", "unit conversion"], carried=[2])
 
@@ -617,7 +617,7 @@ twotier("S35-11", "P4.14", 3, "A car of mass 1000 kg moves at 20 m/s. A van of m
          o("The van", why="The van has twice the mass, but the car has twice the speed, and speed is squared. Car: 200 000 J; van: 100 000 J."),
          o("They have the same kinetic energy", why="Mass × speed is the same for both, but KE uses speed squared: the car has 200 000 J and the van 100 000 J.")],
         "Why?",
-        [o("The car's speed is double the van's, and the speed is squared.", True, sup="The car"),
+        [o("Doubling the speed multiplies KE by 4, outweighing the doubled mass.", True, sup="The car"),
          o("The van is twice as heavy, so it has twice the kinetic energy.", why="Twice the mass would double the KE at the same speed, but the van is slower, and the speed is squared. Car: 200 000 J; van: 100 000 J.", sup="The van"),
          o("Mass × speed is 20 000 kg m/s for both of them.", why="Mass × speed is momentum, not kinetic energy. KE = ½ × m × v² uses speed squared.", sup="They have the same kinetic energy"),
          o("Kinetic energy depends only on speed squared, and the car is faster.", why="KE depends on the mass too: KE = ½ × m × v². The car wins because its doubled speed is squared, which outweighs the van's doubled mass.", sup="The car")],
@@ -625,7 +625,7 @@ twotier("S35-11", "P4.14", 3, "A car of mass 1000 kg moves at 20 m/s. A van of m
         ["kinetic energy", "speed"])
 
 _K3 = ["2 times", "3 times", "4 times", "6 times", "9 times"]
-cols("S35-12", "P4.14", 3, "How many times bigger does a trolley's kinetic energy become in each case? Choose one answer in each column.",
+cols("S35-12", "P4.14", 3, "By what factor does a trolley's kinetic energy change in each case? Choose one answer in each column.",
      [("Its mass is doubled; its speed stays the same",
        [o(_K3[0], True), o(_K3[1], why="Mass isn't squared: doubling the mass doubles the KE."), o(_K3[2], why="Only the speed is squared. Doubling the mass just doubles the KE."),
         o(_K3[3], why="KE is proportional to the mass, so twice the mass gives twice the KE."), o(_K3[4], why="KE is proportional to the mass, so twice the mass gives twice the KE.")]),
@@ -706,7 +706,7 @@ for m, ms, sp, vs in [(0.2, "0.20 kg", 6, "6.0 m/s"), (0.5, "0.50 kg", 8, "8.0 m
                       (0.4, "0.40 kg", 12, "12 m/s"), (0.25, "0.25 kg", 14, "14 m/s"), (1, "1.0 kg", 3, "3.0 m/s")]:
     v.append({"m": m, "ms": ms, "v": sp, "vs": vs, "answer": r6(sp * sp / 20)})
 numeric("S35-18", "P4.15", 3, "A ball of mass {ms} is thrown straight up at {vs}. Air resistance can be ignored. Take g = 10 N/kg. How high does it rise above the point where it was thrown?", "m", v,
-        "At the top the ball stops for an instant, so all its kinetic energy has become gravitational potential energy.\n½ × m × v² = m × g × h\nThe mass cancels, so h = v² ÷ 2g, which is v² ÷ 20.",
+        "At the top the ball stops for an instant (KE = 0 J), so all its kinetic energy has become gravitational potential energy.\n½ × m × v² = m × g × h\nThe mass cancels, so h = v² ÷ 2g, which is v² ÷ 20.",
         ["conservation of energy", "kinetic energy", "gravitational potential energy"],
         wrong_from=["v**2/10", "v/20", "v/10", "0.5*m*v**2", "v**2/(20*m)", "0.5*m*v**2/m", "m*v**2/20", "v**2*20"])
 
@@ -801,11 +801,11 @@ spot("S35-23", "P4.15", 3,
 twotier("S35-24", "P4.15", 3, "A 0.10 kg ball and a 1.0 kg ball are dropped from rest from the same height. Air resistance can be ignored.",
         "Which ball is moving faster just before it lands?",
         [o("Both have the same speed", True),
-         o("The 1.0 kg ball is faster", why="It has 10 times the GPE, but it needs 10 times the KE to reach each speed, so the speeds come out the same."),
-         o("The 0.10 kg ball is faster", why="It has less mass to speed up, but also 10 times less GPE to turn into KE, so the speeds are the same.")],
+         o("The 1.0 kg ball is faster", why="It has 10 times the GPE, but at any given speed it has 10 times the KE, so the speeds come out the same."),
+         o("The 0.10 kg ball is faster", why="It has less mass to speed up, but also only a tenth of the GPE to turn into KE, so the speeds are the same.")],
         "Why?",
         [o("Each kilogram of either ball gains equal KE, so the speeds are equal.", True, sup="Both have the same speed"),
-         o("The 1.0 kg ball loses more GPE, so it reaches a higher final speed.", why="It loses 10 times the GPE, but it needs 10 times the KE for each m/s. Its speed ends up the same.", sup="The 1.0 kg ball is faster"),
+         o("The 1.0 kg ball loses more GPE, so it reaches a higher final speed.", why="It loses 10 times the GPE, but at any given speed it has 10 times the KE. Its speed ends up the same.", sup="The 1.0 kg ball is faster"),
          o("Both balls have the same weight, so the speeds are equal.", why="The speeds are equal, but the 1.0 kg ball's weight is 10 times bigger. It also has 10 times the mass to speed up, so each kilogram gains the same KE.", sup="Both have the same speed"),
          o("The 0.10 kg ball is easier to speed up, so it reaches a higher speed.", why="It is easier to speed up, but its weight is only a tenth as big, in the same ratio. Both reach the same speed.", sup="The 0.10 kg ball is faster")],
         "GPE lost = KE gained\nm × g × h = ½ × m × v²\nMass is on both sides, so it cancels: v² = 2 × g × h. With no air resistance, objects dropped from the same height land at the same speed.",
@@ -836,7 +836,7 @@ spot("S35-63", "P4.15", 3, "A 0.20 kg ball is thrown straight up at 8.0 m/s. Air
       o("h = 6.4 × (0.20 × 10)", why="In line 5, h is multiplied by 0.20 × 10, so divide by it, don't multiply."),
       o("h = 6.4 ÷ (0.20 ÷ 10)", why="Line 5 has 0.20 × 10, the ball's weight of 2.0 N, not 0.20 ÷ 10. So h = 6.4 ÷ (0.20 × 10)."),
       o("h = 6.4 × (0.20 ÷ 10)", why="Two slips: h is multiplied by 0.20 × 10, so divide, and keep 0.20 × 10, not 0.20 ÷ 10.")],
-     "Lines 1 to 5 are right: at the top all the KE has become GPE. Divide both sides by 0.20 × 10.\n6.4 = 0.20 × 10 × h\nh = 6.4 ÷ (0.20 × 10)\nh = 3.2 m",
+     "Lines 1 to 5 are right: at the top the ball stops for an instant (KE = 0 J), so all the KE has become GPE. Divide both sides by 0.20 × 10.\n6.4 = 0.20 × 10 × h\nh = 6.4 ÷ (0.20 × 10)\nh = 3.2 m",
      ["conservation of energy", "gravitational potential energy"], carried=[6], practice=True)
 
 spot("S35-64", "P4.15", 2, "A 50 g egg falls from rest from a height of 5.0 m. Air resistance can be ignored. Take g = 10 N/kg. A student calculates its kinetic energy just before it lands.",
@@ -844,7 +844,7 @@ spot("S35-64", "P4.15", 2, "A 50 g egg falls from rest from a height of 5.0 m. A
      [o("= 0.050 × 10 × 5.0", True),
       o("= 0.50 × 10 × 5.0", why="That divides by 100. There are 1000 g in 1 kg, so 50 g = 0.050 kg."),
       o("= 0.050 × 5.0", why="Right mass in kg, but GPE = m × g × h needs g (10 N/kg) too."),
-      o("= 0.50 × 5.0", why="Two slips: 50 g is 0.050 kg, and g = 10 N/kg must be in the equation.")],
+      o("= 0.050 × 10 ÷ 5.0", why="Right mass in kg, but GPE = m × g × h: multiply by the height, don't divide.")],
      "Lines 1 and 2 are right: the egg falls from rest, so its kinetic energy at the start is 0 J, and with no air resistance the KE gained equals the GPE lost. But the mass must be in kg.\n50 g = 0.050 kg\nGPE = m × g × h\n= 0.050 × 10 × 5.0\n= 2.5 J\nKE just before it lands = 0 + 2.5\n= 2.5 J",
      ["conservation of energy", "unit conversion"], carried=[3], practice=True)
 
@@ -950,7 +950,7 @@ _wk("S35-17",
     lambda v: {"mkg": _n0(v["ms"]), "hm": _n0(v["hs"]), "Ep": gp(r6(v["m"] * 10 * v["h"])), "hm_": gp(r6(v["m"] / 2)), "v2": gp(r6(20 * v["h"]))})
 
 _wk("S35-18",
-    "At the top the ball stops for an instant, so all its kinetic energy has become gravitational potential energy.\n"
+    "At the top the ball stops for an instant (KE = 0 J), so all its kinetic energy has become gravitational potential energy.\n"
     "KE lost = GPE gained\n½ × m × v² = m × g × h\n½ × {mkg} × {vm}² = {mkg} × 10 × h\n{Ek_} = {mg} × h\nh = {Ek_} ÷ {mg}\nh = {xA} m",
     lambda v: {"mkg": _n0(v["ms"]), "vm": _n0(v["vs"]), "Ek_": gp(r6(0.5 * v["m"] * v["v"] ** 2)), "mg": gp(r6(v["m"] * 10))})
 
