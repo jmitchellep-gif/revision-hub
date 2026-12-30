@@ -220,10 +220,13 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 /* tall: tablet upright, a page that scrolls */
 .tall #panels,.phone #panels{position:relative;left:auto;right:auto;bottom:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 24px;margin-top:-6px}
 .tall #lcol.pn,.phone #lcol.pn{align-self:stretch}
-.tall #shelf7,.phone #shelf7{display:block}
 #shelf7{position:relative;height:100%;min-height:150px;border-radius:18px;border:6px solid var(--dk-shelf);background:radial-gradient(200px 90px at 50% 0,var(--dk-shelf-hi),var(--dk-shelf-lo));box-shadow:inset 0 0 12px #000;cursor:pointer;padding:0;overflow:hidden}
-#shelf7 img{position:absolute;bottom:0}
-#shelf7:hover,#shelf7:focus-visible{box-shadow:inset 0 0 12px #000,0 0 0 3px rgba(245,179,1,.8);outline:0}
+#shelf7{display:none;align-items:flex-end;justify-content:space-between;padding:0 18px 8px}
+.tall #shelf7,.phone #shelf7{display:flex}.phone #shelf7{min-height:206px}
+#shelf7 .bk7{display:flex;align-items:flex-end;gap:2px}
+#shelf7 .spine,#shelf7 .album{padding:0;border:0;border-radius:2px;background:none;min-height:0;display:block;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.5),4px 0 8px rgba(0,0,0,.45)}
+#shelf7 img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#shelf7 .spine:hover,#shelf7 .album:hover,#shelf7 .spine:focus-visible,#shelf7 .album:focus-visible{outline:3px solid rgba(245,179,1,.85);outline-offset:1px;filter:brightness(1.1)}
 /* phones: one column */
 .phone #top.top6{position:relative;height:auto;flex-wrap:wrap;padding:10px 12px 8px;background:var(--dk-bg)}
 .phone #top .hello{flex:1 1 100%;white-space:normal}
@@ -257,7 +260,7 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 </style></head><body class="dk">
 <header class="top6" id="top"></header>
 <div id="scene"><div id="sceneA"></div><div id="sceneB" class="lit"></div></div>
-<div id="panels"><section class="pn" id="lcol" aria-label="Next step"></section><section class="pn" id="needs" aria-label="Needs you"></section><div id="pfloor" class="lit" aria-label="Plinths"></div><button id="shelf7" data-door="shelf" aria-label="Bookshelf: collection and tools"></button><section class="strip7 pn" id="strip" aria-label="Your progress"></section></div>
+<div id="panels"><section class="pn" id="lcol" aria-label="Next step"></section><section class="pn" id="needs" aria-label="Needs you"></section><div id="pfloor" class="lit" aria-label="Plinths"></div><div id="shelf7" data-door="shelf" aria-label="Bookshelf"></div><section class="strip7 pn" id="strip" aria-label="Your progress"></section></div>
 <div class="gview" id="gview" role="dialog" aria-label="Your galaxy"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
 <script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
@@ -327,7 +330,10 @@ function layout(){const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05&
   pf.innerHTML=`<div class="im" style="left:0;top:0;width:${W}px;height:${fh}px;background:radial-gradient(${260*k}px ${300*k}px at 50% 58%,var(--dk-pool),transparent)">${Array.from({length:70},(_,i)=>`<i style="position:absolute;left:${((i*137.5)%390)*k}px;top:${((i*89.3)%508)*k}px;width:${i%7?1:2}px;height:${i%7?1:2}px;border-radius:2px;background:#fff;opacity:${(.15+(i%5)*.09).toFixed(2)}"></i>`).join("")}</div>`+floorSVG(R,W,fh)+stand(P,R,Math.max(1,k));pf.style.height=fh+"px"}
  document.querySelectorAll(".lit").forEach(e=>{e.classList.remove("lamp","halo");e.classList.add(LIGHT)});
  document.getElementById("sceneA").innerHTML=A;document.getElementById("sceneB").innerHTML=h;
- const sh=document.getElementById("shelf7");if(sh){const w=sh.clientWidth,k2=w/366,hs=[106,98,102,95,100,106,96,102,103];sh.innerHTML=hs.map((v,i)=>`<img src="${IMG}sp${i}.webp" style="left:${(22+i*33+(i===8?16:0))*k2}px;width:${(i===8?38:29)*k2}px;height:${v}px" alt="">`).join("")}
+ /* the bookshelf (phone, upright tablet): the real spines of the books this student has earned, each opening its book; the album opens the Collection at its cards; the empty shelf opens the Collection (John, 30 Dec) */
+ const sh=document.getElementById("shelf7");if(sh){const SL=window.LK_SLOTS||[],got=BOOKS.map(([f,t],i)=>({f,t,x:SL.find(x=>x.id==="book-"+(i+1))})).filter(b=>b.x&&window.LK_EARNED&&LK_EARNED(b.x));
+  const w=sh.clientWidth-24,aw=Math.min(56,w*.15),bw=Math.max(30,Math.min(46,(w-aw-14-2*got.length)/Math.max(1,got.length))),bh=Math.round(Math.min(bw/.196,sh.clientHeight-22));
+  sh.innerHTML=`<div class="bk7">${got.map(b=>`<button class="spine" data-go="${esc(b.x.href)}" title="${esc(b.t)}" aria-label="${esc(b.t)}" style="width:${bw.toFixed(1)}px;height:${bh}px"><img src="img/books/spines/${b.f}.webp" alt=""></button>`).join("")}</div><button class="album" data-album title="Cards" aria-label="Album of cards" style="width:${aw.toFixed(1)}px;height:${Math.round(bh*.8)}px"><img src="${IMG}sp8.webp" alt=""></button>`}
  if(DOORS==="opening")requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(openDoors,1200)))}
 /* the doors part to the sides, once, then stay open */
 function openDoors(){const d=document.getElementById("doors");if(!d)return;const l=d.querySelector(".l"),r=d.querySelector(".r");l.style.transform=`translateX(${-l.offsetWidth-2}px)`;r.style.transform=`translateX(${r.offsetWidth+2}px)`;
@@ -383,26 +389,33 @@ function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Bui
  <div class="shelf7"><h3>Moments <span>${nm} of ${MOS.length}${(m=>m?" · Next: "+esc(m.earn):"")(MOS.find(m=>!m.got))}</span></h3><div class="row">${MOS.map(m=>m.got?`<button class="it card" data-moment="${m.id}" title="${esc(m.n)}"><img src="${esc(m.pic)}" alt="${esc(m.n)}"></button>`:`<span class="it lock" title="${esc(m.earn)}">?</span>`).join("")}</div></div>`}
 let VIEW=null,PUSHED=false;
 /* the Collection has its own address (#collection): Back closes it, and a reload or bookmark reopens it */
+/* the galaxy view also has its own step in the history (#galaxy), so the phone's own back button closes it (John, 30 Dec); GL0 = the history length before it */
+let GL0=0,GDIRECT=false;
 function show(v,t){const was=VIEW;VIEW=v;
+ if(v==="galaxy"&&was!=="galaxy"){GDIRECT=!!t;if(location.hash!=="#galaxy"){GL0=history.length;location.hash="galaxy"}}
+ else if(was==="galaxy"&&v!=="galaxy"&&location.hash==="#galaxy"){if(GL0){const n=history.length-GL0;GL0=0;history.go(-Math.max(1,n))}else history.replaceState(null,"",location.pathname+location.search)}
  if(v==="shelf"&&location.hash!=="#collection"){PUSHED=true;location.hash="collection"}
  else if(was==="shelf"&&v!=="shelf"&&location.hash==="#collection"){if(PUSHED){PUSHED=false;history.back()}else history.replaceState(null,"",location.pathname+location.search)}const g=document.getElementById("gview"),c=document.getElementById("cview");
  if(v==="galaxy"){g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe src="${LAUNCHED?"map.html":"chart.html"}${t?"#topic-"+t:""}" title="${LAUNCHED?"Your galaxy":"Your star chart"}"></iframe>`}
  g.classList.toggle("open",v==="galaxy");g.classList.toggle("chart",!LAUNCHED);c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(!VIEW)g.innerHTML=""},600)}
-document.addEventListener("click",e=>{const d=e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;if(k==="scope")window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used("scope");
-  if(k==="close"){const f=document.querySelector("#gview iframe");try{if(d.closest("#gview")&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic"){/* Earth (John, 28 Dec): the whole plinth opens its topic, or the core skills, in the Map; the artefact is seen up close from there or the Collection */
+document.addEventListener("click",e=>{const d=e.target.closest(".spine,.album")?null:e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;if(k==="scope")window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used("scope");
+  if(k==="close"){const f=document.querySelector("#gview iframe");try{if(!GDIRECT&&d.closest("#gview")&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic"){/* Earth (John, 28 Dec): the whole plinth opens its topic, or the core skills, in the Map; the artefact is seen up close from there or the Collection */
    if(EARTH||d.dataset.t==="s1"){const L=window.LK_STUDENT,b=L&&L.planURL?L.planURL.replace(/#.*$/,""):L&&L.offURL?L.offURL().replace(/#.*$/,""):"../student/dashboard.html";location.href=b+"#map/"+d.dataset.t}else show("galaxy",d.dataset.t)}else if(k==="plan"){if(window.LK_STUDENT&&LK_STUDENT.planURL)location.href=LK_STUDENT.planURL;else HKP.open()}else if(k==="rocket"){if(EARTH&&innerWidth>600&&innerHeight>450)document.getElementById("pad").contentWindow.postMessage({rocketOpen:true},location.origin);else location.href="rocket.html"}return}
  const to=e.target.closest("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
  const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-home7-tab",TAB)}catch(x){}render();return}
+ const al=e.target.closest("[data-album]");if(al){show("shelf");const c=document.getElementById("cview"),m=[...c.querySelectorAll(".shelf7 h3")].find(h=>/^Moments/.test(h.textContent));if(m)m.scrollIntoView({block:"start"});return}
  const gl=e.target.closest("[data-go]");if(gl){location.href=gl.dataset.go;return}
  /* a moment: its quote card, with Watch again; one with no quote yet plays straight away */
  const mo=e.target.closest("[data-moment]");if(mo){const m=LK_MOMENTS.list().find(x=>x.id===mo.dataset.moment);if(m.quote)LK_MOMENTS.card(m.id,{again:m.again});else location.href=m.again;return}
  const it=e.target.closest("[data-item]");if(it)HK.uc(it.dataset.item.replace(/^./,c=>c.toUpperCase()))});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW&&!document.querySelector(".qk-ov,.pbd-ov")){const f=document.querySelector("#gview iframe");try{if(VIEW==="galaxy"&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW&&!document.querySelector(".qk-ov,.pbd-ov")){const f=document.querySelector("#gview iframe");try{if(!GDIRECT&&VIEW==="galaxy"&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}});
 /* back from watching a moment again: the Collection; otherwise a big moment just reached plays now */
-if(location.hash==="#collection")show("shelf");
+if(location.hash==="#collection")show("shelf");else if(location.hash==="#galaxy")history.replaceState(null,"",location.pathname+location.search);
 HK.openTopic=t=>show("galaxy",t);HK.on(render);addEventListener("resize",render);
 /* the book reader links back here with #collection; Back from the Collection takes the address off again */
-addEventListener("hashchange",()=>{if(location.hash==="#collection"){if(VIEW!=="shelf")show("shelf")}else if(VIEW==="shelf"){PUSHED=false;show(null)}});
+addEventListener("hashchange",()=>{if(location.hash==="#collection"){if(VIEW!=="shelf")show("shelf")}else if(VIEW==="shelf"){PUSHED=false;show(null)}else if(VIEW==="galaxy"&&location.hash!=="#galaxy"){GL0=0;show(null)}});
+/* this tab is trying the ship Home: Home and Back to Home elsewhere lead back here (frame.js, dashboard.js); today's Home clears it */
+try{sessionStorage.setItem("lk-ship-home","1")}catch(x){}
 
 }
 </script>
