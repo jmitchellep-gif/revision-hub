@@ -70,6 +70,12 @@ if(qs&&(STUDENTS[qs]||qs==="none")){if(qs==="none"){wipe()}else if(qs!==ID)choos
  if(TOP)history.replaceState(null,"",location.pathname+Q.replace(/([?&])student=\w+&?/,"$1").replace(/[?&]$/,"")+location.hash)}
 /* LIKE = whose made-up extras to use (labs tried, exam practice): their own, or in God mode those of the student it was copied from */
 const S=STUDENTS[ID]||null,LIKE=S&&S.like||ID,MOD=getJ("lk-student-mod",{});
+/* work done in this browser as this made-up student (Star checks and lab checks) moves its stars on, so Home and the rocket notice it (demo practice run, 30 Dec) */
+if(S&&ID!=="god"&&window.CosmosStars){try{const rows={},J=window.LK_JOIN||(x=>x),ALL=window.LK_STARS_ALL||window.LK_STARS||[];
+ Object.keys(localStorage).filter(k=>/^lk-[a-z]+-results$/.test(k)).forEach(k=>{const a=JSON.parse(J(localStorage.getItem(k)))||[];if(Array.isArray(a))a.forEach(r=>{if(r&&r.star)(rows[r.star]=rows[r.star]||[]).push(r)})});
+ const tg=+(getJ("lk-profile",{}).target)||+S.target||6,now=Date.now(),pos={},c={};ALL.forEach(x=>{c[x.t]=c[x.t]||0;pos[x.id]=[x.t,c[x.t]++]});let st=null;
+ Object.keys(rows).forEach(id=>{const g=CosmosStars.star(rows[id],tg,now).stage,p=pos[id];if(!g||!p)return;st=st||S.stars.slice();const row=st[p[0]-1]||"",ch=row[p[1]]||"0",cur=ch==="f"?2:ch==="F"?3:+ch;if(g>cur)st[p[0]-1]=row.slice(0,p[1])+g+row.slice(p[1]+1)});
+ if(st)S.stars=st}catch(e){}}
 /* a made-up student's name is always their own (a browser kept "Priya" from before 25 Dec while Home said Chloe, John 26 Dec) */
 if(S&&!window.COSMOS_HUB){const pr=getJ("lk-profile",null);if(pr&&pr.name!==S.name){pr.name=S.name;set("lk-profile",JSON.stringify(pr))}}
 const saveMod=()=>set("lk-student-mod",JSON.stringify(MOD));
@@ -131,7 +137,8 @@ if(S){
     or the work is found in what the student has saved. Opening a page never builds a part. */
  const USE_PART=window.LK_PARTS?Object.fromEntries(LK_PARTS.map(k=>[k.key,k.id])):{profile:"10",rate1:"7",learn:"8",star:"2",skill:"1",exam:"3",flash:"9",blurt:"13",long:"15",fix:"12",diag:"14",rateall:"4",main:"5",marks30:"6",paper:"11"};
  const FOUND=(()=>{const f=[];try{const pr=getJ("lk-profile",{}),rt=getJ("lk-rate5",{}),ST=window.LK_STARS||[];if(pr.target)f.push("profile");
-  if(ST.length&&ST.every(x=>rt[x.id]))f.push("rateall");if([1,2,3,4,5,6,7,8].some(t=>{const a=ST.filter(x=>x.t===t);return a.length&&a.every(x=>rt[x.id])}))f.push("rate1");
+  const rd=x=>rt[x.id]||x.pts&&x.pts.length&&x.pts.every(p=>rt[p]!=null);   /* lk-rate5 holds spec points (tools.js) */
+  if(ST.length&&ST.every(rd))f.push("rateall");if([1,2,3,4,5,6,7,8].some(t=>{const a=ST.filter(x=>x.t===t);return a.length&&a.every(rd)}))f.push("rate1");
   let marks=0;Object.keys(localStorage).filter(k=>/^lk-.+-results$/.test(k)).forEach(k=>{const rows=getJ(k,[]);if(!Array.isArray(rows)||!rows.length)return;if(k==="lk-skills-results")f.push("skill");
    rows.forEach(r=>{if((r.kind==="Star check"||r.kind==="Lab check")&&r.got>0)f.push("star");if((r.kind==="Star check"||r.kind==="Lab check")&&r.of===10&&r.got>=9)f.push("main");
     if(r.kind==="Exam question"){f.push("exam");marks+=+r.got||0;if(r.of>=5)f.push("long")}if(r.kind==="Topic review")f.push("paper")})});if(marks>=30)f.push("marks30");
@@ -172,6 +179,8 @@ if(S&&window.LK&&STARS){
    p.r=own!==undefined?own:st===1?"r":st===2?"a":"g";p.gap=st===3?28:st===2?7:1;p.next=fd?-2:st===3?Math.round(8+r*20):st===2?Math.round(2+r*6):1})});
  /* points no star uses */
  P.forEach(p=>{if(!done.has(p.id)&&LIKE==="new"){p.ev=null;p.n=0;p.h=[];p.r=null;p.next=null}});
+ /* ratings given in this browser (Tools, 1 to 5) show as the student's own (demo practice run, 30 Dec) */
+ if(ID!=="god"){const rt=getJ("lk-rate5",{});P.forEach(p=>{const v=rt[p.id];if(v!=null)p.r=v>3?"g":v>2?"a":"r"})}
  /* simulation labs: none tried by a brand-new student; only Radioactivity so far for Discovering */
  /* one lab for each of the eight topics (all live, 25 Dec); each demo student's best score per lab, in topic order (null = not tried) */
  const LABBEST={new:[null,null,null,null,null,null,null,null],discovering:[null,null,null,null,null,null,8,null],evidence:[null,null,null,null,null,null,null,null],
@@ -184,10 +193,17 @@ if(S&&window.LK&&STARS){
  const byPri=a=>a.slice().sort((x,y)=>PRI.indexOf(x.t)-PRI.indexOf(y.t)),F=byPri(L.fade),PR=byPri(L.proto),NO=byPri(L.none),BR=L.bright;
  const mk=(rule,o)=>Object.assign({rule,mins:5,kind:"Star check",btn:"Start the check",res:"Done"},o);
  let steps;
- if(LIKE==="new")steps=[
+ if(LIKE==="new"){steps=[
   mk(1,{t:7,art:"img/disc/protostar-disc.png",mins:2,kind:"Confidence rating",story:["Rate your Radioactivity stars","How sure are you about each key idea?"],plain:["Rate your Radioactivity key ideas","How sure are you about each one?"],why:"Rating every star is the first step: it shows you and your teacher where to start.",btn:"Rate them",res:"8 rated",resS:"8 stars rated",resP:"8 key ideas rated"}),
   mk(2,{t:7,star:"S51",art:"img/disc/sun-like-star.png",mins:10,story:["Try your first Star check","Atoms and isotopes · 10 questions"],plain:["Try your first check","Atoms and isotopes · 10 questions"],why:"A first try, not a test. A good score lights your first star.",res:"6 of 10 correct",resS:"First star lit",resP:"First key idea getting there"}),
   mk(3,{t:0,skill:"calc",art:"img/disc/comet.png",mins:3,kind:"Set-up",story:["Find your equation sheet","The same list you get in the exam"],plain:["Find your equation sheet","The same list you get in the exam"],why:"Every equation you need is on Pearson's list, so you never have to memorise one.",btn:"Open it",res:"Opened",resS:"Rocket part built",resP:"Setup step done"})];
+  /* steps already done in this browser drop out, and once a star is lit the next unlit star is offered (demo practice run, 30 Dec) */
+  const rt=getJ("lk-rate5",{}),done7=STARS.filter(x=>x.t===7).every(x=>x.pts.every(p=>rt[p]!=null)),lit=counts().lit;
+  steps=steps.filter(x=>!(x.kind==="Confidence rating"&&done7)&&!(x.star==="S51"&&lit));
+  if(lit){const nx=pick(x=>x.st<2),ns=nx&&STARS.find(x=>x.t===nx[0]&&JALL[x.id]===nx[1]);if(ns)steps.unshift(mk(2,{t:ns.t,star:ns.id,art:"img/disc/sun-like-star.png",mins:10,story:["Light your next star",ns.n+" · 10 questions"],plain:["Try your next check",ns.n+" · 10 questions"],why:"A good score lights another star.",res:"6 of 10 correct",resS:"Star lit",resP:"Key idea getting there"}))}
+  /* Home always has three: next, a topic still to rate */
+  for(const t of PRI){if(steps.length>2)break;if(!STARS.filter(x=>x.t===t).every(x=>x.pts.every(p=>rt[p]!=null))){const nm=(window.LK_TOPIC_NAMES||{})[t]||(window.HK&&HK.TOPICS&&HK.TOPICS[t-1]&&HK.TOPICS[t-1].short)||["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"][t-1],n=STARS.filter(x=>x.t===t).length;
+   steps.push(mk(1,{t,art:"img/disc/protostar-disc.png",mins:2,kind:"Confidence rating",story:["Rate your "+nm+" stars","How sure are you about each key idea?"],plain:["Rate your "+nm+" key ideas","How sure are you about each one?"],why:"Rating every star shows you and your teacher where to start.",btn:"Rate them",res:n+" rated",resS:n+" stars rated",resP:n+" key ideas rated"}))}}}
  else{steps=[];
   if(F[0])steps.push(mk(2,{t:F[0].t,star:F[0].id,art:"img/disc/supernova-remnant.png",mins:3,kind:"Quick check",story:["Review "+F[0].n,"This star is fading."],plain:["Review "+F[0].n,"Due for review."],why:"It was due a check two days ago, so it's starting to slip. Four of five right keeps it bright.",res:"4 of 5 correct",resS:F[0].n+" reviewed",resP:F[0].n+" reviewed"}));
   const nx=PR[0]||NO[0];if(nx)steps.push(mk(1,{t:nx.t,star:nx.id,art:"img/disc/sun-like-star.png",mins:10,story:["Light "+nx.n,"10 questions"],plain:["Check "+nx.n,"10 questions"],why:"You've made a start on it. A good score lights it.",res:"7 of 10 correct",resS:nx.n+" lit",resP:nx.n+" getting there"}));
@@ -201,9 +217,12 @@ if(S&&window.LK&&STARS){
   /* Home shows three: with everything lit there is less to choose from */
   for(const s of BR.slice(0,-1).reverse().concat(L.young,F.slice(1))){if(steps.length>2)break;steps.push(mk(6,{t:s.t,star:s.id,art:"img/disc/red-giant.png",mins:15,kind:"Exam questions",btn:"Start the questions",story:["Exam questions on "+s.n,"Real past-paper parts"],plain:["Exam questions on "+s.n,"Real past-paper parts"],why:"Practise "+s.n+" for marks.",res:"9 of 11 marks",resS:s.n+" practised",resP:s.n+" practised"}))}}
  const needs=LIKE==="new"?[
-  {ic:"conf",col:"var(--info)",t:`${(window.LK_STARS||[]).length} stars not rated yet`,d:"Start with Radioactivity",btn:"Rate",or:1,go:{kind:"Confidence rating"}},
-  {ic:"check",col:"var(--info)",t:"No Star checks yet",d:"Your first one lights a star",btn:"Try one",or:2,go:{kind:"Star check",t:7,star:"S51"}},
-  {ic:"skills",col:"var(--info)",t:"Rocket: 15 parts to build",d:"Each set-up task fits one",btn:"Start",or:3,go:{kind:"Rocket"}}]
+  /* a new student's three needs count what they have done in this browser (demo practice run, 30 Dec) */
+  ...(()=>{const rt=getJ("lk-rate5",{}),un=STARS.filter(x=>!x.pts.every(p=>rt[p]!=null)),r7=STARS.some(x=>x.t===7&&x.pts.some(p=>rt[p]!=null)),cc=counts(),nx=pick(x=>x.st<2),ns=nx&&STARS.find(x=>x.t===nx[0]&&JALL[x.id]===nx[1]),
+    left=API.rocket?Math.max(0,ALLPARTS.length-API.rocket.p.length):15,pl=n=>n+(n===1?" star":" stars");
+   return [un.length?{ic:"conf",col:"var(--info)",t:pl(un.length)+" not rated yet",d:r7?"Your confidence, 1 to 5":"Start with Radioactivity",btn:"Rate",or:1,go:{kind:"Confidence rating"}}:{ic:"conf",col:"var(--info)",t:"Every star rated",d:"Your confidence, 1 to 5",btn:"Re-rate",or:1,go:{kind:"Confidence rating"}},
+    cc.lit?{ic:"check",col:"var(--info)",t:pl(cc.lit)+" lit",d:ns?"Next: "+ns.n:"Every star lit",btn:"Try one",or:2,go:ns?{kind:"Star check",t:ns.t,star:ns.id}:{kind:"Star check",t:7,star:"S51"}}:{ic:"check",col:"var(--info)",t:"No Star checks yet",d:"Your first one lights a star",btn:"Try one",or:2,go:{kind:"Star check",t:7,star:"S51"}},
+    {ic:"skills",col:"var(--info)",t:left?"Rocket: "+left+(left===1?" part":" parts")+" to build":"Rocket: every part built",d:left?"Each set-up task fits one":"Ready for fuel",btn:left?"Start":"Open",or:3,go:{kind:"Rocket"}}]})()]
  :[/* at most 3 fading stars suggested a day, no overdue count (John, 22 Dec); the rest show on the galaxy */
   F.length?{ic:"warn",col:"var(--fade)",t:(Math.min(3,F.length)===1?"1 star":Math.min(3,F.length)+" stars")+" to review today",d:F.slice(0,3).map(x=>x.n).join(" · "),btn:"Review",or:2,go:{kind:"Star check",t:F[0].t,star:F[0].id}}:{ic:"check",col:"var(--info)",t:"Nothing fading",d:"Every lit star is up to date",btn:"Next step",or:1},
   (PR[0]||NO[0])?{ic:"conf",col:"var(--fade)",t:(PR[0]||NO[0]).n+" rated too high",d:"Your rating is ahead of your results",btn:"Check it",or:1,go:{kind:"Star check",t:(PR[0]||NO[0]).t,star:(PR[0]||NO[0]).id}}:{ic:"conf",col:"var(--info)",t:(BR[0]||STARS[0]).n+": better than you think",d:"Your results are ahead of your rating",btn:"Re-rate",or:1,go:{kind:"Confidence rating"}},
