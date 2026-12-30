@@ -233,7 +233,7 @@ Use 16px axis titles and tick labels, 2.5px data lines and 8px markers. Give a l
 
 ## 8. Artwork
 
-**Use real photographs or realistic paintings. Every set must share a recognisable visual world.**
+**Use Midnight Press for illustrations, and real photos where the real thing matters, such as galaxies and nebulae. Every set must share a recognisable visual world.** (John, 30 Dec. The style: [Midnight Press](../design-collaboration/approved/midnight-press/README.md).)
 
 ### Environments
 

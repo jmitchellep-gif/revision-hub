@@ -13,4 +13,6 @@ In ChatGPT's words, "a new edition of a scientific atlas printed in ink in the m
 - **The style is approved, not these three drawings.** Each finished picture still needs John's yes. What isn't right in them yet is in [the review](../../reviews/2026-12-30-midnight-press-review-claude.md).
 - **It is ChatGPT's to develop.** This page isn't a recipe.
 - **It replaces any other look** described in an older brief or picture list. The purpose and facts in those still hold.
-- **Not decided by this** (Claude's reading; John can change it): real photographs, book covers and the pictures inside the simulations stay as they are.
+- **Where it's used** (John, 30 Dec): "we can use this now throughout the whole site. But where we are trying to use photos, we'll use real photos." We read that as every illustration, including the nine artefacts.
+- **Pictures inside the simulations and book covers stay as they are** until John says otherwise (our reading).
+- **Pictures already on the site stay** until John has approved their replacements.
