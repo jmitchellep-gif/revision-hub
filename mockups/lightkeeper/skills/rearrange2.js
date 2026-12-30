@@ -124,7 +124,8 @@
     return 0;
   }
   function phone() { return innerWidth <= 760; }
-  function long(s) { return phone() ? wide(s.L) + wide(s.R) > 22 : Math.max(wide(s.L), wide(s.R)) > 20; }   // phones share the row between the sides; laptops give each side half
+  function deep(e) { return e.k === "div" ? 1 + Math.max(deep(e.n), deep(e.d)) : e.k === "s" || e.k === "n" ? 0 : e.k === "mul" ? Math.max.apply(null, e.a.map(deep)) : e.k === "add" ? Math.max.apply(null, e.a.map(function (x) { return deep(x.e); })) : deep(e.e); }
+  function long(s) { if (Math.max(deep(s.L), deep(s.R)) > 3) return true; return phone() ? wide(s.L) + wide(s.R) > 22 : Math.max(wide(s.L), wide(s.R)) > 20; }   // phones share the row between the sides; laptops give each side half
   function spread(e) {   // (a + b) ÷ 4 written as a ÷ 4 + b ÷ 4
     if (e.k !== "div" || e.n.k !== "add") return e;
     return { k: "add", a: e.n.a.map(function (x, i) { return { s: x.s, e: DIV(x.e, i ? clone(e.d) : e.d) }; }) };
@@ -163,7 +164,7 @@
   var LT = function (e) { return e.k === "s" ? e.v : NUM(e.v); };
   var ROOT = '<svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.4 12.2 L2.6 10.9 L5.2 19.2 L9.4 0 L10 0"/></svg><i class="sr">√</i>';
   function tok(e) { return e.k === "s" || e.k === "n"; }
-  function marks(id, o) { var c = ""; if (o.live) { if (o.src && o.src[id]) c += " src"; if (o.dst && o.dst[id]) c += " dst"; if (o.hide && o.hide[id]) c += " slot"; } return c; }
+  function marks(id, o) { var c = ""; if (o.live) { if (o.src && o.src[id]) c += " src"; if (o.dst && o.dst[id]) c += " dst"; if (o.hide && o.hide[id]) c += " rq2slot"; } return c; }
   function tile(id, text, o, q, h, side, extra) {
     return '<span class="t' + (o.live ? " can" : "") + (extra ? " " + extra : "") + marks(id, o) + '"' + (o.live ? ' tabindex="0" data-id="' + id + '" data-s="' + side + '" data-q="' + q.join(".") + '"' + (h ? ' data-h="1"' : "") : "") + ">" + text + "</span>";
   }
@@ -200,7 +201,7 @@
   var hasTight = false, shownTight = false;
   function line(s, o, extra) {
     extra = extra || {};
-    return '<div class="eq' + (extra.cls ? " " + extra.cls : "") + '"><div class="L">' + draw1(s.L, o, [], "L") + '</div><div class="E">=</div><div class="R">' + draw1(s.R, o, [], "R") +
+    return '<div class="eq' + (extra.cls ? " " + extra.cls : "") + '"><div class="L">' + draw1(s.L, o, [], "L") + '</div><div class="E"' + (o.live ? ' data-id="eqs"' : "") + '>=</div><div class="R">' + draw1(s.R, o, [], "R") +
       (extra.ann ? '<span class="ann">' + extra.ann + " both sides</span>" : "") + "</div>" + (extra.why ? '<div class="rwhy">' + extra.why + "</div>" : "") + "</div>";
   }
   function idsOf(s) { var m = {}; (line(s, { live: true }).match(/data-id="[^"]+"/g) || []).forEach(function (x) { m[x.slice(9, -1)] = 1; }); return m; }
@@ -215,11 +216,13 @@
   function say(t) { SAID = t || ""; showMsg(); }
 
   function tight(c) {
-    if (c.scrollWidth > c.clientWidth + 1) return true;
+    var ph = phone() && c.closest(".rq2stage");   // on phones the bigger touch areas round the pieces stick out on purpose, so only the pieces themselves are measured
+    if (!ph && c.scrollWidth > c.clientWidth + 1) return true;
     var k = c.children; if (!k.length || c.classList.contains("E")) return false;
     var cr = c.getBoundingClientRect(), lo = 1e9, hi = -1e9;
     [].forEach.call(k, function (x) { var r = x.getBoundingClientRect(); lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); });
-    return hi - lo > cr.width - (phone() && c.closest(".rq2stage") ? 2 : 22);
+    if (ph) { var cs = getComputedStyle(c); return hi - lo > cr.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 1.5 || lo < cr.left - 1.5 || hi > cr.right + 1.5; }
+    return hi - lo > cr.width - 22;
   }
   function tall(q) {   // how tall the drawn pieces are, top of the highest to bottom of the lowest
     var lo = 1e9, hi = -1e9;
@@ -227,23 +230,29 @@
     return hi > lo ? hi - lo : 0;
   }
   function fit() {
-    [].slice.call(stage.querySelectorAll(".eq")).concat([].slice.call(work.querySelectorAll(".eq"))).forEach(function (q) {
-      q.style.fontSize = "";
-      var fs = parseFloat(getComputedStyle(q).fontSize), n = 0;
-      while (n++ < 40 && fs > 14 && (q.scrollWidth > q.clientWidth + 1 || [].some.call(q.children, tight))) { fs -= 2; q.style.fontSize = fs + "px"; }
-    });
+    [].slice.call(work.querySelectorAll(".eq")).forEach(fitW);
     var room = stage.clientHeight - parseFloat(getComputedStyle(stage).paddingTop) - parseFloat(getComputedStyle(stage).paddingBottom);
-    [].forEach.call(stage.querySelectorAll(".eq"), function (q) {   // a fraction inside a fraction is tall: it shrinks to fit the board's height too
-      var fs = parseFloat(getComputedStyle(q).fontSize), n = 0;
-      while (n++ < 40 && fs > 14 && tall(q) > room - 6) { fs -= 2; q.style.fontSize = fs + "px"; }
+    [].forEach.call(stage.querySelectorAll(".eq"), function (q) {
+      fitW(q); fitH(q, room);
+      if (phone() && q.style.gridTemplateColumns.indexOf("auto auto") < 0 && parseFloat(getComputedStyle(q).fontSize) < 26) { q.style.gridTemplateColumns = "auto auto auto"; fitW(q); fitH(q, room); }   // the = stays still while a piece is held, unless that would make the pieces too small
     });
   }
+  function fitW(q) {
+    q.style.fontSize = "";
+    var fs = parseFloat(getComputedStyle(q).fontSize), n = 0;
+    while (n++ < 40 && fs > 14 && (q.scrollWidth > q.clientWidth + 1 || [].some.call(q.children, tight))) { fs -= 2; q.style.fontSize = fs + "px"; }
+  }
+  function fitH(q, room) {   // a fraction inside a fraction is tall: it shrinks to fit the board's height too
+    var fs = parseFloat(getComputedStyle(q).fontSize), n = 0;
+    while (n++ < 40 && fs > 14 && tall(q) > room - 6) { fs -= 2; q.style.fontSize = fs + "px"; }
+  }
+
   function draw(state, o) {
     state = state || st.cur; o = o || { live: true };
     var h = "";
     if (st.v === 5) st.hist.forEach(function (s) { if (!s.joined) h += line(s, { live: false }, { cls: "old", ann: s.ann }); });
     stage.innerHTML = h + line(state, o);
-    if (phone()) { var q0 = stage.querySelector(".eq"); q0.style.gridTemplateColumns = "auto auto auto"; q0.style.justifyContent = "center"; }   // phones: each side as wide as it needs, so a long side isn't squeezed into half the row
+    if (phone()) { var q0 = stage.querySelector(".eq"); q0.style.gridTemplateColumns = drag && drag.cols ? drag.cols : "auto auto auto"; q0.style.justifyContent = "center"; }   // phones: each side as wide as it needs, so a long side isn't squeezed into half the row
     stage.classList.toggle("solved", solved());
     var w = "";
     pre().forEach(function (s) { w += line(s, { live: false, open: true }, { cls: "form" }); });   // the formula as the equation sheet writes it
@@ -257,7 +266,7 @@
   /* ---------- animation ---------- */
   function snap() {
     var m = {};
-    stage.querySelectorAll("[data-id]").forEach(function (el) { if (!el.classList.contains("hid") && !el.classList.contains("slot")) m[el.dataset.id] = { r: el.getBoundingClientRect(), el: el }; });
+    stage.querySelectorAll("[data-id]").forEach(function (el) { if (!el.classList.contains("hid") && !el.classList.contains("rq2slot")) m[el.dataset.id] = { r: el.getBoundingClientRect(), el: el }; });
     return m;
   }
   function ghost(el, r) {
@@ -370,12 +379,16 @@
     hasTight = false; draw();
     if (hasTight && !shownTight) {   // the first time 4R appears: it is shown as 4 × R, then the × closes up (John, 30 Dec)
       shownTight = true;
-      draw(null, { live: true, open: true });
-      busy(1500);
-      chain = setTimeout(function () { chain = 0; if (!stage || !document.body.contains(stage)) return; go(function () { draw(); }, { dur: 520 }); say("4R means 4 × R."); }, 900);
+      draw(null, { live: true, open: true }); say("4R means 4 × R.");
+      chain = setTimeout(closeIntro, 2600);   // it closes up by itself, or as soon as a piece is touched
     }
   }
 
+  function closeIntro(now) {
+    if (!chain) return; clearTimeout(chain); chain = 0;
+    if (!stage || !document.body.contains(stage)) return;
+    if (now) draw(); else go(function () { draw(); }, { dur: 520 });
+  }
   /* ---------- dragging ---------- */
   var drag = null, ON = {};
   function eqEl() { return stage.querySelector(".eq:last-child .E"); }
@@ -413,12 +426,13 @@
       if (d < bd) { bd = d; best = el; }
     });
     if (!best) return;
-    stage.querySelectorAll(".eq:last-child .t.slot").forEach(function (el) { el.classList.remove("slot"); });
-    best.classList.add("slot"); drag.target = best.dataset.id;
+    stage.querySelectorAll(".eq:last-child .t.rq2slot").forEach(function (el) { el.classList.remove("rq2slot"); });
+    best.classList.add("rq2slot"); drag.target = best.dataset.id;
   }
 
   ON.pointerdown = function (ev) {
     var el = ev.target.closest(".eq:last-child .t[data-id]");
+    if (el && chain) { var keep = el.dataset.id; closeIntro(true); el = stage.querySelector('.eq:last-child .t[data-id="' + keep + '"]'); }
     if (!el || drag || Date.now() < busyTill) return;
     ev.preventDefault();
     drag = { el: el, id: el.dataset.id, info: tileInfo(el), x0: ev.clientX, y0: ev.clientY, r0: el.getBoundingClientRect(), on: false, across: false, pid: ev.pointerId };
@@ -446,6 +460,7 @@
   };
   function startDrag() {
     drag.on = true;
+    if (phone()) { var cw = getComputedStyle(stage.querySelector(".eq:last-child")).gridTemplateColumns.split(" "); drag.cols = cw[0] + " auto " + cw[2]; }   // the = stays where it is while the piece is held
     var el = drag.el, cs = getComputedStyle(el), r = drag.r0, f = document.createElement("div");
     f.className = "rq2fly" + (el.classList.contains("rs") ? " rs" : el.classList.contains("e") ? " e" : ""); f.innerHTML = el.innerHTML; drag.label = el.innerHTML; drag.fs0 = cs.fontSize;
     f.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;min-width:" + r.width + "px;height:" + r.height + "px;font-size:" + cs.fontSize + ";font-weight:" + cs.fontWeight + ";padding:0 " + cs.paddingRight;
@@ -563,9 +578,18 @@
     var u = root.querySelector('[data-rq2="undo"]'), r = root.querySelector('[data-rq2="redo"]'), nx = root.querySelector(".rq2nx");
     if (u) u.disabled = !st.hist.length && !st.prev;
     if (r) r.disabled = !st.redo.length;
-    if (nx) nx.hidden = !(goal() && solved() && UI.g < GOALS.length - 1);
+    if (nx) { nx.style.display = goal() ? "" : "none"; nx.style.visibility = solved() && UI.g < GOALS.length - 1 ? "" : "hidden"; }   // Next keeps its place in Practise, so Start again never moves
     showMsg();
-    var w = work; if (w) { if (!phone()) w.style.maxHeight = Math.max(68, innerHeight - (w.getBoundingClientRect().top + scrollY) - 34) + "px"; else w.style.maxHeight = ""; w.scrollTop = w.scrollHeight; }   // laptops: the working fills what is left of the window, so the page doesn't scroll
+    var w = work; if (w) {
+      if (phone()) w.style.maxHeight = "none";
+      else {   // laptops: the working fills what is left of the window, so the page doesn't scroll, and shows only whole lines
+        var room = Math.max(60, innerHeight - (w.getBoundingClientRect().top + scrollY) - 34), rows = [].slice.call(w.children), gap = parseFloat(getComputedStyle(w).rowGap) || 0, pad = parseFloat(getComputedStyle(w).paddingTop) || 0, hgt = pad;
+        for (var i = rows.length - 1; i >= 0; i--) { var rh = rows[i].offsetHeight + (i < rows.length - 1 ? gap : 0); if (hgt + rh > room && i < rows.length - 1) break; hgt += rh; }
+        w.style.maxHeight = Math.ceil(hgt) + 1 + "px";
+      }
+      w.scrollTop = w.scrollHeight;
+      w.classList.toggle("more", w.scrollTop > 2);
+    }
   }
   function open() {   // each equation and question keeps its own work while the page is open
     var id = itemId();
@@ -577,7 +601,7 @@
     root = document.getElementById("rq2"); if (!root) return;
     root.innerHTML = '<div class="rq2top"></div><div class="rq2stage" data-check="equation"></div><div class="rqmsg" role="status"></div>' +
       '<div class="rqbar"><div class="rqtools"><button type="button" class="btn ico" data-rq2="undo" title="Undo (' + MOD + '+Z)" aria-label="Undo">' + UNDO + '</button><button type="button" class="btn ico" data-rq2="redo" title="Redo (' + MOD + '+Shift+Z)" aria-label="Redo">' + REDO + "</button></div>" +
-      '<div class="rqnext"><button type="button" class="btn rqagain" data-rq2="reset" title="Start again">' + AGAIN + '<span>Start again</span></button><button type="button" class="btn main rq2nx" data-rq2="next" hidden>Next</button></div></div>' +
+      '<div class="rqnext"><button type="button" class="btn rqagain" data-rq2="reset" title="Start again">' + AGAIN + '<span>Start again</span></button><button type="button" class="btn main rq2nx" data-rq2="next">Next</button></div></div>' +
       '<div class="rq2work" data-check="working"></div>';
     stage = root.querySelector(".rq2stage"); work = root.querySelector(".rq2work"); msgEl = root.querySelector(".rqmsg");
     Object.keys(ON).forEach(function (k) { stage.addEventListener(k, ON[k]); });
@@ -597,8 +621,12 @@
   function onKey(ev) {
     if (!stage || !document.body.contains(stage)) return;
     var f = document.activeElement;
-    if ((ev.key === "Enter" || ev.key === " ") && f && f.matches && stage.contains(f) && f.matches(".eq:last-child .t[data-id]") && !drag && Date.now() >= busyTill) {   // keyboard: Enter carries the piece across (a click or tap can't)
+    if ((ev.key === "Enter" || ev.key === " ") && f && f.matches && stage.contains(f) && f.matches(".eq:last-child .t[data-id]") && !drag && Date.now() >= busyTill) {   // keyboard: Enter carries the piece across (a click or tap can't); Space puts it together with its neighbour, as a tap does
       ev.preventDefault();
+      if (ev.key === " ") {
+        var op = options(st.cur).filter(function (o) { return o.ids.indexOf(f.dataset.id) >= 0; })[0];
+        if (op) { var was = idsOf(st.cur); combine(op); var nw = Object.keys(idsOf(st.cur)).filter(function (k) { return !was[k] && /^n/.test(k); })[0], ne = nw && stage.querySelector('.eq:last-child [data-id="' + nw + '"]'); if (ne) ne.focus(); return; }
+      }
       var i = tileInfo(f), m = planMove(st.cur, i.side, i.q, i.h), id = f.dataset.id;
       if (m.no) { say(m.no); return; }
       commitMove(m, f.getBoundingClientRect(), false);
