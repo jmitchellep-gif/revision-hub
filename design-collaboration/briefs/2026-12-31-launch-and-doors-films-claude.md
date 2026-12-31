@@ -37,9 +37,10 @@ You don't need to wait for John between steps 1 and 2, unless you have a questio
 | --- | --- | --- |
 | 1. Lift-off | [This picture](2026-12-31-launch-and-doors-films-claude/flow/lift-off-start.jpg) | [First try](2026-12-31-launch-and-doors-films-claude/flow/lift-off-try-1.mp4), 4 seconds, from an older picture with the tower on the right. The rocket, tower and pad kept their shape, and the steam and light look good. Wrong: the rocket rises through the tower's arms, goes up too fast, and its nose leaves the frame. John is trying again |
 | 2. The climb | The last frame of the lift-off clip we keep | Not tried yet |
-| 3. Hot staging | [This picture](2026-12-31-launch-and-doors-films-claude/flow/staging-start.jpg) | Not tried yet |
+| 3. Hot staging | [This picture](2026-12-31-launch-and-doors-films-claude/flow/staging-start.jpg) | [First try](2026-12-31-launch-and-doors-films-claude/flow/staging-try-1.mp4), 4 seconds. The order is right and the shapes hold. Wrong: a second lattice ring appears on the ship, and the exhaust is thick smoke |
 | 8. The engines lighting for the escape burn (the brief closer look) | [This picture](2026-12-31-launch-and-doors-films-claude/flow/escape-burn-start.jpg) | Not tried yet |
 
+- **Please look at the clips before you make your own version** (John, 1 Jan). [Both clips, stills and what we noticed](2026-12-31-launch-and-doors-films-claude/flow/README.md).
 - **Don't count on them.** John: "If they suck we just won't use them". Please include all four in your storyboard and previs, and in your plan and render time for the finished film.
 - **If your storyboard frames one of them differently,** say so and send a picture to start from. John can use it for his next try.
 - **When a clip is good enough,** we'll put it in [the same folder](2026-12-31-launch-and-doors-films-claude/flow/) and tell you. Match its light and colour in the shots on either side, so the film looks like one piece. The clips are 1280 x 720 and up to about 8 seconds, so they will look a little softer than your shots.
