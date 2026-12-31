@@ -51533,7 +51533,7 @@
      "why": "3 ÷ 0.12 = 25, the largest of all. Her mass is the same each time, so compare change in velocity ÷ time: 5 ÷ 0.50 gives 10, the smallest."
     }
    ],
-   "feedback": "Her mass is the same every time, so the force is proportional to change in velocity ÷ time: 2 ÷ 0.10 = 20, 5 ÷ 0.50 = 10, 9 ÷ 0.60 = 15 and 3 ÷ 0.12 = 25. The smallest is 5 m/s stopped in 0.50 s. Neither the slowest landing nor the longest stop alone decides it.",
+   "feedback": "Her mass is the same every time, so the force is proportional to change in velocity ÷ time.\nLanding at 2 m/s: 2 ÷ 0.10 = 20\nLanding at 5 m/s: 5 ÷ 0.50 = 10\nLanding at 9 m/s: 9 ÷ 0.60 = 15\nLanding at 3 m/s: 3 ÷ 0.12 = 25\n The smallest is 5 m/s stopped in 0.50 s. Neither the slowest landing nor the longest stop alone decides it.",
    "key_terms": [
     "force",
     "change in momentum",

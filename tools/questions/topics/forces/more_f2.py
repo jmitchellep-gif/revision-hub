@@ -273,7 +273,7 @@ mcq("S67-31", "P1.28", 3,
      o("Landing at 2 m/s and stopping in 0.10 s", why="This is the slowest landing, but the stop is quick: 2 ÷ 0.10 = 20, twice the 10 from 5 ÷ 0.50. Compare change in velocity ÷ time."),
      o("Landing at 9 m/s and stopping in 0.60 s", why="This stop takes longest, but the speed is high: 9 ÷ 0.60 = 15, more than the 10 from 5 ÷ 0.50. Compare change in velocity ÷ time."),
      o("Landing at 3 m/s and stopping in 0.12 s", why="3 ÷ 0.12 = 25, the largest of all. Her mass is the same each time, so compare change in velocity ÷ time: 5 ÷ 0.50 gives 10, the smallest.")],
-    "Her mass is the same every time, so the force is proportional to change in velocity ÷ time: 2 ÷ 0.10 = 20, 5 ÷ 0.50 = 10, 9 ÷ 0.60 = 15 and 3 ÷ 0.12 = 25. The smallest is 5 m/s stopped in 0.50 s. Neither the slowest landing nor the longest stop alone decides it.",
+    "Her mass is the same every time, so the force is proportional to change in velocity ÷ time.\nLanding at 2 m/s: 2 ÷ 0.10 = 20\nLanding at 5 m/s: 5 ÷ 0.50 = 10\nLanding at 9 m/s: 9 ÷ 0.60 = 15\nLanding at 3 m/s: 3 ÷ 0.12 = 25\n The smallest is 5 m/s stopped in 0.50 s. Neither the slowest landing nor the longest stop alone decides it.",
     ["force", "change in momentum", "rate of change of momentum"])
 
 
