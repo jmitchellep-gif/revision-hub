@@ -471,10 +471,11 @@
   function overTerm(d, x, y) {   // the 4 in 4 × R + 6 dropped on the + 6 does the same as dropping it on the other side
     return (d.terms || []).some(function (r) { return x > r.left - 14 && x < r.right + 14 && y > r.top - 30 && y < r.bottom + 30; });
   }
-  function besideAt(x, y) {   // level with the other side and off its end: beside it, not under it
+  function besideAt(x, y, was) {   // level with the other side and past its far end (not the gap by the =): beside it, not under it; a little slack so it doesn't flick
     var b = drag.oBox; if (!b) return false;
-    var h = b.bottom - b.top, mid = (b.top + b.bottom) / 2;
-    return y < mid + h * 0.25 && y > b.top - h * 0.8 && (x < b.left - 2 || x > b.right + 2);
+    var h = b.bottom - b.top, mid = (b.top + b.bottom) / 2, k = was ? 8 : 0;
+    var far = drag.info.side === "L" ? x > b.right + 2 - k : x < b.left - 2 + k;
+    return far && y < mid + h * 0.25 + k && y > b.top - h * 0.8 - k;
   }
   function there(d, x, y) { return onOther(x, d.info.side) || overTerm(d, x, y); }
   function overEquals(x, y) { var e = eqEl().getBoundingClientRect(); return x > e.left - 24 && x < e.right + 24 && y > e.top - 60 && y < e.bottom + 60; }
@@ -525,7 +526,7 @@
     var m = drag.m; if (!m) return;
     if (st.v === 2) { var c = eqX(), p = (ev.clientX - drag.x0) / (c - drag.x0); stage.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(3)); }
     if (live4()) {
-      var across = there(drag, ev.clientX, ev.clientY), mode = across && drag.m1.alt && besideAt(ev.clientX, ev.clientY) ? "b" : "f";
+      var across = there(drag, ev.clientX, ev.clientY), mode = across && drag.m1.alt && onOther(ev.clientX, drag.info.side) && besideAt(ev.clientX, ev.clientY, drag.mode === "b") ? "b" : "f";
       if (across !== drag.across || mode !== drag.mode) {
         drag.across = across; drag.mode = mode; m = drag.m = mode === "b" ? drag.m1.alt : drag.m1;
         go(function () { draw(half(m, across), { live: true, hide: hideOf(m) }); }, { dur: 220 });
