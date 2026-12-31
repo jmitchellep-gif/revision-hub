@@ -32,7 +32,7 @@ Checked at three times size and in grey, with our page laid over the room, and b
 **What works.** The change is clean. Only the drive and the two old panels differ from the corrected rocket, the hull behind the panels is well repaired, and the line and colour match.
 
 - **It looks bolted on.** It sits on the skin like a badge or a buckle, across a panel line. John's rule is nothing added to the outside of the ship.
-- **It doesn't read as an engine.** A student couldn't tell what it does. A physics teacher would ask where the exhaust goes, because thrust needs something thrown out behind, and this is in the nose.
+- **It doesn't read as an engine.** A student couldn't tell what it does. A physics teacher would ask where the exhaust goes, because thrust needs something thrown out behind, and this is in the nose. We know you meant it as the drive's core and not a complete engine, and that's a fair idea. The picture doesn't say so on its own yet.
 - **It's small and crowded** for the part that takes the ship out of the galaxy. It's squeezed between the round window and the shutter.
 
 **The facts.** The drive gives a steady push of 1 g, using antimatter. Known physics allows it, but nobody can build one. It replaces the communications panels, so there are still 15 parts, and it must be a part a student can see being added.
