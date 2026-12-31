@@ -3,10 +3,8 @@
    data-tone is set by frame.js for the page inside: "" ordinary, "galaxy" on the Map and in story mode, "quiet" while a question is on screen.
    data-theme="dark" is room for a light and dark choice later; nothing sets it yet. */
 :root{
- --fr-size:96px;                       /* its width at the side */
+ --fr-size:102px;                       /* its width at the side */
  --fr-high:60px;                       /* its height along the top or bottom */
- --fr-sky:url(../student/img/dash-sky.webp);
- --fr-back:color-mix(in srgb,var(--dash-night) 78%,transparent);
  --fr-flat:var(--dash-night);
  --fr-ink:var(--dash-arm);
  --fr-on:var(--lt-white); --fr-on-ink:var(--lt-ink);
@@ -14,8 +12,7 @@
  --fr-page:var(--lt-page);
  --fr-menu:var(--lt-card); --fr-menu-ink:var(--lt-ink); --fr-menu-over:var(--lt-mist);
 }
-:root[data-tone=galaxy]{--fr-back:color-mix(in srgb,var(--bg) 72%,transparent);--fr-flat:var(--bg);--fr-on:var(--dash-bar-on);--fr-on-ink:var(--lt-white);--fr-page:var(--bg)}
-:root[data-tone=quiet]{--fr-sky:none;--fr-back:var(--fr-flat)}
+:root[data-tone=galaxy]{--fr-flat:var(--bg);--fr-on:var(--dash-bar-on);--fr-on-ink:var(--lt-white);--fr-page:var(--bg)}
 :root[data-theme=dark]{--fr-page:var(--bg);--fr-menu:var(--panel-solid);--fr-menu-ink:var(--ink);--fr-menu-over:var(--dash-night)}
 
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -23,7 +20,7 @@ body{display:grid;grid-template:minmax(0,1fr)/auto minmax(0,1fr);height:100dvh;o
 .stage{position:relative;grid-area:1/2;min-width:0;min-height:0}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--fr-page)}iframe[hidden]{display:block;visibility:hidden;pointer-events:none}
 .over #dash{visibility:visible;pointer-events:auto;z-index:1;background:none;color-scheme:light}
-.rail{grid-area:1/1;position:relative;z-index:2;width:var(--fr-size);display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0 10px;color:var(--fr-ink);background:linear-gradient(var(--fr-back),var(--fr-back)),var(--fr-sky) 30% 40%/auto 900px,var(--fr-flat)}
+.rail{grid-area:1/1;position:relative;z-index:2;width:var(--fr-size);display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0 10px;color:var(--fr-ink);background:var(--fr-flat)}
 .rail a,.rail button{font:inherit;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;width:88px;min-height:56px;padding:5px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
 .rail a:hover,.rail button:hover{background:var(--fr-over)}
 .rail [aria-current],.rail [aria-current]:hover{background:var(--fr-on);color:var(--fr-on-ink);font-weight:800}
@@ -52,14 +49,23 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 .fmenu>button,.fmenu>a{font:inherit;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;width:100%;min-height:44px;padding:4px 12px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
 .fmenu>button:hover,.fmenu>a:hover{background:var(--fr-menu-over)}.fmenu b{font-weight:800}.fmenu hr{border:0;border-top:1px solid var(--lt-line);margin:6px 12px}
 .fmenu .only{display:none}.fmenu .sv{margin:0;padding:8px 12px;opacity:.85}.fmenu .who{display:flex;margin:0;padding:8px 12px;align-items:center;gap:10px;font-weight:800}.fmenu .who span:first-child{min-width:0;overflow-wrap:anywhere}.fmenu .who.only{display:none}
+.ln{flex:none;width:80px;height:1px;margin:6px 0;background:color-mix(in srgb,var(--fr-ink) 28%,transparent)}      /* between the groups */
 
-@media(max-width:1200px) and (min-width:761px){:root{--fr-size:84px}.rail a,.rail button{width:80px;font-size:15px}}
-@media(max-height:780px) and (min-width:761px){:root[data-side=left] :is(.rail a,.rail button){min-height:50px;gap:2px;padding:3px 2px}:root[data-side=left] .rail .logo{min-height:42px;margin-bottom:0}}
-
+/* at the side: words only, one line each, in groups (John, 31 Dec). The bars along the bottom keep their icons */
+@media(min-width:1101px),(min-width:761px) and (orientation:landscape){
+ :root[data-side=left] .rail{padding:10px 3px}
+ :root[data-side=left] :is(.rail a:not(.logo),.rail button){flex:0 1 46px;width:100%;min-height:40px;padding:0 6px;flex-direction:row;justify-content:flex-start;gap:8px}
+ :root[data-side=left] :is(.rail [data-p],.rail [data-do=tools],.rail [data-do=god]) svg,:root[data-side=left] .av{display:none}
+ :root[data-side=left] .rail button[data-do=story]{flex-direction:row-reverse;justify-content:space-between}:root[data-side=left] .sw{width:32px}:root[data-side=left] [aria-pressed=true] .sw:after{left:15px}
+ :root[data-side=left] .rail button[data-do=me]{flex:none;flex-direction:column;align-items:stretch;justify-content:center;gap:0;min-height:48px}
+ :root[data-side=left] .nm{padding:0;text-align:left}:root[data-side=left] .dm{border:0;padding:0;opacity:.8;text-align:left}
+ :root[data-side=left] .sav{align-self:flex-start;padding:2px 6px;text-align:left}
+}
+@media(max-height:620px) and (min-width:761px){:root[data-side=left] :is(.rail a:not(.logo),.rail button){min-height:34px}:root[data-side=left] .rail{padding:4px 3px;gap:0}:root[data-side=left] .rail .logo{display:none}.ln{margin:3px 0}}
 /* along the top or bottom */
 @media(min-width:761px){
  :root:is([data-side=top],[data-side=bottom]) body{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
- :root:is([data-side=top],[data-side=bottom]) .rail{grid-area:1/1;width:auto;height:var(--fr-high);flex-direction:row;padding:0 20px;gap:4px;background-size:auto,1500px auto,auto}
+ :root:is([data-side=top],[data-side=bottom]) .rail{grid-area:1/1;width:auto;height:var(--fr-high);flex-direction:row;padding:0 20px;gap:4px}
  :root:is([data-side=top],[data-side=bottom]) .stage{grid-area:2/1}
  :root[data-side=bottom] body{grid-template-rows:minmax(0,1fr) auto}:root[data-side=bottom] .rail{grid-area:2/1}:root[data-side=bottom] .stage{grid-area:1/1}
  :root:is([data-side=top],[data-side=bottom]) :is(.rail a,.rail button){flex-direction:row;width:auto;min-height:48px;padding:0 13px;gap:8px;font-size:16px}
@@ -72,20 +78,19 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 /* a tablet held upright: along the bottom, with room for every item */
 @media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
  :root body{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}:root .stage{grid-area:1/1}
- :root .rail{grid-area:2/1;width:auto;height:auto;flex-direction:row;gap:2px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background-size:auto,1500px auto,auto}
+ :root .rail{grid-area:2/1;width:auto;height:auto;flex-direction:row;gap:2px;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
  :root .rail a,:root .rail button{flex:1 1 auto;width:auto;min-width:0;max-width:110px;min-height:58px;font-size:15px}:root .rail .logo{display:none}
  :root .fmenu{left:auto;right:10px;bottom:80px}
+ :root .ln{width:1px;height:38px;margin:0 3px}:root .gap{flex:.4}:root .dm{display:none}
 }
 
 /* phones: at the bottom, where a thumb reaches. Four pages and More */
 @media(max-width:760px){
  body{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}.stage{grid-area:1/1}
- .rail{grid-area:2/1;width:auto;flex-direction:row;justify-content:space-around;gap:0;padding:4px 6px calc(4px + env(safe-area-inset-bottom));background-size:auto,700px auto,auto}
+ .rail{grid-area:2/1;width:auto;flex-direction:row;justify-content:space-around;gap:0;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
  .rail a,.rail button{flex:1;width:auto;min-height:52px;font-size:14px}.rail .logo,.rail .gap,.rail .off{display:none!important}.more{display:flex!important}.rail .more.on{background:var(--fr-on);color:var(--fr-on-ink);font-weight:800}
  .fmenu{left:10px;right:10px;width:auto;bottom:70px}.fmenu .only,.fmenu .who.only{display:flex}
  .sav{display:none}.sav.no{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));max-width:none;padding:6px 14px;border-radius:12px;background:var(--fr-flat);z-index:2}
 }
-@media(max-height:680px) and (min-width:761px){:root[data-side=left] :is(.rail a,.rail button){min-height:44px}}
-@media(max-height:560px) and (min-width:761px){:root[data-side=left] :is(.rail a,.rail button){min-height:40px;gap:0;padding:0 2px}:root[data-side=left] .rail{padding-top:4px;padding-bottom:4px;gap:0}:root[data-side=left] .rail .logo{display:none}}
-@media(max-height:470px) and (min-width:761px){:root[data-side=left] .rail{padding:2px 4px;gap:0}:root[data-side=left] .rail .logo{display:none}:root[data-side=left] :is(.rail a,.rail button){min-height:0;flex:1 1 0;padding:0 2px;line-height:1.05}:root[data-side=left] .rail svg{width:17px;height:17px}:root[data-side=left] .sw{height:18px}:root[data-side=left] .sw:after{top:2px}}
-@media(max-height:470px) and (min-width:761px){.rail .ph{display:none}.fmenu .ph{display:flex}.sav:not(.no){display:none}.av{display:none}.nm{display:block;white-space:nowrap}}
+@media(max-height:470px) and (min-width:761px){:root[data-side=left] :is(.rail a:not(.logo),.rail button){min-height:0;flex:1 1 0}.ln{display:none}}
+@media(max-height:470px) and (min-width:761px){.rail .ph{display:none}.fmenu .ph{display:flex}.sav:not(.no){display:none}.nm{display:block;white-space:nowrap}}

@@ -37,7 +37,4 @@
 @media(max-width:1100px) and (min-width:761px) and (orientation:portrait){:root .god{grid-area:1/1}}
 @media(max-width:760px){.god{grid-area:1/1;width:auto;justify-self:stretch;border:0}.god button,.god select{min-height:44px}}
 @media(max-height:470px) and (min-width:761px){.god header{padding:4px 12px}}
-/* one more button in the menu: a short window makes room for it */
-@media(max-height:760px) and (min-width:761px){:root.god-is[data-side=left] :is(.rail a,.rail button){min-height:44px;gap:1px;padding:2px}:root.god-is[data-side=left] .rail .logo{min-height:40px;margin-bottom:0}}
-@media(max-height:560px) and (min-width:761px){:root.god-is[data-side=left] .rail .logo{display:none}}
-@media(max-height:470px) and (min-width:761px){.rail .gd{display:none}:root.god-is[data-side=left] :is(.rail a,.rail button){min-height:0;padding:1px 2px}}      /* a phone held sideways: it is in the student's own menu */
+@media(max-height:470px) and (min-width:761px){.rail .gd{display:none}}      /* a phone held sideways: it is in the student's own menu */
