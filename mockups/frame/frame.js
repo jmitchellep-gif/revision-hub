@@ -19,7 +19,7 @@
   var DEMO = HUB ? '' : '<span class="dm">Demo</span>';      // a made-up student: never shown to anyone signed in
   var LOGO = '<svg viewBox="0 0 52 44" aria-hidden="true"><ellipse cx="26" cy="22" rx="23" ry="10" fill="none" stroke-width="2.5" transform="rotate(-22 26 22)" stroke-dasharray="52 9"/><circle cx="26" cy="22" r="5.5" fill="currentColor" stroke="none"/></svg>';
   rail.innerHTML = '<a class="logo" href="#home" aria-label="Cosmos">' + LOGO + '</a>' + MENU.map(function (m) { return '<a href="#' + m[0] + '" data-p="' + m[0] + '"' + (m[3] ? ' class="off"' : '') + '>' + I(m[2]) + m[1] + '</a>'; }).join('') +
-    '<span class="gap"></span>' + (HUB ? '<span class="sav" role="status"></span>' : '') + '<button data-do="tools" class="off">' + I('<path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>') + 'Tools</button>' + (able ? '<button data-do="story" class="off" aria-pressed="false"><span class="sw"></span>Story</button>' : '') +
+    '<span class="gap"></span>' + (HUB ? '<span class="sav" role="status"></span>' : '') + '<button data-do="tools" class="off">' + I('<path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>') + 'Tools</button><a href="#about" data-p="about" class="off">' + I('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>') + 'About</a>' + (able ? '<button data-do="story" class="off" aria-pressed="false"><span class="sw"></span>Story</button>' : '') +
     '<button data-do="me" class="off" aria-expanded="false"><span class="av"></span><span class="nm"></span>' + DEMO + '</button><button data-do="me" class="more" aria-expanded="false">' + I('<path d="M4 7h16M4 12h16M4 17h16"/>') + 'More</button>';
 
   function win(f) { try { void f.contentWindow.document; return f.contentWindow; } catch (e) { return null; } }
@@ -68,7 +68,7 @@
   /* ---- the menu ---- */
   function section(p) {
     if (p[0] === '~') return /mark-schemes/.test(p) ? 'resources' : /home-7|\/questions\/|moment|rocket|artefact|card\.html|chart/.test(p) ? 'home' : /\/topic\/\w+\.html[^#]*(#(map|S\d+(\/learn)?))?$/.test(p) && !/\/(test|paper)\.html/.test(p) ? 'map': /\/topic\/|\/test\.html|paper/.test(p) ? origin ? section(origin.p) : 'exams' : from;
-    var s = p.split('/')[0]; return /^(star|topic|topics|skills)$/.test(s) ? 'map' : /^(notes|cards|practicals)$/.test(s) ? 'resources' : /^(home|map|exams|resources|plan|results|about|how|school)$/.test(s) ? s : from;
+    var s = p.split('/')[0]; return s === 'how' ? 'about' : /^(star|topic|topics|skills)$/.test(s) ? 'map' : /^(notes|cards|practicals)$/.test(s) ? 'resources' : /^(home|map|exams|resources|plan|results|about|school)$/.test(s) ? s : from;
   }
   function tone(p) {
     if (p === 'run' || /^~lightkeeper\/(skills|questions)\//.test(p) || /\/topic\/.*#(.*\/exam\/.|go\/|paper|review)|\/topic\/(test|paper)\.html/.test(p) || /#diagnostic/.test(p)) return 'quiet';
@@ -76,7 +76,7 @@
   }
   function paint() {
     var s = section(at), w0 = win(shown); R.dataset.tone = w0 && w0.document.body && /\/sims\//.test(at) && w0.document.body.classList.contains('m-check') ? 'quiet' : tone(at);
-    rail.querySelectorAll('[data-p]').forEach(function (a) { if (a.dataset.p === s) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); rail.querySelector('.more').classList.toggle('on', s === 'resources' || s === 'plan');
+    rail.querySelectorAll('[data-p]').forEach(function (a) { if (a.dataset.p === s) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); rail.querySelector('.more').classList.toggle('on', s === 'resources' || s === 'plan' || s === 'about');
     var st = rail.querySelector('[data-do=story]'), w = win(dash), who = w && w.Stu && w.Stu.who || ''; if (st) st.setAttribute('aria-pressed', story());
     rail.querySelector('.av').textContent = who.charAt(0); if (who !== named) { named = who; fitName(); }
   }
@@ -168,7 +168,7 @@
     var S = win(dash).Stu, m = document.createElement('div'), k = document.createElement('div'), yr = S.mine.examYear; m.className = 'fmenu'; k.className = 'fback'; k.onclick = function () { closeMenu(); }; b.setAttribute('aria-expanded', 'true');
     m.innerHTML = '<p class="who' + (DEMO ? ' only' : '') + '"><span></span>' + DEMO + '</p>' + (HUB ? '' : '<button data-do="god">God mode</button><hr>') + '<a class="only" href="#resources">Resources</a><a class="only" href="#plan">Plan</a><button class="only" data-do="tools">Tools</button>' + (able ? '<button class="only" data-do="story">Story<b>' + (story() ? 'On' : 'Off') + '</b></button>' : '') + '<hr class="only">' +
       '<button data-in="[data-act=target]">Target grade<b>' + (S.mine.target || '–') + '</b></button><button data-in="[data-act=examyear]">Exams<b>' + (yr ? 'Summer ' + yr : '–') + '</b></button><button data-in="[data-act=extra]">Extra time<b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button><a href="#school">Covered in school</a><hr>' +
-      '<a href="#about">About</a><button data-do="feedback">Feedback</button>' + (HUB ? '<p class="only sv">' + $('.sav').textContent + '</p>' : '');
+      '<a class="only" href="#about">About</a><button data-do="feedback">Feedback</button>' + (HUB ? '<p class="only sv">' + $('.sav').textContent + '</p>' : '');
     m.querySelector('.who span').textContent = S.who; rail.after(k, m); [].filter.call(m.querySelectorAll('a,button'), function (x) { return x.offsetWidth; })[0].focus();
   }
   document.addEventListener('click', function (e) {
