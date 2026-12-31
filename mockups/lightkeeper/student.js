@@ -70,9 +70,17 @@ if(qs&&(STUDENTS[qs]||qs==="none")){if(qs==="none"){wipe()}else if(qs!==ID)choos
  if(TOP)history.replaceState(null,"",location.pathname+Q.replace(/([?&])student=\w+&?/,"$1").replace(/[?&]$/,"")+location.hash)}
 /* LIKE = whose made-up extras to use (labs tried, exam practice): their own, or in God mode those of the student it was copied from */
 const S=STUDENTS[ID]||null,LIKE=S&&S.like||ID,MOD=getJ("lk-student-mod",{});
+/* quizzes and checks finished in this browser, which Home adds to the made-up counts */
+const LOCALQ={n:0,week:0};
 /* work done in this browser as this made-up student (Star checks and lab checks) moves its stars on, so Home and the rocket notice it (demo practice run, 30 Dec) */
 if(S&&ID!=="god"&&window.CosmosStars){try{const rows={},J=window.LK_JOIN||(x=>x),ALL=window.LK_STARS_ALL||window.LK_STARS||[];
  Object.keys(localStorage).filter(k=>/^lk-[a-z]+-results$/.test(k)).forEach(k=>{const a=JSON.parse(J(localStorage.getItem(k)))||[];if(Array.isArray(a))a.forEach(r=>{if(r&&r.star)(rows[r.star]=rows[r.star]||[]).push(r)})});
+ /* and quizzes and Star checks done on the dashboard as this same student (its own save, cs-<name>; 31 Dec: Home missed them) */
+ {const as=get("lk-as"),me=as&&{sam:"new",chloe:"discovering",ella:"evidence",leo:"halfway",maya:"ready"}[as]===ID?getJ("cs-"+as,null):null;
+  const wk=Date.now()-7*864e5;LOCALQ.n=0;LOCALQ.week=0;
+  /* the dashboard's own made-up rows (ids d0, d1...) are already in the preset; only work done here is added */
+  if(me&&Array.isArray(me.results))me.results.forEach(r=>{if(r&&r.star&&!/^d\d+$/.test(r.id||""))(rows[r.star]=rows[r.star]||[]).push(r)});
+  const one=new Set();Object.values(rows).flat().forEach(r=>{const k=Math.round((r.sat||r.t||0)/1000)||Math.random();   /* one quiz = one time, however many stars it covered or wherever it was saved */if(/check|quiz|test/i.test(r.kind||"")&&!/lab/i.test(r.kind)&&!one.has(k)){one.add(k);LOCALQ.n++;if((r.t||r.sat||0)>wk)LOCALQ.week++}})}
  const tg=+(getJ("lk-profile",{}).target)||+S.target||6,now=Date.now(),pos={},c={};ALL.forEach(x=>{c[x.t]=c[x.t]||0;pos[x.id]=[x.t,c[x.t]++]});let st=null;
  Object.keys(rows).forEach(id=>{const g=CosmosStars.star(rows[id],tg,now).stage,p=pos[id];if(!g||!p)return;st=st||S.stars.slice();const row=st[p[0]-1]||"",ch=row[p[1]]||"0",cur=ch==="f"?2:ch==="F"?3:+ch;if(g>cur)st[p[0]-1]=row.slice(0,p[1])+g+row.slice(p[1]+1)});
  if(st)S.stars=st}catch(e){}}
@@ -96,7 +104,7 @@ const PRI=[7,1,2,3,4,6,5,8];
 function pick(test){for(const t of PRI){const row=S.stars[t-1];for(let j=0;j<row.length;j++)if(!HID.has(t+":"+j)&&test(stageTJ(t,j)))return [t,j]}return null}
 
 /* ---- moments that change the student (kept until Reset) ---- */
-const API={students:STUDENTS,order:ORDER,id:ID,student:S,moment,mod:MOD};
+const API={students:STUDENTS,order:ORDER,id:ID,student:S,moment,mod:MOD,localQuiz:LOCALQ};
 /* core skills (S1 Calculations, S2 Data and graphs, S3 Practical, S4 Exam technique): highest Mk reached, 0 to 3. They brighten the galaxy core (John, 16 Dec). */
 /* the 15 core skill stars K1-K15 (0 not started to 3 main-sequence, as on the dashboard; Maya's are the dashboard's): the core ignites when all 15 are main-sequence (25 Dec) */
 if(moment==="core"&&S){MOD.core=1;saveMod()}
@@ -203,7 +211,10 @@ if(S&&window.LK&&STARS){
   if(lit){const nx=pick(x=>x.st<2),ns=nx&&STARS.find(x=>x.t===nx[0]&&JALL[x.id]===nx[1]);if(ns)steps.unshift(mk(2,{t:ns.t,star:ns.id,art:"img/disc/sun-like-star.png",mins:10,story:["Light your next star",ns.n+" · 10 questions"],plain:["Try your next check",ns.n+" · 10 questions"],why:"A good score lights another star.",res:"6 of 10 correct",resS:"Star lit",resP:"Key idea getting there"}))}
   /* Home always has three: next, a topic still to rate */
   for(const t of PRI){if(steps.length>2)break;if(!STARS.filter(x=>x.t===t).every(x=>x.pts.every(p=>rt[p]!=null))){const nm=(window.LK_TOPIC_NAMES||{})[t]||(window.HK&&HK.TOPICS&&HK.TOPICS[t-1]&&HK.TOPICS[t-1].short)||["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"][t-1],n=STARS.filter(x=>x.t===t).length;
-   steps.push(mk(1,{t,art:"img/disc/protostar-disc.png",mins:2,kind:"Confidence rating",story:["Rate your "+nm+" stars","How sure are you about each key idea?"],plain:["Rate your "+nm+" key ideas","How sure are you about each one?"],why:"Rating every star shows you and your teacher where to start.",btn:"Rate them",res:n+" rated",resS:n+" stars rated",resP:n+" key ideas rated"}))}}}
+   steps.push(mk(1,{t,art:"img/disc/protostar-disc.png",mins:2,kind:"Confidence rating",story:["Rate your "+nm+" stars","How sure are you about each key idea?"],plain:["Rate your "+nm+" key ideas","How sure are you about each one?"],why:"Rating every star shows you and your teacher where to start.",btn:"Rate them",res:n+" rated",resS:n+" stars rated",resP:n+" key ideas rated"}))}}
+  /* with every topic rated, Star checks on stars still to light fill the three (31 Dec: Home broke once all were rated) */
+  for(const t of PRI){if(steps.length>2)break;const row=S.stars[t-1]||"";for(let j=0;j<row.length&&steps.length<3;j++){if(HID.has(t+":"+j)||stageTJ(t,j).st>=2)continue;const ns=STARS.find(x=>x.t===t&&JALL[x.id]===j);if(!ns||steps.some(x=>x.star===ns.id))continue;
+   steps.push(mk(2,{t,star:ns.id,art:"img/disc/sun-like-star.png",mins:10,story:["Light "+ns.n,ns.n+" · 10 questions"],plain:["Check "+ns.n,ns.n+" · 10 questions"],why:"A good score lights another star.",res:"6 of 10 correct",resS:"Star lit",resP:"Key idea getting there"}));break}}}
  else{steps=[];
   if(F[0])steps.push(mk(2,{t:F[0].t,star:F[0].id,art:"img/disc/supernova-remnant.png",mins:3,kind:"Quick check",story:["Review "+F[0].n,"This star is fading."],plain:["Review "+F[0].n,"Due for review."],why:"It was due a check two days ago, so it's starting to slip. Four of five right keeps it bright.",res:"4 of 5 correct",resS:F[0].n+" reviewed",resP:F[0].n+" reviewed"}));
   const nx=PR[0]||NO[0];if(nx)steps.push(mk(1,{t:nx.t,star:nx.id,art:"img/disc/sun-like-star.png",mins:10,story:["Light "+nx.n,"10 questions"],plain:["Check "+nx.n,"10 questions"],why:"You've made a start on it. A good score lights it.",res:"7 of 10 correct",resS:nx.n+" lit",resP:nx.n+" getting there"}));
@@ -221,8 +232,8 @@ if(S&&window.LK&&STARS){
   ...(()=>{const rt=getJ("lk-rate5",{}),un=STARS.filter(x=>!x.pts.every(p=>rt[p]!=null)),r7=STARS.some(x=>x.t===7&&x.pts.some(p=>rt[p]!=null)),cc=counts(),nx=pick(x=>x.st<2),ns=nx&&STARS.find(x=>x.t===nx[0]&&JALL[x.id]===nx[1]),
     left=API.rocket?Math.max(0,ALLPARTS.length-API.rocket.p.length):15,pl=n=>n+(n===1?" star":" stars");
    return [un.length?{ic:"conf",col:"var(--info)",t:pl(un.length)+" not rated yet",d:r7?"Your confidence, 1 to 5":"Start with Radioactivity",btn:"Rate",or:1,go:{kind:"Confidence rating"}}:{ic:"conf",col:"var(--info)",t:"Every star rated",d:"Your confidence, 1 to 5",btn:"Re-rate",or:1,go:{kind:"Confidence rating"}},
-    cc.lit?{ic:"check",col:"var(--info)",t:pl(cc.lit)+" lit",d:ns?"Next: "+ns.n:"Every star lit",btn:"Try one",or:2,go:ns?{kind:"Star check",t:ns.t,star:ns.id}:{kind:"Star check",t:7,star:"S51"}}:{ic:"check",col:"var(--info)",t:"No Star checks yet",d:"Your first one lights a star",btn:"Try one",or:2,go:{kind:"Star check",t:7,star:"S51"}},
-    {ic:"skills",col:"var(--info)",t:left?"Rocket: "+left+(left===1?" part":" parts")+" to build":"Rocket: every part built",d:left?"Each set-up task fits one":"Ready for fuel",btn:left?"Start":"Open",or:3,go:{kind:"Rocket"}}]})()]
+    cc.lit?{ic:"check",col:"var(--info)",t:pl(cc.lit)+" lit",d:ns?"Next: "+ns.n:"Every star lit",btn:"Try one",or:2,go:ns?{kind:"Star check",t:ns.t,star:ns.id}:{kind:"Star check",t:7,star:"S51"}}:{ic:"check",col:"var(--info)",t:LOCALQ.n?"No stars lit yet":"No Star checks yet",d:LOCALQ.n?"A good score lights one":"Your first one lights a star",btn:"Try one",or:2,go:{kind:"Star check",t:7,star:"S51"}},
+    {ic:"skills",col:"var(--info)",t:left?"Rocket: "+left+(left===1?" part":" parts")+" to build":API.launched?"Rocket: launched":"Rocket: every part built",d:left?"Each set-up task fits one":API.launched?"Every part on board":"Ready for fuel",btn:left?"Start":"Open",or:3,go:{kind:"Rocket"}}]})()]
  :[/* at most 3 fading stars suggested a day, no overdue count (John, 22 Dec); the rest show on the galaxy */
   F.length?{ic:"warn",col:"var(--fade)",t:(Math.min(3,F.length)===1?"1 star":Math.min(3,F.length)+" stars")+" to review today",d:F.slice(0,3).map(x=>x.n).join(" · "),btn:"Review",or:2,go:{kind:"Star check",t:F[0].t,star:F[0].id}}:{ic:"check",col:"var(--info)",t:"Nothing fading",d:"Every lit star is up to date",btn:"Next step",or:1},
   (PR[0]||NO[0])?{ic:"conf",col:"var(--fade)",t:(PR[0]||NO[0]).n+" rated too high",d:"Your rating is ahead of your results",btn:"Check it",or:1,go:{kind:"Star check",t:(PR[0]||NO[0]).t,star:(PR[0]||NO[0]).id}}:{ic:"conf",col:"var(--info)",t:(BR[0]||STARS[0]).n+": better than you think",d:"Your results are ahead of your rating",btn:"Re-rate",or:1,go:{kind:"Confidence rating"}},
@@ -261,6 +272,10 @@ if(API.find&&/^(chart|map)\.html$/.test(location.pathname.split("/").pop())){con
 const page=location.pathname.split("/").pop()||"index.html";
 if(S&&SHOWN){
  /* Home: a brand-new student sees the opening first (once); a launched student is on board the ship */
+ if(page==="home-7.html"||page==="home-7-ship.html"){
+  /* a made-up student who lands on board with a topic already full sees the shutters open first, as its own moment (31 Dec: Chloe's doors stayed locked) */
+  if(ID!=="god"&&!(window.COSMOS_HUB&&COSMOS_HUB.looking&&COSMOS_HUB.looking())&&API.launched&&!API.shutters&&location.hash!=="#collection"&&S.stars.some((r,i)=>{const on=(window.LK_STARS_ALL||[]).filter(x=>x.t===i+1),rt=get("lk-route")||"4PH1";return r.length&&r.split("").every((c,j)=>c>="2"||on[j]&&on[j].route&&on[j].route!==rt)})){location.replace("moment.html?m=shutters");return}
+  }
  if(page==="home-7.html"){
   if(ID==="new"&&!MOD.opened&&!moment&&!/^#(profile|tool-)/.test(location.hash)){location.replace("moment.html?m=opening");return}
   /* God mode: a launch, or shutters opened by a topic finished after it, plays the first time Home is opened after the change (moments.js keeps what has been seen) */
