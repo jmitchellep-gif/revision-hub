@@ -24,8 +24,9 @@ window.Stu = (function () {
   if (!mine.confLog) mine.confLog = base.confLog || {};     // each topic's average confidence on the days it changed (progress.js)
   if (!mine.skillRatings && window.SKILL_POINTS) mine.skillRatings = base.skillRatings;     // skill point: 1 to 5
   if (mine.target === undefined) mine.target = base.target;
-  /* the tools drawer keeps ratings under its own name: give it this student's before it loads */
-  try { localStorage.setItem('lk-rate5', JSON.stringify(mine.ratings)); if (!window.COSMOS_DASHBOARD || !localStorage.getItem('lk-game')) localStorage.setItem('lk-game', story ? 'on' : 'off'); } catch (e) {}     // the dashboard is always drawn with the story off, and that isn't the student's own choice
+  /* the tools drawer keeps ratings under its own name. Ratings this student made there (on Home or the rocket) come back first, or loading here would wipe them (31 Dec) */
+  if (get('lk-rate5-who', null) === id) { var r5 = get('lk-rate5', null); if (r5 && JSON.stringify(r5) !== JSON.stringify(mine.ratings)) { mine.ratings = r5; set('cs-' + id, mine); } }
+  try { localStorage.setItem('lk-rate5', JSON.stringify(mine.ratings)); localStorage.setItem('lk-rate5-who', JSON.stringify(id)); if (!window.COSMOS_DASHBOARD || !localStorage.getItem('lk-game')) localStorage.setItem('lk-game', story ? 'on' : 'off'); } catch (e) {}     // the dashboard is always drawn with the story off, and that isn't the student's own choice
 
   /* Extra time (John, 23 Dec): 25% unless the student changes it. The timed exam pages read it from lk-profile as extra and extraPct, and may change
      it there, so what they left counts if it was this student's. mine.extra is the percentage, 0 for none. */

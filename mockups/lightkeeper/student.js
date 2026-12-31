@@ -355,3 +355,9 @@ if(document.body)build();else addEventListener("DOMContentLoaded",build);
 
 /* the ship Home try-out (home-7-ship.html, 30 Dec): while this tab is trying it, any link to today's Home leads back to the try-out instead (today's Home clears the mark) */
 try{if(sessionStorage.getItem("lk-ship-home")&&!/home-7\.html$/.test(location.pathname))document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]"),h=a&&a.getAttribute("href");if(h&&/(^|\/)home-7\.html(?=[?#]|$)/.test(h))a.setAttribute("href",h.replace(/home-7\.html/,(m=>/^home-7-/.test(m)?m:"home-7-ship.html")(sessionStorage.getItem("lk-ship-home"))))},true)}catch(x){}
+
+/* Home, the rocket and the other story pages count ratings once, as they load: after rating in the tools drawer, draw the page again so the counts, the needs and the rocket parts include them (31 Dec) */
+try{const R0=localStorage.getItem("lk-rate5");addEventListener("lk-tools-closed",()=>{if(localStorage.getItem("lk-rate5")!==R0)location.reload()})}catch(x){}
+
+/* the new Homes (ground view before launch, ship Home after): false keeps today's Home for everyone; home-7.html reads it */
+window.LK_NEW_HOMES=false;

@@ -298,6 +298,7 @@ window.Pages = (function () {
   });
   document.addEventListener('input', function (e) { if (e.target.id === 'xtp') extraTyped(); });
   /* back from an exam page: the browser may show this page as it was left, so read the saved results again */
+  addEventListener('storage', function (e) { if (e.key === 'lk-rate5') dispatchEvent(new Event('lk-ratings')); });     // rated on another page of the site, such as Home, while this one waits in the frame
   addEventListener('lk-ratings', function () { setTimeout(function () { try { var r = JSON.parse(localStorage.getItem('lk-rate5')); if (r && JSON.stringify(r) !== JSON.stringify(S.mine.ratings)) { S.mine.ratings = r; S.save(); if (!Run.now()) draw(); } } catch (z) {} }); });     // rated, or undone, in the tools drawer
   addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
   addEventListener('storage', function (e) { if (e.key === 'lk-papers' && /^#exams/.test(location.hash) && !$('.veil,.menu')) draw(); });     // a paper finished in another tab

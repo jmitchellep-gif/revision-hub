@@ -71,7 +71,7 @@ let RS={};try{RS=JSON.parse(localStorage.getItem("lk-rate5")||"{}")}catch(e){}
 const rp=p=>RS[p.id]!==undefined?RS[p.id]:({r:2,a:3,g:4})[p.r]||null;
 const starR=s=>{const v=s.pts.map(id=>rp(pt(id))).filter(x=>x!=null);return v.length?Math.min(...v):null};
 /* another part of the page may have rated something since: change only these points, and say so */
-const readR=()=>{try{RS=JSON.parse(localStorage.getItem("lk-rate5")||"{}")}catch(e){}},keepR=()=>{try{localStorage.setItem("lk-rate5",JSON.stringify(RS))}catch(e){}dispatchEvent(new Event("lk-ratings"))};
+const readR=()=>{try{RS=JSON.parse(localStorage.getItem("lk-rate5")||"{}")}catch(e){}},keepR=()=>{try{localStorage.setItem("lk-rate5",JSON.stringify(RS));/* whose ratings these are, so the dashboard keeps them (31 Dec) */const w=localStorage.getItem("lk-as")||JSON.parse(localStorage.getItem("cs-who")||"null");if(w)localStorage.setItem("lk-rate5-who",JSON.stringify(w))}catch(e){}dispatchEvent(new Event("lk-ratings"))};
 const setR=(ids,v)=>{readR();UNDO.push(ids.map(id=>[id,RS[id],v]));ids.forEach(id=>RS[id]=v);keepR()};
 const undo=()=>{const u=UNDO.pop();if(!u)return;readR();u.forEach(([id,v,set])=>{if(RS[id]!==set)return;if(v===undefined)delete RS[id];else RS[id]=v});keepR();render()};
 const lvTxt=n=>n==null?"Not rated":`${n} · ${LV5[n-1]}`;
@@ -190,7 +190,7 @@ function open(i,tp){readR();if(i!=null)TOOL=i;window.LK_STUDENT&&LK_STUDENT.used
 let BACK=null;
 /* beside the page, not over it: laptops, on pages with the tool rail and on the student view's question pages, except while the wide equation list covers the question */
 const beside=()=>{const c=document.body.classList;return c.contains("has-toolrail")&&innerWidth>600||c.contains("p-run")&&innerWidth>1100&&!$("#ltDrawer .pbk")};
-function close(){const d=$("#ltDrawer");if(d)d.classList.remove("open");document.body.classList.remove("lt-open");if(BACK&&BACK.focus&&document.contains(BACK))BACK.focus();BACK=null}
+function close(){const d=$("#ltDrawer");if(d)d.classList.remove("open");dispatchEvent(new Event("lk-tools-closed"));document.body.classList.remove("lt-open");if(BACK&&BACK.focus&&document.contains(BACK))BACK.focus();BACK=null}
 document.addEventListener("click",e=>{const o=e.target.closest("[data-lt-open]");if(o){e.preventDefault();e.stopPropagation();const i=+o.dataset.ltOpen;const d=$("#ltDrawer");if(d&&d.classList.contains("open")&&TOOL===i)close();else open(i);return}
  const d=$("#ltDrawer");if(!d||!d.classList.contains("open"))return;
  /* where the drawer sits beside the page, reading or clicking the question keeps it open */
