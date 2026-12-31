@@ -881,7 +881,7 @@ function whyHTML(q){ const w = String(q.why || '').replace(/\u00a0/g, ' ').trim(
   const out = [], segs = w.replace(/\.$/, '').replace(/(^|[ (])-(?=\d)/g, '$1−').split(/[.;]\s+/);
   segs.forEach((g, i) => { if(!/ = /.test(g)){ out.push(g + '.'); return; }
     const c = /^([^=]*?): (.* = .*)$/.exec(g); if(c){ out.push(c[1] + ':'); g = c[2]; }
-    const eqs = g.split(/, so |, (?=[A-Za-z]+ = )/); eqs.forEach((e, j) => { const l = e.split(' = ')[0], sum = /^[\d(½√]/.test(l) && / [×÷+−] |^√/.test(l) && !/(^|[×÷+−] )[A-Za-z]( |$)/.test(l); out.push(sum && a.label && i === segs.length - 1 && j === eqs.length - 1 ? a.label + ' = ' + e : e); }); });
+    const eqs = g.split(/, so |, (?=[A-Za-z]+ = )/).map((e, j, A) => j && !A[j - 1].includes(' = ') ? e[0].toUpperCase() + e.slice(1) : e); eqs.forEach((e, j) => { const l = e.split(' = ')[0], sum = /^[\d(½√]/.test(l) && / [×÷+−] |^√/.test(l) && !/(^|[×÷+−] )[A-Za-z]( |$)/.test(l); out.push(sum && a.label && i === segs.length - 1 && j === eqs.length - 1 ? a.label + ' = ' + e : e); }); });
   return workHTML(out.join('|')); }
 function solveQ(){ const c = CHK[app.sim.id]; if(c.solved) return; c.solved = true; if(c.first) c.score++; c.fb = null; c.hint = null; c.card = 'ok'; app.playing = false; blip(990,.15,.06); renderCheck(); renderPlay(); }
 /* goals are tested every frame */
