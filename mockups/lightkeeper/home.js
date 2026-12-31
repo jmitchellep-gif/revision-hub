@@ -85,6 +85,7 @@ const dashAt=(t,star)=>{const L=window.LK_STUDENT,b=L&&L.planURL?L.planURL.repla
 function taskHref(s){const slug=s.t&&window.LK_TOPIC_PAGES?LK_TOPIC_PAGES[s.t]:null;
  if(s.kind==="Core skill builder")return "skills/index.html";
  if(s.kind==="Rocket")return "home-7.html#rocket";   // before launch the rocket is on Home: #rocket opens its task list
+ if(s.carry)return dashAt(0).replace(/#.*$/,"#start/carry");
  if(s.plan)return dashAt(0).replace(/#.*$/,"#start");
  if(s.star&&(s.kind==="Exam questions"||s.kind==="Quick check"||s.kind==="Rating check"))return startAt(s);
  if(!slug)return s.t?dashAt(s.t,s.star):null;
@@ -196,14 +197,25 @@ const topicRows=(sz=13,cur,one)=>`<div class="hk-rows ${one?"one":""}">${TOPICS.
 /* One next step (31 Dec): inside the one menu the student dashboard is open behind Home, and its plan's first step, the one on the Map, is Home's too. Looked at when Home opens and each time it is shown again */
 const PLAN={mixed:["Quick check","Start the check"],review:["Quick check","Start the check"],check:["Star check","Start the check"],learn:["Learn","Start learning"],lab:["Simulation","Open the simulation"],exam:["Exam questions","Start the questions"],set:["Exam questions","Start the questions"],paper:["Timed test","Start the test"],diagnostic:["Diagnostic test","Start the test"],improve:["Improve","Start"],practise:["Practise","Start"],rate:["Confidence rating","Rate them"]};
 const OWN=STEPS.slice();let was="";
-function planStep(){let x=null;try{const f=window.parent!==window&&window.parent.COSMOS_FRAME&&window.parent.document.getElementById("dash"),w=f&&f.contentWindow,as=(location.search.match(/[?&]as=(\w+)/)||[])[1];if(!w||!w.TopicSpace||!w.TopicSpace.now||!w.Plan||!w.Stu||as&&as!==w.Stu.id)return false;x=w.TopicSpace.now()}catch(e){return false}
- const key=JSON.stringify(x);if(key===was)return true;was=key;STEPS.length=0;
+/* the four core skills as My results has them, with one weakest */
+const LOWS=(n,of)=>[n+(n==="Calculations"||n==="Practical skills"?" are":" is")+" your weakest skill",of];
+function skillSync(k4){if(k4.low<0)return;const n=SK[k4.low].n,of=k4.v[k4.low]+"% in "+(k4.by==="quiz"?"quizzes":"exam questions"),say=LOWS(n,of);
+ SK.forEach((s,i)=>s.v=k4.v[i]||0);
+ (LKH.needs||[]).forEach(d=>{if(d.go&&d.go.kind==="Core skill builder"){d.t=say[0];d.d=of}});
+ OWN.forEach(s=>{if(s.kind==="Core skill builder"){s.story=s.plain=["Core skills: "+n.toLowerCase(),of];s.why=say[0]+", at "+of+".";s.skill=SK[k4.low].k}})}
+function planStep(){let x=null,c=null,k4=null;try{const f=window.parent!==window&&window.parent.COSMOS_FRAME&&window.parent.document.getElementById("dash"),w=f&&f.contentWindow,as=(location.search.match(/[?&]as=(\w+)/)||[])[1];if(!w||!w.TopicSpace||!w.TopicSpace.now||!w.Plan||!w.Stu||as&&as!==w.Stu.id)return false;x=w.TopicSpace.now();c=w.TopicSpace.carry();k4=w.TopicSpace.skills()}catch(e){return false}
+ const key=JSON.stringify([x,c,k4]);if(key===was)return true;was=key;STEPS.length=0;skillSync(k4);
  if(x){const k=PLAN[x.k]||["Next step","Start"],many=x.ids.length>1,rev=x.k==="mixed"||x.k==="review",o=OWN.find(s=>s.star===x.ids[0])||{};
   STEPS.push({plan:1,rule:rev?2:1,t:x.t,star:x.ids[0],art:"img/disc/"+(rev?"supernova-remnant":"sun-like-star")+".png",mins:x.m,kind:many?"Review":k[0],btn:many?"Start the review":k[1],story:[x.name,""],plain:[x.name,""],why:x.why||o.why||"",res:"",resS:"",resP:""},...OWN.filter(s=>!s.star||!x.ids.includes(s.star)))}
  else STEPS.push(...OWN);
  OWN.forEach(s=>{if(STEPS.length<3&&!STEPS.includes(s))STEPS.push(s)});
+ /* a quiz left part-way comes first (newcomer walk-through, 31 Dec); the plan's step stays as another option */
+ if(c){if(STEPS[0]&&STEPS[0].plan&&c.ids.length===1&&STEPS[0].star===c.ids[0])STEPS.shift();
+  STEPS.unshift({carry:1,rule:1,t:c.t,star:c.ids[0],art:"img/disc/sun-like-star.png",mins:c.m,kind:"Paused",btn:"Carry on",story:[c.name,c.at],plain:[c.name,c.at],why:c.at+".",res:"",resS:"",resP:""})}
  Q=STEPS.map((_,i)=>i);fire();return true}
-if(LKH){let n=0;const again=()=>{if(!planStep()&&n++<80)setTimeout(again,150)};addEventListener("load",again);addEventListener("resize",()=>{if(innerWidth)planStep()})}
+if(LKH){let n=0;const again=()=>{if(!planStep()&&n++<80)setTimeout(again,150)};addEventListener("load",again);addEventListener("resize",()=>{if(innerWidth)planStep()})
+ /* shown again at the same size there is no resize: the menu hides this page's frame and shows it again */
+ try{const f=window.frameElement;if(f)new MutationObserver(()=>{if(!f.hidden)setTimeout(planStep)}).observe(f,{attributes:true,attributeFilter:["hidden"]})}catch(e){}}
 
 window.HK={warn:WARN,MARK,uc,openTask,taskHref,choose,topicLinks,LABS,topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
  W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,setStory,toast,thresholds:{young:YT,bright:BT,target:TGT},on:f=>{subs.push(f);f()},fire,

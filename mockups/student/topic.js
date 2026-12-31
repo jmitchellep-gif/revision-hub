@@ -134,11 +134,19 @@ window.TopicSpace = (function () {
     var l = g ? g.steps : Plan.plan(), n = -1; l.some(function (s, i) { if ((!g || i >= g.i) && s.k !== 'rest' && s.k !== 'end') { n = i; return true; } return false; }); if (n < 0) return null;
     var s = l[n], ids = s.run && (s.run.stars || s.run.star && [s.run.star]) || (s.star ? [s.star] : []); return { n: n, s: s, ids: ids, name: (s.k === 'mixed' && ids.length === 1 ? VERB.review : VERB[s.k] || '') + s.name };
   }
-  function step(words) { var x = first1(); return !x ? '' : (words ? '<p class="lab">Next step</p>' : '') + item(x.name, words ? x.s.m + ' min' : '', { dash: 'open', n: x.n }, 'gold'); }
+  /** The quiz or lesson left half way most recently, wherever it was started. */
+  function left() { var r = Run.all()[0]; return r ? { r: r, ids: r.stars || (r.star ? [r.star] : []), name: r.type === 'diagnostic' ? S.TOPICS[r.t] + ' diagnostic test' : r.type === 'mixed' ? Run.title(r) + ': ' + r.stars.map(S.name).join(', ') : r.type === 'improve' ? S.point(r.pt) : Run.title(r) } : null; }
+  function step(words) { var c = words && left(), x = first1(); return c ? '<p class="lab">Carry on</p>' + item(c.name, Run.at(c.r), { dash: 'carry', n: 0 }, 'gold') : !x ? '' : (words ? '<p class="lab">Next step</p>' : '') + item(x.name, words ? x.s.m + ' min' : '', { dash: 'open', n: x.n }, 'gold'); }
   /** The same step for the story Home (home.js), which shows it as its own next step. why = the reason in a sentence. */
   function now() {
     var x = first1(), T = x && Plan.following(), one = x && x.ids.length === 1 && S.by[x.ids[0]]; if (!x) return null;
     return { k: x.s.k, m: x.s.m, t: x.s.t || (S.by[x.ids[0]] || {}).t || 0, ids: x.ids, name: x.name, why: T && T.topic && one && one.t === T.topic ? 'Your ' + S.TOPICS[T.topic] + ' test is ' + (T.days === 0 ? 'today' : T.days === 1 ? 'tomorrow' : 'on ' + S.date(T.t)) + '.' : x.ids.length > 1 ? x.ids.map(S.name).join(', ') + '.' : one && /^(mixed|review)$/.test(x.s.k) ? S.task('review', one.id).why + '.' : x.s.why ? x.s.why.replace(/\.?$/, '.') : '' };
+  }
+  /** For the story Home: what was left half way, and each core skill's figure as My results has it (quizzes, or exam questions until there is one). */
+  function carry() { var c = left(); return c ? { t: c.r.t || (S.by[c.ids[0]] || {}).t || 0, ids: c.ids, name: c.name, at: Run.at(c.r), m: Math.max(1, Math.round((c.r.steps.length - Object.keys(c.r.done).length) / 2)) } : null; }
+  function skills() {
+    var A = [1, 2, 3, 4].map(D.skill), by = A.some(function (m) { return m.quiz != null; }) ? 'quiz' : 'exam', v = A.map(function (m) { return m[by]; }), got = v.filter(function (x) { return x != null; });
+    return { by: by, v: v, low: got.length ? v.indexOf(Math.min.apply(null, got)) : -1 };
   }
   function begin() { var x = first1(); if (x) D.open(x.n); return !!x; }
   function course(M) {
@@ -165,5 +173,5 @@ window.TopicSpace = (function () {
     if (b.dataset.tp === 'run') return Run.start(runs[+b.dataset.n]);
     tray = b.dataset.k; Pages.draw(); var f = document.querySelector('.tp-t[data-k=' + tray + ']'); if (f) f.focus({ preventScroll: true });
   });
-  return { panel: panel, step: step, now: now, begin: begin, next: function (t) { var n = next(t); return item(n.name, '', n.go, 'gold'); } };     // the same next step on My results
+  return { panel: panel, step: step, now: now, carry: carry, skills: skills, begin: begin, next: function (t) { var n = next(t); return item(n.name, '', n.go, 'gold'); } };     // the same next step on My results
 })();

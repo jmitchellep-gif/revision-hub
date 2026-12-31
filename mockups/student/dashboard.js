@@ -66,7 +66,13 @@ window.Dash = (function () {
   function pausedBtn() { var n = Run.all().length + openPapers().length; return n ? '<button class="edt" data-dash="paused">Paused (' + n + ')</button>' : ''; }
   function pausedPop() { Pages.pop('Paused', Run.all().map(function (r, n) { return '<button class="stw" data-dash="carry" data-n="' + n + '"><b>' + QText.esc(Run.title(r) + (r.type === 'diagnostic' ? ': ' + S.TOPICS[r.t] : r.type === 'mixed' ? ': ' + r.stars.map(S.name).join(', ') : r.type === 'improve' ? ': improving' : '')).replace(/\S+ = \S+/g, '<span class="nw">$&</span>') + '</b><span>' + Run.at(r) + '</span></button>'; }).join('') +
     openPapers().map(function (p) { return '<a class="stw" href="' + QText.esc(p.href) + '"><b>' + QText.esc(p.name.replace(/^Jun /, 'June ').replace(/^Nov /, 'November ').replace(/^Jan /, 'January ')) + '</b><span>' + (p.marking ? 'Marking' : p.paused ? 'Paused' : 'Started ' + S.date(p.started)) + '</span></a>'; }).join(''), '<button class="line" data-act="shut">Cancel</button>'); }
-  function carry(d) { var r = Run.all()[+d.n]; Pages.shut(); if (r) Run.start(Run.ask(r)); }
+  /** Leaving a quiz part-way, by the menu or Pause: say it was kept, with the way back in. */
+  function kept() {
+    var r = Run.held(), o = document.querySelector('.toast'); if (!r || !Run.all().some(function (x) { return x === r || Run.title(x) === Run.title(r); })) return; if (o) o.remove();
+    document.body.insertAdjacentHTML('beforeend', '<div class="toast" role="status"><span>Paused at ' + Run.at(r).replace(/^./, function (c) { return c.toLowerCase(); }) + '</span><button data-dash="carry" data-n="0">Carry on</button></div>');
+    var n = document.querySelector('.toast'); setTimeout(function () { n.remove(); }, 7000);
+  }
+  function carry(d) { var t = document.querySelector('.toast'); if (t) t.remove(); var r = Run.all()[+d.n]; Pages.shut(); if (r) Run.start(Run.ask(r)); }
   function session() {
     var g = Plan.live(); if (g && g.steps[g.i].k === 'end' && !g.did.length) { S.mine.session = null; S.save(); g = null; } if (g) return underWay(g);
     var T = Plan.following(), gone = T && TestPlan.missedLine(T), choose = Plan.choosing(), len = Plan.length(), seq = plan(), l = stops(seq), lens = T ? TestPlan.lens(T, LENS, len) : LENS.concat(LENS.indexOf(len) < 0 ? len : []).sort(function (a, b) { return a - b; }), next = S.test(), plans = T || (next && next.days ? next : null);
@@ -266,5 +272,5 @@ window.Dash = (function () {
   }
   takeMarks();
   addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#plan.*|#results.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) Pages.draw(); });     // work finished in another tab
-  return { storyOn: storyOn, open: open, bar: bar, course: course, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, CORE: CORE, coreLife: coreLife, coreTest: coreTest, storyHome: storyHome, storyOn: storyOn, coreUrl: coreUrl, coreNext: coreNext, corePick: corePick, edit: edit, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
+  return { paused: kept, storyOn: storyOn, open: open, bar: bar, course: course, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, CORE: CORE, coreLife: coreLife, coreTest: coreTest, storyHome: storyHome, storyOn: storyOn, coreUrl: coreUrl, coreNext: coreNext, corePick: corePick, edit: edit, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };
 })();
