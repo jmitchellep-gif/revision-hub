@@ -789,7 +789,7 @@ for m, u, t1, t2 in [(1000, 15, 0.05, 0.15), (1200, 10, 0.06, 0.15), (800, 20, 0
 numeric("S67-18", "P1.26", 3,
         "A car of mass {ms} kg hits a wall at {u} m/s and stops. Without a crumple zone it would stop in {t1} s. With a crumple zone it stops in {t2} s. By how much does the crumple zone reduce the average force on the car? Give your answer in kN.",
         "kN", v,
-        "The change in momentum is the same both times. The car stops, so its momentum after is 0 kg m/s. Its momentum decreases, so use the size of the change.\np = m × v\nMomentum before = {ms} × {u}\nMomentum before = {dp} kg m/s\nSize of the change in momentum = {dp} − 0\nSize of the change in momentum = {dp} kg m/s\nForce = change in momentum ÷ time. Without a crumple zone:\nF = {dp} ÷ {t1}\nF = {F1s} N\nWith a crumple zone:\nF = {dp} ÷ {t2}\nF = {F2s} N\nReduction = {F1s} − {F2s}\nReduction = {dN} N\n= {ans} kN",
+        "The change in momentum is the same both times. The car stops, so its momentum after is 0 kg m/s. Its momentum decreases, so use the size of the change.\np = m × v\nMomentum before = {ms} × {u}\nMomentum before = {dp} kg m/s\nChange in momentum = {dp} − 0\nChange in momentum = {dp} kg m/s\nForce = change in momentum ÷ time. Without a crumple zone:\nF = {dp} ÷ {t1}\nF = {F1s} N\nWith a crumple zone:\nF = {dp} ÷ {t2}\nF = {F2s} N\nReduction = {F1s} − {F2s}\nReduction = {dN} N\n= {ans} kN",
         ["crumple zone", "force", "change in momentum"], wrong_from=["F1-F2", "F2/1000", "F1/1000", "m*u/(t2-t1)/1000"])
 
 mcq("S67-19", "P1.26", 2, "A gymnast lands on a thick, soft mat instead of a hard floor. She reaches either surface at the same speed and comes to rest. Why is she less likely to be injured?",
@@ -865,7 +865,7 @@ spot("S67-61", "P1.28", 2,
 
 spot("S67-62", "P1.28", 2,
      "A braking force of 2.5 kN brings a car of mass 1000 kg moving at 5 m/s to rest. A student calculates how long it takes.",
-     ["p = m × v", "Momentum before = 1000 × 5", "Momentum before = 5000 kg m/s", "Momentum after = 0, as the car ends at rest", "Size of the change in momentum = 5000 − 0", "Size of the change in momentum = 5000 kg m/s", "Force = change in momentum ÷ time", "2.5 = 5000 ÷ time", "Time = 5000 ÷ 2.5", "Time = 2000 s"], 7,
+     ["p = m × v", "Momentum before = 1000 × 5", "Momentum before = 5000 kg m/s", "Momentum after = 0, as the car ends at rest", "Change in momentum = 5000 − 0", "Change in momentum = 5000 kg m/s", "Force = change in momentum ÷ time", "2.5 = 5000 ÷ time", "Time = 5000 ÷ 2.5", "Time = 2000 s"], 7,
      [o("2500 = 5000 ÷ time", True),
       o("5000 = 2500 ÷ time", why="That swaps the force and the change in momentum. The force, 2500 N, is on its own, as in line 7."),
       o("250 = 5000 ÷ time", why="2.5 kN is 2.5 × 1000 = 2500 N, not 250 N."),

@@ -48397,7 +48397,7 @@
      "ans": "210"
     }
    ],
-   "feedback": "The change in momentum is the same both times. The car stops, so its momentum after is 0 kg m/s. Its momentum decreases, so use the size of the change.\np = m × v\nMomentum before = {ms} × {u}\nMomentum before = {dp} kg m/s\nSize of the change in momentum = {dp} − 0\nSize of the change in momentum = {dp} kg m/s\nForce = change in momentum ÷ time. Without a crumple zone:\nF = {dp} ÷ {t1}\nF = {F1s} N\nWith a crumple zone:\nF = {dp} ÷ {t2}\nF = {F2s} N\nReduction = {F1s} − {F2s}\nReduction = {dN} N\n= {ans} kN",
+   "feedback": "The change in momentum is the same both times. The car stops, so its momentum after is 0 kg m/s. Its momentum decreases, so use the size of the change.\np = m × v\nMomentum before = {ms} × {u}\nMomentum before = {dp} kg m/s\nChange in momentum = {dp} − 0\nChange in momentum = {dp} kg m/s\nForce = change in momentum ÷ time. Without a crumple zone:\nF = {dp} ÷ {t1}\nF = {F1s} N\nWith a crumple zone:\nF = {dp} ÷ {t2}\nF = {F2s} N\nReduction = {F1s} − {F2s}\nReduction = {dN} N\n= {ans} kN",
    "key_terms": [
     "crumple zone",
     "force",
@@ -51166,7 +51166,7 @@
      "xA": "5"
     }
    ],
-   "feedback": "First the change in momentum. The braking force slows it down, so the momentum decreases: use the size of the change.\nForce = size of the change in momentum ÷ time\n{Fs} = size of the change in momentum ÷ {ts_}\nSize of the change in momentum = {Fs} × {ts_}\nSize of the change in momentum = {dp} kg m/s\nThe change in momentum is the mass × the change in velocity, and here that is a fall in speed.\n{dp} = {ms} × fall in speed\nFall in speed = {dp} ÷ {ms}\nFall in speed = {dv} m/s\nFinal speed = {u} − {dv}\nFinal speed = {xA} m/s",
+   "feedback": "First the change in momentum. The braking force slows it down, so the momentum decreases: use the size of the change.\nForce = change in momentum ÷ time\n{Fs} = change ÷ {ts_}\nChange = {Fs} × {ts_}\nChange = {dp} kg m/s\nThe change in momentum is the mass × the change in velocity, and here that is a fall in speed.\n{dp} = {ms} × fall in speed\nFall in speed = {dp} ÷ {ms}\nFall in speed = {dv} m/s\nFinal speed = {u} − {dv}\nFinal speed = {xA} m/s",
    "key_terms": [
     "change in momentum",
     "force",
@@ -51668,8 +51668,8 @@
     "Momentum before = 1000 × 5",
     "Momentum before = 5000 kg m/s",
     "Momentum after = 0, as the car ends at rest",
-    "Size of the change in momentum = 5000 − 0",
-    "Size of the change in momentum = 5000 kg m/s",
+    "Change in momentum = 5000 − 0",
+    "Change in momentum = 5000 kg m/s",
     "Force = change in momentum ÷ time",
     "2.5 = 5000 ÷ time",
     "Time = 5000 ÷ 2.5",
