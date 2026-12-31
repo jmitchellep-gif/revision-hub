@@ -39,3 +39,4 @@ Students save nothing extra: done is worked out from the results saved anyway. T
 2. In `Code.js` (the hub thread): `out.setWork = setWorkFor_(s);` in `start_`; and `setWorkActs_()`, giving each address its rows from the activity tab as `{t, act, how, topic, star, item, got, of}`, with `act` one of `cards`, `blurt`, `map`, `notes`, `practical` and `topic` a number from 1 to 8. Until then, activities never show as done.
 3. A Google update with both new files.
 4. In the Sheet's Config tab, a row `Teachers can set work` with `yes` beside it. Take it out to switch it off.
+5. About (`mockups/student/about.js`) says "Teachers don't set work here". True until then: change it the same day.
