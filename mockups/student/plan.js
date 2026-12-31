@@ -86,12 +86,14 @@ window.Plan = (function () {
   var KIND = { check: ['Check'], review: ['Review'], mixed: ['Review'], learn: ['Learn'], improve: ['Improve'], practise: ['Practise'], diagnostic: ['Diagnostic'], rate: ['Rate'], exam: ['Exam questions'], lab: [window.Resources || window.COSMOS_DASHBOARD ? 'Simulation' : 'Lab'], rest: ['Break'], end: ['Finish'], paper: ['Timed test'], set: ['Exam questions'] };
   if (window.COSMOS_DASHBOARD) { KIND.exam = KIND.set = ['Exam questions and review']; KIND.end = ['Review confidence']; KIND.diagnostic = ['Diagnostic test']; KIND.check = ['Quiz']; }     // the same words as Home
   /** A step's kind in words. A simulation on one key idea ends with that idea's quiz, so it says so; and a lesson done again after a low score is not a new one. */
-  function kind(s) { return s.again ? 'Go back over' : NEW && s.k === 'lab' && s.star ? 'Simulation and quiz' : KIND[s.k][0]; }
+  function kind(s) { return s.over ? 'Go over again' : s.again ? 'Go back over' : NEW && s.k === 'lab' && s.star ? 'Simulation and quiz' : KIND[s.k][0]; }
   function tested(k) { return k === 'check' || k === 'review' || k === 'mixed'; }
   function item(t) {
     var s = t.star, k = t.kind === 'confirm' ? 'check' : t.kind, n = t.name || (k === 'lab' && s && !NEW ? t.title : k === 'improve' ? S.point(t.run.pt) : s ? S.name(s) : S.TOPICS[t.t]);
     var m = t.m || (k === 'check' || k === 'review' ? S.checkLength(s) : k === 'learn' ? 2 * S.by[s].pts.length + 1 : k === 'rate' ? 2 : k === 'exam' ? 10 : k === 'lab' ? 15 : 5);
-    return { k: k, star: s, t: s ? S.by[s].t : t.t || 0, m: m, title: k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : t.title, name: n, why: NEW && k === 'lab' && s ? (t.title === n + ' simulation' ? '' : t.title + ', with ') + S.RULES.check + ' questions under Check' : t.why, run: t.run, href: t.href, key: k + (k === 'improve' ? t.run.pt : s || t.t || '') };
+    /* "Review" is only for key ideas owed a review, the ones Home and the Map count. A set with any others in it is going over them again (1 Jan 2027) */
+    var L = S.life(), over = k === 'mixed' && !!t.run && t.run.stars.some(function (x) { return !L[x].fading; });
+    return { k: k, over: over || undefined, star: s, t: s ? S.by[s].t : t.t || 0, m: m, title: k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : over ? 'Go over ' + n + ' again' : t.title, name: n, why: NEW && k === 'lab' && s ? (t.title === n + ' simulation' ? '' : t.title + ', with ') + S.RULES.check + ' questions under Check' : t.why, run: t.run, href: t.href, key: k + (k === 'improve' ? t.run.pt : s || t.t || '') };
   }
   function result(s) { var r = S.latest(s); return r.state === 'judged' ? 'Your latest result is ' + r.pct + '%' : r.state === 'early' ? r.answers + (r.answers === 1 ? ' answer' : ' answers') + ' so far' : 'No results yet'; }
   /* How a session is made: ChatGPT's session guidance, 23 Dec (design-collaboration/briefs/2026-12-23-session-guidance-chatgpt.md).
@@ -324,7 +326,7 @@ window.Plan = (function () {
     if (NEW) return Dash.edit(i);     // one Edit plan, wherever it is opened
     var seq = plan(), s = seq[i], last = seq.length - 2, o = s.k === 'rest' ? [] : others(seq, s); ed = { row: i, seq: o };
     Pages.pop(s.title, '<p class="why">' + (s.k === 'rest' || !why(s, seq[i - 1]) ? '' : esc(why(s, seq[i - 1])) + ' · ') + s.m + ' minutes</p><div class="mv"><button class="line" data-pl="mv" data-n="-1"' + (i ? '' : ' disabled') + '>' + '<span class="flip">' + I('down') + '</span>' + 'Earlier</button><button class="line" data-pl="mv" data-n="1"' + (i < last ? '' : ' disabled') + '>' + I('down') + 'Later</button></div>' +
-      (o.length ? '<h3>Swap for</h3><ul class="swp">' + o.map(function (x, n) { return '<li><button data-pl="swap" data-n="' + n + '"><b>' + KIND[x.k][0] + '</b><span>' + esc(x.name) + '</span><i>' + x.m + ' min</i></button></li>'; }).join('') + '</ul>' : ''),
+      (o.length ? '<h3>Swap for</h3><ul class="swp">' + o.map(function (x, n) { return '<li><button data-pl="swap" data-n="' + n + '"><b>' + (x.over ? kind(x) : KIND[x.k][0]) + '</b><span>' + esc(x.name) + '</span><i>' + x.m + ' min</i></button></li>'; }).join('') + '</ul>' : ''),
       '<button class="quiet" data-pl="leave">Leave out</button><button class="blue" data-act="shut">Done</button>');
   }
   function pager(act, at, of, words) { return '<div class="pgr"><button data-pl="' + act + '" data-n="-1" aria-label="Previous"' + (at ? '' : ' disabled') + '>' + I('back') + '</button><span>' + words + '</span><button data-pl="' + act + '" data-n="1" aria-label="Next"' + (at < of - 1 ? '' : ' disabled') + '>' + I('go') + '</button></div>'; }
@@ -332,7 +334,7 @@ window.Plan = (function () {
   /* ---- a session under way: one step at a time. Each step is a real set, and its result page leads to the next one ---- */
   function step(g) { return g.steps[g.i]; }
   function left(g) { return g.steps.slice(g.i).reduce(function (n, s) { return n + s.m; }, 0); }
-  function begin() { var seq = plan(); if (following()) TestPlan.begun(); S.mine.session = { day: iso(midnight()), t0: Date.now(), i: 0, steps: seq.map(function (s, i) { var o = {}; ['k', 'star', 't', 'm', 'title', 'name', 'why', 'run', 'href', 'core'].forEach(function (f) { o[f] = s[f]; }); if (s.k === 'rest') o.next = seq[i + 1].title; return o; }), did: [] }; S.save(); go(); }
+  function begin() { var seq = plan(); if (following()) TestPlan.begun(); S.mine.session = { day: iso(midnight()), t0: Date.now(), i: 0, steps: seq.map(function (s, i) { var o = {}; ['k', 'star', 't', 'm', 'title', 'name', 'why', 'run', 'href', 'core', 'over'].forEach(function (f) { o[f] = s[f]; }); if (s.k === 'rest') o.next = seq[i + 1].title; return o; }), did: [] }; S.save(); go(); }
   /** Do the step the session has reached. */
   function go() {
     var g = live(), s = g && step(g), o = $('.toast'); if (!s) return; if (o) o.remove();     // an old Undo must not take back a finished step

@@ -206,7 +206,7 @@ function skillSync(k4){if(k4.low<0)return;const n=SK[k4.low].n,of=k4.v[k4.low]+"
 function planStep(){let x=null,c=null,k4=null;try{const f=window.parent!==window&&window.parent.COSMOS_FRAME&&window.parent.document.getElementById("dash"),w=f&&f.contentWindow,as=(location.search.match(/[?&]as=(\w+)/)||[])[1];if(!w||!w.TopicSpace||!w.TopicSpace.now||!w.Plan||!w.Stu||as&&as!==w.Stu.id)return false;x=w.TopicSpace.now();c=w.TopicSpace.carry();k4=w.TopicSpace.skills()}catch(e){return false}
  const key=JSON.stringify([x,c,k4]);if(key===was)return true;was=key;STEPS.length=0;skillSync(k4);
  if(x){const k=PLAN[x.k]||["Next step","Start"],many=x.ids.length>1,rev=x.k==="mixed"||x.k==="review",o=OWN.find(s=>s.star===x.ids[0])||{};
-  STEPS.push({plan:1,rule:rev?2:1,t:x.t,star:x.ids[0],art:"img/disc/"+(rev?"supernova-remnant":"sun-like-star")+".png",mins:x.m,kind:many?"Review":k[0],btn:many?"Start the review":k[1],story:[x.name,""],plain:[x.name,""],why:x.why||o.why||"",res:"",resS:"",resP:""},...OWN.filter(s=>!s.star||!x.ids.includes(s.star)))}
+  STEPS.push({plan:1,rule:rev&&!x.over?2:1,t:x.t,star:x.ids[0],art:"img/disc/"+(rev?"supernova-remnant":"sun-like-star")+".png",mins:x.m,kind:x.over?"Go over again":many?"Review":k[0],btn:x.over?"Start":many?"Start the review":k[1],story:[x.name,""],plain:[x.name,""],why:x.why||o.why||"",res:"",resS:"",resP:""},...OWN.filter(s=>!s.star||!x.ids.includes(s.star)))}
  else STEPS.push(...OWN);
  OWN.forEach(s=>{if(STEPS.length<3&&!STEPS.includes(s))STEPS.push(s)});
  /* a quiz left part-way comes first (newcomer walk-through, 31 Dec); the plan's step stays as another option */

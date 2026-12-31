@@ -177,26 +177,26 @@
   /* ---- nav ---- */
   function nav(cur) {
     const n = document.getElementById('nav');
-    const noCodes = S.mode === 'star', dg = noCodes && (cur === 'diag' || !diagTaken() && diagStars().length) ? '<a class="item' + (cur === 'diag' ? ' on' : '') + '" href="#diagnostic"><span class="nm">' + DIAG.name + '</span></a>' : '';   // the star pages are the students' own: like the dashboard, they show no K and S codes
+    const dg = S.mode === 'star' && (cur === 'diag' || !diagTaken() && diagStars().length) ? '<a class="item' + (cur === 'diag' ? ' on' : '') + '" href="#diagnostic"><span class="nm">' + DIAG.name + '</span></a>' : '';   // like the dashboard, no page here shows K, S or rung numbers
     const kItem = k => { const built = !!KSTARS[k.id], st = built ? starNow(k.id) : null;
-      return '<a class="item' + (k.id === cur ? ' on' : '') + '" href="#star/' + k.id + '"' + (built ? '' : ' data-uc="' + esc(k.n) + '"') + '>' + (noCodes ? '' : '<span class="id">' + k.id + '</span>') + '<span class="nm">' + esc(k.n) + '</span>' +
+      return '<a class="item' + (k.id === cur ? ' on' : '') + '" href="#star/' + k.id + '"' + (built ? '' : ' data-uc="' + esc(k.n) + '"') + '>' + '<span class="nm">' + esc(k.n) + '</span>' +
         (st && st.stage ? '<span class="mk">' + esc(stageWord(st).replace(' star', '')) + '</span>' : '') + '</a>'; };
     const k2 = SKS.filter(k => k.skill === 2 && KSTARS[k.id]);
-    const s2 = '<h2>S2 Data and graphs</h2>' + k2.map(kItem).join('') + '<div class="sub">8 Drawing graphs, step by step</div>' + LADDER.map(r => {
+    const s2 = '<h2>Data and graphs</h2>' + k2.map(kItem).join('') + '<div class="sub">Drawing graphs, step by step</div>' + LADDER.map(r => {
       const built = !!RUNGS[r.id], p = prog(r.id);
-      return '<a class="item' + (r.id === cur ? ' on' : '') + '" href="#' + r.id + '"' + (built ? '' : ' data-uc="' + esc(r.id + ' ' + r.name) + '"') + '>' +
-        '<span class="id">' + r.id + '</span><span class="nm">' + esc(r.name) + '</span>' +
+      return '<a class="item' + (r.id === cur ? ' on' : '') + '" href="#' + r.id + '"' + (built ? '' : ' data-uc="' + esc(r.name) + '"') + '>' +
+        '<span class="nm">' + esc(r.name) + '</span>' +
         (p.pass ? '<span class="pz ok" title="Passed ' + esc(fmtDay(p.pass)) + '">' + I.ok + '</span>' : '') + '</a>';   // no Mk levels: the 15 core skill stars replaced them (John, 24 Dec)
-    }).join(''), s1 = SKS.length ? '<h2>S1 Calculations</h2>' + SKS.filter(k => k.skill === 1).map(kItem).join('') : '';
+    }).join(''), s1 = SKS.length ? '<h2>Calculations</h2>' + SKS.filter(k => k.skill === 1).map(kItem).join('') : '';
     // S3 Practical skills and S4 Exam technique: their built stars, in number order
     const grp = (sk, title) => { const ks = SKS.filter(k => k.skill === sk && KSTARS[k.id]); return ks.length ? '<h2>' + title + '</h2>' + ks.map(kItem).join('') : ''; };
-    const groups = { 1: s1, 2: s2, 3: grp(3, 'S3 Practical skills'), 4: grp(4, 'S4 Exam technique') };
+    const groups = { 1: s1, 2: s2, 3: grp(3, 'Practical skills'), 4: grp(4, 'Exam technique') };
     const curSk = /^K/.test(cur) ? (SKS.find(k => k.id === cur) || {}).skill || 2 : 2;
     // the group the student is in comes first, so on a phone its strip starts with it
     const order = [curSk].concat([1, 2, 3, 4].filter(g => g !== curSk));
-    n.innerHTML = dg + order.map((g, i) => (i ? groups[g].replace('<h2>', '<h2 class="other">') : groups[g]).replace(noCodes ? /(<h2[^>]*>)S\d /g : /^$/, '$1')).join('') + (groups[3] && groups[4] ? '' : '<h2 class="other">Other skills</h2>' +
+    n.innerHTML = dg + order.map((g, i) => i ? groups[g].replace('<h2>', '<h2 class="other">') : groups[g]).join('') + (groups[3] && groups[4] ? '' : '<h2 class="other">Other skills</h2>' +
       OTHER.filter(o => o[0] === 'S3' && !groups[3] || o[0] === 'S4' && !groups[4]).map(o =>
-      '<a class="item" href="#" data-uc="' + esc(o[1]) + '"><span class="id">' + o[0] + '</span><span class="nm">' + esc(o[1]) + '</span></a>').join(''));
+      '<a class="item" href="#" data-uc="' + esc(o[1]) + '"><span class="nm">' + esc(o[1]) + '</span></a>').join(''));
   }
 
   /** on a phone the nav is a strip that scrolls sideways: bring the current item into it */
@@ -208,9 +208,8 @@
 
   function head(rung) {
     const p = prog(rung.id);
-    // one line, so the question below has the height it needs on a laptop (P15); the skill point's words are its hover name
-    return '<div class="headrow"><div class="grow"><h1 class="title"><span class="rid">' + rung.id + '</span>' + esc(rung.name) +
-      '<span class="mkp" title="' + esc(rung.point) + ' Read scales and plot points accurately">' + esc(rung.point) + '</span></h1></div>' +
+    // one line, so the question below has the height it needs on a laptop (P15); the skill point's words are its hover name, with no code (1 Jan)
+    return '<div class="headrow"><div class="grow"><h1 class="title" title="Read scales and plot points accurately">' + esc(rung.name) + '</h1></div>' +
       (p.pass ? '<span class="chip passed">' + I.ok + 'Passed ' + esc(fmtDay(p.pass)) + '</span>' : '') +
       '<div class="seg" role="tablist"><a role="tab" href="#' + rung.id + '" class="' + (S.mode === 'learn' ? 'on' : '') + '">Learn</a>' +
       '<a role="tab" href="#' + rung.id + '/test" class="' + (S.mode === 'test' ? 'on' : '') + '">Test</a></div></div>';

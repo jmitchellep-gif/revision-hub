@@ -6,11 +6,11 @@
 Project:          Cosmos (working name), repo jmitchellep-gif/revision-hub
 Type:             app: revision website for students (story on / story off), teacher view later
 Course & board:   Pearson Edexcel International GCSE Physics 4PH1 + Science Double Award 4SD0 (physics, Paper 1P). Physics-only content shown to 4PH1 only. Not AQA.
-Users & devices:  students 14-16 + teachers (staff demo Tue 5 Jan 2027) · laptops 1470x956, 1280, 1180 (~700 tall) · phones must work; 390 wide checked for question pages (guess)
+Users & devices:  students 14-16 + teachers (staff demo Mon 4 Jan 2027) · laptops 1470x956, 1280, 1180 (~700 tall) · phones must work; 390 wide checked for question pages (guess)
 Delivery:         Git repo (public, GitHub Pages) + push to main after every change. Live hub later: Google Apps Script + school Google Sheet
 Old versions:     delete dead ends (Git history keeps the source)
 Outputs:          HTML/CSS/JS mock-ups, data as CSV/JSON, plans in docs/ (no slides or worksheets)
-Limits:           lesson/slides/pages n/a · pop-ups fit ~700 tall · demo 5 Jan, bare-bones mid Jan, complete mid Feb
+Limits:           lesson/slides/pages n/a · pop-ups fit ~700 tall · demo Mon 4 Jan; no student rollout until John says it is complete
 Answers on slides: n/a
 Red/amber/green:  used for the 5-level confidence scale (red 1-2, amber 3, green 4-5), distinct shades (agreed exception, John 16 Dec)
 Theme & palette:  Cosmos night-sky galaxy; Okabe-Ito based, all colours in mockups/lightkeeper/tokens.css + palette.js (style guide section 12 box not filled in yet)

@@ -58,7 +58,7 @@ var TeacherData = (function () {
     var out = [], by = {};
     rows.forEach(function (r) {
       if (r.kind === 'Teacher exam' || !r.of) return; var k = r.kind === 'Topic review' && r.t; if (k && by[k]) { by[k].rows.push(r); return; }
-      var x = { t: r.t, n: k ? r.name || '' : name[r.star] || '', kind: WORK[r.kind] || r.kind, got: r.got, of: r.of }; if (k) { by[k] = x; x.rows = [r]; } out.push(x);
+      var x = { t: r.t, n: k ? r.name || '' : name[r.star] || '', kind: WORK[r.kind] || r.kind, got: r.got, of: r.of, own: r.auto === false }; if (k) { by[k] = x; x.rows = [r]; } out.push(x);
     });
     Object.keys(by).forEach(function (k) { var m = R.sum(by[k].rows); by[k].got = m.got; by[k].of = m.of; delete by[k].rows; });
     return out.sort(function (a, b) { return b.t - a.t; }).slice(0, 12);

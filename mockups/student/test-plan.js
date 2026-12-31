@@ -122,7 +122,7 @@ window.TestPlan = (function () {
     /* something from before, first */
     function review(l) {
       st.met = st.met.filter(function (x) { return l.indexOf(x.s) < 0; }).concat(l.map(function (s) { return { s: s, i: i }; })); var n = l.length > 1 ? l.length + ' key ideas' : S.name(l[0]);
-      return now ? K.item({ kind: 'mixed', title: 'Review ' + n, name: n, m: 5 * l.length, why: l.length > 1 ? l.map(S.name).join(', ') : '', run: { type: 'mixed', stars: l } }) : { k: 'mixed', m: 5 * l.length, name: n, ids: l };
+      return now ? K.item({ kind: 'mixed', title: 'Review ' + n, name: n, m: 5 * l.length, why: l.length > 1 ? l.map(S.name).join(', ') : '', run: { type: 'mixed', stars: l } }) : { k: 'mixed', over: 1, m: 5 * l.length, name: n, ids: l };     // a day to come: nobody knows yet what will be owed a review
     }
     var most = len < FEW || len < 50 && last ? 1 : len < 50 ? 2 : 3;
     if (tight > 1) most = Math.min(most, len < 50 || brief ? 1 : 2);
@@ -262,7 +262,7 @@ window.TestPlan = (function () {
   function words(seq, day) {
     var out = [], ex = 0; seq.forEach(function (s, i) { var n = esc(s.name || ''), c = seq[i - 1];
       if (s.k === 'rest' || s.k === 'end') return; if (s.fix) { out.push('Corrections'); return; } if (s.k === 'exam') { ex = 1; return; } if ((s.k === 'check' || s.k === 'lab') && c && s.star && c.star === s.star) { out[out.length - 1] += ', then its quiz'; return; }
-      out.push(s.k === 'learn' ? 'Learn ' + n : s.k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : s.k === 'check' || s.k === 'lab' && s.star ? 'Quiz on ' + esc(s.star ? S.name(s.star) : s.name) : s.k === 'mixed' || s.k === 'review' ? 'Review ' + n.replace(' due', '') : s.k === 'paper' ? 'Timed test, ' + n.replace(/ on .*/, '') : s.k === 'fix' ? n : s.k === 'diagnostic' ? day ? 'Rest of the diagnostic test' : 'Diagnostic test' : n); });
+      out.push(s.k === 'learn' ? 'Learn ' + n : s.k === 'improve' ? 'Improve ' + n.charAt(0).toLowerCase() + n.slice(1) : s.k === 'check' || s.k === 'lab' && s.star ? 'Quiz on ' + esc(s.star ? S.name(s.star) : s.name) : s.over ? 'Go over ' + n + ' again' : s.k === 'mixed' || s.k === 'review' ? 'Review ' + n.replace(' due', '') : s.k === 'paper' ? 'Timed test, ' + n.replace(/ on .*/, '') : s.k === 'fix' ? n : s.k === 'diagnostic' ? day ? 'Rest of the diagnostic test' : 'Diagnostic test' : n); });
     if (ex) out.push('Exam questions'); return out.map(function (x) { return '<i>' + x + '</i>'; }).join('');
   }
   function ready() { var b = $('.tpop [data-test=save]'); b.disabled = !goodDate(); var e = $('.tpop .err'); if (e) e.textContent = ed.date > '1900' && !goodDate() ? 'Choose a date after today' : ''; }

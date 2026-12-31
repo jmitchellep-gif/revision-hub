@@ -12,7 +12,7 @@ The split between sections 1, 2 and 3 is Claude's suggestion.
 
 ---
 
-## 1. Open: needed for the staff demo (Tue 5 Jan 2027)
+## 1. Open: needed for the staff demo (Mon 4 Jan 2027)
 
 | Strand | Question | Recommendation | Now |
 | --- | --- | --- | --- |
@@ -368,6 +368,9 @@ Nothing here has been changed. Each stays as it is until John says so.
 | Galaxy Map, finishing (ours, 25 Dec; easy to undo) | Choosing a core skill group zooms into the core and names each of its stars. Keyboard: Tab reaches the names (14 stops, not 96), arrows move between names of the same kind, Enter opens, Esc steps back one level. Story on, before the shutters open, the picture is a colourless chart (as agreed in the Map plan); the marks keep their colours because they carry meaning. |
 | Galaxy Map, John's 25 Dec feedback (ours where his words left it open; easy to undo) | Pointing at a star in the whole course names it in its topic's label (in place of the count); a long name moves the label a little, gets a little smaller or takes two lines, whichever covers least. Core stars show "group · star" in the Core skills label. In an opened topic its key ideas are already named beside their points, so the label stays as it is, and faded stars of other topics are not named. Clicking empty Map space in any opened view (topic, key idea, core group, review) goes to the whole course; a drag does not count. The opened arm runs down the page. Painting slightly brighter: filter saturate .34, brightness .74, dim .14 (was .3, .62, .22). |
 | Using the website without signing in | Not possible, other than the demo (John, 28 Dec). **Ours:** the front page says "This is a demo. Students sign in through the school page, where their work is saved."; the menu says Demo by a made-up student's name (in More on a phone), never for anyone signed in |
+| 1 Jan 2027 | After the outside audit (John). **Class trial:** after the demo, in January, not before. **Rounding:** follow Pearson's mark scheme: an answer rounded to 2 significant figures scores wherever the scheme accepts it, and is refused only where the scheme says not to. **Story:** on from the start. **3 out of 3 on a diagnostic test:** stays Strong; how to make a lucky guess less likely is still being discussed, so nothing is built |
+| 1 Jan 2027 | Rounding rule for our own questions, which have no scheme. **Ours, not built yet (after the demo):** a correct answer rounded to 2 significant figures scores when the calculation multiplies or divides, as Pearson's schemes usually do ("any answer that rounds to 4.8", 4400 for 4383, 370 for 371.4). It is refused where the question sets the rounding, in a "show that" (one more figure than the value given), and where the answer comes only from adding or taking away exact numbers. Refused for rounding alone, it says so. About 115 of the 662 number questions change |
+| 1 Jan 2027 | Small fixes from the audit. **Ours:** Ella opens in Double Award, and moving to another made-up student brings that student's own course; "to review" is only for ideas owed a review, and a set with any others in it says "Go over again"; no K, S or rung numbers on the core skills pages; the teacher view says "marked by student" beside latest work the student marked; efficiency is "never more than 100%", because a heater can reach it |
 
 ## 7. Dropped or replaced: don't bring these back
 

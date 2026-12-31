@@ -16,7 +16,7 @@ S.append(dict(star='S30',definitions=[
 S.append(dict(star='S31',definitions=[
  d('efficiency','Efficiency','What is efficiency?','The proportion of the total energy supplied that is *transferred usefully*.||an efficiency of 15% means that 15% of the total energy is transferred usefully, and 85% is wasted','“15% of the energy is lost”')],
  formulas=[f('efficiency = (useful ÷ total) × 100%','')],
- notes=[n('4.4','Useful and total both mean energy output, in joules. Every machine transfers some energy to stores where it isn’t useful, often the thermal store of the surroundings. So its efficiency is always <b>less than 100%</b>. Energy is conserved, so the total energy is the useful energy added to the wasted energy.'),
+ notes=[n('4.4','Useful and total both mean energy output, in joules. Almost every machine transfers some energy to stores where it isn’t useful, often the thermal store of the surroundings. So its efficiency is <b>less than 100%</b>. A heater can reach 100%, because heating is its useful output. Energy is conserved, so the total energy is the useful energy added to the wasted energy.'),
  n('4.5','In a <b>Sankey diagram</b>, the width of each arrow shows the amount of energy. The useful energy goes straight on and the wasted energy turns away. The widths of the outputs add up to the width of the input.')],
  diagrams=[dia(2,'sankey','A motor that is supplied with 400 J')],
  example=dict(spec=['4.4'],ask='A motor is supplied with 400 J. It transfers 100 J usefully. Calculate its efficiency and the energy wasted.',lines=[['efficiency','(useful ÷ total) × 100%'],['','(100 ÷ 400) × 100%'],['','<b>25%</b>'],['wasted','400 − 100'],['','<b>300 J</b>']],end=''),

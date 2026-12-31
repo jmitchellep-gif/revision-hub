@@ -1,4 +1,4 @@
-# Demo path (staff demo, Tue 5 Jan 2027)
+# Demo path (staff demo, Mon 4 Jan 2027)
 
 Strand 1, version 4, Fri 25 Dec 2026 (late; version 3 earlier that day). Priya is now Chloe, the same made-up student as on the dashboard. **Draft for John's OK.** Rehearsed end to end on Fri 25 Dec at commit 3dab2e6: every step below opened and worked; what is still unfinished is listed in section 5. What a staff member sees, in order, and which made-up student shows each part. The "Today" column is what the site does now; each gap names the strand-1 task that fixes it.
 

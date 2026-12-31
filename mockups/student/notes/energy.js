@@ -84,7 +84,7 @@
     "spec": [
      "4.4"
     ],
-    "html": "Useful and total both mean energy output, in joules. Every machine transfers some energy to stores where it isn’t useful, often the thermal store of the surroundings. So its efficiency is always <b>less than 100%</b>. Energy is conserved, so the total energy is the useful energy added to the wasted energy."
+    "html": "Useful and total both mean energy output, in joules. Almost every machine transfers some energy to stores where it isn’t useful, often the thermal store of the surroundings. So its efficiency is <b>less than 100%</b>. A heater can reach 100%, because heating is its useful output. Energy is conserved, so the total energy is the useful energy added to the wasted energy."
    },
    {
     "spec": [

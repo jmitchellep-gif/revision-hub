@@ -33,7 +33,7 @@ const STUDENTS={
   blurb:"Four topics fully lit, one star fading. Rocket over half built. Still on Earth.",
   /* the same stars as Chloe on the student dashboard (mockups/student/demo.js), so the Story switch shows one student */
   stars:["2233222322223F22","322232223222","2223222232","22100000","0000000000","00000000","33323332","000000000"],parts:["1","2","3","4","5","6","7","9","11"],days:[60,80],rated:true,mk:[2,0,1,0]},
- evidence:{name:"Ella",cls:"10B",target:5,label:"Just started",when:"First week",
+ evidence:{name:"Ella",route:"4SD0",cls:"10B",target:5,label:"Just started",when:"First week",
   blurb:"First stars started in Forces and Electricity. Rocket just begun. On Earth.",
   /* the same stars as Ella on the student dashboard */
   stars:["2110000000000000","100000000000","0000000000","00000000","0000000000","00000000","00000000","000000000"],parts:["1","2"],days:[0,0],rated:false,mk:[0,0,0,0]},
@@ -62,7 +62,7 @@ let ID=get("lk-student");
 function wipe(){try{Object.keys(localStorage).filter(k=>k.indexOf("lk-")===0).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 /* the student view (mockups/student) opens these pages for its own student, marked by who: their extra time comes with them */
 function choose(id){const s=STUDENTS[id],was=getJ("lk-profile",{}),papers=getJ("lk-papers",null);if(!s)return;wipe();if(papers)set("lk-papers",JSON.stringify(papers));set("lk-student",id);set("lk-student-mod","{}");set("lk-game","on");
- set("lk-profile",JSON.stringify({name:s.name,cls:s.cls,board:"edexcel",target:s.target,extra:!!(was.who&&was.extra),...(was.who?{who:was.who,extraPct:was.extraPct}:{})}));set("lk-route","4PH1")}
+ set("lk-profile",JSON.stringify({name:s.name,cls:s.cls,board:"edexcel",target:s.target,extra:!!(was.who&&was.extra),...(was.who?{who:was.who,extraPct:was.extraPct}:{})}));set("lk-route",s.route||"4PH1")}
 if(qs&&(STUDENTS[qs]||qs==="none")){if(qs==="none"){wipe()}else if(qs!==ID)choose(qs);ID=get("lk-student");
  /* from the student dashboard: keep its course (4PH1/4SD0) and which student it was (as=), also when the same student comes back */
  if(qs!=="none"){const cm=Q.match(/[?&]course=(4PH1|4SD0)/),am=Q.match(/[?&]as=(\w+)/);if(cm)set("lk-route",cm[1]);if(am)set("lk-as",am[1])}   // the same student again keeps their work (links from the student site carry student= every time)
@@ -90,7 +90,7 @@ const saveMod=()=>set("lk-student-mod",JSON.stringify(MOD));
 const moment=(Q.match(/[?&]moment=(\w+)/)||[])[1]||null;
 
 /* ---- star stages for this student (+ anything changed by a moment) ---- */
-/* choosing a student sets route 4PH1: show all 81 stars even if this browser was on Double Award before */
+/* choosing a student sets their own course (Ella takes Double Award, the rest all 81 stars), whatever this browser was on before */
 if(window.LK_STARS_ALL&&window.LK_ROUTE!==(get("lk-route")||"4PH1")&&!/[?&]route=/.test(Q)){window.LK_ROUTE=get("lk-route")||"4PH1";window.LK_STARS=window.LK_ROUTE_STARS?window.LK_ROUTE_STARS(window.LK_ROUTE):window.LK_STARS_ALL.filter(s=>!s.route||s.route===window.LK_ROUTE);if(window.LK&&LK.pointsAll)LK.points=window.LK_ROUTE==="4SD0"?LK.pointsAll.filter(p=>!p.route):LK.pointsAll}
 const STARS=window.LK_STARS||null;
 /* each star's place in its topic's string, counted over every star (LK_STARS_ALL), so the strings work on both routes; HID = positions this route doesn't show */
