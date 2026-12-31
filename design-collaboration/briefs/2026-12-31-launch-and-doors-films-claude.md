@@ -152,7 +152,7 @@ John named this film but hasn't described it. **This is Claude's reading of what
 | --- | --- |
 | The rocket's shape | [The approved ship and booster](2026-12-25-ship-model-corrected-claude/): `starship-ship.glb`, `starship-booster.glb` and four sheets of views. Smooth steel, nothing added outside. 33 engines on the booster, 9 on the ship. The ship's window stays shut |
 | The drive | [Your drive, approved by John on 31 Dec](2026-12-31-relativistic-drive-rethink-chatgpt/), inside the ship above the engines |
-| The pad and tower | [The launch site](../../mockups/lightkeeper/img/ground/laptop.webp) on the students' Home before launch: a low ring of lights on still water, just after sunset. The tower is an open metal lattice with the sky visible through it, and two catching arms |
+| The pad and tower | [The launch site](../../mockups/lightkeeper/img/ground/laptop.webp) on the students' Home before launch: a low ring of lights on still water, a starry sky and a low glow along the horizon. The tower is an open metal lattice with the sky visible through it, and two catching arms |
 | The student's galaxy | [The painting](../../mockups/lightkeeper/img/plate-lit-4k.jpg). Colourless in film 1, full colour in film 2 |
 
 - **The exhaust changes with height.** Near the ground it is bright and narrow, with Mach diamonds (John, 30 Dec). It spreads as the air thins. In space it is wide and faint, with no diamonds.
