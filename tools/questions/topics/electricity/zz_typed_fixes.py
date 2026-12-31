@@ -21,3 +21,8 @@ tfix("S71-02", accept=["they repel and move in opposite directions", "repel and 
                        "they repel and move apart"])
 tfix("S72-11", accept=["petrol fumes", "kerosene fumes", "flammable vapour", "flammable vapor", "flammable fumes", "the flammable vapour",
                        "fuel vapour in the air"])
+
+# Gemini check 31 Dec: answers about the current, not the resistance, were marked right
+tfix("S16-18", accept=["stays the same and never changes", "the resistance stays the same", "the resistance is constant"],
+     reject=["the current doesnt change", "the current remains constant", "current is unchanged", "the current is constant", "current stays the same", "the current stays the same", "the current does not change"],
+     wrong=["the current doesnt change", "the current remains constant", "current is unchanged", "the current is constant"])

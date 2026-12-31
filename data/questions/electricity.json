@@ -10239,7 +10239,8 @@
     "it doesnt vary",
     "it never changes",
     "the resistance does not change with voltage",
-    "does not change with voltage"
+    "does not change with voltage",
+    "stays the same and never changes"
    ],
    "reject": [
     "increases",
@@ -10267,7 +10268,11 @@
     "current stays the same",
     "the current is constant",
     "current is constant",
-    "current stays constant"
+    "current stays constant",
+    "the current doesnt change",
+    "the current remains constant",
+    "current is unchanged",
+    "the current does not change"
    ],
    "tests": {
     "right": [
@@ -10306,7 +10311,9 @@
      "it never changes",
      "the resistance does not change with voltage",
      "does not change with voltage",
-     "it does not change with voltage"
+     "it does not change with voltage",
+     "stays the same and never changes",
+     "the resistance stays the same"
     ],
     "wrong": [
      "increases",
@@ -10334,7 +10341,15 @@
      "steady increase",
      "the current is constant",
      "current is constant",
-     "current stays constant"
+     "current stays constant",
+     "the current doesnt change",
+     "the current remains constant",
+     "current is unchanged",
+     "the current doesnt change",
+     "the current remains constant",
+     "current is unchanged",
+     "current stays the same",
+     "the current does not change"
     ]
    },
    "feedback": "A straight line through the origin means V ÷ I is the same at every non-zero voltage: the resistance is constant.",
