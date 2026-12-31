@@ -51,6 +51,8 @@ window.About = (function () {
   }
 
   /* ---- using Cosmos ---- */
+  /** Does the Sheet keep how much they work? (John, 31 Dec) Not with a script too old for it. */
+  function timed() { return !!window.COSMOS_HUB && !!(COSMOS_HUB.json('meta', { student: {} }).student || {}).use; }
   /** Written exam answers are kept (John, 26 Dec) once the school's Google script can keep them; until then a signed-in student isn't told they are. */
   function keeps() { var h = window.COSMOS_HUB; return !h || h.read().student.answers === true; }
   function using() {
@@ -61,7 +63,7 @@ window.About = (function () {
       ['Review', R.quick + ' questions, after a day, then after longer gaps.']];
     var go = COSMOS_PLACES.map(function (p) { var t = p.go ? 'a' : 'button'; return '<li><' + t + (p.go ? ' href="' + p.go + '"' : ' data-act="' + p.act + '"') + '><b>' + p.name + '</b><span>' + p.what + '</span>' + I('go') + '</' + t + '></li>'; });
     return '<div class="h-two a-two"><section class="h-card"><h2>How it fits together</h2><p>Your course is ' + LK_STARS.length + ' key ideas and ' + LK_SKILL_STARS.length + ' core skills. Answering questions on one makes it stronger.</p>' +
-      '<ol class="a-st">' + steps.map(function (s) { return '<li><b>' + s[0] + '</b><span>' + s[1] + '</span></li>'; }).join('') + '</ol><h3>What your teacher can see</h3><p>Your marks, confidence, target grade, school exams, latest work, any feedback you send, and the reasons you lost marks, including the ones you choose. They can open your website, but it doesn’t show your individual answers.</p><p class="a-kp">The options you choose' + (keeps() ? ', numbers you type and exam answers you write' : ' and numbers you type') + ' are saved in the school’s Google Sheet. Staff who can open it can read them.' + (keeps() ? ' Written answers are kept so you can compare them when you try again.' : '') + '</p></section>' +
+      '<ol class="a-st">' + steps.map(function (s) { return '<li><b>' + s[0] + '</b><span>' + s[1] + '</span></li>'; }).join('') + '</ol><h3>What your teacher can see</h3><p>Your marks, confidence, target grade, school exams, latest work, any feedback you send, and the reasons you lost marks, including the ones you choose. They can open your website, but it doesn’t show your individual answers.</p>' + (timed() ? '<p>The website also records how long you work, the days you visit and which activities you do. Your teachers can see this.</p>' : '') + '<p class="a-kp">The options you choose' + (keeps() ? ', numbers you type and exam answers you write' : ' and numbers you type') + ' are saved in the school’s Google Sheet. Staff who can open it can read them.' + (keeps() ? ' Written answers are kept so you can compare them when you try again.' : '') + '</p></section>' +
       '<section class="h-card"><h2>Where everything is</h2><ul class="a-go">' + go.join('') + '</ul></section></div>';
   }
 
