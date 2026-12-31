@@ -81,7 +81,7 @@ window.figSmokeAlarm = function(r){ const k = Math.min(r.w/380, r.h/216, 1.5), o
   for(const [x, y] of [[176, 70], [198, 90], [196, 107], [170, 124]]) fArrow(82, 97, x, y, rgba(C.alpha, .85), {lw:2, h:7});
   [[128, 74, 0], [150, 97, 1], [214, 74, 0], [216, 118, 1], [142, 121, 1], [182, 80, 0], [232, 96, 0], [186, 120, 1]].forEach(([x, y, p]) => fIon(x, y, p, 6.5));
   ctx.strokeStyle = '#9aa6ad'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px1, T + 4); ctx.lineTo(300, T + 4); ctx.lineTo(300, 64); ctx.moveTo(300, 116); ctx.lineTo(300, Q + 5); ctx.lineTo(px1, Q + 5); ctx.stroke(); dot(300, 90, 26, '#f6f2e2', '#3a3a3a', 2); txt('A', 300, 91, {size:24, w:800, color:'#333', align:'center'});
-  fLead('Alpha source', 64, 108, 64, 188, 'center'); fLead('Metal plates', 170, 141, 170, 188, 'center'); ctx.restore(); };
+  fLead('Alpha source', 64, 108, 64, 188, 'center'); fLead('Metal plates', 190, 141, 190, 188, 'center'); ctx.restore(); };
 const L = [['Alpha source', 84, 202, '', 64, 108], ['A', 300, 91, '', null, 0, '#333'], ['Metal plates', 252, 202, '', 194, 141]];
 Object.defineProperties(LDGU, {smoke:{configurable:true, get(){ return cardArt('smokeC', r => window.figSmokeAlarm(r), 380, 216, L); }}, smokeL:{configurable:true, get(){ return cardArt('smokeCL', r => window.figSmokeAlarm(r), 380, 216, L, 1.04); }}});
 })();
