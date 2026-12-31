@@ -130,6 +130,7 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  /* rocket pad scene (rocket.html): flat, side-on, pre-dawn */
  --sc-sky1:#050a1c; --sc-sky2:#101d42; --sc-sky3:#2b3560; --sc-dawn:#c98a6a;
  --sc-star:#e8eeff; --sc-mauve:#5d4f70; --sc-land:#06080f; --sc-steel:#0b0f1c; --sc-edge:#26304d; --sc-lamp:#ffd98a;
+ --sc-steel-hi:#a9b0c2; --sc-steel-mid:#566078; --sc-steel-lo:#262d40; --sc-pad-hi:#3a3340; --sc-pad:#171a26;   /* the lit tower and mount, and the concrete pad (John's pad photo, 31 Dec) */
 }
 :root{
  /* quote cards (quote-cards.html): foil sheen and the quote panel */
