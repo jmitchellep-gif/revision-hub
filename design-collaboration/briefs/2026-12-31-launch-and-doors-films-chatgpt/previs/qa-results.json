@@ -1,0 +1,64 @@
+{
+  "films": {
+    "cosmos-1A-grey-previs": {
+      "seconds": 80.0,
+      "frames": 1920,
+      "fps": "24/1",
+      "resolution": "960x540",
+      "codec": "h264",
+      "bytes": 2103042,
+      "audio_streams": 0,
+      "sha256": "ee1fc66cf704009b22a1134542872b46b7d7024f70f219c684c2215ebea57286"
+    },
+    "cosmos-1B-grey-previs": {
+      "seconds": 32.0,
+      "frames": 768,
+      "fps": "24/1",
+      "resolution": "960x540",
+      "codec": "h264",
+      "bytes": 2615262,
+      "audio_streams": 0,
+      "sha256": "9a301f43ce47f637a1f3bb7b2361469bd476d029a34aa3888e2d258abe803dbf"
+    },
+    "cosmos-2-open-grey-previs": {
+      "seconds": 13.0,
+      "frames": 312,
+      "fps": "24/1",
+      "resolution": "960x540",
+      "codec": "h264",
+      "bytes": 515144,
+      "audio_streams": 0,
+      "sha256": "23b9dc980f6b323b8ce43ca9636b64c924742d25bff5be7e8113960e2d149c5b"
+    },
+    "cosmos-2-close-grey-previs": {
+      "seconds": 8.0,
+      "frames": 192,
+      "fps": "24/1",
+      "resolution": "960x540",
+      "codec": "h264",
+      "bytes": 408549,
+      "audio_streams": 0,
+      "sha256": "39f76bd545ab8332a5f001ff233e1edc95a23b2c92133988db320b0a70cf75cc"
+    }
+  },
+  "bookends": {
+    "cosmos-1A-grey-previs -> cosmos-1B-grey-previs": {
+      "source_exact": true,
+      "decoded_mean_abs_channel_error": 0.09184413580246914,
+      "decoded_max_channel_error": 44,
+      "decoded_exact": false
+    },
+    "cosmos-2-open-grey-previs -> cosmos-2-close-grey-previs": {
+      "source_exact": true,
+      "decoded_mean_abs_channel_error": 1.9254128086419753,
+      "decoded_max_channel_error": 40,
+      "decoded_exact": false
+    },
+    "cosmos-2-close-grey-previs -> cosmos-2-open-grey-previs": {
+      "source_exact": true,
+      "decoded_mean_abs_channel_error": 1.3062692901234567,
+      "decoded_max_channel_error": 33,
+      "decoded_exact": false
+    }
+  }
+}
