@@ -43,7 +43,8 @@
     see: id => { const r = rec(); if (!r.seen[id]) { r.seen[id] = today(); put(r); } },
     /* the first moment reached but not yet seen, in story order (Home plays it on arrival) */
     /* the first five always come in this order, so one of them is passed by once a later one is seen (launching sees the rocket built) */
-    next: () => { const r = rec(), last = Math.max(-1, ...M.slice(0, 5).map((m, i) => r.seen[m.id] ? i : -1));
+    next: () => { if (window.COSMOS_HUB && COSMOS_HUB.looking()) return null;      /* a teacher looking at a student's website */
+      const r = rec(), last = Math.max(-1, ...M.slice(0, 5).map((m, i) => r.seen[m.id] ? i : -1));
       return M.find((m, i) => !r.seen[m.id] && !(i < 5 && i < last) && reached(m.id) && m.id !== 'launch' && m.id !== 'doors') || null; },
     quote,
     card

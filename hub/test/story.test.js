@@ -53,5 +53,8 @@ const { chromium } = require('playwright'), assert = require('assert'), { outer,
   /* a script from before the Planner tab, or the school's until story mode is turned on */
   await ev(() => { const m = JSON.parse(sessionStorage.getItem('hub:meta')); m.keeps = false; sessionStorage.setItem('hub:meta', JSON.stringify(m)); }); await outer(p).evaluate(() => { location.reload(); }); await W(2500); await visit(p, L + 'home-7.html'); await until(/dashboard\.html/, 'no keeps'); assert.equal(await outer(p).locator('[data-do=story]').count(), 0);
   await ev(() => { const m = JSON.parse(sessionStorage.getItem('hub:meta')); m.keeps = true; m.origin = 'https://school.example'; sessionStorage.setItem('hub:meta', JSON.stringify(m)); }); await outer(p).evaluate(() => { location.reload(); }); await W(2500); await visit(p, L + 'home-7.html'); await until(/dashboard\.html/, 'school'); assert.equal(await outer(p).locator('[data-do=story]').count(), 0); ok('at the school, and with an older script, nothing changes: the dashboard, with no switch');
+  /* a teacher opens a student's website: straight to Home, with nothing of the student's own story played */
+  await p.goto(S + 'hub/demo.html?reset=1'); await W(2000); const gone = []; p.on('framenavigated', x => gone.push(x.url())); await p.locator('text=/Kavya/').first().click(); await W(1000); await p.locator('.me >> text=Open their website').click(); await W(5000);
+  assert.ok(gone.some(u => /home-7\.html/.test(u)) && !gone.some(u => /moment\.html|watch=1/.test(u)), gone.join(' ')); ok('a teacher goes straight to the student\'s Home, with no opening or moments');
   assert.deepEqual(errs, []); ok('no errors on any page'); await b.close();
 })().catch(e => { console.error(e); process.exit(1); });

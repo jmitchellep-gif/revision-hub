@@ -119,8 +119,8 @@
   };
 
   if (page !== 'home-7.html' || !H.top && !window.parent.COSMOS_FRAME) return;
-  if (!F.momentopening) { location.replace('moment.html?m=opening'); return; }      // the first visit
+  if (!F.momentopening && !H.looking()) { location.replace('moment.html?m=opening'); return; }      // the first visit. Not for a teacher who has opened a student's website
   /* on board after the launch. The shutters open the first time a topic is finished after that */
-  if (F.launched && full && !F.doors && F.momentopening) { location.replace('moment.html?m=shutters'); return; }
+  if (F.launched && full && !F.doors && F.momentopening && !H.looking()) { location.replace('moment.html?m=shutters'); return; }
   if (F.launched && !/[?&](launched|scene)=/.test(location.search)) history.replaceState(null, '', location.pathname + (location.search ? location.search + '&' : '?') + 'launched=1' + (drive ? '&drive=' + drive : '') + location.hash);
 })();

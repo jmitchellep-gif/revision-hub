@@ -47,7 +47,7 @@ var TEST_DOMAIN = '@example.test';
 
 /** The number of this update. A page left open compares its own with hub/version.json on the website, which holds the number of the update that is live, and offers a reload when it is behind.
     Add 1 here for each new update. Change hub/version.json to match only once that update is live. */
-var VERSION = 14;
+var VERSION = 15;
 
 function doGet(e) {
   if (timing_(e)) return HtmlService.createHtmlOutputFromFile('TimingPage').setTitle('30 at once');     // Timing.js: does nothing except for the Sheet's owner

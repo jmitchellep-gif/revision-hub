@@ -281,6 +281,8 @@
     if (!m.student.readOnly) { put({ id: uid(), t: Date.now() + (m.skew || 0), type: 'profile', story: !!on }); show(); top_.postMessage({ cosmos: 1, type: 'queued' }, location.origin); }
     location.href = on ? HERE + 'home-7.html' : HOME;
   }
+  /** Is this a teacher who has opened a student's website? The opening and the big moments are the student's own, so they don't play. Told by the script from update 15 on (Index.html). */
+  function looking() { return !!(meta() || {}).look; }
   /** Things that happen once: the launch, the shutters, a tool used, a moment seen. Kept with the story off too, so nothing has to be done twice. Each is a part of its own in the Planner tab (story and its name), so two laptops never undo each other's. */
   function facts() { return raw.json('hub:lk-story', {}); }
   function note(name) { var f = facts(), p = {}; if (!(meta() || {}).keeps || f[name] || !/^[a-z]{1,15}$/.test(name)) return; f[name] = p['story' + name] = Date.now() + (meta().skew || 0); raw.set('hub:lk-story', JSON.stringify(f)); keepPlan(p); }
@@ -455,7 +457,7 @@
     var times = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { r[txt(k)] = Number(o[k]) || 0; }); return r; };
     var off = d.off && typeof d.off === 'object' ? {} : null;      // papers set aside as not finished. None from a script too old to keep them
     if (off) Object.keys(d.off).forEach(function (s) { if (/^pp-[a-z0-9]+$/.test(s) && d.off[s]) off[s] = { t: Number(d.off[s].t) || 0, off: d.off[s].off === true }; });
-    return { now: Number(d.now), off: off, aside: rows(d.aside), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), core: rows(d.core), exams: rows(d.exams), tests: tests(d.tests), kept: d.kept ? parse(String(d.kept.s).replace(/[<>]/g, ''), {}) : null,
+    return { now: Number(d.now), teacher: d.teacher === true, off: off, aside: rows(d.aside), ratings: rate, rated: times(d.rated), set: times(d.set), results: rows(d.results), skills: rows(d.skills), core: rows(d.core), exams: rows(d.exams), tests: tests(d.tests), kept: d.kept ? parse(String(d.kept.s).replace(/[<>]/g, ''), {}) : null,
       learned: (Array.isArray(d.learned) ? d.learned : []).map(function (x) { return { id: txt(x.id), star: starNow(txt(x.star)), t: Number(x.t) }; }).filter(function (x) { return /^[SK]\d+$/.test(x.star) && x.t > 0; }),
       lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), by: x.by === 'site' ? 'site' : 'student', fix: txt(x.fix), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
       flags: Array.isArray(d.flags) ? d.flags.map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), by: x.by === 'site' ? 'site' : 'student', t: Number(x.t) || 0, got: x.got == null ? null : Number(x.got), of: x.of == null ? null : Number(x.of), done: Number(x.done) || null, at: Number(x.at) || 0 }; }).filter(function (x) { return x.part; }) : null,
@@ -471,7 +473,7 @@
     gone.forEach(raw.del);
     if (other) del0.call(LS, 'physlabs.shared.who');           // the initials the last student typed into a lab
     var skew = d.now > 0 ? d.now - Date.now() : 0;             // a laptop whose clock is wrong still saves the right time
-    raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin, skew: Math.abs(skew) > 120000 ? skew : 0, keeps: !!d.kept, aside: !!d.off, flags: !!d.flags }));
+    raw.set('hub:meta', JSON.stringify({ student: d.student, exams: d.exams, origin: origin, skew: Math.abs(skew) > 120000 ? skew : 0, keeps: !!d.kept, aside: !!d.off, flags: !!d.flags, look: d.teacher }));
     list('queue').forEach(function (e) { e.tab = tab(); keep('queue', e); });      // left by a tab that closed: this one sends it now (twice does no harm)
     list('refused').forEach(function (e) { e.tab = tab(); if (keep('queue', e)) drop('refused', e.id); });
     // the planner and half-finished quizzes: whatever is newer than this tab last had, for hub.js to put in place
@@ -668,7 +670,7 @@
     return { WHO: who, ORDER: [], build: function () { return null; } };
   } });
 
-  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, answers: answers, answered: answered, did: did, acted: acted, watched: watched, clock: clock, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, canAdd: canAdd, canStory: canStory, storyOn: storyOn, setStory: setStory, facts: facts, note: note, json: function (k, d) { return raw.json('hub:' + k, d); }, top: window === top_, home: FRAME, warm: warm, readOnly: !!(meta() && meta().student.readOnly), status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
+  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, answers: answers, answered: answered, did: did, acted: acted, watched: watched, clock: clock, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, canAdd: canAdd, canStory: canStory, storyOn: storyOn, setStory: setStory, facts: facts, looking: looking, note: note, json: function (k, d) { return raw.json('hub:' + k, d); }, top: window === top_, home: FRAME, warm: warm, readOnly: !!(meta() && meta().student.readOnly), status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
   if (STORY.test(location.pathname)) document.write((window.LK_STARS_ALL ? '' : '<script src="' + HERE + 'stars.js"><\/script>') + '<script src="' + HERE + 'skill-stars.js"><\/script><script src="' + HERE + 'rocket-parts.js"><\/script>');
   if (!JOINED) document.write('<script src="' + HERE + 'star-rules.js"><\/script><script>COSMOS_HUB.boot()<\/script>');
 })();

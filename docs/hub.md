@@ -252,6 +252,8 @@ The story pages (Home, rocket, launch, moments, map, star chart, Collection) run
 - Drives after the launch follow the draft rules in `docs/rocket-plan.md`.
 - Test: `node hub/test/story.test.js`.
 
+**A teacher opening a student's website** (31 Dec) goes straight to that student's Home: the opening and the big moments don't play (`COSMOS_HUB.looking()`, from `teacher` in what `Index.html` sends). True on the try-it page now; at the school from update 15, and it matters there only once `STORY_LIVE` is on.
+
 ## Bringing back missed questions
 
 A result may carry `asked`: a list of `[question id, 1 or 0 for right]`, with `#n` after the id for the version of the numbers used (`S1-03#2`). It goes in Details and comes back in `lk-<topic>-results` when the student signs in, so the question bank can offer the same question with new numbers. Exam questions already save their own id and mark. The answer itself may follow (**Answers**, above).
