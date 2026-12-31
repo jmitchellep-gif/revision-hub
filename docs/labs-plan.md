@@ -144,7 +144,7 @@ John said yes on 24 Dec. `sims/radioactivity-lab.html` is now the same as the pr
 
 ## Placeholder pictures tag (John, 25 Dec 2026)
 
-- Every lab except Radioactivity shows a dashed "Placeholder pictures" tag in the top bar, off the picture and the controls (`sims/core/placeholder.js`). It hides on a phone while a question is open. When a lab's final pictures are in, take that script line out of its page.
+- Every lab except Radioactivity shows a small "Still under construction" note in the top bar (John, 31 Dec; it was a dashed "Placeholder pictures" tag), off the picture and the controls (`sims/core/placeholder.js`). It hides on a phone while a question is open. When a lab's final pictures are in, take that script line out of its page.
 - The code-drawn pictures stay as they are: nearly all show the physics or are read, moved or measured. What is only scenery (hills, the lab wall and bench) is already plain, and is on the picture brief for ChatGPT.
 
 ## Key terms after an answer (25 Dec 2026)

@@ -41,7 +41,7 @@ John, 26 Dec: put in placeholder pictures where final art is missing, "very obvi
 | `img/moments/first-star.jpg`, `core.jpg`, `all-lit.jpg`, `all-main.jpg` | Big moments (`moment.html?m=...`), and the all-main card | ChatGPT's moment scenes (the real galaxy photos they used are kept for other pages) |
 | `img/artefacts/hammer-feather.png`, `galileo-telescope.png`, `depth-gauge.png`, `silicon-sphere.png` | Artefact close-up and plinths | ChatGPT's corrected artefacts (set 3), and the new silicon sphere |
 
-Left as they are on purpose: the labs (a "Placeholder pictures" tag in the top bar, `sims/core/placeholder.js`, labs thread, 26 Dec), the Radioactivity Lab, real photos, finished ChatGPT art, exam pictures, Earth at night on the story Home (`home/earth-night-v1.jpg`), and rocketry card 4 (needs a real photo or John's choice; rewards thread).
+Left as they are on purpose: the labs (a "Still under construction" note in the top bar, `sims/core/placeholder.js`, labs thread, 26 Dec), the Radioactivity Lab, real photos, finished ChatGPT art, exam pictures, Earth at night on the story Home (`home/earth-night-v1.jpg`), and rocketry card 4 (needs a real photo or John's choice; rewards thread).
 
 ## Book extracts still to paste in
 
