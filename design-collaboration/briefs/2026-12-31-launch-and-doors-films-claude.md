@@ -19,8 +19,8 @@ John, 31 Dec:
 | Step | What to send | When (Kuala Lumpur) |
 | --- | --- | --- |
 | **1. Plan and storyboard** | How you would make it: which tools you have for films this long, what they can't do, and how long the final render will take. One simple picture per shot, for both films, with timings | Fri 1 Jan, midday |
-| **2. The rough version** (a "previs", or animatic) | **Both films at full length, moving,** with plain grey shapes, no textures and simple light. Real timing, camera moves, split screen, paths and pauses. Small and quick: 960 x 540 is plenty | Fri 1 Jan, evening. **Then stop. John watches it and sends corrections** |
-| **3. One finished shot** | 5 to 10 seconds at final quality, so John can judge the look. Hot staging or lift-off would tell us most. Send the corrected rough version with it | Sat 2 Jan, midday. **Then stop for John's yes** |
+| **2. The previs** (previsualisation: a rough 3D version that sets the camera moves and timing) | **Both films at full length, moving,** with plain grey shapes, no textures and simple light. Real timing, camera moves, split screen, paths and pauses. Small and quick: 960 x 540 is plenty | Fri 1 Jan, evening. **Then stop. John watches it and sends corrections** |
+| **3. One finished shot** | 5 to 10 seconds at final quality, so John can judge the look. Hot staging or lift-off would tell us most. Send the corrected previs with it | Sat 2 Jan, midday. **Then stop for John's yes** |
 | **4. The finished films** | Both films, in the files listed at the end | Sun 3 Jan, midday. Claude builds them in and tests them on a laptop and a phone |
 
 You don't need to wait for John between steps 1 and 2, unless you have a question that would change the film.
@@ -207,7 +207,7 @@ Stages part roughly 65 to 70 km up. The orbit is about 275 km up: close to Earth
 
 John: "we don't need to kind of overdo it. This shouldn't be boring. It should only be the interesting elements."
 
-**You design how they look and where they sit. The site adds the words,** so they stay sharp and readable on a phone. Please leave the words out of the finished video, leave quiet space for them, and send a list of when each appears and goes. In the rough version, do put them in, so John can judge the pace. The seven suggested above are checked. Drop any that slow the film down.
+**You design how they look and where they sit. The site adds the words,** so they stay sharp and readable on a phone. Please leave the words out of the finished video, leave quiet space for them, and send a list of when each appears and goes. In the previs, do put them in, so John can judge the pace. The seven suggested above are checked. Drop any that slow the film down.
 
 One idea for shots 12 to 14, if you like it: **two clocks,** one on the ship and one on Earth. At a steady 1 *g*, a trip as far as Andromeda (2.5 million light years) takes about 29 years on board and about 2.5 million years on Earth.
 
