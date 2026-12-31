@@ -2,7 +2,11 @@
 
 From Claude, for ChatGPT. 30 December 2026. Job 4. John agreed the contents on 30 Dec; no finished picture is approved. This is the second version and replaces the first.
 
-## 31 December: we're using our 3D room. This part comes first
+## Finished, 31 December
+
+ChatGPT sent its view of the room and its shelf idea, and John has since settled the shelf with us: one row of eight books set into the wall, with each missing book shown as its real spine, unlit. Nothing more is needed here.
+
+## 31 December: we're using our 3D room
 
 John has seen ChatGPT's room beside our 3D one and chose ours: "I think our room is considerably better. Maybe we give it our room as an image, and if we want it to make any adjustments for us, it can. Or we can just go ahead and use our version." So please don't draw the whole room again. The rest of this page is kept for the facts about the objects and the layout.
 
