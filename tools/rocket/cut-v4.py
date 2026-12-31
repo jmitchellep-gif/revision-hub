@@ -45,6 +45,12 @@ def objects(boxes):
             m[y0:y1, x0:x1] |= ndimage.binary_dilation(keep, iterations=2)
     return m
 
+def placed(spec, rgba=False):
+    """a picture cut to one part's area, placed at spec['at'] in the source's pixels (the drive, 31 Dec: ChatGPT's SVG gives its exact outline and the empty bay behind it)"""
+    im = Image.open(spec['file']).convert('RGBA' if rgba else 'L'); a = np.asarray(im).astype(float)
+    out = np.zeros((H, W, 4) if rgba else (H, W)); x, y = spec['at']; out[y:y + a.shape[0], x:x + a.shape[1]] = a
+    return out if rgba else out > 127
+
 def small(arr, w, h, mode):
     return Image.fromarray(arr).resize((w, h), mode)
 
@@ -71,9 +77,16 @@ for sname, S in CFG['stages'].items():
     masks = {}
     for pid in S['order']:
         P = S['parts'][pid]
-        m = (objects(P['boxes']) if P.get('objects') else boxmask(P['boxes'])) & alpha & ~taken
+        m = (placed(P['mask']) if P.get('mask') else objects(P['boxes']) if P.get('objects') else boxmask(P['boxes'])) & alpha & ~taken
         m &= boxmask([S['box']])
         masks[pid] = m; taken |= m
+    # a part with 'under': what is behind it (pipes, the empty bay) belongs to another part's layer, drawn under it
+    SRCOF = {}
+    for pid in S['order']:
+        P = S['parts'][pid]
+        if P.get('under'):
+            U = placed(P['under'], True); to = P['under']['to']; m = masks[pid]
+            src = SRCOF.get(to, A).copy(); src[m] = U[m]; SRCOF[to] = src; masks[to] = masks[to] | m
     base = A.copy()
     for pid in S['order']:
         P = S['parts'][pid]; m = masks[pid]
@@ -97,9 +110,10 @@ for sname, S in CFG['stages'].items():
         sx0, sy0 = bx0 + ox / K, by0 + oy / K
         sx1, sy1 = sx0 + ow / K, sy0 + oh / K
         sl = (slice(int(sy0), int(sy1)), slice(int(sx0), int(sx1)))
-        part = A[sl].copy(); part[..., 3] = np.where(m[sl], part[..., 3], 0)
+        SA = SRCOF.get(pid, A)
+        part = SA[sl].copy(); part[..., 3] = np.where(m[sl], part[..., 3], 0)
         Image.fromarray(part.astype(np.uint8)).resize((ow, oh), Image.LANCZOS).save(OUT + '%s-%s.webp' % (sname, pid), 'WEBP', quality=90, alpha_quality=100)
-        save_mask(edges(A[sl], m[sl]), OUT + '%s-%s-bp.webp' % (sname, pid), ow, oh)
+        save_mask(edges(SA[sl], m[sl]), OUT + '%s-%s-bp.webp' % (sname, pid), ow, oh)
         st['layers'][pid] = [ox, oy, ow, oh]
         fz = S['parts'][pid].get('fuel')
         if fz:

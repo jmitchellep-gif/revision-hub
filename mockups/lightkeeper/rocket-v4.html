@@ -51,7 +51,7 @@ body{overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,var(--rk-bg2
 var D='img/rocket/v4/', M=null, q=new URLSearchParams(location.search);
 var S={parts:+(q.get('parts')||0), stars:+(q.get('stars')||0), stage:q.get('stage')||'ship'};
 /* part names, by the id each part has on the rocket page */
-var NAME={'1':'Booster engines','2':'Booster tanks','3':'Grid fins','4':'Hot-staging ring','5':'Ship engines','6':'Ship tanks','7':'Star tracker','8':'Life support','9':'Power system','10':'Flight computer','11':'Window blast shutters','12':'Radiation shielding','13':'Crew quarters','14':'Telescope and camera','15':'Comms panels'};
+var NAME={'1':'Booster engines','2':'Booster tanks','3':'Grid fins','4':'Hot-staging ring','5':'Ship engines','6':'Ship tanks','7':'Star tracker','8':'Life support','9':'Power system','10':'Flight computer','11':'Window blast shutters','12':'Radiation shielding','13':'Crew quarters','14':'Telescope and camera','15':'Relativistic drive'};
 var STAGE={'1':'booster','2':'booster','3':'booster','4':'booster'};
 var ORDER=LK_PARTS.map(function(p){return p.id});              /* the order the tasks build them in (rocket-parts.js) */
 function state(id){var i=ORDER.indexOf(id);return i<S.parts?'built':i===S.parts?'wip':'plan'}

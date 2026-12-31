@@ -75,7 +75,7 @@ h1{font-size:1.8rem}
 .gauge u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
 .launch[aria-disabled]{opacity:.45;cursor:not-allowed;filter:none}
 .launch{min-height:64px;font:800 1.35rem var(--font-head);letter-spacing:.04em;width:100%;margin-top:auto}
-/* try-out (?newdrive=1, 30 Dec): the relativistic drive, fitted after launch */
+/* the relativistic drive's own card */
 .drv{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:10px;background:rgba(160,180,255,.06);border:1px dashed var(--rk-line);color:var(--ink);font-weight:600}
 .drv:hover{background:rgba(160,180,255,.12);filter:none}.drv.got{border-style:solid;border-color:var(--edge2)}
 .drv .t{display:flex;justify-content:space-between;gap:8px;font:800 1rem var(--font-head)}.drv .t span:last-child{font:700 var(--fs-cap) var(--font-body);color:var(--mut)}
@@ -209,7 +209,7 @@ body.rbig .pcard{grid-template-columns:240px 1fr}
 <script src="rocket-parts.js"></script><script src="student.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script>/* ART_V4: the rocket drawn from John's approved picture (30 Dec, img/rocket/v4/, tools/rocket/cut-v4.py). On for everyone since 30 Dec (ChatGPT's corrected file); ?art=v4 still forces it.
    To make it the rocket for everyone: set ART_V4 to true. To bring the old drawing back: set it to false (or add ?art=old) */
 const ART_V4=true;window.RB_V4=new URLSearchParams(location.search).get("art")==="v4"||(ART_V4&&new URLSearchParams(location.search).get("art")!=="old");</script>
-<script src="img/rocket/v4/v4.js"></script><script src="rocket-art.js"></script><script src="rocket-big.js"></script><script src="flight.js"></script>
+<script src="img/rocket/v4/v4.js?v=drive"></script><script src="rocket-art.js"></script><script src="rocket-big.js"></script><script src="flight.js"></script>
 <script>
 "use strict";
 const HOME=/[?&]home=1/.test(location.search);if(HOME)document.body.classList.add("home");
@@ -239,10 +239,11 @@ const SK=[
  {id:"C",n:"Science deck",sys:"Telescope and camera",t:[
   /* one part since 29 Dec (John): the telescope and its camera together */
   {id:"14",n:"Use the telescope",d:"Look at the galaxy through the telescope",part:"Telescope and camera",img:"gold-mirror",r:[[345,160,434,252]],go:"the telescope"}]},
- {id:"D",n:"Hull and comms",sys:"Shielding, shutters and comms",t:[
+ {id:"D",n:"Hull and drive",sys:"Shielding, shutters and drive",t:[
   {id:"12",n:"Try a core skill",d:"Try a core skill check",part:"Radiation shielding",img:"radiation-shielding",r:[[307,128,322,420],[434,128,449,420]],go:"core skills"},
   {id:"11",n:"Try a Star check",d:"Try your first Star check",part:"Window blast shutters",short:"Shutters",img:"window-shutters",r:[[315,125,442,256]],go:"the Radioactivity lab"},
-  {id:"15",n:"Set your revision times",d:"Set your weekly revision times",part:"Comms panels",img:"solar-dish",r:[[322,412,436,444]],go:"your planner"}]}];
+  /* the relativistic drive (John, 30 Dec: "Need the drive before launch. It can replace our weakest current item"; "get rid of comms panels"), drawn by ChatGPT above the ship's engines (John, 31 Dec) */
+  {id:"15",n:"Set your revision times",d:"Set your weekly revision times",part:"Relativistic drive",short:"Drive",img:"solar-dish",r:[[322,412,436,444]],go:"your planner"}]}];
 /* drawing order: things behind first */
 /* what earns each part, and where (rocket-parts.js, John 26 Dec): the task's words replace the drawing's placeholders */
 const TASKS=window.LK_PARTS||[];TASKS.forEach(k=>{const t=SK.flatMap(x=>x.t).find(t=>t.id===k.id);if(t){t.n=k.task;t.d=k.d;t.go=k.word;t.key=k.key;t.group=k.group;t.fuel=!!k.fuel}});
@@ -359,16 +360,12 @@ function drawTower(){const miss=ALLID.filter(id=>!P.has(id)),built=!miss.length,
  <div class="fuel">${gauge("Booster",nb,NB,nb>=NB?"Full":`${nb} of ${NB}`,true)}${gauge("Ship",ns,NS,ns>=NS&&shipTank?"Full":`${ns} of ${NS}`,shipTank)}${last?`<div class="fadd">${last}</div>`:""}</div>
  <button class="${LKS&&LKS.launched?"quiet":"main"} launch" id="launch" ${ready?"":"aria-disabled=\"true\""}>${LKS&&LKS.launched?"Watch the launch again":"Launch"}</button><div class="why" id="why">${ready?"":!built?`Not on board yet: ${names}`:"Light a star to add fuel"}</div>`}
 
-/* TRY-OUT (?newdrive=1, 30 Dec, for John): the drive that takes the ship out of our galaxy, the relativistic one he agreed (22 Dec, replacing warp).
-   Fitted after launch, not one of the 15 launch parts; earned when the core ignites (every core skill star main-sequence). Picture: a placeholder until ChatGPT's.
+/* the relativistic drive (part 15, John 30-31 Dec): the drive that takes the ship out of our galaxy, the one he agreed on 22 Dec (replacing warp).
    Times: steady 1 g, speeding up for half the way and slowing for the rest; tau = 2(c/g)acosh(1+gd/2c^2), t = 2(c/g)sinh(...), c/g = 0.969 yr (checked 30 Dec) */
-const NEWDRIVE=/[?&]newdrive=1/.test(location.search);
-/* John, 30 Dec: "Need the drive before launch. It can replace our weakest current item": in the try-out the drive takes the comms panels' place (part 15) and its task */
-if(NEWDRIVE&&T["15"]){Object.assign(T["15"],{part:"Relativistic drive",short:"Drive"});const D4=SK.find(x=>x.id==="D");if(D4)Object.assign(D4,{n:"Hull and drive",sys:"Shielding, shutters and drive"})}
 const DRIVE_TT=[["Proxima Centauri","3.5 years","5.9 years"],["Centre of our galaxy","20 years","26,000 years"],["Large Magellanic Cloud","23 years","160,000 years"],["Andromeda","29 years","2.5 million years"]];
 const DRVPH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l-2 9H8z"/><path d="M8 13l-3 7h14l-3-7"/><path d="M12 20v2"/></svg>';
 function openDrive(){const t=T["15"],s=state(t),g=s==="built";
- openModal("Relativistic drive",`<div class="pcard dcard"><div class="pimg ph" role="img" aria-label="Relativistic drive">${DRVPH}</div><div><div class="kick">${g?"Built":"Not built yet"}</div><span class="badge7">Allowed by known physics, but nobody can build one</span>
+ openModal("Relativistic drive",`<div class="pcard${BIG?"":" dcard"}">${BIG?`<div class="pimg rbp" role="img" aria-label="Relativistic drive${g?"":", as a blueprint"}">${RocketBig.pic("15",g)}</div>`:`<div class="pimg ph" role="img" aria-label="Relativistic drive">${DRVPH}</div>`}<div><div class="kick">${g?"Built":"Not built yet"}</div><span class="badge7">Allowed by known physics, but nobody can build one</span>
  <p style="margin:0">For the journey after launch. Matter and antimatter destroy each other, pushing the ship at a steady 1 g: faster for half the trip, slower for the rest. Near the speed of light, time on board runs slow.</p>
  <table class="tt7"><thead><tr><th>To</th><th>On board</th><th>On Earth</th></tr></thead><tbody>${DRIVE_TT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>
  <p class="dnote">For Andromeda, even a perfect engine needs about 7 million million tonnes of fuel per tonne of ship, half of it antimatter. All the antimatter ever made is under a millionth of a gram.</p>
@@ -401,8 +398,8 @@ const DOES={"1":"A ring of methane-burning engines at the bottom of the booster 
  "12":"Layers in the walls that cut the dose from the Sun's particles and cosmic rays reaching the crew.",
  "13":"Seats that hold the crew firmly in place through the strong forces of launch.",
  "14":"A telescope above Earth's air, so the galaxy is seen sharp, with a camera to record what it sees.",
- "15":"Flat antennas set into the hull that send radio signals to and from Earth."};
-function openTopic(id){if(NEWDRIVE&&id==="15"){openDrive();return}const t=T[id],s=state(t);
+ "15":"Matter and antimatter destroy each other, pushing the ship at a steady 1 g for the journey out of our galaxy."};
+function openTopic(id){if(id==="15"){openDrive();return}const t=T[id],s=state(t);
  if(BIG){openModal(esc(t.part),`<div class="pcard"><div class="pimg rbp" role="img" aria-label="${esc(t.part)}${s==="built"?"":", as a blueprint"}">${RocketBig.pic(id,s==="built")}</div><div><div class="kick">${s==="built"?"Built":"Not built yet"}</div><p style="margin:6px 0 14px">${esc(DOES[id]||"")}</p><div class="kick">${s==="built"?"Built by":"To build it"}</div><h3 style="font-size:1.2rem;margin:6px 0 0">${esc(t.d||t.n)}</h3></div></div>`,
   `<button class="quiet" data-close>Close</button><button class="${s==="built"?"quiet":"main"}" data-build="${t.id}">Go to ${esc(t.go)}</button>`);return}
  openModal(esc(t.part),`<div class="pcard">${t.ph?`<div class="pimg ph" role="img" aria-label="${esc(t.part)}">${SEAT}</div>`:`<div class="pimg ${s==="built"?"":"bp"}" style="background-image:url(img/rocket/parts/${t.img}.png)" role="img" aria-label="${esc(t.part)}"></div>`}<div><div class="kick">${esc(t.sk.n)} · ${esc(t.sk.sys)}</div><h3 style="font-size:1.3rem;margin:6px 0 10px">${esc(t.d||t.n)}</h3><p class="mut" style="margin:0">${s==="built"?"Built. This part is on your rocket.":"Do this once and the part is built."}</p></div></div>`,

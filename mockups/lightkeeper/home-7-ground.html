@@ -210,7 +210,7 @@ body.dk{background:var(--gd-bg)}#scene{background:var(--gd-bg)}
 <div id="rkback" hidden></div><section id="rkp" role="dialog" aria-label="Your rocket" hidden></section>
 <div class="gview" id="gview" role="dialog" aria-label="Your star chart"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
-<script src="img/ground/ground.js?v=5"></script><script src="img/rocket/v4/v4.js"></script><script>window.RB_V4=true</script><script src="rocket-parts.js"></script><script src="rocket-big.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script src="img/ground/ground.js?v=5"></script><script src="img/rocket/v4/v4.js?v=drive"></script><script>window.RB_V4=true</script><script src="rocket-parts.js"></script><script src="rocket-big.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
 <script>
 {
 const {esc,ic}=HK;
@@ -219,7 +219,7 @@ const LS=window.LK_STUDENT||{},L=LS;
 if(LS.launched)location.replace("home-7-ship.html"+location.search.replace(/([?&])launched=1&?/,"$1")+location.hash);
 const PARTS=window.LK_PARTS||[],G7=window.LK_GROUND,GD="img/ground/",PLD="img/room3d/phone/plinths/";
 /* each drawn part's name (as on the rocket page) */
-const PNAME={"10":"Flight computer","7":"Star tracker","8":"Life support","2":"Booster tanks","1":"Booster engines","3":"Grid fins","9":"Power system","13":"Crew quarters","15":"Comms panels","12":"Radiation shielding","14":"Telescope and camera","4":"Hot-staging ring","5":"Ship engines","6":"Ship tanks","11":"Window shutters"};
+const PNAME={"10":"Flight computer","7":"Star tracker","8":"Life support","2":"Booster tanks","1":"Booster engines","3":"Grid fins","9":"Power system","13":"Crew quarters","15":"Relativistic drive","12":"Radiation shielding","14":"Telescope and camera","4":"Hot-staging ring","5":"Ship engines","6":"Ship tanks","11":"Window shutters"};
 const DASH=(LS.planURL||LS.offURL&&LS.offURL()||"../student/dashboard.html").replace(/#.*$/,"");
 const slug=n=>n.toLowerCase().replace(/\s+/g,"-");
 const RK=()=>{const r=LS.rocket||{p:[],lit:0},has=k=>r.p.includes(k.id),todo=PARTS.filter(k=>!has(k));return {r,has,n:PARTS.length-todo.length,next:todo[0]||null,lit:Math.min(15,r.lit)}};

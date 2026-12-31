@@ -37,6 +37,8 @@ window.RocketBig = (function () {
      On when the page sets window.RB_V4 (rocket.html, ART_V4). Each part is its finished picture or its outlines (the blueprint);
      the tanks fill from their own bottoms; the steel hull goes on last. No closed outside view in this style yet, so none is shown */
   var V4 = window.RB_V4 && window.RB_V4_META ? window.RB_V4_META : null, V4D = 'img/rocket/v4/', readyNow = false;
+  /* a new cut (the drive, 31 Dec) keeps the same file names, so ask for the files of this cut, not a copy the browser kept */
+  var V4Q = V4 ? '?v=' + V4.source.replace(/\W+/g, '').slice(-16) : '';
   if (V4) ['ship', 'booster'].forEach(function (n) { var m = V4.stages[n]; ART[n].w = ART[n].ow = m.w; ART[n].h = ART[n].oh = m.h; ART[n].parts = m.hit; });
   function pct(r, A) { return 'left:' + (r[0] / A.w * 100) + '%;top:' + (r[1] / A.h * 100) + '%;width:' + (r[2] / A.w * 100) + '%;height:' + (r[3] / A.h * 100) + '%'; }
   function msk(u) { return '-webkit-mask-image:url(' + u + ');mask-image:url(' + u + ')'; }
@@ -44,21 +46,21 @@ window.RocketBig = (function () {
     var A = ART[name], T = V4.stages[name], L = T.layers, tank = name === 'ship' ? '6' : '2', o = [];
     /* the whole stage, placed so that viewBox fills the box it is drawn in */
     o.push('<div class="v4" aria-hidden="true"><div class="v4in" style="left:' + (-viewBox[0] / viewBox[2] * 100) + '%;top:' + (-viewBox[1] / viewBox[3] * 100) + '%;width:' + (A.w / viewBox[2] * 100) + '%;height:' + (A.h / viewBox[3] * 100) + '%">');
-    o.push('<img src="' + V4D + name + '-base.webp" alt="" style="left:0;top:0;width:100%;height:100%">');
+    o.push('<img src="' + V4D + name + '-base.webp' + V4Q + '" alt="" style="left:0;top:0;width:100%;height:100%">');
     function part(id) {
       var k = id === 'hull' ? (readyNow ? 'built' : 'plan') : st(id), f = V4D + name + '-' + id;
-      if (k === 'built') o.push('<img src="' + f + '.webp" alt="" style="' + pct(L[id], A) + '">');
-      else { o.push('<i class="v4bp" style="' + pct(L[id], A) + ';' + msk(f + '-bp.webp') + '"></i>'); if (k === 'wip') o.push('<i class="v4wip" style="' + pct(L[id], A) + ';' + msk(f + '.webp') + '"></i>'); }
+      if (k === 'built') o.push('<img src="' + f + '.webp' + V4Q + '" alt="" style="' + pct(L[id], A) + '">');
+      else { o.push('<i class="v4bp" style="' + pct(L[id], A) + ';' + msk(f + '-bp.webp' + V4Q) + '"></i>'); if (k === 'wip') o.push('<i class="v4wip" style="' + pct(L[id], A) + ';' + msk(f + '.webp' + V4Q) + '"></i>'); }
     }
     part(tank);
     if (st(tank) === 'built' && opt.fuel > 0) T.fuel.forEach(function (t) {
-      o.push('<i class="v4fuel ' + t.tank + '" style="' + pct(t.box, A) + ';' + msk(V4D + name + '-fuel-' + t.tank + '.webp') + ';clip-path:inset(' + ((1 - opt.fuel) * 100).toFixed(2) + '% 0 0 0)"></i>');
+      o.push('<i class="v4fuel ' + t.tank + '" style="' + pct(t.box, A) + ';' + msk(V4D + name + '-fuel-' + t.tank + '.webp' + V4Q) + ';clip-path:inset(' + ((1 - opt.fuel) * 100).toFixed(2) + '% 0 0 0)"></i>');
     });
     Object.keys(L).forEach(function (id) { if (id !== tank && id !== 'hull') part(id); });
     part('hull');
     o.push('</div></div>');
     if (opt.hits) {
-      /* the bigger parts first, so a small part set into a bigger one (the comms panels in the window's frame) stays clickable */
+      /* the bigger parts first, so a small part set into a bigger one (the drive inside the ship tanks) stays clickable */
       var ids = Object.keys(A.parts).sort(function (a, b) { var ar = function (id) { var r = bounds(A.parts[id]); return (r[2] - r[0]) * (r[3] - r[1]); }; return ar(b) - ar(a); });
       o.push('<svg class="rb-svg v4hits" viewBox="0 0 ' + A.w + ' ' + A.h + '">' + ids.map(function (id) { return '<g class="rb-hit" data-t="' + id + '">' + A.parts[id].map(function (r) { return R(r[0], r[1], r[2] - r[0], r[3] - r[1], 4); }).join('') + '</g>'; }).join('') + '</svg>');
     }

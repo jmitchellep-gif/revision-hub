@@ -1,6 +1,6 @@
 {
  "scale": 0.5,
- "source": "starship-v4-midnight-press-full-corrected-chatgpt.png",
+ "source": "starship-v4-midnight-press-relativistic-drive-rethink-chatgpt.png",
  "stages": {
   "ship": {
    "w": 431,
@@ -13,10 +13,10 @@
      36
     ],
     "15": [
-     147,
-     232,
-     135,
-     81
+     164,
+     1432,
+     103,
+     149
     ],
     "11": [
      147,
@@ -95,7 +95,7 @@
       122,
       1066,
       187,
-      515
+      361
      ]
     }
    ],
@@ -110,16 +110,10 @@
     ],
     "15": [
      [
-      150,
-      235,
-      176,
-      310
-     ],
-     [
-      252,
-      235,
-      279,
-      310
+      167,
+      1432,
+      264,
+      1578
      ]
     ],
     "11": [

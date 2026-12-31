@@ -57,7 +57,7 @@ The core skills now brighten the galaxy's core from day one, so there is no swit
 | 14 | Telescope and camera | A diagnostic test | Science deck |
 | 12 | Radiation shielding | Try a rung of a core skill | Hull and comms: make it yours |
 | 11 | Window blast shutters | Try a Star check | Hull and comms |
-| 15 | Radio dish | Set your weekly revision times | Hull and comms |
+| 15 | Relativistic drive (31 Dec, was the radio dish) | Mark a longer answer | Hull and drive |
 
 Every part is a first try, never a pass mark, so the whole rocket can be built in the first sessions. Minor artefacts can also be collected on the ground (main plinth artefacts stay for finished arms).
 
@@ -152,7 +152,7 @@ Every topic is represented except Radioactivity (see the next section for why th
 | Fusion drive | Theoretical | All 5 Practical skills and Exam technique stars lit | Large Magellanic Cloud: Supernova 1987A | How massive stars end |
 | Relativistic drive (antimatter, steady 1 g; replaced warp, John 22 Dec) | Allowed by known physics, but nobody can build one | The core ignites: all 15 core stars at main sequence | Andromeda, moving towards us so its light is blue-shifted (29 years on board, 2.5 million on Earth) | Red-shift and the Big Bang |
 
-**Relativistic drive (30 Dec).** Not one of the 15 launch parts: it is fitted after launch. Try-out: rocket.html?newdrive=1 (a row under the Launch button and its own card). Times at a steady 1 g, speeding up half way and slowing the rest, checked by hand (c/g = 0.969 years): Proxima Centauri 3.5 / 5.9 years, centre of our galaxy 20 / 26,000 years, Large Magellanic Cloud 23 / 160,000 years, Andromeda 29 / 2.5 million years (on board / on Earth). Even a perfect engine needs a mass ratio of about 7 x 10^12 for Andromeda. Picture: placeholder until ChatGPT's.
+**Relativistic drive (30-31 Dec).** Part 15 of the launch parts since 31 Dec: it replaced the comms panels (John, 30 Dec: "Need the drive before launch. It can replace our weakest current item"; "get rid of comms panels") and is earned by marking an answer worth 5 or more marks. ChatGPT redrew the ship with the drive inside, above the engines, and the oxygen tank shortened (design-collaboration/briefs/2026-12-31-relativistic-drive-rethink-chatgpt/; John, 31 Dec: "the drive and the overall rocket now I think look good"). The cut takes the drive's exact outline and the empty bay behind it from ChatGPT's SVG (tools/rocket/drive-15-mask.png, drive-15-under.png). Its card on rocket.html shows the picture, the badge "Allowed by known physics, but nobody can build one" and the journey times. Times at a steady 1 g, speeding up half way and slowing the rest, checked by hand (c/g = 0.969 years): Proxima Centauri 3.5 / 5.9 years, centre of our galaxy 20 / 26,000 years, Large Magellanic Cloud 23 / 160,000 years, Andromeda 29 / 2.5 million years (on board / on Earth). Even a perfect engine needs a mass ratio of about 7 x 10^12 for Andromeda.
 
 **A visit takes about a minute:** a real image, two or three lines of physics, and one optional question that counts as evidence for the matching Astrophysics star. Then back to revision. It is not a free-roaming side game.
 

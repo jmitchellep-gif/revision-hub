@@ -1,6 +1,6 @@
 {
  "_": "Where each of the 15 parts is in ChatGPT's whole-rocket picture (30 Dec). Boxes are [x0, y0, x1, y1] in the source picture's pixels. A pixel belongs to the first part in 'order' whose boxes hold it. 'objects' = only the shapes with a dark outline inside the boxes (things set into the hull). 'fill' = what shows there before the part is built: 'wall' (the bay's back wall), 'dark' (the space inside the rocket) or 'none'. Anything left over that is not hull is structure, always shown. Rerun: python3 tools/rocket/cut-v4.py [picture]",
- "source": "design-collaboration/briefs/2026-12-30-midnight-press-expansion-chatgpt/starship-v4-midnight-press-full-corrected-chatgpt.png",
+ "source": "design-collaboration/briefs/2026-12-31-relativistic-drive-rethink-chatgpt/starship-v4-midnight-press-relativistic-drive-rethink-chatgpt.png",
  "scale": 0.5,
  "colours": {
   "wall": [
@@ -60,22 +60,31 @@
      "fill": "none"
     },
     "15": {
+     "_": "the relativistic drive (John, 31 Dec), replacing the comms panels: its exact outline and the empty bay with the pipes behind it come from ChatGPT's SVG (group drive-part-15 shown and hidden)",
      "boxes": [
       [
-       500,
-       1040,
-       552,
-       1190
-      ],
-      [
-       704,
-       1040,
-       758,
-       1190
+       534,
+       3435,
+       728,
+       3726
       ]
      ],
-     "objects": true,
-     "fill": "none"
+     "mask": {
+      "file": "tools/rocket/drive-15-mask.png",
+      "at": [
+       530,
+       3430
+      ]
+     },
+     "under": {
+      "file": "tools/rocket/drive-15-under.png",
+      "at": [
+       530,
+       3430
+      ],
+      "to": "6"
+     },
+     "fill": "dark"
     },
     "14": {
      "boxes": [
@@ -200,23 +209,23 @@
       "oxygen": [
        [
         465,
-        3300
+        3100
        ],
        [
         520,
-        3300
+        3100
        ],
        [
         630,
-        3300
+        3100
        ],
        [
         735,
-        3300
+        3100
        ],
        [
         800,
-        3300
+        3100
        ]
       ]
      }
