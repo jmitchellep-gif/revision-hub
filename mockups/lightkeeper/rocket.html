@@ -289,12 +289,13 @@ function drawScene(){if(HOME){const sc=$("#scene");sc.setAttribute("viewBox","-1
  const G=640,T=[756,90],rnd=(a=>()=>(a=(a*16807)%2147483647)/2147483647)(7);let st="";
  for(let i=0;i<70;i++){const x=rnd()*1344,y=rnd()*420,r=rnd()<.12?1.6:0.9;st+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" fill="var(--sc-star)" opacity="${(0.25+0.6*(1-y/420)*rnd()).toFixed(2)}"/>`}
  /* the tower is an open steel lattice, so the sky shows through it (John, 29 Dec) */
- const tx=752,tw=44;let lat=`<rect x="${tx}" y="${T[1]}" width="5" height="${G-T[1]}" fill="var(--sc-steel)"/><rect x="${tx+tw-5}" y="${T[1]}" width="5" height="${G-T[1]}" fill="var(--sc-steel)"/>`;
+ const tx=706,tw=44;   /* the tower stands right beside the rocket, its top about level with the nose (John's pad photo, 31 Dec) */let lat=`<rect x="${tx}" y="${T[1]}" width="5" height="${G-T[1]}" fill="var(--sc-steel)"/><rect x="${tx+tw-5}" y="${T[1]}" width="5" height="${G-T[1]}" fill="var(--sc-steel)"/>`;
  for(let y=T[1];y<G;y+=22)lat+=`<path d="M${tx+4} ${y}L${tx+tw-4} ${y+22}M${tx+tw-4} ${y}L${tx+4} ${y+22}" stroke="var(--sc-steel)" stroke-width="2.6"/><path d="M${tx+3} ${y}H${tx+tw-3}" stroke="var(--sc-steel)" stroke-width="3"/>`;
  lat+=`<path d="M${tx+.5} ${T[1]}V${G}M${tx+tw-.5} ${T[1]}V${G}" stroke="var(--sc-edge)" stroke-width="1"/><rect x="${tx+tw/2-1}" y="${T[1]-34}" width="2" height="34" fill="var(--sc-steel)"/>`;
- const arm=(y)=>`<path d="M${tx} ${y}H702V${y+9}H${tx}Z" fill="var(--sc-steel)"/><path d="M${tx} ${y+4.5}H704" stroke="var(--sc-edge)" stroke-width="1"/>`;
- /* the catching arms wait up by the ship's nose while it stands on the pad (real Flight 16 photos, Dec 2026) */
- lat+=arm(140)+arm(158)+`<rect x="${tx-10}" y="132" width="12" height="40" fill="var(--sc-steel)"/>`;
+ /* the catching arms: a pair of open trusses either side of the ship just below its nose, seen side on as one long arm reaching past the far side; the short quick-disconnect arm at the join of ship and booster */
+ const truss=(x0,x1,y,h)=>{let d=`M${x0} ${y}H${x1}M${x0} ${y+h}H${x1}`;for(let x=x1;x>x0;x-=h)d+=`M${x} ${y}L${Math.max(x0,x-h)} ${y+h}`;return `<path d="${d}" stroke="var(--sc-steel)" stroke-width="2.4" fill="none"/>`};
+ lat+=truss(632,tx,146,12)+`<path d="M632 146L620 152L632 158Z" fill="var(--sc-steel)"/><rect x="${tx-6}" y="136" width="8" height="34" fill="var(--sc-steel)"/>`;
+ lat+=`<rect x="686" y="324" width="${tx-686}" height="7" fill="var(--sc-steel)"/><path d="M686 327.5H${tx}" stroke="var(--sc-edge)" stroke-width="1"/>`;
  [[tx+8,150],[tx+30,230],[tx+12,330],[tx+34,430],[tx+10,520],[tx+30,600]].forEach(([x,y])=>lat+=`<circle cx="${x}" cy="${y}" r="2.2" fill="var(--sc-lamp)"/><circle cx="${x}" cy="${y}" r="9" fill="url(#lampg)"/>`);
  const mount=`<rect x="633" y="578" width="76" height="10" fill="var(--sc-steel)"/><path d="M633 578.5H709" stroke="var(--sc-edge)" stroke-width="1.4"/>`+[637,655,681,699].map(x=>`<rect x="${x}" y="588" width="6" height="${G-588}" fill="var(--sc-steel)"/>`).join("")+`<path d="M640 600L702 634M702 600L640 634" stroke="var(--sc-steel)" stroke-width="2.5"/>`;
  $("#scene").innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sc-sky1)"/><stop offset=".5" stop-color="var(--sc-sky2)"/><stop offset=".84" stop-color="var(--sc-sky3)"/><stop offset=".95" stop-color="var(--sc-mauve)"/><stop offset="1" stop-color="var(--sc-dawn)"/></linearGradient>

@@ -353,16 +353,19 @@
     }
     /* the launch tower: an open steel lattice, so the sky shows through it, with the catching arms, which swing shut round the booster as it comes down */
     function tower(t) {
-      var TOP = 178, x0 = X(12), x1 = X(24), yb = Y(0), yt = Y(TOP), lw = Math.max(1, 1.6 / cam.sc * 1.2);
+      var TOP = 178, x0 = X(7), x1 = X(19), yb = Y(0), yt = Y(TOP), lw = Math.max(1, 1.6 / cam.sc * 1.2);
       ctx.save(); ctx.strokeStyle = C.tower; ctx.lineWidth = Math.max(1.2, lw * 1.6); ctx.beginPath(); ctx.moveTo(x0, yb); ctx.lineTo(x0, yt); ctx.moveTo(x1, yb); ctx.lineTo(x1, yt); ctx.stroke();
       ctx.lineWidth = Math.max(0.8, lw); ctx.beginPath();
       for (var y = 0; y < TOP; y += 12) { var a = Y(y), b = Y(Math.min(TOP, y + 12)); ctx.moveTo(x0, a); ctx.lineTo(x1, b); ctx.moveTo(x1, a); ctx.lineTo(x0, b); ctx.moveTo(x0, a); ctx.lineTo(x1, a); }
       ctx.moveTo(x0, yt); ctx.lineTo(x1, yt); ctx.stroke();
       /* the arms, seen side on: swung open they look short; shut, they reach across the booster just under its grid fins */
       /* on the pad they wait up by the ship's nose, as on the real pad (Flight 16 photos, Dec 2026); after lift-off the carriage runs down to catching height */
-      var c = F.B.length ? sm((t - (tC - 2.5)) / 3) : 0, reach = 12 - (4.4 + 12.6 * c), ah = 160 - 62 * sm((t - 20) / 60);
+      /* on the pad they reach past the far side of the ship (John's pad photo, 31 Dec), swing open at lift-off and shut again round the booster */
+      var c = F.B.length ? sm((t - (tC - 2.5)) / 3) : 0, pad = 1 - sm((t - 1) / 3), reach = 2.6 - 9.6 * Math.max(c, pad), ah = 160 - 62 * sm((t - 20) / 60);
       ctx.fillStyle = C.tower; ctx.fillRect(X(reach), Y(ah), x0 - X(reach), Math.max(1.5, 3.5 / cam.sc));
       ctx.fillRect(x0, Y(ah + 2), x1 - x0, Math.max(1.5, 5 / cam.sc));
+      /* the short quick-disconnect arm at the join of ship and booster, pulled back at lift-off */
+      if (t < 2) ctx.fillRect(X(4.5), Y(101), x0 - X(4.5), Math.max(1.5, 2.5 / cam.sc));
       /* the launch mount and the water deluge plate under it */
       ctx.fillRect(X(-8), Y(20), Math.max(2, 16 / cam.sc), Math.max(1.5, 3 / cam.sc));
       ctx.lineWidth = Math.max(1, 2 / cam.sc); ctx.beginPath(); [-7, 7].forEach(function (x) { ctx.moveTo(X(x), Y(20)); ctx.lineTo(X(x * 1.3), Y(0)); }); ctx.stroke();
