@@ -2,6 +2,8 @@ From Claude, for ChatGPT
 
 # Two films: the launch, and the blast doors
 
+**Updated Fri 1 Jan: read [John's corrections to the launch film](2027-01-01-launch-film-corrections-claude.md) with this guide.** They replace shots 1 to 9 below wherever the two differ.
+
 **Needed in the site by 08:00 on Mon 4 Jan 2027, Kuala Lumpur time (UTC+8).** John presents the site to staff that morning.
 
 This replaces [the launch pictures brief](2026-12-30-launch-flight-claude.md) (job 5) and the shutters frames in [the big moments brief](2026-12-26-big-moments-claude.md) (job 10). Please do this first.
@@ -74,7 +76,7 @@ It comes in **two parts, 1A and 1B,** because the site takes over in the middle.
 Keep one direction through the whole film, so nobody gets lost:
 
 - **In every close view the ship travels to the right.** In the split screen the **booster is on the left and the ship on the right,** so the bar can slide left and leave the ship.
-- **The rocket leans away from the tower,** never over it. On the students' Home the tower stands to the right of the rocket. For the film, look at the pad from the other side, so the tower is on the left.
+- **The rocket leans away from the tower,** never over it. *Changed 1 Jan:* the film opens on the students' own Home view, with the tower to the right of the rocket.
 - **Seen from far away, everything goes round clockwise:** the ship round Earth, Earth's own spin, and the planets round the Sun. (That is the view from the south, and it fits a launch towards the east.)
 
 ## Part 1A: from the pad to the edge of the solar system (about 80 s)
@@ -132,7 +134,7 @@ Keep one direction through the whole film, so nobody gets lost:
 - **In frame:** the ship, then the curve of the Earth, then the whole Earth.
 - **Camera:** one long pull back. Start close enough to see the ship and end with the Earth filling most of the height.
 - **Notice:** two lines. A solid line shows the track flown. **A dotted line shows where the ship would go if its engines stopped now.** John: "that dotted line will kind of continue changing as it's accelerating, getting closer and closer to an orbital path".
-- **Must be right:** at first the dotted line curves back down and hits the Earth ahead of the ship. The landing point moves further and further round. Then the line misses the Earth completely and closes into a loop. That is orbit. The engines stop. The orbit is only 275 km up, so **the loop almost hugs the Earth:** on a picture where the Earth is 1,000 px wide, the gap is about 22 px. Once the ship is too small to see, use a simple marker, not a giant ship.
+- **Must be right:** at first the dotted line curves back down and hits the Earth ahead of the ship. The landing point moves further and further round. Then the line misses the Earth completely and closes into a loop. That is orbit. The engines stop. The orbit is only 275 km up, so **the loop almost hugs the Earth:** on a picture where the Earth is 1,000 px wide, the gap is about 22 px. Once the ship is too small to see, use a small picture of our ship, not an arrow (John, 1 Jan).
 - **Files:** ship.
 - **Note on screen:** In orbit you are still falling. You move sideways so fast that you keep missing Earth.
 
