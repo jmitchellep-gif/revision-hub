@@ -120,27 +120,43 @@ One idea for beats 12 to 14, if you like it: **two clocks,** one on the ship and
 
 # Film 2: the blast doors
 
-John named this film but hasn't described it. **This is Claude's reading of what he decided earlier, so expect changes from him.** About 10 to 15 seconds (our guess).
+*Updated 31 Dec, 16:45 (Kuala Lumpur), with John's own description.*
 
-**When it plays:** not straight after the launch. The student arrives on board with the doors closed. They open later, as their own reward, when the student has lit every star in one topic.
+John, 31 Dec:
+
+> "maybe from the home screen, we have like a slight zoom in to the blast doors. We have them kind of, sliding back or rolling back to reveal kind of the galaxy behind them, and then zoom back out to show it in full size again."
+
+> "after this, we could still have the option actually to basically reverse that scene to kind of close the doors and then open them again."
+
+About 10 to 15 seconds the first time (our guess).
+
+**When it plays:** not straight after the launch. The student arrives on board with the doors closed. They open later, as their own reward, when the student has lit every star in one topic. From then on, the student can close and open them whenever they like. Before that, clicking the doors only says they're locked.
 
 **What it is for:** all through the site so far, the student's galaxy has had no colour. This is the first time they see it in full colour, in the window of the room they now live in. That contrast is the whole moment.
 
-**What happens:**
+| | What we see (John's order) | What must be right |
+| --- | --- | --- |
+| 1 | **The ship Home,** doors closed, exactly as the student left it | No jump from the page into the film |
+| 2 | **A slight zoom in** to the doors | They look heavy and armoured |
+| 3 | **The doors slide or roll back** and the galaxy appears behind them, in colour | They part sideways and end up folded into the two sides of the window frame |
+| 4 | **We zoom back out** to the full room, doors open | It ends exactly on the ship Home with its doors open |
+| 5 | **The same in reverse,** to close them | It ends exactly on the ship Home with its doors closed |
 
-1. We are inside the ship, facing the closed blast doors over the big window. They are heavy and armoured.
-2. They unlock and part. The first light comes through the gap and spreads across the dark room.
-3. They fold right back, and the whole galaxy is there, in colour.
-4. It holds. The site adds a line of words, then a quote card, and the student is back in their room with the doors open for good.
+The first time, a line of words and a quote card follow. The site adds those.
 
 **What can't change:**
 
 - **The room is the one John chose on 31 Dec:** [how it looks in use](2026-12-30-ship-room-claude/room-in-use-laptop.jpg), [the empty room](../../mockups/lightkeeper/img/room3d/laptop/room-day-one.webp), [the layout, measured](2026-12-30-ship-room-claude/layout-guide-measured.png). It is a 3D scene in Blender. Ask, and we'll put the files here.
-- **The doors part sideways** and fold away into the two sides of the window frame, where you can see them in those pictures. (An older brief says up and down. The room has changed since.)
+- **The first and last frames must line up exactly with that room,** on a laptop, on a tablet either way up, and on a phone. The window's shape and place differ on each: [tablet sideways](2026-12-30-ship-room-claude/tablet-sideways.jpg), [tablet upright](2026-12-30-ship-room-claude/tablet-upright.jpg), [phone](2026-12-30-ship-room-claude/phone.jpg).
+- **Every student's room is different.** The objects and books in it depend on what they've earned, and the shelf is still being redesigned. One film of the whole room can't match them all.
+- **The closed doors are also a still picture on Home,** for all the time before they open. They need to look good there too.
+- **The doors part sideways,** as in those pictures. An older brief says up and down. The room has changed since.
 - **The galaxy is [the site's painting](../../mockups/lightkeeper/img/plate-lit-4k.jpg), exactly as it is.** John: keep it. Don't redraw, recolour or stretch it. Light and movement around it are yours.
-- **Every student's room is different:** which objects and books are there depends on what they've earned, and the shelf is still being redesigned. So the film mustn't show a room that contradicts theirs.
-- **The last frame must meet the real page without a jump.**
 - **The change must work in black and white too:** from dark and closed to bright and open.
+
+**One way to make it fit every room, if you agree:** the site zooms in and out on the student's own room, and shows its own galaxy behind the glass. You make only the doors: closed, moving and open, seen square on, filling the window, with a transparent background. If you see a better way, tell us with your storyboard.
+
+**Closing:** browsers can't play a video backwards smoothly. So we need either a second file that closes, or the movement as separate frames, which we can run both ways.
 
 ---
 
@@ -168,8 +184,8 @@ John: "We don't necessarily need to have a music background to it, but we could 
 
 ## Files
 
-- **Separate files:** 1A, 1B and the doors. The site adds Skip (top right, on screen throughout), the notes and the pause.
-- **Laptop:** 16:9, 1920 x 1080, MP4 (H.264), set to start playing before it has all downloaded. Aim for **40 MB or less for all three together**. No single file over 50 MB.
+- **Separate files:** 1A, 1B and the doors (opening and closing). The site adds Skip (top right, on screen throughout), the notes and the pause.
+- **Laptop:** 16:9, 1920 x 1080, MP4 (H.264), set to start playing before it has all downloaded. If the doors have a transparent background, send them as PNG frames and we'll convert them. Aim for **40 MB or less for all three together**. No single file over 50 MB.
 - **Phone, held upright (390 x 844):** a wide film is only about 220 px tall there, and a split screen gets tiny. Tell us how you'd handle it: an upright version, or shots that survive being cropped. Aim for 15 MB or less in total.
 - **A still for each file's first and last frame,** as JPEG, for loading and for students who turn motion off.
 
