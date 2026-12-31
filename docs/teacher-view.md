@@ -82,3 +82,6 @@ On `mockups/teacher/class.html`, which has these students.
 - No individual answers, and no advice.
 
 **Clean-up after John's first look inside Google (26 Dec).** A plain light background, no galaxy picture (John: "the teacher version, we don't need the background"). The names' column widens to fit the longest name, up to a limit, then uses two lines. A class's "tried" counts only its own course's key ideas; All classes shows a percentage instead, because the two courses differ. Google drops empty values on the way to the page, so the page treats a missing value and an empty one alike, and hub/test/fake-google.js does the same. The page opens from a kept copy of the classes if Google sends one, then swaps in newer work without moving anything. Test thin classes as well as full ones: hub/test/teacher.test.js does.
+
+## Usage tab (John, 31 Dec; being designed, not built)
+A second tab on a student's page: totals so far, activities and active time week by week, days used, and what the work was by type and topic. For teachers only, not students, for now. What it shows and what each word means: `design-collaboration/briefs/2026-12-31-usage-tab-claude.md`. ChatGPT leads on the look, John approves it, then it's built. It reads the activity and daily records the hub is adding, plus the results already saved.
