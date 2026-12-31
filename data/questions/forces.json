@@ -1389,7 +1389,12 @@
     "width",
     "radius",
     "diameter",
-    "amplitude"
+    "amplitude",
+    "surface area",
+    "air temperature",
+    "temperature of the air",
+    "density of water",
+    "speed of sound in air"
    ],
    "reject": [
     "mass",
@@ -1443,7 +1448,13 @@
      "width",
      "radius",
      "diameter",
-     "amplitude"
+     "amplitude",
+     "surface area",
+     "air temperature",
+     "temperature of the air",
+     "density of water",
+     "speed of sound",
+     "speed of sound in air"
     ],
     "wrong": [
      "mass",
@@ -2663,8 +2674,6 @@
    "accept": [
     "magnitude",
     "size",
-    "amount",
-    "value",
     "a magnitude",
     "a size",
     "magnitude (size)"
@@ -2679,7 +2688,9 @@
     "unit",
     "units",
     "position",
-    "number"
+    "number",
+    "amount",
+    "value"
    ],
    "tests": {
     "right": [
@@ -2687,8 +2698,7 @@
      "Magnitude.",
      "size",
      "a size",
-     "magnitud",
-     "amount"
+     "magnitud"
     ],
     "wrong": [
      "speed",
@@ -2696,7 +2706,9 @@
      "force",
      "unit",
      "mass",
-     "distance"
+     "distance",
+     "amount",
+     "value"
     ]
    },
    "feedback": "A vector quantity has both magnitude (size) and direction. A scalar quantity has magnitude only. A common mistake is leaving out the magnitude.",
@@ -2715,7 +2727,9 @@
     "unit": "Scalars have units too, so that doesn't make something a vector. Say magnitude (size).",
     "units": "Scalars have units too, so that doesn't make something a vector. Say magnitude (size).",
     "position": "Say magnitude (size): every vector has a size as well as a direction.",
-    "number": "Say magnitude (size): a vector's size includes its unit, not just a number."
+    "number": "Say magnitude (size): a vector's size includes its unit, not just a number.",
+    "amount": "Write magnitude or size: those are the words that score.",
+    "value": "Write magnitude or size: those are the words that score."
    },
    "model": "magnitude",
    "use": [
@@ -2825,7 +2839,7 @@
      "why": "True, but they share a unit, so it doesn't explain the difference. The marks are for direction."
     },
     {
-     "t": "A car's speedometer shows the size of its speed.",
+     "t": "A car's speedometer shows its speed in km/h.",
      "ok": false,
      "why": "True, but it doesn't explain why one is a vector. The marks are for magnitude and direction."
     },
@@ -7270,7 +7284,7 @@
      "why": ""
     },
     {
-     "t": "Divide the card's length by that time.",
+     "t": "Divide the card's length by the blocking time.",
      "ok": true,
      "why": ""
     },
@@ -12189,7 +12203,7 @@
      "why": ""
     },
     {
-     "t": "Divide that distance by the time taken.",
+     "t": "Divide distance by time for that part of the line.",
      "ok": true,
      "why": ""
     },
@@ -13642,7 +13656,11 @@
     "it is slowing down at a constant rate",
     "slows down at a constant rate",
     "decelerating at a constant rate",
-    "it is decelerating at a constant rate"
+    "it is decelerating at a constant rate",
+    "its speed decreases at a constant rate",
+    "it decelerates at a constant rate",
+    "decelerates at a constant rate",
+    "constant deceleration"
    ],
    "reject": [
     "speeding up",
@@ -13690,7 +13708,11 @@
      "it is slowing down at a constant rate",
      "slows down at a constant rate",
      "decelerating at a constant rate",
-     "it is decelerating at a constant rate"
+     "it is decelerating at a constant rate",
+     "its speed decreases at a constant rate",
+     "it decelerates at a constant rate",
+     "decelerates at a constant rate",
+     "constant deceleration"
     ],
     "wrong": [
      "slowing down to zero immediately",
@@ -13712,7 +13734,9 @@
      "accelerating",
      "negative",
      "it stops",
-     "its acceleration is decreasing"
+     "its acceleration is decreasing",
+     "constant speed",
+     "it stays constant"
     ]
    },
    "feedback": "A negative acceleration on a car moving forwards means it is slowing down: its speed drops by 2 m/s every second.",
@@ -13809,7 +13833,6 @@
     "faster",
     "speeding",
     "up",
-    "constant",
     "same",
     "backwards",
     "reverse",
@@ -19371,8 +19394,6 @@
     "the shape",
     "shape of the object",
     "the object's shape",
-    "form",
-    "its form",
     "shape or size",
     "size or shape",
     "shape and size",
@@ -19403,7 +19424,9 @@
     "gravity",
     "material",
     "kinetic energy",
-    "its kinetic energy"
+    "its kinetic energy",
+    "form",
+    "its form"
    ],
    "tests": {
     "right": [
@@ -19437,7 +19460,9 @@
      "density",
      "not its shape",
      "kinetic energy",
-     "shape and energy"
+     "shape and energy",
+     "form",
+     "its form"
     ]
    },
    "feedback": "A force can change an object's speed, its direction of motion or its shape (stretching, squashing, bending or twisting it).",
@@ -19461,7 +19486,9 @@
     "kinetic energy": "Kinetic energy changes when the speed changes, already in the question. The third effect is a change of shape.",
     "its kinetic energy": "Kinetic energy changes when the speed changes, already in the question. The third effect is a change of shape.",
     "gravity": "Name the effect on the object: the third one is a change of shape.",
-    "material": "A force doesn't change what an object is made of. The third effect is a change of shape."
+    "material": "A force doesn't change what an object is made of. The third effect is a change of shape.",
+    "form": "Write shape: a force can change an object's shape (stretch, squash, bend or twist it).",
+    "its form": "Write shape: a force can change an object's shape (stretch, squash, bend or twist it)."
    },
    "not_with": [
     "S6-01",
@@ -19813,8 +19840,6 @@
     "earth's gravitational pull",
     "weight (gravitational force)",
     "gravitational attraction",
-    "gravity force",
-    "w",
     "weight (W)",
     "weight w",
     "pull of gravity",
@@ -19837,7 +19862,9 @@
     "attraction",
     "acceleration due to gravity",
     "gravitation",
-    "gravitational"
+    "gravitational",
+    "w",
+    "gravity force"
    ],
    "tests": {
     "right": [
@@ -19871,7 +19898,9 @@
      "gravitational field",
      "acceleration due to gravity",
      "not weight",
-     "gravitational"
+     "gravitational",
+     "w",
+     "gravity force"
     ]
    },
    "feedback": "The force on an object due to gravity is its weight, measured in newtons.",
@@ -19892,7 +19921,9 @@
     "downthrust": "There is no force called downthrust. The downward force due to gravity is weight.",
     "normal reaction": "Normal reaction is the push from a surface. The force due to gravity is weight.",
     "pull": "Name the force: it is called weight.",
-    "attraction": "Name the force: it is called weight."
+    "attraction": "Name the force: it is called weight.",
+    "w": "W is the symbol. The question asks for the name: weight.",
+    "gravity force": "Call it weight. That is the word that scores."
    },
    "not_with": [
     "S6-14",
@@ -20164,12 +20195,10 @@
     "normal reaction force",
     "the normal reaction",
     "normal contact force",
-    "contact force",
     "support force",
     "the reaction force",
     "upward reaction",
-    "reaction from the floor",
-    "normal"
+    "reaction from the floor"
    ],
    "reject": [
     "non-contact force",
@@ -20187,7 +20216,9 @@
     "upforce",
     "push",
     "pressure",
-    "upthrust from the floor"
+    "upthrust from the floor",
+    "normal",
+    "contact force"
    ],
    "tests": {
     "right": [
@@ -20197,7 +20228,6 @@
      "reaction force",
      "the reaction force",
      "normal force",
-     "contact force",
      "the normal reaction force",
      "upward reaction force",
      "normal reaction force from the floor",
@@ -20212,7 +20242,9 @@
      "tension",
      "push",
      "not reaction",
-     "upthrust from the floor"
+     "upthrust from the floor",
+     "normal",
+     "contact force"
     ]
    },
    "feedback": "A surface pushes back up on an object resting on it: the normal reaction (reaction force). For a box at rest on a flat floor it balances the weight.",
@@ -20231,7 +20263,9 @@
     "upforce": "Name the force: the normal reaction.",
     "push": "Name the force: the normal reaction.",
     "pressure": "Name the force: the normal reaction.",
-    "upthrust from the floor": "Upthrust is the push of a liquid or gas. A solid floor pushes up with the normal reaction."
+    "upthrust from the floor": "Upthrust is the push of a liquid or gas. A solid floor pushes up with the normal reaction.",
+    "normal": "Say normal contact force, or reaction.",
+    "contact force": "Friction is a contact force too. Say normal contact force, or reaction."
    },
    "not_with": [
     "S6-15",
@@ -20243,15 +20277,16 @@
      "reaction"
     ],
     [
-     "normal"
-    ],
-    [
-     "contact",
-     "force"
-    ],
-    [
      "support",
      "force"
+    ],
+    [
+     "normal",
+     "force"
+    ],
+    [
+     "normal",
+     "contact"
     ]
    ],
    "reject_words": [
@@ -20906,7 +20941,6 @@
     "friction",
     "air friction",
     "friction from the air",
-    "resistance",
     "air resistance (drag)",
     "drag (air resistance)",
     "aerodynamic drag"
@@ -20921,7 +20955,8 @@
     "lift",
     "normal reaction",
     "air pressure",
-    "pressure"
+    "pressure",
+    "resistance"
    ],
    "tests": {
     "right": [
@@ -20946,7 +20981,8 @@
      "thrust",
      "lift",
      "air pressure",
-     "not air resistance"
+     "not air resistance",
+     "resistance"
     ]
    },
    "feedback": "The air pushes back on anything moving through it: air resistance, also called drag. It is a type of friction and acts against the motion.",
@@ -20964,7 +21000,8 @@
     "lift": "Lift is the upward force on a wing. The force against her motion is air resistance (drag).",
     "normal reaction": "Normal reaction is the push of the road. The force from the air is air resistance (drag).",
     "air pressure": "Name the force: air resistance (drag).",
-    "pressure": "Name the force: air resistance (drag)."
+    "pressure": "Name the force: air resistance (drag).",
+    "resistance": "Say air resistance, or drag."
    },
    "not_with": [
     "S6-17",
@@ -21536,8 +21573,6 @@
     "the reverse",
     "contrary",
     "opposite way",
-    "backward",
-    "backwards",
     "opposite direction",
     "the opposite direction",
     "reverse direction",
@@ -21556,7 +21591,9 @@
     "parallel",
     "positive",
     "negative",
-    "similar"
+    "similar",
+    "backward",
+    "backwards"
    ],
    "tests": {
     "right": [
@@ -21566,7 +21603,6 @@
      "opposit",
      "the opposite",
      "reverse",
-     "backwards",
      "opposing",
      "opposite direction",
      "the opposite direction",
@@ -21579,7 +21615,9 @@
      "upward",
      "perpendicular",
      "sideways",
-     "similar"
+     "similar",
+     "backward",
+     "backwards"
     ]
    },
    "feedback": "Friction opposes the sliding of the box across the floor, so it acts in the opposite direction to its motion.",
@@ -21600,7 +21638,9 @@
     "sideways": "Friction acts along the surface, opposite to the motion.",
     "parallel": "Friction is along the surface, but the word needed is opposite: it acts against the motion.",
     "positive": "Friction acts against the motion, so it is in the opposite direction.",
-    "negative": "Friction acts against the motion: the word is opposite."
+    "negative": "Friction acts against the motion: the word is opposite.",
+    "backward": "Friction acts in the opposite direction to the motion, whichever way it moves.",
+    "backwards": "Friction acts in the opposite direction to the motion, whichever way it moves."
    },
    "not_with": [
     "S6-21",
@@ -24428,7 +24468,9 @@
     "zero because the forwards and backwards forces are equal",
     "zero because the forward and backward forces are equal",
     "the forwards and backwards forces are equal",
-    "the forward and backward forces are equal"
+    "the forward and backward forces are equal",
+    "0 N because the forward and backward forces are equal",
+    "0 N, no net force acts"
    ],
    "reject": [
     "forwards",
@@ -24501,7 +24543,9 @@
      "zero because the forwards and backwards forces are equal",
      "zero because the forward and backward forces are equal",
      "the forwards and backwards forces are equal",
-     "the forward and backward forces are equal"
+     "the forward and backward forces are equal",
+     "0 N because the forward and backward forces are equal",
+     "0 N, no net force acts"
     ],
     "wrong": [
      "greater than zero",
@@ -24529,7 +24573,10 @@
      "it is never zero",
      "it doesnt balance",
      "equal to the driving force",
-     "zero because no forces act on it"
+     "it acts forwards",
+     "backwards",
+     "forward",
+     "it is not zero"
     ]
    },
    "feedback": "Constant speed in a straight line means the forces are balanced: the resultant force is zero.",
@@ -24619,9 +24666,6 @@
     "act",
     "acts",
     "unbalanced",
-    "forwards",
-    "forward",
-    "backwards",
     "not",
     "arent",
     "dont",
@@ -26090,12 +26134,12 @@
    "stem": "A student explains how to find the resultant of several forces acting along a straight line. Which statements would score marks? Choose all that apply.",
    "options": [
     {
-     "t": "Total the forces that act one way.",
+     "t": "Add up all the pushes or pulls in one direction.",
      "ok": true,
      "why": ""
     },
     {
-     "t": "Take away the forces acting in the opposite direction.",
+     "t": "Subtract every force pointing the other way.",
      "ok": true,
      "why": ""
     },
@@ -28175,8 +28219,7 @@
     "fix"
    ],
    "source": "original",
-   "band": "from rest",
-   "either_sign": true
+   "band": "from rest"
   },
   {
    "id": "S8-06b",
@@ -28295,8 +28338,7 @@
     "fix"
    ],
    "source": "original",
-   "band": "speeding up",
-   "either_sign": true
+   "band": "speeding up"
   },
   {
    "id": "S8-06c",
@@ -31755,7 +31797,6 @@
    "accept": [
     "gravitational field strength",
     "the gravitational field strength",
-    "field strength",
     "gravitational field strength g",
     "strength of the gravitational field",
     "gravitational field strength (g)",
@@ -31776,14 +31817,14 @@
     "gravitational field",
     "gravitational strength",
     "gravity strength",
-    "strength of gravity"
+    "strength of gravity",
+    "field strength"
    ],
    "tests": {
     "right": [
      "Gravitational field strength",
      "gravitational feild strength",
      "gravitaional field strength",
-     "field strength",
      "the gravitational field strength",
      "gravitational field strenght",
      "grav field strength",
@@ -31803,7 +31844,8 @@
      "gravity strength",
      "strength of gravity",
      "magnetic field strength",
-     "electric field strength"
+     "electric field strength",
+     "field strength"
     ]
    },
    "feedback": "g is the gravitational field strength: the force due to gravity on each kilogram, in N/kg. Examiners don't accept 'gravity' for g.",
@@ -31823,7 +31865,8 @@
     "gravitational potential energy": "That is an energy, in J. g is the gravitational field strength, in N/kg.",
     "gravitational strength": "Nearly: the name includes the word field. g is the gravitational field strength, in N/kg.",
     "gravity strength": "Nearly: the name includes the word field. g is the gravitational field strength, in N/kg.",
-    "strength of gravity": "Nearly: the name includes the word field. g is the gravitational field strength, in N/kg."
+    "strength of gravity": "Nearly: the name includes the word field. g is the gravitational field strength, in N/kg.",
+    "field strength": "Say gravitational field strength. Magnetic and electric fields have a strength too."
    },
    "not_with": [
     "S9-03",
@@ -31834,6 +31877,17 @@
    ],
    "accept_if": [
     [
+     "gravitational",
+     "field",
+     "strength"
+    ],
+    [
+     "gravity",
+     "field",
+     "strength"
+    ],
+    [
+     "grav",
      "field",
      "strength"
     ]
@@ -34737,7 +34791,6 @@
     "terminal speed",
     "terminal velocity speed",
     "its terminal velocity",
-    "terminal v",
     "terminal velocities"
    ],
    "reject": [
@@ -34761,7 +34814,8 @@
     "maximum velocity",
     "terminal acceleration",
     "terminal force",
-    "terminal"
+    "terminal",
+    "terminal v"
    ],
    "tests": {
     "right": [
@@ -34791,7 +34845,8 @@
      "not terminal velocity",
      "terminal point",
      "terminal",
-     "Terminal."
+     "Terminal.",
+     "terminal v"
     ]
    },
    "feedback": "When air resistance equals weight, the resultant force is zero, so the object stops accelerating and falls at its terminal velocity.",
@@ -38938,7 +38993,14 @@
     "there is less friction between the tyres and the road surface",
     "decreased friction",
     "friction decreases",
-    "decreased grip"
+    "decreased grip",
+    "a wet road increases braking distance",
+    "worn tyres increase braking distance",
+    "wet road instead of a dry road",
+    "no tread on the tyres",
+    "less braking force",
+    "weaker braking force",
+    "the tyres lose grip"
    ],
    "reject": [
     "speed",
@@ -38981,7 +39043,18 @@
     "less load",
     "less worn tyres",
     "less worn brakes",
-    "less worn"
+    "less worn",
+    "less snow",
+    "less oil",
+    "less gravel",
+    "fewer leaves",
+    "less wet",
+    "less ice",
+    "no snow",
+    "no oil",
+    "no gravel",
+    "no leaves",
+    "no ice"
    ],
    "tests": {
     "right": [
@@ -39045,7 +39118,15 @@
      "there is less friction between the tyres and the road surface",
      "decreased friction",
      "friction decreases",
-     "decreased grip"
+     "decreased grip",
+     "a wet road increases braking distance",
+     "worn tyres increase braking distance",
+     "wet road instead of a dry road",
+     "no tread on the tyres",
+     "less braking force",
+     "weaker braking force",
+     "a smaller braking force",
+     "the tyres lose grip"
     ],
     "wrong": [
      "less worn tyres",
@@ -39081,7 +39162,22 @@
      "less speed",
      "less load",
      "less worn brakes",
-     "less worn"
+     "less worn",
+     "a dry road",
+     "a lighter car",
+     "no worn tyres",
+     "less ice",
+     "less snow",
+     "less oil",
+     "less gravel",
+     "fewer leaves",
+     "less wet",
+     "less ice",
+     "no snow",
+     "no oil",
+     "no gravel",
+     "no leaves",
+     "no ice"
     ]
    },
    "feedback": "Braking distance increases with a higher speed, a bigger mass, a wet or icy road, and worn tyres or brakes. Examiners want the direction: 'a larger mass', not just 'mass'.",
@@ -39447,6 +39543,32 @@
     [
      "less",
      "grip"
+    ],
+    [
+     "less",
+     "braking",
+     "force"
+    ],
+    [
+     "weaker",
+     "braking"
+    ],
+    [
+     "smaller",
+     "braking",
+     "force"
+    ],
+    [
+     "lose",
+     "grip"
+    ],
+    [
+     "less",
+     "grip"
+    ],
+    [
+     "less",
+     "friction"
     ]
    ],
    "reject_words": [
@@ -39457,7 +39579,6 @@
     "engine",
     "slower",
     "lighter",
-    "dry",
     "new",
     "not",
     "alcohol",
@@ -39472,8 +39593,7 @@
     "sleepy",
     "asleep",
     "unloaded",
-    "no",
-    "braking"
+    "no"
    ],
    "use": [
     "check",
@@ -41863,7 +41983,9 @@
     "un loaded",
     "relaxed",
     "old",
-    "old length"
+    "old length",
+    "unstretched",
+    "unloaded"
    ],
    "reject": [
     "new",
@@ -45042,7 +45164,12 @@
     "they are not moving the same way",
     "momentum has both size and direction",
     "same speeds but opposite directions",
-    "equal masses and speeds but different directions"
+    "equal masses and speeds but different directions",
+    "their speeds are the same but they move in opposite directions",
+    "same speeds and masses, opposite directions",
+    "momentum is a vector quantity, not a scalar",
+    "their directions are not the same",
+    "momentum is a vector, not a scalar"
    ],
    "reject": [
     "momentum is a scalar",
@@ -45118,7 +45245,11 @@
      "they don't travel in the same direction",
      "momentum has both size and direction",
      "same speeds but opposite directions",
-     "equal masses and speeds but different directions"
+     "equal masses and speeds but different directions",
+     "their speeds are the same but they move in opposite directions",
+     "same speeds and masses, opposite directions",
+     "momentum is a vector quantity, not a scalar",
+     "their directions are not the same"
     ],
     "wrong": [
      "both have negative momentum",
@@ -45145,7 +45276,8 @@
      "they have different speeds",
      "it is a scalar",
      "the directions are not different",
-     "direction"
+     "direction",
+     "different masses"
     ]
    },
    "feedback": "Momentum is a vector: it has a direction as well as a size. The cars' momenta are equal in size but opposite in direction, so they are not the same.",
@@ -45250,7 +45382,6 @@
     "scalar",
     "scalars",
     "speeds",
-    "masses",
     "faster",
     "slower",
     "heavier",
@@ -48039,8 +48170,7 @@
      "it is not as big",
      "not as large",
      "it's not as big",
-     "not as much",
-     "decreases as the time increases"
+     "not as much"
     ],
     "wrong": [
      "decreases to zero",
@@ -49117,7 +49247,7 @@
      "m*v"
     ]
    },
-   "either_sign": true,
+   "either_sign": false,
    "use": [
     "check",
     "fix"
@@ -51403,7 +51533,7 @@
      "why": "3 ÷ 0.12 = 25, the largest of all. Her mass is the same each time, so compare change in velocity ÷ time: 5 ÷ 0.50 gives 10, the smallest."
     }
    ],
-   "feedback": "Her mass is the same every time, so the force is proportional to change in velocity ÷ time: 20, 10, 15 and 25. The smallest is 5 m/s stopped in 0.50 s. Neither the slowest landing nor the longest stop alone decides it.",
+   "feedback": "Her mass is the same every time, so the force is proportional to change in velocity ÷ time: 2 ÷ 0.10 = 20, 5 ÷ 0.50 = 10, 9 ÷ 0.60 = 15 and 3 ÷ 0.12 = 25. The smallest is 5 m/s stopped in 0.50 s. Neither the slowest landing nor the longest stop alone decides it.",
    "key_terms": [
     "force",
     "change in momentum",

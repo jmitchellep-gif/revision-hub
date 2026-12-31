@@ -533,6 +533,7 @@ numeric("S67-01", "P1.28", 1, "{desc} What is the size of the average resultant 
         "Force = change in momentum ÷ time: F = (mv − mu) ÷ t.",
         ["force", "change in momentum", "rate of change of momentum"], wrong_from=["v/t", "m*v*t", "m*v"], either_sign=True)
 _split_by("S67-01", notes=("from rest", "between two speeds", "time in ms"), levels=(1, 2, 3))
+_item("S67-01a")["either_sign"] = False   # from rest it only speeds up, so a negative size has no reason behind it (Gemini, 31 Dec)
 setfb("S67-01a", "Force = change in momentum ÷ time. {rest}\nF = (mv − mu) ÷ t\np = m × v\nMomentum before = {Ms} × {u}\nMomentum before = {pu} kg m/s\nMomentum after = {Ms} × {v}\nMomentum after = {pv} kg m/s\n{lab} = {hi} − {lo}\n{lab} = {dp} kg m/s\nF = {dp} ÷ {t}\nF = {ans} N")
 setfb("S67-01b", "Force = change in momentum ÷ time. The speed changes from {u} m/s to {v} m/s, by {dvv} m/s, so the size of the change in momentum is m × {dvv}.\nChange in momentum = {Ms} × {dvv}\nChange in momentum = {dp} kg m/s\nF = (mv − mu) ÷ t\nF = {dp} ÷ {t}\nF = {ans} N")
 _item("S67-01b")["tests"]["wrong_from"] = ["m*v/t", "m*u/t", "m*(v+u)/t", "(v-u)/t", "m*(v-u)*t"]

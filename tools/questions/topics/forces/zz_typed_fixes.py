@@ -2,18 +2,7 @@
 # Strict on wording (John, 28 Dec), but a clearly right answer scores and wrong physics never does.
 # Each fix adds the checker's own examples to the item's tests, so test-questions.js keeps them true.
 _byid = {i["id"]: i for i in items}
-def tfix(id, accept=(), reject=(), add_if=(), add_rw=(), drop_rw=(), drop_if=(), right=(), wrong=()):
-    it = _byid[id]; assert it["type"] == "typed", id
-    it["accept"] = it["accept"] + [a for a in accept if a not in it["accept"]]
-    it["reject"] = it["reject"] + [r for r in reject if r not in it["reject"]]
-    if add_if or drop_if:
-        it["accept_if"] = [s for s in it.get("accept_if", []) if s not in [list(x) for x in drop_if]] + [list(s) for s in add_if]
-    if add_rw or drop_rw:
-        rw = [w for w in it.get("reject_words", []) if w not in drop_rw]
-        it["reject_words"] = rw + [w for w in add_rw if w not in rw]
-    t = it.setdefault("tests", {"right": [], "wrong": []})
-    t["right"] = t["right"] + list(right) + [a for a in accept if a not in t["right"]]
-    t["wrong"] = t["wrong"] + list(wrong) + [r for r in reject if r not in t["wrong"]]
+# tfix comes from qlib (shared by every topic since 29 Dec).
 
 tfix("S1-10", accept=["depth", "width", "radius", "diameter", "amplitude"],
      add_if=[["depth"], ["width"], ["radius"], ["diameter"], ["amplitude"]], add_rw=["water", "fluid"],
@@ -75,3 +64,32 @@ tfix("S1-02", accept=["vectors have direction scalars dont", "vectors have direc
                       "a vector has direction a scalar does not", "a vector has direction a scalar doesnt", "direction not just magnitude", "direction not only magnitude",
                       "direction as well as size", "direction as well as magnitude"],
      right=["vectors have direction, scalars dont", "vectors have direction, scalars don't", "direction, not just magnitude", "Direction as well as size."])
+
+# Gemini check 31 Dec, files 02 and 03 (strict marking; anything Pearson credits still scores)
+tfix("S1-10", accept=["surface area", "air temperature", "temperature of the air", "density of water", "speed of sound", "speed of sound in air"])
+tfix("S1-81", drop_acc=["amount", "value"], why={"amount": "Write magnitude or size: those are the words that score.", "value": "Write magnitude or size: those are the words that score."})
+tfix("S4-11", drop_rw=["constant"], accept=["its speed decreases at a constant rate", "it decelerates at a constant rate", "decelerates at a constant rate", "constant deceleration"],
+     wrong=["constant speed", "it stays constant", "constant"])
+tfix("S6-05", drop_acc=["form", "its form"], why={w: "Write shape: a force can change an object's shape (stretch, squash, bend or twist it)." for w in ["form", "its form"]})
+tfix("S6-08", drop_acc=["w", "gravity force"], why={"w": "W is the symbol. The question asks for the name: weight.", "gravity force": "Call it weight. That is the word that scores."})
+tfix("S6-11", drop_acc=["normal", "contact force"], drop_if=[["normal"], ["contact", "force"]], add_if=[["normal", "force"], ["normal", "contact"]],
+     why={"normal": "Say normal contact force, or reaction.", "contact force": "Friction is a contact force too. Say normal contact force, or reaction."})
+tfix("S6-20", drop_acc=["resistance"], why={"resistance": "Say air resistance, or drag."})
+tfix("S6-23", drop_acc=["backward", "backwards"], why={"backward": "Friction acts in the opposite direction to the motion, whichever way it moves.", "backwards": "Friction acts in the opposite direction to the motion, whichever way it moves."})
+tfix("S7-17", drop_rw=["forward", "forwards", "backwards"],
+     accept=["0 N because the forward and backward forces are equal", "0 N, no net force acts", "zero because the forward and backward forces are equal"],
+     wrong=["forwards", "it acts forwards", "backwards", "forward", "greater than zero", "it is not zero"])
+tfix("S9-06", drop_acc=["field strength"], drop_if=[["field", "strength"]], add_if=[["gravitational", "field", "strength"], ["gravity", "field", "strength"], ["grav", "field", "strength"]],
+     why={"field strength": "Say gravitational field strength. Magnetic and electric fields have a strength too."})
+tfix("S10-07", drop_acc=["terminal v"])
+tfix("S11-15", drop_rw=["braking", "dry"],
+     accept=["a wet road increases braking distance", "worn tyres increase braking distance", "wet road instead of a dry road", "no tread on the tyres",
+             "less braking force", "weaker braking force", "a smaller braking force", "the tyres lose grip"],
+     add_if=[["less", "braking", "force"], ["weaker", "braking"], ["smaller", "braking", "force"], ["lose", "grip"], ["less", "grip"], ["less", "friction"]],
+     reject=["less snow", "less oil", "less gravel", "fewer leaves", "less wet", "less ice", "no snow", "no oil", "no gravel", "no leaves", "no ice", "no rain"],
+     wrong=["a dry road", "new tyres", "a lighter car", "no worn tyres", "less ice"])
+tfix("S12-07", accept=["original", "natural", "unstretched", "unloaded"])
+tfix("S66-07", drop_rw=["masses"],
+     accept=["their speeds are the same but they move in opposite directions", "same speeds and masses, opposite directions",
+             "momentum is a vector quantity, not a scalar", "their directions are not the same", "momentum is a vector, not a scalar"],
+     wrong=["different speeds", "different masses", "momentum is a scalar"])

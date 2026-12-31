@@ -524,7 +524,7 @@ _split_by("S8-06", notes=("from rest", "speeding up", "slowing down"), levels=(2
 setfb("S8-06a", "First the acceleration. Starting from rest, u = 0.\na = (v − u) ÷ t\na = ({v} − 0) ÷ {t}\na = {acc} m/s²\nThen the force:\nF = m × a\nF = {ms} × {acc}\nF = {ans} N")
 setfb("S8-06b", "First the acceleration.\na = (v − u) ÷ t\na = ({v} − {u}) ÷ {t}\na = {dv} ÷ {t}\na = {acc} m/s²\nThen the force:\nF = m × a\nF = {ms} × {acc}\nF = {ans} N")
 setfb("S8-06c", "First the acceleration. It is negative because the speed falls.\na = (v − u) ÷ t\na = ({v} − {u}) ÷ {t}\na = −{dv} ÷ {t}\na = −{acc} m/s²\nThen the force:\nF = m × a\nF = {ms} × −{acc}\nF = −{ans} N\nThe minus sign shows the force acts backwards. The question asks for its size.\nSize of the force = {ans} N")
-for _s in "abc":
+for _s in "c":   # only the slowing-down version: for speeding up a negative answer has no reason behind it (Gemini, 31 Dec)
     _item("S8-06" + _s)["either_sign"] = True   # "size of": a = (4 − 20) ÷ 4 = −4 gives −4800 N, which Edexcel condones
 
 v = []
