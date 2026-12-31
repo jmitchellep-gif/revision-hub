@@ -1,8 +1,8 @@
-/* The smoke alarm (John, 31 Dec): a whole alarm on a ceiling, then a zoom into it, so it is clear what is being looked at.
+/* The smoke alarm (John, 31 Dec): a whole alarm on a ceiling, then its cover fades off, so it is clear what is being looked at.
    Both lab pages load this. It replaces the scene in Uses and dangers and the small drawing on cards and questions. */
 (() => { const u = SIMS.find(s => s.id === 'uses'), oldDraw = u.draw, oldBox = u.alarmBox;
-/* two ways to show the inside: a zoom (live), or the cover fading off in the same place (preview page, for John to compare) */
-const COVER = /alarm=cover/.test(location.search) || (/preview/.test(location.pathname) && !/alarm=zoom/.test(location.search)), CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* John picked the cover fading off in the same place (31 Dec). ?alarm=zoom still shows the other way */
+const COVER = !/alarm=zoom/.test(location.search), CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 u.ceilY = () => narrow() ? 20 : 26;
 u.geo = function(g){ const n = narrow(), cy = this.ceilY(); if(COVER){ const w = Math.min(W - (n ? 24 : 60), 720), x = (W - w)/2; return {n, P:{x:2, y:cy, w:W - 4, h:g.bench - cy - 2}, s:{x, y:cy, w, h:60}}; } const P = n ? {x:8, y:cy + 62, w:W - 16, h:g.bench - cy - 68} : {x:W*.27, y:cy + 18, w:W*.73 - 18, h:g.bench - cy - 34};
   const s = n ? {x:W/2 - 52, y:cy, w:104, h:36} : {x:W*.128 - Math.min(170, W*.2)/2, y:cy, w:Math.min(170, W*.2), h:Math.min(60, W*.075)}; return {n, P, s}; };
