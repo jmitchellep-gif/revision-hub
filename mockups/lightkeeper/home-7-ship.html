@@ -280,6 +280,8 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 .pk3-g button img{width:100%;aspect-ratio:7/4;object-fit:cover;border-radius:7px;display:block}
 .pk3-g button[aria-pressed=true]{background:var(--sel);box-shadow:inset 0 0 0 2px var(--sel-edge)}
 .pk3 .hkp-f{display:flex;justify-content:space-between;padding:12px 22px 16px}
+.poly3{border-radius:0!important;box-shadow:none!important;outline:0!important}.poly3 svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}.poly3 polygon{fill:none;stroke:none;stroke-width:6;stroke-linejoin:round}
+.poly3:hover polygon,.poly3:focus-visible polygon{stroke:var(--dk-ring-glow)}
 .hot3{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:8px}.hot3:hover,.hot3:focus-visible{box-shadow:0 0 0 3px rgba(245,179,1,.7);outline:0}
 .dr3{position:absolute;overflow:hidden;z-index:2;pointer-events:none}.dr3 i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,var(--dk-shelf-lo),var(--dk-shelf-hi) 50%,var(--dk-shelf-lo));transition:transform 2.4s cubic-bezier(.6,0,.3,1)}.dr3 .l{left:0;box-shadow:inset -2px 0 0 #0008}.dr3 .r{right:0;box-shadow:inset 2px 0 0 #0008}
 .r3 #wall7,.r3 #shelf7{display:none}
@@ -356,9 +358,15 @@ function quad3(src,Q,cls){const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=Q,dx1=x1-x2,dx
  const a=x1-x0+g*x1,b=x3-x0+h*x3,d=y1-y0+g*y1,e=y3-y0+h*y3,m=[a/100,d/100,0,g/100,b/100,e/100,0,h/100,0,0,1,0,x0,y0,0,1];
  return `<i class="q3 ${cls||""}" style="transform:matrix3d(${m.map(v=>+v.toFixed(7)).join(",")});background-image:url('${src}')"></i>`}
 const box3=Q=>{const xs=Q.map(p=>p[0]),ys=Q.map(p=>p[1]),a=Math.min(...xs),b=Math.min(...ys);return `left:${a}px;top:${b}px;width:${Math.max(...xs)-a}px;height:${Math.max(...ys)-b}px`};
+/* a tap area shaped like the thing in the picture (an angled album, a spine in perspective): clipped to its outline, with the highlight drawn on that outline (John, 31 Dec) */
+const grow3=(Q,f)=>{const cx=Q.reduce((a,p)=>a+p[0],0)/Q.length,cy=Q.reduce((a,p)=>a+p[1],0)/Q.length;return Q.map(([x,y])=>[cx+(x-cx)*f,cy+(y-cy)*f])};
+function poly3(Q,attrs,cls){const xs=Q.map(p=>p[0]),ys=Q.map(p=>p[1]),a=Math.min(...xs)-2,b=Math.min(...ys)-2,w=Math.max(...xs)+2-a,h=Math.max(...ys)+2-b,pts=Q.map(([x,y])=>`${(x-a).toFixed(1)},${(y-b).toFixed(1)}`).join(" ");
+ return `<button class="${cls||"hot3"} poly3" ${attrs} style="left:${a}px;top:${b}px;width:${w}px;height:${h}px;clip-path:polygon(${Q.map(([x,y])=>`${(x-a).toFixed(1)}px ${(y-b).toFixed(1)}px`).join(",")})"><svg width="${w}" height="${h}" aria-hidden="true"><polygon points="${pts}"/></svg></button>`}
+/* the album's outline on its stand, measured on each room picture (31 Dec) */
+const ALBUM3={laptop:[[164,233],[297,231],[321,296],[318,303],[183,307],[172,298]],"tablet-sideways":[[127,242],[234,240],[253,294],[251,298],[143,303],[138,296]]},ALBUM3P=[[222,58],[343,58],[352,118],[356,120],[354,126],[220,126]];
 /* the phone wall is drawn face on: the frame's opening and the album's two pages, measured on its picture */
 const PHONE_PIC=[[18.5,38],[181.5,38],[181.5,135],[18.5,135]],PHONE_CARDS=[[[227,60.4],[277,58.7],[281.4,113],[229.7,113]],[[287,58.7],[335.4,61],[344.7,113],[293,113]]];
-const frameBtn=Q=>{const p=picNow();return `<button class="hot3" data-frame style="${box3(Q)}" title="Change the picture" aria-label="Picture: ${esc(p[1])}. Change it"></button>`};
+const frameBtn=Q=>{const p=picNow();return poly3(grow3(Q,1.1),`data-frame title="Change the picture" aria-label="Picture: ${esc(p[1])}. Change it"`)};
 /* the window's glass in each picture (measured by eye, 30 Dec), page pixels at the picture's own size */
 const GLASS3={"laptop":[[500.4,66.6],[1065.6,66.6],[1108.2,109.2],[1108.2,323.9],[1065.6,366.6],[500.4,366.6],[457.8,323.9],[457.8,109.2]],"tablet-sideways":[[401.0,105.0],[863.0,105.0],[897.8,139.8],[897.8,315.3],[863.0,350.2],[401.0,350.2],[366.2,315.3],[366.2,139.8]],"tablet-upright":[[152.6,109.7],[667.4,109.7],[706.2,148.5],[706.2,344.1],[667.4,382.9],[152.6,382.9],[113.8,344.1],[113.8,148.5]],"phone":[[58.1,33.4],[331.9,33.4],[352.6,54.0],[352.6,158.1],[331.9,178.7],[58.1,178.7],[37.4,158.1],[37.4,54.0]]};
 const slug=n=>n.toLowerCase().replace(/\s+/g,"-");
@@ -374,7 +382,7 @@ function stage3(kind,s,ox,oy,P){const R=RP[kind],[cw,ch]=R.css,d=R3D+kind+"/",B=
  R.pieces.forEach(q=>{const at=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`,src=d+q.file.replace(/\.png$/,".webp");
   if(q.topic){const pd=P.find(x=>slug(x.n)===slug(q.topic));if(!pd)return;if(pd.got)h+=`<img src="${src}" style="${at}" alt="">`;const [a,b,c,e]=q.plate,pw=c-a,ph=e-b,top=Math.max(q.y,b-pw*1.05);
    btn+=`<button class="p3" data-door="topic" data-t="${pd.t}" style="left:${a-6}px;top:${top}px;width:${pw+12}px;height:${e+8-top}px" aria-label="${esc(pd.lab)}"><span class="n3" style="left:6px;top:${b-top}px;width:${pw}px;height:${ph}px;font-size:${(ph*.4).toFixed(1)}px;padding-bottom:${(ph*.12).toFixed(1)}px">${esc(pd.n)}<i><b style="width:${Math.round(pd.f*100)}%"></b></i></span></button>`}
-  else if(q.book){const bk=B.find(x=>x.f===q.book);if(bk&&bk.got){h+=`<img src="${src}" style="${at}" alt="">`;btn+=`<button class="bk3" data-go="${esc(bk.x.href)}" style="${at}" title="${esc(bk.t)}" aria-label="${esc(bk.t)}"></button>`}}
+  else if(q.book){const bk=B.find(x=>x.f===q.book),O=R.bookOutlines&&R.bookOutlines[q.book];if(bk&&bk.got){h+=`<img src="${src}" style="${at}" alt="">`;btn+=O?poly3(O,`data-go="${esc(bk.x.href)}" title="${esc(bk.t)}" aria-label="${esc(bk.t)}"`,"bk3"):`<button class="bk3" data-go="${esc(bk.x.href)}" style="${at}" title="${esc(bk.t)}" aria-label="${esc(bk.t)}"></button>`}}
   else if(q.picture){if(q.picture==="blueprint"&&picNow()[0]==="blueprint")h+=`<img src="${src}" style="${at}" alt="">`}});
  if(R.picture){const p=picNow();if(p[0]!=="blueprint")h+=quad3(p[2],R.picture,"pic");btn+=frameBtn(R.picture)}
  /* the album shows only cards actually earned (John, 30 Dec) */
@@ -382,13 +390,13 @@ function stage3(kind,s,ox,oy,P){const R=RP[kind],[cw,ch]=R.css,d=R3D+kind+"/",B=
  /* the shelf and the album as a whole open the Collection (a found book opens itself) */
  const bb=(qs)=>{const xs=qs.flat().map(p=>p[0]),ys=qs.flat().map(p=>p[1]);return [Math.min(...xs)-8,Math.min(...ys)-8,Math.max(...xs)+8,Math.max(...ys)+8]};
  if(R.bookOutlines){const [a,b,c,e]=bb(Object.values(R.bookOutlines));btn=`<button class="hot3" data-door="shelf" style="left:${a}px;top:${b}px;width:${c-a}px;height:${e-b}px" aria-label="Bookshelf: ${B.filter(x=>x.got).length} of 8 books"></button>`+btn}
- if(R.albumCards){const [a,b,c,e]=bb(R.albumCards);btn+=`<button class="hot3" data-album style="left:${a}px;top:${b}px;width:${c-a}px;height:${e-b}px" aria-label="Album of cards" title="Cards"></button>`}
+ if(R.albumCards){const Q=ALBUM3[kind];if(Q)btn+=poly3(Q,'data-album aria-label="Album of cards" title="Cards"');else{const [a,b,c,e]=bb(R.albumCards);btn+=`<button class="hot3" data-album style="left:${a}px;top:${b}px;width:${c-a}px;height:${e-b}px" aria-label="Album of cards" title="Cards"></button>`}}
  return `<div class="st3" style="left:${ox}px;top:${oy}px;width:${cw}px;height:${ch}px;transform:scale(${s})">${h}</div><div class="st3" style="left:${ox}px;top:${oy}px;width:${cw}px;height:${ch}px;transform:scale(${s});z-index:3">${btn}</div>`}
 /* a strip drawn at its own size (the upright tablet's shelf; the phone's wall and shelf), fitted to the width of its box */
 function strip3(el,key,dir,bg){const R=RP[key];if(!el||!R)return;const [cw,ch]=R.css,k=el.clientWidth/cw,B=bookGot(),nc=cardsGot();let h=`<img src="${R3D+dir}${bg}" style="left:0;top:0;width:${cw}px;height:${ch}px" alt="">`,btn="";
  R.pieces.forEach(q=>{const at=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`,src=R3D+dir+q.file.replace(/\.png$/,".webp");
   if(q.book){const bk=B.find(x=>x.f===q.book);if(bk&&bk.got){h+=`<img src="${src}" style="${at}" alt="">`;btn+=`<button class="bk3" data-go="${esc(bk.x.href)}" style="${at}" title="${esc(bk.t)}" aria-label="${esc(bk.t)}"></button>`}}
-  else if(/album-cards/.test(q.file)){cardsEarned().slice(0,2).forEach((c,i)=>h+=quad3(c.img,PHONE_CARDS[i],"card"));btn+=`<button class="hot3" data-album style="${at}" aria-label="Album of cards" title="Cards"></button>`}
+  else if(/album-cards/.test(q.file)){cardsEarned().slice(0,2).forEach((c,i)=>h+=quad3(c.img,PHONE_CARDS[i],"card"));btn+=poly3(ALBUM3P,'data-album aria-label="Album of cards" title="Cards"')}
   else if(/picture-/.test(q.file)){const p=picNow();h+=p[0]==="blueprint"?`<img src="${src}" style="${at}" alt="">`:quad3(p[2],PHONE_PIC,"pic");btn+=frameBtn(PHONE_PIC)}});
  el.style.height=ch*k+"px";el.innerHTML=`<div class="st3" style="left:0;top:0;width:${cw}px;height:${ch}px;transform:scale(${k})">${h}${btn}</div>`;
  if(key!=="phone/wall")el.setAttribute("aria-label",`Bookshelf: ${B.filter(x=>x.got).length} of 8 books`)}
