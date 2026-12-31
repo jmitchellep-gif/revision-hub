@@ -85,13 +85,18 @@ const dashAt=(t,star)=>{const L=window.LK_STUDENT,b=L&&L.planURL?L.planURL.repla
 function taskHref(s){const slug=s.t&&window.LK_TOPIC_PAGES?LK_TOPIC_PAGES[s.t]:null;
  if(s.kind==="Core skill builder")return "skills/index.html";
  if(s.kind==="Rocket")return "home-7.html#rocket";   // before launch the rocket is on Home: #rocket opens its task list
- if(s.t&&(s.kind==="Exam questions"||s.kind==="Quick check"||s.kind==="Rating check"))return dashAt(s.t,s.star);
+ if(s.plan)return dashAt(0).replace(/#.*$/,"#start");
+ if(s.star&&(s.kind==="Exam questions"||s.kind==="Quick check"||s.kind==="Rating check"))return startAt(s);
  if(!slug)return s.t?dashAt(s.t,s.star):null;
  /* a star's Star check is in its simulation where a lab section covers it (John, 24 Dec); quick checks, rating checks and stars with no lab use the question page */
  const lab=s.star&&s.kind==="Star check"&&window.COSMOS_LAB_MAP&&COSMOS_LAB_MAP[slug],sec=lab&&(lab.stars[s.star]||[])[0];
  if(sec)return `sims/${sec.file||lab.file}?route=${window.LK_ROUTE||"4PH1"}#sim=${sec.sim}&mode=check&from=${s.star}`;
- return dashAt(s.t,s.star)}
-function openTask(s){if(window.LKT&&s.kind==="Confidence rating"){LKT.open(2,s.t);return}
+ return s.star&&s.kind==="Star check"?startAt(s):dashAt(s.t,s.star)}
+/* straight into a star's quiz or exam questions (pages.js, #start), not the Map (newcomer walk-through, 31 Dec) */
+function startAt(s){const x=S.find(y=>y.id===s.star);return dashAt(0).replace(/#.*$/,"#start/"+s.star+"/"+(s.kind==="Exam questions"?"exam":x&&x.fading?"review":"check"))}
+function openTask(s){/* ratings are changed on the Confidence page, where the five levels are spelt out; pages with no dashboard behind them use the tool */
+ if(s.kind==="Confidence rating"&&window.LK_STUDENT){location.href=dashAt(0).replace(/#.*$/,"#results/conf"+(s.t?"/"+s.t:""));return}
+ if(window.LKT&&s.kind==="Confidence rating"){LKT.open(2,s.t);return}
  if(window.LKT&&s.kind==="Set-up"){LKT.open(1);return}
  const h=taskHref(s);if(h)location.href=h;else uc(s.title||"This task")}
 function finish(){const s=STEPS[Q[0]];openTask(Object.assign({},s,{title:step(0).title}))}
@@ -187,6 +192,18 @@ const CLASS_T=(h=>h&&h.classT!=null?h.classT:4)(window.LK_STUDENT&&LK_STUDENT.ho
 const WARN=`<svg class="wi" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" style="vertical-align:-.12em"><path d="M12 3.5 2.5 20.5h19z"/><path d="M12 10v4.5M12 17.6v.1"/></svg>`;
 const tNote=t=>{const f=t.stars.filter(x=>x.fading).length;if(f)return `<span class="due">${WARN} ${f} ${STORY?"fading":"to review"}</span>`;if(t.fog)return `<span class="cap">${STORY?"In the nebula":"Not started"}</span>`;if(t.i===CLASS_T)return `<span class="cap" style="color:var(--info)">▶ In class now</span>`;if(t.lit===t.total)return `<span class="cap">${ic("check",14)} All ${W("lit")}</span>`;return `<span class="cap">${t.total-t.lit} to go</span>`};
 const topicRows=(sz=13,cur,one)=>`<div class="hk-rows ${one?"one":""}">${TOPICS.map(t=>`<a href="#" data-hk="topic" data-t="${t.i}" class="hk-row ${t.i===cur?"cur":""}" title="${esc(t.n)}" style="--c:${t.hue}"><span class="nm">${t.short}</span><span class="ic">${t.stars.map(x=>stIcon(x.stage,sz,x.fading)).join("")}</span><b class="ct">${one&&t.stars.some(x=>x.fading)?'<span class="due">'+WARN+'</span> ':""}${t.lit+"/"+t.total}</b><span class="nt">${tNote(t)}</span></a>`).join("")}</div>`;
+
+/* One next step (31 Dec): inside the one menu the student dashboard is open behind Home, and its plan's first step, the one on the Map, is Home's too. Looked at when Home opens and each time it is shown again */
+const PLAN={mixed:["Quick check","Start the check"],review:["Quick check","Start the check"],check:["Star check","Start the check"],learn:["Learn","Start learning"],lab:["Simulation","Open the simulation"],exam:["Exam questions","Start the questions"],set:["Exam questions","Start the questions"],paper:["Timed test","Start the test"],diagnostic:["Diagnostic test","Start the test"],improve:["Improve","Start"],practise:["Practise","Start"],rate:["Confidence rating","Rate them"]};
+const OWN=STEPS.slice();let was="";
+function planStep(){let x=null;try{const f=window.parent!==window&&window.parent.COSMOS_FRAME&&window.parent.document.getElementById("dash"),w=f&&f.contentWindow,as=(location.search.match(/[?&]as=(\w+)/)||[])[1];if(!w||!w.TopicSpace||!w.TopicSpace.now||!w.Plan||!w.Stu||as&&as!==w.Stu.id)return false;x=w.TopicSpace.now()}catch(e){return false}
+ const key=JSON.stringify(x);if(key===was)return true;was=key;STEPS.length=0;
+ if(x){const k=PLAN[x.k]||["Next step","Start"],many=x.ids.length>1,rev=x.k==="mixed"||x.k==="review",o=OWN.find(s=>s.star===x.ids[0])||{};
+  STEPS.push({plan:1,rule:rev?2:1,t:x.t,star:x.ids[0],art:"img/disc/"+(rev?"supernova-remnant":"sun-like-star")+".png",mins:x.m,kind:many?"Review":k[0],btn:many?"Start the review":k[1],story:[x.name,""],plain:[x.name,""],why:x.why||o.why||"",res:"",resS:"",resP:""},...OWN.filter(s=>!s.star||!x.ids.includes(s.star)))}
+ else STEPS.push(...OWN);
+ OWN.forEach(s=>{if(STEPS.length<3&&!STEPS.includes(s))STEPS.push(s)});
+ Q=STEPS.map((_,i)=>i);fire();return true}
+if(LKH){let n=0;const again=()=>{if(!planStep()&&n++<80)setTimeout(again,150)};addEventListener("load",again);addEventListener("resize",()=>{if(innerWidth)planStep()})}
 
 window.HK={warn:WARN,MARK,uc,openTask,taskHref,choose,topicLinks,LABS,topicRows,tNote,get story(){return STORY},S,TOPICS,STEPS,step,ors,SK,EX,skStage,WEEK,RATINGS,NEAR,SIMS,PAPERS,DEST,lit,bright,fadingN,
  W,SN,ic,stIcon,esc,bar,skyline,confNum,storySwitch,setStory,toast,thresholds:{young:YT,bright:BT,target:TGT},on:f=>{subs.push(f);f()},fire,

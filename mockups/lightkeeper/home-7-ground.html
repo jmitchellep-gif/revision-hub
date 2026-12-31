@@ -284,7 +284,7 @@ function render(){if(!HK.story){location.replace(LS.offURL());return}
  top.innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`<a class="pill" href="rocket.html">${ic("rocket")}Rocket</a><button class="pill" data-door="galaxy">${ic("map")}Galaxy</button><button class="pill" data-door="shelf">${ic("book")}Collection</button><button class="pill" data-hkp-open>${ic("clock")}Plan</button><a class="pill ab" href="${esc(ABOUT)}" title="About" aria-label="About">${ic("info")}<span class="w">About</span></a><button class="pill" data-hk="tools">`);
  document.body.classList.toggle("ready",!r.next);
  const done=HK.TOPICS.filter(t=>t.total&&t.lit===t.total).length,hl=top.querySelector(".hello");
- if(hl){const w=document.createElement("div");w.className="who7";hl.replaceWith(w);w.append(hl);w.insertAdjacentHTML("beforeend",`<p><b>${HK.lit}</b> of ${HK.S.length} stars lit${done?` · <b>${done}</b> ${done===1?"topic":"topics"} finished`:""}</p>`)}
+ if(hl){const w=document.createElement("div");w.className="who7";hl.replaceWith(w);w.append(hl);w.insertAdjacentHTML("beforeend",`<p><b>${HK.lit}</b> of ${HK.S.length} stars lit${HK.bright?` · <b>${HK.bright}</b> strong`:""}</p>`)}
  const s0=HK.step(0),nOr=HK.ors().length,needs=r.n||HK.lit?HKC.NEEDS().filter(x=>!(s0.rule===2&&x.or===2)&&!/^Nothing/.test(x.t)).slice(0,2):[];
  const lc=document.getElementById("lcol");
  lc.innerHTML=`${HKC.nextHTML()}${nOr?`<button class="or-more" data-ormore aria-expanded="false">${nOr} other ${nOr===1?"option":"options"}</button>`:""}`;

@@ -88,11 +88,13 @@ window.TopicSpace = (function () {
       lab: function () { return lab ? item(lab.n, '', { href: '../lightkeeper/sims/' + lab.f + '?route=' + LK_ROUTE }) : item('Under construction', '', 'none'); }
     })[k]();
   }
+  /** Quiz always says what to press: when the suggested step is somewhere else, its first choice is the gold one. */
+  function lead(html, k) { return k === 'quiz' && !/class="gold"/.test(html) ? html.replace(/^<(button|a)( class="[^"]*")?/, '<$1 class="gold"') : html; }
   function topic(g) {
     var t = g.t, F = D.facts(t), n = next(t), on = tray || n.tile, note = { learn: '', quiz: F.quiz == null ? '' : 'Average ' + F.quiz + '%', exam: F.marks.of ? F.marks.got + ' / ' + F.marks.of + ' marks' : '', lab: '' };
     return back('map', 'Whole course') + head(Art.topic(t), g.name, artefact(t) + '<a class="tp-res" href="#results/quiz/' + t + '">Results</a>') + bar(g) + sure(t, F) + (window.StudentSchool ? StudentSchool.line(t) : '') + review(g) +
       '<div class="tp-four">' + ['learn', 'quiz', 'exam', 'lab'].map(function (k) { return '<button class="tp-t" data-tp="tray" data-k="' + k + '" aria-expanded="' + (k === on) + '">' + I(ICON[k]) + '<span><b>' + NAME[k] + '</b><small>' + (k === n.tile && k !== on ? 'Next step' : note[k]) + '</small></span></button>'; }).join('') + '</div>' +
-      '<div class="tp-tray">' + (options(t, on, n) || first(t)) + (on !== 'quiz' && !Diagnostic.skipped(t) && !g.ideas.some(function (x) { return x.state !== 'none'; }) ? placed(t) : '') + '</div>' + list(g);
+      '<div class="tp-tray">' + (lead(options(t, on, n), on) || first(t)) + (on !== 'quiz' && !Diagnostic.skipped(t) && !g.ideas.some(function (x) { return x.state !== 'none'; }) ? placed(t) : '') + '</div>' + list(g);
   }
   /** A topic with no notes yet still has its key ideas to learn: the first that isn't strong. */
   function first(t) { var L = S.life(), s = S.starsOf(t).filter(function (s) { return L[s.id].stage < 3; })[0] || S.starsOf(t)[0]; return item('Learn ' + S.name(s.id), S.learnMins(s.id) + ' min', { run: { type: 'learn', star: s.id } }); }
@@ -126,12 +128,19 @@ window.TopicSpace = (function () {
 
   /* ---- everything ---- */
   var VERB = { learn: 'Learn ', check: 'Check ', review: 'Quick check: ', mixed: 'Review ', improve: 'Improve ', exam: 'Exam questions: ', diagnostic: 'Diagnostic test: ', lab: '', paper: '' };
-  /** The step Home would start with. Home asks a new student to pick a topic instead, and here the list below does that. */
-  function step(words) {
-    var g = Plan.live(), T = Plan.following(); if (!g && Plan.choosing()) return '';
-    var l = g ? g.steps : Plan.plan(), n = -1; l.some(function (s, i) { if ((!g || i >= g.i) && s.k !== 'rest' && s.k !== 'end') { n = i; return true; } return false; }); if (n < 0) return '';
-    return (words ? '<p class="lab">Next step</p>' : '') + item((l[n].k === 'mixed' && l[n].run && (l[n].run.star || (l[n].run.stars || []).length === 1) ? VERB.review : VERB[l[n].k] || '') + l[n].name, words ? l[n].m + ' min' : '', { dash: 'open', n: n }, 'gold');
+  /** The step Home would start with, and its place in the plan, or null. Home asks a new student to pick a topic instead, and here the list below does that. */
+  function first1() {
+    var g = Plan.live(); if (!g && Plan.choosing()) return null;
+    var l = g ? g.steps : Plan.plan(), n = -1; l.some(function (s, i) { if ((!g || i >= g.i) && s.k !== 'rest' && s.k !== 'end') { n = i; return true; } return false; }); if (n < 0) return null;
+    var s = l[n], ids = s.run && (s.run.stars || s.run.star && [s.run.star]) || (s.star ? [s.star] : []); return { n: n, s: s, ids: ids, name: (s.k === 'mixed' && ids.length === 1 ? VERB.review : VERB[s.k] || '') + s.name };
   }
+  function step(words) { var x = first1(); return !x ? '' : (words ? '<p class="lab">Next step</p>' : '') + item(x.name, words ? x.s.m + ' min' : '', { dash: 'open', n: x.n }, 'gold'); }
+  /** The same step for the story Home (home.js), which shows it as its own next step. why = the reason in a sentence. */
+  function now() {
+    var x = first1(), T = x && Plan.following(), one = x && x.ids.length === 1 && S.by[x.ids[0]]; if (!x) return null;
+    return { k: x.s.k, m: x.s.m, t: x.s.t || (S.by[x.ids[0]] || {}).t || 0, ids: x.ids, name: x.name, why: T && T.topic && one && one.t === T.topic ? 'Your ' + S.TOPICS[T.topic] + ' test is ' + (T.days === 0 ? 'today' : T.days === 1 ? 'tomorrow' : 'on ' + S.date(T.t)) + '.' : x.ids.length > 1 ? x.ids.map(S.name).join(', ') + '.' : one && /^(mixed|review)$/.test(x.s.k) ? S.task('review', one.id).why + '.' : x.s.why ? x.s.why.replace(/\.?$/, '.') : '' };
+  }
+  function begin() { var x = first1(); if (x) D.open(x.n); return !!x; }
   function course(M) {
     var A = M.topics, sum = A.reduce(function (o, g) { ['strong', 'started', 'none', 'due'].forEach(function (k) { o[k] += g[k]; }); return o; }, { strong: 0, started: 0, none: 0, due: 0 }); sum.due += M.skills.reduce(function (n, g) { return n + g.due; }, 0);
     function row(g) { return '<a href="#map/' + g.t + '"><b>' + g.name + '</b><small>' + g.strong + ' of ' + g.of + ' strong</small>' + (g.due ? '<em>' + g.due + ' to review</em>' : '') + '</a>'; }
@@ -156,5 +165,5 @@ window.TopicSpace = (function () {
     if (b.dataset.tp === 'run') return Run.start(runs[+b.dataset.n]);
     tray = b.dataset.k; Pages.draw(); var f = document.querySelector('.tp-t[data-k=' + tray + ']'); if (f) f.focus({ preventScroll: true });
   });
-  return { panel: panel, step: step, next: function (t) { var n = next(t); return item(n.name, '', n.go, 'gold'); } };     // the same next step on My results
+  return { panel: panel, step: step, now: now, begin: begin, next: function (t) { var n = next(t); return item(n.name, '', n.go, 'gold'); } };     // the same next step on My results
 })();
