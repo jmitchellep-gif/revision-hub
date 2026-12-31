@@ -1,108 +1,93 @@
-"""Flight path for the launch film: a simplified computer model, fitted to published flight times. Python + numpy only.
-x = distance towards orbit (m), h = height of the ENGINE END above its lift-off position (m), lean = degrees from upright, + = towards orbit.
-Masses, thrusts and drag are our estimates. SpaceX's own figures for them aren't public in full."""
-import math,csv,sys,os
+"""Flight path for the launch film, built from readings of a real flight (Starship Flight 16, 21 Dec 2026). Python + numpy only.
+The speeds and heights in CLIMB and FALL were read off the broadcast's own display. Everything between them, and every distance, is worked out from them.
+towards = distance towards orbit (m), up = height of the ENGINE END above where it started (m), lean = degrees from upright, + = towards orbit.
+Times are the mission clock. The rocket starts to move about 2 s after the clock reaches zero."""
+import math,csv,os
 import numpy as np
-HERE=os.path.dirname(os.path.abspath(__file__));dt=.05;G0=9.81;RE=6.371e6
-g=lambda h:G0*(RE/(RE+h))**2
-rho=lambda h:1.225*math.exp(-max(h,0)/7600)
-lerp=lambda a,b,q:a+(b-a)*min(1,max(0,q))
-sm=lambda q:(lambda q:q*q*(3-2*q))(min(1,max(0,q)))
-STAGE=140.;MECO=138.
-def ascent(thr,kick):
-    x=h=vx=vh=0;m=5.45e6;t=0;R=[]
-    while t<STAGE-1e-9:
-        v=math.hypot(vx,vh)
-        # straight up for 11 s, then a very small lean, then the body follows its own direction of travel
-        if t<11:a=0
-        elif t<30:a=kick*sm((t-11)/19)
-        else:a=math.degrees(math.atan2(vx,vh))
-        T=80e6*thr*(.78 if 48<t<68 else 1)
-        if t>105:T=min(T,m*G0*3.2)
-        if t>MECO:T=80e6*3/33*.6
-        D=.5*rho(h)*v*v*.45*63.6
-        ax=T/m*math.sin(math.radians(a))-(D/m*vx/v if v else 0);ah=T/m*math.cos(math.radians(a))-g(h)+vx*vx/RE-(D/m*vh/v if v else 0)
-        R.append((t,x,h,v,a,33 if t<MECO else 3,'climb' if t<MECO else 'middle engines only'))
-        vx+=ax*dt;vh+=ah*dt;x+=vx*dt;h+=vh*dt;m-=T/(345*G0)*dt;t+=dt
-    return R,(x,h,vx,vh)
-LEAN=4600.
-def fit():
-    from itertools import product
-    p=np.array([.85,3.]);tgt=np.array([65e3,LEAN])
-    f=lambda p:(lambda s:np.array([s[1],math.degrees(math.atan2(s[2],s[3]))*100]))(ascent(*p)[1])-tgt
-    for _ in range(25):
-        F=f(p);J=np.column_stack([(f(p+np.eye(2)[i]*[.002,.02][i])-F)/[.002,.02][i] for i in (0,1)])
-        s=np.linalg.solve(J,F);s=np.clip(s,[-.05,-.5],[.05,.5]);p=p-s
-        if abs(F[0])<20 and abs(F[1])<1:break
-    return p,F
-FLIP0=140.8;BB0=145.;IGN_H=1300.
-def booster(s,bb_dur,xaim=250.,acc=None,bba=-95.,cd=.85):
-    x,h,vx,vh=s;t=STAGE;R=[];a0=math.degrees(math.atan2(vx,vh));m=510e3
-    phase='b'
-    while h>IGN_H or vh>0:
-        v=math.hypot(vx,vh);n=0;ax=0;ah=-g(h)+vx*vx/RE;p='falling, engines off'
-        if t<BB0+bb_dur:
-            # nose goes up and over; slow start, quick middle, soft stop
-            a=lerp(a0,bba,sm((t-FLIP0)/9.));n=3;p='turning round'
-            T=80e6*3/33*.6
-            if t>=BB0:n=13;p='boostback burn';T=80e6*13/33*lerp(0,acc,(t-BB0)/1.5)
-            ax+=T/m*math.sin(math.radians(a));ah+=T/m*math.cos(math.radians(a));m-=T/(345*G0)*dt
-        else:
-            tt=t-(BB0+bb_dur);a=lerp(bba,10,sm(tt/80))  # slow turn to engines-down while coasting over the top
-            
-            if vh<-50:a=lerp(a,-math.degrees(math.atan2(vx,-vh)),sm((tt-90)/60))
-        D=.5*rho(h)*v*v*cd*(1+.45*sm((v-300)/80))*63.6
-        if v:ax-=D/m*vx/v;ah-=D/m*vh/v
-        R.append((t,x,h,v,a,n,p));vx+=ax*dt;vh+=ah*dt;x+=vx*dt;h+=vh*dt;t+=dt
-        if t>600:break
-    return R,(x,h,vx,vh,m,a,t)
-TS=22.;NS=6;AIM=212.  # out over the sea at ignition; the sideways movement fades away through the burn
-CATCH=61.  # engine end 72 m above the water, 61 m above where it started on the 11 m stand
-def landing(e):
-    """Landing burn: a smooth path from ignition to the catch, 25 s, matching speed at the start and stopping at the end."""
-    x0,h0,vx0,vh0,m,a0,t0=e;R=[];n=int(25/dt)
-    # height: hard braking on 13 engines for 6.5 s, then 3 engines
-    t1=6.5;v1=-26.;T=25.
-    k=(vh0-v1)
-    # speed curve through (0,vh0),(t1,v1),(T,0) scaled so the height is right
-    def vel(t,q):
-        if t<t1:return v1+k*(1-t/t1)**q
-        return v1*(1-(t-t1)/(T-t1))**w
-    # choose w so that the last part covers what is left
-    q=1.35;d1=-(v1*t1+k*t1/(q+1));rem=h0-CATCH-d1
-    global W;w=-v1*(T-t1)/rem-1;W=(q,w,rem)
-    h=h0;x=x0
-    for i in range(n+1):
-        t=i*dt;vh=vel(t,q)
-        # sideways: one smooth glide in from the sea, fastest at the start and finished before the arms close
-        u=min(1,t/TS);x=x0*(1-u)**(NS+1);dx=-x0*(NS+1)/TS*(1-u)**NS
-        ax=x0*(NS+1)*NS/TS**2*(1-u)**(NS-1)
-        ah=(vel(min(T,t+.05),q)-vel(max(0,t-.05),q))/.1
-        want=math.degrees(math.atan2(ax,max(3,ah)+G0));lean=want if i==0 else pl+(want-pl)*dt/.8  # leans the way it has to push, never snaps
-        if i==0:lean=a0
-        pl=lean
-        R.append((t0+t,x,h,math.hypot(vh,dx),lean,13 if t<t1 else 3,'landing burn'))
-        h+=vel(t+dt/2,q)*dt if t<T-dt/2 else 0
-    return R
-def allrows():
-    p,F=fit();A,s=ascent(*p)
-    # boostback thrust, its angle, and drag are fitted so that it comes back to the pad, on time, at the right speed
-    bb=36.;q=np.array([.55,-95.,.85]);step=np.array([.002,.3,.01])
-    f=lambda q:(lambda e:np.array([(e[0]-AIM)/100,e[6]-364,(math.hypot(e[2],e[3])-347)/5]))(booster(s,bb,acc=q[0],bba=q[1],cd=q[2])[1])
-    for _ in range(40):
-        F=f(q);J=np.column_stack([(f(q+np.eye(3)[k]*step[k])-F)/step[k] for k in range(3)])
-        q=q-np.clip(np.linalg.solve(J,F),[-.03,-3,-.1],[.03,3,.1])
-        if abs(F).max()<.05:break
-    B,e=booster(s,bb,acc=q[0],bba=q[1],cd=q[2]);L=landing(e)
-    info=dict(throttle=p[0],kick=p[1],stage=s,boostback=q,resid=F,ign=e,W=W,catch_t=L[-1][0],max_h=max(r[2] for r in B))
-    return A,B,L,info
+HERE=os.path.dirname(os.path.abspath(__file__));RE=6.371e6
+# mission clock (s), speed (km/h), height (km) as shown
+CLIMB=[(2,1,.1),(4,19,.1),(6,48,.1),(8,81,.1),(10,115,.2),(12,150,.2),(14,186,.3),(17,241,.4),(20,300,.6),(25,402,1.1),(30,513,1.6),(35,635,2.3),(40,767,3.2),(45,915,4.2),(50,1078,5.4),(55,1244,6.8),(60,1420,8.3),(65,1580,10.),(70,1771,11.8),(75,2003,13.8),(79,2229,15.8),(85,2521,17.9),(90,2825,20.7),(95,3138,23.4),(100,3473,26.3),(105,3812,29.4),(110,4160,32.8),(115,4511,36.4),(120,4861,40.1),(125,5215,44.1),(130,5519,48.3),(133,5617,50.7),(135,5684,52.5),(136,5717,53.3),(137,5750,54.2),(138,5782,55.),(139,5808,55.8)]
+FALL=[(193,1857,86.4),(196,1813,87.1),(199,1774,87.8),(204,1720,88.7),(209,1683,89.3),(214,1661,89.7),(219,1657,89.8),(224,1670,89.8),(229,1701,89.4),(234,1748,88.9),(239,1810,88.1),(249,1973,85.8),(254,2070,84.3),(264,2292,80.6),(269,2416,78.3),(284,2810,70.2),(294,3095,63.6),(299,3242,60.),(309,3541,51.9),(314,3690,47.5),(324,3932,39.1),(329,4091,33.3),(334,4150,27.8),(339,4070,22.5),(343,3784,18.3),(345,3571,16.4)]
+TURN=[(140,None),(143,None),(144,35),(145,14),(146,-10),(147,-37),(148,-60),(149,-80),(150,-89),(151,-93),(152,-96),(188,-96)]  # read off the small rocket on the display
+LAND_UP=[(380,250,-40),(383,160,-24),(385,118,-18),(387,88,-11),(389,72,0)]  # above the water, judged from the picture against the tower
+LAND_OUT=[(373,150),(380,62),(383,38),(385,20),(387,6),(388.3,0),(389,0)]
+LAND_LEAN=[(373,6),(378,0),(380,-0.),(382,4),(383,8),(384,10),(385,10),(386,9),(387,7),(388,3),(389,0)]
+IGN=366.5;dt=.05
+def pch(x,y,q,slopes=None):
+    x=np.array(x,float);y=np.array(y,float);h=np.diff(x);d=np.diff(y)/h;m=np.zeros(len(x))
+    if slopes is not None:m=np.array(slopes,float)
+    else:
+        for i in range(1,len(x)-1):
+            if d[i-1]*d[i]>0:w1=2*h[i]+h[i-1];w2=h[i]+2*h[i-1];m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i])
+        m[0],m[-1]=d[0],d[-1]
+    i=np.clip(np.searchsorted(x,q,side='right')-1,0,len(h)-1);u=(q-x[i])/h[i]
+    return (1+2*u)*(1-u)**2*y[i]+u*(1-u)**2*h[i]*m[i]+u*u*(3-2*u)*y[i+1]+u*u*(u-1)*h[i]*m[i+1]
+cum=lambda f:np.concatenate([[0],np.cumsum((f[1:]+f[:-1])/2*dt)])
+def solve(f,p,n=30):
+    for _ in range(n):
+        r=f(p);J=np.column_stack([(f(p+e)-r)/1e-3 for e in np.eye(len(p))*1e-3]);p=p-np.linalg.lstsq(J,r,rcond=None)[0]*.7
+    return p,f(p)
+def climb():
+    d=np.array(CLIMB);t=np.arange(0,140+dt/2,dt);v=pch(np.r_[0,1.9,d[:,0],140],np.r_[0,0,d[:,1],5822]/3.6,t)
+    K=[25,30,40,50,60,80,100,120,140];SEEN=np.array([4,8,16,23,28,38,45,50,55.])   # lean judged from the small rocket on the display
+    def path(p):
+        a=np.radians(pch([0,20]+K,np.r_[0,0,p[:-1]],t));up=cum(v*np.cos(a));return a,up,cum(v*np.sin(a)/(1+up/RE))
+    def res(p):   # the height display lags the speed display a little; the lag is fitted
+        a,up,_=path(p);r=np.interp(d[:,0]-p[-1],t,up)/1e3+.08-d[:,2];return np.r_[r,.02*(p[:-1]-SEEN)]
+    p,r=solve(res,np.r_[SEEN,.8]);a,up,x=path(p);print('climb: worst height error km',abs(r[:len(d)]).max(),'lean',p[:-1],'lag s',p[-1])
+    return t,v,np.degrees(a),up,x
+def fall():
+    """backwards from the tower: speeds are known, the steepness is fitted so that the heights match"""
+    d=np.array(FALL);t=np.arange(188,IGN+dt/2,dt)
+    v=pch(np.r_[188,d[:,0],355,IGN],np.r_[1950,d[:,1],2360,1440]/3.6,t)
+    K=[188,200,219,235,250,270,290,310,330,345,IGN]
+    def path(p):
+        s=np.radians(pch(K,np.r_[p[:-1],82],t));vh=-v*np.sin(s);return s,p[-1]*1e3+cum(vh)
+    def res(p):s,h=path(p);return np.r_[np.interp(d[:,0],t,h)/1e3-d[:,2],.002*np.diff(np.diff(p[:-1]))]
+    p,r=solve(res,np.array([-32,-20,0,20,35,50,60,68,73,78,85.]));s,h=path(p)
+    print('return: worst height error km',abs(r[:len(d)]).max(),'steepness',p,'height at ignition',h[-1])
+    vx=-v*np.cos(s);x=cum(vx);x=x-x[-1]+420;return t,v,s,h,x,vx,-v*np.sin(s)
+def rows():
+    t,v,a,up,x=climb();R=[]
+    eng=lambda q:33 if q<138 else 13 if q<139 else 5
+    for i in range(len(t)):R.append((t[i],x[i],up[i],v[i]*3.6,a[i],eng(t[i]) ,'on the stand' if t[i]<2 else 'climb' if t[i]<138 else 'most engines stop'))
+    A=R
+    ft,fv,fs,fh,fx,fvx,fvh=fall();off=0
+    # turn and boostback: smooth join between the two measured parts
+    a0=math.radians(a[-1]);vx0,vh0=v[-1]*math.sin(a0),v[-1]*math.cos(a0)
+    tt=np.arange(140,188+dt/2,dt);t1=147.;c=tt<=t1
+    xc=x[-1]+vx0*(tt-140);hc=up[-1]+vh0*(tt-140)-.5*9.6*(tt-140)**2;h1=up[-1]+vh0*7-.5*9.6*49;vh1=vh0-9.6*7;x1=x[-1]+vx0*7
+    L=188-t1;u=np.clip((tt-t1)/L,0,1)
+    # sideways push: strongest on 33 engines, then 13, then 3 (seen on the display)
+    push=np.interp(tt,[147,148.5,157,160,170,172,183,184],[0,33,33,13,13,3,3,0]);push[tt>184]=0;W=cum(push);vx=vx0+(fvx[0]-vx0)*W/W[-1];xb=x[-1]+cum(vx)
+    hb=pch([t1,188],[h1,fh[0]],tt,[vh1,fvh[0]]);h=np.where(c,hc,hb)
+    print('join: distance from the climb side',xb[-1],'from the tower side',fx[0],'difference',xb[-1]-fx[0],'thrust m/s2 on 33',(vx0-fvx[0])*33/W[-1],'vh',vh1,fvh[0],'mean needed',(fh[0]-h1)/L)
+    shift=(xb[-1]-fx[0])
+    B=[];ld=pch([k for k,_ in TURN],[a[-1],a[-1]]+[z for _,z in TURN[2:]],tt)
+    sp=np.hypot(vx,np.gradient(h,dt))*3.6
+    e2=lambda q:5 if q<146.8 else 13 if q<147.9 else 33 if q<158 else 13 if q<171 else 3 if q<184 else 0
+    for i in range(len(tt)):
+        q=tt[i];B.append((q,xb[i],h[i],sp[i],ld[i],e2(q),'stages part, turning round' if q<148 else 'boostback burn' if q<184 else 'falling, engines off'))
+    fade=np.clip((IGN-ft)/(IGN-188),0,1);fx2=fx+shift*fade
+    trav=np.degrees(np.arctan2(-fvx,-fvh))
+    for i in range(1,len(ft)):
+        q=ft[i];w=min(1,max(0,(q-240)/40));w=w*w*(3-2*w);b=float(pch([188,270],[-96,20],q,[0,0])) if q<270 else 20
+        B.append((q,fx2[i],fh[i],fv[i]*3.6,b*(1-w)+trav[i]*w,0,'falling, engines off'))
+    # landing
+    q=np.arange(IGN+dt,389+dt/2,dt);v0=400;hi=fh[-1]+11;h2=hi-6.5*(v0+115)/2
+    H=pch([IGN,373]+[k[0] for k in LAND_UP],[hi,h2]+[k[1] for k in LAND_UP],q,[-v0,-115]+[k[2] for k in LAND_UP])
+    X=pch([IGN]+[k[0] for k in LAND_OUT],[420]+[k[1] for k in LAND_OUT],q);N=pch([IGN]+[k[0] for k in LAND_LEAN],[trav[-1]]+[k[1] for k in LAND_LEAN],q)
+    S=np.hypot(np.gradient(H,dt),np.gradient(X,dt))*3.6;print('landing: 13-engine part ends at',h2)
+    C=[(q[i],X[i],H[i]-11,S[i],N[i],13 if q[i]<373.3 else 5 if q[i]<388 else 3 if q[i]<388.9 else 0,'landing burn' if q[i]<388.9 else 'caught') for i in range(len(q))]
+    return A,B+C
 if __name__=='__main__':
-    A,B,L,i=allrows();print(i)
-    for name,rows in (('stack-climb.csv',A),('booster-return.csv',B+L)):
+    A,B=rows()
+    for name,R in (('stack-climb.csv',A),('booster-return.csv',B)):
         with open(os.path.join(HERE,name),'w',newline='') as f:
-            w=csv.writer(f);w.writerow('seconds_after_liftoff metres_towards_orbit metres_up speed_kmh lean_degrees engines_lit what'.split())
-            for j,r in enumerate(rows):
-                fine=r[-1] in('landing burn','turning round') or r[0]<20
-                if j%(5 if fine else 20)==0 or j==len(rows)-1:w.writerow([f'{r[0]:.2f}',f'{r[1]:.1f}',f'{r[2]:.1f}',f'{r[3]*3.6:.0f}',f'{r[4]:.1f}',r[5],r[6]])
-    for rows in(A,B,L):
-        for r in rows[::200 if rows is not L else 40]:print('%.1f x%.0f h%.0f v%.0f lean%.1f n%d %s'%(r[0],r[1],r[2],r[3]*3.6,r[4],r[5],r[6]))
+            w=csv.writer(f);w.writerow('mission_clock_seconds metres_towards_orbit metres_up speed_kmh lean_degrees engines_lit what'.split())
+            for j,r in enumerate(R):
+                fine=r[0]<20 or 137<r[0]<153 or r[0]>366
+                if j%(5 if fine else 20)==0 or j==len(R)-1:w.writerow([f'{r[0]:.2f}',f'{r[1]:.1f}',f'{r[2]:.1f}',f'{r[3]:.0f}',f'{r[4]:.1f}',r[5],r[6]])
+    for R in(A,B):
+        for r in R[::200]:print('%.1f x%.0f h%.0f v%.0f lean%.1f n%d %s'%r)
+    for r in B[-460::40]:print('%.1f x%.0f h%.0f v%.0f lean%.1f n%d %s'%r)

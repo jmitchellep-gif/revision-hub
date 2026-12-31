@@ -10,38 +10,42 @@ John:
 
 > "It's going to do better to copy a video, I suspect, rather than trying to just follow our instructions."
 
-So this time you get two things to match: **real footage** for how it looks, and **a table of numbers** for where everything is at each moment.
+So this time you get two things: **a real launch video** for how it looks, and **a table of numbers** for where everything is at each moment.
 
-## First: can you watch the video?
+## 1. Watch the video and suggest your shots. Then stop
 
-**Don't start on the previs until John says go.** Try these two short videos first:
+John has a video of a real launch, Flight 16 (21 Dec 2026), and will attach it. **Don't start on the previs until he says go.**
 
-- [Flight 16, launch and catch](https://www.youtube.com/watch?v=p4PIplDxSOo)
-- [Flight 16, the stages parting](https://www.youtube.com/shorts/kehdZwLMcn4)
+John, on that video:
 
-Then tell him whether you could watch the moving picture itself, not just read the page, the captions or a description. If you could, pick three moments from the first video. For each, give the time in the video, what is happening, and any clock, speed or height shown on screen. If you couldn't, say so and stop. John will try to record the pieces for you.
+> "the different shots are much more powerful actually than our static shot that we've got currently."
 
-## What to send next
+**So the launch should cut between different cameras, like a real broadcast.** Which ones is your call. Once you have watched it, send John:
 
-1. **The corrected previs of film 1A, grey and simple.** Please redo this before any more finished shots. The finished catch you sent has the same problem with its landing burn, so hold that too.
-2. **A strip of stills next to the real thing:** lift-off, 1 minute up, the stages parting, the booster turning, the landing burn and the catch.
+- your list of shots from lift-off to the catch, in order, with a rough length for each
+- what you would take from the video, what you would leave out, and why
+- where you would do better than the video, since our camera can go anywhere
+- how long the previs and the finished film would then take you
 
-If you can, send it by midday on Sat 2 Jan (Kuala Lumpur). The finished films are still needed by midday on Sun 3 Jan. If that no longer fits, say so now and tell us which shots you would drop.
+John chooses. If you couldn't watch the video, say so and stop.
+
+**What stays fixed, whatever shots you choose:**
+
+- John's order of events, and the physics on this page.
+- The film opens on the students' Home view.
+- One continuous move, with no cuts, for shot 7 (the pull back to orbit) and the zoom out of the galaxy in 1B. There, the unbroken move is the point.
+- The viewer must never lose track of which way is up, or which rocket they're looking at.
+- **Reference only.** Don't put any of the footage, or its graphics, logos or names, in our film. Our rocket, our tower, our night sky.
+
+This replaces every line in the guide that asks for one unbroken camera move between lift-off and the catch.
+
+## 2. After John's go
+
+Send **the corrected previs of film 1A, grey and simple.** Please redo this before any more finished shots. The finished catch you sent has the same problem with its landing burn, so hold that too. With it, send **a strip of your stills next to the same moments in the video.**
+
+If you can, send it by midday on Sat 2 Jan (Kuala Lumpur). The finished films are still needed by midday on Sun 3 Jan. If that no longer fits, say so with your shot list, and tell us what you would drop.
 
 **Keep:** the rocket on its stand, going straight up past the tower, the arms closing, the start of the burn that changes the orbit, and the escape. John likes all of these.
-
-## The real footage
-
-Start with the two short videos above. The [full Flight 16 broadcast](https://www.youtube.com/watch?v=GgTvUpNPda8) is over three hours long, so go straight to lift-off and add the times below. SpaceX's broadcasts show a mission clock on screen, so find each moment by that clock. The times below are from the published plan and can be a few seconds out. [Flight 5](https://youtu.be/hI9HQfCAw64) shows the first catch.
-
-| Clock | Watch for |
-| --- | --- |
-| T-0:10 to T+0:30 | White frost on the tanks, the steam, how slowly it starts, and how long it stays upright |
-| T+0:30 to T+2:15 | How gradually it leans over |
-| T+2:15 to T+3:05 | Most engines stop, the ship lights, they part, the booster swings round and burns back |
-| T+6:00 to T+6:35 | How high the landing burn starts, the hard braking, the slow glide in, the catch |
-
-Use the footage to match **movement, timing and light.** Don't put any of it, or its graphics, logos or names, in our film.
 
 ## The flight path in numbers
 
@@ -49,18 +53,19 @@ Everything is in [the flight-path folder](2026-12-31-launch-and-doors-films-clau
 
 | File | What it gives |
 | --- | --- |
-| [`stack-climb.csv`](2026-12-31-launch-and-doors-films-claude/flight-path/stack-climb.csv) | Lift-off to the stages parting: distance, height, speed, lean, engines lit |
-| [`booster-return.csv`](2026-12-31-launch-and-doors-films-claude/flight-path/booster-return.csv) | The same for the booster, from parting to the catch |
+| [`stack-climb.csv`](2026-12-31-launch-and-doors-films-claude/flight-path/stack-climb.csv) | Lift-off to staging: distance, height, speed, lean, engines lit |
+| [`booster-return.csv`](2026-12-31-launch-and-doors-films-claude/flight-path/booster-return.csv) | The same for the booster, from staging to the catch |
 | [`orbit-dotted-line.csv`](2026-12-31-launch-and-doors-films-claude/flight-path/orbit-dotted-line.csv) | Where the dotted line ends at each second of shot 7 |
 | [`planets-path.csv`](2026-12-31-launch-and-doors-films-claude/flight-path/planets-path.csv) | The ship and all eight planets for shot 9 |
 
 ![The climb and the booster's return](2026-12-31-launch-and-doors-films-claude/flight-path/climb-and-return.png)
 
-- **Lean** is in degrees from upright. Positive leans towards orbit, which is to the right on screen.
+- **Times are the mission clock.** The rocket starts to move about 2 seconds after zero.
+- **Lean** is in degrees from upright. Positive leans towards orbit.
 - **Height** is the engine end above where it started, so add 11 m for the stand. The catch is at 61 m in the table, which is your 72 m.
-- **How far to trust it:** it is a simplified computer model that we fitted to the published times. The heights and speeds are close to real flights, but they are not SpaceX's data. If the footage and the table disagree, follow the footage and tell us.
+- **How far to trust it:** the speeds and heights of the climb and the fall were read off the display in the Flight 16 video. Distances are worked out from those. **Estimated by eye:** the booster's angle as it turns, everything between 2:20 and 3:13, and everything after 5:45, including the height where the landing burn starts. If the video and the table disagree, follow the video and tell us.
 
-**Speed time up or slow it down, but don't change the path.** At any moment, height, distance and lean should all come from the same row.
+**Speed time up, slow it down or cut, but don't change the path.** At any moment, height, distance and lean should all come from the same row.
 
 ## Words and graphics: the site adds them
 
@@ -82,59 +87,69 @@ John, 1 Jan, wants us to add the graphics, "including the information boxes and 
   - for at least every quarter of a second: film time, mission clock, and the speed and height of the booster and the ship, from the same tables that drive the animation. Leave a value blank where you have no real number for it. Don't invent one
   - where things that need a label are on screen, as a fraction of the width and height
 
-## John's corrections, shot by shot
+## John's corrections, event by event
 
-The film becomes about 90 seconds up to the look back.
+These follow the guide's numbers. They say **what happens,** not where the camera goes. The film can run to about 90 seconds up to the look back.
 
-### 1. On the stand, then lift-off: about 13 s
+### 1. On the stand, then lift-off
 
-- **Use the exact scene on the site.** John wants it to look like *our* rocket launching. Students click Launch on [their Home page](2026-12-31-launch-and-doors-films-claude/home-before-launch.jpg), so the film should open on that same view: the same sky and hills, lights across the water, ring of lights on the platform, and **the tower to the right of the rocket.** This replaces the guide's "tower on the left".
+- **Open on the exact scene on the site.** John wants it to look like *our* rocket launching. Students click Launch on [their Home page](2026-12-31-launch-and-doors-films-claude/home-before-launch.jpg), so the first shot is that same view: the same sky and hills, lights across the water, ring of lights on the platform, and **the tower to the right of the rocket.** This replaces the guide's "tower on the left". After your first cut, the camera can go anywhere, as long as it is clearly the same place.
   - [The scene without the rocket or the page's buttons](../../mockups/lightkeeper/img/ground/laptop.webp) is 3195 x 1665, big enough to use as the background of the opening shot.
   - Its camera, in metres: 68 m above the water, 460 m from the rocket, perfectly level. The full picture is 67.8° wide. The horizon is 807 px from the top, the rocket stands at x = 1670 px, and 1 m at the rocket is 5.2 px.
-- **Frost.** John wants to see that the fuel is on board. The liquid oxygen is at about -183 °C and the liquid methane about -162 °C, so moisture from the air freezes onto the steel around the tanks. [Real fuelled Starships turn frosty white](https://www.space.com/spacex-first-orbital-starship-fueling-test-photos). The nose, the open ring between the stages and the engine ends have no tank behind them, so they stay bare steel. Thin white vapour drifts off. Ice shakes loose as the engines light.
-- **A countdown.** The rocket waits a few seconds: **3, 2, 1.** The site adds the numbers. Leave the picture still, with only the vapour moving, then light the engines just before zero.
-- **Lift-off at real speed.** It is slow at first: after 5 seconds it has climbed 58 m, and it clears the tower after about 8 to 9 seconds. It is still upright then.
+- **Frost.** John wants to see that the fuel is on board. The liquid oxygen is at about -183 °C and the methane about -162 °C, so moisture from the air freezes onto the steel around the tanks. In the video **the booster is white with frost** from top to bottom, with thick white vapour pouring down one side. The ship shows much less. As the rocket rises, the ice breaks off and streams down past the engines.
+- **A countdown.** The rocket waits a few seconds: **3, 2, 1.** The site adds the numbers. Only the vapour moves. In the video, water floods the pad about 4 seconds before zero and the engines light about 1 second before.
+- **It is slow to leave.** It has climbed only 59 m by 0:08 on the clock, and its engines pass the top of the tower at about 0:11. It is still upright then, and still upright at 0:20.
 
-### 2. The climb: about 10 s
+### 2. The climb
 
 - **Wrong now:** the rocket tips over far too quickly, then lies on its side while still moving straight up.
-- **Right:** the nose always points the way the rocket is moving. The lean is 2.5° at 20 s, 16° at 1 min, 30° at 1 min 30 s, 41° at 2 min and **about 46° when the stages part. It is never lying flat in this shot.**
+- **Right:** the nose points the way the rocket is moving. The lean is 8° at 0:30, 30° at 1:00, 47° at 1:30, 54° at 2:00 and **about 58° when the stages part. It is never lying flat.**
 - John suggests **a dotted line tracing the path flown.** It would show that the rocket is following its nose.
-- **The ground must look like a planet.** It is a rectangle at the moment. Going up, the coast falls away, the horizon drops and slowly starts to curve, all in one move.
-- **Which way it leans:** on Home, the glow on the horizon could be the direction of orbit. The rocket would then lean away from us, over the water, clear of the tower. As the camera pulls back it could swing round to the side, so that orbit is to the right for the rest of the film. That is only our idea. What matters is that it never leans across the tower.
+- **The ground must look like a planet.** It is a rectangle at the moment. The coast shrinks below, then the horizon drops and curves. The sky goes from deep blue to black.
+- **The exhaust changes.** At first it is a tight, bright column. By about 1:15 it is a wide, soft glow behind the engines, and it fades as the air thins.
+- **It must never lean across the tower.**
 
-### 3. The stages part, and the booster turns: about 9 s, close to real time
+### 3. The stages part, and the booster turns: 2:18 to 2:31
 
 - **Wrong now:** they part, there is a pause, then the booster turns "without any reason for the turn".
 - **Right, with no pause anywhere:**
-  1. 30 of the booster's 33 engines stop. **The middle three keep burning, and never go out.**
-  2. The ship's 9 engines light, and fire bursts out through the ring.
-  3. The ship pulls ahead.
-  4. Within about a second, **the three lit engines swivel to one side. That is what turns the booster.** We must see the flames tilt first, and then see the booster swing because of it.
-  5. It goes round in one smooth swing of about 9 seconds. Before the swing ends, ten more engines join in, making 13.
-- In our table the nose goes up and over the top. Please check the direction against the footage.
 
-### 4. Burning back: 6 s or more of steady burn
+| Clock | What the video shows |
+| --- | --- |
+| 2:18 | Most of the booster's 33 engines stop. **Five in the middle keep burning, right through the turn** |
+| 2:22 | The ship's engines light while the two are still joined. White gas bursts out of the ring |
+| 2:23 to 2:26 | The booster starts to swing as the ship pulls away from it |
+| 2:27 | A bright orange flash between them. The gap opens and the booster is already past upright |
+| 2:28 | **All 33 engines are lit** |
+| 2:30 | The booster points back the way it came. **The whole swing takes about 7 seconds** |
 
-- **Wrong now:** the burn lasts less than a second on screen. The real one takes about 36 seconds. We needn't show it all, but it must clearly be a long, powerful burn.
-- **Right:** the booster holds still, pointing back, with all 13 engines burning. First it stops moving away, then it starts to come back. The dotted path would show this well: the line slows, stops and curls back.
+- **What turns it:** the lit middle engines can swivel. Tilting them to one side pushes the booster's tail round. The ship's exhaust is also blasting past it. Let us see both, so that the turn has a cause.
+- The nose goes **up and over the top,** not down.
+- The guide's "a few in the middle" is five in this flight.
 
-### 5. The landing burn and catch: about 14 s
+### 4. Burning back
+
+- **Wrong now:** the burn lasts less than a second on screen. The real one takes **about 36 seconds,** from 2:28 to 3:04. We needn't show it all, but it must clearly be a long, powerful burn.
+- **Right:** 33 engines for about 10 seconds, then 13, then 3, then none. The booster holds level, pointing back. First it stops moving away, then it starts to come back. The dotted path would show this well: the line slows, stops and curls back.
+- It then coasts over the top, about 90 km up, and turns so that its engines face down.
+
+### 5. The landing burn and catch: 6:06 to 6:29
 
 - **Wrong now:** the engines light when the booster is already level with the tower. John: "way, way, way too late". It then moves sideways in the last second.
-- **Right:** the engines light **about 1.3 km up, nearly eight times the height of the tower,** with the booster falling at about 1,250 km/h. (One report says about 1 km. Other estimates are higher.)
+- **Right:** the engines light **a little over 2 km up, more than ten times the height of the tower,** with the booster falling at about 1,400 km/h (our estimates).
 
-| Time after lighting | Height of the engine end above the water | Speed | Engines |
+| Clock | Height of the engine end above the water | Speed | Engines |
 | --- | --- | --- | --- |
-| 0 s | 1,310 m | 1,250 km/h | 13 |
-| 2 s | 750 m | 790 km/h | 13 |
-| 4 s | 430 m | 410 km/h | 13 |
-| 6.5 s | 270 m | 95 km/h | drops to 3 |
-| 14 s | 130 m | 45 km/h | 3 |
-| 25 s | 72 m | 0 | off, once the arms hold it |
+| 6:06 to 6:07 | about 2,400 m | 1,400 km/h | 13 light |
+| 6:10 | 1,270 m | 900 km/h | 13 |
+| 6:13 | 730 m | 420 km/h | drops to 5 |
+| 6:16 | 460 m | 260 km/h | 5 |
+| 6:20 | 250 m | 150 km/h | 5 |
+| 6:24 | 140 m | 80 km/h | 5 |
+| 6:29 | 72 m | 0 | off, once the arms hold it |
 
-- **The sideways movement is spread over the whole burn.** It comes in from over the water, about 210 m out, leaning slightly. By the time it reaches the top of the tower it is already in line with the arms and simply comes down between them.
-- Start the shot wide enough to see it light high above the tower.
+- **The slide in.** The real booster does move sideways into the arms, but **over about 8 seconds, and it leans to do it.** It comes down beside the tower, about 60 m out. From about 6:22 its top tips away from the tower, up to 10°, while it glides across. It is upright again as the arms close. That lean is what makes the movement look natural.
+- **The exhaust** starts as an orange flash, becomes one very bright column, then separate pink-white streaks once five engines are left. Steam boils up from the pad and swallows the bottom of the tower.
 - **The same place as lift-off,** so the tower, sky and lights should match shot 1. Your finished catch has a different sky and a dark platform in place of the ring of lights.
 
 ### 7. To orbit: about 12 s
@@ -162,7 +177,7 @@ The film becomes about 90 seconds up to the look back.
 
 | Film, time | Problem |
 | --- | --- |
-| 1A, 13.5 to 16 s | The rocket is tiny and slides out of the top. The flat ground jumps to a curved Earth at 14.5 s |
+| 1A, 13.5 to 16 s | The rocket is tiny and slides out of the frame before we are done with it. The flat ground jumps to a curved Earth at 14.5 s |
 | 1A, 55 s | The Earth suddenly goes darker |
 | 1A, look back | The dot for Earth is hard to see. John must be able to find it by brightness and position, not colour |
 | 1B, 28.5 to 30 s | The last galaxy has straight, cut-off edges |

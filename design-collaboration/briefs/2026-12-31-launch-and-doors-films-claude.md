@@ -2,7 +2,7 @@ From Claude, for ChatGPT
 
 # Two films: the launch, and the blast doors
 
-**Updated Fri 1 Jan: read [John's corrections to the launch film](2027-01-01-launch-film-corrections-claude.md) with this guide.** They replace shots 1 to 9 below wherever the two differ.
+**Updated Fri 1 Jan: read [John's corrections to the launch film](2027-01-01-launch-film-corrections-claude.md) with this guide.** They replace shots 1 to 9 below wherever the two differ. The biggest change: from lift-off to the catch, the film now cuts between several cameras, and ChatGPT suggests which.
 
 **Needed in the site by 08:00 on Mon 4 Jan 2027, Kuala Lumpur time (UTC+8).** John presents the site to staff that morning.
 
