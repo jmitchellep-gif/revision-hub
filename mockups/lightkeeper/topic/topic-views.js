@@ -1374,7 +1374,8 @@ function redoFocus(){ var M = pastMarks(), f = function(g){ return g.parts.reduc
   f.only = true; f.last = M.last; return f; }
 function paperDef(){
   if (TEST){ if (!TESTDEF){ var TK = "lk-test-" + TEST.key, kept = null; try { kept = JSON.parse(localStorage.getItem(TK)); } catch (e) {}
-      var b = kept && kept.qs ? kept : CosmosTest.build(testParts(), TEST.marks, TEST.seed, onPaper, doneBefore(), TEST.not, TEST.kind === "weak" ? weakFocus() : TEST.kind === "redo" ? redoFocus() : TEST.kind === "challenge" ? CosmosTest.hard() : null, TEST.type || "");
+      var b = kept && kept.qs ? kept : CosmosTest.build(testParts(), TEST.marks, TEST.seed, onPaper, /^set[a-z0-9]{6}$/.test(TEST.seed) ? function(){ return false; } : doneBefore(), TEST.not, TEST.kind === "weak" ? weakFocus() : TEST.kind === "redo" ? redoFocus() : TEST.kind === "challenge" ? CosmosTest.hard() : null, TEST.type || "");
+      // a seed like "setab12cd" is a test a teacher set for a class (set-work.js): the same questions for everyone, whatever each has done before
       // reattempt: last time's marks for each part, kept with the test, so they are still last time's once this one is saved
       if (!kept && TEST.kind === "redo"){ var L = pastMarks().last; b.prev = {}; b.qs.forEach(function(q){ Object.keys(L).forEach(function(id){ if (id.replace(/(Q\d+).*/, "$1") === q) b.prev[id] = L[id].slice(0, 2); }); }); }
       if (!kept && b.qs.length) try { localStorage.setItem(TK, JSON.stringify({qs: b.qs, skip: b.skip, marks: b.marks, aimed: b.aimed, prev: b.prev})); } catch (e) {}   // the same address reopens the same test

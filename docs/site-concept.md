@@ -23,7 +23,7 @@ At the centre is the core: 15 more stars for the four skills used in every topic
 
 Four principles sit behind everything:
 
-- **Student led.** The site suggests and the student chooses. Teachers don't set work, and no choice is blocked.
+- **Student led.** The site suggests and the student chooses, and no choice is blocked. Setting work for a class is being built, switched off (John, 31 Dec: `docs/set-work.md`); it will sit beside a student's own next step, never replace it.
 - **Everything has an outcome.** If an activity counts, it changes something the student can see. Topic notes and flashcards are plain revision tools, and a quiz is offered after them.
 - **Doors.** Each place exists once. There can be several ways in, and each opens it with the student's topic already chosen.
 - **Simple to look at.** Information is useful or it isn't there.
@@ -94,7 +94,7 @@ The marks are the same for every target grade. *Suggested:* with story mode off 
 
 A small Feedback button on the student pages, simulations and skill lessons sends a comment, and can name the exact question.
 
-**Teachers** have their own website: a page for each class and one for each student, showing every topic, core skill and exam. They don't set work there.
+**Teachers** have their own website: a page for each class and one for each student, showing every topic, core skill and exam. Setting work for a class is being built, switched off.
 
 **Inside a topic on the Map** the student picks the whole topic or one star, then Learn, Quiz, Exam questions or Simulation:
 

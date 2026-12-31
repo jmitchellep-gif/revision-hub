@@ -48,7 +48,7 @@ Work the student marked themselves doesn't count. No checked work at all is a da
 A topic score is marked with a small clock when the newest work behind it is more than 28 days old (ours; 28 days was ChatGPT's suggestion). It keeps its colour. Opened, the topic gives the date. Only whole topics are marked, so the grids stay calm. The number is `OLD` in `mockups/teacher/rules.js` and `teacher-data.js`.
 
 ## Left out
-- John, 22 and 23 Dec: advice of any kind ("Teach next"), setting work ("too much teacher led", the website is student led), common wrong answers, and each answer a student gave.
+- John, 22 and 23 Dec: advice of any kind ("Teach next"), setting work ("too much teacher led", the website is student led; changed by John on 31 Dec, being built switched off, `docs/set-work.md`), common wrong answers, and each answer a student gave.
 - Ours: one overall average across topics, total stars, league tables, time logged in, rewards.
 - In the first version, and not on the pages John approved: a topic's key ideas for the whole class, the "Confident, but scoring" note, lowered targets, and the note on students who mark themselves high.
 
