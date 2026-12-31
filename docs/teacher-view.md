@@ -85,3 +85,10 @@ On `mockups/teacher/class.html`, which has these students.
 
 ## Usage tab (John, 31 Dec; being designed, not built)
 A second tab on a student's page: totals so far, activities and active time week by week, days used, and what the work was by type and topic. For teachers only, not students, for now. What it shows and what each word means: `design-collaboration/briefs/2026-12-31-usage-tab-claude.md`. ChatGPT leads on the look, John approves it, then it's built. It reads the activity and daily records the hub is adding, plus the results already saved.
+
+**Its data, agreed with the hub thread (31 Dec).** Once the screen is approved, `api_studentPage` passes three more fields for one student, from a ready copy that can be up to an hour old: `acts` `[{t, act, how, topic, star, item, got, of}]`, `days` `[{d, min, paper, marks, visits}]` (Malaysian dates) and `recorded` (the date recording began). `act` keeps the words in the Sheet, and `topic` is 1 to 8, 9 for core skills, 0 for none. When adding up:
+- Finished quizzes, exam questions, papers and lessons come only from the results already saved. `started` rows are never counted.
+- "Blurt in a lesson" is part of a lesson that has its own row, so it isn't counted again.
+- Flashcards opened and finished in one visit count once.
+- A simulation used and its quiz finished on the same day count once.
+- "Video" is only a click, so it isn't counted.
