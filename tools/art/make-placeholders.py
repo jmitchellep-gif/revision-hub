@@ -88,7 +88,7 @@ class Pic:
             self.d.text((at[0] * S, at[1] * S), text, font=f, fill=LINE, anchor="mt")
 
     def save(self, rel, mode="RGB", label=True, at=None):
-        if label:
+        if label and rel not in NO_LABEL:
             self.label(at)
         out = self.im.resize((self.w, self.h), Image.LANCZOS)
         if mode == "RGB":
@@ -103,6 +103,9 @@ class Pic:
             out.save(path)
         print("wrote", rel, out.size)
 
+
+# pictures students meet in a big moment: no "Placeholder" word on them (31 Dec, for the demo)
+NO_LABEL = {"moments/first-star.jpg", "moments/core.jpg", "moments/all-lit.jpg", "moments/all-main.jpg", "rocket/l1-pad-dusk.jpg"}
 
 # ---------- the rocket (side-on, upper stage on the booster) ----------
 def rocket_outline(pc, cx, top, bottom, width, dash=None, fill=None, window=True, ring=True, flaps=True):

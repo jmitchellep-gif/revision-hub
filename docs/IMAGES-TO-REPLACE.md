@@ -30,7 +30,7 @@ template (`img/books/open/`, recoloured per book from `img/books/cloth/` swatche
 
 ## Placeholder pictures (26 Dec 2026)
 
-John, 26 Dec: put in placeholder pictures where final art is missing, "very obvious that they are placeholders... simple outlines, no details". Each one is a plain single-weight outline with a small "Placeholder" label, at the same size and file name as the picture that replaces it. All are made by `tools/art/make-placeholders.py` (colours `--ph-*` in `tokens.css`). The stand-ins they replaced are in git history (before this change). When final art arrives, save it over the file and delete its line here.
+John, 26 Dec: put in placeholder pictures where final art is missing, "very obvious that they are placeholders... simple outlines, no details". Each one is a plain single-weight outline with a small "Placeholder" label, at the same size and file name as the picture that replaces it. All are made by `tools/art/make-placeholders.py` (colours `--ph-*` in `tokens.css`). The stand-ins they replaced are in git history (before this change). When final art arrives, save it over the file and delete its line here. The five big-moment pictures (moments/first-star, core, all-lit, all-main and rocket/l1-pad-dusk) carry no label, so students see no "Placeholder" word in a moment (31 Dec, for the demo).
 
 | File | Page | Waits for |
 | --- | --- | --- |
