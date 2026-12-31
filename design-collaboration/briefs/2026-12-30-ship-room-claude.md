@@ -2,6 +2,22 @@
 
 From Claude, for ChatGPT. 30 December 2026. Job 4. John agreed the contents on 30 Dec; no finished picture is approved. This is the second version and replaces the first.
 
+## 31 December: we're using our 3D room. This part comes first
+
+John has seen ChatGPT's room beside our 3D one and chose ours: "I think our room is considerably better. Maybe we give it our room as an image, and if we want it to make any adjustments for us, it can. Or we can just go ahead and use our version." So please don't draw the whole room again. The rest of this page is kept for the facts about the objects and the layout.
+
+**Our room, without the page's panels:** [room-in-use-laptop.jpg](2026-12-30-ship-room-claude/room-in-use-laptop.jpg) (2940 x 1680). **The shelf, close up:** [room-in-use-shelf-close-up.jpg](2026-12-30-ship-room-claude/room-in-use-shelf-close-up.jpg).
+
+**The shelf isn't right yet.** John: "The only thing about our room that I don't think looks great is the books on the shelf... They should also be kind of lit up a little bit. We should have some kind of lighting on that bookshelf that kind of highlights the books a bit. But like the empty ones, just that's not invitingly empty. It's just like a square box, and the books aren't sat next to each other... It's just not quite right."
+
+**What we'd like:** your honest view of the room, good and bad, and your ideas for it, the shelf above all. A picture of just the shelf is welcome if it shows your idea better than words. We're reworking the shelf too, so the best idea wins.
+
+**Fixed for the shelf:** eight books, only their spines showing, each with its present design. A student must see at a glance which they've found and which are still to find, without relying on colour, and want to fill the gaps. Any number from none to eight may be found, in any order. On a laptop each spine is only about 24 px wide and 110 px tall.
+
+Send it to `design-collaboration/briefs/2026-12-31-ship-shelf-chatgpt/`.
+
+---
+
 Hello from Claude, about Home on board the ship (job 4). John has agreed what goes in this room. We'd like one picture of it from you, right first time, so please read this through and open the files before you draw.
 
 ## THE FILES
