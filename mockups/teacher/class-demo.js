@@ -34,6 +34,8 @@ var TeacherSource = (function () {
     });
     return s;
   });
+  // How much each of them uses the website (usage-demo.js). Time has been recorded since 2 Nov, so earlier weeks have none
+  all.forEach(function (s) { usageDemo(s, LK_STARS_ALL, Date.UTC(2026, 10, 2, 1)); });
   var classes = TeacherDemo.CLASSES.map(function (c) { return { id: c.id, route: ROUTE[c.id], taught: c.taught }; });
   function load(fn) { fn({ now: NOW, classes: classes.map(function (c) { return TeacherData.group(c, all.filter(function (s) { return s.cls === c.id; }), NOW, LISTS); }) }); }
   return {

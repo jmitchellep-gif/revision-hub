@@ -211,7 +211,7 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --dash-stats:#F9F7FC; --dash-stats-line:#E3DDEB; --dash-stats-soft:#58476F; --dash-stats-ink:#3F2F61; --dash-stats-hover:#EEE8F6;                                /* grades and totals, lilac */
  --dash-know:#E8F3FA; --dash-know-line:#C7DEED; --dash-know-rule:#C9DFE8; --dash-know-head:#274D6A; --dash-know-soft:#465D70; --dash-know-hover:#D7EBF6; --dash-know-btn:#D3E6F2; --dash-know-press:#C0DAEB; --dash-track:#C3D7E6; --dash-none:#485F75;     /* physics, blue */
  --dash-strong:#168367; --dash-started-line:#7BA2C1; --dash-empty:#FFFFFF; --dash-empty-line:#8FA6B8;             /* the four stages */
- --dash-quiz:#0072B2; --dash-conf:#E08A1E; --dash-exam:#7A2A5E; --dash-due:#B78529; --dash-review:#795719;
+ --dash-quiz:#0072B2; --dash-conf:#E08A1E; --dash-exam:#7A2A5E; --dash-sims:#3E5F78; --dash-acts:#9384AD; --dash-due:#B78529; --dash-review:#795719;
  --dash-skill:#CEE8DB; --dash-skill-line:#AFD3C1; --dash-skill-rule:#ADCCBA; --dash-skill-head:#315B4B; --dash-skill-soft:#40594C; --dash-skill-track:#B5D4C1; --dash-skill-link:#1F5A45; --dash-skill-hover:#BCDDCB;     /* core skills, green */
  --dash-step:#E3EDF3; --dash-over:#A23C27;
  --map-dim:#03050d;--map-hi:#1e2b40; /* the Map: dims the picture under a pointed-at arm */ --map-ink:#eef2ff; --map-mut:#bcc5e4; /* Map text, kept light on every page (the student pages redefine --ink for light pages) */
@@ -762,6 +762,22 @@ button.t-bx{position:relative}button.t-bx:hover{outline:2px solid var(--dash-ink
 .t-ex .t-dt th,.t-ex .t-dt td{border-color:var(--dash-stats-line)}.t-ex .t-dt thead th{height:26px;color:var(--dash-stats-soft)}.t-ex .t-dt b{font-size:18px}
 .t-wk li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-top:1px solid var(--dash-stats-line);padding:2px 0}.t-wk li:first-child{border:0}.t-wk b{font-weight:800}.t-wk>li>b{white-space:nowrap}.t-wk span b{display:block;line-height:20px}.t-wk small{display:block;font-size:14px;line-height:18px;color:var(--dash-stats-soft)}
 
+/* the two tabs at the end of the name bar, in the same place on both */
+.tch .d-sts.t-tbd{grid-template-columns:1.2fr .62fr 1.1fr .9fr auto}.tch .d-sts.t-one{grid-template-columns:1fr auto}
+.t-tabs{display:flex;align-items:center;gap:6px;padding:0 12px;border-left:1px solid var(--dash-stats-line)}.t-tabs a{display:grid;place-items:center;min-width:92px;min-height:46px;padding:0 12px;border-radius:10px;font-size:17px;font-weight:800;color:var(--dash-stats-ink)}.t-tabs a:hover{background:var(--dash-stats-hover)}.t-tabs a[aria-current],.t-sw [aria-pressed=true]{background:var(--dash-now);color:var(--dash-now-ink)}
+/* how much a student uses the website */
+.tch .t-tot{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.t-use{flex:1;min-height:0;max-height:660px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:10px}.t-ul{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:9px;min-height:0;min-width:0}
+.t-wb,.t-kd{background:var(--dash-stats)}.t-wb h2,.t-kd h2{color:var(--dash-stats-ink)}
+.t-sw{display:flex;gap:2px;padding:2px;border-radius:11px;background:var(--dash-stats-hover)}.t-sw button{min-height:40px;padding:0 14px;border-radius:9px;font-size:15px;font-weight:800;color:var(--dash-stats-ink)}.t-sw button[aria-pressed=false]:hover{background:var(--dash-stats-line)}
+.t-wks{display:flex;align-items:center;justify-content:space-between;min-height:36px;font-size:14px;line-height:18px;color:var(--dash-stats-soft)}.t-mv{display:flex;align-items:center;gap:2px}.t-mv b{min-width:118px;text-align:center;color:var(--dash-stats-ink)}.t-mv button{width:40px;height:36px;border-radius:9px;display:grid;place-items:center}.t-mv button:hover:not(:disabled){background:var(--dash-stats-hover)}.t-mv button:disabled{opacity:.3}.t-mv svg{width:8px;height:14px;fill:none;stroke:var(--dash-stats-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.t-gph{position:relative;flex:1;min-height:150px;padding:20px 0 38px 46px}.t-ax{position:absolute;inset:20px 0 38px 0}.t-ax li{position:absolute;left:46px;right:0;height:0;border-top:1px solid var(--dash-stats-line)}.t-ax li:first-child{border-color:var(--dash-stats-soft)}.t-ax span{position:absolute;right:100%;top:-10px;margin-right:8px;font-size:14px;line-height:18px;font-stretch:84%;color:var(--dash-stats-soft);white-space:nowrap}
+.t-cols{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));height:100%}.t-cols li{position:relative}.t-cols div{position:relative;height:100%}.t-cols i{position:absolute;bottom:0;left:50%;width:min(60%,42px);transform:translateX(-50%);border-radius:4px 4px 0 0;background:var(--dash-now)}.t-cols div b{position:absolute;left:-8px;right:-8px;text-align:center;font-size:15px;line-height:20px;font-weight:800;font-stretch:84%;white-space:nowrap}
+.t-cols small{position:absolute;top:100%;left:-6px;right:-6px;padding-top:4px;text-align:center;font-size:14px;line-height:17px;font-stretch:84%;white-space:nowrap;color:var(--dash-stats-soft)}.t-cols em{display:block;font-style:normal;font-weight:800;color:var(--dash-stats-ink)}
+.t-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.t-nil{margin:auto!important;font-weight:700}.t-pan p.t-nr{padding:0;font-size:14px;line-height:18px}
+.t-kd dl{margin:0}.t-kd dl div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:center;min-height:30px}.t-kd dt{font-weight:700}.t-kd dd{margin:0;display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center}.t-kd dd i{display:block;height:13px;border-radius:3px}.t-kd dd b{text-align:right;font-size:18px;font-weight:800}.t-sims{background:var(--dash-sims)}.t-acts{background:var(--dash-acts)}
+.t-ut{overflow:auto;scrollbar-width:thin}.t-ut table{flex:1;width:100%;border-collapse:collapse}.t-ut th,.t-ut td{padding:2px 6px;text-align:center;border-top:1px solid var(--dash-know-rule);height:38px;font-size:17px}.t-ut thead th{height:40px;border:0;font-size:14px;line-height:16px;font-weight:800;color:var(--dash-know-head);vertical-align:bottom;padding-bottom:6px}.t-ut th:first-child{text-align:left;padding-left:6px;white-space:nowrap}.t-ut tbody th{font-weight:800;font-size:16px}.t-ut td:nth-child(3){font-weight:800;font-size:18px}.t-ut td.t-zz{color:var(--dash-know-soft);font-weight:400}.t-ut .t-bx{width:76px;height:32px;margin:auto;font-size:17px}.t-cr>*{background:var(--dash-skill);border-color:var(--dash-skill)!important}.t-cr th{color:var(--dash-skill-head);border-radius:9px 0 0 9px}.t-cr td:last-child{border-radius:0 9px 9px 0}
+
 /* pop-ups */
 .pop.t-wd{width:min(940px,100%)}.pop h2{line-height:34px}.pop h2 small{font:700 17px/24px var(--font-body);color:var(--lt-soft);margin-left:12px;white-space:nowrap}
 .t-fx:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -785,6 +801,12 @@ button.t-bx{position:relative}button.t-bx:hover{outline:2px solid var(--dash-ink
 /* phones: the classes get a row of their own under the name and buttons */
 @media(max-width:760px){.dash .bar{height:auto;flex-wrap:wrap;padding:4px 8px 6px}.dash .bar nav.nav{display:flex;order:3;flex:1 0 100%}.dash .bar .nav a{flex:none;min-height:44px}.dash .me{gap:0}.dash .bar .me a.who,.dash .bar .me .who{padding:0 5px;font-size:15px;font-stretch:88%}}
 @media(max-width:760px){.pop{max-width:calc(100vw - 24px);min-width:0;box-sizing:border-box}.t-tk{grid-template-columns:1fr}.t-ex td:nth-child(2){white-space:nowrap}.t-fx,.t-fx:has(>:nth-child(6):last-child){grid-template-columns:1fr 1fr;gap:8px 14px;padding:10px 12px}.t-ls,.t-ls tbody,.t-ls thead{display:block}.t-ls tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;border-top:1px solid var(--lt-line)}.t-ls thead tr:first-child{display:none}.t-ls thead tr{border:0;align-items:end}.t-ls tr>*{border:0;padding:4px 2px;height:auto!important}.t-ls tr>:first-child{grid-column:span 2}.t-ls tr>:nth-child(n+4){align-self:stretch;min-height:32px;text-align:left;padding-left:6px!important}.t-ls thead th{white-space:normal;font-stretch:80%}.t-ls thead tr>:nth-child(n+4){display:flex;align-items:flex-end}.t-ls tbody th{min-width:0}.t-ls .t-bx{width:72px}.t-rz{width:auto;margin:0}.t-rz i{max-width:44px}.t-wo{display:none}.t-po{display:inline}}
+/* the Usage tab on narrow screens: one panel under another */
+@media(min-width:901px) and (max-width:1240px){.tch .d-sts.t-tbd:not(.t-one){grid-template-columns:1.25fr .6fr 1.1fr .85fr auto}.t-tabs{padding:0 8px;gap:4px}.t-tabs a{min-width:80px;padding:0 8px}.t-tbd .d-st{padding-left:12px;padding-right:10px}.t-tbd .t-who{padding-left:0}}
+@media(max-width:900px){.t-use{display:flex;flex-direction:column;max-height:none;flex:none}.t-ul{display:contents}.t-gph{flex:none;height:260px}.tch .d-sts.t-tbd,.tch .d-sts.t-one{grid-template-columns:1fr 1fr}.t-tbd .t-who,.t-tabs{grid-column:1/-1}.t-tabs{order:1;border-left:0;border-top:1px solid var(--dash-stats-line);padding:6px}.t-tabs a{flex:1}.t-tbd .d-st:nth-child(n+3){grid-column:auto;order:2;border-top:1px solid var(--dash-stats-line)}.t-tbd .d-st:nth-child(2){order:2;border-left:0;border-top:1px solid var(--dash-stats-line)}.t-tbd .d-st:nth-child(4){grid-column:1/-1;border-left:0}
+.tch .t-tot{grid-template-columns:1fr 1fr}.t-tot .d-st:nth-child(n){grid-column:auto;border-left:0;border-top:1px solid var(--dash-stats-line)}.t-tot .d-st:nth-child(-n+2){border-top:0}.t-tot .d-st:nth-child(even){border-left:1px solid var(--dash-stats-line)}.t-tot .d-st:nth-child(5){grid-column:1/-1}}
+@media(max-width:760px){.t-cols small>span,.t-cols div b>span{display:block;line-height:17px}.t-gph{padding-bottom:56px;padding-left:38px}.t-ax{bottom:56px}.t-ax li{left:38px}.t-ut th,.t-ut td{padding:2px;font-size:16px}.t-ut thead th{font-size:14px;font-stretch:75%;letter-spacing:-.02em}.t-ut tbody th{font-stretch:80%}.t-ut th:first-child{padding-left:4px}.t-ut .t-bx{width:54px;font-size:15px;gap:2px}.t-ut td:nth-child(3){font-size:16px}.t-ut .t-wo{display:none}.t-ut .t-po{display:inline}.t-sw button{padding:0 10px}}
+@media(min-width:901px) and (max-height:690px){.t-ut th,.t-ut td{height:33px;padding:1px 6px}.t-ut .t-bx{height:29px}.t-kd dl div{min-height:26px}.t-gph{min-height:120px}.t-brs{gap:2px}.t-bar{height:10px}.t-brs small.t-src{line-height:15px}}
 
 /* What the hub adds to the teacher pages: messages, and the Feedback page */
 .t-msg{margin:auto;text-align:center;font-size:20px;line-height:28px;font-weight:700}.t-msg p{margin:0 0 12px}
@@ -981,14 +1003,14 @@ var TeacherSource = (function () {
     extra: function (s) { return (s && ALL.url ? '<a class="who" data-site="' + esc(s.id) + '" target="_top" href="' + esc(ALL.url + (ALL.url.indexOf('?') < 0 ? '?' : '&') + 'student=' + encodeURIComponent(s.id)) + '">Open their website</a>' : '') + (s ? '' : '<a class="who" href="#feedback"' + (location.hash === '#feedback' ? ' aria-current="page"' : '') + '>Feedback</a><a class="who" target="_blank" rel="noopener" href="' + esc(new URL('../mockups/student/dashboard.html#about/teachers', ALL.site).href) + '">About</a>'); }
   };
 })();
-/* The teacher pages: a class (#11B) and one student (#11B/11b-dina), from ChatGPT's draft (design-collaboration/briefs/teacher-dashboard-chatgpt-draft.html).
+/* The teacher pages: a class (#11B), one student (#11B/11b-dina) and how much they use the website (#11B/11b-dina/usage; ChatGPT's design, John 31 Dec), from ChatGPT's draft (design-collaboration/briefs/teacher-dashboard-chatgpt-draft.html).
    John, 26 Dec: "the teacher view looks right for the moment. I think we can roll that out." Facts only, no advice.
    This file only draws. Every number comes from TeacherSource (class-demo.js here, the hub there), worked out by teacher-data.js. */
 (function () {
   'use strict';
   var TOPICS = ['Forces', 'Electricity', 'Waves', 'Energy', 'Matter', 'Magnetism', 'Radioactivity', 'Astrophysics'], SKILLS = ['Calculations', 'Data and graphs', 'Practical skills', 'Exam technique'], COURSE = { '4PH1': 'Physics 4PH1', '4SD0': 'Double Award 4SD0' };
   var BARS = [['conf', 'Confidence'], ['quiz', 'Quizzes'], ['exam', 'Exam questions']];      // as on the student dashboard
-  var CLASSES = [], one = null, sort = { by: 'name', up: true }, back = null, place = {};
+  var CLASSES = [], one = null, sort = { by: 'name', up: true }, back = null, place = {}, shows = { by: 'n', end: 0, who: '' };
   var $ = function (q) { return document.querySelector(q); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function date(t) { var x = new Date(t + 8 * 3600000); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][x.getUTCMonth()]; }
@@ -1053,8 +1075,8 @@ var TeacherSource = (function () {
   }
 
   /* ---- the class page ---- */
-  function link(c, s) { return '#' + encodeURIComponent(c) + (s ? '/' + encodeURIComponent(s) : ''); }
-  function at() { var p = location.hash.slice(1).split('/').map(decodeURIComponent); if (TeacherSource.pages && TeacherSource.pages[p[0]]) return { page: p[0] }; return { cls: p[0] === 'all' || cls(p[0]) ? p[0] : CLASSES.length ? CLASSES[0].id : 'all', student: p[1] || '' }; }
+  function link(c, s, tab) { return '#' + encodeURIComponent(c) + (s ? '/' + encodeURIComponent(s) : '') + (tab ? '/' + tab : ''); }
+  function at() { var p = location.hash.slice(1).split('/').map(decodeURIComponent); if (TeacherSource.pages && TeacherSource.pages[p[0]]) return { page: p[0] }; return { cls: p[0] === 'all' || cls(p[0]) ? p[0] : CLASSES.length ? CLASSES[0].id : 'all', student: p[1] || '', usage: p[2] === 'usage' }; }
   function stat(label, value, note, act) { return '<' + (act ? 'button data-act="' + act + '"' : 'div') + ' class="d-st"><span class="d-lb">' + label + '</span><span class="d-vl"><span class="t-v">' + value + '</span>' + (note ? ' <small>' + note + '</small>' : '') + '</span></' + (act ? 'button' : 'div') + '>'; }
   function top(id, student) {
     $('#bar').innerHTML = '<a class="brand" href="' + link(CLASSES.length ? CLASSES[0].id : 'all') + '"><span class="gal" aria-hidden="true"></span>Cosmos</a><nav class="nav" aria-label="Classes">' + CLASSES.map(function (c) { return [c.id, c.id]; }).concat([['all', 'All classes']]).map(function (x) { return '<a href="' + link(x[0]) + '"' + (x[0] === id ? ' aria-current="' + (student ? 'true' : 'page') + '"' : '') + '>' + esc(x[1]) + '</a>'; }).join('') + '</nav>' +
@@ -1112,17 +1134,58 @@ var TeacherSource = (function () {
     var b = s.cols[key];
     return '<button class="t-pt" data-who="' + esc(s.id) + '" data-col="' + key + '" aria-label="' + name + '. ' + esc(say(b)) + '"><span class="t-pn"><b>' + name + '</b><small>' + b.tried + ' of ' + b.total + ' tried</small></span>' + box(b) + bars(b) + '</button>';
   }
+  /** The bar with their name. The two tabs are at its right-hand end on both pages, once the hub sends what the Usage tab needs. */
+  function who(s, usage) {
+    var c = at().cls; return '<section class="d-sts' + (s.use ? ' t-tbd' : '') + (usage ? ' t-one' : '') + '" aria-label="Student"><div class="d-st t-who"><a class="t-up" href="' + link(c) + '" aria-label="Back to ' + (c === 'all' ? 'all classes' : esc(c)) + '"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5 1.5 8l6 6.5"/></svg></a><div><h1 tabindex="-1">' + esc(s.name) + '</h1><span class="d-lb">' + esc(s.cls) + (usage ? '' : ' · ' + lastWork(s)) + '</span></div></div>';
+  }
+  function tabs(s, usage) { return !s.use ? '' : '<nav class="t-tabs" aria-label="' + esc(s.name) + '">' + [['Progress', ''], ['Usage', 'usage']].map(function (x) { return '<a href="' + link(at().cls, s.id, x[1]) + '"' + (!!x[1] === usage ? ' aria-current="page"' : '') + '>' + x[0] + '</a>'; }).join('') + '</nav>'; }
   function studentPage(s) {
     function has(fn) { return Object.keys(s.cols).some(function (k) { return fn(s.cols[k]); }); }
     var c = cls(s.cls), n = c.taught.length, half = Math.ceil(n / 2), tried = c.taught.reduce(function (a, t) { return [a[0] + s.cols['t' + t].tried, a[1] + s.cols['t' + t].total]; }, [0, 0]);
     document.title = 'Cosmos · ' + s.name; top(at().cls, s);
-    $('#page').innerHTML = '<section class="d-sts" aria-label="Student"><div class="d-st t-who"><a class="t-up" href="' + link(at().cls) + '" aria-label="Back to ' + (at().cls === 'all' ? 'all classes' : esc(at().cls)) + '"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5 1.5 8l6 6.5"/></svg></a><div><h1 tabindex="-1">' + esc(s.name) + '</h1><span class="d-lb">' + esc(s.cls) + ' · ' + lastWork(s) + '</span></div></div>' +
-      stat('Target grade', s.target || '–', s.target ? '' : 'Not set') + stat('Average exam grade', s.grade || '–', s.grade ? 'estimated · ' + count(s.graded, 'exam') : s.exams.length ? 'None of 30 marks yet' : 'No exams yet') + stat('Key ideas tried', tried[0] + ' of ' + tried[1]) + '</section>' +
+    $('#page').innerHTML = who(s, false) +
+      stat('Target grade', s.target || '–', s.target ? '' : 'Not set') + stat('Average exam grade', s.grade || '–', s.grade ? 'estimated · ' + count(s.graded, 'exam') : s.exams.length ? 'None of 30 marks yet' : 'No exams yet') + stat('Key ideas tried', tried[0] + ' of ' + tried[1]) + tabs(s, false) + '</section>' +
       '<div class="t-two"><section class="t-pan t-kn" aria-label="Topics"><div class="t-ph"><h2>Topics</h2><div class="t-keys"><ul class="t-key">' + marks(has(function (b) { return b.old; }), has(function (b) { return b.state === 'early' || b.bars.exam == null && b.bars.marks[1]; })) + BARS.map(function (x) { return '<li><i class="t-' + x[0] + '"></i>' + x[1] + '</li>'; }).join('') + '</ul></div></div><div class="t-pts" style="--rows:' + half + '">' + c.taught.map(function (t) { return part(s, 't' + t, TOPICS[t - 1]); }).join('') + '</div></section>' +
       '<section class="t-pan t-sk" aria-label="Core skills"><div class="t-ph"><h2>Core skills</h2></div><div class="t-pts" style="--rows:4">' + SKILLS.map(function (x, i) { return part(s, 'k' + (i + 1), x); }).join('') + '</div></section></div>' +
       '<div class="t-two t-low"><section class="t-pan t-ex"><h2>Exams</h2>' + (s.exams.length ? '<table class="t-dt"><thead><tr><th>Exam</th><th>Date</th><th>Marks</th><th>Percentage</th><th>Grade</th></tr></thead><tbody>' + s.exams.map(function (e) { var p = Math.round(100 * e.got / e.of); return '<tr><th scope="row">' + esc(e.name) + '</th><td>' + date(e.t) + '</td><td>' + e.got + ' of ' + e.of + '</td><td>' + box({ state: 'judged', pct: p }) + '</td><td><b>' + (e.grade || '–') + '</b></td></tr>'; }).join('') + '</tbody></table>' : '<p>No exams yet</p>') + '</section>' +
       '<section class="t-pan t-lt"><h2>Latest website work</h2>' + (s.latest.length ? '<ul class="t-wk">' + s.latest.map(function (r) { return '<li><span><b>' + idea(r.n || r.kind) + '</b><small>' + (r.n ? r.kind + ' · ' : '') + date(r.t) + '</small></span><b>' + r.got + ' of ' + r.of + '</b></li>'; }).join('') + '</ul>' : '<p>No website work yet</p>') + '</section></div>';
   }
+
+  /* ---- how much one student uses the website: totals, week by week, and what it was on. Facts only, and for teachers only ---- */
+  var KINDS = [['exam', 'Exam questions', 'Exam'], ['quiz', 'Quizzes', 'Quizzes'], ['sims', 'Simulations', 'Sims'], ['acts', 'Revision activities', 'Revision']], WEEK = 7 * 86400000, SHOWN = 10;
+  function mins(m) { var h = Math.floor(m / 60); return h ? h + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min'; }
+  function short(m) { return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + ('0' + m % 60).slice(-2) : ''); }      // over a bar: 2 h 08
+  function chart(s) {
+    var u = s.use, time = shows.by === 'min', i = time ? 1 : 0, n = u.weeks.length, to = Math.max(Math.min(n, SHOWN), n - shows.end), from = Math.max(0, to - SHOWN), l = u.weeks.slice(from, to), steps = time ? [15, 30, 60, 120, 180, 240, 300, 600] : [1, 2, 5, 10, 20, 25, 50, 100];
+    // one scale for every week, so that moving along doesn't change what a height means
+    var most = Math.max.apply(null, [1].concat(u.weeks.map(function (w) { return w[i] || 0; }))), step = steps.filter(function (x) { return most <= 4 * x; })[0] || Math.ceil(most / 4), top = step * Math.max(1, Math.ceil(most / step)), lines = '';
+    for (var y = 0; y <= top; y += step) lines += '<li style="bottom:' + 100 * y / top + '%"><span>' + (time ? y ? short(y) : '0' : y) + '</span></li>';
+    function monday(k) { return date(u.from + k * WEEK).slice(4).split(' '); }
+    function arrow(way, label, off) { return '<button data-act="' + way + '" aria-label="' + label + '"' + (off ? ' disabled' : '') + '><svg viewBox="0 0 9 16" aria-hidden="true"><path d="' + (way === 'before' ? 'M7.5 1.5 1.5 8l6 6.5' : 'M1.5 1.5 7.5 8l-6 6.5') + '"/></svg></button>'; }
+    var missing = time && l.some(function (w) { return w[1] === null; });
+    return '<div class="t-ph"><h2>Week by week</h2><div class="t-sw" role="group" aria-label="Show">' + [['n', 'Activities'], ['min', 'Active time']].map(function (x) { return '<button data-by="' + x[0] + '" aria-pressed="' + (shows.by === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="t-wks"><span>Weeks from Monday</span>' + (n > SHOWN ? '<div class="t-mv">' + arrow('before', 'Earlier weeks', !from) + '<b>' + monday(from).join(' ') + ' to ' + monday(to - 1).join(' ') + '</b>' + arrow('after', 'Later weeks', to === n) + '</div>' : '') + '</div>' +
+      (!n ? '<p class="t-nil">No activity yet</p>' : '<div class="t-gph"><ul class="t-ax" aria-hidden="true">' + lines + '</ul><ol class="t-cols">' + l.map(function (w, k) {
+        var v = w[i], d = monday(from + k), now = from + k === n - 1; return '<li><span class="sr t-say">Week from ' + d.join(' ') + (now ? ', so far' : '') + ': ' + (v === null ? 'time not recorded' : time ? mins(v) : v === 1 ? '1 activity' : v + ' activities') + '</span><div aria-hidden="true"><b style="bottom:' + 100 * (v || 0) / top + '%">' + (v === null ? '–' : time ? v ? short(v).replace(/^(\d+ (?:h|(?=min)))\s?(.*)$/, '<span>$1</span> <span>$2</span>') : '0' : v) + '</b>' + (v ? '<i style="height:' + 100 * v / top + '%"></i>' : '') + '</div><small aria-hidden="true"><span>' + d[0] + '</span> <span>' + d[1] + '</span>' + (now ? '<em>so far</em>' : '') + '</small></li>';
+      }).join('') + '</ol></div>') + (missing ? '<p class="t-nr"><b>–</b> Time not recorded</p>' : '');
+  }
+  function usagePage(s) {
+    var u = s.use, c = cls(s.cls), rows, most = Math.max.apply(null, [1].concat(u.kinds)); document.title = 'Cosmos · ' + s.name + ', usage'; top(at().cls, s); if (shows.who !== s.id) shows = { by: shows.by, end: 0, who: s.id };
+    rows = TOPICS.map(function (n, i) { return [n, s.cols['t' + (i + 1)], u.topics[i + 1], c.taught.indexOf(i + 1) >= 0]; }).filter(function (x) { return x[3] || x[2]; }).concat([['Core skills', u.core, u.topics[9], true]]);
+    function has(k) { return rows.some(function (x) { return x[1] && (k === 'old' ? x[1].old : x[1].state === 'early'); }); }
+    var late = u.since && u.from && u.from < u.since - 86400000;
+    $('#page').innerHTML = who(s, true) + tabs(s, true) + '</section>' +
+      '<section class="d-sts t-tot" aria-label="Totals so far">' + stat('Activities finished', u.all) + stat('Active time' + (late ? ' since ' + date(u.since).slice(4) : ''), u.min === null ? '–' : mins(u.min), u.min === null ? 'Not recorded yet' : '') + stat('Days used', u.days) + stat('Last worked', u.last ? date(u.last) : '–') + (u.paper ? stat('Website work on paper', mins(u.paper), 'estimated') : '') + '</section>' +
+      '<div class="t-use"><div class="t-ul"><section class="t-pan t-wb" aria-label="Week by week">' + chart(s) + '</section>' +
+      '<section class="t-pan t-kd" aria-label="What they did"><h2>What they did</h2><dl>' + KINDS.map(function (x, i) { return '<div><dt>' + x[1] + '</dt><dd><span><i class="t-' + x[0] + '" style="width:' + 100 * u.kinds[i] / most + '%"></i></span><b>' + u.kinds[i] + '</b></dd></div>'; }).join('') + '</dl></section></div>' +
+      '<section class="t-pan t-kn t-ut" aria-label="Topics and core skills"><div class="t-ph"><h2>Topics and core skills</h2><ul class="t-key">' + marks(has('old'), has('early')) + '</ul></div><table><thead><tr><th>Topic</th><th><span class="t-wo">Marks scored</span><span class="t-po">Marks</span></th><th>All</th>' + KINDS.map(function (x) { return '<th><span class="t-wo">' + x[1].replace(' ', '<br>') + '</span><span class="t-po">' + x[2] + '</span></th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (x) {
+        var n = x[2] || [0, 0, 0, 0], all = n[0] + n[1] + n[2] + n[3]; return '<tr' + (x[1] === u.core ? ' class="t-cr"' : '') + '><th scope="row">' + x[0] + '</th><td>' + (x[3] ? box(x[1]) : '') + '</td>' + [all].concat(n).map(function (v) { return '<td' + (v ? '' : ' class="t-zz"') + '>' + v + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></section></div>';
+  }
+  function onePage(s) { if (at().usage && s.use) usagePage(s); else { studentPage(s); whole(); } }
+  function move(way) { var n = one.use.weeks.length; shows.end = Math.max(0, Math.min(n - SHOWN, shows.end + way * SHOWN)); rechart('[data-act=' + (way > 0 ? 'before' : 'after') + ']'); }
+  /** The chart alone is drawn again, with the button just used still under the pointer. */
+  function rechart(q) { $('.t-wb').innerHTML = chart(one); var b = $(q); if (b && b.disabled) b = $('[data-act=before]:not(:disabled),[data-act=after]:not(:disabled)'); if (b) b.focus(); }
 
   /** The latest work fills its panel with whole rows. */
   function whole() {
@@ -1186,17 +1249,17 @@ var TeacherSource = (function () {
     var w = at(), y = place[w.cls] || 0;
     if (w.page) { one = null; top(w.page); TeacherSource.pages[w.page]($('#page')); return; }      // a page of the hub's own
     if (!w.student) { one = null; classPage(w.cls); if (moved) { $('.t-tb').scrollTop = y; var a = place.who && $('.t-nme[href$="' + CSS.escape(encodeURIComponent(place.who)) + '"]'); (a || $('h1')).focus({ preventScroll: true }); place.who = ''; } return; }
-    TeacherSource.student(w.student, function (s) { if (at().student !== w.student) return; if (!s || w.cls !== 'all' && w.cls !== s.cls) { location.replace(link(s ? s.cls : w.cls, s && s.id)); return; } one = s; place.who = s.id; studentPage(s); whole(); if (moved) $('h1').focus({ preventScroll: true }); });
+    TeacherSource.student(w.student, function (s) { if (at().student !== w.student) return; if (!s || w.cls !== 'all' && w.cls !== s.cls) { location.replace(link(s ? s.cls : w.cls, s && s.id)); return; } var same = one && one.id === s.id; one = s; place.who = s.id; onePage(s); if (moved) (same && $('.t-tabs [aria-current]') || $('h1')).focus({ preventScroll: true }); });
   }
   /** Classes in the order a teacher would list them: 7E, 9X, 10A. Students with no class come last. */
   function got(d) { CLASSES = d.classes.slice().sort(function (a, b) { return (a.id === 'No class') - (b.id === 'No class') || a.id.localeCompare(b.id, 'en', { numeric: true }); }); }
   /** Newer work arrived: the same page with the new figures, where the teacher left it. An open pop-up stays as it was opened. */
   function redraw() {
     var w = at(), y = scrollY; if (w.page) return top(w.page);
-    function find(a) { return !a || !a.closest || !a.closest('#page,#bar') ? null : a.dataset.avg ? '[data-avg="' + a.dataset.avg + '"][data-cls="' + CSS.escape(a.dataset.cls) + '"]' : a.dataset.col ? '[data-who="' + CSS.escape(a.dataset.who) + '"][data-col="' + a.dataset.col + '"]' : a.dataset.sort ? '[data-sort="' + a.dataset.sort + '"]' : a.dataset.act ? '[data-act="' + a.dataset.act + '"]' : a.getAttribute('href') ? '[href="' + CSS.escape(a.getAttribute('href')) + '"]' : a.tagName === 'H1' ? 'h1' : null; }
+    function find(a) { return !a || !a.closest || !a.closest('#page,#bar') ? null : a.dataset.avg ? '[data-avg="' + a.dataset.avg + '"][data-cls="' + CSS.escape(a.dataset.cls) + '"]' : a.dataset.col ? '[data-who="' + CSS.escape(a.dataset.who) + '"][data-col="' + a.dataset.col + '"]' : a.dataset.sort ? '[data-sort="' + a.dataset.sort + '"]' : a.dataset.act ? '[data-act="' + a.dataset.act + '"]' : a.dataset.by ? '[data-by="' + a.dataset.by + '"]' : a.getAttribute('href') ? '[href="' + CSS.escape(a.getAttribute('href')) + '"]' : a.tagName === 'H1' ? 'h1' : null; }
     function put() { var f = find(document.activeElement), b = find(back); return function () { scrollTo(0, y); if (f && $(f)) $(f).focus({ preventScroll: true }); if (b) back = $(b); }; }
     if (!w.student) { var p = put(); classPage(w.cls); p(); return; }
-    TeacherSource.student(w.student, function (s) { if (!s || at().student !== w.student) return; var p = put(); one = s; studentPage(s); whole(); p(); });
+    TeacherSource.student(w.student, function (s) { if (!s || at().student !== w.student) return; var p = put(); one = s; onePage(s); p(); });
   }
   document.addEventListener('click', function (e) {
     if (e.target.classList.contains('veil')) return shut();
@@ -1205,7 +1268,8 @@ var TeacherSource = (function () {
     if (d.sort) { sort = { by: d.sort, up: sort.by === d.sort ? !sort.up : true }; classPage(at().cls); $('.t-tb').scrollTop = 0; $('[data-sort="' + d.sort + '"]').focus(); }
     else if (d.avg) avgPop(d.cls, d.avg);
     else if (d.col) openBox(d.who, d.col);
-    else if (d.act) ({ shut: shut, quiet: quietPop, taught: taughtPop })[d.act]();
+    else if (d.by) { shows.by = d.by; rechart('[data-by=' + d.by + ']'); }
+    else if (d.act) ({ shut: shut, quiet: quietPop, taught: taughtPop, before: function () { move(1); }, after: function () { move(-1); } })[d.act]();
   });
   document.addEventListener('change', function (e) {
     var t = +e.target.dataset.t; if (!t) return; var c = cls(at().cls), l = c.taught.filter(function (x) { return x !== t; }); if (l.length === c.taught.length) l.push(t);
