@@ -210,7 +210,7 @@ body.dk{background:var(--gd-bg)}#scene{background:var(--gd-bg)}
 <div id="rkback" hidden></div><section id="rkp" role="dialog" aria-label="Your rocket" hidden></section>
 <div class="gview" id="gview" role="dialog" aria-label="Your star chart"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
-<script src="img/ground/ground.js"></script><script src="img/rocket/v4/v4.js"></script><script>window.RB_V4=true</script><script src="rocket-parts.js"></script><script src="rocket-big.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script src="img/ground/ground.js?v=5"></script><script src="img/rocket/v4/v4.js"></script><script>window.RB_V4=true</script><script src="rocket-parts.js"></script><script src="rocket-big.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
 <script>
 {
 const {esc,ic}=HK;
@@ -242,7 +242,7 @@ const seg=n=>`<div class="seg7" aria-hidden="true">${Array.from({length:15},(_,i
 /* one scene, drawn at the size of its own layout and scaled into place */
 function scene(kind,P,sf){/* on a small window the words are drawn a little larger, so they stay readable */const iv=Math.max(1,1/sf);const K=G7[kind],[pw,ph,ol,ot]=K.pic,[cw,ch]=K.css,[rx,by,ppm,sd]=K.rocket,h=150*ppm,rt=by-sd*ppm-h,k=h/RH,rl=rx-RW*k/2,s=RK(),byN=Object.fromEntries(P.map(d=>[d.n,d]));
  let h1=`<img class="bg" src="${GD}${kind}.webp?v=5" style="left:${-ol}px;top:${-ot}px;width:${pw}px;height:${ph}px" alt="">`;
- {/* a solid dark back behind the drawn rocket, so the tower's arm never shows through it */const at=b=>`left:${rl+b[0]*k}px;top:${rt+b[1]*k}px;width:${b[2]*k}px;height:${b[3]*k}px`;h1+=`<img class="rkback" src="${GD}booster-back.webp" style="position:absolute;${at(BO)}" alt=""><img class="rkback" src="${GD}ship-back.webp" style="position:absolute;${at(SH)}" alt="">`}
+ {/* a solid dark back behind the drawn rocket, so the tower's arm never shows through it */const at=b=>`left:${rl+b[0]*k}px;top:${rt+b[1]*k}px;width:${b[2]*k}px;height:${b[3]*k}px`;h1+=`<img class="rkback" src="${GD}booster-back.webp?v=5" style="position:absolute;${at(BO)}" alt=""><img class="rkback" src="${GD}ship-back.webp?v=5" style="position:absolute;${at(SH)}" alt="">`}
   h1+=rocket(rx,rt,h);
  h1+=`<button class="rkhit" data-rk style="left:${rl-6}px;top:${rt-8}px;width:${RW*k+12}px;height:${h+sd*ppm+10}px" aria-label="Your rocket: ${s.n} of 15 parts built. See the 15 tasks"></button>`;
  if(s.next){const b=partBox(s.next.id),pd=3,x0=rl+b[0]*k-pd,x1=rl+b[2]*k+pd,y0=rt+b[1]*k-pd,y1=rt+b[3]*k+pd,cy=Math.round((y0+y1)/2),ex=rx-Math.max(ppm*8,24);
