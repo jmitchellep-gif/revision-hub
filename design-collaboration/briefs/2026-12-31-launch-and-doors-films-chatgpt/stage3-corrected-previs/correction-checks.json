@@ -1,0 +1,159 @@
+{
+  "orbit": [
+    {
+      "local_seconds": 0,
+      "earth_screen_radius_px": 4600.0,
+      "orbit_radius_ratio": 1.03,
+      "eccentricity": 0.92,
+      "impact_degrees_clockwise": 4.139,
+      "closed_orbit": false
+    },
+    {
+      "local_seconds": 1,
+      "earth_screen_radius_px": 2712.93,
+      "orbit_radius_ratio": 1.03063,
+      "eccentricity": 0.88315,
+      "impact_degrees_clockwise": 5.16,
+      "closed_orbit": false
+    },
+    {
+      "local_seconds": 2,
+      "earth_screen_radius_px": 1600.0,
+      "orbit_radius_ratio": 1.03228,
+      "eccentricity": 0.78549,
+      "impact_degrees_clockwise": 7.613,
+      "closed_orbit": false
+    },
+    {
+      "local_seconds": 3,
+      "earth_screen_radius_px": 946.57,
+      "orbit_radius_ratio": 1.03458,
+      "eccentricity": 0.64631,
+      "impact_degrees_clockwise": 11.164,
+      "closed_orbit": false
+    },
+    {
+      "local_seconds": 4,
+      "earth_screen_radius_px": 560.0,
+      "orbit_radius_ratio": 1.03715,
+      "eccentricity": 0.48493,
+      "impact_degrees_clockwise": 16.149,
+      "closed_orbit": false
+    },
+    {
+      "local_seconds": 5,
+      "earth_screen_radius_px": 381.58,
+      "orbit_radius_ratio": 1.03963,
+      "eccentricity": 0.32065,
+      "impact_degrees_clockwise": 23.646,
+      "closed_orbit": false
+    },
+    {
+      "local_seconds": 6,
+      "earth_screen_radius_px": 260.0,
+      "orbit_radius_ratio": 1.04165,
+      "eccentricity": 0.17278,
+      "impact_degrees_clockwise": 36.812,
+      "closed_orbit": false
+    },
+    {
+      "local_seconds": 7,
+      "earth_screen_radius_px": 201.96,
+      "orbit_radius_ratio": 1.04283,
+      "eccentricity": 0.06064,
+      "impact_degrees_clockwise": 70.34,
+      "closed_orbit": false
+    },
+    {
+      "local_seconds": 7.5,
+      "earth_screen_radius_px": 178.0,
+      "orbit_radius_ratio": 1.043,
+      "eccentricity": 0.02399,
+      "impact_degrees_clockwise": 138.518,
+      "closed_orbit": false
+    },
+    {
+      "local_seconds": 8,
+      "earth_screen_radius_px": 176.78,
+      "orbit_radius_ratio": 1.043,
+      "eccentricity": 0.00352,
+      "impact_degrees_clockwise": null,
+      "closed_orbit": true
+    },
+    {
+      "local_seconds": 10,
+      "earth_screen_radius_px": 172.0,
+      "orbit_radius_ratio": 1.043,
+      "eccentricity": 0.0,
+      "impact_degrees_clockwise": null,
+      "closed_orbit": true
+    },
+    {
+      "local_seconds": 12,
+      "earth_screen_radius_px": 171.0,
+      "orbit_radius_ratio": 1.043,
+      "eccentricity": 0.0,
+      "impact_degrees_clockwise": null,
+      "closed_orbit": true
+    }
+  ],
+  "doors": [
+    {
+      "film_seconds": 3,
+      "open_center_fraction": 0.0
+    },
+    {
+      "film_seconds": 3.5,
+      "open_center_fraction": 0.0
+    },
+    {
+      "film_seconds": 4,
+      "open_center_fraction": 0.0024
+    },
+    {
+      "film_seconds": 4.5,
+      "open_center_fraction": 0.0692
+    },
+    {
+      "film_seconds": 5,
+      "open_center_fraction": 0.179
+    },
+    {
+      "film_seconds": 5.5,
+      "open_center_fraction": 0.3126
+    },
+    {
+      "film_seconds": 6,
+      "open_center_fraction": 0.4654
+    },
+    {
+      "film_seconds": 6.5,
+      "open_center_fraction": 0.6181
+    },
+    {
+      "film_seconds": 7,
+      "open_center_fraction": 0.747
+    },
+    {
+      "film_seconds": 7.5,
+      "open_center_fraction": 0.8854
+    },
+    {
+      "film_seconds": 7.95,
+      "open_center_fraction": 0.9761
+    },
+    {
+      "film_seconds": 8,
+      "open_center_fraction": 1.0
+    }
+  ],
+  "jupiter": {
+    "relative_arc_radius_px": 29,
+    "relative_angular_travel_degrees": 131.21,
+    "initial_tangent_speed_px_per_s": 30.576,
+    "outgoing_tangent_speed_px_per_s": 54.343,
+    "incoming_velocity_projection_along_jupiter_motion_px_per_s": 2.374,
+    "outgoing_velocity_projection_along_jupiter_motion_px_per_s": 54.195,
+    "description": "Moving-frame circular arc approximates a continuous gravity-assist bend. Hermite-to-arc joins match velocity; not a physical mission integration."
+  }
+}
