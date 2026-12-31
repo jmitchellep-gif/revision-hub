@@ -122,7 +122,7 @@ Room: 1,914 written question parts. A student who answered every one of them onc
 
 ## How much they work
 
-John, 31 Dec 2026: "we need a way to measure how much work they're doing on the site", with idle time deleted and time on paper kept apart; then "let's collect the data we need to make all of that and anything else possible" (comparing active students with others, streaks, goals, weak areas, a graph over time). **Recorded only: no page, student or teacher, shows any of it.** Goes live with update 14. A teacher looking at a real student's website adds nothing.
+John, 31 Dec 2026: "we need a way to measure how much work they're doing on the site", with idle time deleted and time on paper kept apart; then "let's collect the data we need to make all of that and anything else possible" (comparing active students with others, streaks, goals, weak areas, a graph over time). **No page shows any of it yet.** Later on 31 Dec John asked for a Usage tab for teachers when they open a student ("although we won't yet share this data with students, it's going to be useful for teachers to see"): it waits for its design and a later update. Goes live with update 14. A teacher looking at a real student's website adds nothing.
 
 **Already in `CosmosLog`, a dated row each:** quizzes, simulation quizzes, diagnostics, exam questions, papers and topic reviews (with each part's marks), lessons, long answers, confidence ratings, target grade. Star stages aren't stored: they can be worked out for any date by running those rows through `star-rules.js`. Core skills are K1 to K15 in the same rows.
 
