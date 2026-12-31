@@ -8,26 +8,35 @@ This replaces [the launch pictures brief](2026-12-30-launch-flight-claude.md) (j
 
 ## Your part
 
-John has set what happens in the launch film and in what order. The physics below can't change either. **Everything else is yours:** framing, light, mood, pace, how the paths and notes look, and sound. If you'd do something differently, or think a beat won't work, say so and we'll put it to John.
+John has set what happens and in what order. The physics below can't change either. **The look is yours:** light, mood, colour, texture, how the paths and notes look, and sound. The framing, camera moves and shot lengths below are our starting point, so you have something definite to work from. Change them where you have a better idea, and say what you changed.
 
-**Please send these first, then stop for John:**
+## Four steps, cheapest first
 
-1. **How you would make it.** Which tools you have for a film this long, what they can't do, and how long it will take. OpenAI said in March 2026 that it was ending Sora, so we don't want to assume a video generator. The approved ship and booster exist as 3D files (below), so a rendered 3D film may be possible. John doesn't want to spend extra: tell him before using anything that costs money, or if your allowance won't stretch to both films.
-2. **A storyboard** of both films, with rough timings.
-3. **One finished test shot,** 5 to 10 seconds, moving, at final quality. Choose the shot that best proves the film will look right. Hot staging or lift-off would tell us most.
+John, 31 Dec:
 
-| When (Kuala Lumpur) | What |
-| --- | --- |
-| Fri 1 Jan, midday | Your plan and storyboard |
-| Fri 1 Jan, evening | The test shot. John says yes or no |
-| Sun 3 Jan, midday | Finished films. Claude builds them in and tests them on a laptop and a phone |
-| Mon 4 Jan, 08:00 | Live |
+> "we should get it to do this kind of the simple version first? … relatively low usage that we can kind of visually see and then make corrections to before it kind of actually builds us our full cinematic version."
 
-If time gets short, tell us early. A shorter film that looks superb beats a full one that doesn't. The launch already on the site stays as the fallback.
+| Step | What to send | When (Kuala Lumpur) |
+| --- | --- | --- |
+| **1. Plan and storyboard** | How you would make it: which tools you have for films this long, what they can't do, and how long the final render will take. One simple picture per shot, for both films, with timings | Fri 1 Jan, midday |
+| **2. The rough version** (a "previs", or animatic) | **Both films at full length, moving,** with plain grey shapes, no textures and simple light. Real timing, camera moves, split screen, paths and pauses. Small and quick: 960 x 540 is plenty | Fri 1 Jan, evening. **Then stop. John watches it and sends corrections** |
+| **3. One finished shot** | 5 to 10 seconds at final quality, so John can judge the look. Hot staging or lift-off would tell us most. Send the corrected rough version with it | Sat 2 Jan, midday. **Then stop for John's yes** |
+| **4. The finished films** | Both films, in the files listed at the end | Sun 3 Jan, midday. Claude builds them in and tests them on a laptop and a phone |
+
+You don't need to wait for John between steps 1 and 2, unless you have a question that would change the film.
+
+- **Cost:** John doesn't want to spend extra. Tell him before using anything that costs money, or if your allowance won't stretch to both films. Please save most of it for step 4.
+- **Tools:** OpenAI said in March 2026 that it was ending Sora, so we don't assume you have a video generator. The rocket, the launch site and the ship's room all exist as 3D files (below), so a rendered 3D film may be possible, and step 2 could use them as they are.
+- **If time gets short,** tell us early. A shorter film that looks superb beats a full one that doesn't. The launch already on the site stays as the fallback.
 
 ## What the films are for
 
-Cosmos is a physics revision site for students aged 14 to 16. They build a rocket and fuel it by revising, which takes weeks. The launch is their first big reward.
+Cosmos is a physics revision website for students aged 14 to 16. Every key idea in the course is a star in a galaxy, and each star lights up when the student proves they know that idea.
+
+- **At first they are on Earth.** [Their Home page](2026-12-31-launch-and-doors-films-claude/home-before-launch.jpg) is a launch pad at twilight. Tasks build a rocket in 15 parts, and lit stars fill its tanks. It takes weeks.
+- **Then they launch (film 1).** It is their first big reward. The student is on board.
+- **Afterwards Home is a room inside the ship,** with a big window covered by blast doors.
+- **Later the doors open (film 2)** on the galaxy they have been lighting.
 
 John, 31 Dec:
 
@@ -39,44 +48,140 @@ John, 31 Dec:
 
 # Film 1: the launch
 
-**About 1 to 2 minutes** (John's guess), not counting the Carl Sagan clip. It plays when a student launches with full tanks. Launches with less fuel keep the flight already on the site.
+**About 1 min 50 s as set out here** (John: "a minute to 2 minutes. I'm not totally sure"), not counting the Carl Sagan clip. It plays when a student launches with full tanks. Launches with less fuel keep [the simple flight already on the site](2026-12-31-launch-and-doors-films-claude/flight-on-the-site-now.jpg). That picture shows the same events and paths as this film, so use it to check the order. Don't copy its look.
 
 It comes in **two parts, 1A and 1B,** because the site takes over in the middle.
 
-## Part 1A: from the pad to the edge of the solar system
+## Which way everything goes
 
-| | What we see (John's order) | What must be right |
-| --- | --- | --- |
-| 1 | **Lift-off.** The rocket rises from the tower | The arms are open. Water floods the pad and makes a huge cloud of steam. **It goes straight up until the whole rocket is above the tower.** John: "It needs to clear the tower before any horizontal motion." It must never seem to pass through the tower |
-| 2 | **Climb.** A gradual pull back as it rises. The slow zoom out carries on as it starts to go sideways, perhaps moving with the rocket | It leans over gradually. The sky darkens as the air thins |
-| 3 | **Hot staging,** "relatively up close". We see the two parts separate | Most booster engines shut down. The ship's engines light **while the two are still joined,** and the exhaust escapes through the open ring. Then they part. The ring stays on the booster |
-| 4 | **Split screen,** as on a launch broadcast: booster on one side, ship on the other | In real flights the ship is still burning when the booster is caught, so both sides really do happen together |
-| 5 | **The booster comes home.** John: "accurately the way it really does" | It flips and burns back towards the launch site while roughly horizontal. Engines off, it falls engines first, close to vertical, steered by its grid fins. Near the ground 13 engines relight, then fewer. It slows almost to a hover beside the tower, moves in between the two arms, and they catch it. It has no legs and never touches the ground |
-| 6 | **The dividing bar slides left** until the ship fills the screen again | The ship has been accelerating all along |
-| 7 | **To orbit.** We zoom out and see the track flown, plus a dotted line for the path ahead. The line keeps changing as the ship speeds up, closer and closer to an orbit | The dotted line is where it would go **if the engines stopped now.** At first it curves back down to Earth. It lands further and further round, until it misses Earth completely and closes into a loop. That is orbit. Engines off |
-| 8 | **In orbit.** It pauses, or keeps going round. Then a **second burn** to escape | It burns forwards, along its direction of travel. The loop stretches into a longer and longer ellipse, then opens and no longer comes back |
-| 9 | **The solar system.** A much wider view, with the ship's path through it. John: "We could include some slingshot maneuvers around planets as we go" | All the planets go round the Sun the same way. At a slingshot the path bends round the planet, passing **behind** it as it moves along its orbit. That is how the ship gains speed. One or two flybys are plenty; Jupiter is the natural one |
-| 10 | **The look back.** As we leave the solar system everything goes quiet and we look back | Earth is one tiny point of light. No drawn orbits in this shot (John, 23 Dec: "not real enough") |
+Keep one direction through the whole film, so nobody gets lost:
 
-**Then the film stops and the site takes over.** It gives the student the Pale Blue Dot card and offers the Carl Sagan clip (Voyager 1's photo with his reading, 1 min 13 s). Both are already built. Students can skip the clip. End 1A on a frame that can hold still for as long as they take.
+- **In every close view the ship travels to the right.** In the split screen the **booster is on the left and the ship on the right,** so the bar can slide left and leave the ship.
+- **The rocket leans away from the tower,** never over it. On the students' Home the tower stands to the right of the rocket. For the film, look at the pad from the other side, so the tower is on the left.
+- **Seen from far away, everything goes round clockwise:** the ship round Earth, Earth's own spin, and the planets round the Sun. (That is the view from the south, and it fits a launch towards the east.)
 
-## Part 1B: the new drive, and out of the galaxy
+## Part 1A: from the pad to the edge of the solar system (about 80 s)
 
-| | What we see (John's order) | What must be right |
-| --- | --- | --- |
-| 11 | **We return** to the ship where we left it | Start on the same frame that 1A ended on |
-| 12 | **The new drive starts.** John: "significant acceleration" | It is inside the ship, above the engines, and pushes along the ship's length. It is the **relativistic drive** John chose, not a warp drive: it gets very close to the speed of light but never passes it |
-| 13 | **Leaving the solar system,** then **leaving our galaxy,** zooming out all the way. John: "This is a really cool thing for the kids to see, this zoom out… it gives them a much better idea of scale" | The Sun shrinks to one star among billions. The Milky Way is a spiral with a bar across its centre, and the Sun is a bit over halfway out. One continuous pull back, so the sense of scale is never lost |
-| 14 | **Approaching a distant galaxy.** The end | It is **the student's own galaxy**, with the shape in the site's painting (below), but **with no colour yet** |
+### Shot 1. Lift-off, 8 s
 
-The site then puts the student on board, with the doors closed.
+- **In frame:** the whole rocket, the tower and the pad, from low down near the water.
+- **Camera:** still at first, then it tilts up and starts to pull back slowly as the rocket climbs.
+- **Notice:** the size and power of it.
+- **Must be right:** the tower's arms are already open. Water floods the pad and turns into a huge cloud of steam. All 33 engines light. It rises slowly at first, then faster. **It goes straight up until its engines are above the top of the tower.** Only then may it lean. John: "We need to make sure that it doesn't go sideways and appear to go through the tower". The rocket is 150 m tall and stands on an 11 m base, and the tower is about 170 m, so it climbs about 160 m before it is clear.
+- **Files:** rocket, launch site.
 
-**What it looks like near the speed of light.** The stars crowd together towards the front, and their light shifts towards blue ahead and red behind until much of it can't be seen. Don't use streaks of light rushing past: that is film warp drive. Show the change by where the stars are and how bright they are, not by colour alone.
+### Shot 2. The climb, 8 s
+
+- **In frame:** the rocket getting smaller against the sky, with the lit pad and the coast falling away below.
+- **Camera:** John: "a gradual pan out, and as it goes sideways, we kind of continue with this kind of slow, zoom out". One unbroken move that travels with the rocket.
+- **Notice:** it is tipping over. Reaching orbit is mostly about going sideways.
+- **Must be right:** it leans over gradually, to the right. The sky darkens to black and the horizon starts to curve. The rocket can climb into sunlight while the ground is still dark. The exhaust spreads wider as the air thins.
+- **Files:** rocket.
+
+### Shot 3. Hot staging, 7 s
+
+- **In frame:** the join between booster and ship, close enough to see the open ring. Then both, as they part.
+- **Camera:** John: "we kind of see that relatively up close". Side on, moving with them.
+- **Notice:** the ship's engines light **while the two are still joined.**
+- **Must be right, in this order:** most booster engines shut down and a few in the middle keep burning. The ship's 9 engines light. Their exhaust bursts out sideways through the open ring. The ship pulls ahead to the right. The ring stays on the booster. They are about 65 to 70 km up, so the sky is black and the ground is a curved Earth far below.
+- **Files:** rocket.
+- **Note on screen:** The ship lights its engines while it is still attached.
+
+### Shot 4. Split screen: the booster turns back, 7 s
+
+- **In frame:** a bar divides the screen. Left, the booster. Right, the ship.
+- **Camera:** each side follows its own rocket.
+- **Notice:** two flights at once. In real flights the ship is still burning when the booster is caught, so this overlap is true.
+- **Must be right, left side:** the booster swings round until it lies roughly level, **engines pointing right,** away from the launch site, and nose pointing left. The engines relight. This cancels its speed to the right and sends it back to the left. Then they stop.
+- **Must be right, right side:** the ship keeps burning and speeding up to the right, its exhaust wide and faint.
+- **Files:** rocket.
+
+### Shot 5. Split screen: the catch, 11 s
+
+- **In frame:** left, the booster falling, then the pad and tower. Right, the ship still climbing away.
+- **Camera, left side:** falls with the booster, then holds still beside the tower for the catch. This is the best moment in the film for many people, so let it breathe.
+- **Notice:** something as tall as a 25-storey building is caught out of the air.
+- **Must be right:** it falls **engines first and close to vertical,** steered by its three grid fins near the top, engines off. Close to the ground 13 engines relight, then drop to about 3. It slows almost to a hover beside the tower, moves in between the two open arms, and they close on it just under the grid fins. The engines stop and it hangs there. It has no legs and never touches the ground.
+- **Files:** booster, launch site.
+- **Note on screen:** No landing legs. The tower catches it.
+
+### Shot 6. The bar slides away, 2 s
+
+- **In frame:** the bar moves left until the ship fills the screen. Then the camera starts to pull back.
+- **Must be right:** the ship has been speeding up all along.
+
+### Shot 7. To orbit, 12 s
+
+- **In frame:** the ship, then the curve of the Earth, then the whole Earth.
+- **Camera:** one long pull back. Start close enough to see the ship and end with the Earth filling most of the height.
+- **Notice:** two lines. A solid line shows the track flown. **A dotted line shows where the ship would go if its engines stopped now.** John: "that dotted line will kind of continue changing as it's accelerating, getting closer and closer to an orbital path".
+- **Must be right:** at first the dotted line curves back down and hits the Earth ahead of the ship. The landing point moves further and further round. Then the line misses the Earth completely and closes into a loop. That is orbit. The engines stop. The orbit is only 275 km up, so **the loop almost hugs the Earth:** on a picture where the Earth is 1,000 px wide, the gap is about 22 px. Once the ship is too small to see, use a simple marker, not a giant ship.
+- **Files:** ship.
+- **Note on screen:** In orbit you are still falling. You move sideways so fast that you keep missing Earth.
+
+### Shot 8. Round once, then the escape burn, 10 s
+
+- **In frame:** the Earth and the loop, pulling back further as the path grows.
+- **Camera:** settles while the ship goes round, then pulls back with the burn. A brief closer look at the engines lighting would help.
+- **Notice:** John: "we have our second kind of burn to escape". A pause, then a push, and the loop opens.
+- **Must be right:** engines off while it goes round. The burn is forwards, along its direction of travel. The loop stretches into a longer and longer ellipse. **The side where the burn happens stays put, and the far side moves away.** Then the path opens and never comes back.
+- **Files:** ship.
+- **Note on screen:** Orbit: 27,900 km/h. Escape: 39,400 km/h.
+
+### Shot 9. Through the solar system, 10 s
+
+- **In frame:** the Sun, the planets and the ship's path. John: "now we're going to have a version seeing the whole of the solar system".
+- **Camera:** pulls back from the Earth until the whole system is in view, then follows the path outwards.
+- **Notice:** the path bends at a planet and the ship leaves faster.
+- **Must be right:** eight planets in the right order, all going round the same way, inner ones faster. One or two slingshots; Jupiter is the natural first, and Saturn could be second. The ship passes close **behind** the planet as the planet moves along its orbit, and its path bends round towards the planet. Planet sizes and distances can't both be to scale here, so make the planets big enough to recognise.
+- **Note on screen:** Swing past a moving planet and you leave with extra speed.
+
+### Shot 10. The look back, 5 s, then hold
+
+- **In frame:** John: "we can have this pause moment where we look back". The ship drifting, seen from beside or behind it, and beyond it the way it came: the Sun as a very bright star, and close to it Earth, one tiny point of light.
+- **Camera:** slows to a stop.
+- **Notice:** everything goes quiet. Everyone they know is on that dot.
+- **Must be right:** we are beyond Neptune. Earth is a point, not a disc. No drawn orbits or paths in this shot (John, 23 Dec: "not real enough").
+- **The last frame must hold still** for as long as the student takes.
+
+**Then the film stops and the site takes over.** It gives the student the Pale Blue Dot card and offers the Carl Sagan clip (Voyager 1's photo with his reading, 1 min 13 s). Both are already built. Students can skip the clip.
+
+## Part 1B: the new drive, and out of the galaxy (about 30 s)
+
+### Shot 11. Back to the ship, 2 s
+
+- **Must be right:** it starts on exactly the frame that 1A ended on. Then the ship turns away from the Sun, or the camera comes round to look forwards.
+
+### Shot 12. The new drive starts, 6 s
+
+- **In frame:** the back half of the ship, then the view ahead.
+- **Camera:** close on the ship, then left behind as it pulls away, or riding with it. Your choice.
+- **Notice:** John: "we need to show, like, obviously significant acceleration due to that". This is a different kind of engine from anything so far.
+- **Must be right:** the drive sits **inside** the ship, above the engines, and pushes along the ship's length. From outside nobody could see it, so show it at work in whatever way you think best. It is the **relativistic drive** John chose for the rocket, not a film warp drive. It gets very close to the speed of light and never passes it. As it does, the stars crowd together towards the front, and their light shifts towards blue ahead and red behind until much of it can't be seen. No streaks of light rushing past: that is film warp drive. Show the change by where the stars are and how bright they are, not by colour alone.
+- **Files:** ship, drive.
+- **Note on screen:** This engine is fiction. The speed limit is real: nothing overtakes light.
+
+### Shot 13. Out of the solar system, then out of our galaxy, 15 s
+
+- **In frame, in order:** the Sun among nearby stars; then one star lost among thousands; then a glowing spiral arm; then the whole Milky Way.
+- **Camera:** one continuous pull back with no cuts. John: "This is a really cool thing for the kids to see, this zoom out… it gives them a much better idea of scale."
+- **Notice:** how small the last picture was, again and again.
+- **Must be right:** the Milky Way is a flat disc about 100,000 light years across, seen here face on, with spiral arms and a bar of stars across its centre. The Sun is about 26,000 light years from the centre, roughly half way to the edge. The ship is a marker and a line at this size. Keep the Milky Way close to how galaxies look in real photos, and keep its colour soft.
+- **Note on screen:** No one has ever seen our galaxy from outside. We worked out its shape from inside.
+
+### Shot 14. Approaching a distant galaxy, 7 s
+
+- **In frame:** the Milky Way shrinks behind. Ahead, a small smudge grows into a spiral galaxy that fills the screen.
+- **Camera:** turns to look ahead and moves in. It ends slow and steady on the galaxy, face on.
+- **Notice:** that is where we're going.
+- **Must be right:** it is **the student's own galaxy.** It has the shape of the site's painting, with its eight arms, but **no colour yet:** white, grey and black only. Its colours are saved for film 2.
+- **Files:** the galaxy painting.
+- **Hold the last frame** for 2 seconds. The site then puts the student on board, with the doors closed.
 
 ## What is real and what isn't
 
-- **Real, and it must look right:** beats 1 to 6. SpaceX first caught a booster in October 2024. On Flight 16 (21 Dec 2026) it caught both the booster and, later, the ship.
-- **Real physics, but simplified:** beats 7 to 9. A real Starship is planned to refuel in orbit before going far, and this trip would take many years. John doesn't want refuelling in the film.
+- **Real, and it must look right:** shots 1 to 6. SpaceX first caught a booster in October 2024. On Flight 16 (21 Dec 2026) it caught both the booster and, later, the ship.
+- **Real physics, but simplified:** shots 7 to 9. A real Starship is planned to refuel in orbit before going far, and this trip would take many years. John doesn't want refuelling in the film.
 - **Fiction that follows known physics:** the drive. It holds a steady 1 *g*, speeding up for half the trip and slowing for half. Nobody knows how to build one.
 - **Invented:** the galaxy at the end. Please don't name it or make it look like Andromeda.
 
@@ -102,19 +207,9 @@ Stages part roughly 65 to 70 km up. The orbit is about 275 km up: close to Earth
 
 John: "we don't need to kind of overdo it. This shouldn't be boring. It should only be the interesting elements."
 
-**You design how they look and where they sit. The site adds the words,** so they stay sharp and readable on a phone. Please leave the words out of the video, leave quiet space for them, and send a list of when each should appear. Our suggestions, all checked. Drop any that slow the film down:
+**You design how they look and where they sit. The site adds the words,** so they stay sharp and readable on a phone. Please leave the words out of the finished video, leave quiet space for them, and send a list of when each appears and goes. In the rough version, do put them in, so John can judge the pace. The seven suggested above are checked. Drop any that slow the film down.
 
-| Beat | Note |
-| --- | --- |
-| 3 | The ship lights its engines while it is still attached. |
-| 5 | No landing legs. The tower catches it. |
-| 7 | In orbit you are still falling. You move sideways so fast that you keep missing Earth. |
-| 8 | Orbit: 27,900 km/h. Escape: 39,400 km/h. |
-| 9 | Swing past a moving planet and you leave with extra speed. |
-| 12 | This engine is fiction. The speed limit is real: nothing overtakes light. |
-| 13 | No one has ever seen our galaxy from outside. We worked out its shape from inside. |
-
-One idea for beats 12 to 14, if you like it: **two clocks,** one on the ship and one on Earth. At a steady 1 *g*, a trip as far as Andromeda (2.5 million light years) takes about 29 years on board and about 2.5 million years on Earth.
+One idea for shots 12 to 14, if you like it: **two clocks,** one on the ship and one on Earth. At a steady 1 *g*, a trip as far as Andromeda (2.5 million light years) takes about 29 years on board and about 2.5 million years on Earth.
 
 ---
 
@@ -134,19 +229,20 @@ About 10 to 15 seconds the first time (our guess).
 
 **What it is for:** all through the site so far, the student's galaxy has had no colour. This is the first time they see it in full colour, in the window of the room they now live in. That contrast is the whole moment.
 
-| | What we see (John's order) | What must be right |
-| --- | --- | --- |
-| 1 | **The ship Home,** doors closed, exactly as the student left it | No jump from the page into the film |
-| 2 | **A slight zoom in** to the doors | They look heavy and armoured |
-| 3 | **The doors slide or roll back** and the galaxy appears behind them, in colour | They part sideways and end up folded into the two sides of the window frame |
-| 4 | **We zoom back out** to the full room, doors open | It ends exactly on the ship Home with its doors open |
-| 5 | **The same in reverse,** to close them | It ends exactly on the ship Home with its doors closed |
+| Shot | In frame | Camera | Time | Must be right |
+| --- | --- | --- | --- | --- |
+| 1 | **The ship Home,** doors closed, just as the student left it | Still | 1 s | No jump from the page into the film. The room is dim, because no light comes through the window |
+| 2 | The window and its doors | **A slight zoom in,** until the window nearly fills the width | 2 s | They look heavy, armoured and shut tight |
+| 3 | The doors unlock, then **slide or roll back.** A line of light, then the galaxy | Still, so the doors do the moving | 5 s | They part in the middle and end up folded into the two sides of the window frame. The galaxy's light spreads over the frame and floor |
+| 4 | The whole galaxy, in colour | Still | 2 s | Nothing covers it. This is what they have worked for |
+| 5 | The full room, doors open | **Zooms back out** | 3 s | It ends exactly on the ship Home with its doors open |
+| 6 | **The same in reverse,** to close them | The same, reversed | shorter if you like | It ends exactly on the ship Home with its doors closed |
 
 The first time, a line of words and a quote card follow. The site adds those.
 
 **What can't change:**
 
-- **The room is the one John chose on 31 Dec:** [how it looks in use](2026-12-30-ship-room-claude/room-in-use-laptop.jpg), [the empty room](../../mockups/lightkeeper/img/room3d/laptop/room-day-one.webp), [the layout, measured](2026-12-30-ship-room-claude/layout-guide-measured.png). It is a 3D scene in Blender. Ask, and we'll put the files here.
+- **The room is the one John chose on 31 Dec:** [how it looks in use](2026-12-30-ship-room-claude/room-in-use-laptop.jpg), [the empty room](../../mockups/lightkeeper/img/room3d/laptop/room-day-one.webp), [the layout, measured](2026-12-30-ship-room-claude/layout-guide-measured.png). The 3D scene is below.
 - **The first and last frames must line up exactly with that room,** on a laptop, on a tablet either way up, and on a phone. The window's shape and place differ on each: [tablet sideways](2026-12-30-ship-room-claude/tablet-sideways.jpg), [tablet upright](2026-12-30-ship-room-claude/tablet-upright.jpg), [phone](2026-12-30-ship-room-claude/phone.jpg).
 - **Every student's room is different.** The objects and books in it depend on what they've earned, and the shelf is still being redesigned. One film of the whole room can't match them all.
 - **The closed doors are also a still picture on Home,** for all the time before they open. They need to look good there too.
@@ -166,13 +262,17 @@ The first time, a line of words and a quote card follow. The site adds those.
 
 | Thing | Use this |
 | --- | --- |
-| The rocket's shape | [The approved ship and booster](2026-12-25-ship-model-corrected-claude/): `starship-ship.glb`, `starship-booster.glb` and four sheets of views. Smooth steel, nothing added outside. 33 engines on the booster, 9 on the ship. The ship's window stays shut |
+| **The launch site in 3D** | [`launch-site.blend`](2026-12-31-launch-and-doors-films-claude/launch-site.blend), or [`launch-site.glb`](2026-12-31-launch-and-doors-films-claude/launch-site.glb). In metres. The rocket goes on the ring-shaped stand next to the tower, 11 m up. It has no sky, and the arms don't move yet |
+| **The ship's room in 3D** | [`ship-room.blend`](2026-12-31-launch-and-doors-films-claude/ship-room.blend), or [`ship-room.glb`](2026-12-31-launch-and-doors-films-claude/ship-room.glb), with the laptop camera. The doors are there, folded open, as `box` objects each side of the window. The bookshelf and wall picture in it are out of date |
+| The rocket's shape | [The approved ship and booster](2026-12-25-ship-model-corrected-claude/): `starship-ship.glb`, `starship-booster.glb` and four sheets of views, in metres. The ship is 70 m tall and the booster 80 m, both 9 m wide. Smooth steel, nothing added outside. 33 engines on the booster, 9 on the ship. The ship's window stays shut |
 | The drive | [Your drive, approved by John on 31 Dec](2026-12-31-relativistic-drive-rethink-chatgpt/), inside the ship above the engines |
 | The pad and tower | [The launch site](../../mockups/lightkeeper/img/ground/laptop.webp) on the students' Home before launch: a low ring of lights on still water, a starry sky and a low glow along the horizon. The tower is an open metal lattice with the sky visible through it, and two catching arms |
 | The student's galaxy | [The painting](../../mockups/lightkeeper/img/plate-lit-4k.jpg). Colourless in film 1, full colour in film 2 |
 
+The `.blend` files were saved in Blender 5.3 and may not open in an older version. The `.glb` files open almost anywhere, but lose some of the materials and lights.
+
 - **The exhaust changes with height.** Near the ground it is bright and narrow, with Mach diamonds (John, 30 Dec). It spreads as the air thins. In space it is wide and faint, with no diamonds.
-- **Style.** John chose [Midnight Press](../approved/midnight-press/README.md) for the launch on 30 Dec. Today he asked for "highly polished cinematic" and "fully immersive", and the room and launch site have since become realistic 3D scenes. How those come together is your call. The test shot is where John judges it.
+- **Style.** John chose [Midnight Press](../approved/midnight-press/README.md) for the launch on 30 Dec. Today he asked for "highly polished cinematic" and "fully immersive", and the room and launch site have since become realistic 3D scenes. How those come together is your call. The finished shot in step 3 is where John judges it.
 - **Nothing relies on colour alone.** John is colourblind. Tell booster from ship, and path flown from path ahead, by shape, line or position.
 - **It mustn't look AI generated.** The rocket keeps exactly the same shape and number of engines from shot to shot. [The visual check](../README.md#the-visual-check) applies, to moving shots too: step through each one and look for anything that warps, flickers or drifts.
 - **No fast flashing:** never more than three flashes in a second.
