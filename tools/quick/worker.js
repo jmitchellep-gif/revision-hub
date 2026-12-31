@@ -62,7 +62,10 @@ self.addEventListener('fetch', e => {
 async function serve(e, q, f, whole) {
   if (!whole) { if (newer.has(e.clientId) && q.mode !== 'navigate') return fetch(q.url, { cache: 'no-cache', credentials: 'same-origin' }); const p = e.clientId && await self.clients.get(e.clientId); if (p && p.frameType === 'top-level' && !/\/mockups\/frame\/(index\.html)?$/.test(p.url.split(/[?#]/)[0])) return fetch(q); }
   let m, h; try { m = await files(); h = Object.prototype.hasOwnProperty.call(m.files, f) && m.files[f]; } catch (e) {}
-  if (!h) return fetch(q);
+  if (!h) {      // not in this version's list: a page added since. Its own files must come from the network too, or it opens with old styles and scripts (31 Dec)
+    if (m && q.mode === 'navigate' && e.resultingClientId) { newer.add(e.resultingClientId); self.registration.update().catch(() => {}); }
+    return fetch(q);
+  }
   const c = await caches.open(NAME), had = await c.match(key(f, h)); if (had) return had;
   const r = await fetch(q); if (!r.ok || r.type !== 'basic') return r;
   const b = await r.clone().arrayBuffer();
