@@ -360,4 +360,5 @@ try{if(sessionStorage.getItem("lk-ship-home")&&!/home-7\.html$/.test(location.pa
 try{const R0=localStorage.getItem("lk-rate5");addEventListener("lk-tools-closed",()=>{if(localStorage.getItem("lk-rate5")!==R0)location.reload()})}catch(x){}
 
 /* the new Homes (ground view before launch, ship Home after): false keeps today's Home for everyone; home-7.html reads it */
-window.LK_NEW_HOMES=false;
+/* the new Homes, one switch each: the ground view before launch (John, 31 Dec: "The ground view, yes, can become the real home before launch"), and the ship Home after it (off until John has seen it with the new shelf) */
+window.LK_GROUND_HOME=true;window.LK_SHIP_HOME=false;

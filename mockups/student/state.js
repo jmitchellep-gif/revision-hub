@@ -65,7 +65,7 @@ window.Stu = (function () {
   })();
 
   var by = {}; STARS.forEach(function (s) { by[s.id] = s; });
-  function save() { set('cs-' + id, mine); fresh = null; }
+  function save() { set('cs-' + id, mine); fresh = null; if (JSON.stringify(mine.ratings) !== localStorage.getItem('lk-rate5')) { set('lk-rate5', mine.ratings); set('lk-rate5-who', id); } }     // Home and the rocket count ratings from lk-rate5 (31 Dec)
   /** Another tab has saved this student's work: take it up here, or the next save from this tab would undo it. */
   addEventListener('storage', function (e) { if (e.key !== 'cs-' + id || !e.newValue) return; var now = get('cs-' + id, null); if (!now) return; Object.keys(mine).forEach(function (k) { delete mine[k]; }); Object.assign(mine, now); fresh = null; });
   /** Everything done, without Paper 2P questions on Double Award. */
