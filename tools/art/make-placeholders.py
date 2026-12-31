@@ -105,7 +105,9 @@ class Pic:
 
 
 # pictures students meet in a big moment: no "Placeholder" word on them (31 Dec, for the demo)
-NO_LABEL = {"moments/first-star.jpg", "moments/core.jpg", "moments/all-lit.jpg", "moments/all-main.jpg", "rocket/l1-pad-dusk.jpg"}
+NO_LABEL = {"moments/first-star.jpg", "moments/core.jpg", "moments/all-lit.jpg", "moments/all-main.jpg", "rocket/l1-pad-dusk.jpg",
+            # the launch stills and the deck outline can show on the demo route too (31 Dec)
+            "rocket/l2-ready.jpg", "rocket/l3-liftoff.jpg", "rocket/l4-staging.jpg", "rocket/l5-booster-landing.jpg", "rocket/l7-to-the-galaxy.jpg", "observatory-room.png"}
 
 # ---------- the rocket (side-on, upper stage on the booster) ----------
 def rocket_outline(pc, cx, top, bottom, width, dash=None, fill=None, window=True, ring=True, flaps=True):
