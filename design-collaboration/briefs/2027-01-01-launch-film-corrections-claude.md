@@ -41,7 +41,7 @@ This replaces every line in the guide that asks for one unbroken camera move bet
 
 ## 2. After John's go
 
-Send **the corrected previs of film 1A, grey and simple.** Please redo this before any more finished shots. The finished catch you sent has the same problem with its landing burn, so hold that too. With it, send **a strip of your stills next to the same moments in the video.**
+Send **the corrected previs of film 1A, grey and simple.** Please redo this before any more finished shots. The finished catch you sent has the same problem with its landing burn, so hold that too. With it, send **a strip of your own stills, each marked with the mission clock,** so we can hold them against the video. This folder is public, so never put the video or stills from it in here.
 
 If you can, send it by midday on Sat 2 Jan (Kuala Lumpur). The finished films are still needed by midday on Sun 3 Jan. If that no longer fits, say so with your shot list, and tell us what you would drop.
 
