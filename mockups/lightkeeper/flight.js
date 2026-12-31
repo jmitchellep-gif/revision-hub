@@ -375,10 +375,15 @@
     function steam(t) {
       if (t > 70 || cam.sc > 120) return;
       var g = Math.min(1, t / 10), fade = Math.max(0, 1 - Math.max(0, t - 15) / 55);
-      ctx.save(); ctx.fillStyle = C.steam;
-      for (var i = 0; i < 26; i++) {
-        var side = i % 2 ? 1 : -1, d = (12 + (i >> 1) * 30) * (0.25 + 0.75 * g), x = side * d, rad = (26 + (i >> 1) * 7) * (0.35 + 0.65 * g), y = rad * 0.5 + Math.sin(i * 1.7) * 8 + t * 0.4 * (i >> 1);
-        ctx.globalAlpha = 0.55 * fade * (1 - i / 34); ctx.beginPath(); ctx.arc(X(x), Y(y), rad / cam.sc, 0, 2 * Math.PI); ctx.fill();
+      /* soft puffs, thick in the middle and fading at the edges, so they read as cloud rather than circles (31 Dec) */
+      var sc = hex(C.steam), rgb = sc.join(',');
+      ctx.save();
+      for (var i = 0; i < 44; i++) {
+        var k = i >> 1, side = i % 2 ? 1 : -1, j = Math.sin(i * 12.9898) * 0.5 + 0.5, d = (8 + k * 19 + j * 14) * (0.25 + 0.75 * g), x = side * d,
+          rad = (30 + k * 6 + j * 16) * (0.35 + 0.65 * g), y = rad * 0.38 + Math.sin(i * 1.7) * 6 + t * 0.35 * k + j * 10;
+        var px = X(x), py = Y(y), r = rad / cam.sc, gr = ctx.createRadialGradient(px, py, 0, px, py, r);
+        gr.addColorStop(0, 'rgba(' + rgb + ',0.9)'); gr.addColorStop(0.55, 'rgba(' + rgb + ',0.45)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+        ctx.globalAlpha = 0.75 * fade * (1 - i / 60); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(px, py, r, 0, 2 * Math.PI); ctx.fill();
       }
       ctx.restore();
     }
