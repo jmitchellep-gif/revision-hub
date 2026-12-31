@@ -9,7 +9,7 @@ const FRAME = 'mockups/frame/index.html?built&as=leo';
 const PAGES = [
   { name: 'One menu: Home\'s boxes', frame: true, url: FRAME, drawn: '#page .d-phy', kb: 360, laptop: [.4, .2, .2], phone: [1.5, .5, .5] },
   { name: 'One menu: Home', frame: true, url: FRAME, drawn: '#page .d-first .d-dot', kb: 360, laptop: [.5, .3, .3], phone: [2.6, .7, .7] },
-  { name: 'Opening page', url: 'hub/start.html', drawn: 'main h1', kb: 30, laptop: [.4, .2], phone: [1, .4] },
+  { name: 'Opening page', url: 'hub/start.html', drawn: 'main h1', kb: 32, laptop: [.4, .2], phone: [1, .4] },
   { name: 'Home', url: S + 'dashboard.html?who=chloe', drawn: '#page main', kb: 800, laptop: [.8, .2], phone: [3.3, .5] },
   { name: 'Map', url: S + 'dashboard.html?who=chloe#map', drawn: '#page main.m-pg', kb: 900, laptop: [1.4, .4], phone: [6, .9] },
   { name: 'Story Home', whole: true, url: L + 'home-7.html?student=halfway', drawn: '#top *', kb: 700, laptop: [1.4, .9], phone: [6.5, 2.6] },

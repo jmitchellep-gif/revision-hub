@@ -23,7 +23,7 @@ Students aged 14 to 16, usually on a school or home laptop, often tired, often w
 
 ## Student led
 
-John, 22 Dec: the website is student led. Teachers don't set work, so nothing here says "set by your teacher". The site suggests and the student chooses.
+John, 22 Dec: the website is student led. The site suggests and the student chooses. **Changed 31 Dec:** he wants teachers to be able to set work for a class, shown in a "Set by your teacher" section on Home. Switched off for now (`docs/set-work.md`).
 
 ## Every page
 

@@ -4,7 +4,7 @@ const LABS=['forces','electricity','waves','energy','matter','magnetism','astrop
 (async()=>{const b=await chromium.launch(); const recs=[];
 for(const lab of LABS){ const p=await b.newPage(); p.on('dialog',d=>d.dismiss());
  await p.goto(`http://localhost:8765/sims/${lab}-lab.html`); await p.waitForTimeout(2500);
- const r=await p.evaluate((lab)=>{ const out=[]; const strip=h=>String(h==null?'':h).replace(/<br\s*\/?>/g,'\n').replace(/<\/(p|li|div)>/g,'\n').replace(/<span class="wl">([^<]*)<\/span><span>=<\/span><span>([^<]*)<\/span>/g,'\n$1 = $2').replace(/<[^>]+>/g,'').replace(/&nbsp;|\u00a0/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\n\s*\n+/g,'\n').trim();
+ const r=await p.evaluate((lab)=>{ const out=[]; const strip=h=>String(typeof h==='function'?(()=>{try{const v=h();return v==null||v===''?'FN⟪⟫':v}catch(e){return 'FN⟪⟫'}})():h==null?'':h).replace(/<span class="ework[^"]*">((?:<span[^>]*>[^<]*<\/span>)*)<\/span>/g,'\n$1\n').replace(/<br\s*\/?>/g,'\n').replace(/<\/(p|li|div)>/g,'\n').replace(/<(p|div)\b[^>]*>/g,'\n').replace(/<span class="wl">([^<]*)<\/span><span>=<\/span><span>([^<]*)<\/span>/g,'\n$1 = $2').replace(/<[^>]+>/g,'').replace(/&nbsp;|\u00a0/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\n\s*\n+/g,'\n').trim();
   const norm=s=>s.replace(/\d+(\.\d+)?/g,'#');
   const ans=a=>{ if(!a) return {type:'none'}; const t=a.type;
     if(t==='num'||t==='own') return {type:'num',v:a.v,unit:a.unit||'',label:a.label||'',tol:a.tol,wv:a.wv||{}};

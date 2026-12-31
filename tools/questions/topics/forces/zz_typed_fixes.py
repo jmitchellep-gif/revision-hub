@@ -69,3 +69,9 @@ tfix("S68-18", add_if=[["same", "force", "opposite"], ["same", "amount", "opposi
 tfix("S68-22", drop_rw=["towards"], reject=["towards the alpha", "towards the alpha particle", "towards the nucleus", "towards the gold nucleus"],
      right=["it pushes it towards the right", "towards the right side"])
 tfix("S69-07", accept=["com", "c of m"])
+
+# Gemini check 31 Dec: right contrasts that were refused
+tfix("S1-02", accept=["vectors have direction scalars dont", "vectors have direction scalars do not", "vectors have direction and scalars dont",
+                      "a vector has direction a scalar does not", "a vector has direction a scalar doesnt", "direction not just magnitude", "direction not only magnitude",
+                      "direction as well as size", "direction as well as magnitude"],
+     right=["vectors have direction, scalars dont", "vectors have direction, scalars don't", "direction, not just magnitude", "Direction as well as size."])

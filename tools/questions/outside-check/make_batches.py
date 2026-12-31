@@ -126,7 +126,7 @@ def lab_part(p, ans, key):
             CUR.append({"k": "opts", "right": [L[j] for j, x in enumerate(c) if x.get("ok")]})
             if ans: out.append("**Answer:** " + ", ".join(L[j] for j, x in enumerate(c) if x.get("ok")))
         elif a["mode"] == "word" and a.get("typed"):
-            out.append("*Sentence:* " + a["text"] + "\n\n*Type one word in each gap.*")
+            out.append("*Sentence:* " + a["text"] + "\n\n*Type the missing word or words in each gap.*")
             CUR.append({"k": "gaps", "right": a["gaps"]})
             if ans: out.append("**Answer:** " + "; ".join("gap %d → %s" % (i + 1, " or ".join(g)) for i, g in enumerate(a["gaps"])))
         else:
@@ -189,6 +189,7 @@ for base, rs in groups.items():
         need = any(p["kind"] == "sim" or p["a"]["type"] in ("goal", "nums", "none") or (p["a"]["type"] == "dd" and p["a"].get("mode") == "label" and not all(p["a"].get("zones") or [""])) or (p["a"]["type"] == "num" and p["a"].get("v") is None) for p in r["parts"]) or \
                (r["part"].startswith("Learn") and SCREEN.search(text)) or (r["part"] == "Check" and not all(p.get("plain") for p in r["parts"]) and SCREEN.search(text)) or \
                any(re.search(r"\?\s*$", p.get("q", "")) and re.search(r"marked \?|is \?", p.get("q", "")) for p in r["parts"])
+        need = need or "FN⟪⟫" in json.dumps(r, ensure_ascii=False)
         if need: left[TOPIC[tp] + " lab"].append(r["code"]); continue
         labs[tp][r["sim"]].append((r, n))
 
@@ -204,6 +205,8 @@ RULES = """Rules we chose on purpose (do not report these as faults):
 - Marking is strict on purpose, so that students learn the exact words that score: a borderline wording is refused and the feedback teaches the phrase to use (for power, "energy transferred per second", not "in one second"). Anything Pearson's mark schemes accept must still be marked right: report a refused answer only if a mark scheme would credit it.
 - Keep to IGCSE level: don't add university-level caveats.
 - Some questions show "Version 1" of several: only the numbers or names change.
+- Codes ending .1, .2 (such as L-forces-fall-C7.1 and C7.2) are two versions of one question that the website picks between at random, not two separate questions.
+- Stored numbers such as 6.666666666666667 are the exact values the website marks against, not what students see.
 - Typed answers are marked in this order: an answer on the refused list loses; an answer on the accepted list wins (small spelling slips allowed); any other answer wins only if it has every word of one accepted group and none of the "unless" words. So the "unless" words never refuse an answer that is on the accepted list. Words are compared after lower-casing and removing punctuation, so "won't" is "wont".
 - Option letters are shuffled for students; the letters here are fixed for this check."""
 P1 = """# Checking prompt, pass 1 (answer blind)

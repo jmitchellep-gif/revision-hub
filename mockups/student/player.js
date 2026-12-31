@@ -86,6 +86,8 @@ window.Run = (function () {
     }
     return r;
   }
+  /** A dated record for the hub (John, 31 Dec): a set started, or a practice finished, which has no result of its own. Nothing shows it. */
+  function did(how, got, of) { if (window.COSMOS_HUB && COSMOS_HUB.did) COSMOS_HUB.did({ what: { check: 'Quiz', mixed: 'Mixed quiz', diagnostic: 'Diagnostic test', learn: 'Lesson', practise: 'Practice', improve: 'Improve' }[run.type] || 'Quiz', how: how, topic: run.t || (Stu.by[run.star || (run.stars || [])[0]] || {}).t, star: run.star || ((run.stars || []).length === 1 ? run.stars[0] : ''), item: run.pt || '', got: got, of: of }); }
   var from = '';     // the page a set was started on, where pausing goes back to
   /** Start a set, or carry on with the same one if it was left half way. */
   function start(o) {
@@ -96,7 +98,7 @@ window.Run = (function () {
     var again = l.filter(function (r) { return key(r) === key(o); })[0]; setKept(l.filter(function (r) { return key(r) !== key(o); }));
     if (isDiag(o)) again = Diagnostic.open(o.t);
     if (again) { run = again; keep(); location.hash = '#run'; return resume(false, true) && show(); }
-    run = null; Stu.starting = true; location.hash = '#run'; ready(o).then(function () { Stu.starting = false; run = make(o); keep(); show(); }).catch(lost); show();
+    run = null; Stu.starting = true; location.hash = '#run'; ready(o).then(function () { Stu.starting = false; run = make(o); keep(); show(); did('started'); }).catch(lost); show();
   }
   /** Carry on with a set. on: the student chose to, so it opens on the next question, not the one already marked. */
   function resume(notTest, on) { run = held(notTest); if (!run) return false; setKept(kept().filter(function (r) { return key(r) !== key(run); })); keep(); Stu.starting = true; ready(run).then(function () { Stu.starting = false; mend(); var d = on && !/^(learn|improve)$/.test(run.type) && !isDiag(run) && run.done[run.pos]; if (d && !d.suggest && run.pos < run.steps.length - 1) { run.pos++; keep(); } show(); }).catch(lost); return true; }
@@ -500,6 +502,7 @@ window.Run = (function () {
     if (run.type === 'learn') Stu.mine.learned[run.star] = now;
     if (run.type === 'improve') Stu.mine.weak = Stu.mine.weak.filter(function (w) { return w.pt !== run.pt; });
     if (run.type === 'improve' && res.got && window.LK_PART_DONE) LK_PART_DONE('fix');     // a rocket part in story mode (lightkeeper/rocket-parts.js), kept with the story off too
+    if (/^(practise|improve)$/.test(run.type)) did('finished', sc.filter(function (x) { return x.ok; }).length, sc.length);
     run.over = true; keep(); run = null; Stu.save(); Stu.last = res;
     try { sessionStorage.setItem('cs-last-' + Stu.id, JSON.stringify(res)); } catch (e) {}
     location.replace('#result'); show();

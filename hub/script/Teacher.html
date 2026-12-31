@@ -113,15 +113,31 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --worklight:#fff2c0;
  --rk-cavity:#253240;      /* the space inside the rocket, in its large view (matches the finished parts' pictures) */
  --rk-cavity2:#33465a;     /* the curved wall at the back of the open booster tanks */
+ --rk-lox1:#1d4f80; --rk-lox2:#4a8cc4; --rk-lox3:#3f7fb2; --rk-lox4:#1a4874; /* liquid oxygen on the page: lighter than the empty tank, darker than the methane, so the level shows without colour */
  --rk-steel2:#7d8a98; --rk-steel3:#a9b6c3; /* steel in shadow, for the built tanks and engines in the large view */
  --rk-skin:rgba(150,205,255,.05); /* the hull, drawn as a blueprint until the rocket is ready */
+ --rk-ch4:#8cc3ea;         /* methane in the try-out rocket (rocket-v4.html): lighter than the oxygen below it, so each tank's level shows without colour */
+ /* the ship's new Home, try-out (home-7-ship.html, 30 Dec): stand-in colours taken from the Midnight Press mock-ups */
+ --dk-bg:#0b0d16; --dk-panel:#0b0a0df2; --dk-edge:#6b5428; --dk-kick:#ffc98a; --dk-sub:#b9bcd8;
+ --dk-ring:#ffd9a0; --dk-ring-glow:#ff9a3c; --dk-plaque:#1b1a22f2; --dk-bar:#ffd27a; --dk-bar-off:#555a66; --dk-shelf:#a88e76; --dk-shelf-hi:#8a5a2a; --dk-shelf-lo:#1c1613;
+ --dk-gold:#f1cf8c; --dk-gold-glow:#ff9f45; --dk-pool:#1a1d33;   /* the spiral's one thin gold line per arm (John, 30 Dec) */
+ /* light on the plinths (John, 30 Dec, choosing): .lamp (a lit pad and a beam) or .halo (a glow round the artefact) on the plinths' wrapper */
+ --dk-lamp-hi:#fffaf0; --dk-lamp:#ffe3b0; --dk-lamp-lo:#ffc878; --dk-lamp-shine:#ffc46ecc; --dk-beam:#ffe9c2c8; --dk-beam-mid:#ffd28c60; --dk-beam-end:#ffc87000;
+ --dk-lamp-glow:#ffd9a050; --dk-lamp-edge:#ffd49a90; --dk-halo-1:#ffe2b08c; --dk-halo-2:#ffd08a55; --dk-halo-3:#ffc06a1c; --dk-halo-rim:#ffe9c4cc; --dk-halo-glow:#ffcf8ab0;
  --rk-fuel:#56B4E9;        /* fuel in the booster tanks (John, 26 Dec: the first star brings the tank, every star fills it) */
+ /* Home on Earth, try-out (home-7-ground.html, 30 Dec) */
+ --gd-bg:#070b17; --gd-top:#070b17e0; --gd-sheet:#0a0b16; --gd-line:#c4e3ff; --gd-rocket-glow:#bfe0ff55; --gd-gold:#ffd06a; --gd-gold-soft:#ffc95c59; --gd-hover:#ffc4551f; --gd-btn-on:#2a2214;
+ --gd-pool:#ffa64d4d; --gd-halo:#ffce8a4d; --gd-quiet:#d9d7d2; --gd-seg:#ffffff59; --gd-ink:#231703; --gd-arm:#ffc77a;
+ /* the launch flight (flight.js, 29 Dec): stand-ins until ChatGPT's pictures. Ship path dotted and light, booster path dashed and darker, each labelled */
+ --fl-sky-low:#1c2d5c; --fl-sky-high:#02040b; --fl-earth:#0d2a47; --fl-earth2:#163d63; --fl-air:#56B4E9;
+ --fl-steam:#e6ebf2; --fl-tower:#8b96ad; --fl-ship:#eef3ff; --fl-boost:#E69F00; --fl-plume:#ffd98a; --fl-hud:rgba(3,5,13,.84);
  --brass1:#e9c77b; --brass2:#a87a2c; --brass3:#c89b48; --brass-hi:#fff6d8; --brass-lo:#7a5418; --brass-ink:#2a1a05;
 }
 :root{
  /* rocket pad scene (rocket.html): flat, side-on, pre-dawn */
  --sc-sky1:#050a1c; --sc-sky2:#101d42; --sc-sky3:#2b3560; --sc-dawn:#c98a6a;
  --sc-star:#e8eeff; --sc-mauve:#5d4f70; --sc-land:#06080f; --sc-steel:#0b0f1c; --sc-edge:#26304d; --sc-lamp:#ffd98a;
+ --sc-steel-hi:#a9b0c2; --sc-steel-mid:#566078; --sc-steel-lo:#262d40; --sc-pad-hi:#3a3340; --sc-pad:#171a26;   /* the lit tower and mount, and the concrete pad (John's pad photo, 31 Dec) */
 }
 :root{
  /* quote cards (quote-cards.html): foil sheen and the quote panel */
@@ -154,7 +170,7 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
 :root{
  /* light pages, from ChatGPT's Observatory design (22 Dec): teacher view (mockups/teacher) */
  --lt-page:#F2F5FA; --lt-sky:#DCE9F8; --lt-card:#FFFFFF; --lt-mist:#EAF1FC; --lt-select:#DCE6FF;
- --lt-ink:#14243D; --lt-soft:#475972; --lt-main:#30498A; --lt-main-hover:#3D56A0; --lt-main-press:#23396E; --lt-link:#294D9B;
+ --lt-ink:#14243D; --ms-head:#CCCCCC; /* the grey head of a Pearson mark scheme */ --ms-note:#FFF2B3; --ms-note-edge:#8A6100; /* our note laid on a mark scheme */ --lt-soft:#475972; --lt-main:#30498A; --lt-main-hover:#3D56A0; --lt-main-press:#23396E; --lt-link:#294D9B;
  --lt-line:#D3DCEA; --lt-edge:#70809A; --lt-track:#DCE5F5; --lt-white:#FFFFFF;
  --lt-shadow:0 8px 24px rgba(20,36,61,.07); --lt-shadow-menu:0 12px 32px rgba(20,36,61,.16);
  --lt-edge-soft:#B7C3D6;                                                         /* graph squares and input edges on light pages */

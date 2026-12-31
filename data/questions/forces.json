@@ -397,7 +397,16 @@
     "vectors have direction but scalars do not",
     "vectors have direction but scalars dont",
     "vectors have direction and scalars do not",
-    "a vector has direction but a scalar does not"
+    "a vector has direction but a scalar does not",
+    "vectors have direction scalars dont",
+    "vectors have direction scalars do not",
+    "vectors have direction and scalars dont",
+    "a vector has direction a scalar does not",
+    "a vector has direction a scalar doesnt",
+    "direction not just magnitude",
+    "direction not only magnitude",
+    "direction as well as size",
+    "direction as well as magnitude"
    ],
    "reject": [
     "size",
@@ -442,7 +451,20 @@
      "vectors have direction but scalars do not",
      "vectors have direction but scalars dont",
      "vectors have direction and scalars do not",
-     "a vector has direction but a scalar does not"
+     "a vector has direction but a scalar does not",
+     "vectors have direction, scalars dont",
+     "vectors have direction, scalars don't",
+     "direction, not just magnitude",
+     "Direction as well as size.",
+     "vectors have direction scalars dont",
+     "vectors have direction scalars do not",
+     "vectors have direction and scalars dont",
+     "a vector has direction a scalar does not",
+     "a vector has direction a scalar doesnt",
+     "direction not just magnitude",
+     "direction not only magnitude",
+     "direction as well as size",
+     "direction as well as magnitude"
     ],
     "wrong": [
      "size",

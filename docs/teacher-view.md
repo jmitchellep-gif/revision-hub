@@ -48,7 +48,7 @@ Work the student marked themselves doesn't count. No checked work at all is a da
 A topic score is marked with a small clock when the newest work behind it is more than 28 days old (ours; 28 days was ChatGPT's suggestion). It keeps its colour. Opened, the topic gives the date. Only whole topics are marked, so the grids stay calm. The number is `OLD` in `mockups/teacher/rules.js` and `teacher-data.js`.
 
 ## Left out
-- John, 22 and 23 Dec: advice of any kind ("Teach next"), setting work ("too much teacher led", the website is student led), common wrong answers, and each answer a student gave.
+- John, 22 and 23 Dec: advice of any kind ("Teach next"), setting work ("too much teacher led", the website is student led; changed by John on 31 Dec, being built switched off, `docs/set-work.md`), common wrong answers, and each answer a student gave.
 - Ours: one overall average across topics, total stars, league tables, time logged in, rewards.
 - In the first version, and not on the pages John approved: a topic's key ideas for the whole class, the "Confident, but scoring" note, lowered targets, and the note on students who mark themselves high.
 
@@ -82,3 +82,13 @@ On `mockups/teacher/class.html`, which has these students.
 - No individual answers, and no advice.
 
 **Clean-up after John's first look inside Google (26 Dec).** A plain light background, no galaxy picture (John: "the teacher version, we don't need the background"). The names' column widens to fit the longest name, up to a limit, then uses two lines. A class's "tried" counts only its own course's key ideas; All classes shows a percentage instead, because the two courses differ. Google drops empty values on the way to the page, so the page treats a missing value and an empty one alike, and hub/test/fake-google.js does the same. The page opens from a kept copy of the classes if Google sends one, then swaps in newer work without moving anything. Test thin classes as well as full ones: hub/test/teacher.test.js does.
+
+## Usage tab (John, 31 Dec; being designed, not built)
+A second tab on a student's page: totals so far, activities and active time week by week, days used, and what the work was by type and topic. For teachers only, not students, for now. What it shows and what each word means: `design-collaboration/briefs/2026-12-31-usage-tab-claude.md`. ChatGPT leads on the look, John approves it, then it's built. It reads the activity and daily records the hub is adding, plus the results already saved.
+
+**Its data, agreed with the hub thread (31 Dec).** Once the screen is approved, `api_studentPage` passes three more fields for one student, from a ready copy that can be up to an hour old: `acts` `[{t, act, how, topic, star, item, got, of}]`, `days` `[{d, min, paper, marks, visits}]` (Malaysian dates) and `recorded` (the date recording began). `act` keeps the words in the Sheet, and `topic` is 1 to 8, 9 for core skills, 0 for none. When adding up:
+- Finished quizzes, exam questions, papers and lessons come only from the results already saved. `started` rows are never counted.
+- "Blurt in a lesson" is part of a lesson that has its own row, so it isn't counted again.
+- Flashcards opened and finished in one visit count once.
+- A simulation used and its quiz finished on the same day count once.
+- "Video" is only a click, so it isn't counted.

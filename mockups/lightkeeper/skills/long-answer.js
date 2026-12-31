@@ -192,7 +192,7 @@
     final: function () {
       if (S.paper && pane === 'a') pane = 'p'; openP = 0;
       two([['a', 'Final answer', '<h2>Your final answer</h2>' + (S.paper ? '<p class="onp">On paper</p>' : '<div class="ans">' + own(S.now) + '</div>')], ['p', 'Perfect answer', best()], ['q', 'Question', question()], ['m', 'Mark scheme', scheme('me')]], '<b class="score" id="sc"></b>' + b('open', 'Mark it', 'done') + b('done', 'Done', 'done'), 'sch');
-      marking('me'); on('done', function () { var g = total(ticks('me')), t = Date.now(), rows = load('lk-skills-results', []), row = { star: 'K12', kind: 'Long answer', part: Q.id, got: g, of: Q.of, auto: false, t: t, date: new Date(t + 8 * 3600000).toISOString().slice(0, 10) };
+      marking('me'); on('done', function () { if (window.COSMOS_HUB && COSMOS_HUB.answered) COSMOS_HUB.answered(Q.of, S.paper); var g = total(ticks('me')), t = Date.now(), rows = load('lk-skills-results', []), row = { star: 'K12', kind: 'Long answer', part: Q.id, got: g, of: Q.of, auto: false, t: t, date: new Date(t + 8 * 3600000).toISOString().slice(0, 10) };
         if (WHO) row.who = WHO; rows.push(row); try { localStorage.setItem('lk-skills-results', JSON.stringify(rows)); } catch (e) {}
         S.past.push({ got: g, of: Q.of, t: t }); to('result'); });
     },

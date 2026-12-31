@@ -1,6 +1,6 @@
 /* The flashcards of one topic (learn.js, cards()): choose which cards, then go through them in a new order each time. A card turns over and back,
    and the student puts it on one of two piles: See it again or Got it (no tick, cross or score: John, 25 Dec). See it again brings the card back once more in the same game, never round and round.
-   The piles are for the student only: nothing here counts towards a star, and nothing is sent to the hub.
+   The piles are for the student only: nothing here counts towards a star or shows to a teacher. The hub keeps the size of each pile at the end of a round, never which cards (John, 31 Dec).
    A card is [section, question, answer, what doesn't score, example] or, for a longer question, [section, title, question, [points]].
    Got it cards are kept with the student's own data as cards = {star|question: time}. Used by topics that have a mind map (MIND_MAPS), whose groups and pictures it borrows. */
 window.Flash=(()=>{
@@ -41,7 +41,7 @@ function draw(r,o){
 <div class="fc-foot${long?' fc-long':''}"><${long?'textarea rows="3"':'input type="text"'} id="said" placeholder="Your answer" aria-label="Your answer" autocomplete="off"${long?'>'+esc(r.said[x.id]||'')+'</textarea>':` value="${esc(r.said[x.id]||'')}">`}<button class="l-main" id="turn">${TURN}Turn over</button><p class="fc-you">Only you can see your piles</p></div></div>`;
  fit();
  const turn=()=>{r.back=!r.back;r.seen=true;$('#card').classList.toggle('fc-turned',r.back);$('.fc-f').inert=r.back;$('.fc-b').inert=!r.back;$('#no').disabled=$('#yes').disabled=false},
-  put=k=>{if(!r.seen)return;const back=k==='no'&&!r.log.some(l=>l[0]===x.id);r.log.push([x.id,k,back,mine[x.id]]);if(back)r.q.push(x.id);if(k==='yes')mine[x.id]=Date.now();else delete mine[x.id];Stu.save();r.n++;r.back=r.seen=false;again(r.n<r.q.length?'#turn':'#more')};
+  put=k=>{if(!r.seen)return;const back=k==='no'&&!r.log.some(l=>l[0]===x.id);r.log.push([x.id,k,back,mine[x.id]]);if(back)r.q.push(x.id);if(k==='yes')mine[x.id]=Date.now();else delete mine[x.id];Stu.save();r.n++;if(r.n>=r.q.length&&window.COSMOS_HUB&&COSMOS_HUB.did)COSMOS_HUB.did({what:'Flashcards',how:'finished',topic:+o.topic,got:pile('yes'),of:Object.keys(last()).length});r.back=r.seen=false;again(r.n<r.q.length?'#turn':'#more')};
  r.turn=turn;r.put=put;
  $('#turn').onclick=turn;$('#card').onclick=()=>{if(!String(getSelection()))turn()};$('#no').onclick=()=>put('no');$('#yes').onclick=()=>put('yes');
  $('#said').oninput=e=>r.said[x.id]=e.target.value;$('#said').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!r.back)turn();focus('#turn')}};

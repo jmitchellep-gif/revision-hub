@@ -16,6 +16,7 @@
  * Every save is one or more rows added to the CosmosLog tab. Rows are never changed or removed.
  * Feedback goes to a tab of its own, where the only thing that changes is the Done column.
  * Written exam answers have a tab too: only the student gets them back, and only when a page asks (api_answers). They are in no teacher page.
+ * How much each student works has two tabs: a row a day of totals, and a dated row for each activity that isn't in CosmosLog. No page reads them.
  * The planner and half-finished quizzes have a tab too, with one row a student that is written over: only the newest matters.
  */
 
@@ -34,6 +35,12 @@ var KEPT_MOST = 30000, KEPT_CELL = 48000;      // characters in one save, and in
 var ANSWERS = 'Answers';        // written exam answers, for the student alone (John, 26 Dec). One row a sitting, or a question on its own. Made by the first one that arrives
 var ANSWERS_HEAD = ['Event ID', 'Student email', 'Done at', 'Sitting', 'Question parts', 'What they wrote'];
 var ANSWER_MOST = 1500, ANSWERS_MOST = 40;      // characters in one answer, and answers in one row
+var USE = 'Activity by day';           // how much each student works: one row a student a day, totals only (John, 31 Dec). Nothing on the website or in the teacher view shows it. Made by the first one that arrives
+var USE_HEAD = ['Student email', 'Date', 'Active minutes', 'Simulations', 'Learning', 'Quizzes', 'Exam practice', 'Other pages', 'Paper minutes', 'Paper marks', 'Videos opened', 'Visits', 'Each visit (seconds)'];
+var DID = 'Activities';         // one dated row for each activity that has no row in CosmosLog: revision activities finished, things opened, quizzes and papers started (John, 31 Dec: "collect the data we need to make all of that"). Nothing shows it. Made by the first one that arrives
+var DID_HEAD = ['Event ID', 'Student email', 'Done at', 'Activity', 'How', 'Topic', 'Star', 'Which one', 'Score', 'Max', 'Opened from'];
+var DID_TOPICS = ['', 'Forces', 'Electricity', 'Waves', 'Energy', 'Matter', 'Magnetism', 'Radioactivity', 'Astrophysics', 'Core skills'];
+var USE_KEYS = ['sims', 'learn', 'quiz', 'exam', 'rest', 'paper', 'marks', 'videos'];
 var MAX_EVENTS = 100;
 var LOOK_BACK = 2000;     // rows checked for an event sent twice
 var TEST_DOMAIN = '@example.test';
@@ -478,6 +485,7 @@ function start_(s, u, exams, site, readOnly, plan) {
     name: firstName_(s.name),
     added: true,      // tells the website that this script can keep exam results the student adds
     answers: true,      // tells the website that this script can keep written answers
+    use: true,      // tells the website that this script can keep how much they work
     long: true,      // tells the website that this script can keep long-answer practice
     box: 2,      // tells the website that this script can keep a difficulty and a spot from the Feedback box
     cls: s.cls, route: s.route, exam: s.exam, readOnly: readOnly,
@@ -517,11 +525,13 @@ function api_save(events, viewAs, key) {
 function save_(events, w) {
   if (w.readOnly) throw new Error('You are looking at a real student, so nothing is saved.');
   if (!Array.isArray(events) || events.length > MAX_EVENTS) throw new Error('Too much to save at once.');
-  var now = Date.now(), rows = [], refused = [], notes = [], plans = [], wrote = [];
+  var now = Date.now(), rows = [], refused = [], notes = [], plans = [], wrote = [], used = [], acts = [];
   events.forEach(function (e) {
     if (e && e.type === 'feedback') { notes.push(e); return; }
     if (e && e.type === 'answers') { wrote.push(e); return; }
     if (e && e.type === 'kept') { plans.push(e); return; }
+    if (e && e.type === 'use') { used.push(e); return; }
+    if (e && e.type === 'did') { acts.push(e); return; }
     var row = row_(e, w.student, now);
     if (row) rows.push(row); else refused.push(String(e && e.id));
   });
@@ -529,6 +539,8 @@ function save_(events, w) {
   var saved = rows.map(function (r) { return r[1]; });
   if (wrote.length) { var a = saveAnswers_(wrote, w.student.email, now); saved = saved.concat(a.saved); refused = refused.concat(a.refused); }
   if (plans.length) { var k = saveKept_(plans, w.student.email, now); saved = saved.concat(k.saved); refused = refused.concat(k.refused); }
+  if (acts.length) { var d = saveDid_(acts, w.student.email, now); saved = saved.concat(d.saved); refused = refused.concat(d.refused); }
+  if (used.length) { var u = saveUse_(used, w.student.email, now); saved = saved.concat(u.saved); refused = refused.concat(u.refused); }
   if (notes.length) { var f = saveFeedback_(notes, w.student.email, now); saved = saved.concat(f.saved); refused = refused.concat(f.refused); }
   return { saved: saved, refused: refused };
 }
@@ -639,6 +651,70 @@ function saveKept_(plans, email, now) {
   } catch (x) { Logger.log('Planner not saved: ' + x); return { saved: [], refused: refused.concat(saved) }; }
   return { saved: saved, refused: refused };
 }
+
+/** Activities with no row in CosmosLog, a dated row each. One sent twice is written once. */
+function saveDid_(events, email, now) {
+  var rows = [], refused = [], say = function (s, re) { s = String(s == null ? '' : s); return s === '' || re.test(s) ? s : null; };
+  events.forEach(function (e) {
+    var t = Math.min(Number(e.t), now), topic = Number(e.topic) || 0, star = say(e.star, /^[SK]\d{1,2}$/), what = say(e.what, /^[A-Z][A-Za-z ]{2,30}$/), from = say(e.from, /^[A-Z][A-Za-z ]{2,20}$/), item = say(e.item, /^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,60}$/), scored = e.of != null, got = Number(e.got), of = Number(e.of);
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]{7,39}$/.test(String(e.id)) || !(t > 0) || !what || star === null || !DID_TOPICS.hasOwnProperty(topic) || ['finished', 'opened', 'started'].indexOf(e.how) < 0 || scored && !(of > 0 && of <= 500 && got >= 0 && got <= of)) { refused.push(String(e.id)); return; }
+    rows.push([String(e.id), email, new Date(t), what, e.how, DID_TOPICS[topic], star, typed_(item || '', 61), scored ? got : '', scored ? of : '', from || '']);
+  });
+  var ids = rows.map(function (r) { return r[0]; });
+  if (!rows.length) return { saved: [], refused: refused };
+  try {
+    var lock = LockService.getScriptLock(); lock.waitLock(25000);
+    try {
+      var sh = ss_().getSheetByName(DID), all = DID_HEAD.length, had = {};
+      if (!sh) { sh = ss_().insertSheet(DID); sh.getRange(1, 1, 1, all).setValues([DID_HEAD]); sh.setFrozenRows(1); }
+      var last = sh.getLastRow(), n = Math.min(LOOK_BACK, last - 1); if (n > 0) sh.getRange(last - n + 1, 1, n, 1).getValues().forEach(function (r) { had[r[0]] = 1; });
+      rows = rows.filter(function (r) { return !had[r[0]] && (had[r[0]] = 1); });
+      if (rows.length) {
+        var max = sh.getMaxRows(); if (last + rows.length > max) sh.insertRowsAfter(max, last + rows.length - max + 500);
+        sh.getRange(last + 1, 8, rows.length, 1).setNumberFormat('@'); sh.getRange(last + 1, 1, rows.length, all).setValues(rows); SpreadsheetApp.flush();
+      }
+    } finally { lock.releaseLock(); }
+  } catch (x) { Logger.log('Activities not saved: ' + x); return { saved: [], refused: refused.concat(ids) }; }
+  return { saved: ids, refused: refused };
+}
+
+/** How much a student worked: the day's totals, one row a student a day. Each visit sends its own totals so far, and the largest is kept, so sending one twice, or late, does no harm.
+    A teacher looking at a real student never gets this far (save_). A fault here never holds up the student's results, which are saved first. */
+function saveUse_(events, email, now) {
+  var saved = [], refused = [], days = {};
+  events.forEach(function (e) {
+    var v = e.v || {}, at = Date.parse(String(e.day) + 'T00:00:00Z'), ok = /^\d{4}-\d\d-\d\d$/.test(String(e.day)) && at < now + 2 * 86400000 && at > now - 60 * 86400000 && /^[\w-]{4,40}$/.test(String(e.sit));
+    var n = USE_KEYS.map(function (k) { return Math.round(Number(v[k])); }); if (!ok || n.some(function (x) { return !(x >= 0 && x <= 86400); })) { refused.push(String(e.id)); return; }
+    var d = days[e.day] = days[e.day] || {}; d[e.sit] = most_(d[e.sit], n); saved.push(String(e.id));
+  });
+  if (!saved.length) return { saved: saved, refused: refused };
+  try {
+    var today = new Date(now + 8 * 3600000).toISOString().slice(0, 10), all = USE_HEAD.length;
+    // newest first: today's row is near the end, so only an older day looks further back
+    var find = function (sh, day) { var n = sh ? sh.getLastRow() : 1, from = day === today ? Math.max(2, n - 999) : 2, l = n > 1 ? sh.getRange(from, 1, n - from + 1, 2).getValues() : []; for (var i = l.length - 1; i >= 0; i--) if (String(l[i][1]) === day && low_(l[i][0]) === email) return from + i; return 0; };
+    var put = function (sh, at, day, old) {
+      var o = {}; try { o = JSON.parse(old) || {}; } catch (x) {}
+      Object.keys(days[day]).forEach(function (s) { if (o[s] || Object.keys(o).length < 60) o[s] = most_(o[s], days[day][s]); });
+      var t = USE_KEYS.map(function (k, i) { return Object.keys(o).reduce(function (a, s) { return a + (Number(o[s][i]) || 0); }, 0); }), min = function (s) { return Math.round(s / 6) / 10; };
+      sh.getRange(at, 2, 1, 1).setNumberFormat('@');      // the date stays as written
+      sh.getRange(at, 1, 1, all).setValues([[email, day, min(t[0] + t[1] + t[2] + t[3] + t[4])].concat(t.slice(0, 6).map(min), t[6], t[7], Object.keys(o).length, JSON.stringify(o))]);
+    };
+    Object.keys(days).forEach(function (day) {
+      var sheet = ss_().getSheetByName(USE), at = find(sheet, day);
+      if (at) { put(sheet, at, day, String(sheet.getRange(at, all, 1, 1).getValues()[0][0])); return; }
+      var lock = LockService.getScriptLock(); lock.waitLock(25000);
+      try {
+        sheet = ss_().getSheetByName(USE);
+        if (!sheet) { sheet = ss_().insertSheet(USE); sheet.getRange(1, 1, 1, all).setValues([USE_HEAD]); sheet.setFrozenRows(1); }
+        at = find(sheet, day); var old = at ? String(sheet.getRange(at, all, 1, 1).getValues()[0][0]) : ''; at = at || sheet.getLastRow() + 1;
+        var max = sheet.getMaxRows(); if (at > max) sheet.insertRowsAfter(max, 500);
+        put(sheet, at, day, old); SpreadsheetApp.flush();
+      } finally { lock.releaseLock(); }
+    });
+  } catch (x) { Logger.log('Activity not saved: ' + x); return { saved: [], refused: refused.concat(saved) }; }
+  return { saved: saved, refused: refused };
+}
+function most_(a, b) { return a ? b.map(function (x, i) { return Math.max(x, Number(a[i]) || 0); }) : b; }
 
 /** Text typed by a student: never a formula, and no hidden characters. */
 function typed_(s, max) { s = String(s == null ? '' : s).replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max); return /^[=+\-@']/.test(s) ? "'" + s : s; }
