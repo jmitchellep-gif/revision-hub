@@ -12,6 +12,10 @@ John:
 
 So this time you get two things to match: **real footage** for how it looks, and **a table of numbers** for where everything is at each moment.
 
+## First: can you watch the video?
+
+**Don't start on the previs until John says go.** Open [the Flight 16 replay](https://www.youtube.com/watch?v=GgTvUpNPda8), then tell him whether you could watch the moving picture itself, not just read the page, the captions or a description. If you could, give the speed and height shown on screen at T+1:00, T+2:15 and T+6:10, and say what you see at each. If you couldn't, say so and stop. John will try to record the pieces for you.
+
 ## What to send next
 
 1. **The corrected previs of film 1A, grey and simple.** Please redo this before any more finished shots. The finished catch you sent has the same problem with its landing burn, so hold that too.
@@ -32,7 +36,7 @@ If you can, send it by midday on Sat 2 Jan (Kuala Lumpur). The finished films ar
 | T+2:15 to T+3:05 | Most engines stop, the ship lights, they part, the booster swings round and burns back |
 | T+6:00 to T+6:35 | How high the landing burn starts, the hard braking, the slow glide in, the catch |
 
-If you can't open these, John may be able to record short pieces of the screen for you. Use the footage to match **movement, timing and light.** Don't put any of it, or its graphics, logos or names, in our film.
+Use the footage to match **movement, timing and light.** Don't put any of it, or its graphics, logos or names, in our film.
 
 ## The flight path in numbers
 
