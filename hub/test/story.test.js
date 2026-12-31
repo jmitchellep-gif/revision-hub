@@ -18,7 +18,7 @@ const { chromium } = require('playwright'), assert = require('assert'), { outer,
 
   await enter('aisha', true); assert.match(at(), /moment\.html\?m=opening/); assert.deepEqual(await moments(), ['opening', 'first-star']); ok('story is on to start with: the first visit opens with the opening, then Home');
   await ready(); const same = await ev(() => { const R = COSMOS_HUB.read(), st = LK_STUDENT; return [st.counts.lit, R.stars.filter(s => R.state[s.id].stage > 1).length, st.counts.fade, R.stars.filter(s => R.state[s.id].fading).length, st.student.name]; });
-  assert.equal(same[0], same[1]); assert.equal(same[2], same[3]); assert.equal(same[4], 'Aisha'); assert.match(await f().innerText('#ui'), new RegExp(same[0] + ' of 81 stars lit')); assert.doesNotMatch(await f().innerText('body'), /Lightkeeper|undefined|NaN|\bnull\b/); ok('Home shows the student\'s own stars');
+  assert.equal(same[0], same[1]); assert.equal(same[2], same[3]); assert.equal(same[4], 'Aisha'); assert.match(await f().innerText('body'), new RegExp(same[0] + ' of 81 stars lit')); assert.doesNotMatch(await f().innerText('body'), /Lightkeeper|undefined|NaN|\bnull\b/); ok('Home shows the student\'s own stars');
   await shot('home'); await enter('aisha'); assert.match(at(), /home-7/); ok('signing in again goes straight to Home, and the opening isn\'t played twice');
 
   /* every next step and every "Needs you" opens a page inside the hub */
@@ -55,6 +55,6 @@ const { chromium } = require('playwright'), assert = require('assert'), { outer,
   await ev(() => { const m = JSON.parse(sessionStorage.getItem('hub:meta')); m.keeps = true; m.origin = 'https://school.example'; sessionStorage.setItem('hub:meta', JSON.stringify(m)); }); await outer(p).evaluate(() => { location.reload(); }); await W(2500); await visit(p, L + 'home-7.html'); await until(/dashboard\.html/, 'school'); assert.equal(await outer(p).locator('[data-do=story]').count(), 0); ok('at the school, and with an older script, nothing changes: the dashboard, with no switch');
   /* a teacher opens a student's website: straight to Home, with nothing of the student's own story played */
   await p.goto(S + 'hub/demo.html?reset=1'); await W(2000); const gone = []; p.on('framenavigated', x => gone.push(x.url())); await p.locator('text=/Kavya/').first().click(); await W(1000); await p.locator('.me >> text=Open their website').click(); await W(5000);
-  assert.ok(gone.some(u => /home-7\.html/.test(u)) && !gone.some(u => /moment\.html|watch=1/.test(u)), gone.join(' ')); ok('a teacher goes straight to the student\'s Home, with no opening or moments');
+  assert.ok(gone.some(u => /home-7\.html/.test(u)) && !gone.some(u => /moment\.html|watch=1/.test(u)), gone.join(' ')); assert.match(await p.frames().find(x => /lightkeeper\/home-7[\w-]*\.html/.test(x.url())).evaluate(() => document.body.innerText), /Kavya/); ok('a teacher goes straight to the student\'s Home, with no opening or moments');
   assert.deepEqual(errs, []); ok('no errors on any page'); await b.close();
 })().catch(e => { console.error(e); process.exit(1); });

@@ -270,7 +270,7 @@
 
   /* ---- story mode: the story pages (story-live.js) on this student's own work, once the script can keep what they need ---- */
   /** false = only on the try-it page, whose Sheet is made up (tests turn it off there with COSMOS_STORY_OFF). Set to true to let it start at the school. */
-  var STORY_LIVE = false, STORY = /\/lightkeeper\/(home-7|rocket|moment|map|chart|artefact|book-open)\.html$/, MOMENTS = ['opening', 'first-star', 'rocket-built', 'launch', 'doors', 'core', 'all-lit', 'all-main'];
+  var STORY_LIVE = false, STORY = /\/lightkeeper\/(home-7(?:-ground|-ship)?|rocket|moment|map|chart|artefact|book-open)\.html$/, MOMENTS = ['opening', 'first-star', 'rocket-built', 'launch', 'doors', 'core', 'all-lit', 'all-main'];
   /** The rocket parts' keys (rocket-parts.js), which a page may pass to LK_STUDENT.used. */
   var USES = ['profile', 'rate1', 'learn', 'star', 'skill', 'exam', 'flash', 'blurt', 'long', 'fix', 'diag', 'rateall', 'main', 'marks30', 'paper'];
   function canStory() { var m = meta(); return !!m && !!m.keeps && (STORY_LIVE || m.origin === location.origin && !window.COSMOS_STORY_OFF); }
@@ -578,7 +578,7 @@
   }
   var HOME = HERE + '../student/dashboard.html', FRAME = HERE + '../frame/index.html';      // FRAME: the page with the one menu, which opens Home (the dashboard, or the story's) inside it
   // pages whose numbers are still made up: a signed-in student goes to the student site's Home instead
-  var MADE_UP = /\/(home-7|home-plain|index|planner|rocket|moment|task-demo|map|artefact|book-open|quote-cards|finished-arms)\.html$/;
+  var MADE_UP = /\/(home-7(?:-ground|-ship)?|home-plain|index|planner|rocket|moment|task-demo|map|artefact|book-open|quote-cards|finished-arms)\.html$/;
   function boot() {
     if (!meta()) return;
     var story = storyOn();

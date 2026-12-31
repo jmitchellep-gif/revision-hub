@@ -1,5 +1,5 @@
 /* The story pages on a signed-in student's own progress (docs/hub.md, "Story mode"). live.js loads this inside the hub, straight after
-   it has read the student's saved work, on home-7, rocket, moment, map, chart, artefact and book-open. It fills window.LK_STUDENT in the
+   it has read the student's saved work, on the story's Homes (home-7, home-7-ground, home-7-ship), rocket, moment, map, chart, artefact and book-open. It fills window.LK_STUDENT in the
    shape student.js makes for the made-up students, so those pages don't need to know the difference.
 
    Nothing here is typed in: stars, core skills, labs, exam marks, next steps and rocket parts are worked out from saved results.
@@ -118,7 +118,7 @@
       exam: { parts: weeks.map(function (l) { return l.length; }), pct: weeks.map(pct), lastAgo: lastExam ? ago(lastExam) : null, marked: exam.length, fixes: H.json('lk-lost', []).filter(function (x) { return x.fix === 'to do'; }).length, recent: [] } }
   };
 
-  if (page !== 'home-7.html' || !H.top && !window.parent.COSMOS_FRAME) return;
+  if (!/^home-7(-ground|-ship)?\.html$/.test(page) || !H.top && !window.parent.COSMOS_FRAME) return;
   if (!F.momentopening && !H.looking()) { location.replace('moment.html?m=opening'); return; }      // the first visit. Not for a teacher who has opened a student's website
   /* on board after the launch. The shutters open the first time a topic is finished after that */
   if (F.launched && full && !F.doors && F.momentopening && !H.looking()) { location.replace('moment.html?m=shutters'); return; }

@@ -583,7 +583,7 @@ document.addEventListener("click",e=>{const d=e.target.closest(".spine:not(.todo
  const it=e.target.closest("[data-item]");if(it)HK.uc(it.dataset.item.replace(/^./,c=>c.toUpperCase()))});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW&&!document.querySelector(".qk-ov,.pbd-ov")){const f=document.querySelector("#gview iframe");try{if(!GDIRECT&&VIEW==="galaxy"&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}});
 /* back from watching a moment again: the Collection; otherwise a big moment just reached plays now */
-if(location.hash==="#collection")show("shelf");else if(location.hash==="#galaxy")history.replaceState(null,"",location.pathname+location.search);
+if(location.hash==="#collection")show("shelf");else if(location.hash==="#galaxy")history.replaceState(null,"",location.pathname+location.search);else if(window.LK_MOMENTS&&window.LK_STUDENT&&LK_STUDENT.student){const nx=LK_MOMENTS.next();if(nx)location.replace(nx.play)}      /* a big moment just reached plays now, as on home-7.html */
 /* choosing the framed picture: one pop-up, Cancel left, Done right; closes on click outside or Esc */
 let PK=null;
 function picker3(){const el=document.getElementById("pk3")||document.body.appendChild(Object.assign(document.createElement("div"),{id:"pk3"}));

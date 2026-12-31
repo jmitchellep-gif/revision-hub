@@ -344,7 +344,7 @@ window.LK_GAL_ALL=true;/* the button says "Whole galaxy" while an arm is open, a
 /* the chart steps back from an opened arm to the whole galaxy first, then out to Home (as home-7.html) */
 const inBack=()=>{try{const f=document.querySelector("#gview iframe");return!GDIRECT&&!!(f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())}catch(x){return false}};
 document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".qk-ov,.pbd-ov"))return;if(!document.getElementById("rkp").hidden)openRocket(false);else if(VIEW){if(VIEW==="galaxy"&&inBack())return;show(null)}});
-if(location.hash==="#collection")show("shelf");else if(location.hash==="#galaxy")history.replaceState(null,"",location.pathname+location.search);
+if(location.hash==="#collection")show("shelf");else if(location.hash==="#galaxy")history.replaceState(null,"",location.pathname+location.search);else if(window.LK_MOMENTS&&window.LK_STUDENT&&LK_STUDENT.student){const nx=LK_MOMENTS.next();if(nx)location.replace(nx.play)}      /* a big moment just reached plays now, as on home-7.html */
 HK.openTopic=t=>{location.href=DASH+"#map/"+t};HK.on(render);addEventListener("resize",render);
 const padHash=()=>{if(location.hash==="#rocket"){history.replaceState(null,"",location.pathname+location.search);openRocket(true)}};padHash();
 addEventListener("hashchange",()=>{padHash();if(location.hash==="#collection"){if(VIEW!=="shelf")show("shelf")}else if(VIEW==="shelf"){PUSHED=false;show(null)}else if(VIEW==="galaxy"&&location.hash!=="#galaxy"){GL0=0;show(null)}});
