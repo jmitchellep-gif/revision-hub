@@ -5138,6 +5138,8 @@ const ION_GAP = {alpha:13, beta:70, gamma:260}; // px of air between ions
 const CPM = {alpha:1500, beta:1200, gamma:480}, BG = 24, DMIN = 2, DMAX = 15; // counts per minute at 3 cm, background
 /* v21 (item 263): the penetration apparatus, from John's drawings; returns false while a drawing is still loading */
 function padlock(x, y){ ctx.save(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y - 4, 4.5, Math.PI, 0); ctx.stroke(); rr(x - 7, y - 4, 14, 11, 2.5); ctx.fillStyle = C.yellow; ctx.fill(); dot(x, y + 1.5, 1.6, '#1d2a31'); ctx.restore(); }
+/* where the label boxes go: four in one row would overlap, so Source sits lower, just above the source */
+function penSpots(){ const ph = W < 600; return [{x:.14, y:ph ? .47 : .42, t:'Source'}, {x:ph ? .163 : .25, y:.13, t:'Absorber'}, {x:ph ? .5 : .562, y:.13, t:'GM tube'}, {x:ph ? .837 : .874, y:.13, t:'Counter'}, {x:.36, y:.935, t:'Ruler'}]; }
 function figPenApp(r, noAbs){ const ks = ['j52', 'j53b', 'j51b', 'j51a'], im = ks.map(bImg); if(im.some(x => !x)) return false;
   const fit = (m, x, y, w, h) => { const k = Math.min(w/m.naturalWidth, h/m.naturalHeight), dw = m.naturalWidth*k, dh = m.naturalHeight*k; ctx.drawImage(m, x + (w - dw)/2, y + h - dh, dw, dh); return [x + w/2, y + h - dh/2]; };
   const by = 238; ctx.fillStyle = '#5b3b22'; ctx.fillRect(0, by, r.w, 12); ctx.fillStyle = '#3a2615'; ctx.fillRect(0, by + 12, r.w, 6);
@@ -5146,7 +5148,7 @@ function figPenApp(r, noAbs){ const ks = ['j52', 'j53b', 'j51b', 'j51a'], im = k
   const rx = 60, rw = 300, ry = 254; ctx.fillStyle = '#E69F00'; rr(rx, ry, rw, 18, 3); ctx.fill(); ctx.strokeStyle = '#3a2615'; ctx.lineWidth = 1.2; for(let i = 0; i <= 30; i++){ const x = rx + 4 + i*(rw - 8)/30; ctx.beginPath(); ctx.moveTo(x, ry); ctx.lineTo(x, ry + (i % 5 ? 5 : 9)); ctx.stroke(); }
   /* leader lines from each label to its part */
   ctx.strokeStyle = 'rgba(230,242,246,.75)'; ctx.lineWidth = 2; const lead = (lx, ly, p) => { ctx.beginPath(); ctx.moveTo(lx*r.w, ly*r.h); ctx.lineTo(p[0], p[1]); ctx.stroke(); ctx.beginPath(); ctx.arc(p[0], p[1], 3.5, 0, 7); ctx.fillStyle = '#e6f2f6'; ctx.fill(); };
-  lead(.14, .2, p0); if(p1) lead(.36, .2, p1); lead(noAbs ? .52 : .6, .2, p2); lead(noAbs ? .88 : .86, .2, p3); lead(.36, .84, [rx + rw*.5, ry + 9]); return true; }
+  lead(.14, noAbs ? .2 : .5, p0); if(p1) lead(.3, .2, p1); lead(noAbs ? .52 : W < 600 ? .55 : .57, .2, p2); lead(noAbs ? .88 : .87, .2, p3); lead(.36, noAbs ? .84 : .86, [rx + rw*.5, ry + 9]); return true; }
 const MIXNAME = m => { if(!m.length) return 'Nothing'; if(m.length === 1) return RAD[m[0]].name + ' only'; const n = m.map((k, i) => i ? RAD[k].name.toLowerCase() : RAD[k].name); return n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; };
 /* v19 (item 189): what distance and each absorber do to alpha, beta and gamma */
 function penSum(){ return cardImg('pensum', r => cardPen(r, null, 1), 160); }
@@ -5564,7 +5566,7 @@ SIMS.push({
         hint:'Radiation comes from the ground, the air, food and space, all the time.', do:'Press <b>Start count</b>. Each count lasts 60 s (the speed keys make it quicker).', glow:s => app.playing ? null : run, test:(s, L) => rows(s, L, r => r.src === 'none').length >= 1, setup:s => { s.tagWant = true; },
         skipOk:'Even with no source, the counter picks up a few counts each minute. That is <b>background radiation</b>. Most of it is natural: radon gas from the ground, rocks, food and cosmic rays.', ok:(s, L) => `It counted ${rows(s, L, r => r.src === 'none').pop().count} in 60 s. That is <b>background radiation</b>. Most of it is natural: radon gas from the ground, rocks, food and cosmic rays.`},
       /* v21 (items 263, 303): the apparatus */
-      {tag:'Your turn', q:'Label the apparatus.', dd:ddLabel('pen-app', figPenApp, [{x:.14, y:.13, t:'Source'}, {x:.36, y:.13, t:'Absorber'}, {x:.6, y:.13, t:'GM tube'}, {x:.86, y:.13, t:'Counter'}, {x:.36, y:.9, t:'Ruler'}], null, 560, 320),
+      {tag:'Your turn', q:'Label the apparatus.', dd:ddLabel('pen-app', figPenApp, penSpots(), null, 560, 320),
         ok:'The <b>GM tube</b> detects the radiation and the <b>counter</b> counts it. A timer measures the time, and the <b>ruler</b> the distance. The <b>absorber</b> goes between the <b>source</b> and the tube.'},
       {setup:(s, L) => { L.filled = false; s.fillTable([['none','none'], ['none','none']], L.base, () => { L.filled = true; }, r => r.src === 'none'); }, do:'Background goes up and down, so it is measured three times. Watch two more counts go into the table.',
         test:(s, L) => L.filled, title:'Three background counts', hint:'Decay is random, so one count is not enough.',
@@ -5771,7 +5773,7 @@ SIMS.push({
       return {kind:'board', q:'Put the steps for finding a corrected count rate in order. One card is not needed.', a:ddOrder(['Take all sources away', 'Measure the background count 3 times and find the mean', 'Put the source a set distance from the GM tube', 'Measure the count rate', 'Subtract the mean background'], [x]), fig:() => boardBg('Method'),
         why:'Remove the source, measure the background (3 times, and take the mean), then measure with the source and subtract the background from the reading.', hint:'Background is measured first, with no source nearby.'}; }]);
     /* v21 (item 263): label the apparatus */
-    P.push([1, () => ({kind:'board', q:'Label the apparatus.', a:ddLabel('pen-app', figPenApp, [{x:.14, y:.13, t:'Source'}, {x:.36, y:.13, t:'Absorber'}, {x:.6, y:.13, t:'GM tube'}, {x:.86, y:.13, t:'Counter'}, {x:.36, y:.9, t:'Ruler'}], null, 560, 320), fig:() => boardBg('Apparatus'),
+    P.push([1, () => ({kind:'board', q:'Label the apparatus.', a:ddLabel('pen-app', figPenApp, penSpots(), null, 560, 320), fig:() => boardBg('Apparatus'),
       why:'The GM tube detects the radiation and the counter counts it. The absorber goes between the source and the tube, and the ruler measures the distance.', hint:'Radiation goes from the source, through the absorber, into the tube.'})]);
     const T = P.map(x => x[1]); T.lv = P.map(x => x[0]).join('');
     /* the practical tasks come after the easier questions */
@@ -6786,7 +6788,7 @@ SIMS.push({
       () => ({kind:'board', q:'Where does the heat in a reactor core come from?', a:mcq(['Fast daughter nuclei and neutrons hit atoms and heat the core', 'The uranium fuel burns in oxygen and gives out heat, like coal', 'Electricity passes through the fuel rods and warms them up', 'The control rods rub against the fuel as they slide in and out']), why:'The fission products move very fast. As they collide with the atoms around them, their kinetic energy becomes thermal energy.', hint:'Think about how fast the fragments move.', fig:() => { const r = boardBg('Inside a reactor'); figCore(r); }}),
       () => ({kind:'board', q:'What does one fission of uranium-235 produce?', a:mcq(['Two daughter nuclei, 2 or 3 neutrons and energy', 'Two daughter nuclei, 2 or 3 protons and energy', 'One helium nucleus, 2 or 3 neutrons and energy', 'One helium nucleus, 2 or 3 protons and energy']), why:'Two smaller daughter nuclei, 2 or 3 neutrons, and energy.', hint:'The nucleus splits, and the chain reaction needs something to carry it on.', fig:() => { const r = boardBg('Fission'); figSplit(r, 'products'); }}),
       /* v21 (item 264): drag each job onto the part of the reactor that does it */
-      () => ({kind:'board', q:'Drag each job onto the part of the reactor that does it.', a:ddLabel('core-jobs', figCoreJobs, [{x:.2, y:.14, t:'Absorb neutrons', n:'Control rods'}, {x:.8, y:.14, t:'Absorbs radiation so people are safe', n:'Concrete'}, {x:.2, y:.93, t:'Splits and releases energy', n:'Uranium-235 fuel'}, {x:.76, y:.93, t:'Slows neutrons down', n:'Moderator'}], null, 540, 320), fig:() => boardBg('Inside a reactor'),
+      () => ({kind:'board', q:'Drag each job onto the part of the reactor that does it.', a:ddLabel('core-jobs', figCoreJobs, [{x:W < 600 ? .2 : .16, y:W < 600 ? .07 : .055, t:'Absorb neutrons', n:'Control rods'}, {x:W < 600 ? .8 : .84, y:W < 600 ? .07 : .055, t:'Absorbs radiation so people are safe', n:'Concrete'}, {x:.2, y:.93, t:'Splits and releases energy', n:'Uranium-235 fuel'}, {x:.76, y:.93, t:'Slows neutrons down', n:'Moderator'}], null, 540, 320), fig:() => boardBg('Inside a reactor'),
         why:'Control rods absorb neutrons. The moderator slows neutrons down so U-235 can absorb them. The fuel splits and releases energy. Thick concrete absorbs the neutrons and gamma rays that escape.', hint:'Which part has to slow the neutrons, and which one soaks them up?'}),
       () => ({kind:'board', q:'Why is a moderator needed?', a:mcq(['To slow neutrons down so U-235 can absorb them', 'To soak up neutrons so fewer fissions happen', 'To stop gamma rays escaping from the core', 'To speed neutrons up so they split more nuclei']), why:'Slow neutrons are much more likely to be absorbed by U-235 and cause fission.', hint:'Fast or slow: which does U-235 absorb more easily?', fig:figReactor}),
       /* v21 (item 308) */
@@ -6974,7 +6976,7 @@ function figFisLab(r){ const cy = r.h/2, ux = r.w*.2, fit = (A, rr2) => Math.min
   L(.15, .2, ux, cy - Ru*.6); L(.7, .16, ax, ay - ra*.5); L(.78, .16, bx, by - rb2*.6); L(.7, .84, N[0][0], N[0][1]); L(.78, .84, N[1][0], N[1][1]); return true; }
 function figCoreJobs(r){ const P = figCore(r, {bare:true}); ctx.strokeStyle = 'rgba(234,242,245,.75)'; ctx.lineWidth = 2;
   const L = (fx, fy, p) => { ctx.beginPath(); ctx.moveTo(fx*r.w, fy*r.h); ctx.lineTo(p[0], p[1]); ctx.stroke(); dot(p[0], p[1], 4, '#e6f2f6'); };
-  L(.2, .12, P.rod); L(.8, .12, P.conc); L(.2, .88, P.fuel); L(.76, .88, P.mod); return true; }
+  L(W < 600 ? .2 : .32, .09, P.rod); L(.8, .09, P.conc); L(.2, .88, P.fuel); L(.76, .88, P.mod); return true; }
 function figReactor(){ const r = boardBg('Inside a reactor'); figCore(r); }
 function figReactorOld(){ const r = boardBg('Inside a reactor'); const x = r.x + r.w*.12, y = r.y + 30, w = r.w*.76, h = r.h - 80;
   rr(x - 14, y - 14, w + 28, h + 28, 10); ctx.fillStyle = '#8d918c'; ctx.fill(); rr(x, y, w, h, 4); ctx.fillStyle = '#262b2f'; ctx.fill();
