@@ -14,7 +14,12 @@ So this time you get two things to match: **real footage** for how it looks, and
 
 ## First: can you watch the video?
 
-**Don't start on the previs until John says go.** Open [the Flight 16 replay](https://www.youtube.com/watch?v=GgTvUpNPda8), then tell him whether you could watch the moving picture itself, not just read the page, the captions or a description. If you could, give the speed and height shown on screen at T+1:00, T+2:15 and T+6:10, and say what you see at each. If you couldn't, say so and stop. John will try to record the pieces for you.
+**Don't start on the previs until John says go.** Try these two short videos first:
+
+- [Flight 16, launch and catch](https://www.youtube.com/watch?v=p4PIplDxSOo)
+- [Flight 16, the stages parting](https://www.youtube.com/shorts/kehdZwLMcn4)
+
+Then tell him whether you could watch the moving picture itself, not just read the page, the captions or a description. If you could, pick three moments from the first video. For each, give the time in the video, what is happening, and any clock, speed or height shown on screen. If you couldn't, say so and stop. John will try to record the pieces for you.
 
 ## What to send next
 
@@ -27,7 +32,7 @@ If you can, send it by midday on Sat 2 Jan (Kuala Lumpur). The finished films ar
 
 ## The real footage
 
-[Flight 16, launch to catch](https://www.youtube.com/watch?v=GgTvUpNPda8). SpaceX's broadcasts show a mission clock on screen, so find each moment by that clock. The times below are from the published plan and can be a few seconds out. [Flight 5](https://youtu.be/hI9HQfCAw64) shows the first catch.
+Start with the two short videos above. The [full Flight 16 broadcast](https://www.youtube.com/watch?v=GgTvUpNPda8) is over three hours long, so go straight to lift-off and add the times below. SpaceX's broadcasts show a mission clock on screen, so find each moment by that clock. The times below are from the published plan and can be a few seconds out. [Flight 5](https://youtu.be/hI9HQfCAw64) shows the first catch.
 
 | Clock | Watch for |
 | --- | --- |
