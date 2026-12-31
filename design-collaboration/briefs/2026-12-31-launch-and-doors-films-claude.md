@@ -20,7 +20,7 @@ John, 31 Dec:
 | --- | --- | --- |
 | **1. Plan and storyboard** | How you would make it: which tools you have for films this long, what they can't do, and how long the final render will take. One simple picture per shot, for both films, with timings | Fri 1 Jan, midday |
 | **2. The previs** (previsualisation: a rough 3D version that sets the camera moves and timing) | **Both films at full length, moving,** with plain grey shapes, no textures and simple light. Real timing, camera moves, split screen, paths and pauses. Small and quick: 960 x 540 is plenty | Fri 1 Jan, evening. **Then stop. John watches it and sends corrections** |
-| **3. One finished shot** | 5 to 10 seconds at final quality, so John can judge the look. Hot staging or lift-off would tell us most. Send the corrected previs with it | Sat 2 Jan, midday. **Then stop for John's yes** |
+| **3. One finished shot** | 5 to 10 seconds at final quality, so John can judge the look. The booster catch or the pull back to orbit would tell us most, because nobody else is making those. If a Flow clip is ready by then, show how your look sits next to it. Send the corrected previs with it | Sat 2 Jan, midday. **Then stop for John's yes** |
 | **4. The finished films** | Both films, in the files listed at the end | Sun 3 Jan, midday. Claude builds them in and tests them on a laptop and a phone |
 
 You don't need to wait for John between steps 1 and 2, unless you have a question that would change the film.
@@ -28,6 +28,22 @@ You don't need to wait for John between steps 1 and 2, unless you have a questio
 - **Cost:** John doesn't want to spend extra. Tell him before using anything that costs money, or if your allowance won't stretch to both films. Please save most of it for step 4.
 - **Tools:** OpenAI said in March 2026 that it was ending Sora, so we don't assume you have a video generator. The rocket, the launch site and the ship's room all exist as 3D files (below), so a rendered 3D film may be possible, and step 2 could use them as they are.
 - **If time gets short,** tell us early. A shorter film that looks superb beats a full one that doesn't. The launch already on the site stays as the fallback.
+
+## Four shots John is also trying in Google Flow
+
+*Added 31 Dec, 18:20.* John agreed this split today. You direct both films: the storyboard, the previs, every other shot, and the final cut. John is making four shots in Google Flow, a video generator, because it draws smoke and fire well. Each starts from a picture of our own 3D rocket.
+
+| Shot | Starts from | So far |
+| --- | --- | --- |
+| 1. Lift-off | [This picture](2026-12-31-launch-and-doors-films-claude/flow/lift-off-start.jpg) | [First try](2026-12-31-launch-and-doors-films-claude/flow/lift-off-try-1.mp4), 4 seconds, from an older picture with the tower on the right. The rocket, tower and pad kept their shape, and the steam and light look good. Wrong: the rocket rises through the tower's arms, goes up too fast, and its nose leaves the frame. John is trying again |
+| 2. The climb | The last frame of the lift-off clip we keep | Not tried yet |
+| 3. Hot staging | [This picture](2026-12-31-launch-and-doors-films-claude/flow/staging-start.jpg) | Not tried yet |
+| 8. The engines lighting for the escape burn (the brief closer look) | [This picture](2026-12-31-launch-and-doors-films-claude/flow/escape-burn-start.jpg) | Not tried yet |
+
+- **Don't count on them.** John: "If they suck we just won't use them". Please include all four in your storyboard and previs, and in your plan and render time for the finished film.
+- **If your storyboard frames one of them differently,** say so and send a picture to start from. John can use it for his next try.
+- **When a clip is good enough,** we'll put it in [the same folder](2026-12-31-launch-and-doors-films-claude/flow/) and tell you. Match its light and colour in the shots on either side, so the film looks like one piece. The clips are 1280 x 720 and up to about 8 seconds, so they will look a little softer than your shots.
+- **You are free to turn one down.** If a clip would spoil the film, tell John why.
 
 ## What the films are for
 
