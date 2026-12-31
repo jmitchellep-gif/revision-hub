@@ -133,7 +133,7 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 .pk3-g button img{width:100%;aspect-ratio:7/4;object-fit:cover;border-radius:7px;display:block}
 /* ---- Home on Earth, before launch ---- */
 body.dk{background:var(--gd-bg)}#scene{background:var(--gd-bg)}
-.sc,.sc>img.bg,.sc>svg.arms{position:absolute}.sc{transform-origin:0 0}.sc>img.bg{display:block;pointer-events:none;user-select:none}.sc>svg.arms{left:0;top:0;overflow:visible;pointer-events:none}
+.sc,.sc>img.bg{position:absolute}.sc{transform-origin:0 0}.sc>img.bg{display:block;pointer-events:none;user-select:none}.sc>svg.arms{left:0;top:0;overflow:visible;pointer-events:none}
 #scene .far{position:absolute;inset:-40px;filter:blur(24px) brightness(.8);background:center/cover no-repeat}
 #scene .foot{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--gd-bg));pointer-events:none}
 .phone #scene{background:var(--gd-bg)}
@@ -149,7 +149,7 @@ body.dk{background:var(--gd-bg)}#scene{background:var(--gd-bg)}
 .rk-lead{position:absolute;height:1px;background:var(--gd-gold);pointer-events:none}
 .rk-next{position:absolute;display:block;text-decoration:none;border:0;background:none;padding:4px 7px;cursor:pointer;text-align:right;white-space:nowrap;color:var(--ink);font:400 calc(14px*var(--iv,1))/1.25 var(--font-body);text-shadow:0 1px 5px #000,0 0 3px #000;border-radius:8px}
 .rk-next b{display:block;font:800 calc(16px*var(--iv,1))/1.25 var(--font-head)}.rk-next:hover,.rk-next:focus-visible{background:var(--gd-hover);outline:0}
-/* the telescope and its button open the Map */
+/* the galaxy in the sky and its button open the Map */
 .scope{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:18px}.scope:hover,.scope:focus-visible{outline:0;box-shadow:0 0 0 2px var(--gd-gold),0 0 34px var(--gd-gold-soft)}
 .mapbtn{position:absolute;height:44px;padding:0 15px 0 12px;border-radius:22px;background:var(--dk-panel);border:1.6px solid var(--gd-gold);box-shadow:0 0 14px var(--gd-gold-soft);display:flex;align-items:center;gap:8px;font:800 16px var(--font-head);color:var(--ink);white-space:nowrap;cursor:pointer;z-index:3}.mapbtn svg{color:var(--gd-gold)}
 .mapbtn:hover,.mapbtn:focus-visible{background:var(--gd-btn-on);outline:0;box-shadow:0 0 0 2px var(--gd-gold),0 0 20px var(--gd-gold-soft)}
@@ -192,7 +192,6 @@ body.dk{background:var(--gd-bg)}#scene{background:var(--gd-bg)}
 .phone #rkp{left:92px;right:0;top:0;bottom:0;width:auto;border-radius:18px 0 0 18px;padding:12px 14px 16px 16px}.phone #rkp header{flex-wrap:wrap;gap:0 14px}.phone #rkp header h2{flex:1}.phone #rkp header p{order:3;flex:1 1 100%}.phone .tk{min-height:50px;gap:0 11px;align-content:center;grid-template-columns:22px minmax(0,1fr)}.phone .tk .m{grid-row:1/3}.phone .tk .p{grid-column:2;text-align:left}.phone .tk.nw{padding:8px 10px}.phone .tk.nw .p{justify-content:space-between}
 #rkside{display:none}.phone.rk-open #rkside{display:block;position:fixed;left:0;top:0;bottom:0;width:92px;background:var(--gd-bg);z-index:30}
 @media (min-width:601px) and (max-height:830px){.tk{min-height:36px}#rkp .kick{margin:6px 0 0}}
-.sc>svg.arms path{fill:none;stroke:var(--gd-arm);stroke-width:.9;opacity:.2}.sc>svg.arms path.on{stroke-width:1.5;opacity:.82}
 .wide #pfloor,.tall #pfloor{display:none}
 #lcol .nx-t,.chip7 .grow>span:first-child{text-wrap:balance}#lcol .nxw{margin-right:0}
 .wide #lcol .nx-t{font-size:1.25rem}@media (max-width:1200px){.wide #lcol .nx-t{font-size:1.15rem}.wide #lcol.pn{flex:1.5 1 0}.wide #rk .seg7{gap:2px}.wide #rk .pr7{gap:6px 9px}}
@@ -227,48 +226,35 @@ const RK=()=>{const r=LS.rocket||{p:[],lit:0},has=k=>r.p.includes(k.id),todo=PAR
 function pdata(){const A=(window.LK_ARTEFACTS||[]).find(a=>a.t===0),core=L.core||{},cf=!!(A&&window.LK_CORE_FOUND&&LK_CORE_FOUND());
  const out=[{t:"s1",n:"Core skills",f:core.level!=null?core.level:0,got:cf,lab:"Core skills"+(cf?": artefact found":"")}];
  HK.TOPICS.forEach(t=>{const got=LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact);out.push({t:t.i,n:t.short,f:t.total?t.lit/t.total:0,got,lab:`${t.n}: ${t.lit} of ${t.total} lit${got?", artefact found":""}`})});return out}
-/* ---- the phone's floor: the ship view's own spiral ---- */
-const PT=(R,r,th)=>{const a=th*Math.PI/180,c=-Math.cos(a)*r,p=1/(1-R.k*c);return[R.cx+R.rx*Math.sin(a)*r*p,R.cy+R.ry*c*p,p]};
-const poly=a=>"M"+a.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")+"Z";
-const loop=(R,r)=>{const a=[];for(let t=0;t<360;t+=4)a.push(PT(R,r,t));return poly(a)};
-const defs=`<defs><filter id="q" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="8"/></filter><filter id="q3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>`;
-const swirl=R=>{const c=`var(--dk-${TONE})`,gl=`var(--dk-${TONE}-glow)`;let l="",g="";
- for(const t of R.A){const arm=(dt,wd,r1)=>{const L=[],M=[],n=60,r0=.1;for(let i=0;i<=n;i++){const r=r0+(r1-r0)*i/n,th=t+dt*(1-r)-R.sw*Math.log(1/r)/Math.log(1/r0);
-   /* the line rises a little towards the centre, so it meets the Core skills plinth rather than its foot */
-   const J=(r,th)=>{const [x,y]=PT(R,r,th);return [x,y-(R.ry>150?24:15)*(1-r)]},[x,y]=J(r,th),r2=r+.004,[X,Y]=J(r2,t+dt*(1-r2)-R.sw*Math.log(1/r2)/Math.log(1/r0)),d=Math.hypot(X-x,Y-y)||1,q=wd*Math.pow(Math.sin(Math.PI*(.1+.75*i/n)),.7);L.push([x-(Y-y)/d*q,y+(X-x)/d*q]);M.unshift([x+(Y-y)/d*q,y-(X-x)/d*q])}return poly(L.concat(M))};
-  l+=`<path d="${arm(0,.6,1)}"/>`;g+=`<path d="${arm(0,1.3,1)}"/>`}
- return `<path d="${loop(R,.2)}" style="fill:${gl}" opacity=".35" filter="url(#q3)"/><g style="fill:${gl}" opacity=".3" filter="url(#q)">${g}</g><g style="fill:${c}" opacity=".62">${l}</g>`};
-const floorSVG=(R,w,h)=>`<svg id="ring7" width="${w}" height="${h}">${defs}${swirl(R)}</svg>`;
-const O8=[-90,-45,0,45,90,135,180,225],TONE="gold";
 /* one plinth: x, y = the middle of its foot; z = its size; the picture and its name plate are the ship view's (img/room3d) */
 const PLATE={x0:.1445,x1:.8555,y0:.6777,y1:.9192};
-function plinth(d,x,y,z){const w=138*z,h=w*408/384,L=x-w/2,T=y-h*.964,pw=(PLATE.x1-PLATE.x0)*w,ph=(PLATE.y1-PLATE.y0)*h,src=`${PLD}${d.got?"with-object":"empty"}-${slug(d.n)}.webp`;
- return `<button class="gp p3 ${d.got?"":"off"}" data-door="topic" data-t="${d.t}" style="left:${L.toFixed(1)}px;top:${T.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px" aria-label="${esc(d.lab)}">${d.got?`<span class="pool" style="left:-32%;top:72%;width:164%;height:52%"></span><span class="halo" style="left:-8%;top:-4%;width:116%;height:92%"></span>`:""}<img class="rf" style="top:${(h*.925).toFixed(1)}px" src="${src}" alt=""><img class="im1" src="${src}" alt=""><span class="n3" style="left:${PLATE.x0*w}px;top:${PLATE.y0*h}px;width:${pw}px;height:${ph}px;font-size:${Math.min(15,ph*.42).toFixed(1)}px;padding-bottom:${(ph*.14).toFixed(1)}px">${esc(d.n)}<i><b style="width:${Math.round(d.f*100)}%"></b></i></span></button>`}
-const stand=(P,R,z)=>[...R.A.map((t,i)=>[i+1,PT(R,1,t)]),[0,PT(R,0,0)]].sort((a,b)=>a[1][1]-b[1][1]).map(([i,[x,y,p]])=>plinth(P[i],x,y+12*z*p,z*p)).join("");
+const NF=(ph,sf)=>Math.max(14.2/Math.min(1,sf),Math.min(15,ph*.42)).toFixed(1),NC=document.createElement("canvas").getContext("2d"),NW=t=>{NC.font="800 100px "+getComputedStyle(document.documentElement).getPropertyValue("--font-head");return NC.measureText(t).width/100};
+function plinth(d,x,y,z,sf=1){const w=138*z,h=w*408/384,L=x-w/2,T=y-h*.964,pw=(PLATE.x1-PLATE.x0)*w,ph=(PLATE.y1-PLATE.y0)*h,src=`${PLD}${d.got?"with-object":"empty"}-${slug(d.n)}.webp`;
+ return `<button class="gp p3 ${d.got?"":"off"}" data-door="topic" data-t="${d.t}" style="left:${L.toFixed(1)}px;top:${T.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px" aria-label="${esc(d.lab)}">${d.got?`<span class="pool" style="left:-32%;top:72%;width:164%;height:52%"></span><span class="halo" style="left:-8%;top:-4%;width:116%;height:92%"></span>`:""}<img class="rf" style="top:${(h*.925).toFixed(1)}px" src="${src}" alt=""><img class="im1" src="${src}" alt=""><span class="n3" style="left:${PLATE.x0*w}px;top:${PLATE.y0*h}px;width:${pw}px;height:${ph}px;font-size:${NF(ph,sf)}px;padding-bottom:${(ph*(sf<.93?.24:.14)).toFixed(1)}px"><span style="display:block;white-space:nowrap;line-height:1.12;transform:scaleX(${Math.min(.9,(pw-3)/(NW(d.n)*NF(ph,sf))).toFixed(3)});margin:0 -20px">${esc(d.n)}</span><i><b style="width:${Math.round(d.f*100)}%"></b></i></span></button>`}
 /* the rocket in its state: ship over booster in one picture 500 x 3668 (the approved cutaway's own pixels, halved) */
 const RW=500,RH=3668,SH=[33,0,431,1717],BO=[8,1709,484,1959];
 function rocket(x,y,h){const k=h/RH,s=RK(),st=id=>s.r.p.includes(id)?"built":"plan",fb=Math.min(10,s.lit)/10,fs=Math.max(0,s.lit-10)/5,at=b=>`left:${b[0]*k}px;top:${b[1]*k}px;width:${b[2]*k}px;height:${b[3]*k}px`;
  return `<div class="rkt" style="left:${x-RW*k/2}px;top:${y}px;width:${RW*k}px;height:${h}px"><div style="${at(BO)}">${RocketBig.padStage("booster",st,fb,s.n===15)}</div><div style="${at(SH)}">${RocketBig.padStage("ship",st,fs,s.n===15)}</div></div>`}
 /* where one part sits on that picture */
 function partBox(id){const S=RB_V4_META.stages,n=S.ship.hit[id]?"ship":"booster",o=n==="ship"?SH:BO,r=S[n].hit[id];return [Math.min(...r.map(q=>q[0]))+o[0],Math.min(...r.map(q=>q[1]))+o[1],Math.max(...r.map(q=>q[2]))+o[0],Math.max(...r.map(q=>q[3]))+o[1]]}
-const SCOPE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l12-7 3 5-12 7zM15 6l3-2 4 7-3 1M11 15l-3 7M12 14l4 8"/></svg>';
+const SWIRL='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 7.5a4.5 4.5 0 0 1 4.5 4.5c0 4-3.2 7-7.500 7-2 0-3.800-.6-5-1.800M12 16.500a4.500 4.500 0 0 1-4.500-4.500c0-4 3.200-7 7.500-7 2 0 3.800.6 5 1.800"/></svg>';
 const seg=n=>`<div class="seg7" aria-hidden="true">${Array.from({length:15},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>`;
 /* one scene, drawn at the size of its own layout and scaled into place */
-function scene(kind,P,sf){/* on a small window the words and plinths are drawn a little larger, so they stay readable */const iv=Math.max(1,1/sf),pz=Math.min(1.1,Math.pow(iv,.75));const K=G7[kind],[pw,ph,ol,ot]=K.pic,[cw,ch]=K.css,[rx,by,ppm,sd]=K.rocket,h=150*ppm,rt=by-sd*ppm-h,k=h/RH,rl=rx-RW*k/2,s=RK(),byN=Object.fromEntries(P.map(d=>[d.n,d]));
- const arms=K.arms.map((a,i)=>{const d=byN[K.plinths[i][0]];return `<path d="M${a.map(p=>p.join(" ")).join("L")}" class="${d&&d.got?"on":""}"/>`}).join("");
- let h1=`<img class="bg" src="${GD}${kind}.webp?v=2" style="left:${-ol}px;top:${-ot}px;width:${pw}px;height:${ph}px" alt="">`;
- if(arms)h1+=`<svg class="arms" width="${cw}" height="${ch}"><defs><radialGradient id="am" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(${rx+5*ppm} ${by-3*ppm}) scale(${31*ppm} ${12*ppm})"><stop offset=".72" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="amk" maskUnits="userSpaceOnUse" x="-400" y="0" width="2400" height="1200"><rect x="-400" y="0" width="2400" height="1200" fill="url(#am)"/></mask></defs><g mask="url(#amk)">${arms}</g></svg>`;
- h1+=rocket(rx,rt,h);
+function scene(kind,P,sf){/* on a small window the words are drawn a little larger, so they stay readable */const iv=Math.max(1,1/sf);const K=G7[kind],[pw,ph,ol,ot]=K.pic,[cw,ch]=K.css,[rx,by,ppm,sd]=K.rocket,h=150*ppm,rt=by-sd*ppm-h,k=h/RH,rl=rx-RW*k/2,s=RK(),byN=Object.fromEntries(P.map(d=>[d.n,d]));
+ let h1=`<img class="bg" src="${GD}${kind}.webp?v=5" style="left:${-ol}px;top:${-ot}px;width:${pw}px;height:${ph}px" alt="">`;
+ {/* a solid dark back behind the drawn rocket, so the tower's arm never shows through it */const at=b=>`left:${rl+b[0]*k}px;top:${rt+b[1]*k}px;width:${b[2]*k}px;height:${b[3]*k}px`;h1+=`<img class="rkback" src="${GD}booster-back.webp" style="position:absolute;${at(BO)}" alt=""><img class="rkback" src="${GD}ship-back.webp" style="position:absolute;${at(SH)}" alt="">`}
+  h1+=rocket(rx,rt,h);
  h1+=`<button class="rkhit" data-rk style="left:${rl-6}px;top:${rt-8}px;width:${RW*k+12}px;height:${h+sd*ppm+10}px" aria-label="Your rocket: ${s.n} of 15 parts built. See the 15 tasks"></button>`;
- if(s.next){const b=partBox(s.next.id),pd=3,x0=rl+b[0]*k-pd,x1=rl+b[2]*k+pd,y0=rt+b[1]*k-pd,y1=rt+b[3]*k+pd,cy=Math.round((y0+y1)/2),/* near the top the words start beyond the catch arms */ex=rx-(cy<rt+h*.25?ppm*17.5:Math.max(ppm*8,24));
+ if(s.next){const b=partBox(s.next.id),pd=3,x0=rl+b[0]*k-pd,x1=rl+b[2]*k+pd,y0=rt+b[1]*k-pd,y1=rt+b[3]*k+pd,cy=Math.round((y0+y1)/2),ex=rx-Math.max(ppm*8,24);
   h1+=`<span class="rk-ring" style="left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px"></span>`;
   if(kind!=="phone")h1+=`<span class="rk-lead" style="left:${ex-9}px;top:${cy}px;width:${x0-ex+9}px"></span><button class="rk-next" data-rk style="right:${cw-ex+10}px;top:${Math.max(4,cy-31*iv)}px;--iv:${iv.toFixed(3)}">Next part<b>${esc(PNAME[s.next.id])}</b>${esc(s.next.task)} ›</button>`}
  else if(kind!=="phone")h1+=`<a class="rk-next" href="rocket.html" style="right:${cw-rx+ppm*17.5+6}px;top:${rt+h*.09}px;--iv:${iv.toFixed(3)}">Every part on board<b>Ready to launch ›</b></a>`;
- const [sx,sy,sz]=K.scope;h1+=`<button class="scope" data-door="galaxy" style="left:${sx-62*sz}px;top:${sy-128*sz}px;width:${124*sz}px;height:${134*sz}px" aria-label="Telescope: open the Map" tabindex="-1"></button><button class="mapbtn" data-door="galaxy" style="left:${K.btn[0]}px;top:${K.btn[1]-3}px;transform:scale(${iv.toFixed(3)});transform-origin:100% 130%">${SCOPE}Open Map</button>`;
- h1+=K.plinths.slice().sort((a,b)=>a[2]-b[2]).map(([n,x,y,z])=>byN[n]?plinth(byN[n],x,y,z*pz):"").join("");
+ const [gx,gy,gw]=K.gal;h1+=`<button class="scope gal7" data-door="galaxy" style="left:${gx-gw*.62}px;top:${gy-gw*.42}px;width:${gw*1.24}px;height:${gw*.84}px" aria-label="The galaxy: open the Map" tabindex="-1"></button>`;
+  h1+=`<button class="mapbtn" data-door="galaxy" style="left:${K.btn[0]}px;top:${K.btn[1]}px;transform:translate(-50%,-50%) scale(${iv.toFixed(3)})">${SWIRL}Open Map</button>`;
+ h1+=K.plinths.slice().sort((a,b)=>a[2]-b[2]).map(([n,x,y,z])=>byN[n]?plinth(byN[n],x,y,z,sf):"").join("");
  return h1}
-/* which picture fits the screen best: the nearest shape */
-const kind7=(W,H)=>Math.abs(W/H-1470/840)<Math.abs(W/H-1180/820)?"laptop":"tablet-sideways";
+/* the laptop picture, unless the window is too small to show it nearly full size: then the one drawn for smaller laptops and tablets held sideways */
+const fit7=(kd,WW,pt)=>Math.min(WW/G7[kd].css[0],(pt-4)/(G7[kd].edge+24)),kind7=(WW,pt)=>fit7("laptop",WW,pt)<.93?"tablet-sideways":"laptop";
 function layout(){const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05&&H>450?"wide":"tall",P=pdata(),sc=document.getElementById("scene"),pf=document.getElementById("pfloor");
  document.body.classList.remove("wide","tall","phone");document.body.classList.add(mode);
  /* the picture is drawn for the whole window, the menu included: where this page sits in it */
@@ -277,13 +263,13 @@ function layout(){const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05&
  pf.innerHTML="";pf.style.height="";
  if(mode==="wide"){const pnl=document.getElementById("panels"),lc=document.getElementById("lcol"),mo=lc.classList.contains("more");pnl.style.setProperty("--ph","0px");if(mo)lc.classList.remove("more");
   const pn=Math.max(126,...[...pnl.children].filter(e=>e.offsetParent).map(e=>e.offsetHeight));if(mo)lc.classList.add("more");pnl.style.setProperty("--ph",pn+"px");
-  /* the front plinths stand just clear of the cards, the rocket's nose just under the window's edge */
-  const WW=W+NX,kd=kind7(WW,H),K=G7[kd],[cw]=K.css,bot=Math.max(...K.plinths.map(p=>p[2]))+9,pt=H-12-pn,s=Math.min(WW/cw,(pt-4)/(bot-3)),ox=(WW-cw*s)/2-NX,oy=pt-2-bot*s;
-  sc.style.height=H+"px";sc.innerHTML=((K.pic[0]*s<WW||oy>K.pic[3]*s)?`<div class="far" style="background-image:url(${GD}${kd}.webp)"></div>`:"")+put(kd,s,ox,oy)+`<div class="foot"></div>`}
+  /* the whole floor stands just clear of the cards, the rocket's nose just under the window's edge */
+  const WW=W+NX,pt=H-12-pn,kd=kind7(WW,pt),K=G7[kd],[cw]=K.css,bot=K.edge+27,s=fit7(kd,WW,pt),ox=(WW-cw*s)/2-NX,oy=pt-2-bot*s;
+  sc.style.height=H+"px";sc.innerHTML=((K.pic[0]*s<WW||oy>K.pic[3]*s)?`<div class="far" style="background-image:url(${GD}${kd}.webp?v=5)"></div>`:"")+put(kd,s,ox,oy)+`<div class="foot"></div>`}
  else if(mode==="tall"){const s=W/820;sc.style.height=900*s+"px";sc.innerHTML=put("tablet-upright",s,0,0)+`<div class="foot"></div>`}
- else{const s=W/390,k=s,r=RK(),fh=570*k,R={cx:W/2,cy:328*k,rx:133*k,ry:212*k,k:.02,A:O8,sw:120};
-  sc.style.height=470*s+"px";sc.innerHTML=put("phone",s,0,0)+`<div class="cnt7" style="left:${196*s}px;top:${196*s-(s<.95?12:0)}px;width:${180*s}px"><b>${r.n}</b> of 15 parts${seg(r.n)}<b>${r.lit}</b> of 15 fuel stars${seg(r.lit)}</div><div class="foot"></div>`;
-  pf.innerHTML=floorSVG(R,W,fh)+stand(P,R,.86*k);pf.style.height=fh+"px"}
+ else{const s=W/390,k=s,r=RK(),fh=492*k;
+  sc.style.height=470*s+"px";sc.innerHTML=put("phone",s,0,0)+`<div class="cnt7" style="left:${196*s}px;top:${228*s-(s<.95?12:0)}px;width:${180*s}px"><b>${r.n}</b> of 15 parts${seg(r.n)}<b>${r.lit}</b> of 15 fuel stars${seg(r.lit)}</div><div class="foot"></div>`;
+  pf.innerHTML=[1,2,3,4,0,5,6,7,8].map((i,j)=>plinth(P[i],(68+127*(j%3))*k,(150+158*(j/3|0))*k,.86*k)).join('');pf.style.height=fh+"px"}
  if(!document.getElementById("rkp").hidden)side()}
 /* ---- the 15 tasks ---- */
 const TICK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg>';
