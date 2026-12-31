@@ -45,6 +45,9 @@ window.TopicSpace = (function () {
   }
   function head(icon, name, extra) { return '<div class="m-hd">' + icon + '<h1>' + esc(name) + '</h1>' + (extra || '') + '</div>'; }
 
+  /** How confident they are, and the way to change it. */
+  function sure(where, m) { return '<a class="sc-ln tp-cf" href="#results/conf/' + where + '"><span>Confidence:</span><b>' + (m.mean == null ? 'Not rated' : m.mean.toFixed(1) + ' / 5') + '</b>' + I('go') + '</a>'; }
+
   /* ---- a topic ---- */
   function exams(t, k) { var c = ((window.COSMOS_EXAM_INDEX || {})[t] || {})[k]; return c ? c[LK_ROUTE === '4SD0' ? 1 : 0] : 0; }
   function paper(t, what) { return { href: S.examUrl(S.starsOf(t)[0].id).replace(/#.*$/, '#go/' + what), away: true }; }
@@ -87,7 +90,7 @@ window.TopicSpace = (function () {
   }
   function topic(g) {
     var t = g.t, F = D.facts(t), n = next(t), on = tray || n.tile, note = { learn: '', quiz: F.quiz == null ? '' : 'Average ' + F.quiz + '%', exam: F.marks.of ? F.marks.got + ' / ' + F.marks.of + ' marks' : '', lab: '' };
-    return back('map', 'Whole course') + head(Art.topic(t), g.name, artefact(t) + '<a class="tp-res" href="#results/quiz/' + t + '">Results</a>') + bar(g) + (window.StudentSchool ? StudentSchool.line(t) : '') + review(g) +
+    return back('map', 'Whole course') + head(Art.topic(t), g.name, artefact(t) + '<a class="tp-res" href="#results/quiz/' + t + '">Results</a>') + bar(g) + sure(t, F) + (window.StudentSchool ? StudentSchool.line(t) : '') + review(g) +
       '<div class="tp-four">' + ['learn', 'quiz', 'exam', 'lab'].map(function (k) { return '<button class="tp-t" data-tp="tray" data-k="' + k + '" aria-expanded="' + (k === on) + '">' + I(ICON[k]) + '<span><b>' + NAME[k] + '</b><small>' + (k === n.tile && k !== on ? 'Next step' : note[k]) + '</small></span></button>'; }).join('') + '</div>' +
       '<div class="tp-tray">' + (options(t, on, n) || first(t)) + (on !== 'quiz' && !Diagnostic.skipped(t) && !g.ideas.some(function (x) { return x.state !== 'none'; }) ? placed(t) : '') + '</div>' + list(g);
   }
@@ -113,7 +116,7 @@ window.TopicSpace = (function () {
   /* ---- core skills ---- */
   function skill(g) {
     var k = +g.t.charAt(1);
-    return back('map', 'Whole course') + head('', g.name, artefact(g.t) + '<a class="tp-res" href="#results/quiz/' + g.t + '">Results</a>') + bar(g) + review(g) + (D.coreNext(D.skill(k)) || item('Lessons', '', { href: D.coreUrl(g.ideas[0].id) })) + (D.coreTest() ? item('Diagnostic test', 'All the core skills', { href: D.coreTest() }) : '') + list(g);
+    return back('map', 'Whole course') + head('', g.name, artefact(g.t) + '<a class="tp-res" href="#results/quiz/' + g.t + '">Results</a>') + bar(g) + sure(g.t, D.skill(k)) + review(g) + (D.coreNext(D.skill(k)) || item('Lessons', '', { href: D.coreUrl(g.ideas[0].id) })) + (D.coreTest() ? item('Diagnostic test', 'All the core skills', { href: D.coreTest() }) : '') + list(g);
   }
   function core(g, x) {
     var L = D.coreLife()[x.id], ex = Results.coreExams(x.id), c = D.skillChecks(x.id).pop(), url = D.coreUrl(x.id), learn = !x.due && (!c || c.got / c.of < .5);

@@ -35,3 +35,5 @@
 @media(max-width:1240px){.tp-sum ul{gap:2px 4px}.tp-sum li{gap:4px}.tp-sum .m-d{width:14px;height:14px}.m-r .tp-t{grid-template-columns:20px minmax(0,1fr);gap:6px}.m-r .tp-t .ic{width:20px;height:20px}.m-r{padding:10px 12px 0;gap:8px}.m-hd h1{font-size:24px;line-height:28px}.tp-t{padding:5px 6px}.tp-t b{font-size:16px}.tp-all a{padding:3px 8px}}
 @media(max-width:900px){.m-r{padding:12px 14px 14px;overflow:visible}.m-ls,.tp-all{flex:none!important;overflow:visible;mask-image:none}.m-ls a{min-height:48px}.tp-b{min-height:44px}.tp-t{min-height:60px}}
 @media(min-width:901px) and (min-height:820px){.m-r{gap:12px}.tp-all>div{gap:8px;margin-bottom:12px}.tp-all a{min-height:62px}.tp-all b{font-size:17px}}
+/* the confidence bar opens that topic's ratings (Home): the same pencil as anything else that can be changed */
+.d-bw[data-v=conf]{position:relative}.d-bw[data-v=conf]:hover::after{content:"";position:absolute;right:-6px;top:50%;margin-top:-11px;width:22px;height:22px;border-radius:50%;background:var(--ed-pen-bg) var(--ed-pen-icon) center/13px no-repeat;border:1px solid var(--ed-hover-edge);pointer-events:none}

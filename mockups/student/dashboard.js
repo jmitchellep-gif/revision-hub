@@ -138,7 +138,7 @@ window.Dash = (function () {
   }
   function track(k, v) { return '<span class="d-tk d-' + k + (v == null ? ' d-none' : v === 0 ? ' d-zero' : '') + '">' + (v === 0 ? '0' : v ? '<i style="width:' + v + '%"></i>' : '') + '</span>'; }
   /** The three bars, for a topic or a core skill. */
-  function three(m) { return '<span class="d-brs">' + BARS.map(function (b) { return '<span class="d-bw" data-v="' + b[0] + '">' + (b[0] === 'exam' && m.exam == null && m.marks.of ? '<span class="d-tk d-few">' + m.marks.got + ' / ' + m.marks.of + ' marks</span>' : track(b[0], m[b[0]])) + '</span>'; }).join('') + '</span>'; }
+  function three(m) { return '<span class="d-brs">' + BARS.map(function (b) { return '<span class="d-bw" data-v="' + b[0] + '"' + (b[0] === 'conf' ? ' title="Rate confidence"' : '') + '>' + (b[0] === 'exam' && m.exam == null && m.marks.of ? '<span class="d-tk d-few">' + m.marks.got + ' / ' + m.marks.of + ' marks</span>' : track(b[0], m[b[0]])) + '</span>'; }).join('') + '</span>'; }
   function sayBars(m) { return 'Confidence ' + (m.conf == null ? 'not rated' : m.mean.toFixed(1) + ' out of 5') + '. Quizzes ' + (m.quiz == null ? 'none yet' : m.quiz + '%') + '. Exam questions ' + (m.exam == null ? m.marks.of ? count(m.marks.of, 'mark') + ' so far' : 'none yet' : m.exam + '%'); }
   function row(t) {
     var m = facts(t), test = S.test(), d = test && test.topic === t ? test.days : 9;
