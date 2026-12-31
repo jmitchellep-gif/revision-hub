@@ -179,7 +179,7 @@ details ul{margin:0 0 12px;padding-left:20px}details li{margin:0 0 6px;font-size
 <div class="card"><p>Each ring shows how complete a part is; the yellow stretch is what was added since Wed 30 Dec. A number in a badge is how many of the items above sit on that part. Each part also has a shape for where it stands: live and reviewed, built but not reviewed, waiting, and so on (key above the map). Percentages marked ~ are estimates; "measured" ones are counted.</p></div>
 </section>
 </div>
-<p class="foot">Updated Thu 31 Dec, 16:24 (your time), from the repo, the decisions log and the project notes. Yellow on each ring and bar is progress since the map of Wed 30 Dec, 01:17 (about a day and a half). Parts that are new since then count from zero. Percentages marked ~ are estimates.</p>
+<p class="foot">Updated Thu 31 Dec, 17:45 (your time), from the repo, the decisions log and the project notes. Yellow on each ring and bar is progress since the map of Wed 30 Dec, 01:17 (about a day and a half). Parts that are new since then count from zero. Percentages marked ~ are estimates.</p>
 
 <script>
 {
@@ -315,6 +315,16 @@ const B=[
  {n:'Complete and high quality',p:82,st:'wip',done:['Every lab, all questions checked, 32 long answers, practicals, 50 papers, one menu'],miss:['14 core skill lessons','Pictures in the new style (ChatGPT) and one look across the site']},
  {n:'Go live on Google',p:10,st:'plan',done:['Real school sign-in and saving work'],miss:['Linking real student data and exam grades (school permission: yes)','A record of what is kept and a deletion plan']},
  {n:'Measuring whether it helps',p:30,st:'doc',done:['One-page plan agreed (31 Dec): compare each student with their CAT4 and earlier tests','The site records how much each student works'],miss:['Set up nearer rollout; student data stays in your school account']}
+]},
+{n:'Your review',sum:'Your own look at every page before students get it. Hours are our guesses at your time; the outside AI checks of questions run without you.',subs:[
+ {n:'Simulation labs (81 simulations)',p:15,st:'wip',done:['Radioactivity Lab: reviewed by you, version by version','Wave basics looked at'],miss:['The other 7 labs, every simulation with its Learn and Check: about 7 hours (guess)']},
+ {n:'Core skill lessons (15)',p:5,st:'wip',done:['Rearranging: several rounds with you'],miss:['Rearranging as finished, then the other 14 as they are built: about 5 hours (guess)']},
+ {n:'Questions: outside AI checks',p:20,st:'wip',done:['Fresh Claude checks of every question','Gemini: files 1 to 4 (Forces); ChatGPT: Energy'],miss:['Gemini files 5 to 24 after Mon 4 Jan; you only pass the replies back: about 2 hours (guess)']},
+ {n:'Long answers (32)',p:3,st:'wip',done:['The transformer question, the pattern'],miss:['The other 31: about 5 hours (guess)']},
+ {n:'Notes, mind maps, flashcards (8 topics)',p:10,st:'wip',done:['Forces mind map and notes looked at'],miss:['All 8 topics: about 4 hours (guess)']},
+ {n:'Exam papers and marking',p:10,st:'wip',done:['Mark scheme guide and marking rules settled with you'],miss:['A few papers sat and marked end to end, plus the 14 practicals: about 3 hours (guess)']},
+ {n:'Home, Map, rocket and story',p:40,st:'wip',done:['Most pages seen by you as they were built'],miss:['A walk through as a student, start to launch: about 1 hour (guess)']},
+ {n:'Teacher pages',p:20,st:'wip',done:['Class page tried'],miss:['Class, student and Usage pages with real-looking data: about 1 hour (guess)']}
 ]}
 ];
 
@@ -334,6 +344,7 @@ const LEFT={
 'Galaxy, rocket and launch':['Yes or no: ground view as Home before launch '+WY+DM,'Relativistic drive fitted as part 15'+DM,'Launch and ship Home polished'+DM,'Bookshelf redrawn '+WG,'Final deck and launch pictures '+WG],
 'Rewards and artefacts':['Seven artefacts in the new style '+WG,'Book spines and reward cards '+WG],
 'Quality checks':['The 20 older rules that look out of date, for you to tidy '+WY+AF],
+'Your review':['Labs: the other 7, every simulation, about 7 hours '+WY,'Core skill lessons, as each is built, about 5 hours '+WY,'Long answers: the other 31, about 5 hours '+WY,'Notes, mind maps and flashcards, about 4 hours '+WY,'Exam papers and practicals, about 3 hours '+WY,'Question checks: files 5 to 24 '+WM+AF,'Home to launch and the teacher pages, about 2 hours '+WY],
 'Going live with students':['One walk-through list and a final run-through'+DM,'One look across the whole site '+WG,'Link real student data and exam grades','Our own editing, then colleagues, then one of your classes '+WY]
 };
 // compute
@@ -346,7 +357,7 @@ document.getElementById('figs').innerHTML=[[NEEDS.reduce((t,g)=>t+g.items.length
 
 document.getElementById('hOver').innerHTML='<tr><th>Date</th><th>Overall</th></tr>'+HIST.map(([d,v])=>`<tr><td>${d}</td><td>~${v}%</td></tr>`).join('')+`<tr><td>Thu 31 Dec (now)</td><td class="now">~${ovr}%</td></tr>`;
 document.getElementById('hArea').innerHTML='<tr><th>Area</th><th>28 Dec</th><th>30 Dec</th><th>Now</th><th></th></tr>'+B.map(b=>{const h=HAREA[b.n]||[null,null];const up=h[1]==null?'':b.p>h[1]?'+'+(b.p-h[1]):b.p<h[1]?'−'+(h[1]-b.p):'';return `<tr><td>${esc(b.n)}</td><td>${h[0]!=null?h[0]+'%':''}</td><td>${h[1]!=null?h[1]+'%':''}</td><td class="now">${b.p}%</td><td class="ch">${up}</td></tr>`}).join('');
-document.getElementById('hNote').textContent=`Biggest gains since Wednesday: the rocket (your approved picture is live), long answers (all 32 live) and Rearranging. Home on board the ship now counts as its own part, so Galaxy, rocket and launch rose less than the rocket alone. Going live fell for the same reason: the plan for measuring whether it helps grades now counts too. Lowest now: Quality checks (your 20 older rules to tidy), Going live (real student data, pictures, one look) and Working hub. Until usage resets on Mon 4 Jan at 1 PM, the work is the demo; the rest is marked “after Mon 4 Jan”.`;
+document.getElementById('hNote').textContent=`Biggest gains since Wednesday: the rocket (your approved picture is live), long answers (all 32 live) and Rearranging. Home on board the ship now counts as its own part, so Galaxy, rocket and launch rose less than the rocket alone. Going live fell for the same reason: the plan for measuring whether it helps grades now counts too. Lowest now: Quality checks (your 20 older rules to tidy), Going live (real student data, pictures, one look) and Working hub. New since this afternoon: Your review, of the whole site, about 28 hours of your time by our guess, which brings the overall figure down. Until usage resets on Mon 4 Jan at 1 PM, the work is the demo; the rest is marked “after Mon 4 Jan”.`;
 document.getElementById('left').innerHTML=B.map(b=>{const xs=LEFT[b.n]||[];return `<div class="la"><h3>${esc(b.n)}<span>${b.p}%</span></h3>${xs.length?`<ul>${xs.map(x=>`<li>${esc(x).replace(/\(((?:you|ChatGPT|Gemini))\)/,'<b>($1)</b>').replace(/ · (demo|after Mon 4 Jan)/,' · <b>$1</b>')}</li>`).join('')}</ul>`:'<p class="none">Nothing left</p>'}</div>`}).join('');
 const lk=l=>l?`<a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)}</a>`:'';
 document.getElementById('glance').innerHTML=GLANCE.map(([h,xs],i)=>`<div class="gl g${i}"><h3>${esc(h)}</h3><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${i==2?lk(L('ChatGPT’s job list',GH+'design-collaboration/messages/2026-12-26-chatgpt-jobs-29-dec-claude.md')):''}</div>`).join('');
