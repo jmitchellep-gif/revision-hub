@@ -71,6 +71,7 @@
     if (sqm) return sqm;
     var n = G.next(st, side, q, h), pl = n.pl;
     if (pl.no) return { no: pl.no };
+    if ((pl.op === "÷" || pl.op === "×") && pl.part && pl.part.k === "n" && pl.part.v === 1) return { no: pl.op === "÷" ? "Dividing by 1 changes nothing." : "Multiplying by 1 changes nothing." };
     var o = side === "L" ? "R" : "L", node = at(st[side], q), part = pl.part;
     var mine = !h && part === node;   // the piece itself travels; otherwise (½, −1, √, ²) a new piece arrives
     var dst = G.apply(st[o], pl.op, mine ? clone(part, true) : part ? clone(part) : null);
@@ -79,12 +80,16 @@
     if (h) dst = Object.assign({}, dst, { id: node.id });   // the ² is the √ that lands over the other side
     var src0 = mine || h ? strip(st[side], q, !!h) : st[side];
     var src = G.apply(src0, pl.op, part ? clone(part) : null);
-    if (pl.op === "÷") { dst = spread(dst); src = spread(src); }   // every term is divided, so students see it all gets divided (John, 30 Dec)
+    if (pl.op === "÷") { src = spread(src); }   // the side it left: every term is divided (John, 30 Dec); the side it lands on stays one fraction, (26 − 6)/4 (John, 31 Dec)
     var both = {}; both[side] = src; both[o] = dst; both = normSt(both);
     var after = both;
     if (pl.op === "÷" && both[side].k === "add" && st[side].k === "add" && q.length > 1) {   // the term the piece came from: it cancels there
       var ti = q[0], te = both[side].a[ti].e, rc = G.cancelAt(te, []);
       if (rc) { after = {}; after[side] = G.setAt(both[side], [ti], rc.e); after[o] = both[o]; after = normSt(after); }
+    }
+    if (pl.op === "×" && !pl.cancel && q.length >= 2 && q[q.length - 1] === "d" && both[side].k === "mul") {   // the 2 of ½ × R carried back: it cancels with the ½ there
+      var rc2 = G.cancelAt(both[side], []);
+      if (rc2) { var e2 = rc2.e, w1 = G.workAt(e2, []); if (w1 && /× 1 changes/.test(w1.say)) e2 = w1.e; after = {}; after[side] = e2; after[o] = both[o]; after = normSt(after); }
     }
     if (!q.length && !h && pl.op === "−") pl = Object.assign({}, pl, { cancel: true });   // a whole side carried across leaves 0 behind, as a term does
     if (pl.cancel) {   // the piece and its undoing step meet where it was, and cancel
@@ -92,14 +97,27 @@
       if (r) { after = {}; after[side] = r.e; after[o] = both[o]; after = normSt(after); }
     }
     if (long(after) || long(both)) return { no: "That would make the equation too long to show." };
-    return { pl: pl, side: side, o: o, both: both, after: after, piece: h ? [node.id] : mine ? leaves(node) : [], why: SAY[pl.op](part ? G.txt(part, "top") : "") };
+    var m = { pl: pl, side: side, o: o, both: both, after: after, piece: h ? [node.id] : mine ? leaves(node) : [], why: SAY[pl.op](part ? G.txt(part, "top") : "") };
+    m.alt = beside(m);
+    return m;
+  }
+  /* dropped beside the other side instead of under it, the 2 gives ½ × R rather than R/2 (John, 31 Dec); both are right */
+  function beside(m) {
+    var o = m.o, dv = m.both[o];
+    if (m.pl.op !== "÷" || !dv || dv.k !== "div") return null;
+    var d2 = { k: "mul", a: [{ k: "div", n: { k: "n", v: 1 }, d: dv.d }].concat(dv.n.k === "mul" ? dv.n.a : [dv.n]) };
+    var b2 = {}; b2[m.side] = m.both[m.side]; b2[o] = d2; b2 = normSt(b2);
+    var a2 = {}; a2[m.side] = m.after[m.side]; a2[o] = b2[o]; a2 = normSt(a2);
+    if (long(a2) || long(b2)) return null;
+    return Object.assign({}, m, { both: b2, after: a2, alt: null });
   }
   /* the v in v² (John, 30 Dec): v² is v × v, so dragging the v divides both sides by v and one v stays (v = 49 ÷ v); the ² is the square root move */
   function sqMove(st, side, q) {
     var o = side === "L" ? "R" : "L", sqp = q.slice(0, -1), sq = at(st[side], sqp), v = sq.e;
     for (var k = 0; k < sqp.length; k++) { var nk = at(st[side], sqp.slice(0, k)).k; if (!(nk === "mul" || (k === 0 && nk === "add"))) return null; }   // only a v² standing in a product, or in a term of a sum
+    if (v.k === "n" && v.v === 0) return { no: "That is worth zero, and you can’t divide by zero." };   // the 0 of 0²
     var pl = { op: "÷", part: v, cancel: false };
-    var dst = spread(G.apply(st[o], "÷", clone(v, true)));
+    var dst = G.apply(st[o], "÷", clone(v, true));
     var keepV = { k: v.k, v: v.v };   // the v that stays
     var parentAdd = sqp.length && st[side].k === "add";
     var src;
@@ -155,12 +173,22 @@
           var r = f(e, p); if (!r) return;
           var ids = [];
           r.hit.forEach(function (hp) { if (hp && hp.h) ids.push(at(st[sd], hp.h).id); else ids = ids.concat(leaves(at(st[sd], hp))); });
-          out.push({ side: sd, at: p, e: r.e, ids: ids, say: r.say, cancel: f === G.cancelAt });
+          var grab = /changes nothing|is just/.test(r.say) ? ids.concat(leaves(at(st[sd], p)).filter(function (id) { return ids.indexOf(id) < 0; })) : ids;   // 0 + 4, R × 1, R ÷ 1: either piece can be dragged onto the other (John, 31 Dec)
+          out.push({ side: sd, at: p, e: r.e, ids: ids, grab: grab, say: r.say, cancel: f === G.cancelAt });
+        });
+        if (e.k === "mul") e.a.forEach(function (f, i) {   // ½ × R written as R/2 (Simplify, or putting the 1 and the R together)
+          if (f.k !== "div" || f.n.k !== "n" || f.n.v !== 1 || out.some(function (op) { return op.side === sd && op.at.join() === p.join(); })) return;
+          var rest = e.a.filter(function (_, j) { return j !== i; }), top = rest.length === 1 ? rest[0] : { k: "mul", a: rest }, ne = { k: "div", n: top, d: f.d };
+          out.push({ side: sd, at: p, e: ne, ids: [f.n.id], grab: leaves(e), say: G.txt(e, "top") + " = " + G.txt(ne, "top"), cancel: false });
         });
         kids(e, p).forEach(function (c) { walk(c[0], c[1]); });
       })(st[sd], []);
     });
     return out;
+  }
+  function optFor(id) {   // what a piece can be put together with: its own sums first, then a 0 or 1 next to it
+    var all = options(st.cur);
+    return all.filter(function (o) { return o.ids.indexOf(id) >= 0; }).concat(all.filter(function (o) { return o.ids.indexOf(id) < 0 && o.grab.indexOf(id) >= 0; }));
   }
   function doOption(st, op) { var n = { L: st.L, R: st.R }; n[op.side] = G.setAt(st[op.side], op.at, op.e); return normSt(n); }
 
@@ -383,6 +411,12 @@
     go(function () { draw(); }, { from: from || {}, merge: { ids: op.ids, into: fresh.length === 1 ? fresh[0] : null } });
     checked();
   }
+  function simplify() {   // one piece tidied per press: cancelling first, then zeros, ones and numbers; never a rearranging move (John, 31 Dec)
+    if (drag || Date.now() < busyTill || solved()) return;
+    closeIntro(true); stopChain();
+    var ops = options(st.cur), op = ops.filter(function (o) { return o.cancel; })[0] || ops[0];
+    if (op) combine(op);
+  }
   function undo() {
     if (drag) return;
     if (!st.hist.length) { if (st.prev) { var pv = st.prev; st.prev = null; st.cur = pv.cur; st.hist = pv.hist; st.redo = pv.redo; st.moves = pv.moves; say(""); go(function () { draw(); }); } return; }   // Start again can be undone
@@ -437,6 +471,11 @@
   function overTerm(d, x, y) {   // the 4 in 4 × R + 6 dropped on the + 6 does the same as dropping it on the other side
     return (d.terms || []).some(function (r) { return x > r.left - 14 && x < r.right + 14 && y > r.top - 30 && y < r.bottom + 30; });
   }
+  function besideAt(x, y) {   // level with the other side and off its end: beside it, not under it
+    var b = drag.oBox; if (!b) return false;
+    var h = b.bottom - b.top, mid = (b.top + b.bottom) / 2;
+    return y < mid + h * 0.25 && y > b.top - h * 0.8 && (x < b.left - 2 || x > b.right + 2);
+  }
   function there(d, x, y) { return onOther(x, d.info.side) || overTerm(d, x, y); }
   function overEquals(x, y) { var e = eqEl().getBoundingClientRect(); return x > e.left - 24 && x < e.right + 24 && y > e.top - 60 && y < e.bottom + 60; }
   function tileInfo(el) { return { side: el.dataset.s, q: el.dataset.q ? el.dataset.q.split(".").map(function (x) { return /^\d+$/.test(x) ? +x : x; }) : [], h: !!el.dataset.h }; }
@@ -486,9 +525,9 @@
     var m = drag.m; if (!m) return;
     if (st.v === 2) { var c = eqX(), p = (ev.clientX - drag.x0) / (c - drag.x0); stage.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(3)); }
     if (live4()) {
-      var across = there(drag, ev.clientX, ev.clientY);
-      if (across !== drag.across) {
-        drag.across = across;
+      var across = there(drag, ev.clientX, ev.clientY), mode = across && drag.m1.alt && besideAt(ev.clientX, ev.clientY) ? "b" : "f";
+      if (across !== drag.across || mode !== drag.mode) {
+        drag.across = across; drag.mode = mode; m = drag.m = mode === "b" ? drag.m1.alt : drag.m1;
         go(function () { draw(half(m, across), { live: true, hide: hideOf(m) }); }, { dur: 220 });
         var t = m.piece[0] && stage.querySelector('.eq:last-child [data-id="' + m.piece[0] + '"]');
         if (t) { var tr = t.getBoundingClientRect(); drag.fly.innerHTML = t.innerHTML; drag.fly.style.fontSize = getComputedStyle(t).fontSize; drag.fly.style.minWidth = tr.width + "px"; drag.fly.style.height = tr.height + "px"; }
@@ -506,7 +545,11 @@
     layer().appendChild(f);
     drag.fly = f;
     var i = drag.info, m = planMove(st.cur, i.side, i.q, i.h);
-    drag.m = m.no ? null : m; drag.no = m.no;
+    drag.m = drag.m1 = m.no ? null : m; drag.no = m.no; drag.mode = "f";
+    if (drag.m && m.alt) {   // where the other side's pieces are when it is picked up: beside them gives ½ × R, under them R/2
+      var bx = null; stage.querySelectorAll(".eq:last-child ." + m.o + " .t").forEach(function (t) { var r = t.getBoundingClientRect(); bx = bx ? { left: Math.min(bx.left, r.left), right: Math.max(bx.right, r.right), top: Math.min(bx.top, r.top), bottom: Math.max(bx.bottom, r.bottom) } : { left: r.left, right: r.right, top: r.top, bottom: r.bottom }; });
+      drag.oBox = bx;
+    }
     if (drag.m && st.v === 2) { stage.style.setProperty("--p", 0); var g = ghostSets(m); draw(m.both, { live: true, src: g.src, dst: g.dst }); }
     else if (drag.m && live4()) draw(half(m, false), { live: true, hide: hideOf(m) });
     else el.classList.add("hid");
@@ -518,8 +561,8 @@
   }
   function partnerAt(d, x, y) {   // something it can combine with, under the point where it was let go
     var best = null;
-    options(st.cur).filter(function (op) { return op.ids.indexOf(d.id) >= 0; }).forEach(function (op) {
-      op.ids.forEach(function (id) {
+    optFor(d.id).forEach(function (op) {
+      op.grab.forEach(function (id) {
         if (id === d.id || best) return;
         var e = stage.querySelector('.eq:last-child [data-id="' + id + '"]'); if (!e) return;
         var r = e.getBoundingClientRect();
@@ -534,7 +577,7 @@
     if (!drag || ev.pointerId !== drag.pid) return;
     var d = drag; drag = null;
     if (!d.on) {   // a tap combines it with something if it can be; it never moves it (John, 30 Dec: "it's better when we actually do drag it")
-      var op = options(st.cur).filter(function (o) { return o.ids.indexOf(d.id) >= 0; })[0];
+      var op = optFor(d.id)[0];
       if (op) combine(op);
       return;
     }
@@ -622,6 +665,7 @@
     var u = root.querySelector('[data-rq2="undo"]'), r = root.querySelector('[data-rq2="redo"]'), nx = root.querySelector(".rq2nx");
     if (u) u.disabled = !st.hist.length && !st.prev;
     if (r) r.disabled = !st.redo.length;
+    var sp = root.querySelector('[data-rq2="simp"]'); if (sp) sp.disabled = solved() || !options(st.cur).length;
     if (nx) { nx.style.display = goal() ? "" : "none"; nx.style.visibility = solved() && UI.g < GOALS.length - 1 ? "" : "hidden"; }   // Next keeps its place in Practise, so Start again never moves
     showMsg();
     var w = work; if (w) {
@@ -648,7 +692,7 @@
   function mount() {
     root = document.getElementById("rq2"); if (!root) return;
     root.innerHTML = '<div class="rq2top"></div><div class="rq2stage" data-check="equation"></div><div class="rqmsg" role="status"></div>' +
-      '<div class="rqbar"><div class="rqtools"><button type="button" class="btn ico" data-rq2="undo" title="Undo (' + MOD + '+Z)" aria-label="Undo">' + UNDO + '</button><button type="button" class="btn ico" data-rq2="redo" title="Redo (' + MOD + '+Shift+Z)" aria-label="Redo">' + REDO + "</button></div>" +
+      '<div class="rqbar"><div class="rqtools"><button type="button" class="btn ico" data-rq2="undo" title="Undo (' + MOD + '+Z)" aria-label="Undo">' + UNDO + '</button><button type="button" class="btn ico" data-rq2="redo" title="Redo (' + MOD + '+Shift+Z)" aria-label="Redo">' + REDO + '</button><button type="button" class="btn rqsimp" data-rq2="simp">Simplify</button></div>' +
       '<div class="rqnext"><button type="button" class="btn rqagain" data-rq2="reset" title="Start again">' + AGAIN + '<span>Start again</span></button><button type="button" class="btn main rq2nx" data-rq2="next">Next</button></div></div>' +
       '<div class="rq2work" data-check="working"></div>';
     stage = root.querySelector(".rq2stage"); work = root.querySelector(".rq2work"); msgEl = root.querySelector(".rqmsg");
@@ -663,6 +707,7 @@
     else if (b.dataset.rq2G) { UI.g = +b.dataset.rq2G; top(); open(); }
     else if (b.dataset.rq2 === "undo") undo();
     else if (b.dataset.rq2 === "redo") redo();
+    else if (b.dataset.rq2 === "simp") simplify();
     else if (b.dataset.rq2 === "reset") { if (st.hist.length) begin(item(), true); }
     else if (b.dataset.rq2 === "next") { UI.g = Math.min(GOALS.length - 1, UI.g + 1); top(); open(); }
   }
@@ -672,7 +717,7 @@
     if ((ev.key === "Enter" || ev.key === " ") && f && f.matches && stage.contains(f) && f.matches(".eq:last-child .t[data-id]") && !drag && Date.now() >= busyTill) {   // keyboard: Enter carries the piece across (a click or tap can't); Space puts it together with its neighbour, as a tap does
       ev.preventDefault();
       if (ev.key === " ") {   // Space only ever puts numbers together
-        var op = options(st.cur).filter(function (o) { return o.ids.indexOf(f.dataset.id) >= 0; })[0];
+        var op = optFor(f.dataset.id)[0];
         if (op) { var was = idsOf(st.cur); combine(op); var nw = Object.keys(idsOf(st.cur)).filter(function (k) { return !was[k] && /^n/.test(k); })[0], ne = nw && stage.querySelector('.eq:last-child [data-id="' + nw + '"]'); if (ne) ne.focus(); return; }
         return;
       }
@@ -693,5 +738,6 @@
 
   /** skills.js calls this each time it draws the page: the lesson keeps its own state and draws itself into the box */
   function view(h) { H = h; requestAnimationFrame(mount); return '<div class="rq rq2" id="rq2"></div>'; }
-  window.COSMOS_RQ2 = { view: view, doOption: doOption, st: function () { return st; }, ui: UI, EQS: EQS, options: function (s) { return options(s || st.cur); }, planMove: planMove, txt: function (s) { s = s || st.cur; return G.txt(s.L, "top") + " = " + G.txt(s.R, "top"); }, solved: solved };
+  window.COSMOS_RQ2 = { view: view, doOption: doOption, redraw: function () { st.cur = normSt(st.cur); draw(); },   // redraw is for the test scripts
+    st: function () { return st; }, ui: UI, EQS: EQS, options: function (s) { return options(s || st.cur); }, planMove: planMove, txt: function (s) { s = s || st.cur; return G.txt(s.L, "top") + " = " + G.txt(s.R, "top"); }, solved: solved };
 })();

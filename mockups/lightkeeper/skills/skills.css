@@ -720,3 +720,7 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 .rq2 .rqbar .rqnext{margin-left:20px}   /* Start again and Next sit just after Undo and Redo, so they stay put when the board narrows */
 .rq2 .rqform .ob{margin-right:-.3em}.rq2 .rqform .cb{margin-left:-.3em}.rq2 .rq2work .ob{margin-right:-.2em}.rq2 .rq2work .cb{margin-left:-.2em}   /* brackets hug what they hold, "(2 × a × s)"; keeps question 8's formula beside the buttons at 1180 wide */
 .rq2 .rq2stage,.rq2 .rq2stage *{user-select:none;-webkit-user-select:none}   /* nothing on the board highlights like selected text when a drag starts beside a piece */
+/* Simplify (John, 31 Dec) sits with Undo and Redo; on the side-by-side laptop layout and on phones Start again shows just its icon (its name on hover) so the row fits */
+.rq2 .rqbar .btn.rqsimp{width:auto;padding:0 18px}
+@media (min-width:761px) and (max-width:1240px) and (max-height:1000px){.rq2 .rqagain span{display:none}.rq2 .rqagain svg{margin:0!important}.rq2 .rqagain{width:48px;padding:0}}
+@media (max-width:760px){.rq2 .rqbar .btn.rqsimp{padding:0 10px;font-size:16px}.rq2 .rqtools{gap:6px}.rq2 .rqbar .rqnext{margin-left:8px;gap:6px}.rq2 .rq2nx{min-width:0;width:auto;padding:0 10px}.rq2 .rqbar .btn.rqsimp{padding:0 8px}}
