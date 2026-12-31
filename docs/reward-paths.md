@@ -103,16 +103,15 @@ The most famous space photos mixed with the newest (John, 22 Dec), none repeated
 | --- | --- | --- |
 | 1 | The Blue Marble: the whole Earth (Apollo 17, 1972) | NASA |
 | 2 | Earthrise: Earth from the Moon (Apollo 8, 1968) | NASA |
-| 3 | Earthset: Earth setting behind the Moon, taken by the Artemis II crew (6 Apr 2026; NASA doesn't name which astronaut) | NASA (art002e021278) |
+| 3 | The Day the Earth Smiled: Saturn backlit by the Sun, Cassini, 19 Jul 2013 (replaced Earthset 31 Dec: John said Earthrise is the better of the two, and Earthrise is already card 2; Saturn is our pick) | NASA/JPL-Caltech/SSI (PIA17172) |
 | 4 | Pluto's heart (New Horizons, 2015) | NASA |
-| 5 | Pillars of Creation (Hubble, 1995) | NASA/ESA |
+| 5 | Pillars of Creation (Webb, released 19 Oct 2022; replaced Hubble 1995 on 31 Dec, John) | NASA, ESA, CSA, STScI (weic2216a) |
 | 6 | The heart of the Milky Way: 300 million stars in one mosaic (Roman Space Telescope, released 7 Dec 2026, [NASA](https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/)) | NASA, STScI, Caltech/IPAC |
 | 7 | M87*, the first photo of a black hole (Event Horizon Telescope, 2019) | EHT, CC BY 4.0 (to check) |
 | 8 | Webb's First Deep Field (2022) | NASA/ESA/CSA, CC BY 4.0 |
 
 - **Webb's First Deep Field** is photo 8 and also the look of the final view after every star reaches Main-sequence. Ours: keep both, since one is the photo and the other the real view; ChatGPT can say if it feels repeated.
 - The Pale Blue Dot is not a space image: it is the launch moment's quote card, with the picture, Sagan's voice and the words (John, 22 and 25 Dec).
-- The Artemis II rocketry card uses a launch or crew photo, so it doesn't repeat Earthset.
 - Spares: the Hubble Deep Field (1995) and Rubin Observatory's first look at the Trifid and Lagoon nebulae (2025).
 - Each photo's own credit line is checked when it's added, because NASA marks a few images as owned by others.
 
