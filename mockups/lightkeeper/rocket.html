@@ -290,7 +290,7 @@ function drawScene(){if(HOME){const sc=$("#scene");sc.setAttribute("viewBox","-1
  for(let i=0;i<70;i++){const x=rnd()*1344,y=rnd()*420,r=rnd()<.12?1.6:0.9;st+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" fill="var(--sc-star)" opacity="${(0.25+0.6*(1-y/420)*rnd()).toFixed(2)}"/>`}
  /* the tower is an open steel lattice, so the sky shows through it (John, 29 Dec) */
  /* the launch tower beside the rocket, matched to John's pad photo (31 Dec): an open steel lattice a little wider than the rocket, its top about level with the nose,
-    lit from the pad below so the steel shows grey against the sky; a solid lower section; the catching arms just below the nose, reaching past the far side of the ship;
+    lit from the pad below so the steel shows grey against the sky; a solid lower section; one catching arm just below the nose, behind the ship;
     the short quick-disconnect arm at the join of ship and booster */
  const tx=704,tw=50,TT=T[1]+6,ST="var(--sc-steel-mid)",HI="var(--sc-steel-hi)",LO="var(--sc-steel-lo)";
  let lat=`<rect x="${tx}" y="${TT}" width="${tw}" height="${G-TT}" fill="url(#twg)" opacity=".18"/>`;
@@ -300,8 +300,8 @@ function drawScene(){if(HOME){const sc=$("#scene");sc.setAttribute("viewBox","-1
  lat+=`<rect x="${tx-2}" y="${TT-10}" width="${tw+4}" height="12" fill="${ST}"/><path d="M${tx-2} ${TT-9.5}H${tx+tw+2}" stroke="${HI}" stroke-width="1"/><rect x="${tx+tw/2-1}" y="${TT-48}" width="2" height="38" fill="${ST}"/>`;
  const truss=(x0,x1,y,h,c)=>{let d=`M${x0} ${y}H${x1}M${x0} ${y+h}H${x1}`;for(let x=x1;x>x0;x-=h)d+=`M${x} ${y}L${Math.max(x0,x-h)} ${y+h}M${x} ${y}V${y+h}`;return `<path d="${d}" stroke="${c}" stroke-width="2.2" fill="none"/>`};
  /* the far arm, darker, then the near one; both end in a triangular tip past the ship's far side, held on the carriage */
- lat+=truss(614,tx,130,20,LO)+`<path d="M614 130L600 140L614 150Z" fill="${LO}"/>`;
- lat+=truss(618,tx,140,20,ST)+`<path d="M618 140L602 150L618 160ZM618 160L606 176H618Z" fill="${ST}"/><path d="M618 140H${tx}" stroke="${HI}" stroke-width="1.2"/>`;
+ /* one catching arm, dark and quiet, behind the ship and ending behind its hull (John, 31 Dec, on the ground view: an arm in front was "really distracting") */
+ lat+=truss(664,tx,140,20,LO);
  lat+=`<rect x="${tx-8}" y="124" width="12" height="56" fill="${ST}"/><path d="M${tx-7.5} 124V180" stroke="${HI}" stroke-width="1"/>`;
  lat+=truss(688,tx,322,8,ST)+`<rect x="684" y="320" width="6" height="12" fill="${ST}"/>`;
  [[tx+9,170],[tx+38,250],[tx+12,350],[tx+40,450],[tx+10,520],[tx+30,600]].forEach(([x,y])=>lat+=`<circle cx="${x}" cy="${y}" r="2.2" fill="var(--sc-lamp)"/><circle cx="${x}" cy="${y}" r="9" fill="url(#lampg)"/>`);
