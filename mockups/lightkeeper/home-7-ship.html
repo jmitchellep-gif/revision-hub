@@ -61,8 +61,9 @@ body{background:#07060a}
 .st7 b{font:800 22px/1 var(--font-head)}.st7 b small{font-size:13px;color:var(--mut)}
 .st7 span{font-size:12px;font-weight:700;white-space:nowrap}.st7 i{font-style:normal;font-size:11px;color:var(--mut);white-space:nowrap}
 .sep{width:1px;align-self:stretch;background:var(--edge)}
-.cf{display:flex;flex-direction:column;gap:3px;min-width:230px;flex:1;font-size:12px}
-.cf a{display:grid;grid-template-columns:auto 10px auto minmax(40px,1fr) auto;gap:6px;align-items:center;color:inherit;text-decoration:none;white-space:nowrap}
+.cf{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1;font-size:12px}
+.cf a{display:grid;grid-template-columns:auto 10px auto minmax(18px,1fr) auto;gap:6px;align-items:center;color:inherit;text-decoration:none;white-space:nowrap}
+.cf{container-type:inline-size}@container (max-width:340px){.cf a{gap:4px}.cf .cbar{display:none}}
 .cf .lab{font:800 10px var(--font-head);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .cf .dot{width:9px;height:9px;border-radius:50%}.cf .cbar{width:auto!important;height:8px}.cf .n{color:var(--mut)}
 .dials{display:grid;grid-template-columns:repeat(4,auto);gap:4px 4px;align-items:end}
@@ -271,7 +272,7 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 .p3 .n3 i{position:absolute;left:9%;right:9%;bottom:14%;height:9%;min-height:3px;border-radius:2px;background:var(--dk-bar-off);overflow:hidden}.p3 .n3 i b{display:block;height:100%;background:var(--dk-bar)}
 .p3:hover .n3,.p3:focus-visible .n3{box-shadow:0 0 0 2px rgba(245,179,1,.85),0 0 18px rgba(245,179,1,.45)}.p3:focus-visible{outline:0}
 .bk3{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:2px}.bk3 img{width:100%;height:100%;display:block}.bk3:hover,.bk3:focus-visible{outline:2px solid rgba(245,179,1,.85);outline-offset:1px}
-.q3{position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:0 0;background:center/cover no-repeat;pointer-events:none}
+.q3{position:absolute;left:0;top:0;transform-origin:0 0;background:center/cover no-repeat;pointer-events:none}.q3.pic{background-size:100% 100%}
 .q3.pic{box-shadow:inset 0 0 8px var(--dk-bg);filter:brightness(.9)}.q3.card{box-shadow:inset 0 0 0 5px var(--dk-gold),0 2px 5px var(--dk-bg)}
 .pk3{width:min(640px,calc(100vw - 24px));height:auto;max-height:min(680px,calc(100vh - 24px))}
 .pk3 .hkp-b{display:block;overflow:auto;padding:4px 22px 6px}
@@ -297,7 +298,7 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 #dsay{position:absolute;z-index:5;transform:translate(-50%,-50%);max-width:min(340px,80vw);text-align:center;padding:10px 16px;border-radius:10px;background:var(--dk-hud);border:1px solid var(--edge2);color:var(--ink);font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s}
 #dsay.on{opacity:1}
 .r3.phone #wall7,.r3.phone #shelf7,.r3.tall #shelf7{display:block;position:relative;border:0;border-radius:0;background:none;box-shadow:none;padding:0;min-height:0;height:auto;overflow:visible}
-.r3 #shelf7:hover{box-shadow:none}
+.r3 #shelf7:hover{box-shadow:none}.r3.phone #shelf7 .st3>img:first-child{border-radius:13px}
 .r3.phone #pfloor .dp3{position:absolute;border:0;background:none;padding:0;cursor:pointer;color:#fff;transform-origin:50% 100%}
 .r3.phone #pfloor .dp3 img{width:100%;height:100%;display:block;pointer-events:none}
 </style></head><body class="dk">
@@ -372,9 +373,9 @@ const pics3=()=>[...PICS0,...cardsEarned().map(c=>[c.id,c.name,portrait(c.img),c
 const PKEY="lk-frame-"+(new URLSearchParams(location.search).get("as")||"me");
 const picNow=()=>{const all=pics3();let id=(location.search.match(/[?&]pic=([\w-]+)/)||[])[1];try{id=id||localStorage.getItem(PKEY)}catch(e){}return all.find(p=>p[0]===id)||all[0]};
 /* an image laid on four corners (top left, top right, bottom right, bottom left) with a CSS matrix3d */
-function quad3(src,Q,cls){const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=Q,dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/den,h=(dx1*sy-sx*dy1)/den;
- const a=x1-x0+g*x1,b=x3-x0+h*x3,d=y1-y0+g*y1,e=y3-y0+h*y3,m=[a/100,d/100,0,g/100,b/100,e/100,0,h/100,0,0,1,0,x0,y0,0,1];
- return `<i class="q3 ${cls||""}" style="transform:matrix3d(${m.map(v=>+v.toFixed(7)).join(",")});background-image:url('${src}')"></i>`}
+function quad3(src,Q,cls){const w=Math.hypot(Q[1][0]-Q[0][0],Q[1][1]-Q[0][1]),h=Math.hypot(Q[3][0]-Q[0][0],Q[3][1]-Q[0][1]);
+ /* a box the shape of the place it goes (not a square), so a portrait picture or a card keeps its proportions */
+ return `<i class="q3 ${cls||""}" style="width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;transform:${hom3(Q,w,h)};background-image:url('${src}')"></i>`}
 /* a box of w x h laid on four corners, for the plaque's words */
 function hom3(Q,w,h){const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=Q,dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/den,k=(dx1*sy-sx*dy1)/den;
  const a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;return `matrix3d(${[a/w,d/w,0,g/w,b/h,e/h,0,k/h,0,0,1,0,x0,y0,0,1].map(v=>+v.toFixed(7)).join(",")})`}
@@ -385,7 +386,7 @@ function plaque3(Q){const p=picNow(),t=plaqueName(p),w=Math.hypot(Q[1][0]-Q[0][0
  return `<div class="plq3" style="width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;transform:${hom3(Q,w,h)}"><span style="font-size:${fs.toFixed(2)}px;letter-spacing:${sp}em">${esc(t)}</span></div>`}
 /* the eight books in a row, found or not (John, 31 Dec): pointing pulls the spine out 1.5 times with its name and author beside it, over the other books; a click opens it */
 function books3(R,B,dir,boxes){return BOOKS.map(([f,t,a],i)=>{const b=B.find(x=>x.f===f),q=(R.pieces||[]).find(x=>x.book===f),o=boxes(f);if(!o)return "";
- const at=`left:${o[0]}px;top:${o[1]}px;width:${o[2]-o[0]}px;height:${o[3]-o[1]}px`,got=b&&b.got,src=got&&q?R3D+dir+q.file:R3D+"spines-unlit/"+f+".webp";
+ const at=`left:${o[0]}px;top:${o[1]}px;width:${o[2]-o[0]}px;height:${o[3]-o[1]}px`,got=b&&b.got,src=got?"img/books/spines/"+f+".webp":R3D+"spines-unlit/"+f+".webp";
  return `<button class="bk4 ${i<3?"rt":"lf"}" data-go="book-open.html?b=${i}&amp;open=1" style="${at}" aria-label="${esc(t)}, ${esc(a)}${got?"":", not found yet"}"><img src="${src}" alt=""><span class="bn"><b>${BOOK_LINES[f]||esc(t)}</b>${esc(a)}</span></button>`}).join("")}
 const box3=Q=>{const xs=Q.map(p=>p[0]),ys=Q.map(p=>p[1]),a=Math.min(...xs),b=Math.min(...ys);return `left:${a}px;top:${b}px;width:${Math.max(...xs)-a}px;height:${Math.max(...ys)-b}px`};
 /* a tap area shaped like the thing in the picture (an angled album, a spine in perspective): clipped to its outline, with the highlight drawn on that outline (John, 31 Dec) */
