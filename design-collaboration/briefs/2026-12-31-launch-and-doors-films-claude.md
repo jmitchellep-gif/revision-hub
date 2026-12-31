@@ -224,6 +224,8 @@ Stages part roughly 65 to 70 km up. The orbit is about 275 km up: close to Earth
 
 ## Notes on screen
 
+*Changed 1 Jan:* the site now adds all words and graphics. Send clean footage, previs included. [What goes where](2027-01-01-launch-film-corrections-claude.md#words-and-graphics-the-site-adds-them).
+
 John: "we don't need to kind of overdo it. This shouldn't be boring. It should only be the interesting elements."
 
 **You design how they look and where they sit. The site adds the words,** so they stay sharp and readable on a phone. Please leave the words out of the finished video, leave quiet space for them, and send a list of when each appears and goes. In the previs, do put them in, so John can judge the pace. The seven suggested above are checked. Drop any that slow the film down.

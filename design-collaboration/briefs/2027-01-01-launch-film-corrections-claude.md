@@ -62,6 +62,26 @@ Everything is in [the flight-path folder](2026-12-31-launch-and-doors-films-clau
 
 **Speed time up or slow it down, but don't change the path.** At any moment, height, distance and lean should all come from the same row.
 
+## Words and graphics: the site adds them
+
+John, 1 Jan, wants us to add the graphics, "including the information boxes and so on". So please send **clean footage, in the previs as well as the finished film.** This replaces the guide's "Notes on screen", which asked you to design the notes and put them in the previs.
+
+| The site adds | You draw |
+| --- | --- |
+| The 3, 2, 1 countdown | The rocket, scenery, light, smoke and fire |
+| The clock, speed and height | The bar that divides the split screen |
+| Notes and information boxes | The dotted and solid paths, and the orbits |
+| Every label (booster, ship, planets, burn point) and the key | The small ship that travels along them |
+| Skip and pause | |
+
+- **No words, numbers, boxes, labels or keys in the picture.**
+- **Leave quiet space for ours:** a band along the bottom, and one clear area to a side in each shot. Keep the rocket, the catch and the Earth out of it. Tell us where the space is in each shot.
+- **You draw the paths because they have to follow your camera.** If you can, also send film 1A **without** the paths and marker, plus the paths as a separate see-through layer that lines up frame for frame. Then we can adjust them without a new render. If that costs much extra time, skip it.
+- **Send a timing file with each version** (CSV or JSON), with:
+  - when each shot starts and ends, and when each event happens: engines light, lift-off, tower cleared, stages part, turn starts, boostback starts and stops, landing burn, catch, orbit reached, escape burn, Jupiter, look back
+  - for at least every quarter of a second: film time, mission clock, and the speed and height of the booster and the ship, from the same tables that drive the animation. Leave a value blank where you have no real number for it. Don't invent one
+  - where things that need a label are on screen, as a fraction of the width and height
+
 ## John's corrections, shot by shot
 
 The film becomes about 90 seconds up to the look back.
@@ -72,7 +92,7 @@ The film becomes about 90 seconds up to the look back.
   - [The scene without the rocket or the page's buttons](../../mockups/lightkeeper/img/ground/laptop.webp) is 3195 x 1665, big enough to use as the background of the opening shot.
   - Its camera, in metres: 68 m above the water, 460 m from the rocket, perfectly level. The full picture is 67.8° wide. The horizon is 807 px from the top, the rocket stands at x = 1670 px, and 1 m at the rocket is 5.2 px.
 - **Frost.** John wants to see that the fuel is on board. The liquid oxygen is at about -183 °C and the liquid methane about -162 °C, so moisture from the air freezes onto the steel around the tanks. [Real fuelled Starships turn frosty white](https://www.space.com/spacex-first-orbital-starship-fueling-test-photos). The nose, the open ring between the stages and the engine ends have no tank behind them, so they stay bare steel. Thin white vapour drifts off. Ice shakes loose as the engines light.
-- **A countdown.** The rocket waits a few seconds: **3, 2, 1.** The site can add the numbers. Leave the picture still, with only the vapour moving, then light the engines just before zero.
+- **A countdown.** The rocket waits a few seconds: **3, 2, 1.** The site adds the numbers. Leave the picture still, with only the vapour moving, then light the engines just before zero.
 - **Lift-off at real speed.** It is slow at first: after 5 seconds it has climbed 58 m, and it clears the tower after about 8 to 9 seconds. It is still upright then.
 
 ### 2. The climb: about 10 s
