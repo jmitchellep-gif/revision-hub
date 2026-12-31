@@ -203,16 +203,18 @@
   story();
   (QUICK ? { then: function (f) { f(QUICK.css); } } : fetch('inside.css').then(function (r) { return r.text(); })).then(function (t) { css = t; if (!story() && /home-7\.html/.test(here())) history.replaceState(null, '', '#home'); var p = here(); from = (history.state || {}).from || 'map'; origin = (history.state || {}).origin || null; if (p[0] !== '~') hunt(dash); at = ''; show(p); });
 
-  /* ---- files kept on this computer (tools/quick/worker.js): a new version is used at once if nothing has been touched yet, otherwise the next time the website opens ---- */
+  /* ---- files kept on this computer (tools/quick/worker.js): a new version is used at once if nothing has been touched yet, otherwise at the next choice from the menu, when the page changes anyway ---- */
   if (QUICK && 'serviceWorker' in navigator) (function () {
-    var sw = navigator.serviceWorker, had = sw.controller, asked = false, stale = false, KEY = 'cosmos-switched';
+    var sw = navigator.serviceWorker, had = sw.controller, asked = false, stale = false, going = false, reg = null, KEY = 'cosmos-switched';
     function untouched() { return !(navigator.userActivation && navigator.userActivation.hasBeenActive); }
     function take(r) { if (!r.waiting || !had || !untouched() || Date.now() - (sessionStorage.getItem(KEY) || 0) < 15000) return; asked = true; r.waiting.postMessage('switch'); }
-    sw.addEventListener('controllerchange', function () { if (!had) return; if (asked && untouched()) { sessionStorage.setItem(KEY, Date.now()); location.reload(); } else stale = true; });
-    rail.addEventListener('click', function (e) { var a = e.target.closest('a[data-p]'); if (stale && a) { e.preventDefault(); e.stopImmediatePropagation(); location.hash = a.dataset.p; location.reload(); } }, true);      // another tab has moved on to a newer version
+    sw.addEventListener('controllerchange', function () { if (!had) return; if (going) return location.reload(); if (asked && untouched()) { sessionStorage.setItem(KEY, Date.now()); location.reload(); } else stale = true; });
+    rail.addEventListener('click', function (e) { var a = e.target.closest('a[data-p]'); if (!a || going || !stale && !(had && reg && reg.waiting)) return;      // stale: another tab has moved on to a newer version
+      e.preventDefault(); e.stopImmediatePropagation(); location.hash = a.dataset.p; if (stale) return location.reload();
+      going = true; reg.waiting.postMessage('switch'); setTimeout(function () { location.reload(); }, 4000); }, true);
     function begin() {
       sw.register(new URL('../../sw.js', location.href), { updateViaCache: 'none' }).then(function (r) {
-        take(r); r.addEventListener('updatefound', function () { var n = r.installing; n.addEventListener('statechange', function () { if (n.state === 'installed') take(r); }); });
+        reg = r; take(r); r.addEventListener('updatefound', function () { var n = r.installing; n.addEventListener('statechange', function () { if (n.state === 'installed') take(r); }); });
         var net = navigator.connection || {}; if (!net.saveData && !/2g|3g/.test(net.effectiveType || '')) sw.ready.then(function (r) { setTimeout(function () { r.active.postMessage('soon'); }, 1500); });
       }).catch(function () {});      // blocked here (a private window, or inside another website): everything works without it
     }

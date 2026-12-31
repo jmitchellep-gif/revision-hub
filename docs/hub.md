@@ -218,6 +218,8 @@ If you change or delete rows in `CosmosLog` by hand, run **forgetCopies** (in **
 It no longer asks for Drive access, because the labs now come from the website.
 
 ### After an update: tabs left open
+
+**The website's own files** (31 Dec): a browser opens its saved copy first and fetches a new version behind it. The new one is used at once if nothing has been touched, otherwise at the next choice from the menu (`mockups/frame/frame.js`). Before that change it waited for the next visit, so the first visit after update 14 recorded nothing. Recording was then seen working on the real Sheet.
 A tab opened before an update can go on running the old version without saying so (John, 29 Dec: version 12 looked broken until the old tabs were closed). Close every Cosmos tab before testing an update.
 
 Since version 13 (live 29 Dec), the student page and the teacher view notice it. Tabs opened on version 12 or earlier still don't. Not yet seen inside real Google: the first chance is the update after version 13.
