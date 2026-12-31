@@ -1,0 +1,34 @@
+{
+  "asset_git_blob_sha": {
+    "launch-site.glb": "0631a8d2f20996b48b18adf2dfd29144ab0296d2",
+    "starship-booster.glb": "a195513381063762980c7582cac56dcb30b432e6"
+  },
+  "engine_mesh_count": 33,
+  "grid_fin_mesh_count": 3,
+  "sampled_render_frames": 192,
+  "booster_hull_radius_m": 4.5,
+  "arm_nearest_projected_triangle_edge_radius_m": 4.501702135007501,
+  "minimum_hull_clearance_m": 0.0017021350075010488,
+  "final_engine_base_height_m": 72,
+  "stand_height_m": 11,
+  "grid_fin_center_final_height_m": 145.6,
+  "arm_max_height_m": 142.60000610351562,
+  "min_conservative_camera_edge_margin_fraction": 0.0444425287725741,
+  "monotonic_descent": true,
+  "notes": "Projected edge clearance uses actual original o.003 triangulation, before mirroring; symmetric pair has identical result. Conservative camera bound is a 20 \u00d7 80 \u00d7 20 m box, bigger than actual booster. The lower 13-to-3 engine subset is chosen by sorted radial nozzle positions.",
+  "video": {
+    "codec": "h264",
+    "width": 1920,
+    "height": 1080,
+    "fps": "24/1",
+    "pixel_format": "yuv420p",
+    "decoded_frames": 192,
+    "duration_seconds": 8.0,
+    "bytes": 2919845,
+    "sha256": "bc6e6a9d58b33e30f71e4b8a39ea9d1123b9885275b9de27f83f4297d04830e4",
+    "audio_tracks": 0,
+    "max_adjacent_frame_mean_abs_luma_delta_of_255": 2.572,
+    "faststart": true,
+    "native_1080p_render_seconds": 136.2
+  }
+}
