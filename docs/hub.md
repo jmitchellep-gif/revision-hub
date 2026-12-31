@@ -120,6 +120,33 @@ John, 26 Dec: the site may keep them, so that a reattempt can show the old answe
 
 Room: 1,914 written question parts. A student who answered every one of them once, at about 100 characters each, writes about 0.2 MB, so 150 students (a guess at a year group) about 35 MB, in at most 1.7 million cells of the 10 million a Google Sheet holds.
 
+## How much they work
+
+John, 31 Dec 2026: "we need a way to measure how much work they're doing on the site", with idle time deleted and time on paper kept apart; then "let's collect the data we need to make all of that and anything else possible" (comparing active students with others, streaks, goals, weak areas, a graph over time). **Recorded only: no page, student or teacher, shows any of it.** Goes live with update 14. A teacher looking at a real student's website adds nothing.
+
+**Already in `CosmosLog`, a dated row each:** quizzes, simulation quizzes, diagnostics, exam questions, papers and topic reviews (with each part's marks), lessons, long answers, confidence ratings, target grade. Star stages aren't stored: they can be worked out for any date by running those rows through `star-rules.js`. Core skills are K1 to K15 in the same rows.
+
+**Tab `Activities`,** a dated row for each activity with no row in `CosmosLog`: event ID, student, time, activity, how, topic, star, which one, score, max, opened from.
+
+| How | Which |
+| --- | --- |
+| finished | Flashcards (known, out of the cards seen), Blurt and Blurt in a lesson (points remembered), Mind map from memory (no topic offers it now), Practice and Improve |
+| opened | After 2 active minutes, once a visit: Simulation, Mind map, Topic notes, Flashcards, Practical, Core skill lesson, Mark scheme guide. Video: at the click, because it plays on YouTube and we can't see it |
+| started | Quiz, Mixed quiz, Diagnostic test, Lesson, Practice, Improve, Paper, Topic review. One with no result after it was left |
+
+"Opened from" is the last of Home, Plan, Map, Resources, Exams or My results the student was on. Home and Plan suggest work, so it hints at suggested or own choice; it doesn't prove it. A page adds a row with `COSMOS_HUB.did({what, how, topic, star, item, got, of})` (`live.js`), always behind `if (window.COSMOS_HUB && COSMOS_HUB.did)`.
+
+**Tab `Activity by day`,** one row a student a day (Malaysian dates): active minutes, the same by area, paper minutes, paper marks, videos, visits.
+
+- **Active time** is the gaps between one action and the next while the page is on screen. A gap over 5 minutes is taken off whole (John). Ours: if it ends with an answer to the open question it counts, up to 1.1 minutes a mark or 5 minutes, whichever is more; and gaps may be 10 minutes while a timed paper's clock runs. Two tabs never count the same minute twice.
+- **Paper time** is 1.1 minutes a mark (ours, from the real papers' 180 marks in 195 minutes) for questions marked as done on paper, less the time that question already had on screen.
+- Each visit sends its own totals so far and the largest is kept, so a repeat does no harm.
+- **Not seen:** a long think in a simulation's own quiz isn't credited, because those don't use `LKMark.markItem`.
+
+**Room in the Sheet** (worked out, not tried): Google allows 10 million cells. 100 students doing 25 recorded things a day, 4 days a week for 40 weeks, is about 5 million a year over the three tabs. Move old rows to another Sheet each summer.
+
+Made-up students (`@example.test`) are recorded too: leave them out of any analysis. Tests: `hub/test/work.test.js` and two in `hub.test.js`.
+
 ## Feedback
 
 One small box for the whole website (John, 23 Dec: "general feedback or feedback specific to whatever they're looking at the time. So if they are on a question, then we should link it to that question"). On the student pages now, as a mock-up.

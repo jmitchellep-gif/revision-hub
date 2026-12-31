@@ -238,7 +238,7 @@
   /** refused = what the Sheet turned down (say, a new kind of result it doesn't know yet). Kept, shown as not saved, and tried again at the next sign-in. Feedback and the planner aren't counted: they aren't results. */
   function status() {
     if (window !== top_) try { return top_.COSMOS_HUB.status(); } catch (e) {}      // only the outer page hears from the Sheet, so it alone knows of a problem
-    var n = list('queue').length; return { waiting: n, problem: n ? problem : '', refused: list('refused').filter(function (e) { return e.type !== 'feedback' && e.type !== 'kept'; }).length, readOnly: !!(meta() || { student: {} }).student.readOnly };
+    var n = list('queue').filter(function (e) { return !quiet(e); }).length; return { waiting: n, problem: n ? problem : '', refused: list('refused').filter(function (e) { return e.type !== 'feedback' && e.type !== 'kept' && !quiet(e); }).length, readOnly: !!(meta() || { student: {} }).student.readOnly };
   }
   function show() { var s = status(); watchers.forEach(function (f) { f(s); }); }
 
@@ -285,6 +285,106 @@
   function facts() { return raw.json('hub:lk-story', {}); }
   function note(name) { var f = facts(), p = {}; if (!(meta() || {}).keeps || f[name] || !/^[a-z]{1,15}$/.test(name)) return; f[name] = p['story' + name] = Date.now() + (meta().skew || 0); raw.set('hub:lk-story', JSON.stringify(f)); keepPlan(p); }
 
+  /* ---- how much work (John, 31 Dec: "we would just delete any idle time"): totals for the day, never a list of what was clicked. Nothing on the website shows them. docs/hub.md, "How much they work" ----
+     Active time is the gaps between one action and the next while the page is on screen. A gap over 5 minutes is taken off whole (John), unless it ends with an answer to the question that was open: then it counts, up to that question's time.
+     While a timed paper's clock is running a gap may be 10 minutes. Time on paper is apart from it: the marks answered on paper, at the real papers' pace, less what the same question has already had on screen. The outer page alone keeps count. */
+  var IDLE = 300, CLOCK = 600, MARK = 66, NAMES = ['forces', 'electricity', 'waves', 'energy', 'matter', 'magnetism', 'radioactivity', 'astrophysics'], STAY = 120, U = null, usedAt = 0, putAt = 0, poked = 0, mouse = '';      // seconds; MARK: 180 marks in 195 minutes over Papers 1P and 2P
+  function quiet(e) { return e.type === 'use' || e.type === 'did'; }      // sent in its own time, and never shown as waiting to be saved
+  function counts() { var m = meta(); return !!m && !!m.student.use && !m.student.readOnly; }
+  function area() {
+    var p = location.pathname, h = location.hash;
+    if (/\/sims\//.test(p)) return 'sims';
+    if (/\/questions\//.test(p) || /#(run|diagnostic)|\/check$/.test(h)) return 'quiz';
+    if (/\/(test|paper|long-answer)\.html|mark-schemes/.test(p) || /\/exam|#(go|paper|review)/.test(h)) return 'exam';
+    return /\/(skills|topic)\//.test(p) || /^#(notes|cards|practicals|star)/.test(h) ? 'learn' : 'rest';
+  }
+  /** The activity open on this page, if it is one that saves nothing by itself. */
+  function doing() {
+    var p = location.pathname, h = location.hash, m = /\/sims\/([a-z]+)-lab/.exec(p), x;
+    if (m) { x = ''; try { x = app.sim.id; } catch (e) { x = (/sim=(\w+)/.exec(h) || [])[1] || ''; } return x && { what: 'Simulation', topic: x === 'orbit' ? 8 : NAMES.indexOf(m[1]) + 1, star: (/sim=(\w+)/.exec(h) || [])[1] === x && (/from=(S\d+)/.exec(h) || [])[1] || '', item: x }; }
+    if (m = /^#(notes|cards)\/(\d)(\/all)?/.exec(h)) return { what: m[1] === 'cards' ? 'Flashcards' : m[3] ? 'Topic notes' : 'Mind map', topic: +m[2] };
+    if ((m = /^#practicals\/([\w-]+)/.exec(h)) && window.COSMOS_PRACTICALS) { x = COSMOS_PRACTICALS.list.filter(function (y) { return y.id === m[1]; })[0]; return x && { what: 'Practical', topic: x.t, star: (COSMOS_PRACTICALS.pages[x.id] || {}).star, item: x.id }; }
+    if (/\/skills\//.test(p) && (m = /K\d+/.exec(h))) return { what: 'Core skill lesson', topic: 9, star: m[0] };
+    return /mark-schemes/.test(p) ? { what: 'Mark scheme guide', topic: 0 } : null;
+  }
+  /** The page this is, if it is one that activities are opened from. */
+  function door() {
+    var p = location.pathname, h = location.hash, m = /^#(plan|map|galaxy|resources|exams|results)\b/.exec(h);
+    if (m) return { plan: 'Plan', map: 'Map', galaxy: 'Map', resources: 'Resources', exams: 'Exams', results: 'My results' }[m[1]];
+    return /\/(map|chart)\.html/.test(p) ? 'Map' : /\/planner\.html/.test(p) ? 'Plan' : /\/home-[\w-]+\.html/.test(p) || /\/(frame\/|dashboard\.html|fast\.html|source\.html)/.test(p) && /^(#home)?$/.test(h) ? 'Home' : '';
+  }
+  /** One dated row for an activity: {what, how: 'finished', 'opened' or 'started', topic: 1 to 8, 9 for core skills, star, item, got, of}. Quizzes, exam questions, papers and lessons have rows of their own once finished (notice, above), so they come here only when started. */
+  function did(o) {
+    if (!o.topic && o.star) o.topic = /^K/.test(o.star) ? 9 : NAMES.indexOf((slugOf(o.star) || '').replace(/^rad$/, 'radioactivity')) + 1;      // worked out on the page itself, which has the list of stars
+    if (window !== top_) { try { top_.COSMOS_HUB.did(o); } catch (e) {} return; }
+    if (!counts()) return; useDay(Date.now());
+    put({ id: uid(), t: Date.now() + (meta().skew || 0), type: 'did', what: o.what, how: o.how, topic: o.topic || 0, star: o.star || '', item: String(o.item || ''), got: o.of > 0 ? o.got : undefined, of: o.of > 0 ? o.of : undefined, from: U.from || '' });
+    keepUse(false);
+  }
+  /** Is a paper's clock running on this page (topic/topic-views.js)? */
+  function clock() { try { var r = window.COSMOS_TEST_RV && COSMOS_TEST_RV(); return !!(r && r.started && !r.submitted && !r.paused && !r.off && !r.viewOnly); } catch (e) { return false; } }
+  function useDay(now) {
+    var m = meta(), day = dayName(now + (m.skew || 0)); U = U || raw.json('hub:use', null);
+    if (U && U.key === m.student.key && U.day === day) return;
+    U = { key: m.student.key, day: day, sit: uid(), place: U && U.key === m.student.key ? U.place : '', area: U && U.area || 'rest', last: U && U.key === m.student.key ? U.last : 0, from: U && U.from || '', now: null, stay: {}, pool: 0, wait: null, v: { sims: 0, learn: 0, quiz: 0, exam: 0, rest: 0, paper: 0, marks: 0, videos: 0 } }; putAt = 0;
+  }
+  /** Something was done on a page, at a place. gone: the page is going out of sight, so the time up to now counts and no more does until it is back. */
+  function acted(place, where, timed, gone, what, from) {
+    if (window !== top_ || !counts() || !gone && document.visibilityState === 'hidden') return;
+    var now = Date.now(); useDay(now);
+    if (U.last) {
+      var both = 0; try { both = Number(get0.call(LS, 'hub-active:' + U.key)) || 0; } catch (e) {}      // another tab of theirs: no minute counts twice
+      var gap = (now - Math.max(U.last, both <= now ? both : 0)) / 1000;
+      if (gap > 0 && gap <= (timed ? CLOCK : IDLE)) {
+        U.v[U.area] += gap; U.pool += gap;
+        var w = U.now, k = w && [w.what, w.topic, w.item].join('|');      // opened: once a visit, after 2 minutes of working in it
+        if (k && U.stay[k] !== true && (U.stay[k] = (U.stay[k] || 0) + gap) >= STAY) { U.stay[k] = true; did(Object.assign({ how: 'opened' }, w)); }
+      } else if (gap > 0) U.wait = { gap: gap, at: now, area: U.area };
+    }
+    if (gone) U.last = 0; else { if (place !== U.place) U.pool = 0; U.last = now; U.place = place; U.area = where; if (what !== undefined) U.now = what; if (from) U.from = from; }
+    try { set0.call(LS, 'hub-active:' + U.key, String(now)); } catch (e) {}
+    if (gone || now - putAt > 30000) keepUse(gone);
+  }
+  /** A question was answered, or marked by the student. marks: what it is out of. onPaper: they wrote it on paper. again: another go at one already done, so its marks aren't work to add up, but the time is. */
+  function answered(marks, onPaper, again) {
+    if (window !== top_) { try { top_.COSMOS_HUB.answered(marks, onPaper, again); } catch (e) {} return; }
+    if (!counts() || !(marks > 0)) return; useDay(Date.now());
+    var need = marks * MARK, w = U.wait;
+    if (onPaper) { if (!again) U.v.marks += marks; U.v.paper += Math.max(0, need - U.pool); }
+    else if (w && Date.now() - w.at < 120000) { w = { area: w.area, gap: Math.min(w.gap, Math.max(IDLE, need)) }; U.v[w.area] += w.gap; U.pool += w.gap; }
+    U.pool = Math.max(0, U.pool - need); U.wait = null; keepUse(false);
+  }
+  /** The day's totals so far wait in the queue, one entry for this visit, and go with whatever is saved next, or by themselves every 5 minutes. The Sheet keeps the largest, so sending twice does no harm. */
+  function keepUse(now) {
+    var v = {}; Object.keys(U.v).forEach(function (k) { v[k] = Math.round(U.v[k]); }); putAt = Date.now(); raw.set('hub:use', JSON.stringify(U));
+    list('queue').forEach(function (e) { if (e.type === 'use' && e.sit === U.sit) drop('queue', e.id); });
+    put({ id: uid(), t: Date.now() + (meta().skew || 0), type: 'use', day: U.day, sit: U.sit, v: v });
+    if (!problem && (Date.now() - usedAt > 300000 || now && Date.now() - usedAt > 30000)) { usedAt = 0; send(); }
+  }
+  function poke(e) {
+    var now = Date.now();
+    if (e && e.type === 'pointermove') { var at = e.screenX + ' ' + e.screenY, still = at === mouse; mouse = at; if (still) return; }      // a browser reports a move when only the page moved
+    if (e && e.type === 'timeupdate' && (e.target.loop || e.target.muted)) return;      // a video being watched, not one that decorates a page
+    var M = window.LKMark; if (M && M.markItem && !M.counted) { var mark = M.markItem; M.counted = true; M.markItem = function () { answered(1, false); return mark.apply(this, arguments); }; }
+    if (now - poked < 2000 && !(e && /^(pointerdown|hashchange)$/.test(e.type))) return; poked = now;
+    try { top_.COSMOS_HUB.acted(location.pathname + location.hash, area(), clock(), false, doing(), door()); begun(); } catch (x) {}
+  }
+  /** A timed paper or topic review whose clock has started, told once. One with no result after it was left. */
+  function begun() {
+    var r = window.COSMOS_TEST_RV && COSMOS_TEST_RV(); if (!r || !r.started || r.submitted || r.viewOnly || raw.get('hub:begun') === String(r.started)) return;
+    raw.set('hub:begun', String(r.started)); did({ what: r.kind === 'paper' ? 'Paper' : 'Topic review', how: 'started', topic: NAMES.indexOf((/\/topic\/([a-z]+)\.html/.exec(location.pathname) || [])[1]) + 1, item: r.id });
+  }
+  ['hashchange', 'pointerdown', 'pointermove', 'keydown', 'wheel', 'touchmove', 'input', 'timeupdate'].forEach(function (n) { window.addEventListener(n, poke, { capture: true, passive: true }); });
+  window.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="youtube.com/"],a[href*="youtu.be/"]'); if (!a) return; var t = 0, V = window.COSMOS_VIDEOS || {}; Object.keys(V).forEach(function (k) { if (V[k].some(function (v) { return v.url === a.getAttribute('href'); })) t = +k; }); try { top_.COSMOS_HUB.watched(t, (/[?&]v=([\w-]+)/.exec(a.href) || [])[1]); } catch (x) {} }, true);
+  function watched(topic, id) { if (window !== top_ || !counts()) return; useDay(Date.now()); U.v.videos++; did({ what: 'Video', how: 'opened', topic: topic, item: id }); }
+  if (window === top_) {
+    window.addEventListener('load', function () { poked = 0; poke(); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') acted('', '', clockAny(), true); else { poked = 0; acted(U ? U.place : '', U ? U.area : area(), false); } });
+    window.addEventListener('pagehide', function () { if (document.visibilityState !== 'hidden') acted('', '', clockAny(), true); });
+  }
+  /** The same question asked of the pages inside the menu. */
+  function clockAny() { if (clock()) return true; for (var i = 0; i < window.frames.length; i++) try { if (window.frames[i].COSMOS_HUB.clock()) return true; } catch (e) {} return false; }
+
   /** One save at a time: whatever is added meanwhile goes together in the next. Another tab's work is left to that tab unless it's been waiting a minute. */
   function send() {
     if (window !== top_) return;
@@ -293,12 +393,13 @@
     clearTimeout(timer); flying = null;
     if (!m) return;
     var all = list('queue'); if (settle && !all.some(function (e) { return e.tab === tab(); })) { settle = false; window.parent.postMessage({ cosmos: 1, type: 'settled', who: m.student.key }, m.origin); }
-    var due = all.filter(function (e) { return e.tab === tab() || now + (m.skew || 0) - e.t > 60000; }).slice(0, 50);
+    var due = all.filter(function (e) { return e.tab === tab() || now + (m.skew || 0) - e.t > 60000; }).filter(function (e) { return !quiet(e) || settle || now - usedAt > 300000; }).slice(0, 50);
     if (due.length) {
+      if (due.some(quiet)) usedAt = now;
       flying = now;
       window.parent.postMessage({ cosmos: 1, type: 'save', who: m.student.key, events: due.map(function (e) { var o = {}; for (var k in e) if (k !== 'tab' && e[k] !== undefined) o[k] = e[k]; return o; }) }, m.origin);
     }
-    if (all.length) timer = setTimeout(send, 41000);      // no answer by then: try again
+    if (due.length || all.some(function (e) { return !quiet(e); })) timer = setTimeout(send, 41000);      // no answer by then: try again
   }
   if (window === top_) {
     // the frame's name is how the next page knows it is in the hub, and a page's own `var name` would change it
@@ -314,7 +415,7 @@
         var q = {}; list('queue').forEach(function (x) { q[x.id] = x; });
         problem = ''; wait = 0; flying = null;
         (e.data.saved || []).forEach(function (id) { drop('queue', id); delete q[id]; });
-        (e.data.refused || []).forEach(function (id) { if (!q[id]) return; if (!keep('refused', q[id])) memNo.push(q[id]); drop('queue', id); });
+        (e.data.refused || []).forEach(function (id) { if (!q[id]) return; if (q[id].type !== 'use' && !keep('refused', q[id])) memNo.push(q[id]); drop('queue', id); });
         show(); send();
       } else if (e.data.type === 'failed') {
         problem = e.data.message || 'No connection'; flying = null;
@@ -326,7 +427,7 @@
     window.addEventListener('online', function () { problem = ''; send(); });
     window.addEventListener('load', send);
     window.addEventListener('beforeunload', function (e) {      // only when the browser had no room to keep it past this tab
-      if (mem.length || memNo.length || list('queue').some(function (x) { return get0.call(LS, pre('queue') + x.id) == null; })) e.preventDefault();
+      if (mem.concat(memNo).some(function (x) { return !quiet(x); }) || list('queue').some(function (x) { return !quiet(x) && get0.call(LS, pre('queue') + x.id) == null; })) e.preventDefault();
     });
   }
   window.addEventListener('storage', function (e) { if (!e.key || /^hub-(queue|refused):/.test(e.key)) show(); });
@@ -359,7 +460,7 @@
       lost: (Array.isArray(d.lost) ? d.lost : []).map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), why: txt(x.why), by: x.by === 'site' ? 'site' : 'student', fix: txt(x.fix), t: Number(x.t) || 0 }; }).filter(function (x) { return x.part; }),
       flags: Array.isArray(d.flags) ? d.flags.map(function (x) { return { part: txt(x.part), star: starNow(txt(x.star)), by: x.by === 'site' ? 'site' : 'student', t: Number(x.t) || 0, got: x.got == null ? null : Number(x.got), of: x.of == null ? null : Number(x.of), done: Number(x.done) || null, at: Number(x.at) || 0 }; }).filter(function (x) { return x.part; }) : null,
       added: (Array.isArray(d.added) ? d.added : []).map(function (x) { return { id: txt(x.id), name: txt(x.name), paper: txt(x.paper), topic: Number(x.topic) || 0, day: txt(x.day), got: Number(x.got), of: Number(x.of), by: x.by === 'school' ? 'school' : 'self', full: x.full === true, gone: x.gone === true, at: Number(x.at) || 0 }; }).filter(function (x) { return x.id && /^\d{4}-\d{2}-\d{2}$/.test(x.day) && x.of > 0; }),
-      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, box: Number(s.box) || undefined, long: s.long === true || undefined, answers: s.answers === true || undefined, added: s.added === true || undefined, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false, examYear: s.examYear === undefined ? undefined : examYear(s.examYear) } };      // undefined: a script too old to keep it, so the student isn't asked each time
+      student: { key: txt(s.key), name: txt(s.name), cls: txt(s.cls), route: s.route === '4SD0' ? '4SD0' : '4PH1', exam: Number(s.exam) || null, readOnly: s.readOnly === true, box: Number(s.box) || undefined, long: s.long === true || undefined, use: s.use === true || undefined, answers: s.answers === true || undefined, added: s.added === true || undefined, target: Number(s.target) || null, extra: s.extra === true, extraPct: extraPct(s.extraPct), story: s.story !== false, examYear: s.examYear === undefined ? undefined : examYear(s.examYear) } };      // undefined: a script too old to keep it, so the student isn't asked each time
   }
 
   function begin(d, origin) {
@@ -567,7 +668,7 @@
     return { WHO: who, ORDER: [], build: function () { return null; } };
   } });
 
-  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, answers: answers, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, canAdd: canAdd, canStory: canStory, storyOn: storyOn, setStory: setStory, facts: facts, note: note, json: function (k, d) { return raw.json('hub:' + k, d); }, top: window === top_, home: FRAME, warm: warm, readOnly: !!(meta() && meta().student.readOnly), status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
+  window.COSMOS_HUB = H = { begin: begin, boot: boot, read: read, answers: answers, answered: answered, did: did, acted: acted, watched: watched, clock: clock, slugOf: slugOf, keepPlan: keepPlan, setsAside: setsAside, canAdd: canAdd, canStory: canStory, storyOn: storyOn, setStory: setStory, facts: facts, note: note, json: function (k, d) { return raw.json('hub:' + k, d); }, top: window === top_, home: FRAME, warm: warm, readOnly: !!(meta() && meta().student.readOnly), status: status, watch: function (f) { watchers.push(f); f(status()); }, root: ROOT, site: HERE };
   if (STORY.test(location.pathname)) document.write((window.LK_STARS_ALL ? '' : '<script src="' + HERE + 'stars.js"><\/script>') + '<script src="' + HERE + 'skill-stars.js"><\/script><script src="' + HERE + 'rocket-parts.js"><\/script>');
   if (!JOINED) document.write('<script src="' + HERE + 'star-rules.js"><\/script><script>COSMOS_HUB.boot()<\/script>');
 })();

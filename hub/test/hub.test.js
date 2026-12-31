@@ -529,6 +529,26 @@ test('long-answer practice: kept and given back, shown to the teacher as practic
   const after = page(who); assert.equal(bare(after), bare(before)); assert.equal(after.latest.filter(x => x.kind === 'Long answer practice' && x.n === g.COSMOS_CORE.find(k => k.id === 'K12').n).length, 2); assert.ok(after.last >= now - 1000 && !after.quiet);
   assert.equal(at([R(0, 6, 6, { star: 'K12', kind: 'Long answer', auto: false })], .1).stage, 0); assert.equal(at([R(0, 6, 10), R(1, 0, 6, { kind: 'Long answer' })], 1.1).stage, 2);
 });
+test('how much they work: one row a student a day, the largest of what each visit sent, never read back or shown', () => {
+  const T = 'teacher@example.test', who = 'ravi.test@example.test', now = Date.now(), day = n => new Date(now + 8 * 3600000 - n * D).toISOString().slice(0, 10), rows = () => F.sheet('Activity by day').rows.slice(1).filter(r => r[0] === who).map(r => J(r));
+  F.as(T); assert.equal(g.api_start(who).student.use, true); const before = JSON.stringify(Object.assign(J(g.api_start(who)), { now: 0 })), was = page(who), log = F.sheet('CosmosLog').rows.length;
+  const use = (d, sit, v) => ({ id: id(), t: now, type: 'use', day: d, sit, v: Object.assign({ sims: 0, learn: 0, quiz: 0, exam: 0, rest: 0, paper: 0, marks: 0, videos: 0 }, v) });
+  const one = [use(day(0), 'visit-1', { exam: 600, rest: 30 }), use(day(0), 'visit-1', { exam: 900, rest: 60, paper: 330, marks: 5 })]; assert.deepEqual(J(save(one, who).saved), one.map(e => e.id)); save(one.slice(0, 1), who);      // late, and smaller
+  save([use(day(0), 'visit-2', { sims: 120, videos: 1 }), use(day(1), 'visit-1', { quiz: 240 })], who);
+  assert.deepEqual(rows().map(r => r.slice(1, 12)), [[day(0), 18, 2, 0, 0, 15, 1, 5.5, 5, 1, 2], [day(1), 4, 0, 0, 4, 0, 0, 0, 0, 0, 1]]);
+  const bad = [use('31/12/2026', 'visit-1', {}), use(day(90), 'visit-1', {}), use(day(0), '=1+1', {}), use(day(0), 'visit-1', { exam: -5 }), use(day(0), 'visit-1', { exam: 1e9 }), use(day(0), 'visit-1', { marks: 'x' })]; assert.equal(save(bad, who).refused.length, bad.length); assert.equal(rows().length, 2);
+  assert.equal(JSON.stringify(Object.assign(J(g.api_start(who)), { now: 0 })), before); assert.equal(JSON.stringify(page(who).cols), JSON.stringify(was.cols)); assert.equal(page(who).last, was.last); assert.equal(F.sheet('CosmosLog').rows.length, log);
+  F.sheet('Students').rows.push(['real@school.test', 'Real', '11A', 'Physics', 'Y']); g.forgetCopies(); assert.throws(() => save([use(day(0), 'visit-9', { exam: 60 })], 'real@school.test'), /nothing is saved/); assert.ok(!F.sheet('Activity by day').rows.some(r => r[0] === 'real@school.test')); F.sheet('Students').rows.pop(); g.forgetCopies();
+});
+test('activities with no result of their own: a dated row each, once, and nothing else changes', () => {
+  const T = 'teacher@example.test', who = 'ravi.test@example.test', now = Date.now(); F.as(T); const before = JSON.stringify(Object.assign(J(g.api_start(who)), { now: 0 })), log = F.sheet('CosmosLog').rows.length;
+  const did = o => Object.assign({ id: id(), t: now, type: 'did', what: 'Flashcards', how: 'finished', topic: 1, star: '', item: '', from: 'Resources' }, o);
+  const l = [did({ got: 7, of: 9 }), did({ what: 'Simulation', how: 'opened', topic: 7, star: 'S55', item: 'decay', from: 'Home' }), did({ what: 'Quiz', how: 'started', topic: 9, star: 'K3', from: '' })];
+  assert.deepEqual(J(save(l, who).saved), l.map(e => e.id)); assert.deepEqual(J(save(l, who).saved), l.map(e => e.id));      // sent twice, written once
+  const rows = F.sheet('Activities').rows; assert.equal(rows.length, 4); assert.deepEqual(J(rows.slice(1).map(r => r.slice(3))), [['Flashcards', 'finished', 'Forces', '', '', 7, 9, 'Resources'], ['Simulation', 'opened', 'Radioactivity', 'S55', 'decay', '', '', 'Home'], ['Quiz', 'started', 'Core skills', 'K3', '', '', '', '']]); assert.equal(+rows[1][2], now);
+  const bad = [did({ what: '=1+1' }), did({ how: 'clicked' }), did({ topic: 12 }), did({ star: '<b>' }), did({ got: 9, of: 7 }), did({ id: 'x' })]; assert.equal(save(bad, who).refused.length, bad.length); assert.equal(rows.length, 4);
+  assert.equal(JSON.stringify(Object.assign(J(g.api_start(who)), { now: 0 })), before); assert.equal(F.sheet('CosmosLog').rows.length, log);
+});
 test('written answers: kept in a tab of their own, only the student gets them back, never in the teacher view', () => {
   F.as(A); const key = g.key_(A), t0 = Date.now() - 50000, id = n => 'answer-000' + n, ev = (n, t, sit, list) => ({ id: id(n), t, type: 'answers', sit, list }), P = 'IG-PH-1P-2001-Q', log = (F.sheet('CosmosLog') || { rows: [] }).rows.length;
   let r = g.api_save([ev(1, t0, 'pp-mabcde1', [[P + '1', '=SUM(A1) first'], [P + '2b', 'two\nlines "quoted"']]), ev(2, t0 + 1000, '', [[P + '1', 'second']]), ev(3, t0 + 2000, 'pp-mabcde2', [[P + '1', 'x'.repeat(2000)]])], null, key); assert.equal(r.saved.length, 3); assert.equal(F.sheet('CosmosLog').rows.length, log);

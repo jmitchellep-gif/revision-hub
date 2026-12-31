@@ -478,6 +478,8 @@ function ansPoint(p){ if (!p.ans) return -1; if (p.ans.pt != null) return p.ans.
 /* John, 26 Dec: a wrong final answer earns the working marks only, with no way to claim the answer mark, typed or
    not (so "Did you answer on paper?" can't get round it). Where the scheme allows an error carried forward (ans.ecf),
    the student reads the scheme and says whether it applies: "I carried an earlier answer forward". */
+// for the record of how much work is done, not marks (live.js, 31 Dec): an answer given, or one marked that was written on paper
+function worked(marks, pen, again){ if (window.COSMOS_HUB && COSMOS_HUB.answered) COSMOS_HUB.answered(marks, !!pen, !!again); }
 function finTyped(st){ return !!String(st.fin || "").trim() && parseNum(st.fin) != null; }
 function ansLocked(p, st){ var i = ansPoint(p); return i >= 0 && !st.auto && !(st.claim && p.ans.ecf && finTyped(st)) && !st.ticks[i] && !finalRight(p, st.fin, true); }
 // nothing typed at all: ticks are fine if it was answered on paper, so Done asks once (same review)
@@ -1031,7 +1033,7 @@ function partClick(e, s, pid){
   var saveExam = again ? function(){} : window.COSMOS_SAVE_EXAM, keepAnswer = again ? function(){} : keepAnswer0, partWhy = again ? function(){} : partWhy1;
   if ((t = e.target.closest("[data-pick]"))){ st.pick = t.dataset.pick; renderPart(s, pid); return; }
   if (e.target.closest("[data-commit]")){
-    var ta = $("[data-ans]"); if (ta) st.ans = ta.value; var fi = $("[data-fin]"); if (fi) st.fin = fi.value; st.committed = true; keepAnswer(p, st.ans, "");
+    var ta = $("[data-ans]"); if (ta) st.ans = ta.value; var fi = $("[data-fin]"); if (fi) st.fin = fi.value; st.committed = true; keepAnswer(p, st.ans, ""); if (p.opts.length || p.join || !nothingTyped(p, st) && !(onPaper(p) && !soloTools(p))) worked(p.marks, false, again);
     if (p.ans && finalRight(p, st.fin)){
       st.auto = st.done = true; p.ms.forEach(function(m, i){ if (isPoint(p, i)) st.ticks[i] = true; });
       saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: p.marks, of: p.marks, date: today(), auto: true, ans: ansOf(p, null, st.fin)});
@@ -1047,8 +1049,8 @@ function partClick(e, s, pid){
   if ((t = e.target.closest("[data-tick]"))){ if (+t.dataset.tick === ansPoint(p) && ansLocked(p, st)) return; st.ticks[t.dataset.tick] = !st.ticks[t.dataset.tick]; st.sure = false; renderPart(s, pid); return; }
   if (e.target.closest("[data-recheck]")){ st.sure = false; renderPart(s, pid); return; }
   if ((t = e.target.closest("[data-done]")) && !t.hasAttribute("data-sure") && nothingTyped(p, st) && marksFor(p, st.ticks) > 0){ st.sure = true; renderPart(s, pid); return; }
-  if (e.target.closest("[data-done]")){
-    st.done = true; var got = marksFor(p, st.ticks);
+  if ((t = e.target.closest("[data-done]"))){
+    st.done = true; var got = marksFor(p, st.ticks), pen = t.hasAttribute("data-sure") || onPaper(p) && !soloTools(p); if (pen || !nothingTyped(p, st)) worked(p.marks, pen, again);
     saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: got, of: p.marks, date: today(), auto: false, ans: ansOf(p, st.pick, st.fin)}); partWhy(p, s, st); renderPart(s, pid); return;
   }
   if (e.target.closest("[data-savefix]")){ st.fixSaved = true; var el = $("#fixsaved"); if (el) el.textContent = "Saved."; return; }
@@ -1327,6 +1329,7 @@ function reviewClick(e){
   if ((t = e.target.closest("[data-bdone]"))){ var bd = RV.B[+t.dataset.bdone];
     if (!t.hasAttribute("data-sure") && nothingTyped(bd.part, bd) && marksFor(bd.part, bd.ticks) > 0){ bd.sure = true; keepScroll(renderReviewResults); return; }
     bd.done = true; keepScroll(renderReviewResults);
+    var pen = t.hasAttribute("data-sure") || onPaper(bd.part) && !drawFor(bd.part) && marksFor(bd.part, bd.ticks) > 0; if (pen || !nothingTyped(bd.part, bd) && !onPaper(bd.part)) worked(bd.part.marks, pen);
     // Done moves on to the next part to mark (the check, 24 Dec: marking was one long page); the last one brings the result into view
     var nx = nextToMark(+t.dataset.bdone);
     if (nx < 0) window.scrollTo(0, 0); else toMark(nx);
