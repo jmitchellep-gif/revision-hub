@@ -3264,7 +3264,7 @@ const TEACH = [
   ['geiger', 'Why does alpha stop after the shortest', 'Look at the air. Alpha left far more + ions than beta. Making each ion uses up some of the particle’s energy.'],
   ['geiger', 'What does Source P give out', 'Look at your counts for Source P. Then compare them with what stopped each known source: paper stops alpha, aluminium stops beta, and lead only cuts gamma down.'],
   ['geiger', 'Move the tube to 7 cm', 'Look at the count at 7 cm. It fell to about background. Alpha only travels a few cm in air.'],
-  ['geiger', 'Is any alpha reaching', 'Look at your background counts: they went up and down by chance. A count inside that spread is only background. Radiation from a source only shows when the count is clearly above it.'],
+  ['geiger', 'Is any alpha reaching', 'Look at your background counts: they varied at random. A count inside that spread is only background. Radiation from a source only shows when the count is clearly above it.'],
   ['geiger', 'Which gives us the most background', 'The chart showed where background radiation comes from. The biggest part is <b>radon gas</b> from the ground. Most background radiation is natural.'],
   ['geiger', 'What does Mystery M give out', 'Look at your four counts. A big drop with paper means alpha was there. A big drop with aluminium means beta. Counts that get through aluminium and fall with lead mean gamma.'],
 
@@ -5568,7 +5568,7 @@ SIMS.push({
       /* v21 (items 263, 303): the apparatus */
       {tag:'Your turn', q:'Label the apparatus.', dd:ddLabel('pen-app', figPenApp, penSpots(), null, 560, 320),
         ok:'The <b>GM tube</b> detects the radiation and the <b>counter</b> counts it. A timer measures the time, and the <b>ruler</b> the distance. The <b>absorber</b> goes between the <b>source</b> and the tube.'},
-      {setup:(s, L) => { L.filled = false; s.fillTable([['none','none'], ['none','none']], L.base, () => { L.filled = true; }, r => r.src === 'none'); }, do:'Background goes up and down, so it is measured three times. Watch two more counts go into the table.',
+      {setup:(s, L) => { L.filled = false; s.fillTable([['none','none'], ['none','none']], L.base, () => { L.filled = true; }, r => r.src === 'none'); }, do:'Background varies at random, so it is measured three times. Watch two more counts go into the table.',
         test:(s, L) => L.filled, title:'Three background counts', hint:'Decay is random, so one count is not enough.',
         ok:(s, L) => `The counts are ${rows(s, L, r => r.src === 'none').map(r => fmt(r.rate)).join(', ')} counts/min. Decay is random, so they are not all the same. The mean gives a better value.`},
       {meanStep:true, setup:(s, L) => { need(s, L); s.hiNums = 'bg'; }, glow:'[data-box="res"]', look:'res', hint:'Add the 3 background count rates, then divide by 3. They are in Results.', do:'Work out the <b>mean</b> background count rate. The 3 counts are marked in Results.', num:{label:'Mean background', unit:'counts/min', check:(v, s, L) => { const m = bgm(s, L); return Math.abs(v - m) <= .51 ? true : `Add up the 3 background count rates and divide by 3.`; }}, title:'Mean background',
@@ -5619,7 +5619,7 @@ SIMS.push({
       /* v19 (item 199): is a low count really above background? */
       {setup:(s, L) => { /* skipped lab steps: stock counts, so the question can still be answered */ while(rows(s, L, x => x.src === 'none').length < 3) s.results.push(s.autoRow('none', 'none')); if(!rows(s, L, x => x.src === 'alpha' && x.d === 7).length){ const n = s.autoRow('none', 'none'); s.results.push(Object.assign(n, {src:'alpha', d:7})); } }, pred:{tag:'Question', q:(s, L) => { const r = rows(s, L, x => x.src === 'alpha' && x.d === 7).pop(), b = rows(s, L, x => x.src === 'none').map(x => fmt(x.rate)); return `At 7 cm the alpha source gave <b>${r ? fmt(r.rate) : '?'} counts/min</b>. Your background counts were <b>${b.join(', ')}</b>. Is any alpha reaching the tube?`; },
         o:['No: it is within the spread of the background', 'Yes: the count is not zero, so alpha gets there', 'Yes: alpha slows down but gets there in the end'], c:0, w:{1:"Background alone gives counts like this, so a count that isn’t zero doesn’t prove alpha got there.", 2:"Alpha stops within about 5 cm of air, so none of it gets to 7 cm."}},
-        hint:'How much did the background go up and down on its own?', title:'Only background',
+        hint:'How much did the background vary on its own?', title:'Only background',
         ok:(s, L) => { const b = rows(s, L, x => x.src === 'none').map(x => x.rate); return `Background alone went from ${fmt(Math.min(...b))} to ${fmt(Math.max(...b))}, just by chance. A count like that is only background. Radiation from a source only shows when the count is <b>clearly above</b> the spread of the background.`; }},
       /* v19 (item 189): one picture of everything they found */
       {setup:s => s.cfg({src:'none', d:3}), do:'Here is everything you found.', test:(s, L) => L.t > .5, title:'What stops each type', show:false,
@@ -5696,10 +5696,10 @@ SIMS.push({
     const above1 = () => { const v = [ri(18,30), ri(18,30), ri(18,30)], lo = Math.min(...v), hi = Math.max(...v), yes = Math.random() < .4, r = yes ? hi + ri(45, 120) : ri(lo, hi);
       return {kind:'board', q:`Background counts were ${v.join(', ')} counts/min. With thick lead in front of a source, the count rate was ${r} counts/min. Has any radiation from the source got through the lead?`,
         a:mcq(yes ? ['Yes: it is clearly above the background', 'No: it is within the spread of the background', 'No: lead always stops all radiation'] : ['No: it is within the spread of the background', 'Yes: it is clearly above the background', 'Yes: any count above zero means radiation']),
-        why:yes ? `${r} is far above the background range (${lo} to ${hi}), so some radiation (gamma) got through the lead.` : `Background alone went from ${lo} to ${hi}. ${r} is inside that spread, so it is only background.`, hint:'How much does the background go up and down on its own?',
+        why:yes ? `${r} is far above the background range (${lo} to ${hi}), so some radiation (gamma) got through the lead.` : `Background alone went from ${lo} to ${hi}. ${r} is inside that spread, so it is only background.`, hint:'How much does the background vary on its own?',
         fig:() => { const R = boardBg('Results table'); figTable(R, ['Reading', 'Count rate (counts/min)'], [['Background 1', v[0]], ['Background 2', v[1]], ['Background 3', v[2]], ['Source behind lead', r]]); }}; };
     const above2 = () => { const lo = ri(16, 20), hi = lo + ri(8, 12), big = hi + ri(40, 90), o = [String(big), String(hi - 1), String(lo + 2), String(Math.round((lo + hi)/2))];
-      return {kind:'board', q:`Background goes up and down between ${lo} and ${hi} counts/min. Which count rate shows that radiation from the source is getting through?`, a:mcq(o.map(x => x + ' counts/min')),
+      return {kind:'board', q:`Background varies at random between ${lo} and ${hi} counts/min. Which count rate shows that radiation from the source is getting through?`, a:mcq(o.map(x => x + ' counts/min')),
         why:`Only ${big} counts/min is clearly above the spread of the background. The others could be background alone.`, hint:'It must be clearly above the highest background count.',
         fig:() => { const R = boardBg('Is it above background?'); figCounts(R, `${lo}–${hi}`, '?', 'Background', 'With the source'); }}; };
     /* v19 (item 197): read the chart you filled in */
@@ -5803,7 +5803,7 @@ S.learnStepsEasy = function(){
       10:[exStep('Testing absorbers', 'Next you put an <b>absorber</b> between the source and the GM tube: paper, aluminium or lead.<br>If the count rate falls to about <b>background</b>, that absorber stopped the radiation.<br>If it stays the same, the radiation went straight through.')]},
     add:{
       0:[['Turn the counter off and on again', 'That does not take the source away. Background is measured with no source near.']],
-      1:[['Only if a source is in the room', 'Background is there even with no source in the room.'], ['Yes, the same number every minute', 'Background is random: it goes up and down.']],
+      1:[['Only if a source is in the room', 'Background is there even with no source in the room.'], ['Yes, the same number every minute', 'Background varies at random.']],
       10:[ZERO], 11:[['Only lead', 'Lead would stop it, but a few mm of aluminium is enough for beta.']],
       12:[['Increase: lead gives out radiation', 'Lead is not radioactive. It absorbs some of the gamma.']],
       13:[['Alpha moves the slowest, so it runs out of time', 'Each ion it makes uses up some of its energy, so it soon has none left.']],
@@ -5843,9 +5843,9 @@ S.checkGenEasy = function(){
     PL(2, () => gqE('Why does alpha stop after the shortest distance in air?', null, mcqW([['It makes the most ions, and each one uses up some of its energy'], ['It is the slowest, so it runs out of time before it gets far', 'Speed is not the reason. Making ions uses up its energy.'],
       ['The air pulls it back towards the source', 'Nothing pulls it back. It loses energy each time it makes an ion.'], ['It is the smallest particle, so the air soon stops it', 'Alpha is the biggest of the three.']]),
       'Alpha makes lots of ions. Each ion uses up some of its energy, so it soon has none left.', 'Which is the most ionising?', null, () => { const r = boardBg('Alpha in air'); figAlphaAir(r); })),
-    PL(3, () => gqE('Why do we take three background readings, not one?', null, mcqW([['Background is random, so it goes up and down'], ['The counter needs time to warm up first', 'The counter works from the first count. Background itself changes.'],
-      ['Background gets a little bigger each time you count', 'It goes up and down at random. It does not keep growing.'], ['To use up the background before the real test', 'Background never runs out.']]),
-      'Background is random, so it goes up and down. The mean of three readings is more reliable.', 'Is background the same every minute?', null, () => { const r = boardBg('Background readings'); figTable(r, ['Reading', 'Background (counts/min)'], [['1st', 23], ['2nd', 31], ['3rd', 26]]); })));
+    PL(3, () => gqE('Why do we take three background readings, not one?', null, mcqW([['Background varies at random'], ['The counter needs time to warm up first', 'The counter works from the first count. Background itself changes.'],
+      ['Background gets a little bigger each time you count', 'It varies at random. It does not keep growing.'], ['To use up the background before the real test', 'Background never runs out.']]),
+      'Background varies at random. The mean of three readings is more reliable.', 'Is background the same every minute?', null, () => { const r = boardBg('Background readings'); figTable(r, ['Reading', 'Background (counts/min)'], [['1st', 23], ['2nd', 31], ['3rd', 26]]); })));
   return easySet(T, 3); };
 }
 /* ===================== v19 (items 191, 192): 7. Uses and dangers ===================== */
