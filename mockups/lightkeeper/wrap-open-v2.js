@@ -107,17 +107,9 @@
       draw(0);
       if (RM) { ov.classList.add('in'); state = 'rm'; const c = CARDS && CARDS[110]; if (c) { back.style.visibility = 'visible'; back.style.transform = m3d(470, 658, c[1]); back.style.opacity = '0'; back.style.transition = 'opacity .5s'; }
         cv.style.transition = 'opacity .5s'; setTimeout(() => { cv.style.opacity = '0'; back.style.opacity = '1'; }, 700); setTimeout(finish, 1700); return; }
-      /* from the binder: the pack lifts off the album and turns to face us on the way, corner by corner, so the angle never jumps */
-      if (from && from.quad) { const F = [320, 247, 760, 247, 760, 862, 320, 862].map((v, i) => (i % 2 ? innerHeight / 2 + (v - 540) * S : innerWidth / 2 + (v - 540) * S)), Q = from.quad, t0 = performance.now();
-        const at = k => `translate(${-innerWidth / 2}px,${-innerHeight / 2}px) ${m3d(440, 615, Q.map((v, i) => v + (F[i] - v) * k))} translate(-320px,-247px)`;
-        st.style.transition = 'none'; st.style.transform = at(0); requestAnimationFrame(() => ov.classList.add('in'));
-        const step = now => { const u = Math.min(1, (now - t0) / 800), k = 1 - Math.pow(1 - u, 3); if (u < 1) { st.style.transform = at(k); requestAnimationFrame(step); } else place(S, 0, 0); };
-        requestAnimationFrame(step);
-      } else {
-        if (from) { const sc = from.height / 615, dx = from.left + from.width / 2 - innerWidth / 2, dy = from.top + from.height / 2 - innerHeight / 2 - 14.5 * sc;
-          st.style.transition = 'none'; place(sc, dx, dy); }
-        requestAnimationFrame(() => requestAnimationFrame(() => { ov.classList.add('in'); st.style.transition = 'transform .75s cubic-bezier(.2,.8,.2,1)'; place(S, 0, 0); }));
-      }
+      if (from) { const sc = from.height / 1080 / .56, dx = from.left + from.width / 2 - innerWidth / 2, dy = from.top + from.height / 2 - innerHeight / 2 - (from.height * .02);
+        st.style.transition = 'none'; place(sc, dx, dy); }
+      requestAnimationFrame(() => requestAnimationFrame(() => { ov.classList.add('in'); st.style.transition = 'transform .75s cubic-bezier(.2,.8,.2,1)'; place(S, 0, 0); }));
       setTimeout(() => { st.style.transition = ''; st.focus({ preventScroll: true }); if (state === 'lift') state = 'wait'; }, 800);
     };
     /* frame 0 is needed at once; the rest load while the pack lifts */

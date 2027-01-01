@@ -37,20 +37,13 @@
 .wr-fly{position:fixed;z-index:61;width:46px;height:64px;pointer-events:none;filter:drop-shadow(0 8px 16px var(--wr-shadow));transition:transform 1.1s cubic-bezier(.3,.1,.2,1),opacity .3s}
 .wr-big{position:fixed;z-index:81;left:50%;top:50%;width:180px;height:252px;margin:-126px 0 0 -90px;pointer-events:none;transition:transform .5s ease,opacity .35s ease .25s;filter:drop-shadow(0 20px 40px var(--wr-shadow))}
 .wr-big.go{transform:translateY(-40px) scale(1.15);opacity:0}
-.wr.fl{filter:drop-shadow(0 18px 24px var(--wr-shadow))}.wr.fl .pk{animation:wrBob 6s ease-in-out infinite}
-@keyframes wrBob{0%,100%{transform:translateY(-4px) rotate(-1deg)}50%{transform:translateY(4px) rotate(1deg)}}
-.wr.fl::after{content:"";position:absolute;left:-30%;right:-30%;top:-18%;bottom:-18%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,var(--wr-shade),transparent);pointer-events:none}
-.wr.fl .n,.wr.bd .n{display:none}
-.wr-dim{position:fixed;inset:0;z-index:59;background:var(--wr-shade);opacity:0;pointer-events:none;transition:opacity 1s ease}
-.wr-dim.on{opacity:.55}
-@keyframes wrFloatIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-.wr.bd{left:0!important;top:0!important;transform-origin:0 0;filter:drop-shadow(0 2px 2px var(--wr-shadow))}
-.wr.bd:hover,.wr.bd:focus-visible{outline:0;filter:drop-shadow(0 0 4px var(--wr-gold-2)) drop-shadow(0 2px 2px var(--wr-shadow))}
-@media (prefers-reduced-motion: reduce){.wr-fly,.wr-big{transition:none}.wr.fl .pk{animation:none}}`;
+@media (prefers-reduced-motion: reduce){.wr-fly,.wr-big{transition:none}}`;
   function style() { if (document.getElementById('wrCss')) return; const s = document.createElement('style'); s.id = 'wrCss'; s.textContent = css; document.head.appendChild(s); }
   /* ChatGPT's foil pack (John, 1 Jan): the small copy has a thicker orbit line so it still shows at 46 x 64 */
   const pack = (cls, big) => `<img class="pk ${cls || ''}" src="img/wrap/foil-pack${big ? '' : '-small'}.webp" alt="" aria-hidden="true" draggable="false">`;
-  const MODE = () => ((location.search.match(/[?&]entrance=(float|binder)/) || [])[1] || '');
+  /* ?pack=v3: ChatGPT's third opening and its arrival (wrap-open-v3.js), a try-out until John says yes */
+  const V3 = /[?&]pack=v3/.test(location.search); if (V3) { const s = document.createElement('script'); s.src = 'wrap-open-v3.js'; s.onload = () => LK_PACK3.ready.then(() => show()); document.head.appendChild(s); }
+  const P3 = () => V3 && window.LK_PACK3;
   let tgt = null;
   /* on the album: tucked into its top right corner. On the Collection button (ground Home, phones): a small pack in place of the button's card icon, clear of its word */
   const small = t => !t.matches('[data-album]');
@@ -62,40 +55,11 @@
     { const r = get(); if (r.fly && r.fly.length && tgt && document.contains(tgt) && tgt.getClientRects().length) { delete r.fly; put(r); if (!RM()) { const e = document.getElementById('wrPile'); if (e) e.remove(); fly(() => show()); return; } } } let el = document.getElementById('wrPile'); const ids = all();
     if (!ids.length || !tgt || !document.contains(tgt) || !tgt.getClientRects().length) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement('button'); el.id = 'wrPile'; el.className = 'wr'; el.type = 'button'; el.onclick = e => { e.stopPropagation(); open(); }; document.body.appendChild(el); }
-    el.classList.toggle('sm', small(tgt)); el.innerHTML = (ids.length > 1 ? pack('pk2') : '') + pack('', !!MODE() && !small(tgt)) + (small(tgt) && ids.length < 2 ? '' : `<span class="n">${ids.length > 1 ? ids.length : 'New'}</span>`);
+    if (P3() && LK_PACK3.hold(el, el.dataset.arr === '1')) { delete el.dataset.arr; el.setAttribute('aria-label', 'A new card, wrapped. Open it'); el.title = ''; return; }
+    el.className = 'wr'; el.style.animation = ''; el.classList.toggle('sm', small(tgt)); el.innerHTML = (ids.length > 1 ? pack('pk2') : '') + pack() + (small(tgt) && ids.length < 2 ? '' : `<span class="n">${ids.length > 1 ? ids.length : 'New'}</span>`);
     el.setAttribute('aria-label', ids.length > 1 ? ids.length + ' new cards, wrapped. Open one' : 'A new card, wrapped. Open it');
     el.title = ids.length > 1 ? ids.length + ' new cards' : 'A new card';
-    el.classList.remove('fl', 'bd'); el.style.transform = '';
-    const win = MODE() === 'float' && document.querySelector('.hot.win'), wr = win && win.getBoundingClientRect();
-    if (wr && wr.width && wr.bottom > 40 && wr.top < innerHeight - 40) {
-      /* floating: hangs in the air in front of the window, facing us */
-      const h = Math.round(wr.height * .78), w = Math.round(h * .715); el.classList.remove('sm'); el.classList.add('fl');
-      Object.assign(el.style, { left: (wr.left + wr.width / 2 - w / 2) + 'px', top: (wr.top + wr.height / 2 - h / 2) + 'px', width: w + 'px', height: h + 'px' }); return;
-    }
-    const Q = MODE() === 'binder' && !small(tgt) && albumQuad(tgt);
-    if (Q) {
-      /* in the binder: lying on the open pages, in the album's own angle */
-      el.classList.add('bd'); Object.assign(el.style, { width: '143px', height: '200px' }); el.style.transform = m3d(143, 200, Q); return;
-    }
     const p = where(tgt); el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; el.style.width = p.w ? p.w + 'px' : ''; el.style.height = p.h ? p.h + 'px' : '';
-  }
-  /* the album is drawn in the room's perspective: its corners come from its outline (drawn 1.12 times its size) */
-  function albumQuad(t) {
-    const pg = t.querySelector('polygon'); if (!pg) return null; const b = t.getBoundingClientRect();
-    const sv = pg.ownerSVGElement, kx = b.width / (+sv.getAttribute('width') || b.width), ky = b.height / (+sv.getAttribute('height') || b.height);
-    let P = pg.getAttribute('points').trim().split(/\s+/).map(s => s.split(',').map(Number)).map(([x, y]) => [b.left + x * kx, b.top + y * ky]); if (P.length !== 4) return null;
-    const c = P.reduce((a, p) => [a[0] + p[0] / 4, a[1] + p[1] / 4], [0, 0]); P = P.map(([x, y]) => [c[0] + (x - c[0]) / 1.12, c[1] + (y - c[1]) / 1.12]);
-    /* the pack covers the middle of the two pages: 82% of their height, in the plane of the album */
-    const at = (u, v) => { const top = [P[0][0] + (P[1][0] - P[0][0]) * u, P[0][1] + (P[1][1] - P[0][1]) * u], bot = [P[3][0] + (P[2][0] - P[3][0]) * u, P[3][1] + (P[2][1] - P[3][1]) * u]; return [top[0] + (bot[0] - top[0]) * v, top[1] + (bot[1] - top[1]) * v]; };
-    const hu = .15, v0 = .06, v1 = .94; return [at(.5 - hu, v0), at(.5 + hu, v0), at(.5 + hu, v1), at(.5 - hu, v1)].flat();
-  }
-  /* the projective map from a w x h box onto a quad (tl, tr, br, bl): a CSS matrix3d */
-  function m3d(w, h, q) {
-    const [x0, y0, x1, y1, x2, y2, x3, y3] = q;
-    const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, den = dx1 * dy2 - dx2 * dy1;
-    const g = (sx * dy2 - dx2 * sy) / den, hh = (dx1 * sy - sx * dy1) / den;
-    const a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3;
-    return `matrix3d(${a / w},${d / w},0,${g / w},${b / h},${e / h},0,${hh / h},0,0,1,0,${x0},${y0},0,1)`;
   }
   function arrive(id, t, o) {
     style(); if (o && o.replay) { if (!TEMP.includes(id)) TEMP.push(id); } else { const r = get(); if (!r.ids.includes(id)) { r.ids.push(id); if (!t) r.fly = (r.fly || []).concat(id); put(r); } }
@@ -106,26 +70,17 @@
      (rise is the default); ?entrance=all plays the three one after another on the real Home. Each about 1.5 s, quiet. */
   /* ?pack=v2: ChatGPT's second opening (wrap-open-v2.js), a try-out until John says yes */
   const V2 = /[?&]pack=v2/.test(location.search); if (V2) { const s = document.createElement('script'); s.src = 'wrap-open-v2.js'; document.head.appendChild(s); }
-  const ENT = (location.search.match(/[?&]entrance=(rise|lamp|drop|all|float|binder)/) || [])[1] || 'rise';
+  const ENT = (location.search.match(/[?&]entrance=(rise|lamp|drop|all)/) || [])[1] || 'rise';
   function fly(done, kind) {
+    if (P3() && LK_PACK3.geo()) { const e0 = document.getElementById('wrPile'); if (e0) e0.remove(); show(); const el = document.getElementById('wrPile'); if (!el || RM()) { done(); return; }
+      /* arrival.md: it materialises in place in front of the window, then holds, facing the student */
+      el.classList.remove('arr'); void el.offsetWidth; el.classList.add('arr'); setTimeout(done, 950); return; }
     show(); const el = document.getElementById('wrPile'); if (!el || RM()) { done(); return; }
     kind = kind || (ENT === 'all' ? 'rise' : ENT);
     const r = el.getBoundingClientRect(), H = r.height, fx = [];
     const add = (cls, css) => { const d = document.createElement('div'); d.className = cls; d.style.cssText = css; document.body.appendChild(d); fx.push(d); return d; };
     el.classList.add('ent'); const n = el.querySelector('.n'); if (n) n.style.opacity = '0';
     const end = () => { el.classList.remove('ent'); el.style.animation = ''; if (n) { n.style.transition = 'opacity .4s'; n.style.opacity = '1'; } fx.forEach(d => d.remove()); done(); };
-    if (el.classList.contains('fl')) {
-      /* it is simply there in the air: the room dims a little while it fades in, then comes back */
-      const dm = add('wr-dim', ''); requestAnimationFrame(() => dm.classList.add('on'));
-      el.style.animation = 'wrFloatIn 1.2s cubic-bezier(.2,.7,.2,1) .3s both'; setTimeout(() => dm.classList.remove('on'), 1900); setTimeout(end, 2900); return;
-    }
-    if (el.classList.contains('bd')) {
-      /* it settles onto the open pages from just above them, and its shadow tightens as it lands */
-      const Q = albumQuad(tgt), c = [0, 2, 4, 6].reduce((a, i) => [a[0] + Q[i] / 4, a[1] + Q[i + 1] / 4], [0, 0]), up = Q.map((v, i) => (i % 2 ? c[1] - 10 + (v - c[1]) * 1.08 : c[0] + (v - c[0]) * 1.08));
-      el.style.transition = 'none'; el.style.transform = m3d(143, 200, up); el.style.opacity = '0'; el.style.filter = 'drop-shadow(0 12px 10px var(--wr-shadow))';
-      requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = 'transform .9s cubic-bezier(.3,.6,.3,1) .3s, opacity .5s ease .3s, filter .9s ease .3s'; el.style.transform = m3d(143, 200, Q); el.style.opacity = '1'; el.style.filter = ''; }));
-      setTimeout(() => { el.style.transition = ''; end(); }, 1400); return;
-    }
     if (kind === 'rise') {
       /* soft light opens between the pages, then the pack slides up out of the fold and settles */
       add('wr-glow', `left:${r.left - r.width * .25}px;top:${r.bottom - H * .3}px;width:${r.width * 1.5}px;height:${H * .4}px`);
@@ -146,8 +101,7 @@
   }
   function open(o) {
     o = o || {}; const id = all()[0]; if (!id) return false;
-    const pile = document.getElementById('wrPile'); let from = pile ? pile.getBoundingClientRect() : null;
-    if (from && pile.classList.contains('bd')) { const q = albumQuad(tgt); if (q) from = { left: from.left, top: from.top, width: from.width, height: from.height, quad: q }; }
+    const pile = document.getElementById('wrPile'), from = pile ? pile.getBoundingClientRect() : null;
     const k = TEMP.indexOf(id); if (k >= 0) TEMP.splice(k, 1); const r = get(); if (r.ids.includes(id)) { r.ids = r.ids.filter(i => i !== id); put(r); } show(); style();
     play(id, from, () => { show(); if (o.onDone) o.onDone(); });
     return true;
@@ -191,6 +145,7 @@
         setTimeout(() => c.remove(), 700); }
       if (t) { try { t.focus({ preventScroll: true }); } catch (e) {} } done(); };
     const go = () => { if (window.LK_MOMENTS) LK_MOMENTS.card(id, { onDone: home }); else home(); };
+    if (P3() && LK_PACK3.geo()) { LK_PACK3.open(id, go); return; }
     if (V2 && window.LK_OPEN_V2) { LK_OPEN_V2(id, from, go); return; }
     if (RM()) { go(); return; }
     const H = Math.min(innerHeight * .58, 420), W = H * 1043 / 1458, CW = Math.min(W * .9, innerWidth - 40), CH = CW * 1.4;
@@ -255,6 +210,6 @@
     if (!TEMP.includes('doors')) TEMP.push('doors'); const K = ['rise', 'lamp', 'drop']; let i = 0;
     const next = () => { const el = document.getElementById('wrPile'); if (el) el.style.visibility = 'hidden'; setTimeout(() => { if (el) el.style.visibility = ''; fly(() => { if (++i < 3) setTimeout(next, 1600); }, K[i]); }, 700); };
     setTimeout(next, 300); }, 1500, 0);
-  { const m = location.search.match(/[?&]unwrap=([\w-]+)/); if (m) setTimeout(function wait(n) { if (!tgt && n < 20) return setTimeout(() => wait(n + 1), 250); arrive(m[1], tgt, { replay: true }); setTimeout(() => open(), RM() ? 300 : MODE() ? 5200 : 1900); }, 1200, 0); }
+  { const m = location.search.match(/[?&]unwrap=([\w-]+)/); if (m) setTimeout(function wait(n) { if (!tgt && n < 20) return setTimeout(() => wait(n + 1), 250); arrive(m[1], tgt, { replay: true }); if (!V3) setTimeout(() => open(), RM() ? 300 : 1900); }, 1200, 0); }
   window.LK_WRAPPED = { ALL: true, arrive, show, open, waiting: all };
 })();
