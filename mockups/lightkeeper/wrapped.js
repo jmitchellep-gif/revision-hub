@@ -32,8 +32,8 @@
   function style() { if (document.getElementById('wrCss')) return; const s = document.createElement('style'); s.id = 'wrCss'; s.textContent = css; document.head.appendChild(s); }
   /* ChatGPT's foil pack (John, 1 Jan): the small copy has a thicker orbit line so it still shows at 46 x 64 */
   const pack = (cls, big) => `<img class="pk ${cls || ''}" src="img/wrap/foil-pack${big ? '' : '-small'}.webp" alt="" aria-hidden="true" draggable="false">`;
-  /* ChatGPT's pack opening and its arrival in front of the ship's window (wrap-open-v3.js, John 1 Jan). Where there's no window on
-     screen (ground Home, phones scrolled past it) the pack waits on the album or the Collection button and opens with our own opening below */
+  /* ChatGPT's pack opening (wrap-open-v3.js, John 1 Jan): the pack waits lying on the album and opens full size. Where the album
+     isn't on screen (phones, ground Home) it waits as the small pack on the Collection button and opens full size from there */
   const V3 = true; if (V3) { const s = document.createElement('script'); s.src = 'wrap-open-v3.js'; s.onload = () => LK_PACK3.ready.then(() => show()); document.head.appendChild(s); }
   const P3 = () => V3 && window.LK_PACK3;
   let tgt = null;
@@ -47,8 +47,9 @@
     { const r = get(); if (r.fly && r.fly.length && tgt && document.contains(tgt) && tgt.getClientRects().length) { delete r.fly; put(r); if (!RM()) { const e = document.getElementById('wrPile'); if (e) e.remove(); fly(() => show()); return; } } } let el = document.getElementById('wrPile'); const ids = all();
     if (!ids.length || !tgt || !document.contains(tgt) || !tgt.getClientRects().length) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement('button'); el.id = 'wrPile'; el.className = 'wr'; el.type = 'button'; el.onclick = e => { e.stopPropagation(); open(); }; document.body.appendChild(el); }
-    if (P3() && LK_PACK3.hold(el, el.dataset.arr === '1')) { delete el.dataset.arr; el.setAttribute('aria-label', 'A new card, wrapped. Open it'); el.title = ''; return; }
-    el.className = 'wr'; el.style.animation = ''; el.classList.toggle('sm', small(tgt)); el.innerHTML = (ids.length > 1 ? pack('pk2') : '') + pack() + (small(tgt) && ids.length < 2 ? '' : `<span class="n">${ids.length > 1 ? ids.length : 'New'}</span>`);
+    if (P3() && !small(tgt) && LK_PACK3.rest(el, tgt)) { el.setAttribute('aria-label', ids.length > 1 ? ids.length + ' new cards, wrapped. Open one' : 'A new card, wrapped. Open it'); el.title = ''; return; }
+    if (P3() && LK_PACK3.load) LK_PACK3.ready.then(m => m && LK_PACK3.load());
+    el.className = 'wr'; el.style.animation = ''; el.style.transform = ''; el._q = null; el.classList.toggle('sm', small(tgt)); el.innerHTML = (ids.length > 1 ? pack('pk2') : '') + pack() + (small(tgt) && ids.length < 2 ? '' : `<span class="n">${ids.length > 1 ? ids.length : 'New'}</span>`);
     el.setAttribute('aria-label', ids.length > 1 ? ids.length + ' new cards, wrapped. Open one' : 'A new card, wrapped. Open it');
     el.title = ids.length > 1 ? ids.length + ' new cards' : 'A new card';
     const p = where(tgt); el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; el.style.width = p.w ? p.w + 'px' : ''; el.style.height = p.h ? p.h + 'px' : '';
@@ -60,9 +61,9 @@
   }
   /* the entrance never travels across the screen (John, 1 Jan): in front of the window it is ChatGPT's arrival; elsewhere the pack rises out of the album's fold */
   function fly(done) {
-    if (P3() && LK_PACK3.geo()) { const e0 = document.getElementById('wrPile'); if (e0) e0.remove(); show(); const el = document.getElementById('wrPile'); if (!el || RM()) { done(); return; }
-      /* arrival.md: it materialises in place in front of the window, then holds, facing the student */
-      el.classList.remove('arr'); void el.offsetWidth; el.classList.add('arr'); setTimeout(done, 950); return; }
+    if (P3()) { show(); const el = document.getElementById('wrPile'); if (el && el.classList.contains('pk3w')) { if (RM()) { done(); return; }
+      /* it is simply there on the page when the student looks: a short fade, no travel */
+      el.classList.add('arr', 'pre'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('pre'))); setTimeout(() => { el.classList.remove('arr'); done(); }, 600); return; } }
     show(); const el = document.getElementById('wrPile'); if (!el || RM()) { done(); return; }
     const r = el.getBoundingClientRect(), H = r.height, fx = [];
     const add = (cls, css) => { const d = document.createElement('div'); d.className = cls; d.style.cssText = css; document.body.appendChild(d); fx.push(d); return d; };
@@ -75,7 +76,7 @@
   }
   function open(o) {
     o = o || {}; const id = all()[0]; if (!id) return false;
-    const pile = document.getElementById('wrPile'), from = pile ? pile.getBoundingClientRect() : null;
+    const pile = document.getElementById('wrPile'), from = pile ? (pile._q ? { quad: pile._q } : pile.getBoundingClientRect()) : null;
     const k = TEMP.indexOf(id); if (k >= 0) TEMP.splice(k, 1); const r = get(); if (r.ids.includes(id)) { r.ids = r.ids.filter(i => i !== id); put(r); } show(); style();
     play(id, from, () => { show(); if (o.onDone) o.onDone(); });
     return true;
@@ -119,7 +120,7 @@
         setTimeout(() => c.remove(), 700); }
       if (t) { try { t.focus({ preventScroll: true }); } catch (e) {} } done(); };
     const go = () => { if (window.LK_MOMENTS) LK_MOMENTS.card(id, { onDone: home }); else home(); };
-    if (P3() && LK_PACK3.geo()) { LK_PACK3.open(id, go); return; }
+    if (P3() && LK_PACK3.geo()) { LK_PACK3.open(id, go, from); return; }
     if (RM()) { go(); return; }
     const H = Math.min(innerHeight * .58, 420), W = H * 1043 / 1458, CW = Math.min(W * .9, innerWidth - 40), CH = CW * 1.4;
     const ov = document.createElement('div'); ov.className = 'uw';
