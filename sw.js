@@ -1,5 +1,5 @@
 /* Made by tools/quick/build.js. Edit the files it is made from, not this one. */
-const V = "a39a018f6c88", OFF = false;
+const V = "468e04d8b90e", OFF = false;
 /* Keeps the website's own files on the student's computer, so that every visit after the first opens without waiting for the network.
    sw.js is this file with V, the version, in front. V changes whenever any file changes, and a browser compares sw.js with GitHub's copy each time the website opens.
 
