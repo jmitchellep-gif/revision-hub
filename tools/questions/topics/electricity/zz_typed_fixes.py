@@ -26,3 +26,10 @@ tfix("S72-11", accept=["petrol fumes", "kerosene fumes", "flammable vapour", "fl
 tfix("S16-18", accept=["stays the same and never changes", "the resistance stays the same", "the resistance is constant"],
      reject=["the current doesnt change", "the current remains constant", "current is unchanged", "the current is constant", "current stays the same", "the current stays the same", "the current does not change"],
      wrong=["the current doesnt change", "the current remains constant", "current is unchanged", "the current is constant"])
+
+# Gemini check 1 Jan: right answers that name the silk or say "positive" were refused
+tfix("S70-29", drop_rw=["silk", "cloth", "positive"],
+     accept=["the glass rod lost electrons to the silk", "lost electrons onto the cloth", "lost electrons so it became positive"],
+     reject=["the silk lost electrons", "silk lost electrons", "the cloth lost electrons", "the silk cloth lost electrons", "lost positive charge", "it lost positive charge",
+             "the rod lost positive charge", "it lost positive electrons"],
+     wrong=["the silk lost electrons", "lost positive charge", "it gained electrons from the silk", "gained positive charge"])

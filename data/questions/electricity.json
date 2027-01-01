@@ -27917,7 +27917,10 @@
     "it lost electrons to the silk cloth",
     "lost electrons to the silk cloth",
     "the rod lost electrons to the silk cloth",
-    "it lost electrons to the cloth"
+    "it lost electrons to the cloth",
+    "the glass rod lost electrons to the silk",
+    "lost electrons onto the cloth",
+    "lost electrons so it became positive"
    ],
    "reject": [
     "gained",
@@ -27931,7 +27934,14 @@
     "both",
     "gains",
     "it gained electrons",
-    "lost positive charge"
+    "lost positive charge",
+    "the silk lost electrons",
+    "silk lost electrons",
+    "the cloth lost electrons",
+    "the silk cloth lost electrons",
+    "it lost positive charge",
+    "the rod lost positive charge",
+    "it lost positive electrons"
    ],
    "tests": {
     "right": [
@@ -27953,7 +27963,10 @@
      "it lost electrons to the silk cloth",
      "lost electrons to the silk cloth",
      "the rod lost electrons to the silk cloth",
-     "it lost electrons to the cloth"
+     "it lost electrons to the cloth",
+     "the glass rod lost electrons to the silk",
+     "lost electrons onto the cloth",
+     "lost electrons so it became positive"
     ],
     "wrong": [
      "gained",
@@ -27972,7 +27985,14 @@
      "the silk lost electrons",
      "the cloth lost electrons",
      "did not lose electrons",
-     "gained not lost"
+     "gained not lost",
+     "it gained electrons from the silk",
+     "gained positive charge",
+     "silk lost electrons",
+     "the silk cloth lost electrons",
+     "it lost positive charge",
+     "the rod lost positive charge",
+     "it lost positive electrons"
     ]
    },
    "feedback": "Electrons are negative. A positively charged object has lost electrons, so it has more protons than electrons.",
@@ -28030,10 +28050,7 @@
     "neither",
     "both",
     "neutron",
-    "neutrons",
-    "positive",
-    "silk",
-    "cloth"
+    "neutrons"
    ],
    "model": "It lost electrons",
    "use": [
