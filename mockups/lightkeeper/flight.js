@@ -29,7 +29,67 @@
     ev.forEach(function (e) { e.keep = false; });
     return { stars: n, S: S, ev: ev, kind: hop ? 'hop' : 'hold', maxh: hop ? top : 0, tmax: 11.5, range: 0, tEnd: T, boost: false, B: [] };
   }
+  /* ---------- the pad films (John, 1 Jan 2027: "better animations", a bit slower). With 1 to 3 stars the rocket never leaves the pad area,
+     so these play close up at the pad, each with its own moment, and no flight path view:
+       1 star: the engines light, the clamps hold it, it strains, and the engines die away
+       2 stars: it rises, hangs below the top of the tower, and sinks back onto the mount
+       3 stars: it clears the tower, the engines stop, it coasts on up to about 1.4 km, tips over and falls into the sea beside the pad
+     The motion is worked out here from simple physics on three engines (about 7.3 MN on a nearly empty stack of about 470 t, so it rises at
+     about 0.6 g); ours, tuned to the heights in John's list. Times run from ignition at T-3 s. ---------- */
+  var SHORE = 185, IMG = 'img/launch/'; /* the sea begins this far east of the pad, in metres (ours) */
+  function padFilm(n) {
+    var S = [], ev = [], G = 9.81, T0 = -3, kind = n === 1 ? 'hold' : n === 2 ? 'hop' : 'fall', tEnd, maxh = 0, tmax = 0, fuel = n === 1 ? 0.0004 : n === 2 ? 0.001 : 0.004;
+    var rk, st = function (t) { return Math.max(0, Math.min(1, t)); }, ease = function (u) { u = st(u); return u * u * (3 - 2 * u); };
+    if (kind === 'hold') {
+      /* the engines light and build to full while the clamps hold; at zero the flight computer sees too little fuel to fly and shuts them down, and they spool away */
+      tEnd = 5.5; ev.push({ t: 0.2, n: 'Engines off' });
+      rk = [[T0, 1], [tEnd, 1]];
+      for (var t = T0; t <= tEnd + 1e-6; t += 0.05) { var pw = ease((t - T0) / 1.8) * (1 - ease((t - 0.2) / 1.9)); S.push({ t: t, x: 0, y: 0, a: 0, e: pw > 0.04 ? 3 : 0, pw: pw, f: 0, bf: fuel * (1 - st((t - T0) / 3.4)), h: 0, v: 0 }); }
+    } else if (kind === 'hop') {
+      /* up, slowing to a hover about 110 m up (its base well below the tower's deck), a hover of a few seconds, then down faster than it rose,
+         with a late hard flare just before it touches the mount. The height is built from smooth pieces; the throttle follows the push needed */
+      var HT = 110, tU = 7, tH = 3.2, tD = 5.5, TH = tU + tH + tD; tEnd = TH + 3; tmax = tU + tH / 2; maxh = HT;
+      ev.push({ t: 0, n: 'Liftoff' }, { t: tU, n: 'Hovering' }, { t: TH, n: 'Back on the pad' });
+      rk = [[T0, 1], [tEnd, 1]];
+      var hAt = function (t) { if (t <= 0) return 0; if (t < tU) { var u = t / tU; return HT * (1 - Math.pow(1 - u, 2.2)); } if (t < tU + tH) return HT + 1.6 * Math.sin((t - tU) / tH * Math.PI); if (t < TH) { var d = (t - tU - tH) / tD; return HT * (1 - Math.pow(d, 1.7)) * (1 - 0.02 * Math.sin(d * 3)); } return 0; };
+      for (var t2 = T0; t2 <= tEnd + 1e-6; t2 += 0.05) {
+        var h = Math.max(0, hAt(t2)), hp = Math.max(0, hAt(t2 - 0.05)), hn = Math.max(0, hAt(t2 + 0.05)), v = (hn - hp) / 0.1, acc = (hn - 2 * h + hp) / 0.0025;
+        var flare = t2 > TH - 1.6 && t2 <= TH ? 0.35 * Math.sin((t2 - (TH - 1.6)) / 1.6 * Math.PI) : 0;
+        var pw2 = t2 < 0 ? 0.8 * ease((t2 - T0) / 1.8) : t2 <= TH ? Math.min(1, Math.max(0.35, 0.62 + 0.38 * (acc / 4) + flare + 0.05 * Math.sin(t2 * 9) * st((t2 - tU) / 0.5) * (1 - st((t2 - tU - tH) / 0.5)))) : 0.9 * (1 - ease((t2 - TH) / 1.4));
+        S.push({ t: t2, x: 0, y: h, a: 0, e: pw2 > 0.04 ? 3 : 0, pw: pw2, f: 0, bf: fuel * (1 - st((t2 - T0) / (TH + 3))), h: h, v: Math.abs(v) });
+      }
+    } else {
+      var A = 6, TB = 17, AX = 0.55, vb = A * TB, hb = A * TB * TB / 2, vx = AX * TB, xb = AX * TB * TB / 2, tA = TB + vb / G, hA = hb + vb * vb / (2 * G), tI = tA + Math.sqrt(2 * hA / G);
+      tEnd = tI + 4; maxh = hA; tmax = tA;
+      ev.push({ t: 0, n: 'Liftoff' }, { t: 5.5, n: 'Clear of the tower' }, { t: TB, n: 'Engines off' }, { t: tA, n: 'Highest point' }, { t: tI, n: 'Into the sea' });
+      rk = [[T0, 1], [6, 1], [8.5, 3.6], [15, 3.6], [16.4, 1.4], [18.4, 1.4], [20, 4.6], [tA - 3, 4.6], [tA, 1.6], [tA + 3, 5.2], [tI - 2.5, 5.2], [tI, 1], [tEnd, 1]];
+      for (var t3 = T0; t3 <= tEnd + 1e-6; t3 += 0.05) {
+        var b = Math.max(0, Math.min(t3, TB)), c = Math.max(0, t3 - TB), y, x, vy, vxx;
+        if (t3 <= TB) { y = t3 > 0 ? A * b * b / 2 : 0; x = t3 > 0 ? AX * b * b / 2 : 0; vy = A * b; vxx = AX * b; }
+        else { y = hb + vb * c - G * c * c / 2; x = xb + vx * c; vy = vb - G * c; vxx = vx; }
+        var down = t3 >= tI; if (down) { y = 0; x = xb + vx * (tI - TB); vy = 0; vxx = 0; }
+        /* after the engines stop it keeps rising and slows; over the top it tips, and falls with its heavy engine end leading, leaning and rocking */
+        var tip = 0.02 + 0.62 * ease((t3 - (tA - 3)) / 7) + 0.12 * Math.sin((t3 - tA) * 0.9) * st((t3 - tA) / 4);
+        var pw3 = t3 < TB ? st((t3 - T0) / 0.6) : 1 - st((t3 - TB) / 0.7);
+        if (y > maxh) maxh = y;
+        S.push({ t: t3, x: x, y: y, a: t3 > TB ? tip : 0.02 * st(t3 / 4), e: pw3 > 0.04 ? 3 : 0, pw: pw3, f: 0, bf: fuel * (1 - st((t3 - T0) / (TB + 3))), h: y, v: Math.hypot(vy, vxx), gone: down });
+      }
+      var fx = S[S.length - 1].x;
+      return { stars: n, S: S, ev: ev, kind: kind, maxh: maxh, tmax: tmax, range: fx, tEnd: tEnd, boost: false, B: [], padFilm: true, rk: rk, tI: tI, sea: fx > SHORE };
+    }
+    ev.forEach(function (e) { e.keep = false; });
+    return { stars: n, S: S, ev: ev, kind: kind, maxh: maxh, tmax: tmax, range: 0, tEnd: tEnd, boost: false, B: [], padFilm: true, rk: rk };
+  }
+  /* the pad films' pace: sim seconds for each second on screen, eased between the moments that need time (the cut-off, the top, the landing) */
+  function padTL(F) {
+    var K = F.rk, r = function (t) { if (t <= K[0][0]) return K[0][1]; for (var i = 1; i < K.length; i++) if (t <= K[i][0]) { var u = (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); u = u * u * (3 - 2 * u); return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * u; } return K[K.length - 1][1]; };
+    var T = [0], P = [0], t = 0, q = 0, dq = 1 / 60;
+    while (t < F.tEnd && T.length < 40000) { t = Math.min(F.tEnd, t + r(t) * dq); q += dq; T.push(t); P.push(q); }
+    function look(A, B2, v) { if (v <= A[0]) return B2[0]; if (v >= A[A.length - 1]) return B2[B2.length - 1]; var lo = 0, hi = A.length - 1; while (hi - lo > 1) { var m = (lo + hi) >> 1; if (A[m] <= v) lo = m; else hi = m; } return B2[lo] + (B2[hi] - B2[lo]) * (v - A[lo]) / (A[hi] - A[lo] || 1); }
+    return { total: q, tP: F.tEnd, shots: [{ id: 'padcam', t0: 0, t1: F.tEnd, p0: 0, p1: q }], simAt: function (v) { return look(P, T, v); }, pAt: function (v) { return look(T, P, v); }, short: true };
+  }
   function simulate(n) {
+    if (n <= 3 && !window.LK_FUEL_TRY && PAD_FILMS) return padFilm(n);
     if (n <= 2 && !window.LK_FUEL_TRY) return pad(n);
     var fu = FUEL(n), fb = fu[0], fs = fu[1], pb = fb * PB, ps = fs * PS;
     /* a booster with too little fuel to come home keeps none back: the whole stack falls together */
@@ -198,7 +258,7 @@
   /* ---------- the short launch (John, 1 Jan 2027): without full tanks (1 to 14 stars) the engines light and the stack just starts to rise,
      then straight out to the whole flight path, which draws itself in about 6 s to where the ship ends up. No hot staging, catch or long climb:
      the full launch is kept for when the tanks are full. SHORT_LAUNCH = false (or ?launch=full) brings back the full one for everyone. ---------- */
-  var SHORT_LAUNCH = true;
+  var SHORT_LAUNCH = true, PAD_FILMS = /[?&]padfilm=1/.test(location.search); /* the pad films for 1 to 3 stars are on only with ?padfilm=1 until John has seen them. Before: ?padfilm=0 shows the earlier 1 to 3 star launches */
   function quick(F) {
     var LB = 0; for (var i = F.S.length - 1; i > 0; i--) if (F.S[i].e) { LB = F.S[i].t; break; } /* stops a little short of going all the way round, so the ship doesn't sit on the fuel mark */
     var PADS = 3.5, RUN = 6.5, T1 = PADS * 1.5, Bend = F.B.length ? F.B[F.B.length - 1].t : 0, tP = F.kind === 'fall' ? Math.max(F.tEnd, Math.min(Bend, F.tEnd + 60)) : LB + 0.9 * (F.tEnd - LB), total = PADS + RUN;
@@ -225,6 +285,8 @@
     '.fl-ov canvas{position:absolute;inset:0;width:100%;height:100%}' +
     '.fl-skip{position:absolute;right:20px;top:20px;z-index:3;background:rgba(6,9,24,.85)}' +
     '.fl-hud{position:absolute;inset:0;pointer-events:none}' +
+    '.fl-clock .pfr{font:600 1rem var(--font-body,system-ui);color:var(--mut);margin-top:2px;white-space:nowrap}' +
+    '@media (max-width:600px){.fl-clock:has(.pfr){flex-wrap:wrap;row-gap:0}.fl-clock .pfr{flex-basis:100%;margin-top:0}}' +
     '.fl-count{position:absolute;left:0;width:42%;top:30%;text-align:center;z-index:2;pointer-events:none;font:700 6rem/1 var(--font-head);color:var(--ink);text-shadow:0 2px 14px rgba(0,0,0,.85)}.fl-count.word{font-size:3.4rem}@media (max-width:600px){.fl-count{width:auto;right:0;top:35%;font-size:4.2rem}.fl-count.word{font-size:2.6rem}}' +
     '.fl-pan{position:absolute;padding:10px 16px;border-radius:14px;background:var(--fl-hud);border:1px solid var(--edge2);box-sizing:border-box}' +
     '.fl-hud .k{font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}' +
@@ -293,7 +355,7 @@
   }
 
   function run(opt) {
-    var n = Math.max(1, Math.min(15, opt.stars | 0)), F = simulate(n), SHORT = SHORT_LAUNCH && n < 15 && !opt.full && !/[?&]launch=full/.test(location.search), TL = SHORT ? quick(F) : timeline(F);
+    var n = Math.max(1, Math.min(15, opt.stars | 0)), F = simulate(n), SHORT = SHORT_LAUNCH && n < 15 && !opt.full && !/[?&]launch=full/.test(location.search), TL = F.padFilm ? padTL(F) : SHORT ? quick(F) : timeline(F);
     /* the short launch names only lift-off and where it ends up: the rest would flash past */
     var EVS = SHORT ? F.ev.filter(function (e) { return /^(Liftoff|Orbit|Fell back to Earth|Engines off|Back on the pad)$/.test(e.n); }) : F.ev;
     if (!document.getElementById('fl-css')) { var st = document.createElement('style'); st.id = 'fl-css'; st.textContent = CSS; document.head.appendChild(st); }
@@ -487,9 +549,142 @@
       ctx.textAlign = nx > 0.35 ? 'left' : nx < -0.35 ? 'right' : 'center'; var xl = ctx.textAlign === 'left' ? x : ctx.textAlign === 'right' ? x - tw : x - tw / 2;
       if (xl + tw > W - 8) { x -= xl + tw - (W - 8); } if (xl < 8) { x += 8 - xl; } if (Math.abs(nx) <= 0.35) y += ny > 0 ? 6 : -6; ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 4; ctx.fillText(txt, x, y); ctx.restore();
     }
+    /* ---------- drawing the pad films: dusk over the pad, the tower, the water-deluge steam, the engines' light, and the rocket ---------- */
+    var PF = F.padFilm ? (function () {
+      var K = { top: hex(col('--pf-sky-top')), mid: hex(col('--pf-sky-mid')), dusk: hex(col('--pf-dusk')), hill: col('--pf-hill'), land: col('--pf-land'), land2: col('--pf-land2'), sea: col('--pf-sea'), sea2: col('--pf-sea2'), lamp: col('--pf-lamp'),
+        lo: col('--pf-steel-lo'), hi: col('--pf-steel-hi'), tile: col('--pf-tile'), core: col('--pf-plume-core'), glow: hex(col('--pf-plume-glow')), spray: hex(col('--pf-spray')) };
+      /* steam puffs, let off while the engines fire near the ground: each drifts out from the pad, slows, rises and thins */
+      var puffs = [], rs = 7;
+      function rnd() { rs = (rs * 16807) % 2147483647; return rs / 2147483647; }
+      for (var te = -3; te < F.tEnd; te += 0.06) { var q = at(F.S, te), ex = q.y + 11, st = q.pw * Math.max(0, 1 - ex / 90); if (st < 0.12) continue;
+        for (var sd = -1; sd <= 1; sd += 2) for (var m = 0; m < 2; m++) puffs.push({ t: te, d: sd, v: 8 + rnd() * 40, st: st * (0.6 + 0.4 * rnd()), j: rnd(), y0: rnd() * 6, x0: q.x }); }
+      /* 3 stars: the spray thrown up where it hits the sea */
+      var drops = []; for (var dd = 0; dd < 120; dd++) drops.push({ v: 25 + rnd() * 50, th: (rnd() - 0.5) * (dd < 50 ? 0.35 : 1.1), r: 3 + rnd() * 6, j: rnd() });
+      var hills = []; for (var i = 0; i <= 48; i++) hills.push(0.35 + 0.65 * Math.abs(Math.sin(i * 0.83) * Math.cos(i * 0.29 + 1)));
+      var lamps = []; for (var l = 0; l < 26; l++) { lamps.push([rnd(), 0.4 + rnd() * 0.6]); }
+      /* the ground scene's own layers ("Make the ground view truly stunning", 1 Jan 2027: 16 px a metre, straight on), so the launch matches the Home it starts from.
+         "turned" is the film's way round; ?side=facing shows today's Home's. Neither is approved by John yet */
+      var side = /[?&]side=facing/.test(location.search) ? 'facing' : 'turned', img = {};
+      ['booster-' + side, 'ship-' + side, 'tower', 'mount', 'ground'].forEach(function (nm) { var im = new Image(); im.src = IMG + nm + '.webp'; img[nm.replace('-' + side, '')] = im; });
+      var hmax = [], mx = 0; F.S.forEach(function (q) { mx = Math.max(mx, q.y); hmax.push(mx); });
+      function hiBy(t) { var i = Math.max(0, Math.min(F.S.length - 1, Math.round((t - F.S[0].t) / 0.05))); return hmax[i]; }
+      return { K: K, puffs: puffs, drops: drops, hills: hills, lamps: lamps, hiBy: hiBy, img: img };
+    })() : null;
+    /* the camera: the pad and tower in view, widening as the rocket climbs (never closing in again while it falls), with a small shake from the engines on the ground */
+    /* the pad films keep one small readout in the clock's panel, so the picture has the whole window above the Skip button */
+    var prEl = null;
+    if (F.padFilm) { hud.querySelector('.fl-pb').style.display = hud.querySelector('.fl-ps').style.display = 'none'; prEl = document.createElement('div'); prEl.className = 'pfr'; hud.querySelector('.fl-clock').appendChild(prEl); }
+    var prLast = 0; function padRead(t) { var nw = performance.now(); if (nw - prLast < 120 && !ended) return; prLast = nw; var q = at(F.S, t), hh = Math.max(0, q.y);
+      prEl.textContent = 'Height ' + (hh < 1000 ? fmt(Math.round(hh)) + ' m' : km(hh) + ' km') + ' \u00b7 ' + fmt(q.v * 3.6) + ' km/h \u00b7 ' + (q.e ? q.e + ' engines lit' : 'engines off'); }
+    function padUsable() { var ec = ov.querySelector('.fl-end'); if (ec) return { top: 20, bot: ec.getBoundingClientRect().top - 12 }; var c = hud.querySelector('.fl-clock').getBoundingClientRect(); return { top: c.bottom + 10, bot: H - (PH ? 76 : 34) }; }
+    function padCam(t) {
+      /* close on the pad: the ground along the top of the readouts, the tower's mast near the top. As the rocket climbs past the tower the camera
+         tilts up after it and widens a little, so it stays big enough to see it tip; it comes back down with it */
+      var u = padUsable(), uh = Math.max(120, u.bot - u.top), q = at(F.S, t), hy = Math.max(0, q.y);
+      /* the view widens as it climbs, so the pad, the tower and the coast stay in the shot all the way to the top: the height reads against them */
+      var Hm = Math.max(PH ? 235 : 205, 1.15 * hy + 200), sc = Math.max(Hm / uh, (PH ? 250 : 280) / W);
+      var lo = Math.max(-10, hy + 178 - 0.9 * uh * sc), cy = lo + uh * sc / 2, cx = (PH ? 0 : 25) + (PH ? 0.95 : 0.8) * q.x;
+      var sh = q.pw * Math.max(0, 1 - (q.y + 11) / 60) * (F.kind === 'hold' ? 0.9 : 0.35);
+      return { cx: cx + sh * Math.sin(t * 61), cy: cy + sh * Math.cos(t * 47), sc: sc, my: (u.top + u.bot) / 2 };
+    }
+    function padFrame(now, t) {
+      var K = PF.K, q = at(F.S, t), y0 = Y(0), k = 1 / cam.sc;
+      /* sky: night overhead, the last of the dusk low down */
+      var hz = Math.max(0, Math.min(H, y0)), g = ctx.createLinearGradient(0, y0 - Math.max(H * 1.1, 700), 0, y0);
+      g.addColorStop(0, mix(K.top, K.top, 0)); g.addColorStop(0.6, mix(K.mid, K.mid, 0)); g.addColorStop(1, mix(K.dusk, K.dusk, 0));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, hz);
+      ctx.fillStyle = C.star; stars.forEach(function (z) { if (z[1] * H < hz * 0.7) { ctx.globalAlpha = z[2] * 0.7 * (1 - z[1] * H / (hz * 0.7)); ctx.fillRect(z[0] * W, z[1] * H, 1.3, 1.3); } }); ctx.globalAlpha = 1;
+      /* far hills, with the lights of the shore along their foot */
+      ctx.fillStyle = K.hill; ctx.beginPath(); ctx.moveTo(0, y0);
+      PF.hills.forEach(function (v, i) { ctx.lineTo(W * i / 48, y0 - 6 - v * (PH ? 18 : 30)); }); ctx.lineTo(W, y0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = K.lamp; PF.lamps.forEach(function (z) { ctx.globalAlpha = 0.5 + 0.5 * z[1]; ctx.fillRect(z[0] * W, y0 - 3, 1.6, 1.6); }); ctx.globalAlpha = 1;
+      /* the ground round the pad, then the sea beyond the shore */
+      var xs = Math.max(0, Math.min(W, X(SHORE)));
+      var gl = ctx.createLinearGradient(0, y0, 0, H); gl.addColorStop(0, K.land2); gl.addColorStop(1, K.land); ctx.fillStyle = gl; ctx.fillRect(0, y0, xs, H - y0);
+      var gs = ctx.createLinearGradient(0, y0, 0, H); gs.addColorStop(0, K.sea2); gs.addColorStop(1, K.sea); ctx.fillStyle = gs; ctx.fillRect(xs, y0 + Math.max(1, 1.5 * k), W - xs, H - y0);
+      var I = PF.img, ok = function (im) { return im && im.complete && im.naturalWidth; };
+      if (ok(I.ground)) ctx.drawImage(I.ground, X(-182), Y(1.5), 364 * k, 4.5 * k);
+      if (ok(I.tower)) ctx.drawImage(I.tower, X(-8.5), Y(146), 34 * k, 146 * k);   /* drawn at the real tower's 146 m */ else tower(Math.max(0, t));
+      if (ok(I.mount)) ctx.drawImage(I.mount, X(-17), Y(13), 41 * k, 13 * k);
+      /* the engines' light on everything near them */
+      /* the engines' light: on the pad, the mount, the tower and the steam near them, fading with height and dying with the engines */
+      var ex = q.x, ey = q.y + 11, pw = q.pw || 0, near = Math.max(0, 1 - ey / 120), gr = 70 * k * (0.5 + 0.5 * pw);
+      if (pw > 0.02 && near > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; var gx = X(ex), gy = Y(Math.min(ey, 8)), rg = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+        rg.addColorStop(0, 'rgba(' + K.glow.join(',') + ',' + (0.5 * pw * near).toFixed(3) + ')'); rg.addColorStop(1, 'rgba(' + K.glow.join(',') + ',0)'); ctx.fillStyle = rg; ctx.fillRect(gx - gr, gy - gr, gr * 2, gr * 2); ctx.restore(); }
+      /* the rocket, unless it has gone into the sea */
+      if (!q.gone) padRocket(q, t);
+      padSteam(t);
+      if (F.tI != null && t >= F.tI) padSplash(t - F.tI, q);
+    }
+    function padSteam(t) {
+      var rgb = hex(C.steam).join(','), k = 1 / cam.sc;
+      ctx.save();
+      PF.puffs.forEach(function (f) { var a = t - f.t; if (a < 0 || a > 11) return;
+        /* out along the ground from both sides of the mount, slowing as it spreads, then lifting and thinning: a low rolling cloud */
+        var dist = f.v * 2.6 * (1 - Math.exp(-a / 2.6)), rad = (4 + 7 * Math.sqrt(a) + f.j * 6) * (0.6 + 0.7 * f.v / 36), x = f.x0 + f.d * (8 + dist), y = f.y0 * 0.6 + rad * 0.32 + a * (0.4 + 1.2 * f.j) * (0.5 + 0.5 * a / 6);
+        x += 3 * Math.sin(a * 1.3 + f.j * 9) * Math.min(1, a / 2); y += 2 * Math.cos(a * 1.1 + f.j * 7) * Math.min(1, a / 2);   /* a little roll in it */
+        var al = f.st * 0.26 * Math.exp(-a / 4.2) * Math.min(1, a / 0.3); if (al < 0.01) return;
+        var px = X(x), py = Y(y), r = rad * k, g = ctx.createRadialGradient(px, py, 0, px, py, r);
+        g.addColorStop(0, 'rgba(' + rgb + ',' + al.toFixed(3) + ')'); g.addColorStop(0.6, 'rgba(' + rgb + ',' + (al * 0.45).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, 2 * Math.PI); ctx.fill(); });
+      ctx.restore();
+    }
+    /* the stack side on: a steel booster (grid fins at the top, the dark hot-staging ring) under the ship, whose heat shield darkens one side */
+    function padRocket(q, t) {
+      var K = PF.K, k = 1 / cam.sc, BL = 71, SL = 52, WD = 9, pw = q.pw || 0, cm = 50, I = PF.img, art = I.booster && I.booster.complete && I.booster.naturalWidth && I.ship.complete && I.ship.naturalWidth;
+      /* turned about its middle (50 m up); the engines' exit is 11 m above the pad floor while it stands on the mount */
+      ctx.save(); ctx.translate(X(q.x), Y(q.y + cm)); ctx.rotate(q.a); ctx.scale(k, k); ctx.translate(0, cm - 11);
+      /* the plume: a white-hot core and a golden flame, shorter when throttled back, splashing sideways when it meets the ground */
+      if (pw > 0.02) {
+        var fl = 0.93 + 0.07 * Math.sin(t * 37) * Math.sin(t * 23 + 1), L = (F.kind === 'hold' ? 48 : 30) * (0.35 + 0.65 * pw) * fl, gnd = q.a < 0.3 ? q.y + 11 : 1e9, Lc = Math.min(L, gnd + 2);
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        var gp = ctx.createLinearGradient(0, 0, 0, Lc); gp.addColorStop(0, K.core); gp.addColorStop(0.25, C.plume); gp.addColorStop(1, 'rgba(255,217,138,0)');
+        ctx.globalAlpha = Math.min(1, 0.35 + pw); ctx.fillStyle = gp; ctx.beginPath(); ctx.moveTo(-WD * 0.42, 1); ctx.quadraticCurveTo(-WD * 0.62, Lc * 0.5, 0, Lc); ctx.quadraticCurveTo(WD * 0.62, Lc * 0.5, WD * 0.42, 1); ctx.closePath(); ctx.fill();
+        if (L > gnd) { var sp = (L - gnd) * 1.6 + 8; ctx.globalAlpha = 0.6 * pw; var gg = ctx.createRadialGradient(0, gnd, 0, 0, gnd, sp); gg.addColorStop(0, C.plume); gg.addColorStop(1, 'rgba(255,217,138,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.ellipse(0, gnd - 1, sp, sp * 0.22, 0, 0, 2 * Math.PI); ctx.fill(); }
+        ctx.restore();
+      }
+      /* the pictures are drawn 153 m tall; 0.8 brings the stack to the real 123 m (booster 71 m, ship 52 m) beside the 146 m tower */
+      if (art) { ctx.scale(0.8, 0.8); ctx.drawImage(I.booster, -10, -80.5, 20, 81.5); ctx.drawImage(I.ship, -10, -151, 20, 72); ctx.restore(); return; }
+      /* drawn stand-in until the pictures have loaded: engine bells */
+      ctx.fillStyle = K.lo; ctx.beginPath(); ctx.moveTo(-WD * 0.45, 0); ctx.lineTo(WD * 0.45, 0); ctx.lineTo(WD * 0.5, -2.2); ctx.lineTo(-WD * 0.5, -2.2); ctx.fill();
+      var body = function (y1, y2) { var gb = ctx.createLinearGradient(-WD / 2, 0, WD / 2, 0); gb.addColorStop(0, K.lo); gb.addColorStop(0.42, K.hi); gb.addColorStop(0.62, K.hi); gb.addColorStop(1, K.lo); ctx.fillStyle = gb; ctx.fillRect(-WD / 2, -y2, WD, y2 - y1); };
+      body(2, BL);
+      ctx.strokeStyle = K.lo; ctx.globalAlpha = 0.35; ctx.lineWidth = Math.max(0.15, 0.7 * cam.sc); ctx.beginPath(); for (var r = 8; r < BL; r += 9) { ctx.moveTo(-WD / 2, -r); ctx.lineTo(WD / 2, -r); } ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.fillStyle = C.tower; ctx.fillRect(-WD / 2, -BL, WD, 2.2); ctx.fillRect(-WD / 2 - 3, -BL + 4, 3, 3.5); ctx.fillRect(WD / 2, -BL + 4, 3, 3.5);
+      /* the ship: tiles on its left half, flaps, the nose */
+      var s0 = BL + 0.5, s1 = BL + SL - 9;
+      body(s0, s1);
+      ctx.fillStyle = K.tile; ctx.fillRect(-WD / 2, -s1, WD * 0.42, s1 - s0);
+      var gn = ctx.createLinearGradient(-WD / 2, 0, WD / 2, 0); gn.addColorStop(0, K.lo); gn.addColorStop(0.5, K.hi); gn.addColorStop(1, K.lo); ctx.fillStyle = gn;
+      ctx.beginPath(); ctx.moveTo(-WD / 2, -s1); ctx.quadraticCurveTo(-WD / 2, -(BL + SL), 0, -(BL + SL)); ctx.quadraticCurveTo(WD / 2, -(BL + SL), WD / 2, -s1); ctx.fill();
+      ctx.fillStyle = K.tile; ctx.beginPath(); ctx.moveTo(-WD / 2, -s1); ctx.quadraticCurveTo(-WD / 2, -(BL + SL - 1), -WD * 0.08, -(BL + SL - 0.3)); ctx.lineTo(-WD * 0.08, -s1); ctx.fill();
+      ctx.fillStyle = C.tower; [-1, 1].forEach(function (d) { ctx.beginPath(); ctx.moveTo(d * WD / 2, -(BL + 14)); ctx.lineTo(d * (WD / 2 + 3.2), -(BL + 9)); ctx.lineTo(d * (WD / 2 + 3.2), -(BL + 2)); ctx.lineTo(d * WD / 2, -(BL + 1)); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(d * WD / 2, -(BL + SL - 14)); ctx.lineTo(d * (WD / 2 + 2.4), -(BL + SL - 16)); ctx.lineTo(d * (WD / 2 + 2.4), -(BL + SL - 20)); ctx.lineTo(d * WD / 2, -(BL + SL - 20)); ctx.fill(); });
+      ctx.restore();
+    }
+    /* 3 stars: the splash where it comes down in the sea, a flash, a white column of spray and a ring spreading on the water */
+    function padSplash(a, q) {
+      var K = PF.K, rgb = K.spray.join(','), k = 1 / cam.sc, x = X(q.x), y = Y(0);
+      if (a < 0.5) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; var fr = ctx.createRadialGradient(x, y, 0, x, y, 70 * k + 30); fr.addColorStop(0, 'rgba(' + K.glow.join(',') + ',' + (0.8 * (1 - a / 0.5)).toFixed(3) + ')'); fr.addColorStop(1, 'rgba(' + K.glow.join(',') + ',0)'); ctx.fillStyle = fr; ctx.fillRect(x - 70 * k - 30, y - 70 * k - 30, 140 * k + 60, 140 * k + 60); ctx.restore(); }
+      /* droplets flung up and out, falling back under gravity; a mist that spreads and hangs low over the water */
+      ctx.save();
+      PF.drops.forEach(function (d) { var x1 = q.x + d.v * Math.sin(d.th) * a, y1 = d.v * Math.cos(d.th) * a - 4.9 * a * a; if (y1 < -1) return;
+        var al = 0.95 * Math.max(0, 1 - a / 2.6) * (0.6 + 0.4 * d.j), r = (d.r + 3 * a) * k, px = X(x1), py = Y(y1), g = ctx.createRadialGradient(px, py, 0, px, py, r);
+        g.addColorStop(0, 'rgba(' + rgb + ',' + al.toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, 2 * Math.PI); ctx.fill(); });
+      var mw = (25 + 40 * Math.min(1, a / 2.5)) * k, mh = (8 + 14 * Math.min(1, a / 2)) * k, ma = 0.55 * Math.min(1, a / 0.4) * Math.max(0, 1 - a / 5), mg = ctx.createRadialGradient(x, y - mh * 0.4, 0, x, y - mh * 0.4, mw);
+      mg.addColorStop(0, 'rgba(' + rgb + ',' + ma.toFixed(3) + ')'); mg.addColorStop(1, 'rgba(' + rgb + ',0)'); ctx.fillStyle = mg; ctx.beginPath(); ctx.ellipse(x, y - mh * 0.4, mw, mh, 0, 0, 2 * Math.PI); ctx.fill();
+      ctx.restore();
+      var rr = (20 + 60 * a) * k; ctx.save(); ctx.strokeStyle = 'rgba(' + rgb + ',' + (0.6 * Math.max(0, 1 - a / 3.5)).toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(x, y + 1, rr + 4, Math.max(1.5, rr * 0.08), 0, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+    }
     function frame(now) {
       var dt = Math.min(0.1, (now - last) / 1000); last = now; if (!ended) p = Math.min(TL.total, p + dt);
-      var t = p < 0 ? 0 : TL.simAt(p); countSet();
+      var t = p < 0 ? (F.padFilm ? p : 0) : TL.simAt(p); countSet();
+      if (F.padFilm) {
+        var pc = padCam(t); cam = ended ? blend(camFrom || pc, pc, sm((now - endAt) / 1600)) : pc;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); padFrame(now, t); hudSet(t, at(F.S, t), null); padRead(t);
+        if (p >= TL.total && !ended) end();
+        if (!done) raf = requestAnimationFrame(frame); return;
+      }
       if (ended) { var ef = endFrame(); cam = blend(camFrom || ef, ef, sm((now - endAt) / 1600)); } else cam = camAt(Math.max(0, p));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var s = at(F.S, t); if (p < 0) s = Object.assign({}, s, { e: 33 }); var ds = D(s), skyF = Math.min(1, Math.max(0, s.h / 60e3));
@@ -542,8 +737,9 @@
       if (F.kind === 'escape') { setTimeout(close, 1800); return; }
       hud.style.display = 'none';
       var o = F.orbit || {}, title, line, facts;
-      if (F.kind === 'hold') { title = 'Engines off on the pad'; line = "The engines lit, but there wasn't enough fuel to lift off, so they shut down before the rocket was let go."; facts = 'Height 0 m'; }
-      else if (F.kind === 'hop') { title = 'Back on the pad'; line = "It lifted off, but there was only enough fuel for a short hop, not even as high as the tower."; facts = 'Highest point ' + fmt(F.maxh) + ' m'; }
+      if (F.kind === 'hold') { title = 'Engines off on the pad'; line = "The engines lit, but with so little fuel on board the flight computer shut them down before the clamps let go."; facts = 'Height 0 m'; }
+      else if (F.kind === 'hop') { title = 'Back on the pad'; line = "It lifted off, but there was only enough fuel for a short hop, then back down onto the mount."; facts = 'Highest point ' + fmt(F.maxh) + ' m'; }
+      else if (F.kind === 'fall' && F.padFilm && F.sea) { title = 'Fell into the sea'; line = 'It cleared the tower, but its fuel ran out before it was 1 km up, and it fell back.'; facts = 'Highest point ' + km(F.maxh) + ' km \u00b7 came down ' + fmt(F.range) + ' m out from the pad, in the sea'; }
       else if (F.kind === 'fall') { title = 'Fell back to Earth'; line = F.maxh < 100e3 ? "The ship didn't reach space." : 'You reached space but not orbital speed, so the ship fell back to Earth.'; facts = 'Highest point ' + km(F.maxh) + ' km \u00b7 ' + (F.range < 5e3 ? 'came down close to the launch site' : 'landed ' + fmt(F.range / 1000) + ' km away'); }
       else if (F.kind === 'orbit') { title = 'In orbit'; line = "You're in orbit, but there isn't enough fuel to escape Earth's gravity."; facts = 'Lowest point ' + fmt(o.per / 1000) + ' km \u00b7 highest point ' + fmt(o.apo / 1000) + ' km'; }
       else { title = n >= 14 ? 'In a bigger elliptical orbit' : 'In an elliptical orbit'; line = "You're in an elliptical orbit, but there isn't enough fuel to escape Earth's gravity."; facts = 'Lowest point ' + fmt(o.per / 1000) + ' km \u00b7 highest point ' + fmt(o.apo / 1000) + ' km'; }

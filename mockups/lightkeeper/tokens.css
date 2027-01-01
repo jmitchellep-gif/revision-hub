@@ -124,7 +124,7 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --gd-pool:#ffa64d4d; --gd-halo:#ffce8a4d; --gd-quiet:#d9d7d2; --gd-seg:#ffffff59; --gd-ink:#231703; --gd-arm:#ffc77a;
  /* the launch flight (flight.js, 29 Dec): stand-ins until ChatGPT's pictures. Ship path dotted and light, booster path dashed and darker, each labelled */
  --fl-sky-low:#1c2d5c; --fl-sky-high:#02040b; --fl-earth:#0d2a47; --fl-earth2:#163d63; --fl-air:#56B4E9;
- --fl-steam:#e6ebf2; --fl-tower:#8b96ad; --fl-ship:#eef3ff; --fl-boost:#E69F00; --fl-plume:#ffd98a; --fl-hud:rgba(3,5,13,.84);
+ --fl-steam:#e6ebf2; --pf-sky-top:#060a1a; --pf-sky-mid:#1c2550; --pf-dusk:#b0654c; --pf-hill:#0a0e1c; --pf-land:#05070d; --pf-land2:#131a2a; --pf-sea:#050d1a; --pf-sea2:#16304e; --pf-lamp:#ffd9a0; --pf-steel-lo:#6e7884; --pf-steel-hi:#dfe5ea; --pf-tile:#1a1d22; --pf-plume-core:#fffbea; --pf-plume-glow:#ffb45a; --pf-spray:#e9f1f7; --fl-tower:#8b96ad; --fl-ship:#eef3ff; --fl-boost:#E69F00; --fl-plume:#ffd98a; --fl-hud:rgba(3,5,13,.84);
  --brass1:#e9c77b; --brass2:#a87a2c; --brass3:#c89b48; --brass-hi:#fff6d8; --brass-lo:#7a5418; --brass-ink:#2a1a05;
 }
 :root{
