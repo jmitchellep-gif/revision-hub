@@ -1,32 +1,35 @@
-/* Sound for the blast doors. It knows nothing about the picture: the scene names each moment as it happens and this plays it, so the timings can change freely.
-     const s = LK_DOOR_SOUND('sound/doors/', 'deep' or 'iron');
-     button.onclick = () => s.start().then(...)   // must be inside a click: nothing can sound before one
-     s.cue('lock-1')   s.stop()   s.mute(true)
-   Moments, in order: lights-out, line-1..3, turn-1, lock-1, turn-2, lock-2, turn-3, lock-3, bars, dark, crack, heave, roll, land, arm, flare, lamps.
-   A turn lasts until its lock, the roll until the land, the arm until the flare (up to 3, 9 and 6 s). "dark" silences everything before it.
-   A moment with no file is silent. A file that hasn't arrived is skipped, never played late. Where the recordings come from: sound/SOURCES.md */
-window.LK_DOOR_SOUND = function (base, set) {
-  const SILENT = { iron: ['arm', 'flare'] };
-  const NAMES = ['lights-out', 'line-1', 'line-2', 'line-3', 'turn-1', 'lock-1', 'turn-2', 'lock-2', 'turn-3', 'lock-3', 'bars', 'dark', 'crack', 'heave', 'roll', 'land', 'arm', 'flare', 'lamps'];
+/* Sound for the blast doors: only what is moving, as it moves. It knows nothing about the picture or its timings: the scene announces each moment and this answers.
+     const s = LK_DOOR_SOUND('sound/doors/'); s.load();
+     button.onclick = () => { s.start(); ... }        // must be inside a click: nothing can sound before one
+     s.listen(document)                                // hears the scene's "doors:moment" {name} and "doors:speed" {v: 0..1} events
+     s.cue('lock-1')   s.speed(v)   s.stop()   s.mute(true)
+   Sounds: turn-1..3 (a ring's motor, until its lock), lock-1..3, bars, load (the motor takes the weight), roll (until land), land.
+   Moments with no sound here are silent on purpose. A file that hasn't arrived is skipped, never played late. Sources: sound/SOURCES.md */
+window.LK_DOOR_SOUND = function (base) {
+  const NAMES = ['turn-1', 'lock-1', 'turn-2', 'lock-2', 'turn-3', 'lock-3', 'bars', 'load', 'roll', 'land'];
   /* what each moment ends, and how gently (s) */
-  const ENDS = { 'lock-1': ['turn-1', .05], 'lock-2': ['turn-2', .05], 'lock-3': ['turn-3', .05], dark: ['*', .12], land: ['roll', .3], flare: ['arm', .5] };
-  const has = n => NAMES.includes(n) && !(SILENT[set] || []).includes(n);
+  const ENDS = { 'lock-1': ['turn-1', .07], 'lock-2': ['turn-2', .07], 'lock-3': ['turn-3', .07], roll: ['load', .6], land: ['roll', .22] };
+  /* the scene's own names for the same moments */
+  const SCENE = { 'ring-1-start': 'turn-1', 'ring-2-start': 'turn-2', 'ring-3-start': 'turn-3', 'ring-1': 'lock-1', 'ring-2': 'lock-2', 'ring-3': 'lock-3', 'bars-back': 'bars', crack: 'load', stop: 'land' };
   let ctx = null, out = null, muted = false, live = [];
   const buf = {}, raw = {};
-  const fetchAll = () => NAMES.filter(has).forEach(n => { raw[n] = raw[n] || fetch(base + set + '/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); });
+  const load = () => NAMES.forEach(n => { raw[n] = raw[n] || fetch(base + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); });
   function start(audio) {
     if (!ctx) { ctx = audio || new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = muted ? 0 : 1; out.connect(ctx.destination); }
-    fetchAll(); const woken = ctx.resume ? ctx.resume() : 0;
-    return Promise.all([woken, ...Object.keys(raw).map(n => raw[n].then(b => b && !buf[n] ? ctx.decodeAudioData(b.slice(0)).then(d => { buf[n] = d; }) : 0).catch(() => 0))]);
+    load(); const woken = ctx.resume ? ctx.resume() : 0;
+    return Promise.all([woken, ...NAMES.map(n => raw[n].then(b => b && !buf[n] ? ctx.decodeAudioData(b.slice(0)).then(d => { buf[n] = d; }) : 0).catch(() => 0))]);
   }
-  function fade(v, s, t) { if (v.gone) return; v.gone = true; v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(1, t); v.g.gain.linearRampToValueAtTime(0, t + s); v.src.stop(t + s + .02); }
-  function cue(n, when) {
-    if (!ctx) return; const t = Math.max(ctx.currentTime, when || 0), e = ENDS[n];
-    if (e) live.forEach(v => { if (e[0] === '*' || v.n === e[0]) fade(v, e[1], t); });
-    if (!has(n) || !buf[n]) return;
-    const src = ctx.createBufferSource(), g = ctx.createGain(), v = { n, src, g }; src.buffer = buf[n]; src.connect(g); g.connect(out); src.start(t);
-    live.push(v); src.onended = () => { live = live.filter(x => x !== v); };
+  function fade(v, s) { if (v.gone) return; v.gone = true; const t = ctx.currentTime; v.g.gain.setValueAtTime(1, t); v.g.gain.linearRampToValueAtTime(0, t + s); v.src.stop(t + s + .02); }
+  function cue(n) {
+    if (!ctx) return; const e = ENDS[n]; if (e) live.forEach(v => { if (v.n === e[0]) fade(v, e[1]); });
+    if (!buf[n]) return;
+    const src = ctx.createBufferSource(), g = ctx.createGain(), move = ctx.createGain(), v = { n, src, g, move };
+    src.buffer = buf[n]; src.connect(move); move.connect(g); g.connect(out); src.start(); live.push(v); src.onended = () => { live = live.filter(x => x !== v); };
   }
-  return { NAMES, has, start, cue, load: fetchAll, stop(s) { if (ctx) live.forEach(v => fade(v, s == null ? .25 : s, ctx.currentTime)); },
+  /* the glide follows the doors: quieter and a little lower when they are slow */
+  function speed(x) { if (!ctx) return; const u = Math.max(0, Math.min(1, x)), t = ctx.currentTime; live.forEach(v => { if (v.n !== 'roll' || v.gone) return; v.move.gain.setTargetAtTime(.3 + .7 * Math.sqrt(u), t, .05); v.src.playbackRate.setTargetAtTime(.86 + .14 * u, t, .08); }); }
+  function stop(s) { if (ctx) live.forEach(v => fade(v, s == null ? .25 : s)); }
+  return { NAMES, load, start, cue, speed, stop, get ready() { return NAMES.every(n => buf[n]); },
+    listen(el) { el.addEventListener('doors:moment', e => { const n = e.detail && e.detail.name; if (n === 'skip') stop(); else cue(SCENE[n] || n); }); el.addEventListener('doors:speed', e => speed(e.detail.v)); },
     mute(m) { muted = m; if (out) out.gain.setTargetAtTime(m ? 0 : 1, ctx.currentTime, .03); } };
 };

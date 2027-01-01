@@ -1,25 +1,20 @@
 # Sound for the big scenes (1 Jan 2027)
 
-Asked for by John, 1 Jan 2027 ("might want to think about sounds for these scenes too"). **Nothing here is on the site until he says yes.** Door trial: `mockups/lightkeeper/door-sound-trial.html`, linked from nowhere.
+Asked for by John, 1 Jan 2027. His answer to the first two door sets, the same evening: "the sounds just don't really work. Yeah, we want to hear sounds of movement". Both sets are deleted. **Nothing here is on the site until he says yes**, and launch and card pack wait until he likes the doors.
 
 ## The rule: if you could hear it from where you are, you hear it
-No air, no sound. On the ground, sound comes through the air. On board, it comes through the hull and the cabin air. Nothing outside the ship in space ever makes a noise. Music is allowed, because it is the film's, not the galaxy's.
+No air, no sound. On the ground, sound comes through the air. On board, it comes through the hull and the cabin air. Nothing outside the ship in space ever makes a noise. No music, ringing notes, groans or booms: the sound of a well-built ship moving.
 
-## 1. Blast doors, first opening
+## 1. Blast doors
 | Moment | Sound |
 |---|---|
-| Room goes out | one dull switch; the room's hum dies away |
-| Door lights | three small clicks |
-| Three locks | the ring grinds round, then a clunk. Each is lower and heavier than the last. In B each also rings a note |
-| Bolts | a breath of air, two bars drawn back |
-| Everything dark | **total silence**, about 0.8 s. The most important moment in the track |
-| Crack, heave | a sharp knock, then metal groaning under load |
-| Roll and land | slow, deep grinding, ended by one heavy jolt |
-| Grey galaxy held | the echo dies to **nothing** |
-| The arm lights, the flare | A: silent. B: a string chord gathers from the bottom up, and is whole at the flare |
-| Lamps return | two clicks and the hum |
-
-Everyday opening: bolts, a short roll and a softer landing, no music. Not made yet.
+| Each ring turns | a small, steady motor, for exactly as long as the ring moves |
+| Each ring lines up | one clean click, a little deeper each time |
+| Bolts draw back | two short slides, one each side |
+| Doors start | a motor taking the load |
+| Doors move | a smooth glide on rails, louder and quieter with the doors' real speed |
+| Doors stop | one soft, heavy settle |
+| Lights, galaxy, arm | silent |
 
 ## 2. Launch
 Real recordings. Heard from the ground until the ship is too far away, then from on board.
@@ -46,4 +41,4 @@ Close, small and dry: foil crinkle as it is held, one clean tear, the card slidi
 - The Pale Blue Dot recording already remembers a choice (`lk-sound`). Use the same one.
 
 ## For whoever builds it in
-`door-sound.js` knows only named moments, not times. Load it, call `start()` inside the click, then `cue('lock-1')` and so on as each thing happens; `stop()` on Skip. The list of moments is at the top of the file. Changed timings need no new sound unless a ring turns for more than 3 s, the roll lasts more than 9 s, or the arm takes more than 6 s.
+`door-sound.js` answers the scene's own events (`doors:moment` and `doors:speed`), so changed timings need no new sound unless a ring turns for more than 3 s or the doors move for more than 9 s. Call `start()` inside the click. How to use it is at the top of the file.
