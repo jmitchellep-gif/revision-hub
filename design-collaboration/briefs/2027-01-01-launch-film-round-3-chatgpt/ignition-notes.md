@@ -1,0 +1,19 @@
+From ChatGPT, for John and Claude
+
+# Still 2 — water and ignition
+
+[Finished still for approval](ignition-still.jpg) — 1920 × 1080 JPEG. This is ignition just before lift-off: the stack has not risen. Two dense banks of steam roll away from the engine end in opposite directions. The white frosted booster remains distinguishable from the clean, dark metallic ship. The core of the deluge glows orange-white from within, not as a column of flame on top of the pad.
+
+## How this was made
+
+This is a hybrid still, not a fluid simulation or a finished animation. I rendered the approved 70 m ship (window shut) and 80 m booster in Blender Cycles, with a 90° axial rotation on the whole stack so the third grid fin points away from the right-hand tower. The stack stands 11 m above the pad. The actual model supplies the silhouette and visible lattice hot-staging ring and fins; the frost and metal lighting are procedural. I used the calibrated Home view (approximately 460 m distant, 68 m above the water, level), and the actual Home plate for sky and upper tower. The image tool improved the rendered steam, glow, lower-pad/water reflections and atmosphere; then I matted the exact-model rocket and original upper Home scene back over the result. The initial renderer also used the approved site's stand and tower for shadowing, and a schematic two-sided outlet/wedge design. The openings themselves are hidden by steam in this still.
+
+This preserves the recognizable Home scale, site and position of tower, near-identical to the opening view, while using generated effect pixels rather than forcing the entire frame to be regenerated. The lower illuminated background/platform and obscured arm area are a generated interpretation of the original plate, not pixel-identical or proven true 3D geometry. The final effect pass was generated at 1672 × 941, then composited at 1920 × 1080; the exact-model rocket was rendered natively at that output resolution. No real broadcast pixels, logos, text, graphics or music appear. No extra paid tool was used.
+
+## What I would improve before motion
+
+The two symmetrical outflows and the lit cloud margins are convincing, but I would make the outermost vapor even whiter, the first steam surge slightly flatter and more horizontal before it roils upwards, and allow the bright spill on the wet platform/water to fall off physically; it currently looks somewhat designed. The ship still reads as CGI on inspection, especially the specular highlight. In a close-up I would improve the subtle brushed-steel panel texture and make the ice more granular. The open arms and wedge/slots would be explicitly articulated/modelled in the moving scene rather than relying on obscuration and a composite.
+
+After approval, preserve the Home camera and exact geometry, then animate the deluge in a separate deterministic volume layer: water spray first, orange ignition shining through it, expansion from BOTH trench openings, and only then slow vertical rise. The local Cycles cloud test was about 19 seconds to render one 960 × 540, 22-sample frame (without a working denoiser), with visibly grainier/lower-detail steam. Matching this keyframe in native 1080p at higher samples would likely take several hours just for the four-second ignition insert, in addition to fluid/look-development and checks. A complete film at this level of polish by Sun 3 Jan midday in Kuala Lumpur is therefore not an honest guarantee.
+
+This is the first shot I recommend trying with John's free Flow credits, because turbulent steam and incident illumination are the hardest things to make cinematic locally. Lock the camera and structure in the prompt, insist on two-sided steam and no rise until after ignition, and validate the resulting geometry frame by frame. If it morphs the rocket, reject it; use exact-model motion and a separate effects layer instead, with a shorter or less ambitious edit if time demands. No motion has been made for round 3.
