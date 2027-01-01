@@ -23,7 +23,7 @@ The real stills must never go in this folder, because it is public. Yours can.
 
 | Still | Our shot, and where it comes in the film | Check before sending |
 | --- | --- | --- |
-| 1 | On the stand, 0 to 3 s. Use our Home view, not the still's camera | Frost and vapour on the booster only |
+| 1 | On the stand, 0 to 3 s. Use our Home view, not the still's camera | Frost on both stages. Thick vapour on the booster only |
 | 2 | Water, then ignition, 3 to 7 s. Our Home view | Steam goes out sideways, in two directions |
 | 3 | Looking down as it climbs, 9 to 14 s | Fins to the sides, ice streaming off |
 | 4 | Camera on the ship, 18 to 23 s | The ground is far below and shrinking |
@@ -36,6 +36,29 @@ The real stills must never go in this folder, because it is public. Yours can.
 | 11 | Cruising in orbit, about 80 s | Engines off, a lot of empty space |
 
 Pictures 2, 5 and 8 would also make good first frames for short Google Flow clips. John has a small number of free credits a day, so suggest which to spend them on.
+
+## Pictures 2 and 5: what to fix
+
+John has seen both. The ignition picture is excellent. Sending picture 2 again means **two matching pictures**: 2A before the water starts, and 2B at ignition. Same camera, same rocket, same scenery, pixel for pixel. Only the steam, the fire and their light differ.
+
+**Picture 2, ignition**
+
+1. **Frost on the ship,** as in section 3 below. From Home that's the right half of the ship, up to about y = 304 in a 1920 x 1080 picture.
+2. **The platform has turned into water.** Inside the ring of lights it must be solid: flat, dark, slightly wet concrete with fine joints, as on Home. It can shine, but without ripples. Water is only outside the ring.
+3. **The scenery is squeezed by about 8%.** The whole Home picture (3195 x 1665) was fitted into 16:9, so the tower, the galaxy and the ring are too narrow and the tower is too close to the rocket. Cut it instead: take x = 190 to 3150 at full height, then scale by 0.6486. The rocket then stands at x = 960, with 1 m = 3.37 px.
+4. **The stand has gone.** The booster's white body runs right down to the floor. It should end about 11 m up, near y = 716, on the stand from Home. Steam can hide the stand in 2B, but 2A must show it.
+5. **The tower's arms have gone.** Put them back as on Home, behind the rocket, none crossing in front of it.
+6. **Edges.** Both stages have a speckled, glowing outline, and there's a faint pale streak just left of the ship above the ring. Clean both. A video tool would make them flicker.
+
+**Picture 5, hot staging**
+
+1. **Frost on both stages.** White on the booster, and on the ship's bare steel up to the same line, with plain steel above it. Now both look freshly polished.
+2. **Far more gas.** It should burst out all round the ring, bright white and dense near the ring, thinning as it spreads, reaching several rocket widths out. Now it's two thin wisps.
+3. **Engines that are clearly lit.** Five bright nozzles in the middle of the booster, and a faint, wide, see-through plume behind them. The ship's engines are lit too, so light should show through the gaps in the ring.
+4. **The time of day.** We launch at twilight, but this is a midday ocean. At this height the rocket can be in low sunlight while the ground below is still dark, with a thin band of colour along the horizon.
+5. **Edges.** The long edges are jagged, like a cut-out. Smooth them, and let the scene's light fall on the steel.
+
+**Right already:** the quarter turn and the fins, the tower on the right, steam to both sides, the orange light inside it, the rocket still on the ground, the 58° lean, the closed window, and one ring, on the booster.
 
 ## What the real flight shows
 
@@ -56,7 +79,7 @@ John asked us to check these. We looked at the Flight 16 video frame by frame. *
 
 | Clock | What happens |
 | --- | --- |
-| before -9 s | Still. Frost and vapour only |
+| before -9 s | Still. Frost on both stages, vapour off the booster |
 | -9 s | Water jets start under the rocket |
 | -8 to -2 s | White spray spreads out low on both sides |
 | about -1 s | Engines light: an orange glow inside the spray |
@@ -68,7 +91,9 @@ You can shorten the wait, but keep the order. We told you the water starts 4 sec
 ### 3. What vents before launch
 
 - **Wrong now:** the white stream starts at the top of the booster, right under the ship, and runs down between the rocket and the tower. John read it as exhaust from the ship.
-- **Right (seen):** cold vapour pours off **the booster,** down its side **away from the tower,** and drifts. It's soft and slow, nothing like a jet. The ship is almost clean.
+- **Right (seen):** cold vapour pours off **the booster,** down its side **away from the tower,** and drifts. It's soft and slow, nothing like a jet. Only thin wisps come off the ship.
+- **The ship is frosted too. Our page was wrong to call it almost clean, and John spotted it.** In still 2 the camera faces the ship's black heat shield tiles, which hide the frost. Still 5 shows its bare steel side: bright white over the tanks, with a clear straight upper edge and plain steel above. It is still white when the stages part.
+- **Where the frost goes on our ship:** on the bare steel, from just above the engines up to 42 m above the ship's base, where our top tank ends. None on the tiles, and none on the crew section or nose above that line. The tiles face away from the tower, the same way as the third fin. So from the Home view the left half of the ship is dark tiles and **the right half, facing the tower, is white.**
 
 ### 4. Engines at hot staging: John is right that the plume shrinks
 
