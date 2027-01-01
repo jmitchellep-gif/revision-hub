@@ -1,7 +1,7 @@
 """Makes the site's copy of a ChatGPT pack opening (opening-v3 and later).
 Usage: python3 -I tools/art/pack-frames.py <folder with card-positions.json> <unzipped frames folder> <out folder>
 Writes <out>/meta.json (fps, frame count, canvas size, per-frame card list) and <out>/<720|480>/{r,f}NNN.webp,
-sized by canvas WIDTH so a taller canvas (e.g. 1080 x 2400) swaps straight in."""
+plus hold.webp (the waiting pack, frame 0); sized by canvas WIDTH so a taller canvas (e.g. 1080 x 2400) swaps straight in."""
 import json, os, sys
 from PIL import Image
 src, frames, out = sys.argv[1:4]
@@ -13,7 +13,12 @@ for f in d['frames']:
     q = [round(v, 1) for p in f['quad_px'] for v in p]
     e = [[round(v, 1) for p in quad for v in p] for quad in f.get('edge_quads_px', [])]
     cards.append([1 if f['face'] == 'front' else 0, q, round(f.get('brightness', 1), 3), e])
-json.dump({'fps': d['fps'], 'n': N, 'w': W, 'h': H, 'card': d['card_image_px'], 'cards': cards}, open(os.path.join(out, 'meta.json'), 'w'), separators=(',', ':'))
+# the sealed pack's box in frame 0 (rear and front together), and the waiting picture made from it
+r0 = Image.open(os.path.join(frames, 'foil-rear-0000.webp')).convert('RGBA'); r0.alpha_composite(Image.open(os.path.join(frames, 'foil-front-0000.webp')).convert('RGBA'))
+bx = list(r0.getchannel('A').point(lambda v: 255 if v > 128 else 0).getbbox())
+r0.resize((720, round(720 * H / W)), Image.LANCZOS).save(os.path.join(out, 'hold.webp'), quality=82, method=6)
+ys = [v for c in cards if c for v in c[1][1::2]]
+json.dump({'fps': d['fps'], 'n': N, 'w': W, 'h': H, 'card': d['card_image_px'], 'pack': [bx[0], bx[1], bx[2] - bx[0], bx[3] - bx[1]], 'cardY': [min(ys), max(ys)], 'cards': cards}, open(os.path.join(out, 'meta.json'), 'w'), separators=(',', ':'))
 tot = {}
 for s in (720, 480):
     os.makedirs(os.path.join(out, str(s)), exist_ok=True); tot[s] = 0
