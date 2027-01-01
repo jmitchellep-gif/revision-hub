@@ -74,7 +74,7 @@ Built from John's own timeline (the "History of Space Exploration" cards at the 
 | 5 | People walk on the Moon · 1969 · Armstrong and Aldrin, with Collins | Standard date (20 Jul), to link |
 | 6 | A probe reaches interstellar space · launched 1977, crossed over 2012 · Voyager 1 | [NASA/JPL](https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space) |
 | 7 | A used rocket flies again · 2017 · Falcon 9 | [Guinness World Records](https://www.guinnessworldrecords.com/world-records/468195-first-re-use-of-an-orbital-class-rocket-stage) (30 Mar 2017) |
-| 8 | People fly around the Moon again, the first time in over 50 years · 2026 · Artemis II | [NASA](https://www.nasa.gov/mission/artemis-ii/) (launched 1 Apr 2026, round the Moon 6 Apr) |
+| 8 | Both stages caught by the tower · 21–22 Dec 2026 · Starship Flight 16 (John, 1 Jan 2027, replaces Artemis II) | [Spaceflight Now](https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/) (Booster 23 caught about 6.5 min after launch, Ship 43 about 22.5 h later) |
 
 The V-2 is kept because John's own timeline includes it. Its card back must say honestly that it was a weapon, and that it was built by forced labour: [Astronomy](https://www.astronomy.com/space-exploration/devils-bargain-remembering-mw-18014-80-years-later/) gives about 20,000 deaths, across the whole Mittelbau-Dora camp system where V-2s were built, not only among the workers who built them.
 
@@ -89,7 +89,7 @@ The V-2 is kept because John's own timeline includes it. Its card back must say 
 - **Removed:**
   - "Colonisation of Mars begins, 2018" and "terraforming, 2040": these were predictions that didn't happen.
   - "The largest rocket is under construction": Starship has flown since 2023, its booster was first caught by the launch tower on 13 Oct 2024, and one reached orbit on 21 Dec 2026 ([Via Satellite](https://www.satellitetoday.com/launch/2026/12/21/spacex-catches-super-heavy-booster-and-sends-starship-to-orbit/)).
-- **Added:** Artemis II (2026).
+- **Added:** Artemis II (2026), replaced on 1 Jan 2027 by the first Starship double catch (John).
 - **Left out to keep 8:** the Wright Flyer, Laika, Luna 2, Hubble, the ISS and Rosetta.
 - **Could swap in:**
   - Chang'e 4, the first landing on the Moon's far side (3 Jan 2019, [Planetary Society](https://www.planetary.org/articles/change4-success)).

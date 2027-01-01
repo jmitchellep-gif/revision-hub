@@ -212,7 +212,7 @@ Story mode starts on. New students are offered the option to turn it off, and th
 | **Artefacts** | Starting a topic, or the core skills | The topic's first star is lit; for the core skills, the first core skill star (ours) | A famous object, such as Marie Curie's notebook. Its light grows as more of the topic's stars reach Main-sequence |
 | **Space images** | Finishing a topic | Every star in the topic is lit | A famous space photograph, each further from home |
 | **Books** | Mastering a topic | Every star in the topic is Main-sequence | A real book that opens at a passage chosen to make them want to read it |
-| **Rocketry** | Core skills | Finishing, then mastering, each of the 4 core skills | A card from the history of rockets, Goddard to Artemis II |
+| **Rocketry** | Core skills | Finishing, then mastering, each of the 4 core skills | A card from the history of rockets, Goddard to the first Starship double catch |
 | **Quotes** | The big moments | Reaching the moment | A quote card, engraved on the ship afterwards (ours) |
 
 **Big moments**, in order: first visit, first star lit, rocket built, launch, doors open, core ignites, every star lit, every star at Main-sequence. Triggers, what each leaves behind, and every card are in [`reward-paths.md`](reward-paths.md).

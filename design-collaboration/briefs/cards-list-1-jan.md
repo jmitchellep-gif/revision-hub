@@ -20,7 +20,7 @@ ON THE CARD (John, 1 Jan 2027): just the name and the year, e.g. "Marie Curie, 1
 
 ## The other 16 cards in the album (binder)
 - 8 space photos: settled by John 31 Dec (Blue Marble, Earthrise, Saturn, Pluto, Webb Pillars, Milky Way heart, M87*, Webb deep field). Real agency photos: finished.
-- 8 rocketry cards: Goddard 1926, V-2 1944, Sputnik 1957, Gagarin/Tereshkova 1961/63, Apollo 11, Voyager 1, Falcon 9 SES-10, Artemis II. All real photos except Gagarin/Tereshkova, which has NO picture (only Roscosmos photos, no licence found).
+- 8 rocketry cards: Goddard 1926, V-2 1944, Sputnik 1957, Gagarin/Tereshkova 1961/63, Apollo 11, Voyager 1, Falcon 9 SES-10, Starship Flight 16 double catch (21–22 Dec 2026, SpaceX photo). All real photos except Gagarin/Tereshkova, which has NO picture (only Roscosmos photos, no licence found).
 - Card design (front, back, frame, finish) for all 24 is not designed yet; today's card is the plain pop-up panel.
 
 ## Paste box for ChatGPT (ready 1 Jan 2027, after John accepted opening v4)

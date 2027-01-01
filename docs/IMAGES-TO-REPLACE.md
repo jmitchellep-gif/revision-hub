@@ -382,7 +382,7 @@ Done 25 Dec: 15 of the 16 cards now use the real photo from its agency, saved at
 | Rocketry 4: Gagarin and Tereshkova, 1961 and 1963 | None yet | The photos found are credited to Roscosmos with no licence; the slides' colourised portraits couldn't be traced | **To find**, or John's choice |
 | Rocketry 2: V-2 | A 1946 US Army launch at White Sands, not the 1944 flight | NASA image 9131496 | Done; the photo's caption says so |
 | Rocketry 3: Sputnik 1 | A full-size model at the Paris Air Show, 1975 | NASA image S76-22361 | Done; the caption says it's a model |
-| All the others | Goddard 1926, Apollo 11 AS11-40-5903, Voyager 1 launch PIA21747, Falcon 9 SES-10 (SpaceX, CC0), Artemis II launch; Blue Marble, Earthrise, Saturn PIA17172, Pluto PIA19952, Pillars Webb 2022 (weic2216a), Roman Milky Way heart, M87* (eso1907a, CC BY 4.0), Webb's First Deep Field | NASA, ESA/Hubble, ESO, SpaceX | Done |
+| All the others | Goddard 1926, Apollo 11 AS11-40-5903, Voyager 1 launch PIA21747, Falcon 9 SES-10 (SpaceX, CC0), Starship Flight 16 ship catch (SpaceX; John, 1 Jan 2027: SpaceX photos are fine); Blue Marble, Earthrise, Saturn PIA17172, Pluto PIA19952, Pillars Webb 2022 (weic2216a), Roman Milky Way heart, M87* (eso1907a, CC BY 4.0), Webb's First Deep Field | NASA, ESA/Hubble, ESO, SpaceX | Done |
 | Rocketry slides' flags | Russian flags on the Soviet missions | Don't reuse: the missions were Soviet, not Russian | Dropped |
 
 ## Radioactivity Lab (`mockups/lightkeeper/sims/radioactivity-lab.html`, version 39, 22 Dec 2026)

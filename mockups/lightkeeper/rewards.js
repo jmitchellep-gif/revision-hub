@@ -91,9 +91,9 @@ const ROCKETS=[
  {id:"falcon-9",name:"A used rocket flies again",line:"30 Mar 2017 · Falcon 9",credit:"SpaceX (CC0)",
   facts:["The first reflight of an orbital-class rocket stage, carrying the SES-10 satellite.","The booster had flown and landed before, on 8 Apr 2016, sending supplies to the ISS.","It landed again, on a drone ship at sea, about 10 minutes after launch."],
   src:[["SpaceX photo on Wikimedia Commons","https://commons.wikimedia.org/wiki/File:SES-10_Launch_-_world%27s_first_reflight_of_an_orbital_class_rocket_(33361035200).jpg"],["Guinness World Records","https://www.guinnessworldrecords.com/world-records/468195-first-re-use-of-an-orbital-class-rocket-stage"]]},
- {id:"artemis-2",name:"People fly around the Moon again",line:"1 Apr 2026 · Artemis II",credit:"NASA/Michael DeMocker",
-  facts:["The first crewed flight of NASA's Artemis programme, launched by the SLS rocket.","The crew: Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen of the Canadian Space Agency.","A journey of about 10 days around the Moon and back."],
-  src:[["NASA image SLS_MAF_20260401_ArtemisIILaunch_03",NIL+"SLS_MAF_20260401_ArtemisIILaunch_03"]]}];
+ {id:"double-catch",name:"Both stages caught by the tower",line:"21–22 Dec 2026 · Starship Flight 16",credit:"SpaceX",about:"Ship 43 held by the tower's arms at Starbase, Texas",
+  facts:["Launched from Starbase, Texas, on 21 Dec 2026. Super Heavy Booster 23 flew back and was caught by the tower's arms about 6.5 minutes later.","Ship 43 released 24 Starlink satellites and went 14 times round Earth, about 275 km up.","About 22.5 hours after launch the tower caught the ship too: the first time both stages of a Starship came back on the same flight."],
+  src:[["Spaceflight Now: Double catch","https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/"],["SpaceX photo, as published by autoevolution","https://www.autoevolution.com/news/starship-flight-16-in-glorious-photos-plus-the-juicy-details-of-a-mission-for-the-history-books-280332.html"]]}];
 
 const slots=[];
 /* short = the topic's short name (or "Core skills" for the ninth, t:0), for labels in the Collection */
