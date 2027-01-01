@@ -18,7 +18,7 @@
 .wr .pk,.wr-fly .pk,.wr-big .pk{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wr .pk2{transform:translate(5px,-5px) rotate(6deg);opacity:.9}
 .wr .n{position:absolute;right:-12px;top:-10px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--wr-pill);color:var(--ink);border:1.5px solid var(--wr-gold-2);font:800 12px/19px var(--font-body);text-align:center;box-sizing:border-box}
-.wr.sm{width:24px;height:34px}.wr.sm::before{content:"";position:absolute;inset:-8px -10px}.wr.sm .n{right:auto;left:20px;top:-6px;height:18px;min-width:18px;font-size:10px;line-height:15px;padding:0 4px}
+.wr.sm{width:18px;height:26px;filter:drop-shadow(0 0 0 transparent)}.wr.sm::before{content:"";position:absolute;inset:-8px -10px}.wr.sm .n{right:auto;left:20px;top:-6px;height:18px;min-width:18px;font-size:10px;line-height:15px;padding:0 4px}
 .wr:hover,.wr:focus-visible{outline:3px solid var(--wr-gold-2);outline-offset:3px;border-radius:4px}
 .wr-fly{position:fixed;z-index:61;width:46px;height:64px;pointer-events:none;filter:drop-shadow(0 8px 16px var(--wr-shadow));transition:transform 1.1s cubic-bezier(.3,.1,.2,1),opacity .3s}
 .wr-big{position:fixed;z-index:81;left:50%;top:50%;width:180px;height:252px;margin:-126px 0 0 -90px;pointer-events:none;transition:transform .5s ease,opacity .35s ease .25s;filter:drop-shadow(0 20px 40px var(--wr-shadow))}
@@ -28,15 +28,15 @@
   /* ChatGPT's foil pack (John, 1 Jan): the small copy has a thicker orbit line so it still shows at 46 x 64 */
   const pack = (cls, big) => `<img class="pk ${cls || ''}" src="img/wrap/foil-pack${big ? '' : '-small'}.webp" alt="" aria-hidden="true" draggable="false">`;
   let tgt = null;
-  /* on the album: tucked into its top right corner. On a button (phones, where no album shows): a small one on the button's top right corner, clear of its words */
+  /* on the album: tucked into its top right corner. On the Collection button (ground Home, phones): a small pack in place of the button's card icon, clear of its word */
   const small = t => !t.matches('[data-album]');
-  function where(t) { const r = t.getBoundingClientRect(); return small(t) ? { x: r.right - 16, y: Math.max(8, r.top - 12) } : { x: r.right - 46 - Math.min(14, r.width * .1), y: r.top + Math.min(14, r.height * .1) }; }
+  function where(t) { const r = t.getBoundingClientRect(); return small(t) ? { x: r.left + (r.height - 18) / 2 - 2, y: r.top + (r.height - 26) / 2 } : { x: r.right - 46 - Math.min(14, r.width * .1), y: r.top + Math.min(14, r.height * .1) }; }
   function show(t) {
     style(); if (t) tgt = t;
     { const r = get(); if (r.fly && r.fly.length && tgt && document.contains(tgt) && tgt.getClientRects().length) { delete r.fly; put(r); if (!RM()) { const e = document.getElementById('wrPile'); if (e) e.remove(); fly(() => show()); return; } } } let el = document.getElementById('wrPile'); const ids = all();
     if (!ids.length || !tgt || !document.contains(tgt) || !tgt.getClientRects().length) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement('button'); el.id = 'wrPile'; el.className = 'wr'; el.type = 'button'; el.onclick = e => { e.stopPropagation(); open(); }; document.body.appendChild(el); }
-    el.classList.toggle('sm', small(tgt)); el.innerHTML = (ids.length > 1 ? pack('pk2') : '') + pack() + `<span class="n">${ids.length > 1 ? ids.length : 'New'}</span>`;
+    el.classList.toggle('sm', small(tgt)); el.innerHTML = (ids.length > 1 ? pack('pk2') : '') + pack() + (small(tgt) && ids.length < 2 ? '' : `<span class="n">${ids.length > 1 ? ids.length : 'New'}</span>`);
     el.setAttribute('aria-label', ids.length > 1 ? ids.length + ' new cards, wrapped. Open one' : 'A new card, wrapped. Open it');
     el.title = ids.length > 1 ? ids.length + ' new cards' : 'A new card';
     const p = where(tgt); el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
@@ -64,8 +64,9 @@
   /* ---- opening the pack (John, 1 Jan: "now we need an opening animation"). It lifts off the album to the middle, the student tears
      the crimped top off (drag along it, or click, tap, Enter or Space), the card slides out face down and turns over into the quote card.
      Skip (or Esc) goes straight to the card; with reduced motion the pack simply gives way to the card. ---- */
-  const css2 = `.uw{position:fixed;inset:0;z-index:79;background:var(--qc-veil);opacity:0;transition:opacity .45s ease;touch-action:none}
-.uw.in{opacity:1}
+  const css2 = `.uw{position:fixed;inset:0;z-index:79;touch-action:none}
+.uw::before{content:"";position:absolute;inset:0;background:var(--qc-veil);opacity:0;transition:opacity .45s ease}
+.uw.in::before{opacity:1}
 .uw-pk{position:fixed;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);transform-origin:50% 50%;transition:transform .7s cubic-bezier(.2,.8,.2,1);cursor:grab;outline:0}
 .uw-pk:focus-visible .uw-body{filter:drop-shadow(0 0 0 var(--wr-gold-2)) drop-shadow(0 0 6px var(--wr-gold-2))}
 .uw-pk.drag{cursor:grabbing}
@@ -83,6 +84,7 @@
 .uw-card::after{content:"";position:absolute;inset:12px;border:1.5px solid var(--wr-gold-1);border-radius:6px}
 .uw-card img{width:44%;opacity:.9}
 .uw-fleck{position:fixed;width:7px;height:4px;background:var(--wr-gold-2);border-radius:1px;pointer-events:none;transition:transform .9s cubic-bezier(.1,.7,.3,1),opacity .9s ease}
+.uw-home{position:fixed;left:50%;top:50%;width:230px;height:322px;margin:-161px 0 0 -115px;z-index:79;border-radius:12px;background:var(--panel-solid);border:3px solid var(--wr-gold-1);pointer-events:none;transition:transform .6s cubic-bezier(.5,0,.3,1),opacity .6s ease}
 .uw-skip{position:fixed;right:20px;bottom:20px;z-index:82}
 @media (prefers-reduced-motion: reduce){.uw,.uw-pk,.uw-body,.uw-top,.uw-card{transition:none!important}.uw-sheen{animation:none}}`;
   /* the tear line: a ragged cut just below the crimped top (about 10.5% down the picture), the same points for both pieces */
@@ -90,7 +92,13 @@
   const poly = pts => 'polygon(' + pts.map(([x, y]) => x.toFixed(2) + '% ' + y.toFixed(2) + '%').join(',') + ')';
   function play(id, from, done) {
     if (!document.getElementById('uwCss')) { const s = document.createElement('style'); s.id = 'uwCss'; s.textContent = css2; document.head.appendChild(s); }
-    const go = () => { if (window.LK_MOMENTS) LK_MOMENTS.card(id, { onDone: done }); else done(); };
+    /* Done: the card goes back into the album (a small card flies to it), and focus returns there */
+    const home = () => { const t = tgt && document.contains(tgt) ? tgt : null;
+      if (t && !RM()) { const r = t.getBoundingClientRect(), c = document.createElement('div'); c.className = 'uw-home'; document.body.appendChild(c);
+        requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transform = `translate(${r.left + r.width / 2 - innerWidth / 2}px,${r.top + r.height / 2 - innerHeight / 2}px) scale(.12)`; c.style.opacity = '.2'; }));
+        setTimeout(() => c.remove(), 700); }
+      if (t) { try { t.focus({ preventScroll: true }); } catch (e) {} } done(); };
+    const go = () => { if (window.LK_MOMENTS) LK_MOMENTS.card(id, { onDone: home }); else home(); };
     if (RM()) { go(); return; }
     const H = Math.min(innerHeight * .58, 420), W = H * 1043 / 1458, CW = Math.min(W * .9, innerWidth - 40), CH = CW * 1.4;
     const ov = document.createElement('div'); ov.className = 'uw';
@@ -139,10 +147,11 @@
       if (qk) { qk.style.transition = 'none'; qk.style.transform = 'perspective(1200px) rotateY(-90deg)';
         requestAnimationFrame(() => requestAnimationFrame(() => { qk.style.transition = 'transform .38s cubic-bezier(0,.5,.5,1)'; qk.style.transform = 'perspective(1200px) rotateY(0deg)'; })); }
       ov.remove(); }
-    const skip = () => { finish(); };
-    const key = e => { if (over) return; if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); skip(); } else if ((e.key === 'Enter' || e.key === ' ') && state === 'wait') { e.preventDefault(); tear(); } };
+    const skip = () => { const blk = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); } }; addEventListener('keydown', blk, true); setTimeout(() => removeEventListener('keydown', blk, true), 450); finish(); };
+    const key = e => { if (over) return; if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); skip(); } else if ((e.key === 'Enter' || e.key === ' ') && state === 'wait' && document.activeElement !== sk) { e.preventDefault(); tear(); }
+      else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === sk ? pk : sk).focus(); } };
     addEventListener('keydown', key, true);
-    ov.querySelector('.uw-skip').onclick = skip;
+    const sk = ov.querySelector('.uw-skip'); sk.onclick = skip;
     pk.addEventListener('pointerdown', e => { if (state !== 'wait') return; x0 = e.clientX; pk.classList.add('drag'); pk.setPointerCapture(e.pointerId); });
     pk.addEventListener('pointermove', e => { if (x0 === null || state !== 'wait') return; const r = pk.getBoundingClientRect(); setT((e.clientX - r.left) / r.width); if (t > .92) tear(); });
     pk.addEventListener('pointerup', () => { if (state === 'wait') tear(); x0 = null; });
