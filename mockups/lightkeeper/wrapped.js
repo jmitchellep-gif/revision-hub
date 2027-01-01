@@ -22,15 +22,15 @@
 .wr:hover,.wr:focus-visible{outline:3px solid var(--wr-gold-2);outline-offset:3px;border-radius:4px}
 .wr.ent{pointer-events:none}
 @keyframes wrRise{from{transform:translateY(var(--d));clip-path:inset(0 0 var(--d) 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
-@keyframes wrDrop{from{transform:translateY(calc(var(--d) * -1));clip-path:inset(var(--d) 0 0 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes wrDrop{0%{transform:translateY(calc((var(--h) + var(--d)) * -1));clip-path:inset(var(--h) 0 0 0)}100%{transform:none;clip-path:inset(0 0 0 0)}}
 @keyframes wrLand{0%{transform:none}35%{transform:translateY(1px) scaleY(.95)}100%{transform:none}}
-@keyframes wrLit{from{filter:brightness(.25) drop-shadow(0 4px 8px var(--wr-shadow));opacity:.5}to{filter:brightness(1) drop-shadow(0 4px 8px var(--wr-shadow));opacity:1}}
-.wr-glow,.wr-lamp,.wr-glint,.wr-slot{position:fixed;pointer-events:none;z-index:59}
+@keyframes wrLit{from{filter:brightness(.2) drop-shadow(0 4px 8px var(--wr-shadow))}to{filter:brightness(1) drop-shadow(0 4px 8px var(--wr-shadow))}}
+.wr-glow,.wr-lamp,.wr-glint,.wr-slot{position:fixed;pointer-events:none;z-index:59!important}.wr-glint,.wr-slot{z-index:60!important}
 .wr-glow{border-radius:50%;background:radial-gradient(ellipse at 50% 50%,var(--wr-edge) 0,transparent 70%);opacity:0;animation:wrGlow 1.6s ease both}
 @keyframes wrGlow{0%{opacity:0}30%{opacity:.9}100%{opacity:0}}
 .wr-lamp{background:radial-gradient(ellipse at 50% 8%,var(--wr-edge) 0,transparent 62%);opacity:0;animation:wrLamp 2s ease both}
-@keyframes wrLamp{0%{opacity:0}25%{opacity:.85}100%{opacity:.35}}
-.wr-glint{z-index:61;-webkit-mask:url(img/wrap/foil-pack-small.webp) 0 0/100% 100%;mask:url(img/wrap/foil-pack-small.webp) 0 0/100% 100%;background:linear-gradient(110deg,transparent 30%,var(--wr-edge) 50%,transparent 70%) -160% 0/260% 100% no-repeat;mix-blend-mode:screen}
+@keyframes wrLamp{0%{opacity:0}30%{opacity:.8}100%{opacity:0}}
+.wr-glint{z-index:61;-webkit-mask:url(img/wrap/foil-pack-small.webp) 0 0/100% 100%;mask:url(img/wrap/foil-pack-small.webp) 0 0/100% 100%;background:linear-gradient(110deg,transparent 44%,var(--wr-edge) 50%,transparent 56%) -160% 0/260% 100% no-repeat;mix-blend-mode:screen}
 .wr-glint.go{transition:background-position 1.1s ease-in-out;background-position:160% 0}
 .wr-slot{z-index:61;border-radius:2px;background:var(--wr-back-2);box-shadow:inset 0 1px 2px var(--wr-shadow),0 1px 0 var(--wr-edge);transition:opacity .5s ease}
 .wr-slot.shut{opacity:0}
@@ -44,7 +44,9 @@
   let tgt = null;
   /* on the album: tucked into its top right corner. On the Collection button (ground Home, phones): a small pack in place of the button's card icon, clear of its word */
   const small = t => !t.matches('[data-album]');
-  function where(t) { const r = t.getBoundingClientRect(); return small(t) ? { x: r.left + (r.height - 18) / 2 - 2, y: r.top + (r.height - 26) / 2 } : { x: r.right - 46 - Math.min(14, r.width * .1), y: r.top + Math.min(14, r.height * .1) }; }
+  /* on the album the pack fits inside the album's height (at 1180 the album is only about 48 px tall) */
+  const ph = t => Math.round(Math.min(64, t.getBoundingClientRect().height * .9));
+  function where(t) { const r = t.getBoundingClientRect(); if (small(t)) return { x: r.left + (r.height - 18) / 2 - 2, y: r.top + (r.height - 26) / 2 }; const h = ph(t), w = Math.round(h * .715); return { x: r.right - w - Math.min(14, r.width * .1), y: r.top + (r.height - h) / 2, w, h }; }
   function show(t) {
     style(); if (t) tgt = t;
     { const r = get(); if (r.fly && r.fly.length && tgt && document.contains(tgt) && tgt.getClientRects().length) { delete r.fly; put(r); if (!RM()) { const e = document.getElementById('wrPile'); if (e) e.remove(); fly(() => show()); return; } } } let el = document.getElementById('wrPile'); const ids = all();
@@ -53,7 +55,7 @@
     el.classList.toggle('sm', small(tgt)); el.innerHTML = (ids.length > 1 ? pack('pk2') : '') + pack() + (small(tgt) && ids.length < 2 ? '' : `<span class="n">${ids.length > 1 ? ids.length : 'New'}</span>`);
     el.setAttribute('aria-label', ids.length > 1 ? ids.length + ' new cards, wrapped. Open one' : 'A new card, wrapped. Open it');
     el.title = ids.length > 1 ? ids.length + ' new cards' : 'A new card';
-    const p = where(tgt); el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
+    const p = where(tgt); el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; el.style.width = p.w ? p.w + 'px' : ''; el.style.height = p.h ? p.h + 'px' : '';
   }
   function arrive(id, t, o) {
     style(); if (o && o.replay) { if (!TEMP.includes(id)) TEMP.push(id); } else { const r = get(); if (!r.ids.includes(id)) { r.ids.push(id); if (!t) r.fly = (r.fly || []).concat(id); put(r); } }
@@ -64,7 +66,7 @@
      (rise is the default); ?entrance=all plays the three one after another on the real Home. Each about 1.5 s, quiet. */
   const ENT = (location.search.match(/[?&]entrance=(rise|lamp|drop|all)/) || [])[1] || 'rise';
   function fly(done, kind) {
-    show(); const el = document.getElementById('wrPile'); if (!el) { done(); return; }
+    show(); const el = document.getElementById('wrPile'); if (!el || RM()) { done(); return; }
     kind = kind || (ENT === 'all' ? 'rise' : ENT);
     const r = el.getBoundingClientRect(), H = r.height, fx = [];
     const add = (cls, css) => { const d = document.createElement('div'); d.className = cls; d.style.cssText = css; document.body.appendChild(d); fx.push(d); return d; };
@@ -72,7 +74,7 @@
     const end = () => { el.classList.remove('ent'); el.style.animation = ''; if (n) { n.style.transition = 'opacity .4s'; n.style.opacity = '1'; } fx.forEach(d => d.remove()); done(); };
     if (kind === 'rise') {
       /* soft light opens between the pages, then the pack slides up out of the fold and settles */
-      add('wr-glow', `left:${r.left - r.width * .4}px;top:${r.bottom - H * .35}px;width:${r.width * 1.8}px;height:${H * .7}px`);
+      add('wr-glow', `left:${r.left - r.width * .25}px;top:${r.bottom - H * .3}px;width:${r.width * 1.5}px;height:${H * .4}px`);
       el.style.setProperty('--d', H + 'px'); el.style.animation = 'wrRise 1.1s cubic-bezier(.2,.75,.25,1) .35s both';
       setTimeout(end, 1700);
     } else if (kind === 'lamp') {
@@ -83,8 +85,8 @@
       setTimeout(() => g.classList.add('go'), 900); setTimeout(end, 2100);
     } else {
       /* it drops a short way from a slot in the wall just above, and lands with a little weight */
-      const slot = add('wr-slot', `left:${r.left - 4}px;top:${r.top - H * .55}px;width:${r.width + 8}px;height:${Math.max(3, H * .07)}px`);
-      el.style.setProperty('--d', (H * .55) + 'px'); el.style.animation = 'wrDrop .62s cubic-bezier(.55,0,.9,.45) .4s both, wrLand .32s ease-out 1.02s';
+      const d = H * .3, slot = add('wr-slot', `left:${r.left - 4}px;top:${r.top - d - 2}px;width:${r.width + 8}px;height:${Math.max(3, H * .07)}px`);
+      el.style.setProperty('--d', d + 'px'); el.style.setProperty('--h', H + 'px'); el.style.setProperty('--k', (H / (H + d) * 100).toFixed(1) + '%'); el.style.animation = 'wrDrop .62s cubic-bezier(.55,0,.9,.45) .4s both, wrLand .32s ease-out 1.02s';
       setTimeout(() => slot.classList.add('shut'), 1100); setTimeout(end, 1700);
     }
   }
