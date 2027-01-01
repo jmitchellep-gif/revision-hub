@@ -173,6 +173,21 @@
     sh.forEach(function (s, i) { s.t1 = i < sh.length - 1 ? sh[i + 1].t0 : tP; s.p0 = look(T, P, s.t0); s.p1 = look(T, P, s.t1); });
     return { total: p, tP: tP, shots: sh, simAt: function (q) { return look(P, T, q); }, pAt: function (v) { return look(T, P, v); } };
   }
+  /* ---------- the short launch (John, 1 Jan 2027): without full tanks (1 to 14 stars) the engines light and the stack just starts to rise,
+     then straight out to the whole flight path, which draws itself in about 6 s to where the ship ends up. No hot staging, catch or long climb:
+     the full launch is kept for when the tanks are full. SHORT_LAUNCH = false (or ?launch=full) brings back the full one for everyone. ---------- */
+  var SHORT_LAUNCH = true;
+  function quick(F) {
+    var LB = 0; for (var i = F.S.length - 1; i > 0; i--) if (F.S[i].e) { LB = F.S[i].t; break; } /* stops a little short of going all the way round, so the ship doesn't sit on the fuel mark */
+    var PADS = 5, RUN = 6.5, T1 = PADS * 1.5, Bend = F.B.length ? F.B[F.B.length - 1].t : 0, tP = F.kind === 'fall' ? Math.max(F.tEnd, Math.min(Bend, F.tEnd + 60)) : LB + 0.9 * (F.tEnd - LB), total = PADS + RUN;
+    function g(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
+    function gi(v) { var lo = 0, hi = 1; for (var k = 0; k < 40; k++) { var m = (lo + hi) / 2; if (g(m) < v) lo = m; else hi = m; } return (lo + hi) / 2; }
+    /* after the pad the speed eases up from lift-off pace, so the rise carries straight on into the path */
+    function simAt(q) { if (q <= PADS) return 1.5 * q; var u = (q - PADS) / RUN; return Math.min(tP, T1 + 1.5 * RUN * u + (tP - T1 - 1.5 * RUN) * g(u)); }
+    function pAt(v) { if (v <= T1) return v / 1.5; var lo = 0, hi = 1; for (var k = 0; k < 40; k++) { var m = (lo + hi) / 2; if (simAt(PADS + m * RUN) < v) lo = m; else hi = m; } return PADS + RUN * (lo + hi) / 2; }
+    var sh = [{ id: 'pad', t0: 0, t1: T1, p0: 0, p1: PADS }, { id: 'wide', t0: T1, t1: tP, p0: PADS, p1: total }];
+    return { total: total, tP: tP, shots: sh, simAt: simAt, pAt: pAt, short: true };
+  }
   function at(A, t) {
     if (!A.length) return null; if (t <= A[0].t) return A[0]; if (t >= A[A.length - 1].t) return A[A.length - 1];
     var lo = 0, hi = A.length - 1; while (hi - lo > 1) { var mi = (lo + hi) >> 1; if (A[mi].t <= t) lo = mi; else hi = mi; }
@@ -252,7 +267,9 @@
   }
 
   function run(opt) {
-    var n = Math.max(1, Math.min(15, opt.stars | 0)), F = simulate(n), TL = timeline(F);
+    var n = Math.max(1, Math.min(15, opt.stars | 0)), F = simulate(n), SHORT = SHORT_LAUNCH && n < 15 && !opt.full && !/[?&]launch=full/.test(location.search), TL = SHORT ? quick(F) : timeline(F);
+    /* the short launch names only lift-off and where it ends up: the rest would flash past */
+    var EVS = SHORT ? F.ev.filter(function (e) { return /^(Liftoff|Orbit|Fell back to Earth)$/.test(e.n); }) : F.ev;
     if (!document.getElementById('fl-css')) { var st = document.createElement('style'); st.id = 'fl-css'; st.textContent = CSS; document.head.appendChild(st); }
     var C = { sky0: hex(col('--fl-sky-low')), sky1: hex(col('--fl-sky-high')), earth: col('--fl-earth'), earth2: col('--fl-earth2'), air: col('--fl-air'), ship: col('--fl-ship'), boost: col('--fl-boost'), plume: col('--fl-plume'), steel: col('--rk-steel'), steam: col('--fl-steam'), star: col('--sc-star'), tower: col('--fl-tower') };
     var ov = document.createElement('div'); ov.className = 'fl-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Launch');
@@ -290,6 +307,7 @@
       var q = at(F.S, t), q2 = at(F.S, t2), d = D(q), d2 = D(q2), top = [d[0] + 70 * Math.sin(q.a), d[1] + 70 * Math.cos(q.a)];
       var b = F.B.length && t >= tS ? at(F.B, t) : null, b2 = F.B.length && t2 >= tS ? at(F.B, t2) : null;
       if (s.id === 'pad') return fit(PAD.concat([top, d2]), 330, 0.8, 0.8);
+      if (s.id === 'wide') return endFrame();
       if (s.id === 'climb') return fit([[0, -20], [0, 330], top, d2], 330, 0.8, 0.8);
       if (s.id === 'stage') { var bb = b ? [b.x, b.y] : d, bl = b ? [b.x - 80 * Math.sin(b.a), b.y - 80 * Math.cos(b.a)] : [d[0] - 80 * Math.sin(q.a), d[1] - 80 * Math.cos(q.a)]; return fit([top, d, bb, bl], 300, PH ? 0.45 : 0.55, 0.55); }
       if (s.id === 'ret') return fit([[0, 0], [0, 330], [b ? b.x : d[0], b ? b.y : d[1]], b2 ? [b2.x, b2.y] : d2], 2000, 0.8, 0.75);
@@ -455,6 +473,8 @@
       if (F.B.length) path(F.B, Math.max(tS, Math.min(t, Bend)), C.boost, [9, 7], 1);
       path(F.S, t, C.ship, [0.1, 7], 1, 0, true);
       if (t > lastBurn && F.kind !== 'escape' && !(t >= F.S[F.S.length - 1].t)) path(F.S, t, C.ship, [0.1, 7], 0.32, s.i, true);
+      /* the short launch marks where the ship's fuel ran out: a ring, so it reads apart from the highest point's dot */
+      if (SHORT && lastBurn && t >= lastBurn) { var fo = at(F.S, lastBurn), fx = X(fo.x), fy = Y(fo.y); ctx.save(); ctx.strokeStyle = C.ship; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(fx, fy, 6, 0, 7); ctx.stroke(); ctx.fillStyle = C.ship; ctx.font = '600 ' + (PH ? 13 : 15) + 'px system-ui, sans-serif'; ctx.shadowColor = '#000'; ctx.shadowBlur = 4; var fl = fx > W * 0.6; ctx.textAlign = fl ? 'right' : 'left'; ctx.fillText('Fuel ran out', fx + (fl ? -14 : 14), fy + 5); ctx.restore(); }
       if (F.kind === 'fall' && n > 1 && t >= F.tmax) { var top = at(F.S, F.tmax); ctx.save(); ctx.fillStyle = C.ship; ctx.beginPath(); ctx.arc(X(top.x), Y(top.y), 4, 0, 7); ctx.fill(); ctx.font = '600 ' + (PH ? 13 : 15) + 'px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.shadowColor = '#000'; ctx.shadowBlur = 4; ctx.fillText('Highest point ' + fmt(F.maxh / 1000) + ' km', X(top.x), Y(top.y) - 14); ctx.restore(); }
       if (sepd) {
         var bq = at(F.B, t), lb = t >= Bend && cam.sc > 8 ? 0 : sprite([bq.x, bq.y], bq, 'booster'); if (t < tC + 14) label([bq.x, bq.y, bq.a], t >= Bend ? 'Booster, caught' : 'Booster', lb, C.boost, true, t > tC - 60);
@@ -479,10 +499,10 @@
       setStage(stEl, 'ship', s, s.f, joined ? 0 : s.e);
       setStage(bEl, 'booster', b || s, b ? b.bf : (s.bf == null ? 0 : s.bf), b ? b.e : s.e);
       bEl.parentNode.classList.toggle('off', !!b && t >= Bend);
-      var k = -1; F.ev.forEach(function (e, i) { if (e.t <= t) k = i; });
+      var k = -1; EVS.forEach(function (e, i) { if (e.t <= t) k = i; });
       /* the latest event, for a few seconds (states that stay true, such as being in orbit, stay up) */
-      var gone = k >= 0 && p - TL.pAt(F.ev[k].t) >= (F.ev[k].keep ? 1e9 : 5), key = gone ? -1 : k;
-      if (!ended && key !== evShown) { evShown = key; evEl.textContent = key >= 0 ? F.ev[key].n : ''; }
+      var gone = k >= 0 && p - TL.pAt(EVS[k].t) >= (EVS[k].keep ? 1e9 : SHORT ? 3 : 5), key = gone ? -1 : k;
+      if (!ended && key !== evShown) { evShown = key; evEl.textContent = key >= 0 ? EVS[key].n : ''; }
     }
     function end() {
       camFrom = cam ? { cx: cam.cx, cy: cam.cy, sc: cam.sc, my: cam.my } : null; endAt = performance.now(); ended = true; p = TL.total; skip.style.display = 'none';
@@ -494,7 +514,7 @@
       else if (F.kind === 'orbit') { title = 'In orbit'; line = "You're in orbit, but there isn't enough fuel to escape Earth's gravity."; facts = 'Lowest point ' + fmt(o.per / 1000) + ' km \u00b7 highest point ' + fmt(o.apo / 1000) + ' km'; }
       else { title = 'In a stretched orbit'; line = "Your orbit is stretched, but there isn't enough fuel to escape Earth's gravity."; facts = 'Lowest point ' + fmt(o.per / 1000) + ' km \u00b7 highest point ' + fmt(o.apo / 1000) + ' km'; }
       var c = document.createElement('div'); c.className = 'fl-end';
-      c.innerHTML = '<div class="kick">' + n + ' of 15 stars</div><h2>' + title + '</h2><p>' + line + '</p><p class="facts">' + facts + '</p><p class="facts">Fuel put back in the tanks.</p><button class="done">Done</button>';
+      c.innerHTML = '<div class="kick">' + n + ' of 15 stars</div><h2>' + title + '</h2><p>' + line + '</p><p class="facts">' + facts + '</p><p class="facts">Fuel put back in the tanks.' + (SHORT ? ' ' + (15 - n) + (15 - n === 1 ? ' more star fills' : ' more stars fill') + ' them.' : '') + '</p><button class="done">Done</button>';
       ov.appendChild(c); c.querySelector('.done').focus();
     }
     function close() {
