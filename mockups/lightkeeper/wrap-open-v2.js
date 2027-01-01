@@ -9,6 +9,8 @@
   const css = `.o2{position:fixed;inset:0;z-index:79;touch-action:none}
 .o2::before{content:"";position:absolute;inset:0;background:var(--qc-veil);opacity:0;transition:opacity .5s ease}
 .o2.in::before{opacity:1}
+.o2.solid::before{transition:none;opacity:1}
+.o2.bare::before{transition:none;opacity:0}
 .o2-st{position:absolute;left:50%;top:50%;width:1080px;height:1080px;transform-origin:0 0;outline:0;cursor:grab}
 .o2-st:focus-visible .o2-cv{filter:drop-shadow(0 0 10px var(--wr-gold-2))}
 .o2-cv{position:absolute;inset:0;width:1080px;height:1080px;pointer-events:none}
@@ -16,19 +18,16 @@
 .o2-edge polygon{fill:var(--o2-edge)}
 .o2-card{position:absolute;left:0;top:0;width:470px;height:658px;transform-origin:0 0;pointer-events:none;backface-visibility:hidden}
 .o2-back{background:url(img/wrap/open/card-back.webp) 0 0/100% 100%}
-.o2-front{background:url(img/wrap/open/card-front-blank.webp) 0 0/100% 100%;display:flex;flex-direction:column;padding:30px 30px 26px;box-sizing:border-box;color:var(--ink)}
-.o2-front .p{flex:0 0 auto;height:250px;border-radius:8px;background:center/cover no-repeat}
-.o2-front .k{margin:18px 0 8px;font:700 15px var(--font-body);color:var(--wr-gold-2);letter-spacing:.04em}
-.o2-front q{display:block;font:italic 400 24px/1.38 var(--font-quote,Georgia),serif;quotes:"\\201C" "\\201D"}
-.o2-front.long q{font-size:18px}
-.o2-front cite{display:block;margin-top:12px;font:600 15px var(--font-body);font-style:normal;color:var(--mut)}
+.o2-front{overflow:hidden;border-radius:18px}
+.o2-front .qk{max-height:none;transform-origin:0 0;transition:none;box-shadow:none}
+.o2-front .qk .pic{max-height:none}
 .o2-skip{position:fixed;right:20px;bottom:20px;z-index:82}`;
   let FR = null, CARDS = null, SZ = 0;
   const size = () => (Math.min(innerWidth, innerHeight) < 600 ? 480 : 720);
   function load() {
     const s = size(); if (FR && SZ === s) return FR; SZ = s;
     const f = Array.from({ length: N }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = `img/wrap/open/${s}/f${String(i).padStart(3, '0')}.webp`; return im; });
-    FR = { f, ready: Promise.all(f.map(im => im.decode ? im.decode().catch(() => {}) : new Promise(r => { im.onload = im.onerror = r; }))),
+    FR = { f, ready: Promise.all(f.map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))),
       cards: fetch('img/wrap/open/cards.json').then(r => r.json()).then(j => (CARDS = j)).catch(() => (CARDS = [])) };
     return FR;
   }
@@ -49,25 +48,35 @@
     ov.innerHTML = `<div class="o2-st" role="button" tabindex="0" aria-label="Tear open the pack">
       <svg class="o2-edge" viewBox="0 0 1080 1080" aria-hidden="true"></svg>
       <div class="o2-card o2-back" aria-hidden="true"></div>
-      <div class="o2-card o2-front${Q && Q.q.length > 240 ? ' long' : ''}" aria-hidden="true">${Q && Q.img ? `<div class="p" style="background-image:url('${esc(Q.img)}')${Q.pos ? ';background-position:' + esc(Q.pos) : ''}"></div>` : ''}<p class="k">${esc(M ? M.n : '')}</p><q>${esc(Q ? Q.q.length > 240 ? Q.q.slice(0, 220).replace(/\s+\S*$/, '') + '…' : Q.q : '')}</q><cite>${esc(Q ? Q.who : '')}</cite></div>
+      <div class="o2-card o2-front" aria-hidden="true">${Q ? `<div class="qk${Q.q.length > 240 ? ' long' : ''}">${Q.img ? `<div class="pic" style="background-image:url('${esc(Q.img)}')${Q.pos ? ';background-position:' + esc(Q.pos) : ''}"></div>` : ''}<div class="body"><p class="kick">${esc(M ? M.n : '')}</p><blockquote>“${esc(Q.q)}”</blockquote><cite>${esc(Q.who)}${Q.src ? ', ' + esc(Q.src) : ''}</cite>${Q.img && Q.credit ? `<p class="credit">${esc(Q.credit)}</p>` : ''}</div></div>` : ''}</div>
       <canvas class="o2-cv" width="1080" height="1080"></canvas></div><button type="button" class="quiet o2-skip">Skip</button>`;
     document.body.appendChild(ov);
+    const RW = Math.min(460, innerWidth - 40), fk = ov.querySelector('.o2-front .qk');
+    if (fk) { fk.style.width = RW + 'px'; fk.style.height = (658 * RW / 470) + 'px'; fk.style.transform = `scale(${470 / RW})`; }
     const st = ov.querySelector('.o2-st'), cv = ov.querySelector('canvas'), cx = cv.getContext('2d'), back = ov.querySelector('.o2-back'), front = ov.querySelector('.o2-front'), edge = ov.querySelector('.o2-edge'), sk = ov.querySelector('.o2-skip');
     /* the stage fills most of the screen's shorter side; it starts at the pack on the album */
-    const S = Math.min(innerWidth, innerHeight) / 1080 * (innerWidth < 600 ? 1.25 : 1.05), home = `translate(-540px,-540px)`;
+    /* sized so the card ends at the real card's width (430 px on the 1080 canvas), and fits the screen's height */
+    const S = Math.min(Math.min(460, innerWidth - 40) / 430, (innerHeight - 40) / 602), home = `translate(-540px,-540px)`;
     const place = (sc, dx, dy) => { st.style.transform = `translate(${dx}px,${dy}px) scale(${sc}) ${home}`; };
     place(S, 0, 0);
-    let frame = 0, over = false, state = 'wait', t0 = 0, raf = 0;
-    const draw = n => { frame = n; const im = L.f[n]; cx.clearRect(0, 0, 1080, 1080); if (im && im.complete) cx.drawImage(im, 0, 0, 1080, 1080);
+    let frame = 0, over = false, state = 'lift', raf = 0, want = 0;
+    const draw = n => { frame = n; const im = L.f[n]; if (im && im.complete && im.naturalWidth) { cx.clearRect(0, 0, 1080, 1080); cx.drawImage(im, 0, 0, 1080, 1080); } else if (!im || im.complete) cx.clearRect(0, 0, 1080, 1080);
       const c = CARDS && CARDS[n]; if (!c) { back.style.visibility = front.style.visibility = 'hidden'; edge.innerHTML = ''; return; }
       const [isF, q, br, , eq] = c, el = isF ? front : back, other = isF ? back : front;
       other.style.visibility = 'hidden'; el.style.visibility = 'visible'; el.style.transform = m3d(470, 658, q); el.style.filter = br < .999 ? `brightness(${br})` : '';
       edge.innerHTML = eq.map(p => `<polygon points="${p.join(' ')}"/>`).join(''); };
     const finish = () => { if (over) return; over = true; cancelAnimationFrame(raf); removeEventListener('keydown', key, true);
       const blk = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); } }; addEventListener('keydown', blk, true); setTimeout(() => removeEventListener('keydown', blk, true), 450);
-      go(); const q = [...document.querySelectorAll('.qk-ov')].pop(); if (q) { q.style.transition = 'none'; q.classList.add('in'); const k = q.querySelector('.qk'); if (k) { k.style.transition = 'opacity .35s ease'; k.style.opacity = '0'; requestAnimationFrame(() => requestAnimationFrame(() => { k.style.opacity = '1'; })); } }
-      ov.style.transition = 'opacity .35s ease'; ov.style.opacity = '0'; setTimeout(() => ov.remove(), 380); };
-    const run = n0 => { state = 'run'; st.style.cursor = 'default'; st.setAttribute('aria-label', 'Opening the pack'); const s0 = performance.now() - (n0 - TEAR0) * 1000 / FPS * 0;
+      ov.classList.add('solid'); go(); const q = [...document.querySelectorAll('.qk-ov')].pop();
+      if (q) { q.style.transition = 'none'; q.classList.add('in'); ov.classList.remove('solid', 'in'); ov.classList.add('bare'); const k = q.querySelector('.qk'), fr = front.style.visibility === 'visible' && front.getBoundingClientRect();
+        if (k && fr) { k.style.transition = 'none'; const kr = k.getBoundingClientRect(); k.style.transform = `translate(${fr.left - kr.left}px,${fr.top - kr.top}px)`;
+          ov.style.transition = 'opacity .35s ease'; requestAnimationFrame(() => requestAnimationFrame(() => { k.style.transition = 'transform .45s cubic-bezier(.2,.8,.2,1)'; k.style.transform = 'none'; ov.style.opacity = '0'; })); }
+        else if (k) { k.style.transition = 'none'; k.style.opacity = '0'; requestAnimationFrame(() => requestAnimationFrame(() => { k.style.transition = 'opacity .4s ease'; k.style.opacity = '1'; })); }
+        setTimeout(() => { if (k) { k.style.transition = ''; k.style.transform = ''; } ov.remove(); }, 480); }
+      else ov.remove(); };
+    let loaded = false; L.ready.then(() => { loaded = true; if (want) run(want); });
+    setTimeout(() => { if (!loaded && !over && state !== 'run') finish(); }, 12000);
+    const run = n0 => { if (state === 'run' || over) return; if (!loaded) { want = n0; state = 'queued'; return; } state = 'run'; st.style.cursor = 'default'; st.setAttribute('aria-label', 'Opening the pack');
       const base = performance.now() - n0 * 1000 / FPS;
       const tick = now => { const n = Math.min(N - 1, Math.floor((now - base) * FPS / 1000)); if (n !== frame) draw(n); if (n >= N - 1) { setTimeout(finish, 350); return; } raf = requestAnimationFrame(tick); };
       raf = requestAnimationFrame(tick); };
@@ -85,11 +94,12 @@
     /* reduced motion: pack, then the card back, then the front, as quiet crossfades */
     const start = () => {
       draw(0);
-      if (RM) { ov.classList.add('in'); cv.style.transition = 'opacity .4s'; setTimeout(() => { cv.style.opacity = '0'; draw(110); cx.clearRect(0, 0, 1080, 1080); }, 700); setTimeout(finish, 1500); return; }
+      if (RM) { ov.classList.add('in'); state = 'rm'; const c = CARDS && CARDS[110]; if (c) { back.style.visibility = 'visible'; back.style.transform = m3d(470, 658, c[1]); back.style.opacity = '0'; back.style.transition = 'opacity .5s'; }
+        cv.style.transition = 'opacity .5s'; setTimeout(() => { cv.style.opacity = '0'; back.style.opacity = '1'; }, 700); setTimeout(finish, 1700); return; }
       if (from) { const sc = from.height / 1080 / .56, dx = from.left + from.width / 2 - innerWidth / 2, dy = from.top + from.height / 2 - innerHeight / 2 - (from.height * .02);
         st.style.transition = 'none'; place(sc, dx, dy); }
       requestAnimationFrame(() => requestAnimationFrame(() => { ov.classList.add('in'); st.style.transition = 'transform .75s cubic-bezier(.2,.8,.2,1)'; place(S, 0, 0); }));
-      setTimeout(() => { st.style.transition = ''; st.focus({ preventScroll: true }); }, 800);
+      setTimeout(() => { st.style.transition = ''; st.focus({ preventScroll: true }); if (state === 'lift') state = 'wait'; }, 800);
     };
     /* frame 0 is needed at once; the rest load while the pack lifts */
     const f0 = L.f[0]; Promise.all([f0.decode ? f0.decode().catch(() => {}) : 0, L.cards]).then(start);
