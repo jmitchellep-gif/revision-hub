@@ -77,17 +77,57 @@ window.RocketBig = (function () {
   function hullMark() { try { localStorage.setItem(HULL_KEY, '1'); } catch (e) { } }
   if (HULL_ON) (function () {
     var st = document.createElement('style');
-    st.textContent = '.rb-hc{position:absolute;pointer-events:none}.rb:not(.out) .rb-hc{display:none}.rb-hc img{position:absolute;left:0;width:100%}.rb-hc.play{animation:rbHullFade .9s ease 1.4s both}@keyframes rbHullFade{from{opacity:0}to{opacity:1}}' +
-      '.rb.out:has(.rb-hc) .rb-out.v4o{opacity:0}.rb.out:has(.rb-hc.play) .rb-out.v4o{animation:rbHullOut .9s ease 1.4s both}@keyframes rbHullOut{from{opacity:1}to{opacity:0}}' +
-      '.rkt:has(.rb-hc)>div:not(.rb-hc){opacity:0}.rkt:has(.rb-hc.play)>div:not(.rb-hc){animation:rbHullOut .9s ease 1.4s both}';
+    st.textContent = '.rb-hc{position:absolute;pointer-events:none}.rb:not(.out) .rb-hc{display:none}.rb-hc img{position:absolute;left:0;width:100%}' +
+      '.rb-hc .hb{position:absolute;left:-40%;right:-40%;overflow:hidden}.rb-hc .hi{position:absolute;left:22.222%;width:55.556%}' +
+      '.rb.out:has(.rb-hc) .rb-out.v4o,.rkt:has(.rb-hc)>div:not(.rb-hc){opacity:0}.rb.out:has(.rb-hc.play) .rb-out.v4o,.rkt:has(.rb-hc.play)>div:not(.rb-hc){opacity:1}' +
+      '@media (prefers-reduced-motion:reduce){.rb-hc.play{animation:rbHullFade .9s ease .3s both}.rb.out:has(.rb-hc.play) .rb-out.v4o,.rkt:has(.rb-hc.play)>div:not(.rb-hc){animation:rbHullOut .9s ease .3s both}}' +
+      '@keyframes rbHullFade{from{opacity:0}to{opacity:1}}@keyframes rbHullOut{from{opacity:1}to{opacity:0}}';
     document.head.appendChild(st);
   })();
+  /* the build: rings lowered on one after another from the bottom up, each easing down and seating with a glint of light; the cutaway under
+     each ring goes as it seats (its side flaps too, so nothing of the quarter-turned cutaway shows past the hull). Then the heat tiles fly in
+     and settle on the windward half (once the ground view's tile layer is in: HULL_L.tiles). About 2.6 s in all */
+  var RINGS = 14, R_T0 = 0.35, R_GAP = 0.13, R_DUR = 0.36, TILES = 10;
+  var HULL_L = { ship: 'img/launch/ship-turned.webp', booster: 'img/launch/booster-turned.webp', tiles: null };
   /* the closed rocket in a box w x h, the engines at its foot (ship picture on the booster picture: 152.5 m in all, 20 m wide) */
   function hull(left, top, w, h, play) {
-    var H = 152.5;
-    return '<div class="rb-hc' + (play ? ' play' : '') + '" style="left:' + left + 'px;top:' + top + 'px;width:' + w + 'px;height:' + h + 'px" aria-hidden="true">' +
-      '<img alt="" src="img/launch/ship-turned.webp" style="top:0;height:' + (72 / H * 100).toFixed(3) + '%">' +
-      '<img alt="" src="img/launch/booster-turned.webp" style="top:' + (71 / H * 100).toFixed(3) + '%;height:' + (81.5 / H * 100).toFixed(3) + '%"></div>';
+    var H = 152.5, pics = function () {
+      return '<img alt="" src="' + HULL_L.ship + '" style="top:0;height:' + (72 / H * 100).toFixed(3) + '%">' +
+        '<img alt="" src="' + HULL_L.booster + '" style="top:' + (71 / H * 100).toFixed(3) + '%;height:' + (81.5 / H * 100).toFixed(3) + '%">';
+    };
+    var o = '<div class="rb-hc' + (play ? ' play' : '') + '" style="left:' + left + 'px;top:' + top + 'px;width:' + w + 'px;height:' + h + 'px" aria-hidden="true">';
+    if (!play || matchMedia('(prefers-reduced-motion: reduce)').matches) return o + pics() + '</div>';
+    for (var i = 0; i < RINGS; i++) {
+      var t = 1 - (i + 1) / RINGS;   /* ring i, counted from the bottom */
+      o += '<div class="hb" data-i="' + i + '" style="top:' + (t * 100).toFixed(4) + '%;height:' + (100 / RINGS + 0.04).toFixed(4) + '%;opacity:0">' +
+        '<div class="hi" style="top:' + (-t * RINGS * 100).toFixed(4) + '%;height:' + (RINGS * 100) + '%">' + pics() + '</div></div>';
+    }
+    setTimeout(hullRun, 30);
+    return o + '</div>';
+  }
+  function hullRun() {
+    [].slice.call(document.querySelectorAll('.rb-hc.play:not([data-run])')).forEach(function (hc) {
+      hc.setAttribute('data-run', '1');
+      var hr = hc.getBoundingClientRect(), rb = hc.parentNode, seat = function (i) { return R_T0 + i * R_GAP + R_DUR; }, end = seat(RINGS - 1) + 0.2;
+      [].slice.call(hc.querySelectorAll('.hb')).forEach(function (b) {
+        var i = +b.getAttribute('data-i');
+        b.animate([{ opacity: 0, transform: 'translateY(-210%) scaleX(1.05)', filter: 'brightness(1)' }, { opacity: 1, offset: 0.35 },
+          { transform: 'translateY(4%) scaleX(1)', filter: 'brightness(1.12)', offset: 0.82 }, { opacity: 1, transform: 'none', filter: 'brightness(1)' }],
+          { duration: R_DUR * 1000, delay: (R_T0 + i * R_GAP) * 1000, easing: 'cubic-bezier(.3,.6,.35,1)', fill: 'both' });
+      });
+      /* the cutaway: each ring's band goes from under it as it seats, bottom first */
+      var cut = [].slice.call(rb.querySelectorAll(rb.classList.contains('rkt') ? ':scope>div:not(.rb-hc)' : '.rb-out.v4o'));
+      cut.forEach(function (c) {
+        var r = c.getBoundingClientRect(), K = [{ offset: 0, clipPath: 'inset(-40% -60% 0 -60%)', opacity: 1 }];
+        for (var i = 0; i < RINGS; i++) {
+          var yTop = hr.top + hr.height * (1 - (i + 1) / RINGS), cover = Math.max(0, Math.min(1, (r.bottom - yTop) / r.height)), f = seat(i) / end - 0.02;
+          var last = K[K.length - 1]; if (f <= last.offset) continue;
+          K.push({ offset: f, clipPath: last.clipPath, opacity: 1 }, { offset: Math.min(1, f + 0.015), clipPath: 'inset(-40% -60% ' + (cover * 100).toFixed(2) + '% -60%)', opacity: 1 });
+        }
+        K.push({ offset: 1, clipPath: 'inset(-40% -60% 100% -60%)', opacity: 0 });
+        c.animate(K, { duration: end * 1000, fill: 'forwards' });
+      });
+    });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function bounds(rs) { return [Math.min.apply(0, rs.map(function (r) { return r[0]; })), Math.min.apply(0, rs.map(function (r) { return r[1]; })), Math.max.apply(0, rs.map(function (r) { return r[2]; })), Math.max.apply(0, rs.map(function (r) { return r[3]; }))]; }
