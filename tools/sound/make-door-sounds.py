@@ -57,7 +57,7 @@ for i in range(3):
     # each ring: a small motor, slower for each heavier ring, then one clean click as it lines up
     n=int(3*SR);g=mix(3,(motor(3,[1.12,1,.88][i],2600),0,[-.25,.25,0][i]),(bed('804931',2,2.8,3,[.95,.85,.75][i],lp=2200,hp=150,db=-10,g=.3),0))
     put(f'turn-{i+1}',V(g*env(n,[(0,0),(.16,1),(3,1)])[:,None]),[-16,-15,-14.5][i])
-    put(f'lock-{i+1}',V(mix(.9,(hitclip('17972',[9.34,5.30,15.82][i],.16,rate=[1,.92,.8][i],lp=5200,hp=180,o=.09,db=-3),0,[-.25,.25,0][i]),(hitclip('407303',.3,.3,rate=[1.25,1.1,1][i],lp=420,o=.22,db=[-9,-7,-5][i]),.004))),[-10,-9,-8][i])
+    put(f'lock-{i+1}',V(mix(.9,(hitclip('17972',[9.34,9.34,15.82][i],.16,rate=[1,.88,.8][i],lp=5200,hp=180,o=.09,db=-3),0,[-.25,.25,0][i]),(hitclip('407303',.3,.3,rate=[1.25,1.1,1][i],lp=420,o=.22,db=[-9,-7,-5][i]),.004))),[-10,-9,-8][i])
 put('bars',V(mix(1.3,(clip('17972',14.5,14.72,rate=.8,lp=3800,hp=150,i=.02,o=.08,db=-9),0,-.45),(hitclip('17972',14.74,.3,rate=.85,lp=4200,o=.18,db=-3),.3,-.45),(clip('17972',14.5,14.72,rate=.76,lp=3800,hp=150,i=.02,o=.08,db=-9),.1,.45),(hitclip('17972',14.74,.3,rate=.8,lp=4200,o=.18,db=-3),.42,.45))),-8)
 # the motor takes the load: starts, slows under the weight, then holds
 m=motor(3,.78,1700)*env(int(3*SR),[(0,0),(.15,1),(.7,.8),(3,.8)]);put('load',V(mix(3,(m,0),(bed('583290',4,20,2.6,.8,lp=260,hp=45,db=-6,g=.8)*env(int(2.6*SR),[(0,0),(.4,1),(2,1),(2.6,0)]),0))),-10)
