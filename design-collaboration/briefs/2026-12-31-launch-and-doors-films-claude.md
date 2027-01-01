@@ -236,6 +236,10 @@ One idea for shots 12 to 14, if you like it: **two clocks,** one on the ship and
 
 # Film 2: the blast doors
 
+> **On hold (John, 1 Jan 2027). Please don't work on this film for now.** We're building the doors in code on the ship Home first, and John will look at that before deciding whether a film is needed.
+>
+> **The zoom in and out is dropped.** John: "the zoom on the blast doors isn't actually worthwhile. But the full version needs more ceremony for the first time". So ignore every zoom below. The rest is kept for reference.
+
 *Updated 31 Dec, 16:45 (Kuala Lumpur), with John's own description.*
 
 John, 31 Dec:
@@ -253,10 +257,10 @@ About 10 to 15 seconds the first time (our guess).
 | Shot | In frame | Camera | Time | Must be right |
 | --- | --- | --- | --- | --- |
 | 1 | **The ship Home,** doors closed, just as the student left it | Still | 1 s | No jump from the page into the film. The room is dim, because no light comes through the window |
-| 2 | The window and its doors | **A slight zoom in,** until the window nearly fills the width | 2 s | They look heavy, armoured and shut tight |
+| 2 | The window and its doors | ~~**A slight zoom in,**~~ (dropped, 1 Jan) until the window nearly fills the width | 2 s | They look heavy, armoured and shut tight |
 | 3 | The doors unlock, then **slide or roll back.** A line of light, then the galaxy | Still, so the doors do the moving | 5 s | They part in the middle and end up folded into the two sides of the window frame. The galaxy's light spreads over the frame and floor |
 | 4 | The whole galaxy, in colour | Still | 2 s | Nothing covers it. This is what they have worked for |
-| 5 | The full room, doors open | **Zooms back out** | 3 s | It ends exactly on the ship Home with its doors open |
+| 5 | The full room, doors open | ~~**Zooms back out**~~ (dropped, 1 Jan) | 3 s | It ends exactly on the ship Home with its doors open |
 | 6 | **The same in reverse,** to close them | The same, reversed | shorter if you like | It ends exactly on the ship Home with its doors closed |
 
 The first time, a line of words and a quote card follow. The site adds those.
