@@ -79,7 +79,7 @@ Every part is a first try, never a pass mark, so the whole rocket can be built i
 - **Fitting out:** the deck and its window are part of the build. The student boards at launch and sees the deck for the first time. Improvements inside the ship after launch come from artefacts and rewards.
 - **Launch:** heavy blast shutters close over the window for launch. In space they slide open on the sharp galaxy. This doors-opening moment gets its own simple graphic.
 - **Drives (Act 2):** the ship itself travels; at each destination the window shows it.
-- **Still no heat tiles:** the ship never comes back through an atmosphere.
+- **Heat tiles stay on the ship (John, 1 Jan 2027):** they're in the approved model. Our ship never comes back to Earth, so it doesn't need them; they're there because the real Starship has them. They're on one side only, facing away from the tower. This replaces "no heat tiles".
 
 **New art needed:** a crewed cutaway (observation deck, life support, shielding), cards for life support, shutters and radiation shielding, the shutters-opening moment, and the ship in space with its window lit (replacing the fairing and lone-telescope stills).
 
@@ -125,7 +125,7 @@ Every topic is represented except Radioactivity (see the next section for why th
 
 ## What stays out, and why
 
-- **Heat-shield tiles: not needed.** Tiles are only needed by a vehicle that comes back through the atmosphere from orbit, at about 7.8 km/s, when air in front of it heats to well over 1000 °C. Our booster separates at roughly 1.5 to 2 km/s and its steel skin copes (real boosters like Super Heavy and Falcon 9 fly home with no tiles). Our upper stage never comes home: after releasing the telescope it drifts off into an orbit around the Sun. So no part of this rocket needs tiles. We can turn this into a "Did you know?" fact card, with the heat-shield tile plinth artefact we already have as its picture.
+- **Heat-shield tiles: kept on the ship, though it doesn't need them (John, 1 Jan 2027).** Tiles are only needed by a vehicle that comes back through the atmosphere from orbit, at about 7.8 km/s, when air in front of it heats to well over 1000 °C. Our booster separates at roughly 1.5 to 2 km/s and its steel skin copes (real boosters like Super Heavy and Falcon 9 fly home with no tiles). Our upper stage never comes home: after releasing the telescope it drifts off into an orbit around the Sun. So no part of this rocket needs tiles, but the ship has them on one side because the approved model is based on the real Starship. We can turn this into a "Did you know?" fact card, with the heat-shield tile plinth artefact we already have as its picture.
 - **No nuclear power (RTG).** Probes that go far from the Sun, like Voyager and New Horizons, use the heat from decaying plutonium for electricity. Our telescope stays as close to the Sun as Earth is, so solar panels are enough. That is why Radioactivity gets no part; it could get a fact card instead.
 - **No landing gear for the upper stage, no crew cabin, no windows, no life support.** Nobody is on board, and nothing lands.
 - **No made-up gadgets** (shields, warp cores, "fusion boosters").
