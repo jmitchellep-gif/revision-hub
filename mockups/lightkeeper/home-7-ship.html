@@ -63,7 +63,7 @@ body{background:#07060a}
 .sep{width:1px;align-self:stretch;background:var(--edge)}
 .cf{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1;font-size:12px}
 .cf a{display:grid;grid-template-columns:auto 10px auto minmax(18px,1fr) auto;gap:6px;align-items:center;color:inherit;text-decoration:none;white-space:nowrap}
-.cf{container-type:inline-size}@container (max-width:340px){.cf a{gap:4px}.cf .cbar{display:none}}
+.cf{container-type:inline-size}@container (max-width:340px){.cf a{gap:4px}.cf .cbar{display:none}.cf a{grid-template-columns:auto 10px 1fr;row-gap:0}.cf .n{grid-column:3;grid-row:2;color:var(--mut)}}
 .cf .lab{font:800 10px var(--font-head);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .cf .dot{width:9px;height:9px;border-radius:50%}.cf .cbar{width:auto!important;height:8px}.cf .n{color:var(--mut)}
 .dials{display:grid;grid-template-columns:repeat(4,auto);gap:4px 4px;align-items:end}
@@ -509,7 +509,7 @@ function layout3(){const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05
  let NX=0;try{if(frameElement)NX=Math.max(0,frameElement.getBoundingClientRect().left)}catch(x){}
  if(mode==="wide"){const pnl=document.getElementById("panels"),lc=document.getElementById("lcol"),mo=lc.classList.contains("more");pnl.style.setProperty("--ph","0px");if(mo)lc.classList.remove("more");
   const pn=Math.max(146,...[...pnl.children].filter(e=>e.offsetParent).map(e=>e.offsetHeight));if(mo)lc.classList.add("more");pnl.style.setProperty("--ph",pn+"px");
-  /* as big as the window allows, with the front name plates just clear of the cards */const kd=kind3(W+NX,H),[cw,ch]=RP[kd].css,WW=W+NX,pt=H-12-pn,mp=Math.max(...RP[kd].pieces.filter(q=>q.plate).map(q=>q.plate[3])),s=Math.min(WW/cw,(pt-10)/mp),ox=(WW-cw*s)/2-NX,oy=0;
+  /* as big as the window allows, with the front name plates just clear of the cards */const kd=kind3(W+NX,H),[cw,ch]=RP[kd].css,WW=W+NX,pt=H-12-pn,mp=Math.max(...RP[kd].pieces.filter(q=>q.plate).map(q=>q.plate[3])),s=Math.min(WW/cw,(pt-10)/mp),gx=WW-cw*s,ox=(gx>0&&gx<=NX?gx:gx/2)-NX,oy=0;   /* a picture a little narrower than the window keeps its spare width under the sidebar, not as a strip on the right (1 Jan) */
   A=`<div class="im blur" style="left:0;top:0;width:${W}px;height:${H}px;background:url(${R3D}${kd}/room-day-one.webp) center/cover"></div>`;
   h=stage3(kd,s,ox,oy,P)+glass3(kd,s,ox,oy);sc0.style.height=H+"px"}
  else if(mode==="tall"){const kd="tablet-upright",[cw,ch]=RP[kd].css,s=W/cw,hs=Math.round(735*s);
