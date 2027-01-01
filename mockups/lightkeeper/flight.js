@@ -596,7 +596,8 @@
     function padFrame(now, t) {
       var K = PF.K, q = at(F.S, t), y0 = Y(0), k = 1 / cam.sc;
       /* sky: night overhead, the last of the dusk low down */
-      var hz = Math.max(0, Math.min(H, y0)), g = ctx.createLinearGradient(0, y0 - Math.max(H * 1.1, 700), 0, y0);
+      /* when the camera climbs and the horizon drops out of the shot, the dusk sinks with it only slowly, so the sky deepens gradually with height */
+      var yg = y0 > H ? H + 0.3 * (y0 - H) : y0, hz = Math.max(0, Math.min(H, y0)), g = ctx.createLinearGradient(0, yg - Math.max(H * 1.1, 700), 0, yg);
       g.addColorStop(0, mix(K.top, K.top, 0)); g.addColorStop(0.6, mix(K.mid, K.mid, 0)); g.addColorStop(1, mix(K.dusk, K.dusk, 0));
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, hz);
       ctx.fillStyle = C.star; stars.forEach(function (z) { if (z[1] * H < hz * 0.7) { ctx.globalAlpha = z[2] * 0.7 * (1 - z[1] * H / (hz * 0.7)); ctx.fillRect(z[0] * W, z[1] * H, 1.3, 1.3); } }); ctx.globalAlpha = 1;
