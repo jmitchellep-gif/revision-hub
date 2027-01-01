@@ -1,0 +1,47 @@
+{
+  "duration_s": 101,
+  "codec": "h264",
+  "width": 960,
+  "height": 540,
+  "frame_count": 2424,
+  "playback_fps": 24,
+  "render_fps": 12,
+  "audio_streams": 0,
+  "full_ffmpeg_decode": "passed",
+  "timing_samples": 405,
+  "timing_interval_s": 0.25,
+  "verified_shot_boundaries": 16,
+  "label_coordinates": "all in 0..1",
+  "staging_ignition_to_backwards_film_seconds": 9,
+  "contact_px": [
+    1280,
+    2332
+  ],
+  "contact_review": "visually inspected latest generated contact incl. PIP expansion and launch/landing details",
+  "files": {
+    "cosmos-1A-multicamera-grey-previs.mp4": {
+      "bytes": 2238115,
+      "sha256": "9e8c884090a885427c44ad8ef26ffd9c0d40f172480bbc662894dbcb146d4575"
+    },
+    "mission-clock-contact.jpg": {
+      "bytes": 295577,
+      "sha256": "49a05e29c6358bc7efe9dd6357add8082303338c75c6fbe5d458530b3e009782"
+    },
+    "timing-1a.json": {
+      "bytes": 183884,
+      "sha256": "d07dee15cac31a5bdac74829080b613cab29e729079d48f6d3bded61f6a13435"
+    },
+    "animate.py": {
+      "bytes": 32125,
+      "sha256": "e7e4845e4ae742a696bed146a3c3599818f8c9fb8378779fbfb4d6f8b1be3239"
+    },
+    "renderer.py": {
+      "bytes": 9801,
+      "sha256": "08e5e7d135096a28e3cd34091cf385ab0750aa313b771f793cfdcbed533a16d2"
+    },
+    "README.md": {
+      "bytes": 6607,
+      "sha256": "75ca7b75dbefa01f32ada90d0cbd0c85d51bc13d27a4de83b802e8752265d013"
+    }
+  }
+}

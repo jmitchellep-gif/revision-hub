@@ -1,0 +1,9856 @@
+{
+  "duration_s": 101,
+  "film_fps": 24,
+  "render_fps": 12,
+  "clock_units": "mission seconds relative to launch T0; null where not supplied",
+  "positions": "fractions of full-frame width and height; origin top-left; approximate model center; null/absent if not visible",
+  "data_limitations": "No measured ship trajectory after staging; ship-specific height is not supplied before staging; stack engine-end height reported as booster height. Booster telemetry and mission clock are blank once the measured catch row is passed. Screen paths and later diagrams are illustrative, governed by authoritative tables. Labels are metadata only.",
+  "shots": [
+    {
+      "id": "A01",
+      "name": "Home pad",
+      "start": 0,
+      "end": 9,
+      "quiet_space": "left upper / bottom"
+    },
+    {
+      "id": "A02",
+      "name": "Elevated tracking",
+      "start": 9,
+      "end": 14,
+      "quiet_space": "right / bottom"
+    },
+    {
+      "id": "A03",
+      "name": "Wide climb",
+      "start": 14,
+      "end": 18,
+      "quiet_space": "left / bottom"
+    },
+    {
+      "id": "A04",
+      "name": "Onboard look down",
+      "start": 18,
+      "end": 23,
+      "quiet_space": "left / bottom"
+    },
+    {
+      "id": "A05",
+      "name": "External 3/4 climb",
+      "start": 23,
+      "end": 27,
+      "quiet_space": "left / bottom"
+    },
+    {
+      "id": "A06",
+      "name": "Continuous hot staging",
+      "start": 27,
+      "end": 37,
+      "quiet_space": "lower left / bottom"
+    },
+    {
+      "id": "A07",
+      "name": "Boostback / ship inset",
+      "start": 37,
+      "end": 43,
+      "quiet_space": "upper left / bottom"
+    },
+    {
+      "id": "A08",
+      "name": "Coast and descent / ship inset",
+      "start": 43,
+      "end": 47,
+      "quiet_space": "upper left / bottom"
+    },
+    {
+      "id": "A09",
+      "name": "Wide landing ignition",
+      "start": 47,
+      "end": 49,
+      "quiet_space": "upper left / bottom"
+    },
+    {
+      "id": "A10",
+      "name": "Engine-end landing burn",
+      "start": 49,
+      "end": 54,
+      "quiet_space": "upper left / bottom"
+    },
+    {
+      "id": "A11",
+      "name": "Elevated landing and catch",
+      "start": 54,
+      "end": 63,
+      "quiet_space": "upper left / bottom"
+    },
+    {
+      "id": "A12",
+      "name": "Ship inset expands",
+      "start": 63,
+      "end": 65,
+      "quiet_space": "upper left / bottom"
+    },
+    {
+      "id": "A13",
+      "name": "Unbroken pullback to orbit",
+      "start": 65,
+      "end": 77,
+      "quiet_space": "right / bottom"
+    },
+    {
+      "id": "A14",
+      "name": "Escape burn",
+      "start": 77,
+      "end": 84,
+      "quiet_space": "right / bottom"
+    },
+    {
+      "id": "A15",
+      "name": "Solar system / Jupiter",
+      "start": 84,
+      "end": 96,
+      "quiet_space": "upper right / bottom"
+    },
+    {
+      "id": "A16",
+      "name": "Look back",
+      "start": 96,
+      "end": 101,
+      "quiet_space": "upper right / bottom"
+    }
+  ],
+  "events": [
+    {
+      "event": "countdown room",
+      "film_s": 0,
+      "mission_s": -7
+    },
+    {
+      "event": "water deluge",
+      "film_s": 3,
+      "mission_s": -4
+    },
+    {
+      "event": "booster engines light",
+      "film_s": 4.5,
+      "mission_s": -1
+    },
+    {
+      "event": "lift-off",
+      "film_s": 6.5,
+      "mission_s": 2
+    },
+    {
+      "event": "tower cleared",
+      "film_s": 13.643,
+      "mission_s": 11.5
+    },
+    {
+      "event": "booster to five central engines",
+      "film_s": 27,
+      "mission_s": 138
+    },
+    {
+      "event": "ship ignition",
+      "film_s": 28,
+      "mission_s": 142
+    },
+    {
+      "event": "turn starts / stages part",
+      "film_s": 29.125,
+      "mission_s": 143
+    },
+    {
+      "event": "flash / gap",
+      "film_s": 33.625,
+      "mission_s": 147
+    },
+    {
+      "event": "boostback begins / 33",
+      "film_s": 34.75,
+      "mission_s": 148
+    },
+    {
+      "event": "booster pointing back",
+      "film_s": 37,
+      "mission_s": 150
+    },
+    {
+      "event": "13 engines",
+      "film_s": 38.4,
+      "mission_s": 158
+    },
+    {
+      "event": "3 engines",
+      "film_s": 40.312,
+      "mission_s": 171
+    },
+    {
+      "event": "boostback stops",
+      "film_s": 43,
+      "mission_s": 184
+    },
+    {
+      "event": "landing burn lights",
+      "film_s": 48.0,
+      "mission_s": 366.75
+    },
+    {
+      "event": "landing burn to five",
+      "film_s": 51.292,
+      "mission_s": 373.5
+    },
+    {
+      "event": "slide lean starts",
+      "film_s": 55.8,
+      "mission_s": 382
+    },
+    {
+      "event": "caught and engines off",
+      "film_s": 62.1,
+      "mission_s": 389
+    },
+    {
+      "event": "orbit reached",
+      "film_s": 77,
+      "mission_s": null
+    },
+    {
+      "event": "escape burn / Flow placeholder start",
+      "film_s": 79,
+      "mission_s": null
+    },
+    {
+      "event": "escape",
+      "film_s": 84,
+      "mission_s": null
+    },
+    {
+      "event": "Jupiter closest approach",
+      "film_s": 88.32,
+      "mission_s": null
+    },
+    {
+      "event": "look back",
+      "film_s": 96,
+      "mission_s": null
+    }
+  ],
+  "samples": [
+    {
+      "film_s": 0.0,
+      "shot": "A01",
+      "mission_s": -7.0,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 0.25,
+      "shot": "A01",
+      "mission_s": -6.75,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 0.5,
+      "shot": "A01",
+      "mission_s": -6.5,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 0.75,
+      "shot": "A01",
+      "mission_s": -6.25,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 1.0,
+      "shot": "A01",
+      "mission_s": -6.0,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 1.25,
+      "shot": "A01",
+      "mission_s": -5.75,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 1.5,
+      "shot": "A01",
+      "mission_s": -5.5,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 1.75,
+      "shot": "A01",
+      "mission_s": -5.25,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 2.0,
+      "shot": "A01",
+      "mission_s": -5.0,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 2.25,
+      "shot": "A01",
+      "mission_s": -4.75,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 2.5,
+      "shot": "A01",
+      "mission_s": -4.5,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 2.75,
+      "shot": "A01",
+      "mission_s": -4.25,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 3.0,
+      "shot": "A01",
+      "mission_s": -4.0,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 3.25,
+      "shot": "A01",
+      "mission_s": -3.5,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 3.5,
+      "shot": "A01",
+      "mission_s": -3.0,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 3.75,
+      "shot": "A01",
+      "mission_s": -2.5,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 4.0,
+      "shot": "A01",
+      "mission_s": -2.0,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 4.25,
+      "shot": "A01",
+      "mission_s": -1.5,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 4.5,
+      "shot": "A01",
+      "mission_s": -1.0,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 4.75,
+      "shot": "A01",
+      "mission_s": -0.625,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 5.0,
+      "shot": "A01",
+      "mission_s": -0.25,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 5.25,
+      "shot": "A01",
+      "mission_s": 0.125,
+      "booster_speed_kmh": 0.0,
+      "booster_height_m": 11.0,
+      "ship_speed_kmh": 0.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 5.5,
+      "shot": "A01",
+      "mission_s": 0.5,
+      "booster_speed_kmh": 0.0,
+      "booster_height_m": 11.0,
+      "ship_speed_kmh": 0.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 5.75,
+      "shot": "A01",
+      "mission_s": 0.875,
+      "booster_speed_kmh": 0.0,
+      "booster_height_m": 11.0,
+      "ship_speed_kmh": 0.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 6.0,
+      "shot": "A01",
+      "mission_s": 1.25,
+      "booster_speed_kmh": 0.0,
+      "booster_height_m": 11.0,
+      "ship_speed_kmh": 0.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 6.25,
+      "shot": "A01",
+      "mission_s": 1.625,
+      "booster_speed_kmh": 0.0,
+      "booster_height_m": 11.0,
+      "ship_speed_kmh": 0.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 6.5,
+      "shot": "A01",
+      "mission_s": 2.0,
+      "booster_speed_kmh": 1.0,
+      "booster_height_m": 11.0,
+      "ship_speed_kmh": 1.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5366
+        ],
+        "ship": [
+          0.5237,
+          0.3091
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 6.75,
+      "shot": "A01",
+      "mission_s": 2.3,
+      "booster_speed_kmh": 3.4,
+      "booster_height_m": 11.26,
+      "ship_speed_kmh": 3.4,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5358
+        ],
+        "ship": [
+          0.5237,
+          0.3083
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 7.0,
+      "shot": "A01",
+      "mission_s": 2.6,
+      "booster_speed_kmh": 6.2,
+      "booster_height_m": 11.66,
+      "ship_speed_kmh": 6.2,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5346
+        ],
+        "ship": [
+          0.5237,
+          0.3071
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 7.25,
+      "shot": "A01",
+      "mission_s": 2.9,
+      "booster_speed_kmh": 9.2,
+      "booster_height_m": 12.26,
+      "ship_speed_kmh": 9.2,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5327
+        ],
+        "ship": [
+          0.5237,
+          0.3052
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 7.5,
+      "shot": "A01",
+      "mission_s": 3.2,
+      "booster_speed_kmh": 11.6,
+      "booster_height_m": 13.14,
+      "ship_speed_kmh": 11.6,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5301
+        ],
+        "ship": [
+          0.5237,
+          0.3026
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 7.75,
+      "shot": "A01",
+      "mission_s": 3.5,
+      "booster_speed_kmh": 14.0,
+      "booster_height_m": 14.2,
+      "ship_speed_kmh": 14.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5269
+        ],
+        "ship": [
+          0.5237,
+          0.2994
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 8.0,
+      "shot": "A01",
+      "mission_s": 3.8,
+      "booster_speed_kmh": 16.6,
+      "booster_height_m": 15.44,
+      "ship_speed_kmh": 16.6,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5231
+        ],
+        "ship": [
+          0.5237,
+          0.2956
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 8.25,
+      "shot": "A01",
+      "mission_s": 4.1,
+      "booster_speed_kmh": 20.2,
+      "booster_height_m": 17.0,
+      "ship_speed_kmh": 20.2,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5184
+        ],
+        "ship": [
+          0.5237,
+          0.2909
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 8.5,
+      "shot": "A01",
+      "mission_s": 4.4,
+      "booster_speed_kmh": 23.8,
+      "booster_height_m": 18.86,
+      "ship_speed_kmh": 23.8,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5127
+        ],
+        "ship": [
+          0.5237,
+          0.2852
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 8.75,
+      "shot": "A01",
+      "mission_s": 4.7,
+      "booster_speed_kmh": 28.2,
+      "booster_height_m": 21.02,
+      "ship_speed_kmh": 28.2,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5237,
+          0.5062
+        ],
+        "ship": [
+          0.5237,
+          0.2787
+        ],
+        "tower": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    {
+      "film_s": 9.0,
+      "shot": "A02",
+      "mission_s": 5.0,
+      "booster_speed_kmh": 32.0,
+      "booster_height_m": 23.5,
+      "ship_speed_kmh": 32.0,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5403,
+          0.489
+        ],
+        "booster": [
+          0.5,
+          0.6017
+        ],
+        "ship": [
+          0.5,
+          0.2222
+        ]
+      }
+    },
+    {
+      "film_s": 9.25,
+      "shot": "A02",
+      "mission_s": 5.35,
+      "booster_speed_kmh": 37.6,
+      "booster_height_m": 26.94,
+      "ship_speed_kmh": 37.6,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5401,
+          0.5036
+        ],
+        "booster": [
+          0.5,
+          0.6004
+        ],
+        "ship": [
+          0.5,
+          0.2199
+        ]
+      }
+    },
+    {
+      "film_s": 9.5,
+      "shot": "A02",
+      "mission_s": 5.7,
+      "booster_speed_kmh": 43.2,
+      "booster_height_m": 30.82,
+      "ship_speed_kmh": 43.2,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5401,
+          0.5174
+        ],
+        "booster": [
+          0.5,
+          0.5966
+        ],
+        "ship": [
+          0.5,
+          0.2132
+        ]
+      }
+    },
+    {
+      "film_s": 9.75,
+      "shot": "A02",
+      "mission_s": 6.05,
+      "booster_speed_kmh": 48.8,
+      "booster_height_m": 35.3,
+      "ship_speed_kmh": 48.8,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.54,
+          0.5317
+        ],
+        "booster": [
+          0.5,
+          0.5906
+        ],
+        "ship": [
+          0.5,
+          0.2025
+        ]
+      }
+    },
+    {
+      "film_s": 10.0,
+      "shot": "A02",
+      "mission_s": 6.4,
+      "booster_speed_kmh": 54.4,
+      "booster_height_m": 40.38,
+      "ship_speed_kmh": 54.4,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.54,
+          0.5469
+        ],
+        "booster": [
+          0.5,
+          0.5823
+        ],
+        "ship": [
+          0.5,
+          0.1883
+        ]
+      }
+    },
+    {
+      "film_s": 10.25,
+      "shot": "A02",
+      "mission_s": 6.75,
+      "booster_speed_kmh": 60.0,
+      "booster_height_m": 45.9,
+      "ship_speed_kmh": 60.0,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5401,
+          0.5625
+        ],
+        "booster": [
+          0.5,
+          0.572
+        ],
+        "ship": [
+          0.5,
+          0.1709
+        ]
+      }
+    },
+    {
+      "film_s": 10.5,
+      "shot": "A02",
+      "mission_s": 7.1,
+      "booster_speed_kmh": 65.6,
+      "booster_height_m": 52.04,
+      "ship_speed_kmh": 65.6,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5402,
+          0.5799
+        ],
+        "booster": [
+          0.5,
+          0.5597
+        ],
+        "ship": [
+          0.5,
+          0.1507
+        ]
+      }
+    },
+    {
+      "film_s": 10.75,
+      "shot": "A02",
+      "mission_s": 7.45,
+      "booster_speed_kmh": 72.0,
+      "booster_height_m": 58.72,
+      "ship_speed_kmh": 72.0,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5403,
+          0.599
+        ],
+        "booster": [
+          0.5,
+          0.5456
+        ],
+        "ship": [
+          0.5,
+          0.1283
+        ]
+      }
+    },
+    {
+      "film_s": 11.0,
+      "shot": "A02",
+      "mission_s": 7.8,
+      "booster_speed_kmh": 77.8,
+      "booster_height_m": 66.0,
+      "ship_speed_kmh": 77.8,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5405,
+          0.6205
+        ],
+        "booster": [
+          0.5,
+          0.5299
+        ],
+        "ship": [
+          0.5,
+          0.1042
+        ]
+      }
+    },
+    {
+      "film_s": 11.25,
+      "shot": "A02",
+      "mission_s": 8.15,
+      "booster_speed_kmh": 83.4,
+      "booster_height_m": 73.82,
+      "ship_speed_kmh": 83.4,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5406,
+          0.6445
+        ],
+        "booster": [
+          0.5,
+          0.5128
+        ],
+        "ship": [
+          0.5,
+          0.0789
+        ]
+      }
+    },
+    {
+      "film_s": 11.5,
+      "shot": "A02",
+      "mission_s": 8.5,
+      "booster_speed_kmh": 89.0,
+      "booster_height_m": 82.2,
+      "ship_speed_kmh": 89.0,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5407,
+          0.6714
+        ],
+        "booster": [
+          0.5,
+          0.4947
+        ],
+        "ship": [
+          0.5,
+          0.0531
+        ]
+      }
+    },
+    {
+      "film_s": 11.75,
+      "shot": "A02",
+      "mission_s": 8.85,
+      "booster_speed_kmh": 95.6,
+      "booster_height_m": 91.18,
+      "ship_speed_kmh": 95.6,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5408,
+          0.7017
+        ],
+        "booster": [
+          0.5,
+          0.4759
+        ],
+        "ship": [
+          0.5,
+          0.0275
+        ]
+      }
+    },
+    {
+      "film_s": 12.0,
+      "shot": "A02",
+      "mission_s": 9.2,
+      "booster_speed_kmh": 101.2,
+      "booster_height_m": 100.72,
+      "ship_speed_kmh": 101.2,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5409,
+          0.7356
+        ],
+        "booster": [
+          0.5,
+          0.4569
+        ],
+        "ship": [
+          0.5,
+          0.0027
+        ]
+      }
+    },
+    {
+      "film_s": 12.25,
+      "shot": "A02",
+      "mission_s": 9.55,
+      "booster_speed_kmh": 107.0,
+      "booster_height_m": 110.9,
+      "ship_speed_kmh": 107.0,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.541,
+          0.7737
+        ],
+        "booster": [
+          0.5,
+          0.4382
+        ]
+      }
+    },
+    {
+      "film_s": 12.5,
+      "shot": "A02",
+      "mission_s": 9.9,
+      "booster_speed_kmh": 113.4,
+      "booster_height_m": 121.64,
+      "ship_speed_kmh": 113.4,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5411,
+          0.8159
+        ],
+        "booster": [
+          0.5,
+          0.4204
+        ]
+      }
+    },
+    {
+      "film_s": 12.75,
+      "shot": "A02",
+      "mission_s": 10.25,
+      "booster_speed_kmh": 119.0,
+      "booster_height_m": 132.9,
+      "ship_speed_kmh": 119.0,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5411,
+          0.8622
+        ],
+        "booster": [
+          0.5,
+          0.404
+        ]
+      }
+    },
+    {
+      "film_s": 13.0,
+      "shot": "A02",
+      "mission_s": 10.6,
+      "booster_speed_kmh": 125.6,
+      "booster_height_m": 144.82,
+      "ship_speed_kmh": 125.6,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5411,
+          0.9135
+        ],
+        "booster": [
+          0.5,
+          0.3894
+        ]
+      }
+    },
+    {
+      "film_s": 13.25,
+      "shot": "A02",
+      "mission_s": 10.95,
+      "booster_speed_kmh": 131.2,
+      "booster_height_m": 157.3,
+      "ship_speed_kmh": 131.2,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5411,
+          0.9692
+        ],
+        "booster": [
+          0.5,
+          0.3773
+        ]
+      }
+    },
+    {
+      "film_s": 13.5,
+      "shot": "A02",
+      "mission_s": 11.3,
+      "booster_speed_kmh": 137.8,
+      "booster_height_m": 170.34,
+      "ship_speed_kmh": 137.8,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.3681
+        ]
+      }
+    },
+    {
+      "film_s": 13.75,
+      "shot": "A02",
+      "mission_s": 11.65,
+      "booster_speed_kmh": 144.0,
+      "booster_height_m": 184.1,
+      "ship_speed_kmh": 144.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.3622
+        ]
+      }
+    },
+    {
+      "film_s": 14.0,
+      "shot": "A03",
+      "mission_s": 12.0,
+      "booster_speed_kmh": 150.0,
+      "booster_height_m": 198.3,
+      "ship_speed_kmh": 150.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5,
+          0.3305
+        ]
+      }
+    },
+    {
+      "film_s": 14.25,
+      "shot": "A03",
+      "mission_s": 13.125,
+      "booster_speed_kmh": 170.0,
+      "booster_height_m": 248.4,
+      "ship_speed_kmh": 170.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5,
+          0.3304
+        ]
+      }
+    },
+    {
+      "film_s": 14.5,
+      "shot": "A03",
+      "mission_s": 14.25,
+      "booster_speed_kmh": 191.0,
+      "booster_height_m": 304.7,
+      "ship_speed_kmh": 191.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5,
+          0.3301
+        ]
+      }
+    },
+    {
+      "film_s": 14.75,
+      "shot": "A03",
+      "mission_s": 15.375,
+      "booster_speed_kmh": 211.0,
+      "booster_height_m": 367.45,
+      "ship_speed_kmh": 211.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5,
+          0.3297
+        ]
+      }
+    },
+    {
+      "film_s": 15.0,
+      "shot": "A03",
+      "mission_s": 16.5,
+      "booster_speed_kmh": 232.0,
+      "booster_height_m": 436.5,
+      "ship_speed_kmh": 232.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5,
+          0.3293
+        ]
+      }
+    },
+    {
+      "film_s": 15.25,
+      "shot": "A03",
+      "mission_s": 17.625,
+      "booster_speed_kmh": 253.0,
+      "booster_height_m": 512.3,
+      "ship_speed_kmh": 253.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5,
+          0.3289
+        ]
+      }
+    },
+    {
+      "film_s": 15.5,
+      "shot": "A03",
+      "mission_s": 18.75,
+      "booster_speed_kmh": 275.0,
+      "booster_height_m": 594.7,
+      "ship_speed_kmh": 275.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5,
+          0.3287
+        ]
+      }
+    },
+    {
+      "film_s": 15.75,
+      "shot": "A03",
+      "mission_s": 19.875,
+      "booster_speed_kmh": 297.5,
+      "booster_height_m": 684.25,
+      "ship_speed_kmh": 297.5,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5,
+          0.3286
+        ]
+      }
+    },
+    {
+      "film_s": 16.0,
+      "shot": "A03",
+      "mission_s": 21.0,
+      "booster_speed_kmh": 320.0,
+      "booster_height_m": 780.7,
+      "ship_speed_kmh": 320.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5005,
+          0.3288
+        ]
+      }
+    },
+    {
+      "film_s": 16.25,
+      "shot": "A03",
+      "mission_s": 22.125,
+      "booster_speed_kmh": 342.5,
+      "booster_height_m": 884.46,
+      "ship_speed_kmh": 342.5,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5019,
+          0.3292
+        ]
+      }
+    },
+    {
+      "film_s": 16.5,
+      "shot": "A03",
+      "mission_s": 23.25,
+      "booster_speed_kmh": 365.25,
+      "booster_height_m": 995.3,
+      "ship_speed_kmh": 365.25,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5038,
+          0.3298
+        ]
+      }
+    },
+    {
+      "film_s": 16.75,
+      "shot": "A03",
+      "mission_s": 24.375,
+      "booster_speed_kmh": 388.88,
+      "booster_height_m": 1113.12,
+      "ship_speed_kmh": 388.88,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5057,
+          0.3307
+        ]
+      }
+    },
+    {
+      "film_s": 17.0,
+      "shot": "A03",
+      "mission_s": 25.5,
+      "booster_speed_kmh": 412.5,
+      "booster_height_m": 1238.15,
+      "ship_speed_kmh": 412.5,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5073,
+          0.3317
+        ]
+      }
+    },
+    {
+      "film_s": 17.25,
+      "shot": "A03",
+      "mission_s": 26.625,
+      "booster_speed_kmh": 436.75,
+      "booster_height_m": 1370.36,
+      "ship_speed_kmh": 436.75,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5087,
+          0.3327
+        ]
+      }
+    },
+    {
+      "film_s": 17.5,
+      "shot": "A03",
+      "mission_s": 27.75,
+      "booster_speed_kmh": 461.5,
+      "booster_height_m": 1509.9,
+      "ship_speed_kmh": 461.5,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5102,
+          0.3336
+        ]
+      }
+    },
+    {
+      "film_s": 17.75,
+      "shot": "A03",
+      "mission_s": 28.875,
+      "booster_speed_kmh": 487.12,
+      "booster_height_m": 1656.99,
+      "ship_speed_kmh": 487.12,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.5
+        ],
+        "ship": [
+          0.5117,
+          0.3343
+        ]
+      }
+    },
+    {
+      "film_s": 18.0,
+      "shot": "A04",
+      "mission_s": 30.0,
+      "booster_speed_kmh": 513.0,
+      "booster_height_m": 1811.5,
+      "ship_speed_kmh": 513.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5039,
+          0.4693
+        ]
+      }
+    },
+    {
+      "film_s": 18.25,
+      "shot": "A04",
+      "mission_s": 32.5,
+      "booster_speed_kmh": 573.0,
+      "booster_height_m": 2184.2,
+      "ship_speed_kmh": 573.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5045,
+          0.4695
+        ]
+      }
+    },
+    {
+      "film_s": 18.5,
+      "shot": "A04",
+      "mission_s": 35.0,
+      "booster_speed_kmh": 635.0,
+      "booster_height_m": 2594.5,
+      "ship_speed_kmh": 635.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5049,
+          0.4698
+        ]
+      }
+    },
+    {
+      "film_s": 18.75,
+      "shot": "A04",
+      "mission_s": 37.5,
+      "booster_speed_kmh": 699.5,
+      "booster_height_m": 3045.65,
+      "ship_speed_kmh": 699.5,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5054,
+          0.47
+        ]
+      }
+    },
+    {
+      "film_s": 19.0,
+      "shot": "A04",
+      "mission_s": 40.0,
+      "booster_speed_kmh": 767.0,
+      "booster_height_m": 3534.9,
+      "ship_speed_kmh": 767.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5057,
+          0.4702
+        ]
+      }
+    },
+    {
+      "film_s": 19.25,
+      "shot": "A04",
+      "mission_s": 42.5,
+      "booster_speed_kmh": 839.0,
+      "booster_height_m": 4066.15,
+      "ship_speed_kmh": 839.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.506,
+          0.4704
+        ]
+      }
+    },
+    {
+      "film_s": 19.5,
+      "shot": "A04",
+      "mission_s": 45.0,
+      "booster_speed_kmh": 915.0,
+      "booster_height_m": 4636.2,
+      "ship_speed_kmh": 915.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5063,
+          0.4706
+        ]
+      }
+    },
+    {
+      "film_s": 19.75,
+      "shot": "A04",
+      "mission_s": 47.5,
+      "booster_speed_kmh": 995.5,
+      "booster_height_m": 5248.55,
+      "ship_speed_kmh": 995.5,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5066,
+          0.4708
+        ]
+      }
+    },
+    {
+      "film_s": 20.0,
+      "shot": "A04",
+      "mission_s": 50.0,
+      "booster_speed_kmh": 1078.0,
+      "booster_height_m": 5901.3,
+      "ship_speed_kmh": 1078.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5068,
+          0.4709
+        ]
+      }
+    },
+    {
+      "film_s": 20.25,
+      "shot": "A04",
+      "mission_s": 52.5,
+      "booster_speed_kmh": 1160.5,
+      "booster_height_m": 6599.25,
+      "ship_speed_kmh": 1160.5,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5069,
+          0.471
+        ]
+      }
+    },
+    {
+      "film_s": 20.5,
+      "shot": "A04",
+      "mission_s": 55.0,
+      "booster_speed_kmh": 1244.0,
+      "booster_height_m": 7340.1,
+      "ship_speed_kmh": 1244.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5069,
+          0.471
+        ]
+      }
+    },
+    {
+      "film_s": 20.75,
+      "shot": "A04",
+      "mission_s": 57.5,
+      "booster_speed_kmh": 1332.0,
+      "booster_height_m": 8129.4,
+      "ship_speed_kmh": 1332.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.507,
+          0.4711
+        ]
+      }
+    },
+    {
+      "film_s": 21.0,
+      "shot": "A04",
+      "mission_s": 60.0,
+      "booster_speed_kmh": 1420.0,
+      "booster_height_m": 8963.2,
+      "ship_speed_kmh": 1420.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5071,
+          0.4711
+        ]
+      }
+    },
+    {
+      "film_s": 21.25,
+      "shot": "A04",
+      "mission_s": 62.5,
+      "booster_speed_kmh": 1499.5,
+      "booster_height_m": 9837.8,
+      "ship_speed_kmh": 1499.5,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5072,
+          0.4712
+        ]
+      }
+    },
+    {
+      "film_s": 21.5,
+      "shot": "A04",
+      "mission_s": 65.0,
+      "booster_speed_kmh": 1580.0,
+      "booster_height_m": 10741.7,
+      "ship_speed_kmh": 1580.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5073,
+          0.4713
+        ]
+      }
+    },
+    {
+      "film_s": 21.75,
+      "shot": "A04",
+      "mission_s": 67.5,
+      "booster_speed_kmh": 1671.0,
+      "booster_height_m": 11675.9,
+      "ship_speed_kmh": 1671.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5075,
+          0.4714
+        ]
+      }
+    },
+    {
+      "film_s": 22.0,
+      "shot": "A04",
+      "mission_s": 70.0,
+      "booster_speed_kmh": 1771.0,
+      "booster_height_m": 12637.9,
+      "ship_speed_kmh": 1771.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5076,
+          0.4716
+        ]
+      }
+    },
+    {
+      "film_s": 22.25,
+      "shot": "A04",
+      "mission_s": 72.5,
+      "booster_speed_kmh": 1881.5,
+      "booster_height_m": 13630.7,
+      "ship_speed_kmh": 1881.5,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5077,
+          0.4716
+        ]
+      }
+    },
+    {
+      "film_s": 22.5,
+      "shot": "A04",
+      "mission_s": 75.0,
+      "booster_speed_kmh": 2003.0,
+      "booster_height_m": 14654.3,
+      "ship_speed_kmh": 2003.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5078,
+          0.4717
+        ]
+      }
+    },
+    {
+      "film_s": 22.75,
+      "shot": "A04",
+      "mission_s": 77.5,
+      "booster_speed_kmh": 2144.5,
+      "booster_height_m": 15718.65,
+      "ship_speed_kmh": 2144.5,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5079,
+          0.4718
+        ]
+      }
+    },
+    {
+      "film_s": 23.0,
+      "shot": "A05",
+      "mission_s": 80.0,
+      "booster_speed_kmh": 2280.0,
+      "booster_height_m": 16827.7,
+      "ship_speed_kmh": 2280.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4693,
+          0.5588
+        ],
+        "ship": [
+          0.5828,
+          0.3415
+        ]
+      }
+    },
+    {
+      "film_s": 23.25,
+      "shot": "A05",
+      "mission_s": 83.625,
+      "booster_speed_kmh": 2450.62,
+      "booster_height_m": 18513.14,
+      "ship_speed_kmh": 2450.62,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4686,
+          0.5576
+        ],
+        "ship": [
+          0.5846,
+          0.345
+        ]
+      }
+    },
+    {
+      "film_s": 23.5,
+      "shot": "A05",
+      "mission_s": 87.25,
+      "booster_speed_kmh": 2652.75,
+      "booster_height_m": 20293.25,
+      "ship_speed_kmh": 2652.75,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4681,
+          0.5566
+        ],
+        "ship": [
+          0.5859,
+          0.3476
+        ]
+      }
+    },
+    {
+      "film_s": 23.75,
+      "shot": "A05",
+      "mission_s": 90.875,
+      "booster_speed_kmh": 2879.25,
+      "booster_height_m": 22194.4,
+      "ship_speed_kmh": 2879.25,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4676,
+          0.5558
+        ],
+        "ship": [
+          0.587,
+          0.3499
+        ]
+      }
+    },
+    {
+      "film_s": 24.0,
+      "shot": "A05",
+      "mission_s": 94.5,
+      "booster_speed_kmh": 3106.0,
+      "booster_height_m": 24221.15,
+      "ship_speed_kmh": 3106.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4673,
+          0.5551
+        ],
+        "ship": [
+          0.588,
+          0.3519
+        ]
+      }
+    },
+    {
+      "film_s": 24.25,
+      "shot": "A05",
+      "mission_s": 98.125,
+      "booster_speed_kmh": 3346.38,
+      "booster_height_m": 26372.01,
+      "ship_speed_kmh": 3346.38,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4668,
+          0.5542
+        ],
+        "ship": [
+          0.5891,
+          0.3543
+        ]
+      }
+    },
+    {
+      "film_s": 24.5,
+      "shot": "A05",
+      "mission_s": 101.75,
+      "booster_speed_kmh": 3591.0,
+      "booster_height_m": 28648.12,
+      "ship_speed_kmh": 3591.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4664,
+          0.5534
+        ],
+        "ship": [
+          0.5901,
+          0.3567
+        ]
+      }
+    },
+    {
+      "film_s": 24.75,
+      "shot": "A05",
+      "mission_s": 105.375,
+      "booster_speed_kmh": 3837.88,
+      "booster_height_m": 31040.19,
+      "ship_speed_kmh": 3837.88,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.466,
+          0.5524
+        ],
+        "ship": [
+          0.5913,
+          0.3593
+        ]
+      }
+    },
+    {
+      "film_s": 25.0,
+      "shot": "A05",
+      "mission_s": 109.0,
+      "booster_speed_kmh": 4090.0,
+      "booster_height_m": 33542.8,
+      "ship_speed_kmh": 4090.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4655,
+          0.5515
+        ],
+        "ship": [
+          0.5925,
+          0.3621
+        ]
+      }
+    },
+    {
+      "film_s": 25.25,
+      "shot": "A05",
+      "mission_s": 112.625,
+      "booster_speed_kmh": 4344.38,
+      "booster_height_m": 36154.8,
+      "ship_speed_kmh": 4344.38,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4651,
+          0.5505
+        ],
+        "ship": [
+          0.5935,
+          0.3647
+        ]
+      }
+    },
+    {
+      "film_s": 25.5,
+      "shot": "A05",
+      "mission_s": 116.25,
+      "booster_speed_kmh": 4598.5,
+      "booster_height_m": 38867.62,
+      "ship_speed_kmh": 4598.5,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4647,
+          0.5495
+        ],
+        "ship": [
+          0.5946,
+          0.3674
+        ]
+      }
+    },
+    {
+      "film_s": 25.75,
+      "shot": "A05",
+      "mission_s": 119.875,
+      "booster_speed_kmh": 4852.25,
+      "booster_height_m": 41676.28,
+      "ship_speed_kmh": 4852.25,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4642,
+          0.5486
+        ],
+        "ship": [
+          0.5956,
+          0.3701
+        ]
+      }
+    },
+    {
+      "film_s": 26.0,
+      "shot": "A05",
+      "mission_s": 123.5,
+      "booster_speed_kmh": 5112.5,
+      "booster_height_m": 44578.95,
+      "ship_speed_kmh": 5112.5,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4639,
+          0.5477
+        ],
+        "ship": [
+          0.5965,
+          0.3725
+        ]
+      }
+    },
+    {
+      "film_s": 26.25,
+      "shot": "A05",
+      "mission_s": 127.125,
+      "booster_speed_kmh": 5357.12,
+      "booster_height_m": 47567.16,
+      "ship_speed_kmh": 5357.12,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4635,
+          0.5468
+        ],
+        "ship": [
+          0.5973,
+          0.3749
+        ]
+      }
+    },
+    {
+      "film_s": 26.5,
+      "shot": "A05",
+      "mission_s": 130.75,
+      "booster_speed_kmh": 5546.0,
+      "booster_height_m": 50622.62,
+      "ship_speed_kmh": 5546.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4632,
+          0.5459
+        ],
+        "ship": [
+          0.5982,
+          0.3775
+        ]
+      }
+    },
+    {
+      "film_s": 26.75,
+      "shot": "A05",
+      "mission_s": 134.375,
+      "booster_speed_kmh": 5662.75,
+      "booster_height_m": 53693.5,
+      "ship_speed_kmh": 5662.75,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4629,
+          0.5451
+        ],
+        "ship": [
+          0.599,
+          0.3798
+        ]
+      }
+    },
+    {
+      "film_s": 27.0,
+      "shot": "A06",
+      "mission_s": 138.0,
+      "booster_speed_kmh": 5782.0,
+      "booster_height_m": 56763.8,
+      "ship_speed_kmh": 5782.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5027,
+          0.548
+        ],
+        "ship": [
+          0.6152,
+          0.4175
+        ]
+      }
+    },
+    {
+      "film_s": 27.25,
+      "shot": "A06",
+      "mission_s": 139.0,
+      "booster_speed_kmh": 5808.0,
+      "booster_height_m": 57609.8,
+      "ship_speed_kmh": 5808.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5027,
+          0.548
+        ],
+        "ship": [
+          0.6155,
+          0.4183
+        ]
+      }
+    },
+    {
+      "film_s": 27.5,
+      "shot": "A06",
+      "mission_s": 140.0,
+      "booster_speed_kmh": 5822.0,
+      "booster_height_m": 58453.4,
+      "ship_speed_kmh": 5822.0,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5028,
+          0.5482
+        ],
+        "ship": [
+          0.6157,
+          0.4191
+        ]
+      }
+    },
+    {
+      "film_s": 27.75,
+      "shot": "A06",
+      "mission_s": 141.0,
+      "booster_speed_kmh": 5804.0,
+      "booster_height_m": 59290.5,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5028,
+          0.5481
+        ],
+        "ship": [
+          0.6157,
+          0.4191
+        ]
+      }
+    },
+    {
+      "film_s": 28.0,
+      "shot": "A06",
+      "mission_s": 142.0,
+      "booster_speed_kmh": 5786.0,
+      "booster_height_m": 60118.0,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5028,
+          0.5481
+        ],
+        "ship": [
+          0.6157,
+          0.4191
+        ]
+      }
+    },
+    {
+      "film_s": 28.25,
+      "shot": "A06",
+      "mission_s": 142.222,
+      "booster_speed_kmh": 5782.44,
+      "booster_height_m": 60300.58,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5028,
+          0.5481
+        ],
+        "ship": [
+          0.6157,
+          0.4191
+        ]
+      }
+    },
+    {
+      "film_s": 28.5,
+      "shot": "A06",
+      "mission_s": 142.444,
+      "booster_speed_kmh": 5778.11,
+      "booster_height_m": 60482.69,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5028,
+          0.5482
+        ],
+        "ship": [
+          0.6157,
+          0.4191
+        ]
+      }
+    },
+    {
+      "film_s": 28.75,
+      "shot": "A06",
+      "mission_s": 142.667,
+      "booster_speed_kmh": 5774.33,
+      "booster_height_m": 60664.27,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5028,
+          0.5482
+        ],
+        "ship": [
+          0.6157,
+          0.4191
+        ]
+      }
+    },
+    {
+      "film_s": 29.0,
+      "shot": "A06",
+      "mission_s": 142.889,
+      "booster_speed_kmh": 5770.78,
+      "booster_height_m": 60845.41,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5028,
+          0.5482
+        ],
+        "ship": [
+          0.6157,
+          0.4191
+        ]
+      }
+    },
+    {
+      "film_s": 29.25,
+      "shot": "A06",
+      "mission_s": 143.111,
+      "booster_speed_kmh": 5766.78,
+      "booster_height_m": 61026.12,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5003,
+          0.5499
+        ],
+        "ship": [
+          0.6141,
+          0.4224
+        ]
+      }
+    },
+    {
+      "film_s": 29.5,
+      "shot": "A06",
+      "mission_s": 143.333,
+      "booster_speed_kmh": 5762.67,
+      "booster_height_m": 61206.37,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4952,
+          0.5526
+        ],
+        "ship": [
+          0.6118,
+          0.4305
+        ]
+      }
+    },
+    {
+      "film_s": 29.75,
+      "shot": "A06",
+      "mission_s": 143.556,
+      "booster_speed_kmh": 5759.11,
+      "booster_height_m": 61386.14,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4895,
+          0.5542
+        ],
+        "ship": [
+          0.6112,
+          0.4411
+        ]
+      }
+    },
+    {
+      "film_s": 30.0,
+      "shot": "A06",
+      "mission_s": 143.778,
+      "booster_speed_kmh": 5755.44,
+      "booster_height_m": 61565.44,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4836,
+          0.5557
+        ],
+        "ship": [
+          0.6117,
+          0.4514
+        ]
+      }
+    },
+    {
+      "film_s": 30.25,
+      "shot": "A06",
+      "mission_s": 144.0,
+      "booster_speed_kmh": 5751.0,
+      "booster_height_m": 61744.2,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4778,
+          0.5576
+        ],
+        "ship": [
+          0.6123,
+          0.4594
+        ]
+      }
+    },
+    {
+      "film_s": 30.5,
+      "shot": "A06",
+      "mission_s": 144.222,
+      "booster_speed_kmh": 5747.44,
+      "booster_height_m": 61922.51,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4724,
+          0.5599
+        ],
+        "ship": [
+          0.6124,
+          0.4651
+        ]
+      }
+    },
+    {
+      "film_s": 30.75,
+      "shot": "A06",
+      "mission_s": 144.444,
+      "booster_speed_kmh": 5743.89,
+      "booster_height_m": 62100.36,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4673,
+          0.5623
+        ],
+        "ship": [
+          0.6128,
+          0.4696
+        ]
+      }
+    },
+    {
+      "film_s": 31.0,
+      "shot": "A06",
+      "mission_s": 144.667,
+      "booster_speed_kmh": 5739.67,
+      "booster_height_m": 62277.73,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4622,
+          0.5646
+        ],
+        "ship": [
+          0.6134,
+          0.473
+        ]
+      }
+    },
+    {
+      "film_s": 31.25,
+      "shot": "A06",
+      "mission_s": 144.889,
+      "booster_speed_kmh": 5735.78,
+      "booster_height_m": 62454.64,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4572,
+          0.567
+        ],
+        "ship": [
+          0.6145,
+          0.4755
+        ]
+      }
+    },
+    {
+      "film_s": 31.5,
+      "shot": "A06",
+      "mission_s": 145.111,
+      "booster_speed_kmh": 5732.22,
+      "booster_height_m": 62631.04,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4524,
+          0.5694
+        ],
+        "ship": [
+          0.6161,
+          0.477
+        ]
+      }
+    },
+    {
+      "film_s": 31.75,
+      "shot": "A06",
+      "mission_s": 145.333,
+      "booster_speed_kmh": 5728.33,
+      "booster_height_m": 62806.97,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4477,
+          0.5717
+        ],
+        "ship": [
+          0.618,
+          0.4775
+        ]
+      }
+    },
+    {
+      "film_s": 32.0,
+      "shot": "A06",
+      "mission_s": 145.556,
+      "booster_speed_kmh": 5724.11,
+      "booster_height_m": 62982.48,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4431,
+          0.5742
+        ],
+        "ship": [
+          0.6204,
+          0.477
+        ]
+      }
+    },
+    {
+      "film_s": 32.25,
+      "shot": "A06",
+      "mission_s": 145.778,
+      "booster_speed_kmh": 5720.56,
+      "booster_height_m": 63157.52,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4388,
+          0.5767
+        ],
+        "ship": [
+          0.623,
+          0.4754
+        ]
+      }
+    },
+    {
+      "film_s": 32.5,
+      "shot": "A06",
+      "mission_s": 146.0,
+      "booster_speed_kmh": 5717.0,
+      "booster_height_m": 63332.1,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4346,
+          0.5793
+        ],
+        "ship": [
+          0.6258,
+          0.4727
+        ]
+      }
+    },
+    {
+      "film_s": 32.75,
+      "shot": "A06",
+      "mission_s": 146.222,
+      "booster_speed_kmh": 5713.44,
+      "booster_height_m": 63506.14,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4305,
+          0.582
+        ],
+        "ship": [
+          0.629,
+          0.4689
+        ]
+      }
+    },
+    {
+      "film_s": 33.0,
+      "shot": "A06",
+      "mission_s": 146.444,
+      "booster_speed_kmh": 5709.11,
+      "booster_height_m": 63679.64,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4266,
+          0.585
+        ],
+        "ship": [
+          0.6324,
+          0.4639
+        ]
+      }
+    },
+    {
+      "film_s": 33.25,
+      "shot": "A06",
+      "mission_s": 146.667,
+      "booster_speed_kmh": 5705.33,
+      "booster_height_m": 63852.73,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.423,
+          0.588
+        ],
+        "ship": [
+          0.6358,
+          0.458
+        ]
+      }
+    },
+    {
+      "film_s": 33.5,
+      "shot": "A06",
+      "mission_s": 146.889,
+      "booster_speed_kmh": 5701.78,
+      "booster_height_m": 64025.38,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4197,
+          0.5911
+        ],
+        "ship": [
+          0.639,
+          0.4514
+        ]
+      }
+    },
+    {
+      "film_s": 33.75,
+      "shot": "A06",
+      "mission_s": 147.111,
+      "booster_speed_kmh": 5693.33,
+      "booster_height_m": 64197.42,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4166,
+          0.5942
+        ],
+        "ship": [
+          0.6419,
+          0.4444
+        ]
+      }
+    },
+    {
+      "film_s": 34.0,
+      "shot": "A06",
+      "mission_s": 147.333,
+      "booster_speed_kmh": 5675.67,
+      "booster_height_m": 64368.73,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4138,
+          0.5973
+        ],
+        "ship": [
+          0.6447,
+          0.4369
+        ]
+      }
+    },
+    {
+      "film_s": 34.25,
+      "shot": "A06",
+      "mission_s": 147.556,
+      "booster_speed_kmh": 5647.44,
+      "booster_height_m": 64539.27,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4111,
+          0.6003
+        ],
+        "ship": [
+          0.6475,
+          0.4292
+        ]
+      }
+    },
+    {
+      "film_s": 34.5,
+      "shot": "A06",
+      "mission_s": 147.778,
+      "booster_speed_kmh": 5607.67,
+      "booster_height_m": 64709.01,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4087,
+          0.6034
+        ],
+        "ship": [
+          0.6502,
+          0.4211
+        ]
+      }
+    },
+    {
+      "film_s": 34.75,
+      "shot": "A06",
+      "mission_s": 148.0,
+      "booster_speed_kmh": 5557.0,
+      "booster_height_m": 64877.9,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4064,
+          0.6063
+        ],
+        "ship": [
+          0.6528,
+          0.4129
+        ]
+      }
+    },
+    {
+      "film_s": 35.0,
+      "shot": "A06",
+      "mission_s": 148.222,
+      "booster_speed_kmh": 5493.89,
+      "booster_height_m": 65045.81,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4042,
+          0.6094
+        ],
+        "ship": [
+          0.6555,
+          0.4042
+        ]
+      }
+    },
+    {
+      "film_s": 35.25,
+      "shot": "A06",
+      "mission_s": 148.444,
+      "booster_speed_kmh": 5419.89,
+      "booster_height_m": 65212.94,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4021,
+          0.6125
+        ],
+        "ship": [
+          0.6583,
+          0.3952
+        ]
+      }
+    },
+    {
+      "film_s": 35.5,
+      "shot": "A06",
+      "mission_s": 148.667,
+      "booster_speed_kmh": 5340.33,
+      "booster_height_m": 65379.3,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4001,
+          0.6155
+        ],
+        "ship": [
+          0.6611,
+          0.3863
+        ]
+      }
+    },
+    {
+      "film_s": 35.75,
+      "shot": "A06",
+      "mission_s": 148.889,
+      "booster_speed_kmh": 5259.44,
+      "booster_height_m": 65544.88,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.3982,
+          0.6183
+        ],
+        "ship": [
+          0.6639,
+          0.378
+        ]
+      }
+    },
+    {
+      "film_s": 36.0,
+      "shot": "A06",
+      "mission_s": 149.111,
+      "booster_speed_kmh": 5178.56,
+      "booster_height_m": 65709.63,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.3963,
+          0.6209
+        ],
+        "ship": [
+          0.6668,
+          0.3703
+        ]
+      }
+    },
+    {
+      "film_s": 36.25,
+      "shot": "A06",
+      "mission_s": 149.333,
+      "booster_speed_kmh": 5097.67,
+      "booster_height_m": 65873.57,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.3944,
+          0.6232
+        ],
+        "ship": [
+          0.6699,
+          0.363
+        ]
+      }
+    },
+    {
+      "film_s": 36.5,
+      "shot": "A06",
+      "mission_s": 149.556,
+      "booster_speed_kmh": 5017.0,
+      "booster_height_m": 66036.72,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.3925,
+          0.6256
+        ],
+        "ship": [
+          0.6733,
+          0.3557
+        ]
+      }
+    },
+    {
+      "film_s": 36.75,
+      "shot": "A06",
+      "mission_s": 149.778,
+      "booster_speed_kmh": 4937.0,
+      "booster_height_m": 66199.09,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.3905,
+          0.6279
+        ],
+        "ship": [
+          0.6771,
+          0.3485
+        ]
+      }
+    },
+    {
+      "film_s": 37.0,
+      "shot": "A07",
+      "mission_s": 150.0,
+      "booster_speed_kmh": 4857.0,
+      "booster_height_m": 66360.6,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.473,
+          0.4992
+        ],
+        "ship": [
+          0.8242,
+          0.1909
+        ]
+      }
+    },
+    {
+      "film_s": 37.25,
+      "shot": "A07",
+      "mission_s": 151.429,
+      "booster_speed_kmh": 4350.14,
+      "booster_height_m": 67380.07,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4734,
+          0.5038
+        ],
+        "ship": [
+          0.8241,
+          0.191
+        ]
+      }
+    },
+    {
+      "film_s": 37.5,
+      "shot": "A07",
+      "mission_s": 152.857,
+      "booster_speed_kmh": 3860.0,
+      "booster_height_m": 68367.56,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4738,
+          0.5049
+        ],
+        "ship": [
+          0.8241,
+          0.1911
+        ]
+      }
+    },
+    {
+      "film_s": 37.75,
+      "shot": "A07",
+      "mission_s": 154.286,
+      "booster_speed_kmh": 3395.86,
+      "booster_height_m": 69322.41,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.474,
+          0.5049
+        ],
+        "ship": [
+          0.8241,
+          0.1911
+        ]
+      }
+    },
+    {
+      "film_s": 38.0,
+      "shot": "A07",
+      "mission_s": 155.714,
+      "booster_speed_kmh": 2965.14,
+      "booster_height_m": 70248.41,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4744,
+          0.5048
+        ],
+        "ship": [
+          0.8241,
+          0.1912
+        ]
+      }
+    },
+    {
+      "film_s": 38.25,
+      "shot": "A07",
+      "mission_s": 157.143,
+      "booster_speed_kmh": 2588.0,
+      "booster_height_m": 71145.49,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4746,
+          0.5047
+        ],
+        "ship": [
+          0.8241,
+          0.1913
+        ]
+      }
+    },
+    {
+      "film_s": 38.5,
+      "shot": "A07",
+      "mission_s": 158.68,
+      "booster_speed_kmh": 2306.68,
+      "booster_height_m": 72077.45,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4749,
+          0.5047
+        ],
+        "ship": [
+          0.824,
+          0.1914
+        ]
+      }
+    },
+    {
+      "film_s": 38.75,
+      "shot": "A07",
+      "mission_s": 160.38,
+      "booster_speed_kmh": 2125.22,
+      "booster_height_m": 73071.32,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4752,
+          0.5046
+        ],
+        "ship": [
+          0.824,
+          0.1915
+        ]
+      }
+    },
+    {
+      "film_s": 39.0,
+      "shot": "A07",
+      "mission_s": 162.08,
+      "booster_speed_kmh": 2000.36,
+      "booster_height_m": 74028.5,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4755,
+          0.5046
+        ],
+        "ship": [
+          0.824,
+          0.1916
+        ]
+      }
+    },
+    {
+      "film_s": 39.25,
+      "shot": "A07",
+      "mission_s": 163.78,
+      "booster_speed_kmh": 1911.12,
+      "booster_height_m": 74947.62,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4757,
+          0.5045
+        ],
+        "ship": [
+          0.824,
+          0.1916
+        ]
+      }
+    },
+    {
+      "film_s": 39.5,
+      "shot": "A07",
+      "mission_s": 165.48,
+      "booster_speed_kmh": 1860.36,
+      "booster_height_m": 75831.85,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.476,
+          0.5045
+        ],
+        "ship": [
+          0.8239,
+          0.1917
+        ]
+      }
+    },
+    {
+      "film_s": 39.75,
+      "shot": "A07",
+      "mission_s": 167.18,
+      "booster_speed_kmh": 1849.98,
+      "booster_height_m": 76683.53,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4762,
+          0.5044
+        ],
+        "ship": [
+          0.8239,
+          0.1918
+        ]
+      }
+    },
+    {
+      "film_s": 40.0,
+      "shot": "A07",
+      "mission_s": 168.88,
+      "booster_speed_kmh": 1881.0,
+      "booster_height_m": 77502.61,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4765,
+          0.5044
+        ],
+        "ship": [
+          0.8239,
+          0.1919
+        ]
+      }
+    },
+    {
+      "film_s": 40.25,
+      "shot": "A07",
+      "mission_s": 170.58,
+      "booster_speed_kmh": 1943.3,
+      "booster_height_m": 78289.95,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4767,
+          0.5044
+        ],
+        "ship": [
+          0.8239,
+          0.192
+        ]
+      }
+    },
+    {
+      "film_s": 40.5,
+      "shot": "A07",
+      "mission_s": 172.28,
+      "booster_speed_kmh": 1964.32,
+      "booster_height_m": 79048.92,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.477,
+          0.5043
+        ],
+        "ship": [
+          0.8239,
+          0.192
+        ]
+      }
+    },
+    {
+      "film_s": 40.75,
+      "shot": "A07",
+      "mission_s": 173.98,
+      "booster_speed_kmh": 1956.08,
+      "booster_height_m": 79780.57,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4772,
+          0.5042
+        ],
+        "ship": [
+          0.8238,
+          0.1921
+        ]
+      }
+    },
+    {
+      "film_s": 41.0,
+      "shot": "A07",
+      "mission_s": 175.429,
+      "booster_speed_kmh": 1953.0,
+      "booster_height_m": 80381.33,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4774,
+          0.5042
+        ],
+        "ship": [
+          0.8238,
+          0.1922
+        ]
+      }
+    },
+    {
+      "film_s": 41.25,
+      "shot": "A07",
+      "mission_s": 176.5,
+      "booster_speed_kmh": 1953.5,
+      "booster_height_m": 80814.55,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4776,
+          0.5041
+        ],
+        "ship": [
+          0.8238,
+          0.1923
+        ]
+      }
+    },
+    {
+      "film_s": 41.5,
+      "shot": "A07",
+      "mission_s": 177.571,
+      "booster_speed_kmh": 1956.29,
+      "booster_height_m": 81238.11,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4779,
+          0.5041
+        ],
+        "ship": [
+          0.8238,
+          0.1924
+        ]
+      }
+    },
+    {
+      "film_s": 41.75,
+      "shot": "A07",
+      "mission_s": 178.643,
+      "booster_speed_kmh": 1961.21,
+      "booster_height_m": 81652.37,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4781,
+          0.5041
+        ],
+        "ship": [
+          0.8238,
+          0.1924
+        ]
+      }
+    },
+    {
+      "film_s": 42.0,
+      "shot": "A07",
+      "mission_s": 179.714,
+      "booster_speed_kmh": 1968.0,
+      "booster_height_m": 82057.73,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4783,
+          0.5041
+        ],
+        "ship": [
+          0.8237,
+          0.1925
+        ]
+      }
+    },
+    {
+      "film_s": 42.25,
+      "shot": "A07",
+      "mission_s": 180.786,
+      "booster_speed_kmh": 1976.29,
+      "booster_height_m": 82454.48,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4785,
+          0.504
+        ],
+        "ship": [
+          0.8237,
+          0.1926
+        ]
+      }
+    },
+    {
+      "film_s": 42.5,
+      "shot": "A07",
+      "mission_s": 181.857,
+      "booster_speed_kmh": 1987.43,
+      "booster_height_m": 82843.0,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4787,
+          0.504
+        ],
+        "ship": [
+          0.8237,
+          0.1927
+        ]
+      }
+    },
+    {
+      "film_s": 42.75,
+      "shot": "A07",
+      "mission_s": 182.929,
+      "booster_speed_kmh": 1999.21,
+      "booster_height_m": 83223.59,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4789,
+          0.504
+        ],
+        "ship": [
+          0.8237,
+          0.1927
+        ]
+      }
+    },
+    {
+      "film_s": 43.0,
+      "shot": "A08",
+      "mission_s": 184.0,
+      "booster_speed_kmh": 2000.0,
+      "booster_height_m": 83596.6,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4731,
+          0.5049
+        ],
+        "ship": [
+          0.8237,
+          0.1928
+        ]
+      }
+    },
+    {
+      "film_s": 43.25,
+      "shot": "A08",
+      "mission_s": 194.0,
+      "booster_speed_kmh": 1841.0,
+      "booster_height_m": 86655.5,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4736,
+          0.5034
+        ],
+        "ship": [
+          0.8236,
+          0.1929
+        ]
+      }
+    },
+    {
+      "film_s": 43.5,
+      "shot": "A08",
+      "mission_s": 204.0,
+      "booster_speed_kmh": 1720.0,
+      "booster_height_m": 88690.7,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.474,
+          0.4955
+        ],
+        "ship": [
+          0.8236,
+          0.1929
+        ]
+      }
+    },
+    {
+      "film_s": 43.75,
+      "shot": "A08",
+      "mission_s": 214.0,
+      "booster_speed_kmh": 1661.0,
+      "booster_height_m": 89704.5,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4761,
+          0.4832
+        ],
+        "ship": [
+          0.8236,
+          0.193
+        ]
+      }
+    },
+    {
+      "film_s": 44.0,
+      "shot": "A08",
+      "mission_s": 224.444,
+      "booster_speed_kmh": 1671.78,
+      "booster_height_m": 89734.38,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4813,
+          0.4699
+        ],
+        "ship": [
+          0.8236,
+          0.1931
+        ]
+      }
+    },
+    {
+      "film_s": 44.25,
+      "shot": "A08",
+      "mission_s": 235.556,
+      "booster_speed_kmh": 1765.67,
+      "booster_height_m": 88689.31,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4898,
+          0.4599
+        ],
+        "ship": [
+          0.8236,
+          0.1932
+        ]
+      }
+    },
+    {
+      "film_s": 44.5,
+      "shot": "A08",
+      "mission_s": 246.667,
+      "booster_speed_kmh": 1932.0,
+      "booster_height_m": 86440.63,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5008,
+          0.4566
+        ],
+        "ship": [
+          0.8235,
+          0.1932
+        ]
+      }
+    },
+    {
+      "film_s": 44.75,
+      "shot": "A08",
+      "mission_s": 257.778,
+      "booster_speed_kmh": 2150.11,
+      "booster_height_m": 82980.52,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5119,
+          0.4629
+        ],
+        "ship": [
+          0.8235,
+          0.1933
+        ]
+      }
+    },
+    {
+      "film_s": 45.0,
+      "shot": "A08",
+      "mission_s": 269.591,
+      "booster_speed_kmh": 2430.77,
+      "booster_height_m": 78119.69,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5159,
+          0.4688
+        ],
+        "ship": [
+          0.8235,
+          0.1934
+        ]
+      }
+    },
+    {
+      "film_s": 45.25,
+      "shot": "A08",
+      "mission_s": 281.58,
+      "booster_speed_kmh": 2744.65,
+      "booster_height_m": 71743.63,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5144,
+          0.4674
+        ],
+        "ship": [
+          0.8235,
+          0.1934
+        ]
+      }
+    },
+    {
+      "film_s": 45.5,
+      "shot": "A08",
+      "mission_s": 293.568,
+      "booster_speed_kmh": 3082.48,
+      "booster_height_m": 63840.03,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.513,
+          0.4663
+        ],
+        "ship": [
+          0.8235,
+          0.1935
+        ]
+      }
+    },
+    {
+      "film_s": 45.75,
+      "shot": "A08",
+      "mission_s": 305.557,
+      "booster_speed_kmh": 3437.7,
+      "booster_height_m": 54844.9,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5126,
+          0.4667
+        ],
+        "ship": [
+          0.8234,
+          0.1936
+        ]
+      }
+    },
+    {
+      "film_s": 46.0,
+      "shot": "A08",
+      "mission_s": 317.545,
+      "booster_speed_kmh": 3776.55,
+      "booster_height_m": 44713.01,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5111,
+          0.4657
+        ],
+        "ship": [
+          0.8234,
+          0.1937
+        ]
+      }
+    },
+    {
+      "film_s": 46.25,
+      "shot": "A08",
+      "mission_s": 329.534,
+      "booster_speed_kmh": 4100.08,
+      "booster_height_m": 32839.6,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5077,
+          0.4634
+        ],
+        "ship": [
+          0.8234,
+          0.1937
+        ]
+      }
+    },
+    {
+      "film_s": 46.5,
+      "shot": "A08",
+      "mission_s": 341.523,
+      "booster_speed_kmh": 3913.09,
+      "booster_height_m": 19840.42,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5058,
+          0.4629
+        ],
+        "ship": [
+          0.8234,
+          0.1938
+        ]
+      }
+    },
+    {
+      "film_s": 46.75,
+      "shot": "A08",
+      "mission_s": 353.511,
+      "booster_speed_kmh": 2516.73,
+      "booster_height_m": 9326.42,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5043,
+          0.4629
+        ],
+        "ship": [
+          0.8234,
+          0.1939
+        ]
+      }
+    },
+    {
+      "film_s": 47.0,
+      "shot": "A09",
+      "mission_s": 365.5,
+      "booster_speed_kmh": 1518.5,
+      "booster_height_m": 2814.3,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5366,
+          0.8915
+        ],
+        "booster": [
+          0.4511,
+          0.0525
+        ],
+        "ship": [
+          0.8233,
+          0.1939
+        ]
+      }
+    },
+    {
+      "film_s": 47.25,
+      "shot": "A09",
+      "mission_s": 365.812,
+      "booster_speed_kmh": 1494.44,
+      "booster_height_m": 2683.86,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5369,
+          0.8901
+        ],
+        "booster": [
+          0.4509,
+          0.0529
+        ],
+        "ship": [
+          0.8233,
+          0.194
+        ]
+      }
+    },
+    {
+      "film_s": 47.5,
+      "shot": "A09",
+      "mission_s": 366.125,
+      "booster_speed_kmh": 1470.0,
+      "booster_height_m": 2555.1,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5371,
+          0.8886
+        ],
+        "booster": [
+          0.4505,
+          0.0534
+        ],
+        "ship": [
+          0.8233,
+          0.1941
+        ]
+      }
+    },
+    {
+      "film_s": 47.75,
+      "shot": "A09",
+      "mission_s": 366.438,
+      "booster_speed_kmh": 1445.0,
+      "booster_height_m": 2429.82,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5375,
+          0.8869
+        ],
+        "booster": [
+          0.4502,
+          0.0539
+        ],
+        "ship": [
+          0.8233,
+          0.1941
+        ]
+      }
+    },
+    {
+      "film_s": 48.0,
+      "shot": "A09",
+      "mission_s": 366.75,
+      "booster_speed_kmh": 1409.0,
+      "booster_height_m": 2306.2,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5382,
+          0.8851
+        ],
+        "booster": [
+          0.4493,
+          0.0544
+        ],
+        "ship": [
+          0.8233,
+          0.1942
+        ]
+      }
+    },
+    {
+      "film_s": 48.25,
+      "shot": "A09",
+      "mission_s": 367.062,
+      "booster_speed_kmh": 1360.5,
+      "booster_height_m": 2187.1,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5389,
+          0.8832
+        ],
+        "booster": [
+          0.4484,
+          0.055
+        ],
+        "ship": [
+          0.8232,
+          0.1943
+        ]
+      }
+    },
+    {
+      "film_s": 48.5,
+      "shot": "A09",
+      "mission_s": 367.375,
+      "booster_speed_kmh": 1312.5,
+      "booster_height_m": 2072.0,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5396,
+          0.8812
+        ],
+        "booster": [
+          0.4475,
+          0.0557
+        ],
+        "ship": [
+          0.8232,
+          0.1943
+        ]
+      }
+    },
+    {
+      "film_s": 48.75,
+      "shot": "A09",
+      "mission_s": 367.688,
+      "booster_speed_kmh": 1263.75,
+      "booster_height_m": 1961.02,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.5402,
+          0.879
+        ],
+        "booster": [
+          0.4467,
+          0.0564
+        ],
+        "ship": [
+          0.8232,
+          0.1944
+        ]
+      }
+    },
+    {
+      "film_s": 49.0,
+      "shot": "A10",
+      "mission_s": 368.0,
+      "booster_speed_kmh": 1216.0,
+      "booster_height_m": 1854.2,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4758,
+          0.2988
+        ],
+        "ship": [
+          0.8232,
+          0.1944
+        ]
+      }
+    },
+    {
+      "film_s": 49.25,
+      "shot": "A10",
+      "mission_s": 368.6,
+      "booster_speed_kmh": 1122.4,
+      "booster_height_m": 1661.92,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4763,
+          0.2992
+        ],
+        "ship": [
+          0.8232,
+          0.1945
+        ]
+      }
+    },
+    {
+      "film_s": 49.5,
+      "shot": "A10",
+      "mission_s": 369.2,
+      "booster_speed_kmh": 1028.8,
+      "booster_height_m": 1484.94,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.477,
+          0.3004
+        ],
+        "ship": [
+          0.8231,
+          0.1946
+        ]
+      }
+    },
+    {
+      "film_s": 49.75,
+      "shot": "A10",
+      "mission_s": 369.8,
+      "booster_speed_kmh": 934.2,
+      "booster_height_m": 1323.8,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4776,
+          0.3024
+        ],
+        "ship": [
+          0.8231,
+          0.1946
+        ]
+      }
+    },
+    {
+      "film_s": 50.0,
+      "shot": "A10",
+      "mission_s": 370.4,
+      "booster_speed_kmh": 839.6,
+      "booster_height_m": 1178.64,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4785,
+          0.3049
+        ],
+        "ship": [
+          0.8231,
+          0.1947
+        ]
+      }
+    },
+    {
+      "film_s": 50.25,
+      "shot": "A10",
+      "mission_s": 371.0,
+      "booster_speed_kmh": 744.0,
+      "booster_height_m": 1048.8,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4794,
+          0.3079
+        ],
+        "ship": [
+          0.8231,
+          0.1948
+        ]
+      }
+    },
+    {
+      "film_s": 50.5,
+      "shot": "A10",
+      "mission_s": 371.6,
+      "booster_speed_kmh": 647.6,
+      "booster_height_m": 935.44,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4805,
+          0.3112
+        ],
+        "ship": [
+          0.8231,
+          0.1948
+        ]
+      }
+    },
+    {
+      "film_s": 50.75,
+      "shot": "A10",
+      "mission_s": 372.2,
+      "booster_speed_kmh": 550.2,
+      "booster_height_m": 837.38,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4816,
+          0.3148
+        ],
+        "ship": [
+          0.823,
+          0.1949
+        ]
+      }
+    },
+    {
+      "film_s": 51.0,
+      "shot": "A10",
+      "mission_s": 372.8,
+      "booster_speed_kmh": 453.0,
+      "booster_height_m": 755.18,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4826,
+          0.3184
+        ],
+        "ship": [
+          0.823,
+          0.1949
+        ]
+      }
+    },
+    {
+      "film_s": 51.25,
+      "shot": "A10",
+      "mission_s": 373.4,
+      "booster_speed_kmh": 394.0,
+      "booster_height_m": 686.7,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4841,
+          0.322
+        ],
+        "ship": [
+          0.823,
+          0.195
+        ]
+      }
+    },
+    {
+      "film_s": 51.5,
+      "shot": "A10",
+      "mission_s": 374.0,
+      "booster_speed_kmh": 357.0,
+      "booster_height_m": 624.9,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.486,
+          0.3255
+        ],
+        "ship": [
+          0.823,
+          0.1951
+        ]
+      }
+    },
+    {
+      "film_s": 51.75,
+      "shot": "A10",
+      "mission_s": 374.6,
+      "booster_speed_kmh": 323.8,
+      "booster_height_m": 569.1,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4889,
+          0.3287
+        ],
+        "ship": [
+          0.823,
+          0.1951
+        ]
+      }
+    },
+    {
+      "film_s": 52.0,
+      "shot": "A10",
+      "mission_s": 375.2,
+      "booster_speed_kmh": 292.6,
+      "booster_height_m": 518.46,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4916,
+          0.3318
+        ],
+        "ship": [
+          0.823,
+          0.1952
+        ]
+      }
+    },
+    {
+      "film_s": 52.25,
+      "shot": "A10",
+      "mission_s": 375.8,
+      "booster_speed_kmh": 264.8,
+      "booster_height_m": 472.82,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4943,
+          0.3347
+        ],
+        "ship": [
+          0.8229,
+          0.1952
+        ]
+      }
+    },
+    {
+      "film_s": 52.5,
+      "shot": "A10",
+      "mission_s": 376.4,
+      "booster_speed_kmh": 239.0,
+      "booster_height_m": 431.5,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4968,
+          0.3374
+        ],
+        "ship": [
+          0.8229,
+          0.1953
+        ]
+      }
+    },
+    {
+      "film_s": 52.75,
+      "shot": "A10",
+      "mission_s": 377.0,
+      "booster_speed_kmh": 217.0,
+      "booster_height_m": 394.1,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4988,
+          0.3398
+        ],
+        "ship": [
+          0.8229,
+          0.1954
+        ]
+      }
+    },
+    {
+      "film_s": 53.0,
+      "shot": "A10",
+      "mission_s": 377.6,
+      "booster_speed_kmh": 197.8,
+      "booster_height_m": 360.24,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.4999,
+          0.3419
+        ],
+        "ship": [
+          0.8229,
+          0.1954
+        ]
+      }
+    },
+    {
+      "film_s": 53.25,
+      "shot": "A10",
+      "mission_s": 378.2,
+      "booster_speed_kmh": 181.2,
+      "booster_height_m": 329.3,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.3437
+        ],
+        "ship": [
+          0.8229,
+          0.1955
+        ]
+      }
+    },
+    {
+      "film_s": 53.5,
+      "shot": "A10",
+      "mission_s": 378.8,
+      "booster_speed_kmh": 167.0,
+      "booster_height_m": 300.96,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.345
+        ],
+        "ship": [
+          0.8228,
+          0.1955
+        ]
+      }
+    },
+    {
+      "film_s": 53.75,
+      "shot": "A10",
+      "mission_s": 379.4,
+      "booster_speed_kmh": 156.6,
+      "booster_height_m": 274.68,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5,
+          0.3458
+        ],
+        "ship": [
+          0.8228,
+          0.1956
+        ]
+      }
+    },
+    {
+      "film_s": 54.0,
+      "shot": "A11",
+      "mission_s": 380.0,
+      "booster_speed_kmh": 148.0,
+      "booster_height_m": 250.0,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4691,
+          0.6463
+        ],
+        "booster": [
+          0.5779,
+          0.1479
+        ],
+        "ship": [
+          0.8228,
+          0.1957
+        ]
+      }
+    },
+    {
+      "film_s": 54.25,
+      "shot": "A11",
+      "mission_s": 380.278,
+      "booster_speed_kmh": 139.11,
+      "booster_height_m": 239.28,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4698,
+          0.6464
+        ],
+        "booster": [
+          0.5748,
+          0.1761
+        ],
+        "ship": [
+          0.8228,
+          0.1957
+        ]
+      }
+    },
+    {
+      "film_s": 54.5,
+      "shot": "A11",
+      "mission_s": 380.556,
+      "booster_speed_kmh": 130.44,
+      "booster_height_m": 229.17,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4704,
+          0.6466
+        ],
+        "booster": [
+          0.5724,
+          0.2012
+        ],
+        "ship": [
+          0.8228,
+          0.1958
+        ]
+      }
+    },
+    {
+      "film_s": 54.75,
+      "shot": "A11",
+      "mission_s": 380.833,
+      "booster_speed_kmh": 123.0,
+      "booster_height_m": 219.67,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4708,
+          0.6469
+        ],
+        "booster": [
+          0.5705,
+          0.2234
+        ],
+        "ship": [
+          0.8228,
+          0.1958
+        ]
+      }
+    },
+    {
+      "film_s": 55.0,
+      "shot": "A11",
+      "mission_s": 381.111,
+      "booster_speed_kmh": 116.33,
+      "booster_height_m": 210.73,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4712,
+          0.6472
+        ],
+        "booster": [
+          0.5691,
+          0.2431
+        ],
+        "ship": [
+          0.8227,
+          0.1959
+        ]
+      }
+    },
+    {
+      "film_s": 55.25,
+      "shot": "A11",
+      "mission_s": 381.389,
+      "booster_speed_kmh": 110.22,
+      "booster_height_m": 202.29,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4715,
+          0.6477
+        ],
+        "booster": [
+          0.5681,
+          0.2609
+        ],
+        "ship": [
+          0.8227,
+          0.1959
+        ]
+      }
+    },
+    {
+      "film_s": 55.5,
+      "shot": "A11",
+      "mission_s": 381.667,
+      "booster_speed_kmh": 104.67,
+      "booster_height_m": 194.27,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4717,
+          0.6481
+        ],
+        "booster": [
+          0.5674,
+          0.2771
+        ],
+        "ship": [
+          0.8227,
+          0.196
+        ]
+      }
+    },
+    {
+      "film_s": 55.75,
+      "shot": "A11",
+      "mission_s": 381.944,
+      "booster_speed_kmh": 100.67,
+      "booster_height_m": 186.61,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4718,
+          0.6487
+        ],
+        "booster": [
+          0.5668,
+          0.2919
+        ],
+        "ship": [
+          0.8227,
+          0.196
+        ]
+      }
+    },
+    {
+      "film_s": 56.0,
+      "shot": "A11",
+      "mission_s": 382.222,
+      "booster_speed_kmh": 97.33,
+      "booster_height_m": 179.32,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4719,
+          0.6494
+        ],
+        "booster": [
+          0.5664,
+          0.3055
+        ],
+        "ship": [
+          0.8227,
+          0.1961
+        ]
+      }
+    },
+    {
+      "film_s": 56.25,
+      "shot": "A11",
+      "mission_s": 382.5,
+      "booster_speed_kmh": 94.0,
+      "booster_height_m": 172.2,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.472,
+          0.6501
+        ],
+        "booster": [
+          0.5665,
+          0.3186
+        ],
+        "ship": [
+          0.8226,
+          0.1962
+        ]
+      }
+    },
+    {
+      "film_s": 56.5,
+      "shot": "A11",
+      "mission_s": 382.778,
+      "booster_speed_kmh": 92.89,
+      "booster_height_m": 165.33,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.472,
+          0.6509
+        ],
+        "booster": [
+          0.5666,
+          0.331
+        ],
+        "ship": [
+          0.8226,
+          0.1962
+        ]
+      }
+    },
+    {
+      "film_s": 56.75,
+      "shot": "A11",
+      "mission_s": 383.056,
+      "booster_speed_kmh": 91.56,
+      "booster_height_m": 158.69,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4721,
+          0.6518
+        ],
+        "booster": [
+          0.5663,
+          0.3429
+        ],
+        "ship": [
+          0.8226,
+          0.1963
+        ]
+      }
+    },
+    {
+      "film_s": 57.0,
+      "shot": "A11",
+      "mission_s": 383.333,
+      "booster_speed_kmh": 89.33,
+      "booster_height_m": 152.2,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4721,
+          0.6528
+        ],
+        "booster": [
+          0.5657,
+          0.3544
+        ],
+        "ship": [
+          0.8226,
+          0.1963
+        ]
+      }
+    },
+    {
+      "film_s": 57.25,
+      "shot": "A11",
+      "mission_s": 383.611,
+      "booster_speed_kmh": 86.67,
+      "booster_height_m": 145.91,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4722,
+          0.6539
+        ],
+        "booster": [
+          0.5649,
+          0.3657
+        ],
+        "ship": [
+          0.8226,
+          0.1964
+        ]
+      }
+    },
+    {
+      "film_s": 57.5,
+      "shot": "A11",
+      "mission_s": 383.889,
+      "booster_speed_kmh": 83.89,
+      "booster_height_m": 139.86,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4723,
+          0.6551
+        ],
+        "booster": [
+          0.5638,
+          0.3765
+        ],
+        "ship": [
+          0.8226,
+          0.1964
+        ]
+      }
+    },
+    {
+      "film_s": 57.75,
+      "shot": "A11",
+      "mission_s": 384.167,
+      "booster_speed_kmh": 81.0,
+      "booster_height_m": 134.03,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4723,
+          0.6564
+        ],
+        "booster": [
+          0.5622,
+          0.3868
+        ],
+        "ship": [
+          0.8225,
+          0.1965
+        ]
+      }
+    },
+    {
+      "film_s": 58.0,
+      "shot": "A11",
+      "mission_s": 384.444,
+      "booster_speed_kmh": 77.67,
+      "booster_height_m": 128.49,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4723,
+          0.6578
+        ],
+        "booster": [
+          0.5606,
+          0.3968
+        ],
+        "ship": [
+          0.8225,
+          0.1965
+        ]
+      }
+    },
+    {
+      "film_s": 58.25,
+      "shot": "A11",
+      "mission_s": 384.722,
+      "booster_speed_kmh": 74.33,
+      "booster_height_m": 123.13,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4723,
+          0.6594
+        ],
+        "booster": [
+          0.5589,
+          0.4067
+        ],
+        "ship": [
+          0.8225,
+          0.1966
+        ]
+      }
+    },
+    {
+      "film_s": 58.5,
+      "shot": "A11",
+      "mission_s": 385.0,
+      "booster_speed_kmh": 71.0,
+      "booster_height_m": 118.0,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4721,
+          0.661
+        ],
+        "booster": [
+          0.5576,
+          0.4166
+        ],
+        "ship": [
+          0.8225,
+          0.1966
+        ]
+      }
+    },
+    {
+      "film_s": 58.75,
+      "shot": "A11",
+      "mission_s": 385.278,
+      "booster_speed_kmh": 68.67,
+      "booster_height_m": 113.12,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.472,
+          0.6627
+        ],
+        "booster": [
+          0.556,
+          0.4262
+        ],
+        "ship": [
+          0.8225,
+          0.1967
+        ]
+      }
+    },
+    {
+      "film_s": 59.0,
+      "shot": "A11",
+      "mission_s": 385.556,
+      "booster_speed_kmh": 65.56,
+      "booster_height_m": 108.39,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4718,
+          0.6645
+        ],
+        "booster": [
+          0.5542,
+          0.4361
+        ],
+        "ship": [
+          0.8225,
+          0.1967
+        ]
+      }
+    },
+    {
+      "film_s": 59.25,
+      "shot": "A11",
+      "mission_s": 385.833,
+      "booster_speed_kmh": 63.0,
+      "booster_height_m": 103.87,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4716,
+          0.6665
+        ],
+        "booster": [
+          0.552,
+          0.446
+        ],
+        "ship": [
+          0.8224,
+          0.1968
+        ]
+      }
+    },
+    {
+      "film_s": 59.5,
+      "shot": "A11",
+      "mission_s": 386.111,
+      "booster_speed_kmh": 59.22,
+      "booster_height_m": 99.6,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4713,
+          0.6685
+        ],
+        "booster": [
+          0.5498,
+          0.4559
+        ],
+        "ship": [
+          0.8224,
+          0.1968
+        ]
+      }
+    },
+    {
+      "film_s": 59.75,
+      "shot": "A11",
+      "mission_s": 386.389,
+      "booster_speed_kmh": 54.78,
+      "booster_height_m": 95.66,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4711,
+          0.6706
+        ],
+        "booster": [
+          0.5474,
+          0.4655
+        ],
+        "ship": [
+          0.8224,
+          0.1969
+        ]
+      }
+    },
+    {
+      "film_s": 60.0,
+      "shot": "A11",
+      "mission_s": 386.667,
+      "booster_speed_kmh": 50.33,
+      "booster_height_m": 91.97,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4708,
+          0.6728
+        ],
+        "booster": [
+          0.5446,
+          0.4748
+        ],
+        "ship": [
+          0.8224,
+          0.1969
+        ]
+      }
+    },
+    {
+      "film_s": 60.25,
+      "shot": "A11",
+      "mission_s": 386.944,
+      "booster_speed_kmh": 45.89,
+      "booster_height_m": 88.64,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4705,
+          0.675
+        ],
+        "booster": [
+          0.5416,
+          0.4835
+        ],
+        "ship": [
+          0.8224,
+          0.197
+        ]
+      }
+    },
+    {
+      "film_s": 60.5,
+      "shot": "A11",
+      "mission_s": 387.222,
+      "booster_speed_kmh": 45.89,
+      "booster_height_m": 85.51,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4703,
+          0.6773
+        ],
+        "booster": [
+          0.5379,
+          0.4922
+        ],
+        "ship": [
+          0.8223,
+          0.197
+        ]
+      }
+    },
+    {
+      "film_s": 60.75,
+      "shot": "A11",
+      "mission_s": 387.5,
+      "booster_speed_kmh": 45.0,
+      "booster_height_m": 82.4,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4701,
+          0.6796
+        ],
+        "booster": [
+          0.5329,
+          0.5017
+        ],
+        "ship": [
+          0.8223,
+          0.1971
+        ]
+      }
+    },
+    {
+      "film_s": 61.0,
+      "shot": "A11",
+      "mission_s": 387.778,
+      "booster_speed_kmh": 41.22,
+      "booster_height_m": 79.42,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4699,
+          0.6818
+        ],
+        "booster": [
+          0.5278,
+          0.5117
+        ],
+        "ship": [
+          0.8223,
+          0.1971
+        ]
+      }
+    },
+    {
+      "film_s": 61.25,
+      "shot": "A11",
+      "mission_s": 388.056,
+      "booster_speed_kmh": 33.44,
+      "booster_height_m": 76.73,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4696,
+          0.6839
+        ],
+        "booster": [
+          0.5235,
+          0.5215
+        ],
+        "ship": [
+          0.8223,
+          0.1972
+        ]
+      }
+    },
+    {
+      "film_s": 61.5,
+      "shot": "A11",
+      "mission_s": 388.333,
+      "booster_speed_kmh": 25.33,
+      "booster_height_m": 74.57,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4689,
+          0.6857
+        ],
+        "booster": [
+          0.5212,
+          0.5299
+        ],
+        "ship": [
+          0.8223,
+          0.1972
+        ]
+      }
+    },
+    {
+      "film_s": 61.75,
+      "shot": "A11",
+      "mission_s": 388.611,
+      "booster_speed_kmh": 16.0,
+      "booster_height_m": 73.01,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4681,
+          0.6872
+        ],
+        "booster": [
+          0.5197,
+          0.5359
+        ],
+        "ship": [
+          0.8223,
+          0.1973
+        ]
+      }
+    },
+    {
+      "film_s": 62.0,
+      "shot": "A11",
+      "mission_s": 388.889,
+      "booster_speed_kmh": 5.44,
+      "booster_height_m": 72.18,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4674,
+          0.6884
+        ],
+        "booster": [
+          0.5183,
+          0.5381
+        ],
+        "ship": [
+          0.8222,
+          0.1973
+        ]
+      }
+    },
+    {
+      "film_s": 62.25,
+      "shot": "A11",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4668,
+          0.6894
+        ],
+        "booster": [
+          0.5179,
+          0.5369
+        ],
+        "ship": [
+          0.8222,
+          0.1974
+        ]
+      }
+    },
+    {
+      "film_s": 62.5,
+      "shot": "A11",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4663,
+          0.6902
+        ],
+        "booster": [
+          0.5182,
+          0.5352
+        ],
+        "ship": [
+          0.8222,
+          0.1974
+        ]
+      }
+    },
+    {
+      "film_s": 62.75,
+      "shot": "A11",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.4661,
+          0.6906
+        ],
+        "booster": [
+          0.5184,
+          0.5342
+        ],
+        "ship": [
+          0.8222,
+          0.1975
+        ]
+      }
+    },
+    {
+      "film_s": 63.0,
+      "shot": "A12",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5184,
+          0.5338
+        ],
+        "tower": [
+          0.466,
+          0.6908
+        ],
+        "ship": [
+          0.8222,
+          0.1975
+        ]
+      }
+    },
+    {
+      "film_s": 63.25,
+      "shot": "A12",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5184,
+          0.5338
+        ],
+        "tower": [
+          0.466,
+          0.6908
+        ],
+        "ship": [
+          0.8092,
+          0.2112
+        ]
+      }
+    },
+    {
+      "film_s": 63.5,
+      "shot": "A12",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "booster": [
+          0.5184,
+          0.5338
+        ],
+        "tower": [
+          0.466,
+          0.6908
+        ],
+        "ship": [
+          0.7755,
+          0.2432
+        ]
+      }
+    },
+    {
+      "film_s": 63.75,
+      "shot": "A12",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.466,
+          0.6908
+        ],
+        "ship": [
+          0.7269,
+          0.2906
+        ]
+      }
+    },
+    {
+      "film_s": 64.0,
+      "shot": "A12",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "tower": [
+          0.466,
+          0.6908
+        ],
+        "ship": [
+          0.6723,
+          0.3454
+        ]
+      }
+    },
+    {
+      "film_s": 64.25,
+      "shot": "A12",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.6178,
+          0.4002
+        ]
+      }
+    },
+    {
+      "film_s": 64.5,
+      "shot": "A12",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.5691,
+          0.4478
+        ]
+      }
+    },
+    {
+      "film_s": 64.75,
+      "shot": "A12",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.5353,
+          0.4798
+        ]
+      }
+    },
+    {
+      "film_s": 65.0,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 9356.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.9609,
+          0.853
+        ],
+        "ship": [
+          0.46,
+          0.44
+        ]
+      }
+    },
+    {
+      "film_s": 65.25,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 9775.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.9308,
+          0.813
+        ],
+        "ship": [
+          0.46,
+          0.439
+        ]
+      }
+    },
+    {
+      "film_s": 65.5,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 10196.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.9015,
+          0.775
+        ],
+        "ship": [
+          0.46,
+          0.4361
+        ]
+      }
+    },
+    {
+      "film_s": 65.75,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 10623.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.8732,
+          0.7386
+        ],
+        "ship": [
+          0.46,
+          0.4314
+        ]
+      }
+    },
+    {
+      "film_s": 66.0,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 11065.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.8513,
+          0.7048
+        ],
+        "ship": [
+          0.46,
+          0.425
+        ]
+      }
+    },
+    {
+      "film_s": 66.25,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 11529.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.8294,
+          0.6722
+        ],
+        "ship": [
+          0.46,
+          0.4172
+        ]
+      }
+    },
+    {
+      "film_s": 66.5,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 12022.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.8079,
+          0.6404
+        ],
+        "ship": [
+          0.46,
+          0.4079
+        ]
+      }
+    },
+    {
+      "film_s": 66.75,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 12554.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.7867,
+          0.6096
+        ],
+        "ship": [
+          0.46,
+          0.3975
+        ]
+      }
+    },
+    {
+      "film_s": 67.0,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 13134.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.7696,
+          0.5805
+        ],
+        "ship": [
+          0.46,
+          0.3859
+        ]
+      }
+    },
+    {
+      "film_s": 67.25,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 13769.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.7503,
+          0.5497
+        ],
+        "ship": [
+          0.46,
+          0.3733
+        ]
+      }
+    },
+    {
+      "film_s": 67.5,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 14456.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.7311,
+          0.52
+        ],
+        "ship": [
+          0.46,
+          0.3599
+        ]
+      }
+    },
+    {
+      "film_s": 67.75,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 15189.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.7169,
+          0.4927
+        ],
+        "ship": [
+          0.46,
+          0.3458
+        ]
+      }
+    },
+    {
+      "film_s": 68.0,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 15959.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.7021,
+          0.4662
+        ],
+        "ship": [
+          0.46,
+          0.3312
+        ]
+      }
+    },
+    {
+      "film_s": 68.25,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 16754.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6889,
+          0.441
+        ],
+        "ship": [
+          0.46,
+          0.3161
+        ]
+      }
+    },
+    {
+      "film_s": 68.5,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 17564.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6769,
+          0.417
+        ],
+        "ship": [
+          0.46,
+          0.3007
+        ]
+      }
+    },
+    {
+      "film_s": 68.75,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 18375.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6657,
+          0.3942
+        ],
+        "ship": [
+          0.46,
+          0.2852
+        ]
+      }
+    },
+    {
+      "film_s": 69.0,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 19174.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6552,
+          0.3725
+        ],
+        "ship": [
+          0.46,
+          0.2696
+        ]
+      }
+    },
+    {
+      "film_s": 69.25,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 19958.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6502,
+          0.3544
+        ],
+        "ship": [
+          0.46,
+          0.2541
+        ]
+      }
+    },
+    {
+      "film_s": 69.5,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 20725.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.646,
+          0.3378
+        ],
+        "ship": [
+          0.46,
+          0.2389
+        ]
+      }
+    },
+    {
+      "film_s": 69.75,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 21469.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6417,
+          0.322
+        ],
+        "ship": [
+          0.46,
+          0.224
+        ]
+      }
+    },
+    {
+      "film_s": 70.0,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 22181.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6378,
+          0.3077
+        ],
+        "ship": [
+          0.46,
+          0.2097
+        ]
+      }
+    },
+    {
+      "film_s": 70.25,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 22856.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6348,
+          0.2954
+        ],
+        "ship": [
+          0.46,
+          0.196
+        ],
+        "Earth": [
+          0.46,
+          0.9836
+        ]
+      }
+    },
+    {
+      "film_s": 70.5,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 23487.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6317,
+          0.2846
+        ],
+        "ship": [
+          0.46,
+          0.1831
+        ],
+        "Earth": [
+          0.46,
+          0.8941
+        ]
+      }
+    },
+    {
+      "film_s": 70.75,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 24071.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6283,
+          0.2753
+        ],
+        "ship": [
+          0.46,
+          0.1711
+        ],
+        "Earth": [
+          0.46,
+          0.813
+        ]
+      }
+    },
+    {
+      "film_s": 71.0,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 24604.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6256,
+          0.2685
+        ],
+        "ship": [
+          0.46,
+          0.1602
+        ],
+        "Earth": [
+          0.46,
+          0.7396
+        ]
+      }
+    },
+    {
+      "film_s": 71.25,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 25089.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6299,
+          0.269
+        ],
+        "ship": [
+          0.46,
+          0.1504
+        ],
+        "Earth": [
+          0.46,
+          0.6955
+        ]
+      }
+    },
+    {
+      "film_s": 71.5,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 25528.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6344,
+          0.2733
+        ],
+        "ship": [
+          0.46,
+          0.142
+        ],
+        "Earth": [
+          0.46,
+          0.6548
+        ]
+      }
+    },
+    {
+      "film_s": 71.75,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 25914.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6391,
+          0.2819
+        ],
+        "ship": [
+          0.46,
+          0.135
+        ],
+        "Earth": [
+          0.46,
+          0.6174
+        ]
+      }
+    },
+    {
+      "film_s": 72.0,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 26246.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.643,
+          0.2946
+        ],
+        "ship": [
+          0.46,
+          0.1297
+        ],
+        "Earth": [
+          0.46,
+          0.5835
+        ]
+      }
+    },
+    {
+      "film_s": 72.25,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 26526.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6463,
+          0.3123
+        ],
+        "ship": [
+          0.46,
+          0.126
+        ],
+        "Earth": [
+          0.46,
+          0.5529
+        ]
+      }
+    },
+    {
+      "film_s": 72.5,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 26759.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6481,
+          0.3351
+        ],
+        "ship": [
+          0.46,
+          0.1242
+        ],
+        "Earth": [
+          0.46,
+          0.5258
+        ]
+      }
+    },
+    {
+      "film_s": 72.75,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 26949.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.648,
+          0.3621
+        ],
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.5019
+        ]
+      }
+    },
+    {
+      "film_s": 73.0,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27102.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6451,
+          0.3913
+        ],
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.4795
+        ]
+      }
+    },
+    {
+      "film_s": 73.25,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27225.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6486,
+          0.4378
+        ],
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.476
+        ]
+      }
+    },
+    {
+      "film_s": 73.5,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27326.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6477,
+          0.49
+        ],
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.4725
+        ]
+      }
+    },
+    {
+      "film_s": 73.75,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27406.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6408,
+          0.5474
+        ],
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.4691
+        ]
+      }
+    },
+    {
+      "film_s": 74.0,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27469.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6261,
+          0.6072
+        ],
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.4657
+        ]
+      }
+    },
+    {
+      "film_s": 74.25,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27517.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.6022,
+          0.6655
+        ],
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.4623
+        ]
+      }
+    },
+    {
+      "film_s": 74.5,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27552.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.5672,
+          0.7174
+        ],
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.459
+        ]
+      }
+    },
+    {
+      "film_s": 74.75,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27575.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.5209,
+          0.7546
+        ],
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.4557
+        ]
+      }
+    },
+    {
+      "film_s": 75.0,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27584.0,
+      "ship_height_m": null,
+      "labels": {
+        "predicted_landing": [
+          0.4649,
+          0.7671
+        ],
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.4524
+        ]
+      }
+    },
+    {
+      "film_s": 75.25,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27597.0,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.4515
+        ]
+      }
+    },
+    {
+      "film_s": 75.5,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27631.0,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.4505
+        ]
+      }
+    },
+    {
+      "film_s": 75.75,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27679.0,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.4495
+        ]
+      }
+    },
+    {
+      "film_s": 76.0,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27734.0,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.4485
+        ]
+      }
+    },
+    {
+      "film_s": 76.25,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27788.0,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.4476
+        ]
+      }
+    },
+    {
+      "film_s": 76.5,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27835.0,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.4466
+        ]
+      }
+    },
+    {
+      "film_s": 76.75,
+      "shot": "A13",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27867.0,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.46,
+          0.1241
+        ],
+        "Earth": [
+          0.46,
+          0.4457
+        ]
+      }
+    },
+    {
+      "film_s": 77.0,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": 27880,
+      "ship_height_m": 275000,
+      "labels": {
+        "ship": [
+          0.3552,
+          0.1837
+        ],
+        "Earth": [
+          0.46,
+          0.4447
+        ],
+        "burn_point": [
+          0.46,
+          0.1241
+        ]
+      }
+    },
+    {
+      "film_s": 77.25,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.3592,
+          0.1789
+        ],
+        "Earth": [
+          0.46,
+          0.4447
+        ],
+        "burn_point": [
+          0.46,
+          0.1241
+        ]
+      }
+    },
+    {
+      "film_s": 77.5,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.3699,
+          0.167
+        ],
+        "Earth": [
+          0.46,
+          0.4447
+        ],
+        "burn_point": [
+          0.46,
+          0.1241
+        ]
+      }
+    },
+    {
+      "film_s": 77.75,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.3858,
+          0.1524
+        ],
+        "Earth": [
+          0.46,
+          0.4447
+        ],
+        "burn_point": [
+          0.46,
+          0.1241
+        ]
+      }
+    },
+    {
+      "film_s": 78.0,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.405,
+          0.1394
+        ],
+        "Earth": [
+          0.46,
+          0.4447
+        ],
+        "burn_point": [
+          0.46,
+          0.1241
+        ]
+      }
+    },
+    {
+      "film_s": 78.25,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4248,
+          0.1302
+        ],
+        "Earth": [
+          0.46,
+          0.4447
+        ],
+        "burn_point": [
+          0.46,
+          0.1241
+        ]
+      }
+    },
+    {
+      "film_s": 78.5,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4426,
+          0.1256
+        ],
+        "Earth": [
+          0.46,
+          0.4447
+        ],
+        "burn_point": [
+          0.46,
+          0.1241
+        ]
+      }
+    },
+    {
+      "film_s": 78.75,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4552,
+          0.1242
+        ],
+        "Earth": [
+          0.46,
+          0.4447
+        ],
+        "burn_point": [
+          0.46,
+          0.1241
+        ]
+      }
+    },
+    {
+      "film_s": 79.0,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4717,
+          0.5041
+        ]
+      }
+    },
+    {
+      "film_s": 79.25,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4717,
+          0.5041
+        ]
+      }
+    },
+    {
+      "film_s": 79.5,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4717,
+          0.5041
+        ]
+      }
+    },
+    {
+      "film_s": 79.75,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4717,
+          0.5041
+        ]
+      }
+    },
+    {
+      "film_s": 80.0,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4717,
+          0.5041
+        ]
+      }
+    },
+    {
+      "film_s": 80.25,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4717,
+          0.5041
+        ]
+      }
+    },
+    {
+      "film_s": 80.5,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4717,
+          0.5041
+        ]
+      }
+    },
+    {
+      "film_s": 80.75,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4717,
+          0.5041
+        ]
+      }
+    },
+    {
+      "film_s": 81.0,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4606,
+          0.1263
+        ],
+        "Earth": [
+          0.4588,
+          0.4451
+        ],
+        "burn_point": [
+          0.4588,
+          0.1263
+        ]
+      }
+    },
+    {
+      "film_s": 81.25,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4651,
+          0.1353
+        ],
+        "Earth": [
+          0.4541,
+          0.4466
+        ],
+        "burn_point": [
+          0.4541,
+          0.1347
+        ]
+      }
+    },
+    {
+      "film_s": 81.5,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4731,
+          0.1515
+        ],
+        "Earth": [
+          0.4465,
+          0.449
+        ],
+        "burn_point": [
+          0.4465,
+          0.1483
+        ]
+      }
+    },
+    {
+      "film_s": 81.75,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4804,
+          0.1744
+        ],
+        "Earth": [
+          0.4367,
+          0.4522
+        ],
+        "burn_point": [
+          0.4367,
+          0.166
+        ]
+      }
+    },
+    {
+      "film_s": 82.0,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4869,
+          0.2028
+        ],
+        "Earth": [
+          0.4252,
+          0.4559
+        ],
+        "burn_point": [
+          0.4252,
+          0.1866
+        ]
+      }
+    },
+    {
+      "film_s": 82.25,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4928,
+          0.2359
+        ],
+        "Earth": [
+          0.4127,
+          0.4599
+        ],
+        "burn_point": [
+          0.4127,
+          0.209
+        ]
+      }
+    },
+    {
+      "film_s": 82.5,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4946,
+          0.2693
+        ],
+        "Earth": [
+          0.3999,
+          0.464
+        ],
+        "burn_point": [
+          0.3999,
+          0.2321
+        ]
+      }
+    },
+    {
+      "film_s": 82.75,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4967,
+          0.3041
+        ],
+        "Earth": [
+          0.3872,
+          0.468
+        ],
+        "burn_point": [
+          0.3872,
+          0.2547
+        ]
+      }
+    },
+    {
+      "film_s": 83.0,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4964,
+          0.336
+        ],
+        "Earth": [
+          0.3755,
+          0.4718
+        ],
+        "burn_point": [
+          0.3755,
+          0.2758
+        ]
+      }
+    },
+    {
+      "film_s": 83.25,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4969,
+          0.3655
+        ],
+        "Earth": [
+          0.3653,
+          0.4751
+        ],
+        "burn_point": [
+          0.3653,
+          0.2942
+        ]
+      }
+    },
+    {
+      "film_s": 83.5,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4968,
+          0.3889
+        ],
+        "Earth": [
+          0.3572,
+          0.4777
+        ],
+        "burn_point": [
+          0.3572,
+          0.3087
+        ]
+      }
+    },
+    {
+      "film_s": 83.75,
+      "shot": "A14",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.4971,
+          0.405
+        ],
+        "Earth": [
+          0.3519,
+          0.4794
+        ],
+        "burn_point": [
+          0.3519,
+          0.3182
+        ]
+      }
+    },
+    {
+      "film_s": 84.0,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.6584,
+          0.43
+        ],
+        "ship": [
+          0.38,
+          0.43
+        ],
+        "Mercury": [
+          0.713,
+          0.2965
+        ],
+        "Venus": [
+          0.769,
+          0.656
+        ],
+        "Earth": [
+          0.4075,
+          0.43
+        ],
+        "Mars": [
+          0.5035,
+          0.948
+        ]
+      }
+    },
+    {
+      "film_s": 84.25,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.6503,
+          0.4304
+        ],
+        "ship": [
+          0.3782,
+          0.3572
+        ],
+        "Mercury": [
+          0.7373,
+          0.3811
+        ],
+        "Venus": [
+          0.7234,
+          0.695
+        ],
+        "Earth": [
+          0.4058,
+          0.368
+        ],
+        "Mars": [
+          0.4714,
+          0.9125
+        ]
+      }
+    },
+    {
+      "film_s": 84.5,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.6287,
+          0.4315
+        ],
+        "ship": [
+          0.3743,
+          0.2922
+        ],
+        "Mercury": [
+          0.7115,
+          0.4811
+        ],
+        "Venus": [
+          0.6597,
+          0.708
+        ],
+        "Earth": [
+          0.402,
+          0.3133
+        ],
+        "Mars": [
+          0.4338,
+          0.8618
+        ]
+      }
+    },
+    {
+      "film_s": 84.75,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.5985,
+          0.4331
+        ],
+        "ship": [
+          0.3704,
+          0.2405
+        ],
+        "Mercury": [
+          0.6452,
+          0.5516
+        ],
+        "Venus": [
+          0.5893,
+          0.6952
+        ],
+        "Earth": [
+          0.3983,
+          0.2708
+        ],
+        "Mars": [
+          0.3966,
+          0.8016
+        ]
+      }
+    },
+    {
+      "film_s": 85.0,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.5649,
+          0.4352
+        ],
+        "ship": [
+          0.3686,
+          0.2053
+        ],
+        "Mercury": [
+          0.5632,
+          0.5664
+        ],
+        "Venus": [
+          0.5225,
+          0.6612
+        ],
+        "Earth": [
+          0.3968,
+          0.2435
+        ],
+        "Mars": [
+          0.3647,
+          0.7373
+        ]
+      }
+    },
+    {
+      "film_s": 85.25,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.5323,
+          0.4375
+        ],
+        "ship": [
+          0.3706,
+          0.1879
+        ],
+        "Mercury": [
+          0.4925,
+          0.5295
+        ],
+        "Venus": [
+          0.4673,
+          0.6137
+        ],
+        "Earth": [
+          0.3988,
+          0.2322
+        ],
+        "Mars": [
+          0.3419,
+          0.6738
+        ]
+      }
+    },
+    {
+      "film_s": 85.5,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.5044,
+          0.44
+        ],
+        "ship": [
+          0.3769,
+          0.1872
+        ],
+        "Mercury": [
+          0.4503,
+          0.4677
+        ],
+        "Venus": [
+          0.4283,
+          0.5611
+        ],
+        "Earth": [
+          0.4046,
+          0.2359
+        ],
+        "Mars": [
+          0.3303,
+          0.615
+        ],
+        "Saturn": [
+          0.1665,
+          0.0066
+        ]
+      }
+    },
+    {
+      "film_s": 85.75,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.4832,
+          0.4425
+        ],
+        "ship": [
+          0.3872,
+          0.2007
+        ],
+        "Mercury": [
+          0.4389,
+          0.4134
+        ],
+        "Venus": [
+          0.4069,
+          0.5116
+        ],
+        "Earth": [
+          0.414,
+          0.2518
+        ],
+        "Mars": [
+          0.33,
+          0.5642
+        ],
+        "Saturn": [
+          0.2062,
+          0.0632
+        ],
+        "Uranus": [
+          0.9107,
+          0.4863
+        ],
+        "Neptune": [
+          0.037,
+          0.0485
+        ]
+      }
+    },
+    {
+      "film_s": 86.0,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.4693,
+          0.4448
+        ],
+        "ship": [
+          0.4006,
+          0.2241
+        ],
+        "Mercury": [
+          0.448,
+          0.3875
+        ],
+        "Venus": [
+          0.4008,
+          0.471
+        ],
+        "Earth": [
+          0.4258,
+          0.276
+        ],
+        "Mars": [
+          0.3391,
+          0.523
+        ],
+        "Jupiter": [
+          0.4615,
+          0.0761
+        ],
+        "Saturn": [
+          0.2481,
+          0.1217
+        ],
+        "Uranus": [
+          0.8188,
+          0.4951
+        ],
+        "Neptune": [
+          0.1074,
+          0.1103
+        ]
+      }
+    },
+    {
+      "film_s": 86.25,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.4621,
+          0.4469
+        ],
+        "ship": [
+          0.4153,
+          0.2521
+        ],
+        "Mercury": [
+          0.4637,
+          0.3917
+        ],
+        "Venus": [
+          0.4057,
+          0.4421
+        ],
+        "Earth": [
+          0.4382,
+          0.3035
+        ],
+        "Mars": [
+          0.3544,
+          0.4919
+        ],
+        "Jupiter": [
+          0.4643,
+          0.1499
+        ],
+        "Saturn": [
+          0.2887,
+          0.1769
+        ],
+        "Uranus": [
+          0.7429,
+          0.499
+        ],
+        "Neptune": [
+          0.1736,
+          0.168
+        ]
+      }
+    },
+    {
+      "film_s": 86.5,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.4597,
+          0.4485
+        ],
+        "ship": [
+          0.4291,
+          0.2785
+        ],
+        "Mercury": [
+          0.4755,
+          0.414
+        ],
+        "Venus": [
+          0.4162,
+          0.4241
+        ],
+        "Earth": [
+          0.4499,
+          0.3291
+        ],
+        "Mars": [
+          0.3712,
+          0.4701
+        ],
+        "Jupiter": [
+          0.4683,
+          0.2093
+        ],
+        "Saturn": [
+          0.3237,
+          0.223
+        ],
+        "Uranus": [
+          0.6856,
+          0.4999
+        ],
+        "Neptune": [
+          0.2292,
+          0.2159
+        ]
+      }
+    },
+    {
+      "film_s": 86.75,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.4597,
+          0.4496
+        ],
+        "ship": [
+          0.4403,
+          0.2964
+        ],
+        "Mercury": [
+          0.4801,
+          0.4402
+        ],
+        "Venus": [
+          0.4273,
+          0.4131
+        ],
+        "Earth": [
+          0.4595,
+          0.3481
+        ],
+        "Mars": [
+          0.3846,
+          0.4552
+        ],
+        "Jupiter": [
+          0.4727,
+          0.2492
+        ],
+        "Saturn": [
+          0.3487,
+          0.2535
+        ],
+        "Uranus": [
+          0.6492,
+          0.5007
+        ],
+        "Neptune": [
+          0.2678,
+          0.2475
+        ]
+      }
+    },
+    {
+      "film_s": 87.0,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.448,
+          0.2985
+        ],
+        "Mercury": [
+          0.4783,
+          0.463
+        ],
+        "Venus": [
+          0.4358,
+          0.4033
+        ],
+        "Earth": [
+          0.4674,
+          0.3563
+        ],
+        "Mars": [
+          0.3901,
+          0.4435
+        ],
+        "Jupiter": [
+          0.4775,
+          0.2646
+        ],
+        "Saturn": [
+          0.3598,
+          0.2616
+        ],
+        "Uranus": [
+          0.636,
+          0.5049
+        ],
+        "Neptune": [
+          0.2832,
+          0.2558
+        ]
+      }
+    },
+    {
+      "film_s": 87.25,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.4544,
+          0.2902
+        ],
+        "Mercury": [
+          0.4704,
+          0.4797
+        ],
+        "Venus": [
+          0.4433,
+          0.3938
+        ],
+        "Earth": [
+          0.4749,
+          0.3591
+        ],
+        "Mars": [
+          0.3908,
+          0.4318
+        ],
+        "Jupiter": [
+          0.4828,
+          0.2665
+        ],
+        "Saturn": [
+          0.3632,
+          0.2561
+        ],
+        "Uranus": [
+          0.6352,
+          0.5121
+        ],
+        "Neptune": [
+          0.2853,
+          0.25
+        ]
+      }
+    },
+    {
+      "film_s": 87.5,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.461,
+          0.2824
+        ],
+        "Mercury": [
+          0.4585,
+          0.4849
+        ],
+        "Venus": [
+          0.452,
+          0.3881
+        ],
+        "Earth": [
+          0.482,
+          0.3638
+        ],
+        "Mars": [
+          0.392,
+          0.4202
+        ],
+        "Jupiter": [
+          0.488,
+          0.2688
+        ],
+        "Saturn": [
+          0.3667,
+          0.2507
+        ],
+        "Uranus": [
+          0.6343,
+          0.5193
+        ],
+        "Neptune": [
+          0.2874,
+          0.2443
+        ]
+      }
+    },
+    {
+      "film_s": 87.75,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.4678,
+          0.2751
+        ],
+        "Mercury": [
+          0.4471,
+          0.4765
+        ],
+        "Venus": [
+          0.4612,
+          0.3865
+        ],
+        "Earth": [
+          0.4886,
+          0.3702
+        ],
+        "Mars": [
+          0.3939,
+          0.4089
+        ],
+        "Jupiter": [
+          0.4932,
+          0.2715
+        ],
+        "Saturn": [
+          0.3703,
+          0.2456
+        ],
+        "Uranus": [
+          0.6334,
+          0.5265
+        ],
+        "Neptune": [
+          0.2895,
+          0.2387
+        ]
+      }
+    },
+    {
+      "film_s": 88.0,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.4751,
+          0.2683
+        ],
+        "Mercury": [
+          0.4408,
+          0.4578
+        ],
+        "Venus": [
+          0.4703,
+          0.3892
+        ],
+        "Earth": [
+          0.4947,
+          0.3783
+        ],
+        "Mars": [
+          0.3964,
+          0.398
+        ],
+        "Jupiter": [
+          0.4982,
+          0.2748
+        ],
+        "Saturn": [
+          0.3739,
+          0.2407
+        ],
+        "Uranus": [
+          0.6323,
+          0.5336
+        ],
+        "Neptune": [
+          0.2918,
+          0.2331
+        ]
+      }
+    },
+    {
+      "film_s": 88.25,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.4827,
+          0.2622
+        ],
+        "Mercury": [
+          0.442,
+          0.4361
+        ],
+        "Venus": [
+          0.4787,
+          0.3959
+        ],
+        "Earth": [
+          0.5001,
+          0.3878
+        ],
+        "Mars": [
+          0.3994,
+          0.3876
+        ],
+        "Jupiter": [
+          0.5032,
+          0.2784
+        ],
+        "Saturn": [
+          0.3777,
+          0.236
+        ],
+        "Uranus": [
+          0.6312,
+          0.5407
+        ],
+        "Neptune": [
+          0.294,
+          0.2276
+        ]
+      }
+    },
+    {
+      "film_s": 88.5,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.4907,
+          0.2568
+        ],
+        "Mercury": [
+          0.4501,
+          0.4198
+        ],
+        "Venus": [
+          0.4859,
+          0.4062
+        ],
+        "Earth": [
+          0.5047,
+          0.3985
+        ],
+        "Mars": [
+          0.403,
+          0.3777
+        ],
+        "Jupiter": [
+          0.5081,
+          0.2826
+        ],
+        "Saturn": [
+          0.3815,
+          0.2315
+        ],
+        "Uranus": [
+          0.63,
+          0.5477
+        ],
+        "Neptune": [
+          0.2964,
+          0.2222
+        ]
+      }
+    },
+    {
+      "film_s": 88.75,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.499,
+          0.2524
+        ],
+        "Mercury": [
+          0.4621,
+          0.4152
+        ],
+        "Venus": [
+          0.4913,
+          0.4195
+        ],
+        "Earth": [
+          0.5083,
+          0.4104
+        ],
+        "Mars": [
+          0.4071,
+          0.3685
+        ],
+        "Jupiter": [
+          0.5128,
+          0.2871
+        ],
+        "Saturn": [
+          0.3854,
+          0.2272
+        ],
+        "Uranus": [
+          0.6287,
+          0.5547
+        ],
+        "Neptune": [
+          0.2988,
+          0.2169
+        ]
+      }
+    },
+    {
+      "film_s": 89.0,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.5075,
+          0.249
+        ],
+        "Mercury": [
+          0.4733,
+          0.4242
+        ],
+        "Venus": [
+          0.4947,
+          0.4348
+        ],
+        "Earth": [
+          0.511,
+          0.423
+        ],
+        "Mars": [
+          0.4117,
+          0.36
+        ],
+        "Jupiter": [
+          0.5174,
+          0.2921
+        ],
+        "Saturn": [
+          0.3894,
+          0.2232
+        ],
+        "Uranus": [
+          0.6272,
+          0.5616
+        ],
+        "Neptune": [
+          0.3012,
+          0.2116
+        ]
+      }
+    },
+    {
+      "film_s": 89.25,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.516,
+          0.2465
+        ],
+        "Mercury": [
+          0.4793,
+          0.4432
+        ],
+        "Venus": [
+          0.4957,
+          0.4511
+        ],
+        "Earth": [
+          0.5127,
+          0.4361
+        ],
+        "Mars": [
+          0.4167,
+          0.3522
+        ],
+        "Jupiter": [
+          0.5218,
+          0.2975
+        ],
+        "Saturn": [
+          0.3934,
+          0.2193
+        ],
+        "Uranus": [
+          0.6257,
+          0.5685
+        ],
+        "Neptune": [
+          0.3037,
+          0.2064
+        ]
+      }
+    },
+    {
+      "film_s": 89.5,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.5246,
+          0.2448
+        ],
+        "Mercury": [
+          0.4778,
+          0.4648
+        ],
+        "Venus": [
+          0.4944,
+          0.4673
+        ],
+        "Earth": [
+          0.5132,
+          0.4496
+        ],
+        "Mars": [
+          0.4221,
+          0.3454
+        ],
+        "Jupiter": [
+          0.5261,
+          0.3033
+        ],
+        "Saturn": [
+          0.3975,
+          0.2157
+        ],
+        "Uranus": [
+          0.6242,
+          0.5753
+        ],
+        "Neptune": [
+          0.3063,
+          0.2014
+        ]
+      }
+    },
+    {
+      "film_s": 89.75,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.533,
+          0.2437
+        ],
+        "Mercury": [
+          0.4694,
+          0.4807
+        ],
+        "Venus": [
+          0.4907,
+          0.4824
+        ],
+        "Earth": [
+          0.5127,
+          0.463
+        ],
+        "Mars": [
+          0.4278,
+          0.3395
+        ],
+        "Jupiter": [
+          0.5302,
+          0.3095
+        ],
+        "Saturn": [
+          0.4017,
+          0.2124
+        ],
+        "Uranus": [
+          0.6225,
+          0.582
+        ],
+        "Neptune": [
+          0.3089,
+          0.1963
+        ]
+      }
+    },
+    {
+      "film_s": 90.0,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.5413,
+          0.2433
+        ],
+        "Mercury": [
+          0.4574,
+          0.4847
+        ],
+        "Venus": [
+          0.485,
+          0.4954
+        ],
+        "Earth": [
+          0.5111,
+          0.4762
+        ],
+        "Mars": [
+          0.4338,
+          0.3346
+        ],
+        "Jupiter": [
+          0.5342,
+          0.316
+        ],
+        "Saturn": [
+          0.4059,
+          0.2092
+        ],
+        "Uranus": [
+          0.6207,
+          0.5887
+        ],
+        "Neptune": [
+          0.3116,
+          0.1914
+        ]
+      }
+    },
+    {
+      "film_s": 90.25,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.5496,
+          0.2433
+        ],
+        "Mercury": [
+          0.4463,
+          0.4751
+        ],
+        "Venus": [
+          0.4776,
+          0.5052
+        ],
+        "Earth": [
+          0.5085,
+          0.4889
+        ],
+        "Mars": [
+          0.44,
+          0.3307
+        ],
+        "Jupiter": [
+          0.5379,
+          0.3229
+        ],
+        "Saturn": [
+          0.4102,
+          0.2063
+        ],
+        "Uranus": [
+          0.6189,
+          0.5953
+        ],
+        "Neptune": [
+          0.3143,
+          0.1866
+        ]
+      }
+    },
+    {
+      "film_s": 90.5,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.5577,
+          0.2436
+        ],
+        "Mercury": [
+          0.4406,
+          0.4559
+        ],
+        "Venus": [
+          0.4691,
+          0.5114
+        ],
+        "Earth": [
+          0.5049,
+          0.5007
+        ],
+        "Mars": [
+          0.4465,
+          0.3279
+        ],
+        "Jupiter": [
+          0.5414,
+          0.3301
+        ],
+        "Saturn": [
+          0.4146,
+          0.2037
+        ],
+        "Uranus": [
+          0.6169,
+          0.6018
+        ],
+        "Neptune": [
+          0.3171,
+          0.1818
+        ]
+      }
+    },
+    {
+      "film_s": 90.75,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.5657,
+          0.2444
+        ],
+        "Mercury": [
+          0.4424,
+          0.4343
+        ],
+        "Venus": [
+          0.4599,
+          0.5135
+        ],
+        "Earth": [
+          0.5004,
+          0.5116
+        ],
+        "Mars": [
+          0.453,
+          0.3262
+        ],
+        "Jupiter": [
+          0.5448,
+          0.3377
+        ],
+        "Saturn": [
+          0.4189,
+          0.2012
+        ],
+        "Uranus": [
+          0.6149,
+          0.6082
+        ],
+        "Neptune": [
+          0.3199,
+          0.1772
+        ]
+      }
+    },
+    {
+      "film_s": 91.0,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.5736,
+          0.2454
+        ],
+        "Mercury": [
+          0.4511,
+          0.4188
+        ],
+        "Venus": [
+          0.4508,
+          0.5113
+        ],
+        "Earth": [
+          0.4951,
+          0.5212
+        ],
+        "Mars": [
+          0.4596,
+          0.3256
+        ],
+        "Jupiter": [
+          0.5479,
+          0.3455
+        ],
+        "Saturn": [
+          0.4234,
+          0.1991
+        ],
+        "Uranus": [
+          0.6128,
+          0.6146
+        ],
+        "Neptune": [
+          0.3227,
+          0.1726
+        ]
+      }
+    },
+    {
+      "film_s": 91.25,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.5814,
+          0.2467
+        ],
+        "Mercury": [
+          0.4632,
+          0.4155
+        ],
+        "Venus": [
+          0.4422,
+          0.5051
+        ],
+        "Earth": [
+          0.489,
+          0.5293
+        ],
+        "Mars": [
+          0.4662,
+          0.326
+        ],
+        "Jupiter": [
+          0.5508,
+          0.3536
+        ],
+        "Saturn": [
+          0.4278,
+          0.1971
+        ],
+        "Uranus": [
+          0.6106,
+          0.6208
+        ],
+        "Neptune": [
+          0.3256,
+          0.1682
+        ]
+      }
+    },
+    {
+      "film_s": 91.5,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.589,
+          0.2482
+        ],
+        "Mercury": [
+          0.4741,
+          0.4256
+        ],
+        "Venus": [
+          0.4349,
+          0.4952
+        ],
+        "Earth": [
+          0.4824,
+          0.5358
+        ],
+        "Mars": [
+          0.4728,
+          0.3276
+        ],
+        "Jupiter": [
+          0.5534,
+          0.3619
+        ],
+        "Saturn": [
+          0.4323,
+          0.1955
+        ],
+        "Uranus": [
+          0.6083,
+          0.627
+        ],
+        "Neptune": [
+          0.3286,
+          0.1638
+        ]
+      }
+    },
+    {
+      "film_s": 91.75,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.5966,
+          0.2499
+        ],
+        "Mercury": [
+          0.4795,
+          0.4451
+        ],
+        "Venus": [
+          0.4292,
+          0.4822
+        ],
+        "Earth": [
+          0.4753,
+          0.5406
+        ],
+        "Mars": [
+          0.4792,
+          0.3303
+        ],
+        "Jupiter": [
+          0.5558,
+          0.3705
+        ],
+        "Saturn": [
+          0.4368,
+          0.194
+        ],
+        "Uranus": [
+          0.606,
+          0.633
+        ],
+        "Neptune": [
+          0.3316,
+          0.1595
+        ]
+      }
+    },
+    {
+      "film_s": 92.0,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.6041,
+          0.2517
+        ],
+        "Mercury": [
+          0.4773,
+          0.4666
+        ],
+        "Venus": [
+          0.4256,
+          0.4671
+        ],
+        "Earth": [
+          0.4679,
+          0.5436
+        ],
+        "Mars": [
+          0.4855,
+          0.3341
+        ],
+        "Jupiter": [
+          0.558,
+          0.3793
+        ],
+        "Saturn": [
+          0.4413,
+          0.1929
+        ],
+        "Uranus": [
+          0.6036,
+          0.639
+        ],
+        "Neptune": [
+          0.3346,
+          0.1554
+        ]
+      }
+    },
+    {
+      "film_s": 92.25,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.6115,
+          0.2537
+        ],
+        "Mercury": [
+          0.4684,
+          0.4816
+        ],
+        "Venus": [
+          0.4243,
+          0.4508
+        ],
+        "Earth": [
+          0.4604,
+          0.5446
+        ],
+        "Mars": [
+          0.4915,
+          0.3389
+        ],
+        "Jupiter": [
+          0.5599,
+          0.3882
+        ],
+        "Saturn": [
+          0.4459,
+          0.192
+        ],
+        "Uranus": [
+          0.6011,
+          0.6449
+        ],
+        "Neptune": [
+          0.3377,
+          0.1513
+        ]
+      }
+    },
+    {
+      "film_s": 92.5,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.6188,
+          0.2559
+        ],
+        "Mercury": [
+          0.4563,
+          0.4843
+        ],
+        "Venus": [
+          0.4254,
+          0.4345
+        ],
+        "Earth": [
+          0.4528,
+          0.5438
+        ],
+        "Mars": [
+          0.4973,
+          0.3447
+        ],
+        "Jupiter": [
+          0.5615,
+          0.3973
+        ],
+        "Saturn": [
+          0.4505,
+          0.1913
+        ],
+        "Uranus": [
+          0.5985,
+          0.6506
+        ],
+        "Neptune": [
+          0.3408,
+          0.1473
+        ]
+      }
+    },
+    {
+      "film_s": 92.75,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.626,
+          0.2581
+        ],
+        "Mercury": [
+          0.4455,
+          0.4737
+        ],
+        "Venus": [
+          0.4287,
+          0.4192
+        ],
+        "Earth": [
+          0.4454,
+          0.541
+        ],
+        "Mars": [
+          0.5027,
+          0.3514
+        ],
+        "Jupiter": [
+          0.5629,
+          0.4066
+        ],
+        "Saturn": [
+          0.4551,
+          0.1909
+        ],
+        "Uranus": [
+          0.5958,
+          0.6563
+        ],
+        "Neptune": [
+          0.344,
+          0.1435
+        ]
+      }
+    },
+    {
+      "film_s": 93.0,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.6331,
+          0.2605
+        ],
+        "Mercury": [
+          0.4404,
+          0.4539
+        ],
+        "Venus": [
+          0.4342,
+          0.406
+        ],
+        "Earth": [
+          0.4382,
+          0.5364
+        ],
+        "Mars": [
+          0.5078,
+          0.359
+        ],
+        "Jupiter": [
+          0.564,
+          0.416
+        ],
+        "Saturn": [
+          0.4596,
+          0.1907
+        ],
+        "Uranus": [
+          0.5931,
+          0.6618
+        ],
+        "Neptune": [
+          0.3472,
+          0.1397
+        ]
+      }
+    },
+    {
+      "film_s": 93.25,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.6402,
+          0.263
+        ],
+        "Mercury": [
+          0.4429,
+          0.4326
+        ],
+        "Venus": [
+          0.4414,
+          0.3957
+        ],
+        "Earth": [
+          0.4316,
+          0.53
+        ],
+        "Mars": [
+          0.5124,
+          0.3675
+        ],
+        "Jupiter": [
+          0.5648,
+          0.4254
+        ],
+        "Saturn": [
+          0.4642,
+          0.1909
+        ],
+        "Uranus": [
+          0.5903,
+          0.6673
+        ],
+        "Neptune": [
+          0.3505,
+          0.1361
+        ]
+      }
+    },
+    {
+      "film_s": 93.5,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.6472,
+          0.2655
+        ],
+        "Mercury": [
+          0.4521,
+          0.418
+        ],
+        "Venus": [
+          0.4499,
+          0.3891
+        ],
+        "Earth": [
+          0.4255,
+          0.522
+        ],
+        "Mars": [
+          0.5165,
+          0.3766
+        ],
+        "Jupiter": [
+          0.5654,
+          0.4349
+        ],
+        "Saturn": [
+          0.4688,
+          0.1912
+        ],
+        "Uranus": [
+          0.5874,
+          0.6726
+        ],
+        "Neptune": [
+          0.3537,
+          0.1325
+        ]
+      }
+    },
+    {
+      "film_s": 93.75,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.6541,
+          0.2682
+        ],
+        "Mercury": [
+          0.4643,
+          0.4159
+        ],
+        "Venus": [
+          0.459,
+          0.3865
+        ],
+        "Earth": [
+          0.4201,
+          0.5125
+        ],
+        "Mars": [
+          0.5202,
+          0.3864
+        ],
+        "Jupiter": [
+          0.5657,
+          0.4445
+        ],
+        "Saturn": [
+          0.4734,
+          0.1918
+        ],
+        "Uranus": [
+          0.5845,
+          0.6778
+        ],
+        "Neptune": [
+          0.3571,
+          0.1291
+        ]
+      }
+    },
+    {
+      "film_s": 94.0,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.661,
+          0.2709
+        ],
+        "Mercury": [
+          0.4748,
+          0.427
+        ],
+        "Venus": [
+          0.4682,
+          0.3882
+        ],
+        "Earth": [
+          0.4155,
+          0.5018
+        ],
+        "Mars": [
+          0.5233,
+          0.3968
+        ],
+        "Jupiter": [
+          0.5657,
+          0.4541
+        ],
+        "Saturn": [
+          0.4779,
+          0.1927
+        ],
+        "Uranus": [
+          0.5815,
+          0.6829
+        ],
+        "Neptune": [
+          0.3604,
+          0.1257
+        ]
+      }
+    },
+    {
+      "film_s": 94.25,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.6678,
+          0.2737
+        ],
+        "Mercury": [
+          0.4796,
+          0.4471
+        ],
+        "Venus": [
+          0.4768,
+          0.394
+        ],
+        "Earth": [
+          0.4118,
+          0.49
+        ],
+        "Mars": [
+          0.5258,
+          0.4077
+        ],
+        "Jupiter": [
+          0.5655,
+          0.4636
+        ],
+        "Saturn": [
+          0.4825,
+          0.1938
+        ],
+        "Uranus": [
+          0.5784,
+          0.6878
+        ],
+        "Neptune": [
+          0.3638,
+          0.1225
+        ]
+      }
+    },
+    {
+      "film_s": 94.5,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.6745,
+          0.2765
+        ],
+        "Mercury": [
+          0.4768,
+          0.4683
+        ],
+        "Venus": [
+          0.4844,
+          0.4035
+        ],
+        "Earth": [
+          0.4091,
+          0.4774
+        ],
+        "Mars": [
+          0.5278,
+          0.4189
+        ],
+        "Jupiter": [
+          0.5649,
+          0.4732
+        ],
+        "Saturn": [
+          0.487,
+          0.1952
+        ],
+        "Uranus": [
+          0.5753,
+          0.6926
+        ],
+        "Neptune": [
+          0.3672,
+          0.1194
+        ]
+      }
+    },
+    {
+      "film_s": 94.75,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.6812,
+          0.2794
+        ],
+        "Mercury": [
+          0.4674,
+          0.4824
+        ],
+        "Venus": [
+          0.4902,
+          0.4162
+        ],
+        "Earth": [
+          0.4074,
+          0.4643
+        ],
+        "Mars": [
+          0.5291,
+          0.4304
+        ],
+        "Jupiter": [
+          0.5641,
+          0.4826
+        ],
+        "Saturn": [
+          0.4915,
+          0.1969
+        ],
+        "Uranus": [
+          0.5721,
+          0.6973
+        ],
+        "Neptune": [
+          0.3707,
+          0.1164
+        ]
+      }
+    },
+    {
+      "film_s": 95.0,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.6878,
+          0.2823
+        ],
+        "Mercury": [
+          0.4552,
+          0.4839
+        ],
+        "Venus": [
+          0.4941,
+          0.4311
+        ],
+        "Earth": [
+          0.4068,
+          0.4508
+        ],
+        "Mars": [
+          0.5299,
+          0.4421
+        ],
+        "Jupiter": [
+          0.5631,
+          0.492
+        ],
+        "Saturn": [
+          0.496,
+          0.1987
+        ],
+        "Uranus": [
+          0.5688,
+          0.7019
+        ],
+        "Neptune": [
+          0.3742,
+          0.1136
+        ]
+      }
+    },
+    {
+      "film_s": 95.25,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.6944,
+          0.2853
+        ],
+        "Mercury": [
+          0.4448,
+          0.4723
+        ],
+        "Venus": [
+          0.4957,
+          0.4473
+        ],
+        "Earth": [
+          0.4072,
+          0.4374
+        ],
+        "Mars": [
+          0.53,
+          0.4539
+        ],
+        "Jupiter": [
+          0.5617,
+          0.5013
+        ],
+        "Saturn": [
+          0.5004,
+          0.2009
+        ],
+        "Uranus": [
+          0.5655,
+          0.7063
+        ],
+        "Neptune": [
+          0.3777,
+          0.1108
+        ]
+      }
+    },
+    {
+      "film_s": 95.5,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.7009,
+          0.2883
+        ],
+        "Mercury": [
+          0.4404,
+          0.4519
+        ],
+        "Venus": [
+          0.4949,
+          0.4636
+        ],
+        "Earth": [
+          0.4088,
+          0.4242
+        ],
+        "Mars": [
+          0.5294,
+          0.4656
+        ],
+        "Jupiter": [
+          0.5601,
+          0.5104
+        ],
+        "Saturn": [
+          0.5048,
+          0.2033
+        ],
+        "Uranus": [
+          0.5621,
+          0.7106
+        ],
+        "Neptune": [
+          0.3812,
+          0.1081
+        ]
+      }
+    },
+    {
+      "film_s": 95.75,
+      "shot": "A15",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "Sun": [
+          0.46,
+          0.45
+        ],
+        "ship": [
+          0.7074,
+          0.2914
+        ],
+        "Mercury": [
+          0.4435,
+          0.4309
+        ],
+        "Venus": [
+          0.4918,
+          0.4791
+        ],
+        "Earth": [
+          0.4114,
+          0.4115
+        ],
+        "Mars": [
+          0.5283,
+          0.4772
+        ],
+        "Jupiter": [
+          0.5583,
+          0.5194
+        ],
+        "Saturn": [
+          0.5091,
+          0.2059
+        ],
+        "Uranus": [
+          0.5587,
+          0.7147
+        ],
+        "Neptune": [
+          0.3848,
+          0.1056
+        ]
+      }
+    },
+    {
+      "film_s": 96.0,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 96.25,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 96.5,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 96.75,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 97.0,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 97.25,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 97.5,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 97.75,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 98.0,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 98.25,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 98.5,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 98.75,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 99.0,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 99.25,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 99.5,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 99.75,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 100.0,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 100.25,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 100.5,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 100.75,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    },
+    {
+      "film_s": 101,
+      "shot": "A16",
+      "mission_s": null,
+      "booster_speed_kmh": null,
+      "booster_height_m": null,
+      "ship_speed_kmh": null,
+      "ship_height_m": null,
+      "labels": {
+        "ship": [
+          0.7007,
+          0.4522
+        ],
+        "Sun": [
+          0.2031,
+          0.3667
+        ],
+        "Earth": [
+          0.2437,
+          0.3574
+        ]
+      }
+    }
+  ]
+}
