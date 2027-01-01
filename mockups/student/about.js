@@ -91,7 +91,7 @@ window.About = (function () {
   function rocket() {
     return '<div class="h-two a-two a-rk">' + ['First steps', 'Revision'].map(function (g, i) {
       return '<section class="h-card"><h2>' + g + '</h2><ul class="a-go">' + LK_PARTS.filter(function (p) { return p.group === g; }).map(function (p) { return '<li><a' + (p.key === 'profile' ? ' data-story-home href="../lightkeeper/home-7.html#profile"' : ' href="' + p.go + '"') + '><b>' + p.task + '</b><span>' + QText.esc(p.d) + '</span>' + I('go') + '</a></li>'; }).join('') + '</ul>' +
-        (i ? '<h3>Launch</h3><p>Each task builds one part, the first time you do it. Launch needs all ' + LK_PARTS.length + ' parts and 15 lit stars.</p>' : '') + '</section>';
+        (i ? '<h3>Launch</h3><p>Each task builds one part, the first time you do it. Launch needs all ' + LK_PARTS.length + ' parts. Each lit star adds fuel: stars 1 to 9 fill the booster, then 10 to 15 the ship. The more fuel, the further it gets: 12 stars reach orbit, and all 15 escape Earth.</p>' : '') + '</section>';
     }).join('') + '</div>';
   }
 

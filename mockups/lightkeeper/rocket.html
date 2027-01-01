@@ -258,12 +258,13 @@ const OVER=new Set(["3","13","9"]);
 const PAD={w:1344,h:756,mx:671,my:578},RS=473/1568,RL=671-378*RS,RT=578-1625*RS;
 const T={};SK.forEach(s=>s.t.forEach(t=>{t.sk=s;T[t.id]=t}));
 /* fake data: Mk I rungs passed per topic, and topics due for review */
-/* fake data: which setup tasks are done, and stars lit (fuel). Each lit star adds fuel: the booster fills over the first 10, then the ship over 5 (John, 29 Dec).
+/* fake data: which setup tasks are done, and stars lit (fuel). Each lit star adds fuel: the booster fills over stars 1 to 9, then the ship over 10 to 15 (John, 1 Jan 2027; was 10 and 5). The first stars add only a little each (flight.js, LK_FLIGHT.fuel).
    Any amount of fuel can launch, but only with every part on board; how far it gets depends on the fuel (flight.js) */
-const ALLID=Object.keys(T),NEED=15,NB=10,NS=5;
-/* each star's propellant, about 3.6 parts liquid oxygen to 1 part methane by mass (approximate): booster 365 t a star, ship 310 t */
-const ADD={booster:[286,79],ship:[243,67]};
-const FB=()=>Math.min(1,D.lit/NB),FS=()=>Math.max(0,Math.min(1,(D.lit-NB)/NS));
+const ALLID=Object.keys(T),NEED=15,NB=9,NS=6;
+/* how full each tank is, from the flight model; each star's propellant is about 3.6 parts liquid oxygen to 1 part methane by mass (approximate) */
+const FUEL=n=>window.LK_FLIGHT&&LK_FLIGHT.fuel?LK_FLIGHT.fuel(n):[Math.min(1,n/NB),Math.max(0,Math.min(1,(n-NB)/NS))];
+const FB=()=>FUEL(D.lit)[0],FS=()=>FUEL(D.lit)[1];
+const ADDT=n=>{const a=FUEL(n),b=FUEL(n-1),bo=n<=NB,t=(bo?a[0]-b[0]:a[1]-b[1])*(bo?3650:1550),r=v=>v>=10?Math.round(v).toLocaleString("en-GB"):String(Math.round(v*10)/10);return [r(t*3.6/4.6),r(t/4.6)]};
 const DEMO={start:{p:[],lit:0},mid:{p:["1","2","3","4","7","9","13"],lit:4},built:{p:ALLID,lit:9},all:{p:ALLID,lit:16}};
 /* demo students (student.js) set the parts built and the fuel; otherwise the half-built demo */
 const LKS=window.LK_STUDENT&&LK_STUDENT.student?LK_STUDENT:null;
@@ -351,13 +352,13 @@ function drawSkills(){const G=[...new Set(TASKS.map(k=>k.group))].map(g=>({n:g,t
 
 function drawTower(){const miss=ALLID.filter(id=>!P.has(id)),built=!miss.length,ready=built&&D.lit>0;
  const nb=Math.min(NB,D.lit),ns=Math.max(0,Math.min(NS,D.lit-NB)),shipTank=P.has("6");
- const gauge=(name,n,of,txt,on)=>`<div class="frow" role="img" aria-label="${name} fuel: ${txt}"><b>${name}</b><div class="gauge"><i style="width:${on?Math.round(100*n/of):0}%"></i></div><span>${txt}</span></div>`;
+ const gauge=(name,n,of,txt,on,k)=>`<div class="frow" role="img" aria-label="${name} fuel: ${txt}"><b>${name}</b><div class="gauge"><i style="width:${on?Math.round(100*k):0}%"></i></div><span>${txt}</span></div>`;
  /* what the latest star added: the booster's tanks first, then the ship's (John, 29 Dec) */
- const last=D.lit<1||D.lit>NEED?"":D.lit<=NB?`Last star: about ${ADD.booster[0]} t of liquid oxygen and ${ADD.booster[1]} t of methane into the booster`:shipTank?`Last star: about ${ADD.ship[0]} t of liquid oxygen and ${ADD.ship[1]} t of methane into the ship`:`${ns} star${ns===1?"'s":"s'"} fuel waiting for the ship tanks`;
+ const last=D.lit<1||D.lit>NEED?"":D.lit<=NB?`Last star: about ${ADDT(D.lit)[0]} t of liquid oxygen and ${ADDT(D.lit)[1]} t of methane into the booster`:shipTank?`Last star: about ${ADDT(D.lit)[0]} t of liquid oxygen and ${ADDT(D.lit)[1]} t of methane into the ship`:`${ns} star${ns===1?"'s":"s'"} fuel waiting for the ship tanks`;
  /* every part must be on board before any launch: name what's missing, each name opens its part */
  const names=miss.slice(0,2).map(id=>`<button class="lnk" data-t="${id}">${esc(T[id].part)}</button>`).join(", ")+(miss.length>2?` and ${miss.length-2} more`:"");
  $("#tower").innerHTML=`<div class="kick">Launch tower</div>${SK.map(s=>{const b=s.t.filter(t=>P.has(t.id)).length,done=b===s.t.length;return `<button class="plq" data-sk="${s.id}"><div class="t"><span>${esc(s.n)}</span>${done?`<span class="mk">Ready ✓</span>`:""}</div><div class="s">${esc(s.sys)}</div><div class="pips">${s.t.map(t=>`<i class="${state(t)}"></i>`).join("")}<em>${b} of ${s.t.length} part${s.t.length===1?"":"s"}</em></div></button>`}).join("")}
- <div class="fuel">${gauge("Booster",nb,NB,nb>=NB?"Full":`${nb} of ${NB}`,true)}${gauge("Ship",ns,NS,ns>=NS&&shipTank?"Full":`${ns} of ${NS}`,shipTank)}${last?`<div class="fadd">${last}</div>`:""}</div>
+ <div class="fuel">${gauge("Booster",nb,NB,nb>=NB?"Full":`${nb} of ${NB}`,true,FB())}${gauge("Ship",ns,NS,ns>=NS&&shipTank?"Full":`${ns} of ${NS}`,shipTank,FS())}${last?`<div class="fadd">${last}</div>`:""}</div>
  <button class="${LKS&&LKS.launched?"quiet":"main"} launch" id="launch" ${ready?"":"aria-disabled=\"true\""}>${LKS&&LKS.launched?"Watch the launch again":"Launch"}</button><div class="why" id="why">${ready?"":!built?`Not on board yet: ${names}`:"Light a star to add fuel"}</div>`}
 
 /* the relativistic drive (part 15, John 30-31 Dec): the drive that takes the ship out of our galaxy, the one he agreed on 22 Dec (replacing warp).

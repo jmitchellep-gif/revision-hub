@@ -17,6 +17,35 @@ John, 30 Dec: the concept is right, but it was "a bit jerky", especially the zoo
 - **Words:** "Hot staging: ship engines light", "Max-Q: the air pushes hardest", "Booster landing burn", "Booster caught".
 - Booster speeds at separation are higher than the real Super Heavy's (our masses are guesses), and the 15-star escape still gets the simplified extra push (see above).
 
+## Update 1 Jan 2027: 9 and 6, and the launch results by star (John)
+
+Replaces "10 and 5" above. John agreed the list of results with one change: the booster fills over stars 1 to 9 and the ship over 10 to 15. With full tanks the booster still comes back and is caught. John's words for 12 to 15: 12 reaches orbit, 13 an elliptical orbit, 14 a bigger elliptical orbit, 15 escape.
+
+The early stars add only a little fuel each, so the first flights climb step by step. The fractions are ours, tuned with the model in `mockups/lightkeeper/flight.js` (FB, FSH); `tools/rocket/flight-model.py` still has the old split.
+
+| Stars | Result (model) |
+|---|---|
+| 0 | Launch locked: "No fuel yet" |
+| 1 | The engines light, then shut down on the pad before it is let go |
+| 2 | A hop to about 110 m, lower than the tower, and back on the pad (drawn, not worked out by the model: ours) |
+| 3 | Up to about 1.4 km, then falls near the launch site |
+| 4 | About 11 km up, as high as an airliner |
+| 5 | About 41 km up |
+| 6 | About 108 km up, just into space, then falls 119 km away |
+| 7 | Lands 750 km away; from here the booster keeps fuel to come home and be caught |
+| 8 | Lands 1,620 km away |
+| 9 | The booster is full: lands 2,197 km away |
+| 10 | The ship's engines light for the first time (hot staging): lands 8,974 km away |
+| 11 | Most of the way round the Earth (31,663 km), but not orbit |
+| 12 | Orbit, 224 by 441 km |
+| 13 | Elliptical orbit, 259 by 9,579 km |
+| 14 | Bigger elliptical orbit, 214 by 13,739 km |
+| 15 | Escapes Earth, with the full launch |
+
+Tank fractions: booster 0.04%, 0.1%, 0.4%, 2.1%, 5%, 9.3%, 35%, 62%, 100% for stars 1 to 9; ship 17%, 26%, 50%, 67%, 83%, 100% for 10 to 15. So stars 7 to 9 add the most fuel. The rocket page's gauge shows how full the tank really is, beside the count of stars.
+
+Launches with 1 to 14 stars are short (about 13 s: countdown, lift-off, then the whole path drawing itself); 15 plays the full launch. Every launch opens with 3, 2, 1, "Liftoff" (John, 1 Jan).
+
 ## Update 29 Dec: launch with any fuel (John)
 
 Plan for John: [Rocket launch plan](https://claude.ai/artifact/81JyhWY47bJza2yD9rcJUU). Flight model: `tools/rocket/flight-model.py`.

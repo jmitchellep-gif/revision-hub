@@ -306,7 +306,7 @@ function pressLaunch(){const s=RK();
   m.innerHTML=`${LOCK(22)}<span>${miss.length<4?`Before you can launch:${miss.map(k=>`<a class="mt" href="#" data-task7="${k.id}"><u>${esc(k.task)}</u>&ensp;<small>${esc(PNAME[k.id])}</small></a>`).join("")}`:`<b>${miss.length} parts</b> to build before you can launch. Next: <b>${esc(PNAME[s.next.id])}</b>`}</span>`;
   p.querySelector("header").after(m);const n=p.querySelector(".tk.nw");if(n){const d=n.getBoundingClientRect().bottom-p.getBoundingClientRect().bottom+70;if(d>0)p.scrollTop=d;n.focus({preventScroll:true})}return}
  if(s.lit>=15){lift();return}
- if(!s.lit){ask("No fuel yet",`<p>Light a star to add fuel. The first 10 stars fill the booster, the next 5 the ship.</p>`,`<button class="btn main" data-lgo="no">Done</button>`);return}
+ if(!s.lit){ask("No fuel yet",`<p>Light a star to add fuel. Stars 1 to 9 fill the booster, then 10 to 15 the ship.</p>`,`<button class="btn main" data-lgo="no">Done</button>`);return}
  ask(`Launch with ${s.lit} fuel star${s.lit===1?"":"s"}?`,`${seg(s.lit)}<p>${s.lit<12?"You won't reach orbit yet.":"You'll reach orbit, but you won't escape Earth yet."}</p>`,`<button class="btn quiet" data-lgo="no">Not yet</button><button class="btn main" data-lgo="go">Launch</button>`)}
 function ask(t,h,b,dark){const g=document.getElementById("lgo");g.className=dark?"dark":"";g.innerHTML=`<div><h2 id="lgoT">${t}</h2>${h}<div class="row">${b}</div></div>`;g.hidden=false;const f=g.querySelector(".row .btn:last-child");f.focus()}
 function unask(){document.getElementById("lgo").hidden=true;const b=document.querySelector(".gobtn");if(b)b.focus()}

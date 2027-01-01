@@ -1,18 +1,39 @@
-/* The launch flight (John, 29 Dec): students may launch with any amount of fuel. The booster fills over the first 10 stars, the ship over the next 5.
+/* The launch flight (John, 29 Dec): students may launch with any amount of fuel. The booster fills over stars 1 to 9, the ship over 10 to 15 (John, 1 Jan 2027; was 10 and 5).
    A side-on, two-dimensional flight told in shots (lift-off, climb, hot staging, the booster's return and catch, then the ship), with one camera easing between them (John, 30 Dec: slower, smoother, see the catch). The ship's path is dotted and the booster's dashed.
-   1 to 11 stars fall back, each further round the planet; 12 coasts up and relights into orbit; 13 and 14 relight at the lowest point into longer
-   ellipses; 15 relights and escapes (simplified: by our figures a full ship can't, so that burn is given the push it needs).
+   1 star: engines light and stop on the pad; 2: a hop lower than the tower; 3 to 11 fall back, each higher and further round (the booster
+   comes home and is caught from 7); 12 coasts up and relights into orbit; 13 and 14 relight at the lowest point into an elliptical orbit and
+   a bigger one; 15 relights and escapes (simplified: by our figures a full ship can't, so that burn is given the push it needs).
    The flight model is tools/rocket/flight-model.py; its masses are guesses. Stand-in pictures until ChatGPT's arrive.
-   LK_FLIGHT.run({stars, onDone(kind)}): kind is "fall", "orbit", "ellipse" or "escape". */
+   LK_FLIGHT.run({stars, onDone(kind)}): kind is "hold", "hop", "fall", "orbit", "ellipse" or "escape". */
 (function () {
   'use strict';
   var GM = 3.986e14, RE = 6371e3, G0 = 9.81, OFF = 100; /* the ship's base sits 100 m up the stack: the booster's 80 m and the 20 m launch mount */
   var PB = 3650e3, DB = 290e3, PS = 1550e3, DS = 120e3, PAY = 50e3, TB = 80e6, IB = 345, TS = 15e6, IS = 375;
 
   /* ---------- the flight model (a copy of tools/rocket/flight-model.py) ---------- */
+  /* how full each tank is after n stars (John, 1 Jan 2027: the booster fills over stars 1 to 9, the ship over 10 to 15; replaces 10 and 5).
+     The early stars add only a little each, so the first flights climb step by step (targets from John's list; the fractions are ours, tuned with this model) */
+  var FB = [0, 0.0004, 0.001, 0.004, 0.021, 0.05, 0.093, 0.35, 0.62, 1], FSH = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.17, 0.26, 0.5, 0.67, 0.83, 1], HOME = 0.3;
+  function FUEL(n) { return window.LK_FUEL_TRY ? window.LK_FUEL_TRY(n) : [n >= 9 ? 1 : FB[n], n <= 9 ? 0 : FSH[n]]; }
+  /* 1 star: the engines light, but with so little fuel the flight computer stops them before the clamps let go. 2 stars: a short hop off the pad
+     and back down, lower than the tower (ours: drawn as a hop, like the early Starship test hops, not worked out by the model) */
+  function pad(n) {
+    var S = [], ev = [], hop = n === 2, T = hop ? 24 : 5, top = 110;
+    for (var t = 0; t <= T + 0.01; t += 0.25) {
+      var u = hop ? Math.max(0, Math.min(1, (t - 0.5) / 22)) : 0, h = hop ? top * Math.pow(Math.sin(Math.PI * u), 2) : 0, e = hop ? (t < 22.5 ? (u < 0.5 ? 13 : 3) : 0) : (t < 2.5 ? 33 : 0);
+      var h2 = hop ? top * Math.pow(Math.sin(Math.PI * Math.max(0, Math.min(1, (t + 0.25 - 0.5) / 22))), 2) : 0;
+      S.push({ t: t, x: 0, y: h, a: 0, e: e, f: 0, bf: FB[n] * (1 - (hop ? u : Math.min(1, t / 2.5))), h: h, v: Math.abs(h2 - h) * 4 });
+    }
+    if (hop) { ev.push({ t: 0, n: 'Liftoff' }, { t: 11.5, n: 'Highest point' }, { t: 22.5, n: 'Back on the pad' }); }
+    else ev.push({ t: 2.5, n: 'Engines off' });
+    ev.forEach(function (e) { e.keep = false; });
+    return { stars: n, S: S, ev: ev, kind: hop ? 'hop' : 'hold', maxh: hop ? top : 0, tmax: 11.5, range: 0, tEnd: T, boost: false, B: [] };
+  }
   function simulate(n) {
-    var fb = Math.min(1, n / 10), fs = Math.max(0, Math.min(1, (n - 10) / 5)), pb = fb * PB, ps = fs * PS;
-    var res = Math.min(0.07 * PB, 0.25 * pb), left = pb - res, sl = ps;
+    if (n <= 2 && !window.LK_FUEL_TRY) return pad(n);
+    var fu = FUEL(n), fb = fu[0], fs = fu[1], pb = fb * PB, ps = fs * PS;
+    /* a booster with too little fuel to come home keeps none back: the whole stack falls together */
+    var home = fb >= HOME, res = home ? Math.min(0.07 * PB, 0.25 * pb) : 0, left = pb - res, sl = ps;
     var th = 0, r = RE, vr = 0, vt = 0, t = 0, m = DB + pb + DS + PAY + ps, ph = 'b1', maxh = 0, tmax = 0, qmax = 0, tq = 0;
     var S = [], ev = [], out = { stars: n, S: S, ev: ev }, stage = null, thOrb = 0, lastVr = 0, k = 0, ang = 0, eng = 0, boostK = 1, prevPh = '';
     function orb() {
@@ -37,7 +58,8 @@
       if (ph === 'b1') {
         T = TB; u = Math.min(left, T / (IB * G0) * dt); left -= u;
         var p = 88 * Math.PI / 180 * Math.min(1, Math.pow(Math.max(h, 0) / 80e3, 0.55)); er = Math.cos(p); et = Math.sin(p); ang = p; eng = 33;
-        if (left <= 0) {
+        if (left <= 0 && !home) { ph = 'coast'; E('Engines off'); }
+        else if (left <= 0) {
           m -= DB + res; stage = { t: t, th: th, r: r, vr: vr, vt: vt, ang: ang, res: res, hot: sl > 0 };
           if (sl > 0) E('Hot staging: ship engines light'); else { E('Booster engines off'); E('Stage separation'); } ph = sl > 0 ? 's1' : 'coast';
         }
@@ -185,6 +207,8 @@
     /* after the pad the speed eases up from lift-off pace, so the rise carries straight on into the path */
     function simAt(q) { if (q <= PADS) return 1.5 * q; var u = (q - PADS) / RUN; return Math.min(tP, T1 + 1.5 * RUN * u + (tP - T1 - 1.5 * RUN) * g(u)); }
     function pAt(v) { if (v <= T1) return v / 1.5; var lo = 0, hi = 1; for (var k = 0; k < 40; k++) { var m = (lo + hi) / 2; if (simAt(PADS + m * RUN) < v) lo = m; else hi = m; } return PADS + RUN * (lo + hi) / 2; }
+    /* on the pad (1 star) or a hop (2): the pad shot only, a little faster than real time */
+    if (F.kind === 'hold' || F.kind === 'hop') { var sp = Math.max(1.5, F.tEnd / 9), tot = F.tEnd / sp; return { total: tot, tP: F.tEnd, shots: [{ id: 'pad', t0: 0, t1: F.tEnd, p0: 0, p1: tot }], simAt: function (q) { return Math.max(0, Math.min(F.tEnd, q * sp)); }, pAt: function (v) { return v / sp; }, short: true }; }
     var sh = [{ id: 'pad', t0: 0, t1: T1, p0: 0, p1: PADS }, { id: 'wide', t0: T1, t1: tP, p0: PADS, p1: total }];
     return { total: total, tP: tP, shots: sh, simAt: simAt, pAt: pAt, short: true };
   }
@@ -228,6 +252,7 @@
   function col(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888'; }
   function hex(c) { var m = /^#([0-9a-f]{6})$/i.exec(c); if (!m) return [128, 128, 128]; var v = parseInt(m[1], 16); return [v >> 16, (v >> 8) & 255, v & 255]; }
   function mix(a, b, f) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * f); }).join(',') + ')'; }
+  function km(m) { return m < 10e3 ? (m / 1000).toFixed(1) : fmt(m / 1000); }
   function fmt(n) { return Math.round(n).toLocaleString('en-GB'); }
   function clock(t) { var s = Math.max(0, Math.floor(t)), h = Math.floor(s / 3600), mm = Math.floor(s / 60) % 60, ss = s % 60; return (h ? h + ':' + String(mm).padStart(2, '0') : String(mm).padStart(2, '0')) + ':' + String(ss).padStart(2, '0'); }
 
@@ -270,7 +295,7 @@
   function run(opt) {
     var n = Math.max(1, Math.min(15, opt.stars | 0)), F = simulate(n), SHORT = SHORT_LAUNCH && n < 15 && !opt.full && !/[?&]launch=full/.test(location.search), TL = SHORT ? quick(F) : timeline(F);
     /* the short launch names only lift-off and where it ends up: the rest would flash past */
-    var EVS = SHORT ? F.ev.filter(function (e) { return /^(Liftoff|Orbit|Fell back to Earth)$/.test(e.n); }) : F.ev;
+    var EVS = SHORT ? F.ev.filter(function (e) { return /^(Liftoff|Orbit|Fell back to Earth|Engines off|Back on the pad)$/.test(e.n); }) : F.ev;
     if (!document.getElementById('fl-css')) { var st = document.createElement('style'); st.id = 'fl-css'; st.textContent = CSS; document.head.appendChild(st); }
     var C = { sky0: hex(col('--fl-sky-low')), sky1: hex(col('--fl-sky-high')), earth: col('--fl-earth'), earth2: col('--fl-earth2'), air: col('--fl-air'), ship: col('--fl-ship'), boost: col('--fl-boost'), plume: col('--fl-plume'), steel: col('--rk-steel'), steam: col('--fl-steam'), star: col('--sc-star'), tower: col('--fl-tower') };
     var ov = document.createElement('div'); ov.className = 'fl-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Launch');
@@ -476,8 +501,8 @@
       path(F.S, t, C.ship, [0.1, 7], 1, 0, true);
       if (t > lastBurn && F.kind !== 'escape' && !(t >= F.S[F.S.length - 1].t)) path(F.S, t, C.ship, [0.1, 7], 0.32, s.i, true);
       /* the short launch marks where the ship's fuel ran out: a ring, so it reads apart from the highest point's dot */
-      if (SHORT && lastBurn && t >= lastBurn) { var fo = at(F.S, lastBurn), fx = X(fo.x), fy = Y(fo.y); ctx.save(); ctx.strokeStyle = C.ship; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(fx, fy, 6, 0, 7); ctx.stroke(); ctx.fillStyle = C.ship; ctx.font = '600 ' + (PH ? 13 : 15) + 'px system-ui, sans-serif'; ctx.shadowColor = '#000'; ctx.shadowBlur = 4; var fl = fx > W * 0.6; ctx.textAlign = fl ? 'right' : 'left'; ctx.fillText('Fuel ran out', fx + (fl ? -14 : 14), fy + 5); ctx.restore(); }
-      if (F.kind === 'fall' && n > 1 && t >= F.tmax) { var top = at(F.S, F.tmax); ctx.save(); ctx.fillStyle = C.ship; ctx.beginPath(); ctx.arc(X(top.x), Y(top.y), 4, 0, 7); ctx.fill(); ctx.font = '600 ' + (PH ? 13 : 15) + 'px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.shadowColor = '#000'; ctx.shadowBlur = 4; ctx.fillText('Highest point ' + fmt(F.maxh / 1000) + ' km', X(top.x), Y(top.y) - 14); ctx.restore(); }
+      if (SHORT && lastBurn && t >= lastBurn && F.kind !== 'hold' && F.kind !== 'hop') { var fo = at(F.S, lastBurn), fx = X(fo.x), fy = Y(fo.y); ctx.save(); ctx.strokeStyle = C.ship; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(fx, fy, 6, 0, 7); ctx.stroke(); ctx.fillStyle = C.ship; ctx.font = '600 ' + (PH ? 13 : 15) + 'px system-ui, sans-serif'; ctx.shadowColor = '#000'; ctx.shadowBlur = 4; var fl = fx > W * 0.6; ctx.textAlign = fl ? 'right' : 'left'; ctx.fillText('Fuel ran out', fx + (fl ? -14 : 14), fy + 5); ctx.restore(); }
+      if (F.kind === 'fall' && n > 1 && t >= F.tmax) { var top = at(F.S, F.tmax); ctx.save(); ctx.fillStyle = C.ship; ctx.beginPath(); ctx.arc(X(top.x), Y(top.y), 4, 0, 7); ctx.fill(); ctx.font = '600 ' + (PH ? 13 : 15) + 'px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.shadowColor = '#000'; ctx.shadowBlur = 4; ctx.fillText('Highest point ' + km(F.maxh) + ' km', X(top.x), Y(top.y) - 14); ctx.restore(); }
       if (sepd) {
         var bq = at(F.B, t), lb = t >= Bend && cam.sc > 8 ? 0 : sprite([bq.x, bq.y], bq, 'booster'); if (t < tC + 14) label([bq.x, bq.y, bq.a], t >= Bend ? 'Booster, caught' : 'Booster', lb, C.boost, true, t > tC - 60);
         var lsh = sprite(ds, s, 'ship'); glow(ds, t, lsh); label([ds[0], ds[1], s.a], 'Ship', lsh, C.ship);
@@ -488,7 +513,7 @@
     }
     var cdEl = ov.querySelector('.fl-count'), cdLast = '';
     function countSet() {
-      var w = ended ? '' : p < 0 ? String(Math.ceil(-p)) : p < 1.2 ? 'Liftoff' : '';
+      var w = ended ? '' : p < 0 ? String(Math.ceil(-p)) : p < 1.2 && F.kind !== 'hold' ? 'Liftoff' : '';
       if (w !== cdLast) { cdLast = w; cdEl.textContent = w; cdEl.classList.toggle('word', w === 'Liftoff'); }
     }
     var hudLast = 0, evEl = hud.querySelector('.fl-clock .ev');
@@ -517,9 +542,11 @@
       if (F.kind === 'escape') { setTimeout(close, 1800); return; }
       hud.style.display = 'none';
       var o = F.orbit || {}, title, line, facts;
-      if (F.kind === 'fall') { title = 'Fell back to Earth'; line = F.maxh < 100e3 ? "The ship didn't reach space." : 'You reached space but not orbital speed, so the ship fell back to Earth.'; facts = 'Highest point ' + fmt(F.maxh / 1000) + ' km \u00b7 landed ' + fmt(F.range / 1000) + ' km away'; }
+      if (F.kind === 'hold') { title = 'Engines off on the pad'; line = "The engines lit, but there wasn't enough fuel to lift off, so they shut down before the rocket was let go."; facts = 'Height 0 m'; }
+      else if (F.kind === 'hop') { title = 'Back on the pad'; line = "It lifted off, but there was only enough fuel for a short hop, not even as high as the tower."; facts = 'Highest point ' + fmt(F.maxh) + ' m'; }
+      else if (F.kind === 'fall') { title = 'Fell back to Earth'; line = F.maxh < 100e3 ? "The ship didn't reach space." : 'You reached space but not orbital speed, so the ship fell back to Earth.'; facts = 'Highest point ' + km(F.maxh) + ' km \u00b7 ' + (F.range < 5e3 ? 'came down close to the launch site' : 'landed ' + fmt(F.range / 1000) + ' km away'); }
       else if (F.kind === 'orbit') { title = 'In orbit'; line = "You're in orbit, but there isn't enough fuel to escape Earth's gravity."; facts = 'Lowest point ' + fmt(o.per / 1000) + ' km \u00b7 highest point ' + fmt(o.apo / 1000) + ' km'; }
-      else { title = 'In a stretched orbit'; line = "Your orbit is stretched, but there isn't enough fuel to escape Earth's gravity."; facts = 'Lowest point ' + fmt(o.per / 1000) + ' km \u00b7 highest point ' + fmt(o.apo / 1000) + ' km'; }
+      else { title = n >= 14 ? 'In a bigger elliptical orbit' : 'In an elliptical orbit'; line = "You're in an elliptical orbit, but there isn't enough fuel to escape Earth's gravity."; facts = 'Lowest point ' + fmt(o.per / 1000) + ' km \u00b7 highest point ' + fmt(o.apo / 1000) + ' km'; }
       var c = document.createElement('div'); c.className = 'fl-end';
       c.innerHTML = '<div class="kick">' + n + ' of 15 stars</div><h2>' + title + '</h2><p>' + line + '</p><p class="facts">' + facts + '</p><p class="facts">Fuel put back in the tanks.' + (SHORT ? ' ' + (15 - n) + (15 - n === 1 ? ' more star fills' : ' more stars fill') + ' them.' : '') + '</p><button class="done">Done</button>';
       ov.appendChild(c); c.querySelector('.done').focus();
@@ -538,5 +565,5 @@
     /* for checks: jump to a moment, in seconds of the playback */
     return { flight: F, close: close, total: TL.total, shots: TL.shots, camAt: function (q) { return camAt(q); }, seek: function (q) { p = Math.max(0, Math.min(TL.total, q)); } };
   }
-  window.LK_FLIGHT = { run: run, simulate: simulate, timeline: timeline };
+  window.LK_FLIGHT = { run: run, simulate: simulate, timeline: timeline, fuel: function (n) { n = Math.max(0, Math.min(15, n | 0)); return [n >= 9 ? 1 : FB[n], n <= 9 ? 0 : FSH[n]]; }, PB: PB, PS: PS };
 })();
