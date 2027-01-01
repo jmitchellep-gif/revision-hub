@@ -965,7 +965,7 @@ spot("S42-07", "P5.16", 2, "A student explains what absolute zero is.",
 mcq("S42-08", "P5.16", 1, "A gas is cooled towards absolute zero. What happens to its molecules?",
     [o("They move more and more slowly.", True),
      o("They stop moving once they reach 0 °C.", why="0 °C is only the freezing point of water. Gas molecules keep moving well below 0 °C, slowing down all the way to absolute zero."),
-     o("They decrease and smaller.", why="Molecules don't change size when cooled. They move more slowly."),
+     o("They shrink to a smaller size.", why="Molecules don't change size when cooled. They move more slowly."),
      o("They break up into atoms.", why="Cooling doesn't break molecules apart. They just move more slowly.")],
     "Cooling a gas lowers the kinetic energy of its molecules, so they move more slowly. At absolute zero they have the least possible kinetic energy.",
     ["absolute zero", "kinetic energy"], not_with=["S42-07"])
