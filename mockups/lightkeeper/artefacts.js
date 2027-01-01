@@ -174,12 +174,12 @@ window.LK_ARTEFACTS=[
 /* how many there are, for "n of 9" */
 window.LK_ARTEFACT_COUNT=window.LK_ARTEFACTS.length;
 
-/* Per-arm counts for the demo student: {lit,tot} for topic t, counting only the stars on this student's route.
+/* Per-arm counts for the student: {lit,tot,main,fade} for topic t (main = reached Main-sequence, fading or not; fade = fading now), counting only the stars on this student's route.
    student.js strings follow LK_STARS_ALL order within each topic; Physics-only stars (route 4PH1) are skipped on 4SD0. */
 window.LK_ARM=function(t){const D=window.LK_STUDENT,S=D&&D.student;if(!S)return null;const mod=(D.mod&&D.mod.lit)||[],row=S.stars[t-1]||"";
- const all=(window.LK_STARS_ALL||[]).filter(s=>s.t===t),vis=new Set((window.LK_STARS||[]).map(s=>s.id)),mm=(D.mod&&D.mod.main)||[];let lit=0,tot=0,main=0;
- for(let j=0;j<row.length;j++){if(all.length&&all[j]&&!vis.has(all[j].id))continue;tot++;const c=row[j],m=c==="3"||c==="F"||mm.includes(t+":"+j);if(m||c==="2"||c==="f"||mod.includes(t+":"+j))lit++;if(m)main++}
- return {lit,tot,main}};
+ const all=(window.LK_STARS_ALL||[]).filter(s=>s.t===t),vis=new Set((window.LK_STARS||[]).map(s=>s.id)),mm=(D.mod&&D.mod.main)||[];M=D.mod||{};let lit=0,tot=0,main=0,fade=0;
+ for(let j=0;j<row.length;j++){if(all.length&&all[j]&&!vis.has(all[j].id))continue;tot++;const c=row[j],m=c==="3"||c==="F"||mm.includes(t+":"+j);if(m||c==="2"||c==="f"||mod.includes(t+":"+j))lit++;if(m)main++;const k=t+":"+j;if(((c==="f"||c==="F"||(M.fade||[]).includes(k))&&!(M.rescue||[]).includes(k)))fade++}
+ return {lit,tot,main,fade}};
 /* When each topic reward arrives (John, 25 Dec; replaces 22 Dec's book at "all"): the plinth ARTEFACT is found when the
    arm's first star is lit, its SPACE IMAGE when every star is lit (topic finished), and its BOOK when every star is at
    Main-sequence (topic mastered; fading still counts). Words: "first" = 1 star lit, "half" = at least half lit,

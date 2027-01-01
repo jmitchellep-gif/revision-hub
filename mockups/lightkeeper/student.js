@@ -51,7 +51,7 @@ const GOD=getJ("cs-god-set",null),OLD={sam:"new",chloe:"discovering",ella:"evide
   mk=[[0,1,2,3,4,5],[6,7,8,9],[12,13],[10,11,14]].map(l=>{const n=k=>l.filter(i=>+core[i]>=k).length;return n(3)===l.length?3:n(2)===l.length?2:n(2)?1:0}),
   whole=(row,t)=>{const on=(window.LK_STARS_ALL||[]).filter(s=>s.t===t),r=get("lk-route")||"4PH1";return row.split("").every((c,j)=>c>="2"||on[j]&&on[j].route&&on[j].route!==r)},launched=g?!!g.launched:true;
  STUDENTS.god={...from,label:"God mode",when:"",blurb:"",target:g?g.target:from.target,stars,parts:g?g.parts:ALLPARTS,off:g&&g.off||[],launched,shutters:launched&&stars.some((r,i)=>whole(r,i+1)),
-  drive:!launched||mk[0]<2?0:mk[1]<2?1:mk[2]<2||mk[3]<2?2:core==="3".repeat(15)?4:3,rated:g?g.topics.every(t=>t[3].some(Boolean)):from.rated,conf:g?g.topics.map(t=>t[3]):null,marks:g?g.topics.map(t=>t[1]&&/[1-3]/.test(t[0])?t[1][0]:null):null,mk,core,
+  drive:!launched||mk[0]<2?0:mk[1]<2?1:mk[2]<2||mk[3]<2?2:core==="3".repeat(15)?4:3,rated:g?g.topics.every(t=>t[3].some(Boolean)):from.rated,conf:g?g.topics.map(t=>t[3]):null,coreFade:!!g&&/F/.test(g.core||""),marks:g?g.topics.map(t=>t[1]&&/[1-3]/.test(t[0])?t[1][0]:null):null,mk,core,
   like:!/[^0]/.test(stars.join(""))?"new":g&&g.like==="sam"?"evidence":OLD[g?g.like:"leo"]}}
 /* the four on the front page and the Demo tab; Ella (evidence) is only opened by the student dashboard's Story switch */
 const ORDER=["new","discovering","halfway","ready"];
@@ -85,7 +85,7 @@ if(S&&ID!=="god"&&window.CosmosStars){try{const rows={},J=window.LK_JOIN||(x=>x)
   if(me&&Array.isArray(me.results))me.results.forEach(r=>{if(r&&r.star&&!/^d\d+$/.test(r.id||""))(rows[r.star]=rows[r.star]||[]).push(r)});
   const one=new Set();Object.values(rows).flat().forEach(r=>{const k=Math.round((r.sat||r.t||0)/1000)||Math.random();   /* one quiz = one time, however many stars it covered or wherever it was saved */if(/check|quiz|test/i.test(r.kind||"")&&!/lab/i.test(r.kind)&&!one.has(k)){one.add(k);LOCALQ.n++;if((r.t||r.sat||0)>wk)LOCALQ.week++}})}
  const tg=+(getJ("lk-profile",{}).target)||+S.target||6,now=Date.now(),pos={},c={};ALL.forEach(x=>{c[x.t]=c[x.t]||0;pos[x.id]=[x.t,c[x.t]++]});let st=null;
- Object.keys(rows).forEach(id=>{const g=CosmosStars.star(rows[id],tg,now).stage,p=pos[id];if(!g||!p)return;st=st||S.stars.slice();const row=st[p[0]-1]||"",ch=row[p[1]]||"0",cur=ch==="f"?2:ch==="F"?3:+ch;if(g>cur)st[p[0]-1]=row.slice(0,p[1])+g+row.slice(p[1]+1)});
+ Object.keys(rows).forEach(id=>{const g=CosmosStars.star(rows[id],tg,now).stage,p=pos[id];if(!p)return;const fd=/[fF]/.test((S.stars[p[0]-1]||"")[p[1]]||""),back=fd&&rows[id].some(r=>r.of>0&&!r.notes&&r.kind!=="Long answer"&&100*r.got>=80*r.of);/* a review at 80% relights a fading star (star-rules.js, review) */if(!g&&!back)return;st=st||S.stars.slice();const row=st[p[0]-1]||"",ch=row[p[1]]||"0",cur=ch==="f"?2:ch==="F"?3:+ch;if(g>cur||back)st[p[0]-1]=row.slice(0,p[1])+Math.max(g,cur)+row.slice(p[1]+1)});
  if(st)S.stars=st}catch(e){}}
 /* a made-up student's name is always their own (a browser kept "Priya" from before 25 Dec while Home said Chloe, John 26 Dec) */
 if(S&&!window.COSMOS_HUB){const pr=getJ("lk-profile",null);if(pr&&pr.name!==S.name){pr.name=S.name;set("lk-profile",JSON.stringify(pr))}}
@@ -111,7 +111,7 @@ const API={students:STUDENTS,order:ORDER,id:ID,student:S,moment,mod:MOD,localQui
 /* core skills (S1 Calculations, S2 Data and graphs, S3 Practical, S4 Exam technique): highest Mk reached, 0 to 3. They brighten the galaxy core (John, 16 Dec). */
 /* the 15 core skill stars K1-K15 (0 not started to 3 main-sequence, as on the dashboard; Maya's are the dashboard's): the core ignites when all 15 are main-sequence (25 Dec) */
 if(moment==="core"&&S){MOD.core=1;saveMod()}
-API.core=S?(()=>{const k=MOD.core?"3".repeat(15):(S.core||"").padEnd(15,"0"),ms=k.split("").filter(c=>c==="3").length;return {mk:MOD.core?[3,3,3,3]:S.mk.slice(),stars:k,ms,level:ms/15}})():null;
+API.core=S?(()=>{const k=MOD.core?"3".repeat(15):(S.core||"").padEnd(15,"0"),ms=k.split("").filter(c=>c==="3").length;return {mk:MOD.core?[3,3,3,3]:S.mk.slice(),stars:k,ms,fade:!MOD.core&&!!S.coreFade,level:ms/15}})():null;
 if(S){
  API.launched=!!(S.launched||MOD.launched);API.shutters=!!(S.shutters||MOD.shutters);API.drive=S.drive||0;
  if(moment==="light"&&SHOWN){const p=pick(x=>x.st<2);if(p){const [t,j]=p;API.was=stageTJ(t,j).st;

@@ -34,7 +34,7 @@
     sk.push(p.length ? Math.round(p.reduce(function (a, x) { return a + x.pct; }, 0) / p.length) : 0);
     tried.push(p.length > 0);
   });
-  var kst = D.core.stars.map(function (s) { return D.core.state[s.id].stage; }).join(''), kms = kst.replace(/[^3]/g, '').length, core = { mk: mk, stars: kst, ms: kms, level: kst.length ? kms / kst.length : 0 };
+  var kst = D.core.stars.map(function (s) { return D.core.state[s.id].stage; }).join(''), kms = kst.replace(/[^3]/g, '').length, core = { mk: mk, stars: kst, ms: kms, fade: some(D.core.stars, function (s) { return D.core.state[s.id].stage === 3 && D.core.state[s.id].fading; }), level: kst.length ? kms / kst.length : 0 };
   /* drives, in order: Calculations, then Data and graphs, then the other two, then the whole core (docs/rocket-plan.md, a draft) */
   var drive = mk[0] < 2 ? 0 : mk[1] < 2 ? 1 : mk[2] < 2 || mk[3] < 2 ? 2 : core.level < 1 ? 3 : 4;
 
