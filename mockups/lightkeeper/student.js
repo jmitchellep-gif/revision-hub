@@ -274,7 +274,7 @@ if(S&&SHOWN){
  /* Home: a brand-new student sees the opening first (once); a launched student is on board the ship */
  if(page==="home-7.html"||page==="home-7-ship.html"){
   /* a made-up student who lands on board with a topic already full sees the shutters open first, as its own moment (31 Dec: Chloe's doors stayed locked) */
-  if(ID!=="god"&&!(window.COSMOS_HUB&&COSMOS_HUB.looking&&COSMOS_HUB.looking())&&API.launched&&!API.shutters&&location.hash!=="#collection"&&S.stars.some((r,i)=>{const on=(window.LK_STARS_ALL||[]).filter(x=>x.t===i+1),rt=get("lk-route")||"4PH1";return r.length&&r.split("").every((c,j)=>c>="2"||on[j]&&on[j].route&&on[j].route!==rt)})){location.replace("moment.html?m=shutters");return}
+  if(ID!=="god"&&!/[?&]doors=first/.test(location.search)&&!(window.COSMOS_HUB&&COSMOS_HUB.looking&&COSMOS_HUB.looking())&&API.launched&&!API.shutters&&location.hash!=="#collection"&&S.stars.some((r,i)=>{const on=(window.LK_STARS_ALL||[]).filter(x=>x.t===i+1),rt=get("lk-route")||"4PH1";return r.length&&r.split("").every((c,j)=>c>="2"||on[j]&&on[j].route&&on[j].route!==rt)})){location.replace("home-7-ship.html?doors=first");return}
   }
  if(page==="home-7.html"){
   if(ID==="new"&&!MOD.opened&&!moment&&!/^#(profile|tool-)/.test(location.hash)){location.replace("moment.html?m=opening");return}

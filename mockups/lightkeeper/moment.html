@@ -106,10 +106,14 @@ if(GEN[M]){
  let done=false;const fin=()=>{if(done)return;done=true;T.forEach(clearTimeout);$("#skip").style.display="none";$("#gnC").classList.remove("in");quoteThen(M,home)};
  $("#gnNext").onclick=fin;$("#skip").onclick=fin;
 }else if(M==="shutters"){
+ /* the first opening now happens in the student's own room on board (John, 1 Jan): Home plays it */
+ location.replace("home-7-ship.html?doors=first"+(AGAIN?"&again=1":""));
+ if(0){
  $("#sh").classList.add("on");document.title="Cosmos: the shutters open";
  at(900,()=>{$("#sh").classList.add("open");$("#sh").classList.add("gal-on")});at(4600,()=>{$("#shC2").classList.add("in");$("#skip").style.display="none";$("#shDone").focus()});
  if(MO&&!AGAIN)MO.see("doors");
  let done=false;const fin=()=>{if(done)return;done=true;T.forEach(clearTimeout);if(ST.setShutters&&!AGAIN)ST.setShutters();$("#skip").style.display="none";$("#shC2").classList.remove("in");quoteThen("doors",home)};$("#shDone").onclick=fin;$("#skip").onclick=fin;
+ }
 }else if(M==="closing"){
  /* staff demo ending: a finished galaxy, then the Pale Blue Dot, then the name */
  $("#cl").classList.add("on");document.title="Cosmos";

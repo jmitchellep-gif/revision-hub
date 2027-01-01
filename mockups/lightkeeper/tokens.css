@@ -111,7 +111,7 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --rk-skin:rgba(150,205,255,.05); /* the hull, drawn as a blueprint until the rocket is ready */
  --rk-ch4:#8cc3ea;         /* methane in the try-out rocket (rocket-v4.html): lighter than the oxygen below it, so each tank's level shows without colour */
  /* the ship's new Home, try-out (home-7-ship.html, 30 Dec): stand-in colours taken from the Midnight Press mock-ups */
- --dk-bg:#0b0d16; --dk-hud:rgba(3,5,13,.86); --dk-panel:#0b0a0df2; --dk-edge:#6b5428; --dk-kick:#ffc98a; --dk-sub:#b9bcd8;
+ --dk-bg:#0b0d16; --dk-hud:rgba(3,5,13,.86); --dk-sign-ink:#ffe2ae; --dk-sign-edge:#8a6a34; --dk-sign-glow:rgba(255,194,106,.32); --dk-panel:#0b0a0df2; --dk-edge:#6b5428; --dk-kick:#ffc98a; --dk-sub:#b9bcd8;
  --dk-ring:#ffd9a0; --dk-ring-glow:#ff9a3c; --dk-plaque:#1b1a22f2; --dk-bar:#ffd27a; --dk-bar-off:#555a66; --dk-shelf:#a88e76; --dk-shelf-hi:#8a5a2a; --dk-shelf-lo:#1c1613;
  --dk-gold:#f1cf8c; --dk-plaque-ink:#2c1404;
  --orb-1:#ffe2ae; --orb-2:#ffc26a; --orb-3:#ff9c40; --orb-line:#ffd595; --orb-star:#fffaf0; --orb-plate:#ffe2a0;   /* circling stars round a plinth whose topic is all Main-sequence (John, 31 Dec) */ --dk-gold-glow:#ff9f45; --dk-pool:#1a1d33;   /* the spiral's one thin gold line per arm (John, 30 Dec) */
