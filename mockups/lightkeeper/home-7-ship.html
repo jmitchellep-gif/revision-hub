@@ -465,14 +465,16 @@ function firstOpen(){const again=/[?&]again=1/.test(location.search),calm=matchM
  /* 4: a quiet pause on the whole room, then the quote card */
  at(13400,end)}
 /* the laptop and both tablets: one room picture, then each earned object on its plinth, each found book, the framed picture and the album's cards */
-function stage3(kind,s,ox,oy,P){const R=RP[kind],[cw,ch]=R.css,d=R3D+kind+"/",B=bookGot(),MS=(window.R3_MS||{})[kind],objs=[];let h=`<img src="${d}room-day-one.webp" style="left:0;top:0;width:${cw}px;height:${ch}px" alt="">`,btn="";
+/* plinths and artefacts redrawn at 90% on laptop and sideways tablet (John, 1 Jan: "a touch too big"); same file names, so a new address */
+const R3V="?v=p90";
+function stage3(kind,s,ox,oy,P){const R=RP[kind],[cw,ch]=R.css,d=R3D+kind+"/",B=bookGot(),MS=(window.R3_MS||{})[kind],objs=[];let h=`<img src="${d}room-day-one.webp${R3V}" style="left:0;top:0;width:${cw}px;height:${ch}px" alt="">`,btn="";
  /* while the doors are shut the floor shows no colour from the galaxy, so the opening stays a surprise (31 Dec) */
  {const g=GLASS3[kind];if(g&&DOORS!=="open"){const gy=Math.max(...g.map(p=>p[1]))-6;h+=`<div class="fl3" style="left:0;top:${gy}px;width:${cw}px;height:${ch-gy}px"></div>`}}
  const atq=q=>`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`,md=R3D+"main-sequence/"+kind+"/";
- R.pieces.forEach(q=>{const at=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`,src=d+q.file.replace(/\.png$/,".webp");
+ R.pieces.forEach(q=>{const at=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`,src=d+q.file.replace(/\.png$/,".webp")+(q.topic?R3V:"");
   if(q.topic){const pd=P.find(x=>slug(x.n)===slug(q.topic));if(!pd)return;const m=pd.ms&&MS&&MS.plinths.find(x=>x.topic===slug(q.topic));
    /* drawn from the back of the room to the front, so a plinth's circling stars pass in front of the ones behind it */
-   if(m&&window.LK_ORBIT){const o=LK_ORBIT(m.orbit,pd.ns);objs.push([m.main.y+m.main.h,`<img src="${md}${m.main.file}" style="${atq(m.main)}" alt="">${o.back}<img src="${md}${m.front.file}" style="${atq(m.front)}" alt="">${o.front}`])}
+   if(m&&window.LK_ORBIT){const o=LK_ORBIT(m.orbit,pd.ns);objs.push([m.main.y+m.main.h,`<img src="${md}${m.main.file}${R3V}" style="${atq(m.main)}" alt="">${o.back}<img src="${md}${m.front.file}${R3V}" style="${atq(m.front)}" alt="">${o.front}`])}
    else if(pd.got)objs.push([q.y+q.h,`<img src="${src}" style="${at}" alt="">`]);const [a,b,c,e]=q.plate,pw=c-a,ph=e-b,top=Math.max(q.y,b-pw*1.05);
    btn+=`<button class="p3" data-door="topic" data-t="${pd.t}" style="left:${a-6}px;top:${top}px;width:${pw+12}px;height:${e+8-top}px" aria-label="${esc(pd.lab)}"><span class="n3" style="left:6px;top:${b-top}px;width:${pw}px;height:${ph}px;font-size:${(ph*.4*(pd.ms?.88:1)).toFixed(1)}px;padding-bottom:${(ph*.12).toFixed(1)}px">${pd.ms?MSTAR:""}${esc(pd.n)}<i><b style="width:${Math.round(pd.f*100)}%"></b></i></span></button>`}
   else if(q.book){const bk=B.find(x=>x.f===q.book);if(bk&&bk.got)h+=`<img src="${src}" style="${at}" alt="">`}});
