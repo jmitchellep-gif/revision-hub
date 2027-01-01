@@ -1,6 +1,6 @@
 # Sound for the big scenes (1 Jan 2027)
 
-Asked for by John, 1 Jan 2027. His answer to the first two door sets, the same evening: "the sounds just don't really work. Yeah, we want to hear sounds of movement". Both sets are deleted. **Nothing here is on the site until he says yes**, and launch and card pack wait until he likes the doors.
+Asked for by John, 1 Jan 2027. His answer to the first two door sets, the same evening: "the sounds just don't really work. Yeah, we want to hear sounds of movement". Both sets are deleted. On the third, a minute after hearing it with the real scene: "Let's do that without the music. We'll keep the actual sound effects" (2 Jan). Its motors hummed steady notes that stepped down from ring to ring, so **no moving part may hold a note, and nothing may step in pitch from ring to ring**. **Nothing here is on the site until he says yes**, and launch and card pack wait until he likes the doors.
 
 ## The rule: if you could hear it from where you are, you hear it
 No air, no sound. On the ground, sound comes through the air. On board, it comes through the hull and the cabin air. Nothing outside the ship in space ever makes a noise. No music, ringing notes, groans or booms: the sound of a well-built ship moving.
@@ -8,10 +8,10 @@ No air, no sound. On the ground, sound comes through the air. On board, it comes
 ## 1. Blast doors
 | Moment | Sound |
 |---|---|
-| Each ring turns | a small, steady motor, for exactly as long as the ring moves |
-| Each ring lines up | one clean click, a little deeper each time |
+| Each ring turns | metal rolling on its track, for exactly as long as the ring moves; the same for all three |
+| Each ring lines up | one clean click, at the same pitch each time |
 | Bolts draw back | two short slides, one each side |
-| Doors start | a motor taking the load |
+| Doors start | a low, uneven push |
 | Doors move | a smooth glide on rails, louder and quieter with the doors' real speed |
 | Doors stop | one soft, heavy settle |
 | Lights, galaxy, arm | silent |
