@@ -228,7 +228,7 @@ body.dk{background:var(--gd-bg)}#scene{background:var(--gd-bg)}
 <div id="lgo" role="dialog" aria-modal="true" aria-labelledby="lgoT" hidden></div>
 <div class="gview" id="gview" role="dialog" aria-label="Your star chart"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
-<script src="img/ground/ground.js?v=6"></script><script src="img/rocket/v4/v4.js?v=drive"></script><script>window.RB_V4=true</script><script src="rocket-parts.js"></script><script src="rocket-big.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script>/* the ground view is Home before launch only: a launched student goes on to Home on board (home-7.html picks today's or the ship Home) */(function(){try{if(window.LK_STUDENT&&LK_STUDENT.launched){sessionStorage.removeItem("lk-ship-home");location.replace("home-7.html"+location.search+location.hash)}}catch(x){}})()</script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script src="img/ground/ground.js?v=7"></script><script src="img/rocket/v4/v4.js?v=drive"></script><script>window.RB_V4=true</script><script src="rocket-parts.js"></script><script src="rocket-big.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script>/* the ground view is Home before launch only: a launched student goes on to Home on board (home-7.html picks today's or the ship Home) */(function(){try{if(window.LK_STUDENT&&LK_STUDENT.launched){sessionStorage.removeItem("lk-ship-home");location.replace("home-7.html"+location.search+location.hash)}}catch(x){}})()</script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
 <script>
 {
 const {esc,ic}=HK;
@@ -263,7 +263,7 @@ function goBtn(K,iv,s,short){const left=15-s.n,st=left?"locked":s.lit>=15?"full"
  return `<button class="gobtn go-${st}" data-launch style="left:${K.go[0]}px;top:${K.go[1]}px;transform:translate(-50%,-50%) scale(${iv.toFixed(3)})" aria-label="Launch. ${left?"Locked: ":""}${sub}">${left?LOCK(24):ic("rocket",st==="full"?30:26)}<span><b>Launch</b>${sub}</span></button>`}
 /* one scene, drawn at the size of its own layout and scaled into place */
 function scene(kind,P,sf){/* on a small window the words are drawn a little larger, so they stay readable */const iv=Math.max(1,1/sf);const K=G7[kind],[pw,ph,ol,ot]=K.pic,[cw,ch]=K.css,[rx,by,ppm,sd]=K.rocket,h=150*ppm,rt=by-sd*ppm-h,k=h/RH,rl=rx-RW*k/2,s=RK(),byN=Object.fromEntries(P.map(d=>[d.n,d]));
- let h1=`<img class="bg" src="${GD}${kind}.webp?v=5" style="left:${-ol}px;top:${-ot}px;width:${pw}px;height:${ph}px" alt="">`;
+ let h1=`<img class="bg" src="${GD}${kind}.webp?v=6" style="left:${-ol}px;top:${-ot}px;width:${pw}px;height:${ph}px" alt="">`;
  {/* a solid dark back behind the drawn rocket, so the tower's arm never shows through it */const at=b=>`left:${rl+b[0]*k}px;top:${rt+b[1]*k}px;width:${b[2]*k}px;height:${b[3]*k}px`;h1+=`<img class="rkback" src="${GD}booster-back.webp?v=5" style="position:absolute;${at(BO)}" alt=""><img class="rkback" src="${GD}ship-back.webp?v=5" style="position:absolute;${at(SH)}" alt="">`}
   h1+=rocket(rx,rt,h);
  h1+=`<button class="rkhit" data-rk style="left:${rl-6}px;top:${rt-8}px;width:${RW*k+12}px;height:${h+sd*ppm+10}px" aria-label="Your rocket: ${s.n} of 15 parts built. See the 15 tasks"></button>`;
@@ -287,7 +287,7 @@ function layout(){const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05&
   const pn=Math.max(126,...[...pnl.children].filter(e=>e.offsetParent).map(e=>e.offsetHeight));if(mo)lc.classList.add("more");pnl.style.setProperty("--ph",pn+"px");
   /* the whole floor stands just clear of the cards, the rocket's nose just under the window's edge */
   const WW=W+NX,pt=H-12-pn,kd=kind7(WW,pt),K=G7[kd],[cw]=K.css,bot=K.edge+27,s=fit7(kd,WW,pt),ox=(WW-cw*s)/2-NX,oy=pt-2-bot*s;
-  sc.style.height=H+"px";sc.innerHTML=((K.pic[0]*s<WW||oy>K.pic[3]*s)?`<div class="far" style="background-image:url(${GD}${kd}.webp?v=5)"></div>`:"")+put(kd,s,ox,oy)+`<div class="foot"></div>`}
+  sc.style.height=H+"px";sc.innerHTML=((K.pic[0]*s<WW||oy>K.pic[3]*s)?`<div class="far" style="background-image:url(${GD}${kd}.webp?v=6)"></div>`:"")+put(kd,s,ox,oy)+`<div class="foot"></div>`}
  else if(mode==="tall"){const s=W/820;sc.style.height=900*s+"px";sc.innerHTML=put("tablet-upright",s,0,0)+`<div class="foot"></div>`}
  else{const s=W/390,k=s,r=RK(),fh=492*k;
   sc.style.height=470*s+"px";sc.innerHTML=put("phone",s,0,0)+`<div class="cnt7" style="left:${196*s}px;top:${219*s-(s<.95?5:0)}px;width:${180*s}px"><b>${r.n}</b> of 15 parts${seg(r.n)}<b>${r.lit}</b> of 15 fuel stars${seg(r.lit)}</div><div class="foot"></div>`;
