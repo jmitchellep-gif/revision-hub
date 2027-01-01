@@ -70,6 +70,8 @@ if(qs&&(STUDENTS[qs]||qs==="none")){if(qs==="none"){wipe()}else if(qs!==ID)choos
  if(TOP)history.replaceState(null,"",location.pathname+Q.replace(/([?&])student=\w+&?/,"$1").replace(/[?&]$/,"")+location.hash)}
 /* LIKE = whose made-up extras to use (labs tried, exam practice): their own, or in God mode those of the student it was copied from */
 const S=STUDENTS[ID]||null,LIKE=S&&S.like||ID,MOD=getJ("lk-student-mod",{});
+/* ?lit=1,7: a preview in this tab only, as if just those topics had every star lit and nothing else (John, 1 Jan: the first opening as a student who has only just reached it). Nothing is saved */
+{const lm=Q.match(/[?&]lit=([1-8](?:,[1-8])*)/);if(S&&lm){const ts=lm[1].split(",").map(Number);S.stars=S.stars.map((r,i)=>r.replace(/./g,ts.includes(i+1)?"2":"0"))}}
 /* quizzes and checks finished in this browser, which Home adds to the made-up counts */
 const LOCALQ={n:0,week:0};
 /* work done in this browser as this made-up student (Star checks and lab checks) moves its stars on, so Home and the rocket notice it (demo practice run, 30 Dec) */

@@ -290,14 +290,15 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 /* the first opening's lighting (John, 1 Jan: low, not off; the galaxy's own light; weight from events, not length). By class, so a redraw keeps it.
    The room picture already shows the galaxy in its glass, so only the room round the glass is shaded: no second galaxy */
 .shade3{position:absolute;left:0;top:0;pointer-events:none;background:var(--dk-shade);opacity:0;transition:opacity .6s ease}
-.cer3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3),.cer3 #sceneB>.dr3,.cer3 #top,.cer3 #panels,.cer3 #pfloor{transition:filter .6s ease}
-.cer3.dim3 .shade3{opacity:.64}.cer3.dim3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3),.cer3.dim3 #sceneB>.dr3,.cer3.dim3 #top,.cer3.dim3 #panels,.cer3.dim3 #pfloor{filter:brightness(.36)}
-.cer3.up3 .shade3{opacity:0;transition:opacity 1.6s ease}.cer3.up3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3),.cer3.up3 #sceneB>.dr3,.cer3.up3 #top,.cer3.up3 #panels,.cer3.up3 #pfloor{filter:none;transition:filter 1.6s ease}
+.cer3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b),.cer3 #sceneB>.dr3,.cer3 #top,.cer3 #panels,.cer3 #pfloor{transition:filter .6s ease}
+.cer3.dim3 .shade3{opacity:.64}.cer3.dim3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b),.cer3.dim3 #sceneB>.dr3,.cer3.dim3 #top,.cer3.dim3 #panels,.cer3.dim3 #pfloor{filter:brightness(.36)}
+.cer3.up3 .shade3{opacity:0;transition:opacity 1.6s ease}.cer3.up3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b),.cer3.up3 #sceneB>.dr3,.cer3.up3 #top,.cer3.up3 #panels,.cer3.up3 #pfloor{filter:none;transition:filter 1.6s ease}
 .cer3.open3 .fl3{opacity:0;transition:opacity 2.2s ease .3s}
 .cer3 .dr3 i{transition:transform 2.2s cubic-bezier(.75,0,.25,1)}.dr3.jolt3{animation:jolt3 .34s ease-out}
 @keyframes jolt3{0%{transform:none}30%{transform:translateY(2px)}60%{transform:translateY(-1px)}100%{transform:none}}
 .cer3.calm3 *{transition-duration:.3s!important;animation:none!important}
 .skip3{position:absolute;z-index:9;background:var(--dk-hud)!important;min-height:44px;color:var(--ink)}.cer3 #dk3{pointer-events:none}.cer3 .hot,.cer3 .p3,.cer3 .bk4{pointer-events:none}
+.fl3b{position:absolute;pointer-events:none;-webkit-backdrop-filter:saturate(var(--sat));backdrop-filter:saturate(var(--sat));-webkit-mask-image:linear-gradient(transparent,#000 60px);mask-image:linear-gradient(transparent,#000 60px)}
 .fl3{position:absolute;pointer-events:none;-webkit-backdrop-filter:saturate(0) sepia(.45) brightness(.88);backdrop-filter:saturate(0) sepia(.45) brightness(.88);-webkit-mask-image:linear-gradient(transparent,#000 60px);mask-image:linear-gradient(transparent,#000 60px)}   /* the strong count beside stars lit, as the Map and the ground view give it (31 Dec) */
 .ms3{width:.9em;height:.9em;flex:none;margin-right:.3em;fill:var(--orb-plate);overflow:visible}
 .plq3{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;align-items:center;justify-content:center;pointer-events:none}.plq3 span{font-family:'Crimson Pro',Georgia,serif;font-weight:700;color:var(--dk-plaque-ink);white-space:nowrap;line-height:1}
@@ -379,7 +380,7 @@ function windowHTML(sc,ox,oy){/* the doors are painted on the closed picture: tw
   +`<button class="hot win" data-door="galaxy" style="${R0(g,sc,ox,oy)}" aria-label="Your galaxy: open the map"></button>`}
 /* the galaxy through the window: one frame kept between layouts, so a resize or a tab change doesn't reload it */
 function sky(css){let f=document.getElementById("sky7");if(!css){if(f)f.style.display="none";return}
- if(!f){f=document.createElement("iframe");f.id="sky7";f.tabIndex=-1;f.title="";f.src=`map.html?bg=1&win=1&drive=${DRIVE}`;document.getElementById("scene").insertBefore(f,document.getElementById("sceneB"))}f.style.cssText=css}
+ if(!f){f=document.createElement("iframe");f.id="sky7";f.tabIndex=-1;f.title="";f.src=`map.html?bg=1&win=1&drive=${DRIVE}${(location.search.match(/[?&]lit=[\d,]+/)||[""])[0].replace("?","&")}`;document.getElementById("scene").insertBefore(f,document.getElementById("sceneB"))}f.style.cssText=css}
 /* ---- THE 3D ROOM (John, 30 Dec "Ok go"): a stand-in until ChatGPT's final art; the pieces and their places come from "Make the ship view truly stunning" (img/room3d/, places.js) ---- */
 const R3ON=!/[?&]art=old/.test(location.search)&&!!window.R3_PLACES,R3D="img/room3d/",RP=window.R3_PLACES||{};
 /* the framed picture (John, 30 Dec): everyone starts with the blueprint and can swap it for three starters; each space-image card earned adds its picture */
@@ -477,8 +478,11 @@ function firstOpen(){const again=/[?&]again=1/.test(location.search),calm=matchM
 const R3V="?v=p80b";
 /* a name plate's text: its own share of the plate, never under 12.5 px on screen (John's standard for the ship room, 1 Jan), smaller only where a name wouldn't fit */
 function plateFont(pd,pw,ph,s){let f=Math.max(ph*.4*(pd.ms?.88:1),12.5/s);const w=textW(pd.n,`700 ${f}px "Exo 2",system-ui,sans-serif`)*.99+(pd.ms?f*1.05:0);if(w>pw*.95)f*=pw*.95/w;return f}
-function stage3(kind,s,ox,oy,P){const R=RP[kind],[cw,ch]=R.css,d=R3D+kind+"/",B=bookGot(),MS=(window.R3_MS||{})[kind],objs=[];let h=`<img class="room3" src="${d}room-day-one.webp${R3V}" style="left:0;top:0;width:${cw}px;height:${ch}px" alt="">`,btn="";
+function stage3(kind,s,ox,oy,P){const R=RP[kind],[cw,ch]=R.css,d=R3D+kind+"/",B=bookGot(),MS=(window.R3_MS||{})[kind],objs=[];const G3=GLASS3[kind],hole=G3?`;clip-path:path(evenodd,'M0 0H${cw}V${ch}H0Z M${G3.map(p=>p[0]+" "+p[1]).join(" L")}Z')`:"";
+ /* the glass is cut out of the room picture, so the window shows the student's own galaxy (sky7 behind it), not the fully lit one painted in (1 Jan) */
+ let h=`<img class="room3" src="${d}room-day-one.webp${R3V}" style="left:0;top:0;width:${cw}px;height:${ch}px${hole}" alt="">`,btn="";
  /* while the doors are shut the floor shows no colour from the galaxy, so the opening stays a surprise (31 Dec) */
+ {const g=GLASS3[kind],lit=HK.S.length?HK.lit/HK.S.length:1;if(g&&lit<1){const gy=Math.max(...g.map(p=>p[1]))-6;h+=`<div class="fl3b" style="left:0;top:${gy}px;width:${cw}px;height:${ch-gy}px;--sat:${Math.max(.15,lit).toFixed(2)}"></div>`}}   /* the floor reflects only as much colour as the galaxy has */
  {const g=GLASS3[kind];if(g&&FIRST)h+=`<div class="shade3" style="width:${cw}px;height:${ch}px;clip-path:path(evenodd,'M0 0H${cw}V${ch}H0Z M${g.map(p=>p[0]+" "+p[1]).join(" L")}Z')"></div>`;if(g&&DOORS!=="open"){const gy=Math.max(...g.map(p=>p[1]))-6;h+=`<div class="fl3" style="left:0;top:${gy}px;width:${cw}px;height:${ch-gy}px"></div>`}}
  const atq=q=>`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`,md=R3D+"main-sequence/"+kind+"/";
  R.pieces.forEach(q=>{const at=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`,src=d+q.file.replace(/\.png$/,".webp")+(q.topic?R3V:"");
