@@ -19,6 +19,16 @@
 .o2-card{position:absolute;left:0;top:0;width:470px;height:658px;transform-origin:0 0;pointer-events:none;backface-visibility:hidden}
 .o2-back{background:url(img/wrap/open/card-back.webp) 0 0/100% 100%}
 .o2-front{overflow:hidden;border-radius:18px}
+/* the quote card's own look, copied from moments.js (it adds its styles only when a card first opens) */
+.o2-front .qk{width:min(460px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--panel-solid);border:1px solid var(--edge2);box-shadow:0 20px 60px var(--qc-shadow);transform:translateY(14px) scale(.97);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.o2-front .qk .pic{flex:0 0 auto;aspect-ratio:5/3;max-height:40vh;background:center/cover no-repeat}
+.o2-front .qk .body{padding:20px 24px 8px;overflow:auto}
+.o2-front .qk .kick{font:700 var(--fs-cap) var(--font-body);color:var(--mut);margin:0 0 8px}
+.o2-front .qk blockquote{margin:0;font:italic 400 22px/1.4 var(--font-quote);color:var(--ink)}
+.o2-front .qk.long blockquote{font-size:18px;line-height:1.42}
+.o2-front .qk.long .pic{max-height:26vh}
+.o2-front .qk cite{display:block;margin-top:12px;font:600 var(--fs-small) var(--font-body);font-style:normal;color:var(--mut)}
+.o2-front .qk .credit{margin:8px 0 0;font:500 var(--fs-cap)/1.4 var(--font-body);color:var(--dim)}
 .o2-front .qk{max-height:none;transform-origin:0 0;transition:none;box-shadow:none}
 .o2-front .qk .pic{max-height:none}
 .o2-skip{position:fixed;right:20px;bottom:20px;z-index:82}`;
@@ -41,7 +51,8 @@
   }
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   window.LK_OPEN_V2 = function (id, from, go) {
-    if (!document.getElementById('o2Css')) { const s = document.createElement('style'); s.id = 'o2Css'; s.textContent = css; document.head.appendChild(s); }
+    if (!document.getElementById('o2Css')) { const s = document.createElement('style'); s.id = 'o2Css'; s.textContent = css; document.head.appendChild(s);
+      if (!document.querySelector('link[href*="Source+Serif"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap'; document.head.appendChild(l); } }
     const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, L = load();
     const Q = window.LK_MOMENTS && LK_MOMENTS.quote(id), M = window.LK_MOMENTS && LK_MOMENTS.list().find(x => x.id === id);
     const ov = document.createElement('div'); ov.className = 'o2';
