@@ -297,7 +297,7 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 .cer3 .dr3 i{transition:transform 2.2s cubic-bezier(.75,0,.25,1)}.dr3.jolt3{animation:jolt3 .34s ease-out}
 @keyframes jolt3{0%{transform:none}30%{transform:translateY(2px)}60%{transform:translateY(-1px)}100%{transform:none}}
 .cer3.calm3 *{transition-duration:.3s!important;animation:none!important}
-.skip3{position:absolute;z-index:9;background:var(--dk-hud)!important;min-height:44px;color:var(--ink)}.cer3 #dk3{pointer-events:none}.cer3 .hot,.cer3 .p3,.cer3 .bk4{pointer-events:none}
+.skip3{position:absolute;z-index:9;min-height:34px!important;padding:0 14px!important;font-size:13px;opacity:.8;background:var(--dk-hud)!important;min-height:44px;color:var(--ink)}.cer3 #dk3{pointer-events:none}.cer3 .hot,.cer3 .p3,.cer3 .bk4{pointer-events:none}
 .cer3:not(.fade3) .fl3b{opacity:0}.cer3.grey3 #sky7{filter:grayscale(1) brightness(.45)}.cer3.grey3 .fl3b{opacity:1}.cer3.grey3 .fl3{opacity:1!important}.cer3.grey3.fade3 .fl3{opacity:0!important;transition:opacity 2.4s ease!important}
 .cer3.grey3 #sky7p{-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 var(--r),transparent calc(var(--r) + 14%));mask-image:radial-gradient(circle at 50% 50%,#000 var(--r),transparent calc(var(--r) + 14%))}.cer3 .fl3b{transition:opacity 2s ease}#sky7p{position:absolute;border:0;pointer-events:none;background:#000}
 .fl3b{position:absolute;pointer-events:none;-webkit-backdrop-filter:saturate(var(--sat));backdrop-filter:saturate(var(--sat));-webkit-mask-image:linear-gradient(transparent,#000 60px);mask-image:linear-gradient(transparent,#000 60px)}
@@ -310,6 +310,8 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 .bk4 .bn b{font-family:var(--font-head);font-size:14px;font-weight:700}.bk4.rt .bn{left:calc(125% + 8px)}.bk4.lf .bn{right:calc(125% + 8px)}
 .bk4:hover .bn,.bk4:focus-visible .bn{display:flex}
 .dk3{position:absolute;z-index:6;transform:translateX(-50%);display:flex;align-items:center;gap:.45em;padding:0 1.1em;min-height:0;border-radius:3px;background:var(--dk-hud);border:1px solid var(--dk-sign-edge);box-shadow:inset 0 1px 0 #ffffff14,0 0 14px var(--dk-sign-glow);color:var(--dk-sign-ink);font-family:var(--font-head);font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 0 8px var(--dk-sign-glow);white-space:nowrap}
+.dk3.inv{animation:inv3 2.4s ease-in-out infinite}@keyframes inv3{0%,100%{box-shadow:inset 0 1px 0 #ffffff14,0 0 10px var(--dk-sign-glow);filter:brightness(.85)}50%{box-shadow:inset 0 1px 0 #ffffff14,0 0 26px var(--dk-sign-ink);filter:brightness(1.25)}}
+@media (prefers-reduced-motion:reduce){.dk3.inv{animation:none;outline:2px solid var(--dk-sign-ink);outline-offset:3px}}
 .dk3::before{content:"";position:absolute;inset:-12px -6px}.dk3:hover,.dk3:focus-visible{border-color:var(--dk-sign-ink)}.dk3.mv{cursor:default}
 .dk3 .nm{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);white-space:nowrap;font-size:var(--fs-small);font-weight:700;padding:4px 9px;border-radius:6px;background:var(--dk-hud);opacity:0;pointer-events:none;transition:opacity .15s}
 .dk3:hover .nm,.dk3:focus-visible .nm{opacity:1}
@@ -431,17 +433,18 @@ function glass3(kind,s,ox,oy){const g=GLASS3[kind],xs=g.map(p=>p[0]),ys=g.map(p=
  sky(DUNLOCK||DOORS!=="closed"?`${box};${clip}`:null);GBOX=[ox+x0*s,oy+y0*s,w*s,h*s];
  const bs=Math.max(36,Math.min(48,h*s*.16));
  return (DOORS==="open"?"":`<div class="dr3" id="doors" style="${box};${clip}"><i class="l"></i><i class="r"></i></div>`)+`<button class="hot win" data-door="${DOORS==="open"?"galaxy":"doors"}" style="${box}" aria-label="${DOORS==="open"?"Your galaxy: open the map":"Blast doors"}"></button>`
-  +`<button class="dk3" id="dk3" data-door="doors" style="left:${ox+(x0+w/2)*s}px;top:${Math.max(4,oy+y0*s-Math.max(24,h*s*.09)-4)}px;height:${Math.max(24,h*s*.09)}px;font-size:${Math.max(10,Math.min(13,h*s*.045)).toFixed(1)}px" aria-label="${doorName()}">${doorIcon()}</button>`}
+  +`<button class="dk3${FIRST&&!FDONE?" inv":""}" id="dk3" data-door="doors" style="left:${ox+(x0+w/2)*s}px;top:${Math.max(4,oy+y0*s-Math.max(24,h*s*.09)-4)}px;height:${Math.max(24,h*s*.09)}px;font-size:${Math.max(10,Math.min(13,h*s*.045)).toFixed(1)}px" aria-label="${doorName()}">${doorIcon()}</button>`}
 /* the button in the window's corner: a lock until the doors unlock, then close or open */
 let GBOX=null,DBUSY=false;
 /* the lit sign set into the frame above the doors (John, 1 Jan): the action when still, "Opening" or "Closing" while they move */
 let DMOVE="";const doorName=()=>DMOVE?"Blast doors "+DMOVE.toLowerCase():!DUNLOCK?"Blast doors locked":DOORS==="open"?"Close the blast doors":"Open the blast doors";
 function doorIcon(){if(DMOVE)return `<span>${DMOVE}</span>`;return (!DUNLOCK?'<svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>':"")+`<span>${!DUNLOCK?"Locked":DOORS==="open"?"Close":"Open"}</span>`}
-function doorSign(){const b=document.getElementById("dk3");if(b){b.innerHTML=doorIcon();b.setAttribute("aria-label",doorName());b.classList.toggle("mv",!!DMOVE)}}
+function doorSign(){const b=document.getElementById("dk3");if(b){b.classList.toggle("inv",FIRST&&!FDONE);b.innerHTML=doorIcon();b.setAttribute("aria-label",doorName());b.classList.toggle("mv",!!DMOVE)}}
 function doorSay(t){let m=document.getElementById("dsay");if(!m){m=document.createElement("div");m.id="dsay";m.setAttribute("role","status");document.getElementById("scene").appendChild(m)}
  if(GBOX){m.style.left=(GBOX[0]+GBOX[2]/2)+"px";m.style.top=(GBOX[1]+GBOX[3]/2)+"px"}m.textContent=t;m.classList.add("on");clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove("on"),3200)}
+let FDONE=false;   /* the first opening has run on this page */
 /* the doors slide apart (or together) with the room still (John, 1 Jan: the zoom "isn't actually worthwhile") */
-function doorAct(){if(DBUSY)return;if(!DUNLOCK){doorSay("The blast doors are locked. Light every star in one topic to open them.");return}
+function doorAct(){if(DBUSY)return;if(FIRST&&!FDONE){FDONE=true;doorSign();firstOpen();return}if(!DUNLOCK){doorSay("The blast doors are locked. Light every star in one topic to open them.");return}
  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,opening=DOORS!=="open",MOVE=calm?0:2400;
  document.querySelectorAll(".fl3").forEach(f=>{f.style.transition=calm?"none":"opacity 2.4s ease";f.style.opacity=opening?0:1});
  DBUSY=true;DMOVE=opening?"Opening":"Closing";doorSign();const d=doorsEl(calm);
@@ -467,14 +470,12 @@ function firstOpen(){const again=/[?&]again=1/.test(location.search),calm=matchM
  if(rail){rail.style.transition="filter .6s ease";rail.style.filter="brightness(.36)"}
  const railUp=()=>{if(rail){rail.style.transition="filter 1.6s ease";rail.style.filter=""}};
  /* Skip in the glass's top corner, clear of the panels and the top buttons */
- if(GBOX){sk.style.left=(GBOX[0]+GBOX[2]-14)+"px";sk.style.top=(GBOX[1]+12)+"px";sk.style.transform="translateX(-100%)"}
+ {const pn=document.getElementById("panels"),sc=document.getElementById("scene"),over=pn&&getComputedStyle(pn).position==="absolute";sk.style.right="14px";sk.style.bottom=(over?pn.offsetHeight+24:12)+"px"}
  /* 0.6 s: lights down low; a beat, and the locks let go with a jolt; the doors start heavily and move with purpose; the lights rise as they finish.
     Then a glimpse of the whole galaxy fully lit, fading down to the student's own (John, 1 Jan), and the quote card */
- /* two ways in for John to compare (1 Jan), picked in the address: &open=peek (a glimpse of the whole galaxy fully lit, fading down to the student's own)
-    or &open=light (the galaxy in dim greyscale, then the student's own lighting up from the core outwards). Without either: the student's own galaxy straight away */
- const OPEN=(location.search.match(/[?&]open=(peek|light)/)||[])[1],sky=document.getElementById("sky7"),peek=!calm&&sky&&OPEN;let pk=null;
- if(peek){pk=document.createElement("iframe");pk.id="sky7p";pk.tabIndex=-1;pk.title="";pk.src=OPEN==="peek"?sky.src.replace(/&lit=[^&]*/,"")+"&lit=all":sky.src;pk.style.cssText=sky.style.cssText+";transition:opacity 2s ease";sky.after(pk);
-  if(OPEN==="light"){B.add("grey3");pk.style.setProperty("--r","0%")}}
+ /* John's pick (1 Jan): the doors part on the galaxy in dim greyscale, then the student's own galaxy lights up from the core outwards; each finished arm flares as the light reaches its end, then settles */
+ const sky=document.getElementById("sky7"),peek=!calm&&sky;let pk=null;
+ if(peek){pk=document.createElement("iframe");pk.id="sky7p";pk.tabIndex=-1;pk.title="";pk.src=sky.src;pk.style.cssText=sky.style.cssText;sky.after(pk);B.add("grey3");pk.style.setProperty("--r","0%")}
  if(calm)B.add("calm3");requestAnimationFrame(()=>B.add("dim3"));
  const go=()=>{if(over)return;
  at(700,()=>{const d=document.getElementById("doors");if(d)d.classList.add("jolt3")});
@@ -482,8 +483,9 @@ function firstOpen(){const again=/[?&]again=1/.test(location.search),calm=matchM
   if(calm){d.style.transition="opacity .6s ease";d.style.opacity=0}else{l.style.transform=`translateX(${-l.offsetWidth-2}px)`;r.style.transform=`translateX(${r.offsetWidth+2}px)`}});
  at(2300,()=>{B.add("up3");railUp()});
  at(3400,()=>{DMOVE="";DOORS="open";doorSign();const d=document.getElementById("doors");if(d)d.remove()});
- if(OPEN==="peek"&&peek){at(4900,()=>{B.add("fade3");if(pk)pk.style.opacity=0});at(7100,end)}
- else if(OPEN==="light"&&peek){at(3900,()=>{B.add("fade3");const t0=performance.now(),D=2600,step=t=>{if(over||!pk.isConnected)return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;pk.style.setProperty("--r",(e*120).toFixed(1)+"%");if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});at(6900,end)}
+ if(peek){at(3500,()=>{B.add("fade3");const t0=performance.now(),D=2200,step=t=>{if(over||!pk.isConnected)return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;pk.style.setProperty("--r",(e*120).toFixed(1)+"%");if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+  /* as the light reaches the ends of the arms, the lit ones flare past their normal light and settle (only lit arms are bright, so they carry it) */
+  at(5300,()=>{if(!HK.TOPICS.some(t=>t.total&&t.lit===t.total))return;pk.style.transition="filter .35s ease-out";pk.style.filter="brightness(1.7) saturate(1.25)";setTimeout(()=>{pk.style.transition="filter 1.6s ease-in-out";pk.style.filter=""},450)});at(8000,end)}
  else at(4500,end)};
  if(pk){let ok=false;const st=()=>{if(!ok){ok=true;setTimeout(go,150)}};pk.addEventListener("load",st);setTimeout(st,2500)}else go()}
 /* the laptop and both tablets: one room picture, then each earned object on its plinth, each found book, the framed picture and the album's cards */
@@ -657,7 +659,8 @@ document.addEventListener("click",e=>{const d=e.target.closest(".spine:not(.todo
  const it=e.target.closest("[data-item]");if(it)HK.uc(it.dataset.item.replace(/^./,c=>c.toUpperCase()))});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW&&!document.querySelector(".qk-ov,.pbd-ov")){const f=document.querySelector("#gview iframe");try{if(!GDIRECT&&VIEW==="galaxy"&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}});
 /* back from watching a moment again: the Collection; otherwise a big moment just reached plays now */
-if(FIRST)(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(firstOpen,600));else if(location.hash==="#collection")show("shelf");else if(location.hash==="#galaxy")history.replaceState(null,"",location.pathname+location.search);else if(window.LK_MOMENTS&&window.LK_STUDENT&&LK_STUDENT.student){const nx=LK_MOMENTS.next();if(nx)location.replace(nx.play)}      /* a big moment just reached plays now, as on home-7.html */
+/* the first opening waits for the student to open the doors themselves (John, 1 Jan); leaving first keeps it waiting for next time */
+if(FIRST)setTimeout(()=>{const b=document.getElementById("dk3");if(b)b.focus({preventScroll:true})},800);else if(location.hash==="#collection")show("shelf");else if(location.hash==="#galaxy")history.replaceState(null,"",location.pathname+location.search);else if(window.LK_MOMENTS&&window.LK_STUDENT&&LK_STUDENT.student){const nx=LK_MOMENTS.next();if(nx)location.replace(nx.play)}      /* a big moment just reached plays now, as on home-7.html */
 /* choosing the framed picture: one pop-up, Cancel left, Done right; closes on click outside or Esc */
 let PK=null;
 function picker3(){const el=document.getElementById("pk3")||document.body.appendChild(Object.assign(document.createElement("div"),{id:"pk3"}));
