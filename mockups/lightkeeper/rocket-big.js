@@ -97,7 +97,8 @@ window.RocketBig = (function () {
     var two = function (ship, boost, cls, st) { return (ship ? '<img alt="" class="' + (cls || '') + '" src="' + ship + '" style="' + pos('ship') + (st || '') + '">' : '') + (boost ? '<img alt="" class="' + (cls || '') + '" src="' + boost + '" style="' + pos('booster') + (st || '') + '">' : ''); };
     var o = '<div class="rb-hc' + (play ? ' play' : '') + '" style="left:' + left + 'px;top:' + top + 'px;width:' + w + 'px;height:' + h + 'px" aria-hidden="true">';
     var fin = two(HULL_L.ship, HULL_L.booster, 'hfinal');
-    if (!play || matchMedia('(prefers-reduced-motion: reduce)').matches) return o + fin + '</div>';
+    if (!play) return o + fin + '</div>';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setTimeout(hullFade, 30); return o + fin + '</div>'; }
     for (var i = 0; i < RINGS; i++) {
       var z0 = RING_Z[i], z1 = RING_Z[i + 1], t = (ZT - z1) / ZH, hh = (z1 - z0) / ZH;
       o += '<div class="hb" data-i="' + i + '" style="top:' + (t * 100).toFixed(4) + '%;height:' + (hh * 100 + 0.05).toFixed(4) + '%;opacity:0">' +
@@ -109,6 +110,14 @@ window.RocketBig = (function () {
     o += fin.replace(/class="hfinal" src="([^"]+)" style="([^"]+)"/g, 'class="hfinal" src="$1" style="$2;opacity:0"');
     setTimeout(hullRun, 30);
     return o + '</div>';
+  }
+  /* reduced motion: a plain fade, run as a Web Animation because the site's reduced-motion rule switches CSS animations off */
+  function hullFade() {
+    [].slice.call(document.querySelectorAll('.rb-hc.play:not([data-run])')).forEach(function (hc) {
+      hc.setAttribute('data-run', '1'); var rb = hc.parentNode, d = { duration: 900, delay: 300, fill: 'both' };
+      hc.animate([{ opacity: 0 }, { opacity: 1 }], d);
+      [].slice.call(rb.querySelectorAll(rb.classList.contains('rkt') ? ':scope>div:not(.rb-hc)' : '.rb-out.v4o')).forEach(function (c) { c.animate([{ opacity: 1 }, { opacity: 0 }], d); });
+    });
   }
   function hullRun() {
     [].slice.call(document.querySelectorAll('.rb-hc.play:not([data-run])')).forEach(function (hc) {
