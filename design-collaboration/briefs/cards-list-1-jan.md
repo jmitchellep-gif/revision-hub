@@ -21,11 +21,23 @@ Rule (CLAUDE.md, John 30 Dec): people on the quote cards are drawn in the Radioa
 - 8 rocketry cards: Goddard 1926, V-2 1944, Sputnik 1957, Gagarin/Tereshkova 1961/63, Apollo 11, Voyager 1, Falcon 9 SES-10, Artemis II. All real photos except Gagarin/Tereshkova, which has NO picture (only Roscosmos photos, no licence found).
 - Card design (front, back, frame, finish) for all 24 is not designed yet; today's card is the plain pop-up panel.
 
-## Paste box for ChatGPT (send with the opening animation, not before)
+## Paste box for ChatGPT (ready 1 Jan 2027, after John accepted opening v4)
 
-> ChatGPT, next are the cards themselves for the Cosmos revision website (Edexcel IGCSE Physics, students 14 to 16). Each big moment (first star lit, the blast doors opening, the core igniting, every star lit, and so on) earns a quote card. It now arrives in your gold foil pack, and after it's opened it is kept in the card album on the ship's wall. The album also holds 8 real space photos and 8 rocketry history photos, so the quote cards should belong in the same binder. John's reaction so far: the plain pop-up panel we use now looks a little like PowerPoint, and special things should look special (frame, finish, number, rarity). Fixed facts:
-> - Each card carries a real, checked quote, with who said it and the source, word for word. The list is in `cards-list-1-jan.md` in the repo folder `design-collaboration/briefs/`.
-> - People on the cards are drawn in the Radioactivity Lab's picture style. Real things (galaxies, nebulae) stay real photos, and Van Gogh's own painting may stay.
-> - The card is read at about 460 px wide on a laptop and 350 px on a phone, inside a window about 700 px tall, with the quote at 18 to 22 px.
+> ChatGPT, next are the cards themselves for the Cosmos revision website (Edexcel IGCSE Physics, students 14 to 16). John accepted your opening v4 as good enough for now; it is live on the ship Home with the real quote card on its front. Each big moment (first star lit, the blast doors opening, the core igniting, every star lit, and so on) earns a quote card, which arrives in your foil pack and is then kept in the card album on the ship's wall, beside 8 real space photos and 8 rocketry history photos, so all 24 should look like one family in one binder. John's reaction so far: the plain pop-up panel we use now looks a little like PowerPoint, and special things should look special (frame, finish, number, rarity).
+> Fixed facts:
+> - Each card carries a real, checked quote, with who said it and the source, word for word. The list is in `design-collaboration/briefs/cards-list-1-jan.md`.
+> - People on the cards are drawn in the Radioactivity Lab's picture style. Real things (galaxies, nebulae, the space and rocketry photos) stay real photos, and Van Gogh's own painting may stay.
+> - The front must fit your card: the same 940 x 1316 size and registration as `card-front-blank.png`, with your approved back unchanged, so it turns over in your opening without any change to the frames.
+> - After the turn it is read as a card about 460 px wide on a laptop and 350 px on a phone, in a window about 700 px tall, with the quote at 18 to 22 px.
 > - Meaning never relies on colour alone.
-> Please design the card the way you think works best, front and back, and say why. Then draw one finished card with a person on it (we suggest Marie Curie for the core, which has no picture yet) for John to judge before any others are made.
+> Please design the card the way you think works best, front (and album view if it differs) and say why. Then draw one finished card with a person on it (we suggest Marie Curie for the core, which has no picture yet) for John to judge before any others are made.
+
+## Pass list (Claude checks the design before John sees it)
+1. Quote, speaker and source are word for word from the list; nothing invented or shown as real that isn't.
+2. Fits the 940 x 1316 front exactly; turns in the v4 opening without a jump; the back is unchanged.
+3. Readable at 350 px wide (phone) and 460 px (laptop): quote 18 px or more, credit lines legible, nothing cut off.
+4. The longest quote (Feynman, three passages) still fits, with or without scrolling agreed.
+5. Person drawn in the Radioactivity Lab style, a real likeness, with the picture credit on the card.
+6. One family with the space and rocketry photo cards; "special" shown by frame, finish or number, not colour alone.
+7. No emoji, no instruction text, no made-up numbers or rarity names presented as facts.
+8. Works in the album (small) as well as opened (large).
