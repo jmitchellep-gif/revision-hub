@@ -284,18 +284,18 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 .poly3{border-radius:0!important;box-shadow:none!important;outline:0!important}.poly3 svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}.poly3 polygon{fill:none;stroke:none;stroke-width:6;stroke-linejoin:round}
 .poly3:hover polygon,.poly3:focus-visible polygon{stroke:var(--dk-ring-glow)}
 .hot3{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:8px}.hot3:hover,.hot3:focus-visible{box-shadow:0 0 0 3px rgba(245,179,1,.7);outline:0}
-.bd3{position:absolute;pointer-events:none}
+.bd3{position:absolute;pointer-events:none;filter:brightness(var(--bd-lift))}
+/* John, 1 Jan: "need more light on the doors for opening": the doors stay lit while the room dims, with a little more light on them as the lock turns */
+.cer3 .bd3{transition:filter .6s ease}.cer3.dim3 .bd3{filter:brightness(var(--bd-lift-cer))}.cer3.up3 .bd3{filter:brightness(var(--bd-lift));transition:filter 1.6s ease}
 .r3 #wall7,.r3 #shelf7{display:none}
 #strip .st7 i.keep{display:block!important}
 /* the first opening's lighting (John, 1 Jan: low, not off; the galaxy's own light; weight from events, not length). By class, so a redraw keeps it.
    The room picture already shows the galaxy in its glass, so only the room round the glass is shaded: no second galaxy */
 .shade3{position:absolute;left:0;top:0;pointer-events:none;background:var(--dk-shade);opacity:0;transition:opacity .6s ease}
-.cer3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b),.cer3 #top,.cer3 #panels,.cer3 #pfloor{transition:filter .6s ease}
-.cer3.dim3 .shade3{opacity:.64}.cer3.dim3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b),.cer3.dim3 #top,.cer3.dim3 #panels,.cer3.dim3 #pfloor{filter:brightness(.36)}
-.cer3.up3 .shade3{opacity:0;transition:opacity 1.6s ease}.cer3.up3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b),.cer3.up3 #top,.cer3.up3 #panels,.cer3.up3 #pfloor{filter:none;transition:filter 1.6s ease}
+.cer3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b):not(.bd3),.cer3 #top,.cer3 #panels,.cer3 #pfloor{transition:filter .6s ease}
+.cer3.dim3 .shade3{opacity:.64}.cer3.dim3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b):not(.bd3),.cer3.dim3 #top,.cer3.dim3 #panels,.cer3.dim3 #pfloor{filter:brightness(.36)}
+.cer3.up3 .shade3{opacity:0;transition:opacity 1.6s ease}.cer3.up3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b):not(.bd3),.cer3.up3 #top,.cer3.up3 #panels,.cer3.up3 #pfloor{filter:none;transition:filter 1.6s ease}
 .cer3.open3 .fl3{opacity:0;transition:opacity 2.2s ease .3s}
-/* on the phone the doors sit in the window strip, not in the room, so they dim with it by their own rule */
-.cer3 #sceneB>.bd3{transition:filter .6s ease}.cer3.dim3 #sceneB>.bd3{filter:brightness(.36)}.cer3.up3 #sceneB>.bd3{filter:none;transition:filter 1.6s ease}
 .cer3.calm3 *{transition-duration:.3s!important;animation:none!important}
 .skip3{position:absolute;z-index:9;min-height:34px!important;padding:0 14px!important;font-size:13px;opacity:.8;background:var(--dk-hud)!important;min-height:44px;color:var(--ink)}.cer3 #dk3{pointer-events:none}.cer3 .hot,.cer3 .p3,.cer3 .bk4{pointer-events:none}
 .cer3:not(.fade3) .fl3b{opacity:0}.cer3.grey3 #sky7{filter:grayscale(1) brightness(.45)}.cer3.grey3 .fl3b{opacity:1}.cer3.grey3 .fl3{opacity:1!important}.cer3.grey3.fade3 .fl3{opacity:0!important;transition:opacity 2.4s ease!important}
