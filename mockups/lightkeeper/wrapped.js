@@ -64,6 +64,8 @@
   }
   /* the entrance happens at the album itself, never across the screen (John, 1 Jan). Three on trial, ?entrance=rise|lamp|drop
      (rise is the default); ?entrance=all plays the three one after another on the real Home. Each about 1.5 s, quiet. */
+  /* ?pack=v2: ChatGPT's second opening (wrap-open-v2.js), a try-out until John says yes */
+  const V2 = /[?&]pack=v2/.test(location.search); if (V2) { const s = document.createElement('script'); s.src = 'wrap-open-v2.js'; document.head.appendChild(s); }
   const ENT = (location.search.match(/[?&]entrance=(rise|lamp|drop|all)/) || [])[1] || 'rise';
   function fly(done, kind) {
     show(); const el = document.getElementById('wrPile'); if (!el || RM()) { done(); return; }
@@ -136,6 +138,7 @@
         setTimeout(() => c.remove(), 700); }
       if (t) { try { t.focus({ preventScroll: true }); } catch (e) {} } done(); };
     const go = () => { if (window.LK_MOMENTS) LK_MOMENTS.card(id, { onDone: home }); else home(); };
+    if (V2 && window.LK_OPEN_V2) { LK_OPEN_V2(id, from, go); return; }
     if (RM()) { go(); return; }
     const H = Math.min(innerHeight * .58, 420), W = H * 1043 / 1458, CW = Math.min(W * .9, innerWidth - 40), CH = CW * 1.4;
     const ov = document.createElement('div'); ov.className = 'uw';
