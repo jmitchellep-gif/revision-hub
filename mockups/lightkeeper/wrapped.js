@@ -55,12 +55,100 @@
   }
   function open(o) {
     o = o || {}; const id = all()[0]; if (!id) return false;
+    const pile = document.getElementById('wrPile'), from = pile ? pile.getBoundingClientRect() : null;
     const k = TEMP.indexOf(id); if (k >= 0) TEMP.splice(k, 1); const r = get(); if (r.ids.includes(id)) { r.ids = r.ids.filter(i => i !== id); put(r); } show(); style();
-    const b = document.createElement('div'); b.className = 'wr-big'; b.innerHTML = pack('', true); document.body.appendChild(b);
-    const go = () => { b.remove(); if (window.LK_MOMENTS) LK_MOMENTS.card(id, { onDone: () => { show(); if (o.onDone) o.onDone(); } }); };
-    if (RM()) { go(); return true; }
-    requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('go'))); setTimeout(go, 520); return true;
+    play(id, from, () => { show(); if (o.onDone) o.onDone(); });
+    return true;
+  }
+
+  /* ---- opening the pack (John, 1 Jan: "now we need an opening animation"). It lifts off the album to the middle, the student tears
+     the crimped top off (drag along it, or click, tap, Enter or Space), the card slides out face down and turns over into the quote card.
+     Skip (or Esc) goes straight to the card; with reduced motion the pack simply gives way to the card. ---- */
+  const css2 = `.uw{position:fixed;inset:0;z-index:79;background:var(--qc-veil);opacity:0;transition:opacity .45s ease;touch-action:none}
+.uw.in{opacity:1}
+.uw-pk{position:fixed;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);transform-origin:50% 50%;transition:transform .7s cubic-bezier(.2,.8,.2,1);cursor:grab;outline:0}
+.uw-pk:focus-visible .uw-body{filter:drop-shadow(0 0 0 var(--wr-gold-2)) drop-shadow(0 0 6px var(--wr-gold-2))}
+.uw-pk.drag{cursor:grabbing}
+.uw-pc{position:absolute;inset:0;background:url(img/wrap/foil-pack.webp) 0 0/100% 100% no-repeat}
+.uw-body{clip-path:var(--cb);filter:drop-shadow(0 24px 40px var(--wr-shadow));transition:transform .8s cubic-bezier(.5,0,.75,.2),opacity .5s ease .3s}
+.uw-top{clip-path:var(--ct);transform-origin:100% 10%;transition:transform .12s linear}
+.uw-top.off{transition:transform .75s cubic-bezier(.2,.7,.3,1),opacity .6s ease .15s;opacity:0}
+.uw-sheen{position:absolute;inset:0;clip-path:var(--cb);-webkit-mask:url(img/wrap/foil-pack.webp) 0 0/100% 100%;mask:url(img/wrap/foil-pack.webp) 0 0/100% 100%;
+ background:linear-gradient(105deg,transparent 35%,var(--wr-edge) 48%,transparent 60%) -150% 0/250% 100% no-repeat;mix-blend-mode:screen;animation:uwSheen 2.6s ease-in-out .5s infinite}
+@keyframes uwSheen{0%{background-position:-150% 0}55%,100%{background-position:250% 0}}
+.uw-rip{position:absolute;left:3%;top:calc(var(--cut) - 2px);height:4px;width:calc(var(--t,0) * 94%);background:var(--wr-gold-2);box-shadow:0 0 10px var(--wr-gold-2),0 0 22px var(--wr-gold-3);border-radius:2px;pointer-events:none}
+.uw-card{position:fixed;left:50%;top:50%;width:var(--cw);height:var(--ch);margin:calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2);border-radius:14px;
+ background:radial-gradient(ellipse at 50% 40%,var(--wr-back-0) 0,var(--wr-back-1) 60%,var(--wr-back-2) 100%);border:5px solid var(--wr-gold-1);box-shadow:inset 0 0 0 2px var(--wr-gold-0),0 20px 50px var(--wr-shadow);
+ transition:transform .75s cubic-bezier(.2,.8,.2,1),clip-path .75s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center}
+.uw-card::after{content:"";position:absolute;inset:12px;border:1.5px solid var(--wr-gold-1);border-radius:6px}
+.uw-card img{width:44%;opacity:.9}
+.uw-fleck{position:fixed;width:7px;height:4px;background:var(--wr-gold-2);border-radius:1px;pointer-events:none;transition:transform .9s cubic-bezier(.1,.7,.3,1),opacity .9s ease}
+.uw-skip{position:fixed;right:20px;bottom:20px;z-index:82}
+@media (prefers-reduced-motion: reduce){.uw,.uw-pk,.uw-body,.uw-top,.uw-card{transition:none!important}.uw-sheen{animation:none}}`;
+  /* the tear line: a ragged cut just below the crimped top (about 10.5% down the picture), the same points for both pieces */
+  const CUT = 10.5, RAG = (() => { const p = []; for (let i = 0; i <= 24; i++) p.push([i / 24 * 100, CUT + (i % 2 ? .55 : -.45) + Math.sin(i * 2.3) * .35]); return p; })();
+  const poly = pts => 'polygon(' + pts.map(([x, y]) => x.toFixed(2) + '% ' + y.toFixed(2) + '%').join(',') + ')';
+  function play(id, from, done) {
+    if (!document.getElementById('uwCss')) { const s = document.createElement('style'); s.id = 'uwCss'; s.textContent = css2; document.head.appendChild(s); }
+    const go = () => { if (window.LK_MOMENTS) LK_MOMENTS.card(id, { onDone: done }); else done(); };
+    if (RM()) { go(); return; }
+    const H = Math.min(innerHeight * .58, 420), W = H * 1043 / 1458, CW = Math.min(W * .9, innerWidth - 40), CH = CW * 1.4;
+    const ov = document.createElement('div'); ov.className = 'uw';
+    ov.innerHTML = `<div class="uw-card" style="--cw:${CW}px;--ch:${CH}px" aria-hidden="true"><img src="img/wrap/foil-pack-small.webp" alt="" style="visibility:hidden"></div>
+      <div class="uw-pk" role="button" tabindex="0" aria-label="Tear open the pack" style="--w:${W}px;--h:${H}px;--cut:${CUT}%;--ct:${poly([[0, 0], [100, 0], ...RAG.slice().reverse()])};--cb:${poly([...RAG, [100, 100], [0, 100]])}">
+       <div class="uw-pc uw-body"></div><div class="uw-sheen"></div><div class="uw-pc uw-top"></div><div class="uw-rip"></div></div>
+      <button type="button" class="quiet uw-skip">Skip</button>`;
+    document.body.appendChild(ov);
+    const pk = ov.querySelector('.uw-pk'), top = ov.querySelector('.uw-top'), body = ov.querySelector('.uw-body'), sheen = ov.querySelector('.uw-sheen'), card = ov.querySelector('.uw-card'), T = [];
+    const at = (ms, f) => T.push(setTimeout(f, ms));
+    /* the card back carries a galaxy mark drawn in gold (the pack's orbit), not a word */
+    card.querySelector('img').outerHTML = `<svg width="44%" viewBox="-40 -40 80 80" aria-hidden="true"><ellipse rx="34" ry="12" transform="rotate(-24)" fill="none" stroke="var(--wr-gold-2)" stroke-width="2.4"/><circle cx="14" cy="-2" r="6" fill="var(--wr-gold-2)"/></svg>`;
+    /* the card waits inside the pack, its top just under the tear; anything below the pack's bottom edge is clipped off */
+    const yTop0 = -.36 * H, place = (yTop, sc) => { const cy = yTop + CH / 2, hide = Math.max(0, yTop + CH - H / 2 + 6); card.style.transform = `translateY(${cy}px) scale(${sc})`; card.style.clipPath = `inset(0 0 ${hide}px 0 round 14px)`; };
+    card.style.transition = 'none'; place(yTop0, 1); card.style.opacity = '0';
+    /* lift: from the pile on the album to the middle */
+    if (from) { const sx = from.width / W, dx = from.left + from.width / 2 - innerWidth / 2, dy = from.top + from.height / 2 - innerHeight / 2;
+      pk.style.transition = 'none'; pk.style.transform = `translate(${dx}px,${dy}px) scale(${sx})`; }
+    requestAnimationFrame(() => requestAnimationFrame(() => { ov.classList.add('in'); pk.style.transition = ''; pk.style.transform = 'rotate(-2deg)'; }));
+    at(760, () => { pk.style.transition = 'transform 1.6s ease-in-out'; pk.style.transform = 'rotate(1.5deg)'; pk.focus({ preventScroll: true }); });
+    let state = 'wait', t = 0, x0 = null, over = false;
+    const setT = v => { t = Math.max(t, Math.min(1, v)); pk.style.setProperty('--t', t); top.style.transform = `translate(${t * 6}px,${-t * 10}px) rotate(${-t * 9}deg)`; };
+    const flecks = () => { const r = pk.getBoundingClientRect(), y = r.top + r.height * CUT / 100;
+      for (let i = 0; i < 12; i++) { const f = document.createElement('div'); f.className = 'uw-fleck'; f.style.left = (r.left + r.width * (.1 + .8 * i / 11)) + 'px'; f.style.top = y + 'px'; f.style.zIndex = 81; ov.appendChild(f);
+        requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transform = `translate(${(Math.sin(i * 7.1)) * 60}px,${-30 - (i * 37 % 70)}px) rotate(${i * 53}deg)`; f.style.opacity = '0'; })); } };
+    function tear() {
+      if (state !== 'wait') return; state = 'torn'; pk.classList.remove('drag');
+      /* a click finishes the rip along the line before the strip comes away */
+      const run = t < 1 ? Math.round((1 - t) * 260) : 0; const t0 = t, s0 = performance.now();
+      const step = n => { const k = Math.min(1, (n - s0) / Math.max(1, run)); setT(t0 + (1 - t0) * k); if (k < 1) requestAnimationFrame(step); else off(); };
+      requestAnimationFrame(step);
+    }
+    function off() {
+      top.classList.add('off'); top.style.transform = 'translate(90px,-170px) rotate(-38deg)'; flecks(); pk.style.setProperty('--t', 0); sheen.style.display = 'none';
+      pk.style.transition = 'transform .4s ease'; pk.style.transform = 'rotate(0deg)'; pk.style.cursor = 'default';
+      /* the card rises out of the open top, the pack drops away below it */
+      at(200, () => { card.style.opacity = '1'; card.style.transition = ''; place(yTop0 - .55 * H, 1); });
+      at(900, () => { body.style.transform = `translateY(${innerHeight * .8}px) rotate(4deg)`; body.style.opacity = '0'; card.style.zIndex = 2; card.style.transform = `translateY(0) scale(${(Math.min(460, innerWidth - 40) / CW).toFixed(3)})`; card.style.clipPath = 'inset(0 0 0 0 round 14px)'; });
+      at(1700, turn);
+    }
+    function turn() { if (over) return; card.style.transition = 'transform .32s cubic-bezier(.5,0,1,.5)'; card.style.transform = 'perspective(1200px) rotateY(90deg) scale(1.04)'; at(320, finish); }
+    function finish() {
+      if (over) return; over = true; T.forEach(clearTimeout); removeEventListener('keydown', key, true);
+      go(); const q = [...document.querySelectorAll('.qk-ov')].pop(), qk = q && q.querySelector('.qk');
+      if (q) { q.style.transition = 'none'; q.classList.add('in'); }
+      if (qk) { qk.style.transition = 'none'; qk.style.transform = 'perspective(1200px) rotateY(-90deg)';
+        requestAnimationFrame(() => requestAnimationFrame(() => { qk.style.transition = 'transform .38s cubic-bezier(0,.5,.5,1)'; qk.style.transform = 'perspective(1200px) rotateY(0deg)'; })); }
+      ov.remove(); }
+    const skip = () => { finish(); };
+    const key = e => { if (over) return; if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); skip(); } else if ((e.key === 'Enter' || e.key === ' ') && state === 'wait') { e.preventDefault(); tear(); } };
+    addEventListener('keydown', key, true);
+    ov.querySelector('.uw-skip').onclick = skip;
+    pk.addEventListener('pointerdown', e => { if (state !== 'wait') return; x0 = e.clientX; pk.classList.add('drag'); pk.setPointerCapture(e.pointerId); });
+    pk.addEventListener('pointermove', e => { if (x0 === null || state !== 'wait') return; const r = pk.getBoundingClientRect(); setT((e.clientX - r.left) / r.width); if (t > .92) tear(); });
+    pk.addEventListener('pointerup', () => { if (state === 'wait') tear(); x0 = null; });
   }
   addEventListener('resize', () => show()); addEventListener('scroll', () => show(), true);
+  /* ?unwrap=<moment id>: a link that shows the whole thing straight away (a pack lands on Home, then opens); it saves nothing */
+  { const m = location.search.match(/[?&]unwrap=([\w-]+)/); if (m) setTimeout(function wait(n) { if (!tgt && n < 20) return setTimeout(() => wait(n + 1), 250); arrive(m[1], tgt, { replay: true }); setTimeout(() => open(), RM() ? 300 : 1900); }, 1200, 0); }
   window.LK_WRAPPED = { ALL: true, arrive, show, open, waiting: all };
 })();
