@@ -474,9 +474,9 @@ function firstOpen(){const again=/[?&]again=1/.test(location.search),calm=matchM
  at(4500,end)}
 /* the laptop and both tablets: one room picture, then each earned object on its plinth, each found book, the framed picture and the album's cards */
 /* plinths and artefacts redrawn at 90% on laptop and sideways tablet (John, 1 Jan: "a touch too big"); same file names, so a new address */
-const R3V="?v=p80";
+const R3V="?v=p80b";
 /* a name plate's text: its own share of the plate, never under 12.5 px on screen (John's standard for the ship room, 1 Jan), smaller only where a name wouldn't fit */
-function plateFont(pd,pw,ph,s){let f=Math.max(ph*.4*(pd.ms?.88:1),12.5/s);const w=textW(pd.n,`700 ${f}px "Exo 2",system-ui,sans-serif`)*.99+(pd.ms?f*1.05:0);if(w>pw*.9)f*=pw*.9/w;return f}
+function plateFont(pd,pw,ph,s){let f=Math.max(ph*.4*(pd.ms?.88:1),12.5/s);const w=textW(pd.n,`700 ${f}px "Exo 2",system-ui,sans-serif`)*.99+(pd.ms?f*1.05:0);if(w>pw*.95)f*=pw*.95/w;return f}
 function stage3(kind,s,ox,oy,P){const R=RP[kind],[cw,ch]=R.css,d=R3D+kind+"/",B=bookGot(),MS=(window.R3_MS||{})[kind],objs=[];let h=`<img class="room3" src="${d}room-day-one.webp${R3V}" style="left:0;top:0;width:${cw}px;height:${ch}px" alt="">`,btn="";
  /* while the doors are shut the floor shows no colour from the galaxy, so the opening stays a surprise (31 Dec) */
  {const g=GLASS3[kind];if(g&&FIRST)h+=`<div class="shade3" style="width:${cw}px;height:${ch}px;clip-path:path(evenodd,'M0 0H${cw}V${ch}H0Z M${g.map(p=>p[0]+" "+p[1]).join(" L")}Z')"></div>`;if(g&&DOORS!=="open"){const gy=Math.max(...g.map(p=>p[1]))-6;h+=`<div class="fl3" style="left:0;top:${gy}px;width:${cw}px;height:${ch-gy}px"></div>`}}
