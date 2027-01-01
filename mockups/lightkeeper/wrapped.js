@@ -3,6 +3,8 @@
    LK_WRAPPED.arrive(id, target): the wrapper flies in and lands on target (the album, or the Collection button), and stays there,
    across visits, until the student clicks it. Then it unwraps into the quote card as before (LK_MOMENTS.card).
    LK_WRAPPED.show(target): draw the waiting pile on target (call after the page re-renders). LK_WRAPPED.open(): open the oldest.
+   LK_WRAPPED.ALL (off until John's foil pack arrives, then every big moment but the launch): a moment page calls
+   arrive(id) with no target; the card is kept with a 'fly' mark and flies onto Home's album the next time Home draws it.
    Unopened cards are kept per demo student in lk-wrapped as {s: student id, ids: [...]}. Needs moments.js. Owner: "Build the story, rewards and artefacts". */
 (function () {
   const KEY = 'lk-wrapped', who = () => (window.LK_STUDENT && LK_STUDENT.id) || 'none';
@@ -32,7 +34,8 @@
   const small = t => t.getBoundingClientRect().height < 70;
   function where(t) { const r = t.getBoundingClientRect(); return small(t) ? { x: r.right - 16, y: r.top - 12 } : { x: r.right - 46 - Math.min(14, r.width * .1), y: r.top + Math.min(14, r.height * .1) }; }
   function show(t) {
-    style(); if (t) tgt = t; let el = document.getElementById('wrPile'); const ids = all();
+    style(); if (t) tgt = t;
+    { const r = get(); if (r.fly && r.fly.length && tgt && document.contains(tgt) && tgt.getClientRects().length) { delete r.fly; put(r); if (!RM()) { const e = document.getElementById('wrPile'); if (e) e.remove(); fly(() => show()); return; } } } let el = document.getElementById('wrPile'); const ids = all();
     if (!ids.length || !tgt || !document.contains(tgt) || !tgt.getClientRects().length) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement('button'); el.id = 'wrPile'; el.className = 'wr'; el.type = 'button'; el.onclick = e => { e.stopPropagation(); open(); }; document.body.appendChild(el); }
     el.classList.toggle('sm', small(tgt)); el.innerHTML = (ids.length > 1 ? pack('pk2') : '') + pack() + `<span class="n">${ids.length > 1 ? ids.length : 'New'}</span>`;
@@ -41,13 +44,16 @@
     const p = where(tgt); el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
   }
   function arrive(id, t, o) {
-    style(); if (o && o.replay) { if (!TEMP.includes(id)) TEMP.push(id); } else { const r = get(); if (!r.ids.includes(id)) { r.ids.push(id); put(r); } }
-    if (t) tgt = t; if (!tgt || RM()) { show(); return; }
+    style(); if (o && o.replay) { if (!TEMP.includes(id)) TEMP.push(id); } else { const r = get(); if (!r.ids.includes(id)) { r.ids.push(id); if (!t) r.fly = (r.fly || []).concat(id); put(r); } }
+    if (!t) return; tgt = t; if (RM()) { show(); return; }
+    fly(() => show());
+  }
+  function fly(done) {
     const f = document.createElement('div'); f.className = 'wr-fly'; f.innerHTML = pack();
     f.style.left = (innerWidth / 2 - 23) + 'px'; f.style.top = (innerHeight + 20) + 'px'; document.body.appendChild(f);
     const p = where(tgt);
     requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transform = `translate(${p.x - (innerWidth / 2 - 23)}px,${p.y - innerHeight - 20}px) rotate(-8deg)`; }));
-    setTimeout(() => { f.remove(); show(); }, 1150);
+    setTimeout(() => { f.remove(); done(); }, 1150);
   }
   function open(o) {
     o = o || {}; const id = all()[0]; if (!id) return false;
@@ -58,5 +64,5 @@
     requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('go'))); setTimeout(go, 520); return true;
   }
   addEventListener('resize', () => show()); addEventListener('scroll', () => show(), true);
-  window.LK_WRAPPED = { arrive, show, open, waiting: all };
+  window.LK_WRAPPED = { ALL: false, arrive, show, open, waiting: all };
 })();

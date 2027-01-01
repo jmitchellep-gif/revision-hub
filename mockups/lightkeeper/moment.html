@@ -83,7 +83,7 @@ body{overflow:hidden;background:var(--black);color:var(--ink);font-family:var(--
 </section>
 <button class="quiet skip" id="skip">Skip</button>
 
-<script>if(/[?&]m=closing/.test(location.search))window.LK_DEMO_NOBAR=true</script><script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="pale-blue-dot.js"></script><script src="rewards.js"></script><script src="moments.js"></script>
+<script>if(/[?&]m=closing/.test(location.search))window.LK_DEMO_NOBAR=true</script><script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="pale-blue-dot.js"></script><script src="rewards.js"></script><script src="moments.js"></script><script src="wrapped.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),M=(location.search.match(/[?&]m=([\w-]+)/)||[])[1]||"opening",ST=window.LK_STUDENT||{};
@@ -92,7 +92,8 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,T=[];const at=(m
 /* ?again=1: watched again from the Collection; it changes nothing and goes back there */
 const AGAIN=/[?&]again=1/.test(location.search),MO=window.LK_MOMENTS,home=()=>{location.href=AGAIN?"home-7.html#collection":"home-7.html"};
 /* each big moment ends on its quote card (John, 25 Dec), then Home */
-const quoteThen=(id,f)=>{if(MO&&MO.quote(id))MO.card(id,{onDone:f});else f()};
+/* with LK_WRAPPED.ALL on, a first play keeps the card wrapped for Home's album instead of showing it here (John, 1 Jan); a replay still shows it */
+const quoteThen=(id,f)=>{if(MO&&MO.quote(id)){if(window.LK_WRAPPED&&LK_WRAPPED.ALL&&!AGAIN){LK_WRAPPED.arrive(id);f()}else MO.card(id,{onDone:f})}else f()};
 /* the other big moments: a placeholder outline and one line until ChatGPT designs them (tools/art/make-placeholders.py) */
 const GEN={"first-star":["img/moments/first-star.jpg","The galaxy as a star chart","Your first star is lit.","One key idea proved."],
  "rocket-built":["img/rocket/l1-pad-dusk.jpg","The rocket on the launch pad","Your rocket is built.","All 15 parts in place."],
