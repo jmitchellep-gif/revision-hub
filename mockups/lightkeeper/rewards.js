@@ -29,10 +29,10 @@ window.LK_QUOTES={
  "all-lit":{q:"There is stardust in your veins, we are literally, ultimately children of the stars.",
   who:"Jocelyn Bell Burnell",yr:"2012",src:"Euroscience Open Forum, Dublin, 2012",img:"img/quotes/qc-sagan-casa.jpg",credit:"Photo: Cassiopeia A, NASA/JPL-Caltech, false colour, public domain",ok:true,
   checked:"Irish Times, 16 Jul 2012, \"The secret is in the stars\""},
- "all-main":{q:"Poets say science takes away from the beauty of the stars\u2014mere globs of gas atoms. \u2026 I too can see the stars on a desert night, and feel them. But do I see less or more? \u2026 It does not do harm to the mystery to know a little about it. For far more marvelous is the truth than any artists of the past imagined!",
+ "all-main":{q:"Poets say science takes away from the beauty of the stars\u2014mere globs of gas atoms. Nothing is \u201cmere.\u201d I too can see the stars on a desert night, and feel them. But do I see less or more? \u2026 It does not do harm to the mystery to know a little about it. For far more marvelous is the truth than any artists of the past imagined!",
   who:"Richard Feynman",yr:"1963",src:"The Feynman Lectures on Physics, 1963",img:"img/quotes/qc-feynman.jpg",pos:"50% 75%",credit:"Photo: Los Alamos National Laboratory, public domain",ok:true,
   checked:"Vol. I, ch. 3, footnote 1, word for word from the Caltech page (John pasted the whole footnote, 25 Dec): https://www.feynmanlectures.caltech.edu/I_03.html",
-  cut:"John's shorter cut (1 Jan 2027): two gaps marked with ellipses (\"Nothing is mere.\" and the vast-pattern passage left out); ends \"imagined!\" as on the Caltech page; US spelling \"marvelous\" as printed"}
+  cut:"John's final cut (1 Jan 2027): the vast-pattern passage left out, marked with an ellipsis; ends \"imagined!\" as on the Caltech page; US spelling \"marvelous\" as printed"}
 };
 
 const TOPIC=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"];
