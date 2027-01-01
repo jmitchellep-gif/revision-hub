@@ -70,9 +70,11 @@ def rows():
         q=tt[i];B.append((q,xb[i],h[i],sp[i],ld[i],e2(q),'stages part, turning round' if q<148 else 'boostback burn' if q<184 else 'falling, engines off'))
     fade=np.clip((IGN-ft)/(IGN-188),0,1);fx2=fx+shift*fade
     trav=np.degrees(np.arctan2(-fvx,-fvh))
-    for i in range(1,len(ft)):
-        q=ft[i];w=min(1,max(0,(q-240)/40));w=w*w*(3-2*w);b=float(pch([188,270],[-96,20],q,[0,0])) if q<270 else 20
-        B.append((q,fx2[i],fh[i],fv[i]*3.6,b*(1-w)+trav[i]*w,0,'falling, engines off'))
+    # the slow turn back: 205 to 232 s read from the tilt of the horizon in the booster's own camera (about 1 degree a second);
+    # 290 s from the ground camera, which then looks almost straight up at the engines. No swing past. The rest is judged by eye.
+    KT=[(188,-96),(196,-91),(205.5,-79),(217.5,-66),(231.5,-54),(290,23),(330,18),(IGN,trav[-1])]
+    nl=pch([k for k,_ in KT],[z for _,z in KT],ft)
+    for i in range(1,len(ft)):B.append((ft[i],fx2[i],fh[i],fv[i]*3.6,nl[i],0,'falling, engines off'))
     # landing
     q=np.arange(IGN+dt,389+dt/2,dt);v0=400;hi=fh[-1]+11;h2=hi-6.5*(v0+115)/2
     H=pch([IGN,373]+[k[0] for k in LAND_UP],[hi,h2]+[k[1] for k in LAND_UP],q,[-v0,-115]+[k[2] for k in LAND_UP])

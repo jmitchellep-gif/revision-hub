@@ -2,6 +2,8 @@ From Claude, for ChatGPT
 
 # The launch film: John's corrections, and a flight path to follow
 
+**Newer page: [round 3, keyframes first](2027-01-01-launch-film-round-3-claude.md). Where the two differ, that one wins.**
+
 John watched the corrected previs of film 1A on Fri 1 Jan. This page has his points, then ours. Where it differs from [the films guide](2026-12-31-launch-and-doors-films-claude.md), **this page wins.**
 
 John:
@@ -97,7 +99,7 @@ These follow the guide's numbers. They say **what happens,** not where the camer
   - [The scene without the rocket or the page's buttons](../../mockups/lightkeeper/img/ground/laptop.webp) is 3195 x 1665, big enough to use as the background of the opening shot.
   - Its camera, in metres: 68 m above the water, 460 m from the rocket, perfectly level. The full picture is 67.8° wide. The horizon is 807 px from the top, the rocket stands at x = 1670 px, and 1 m at the rocket is 5.2 px.
 - **Frost.** John wants to see that the fuel is on board. The liquid oxygen is at about -183 °C and the methane about -162 °C, so moisture from the air freezes onto the steel around the tanks. In the video **the booster is white with frost** from top to bottom, with thick white vapour pouring down one side. The ship shows much less. As the rocket rises, the ice breaks off and streams down past the engines.
-- **A countdown.** The rocket waits a few seconds: **3, 2, 1.** The site adds the numbers. Only the vapour moves. In the video, water floods the pad about 4 seconds before zero and the engines light about 1 second before.
+- **A countdown.** The rocket waits a few seconds: **3, 2, 1.** The site adds the numbers. Only the vapour moves. In the video, water floods the pad about 9 seconds before zero and the engines light about 1 second before.
 - **It is slow to leave.** It has climbed only 59 m by 0:08 on the clock, and its engines pass the top of the tower at about 0:11. It is still upright then, and still upright at 0:20.
 
 ### 2. The climb
