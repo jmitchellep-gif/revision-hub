@@ -460,7 +460,11 @@ let BD=null,BDK="",BDGO=null;const BD_EVERY=1.8;
 function doorsGo(opening,done,calm,speed){if(!BD){done();return}
  if(calm){BD.set(opening?BD.T:0);done();return}
  BDGO={opening,done,speed};opening?BD.open(done,speed||BD_EVERY):BD.close(done)}
-function mountDoors(){const host=document.getElementById("bd3"),J=(window.LK_BLAST_PLACES||{})[BDK];if(!host||!J||!window.LK_BLAST){BD=null;return}
+/* the doors' sign never sits under the top bar's buttons (found at 1180 wide, 1 Jan): if they meet, it drops just below them */
+function fitSign(){const d=document.getElementById("dk3");if(!d)return;d.style.marginTop="";const r=d.getBoundingClientRect();let low=0;
+ document.querySelectorAll("#top button,#top a").forEach(b=>{if(!b.offsetParent)return;const q=b.getBoundingClientRect();if(q.right>r.left-4&&q.left<r.right+4&&q.bottom>r.top-4&&q.top<r.bottom+4)low=Math.max(low,q.bottom+6-r.top)});
+ if(low>0)d.style.marginTop=low+"px"}
+function mountDoors(){requestAnimationFrame(fitSign);const host=document.getElementById("bd3"),J=(window.LK_BLAST_PLACES||{})[BDK];if(!host||!J||!window.LK_BLAST){BD=null;return}
  const was=BD?BD.t:null;if(BD)BD.stop();BD=LK_BLAST(host,J,"img/room3d/doors/"+BDK+"-");
  BD.set(BDGO&&was!=null?was:DOORS==="open"?BD.T:0);
  if(BDGO){const g=BDGO;g.opening?BD.open(g.done,g.speed||BD_EVERY):BD.close(g.done)}}
