@@ -153,6 +153,23 @@ body.dk{background:var(--gd-bg)}#scene{background:var(--gd-bg)}
 .scope{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:18px}.scope:hover,.scope:focus-visible{outline:0;box-shadow:0 0 0 2px var(--gd-gold),0 0 34px var(--gd-gold-soft)}
 .mapbtn{position:absolute;height:44px;padding:0 15px 0 12px;border-radius:22px;background:var(--dk-panel);border:1.6px solid var(--gd-gold);box-shadow:0 0 14px var(--gd-gold-soft);display:flex;align-items:center;gap:8px;font:800 16px var(--font-head);color:var(--ink);white-space:nowrap;cursor:pointer;z-index:3}.mapbtn svg{color:var(--gd-gold)}
 .mapbtn:hover,.mapbtn:focus-visible{background:var(--gd-btn-on);outline:0;box-shadow:0 0 0 2px var(--gd-gold),0 0 20px var(--gd-gold-soft)}
+/* Launch is always there (John, 1 Jan): locked until every part is built, then any amount of fuel can go. Each state has its own icon, words and outline, never colour alone */
+.gobtn{position:absolute;display:flex;align-items:center;gap:11px;min-height:58px;padding:0 20px 0 16px;border-radius:29px;background:var(--dk-panel);color:var(--ink);text-align:left;white-space:nowrap;cursor:pointer;z-index:3;font:400 14px/1.2 var(--font-body)}
+.gobtn b{display:block;font:800 18px/1.2 var(--font-head)}.gobtn svg{flex:none}
+.gobtn.go-locked{border:1.6px dashed var(--gd-quiet)}.gobtn.go-locked b{color:var(--gd-quiet)}
+.gobtn.go-part{border:1.8px solid var(--gd-gold)}.gobtn.go-part svg{color:var(--gd-gold)}
+.gobtn.go-full{min-height:66px;padding:0 26px 0 20px;border-radius:33px;border:0;background:var(--gd-gold);color:var(--gd-ink);font-weight:700}.gobtn.go-full b{font-size:22px}
+.gobtn.go-full::before{content:"";position:absolute;inset:-6px;border-radius:39px;border:2.5px solid var(--gd-gold);box-shadow:0 0 46px 10px var(--gd-gold-soft);animation:goglow 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes goglow{0%,100%{opacity:.25}50%{opacity:1}}
+.gobtn:not(.go-full):hover,.gobtn:not(.go-full):focus-visible{background:var(--gd-btn-on)}.gobtn:hover,.gobtn:focus-visible{outline:0;box-shadow:0 0 0 2px var(--gd-gold),0 0 20px var(--gd-gold-soft)}
+@media (prefers-reduced-motion:reduce){.gobtn.go-full::before{animation:none;opacity:.8}}
+.phone .tk.nw{row-gap:5px}.lkmsg .mt{display:block;margin-top:6px;color:var(--ink);font-weight:700;text-decoration:none}.lkmsg .mt u{text-underline-offset:3px}.lkmsg .mt small{font:400 14px var(--font-body);color:var(--dk-sub);display:inline-block}
+.phone .gobtn{gap:9px;padding:0 14px 0 12px}
+.lkmsg{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;padding:10px 14px;border:1.6px dashed var(--gd-quiet);border-radius:12px;font-size:16px;line-height:1.35}.lkmsg svg{flex:none;margin-top:1px}
+/* the card before a launch, and the last one on board */
+#lgo{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:16px;background:rgba(3,5,13,.72)}#lgo[hidden]{display:none}#lgo.dark{background:var(--gd-bg);z-index:40}
+#lgo>div{width:min(460px,100%);box-sizing:border-box;padding:24px 28px;border-radius:18px;background:var(--gd-sheet);border:1px solid var(--dk-edge);box-shadow:0 14px 40px rgba(0,0,0,.6);color:var(--ink);font-size:16px;line-height:1.45}
+#lgo h2{margin:0 0 10px;font:800 1.6rem var(--font-head)}#lgo p{margin:12px 0 0}#lgo p b{font:800 19px var(--font-head)}#lgo .seg7{height:14px}#lgo .row{display:flex;gap:12px;justify-content:flex-end;margin-top:20px}#lgo .row .btn{min-height:48px;min-width:120px;justify-content:center}
 /* the plinths: the ship view's own, lit once their object is found, empty and quieter until then */
 .gp{position:absolute;border:0;background:none;padding:0;cursor:pointer;color:#fff}.gp img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
 .gp .rf{transform:scaleY(-1);opacity:.28;filter:blur(1.5px) brightness(.8);-webkit-mask-image:linear-gradient(transparent 62%,#000);mask-image:linear-gradient(transparent 62%,#000)}
@@ -200,7 +217,7 @@ body.dk{background:var(--gd-bg)}#scene{background:var(--gd-bg)}
 @media (max-width:385px){.phone #top .pill{padding:0 9px;gap:0}.phone #top .pill svg{display:none}.phone #top .pill{flex:1;justify-content:center}}
 /* short laptop windows: the cards keep to their essentials so the scene keeps its height */
 @media (max-height:760px){.wide #lcol .guide,.wide #lcol .nx-why,.wide #needs .grow .cap2{display:none}.wide #needs .chip7{min-height:44px}.wide .pn{padding-top:8px!important}}
-.phone.ready #rk{order:-1}
+
 .chip7 .grow>span:first-child{display:block}.phone #rkback{background:var(--gd-bg)}
 .tall #lcol .nx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;align-items:center}.tall #lcol .nx>*{grid-column:1}.tall #lcol .nx-a{grid-column:2;grid-row:1/5;margin:0;flex-direction:column;gap:0}.tall #lcol.more .nx{display:block}.tall #lcol.more .nx-a{flex-direction:row;margin-top:10px;gap:8px 16px}
 </style></head><body class="dk">
@@ -208,9 +225,10 @@ body.dk{background:var(--gd-bg)}#scene{background:var(--gd-bg)}
 <div id="scene"></div>
 <div id="panels"><section class="pn" id="lcol" aria-label="Next step"></section><section class="pn" id="needs" aria-label="Needs you"></section><div id="pfloor" aria-label="Plinths"></div><section class="pn" id="rk" aria-label="Your rocket"></section></div>
 <div id="rkback" hidden></div><section id="rkp" role="dialog" aria-label="Your rocket" hidden></section>
+<div id="lgo" role="dialog" aria-modal="true" aria-labelledby="lgoT" hidden></div>
 <div class="gview" id="gview" role="dialog" aria-label="Your star chart"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
-<script src="img/ground/ground.js?v=5"></script><script src="img/rocket/v4/v4.js?v=drive"></script><script>window.RB_V4=true</script><script src="rocket-parts.js"></script><script src="rocket-big.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script>/* the ground view is Home before launch only: a launched student goes on to Home on board (home-7.html picks today's or the ship Home) */(function(){try{if(window.LK_STUDENT&&LK_STUDENT.launched){sessionStorage.removeItem("lk-ship-home");location.replace("home-7.html"+location.search+location.hash)}}catch(x){}})()</script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script src="img/ground/ground.js?v=6"></script><script src="img/rocket/v4/v4.js?v=drive"></script><script>window.RB_V4=true</script><script src="rocket-parts.js"></script><script src="rocket-big.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script>/* the ground view is Home before launch only: a launched student goes on to Home on board (home-7.html picks today's or the ship Home) */(function(){try{if(window.LK_STUDENT&&LK_STUDENT.launched){sessionStorage.removeItem("lk-ship-home");location.replace("home-7.html"+location.search+location.hash)}}catch(x){}})()</script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
 <script>
 {
 const {esc,ic}=HK;
@@ -239,6 +257,10 @@ function rocket(x,y,h){const k=h/RH,s=RK(),st=id=>s.r.p.includes(id)?"built":"pl
 function partBox(id){const S=RB_V4_META.stages,n=S.ship.hit[id]?"ship":"booster",o=n==="ship"?SH:BO,r=S[n].hit[id];return [Math.min(...r.map(q=>q[0]))+o[0],Math.min(...r.map(q=>q[1]))+o[1],Math.max(...r.map(q=>q[2]))+o[0],Math.max(...r.map(q=>q[3]))+o[1]]}
 const SWIRL='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 7.5a4.5 4.5 0 0 1 4.5 4.5c0 4-3.2 7-7.500 7-2 0-3.800-.6-5-1.800M12 16.500a4.500 4.500 0 0 1-4.500-4.500c0-4 3.200-7 7.500-7 2 0 3.800.6 5 1.800"/></svg>';
 const seg=n=>`<div class="seg7" aria-hidden="true">${Array.from({length:15},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>`;
+/* the Launch button: locked with the number of parts to go, ready with the fuel on board, or full */
+const LOCK=z=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>`;
+function goBtn(K,iv,s,short){const left=15-s.n,st=left?"locked":s.lit>=15?"full":"part",sub=left?`${left} ${left===1?"part":"parts"} to go`:st==="full"?"Full tanks":s.lit?`${s.lit} ${short?`fuel star${s.lit===1?"":"s"}`:"of 15 fuel stars"}`:"No fuel yet";
+ return `<button class="gobtn go-${st}" data-launch style="left:${K.go[0]}px;top:${K.go[1]}px;transform:translate(-50%,-50%) scale(${iv.toFixed(3)})" aria-label="Launch. ${left?"Locked: ":""}${sub}">${left?LOCK(24):ic("rocket",st==="full"?30:26)}<span><b>Launch</b>${sub}</span></button>`}
 /* one scene, drawn at the size of its own layout and scaled into place */
 function scene(kind,P,sf){/* on a small window the words are drawn a little larger, so they stay readable */const iv=Math.max(1,1/sf);const K=G7[kind],[pw,ph,ol,ot]=K.pic,[cw,ch]=K.css,[rx,by,ppm,sd]=K.rocket,h=150*ppm,rt=by-sd*ppm-h,k=h/RH,rl=rx-RW*k/2,s=RK(),byN=Object.fromEntries(P.map(d=>[d.n,d]));
  let h1=`<img class="bg" src="${GD}${kind}.webp?v=5" style="left:${-ol}px;top:${-ot}px;width:${pw}px;height:${ph}px" alt="">`;
@@ -248,10 +270,10 @@ function scene(kind,P,sf){/* on a small window the words are drawn a little larg
  if(s.next){const b=partBox(s.next.id),pd=3,x0=rl+b[0]*k-pd,x1=rl+b[2]*k+pd,y0=rt+b[1]*k-pd,y1=rt+b[3]*k+pd,cy=Math.round((y0+y1)/2),ex=rx-Math.max(ppm*8,24);
   h1+=`<span class="rk-ring" style="left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px"></span>`;
   if(kind!=="phone")h1+=`<span class="rk-lead" style="left:${ex-9}px;top:${cy}px;width:${x0-ex+9}px"></span><button class="rk-next" data-rk style="right:${cw-ex+10}px;top:${Math.max(4,cy-31*iv)}px;--iv:${iv.toFixed(3)}">Next part<b>${esc(PNAME[s.next.id])}</b>${esc(s.next.task)} ›</button>`}
- else if(kind!=="phone")h1+=`<a class="rk-next" href="rocket.html" style="right:${cw-rx+ppm*17.5+6}px;top:${rt+h*.09}px;--iv:${iv.toFixed(3)}">Every part on board<b>Ready to launch ›</b></a>`;
  const [gx,gy,gw]=K.gal;h1+=`<button class="scope gal7" data-door="galaxy" style="left:${gx-gw*.62}px;top:${gy-gw*.42}px;width:${gw*1.24}px;height:${gw*.84}px" aria-label="The galaxy: open the Map" tabindex="-1"></button>`;
   h1+=`<button class="mapbtn" data-door="galaxy" style="left:${K.btn[0]}px;top:${K.btn[1]}px;transform:translate(-50%,-50%) scale(${iv.toFixed(3)})">${SWIRL}Open Map</button>`;
- h1+=K.plinths.slice().sort((a,b)=>a[2]-b[2]).map(([n,x,y,z])=>byN[n]?plinth(byN[n],x,y,z,sf):"").join("");
+ h1+=goBtn(K,iv,s,kind==="phone");
+  h1+=K.plinths.slice().sort((a,b)=>a[2]-b[2]).map(([n,x,y,z])=>byN[n]?plinth(byN[n],x,y,z,sf):"").join("");
  return h1}
 /* the laptop picture, unless the window is too small to show it nearly full size: then the one drawn for smaller laptops and tablets held sideways */
 const fit7=(kd,WW,pt)=>Math.min(WW/G7[kd].css[0],(pt-4)/(G7[kd].edge+24)),kind7=(WW,pt)=>fit7("laptop",WW,pt)<.93?"tablet-sideways":"laptop";
@@ -268,7 +290,7 @@ function layout(){const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05&
   sc.style.height=H+"px";sc.innerHTML=((K.pic[0]*s<WW||oy>K.pic[3]*s)?`<div class="far" style="background-image:url(${GD}${kd}.webp?v=5)"></div>`:"")+put(kd,s,ox,oy)+`<div class="foot"></div>`}
  else if(mode==="tall"){const s=W/820;sc.style.height=900*s+"px";sc.innerHTML=put("tablet-upright",s,0,0)+`<div class="foot"></div>`}
  else{const s=W/390,k=s,r=RK(),fh=492*k;
-  sc.style.height=470*s+"px";sc.innerHTML=put("phone",s,0,0)+`<div class="cnt7" style="left:${196*s}px;top:${228*s-(s<.95?12:0)}px;width:${180*s}px"><b>${r.n}</b> of 15 parts${seg(r.n)}<b>${r.lit}</b> of 15 fuel stars${seg(r.lit)}</div><div class="foot"></div>`;
+  sc.style.height=470*s+"px";sc.innerHTML=put("phone",s,0,0)+`<div class="cnt7" style="left:${196*s}px;top:${219*s-(s<.95?5:0)}px;width:${180*s}px"><b>${r.n}</b> of 15 parts${seg(r.n)}<b>${r.lit}</b> of 15 fuel stars${seg(r.lit)}</div><div class="foot"></div>`;
   pf.innerHTML=[1,2,3,4,0,5,6,7,8].map((i,j)=>plinth(P[i],(68+127*(j%3))*k,(150+158*(j/3|0))*k,.86*k)).join('');pf.style.height=fh+"px"}
  if(!document.getElementById("rkp").hidden)side()}
 /* ---- the 15 tasks ---- */
@@ -276,8 +298,24 @@ const TICK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="
 function side(){let e=document.getElementById("rkside");if(!document.body.classList.contains("phone")){if(e)e.remove();return}if(!e){e=document.createElement("div");e.id="rkside";document.body.appendChild(e)}const h=Math.min(innerHeight-40,560);e.innerHTML=rocket(46,(innerHeight-h)/2,h)}
 function openRocket(v){const p=document.getElementById("rkp"),b=document.getElementById("rkback");p.hidden=b.hidden=!v;document.body.classList.toggle("rk-open",v);if(!v){const e=document.getElementById("rkside");if(e)e.remove();return}
  const s=RK(),row=k=>{const ok=s.has(k),nw=s.next===k;return `<a class="tk ${ok?"ok":""} ${nw?"nw":""}" href="#" data-task7="${k.id}" title="${esc(k.d)}"><span class="m">${ok?TICK:""}</span><span class="t">${esc(k.task)}</span><span class="p">${esc(PNAME[k.id])}${nw?`<span class="go">Go</span>`:""}</span>${ok?`<span style="position:absolute;clip-path:inset(50%)">, built</span>`:""}</a>`};
- p.innerHTML=`<header><h2>Your rocket</h2><p><b>${s.n}</b> of 15 parts</p><button class="btn quiet" data-rkclose>Done</button></header>${[...new Set(PARTS.map(k=>k.group))].map(g=>`<h3 class="kick">${esc(g)}</h3>${PARTS.filter(k=>k.group===g).map(row).join("")}`).join("")}<footer><a class="btn quiet" href="rocket.html">${ic("rocket",18)}${s.n===15?"Go to the launch":"See it full size"}</a></footer>`;
+ p.innerHTML=`<header><h2>Your rocket</h2><p><b>${s.n}</b> of 15 parts</p><button class="btn quiet" data-rkclose>Done</button></header>${[...new Set(PARTS.map(k=>k.group))].map(g=>`<h3 class="kick">${esc(g)}</h3>${PARTS.filter(k=>k.group===g).map(row).join("")}`).join("")}<footer><a class="btn quiet" href="rocket.html">${ic("rocket",18)}See it full size</a></footer>`;
  p.scrollTop=0;side();const d=p.querySelector("[data-rkclose]");d.focus({preventScroll:true})}
+/* Launch. Locked: what is missing, with the next part lit. Ready: a word about the fuel first, unless the tanks are full */
+function pressLaunch(){const s=RK();
+ if(s.next){openRocket(true);const p=document.getElementById("rkp"),miss=PARTS.filter(k=>!s.has(k)),m=document.createElement("p");m.className="lkmsg";m.setAttribute("role","status");
+  m.innerHTML=`${LOCK(22)}<span>${miss.length<4?`Before you can launch:${miss.map(k=>`<a class="mt" href="#" data-task7="${k.id}"><u>${esc(k.task)}</u>&ensp;<small>${esc(PNAME[k.id])}</small></a>`).join("")}`:`<b>${miss.length} parts</b> to build before you can launch. Next: <b>${esc(PNAME[s.next.id])}</b>`}</span>`;
+  p.querySelector("header").after(m);const n=p.querySelector(".tk.nw");if(n){const d=n.getBoundingClientRect().bottom-p.getBoundingClientRect().bottom+70;if(d>0)p.scrollTop=d;n.focus({preventScroll:true})}return}
+ if(s.lit>=15){lift();return}
+ if(!s.lit){ask("No fuel yet",`<p>Light a star to add fuel. The first 10 stars fill the booster, the next 5 the ship.</p>`,`<button class="btn main" data-lgo="no">Done</button>`);return}
+ ask(`Launch with ${s.lit} fuel star${s.lit===1?"":"s"}?`,`${seg(s.lit)}<p>${s.lit<12?"You won't reach orbit yet.":"You'll reach orbit, but you won't escape Earth yet."}</p>`,`<button class="btn quiet" data-lgo="no">Not yet</button><button class="btn main" data-lgo="go">Launch</button>`)}
+function ask(t,h,b,dark){const g=document.getElementById("lgo");g.className=dark?"dark":"";g.innerHTML=`<div><h2 id="lgoT">${t}</h2>${h}<div class="row">${b}</div></div>`;g.hidden=false;const f=g.querySelector(".row .btn:last-child");f.focus()}
+function unask(){document.getElementById("lgo").hidden=true;const b=document.querySelector(".gobtn");if(b)b.focus()}
+/* the flight itself (flight.js, loaded when it is first needed). Short of escape it ends on its own card and the fuel goes back, so Home stays as it was;
+   an escape goes on to the Pale Blue Dot, then on board. The lift-off film will start here, from this very scene */
+let FL=null;const flight=()=>FL||(FL=new Promise((ok,no)=>{if(window.LK_FLIGHT){ok();return}const e=document.createElement("script");e.src="flight.js";e.onload=ok;e.onerror=()=>{FL=null;e.remove();no()};document.head.append(e)}));
+function lift(){document.getElementById("lgo").hidden=true;openRocket(false);flight().then(()=>LK_FLIGHT.run({stars:RK().lit,onDone:k=>{if(k!=="escape"){const b=document.querySelector(".gobtn");if(b)b.focus();return}
+  {const g=document.getElementById("lgo");g.className="dark";g.innerHTML="";g.hidden=false}const end=()=>ask("You're on board",`<p>The ship is clear of Earth. The blast shutters are still closed.</p>`,`<button class="btn main" data-lgo="aboard">Done</button>`,true);
+  if(window.LK_MOMENTS){LK_MOMENTS.see("launch");LK_MOMENTS.card("launch",{onDone:end})}else end()}}),()=>{location.href="rocket.html"})}
 function goTask(id){const k=PARTS.find(k=>k.id===id);if(!k)return;openRocket(false);if(k.key==="profile"){LKP.open();return}location.href=DASH+k.go}
 function render(){if(!HK.story){location.replace(LS.offURL());return}
  const ABOUT=DASH.replace(/^([^?]*)(\?|$)/,(m,a,q)=>a+"?story=on"+(q?"&":""))+"#about",r=RK(),top=document.getElementById("top");
@@ -292,7 +330,7 @@ function render(){if(!HK.story){location.replace(LS.offURL());return}
  const om=lc.querySelector("[data-ormore]");if(om)om.onclick=()=>{const o=lc.classList.toggle("more");om.setAttribute("aria-expanded",o);layout()};
  const nd=document.getElementById("needs");nd.hidden=!needs.length;
  nd.innerHTML=`<h3 class="kick">Needs you</h3>`+needs.map(x=>`<a class="chip7" href="#" data-hk="need" data-or="${x.or}"${x.go?` data-task="${HK.esc(JSON.stringify(x.go))}"`:""}><span style="color:${x.col}">${ic(x.ic,20)}</span><span class="grow"><span>${esc(x.t)}</span><span class="cap2">${esc(x.d)}</span></span><span class="cap2" style="color:var(--ink)">${esc(x.btn)}</span>${ic("go",16)}</a>`).join("");
- document.getElementById("rk").innerHTML=`<h3 class="kick">Your rocket</h3><div class="pr7"><span>Parts built</span>${seg(r.n)}<span><b>${r.n}</b> <small>of 15</small></span><span>Fuel stars</span>${seg(r.lit)}<span><b>${r.lit}</b> <small>of 15</small></span></div>${r.next?`<button class="np7" data-rk><span>Next part</span><b>${esc(PNAME[r.next.id])} ›</b></button>`:`<a class="np7" href="rocket.html"><span>All built</span><b>Go to the launch ›</b></a>`}`;
+ document.getElementById("rk").innerHTML=`<h3 class="kick">Your rocket</h3><div class="pr7"><span>Parts built</span>${seg(r.n)}<span><b>${r.n}</b> <small>of 15</small></span><span>Fuel stars</span>${seg(r.lit)}<span><b>${r.lit}</b> <small>of 15</small></span></div>${r.next?`<button class="np7" data-rk><span>Next part</span><b>${esc(PNAME[r.next.id])} ›</b></button>`:`<a class="np7" href="rocket.html"><span>All built</span><b>See it full size ›</b></a>`}`;
  layout()}
 const BOOKS=[["hitchhikers-guide","The Hitchhiker's Guide to the Galaxy"],["all-systems-red","All Systems Red"],["the-martian","The Martian"],["we-are-legion","We Are Legion (We Are Bob)"],["enders-game","Ender's Game"],["hpmor","Harry Potter and the Methods of Rationality"],["foundation","Prelude to Foundation"],["northern-lights","Northern Lights"]];
 function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Build the story, rewards and artefacts"): an artefact with a topic's
@@ -330,7 +368,10 @@ function show(v){const was=VIEW,g=document.getElementById("gview"),c=document.ge
  g.classList.add("chart");g.classList.toggle("open",v==="galaxy");c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(!VIEW)g.innerHTML=""},600)}
 window.show=show;
 document.addEventListener("click",e=>{const q=s=>e.target.closest(s);
- if(q("[data-rk]")){openRocket(true);return}
+ if(q("[data-launch]")){pressLaunch();return}
+  const lg=q("[data-lgo]");if(lg){const k=lg.dataset.lgo;if(k==="go")lift();else if(k==="aboard"){LS.setLaunched();location.href="home-7.html"}else unask();return}
+  if(e.target.id==="lgo"&&!e.target.classList.contains("dark")){unask();return}
+  if(q("[data-rk]")){openRocket(true);return}
  if(q("[data-rkclose]")||e.target.id==="rkback"){openRocket(false);return}
  const tk=q("[data-task7]");if(tk){e.preventDefault();goTask(tk.dataset.task7);return}
  const d=q("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;
@@ -343,6 +384,9 @@ document.addEventListener("click",e=>{const q=s=>e.target.closest(s);
 window.LK_GAL_ALL=true;/* the button says "Whole galaxy" while an arm is open, at every size */
 /* the chart steps back from an opened arm to the whole galaxy first, then out to Home (as home-7.html) */
 const inBack=()=>{try{const f=document.querySelector("#gview iframe");return!GDIRECT&&!!(f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())}catch(x){return false}};
+document.addEventListener("keydown",e=>{const g=document.getElementById("lgo");if(g.hidden||document.querySelector(".qk-ov,.pbd-ov,.fl-ov"))return;
+ if(e.key==="Escape"){e.stopImmediatePropagation();if(!g.classList.contains("dark"))unask()}
+ else if(e.key==="Tab"){const f=[...g.querySelectorAll(".btn")];if(!f.length)return;e.preventDefault();f[(f.indexOf(document.activeElement)+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
 document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".qk-ov,.pbd-ov"))return;if(!document.getElementById("rkp").hidden)openRocket(false);else if(VIEW){if(VIEW==="galaxy"&&inBack())return;show(null)}});
 if(location.hash==="#collection")show("shelf");else if(location.hash==="#galaxy")history.replaceState(null,"",location.pathname+location.search);else if(window.LK_MOMENTS&&window.LK_STUDENT&&LK_STUDENT.student){const nx=LK_MOMENTS.next();if(nx)location.replace(nx.play)}      /* a big moment just reached plays now, as on home-7.html */
 HK.openTopic=t=>{location.href=DASH+"#map/"+t};HK.on(render);addEventListener("resize",render);
