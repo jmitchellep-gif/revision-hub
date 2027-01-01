@@ -141,6 +141,7 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
  --qc-inner:#060914; --qc-pill:rgba(0,0,0,.66); --qc-shadow:rgba(0,0,0,.6); --qc-rim:rgba(255,255,255,.08);
  /* wrapped cards (wrapped.js, 1 Jan 2027): the gold foil wrapper a new card arrives in */
  --o2-edge:#9c7336;
+ --wr-shade:rgba(3,5,16,.6);
  --wr-back-0:#1b2a66; --wr-back-1:#0b1233; --wr-back-2:#070b22;
  --wr-gold-0:#7a5212; --wr-gold-1:#c8932b; --wr-gold-2:#ffe08a; --wr-gold-3:#f4c04e; --wr-ink:#4a3008; --wr-edge:rgba(255,240,190,.55); --wr-shadow:rgba(0,0,0,.55); --wr-pill:#0b0f24;
  --qc-pic-fade:linear-gradient(180deg,rgba(6,9,20,0) 72%,#060914 100%);
