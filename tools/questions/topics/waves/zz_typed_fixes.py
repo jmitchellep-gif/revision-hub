@@ -20,3 +20,9 @@ tfix("S74-27", accept=["maximum displacement", "the maximum displacement", "its 
 # Gemini check 1 Jan: the lone word "same" scored "same amplitude", "same wavelength" and so on
 tfix("S27-48", drop_if=[["same"]], accept=["same", "the same", "they are the same", "both the same", "they are both the same"],
      wrong=["same amplitude", "same wavelength", "same frequency", "same speed", "the same frequency"])
+# Outside Claude check of 18 files, 1 Jan 2027: right answers that were refused, wrong ones that scored.
+tfix("S26-31", accept=["stay away from the sun", "keep away from the sun", "stay out of the sun"])
+tfix("S28-22", accept=["gradient, rise over run", "the gradient, rise over run"])
+tfix("S27-48", reject=["back and forth", "backwards and forwards"], add_rw=["normal"],
+     why={"back and forth": "Particles in a transverse wave also move back and forth. Say how that compares with the direction of travel: parallel to it."})
+tfix("S29-17", reject=["it travels along the normal to the boundary", "along the normal", "it travels along the normal"])

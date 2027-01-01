@@ -882,7 +882,7 @@ spot("S20-61", "P2.4", 2, "A 1.5 kW heater works on the 230 V mains. Fuses of 3 
      ["P = I × V", "1.5 = I × 230", "I = 1.5 ÷ 230", "I = 0.0065 A", "So a 3 A fuse is the right choice."], 1,
      [o("1500 = I × 230", True), o("150 = I × 230", why="1 kW is 1000 W, so 1.5 kW is 1500 W, not 150 W."),
       o("1500 = I × 0.23", why="1500 W is right, but the 230 V is already in volts, the unit P = I × V needs. Leave it as 230."),
-      o("1.5 = I × 0.23", why="Only the power needs changing, from kW to W: 1.5 kW = 1500 W. The 230 V is already in volts.")],
+      o("150 = I × 0.23", why="Two slips: 1.5 kW is 1500 W, not 150 W, and the 230 V is already in volts, so leave it as 230.")],
      "Change kW to W first.\nP = 1.5 × 1000\nP = 1500 W\nP = I × V\n1500 = I × 230\nI = 1500 ÷ 230\nI = 6.5 A\nThe fuse should be 13 A.",
      ["power", "kilowatt", "fuse"], carried=[2, 3, 4], practice=True, not_with=["S20-10"])
 spot("S20-62", "P2.5", 2, "A television takes 0.5 A from the 230 V mains for 2 hours. A student works out the energy transferred.",

@@ -28,3 +28,12 @@ tfix("S82-03", accept=["it has been cooling", "it is falling", "decreasing", "it
 tfix("S82-20", accept=["moving away from each other, not just from us", "moving away from each other not just from us"])
 tfix("S82-36", accept=["not as dense", "it is not as dense", "it has been decreasing", "decreasing"], add_if=[["decreasing"]])
 tfix("S82-84", accept=["background radiation"])
+# Outside Claude check of 18 files, 1 Jan 2027: right answers that were refused, wrong ones that scored.
+tfix("S81-03", accept=["the wavelength decreases and the frequency increases", "it decreases and the frequency increases"],
+     reject=["lower frequency", "the frequency decreases", "frequency decreases"])
+tfix("S61-23", reject=["it has a bigger mass and a smaller radius", "smaller radius", "it has a smaller radius"])
+tfix("S64-12", reject=["core temperature", "the core temperature", "temperature of the core"], add_rw=["core"])
+tfix("S64-20", reject=["the surface is not cool", "it is not cool", "not cool"])
+tfix("S80-02", reject=["1 parsec", "100 parsecs", "one parsec", "a parsec"])
+tfix("S81-27", reject=["galaxy y is moving faster", "y is moving faster", "galaxy y moves faster"])
+tfix("S82-31", reject=["the galaxies were much smaller", "the galaxies were smaller", "galaxies were smaller"])

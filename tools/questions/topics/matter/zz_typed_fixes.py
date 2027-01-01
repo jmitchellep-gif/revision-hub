@@ -26,3 +26,9 @@ tfix("S41-29", accept=["it moves in a straight line", "it travels in a straight 
 # S40-14: "free fall" alone doesn't name the quantity; "acceleration of free fall" still scores.
 tfix("S40-14", drop_if=[["free", "fall"]], add_if=[["acceleration", "free", "fall"]], reject=["free fall", "freefall"],
      why={"free fall": "Free fall is a kind of motion, not the quantity. Write gravitational field strength."})
+# Outside Claude check of 18 files, 1 Jan 2027: right answers that were refused, wrong ones that scored.
+tfix("S43-02", accept=["the molecules lose kinetic energy", "the molecules have less kinetic energy", "their kinetic energy decreases"])
+tfix("S76-15", accept=["it increases their potential energy, not their kinetic energy", "it increases their potential energy",
+                       "it separates them so the temperature stays the same"])
+tfix("S42-05", reject=["almost zero", "more than zero", "nearly zero", "close to zero"])
+tfix("S76-25", reject=["it is turning from a liquid to a solid", "turning from a liquid to a solid", "liquid to solid", "changing from liquid to solid"])

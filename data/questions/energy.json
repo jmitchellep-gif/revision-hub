@@ -5447,7 +5447,11 @@
     "particles have no energy to move",
     "the particles have no energy to vibrate",
     "particles dont have energy",
-    "the particles dont have any energy"
+    "the particles dont have any energy",
+    "there is no contact between the particles",
+    "there is no energy in the particles",
+    "no contact between the particles",
+    "no energy in the particles"
    ],
    "tests": {
     "right": [
@@ -5481,7 +5485,11 @@
      "particles have no energy to move",
      "the particles have no energy to vibrate",
      "particles dont have energy",
-     "the particles dont have any energy"
+     "the particles dont have any energy",
+     "there is no contact between the particles",
+     "there is no energy in the particles",
+     "no contact between the particles",
+     "no energy in the particles"
     ]
    },
    "feedback": "Conduction passes energy from particle to particle, and convection needs a fluid whose particles can move. A vacuum has no particles, so neither can happen: only radiation crosses it.",
@@ -6646,7 +6654,9 @@
     "it decreases because the volume increases",
     "it decreases as the volume increases",
     "it decreases because the air expands",
-    "it decreases as the air expands"
+    "it decreases as the air expands",
+    "the density decreases because the volume increases",
+    "density decreases as the volume increases"
    ],
    "reject": [
     "increases",
@@ -6703,7 +6713,9 @@
      "less dense because the particles are further apart",
      "it decreases because the volume increases",
      "it decreases as the volume increases",
-     "it decreases because the air expands"
+     "it decreases because the air expands",
+     "the density decreases because the volume increases",
+     "density decreases as the volume increases"
     ],
     "wrong": [
      "increases",
@@ -18414,7 +18426,9 @@
     "joules of energy per second",
     "joules of energy transferred per second",
     "the total energy transferred per second",
-    "total energy transferred per second"
+    "total energy transferred per second",
+    "total work done divided by time taken",
+    "energy transferred divided by time taken"
    ],
    "reject": [
     "energy transferred in a given time",
@@ -18433,7 +18447,11 @@
     "energy transferred over time",
     "joules per second",
     "energy transferred in one second",
-    "energy transferred in 1 second"
+    "energy transferred in 1 second",
+    "time divided by energy transferred",
+    "time taken divided by work done",
+    "time divided by work done",
+    "time taken divided by energy transferred"
    ],
    "tests": {
     "right": [
@@ -18460,7 +18478,9 @@
      "joules transferred per second",
      "joules of energy per second",
      "the total energy transferred per second",
-     "total energy transferred per second"
+     "total energy transferred per second",
+     "total work done divided by time taken",
+     "work done divided by time taken"
     ],
     "wrong": [
      "energy transferred in a given time",
@@ -18482,7 +18502,11 @@
      "force times distance",
      "rate of energy",
      "rate of work",
-     "rate of change of energy"
+     "rate of change of energy",
+     "time divided by energy transferred",
+     "time taken divided by work done",
+     "time divided by work done",
+     "time taken divided by energy transferred"
     ]
    },
    "feedback": "Power is the rate of energy transfer (or the rate of doing work): the energy transferred per second.",
@@ -23772,7 +23796,9 @@
     "it does not last forever",
     "it will not run out quickly",
     "it wont run out quickly",
-    "it doesnt run out quickly"
+    "it doesnt run out quickly",
+    "once used it cannot be replaced",
+    "once used it cant be replaced"
    ],
    "tests": {
     "right": [
@@ -23846,7 +23872,9 @@
      "it will not run out quickly",
      "it wont run out quickly",
      "it does not run out quickly",
-     "it doesnt run out quickly"
+     "it doesnt run out quickly",
+     "once used it cannot be replaced",
+     "once used it cant be replaced"
     ]
    },
    "feedback": "Renewable means the resource is replaced naturally, as fast as we use it, so it won't run out. It doesn't mean always available: the wind doesn't always blow, and the Sun sets at night.",

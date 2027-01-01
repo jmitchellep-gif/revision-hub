@@ -613,7 +613,7 @@ misc("S76-83", "P5.10", 2, "1 g of steam takes up far more space than 1 g of liq
       o("The particles stay the same size: in steam, they are much lighter.",
         why="The particles' mass doesn't change when water boils. Steam takes up more space because its particles are much further apart."),
       o("The particles stay the same size: in steam, they move more slowly, so they drift apart.",
-        why="Steam particles move faster, not slower. Steam takes up more space because its particles are much further apart."),
+        why="Steam particles don't move more slowly: at the same temperature their average speed is the same. Steam takes up more space because its particles are much further apart."),
       o("The particles stay the same size: in steam, each one splits up into several smaller ones.",
         why="Water particles don't split when water boils. Steam takes up more space because its particles are much further apart.")],
      "Particles don't change size when a substance changes state. In liquid water they are close together; in steam they are far apart, moving quickly in all directions. So the same mass of steam takes up far more space.",

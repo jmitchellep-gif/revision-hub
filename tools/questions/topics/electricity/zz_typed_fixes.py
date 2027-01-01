@@ -33,3 +33,7 @@ tfix("S70-29", drop_rw=["silk", "cloth", "positive"],
      reject=["the silk lost electrons", "silk lost electrons", "the cloth lost electrons", "the silk cloth lost electrons", "lost positive charge", "it lost positive charge",
              "the rod lost positive charge", "it lost positive electrons"],
      wrong=["the silk lost electrons", "lost positive charge", "it gained electrons from the silk", "gained positive charge"])
+# Outside Claude check of 18 files, 1 Jan 2027: right answers that were refused, wrong ones that scored.
+tfix("S16-18", accept=["it stays the same with increasing voltage", "it stays the same as the voltage increases", "it will not change", "it will not change as the voltage changes"],
+     reject=["it increases by the same each time", "it increases by the same amount each time"])
+tfix("S17-14", accept=["increases", "it increases", "its resistance increases", "the resistance increases"])

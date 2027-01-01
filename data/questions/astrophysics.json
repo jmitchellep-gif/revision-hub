@@ -5721,7 +5721,8 @@
     "it is denser",
     "it has a larger mass and a smaller radius",
     "larger mass and smaller radius",
-    "more mass and a smaller radius"
+    "more mass and a smaller radius",
+    "it has a bigger mass and a smaller radius"
    ],
    "tests": {
     "right": [
@@ -5772,7 +5773,8 @@
      "it orbits further from Jupiter so g is smaller",
      "it has a larger mass and a smaller radius",
      "larger mass and smaller radius",
-     "more mass and a smaller radius"
+     "more mass and a smaller radius",
+     "it has a bigger mass and a smaller radius"
     ]
    },
    "feedback": "g at a surface depends on the body's own mass and on how far the surface is from its centre. {X} has more mass, but a much larger radius (it is less dense), so its surface is further from its centre and g there is smaller.",
@@ -17782,7 +17784,10 @@
     "amount of light",
     "its size",
     "its mass",
-    "volume"
+    "volume",
+    "core temperature",
+    "the core temperature",
+    "temperature of the core"
    ],
    "tests": {
     "right": [
@@ -17815,7 +17820,10 @@
      "not temperature",
      "density",
      "temperature and brightness",
-     "temperature and age"
+     "temperature and age",
+     "core temperature",
+     "the core temperature",
+     "temperature of the core"
     ]
    },
    "feedback": "Colour is related to surface temperature. The hotter the surface, the further the colour is from red towards blue.",
@@ -17869,7 +17877,8 @@
     "brightness",
     "luminosity",
     "age",
-    "composition"
+    "composition",
+    "core"
    ],
    "use": [
     "check",
@@ -18596,7 +18605,8 @@
     "not cool at all",
     "not cold",
     "it is not cool",
-    "it is not cool at all"
+    "it is not cool at all",
+    "the surface is not cool"
    ],
    "tests": {
     "right": [
@@ -18652,7 +18662,8 @@
      "not cool at all",
      "not cold",
      "it is not cool",
-     "it is not cool at all"
+     "it is not cool at all",
+     "the surface is not cool"
     ]
    },
    "feedback": "Red is the colour of the coolest stars, so a red star has a cool surface compared with other stars. Blue stars are the hottest.",
@@ -23005,7 +23016,11 @@
     "infinite",
     "huge",
     "closer",
-    "further"
+    "further",
+    "1 parsec",
+    "100 parsecs",
+    "one parsec",
+    "a parsec"
    ],
    "tests": {
     "right": [
@@ -23041,7 +23056,11 @@
      "average",
      "huge",
      "not standard",
-     "light year"
+     "light year",
+     "1 parsec",
+     "100 parsecs",
+     "one parsec",
+     "a parsec"
     ]
    },
    "feedback": "Absolute magnitude imagines every star at the same standard distance. Then differences in brightness come only from the light the stars give out.",
@@ -25942,7 +25961,8 @@
     "it goes down",
     "lower",
     "it gets lower",
-    "it is lower"
+    "it is lower",
+    "the wavelength decreases and the frequency increases"
    ],
    "reject": [
     "longer",
@@ -25958,7 +25978,10 @@
     "nothing",
     "it increases",
     "larger",
-    "redshift"
+    "redshift",
+    "lower frequency",
+    "the frequency decreases",
+    "frequency decreases"
    ],
    "tests": {
     "right": [
@@ -25983,7 +26006,8 @@
      "it goes down",
      "lower",
      "it gets lower",
-     "it is lower"
+     "it is lower",
+     "the wavelength decreases and the frequency increases"
     ],
     "wrong": [
      "longer",
@@ -25998,7 +26022,10 @@
      "not shorter",
      "longer, red shift",
      "it doesnt get shorter",
-     "it does not get shorter"
+     "it does not get shorter",
+     "lower frequency",
+     "the frequency decreases",
+     "frequency decreases"
     ]
    },
    "feedback": "A source moving towards us squashes its waves together, so we detect a shorter wavelength (and a higher frequency). For light this is blue-shift.",
@@ -28807,7 +28834,10 @@
     "hotter",
     "moving away slower",
     "it is further",
-    "red"
+    "red",
+    "galaxy y is moving faster",
+    "y is moving faster",
+    "galaxy y moves faster"
    ],
    "tests": {
     "right": [
@@ -28842,7 +28872,10 @@
      "moving away slower",
      "moving towards us faster",
      "it is getting closer faster",
-     "it is approaching faster"
+     "it is approaching faster",
+     "galaxy y is moving faster",
+     "y is moving faster",
+     "galaxy y moves faster"
     ]
    },
    "feedback": "A larger red-shift means a galaxy is moving away faster. More distant galaxies show larger red-shifts, so they are moving away from us faster.",
@@ -32084,7 +32117,8 @@
     "more",
     "the galaxies were smaller",
     "galaxies were smaller",
-    "the galaxies themselves were smaller"
+    "the galaxies themselves were smaller",
+    "the galaxies were much smaller"
    ],
    "tests": {
     "right": [
@@ -32117,7 +32151,8 @@
      "more",
      "the galaxies were smaller",
      "galaxies were smaller",
-     "the galaxies themselves were smaller"
+     "the galaxies themselves were smaller",
+     "the galaxies were much smaller"
     ]
    },
    "feedback": "Galaxies are moving apart now, so the distances between them are growing. Run time backwards and the distances shrink: long ago galaxies were much closer together, and before that everything was at a single point.",

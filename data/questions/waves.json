@@ -19137,7 +19137,9 @@
     "no long periods in the sun",
     "dont go out without sunscreen",
     "do not go out without sunscreen",
-    "never go out without sunscreen"
+    "never go out without sunscreen",
+    "stay away from the sun",
+    "keep away from the sun"
    ],
    "reject": [
     "sunbed",
@@ -19206,7 +19208,9 @@
      "avoid sunbathing",
      "dont go out without sunscreen",
      "do not go out without sunscreen",
-     "never go out without sunscreen"
+     "never go out without sunscreen",
+     "stay away from the sun",
+     "keep away from the sun"
     ],
     "wrong": [
      "use a sunbed",
@@ -22551,7 +22555,9 @@
     "antiparallel",
     "anti parallel",
     "opposite direction",
-    "opposite directions"
+    "opposite directions",
+    "back and forth",
+    "backwards and forwards"
    ],
    "tests": {
     "right": [
@@ -22613,7 +22619,9 @@
      "same wavelength",
      "same frequency",
      "same speed",
-     "the same frequency"
+     "the same frequency",
+     "back and forth",
+     "backwards and forwards"
     ]
    },
    "feedback": "In a longitudinal wave such as sound, the particles vibrate parallel to the direction the wave travels (back and forth along it). In a transverse wave they vibrate at right angles to it.",
@@ -22633,7 +22641,8 @@
     "antiparallel": "Antiparallel means pointing in opposite directions. The particles vibrate back and forth along the direction of travel: parallel to it.",
     "anti parallel": "Antiparallel means pointing in opposite directions. The particles vibrate back and forth along the direction of travel: parallel to it.",
     "opposite direction": "The particles move both ways, back and forth along the direction of travel. Say parallel.",
-    "opposite directions": "The particles move both ways, back and forth along the direction of travel. Say parallel."
+    "opposite directions": "The particles move both ways, back and forth along the direction of travel. Say parallel.",
+    "back and forth": "Particles in a transverse wave also move back and forth. Say how that compares with the direction of travel: parallel to it."
    },
    "not_with": [
     "S22-02",
@@ -22737,7 +22746,8 @@
     "speed",
     "zig",
     "zag",
-    "zigzag"
+    "zigzag",
+    "normal"
    ],
    "use": [
     "check",
@@ -25198,7 +25208,9 @@
     "change in sin i over change in sin r",
     "change in sin i divided by change in sin r",
     "gradient, change in y over change in x",
-    "the gradient, change in y over change in x"
+    "the gradient, change in y over change in x",
+    "gradient, rise over run",
+    "the gradient, rise over run"
    ],
    "reject": [
     "y intercept",
@@ -25237,7 +25249,9 @@
      "change in y over change in x",
      "rise ÷ run",
      "gradient, change in y over change in x",
-     "the gradient, change in y over change in x"
+     "the gradient, change in y over change in x",
+     "gradient, rise over run",
+     "the gradient, rise over run"
     ],
     "wrong": [
      "intercept",
@@ -27075,7 +27089,9 @@
     "along the normal to the surface",
     "along the normal to the boundary",
     "along the normal of the surface",
-    "it goes along the normal to the surface"
+    "it goes along the normal to the surface",
+    "it travels along the normal to the boundary",
+    "it travels along the normal"
    ],
    "tests": {
     "right": [
@@ -27127,7 +27143,9 @@
      "along the normal to the surface",
      "along the normal to the boundary",
      "along the normal of the surface",
-     "it goes along the normal to the surface"
+     "it goes along the normal to the surface",
+     "it travels along the normal to the boundary",
+     "it travels along the normal"
     ]
    },
    "feedback": "At the critical angle the angle of refraction is 90°, so the refracted ray travels along the boundary between the glass and the air.",

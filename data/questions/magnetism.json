@@ -3182,7 +3182,9 @@
     "a greater number of field lines",
     "more lines",
     "the field lines are denser",
-    "the lines are closer together"
+    "the lines are closer together",
+    "the lines are more dense",
+    "there is a greater number of field lines"
    ],
    "tests": {
     "right": [
@@ -3226,7 +3228,9 @@
      "a greater number of field lines",
      "more lines",
      "the field lines are denser",
-     "the lines are closer together"
+     "the lines are closer together",
+     "the lines are more dense",
+     "there is a greater number of field lines"
     ]
    },
    "feedback": "The closer together the field lines are, the stronger the magnetic field. Where they spread apart, the field is weaker.",
@@ -3248,7 +3252,8 @@
     "the same": "Closer lines show a stronger field.",
     "it is the same": "Closer lines show a stronger field.",
     "it changes direction": "Line spacing shows strength, not direction. Closer lines show a stronger field.",
-    "the lines are denser": "That describes the lines. Say what it shows about the field: it is stronger there."
+    "the lines are denser": "That describes the lines. Say what it shows about the field: it is stronger there.",
+    "the lines are more dense": "That describes the diagram. Say what it shows about the field: it is stronger there."
    },
    "not_with": [
     "S46-04",
@@ -11423,7 +11428,10 @@
     "reverse the current",
     "longer wire",
     "make the coil bigger",
-    "bigger coil"
+    "bigger coil",
+    "change the number of turns",
+    "change the current",
+    "change the turns"
    ],
    "tests": {
     "right": [
@@ -11473,7 +11481,10 @@
      "fewer windings",
      "reduce the potential difference",
      "reducing the number of turns",
-     "halve the number of turns"
+     "halve the number of turns",
+     "change the number of turns",
+     "change the current",
+     "change the turns"
     ]
    },
    "feedback": "The force on the coil is bigger with a bigger current (from a bigger voltage) or more turns on the coil, as each turn has its own force. A stronger magnet would also work, but the magnet here must stay the same.",
@@ -13091,7 +13102,9 @@
     "increase the speed of the magnet",
     "push the magnet in more quickly",
     "increase the strength of the magnet",
-    "push it in faster to get a bigger current"
+    "push it in faster to get a bigger current",
+    "increase the velocity of the magnet",
+    "increase the magnet's velocity"
    ],
    "reject": [
     "bigger magnet",
@@ -13129,7 +13142,9 @@
      "add more turns to the coil",
      "use a magnet that is stronger",
      "increase the strength of the magnet",
-     "push it in faster to get a bigger current"
+     "push it in faster to get a bigger current",
+     "increase the velocity of the magnet",
+     "increase the magnet's velocity"
     ],
     "wrong": [
      "bigger magnet",
@@ -15065,7 +15080,11 @@
     "0 millivolts",
     "it reads zero",
     "reads zero",
-    "it reads 0"
+    "it reads 0",
+    "it falls to zero",
+    "it drops to zero",
+    "it goes to zero",
+    "it returns to zero"
    ],
    "reject": [
     "the same",
@@ -15087,7 +15106,11 @@
      "0 millivolts",
      "it reads zero",
      "reads zero",
-     "it reads 0"
+     "it reads 0",
+     "it falls to zero",
+     "it drops to zero",
+     "it goes to zero",
+     "it returns to zero"
     ],
     "wrong": [
      "the same",
@@ -17597,7 +17620,11 @@
     "pedal fast",
     "cycle fast",
     "ride faster so there is more current",
-    "pedal faster so there is more current"
+    "pedal faster so there is more current",
+    "increase velocity",
+    "increase the velocity",
+    "increase his velocity",
+    "increase her velocity"
    ],
    "reject": [
     "pedal harder",
@@ -17639,7 +17666,11 @@
      "pedal fast",
      "cycle fast",
      "ride faster so there is more current",
-     "pedal faster so there is more current"
+     "pedal faster so there is more current",
+     "increase velocity",
+     "increase the velocity",
+     "increase his velocity",
+     "increase her velocity"
     ],
     "wrong": [
      "pedal harder",
@@ -22316,7 +22347,10 @@
     "so appliances use lower power",
     "appliances use less power",
     "appliances need less power",
-    "so appliances need less power"
+    "so appliances need less power",
+    "appliances need less energy",
+    "appliances need a higher voltage",
+    "appliances need more energy"
    ],
    "tests": {
     "right": [
@@ -22374,7 +22408,10 @@
      "so appliances use less current",
      "appliances need less power",
      "appliances use less power",
-     "so appliances need less power"
+     "so appliances need less power",
+     "appliances need less energy",
+     "appliances need a higher voltage",
+     "appliances need more energy"
     ]
    },
    "feedback": "The voltage in the transmission cables is far too high to be safe in homes. A step-down transformer lowers it to a safer voltage (230 V in the UK) that home appliances are made for.",

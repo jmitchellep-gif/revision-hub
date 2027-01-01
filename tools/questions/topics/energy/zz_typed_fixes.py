@@ -37,3 +37,9 @@ tfix("S35-22", drop_rw=["ground", "floor", "surface"], reject=["friction with th
 # Gemini check 1 Jan: wrong answers scored through broad word groups
 tfix("S30-07", add_rw=["magnetic", "magnetically", "electrostatic", "hard"], wrong=["magnetic force", "electrostatic force", "hard work"])
 tfix("S30-15", reject=["thermal energy of the gas", "the gas thermal energy", "the gas's thermal energy", "thermal store of the gas burner", "the gas thermal store"], wrong=["thermal energy of the gas", "the gas thermal energy", "the gas's thermal store"])
+# Outside Claude check of 18 files, 1 Jan 2027: right answers that were refused, wrong ones that scored.
+tfix("S32-15", accept=["the density decreases because the volume increases", "it decreases because the volume increases", "density decreases as the volume increases"])
+tfix("S36-02", accept=["total work done divided by time taken", "work done divided by time taken", "energy transferred divided by time taken"],
+     reject=["time divided by energy transferred", "time taken divided by work done", "time divided by work done", "time taken divided by energy transferred"])
+tfix("S32-02", reject=["there is no contact between the particles", "there is no energy in the particles", "no contact between the particles", "no energy in the particles"])
+tfix("S75-22", reject=["once used it cannot be replaced", "once used it cant be replaced", "it cannot be replaced"])

@@ -31,3 +31,11 @@ tfix("S50-08", accept=["dont turn the handle so quickly", "do not turn the handl
 tfix("S50-29", accept=["pedal fast", "cycle fast", "ride faster so there is more current", "pedal faster so there is more current"])
 tfix("S78-26", accept=["it has no positive or negative charge", "it has no positive or negative charge so no force"])
 tfix("S79-02", accept=["alternating current not dc", "ac not direct current", "alternating current, not dc"])
+# Outside Claude check of 18 files, 1 Jan 2027: right answers that were refused, wrong ones that scored.
+tfix("S49-09", accept=["increase the velocity of the magnet", "increase the magnet's velocity"])
+tfix("S49-81", accept=["it falls to zero", "it drops to zero", "it goes to zero", "it returns to zero"])
+tfix("S50-29", accept=["increase velocity", "increase the velocity", "increase his velocity", "increase her velocity"])
+tfix("S46-03", reject=["the lines are more dense", "there is a greater number of field lines", "more field lines", "the lines are denser"],
+     why={"the lines are more dense": "That describes the diagram. Say what it shows about the field: it is stronger there."})
+tfix("S48-22", reject=["change the number of turns", "change the current", "change the turns"])
+tfix("S79-12", reject=["appliances need less energy", "appliances need a higher voltage", "appliances need more energy"])

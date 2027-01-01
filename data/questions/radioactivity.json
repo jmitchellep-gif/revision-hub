@@ -3879,7 +3879,9 @@
     "gamma rays",
     "gamma ray",
     "gamma radiation",
-    "γ"
+    "γ",
+    "gamma waves",
+    "gamma wave"
    ],
    "reject": [
     "alpha",
@@ -3890,7 +3892,9 @@
      "Gamma",
      "gamma rays",
      "gama",
-     "gamma radiation"
+     "gamma radiation",
+     "gamma waves",
+     "gamma wave"
     ],
     "wrong": [
      "alpha",
@@ -4347,7 +4351,9 @@
     "gamma rays",
     "gamma ray",
     "gamma radiation",
-    "γ"
+    "γ",
+    "gamma waves",
+    "gamma wave"
    ],
    "reject": [
     "alpha",
@@ -4360,7 +4366,9 @@
      "gamma",
      "Gamma rays",
      "gama",
-     "γ"
+     "γ",
+     "gamma waves",
+     "gamma wave"
     ],
     "wrong": [
      "alpha",

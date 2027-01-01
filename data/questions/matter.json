@@ -16593,7 +16593,11 @@
     "no change in pressure",
     "nothing changes",
     "it stays the same",
-    "unchanged"
+    "unchanged",
+    "almost zero",
+    "more than zero",
+    "nearly zero",
+    "close to zero"
    ],
    "tests": {
     "right": [
@@ -16639,7 +16643,11 @@
      "nothing would change",
      "0 °C",
      "0 degrees C",
-     "zero degrees celsius"
+     "zero degrees celsius",
+     "almost zero",
+     "more than zero",
+     "nearly zero",
+     "close to zero"
     ]
    },
    "feedback": "Extending a pressure-temperature graph back to zero pressure gives −273 °C. At absolute zero the molecules would have the least possible kinetic energy, so in theory they would exert no pressure.",
@@ -19190,7 +19198,9 @@
     "they dont move as quickly",
     "they do not move as quickly",
     "their kinetic energy falls",
-    "their kinetic energy decreases"
+    "their kinetic energy decreases",
+    "the molecules lose kinetic energy",
+    "the molecules have less kinetic energy"
    ],
    "reject": [
     "they move more slowly and vibrate less",
@@ -19261,7 +19271,9 @@
      "they dont move as quickly",
      "they do not move as quickly",
      "their kinetic energy falls",
-     "their kinetic energy decreases"
+     "their kinetic energy decreases",
+     "the molecules lose kinetic energy",
+     "the molecules have less kinetic energy"
     ],
     "wrong": [
      "they move more slowly and vibrate less",
@@ -26772,7 +26784,10 @@
     "it doesnt speed them up it separates them",
     "it does not make them faster it separates them",
     "it breaks the bonds so the temperature stays the same",
-    "it breaks the bonds, so the temperature stays the same"
+    "it breaks the bonds, so the temperature stays the same",
+    "it increases their potential energy, not their kinetic energy",
+    "it increases their potential energy",
+    "it separates them so the temperature stays the same"
    ],
    "reject": [
     "speeds them up",
@@ -26822,7 +26837,10 @@
      "sets them free from each other",
      "it does not speed them up, it separates them",
      "it breaks the bonds so the temperature stays the same",
-     "it breaks the bonds, so the temperature stays the same"
+     "it breaks the bonds, so the temperature stays the same",
+     "it increases their potential energy, not their kinetic energy",
+     "it increases their potential energy",
+     "it separates them so the temperature stays the same"
     ],
     "wrong": [
      "speeds them up",
@@ -27859,7 +27877,7 @@
      {
       "t": "The particles stay the same size: in steam, they move more slowly, so they drift apart.",
       "ok": false,
-      "why": "Steam particles move faster, not slower. Steam takes up more space because its particles are much further apart."
+      "why": "Steam particles don't move more slowly: at the same temperature their average speed is the same. Steam takes up more space because its particles are much further apart."
      },
      {
       "t": "The particles stay the same size: in steam, each one splits up into several smaller ones.",
@@ -28677,7 +28695,9 @@
     "liquid into solid",
     "it changes from liquid to solid",
     "the liquid is turning into a solid",
-    "the liquid turns into a solid"
+    "the liquid turns into a solid",
+    "it is turning from a liquid to a solid",
+    "turning from a liquid to a solid"
    ],
    "tests": {
     "right": [
@@ -28720,7 +28740,10 @@
      "changing from a liquid to a solid",
      "the liquid is turning into a solid",
      "liquid turning into a solid",
-     "the liquid turns into a solid"
+     "the liquid turns into a solid",
+     "it is turning from a liquid to a solid",
+     "turning from a liquid to a solid",
+     "changing from liquid to solid"
     ]
    },
    "feedback": "The flat section is a change of state: the solid is melting. The energy supplied breaks the particles free of their fixed positions instead of raising the temperature.",

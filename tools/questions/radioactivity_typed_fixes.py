@@ -42,3 +42,6 @@ tfix("S59-20", accept=["repulsive electrostatic force", "repulsive electrostatic
 # S58-24: the reactor is fuelled by uranium, so plutonium-239 is not the nucleus here.
 tfix("S58-24", drop_acc=["plutonium 239", "pu 239", "pu239"],
      why={"plutonium 239": "The question says the reactor is fuelled by uranium, so the neutrons must be absorbed by uranium-235 nuclei."})
+# Outside Claude check of 18 files, 1 Jan 2027: right answers that were refused, wrong ones that scored.
+tfix("S52-12", accept=["gamma waves", "gamma wave"])
+tfix("S52-31", accept=["gamma waves", "gamma wave"])

@@ -10240,7 +10240,11 @@
     "it never changes",
     "the resistance does not change with voltage",
     "does not change with voltage",
-    "stays the same and never changes"
+    "stays the same and never changes",
+    "it stays the same with increasing voltage",
+    "it stays the same as the voltage increases",
+    "it will not change",
+    "it will not change as the voltage changes"
    ],
    "reject": [
     "increases",
@@ -10272,7 +10276,9 @@
     "the current doesnt change",
     "the current remains constant",
     "current is unchanged",
-    "the current does not change"
+    "the current does not change",
+    "it increases by the same each time",
+    "it increases by the same amount each time"
    ],
    "tests": {
     "right": [
@@ -10313,7 +10319,10 @@
      "does not change with voltage",
      "it does not change with voltage",
      "stays the same and never changes",
-     "the resistance stays the same"
+     "the resistance stays the same",
+     "it stays the same with increasing voltage",
+     "it will not change",
+     "it will not change as the voltage changes"
     ],
     "wrong": [
      "increases",
@@ -10349,7 +10358,9 @@
      "the current remains constant",
      "current is unchanged",
      "current stays the same",
-     "the current does not change"
+     "the current does not change",
+     "it increases by the same each time",
+     "it increases by the same amount each time"
     ]
    },
    "feedback": "A straight line through the origin means V ÷ I is the same at every non-zero voltage: the resistance is constant.",
@@ -12844,7 +12855,11 @@
     "much bigger",
     "much larger",
     "higher resistance",
-    "high resistance"
+    "high resistance",
+    "increases",
+    "it increases",
+    "its resistance increases",
+    "the resistance increases"
    ],
    "reject": [
     "low",
@@ -12867,7 +12882,11 @@
      "hihg",
      "larger",
      "much higher",
-     "big"
+     "big",
+     "increases",
+     "it increases",
+     "its resistance increases",
+     "the resistance increases"
     ],
     "wrong": [
      "low",
@@ -21488,9 +21507,9 @@
       "why": "1500 W is right, but the 230 V is already in volts, the unit P = I × V needs. Leave it as 230."
      },
      {
-      "t": "1.5 = I × 0.23",
+      "t": "150 = I × 0.23",
       "ok": false,
-      "why": "Only the power needs changing, from kW to W: 1.5 kW = 1500 W. The 230 V is already in volts."
+      "why": "Two slips: 1.5 kW is 1500 W, not 150 W, and the 230 V is already in volts, so leave it as 230."
      }
     ]
    },
