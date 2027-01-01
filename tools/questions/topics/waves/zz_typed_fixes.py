@@ -16,3 +16,7 @@ tfix("S26-22", accept=["raises the temperature of internal organs", "raises the 
 tfix("S27-48", accept=["parallel, not at 90 degrees", "they are parallel, not at 90 degrees", "parallel not at 90 degrees"])
 tfix("S28-22", accept=["gradient, change in y over change in x", "the gradient, change in y over change in x"])
 tfix("S74-27", accept=["maximum displacement", "the maximum displacement", "its maximum displacement"])
+
+# Gemini check 1 Jan: the lone word "same" scored "same amplitude", "same wavelength" and so on
+tfix("S27-48", drop_if=[["same"]], accept=["same", "the same", "they are the same", "both the same", "they are both the same"],
+     wrong=["same amplitude", "same wavelength", "same frequency", "same speed", "the same frequency"])

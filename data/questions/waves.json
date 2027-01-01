@@ -22533,7 +22533,12 @@
     "in the direction of the wave travel",
     "parallel, not at 90 degrees",
     "they are parallel, not at 90 degrees",
-    "parallel not at 90 degrees"
+    "parallel not at 90 degrees",
+    "same",
+    "the same",
+    "they are the same",
+    "both the same",
+    "they are both the same"
    ],
    "reject": [
     "perpendicular",
@@ -22575,7 +22580,10 @@
      "in the direction of travel",
      "parallel, not at 90 degrees",
      "they are parallel, not at 90 degrees",
-     "parallel not at 90 degrees"
+     "parallel not at 90 degrees",
+     "the same",
+     "they are the same",
+     "they are both the same"
     ],
     "wrong": [
      "perpendicular",
@@ -22600,7 +22608,12 @@
      "they vibrate against the direction the wave travels",
      "the same speed as the wave",
      "in a different direction",
-     "zig zag in the direction of the wave"
+     "zig zag in the direction of the wave",
+     "same amplitude",
+     "same wavelength",
+     "same frequency",
+     "same speed",
+     "the same frequency"
     ]
    },
    "feedback": "In a longitudinal wave such as sound, the particles vibrate parallel to the direction the wave travels (back and forth along it). In a transverse wave they vibrate at right angles to it.",
@@ -22674,9 +22687,6 @@
     [
      "same",
      "way"
-    ],
-    [
-     "same"
     ],
     [
      "in",
@@ -32109,7 +32119,7 @@
      {
       "t": "= 6.8 m",
       "ok": false,
-      "why": "That divides by 10. 1 km is 1000 m, so multiply: 0.68 × 1000 = 680 m."
+      "why": "That multiplies by 10, not 1000. 1 km is 1000 m, so multiply: 0.68 × 1000 = 680 m."
      },
      {
       "t": "= 0.00068 m",

@@ -451,7 +451,7 @@ spot("S73-22", "P3.25", 2, "Two students stand 0.68 km apart. A bang takes 2.0 s
      ["Distance = 0.68 km", "= 68 m", "Speed = distance ÷ time", "= 68 ÷ 2.0", "= 34 m/s"], 1,
      [o("= 680 m", True),
       o("= 6800 m", why="1 km is 1000 m, so 0.68 km is 680 m (0.68 × 1000), not 6800 m."),
-      o("= 6.8 m", why="That divides by 10. 1 km is 1000 m, so multiply: 0.68 × 1000 = 680 m."),
+      o("= 6.8 m", why="That multiplies by 10, not 1000. 1 km is 1000 m, so multiply: 0.68 × 1000 = 680 m."),
       o("= 0.00068 m", why="That divides by 1000. A kilometre is bigger than a metre, so multiply: 0.68 × 1000 = 680 m.")],
      "Change km to m first.\nDistance = 0.68 × 1000\nDistance = 680 m\nSpeed = distance ÷ time\nSpeed = 680 ÷ 2.0\nSpeed = 340 m/s\n34 m/s should look wrong: sound in air travels at about 340 m/s.",
      ["speed of sound", "units"], carried=[3, 4], not_with=["S73-10"])
