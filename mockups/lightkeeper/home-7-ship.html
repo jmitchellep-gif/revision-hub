@@ -284,18 +284,18 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 .poly3{border-radius:0!important;box-shadow:none!important;outline:0!important}.poly3 svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}.poly3 polygon{fill:none;stroke:none;stroke-width:6;stroke-linejoin:round}
 .poly3:hover polygon,.poly3:focus-visible polygon{stroke:var(--dk-ring-glow)}
 .hot3{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:8px}.hot3:hover,.hot3:focus-visible{box-shadow:0 0 0 3px rgba(245,179,1,.7);outline:0}
-.dr3{position:absolute;overflow:hidden;z-index:2;pointer-events:none}.dr3 i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,var(--dk-shelf-lo),var(--dk-shelf-hi) 50%,var(--dk-shelf-lo));transition:transform 2.4s cubic-bezier(.6,0,.3,1)}.dr3 .l{left:0;box-shadow:inset -2px 0 0 #0008}.dr3 .r{right:0;box-shadow:inset 2px 0 0 #0008}
+.bd3{position:absolute;pointer-events:none}
 .r3 #wall7,.r3 #shelf7{display:none}
 #strip .st7 i.keep{display:block!important}
 /* the first opening's lighting (John, 1 Jan: low, not off; the galaxy's own light; weight from events, not length). By class, so a redraw keeps it.
    The room picture already shows the galaxy in its glass, so only the room round the glass is shaded: no second galaxy */
 .shade3{position:absolute;left:0;top:0;pointer-events:none;background:var(--dk-shade);opacity:0;transition:opacity .6s ease}
-.cer3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b),.cer3 #sceneB>.dr3,.cer3 #top,.cer3 #panels,.cer3 #pfloor{transition:filter .6s ease}
-.cer3.dim3 .shade3{opacity:.64}.cer3.dim3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b),.cer3.dim3 #sceneB>.dr3,.cer3.dim3 #top,.cer3.dim3 #panels,.cer3.dim3 #pfloor{filter:brightness(.36)}
-.cer3.up3 .shade3{opacity:0;transition:opacity 1.6s ease}.cer3.up3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b),.cer3.up3 #sceneB>.dr3,.cer3.up3 #top,.cer3.up3 #panels,.cer3.up3 #pfloor{filter:none;transition:filter 1.6s ease}
+.cer3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b),.cer3 #top,.cer3 #panels,.cer3 #pfloor{transition:filter .6s ease}
+.cer3.dim3 .shade3{opacity:.64}.cer3.dim3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b),.cer3.dim3 #top,.cer3.dim3 #panels,.cer3.dim3 #pfloor{filter:brightness(.36)}
+.cer3.up3 .shade3{opacity:0;transition:opacity 1.6s ease}.cer3.up3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b),.cer3.up3 #top,.cer3.up3 #panels,.cer3.up3 #pfloor{filter:none;transition:filter 1.6s ease}
 .cer3.open3 .fl3{opacity:0;transition:opacity 2.2s ease .3s}
-.cer3 .dr3 i{transition:transform 2.2s cubic-bezier(.75,0,.25,1)}.dr3.jolt3{animation:jolt3 .34s ease-out}
-@keyframes jolt3{0%{transform:none}30%{transform:translateY(2px)}60%{transform:translateY(-1px)}100%{transform:none}}
+/* on the phone the doors sit in the window strip, not in the room, so they dim with it by their own rule */
+.cer3 #sceneB>.bd3{transition:filter .6s ease}.cer3.dim3 #sceneB>.bd3{filter:brightness(.36)}.cer3.up3 #sceneB>.bd3{filter:none;transition:filter 1.6s ease}
 .cer3.calm3 *{transition-duration:.3s!important;animation:none!important}
 .skip3{position:absolute;z-index:9;min-height:34px!important;padding:0 14px!important;font-size:13px;opacity:.8;background:var(--dk-hud)!important;min-height:44px;color:var(--ink)}.cer3 #dk3{pointer-events:none}.cer3 .hot,.cer3 .p3,.cer3 .bk4{pointer-events:none}
 .cer3:not(.fade3) .fl3b{opacity:0}.cer3.grey3 #sky7{filter:grayscale(1) brightness(.45)}.cer3.grey3 .fl3b{opacity:1}.cer3.grey3 .fl3{opacity:1!important}.cer3.grey3.fade3 .fl3{opacity:0!important;transition:opacity 2.4s ease!important}
@@ -327,7 +327,7 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 <div id="panels"><section class="pn" id="lcol" aria-label="Next step"></section><section class="pn" id="needs" aria-label="Needs you"></section><div id="pfloor" class="lit" aria-label="Plinths"></div><div id="wall7" aria-hidden="true"></div><div id="shelf7" data-door="shelf" aria-label="Bookshelf"></div><section class="strip7 pn" id="strip" aria-label="Your progress"></section></div>
 <div class="gview" id="gview" role="dialog" aria-label="Your galaxy"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
-<script src="img/room3d/places.js"></script><script src="img/room3d/main-sequence.js"></script><script src="circling-stars.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="wrapped.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script src="img/room3d/places.js"></script><script src="img/room3d/main-sequence.js"></script><script src="img/room3d/doors/places.js"></script><script src="blast-doors.js"></script><script src="circling-stars.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="wrapped.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
 <script>
 {
 const {esc,ic}=HK;
@@ -432,7 +432,7 @@ function glass3(kind,s,ox,oy){const g=GLASS3[kind],xs=g.map(p=>p[0]),ys=g.map(p=
  const clip=`clip-path:polygon(${g.map(p=>`${((p[0]-x0)/w*100).toFixed(2)}% ${((p[1]-y0)/h*100).toFixed(2)}%`).join(",")})`;
  sky(DUNLOCK||DOORS!=="closed"?`${box};${clip}`:null);GBOX=[ox+x0*s,oy+y0*s,w*s,h*s];
  const bs=Math.max(36,Math.min(48,h*s*.16));
- return (DOORS==="open"?"":`<div class="dr3" id="doors" style="${box};${clip}"><i class="l"></i><i class="r"></i></div>`)+`<button class="hot win" data-door="${DOORS==="open"?"galaxy":"doors"}" style="${box}" aria-label="${DOORS==="open"?"Your galaxy: open the map":"Blast doors"}"></button>`
+ return (kind==="phone"?(BDK="phone",`<div class="bd3" id="bd3" style="left:${ox}px;top:${oy}px;width:0;height:0;transform:scale(${s});transform-origin:0 0;z-index:2"></div>`):"")+`<button class="hot win" data-door="${DOORS==="open"?"galaxy":"doors"}" style="${box}" aria-label="${DOORS==="open"?"Your galaxy: open the map":"Blast doors"}"></button>`
   +`<button class="dk3${FIRST&&!FDONE?" inv":""}" id="dk3" data-door="doors" style="left:${ox+(x0+w/2)*s}px;top:${Math.max(4,oy+y0*s-Math.max(24,h*s*.09)-4)}px;height:${Math.max(24,h*s*.09)}px;font-size:${Math.max(10,Math.min(13,h*s*.045)).toFixed(1)}px" aria-label="${doorName()}">${doorIcon()}</button>`}
 /* the button in the window's corner: a lock until the doors unlock, then close or open */
 let GBOX=null,DBUSY=false;
@@ -445,22 +445,29 @@ function doorSay(t){let m=document.getElementById("dsay");if(!m){m=document.crea
 let FDONE=false;   /* the first opening has run on this page */
 /* the doors slide apart (or together) with the room still (John, 1 Jan: the zoom "isn't actually worthwhile") */
 function doorAct(){if(DBUSY)return;if(FIRST&&!FDONE){FDONE=true;doorSign();firstOpen();return}if(!DUNLOCK){doorSay("The blast doors are locked. Light every star in one topic to open them.");return}
- const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,opening=DOORS!=="open",MOVE=calm?0:2400;
- document.querySelectorAll(".fl3").forEach(f=>{f.style.transition=calm?"none":"opacity 2.4s ease";f.style.opacity=opening?0:1});
- DBUSY=true;DMOVE=opening?"Opening":"Closing";doorSign();const d=doorsEl(calm);
- requestAnimationFrame(()=>{const l=d.querySelector(".l"),r=d.querySelector(".r");if(opening){l.style.transform=`translateX(${-l.offsetWidth-2}px)`;r.style.transform=`translateX(${r.offsetWidth+2}px)`}else{l.style.transform=r.style.transform="none"}
-  setTimeout(()=>{DOORS=opening?"open":"closed";try{localStorage.setItem(DKEY,DOORS)}catch(x){}
-   if(opening)d.remove();const w=document.querySelector("#sceneB .hot.win");if(w){w.dataset.door=opening?"galaxy":"doors";w.setAttribute("aria-label",opening?"Your galaxy: open the map":"Blast doors")}
-   DMOVE="";doorSign();DBUSY=false},MOVE+100)})}
-/* the two panels: already there when shut; put back (slid apart) before closing */
-function doorsEl(calm){let d=document.getElementById("doors");if(d)return d;const g=document.querySelector("#sceneB .hot.win");d=document.createElement("div");d.className="dr3";d.id="doors";d.style.cssText=g.style.cssText+";"+(document.getElementById("sky7")||{style:{}}).style.clipPath.replace(/^/,"clip-path:");d.innerHTML='<i class="l"></i><i class="r"></i>';g.before(d);
- const l=d.querySelector(".l"),r=d.querySelector(".r");l.style.transition=r.style.transition="none";l.style.transform=`translateX(${-l.offsetWidth-2}px)`;r.style.transform=`translateX(${r.offsetWidth+2}px)`;void d.offsetWidth;l.style.transition=r.style.transition=calm?"none":"";return d}
+ const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,opening=DOORS!=="open";
+ document.querySelectorAll(".fl3").forEach(f=>{f.style.transition=calm?"none":"opacity 3s ease";f.style.opacity=opening?0:1});
+ DBUSY=true;DMOVE=opening?"Opening":"Closing";doorSign();
+ const fin=()=>{BDGO=null;DOORS=opening?"open":"closed";try{localStorage.setItem(DKEY,DOORS)}catch(x){}
+  const w=document.querySelector("#sceneB .hot.win");if(w){w.dataset.door=opening?"galaxy":"doors";w.setAttribute("aria-label",opening?"Your galaxy: open the map":"Blast doors")}
+  DMOVE="";doorSign();DBUSY=false};
+ doorsGo(opening,fin,calm)}
+/* THE BLAST DOORS (John, 1 Jan: the three-ring lock, then the doors part with effort), drawn by blast-doors.js from the films thread's pieces.
+   Everyday opening is quicker than the first (speed 1.8, about 3.6 s); closing 2.9 s. A redraw of the room makes them again where they were */
+let BD=null,BDK="",BDGO=null;const BD_EVERY=1.8;
+function doorsGo(opening,done,calm,speed){if(!BD){done();return}
+ if(calm){BD.set(opening?BD.T:0);done();return}
+ BDGO={opening,done,speed};opening?BD.open(done,speed||BD_EVERY):BD.close(done)}
+function mountDoors(){const host=document.getElementById("bd3"),J=(window.LK_BLAST_PLACES||{})[BDK];if(!host||!J||!window.LK_BLAST){BD=null;return}
+ const was=BD?BD.t:null;if(BD)BD.stop();BD=LK_BLAST(host,J,"img/room3d/doors/"+BDK+"-");
+ BD.set(BDGO&&was!=null?was:DOORS==="open"?BD.T:0);
+ if(BDGO){const g=BDGO;g.opening?BD.open(g.done,g.speed||BD_EVERY):BD.close(g.done)}}
 /* THE FIRST OPENING (John, 1 Jan): the room's lights dim to almost dark, the doors part slowly with the galaxy the only light, then the lights come back on
    and the colour reaches the floor; a pause on the galaxy, then the quote card. Home with ?doors=first (moment.html?m=shutters comes here); &again=1 replays it */
 function firstOpen(){const again=/[?&]again=1/.test(location.search),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,T=[],at=(ms,f)=>T.push(setTimeout(f,calm?Math.min(ms,ms*.25):ms));
  let over=false;DBUSY=true;const B=document.body.classList;
  document.body.classList.add("cer3");const sk=document.createElement("button");sk.className="quiet skip3";sk.id="skip3";sk.textContent="Skip";document.getElementById("scene").appendChild(sk);
- const end=()=>{if(over)return;over=true;T.forEach(t=>typeof t==="number"?clearTimeout(t):0);sk.remove();DMOVE="";DOORS="open";try{localStorage.setItem(DKEY,"open")}catch(x){}
+ const end=()=>{if(over)return;over=true;T.forEach(t=>typeof t==="number"?clearTimeout(t):0);sk.remove();DMOVE="";DOORS="open";BDGO=null;if(BD)BD.stop();try{localStorage.setItem(DKEY,"open")}catch(x){}
   if(!again){if(L.setShutters)L.setShutters();try{L.shutters=true}catch(x){}if(window.LK_MOMENTS)LK_MOMENTS.see("doors")}
   history.replaceState(null,"",location.pathname+location.search.replace(/([?&])(doors=first|again=1)&?/g,"$1").replace(/[?&]$/,"")+location.hash);
   DBUSY=false;if(rail){rail.style.transition="";rail.style.filter=""}{const p=document.getElementById("sky7p");if(p)p.remove()}B.remove("cer3","dim3","up3","open3","calm3","fade3");render();setTimeout(()=>{if(window.LK_MOMENTS&&LK_MOMENTS.quote("doors")){if(!window.LK_WRAPPED)LK_MOMENTS.card("doors",{});else LK_WRAPPED.arrive("doors",WRAP_AT(),{replay:again})}},calm?0:400)};
@@ -478,15 +485,14 @@ function firstOpen(){const again=/[?&]again=1/.test(location.search),calm=matchM
  if(peek){pk=document.createElement("iframe");pk.id="sky7p";pk.tabIndex=-1;pk.title="";pk.src=sky.src;pk.style.cssText=sky.style.cssText;sky.after(pk);B.add("grey3");pk.style.setProperty("--r","0%")}
  if(calm)B.add("calm3");requestAnimationFrame(()=>B.add("dim3"));
  const go=()=>{if(over)return;
- at(700,()=>{const d=document.getElementById("doors");if(d)d.classList.add("jolt3")});
- at(1100,()=>{DMOVE="Opening";doorSign();B.add("open3");const d=document.getElementById("doors");if(!d)return;const l=d.querySelector(".l"),r=d.querySelector(".r");
-  if(calm){d.style.transition="opacity .6s ease";d.style.opacity=0}else{l.style.transform=`translateX(${-l.offsetWidth-2}px)`;r.style.transform=`translateX(${r.offsetWidth+2}px)`}});
- at(2300,()=>{B.add("up3");railUp()});
- at(3400,()=>{DMOVE="";DOORS="open";doorSign();const d=document.getElementById("doors");if(d)d.remove()});
- if(peek){at(3500,()=>{B.add("fade3");const t0=performance.now(),D=2200,step=t=>{if(over||!pk.isConnected)return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;pk.style.setProperty("--r",(e*120).toFixed(1)+"%");if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+ /* the lock lets go (about 3 s: rings, light, bars), then the doors part with effort; the lights rise once they are well open */
+ at(600,()=>{DMOVE="Opening";doorSign();B.add("open3");doorsGo(true,()=>{BDGO=null},calm,1)});
+ at(5000,()=>{B.add("up3");railUp()});
+ at(7100,()=>{DMOVE="";DOORS="open";doorSign()});
+ if(peek){at(5600,()=>{B.add("fade3");const t0=performance.now(),D=2200,step=t=>{if(over||!pk.isConnected)return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;pk.style.setProperty("--r",(e*120).toFixed(1)+"%");if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
   /* as the light reaches the ends of the arms, the lit ones flare past their normal light and settle (only lit arms are bright, so they carry it) */
-  at(5300,()=>{if(!HK.TOPICS.some(t=>t.total&&t.lit===t.total))return;pk.style.transition="filter .35s ease-out";pk.style.filter="brightness(1.7) saturate(1.25)";setTimeout(()=>{pk.style.transition="filter 1.6s ease-in-out";pk.style.filter=""},450)});at(8000,end)}
- else at(4500,end)};
+  at(7400,()=>{if(!HK.TOPICS.some(t=>t.total&&t.lit===t.total))return;pk.style.transition="filter .35s ease-out";pk.style.filter="brightness(1.7) saturate(1.25)";setTimeout(()=>{pk.style.transition="filter 1.6s ease-in-out";pk.style.filter=""},450)});at(10100,end)}
+ else at(calm?1200:7400,end)};
  if(pk){let ok=false;const st=()=>{if(!ok){ok=true;setTimeout(go,150)}};pk.addEventListener("load",st);setTimeout(st,2500)}else go()}
 /* the laptop and both tablets: one room picture, then each earned object on its plinth, each found book, the framed picture and the album's cards */
 /* plinths and artefacts redrawn at 90% on laptop and sideways tablet (John, 1 Jan: "a touch too big"); same file names, so a new address */
@@ -496,6 +502,8 @@ function plateFont(pd,pw,ph,s){let f=Math.max(ph*.4*(pd.ms?.88:1),12.5/s);const 
 function stage3(kind,s,ox,oy,P){const R=RP[kind],[cw,ch]=R.css,d=R3D+kind+"/",B=bookGot(),MS=(window.R3_MS||{})[kind],objs=[];const G3=GLASS3[kind],hole=G3?`;clip-path:path(evenodd,'M0 0H${cw}V${ch}H0Z M${G3.map(p=>p[0]+" "+p[1]).join(" L")}Z')`:"";
  /* the glass is cut out of the room picture, so the window shows the student's own galaxy (sky7 behind it), not the fully lit one painted in (1 Jan) */
  let h=`<img class="room3" src="${d}room-day-one.webp${R3V}" style="left:0;top:0;width:${cw}px;height:${ch}px${hole}" alt="">`,btn="";
+ /* the blast doors, straight after the room so the artefacts stand in front of them */
+ BDK=kind;h+=`<div class="bd3" id="bd3" style="left:0;top:0;width:0;height:0"></div>`;
  /* while the doors are shut the floor shows no colour from the galaxy, so the opening stays a surprise (31 Dec) */
  {const g=GLASS3[kind],lit=HK.S.length?HK.lit/HK.S.length:1;if(g&&lit<1){const gy=Math.max(...g.map(p=>p[1]))-6;h+=`<div class="fl3b" style="left:0;top:${gy}px;width:${cw}px;height:${ch-gy}px;--sat:${Math.max(.15,lit).toFixed(2)}"></div>`}}   /* the floor reflects only as much colour as the galaxy has */
  {const g=GLASS3[kind];if(g&&FIRST)h+=`<div class="shade3" style="width:${cw}px;height:${ch}px;clip-path:path(evenodd,'M0 0H${cw}V${ch}H0Z M${g.map(p=>p[0]+" "+p[1]).join(" L")}Z')"></div>`;if(g&&DOORS!=="open"){const gy=Math.max(...g.map(p=>p[1]))-6;h+=`<div class="fl3" style="left:0;top:${gy}px;width:${cw}px;height:${ch-gy}px"></div>`}}
@@ -547,10 +555,10 @@ function layout3(){const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05
   A=`<img src="${R3D}phone/window.webp" style="position:absolute;left:0;top:${tb}px;width:${W}px;height:${wh}px" alt="">`;h=glass3("phone",s,0,tb);sc0.style.height=(tb+wh)+"px";
   const k=W/390,fh=508*k,R={cx:W/2,cy:294*k,rx:131*k,ry:180*k,k:.02,A:O8,sw:120,w:3.6,r1:.99,ci:.5};
   pf.innerHTML=`<div class="im" style="left:0;top:0;width:${W}px;height:${fh}px;background:radial-gradient(${260*k}px ${300*k}px at 50% 58%,var(--dk-pool),transparent)">${Array.from({length:70},(_,i)=>`<i style="position:absolute;left:${((i*137.5)%390)*k}px;top:${((i*89.3)%508)*k}px;width:${i%7?1:2}px;height:${i%7?1:2}px;border-radius:2px;background:#fff;opacity:${(.15+(i%5)*.09).toFixed(2)}"></i>`).join("")}</div>`+floorSVG(R,W,fh)+stand3(P,R,.86*k);pf.style.height=fh+"px"}
- document.getElementById("sceneA").innerHTML=A;document.getElementById("sceneB").innerHTML=h;
+ document.getElementById("sceneA").innerHTML=A;document.getElementById("sceneB").innerHTML=h;mountDoors();
  if(mode==="tall")strip3(document.getElementById("shelf7"),"tablet-upright/shelf","tablet-upright/shelf/","shelf-day-one.webp");
  if(mode==="phone"){strip3(document.getElementById("wall7"),"phone/wall","phone/wall/","wall-day-one.webp");strip3(document.getElementById("shelf7"),"phone/shelf","phone/shelf/","shelf-day-one.webp")}
- if(DOORS==="opening")requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(openDoors,1200)))}
+ if(DOORS==="opening"&&!BDGO)setTimeout(()=>{if(DOORS==="opening"&&!BDGO)doorsGo(true,()=>{BDGO=null;DOORS="open"},false,1)},1200)}
 
 function layout(){if(R3ON)return layout3();const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05&&H>450?"wide":"tall";
  document.body.classList.remove("wide","tall","phone");document.body.classList.add("dk",mode);
@@ -568,18 +576,14 @@ function layout(){if(R3ON)return layout3();const W=innerWidth,H=innerHeight,mode
   const k=W/390,fh=508*k,R={cx:W/2,cy:294*k,rx:131*k,ry:180*k,k:.02,A:O8,sw:120,w:3.6,r1:.99,ci:.5};
   pf.innerHTML=`<div class="im" style="left:0;top:0;width:${W}px;height:${fh}px;background:radial-gradient(${260*k}px ${300*k}px at 50% 58%,var(--dk-pool),transparent)">${Array.from({length:70},(_,i)=>`<i style="position:absolute;left:${((i*137.5)%390)*k}px;top:${((i*89.3)%508)*k}px;width:${i%7?1:2}px;height:${i%7?1:2}px;border-radius:2px;background:#fff;opacity:${(.15+(i%5)*.09).toFixed(2)}"></i>`).join("")}</div>`+floorSVG(R,W,fh)+stand(P,R,Math.max(1,k));pf.style.height=fh+"px"}
  document.querySelectorAll(".lit").forEach(e=>{e.classList.remove("lamp","halo");e.classList.add(LIGHT)});
- document.getElementById("sceneA").innerHTML=A;document.getElementById("sceneB").innerHTML=h;
+ document.getElementById("sceneA").innerHTML=A;document.getElementById("sceneB").innerHTML=h;mountDoors();
  /* the bookshelf (phone, upright tablet): the real spines of the books this student has earned, each opening its book; the album opens the Collection at its cards; the empty shelf opens the Collection (John, 30 Dec) */
  const sh=document.getElementById("shelf7");if(sh){const SL=window.LK_SLOTS||[],all=BOOKS.map(([f,t],i)=>{const x=SL.find(x=>x.id==="book-"+(i+1));return {f,t,x,got:!!(x&&window.LK_EARNED&&LK_EARNED(x))}});
   /* every book has its place: a collected one is its spine, one still to collect is a dotted outline (John, 30 Dec: "there are other books to collect") */
   const w=sh.clientWidth-24,aw=Math.min(44,w*.12),bw=Math.max(28,Math.min(46,(w-aw-12-2*all.length)/all.length)),bh=Math.round(Math.min(bw/.196,sh.clientHeight-22));
   sh.innerHTML=`<div class="bk7">${all.map(b=>b.got?`<button class="spine" data-go="${esc(b.x.href)}" title="${esc(b.t)}" aria-label="${esc(b.t)}" style="width:${bw.toFixed(1)}px;height:${bh}px"><img src="img/books/spines/${b.f}.webp" alt=""></button>`:`<span class="spine todo" aria-hidden="true" style="width:${bw.toFixed(1)}px;height:${bh}px"></span>`).join("")}</div><button class="album" data-album title="Cards" aria-label="Album of cards" style="width:${aw.toFixed(1)}px;height:${Math.round(bh*.8)}px"><img src="${IMG}sp8.webp" alt=""></button>`;
   sh.setAttribute("aria-label",`Bookshelf: ${all.filter(b=>b.got).length} of ${all.length} books`)}
- if(DOORS==="opening")requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(openDoors,1200)))}
-/* the doors part to the sides, once, then stay open */
-function openDoors(){const d=document.getElementById("doors");if(!d)return;const l=d.querySelector(".l"),r=d.querySelector(".r");l.style.transform=`translateX(${-l.offsetWidth-2}px)`;r.style.transform=`translateX(${r.offsetWidth+2}px)`;
- setTimeout(()=>{DOORS="open";const x=document.getElementById("doors");if(x)x.remove()},3600)}
-
+ if(DOORS==="opening"&&!BDGO)setTimeout(()=>{if(DOORS==="opening"&&!BDGO)doorsGo(true,()=>{BDGO=null;DOORS="open"},false,1)},1200)}
 let TAB="progress";try{TAB=localStorage.getItem("lk-home7-tab")||TAB}catch(e){}
 function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p.h||[]).forEach(h=>{(c[h[1]]=c[h[1]]||new Set()).add(h[0]);if(h[0]>=72)(wk[h[1]]=wk[h[1]]||new Set()).add(h[0])}));
  /* a signed-in student's own totals (LK_STUDENT.home.glance, from the hub) when there are some, else counted from the demo evidence */
