@@ -179,7 +179,7 @@
   var SHORT_LAUNCH = true;
   function quick(F) {
     var LB = 0; for (var i = F.S.length - 1; i > 0; i--) if (F.S[i].e) { LB = F.S[i].t; break; } /* stops a little short of going all the way round, so the ship doesn't sit on the fuel mark */
-    var PADS = 5, RUN = 6.5, T1 = PADS * 1.5, Bend = F.B.length ? F.B[F.B.length - 1].t : 0, tP = F.kind === 'fall' ? Math.max(F.tEnd, Math.min(Bend, F.tEnd + 60)) : LB + 0.9 * (F.tEnd - LB), total = PADS + RUN;
+    var PADS = 3.5, RUN = 6.5, T1 = PADS * 1.5, Bend = F.B.length ? F.B[F.B.length - 1].t : 0, tP = F.kind === 'fall' ? Math.max(F.tEnd, Math.min(Bend, F.tEnd + 60)) : LB + 0.9 * (F.tEnd - LB), total = PADS + RUN;
     function g(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
     function gi(v) { var lo = 0, hi = 1; for (var k = 0; k < 40; k++) { var m = (lo + hi) / 2; if (g(m) < v) lo = m; else hi = m; } return (lo + hi) / 2; }
     /* after the pad the speed eases up from lift-off pace, so the rise carries straight on into the path */
@@ -201,6 +201,7 @@
     '.fl-ov canvas{position:absolute;inset:0;width:100%;height:100%}' +
     '.fl-skip{position:absolute;right:20px;top:20px;z-index:3;background:rgba(6,9,24,.85)}' +
     '.fl-hud{position:absolute;inset:0;pointer-events:none}' +
+    '.fl-count{position:absolute;left:0;width:42%;top:30%;text-align:center;z-index:2;pointer-events:none;font:700 6rem/1 var(--font-head);color:var(--ink);text-shadow:0 2px 14px rgba(0,0,0,.85)}.fl-count.word{font-size:3.4rem}@media (max-width:600px){.fl-count{width:auto;right:0;top:35%;font-size:4.2rem}.fl-count.word{font-size:2.6rem}}' +
     '.fl-pan{position:absolute;padding:10px 16px;border-radius:14px;background:var(--fl-hud);border:1px solid var(--edge2);box-sizing:border-box}' +
     '.fl-hud .k{font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}' +
     '.fl-clock{left:50%;top:16px;transform:translateX(-50%);text-align:center;min-width:15em;padding:8px 20px}.fl-clock b{display:block;font:800 1.6rem var(--font-head);font-variant-numeric:tabular-nums}' +
@@ -273,7 +274,7 @@
     if (!document.getElementById('fl-css')) { var st = document.createElement('style'); st.id = 'fl-css'; st.textContent = CSS; document.head.appendChild(st); }
     var C = { sky0: hex(col('--fl-sky-low')), sky1: hex(col('--fl-sky-high')), earth: col('--fl-earth'), earth2: col('--fl-earth2'), air: col('--fl-air'), ship: col('--fl-ship'), boost: col('--fl-boost'), plume: col('--fl-plume'), steel: col('--rk-steel'), steam: col('--fl-steam'), star: col('--sc-star'), tower: col('--fl-tower') };
     var ov = document.createElement('div'); ov.className = 'fl-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Launch');
-    ov.innerHTML = '<canvas></canvas><button class="quiet fl-skip">Skip</button>' +
+    ov.innerHTML = '<canvas></canvas><button class="quiet fl-skip">Skip</button><div class="fl-count" aria-live="polite"></div>' +
       '<div class="fl-hud"><div class="fl-pan fl-clock"><b>T+00:00</b><div class="ev" aria-live="polite"></div></div>' +
       '<div class="fl-pan fl-pb">' + stageHTML('booster', 'Booster', 33) + '</div><div class="fl-pan fl-ps">' + stageHTML('ship', 'Ship', 9) + '</div></div>';
     document.body.appendChild(ov);
@@ -282,7 +283,8 @@
     function size() { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; PH = W <= 600; cv.width = W * dpr; cv.height = H * dpr; }
     size(); addEventListener('resize', size);
     var stars = []; (function () { var a = 11; for (var i = 0; i < 160; i++) { a = (a * 16807) % 2147483647; var x = a / 2147483647; a = (a * 16807) % 2147483647; var y = a / 2147483647; a = (a * 16807) % 2147483647; stars.push([x, y, 0.4 + 0.6 * a / 2147483647]); } })();
-    var cam = null, p = 0, last = performance.now(), raf = 0, done = false, evShown = -1, ended = false, endAt = 0, camFrom = null;
+    /* the countdown (John, 1 Jan 2027), the same at the start of every launch: the engines light on 3 (the booster's ignition starts at T-3 s), then "Liftoff", SpaceX's own word */
+    var PRE = 3, cam = null, p = -PRE, last = performance.now(), raf = 0, done = false, evShown = -1, ended = false, endAt = 0, camFrom = null;
     var tS = F.B.length ? F.B[0].t : 1e9, tC = F.B.length ? F.tC : -1e9, Bend = F.B.length ? F.B[F.B.length - 1].t : 0;
     var lastBurn = 0; for (var i0 = F.S.length - 1; i0 > 0; i0--) if (F.S[i0].e) { lastBurn = F.S[i0].t; break; }
     skip.focus();
@@ -462,13 +464,13 @@
     }
     function frame(now) {
       var dt = Math.min(0.1, (now - last) / 1000); last = now; if (!ended) p = Math.min(TL.total, p + dt);
-      var t = TL.simAt(p);
-      if (ended) { var ef = endFrame(); cam = blend(camFrom || ef, ef, sm((now - endAt) / 1600)); } else cam = camAt(p);
+      var t = p < 0 ? 0 : TL.simAt(p); countSet();
+      if (ended) { var ef = endFrame(); cam = blend(camFrom || ef, ef, sm((now - endAt) / 1600)); } else cam = camAt(Math.max(0, p));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var s = at(F.S, t), ds = D(s), skyF = Math.min(1, Math.max(0, s.h / 60e3));
+      var s = at(F.S, t); if (p < 0) s = Object.assign({}, s, { e: 33 }); var ds = D(s), skyF = Math.min(1, Math.max(0, s.h / 60e3));
       ctx.fillStyle = mix(C.sky0, C.sky1, skyF); ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = C.star; stars.forEach(function (z) { ctx.globalAlpha = z[2] * (0.15 + 0.85 * skyF); ctx.fillRect(z[0] * W, z[1] * H, 1.4, 1.4); }); ctx.globalAlpha = 1;
-      drawEarth(); if (cam.sc < 12) tower(t); steam(t);
+      drawEarth(); if (cam.sc < 12) tower(t); steam(t + (p < 0 ? p + PRE : PRE));
       var sepd = F.B.length && t >= tS;
       if (F.B.length) path(F.B, Math.max(tS, Math.min(t, Bend)), C.boost, [9, 7], 1);
       path(F.S, t, C.ship, [0.1, 7], 1, 0, true);
@@ -484,10 +486,15 @@
       if (p >= TL.total && !ended) end();
       if (!done) raf = requestAnimationFrame(frame);
     }
+    var cdEl = ov.querySelector('.fl-count'), cdLast = '';
+    function countSet() {
+      var w = ended ? '' : p < 0 ? String(Math.ceil(-p)) : p < 1.2 ? 'Liftoff' : '';
+      if (w !== cdLast) { cdLast = w; cdEl.textContent = w; cdEl.classList.toggle('word', w === 'Liftoff'); }
+    }
     var hudLast = 0, evEl = hud.querySelector('.fl-clock .ev');
     function hudSet(t, s, b) {
       var now = performance.now(); if (now - hudLast < 90 && !ended) return; hudLast = now;
-      hud.querySelector('.fl-clock b').textContent = 'T+' + clock(t);
+      hud.querySelector('.fl-clock b').textContent = p < 0 ? 'T-' + clock(Math.ceil(-p)) : 'T+' + clock(t);
       var stEl = hud.querySelector('[data-s="ship"]'), bEl = hud.querySelector('[data-s="booster"]'), joined = !b;
       var setStage = function (el, id, q, fuel, eng) {
         dialSet(el, id, q.v, q.h); var hh = Math.max(0, q.h - (id === 'booster' && b ? 80 : 0)); el.querySelector('.hgt').textContent = hh < 1000 ? fmt(Math.round(hh / 10) * 10) + ' m' : fmt(hh / 1000) + ' km';
@@ -499,7 +506,7 @@
       setStage(stEl, 'ship', s, s.f, joined ? 0 : s.e);
       setStage(bEl, 'booster', b || s, b ? b.bf : (s.bf == null ? 0 : s.bf), b ? b.e : s.e);
       bEl.parentNode.classList.toggle('off', !!b && t >= Bend);
-      var k = -1; EVS.forEach(function (e, i) { if (e.t <= t) k = i; });
+      var k = -1; if (p >= 0) EVS.forEach(function (e, i) { if (e.t <= t) k = i; });
       /* the latest event, for a few seconds (states that stay true, such as being in orbit, stay up) */
       var gone = k >= 0 && p - TL.pAt(EVS[k].t) >= (EVS[k].keep ? 1e9 : SHORT ? 3 : 5), key = gone ? -1 : k;
       if (!ended && key !== evShown) { evShown = key; evEl.textContent = key >= 0 ? EVS[key].n : ''; }
