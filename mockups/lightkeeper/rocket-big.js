@@ -68,6 +68,27 @@ window.RocketBig = (function () {
   }
   var STAGE = { '7': 'ship', '11': 'ship', '15': 'ship', '14': 'ship', '10': 'ship', '13': 'ship', '8': 'ship', '9': 'ship', '12': 'ship', '6': 'ship', '5': 'ship', '4': 'booster', '3': 'booster', '2': 'booster', '1': 'booster' };
   var view = null, wasReady = null, topR = 0;
+  /* THE HULL GOES ON (John, 1 Jan 2027): once the last part is built, the closed outside goes on and the pad shows the closed rocket from then on;
+     the inside is under Parts. The build moment itself (rings, about 2 s) is made by the image and video team: this is only the page logic, with
+     a plain stand-in (the ground view's closed rocket pictures, img/launch, faded in). OFF until John agrees: ?hull=1 tries it, ?hull=play
+     plays the moment every time; otherwise it plays once per student (lk-hull-<as>). The finished moment drops in where the fade is */
+  var HULL_ON = /[?&]hull=(1|play)/.test(location.search), HULL_KEY = 'lk-hull-' + (new URLSearchParams(location.search).get('as') || 'me'), HULL_TRY = /[?&]hull=play/.test(location.search);
+  function hullSeen() { try { return localStorage.getItem(HULL_KEY) === '1'; } catch (e) { return false; } }
+  function hullMark() { try { localStorage.setItem(HULL_KEY, '1'); } catch (e) { } }
+  if (HULL_ON) (function () {
+    var st = document.createElement('style');
+    st.textContent = '.rb-hc{position:absolute;pointer-events:none}.rb:not(.out) .rb-hc{display:none}.rb-hc img{position:absolute;left:0;width:100%}.rb-hc.play{animation:rbHullFade .9s ease 1.4s both}@keyframes rbHullFade{from{opacity:0}to{opacity:1}}' +
+      '.rb.out:has(.rb-hc) .rb-out.v4o{opacity:0}.rb.out:has(.rb-hc.play) .rb-out.v4o{animation:rbHullOut .9s ease 1.4s both}@keyframes rbHullOut{from{opacity:1}to{opacity:0}}' +
+      '.rkt:has(.rb-hc)>div:not(.rb-hc){opacity:0}.rkt:has(.rb-hc.play)>div:not(.rb-hc){animation:rbHullOut .9s ease 1.4s both}';
+    document.head.appendChild(st);
+  })();
+  /* the closed rocket in a box w x h, the engines at its foot (ship picture on the booster picture: 152.5 m in all, 20 m wide) */
+  function hull(left, top, w, h, play) {
+    var H = 152.5;
+    return '<div class="rb-hc' + (play ? ' play' : '') + '" style="left:' + left + 'px;top:' + top + 'px;width:' + w + 'px;height:' + h + 'px" aria-hidden="true">' +
+      '<img alt="" src="img/launch/ship-turned.webp" style="top:0;height:' + (72 / H * 100).toFixed(3) + '%">' +
+      '<img alt="" src="img/launch/booster-turned.webp" style="top:' + (71 / H * 100).toFixed(3) + '%;height:' + (81.5 / H * 100).toFixed(3) + '%"></div>';
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function bounds(rs) { return [Math.min.apply(0, rs.map(function (r) { return r[0]; })), Math.min.apply(0, rs.map(function (r) { return r[1]; })), Math.max.apply(0, rs.map(function (r) { return r[2]; })), Math.max.apply(0, rs.map(function (r) { return r[3]; }))]; }
   /* one stage as svg: hull outline and the space inside, each part's blueprint or its finished picture, hatching on the next part */
@@ -162,6 +183,7 @@ window.RocketBig = (function () {
         var full = function () { return 'built'; };
         o.push('<div class="rb-out v4o" style="' + (outV ? shipOut : shipIn) + '" data-in="' + shipIn + '" data-out="' + shipOut + '">' + v4Stage('ship', full, [0, 0, S.w, S.h], { fuel: fs }) + '</div>');
         o.push('<div class="rb-out v4o" style="' + (outV ? boostOut : boostIn) + '" data-in="' + boostIn + '" data-out="' + boostOut + '">' + v4Stage('booster', full, [0, 0, Bo.w, Bo.h], { fuel: fb }) + '</div>');
+        if (HULL_ON && outV) { var hh = bottom - top, hw = hh * 20 / 152.5, play = HULL_TRY || !hullSeen(); o.push(hull(cx - hw / 2, top, hw, hh, play)); if (play) hullMark(); }
       } else {
       o.push('<img class="rb-out" alt="" src="' + IMG + S.out + '" style="' + (outV ? shipOut : shipIn) + '" data-in="' + shipIn + '" data-out="' + shipOut + '">');
       o.push('<img class="rb-out" alt="" src="' + IMG + Bo.out + '" style="' + (outV ? boostOut : boostIn) + '" data-in="' + boostIn + '" data-out="' + boostOut + '">');
@@ -235,6 +257,8 @@ window.RocketBig = (function () {
   }
   /* the rocket standing on Home's pad (rocket.html?home=1): one stage's layers, at the student's build stage (state(id) = built, wip or plan) */
   function padStage(name, state, fuel, ready) { readyNow = !!ready; return v4Stage(name, state, [0, 0, ART[name].w, ART[name].h], { fuel: fuel }); }
-  var api = { draw: draw, pic: pic, setView: setView, ART: ART, phone: null, v4: V4, padStage: padStage };
+  /* the closed rocket for Home's pad: plays the rings once per student, like the rocket page */
+  function padHull(left, top, w, h) { if (!HULL_ON) return ''; var play = HULL_TRY || !hullSeen(); if (play) hullMark(); return hull(left, top, w, h, play); }
+  var api = { draw: draw, pic: pic, setView: setView, ART: ART, phone: null, v4: V4, padStage: padStage, padHull: padHull };
   return api;
 })();
