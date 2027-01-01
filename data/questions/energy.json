@@ -661,7 +661,10 @@
      "the mechanical store",
      "the force of gravity",
      "gravitational",
-     "by gravity"
+     "by gravity",
+     "magnetic force",
+     "electrostatic force",
+     "hard work"
     ]
    },
    "feedback": "When a force moves an object, energy is transferred mechanically: the force does work. Here the student's push transfers energy from the student's chemical store to the box.",
@@ -727,7 +730,11 @@
     "isnt",
     "store",
     "gravity",
-    "gravitational"
+    "gravitational",
+    "magnetic",
+    "magnetically",
+    "electrostatic",
+    "hard"
    ],
    "use": [
     "check",
@@ -1283,7 +1290,12 @@
     "it heats the water",
     "heats up",
     "the water heats up",
-    "chemical store of the gas"
+    "chemical store of the gas",
+    "thermal energy of the gas",
+    "the gas thermal energy",
+    "the gas's thermal energy",
+    "thermal store of the gas burner",
+    "the gas thermal store"
    ],
    "tests": {
     "right": [
@@ -1324,7 +1336,14 @@
      "gas",
      "heats up",
      "thermal and electrical",
-     "thermal energy is destroyed"
+     "thermal energy is destroyed",
+     "thermal energy of the gas",
+     "the gas thermal energy",
+     "thermal energy of the gas",
+     "the gas thermal energy",
+     "the gas's thermal energy",
+     "thermal store of the gas burner",
+     "the gas thermal store"
     ]
    },
    "feedback": "The water gets hotter, so its thermal store increases. The energy comes from the chemical store of the gas (and oxygen) and reaches the water by heating.",

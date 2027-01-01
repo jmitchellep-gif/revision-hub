@@ -33,3 +33,7 @@ for _id, _store in [("S30-08", "elastic"), ("S30-15", "thermal"), ("S30-28", "th
 tfix("S35-07", add_rw=["fuel", "friction", "frictional", "drag", "air", "magnetic"], wrong=["force per kg of fuel", "frictional force per unit mass"])
 tfix("S35-22", drop_rw=["ground", "floor", "surface"], reject=["friction with the ground", "friction from the ground", "friction with the floor", "friction on the ground"],
      right=["air resistance as it falls towards the ground"], wrong=["friction with the ground"])
+
+# Gemini check 1 Jan: wrong answers scored through broad word groups
+tfix("S30-07", add_rw=["magnetic", "magnetically", "electrostatic", "hard"], wrong=["magnetic force", "electrostatic force", "hard work"])
+tfix("S30-15", reject=["thermal energy of the gas", "the gas thermal energy", "the gas's thermal energy", "thermal store of the gas burner", "the gas thermal store"], wrong=["thermal energy of the gas", "the gas thermal energy", "the gas's thermal store"])
