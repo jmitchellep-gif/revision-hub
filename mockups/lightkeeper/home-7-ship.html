@@ -298,6 +298,8 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 @keyframes jolt3{0%{transform:none}30%{transform:translateY(2px)}60%{transform:translateY(-1px)}100%{transform:none}}
 .cer3.calm3 *{transition-duration:.3s!important;animation:none!important}
 .skip3{position:absolute;z-index:9;background:var(--dk-hud)!important;min-height:44px;color:var(--ink)}.cer3 #dk3{pointer-events:none}.cer3 .hot,.cer3 .p3,.cer3 .bk4{pointer-events:none}
+.cer3:not(.fade3) .fl3b{opacity:0}.cer3.grey3 #sky7{filter:grayscale(1) brightness(.45)}.cer3.grey3 .fl3b{opacity:1}.cer3.grey3 .fl3{opacity:1!important}.cer3.grey3.fade3 .fl3{opacity:0!important;transition:opacity 2.4s ease!important}
+.cer3.grey3 #sky7p{-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 var(--r),transparent calc(var(--r) + 14%));mask-image:radial-gradient(circle at 50% 50%,#000 var(--r),transparent calc(var(--r) + 14%))}.cer3 .fl3b{transition:opacity 2s ease}#sky7p{position:absolute;border:0;pointer-events:none;background:#000}
 .fl3b{position:absolute;pointer-events:none;-webkit-backdrop-filter:saturate(var(--sat));backdrop-filter:saturate(var(--sat));-webkit-mask-image:linear-gradient(transparent,#000 60px);mask-image:linear-gradient(transparent,#000 60px)}
 .fl3{position:absolute;pointer-events:none;-webkit-backdrop-filter:saturate(0) sepia(.45) brightness(.88);backdrop-filter:saturate(0) sepia(.45) brightness(.88);-webkit-mask-image:linear-gradient(transparent,#000 60px);mask-image:linear-gradient(transparent,#000 60px)}   /* the strong count beside stars lit, as the Map and the ground view give it (31 Dec) */
 .ms3{width:.9em;height:.9em;flex:none;margin-right:.3em;fill:var(--orb-plate);overflow:visible}
@@ -380,7 +382,8 @@ function windowHTML(sc,ox,oy){/* the doors are painted on the closed picture: tw
   +`<button class="hot win" data-door="galaxy" style="${R0(g,sc,ox,oy)}" aria-label="Your galaxy: open the map"></button>`}
 /* the galaxy through the window: one frame kept between layouts, so a resize or a tab change doesn't reload it */
 function sky(css){let f=document.getElementById("sky7");if(!css){if(f)f.style.display="none";return}
- if(!f){f=document.createElement("iframe");f.id="sky7";f.tabIndex=-1;f.title="";f.src=`map.html?bg=1&win=1&drive=${DRIVE}${(location.search.match(/[?&]lit=[\d,]+/)||[""])[0].replace("?","&")}`;document.getElementById("scene").insertBefore(f,document.getElementById("sceneB"))}f.style.cssText=css}
+ if(!f){f=document.createElement("iframe");f.id="sky7";f.tabIndex=-1;f.title="";/* on board the galaxy always fills the window, whatever the drive (John, 1 Jan, replacing "small and distant until the drives", 16 Dec) */
+  f.src=`map.html?bg=1&win=1&drive=3${(location.search.match(/[?&]lit=[\d,]+/)||[""])[0].replace("?","&")}`;document.getElementById("scene").insertBefore(f,document.getElementById("sceneB"))}f.style.cssText=css}
 /* ---- THE 3D ROOM (John, 30 Dec "Ok go"): a stand-in until ChatGPT's final art; the pieces and their places come from "Make the ship view truly stunning" (img/room3d/, places.js) ---- */
 const R3ON=!/[?&]art=old/.test(location.search)&&!!window.R3_PLACES,R3D="img/room3d/",RP=window.R3_PLACES||{};
 /* the framed picture (John, 30 Dec): everyone starts with the blueprint and can swap it for three starters; each space-image card earned adds its picture */
@@ -457,7 +460,7 @@ function firstOpen(){const again=/[?&]again=1/.test(location.search),calm=matchM
  const end=()=>{if(over)return;over=true;T.forEach(t=>typeof t==="number"?clearTimeout(t):0);sk.remove();DMOVE="";DOORS="open";try{localStorage.setItem(DKEY,"open")}catch(x){}
   if(!again){if(L.setShutters)L.setShutters();try{L.shutters=true}catch(x){}if(window.LK_MOMENTS)LK_MOMENTS.see("doors")}
   history.replaceState(null,"",location.pathname+location.search.replace(/([?&])(doors=first|again=1)&?/g,"$1").replace(/[?&]$/,"")+location.hash);
-  DBUSY=false;if(rail){rail.style.transition="";rail.style.filter=""}B.remove("cer3","dim3","up3","open3","calm3");render();setTimeout(()=>{if(window.LK_MOMENTS&&LK_MOMENTS.quote("doors"))LK_MOMENTS.card("doors",{})},calm?0:400)};
+  DBUSY=false;if(rail){rail.style.transition="";rail.style.filter=""}{const p=document.getElementById("sky7p");if(p)p.remove()}B.remove("cer3","dim3","up3","open3","calm3","fade3");render();setTimeout(()=>{if(window.LK_MOMENTS&&LK_MOMENTS.quote("doors"))LK_MOMENTS.card("doors",{})},calm?0:400)};
  sk.onclick=end;addEventListener("keydown",e=>{if(e.key==="Escape"&&!over&&!document.querySelector(".qk-ov")){e.stopPropagation();end()}},true);
  /* the side menu of the frame around the page dims with the room */
  const rail=(()=>{let w=window;for(let k=0;k<4;k++){try{const r=w.document.getElementById("rail");if(r)return r;if(w===w.parent)break;w=w.parent}catch(x){break}}return null})();
@@ -465,14 +468,24 @@ function firstOpen(){const again=/[?&]again=1/.test(location.search),calm=matchM
  const railUp=()=>{if(rail){rail.style.transition="filter 1.6s ease";rail.style.filter=""}};
  /* Skip in the glass's top corner, clear of the panels and the top buttons */
  if(GBOX){sk.style.left=(GBOX[0]+GBOX[2]-14)+"px";sk.style.top=(GBOX[1]+12)+"px";sk.style.transform="translateX(-100%)"}
- /* 0.6 s: lights down low; a beat, and the locks let go with a jolt; the doors start heavily and move with purpose; the lights rise as they finish */
+ /* 0.6 s: lights down low; a beat, and the locks let go with a jolt; the doors start heavily and move with purpose; the lights rise as they finish.
+    Then a glimpse of the whole galaxy fully lit, fading down to the student's own (John, 1 Jan), and the quote card */
+ /* two ways in for John to compare (1 Jan), picked in the address: &open=peek (a glimpse of the whole galaxy fully lit, fading down to the student's own)
+    or &open=light (the galaxy in dim greyscale, then the student's own lighting up from the core outwards). Without either: the student's own galaxy straight away */
+ const OPEN=(location.search.match(/[?&]open=(peek|light)/)||[])[1],sky=document.getElementById("sky7"),peek=!calm&&sky&&OPEN;let pk=null;
+ if(peek){pk=document.createElement("iframe");pk.id="sky7p";pk.tabIndex=-1;pk.title="";pk.src=OPEN==="peek"?sky.src.replace(/&lit=[^&]*/,"")+"&lit=all":sky.src;pk.style.cssText=sky.style.cssText+";transition:opacity 2s ease";sky.after(pk);
+  if(OPEN==="light"){B.add("grey3");pk.style.setProperty("--r","0%")}}
  if(calm)B.add("calm3");requestAnimationFrame(()=>B.add("dim3"));
+ const go=()=>{if(over)return;
  at(700,()=>{const d=document.getElementById("doors");if(d)d.classList.add("jolt3")});
  at(1100,()=>{DMOVE="Opening";doorSign();B.add("open3");const d=document.getElementById("doors");if(!d)return;const l=d.querySelector(".l"),r=d.querySelector(".r");
   if(calm){d.style.transition="opacity .6s ease";d.style.opacity=0}else{l.style.transform=`translateX(${-l.offsetWidth-2}px)`;r.style.transform=`translateX(${r.offsetWidth+2}px)`}});
  at(2300,()=>{B.add("up3");railUp()});
  at(3400,()=>{DMOVE="";DOORS="open";doorSign();const d=document.getElementById("doors");if(d)d.remove()});
- at(4500,end)}
+ if(OPEN==="peek"&&peek){at(4900,()=>{B.add("fade3");if(pk)pk.style.opacity=0});at(7100,end)}
+ else if(OPEN==="light"&&peek){at(3900,()=>{B.add("fade3");const t0=performance.now(),D=2600,step=t=>{if(over||!pk.isConnected)return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;pk.style.setProperty("--r",(e*120).toFixed(1)+"%");if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});at(6900,end)}
+ else at(4500,end)};
+ if(pk){let ok=false;const st=()=>{if(!ok){ok=true;setTimeout(go,150)}};pk.addEventListener("load",st);setTimeout(st,2500)}else go()}
 /* the laptop and both tablets: one room picture, then each earned object on its plinth, each found book, the framed picture and the album's cards */
 /* plinths and artefacts redrawn at 90% on laptop and sideways tablet (John, 1 Jan: "a touch too big"); same file names, so a new address */
 const R3V="?v=p80b";
