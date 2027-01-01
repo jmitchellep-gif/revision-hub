@@ -15,8 +15,8 @@
      The early stars add only a little each, so the first flights climb step by step (targets from John's list; the fractions are ours, tuned with this model) */
   var FB = [0, 0.0004, 0.001, 0.004, 0.021, 0.05, 0.093, 0.35, 0.62, 1], FSH = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.17, 0.26, 0.5, 0.67, 0.83, 1], HOME = 0.3;
   /* with the pad films, 1 to 3 stars carry the fuel their burns use: three engines at full thrust burn about 2.2 t a second, and the stack is too heavy
-     to lift on fewer (ours). 1 star about 12 t (about 5 s on the clamps), 2 stars about 22 t (16 s, mostly throttled back), 3 stars about 38 t (17 s) */
-  var PADF = [0, 0.0033, 0.006, 0.0105];
+     to lift on fewer (ours). 1 star about 12 t (about 5 s on the clamps), 2 stars about 22 t (16 s, mostly throttled back), 3 stars about 44 t (20 s from ignition) */
+  var PADF = [0, 0.0033, 0.006, 0.012];
   function FUEL(n) { return window.LK_FUEL_TRY ? window.LK_FUEL_TRY(n) : PAD_FILMS && n >= 1 && n <= 3 ? [PADF[n], 0] : [n >= 9 ? 1 : FB[n], n <= 9 ? 0 : FSH[n]]; }
   /* 1 star: the engines light, but with so little fuel the flight computer stops them before the clamps let go. 2 stars: a short hop off the pad
      and back down, lower than the tower (ours: drawn as a hop, like the early Starship test hops, not worked out by the model) */
@@ -45,26 +45,31 @@
     var rk, st = function (t) { return Math.max(0, Math.min(1, t)); }, ease = function (u) { u = st(u); return u * u * (3 - 2 * u); };
     if (kind === 'hold') {
       /* the engines light and build to full while the clamps hold; at zero the flight computer sees too little fuel to fly and shuts them down, and they spool away */
-      var tOff = 2.6; tEnd = tOff + 5; ev.push({ t: tOff, n: 'Engines off' });
+      var tOff = 2.6; tEnd = tOff + 5;
       rk = [[T0, 1], [tEnd, 1]];
       for (var t = T0; t <= tEnd + 1e-6; t += 0.05) { var pw = ease((t - T0) / 1.8) * (1 - ease((t - tOff) / 2.2)); S.push({ t: t, x: 0, y: 0, a: 0, e: t < tOff ? 3 : 0, pw: pw, f: 0, bf: fuel * (1 - st((t - T0) / 3.4)), h: 0, v: 0 }); }
     } else if (kind === 'hop') {
       /* up, slowing to a hover about 110 m up (its base well below the tower's deck), a hover of a few seconds, then down faster than it rose,
          with a late hard flare just before it touches the mount. The height is built from smooth pieces; the throttle follows the push needed */
-      var HT = 110, tU = 7.5, tH = 3.2, tD = 6, TH = tU + tH + tD; tEnd = TH + 3; tmax = tU + tH / 2; maxh = HT;
-      ev.push({ t: 0, n: 'Liftoff' }, { t: tU, n: 'Hovering' }, { t: TH, n: 'Back on the pad' });
+      /* built from the forces three engines can give: up at 5 m/s² then throttled back to slow at 5 m/s², a short hover, then down at 4 m/s²
+         and a hard 5 m/s² braking burn to touch down at walking pace. Throttle follows the push needed (full = 5 m/s² up, about 0.33 = 5 m/s² down) */
+      var HT = 110, aU = 5, aF = 4, aB = 5, t1 = Math.sqrt(HT / aU), tU = 2 * t1, tH = 1.6, dF = HT * aB / (aF + aB), tf = Math.sqrt(2 * dF / aF), tb = tf * aF / aB, TH = tU + tH + tf + tb;
+      tEnd = TH + 3; tmax = tU + tH / 2; maxh = HT;
+      ev.push({ t: tU, n: 'Hovering' }, { t: TH, n: 'Back on the pad' });
       rk = [[T0, 1], [tEnd, 1]];
-      var hAt = function (t) { if (t <= 0) return 0; if (t < tU) return HT * ease(t / tU); if (t < tU + tH) return HT + 1.6 * Math.sin((t - tU) / tH * Math.PI); if (t < TH) { var d = (t - tU - tH) / tD; return HT * (1 - ease(Math.pow(d, 0.8))); } return 0; };
+      var acc2 = function (t) { if (t <= 0 || t >= TH) return 0; if (t < t1) return aU; if (t < tU) return -aU; if (t < tU + tH) return 0; if (t < tU + tH + tf) return -aF; return aB; };
+      var h = 0, v = 0;
       for (var t2 = T0; t2 <= tEnd + 1e-6; t2 += 0.05) {
-        var h = Math.max(0, hAt(t2)), hp = Math.max(0, hAt(t2 - 0.05)), hn = Math.max(0, hAt(t2 + 0.05)), v = (hn - hp) / 0.1, acc = (hn - 2 * h + hp) / 0.0025;
-        var flare = t2 > TH - 1.6 && t2 <= TH ? 0.35 * Math.sin((t2 - (TH - 1.6)) / 1.6 * Math.PI) : 0;
-        var pw2 = t2 < 0 ? 0.8 * ease((t2 - T0) / 1.8) : t2 <= TH ? Math.min(1, Math.max(0.35, 0.62 + 0.38 * (acc / 4) + flare + 0.05 * Math.sin(t2 * 9) * st((t2 - tU) / 0.5) * (1 - st((t2 - tU - tH) / 0.5)))) : 0.9 * (1 - ease((t2 - TH) / 1.4));
+        var ac = acc2(t2);
+        if (t2 > 0 && t2 < TH) { v += ac * 0.05; h += v * 0.05; } else { if (t2 >= TH) { h = 0; } v = 0; }
+        if (h < 0) h = 0;
+        var pw2 = t2 < 0 ? 0.8 * ease((t2 - T0) / 1.8) : t2 < TH ? Math.max(0.33, Math.min(1, (ac + 9.81) / 14.81)) : 0.9 * (1 - ease((t2 - TH) / 1.4));
         S.push({ t: t2, x: 0, y: h, a: 0, e: t2 < TH ? 3 : 0, pw: pw2, f: 0, bf: fuel * (1 - st((t2 - T0) / (TH + 3))), h: h, v: Math.abs(v) });
       }
     } else {
       var A = 6, TB = 17, AX = 0.55, vb = A * TB, hb = A * TB * TB / 2, vx = AX * TB, xb = AX * TB * TB / 2, tA = TB + vb / G, hA = hb + vb * vb / (2 * G), tI = tA + Math.sqrt(2 * hA / G);
       tEnd = tI + 2.6; maxh = hA; tmax = tA;
-      ev.push({ t: 0, n: 'Liftoff' }, { t: 7.6, n: 'Clear of the tower' }, { t: TB, n: 'Engines off' }, { t: tA, n: 'Highest point' }, { t: tI, n: 'Into the sea' });
+      ev.push({ t: 7.6, n: 'Clear of the tower' }, { t: tA, n: 'Highest point' }, { t: tI, n: 'Into the sea' });
       rk = [[T0, 1], [6, 1], [8.5, 3.6], [15, 3.6], [16.4, 1.4], [18.4, 1.4], [20, 4.6], [tA - 3, 4.6], [tA, 1.6], [tA + 3, 5.2], [tI - 2.5, 5.2], [tI, 1], [tEnd, 1]];
       for (var t3 = T0; t3 <= tEnd + 1e-6; t3 += 0.05) {
         var b = Math.max(0, Math.min(t3, TB)), c = Math.max(0, t3 - TB), y, x, vy, vxx;
@@ -575,8 +580,8 @@
     })() : null;
     /* the camera: the pad and tower in view, widening as the rocket climbs (never closing in again while it falls), with a small shake from the engines on the ground */
     /* the pad films keep one small readout in the clock's panel, so the picture has the whole window above the Skip button */
-    var prEl = null;
-    if (F.padFilm) { hud.querySelector('.fl-pb').style.display = hud.querySelector('.fl-ps').style.display = 'none'; prEl = document.createElement('div'); prEl.className = 'pfr'; hud.querySelector('.fl-clock').appendChild(prEl); }
+    var prEl = null, evEl0;
+    if (F.padFilm) { hud.querySelector('.fl-pb').style.display = hud.querySelector('.fl-ps').style.display = 'none'; evEl0 = hud.querySelector('.fl-clock .ev'); evEl0.style.minHeight = '0'; prEl = document.createElement('div'); prEl.className = 'pfr'; hud.querySelector('.fl-clock').appendChild(prEl); }
     var prLast = 0; function padRead(t) { var nw = performance.now(); if (nw - prLast < 120 && !ended) return; prLast = nw; var q = at(F.S, t), hh = Math.max(0, q.y);
       prEl.textContent = 'Height ' + (hh < 1000 ? fmt(Math.round(hh)) + ' m' : km(hh) + ' km') + ' \u00b7 ' + fmt(q.v * 3.6) + ' km/h \u00b7 ' + (q.e ? q.e + ' engines lit' : 'engines off'); }
     function padUsable() { var ec = ov.querySelector('.fl-end'); if (ec) return { top: 20, bot: ec.getBoundingClientRect().top - 12 }; var c = hud.querySelector('.fl-clock').getBoundingClientRect(); return { top: c.bottom + 10, bot: H - (PH ? 76 : 34) }; }
@@ -643,7 +648,7 @@
       ctx.save(); ctx.translate(X(q.x), Y(q.y + cm)); ctx.rotate(q.a); ctx.scale(k, k); ctx.translate(0, cm - 11);
       /* the plume: a white-hot core and a golden flame, shorter when throttled back, splashing sideways when it meets the ground */
       if (pw > 0.02) {
-        var fl = 0.93 + 0.07 * Math.sin(t * 37) * Math.sin(t * 23 + 1), L = (F.kind === 'hold' ? 48 : 30) * (0.35 + 0.65 * pw) * fl, gnd = q.a < 0.3 ? q.y + 11 : 1e9, Lc = Math.min(L, gnd + 2);
+        var fl = 0.93 + 0.07 * Math.sin(t * 37) * Math.sin(t * 23 + 1), L = 48 * (0.35 + 0.65 * pw) * fl, gnd = q.a < 0.3 ? q.y + 11 : 1e9, Lc = Math.min(L, gnd + 2);
         ctx.save(); ctx.globalCompositeOperation = 'lighter';
         var gp = ctx.createLinearGradient(0, 0, 0, Lc); gp.addColorStop(0, K.core); gp.addColorStop(0.25, C.plume); gp.addColorStop(1, 'rgba(255,217,138,0)');
         ctx.globalAlpha = Math.min(1, 0.35 + pw); ctx.fillStyle = gp; ctx.beginPath(); ctx.moveTo(-WD * 0.42, 1); ctx.quadraticCurveTo(-WD * 0.62, Lc * 0.5, 0, Lc); ctx.quadraticCurveTo(WD * 0.62, Lc * 0.5, WD * 0.42, 1); ctx.closePath(); ctx.fill();
