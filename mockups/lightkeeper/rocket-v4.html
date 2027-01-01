@@ -68,7 +68,7 @@ function stage(name,s){
   }
   /* the tanks first, then the fuel inside them, then everything else, the hull last */
   part(tank);
-  var fu=window.LK_FLIGHT&&LK_FLIGHT.fuel?LK_FLIGHT.fuel(S.stars):[Math.min(S.stars,9)/9,Math.max(0,S.stars-9)/6],share=name==='booster'?fu[0]:fu[1];
+  var share=name==='booster'?Math.min(S.stars,9)/9:Math.max(0,Math.min(6,S.stars-9))/6;
   if(state(tank)==='built')T.fuel.forEach(function(t){var b=t.box;
     o.push('<div class="fuel '+t.tank+'" style="'+px(b,s)+'"><i style="height:'+(share*100)+'%;'+mask(D+name+'-fuel-'+t.tank+'.webp')+';-webkit-mask-size:'+b[2]*s+'px '+b[3]*s+'px;mask-size:'+b[2]*s+'px '+b[3]*s+'px"></i></div>')});
   Object.keys(L).forEach(function(id){if(id!==tank&&id!=='hull')part(id)});
