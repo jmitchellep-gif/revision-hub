@@ -573,7 +573,7 @@
       /* the ground scene's own layers ("Make the ground view truly stunning", 1 Jan 2027: 16 px a metre, straight on), so the launch matches the Home it starts from.
          "turned" is the film's way round; ?side=facing shows today's Home's. Neither is approved by John yet */
       var side = /[?&]side=facing/.test(location.search) ? 'facing' : 'turned', img = {};
-      ['booster-' + side, 'ship-' + side, 'tower', 'mount', 'ground'].forEach(function (nm) { var im = new Image(); im.src = IMG + nm + '.webp'; img[nm.replace('-' + side, '')] = im; });
+      ['booster-' + side, 'ship-' + side, 'tower', 'mount', 'ground', 'clamps-back', 'clamps-front', 'clamps-back-open', 'clamps-front-open'].forEach(function (nm) { var im = new Image(); im.src = IMG + nm + '.webp'; img[nm.replace('-' + side, '')] = im; });
       var hmax = [], mx = 0; F.S.forEach(function (q) { mx = Math.max(mx, q.y); hmax.push(mx); });
       function hiBy(t) { var i = Math.max(0, Math.min(F.S.length - 1, Math.round((t - F.S[0].t) / 0.05))); return hmax[i]; }
       return { K: K, puffs: puffs, drops: drops, hills: hills, lamps: lamps, hiBy: hiBy, img: img };
@@ -619,6 +619,10 @@
       var I = PF.img, ok = function (im) { return im && im.complete && im.naturalWidth; };
       if (ok(I.ground)) ctx.drawImage(I.ground, X(-182), Y(1.5), 364 * k, 4.5 * k);
       if (ok(I.tower)) ctx.drawImage(I.tower, X(-10), Y(171), 40 * k, 171 * k);   /* the Home tower, as the ground view draws it */ else tower(Math.max(0, t));
+      /* hold-down clamps grip the booster's skirt until liftoff, then swing 1.3 m out; with 1 star they never let go. Back ones behind the mount, front ones over the booster */
+      var rel = F.kind === 'hold' ? 0 : Math.max(0, Math.min(1, (t + 0.1) / 0.35));
+      var clamps = function (a, b) { [[I[a], 1 - rel], [I[b], rel]].forEach(function (c) { if (c[1] > 0.01 && ok(c[0])) { ctx.globalAlpha = c[1]; ctx.drawImage(c[0], X(-17), Y(16), 41 * k, 16 * k); } }); ctx.globalAlpha = 1; };
+      clamps('clamps-back', 'clamps-back-open');
       if (ok(I.mount)) ctx.drawImage(I.mount, X(-17), Y(13), 41 * k, 13 * k);
       /* the engines' light on everything near them */
       /* the engines' light: on the pad, the mount, the tower and the steam near them, fading with height and dying with the engines */
@@ -627,6 +631,7 @@
         rg.addColorStop(0, 'rgba(' + K.glow.join(',') + ',' + (0.5 * pw * near).toFixed(3) + ')'); rg.addColorStop(1, 'rgba(' + K.glow.join(',') + ',0)'); ctx.fillStyle = rg; ctx.fillRect(gx - gr, gy - gr, gr * 2, gr * 2); ctx.restore(); }
       /* the rocket, unless it has gone into the sea */
       if (!q.gone) padRocket(q, t);
+      clamps('clamps-front', 'clamps-front-open');
       padSteam(t);
       if (F.tI != null && t >= F.tI) padSplash(t - F.tI, q);
     }
