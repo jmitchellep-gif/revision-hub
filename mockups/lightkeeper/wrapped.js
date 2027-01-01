@@ -20,6 +20,20 @@
 .wr .n{position:absolute;right:-12px;top:-10px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--wr-pill);color:var(--ink);border:1.5px solid var(--wr-gold-2);font:800 12px/19px var(--font-body);text-align:center;box-sizing:border-box}
 .wr.sm{width:18px;height:26px;filter:drop-shadow(0 0 0 transparent)}.wr.sm::before{content:"";position:absolute;inset:-8px -10px}.wr.sm .n{right:auto;left:20px;top:-6px;height:18px;min-width:18px;font-size:10px;line-height:15px;padding:0 4px}
 .wr:hover,.wr:focus-visible{outline:3px solid var(--wr-gold-2);outline-offset:3px;border-radius:4px}
+.wr.ent{pointer-events:none}
+@keyframes wrRise{from{transform:translateY(var(--d));clip-path:inset(0 0 var(--d) 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes wrDrop{from{transform:translateY(calc(var(--d) * -1));clip-path:inset(var(--d) 0 0 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes wrLand{0%{transform:none}35%{transform:translateY(1px) scaleY(.95)}100%{transform:none}}
+@keyframes wrLit{from{filter:brightness(.25) drop-shadow(0 4px 8px var(--wr-shadow));opacity:.5}to{filter:brightness(1) drop-shadow(0 4px 8px var(--wr-shadow));opacity:1}}
+.wr-glow,.wr-lamp,.wr-glint,.wr-slot{position:fixed;pointer-events:none;z-index:59}
+.wr-glow{border-radius:50%;background:radial-gradient(ellipse at 50% 50%,var(--wr-edge) 0,transparent 70%);opacity:0;animation:wrGlow 1.6s ease both}
+@keyframes wrGlow{0%{opacity:0}30%{opacity:.9}100%{opacity:0}}
+.wr-lamp{background:radial-gradient(ellipse at 50% 8%,var(--wr-edge) 0,transparent 62%);opacity:0;animation:wrLamp 2s ease both}
+@keyframes wrLamp{0%{opacity:0}25%{opacity:.85}100%{opacity:.35}}
+.wr-glint{z-index:61;-webkit-mask:url(img/wrap/foil-pack-small.webp) 0 0/100% 100%;mask:url(img/wrap/foil-pack-small.webp) 0 0/100% 100%;background:linear-gradient(110deg,transparent 30%,var(--wr-edge) 50%,transparent 70%) -160% 0/260% 100% no-repeat;mix-blend-mode:screen}
+.wr-glint.go{transition:background-position 1.1s ease-in-out;background-position:160% 0}
+.wr-slot{z-index:61;border-radius:2px;background:var(--wr-back-2);box-shadow:inset 0 1px 2px var(--wr-shadow),0 1px 0 var(--wr-edge);transition:opacity .5s ease}
+.wr-slot.shut{opacity:0}
 .wr-fly{position:fixed;z-index:61;width:46px;height:64px;pointer-events:none;filter:drop-shadow(0 8px 16px var(--wr-shadow));transition:transform 1.1s cubic-bezier(.3,.1,.2,1),opacity .3s}
 .wr-big{position:fixed;z-index:81;left:50%;top:50%;width:180px;height:252px;margin:-126px 0 0 -90px;pointer-events:none;transition:transform .5s ease,opacity .35s ease .25s;filter:drop-shadow(0 20px 40px var(--wr-shadow))}
 .wr-big.go{transform:translateY(-40px) scale(1.15);opacity:0}
@@ -44,14 +58,35 @@
   function arrive(id, t, o) {
     style(); if (o && o.replay) { if (!TEMP.includes(id)) TEMP.push(id); } else { const r = get(); if (!r.ids.includes(id)) { r.ids.push(id); if (!t) r.fly = (r.fly || []).concat(id); put(r); } }
     if (!t) return; tgt = t; if (RM()) { show(); return; }
-    fly(() => show());
+    setTimeout(() => fly(() => show()), o && o.now ? 0 : 700);
   }
-  function fly(done) {
-    const f = document.createElement('div'); f.className = 'wr-fly'; f.innerHTML = pack();
-    f.style.left = (innerWidth / 2 - 23) + 'px'; f.style.top = (innerHeight + 20) + 'px'; document.body.appendChild(f);
-    const p = where(tgt);
-    requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transform = `translate(${p.x - (innerWidth / 2 - 23)}px,${p.y - innerHeight - 20}px) rotate(-8deg)`; }));
-    setTimeout(() => { f.remove(); done(); }, 1150);
+  /* the entrance happens at the album itself, never across the screen (John, 1 Jan). Three on trial, ?entrance=rise|lamp|drop
+     (rise is the default); ?entrance=all plays the three one after another on the real Home. Each about 1.5 s, quiet. */
+  const ENT = (location.search.match(/[?&]entrance=(rise|lamp|drop|all)/) || [])[1] || 'rise';
+  function fly(done, kind) {
+    show(); const el = document.getElementById('wrPile'); if (!el) { done(); return; }
+    kind = kind || (ENT === 'all' ? 'rise' : ENT);
+    const r = el.getBoundingClientRect(), H = r.height, fx = [];
+    const add = (cls, css) => { const d = document.createElement('div'); d.className = cls; d.style.cssText = css; document.body.appendChild(d); fx.push(d); return d; };
+    el.classList.add('ent'); const n = el.querySelector('.n'); if (n) n.style.opacity = '0';
+    const end = () => { el.classList.remove('ent'); el.style.animation = ''; if (n) { n.style.transition = 'opacity .4s'; n.style.opacity = '1'; } fx.forEach(d => d.remove()); done(); };
+    if (kind === 'rise') {
+      /* soft light opens between the pages, then the pack slides up out of the fold and settles */
+      add('wr-glow', `left:${r.left - r.width * .4}px;top:${r.bottom - H * .35}px;width:${r.width * 1.8}px;height:${H * .7}px`);
+      el.style.setProperty('--d', H + 'px'); el.style.animation = 'wrRise 1.1s cubic-bezier(.2,.75,.25,1) .35s both';
+      setTimeout(end, 1700);
+    } else if (kind === 'lamp') {
+      /* a small lamp above the album comes on; the pack is there in the dark, lights up, and the foil catches one slow glint */
+      add('wr-lamp', `left:${r.left + r.width / 2 - r.width * 1.1}px;top:${r.top - H * 1.3}px;width:${r.width * 2.2}px;height:${H * 2.6}px`);
+      el.style.animation = 'wrLit 1s ease .2s both';
+      const g = add('wr-glint', `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${H}px`);
+      setTimeout(() => g.classList.add('go'), 900); setTimeout(end, 2100);
+    } else {
+      /* it drops a short way from a slot in the wall just above, and lands with a little weight */
+      const slot = add('wr-slot', `left:${r.left - 4}px;top:${r.top - H * .55}px;width:${r.width + 8}px;height:${Math.max(3, H * .07)}px`);
+      el.style.setProperty('--d', (H * .55) + 'px'); el.style.animation = 'wrDrop .62s cubic-bezier(.55,0,.9,.45) .4s both, wrLand .32s ease-out 1.02s';
+      setTimeout(() => slot.classList.add('shut'), 1100); setTimeout(end, 1700);
+    }
   }
   function open(o) {
     o = o || {}; const id = all()[0]; if (!id) return false;
@@ -158,6 +193,10 @@
   }
   addEventListener('resize', () => show()); addEventListener('scroll', () => show(), true);
   /* ?unwrap=<moment id>: a link that shows the whole thing straight away (a pack lands on Home, then opens); it saves nothing */
+  if (/[?&]entrance=all/.test(location.search)) setTimeout(function wait(n) { if (!tgt && n < 20) return setTimeout(() => wait(n + 1), 250);
+    if (!TEMP.includes('doors')) TEMP.push('doors'); const K = ['rise', 'lamp', 'drop']; let i = 0;
+    const next = () => { const el = document.getElementById('wrPile'); if (el) el.style.visibility = 'hidden'; setTimeout(() => { if (el) el.style.visibility = ''; fly(() => { if (++i < 3) setTimeout(next, 1600); }, K[i]); }, 700); };
+    setTimeout(next, 300); }, 1500, 0);
   { const m = location.search.match(/[?&]unwrap=([\w-]+)/); if (m) setTimeout(function wait(n) { if (!tgt && n < 20) return setTimeout(() => wait(n + 1), 250); arrive(m[1], tgt, { replay: true }); setTimeout(() => open(), RM() ? 300 : 1900); }, 1200, 0); }
   window.LK_WRAPPED = { ALL: true, arrive, show, open, waiting: all };
 })();
