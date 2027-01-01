@@ -593,6 +593,8 @@
       /* the view widens as it climbs, up to about 950 m tall, so the rocket stays large; above that it follows the rocket, and the readout gives the height */
       var Hm = Math.max(PH ? 235 : 205, Math.min(PH ? 1050 : 950, 1.15 * hy + 225)), sc = Math.max(Hm / uh, (PH ? 250 : 280) / W);
       var lo = Math.max(-10, hy + 178 - 0.9 * uh * sc), cy = lo + uh * sc / 2, cx = (PH ? 0 : 25) + (PH ? 0.95 : 0.8) * q.x;
+      /* 3 stars: a cut to a close follow shot for the top of the climb (engines off, slowing, tipping over), then a cut back wide for the fall */
+      if (F.sea && hy > 480 && t < F.tmax + 5) { var sc2 = (PH ? 430 : 470) / uh; return { cx: q.x, cy: hy + 60, sc: sc2, my: (u.top + u.bot) / 2 }; }
       /* coming down, the view opens out to hold the tower and the splash together */
       if (F.sea && t > F.tmax) { var wq = sm3((t - F.tmax - 4) / 10), span = F.range + 260, scw = span / W; sc = sc + (Math.max(sc, scw) - sc) * wq; cx = cx + (F.range / 2 - 20 - cx) * wq; lo = Math.max(-10, hy + 178 - 0.9 * uh * sc); cy = lo + uh * sc / 2; }
       var sh = q.pw * Math.max(0, 1 - (q.y + 11) / 60) * (F.kind === 'hold' ? 0.9 : 0.35);
