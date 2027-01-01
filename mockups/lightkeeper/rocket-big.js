@@ -84,49 +84,71 @@ window.RocketBig = (function () {
       '@keyframes rbHullFade{from{opacity:0}to{opacity:1}}@keyframes rbHullOut{from{opacity:1}to{opacity:0}}';
     document.head.appendChild(st);
   })();
-  /* the build: rings lowered on one after another from the bottom up, each easing down and seating with a glint of light; the cutaway under
-     each ring goes as it seats (its side flaps too, so nothing of the quarter-turned cutaway shows past the hull). Then the heat tiles fly in
-     and settle on the windward half (once the ground view's tile layer is in: HULL_L.tiles). About 2.6 s in all */
-  var RINGS = 14, R_T0 = 0.35, R_GAP = 0.13, R_DUR = 0.36, TILES = 10;
-  var HULL_L = { ship: 'img/launch/ship-turned.webp', booster: 'img/launch/booster-turned.webp', tiles: null };
-  /* the closed rocket in a box w x h, the engines at its foot (ship picture on the booster picture: 152.5 m in all, 20 m wide) */
+  /* THE BUILD (John, 1 Jan 2027: "one ring at a time going up the rocket", 2 to 3 s, then the heat tiles "fly in to attach"). Pieces from
+     "Make the ground view truly stunning" (img/launch/ring/, same frames as ship-turned and booster-turned: x -10..10 m, ship z 90..162,
+     booster z 10..91.5, 16 px a metre). Steel rings are lowered on from the bottom up, breaking on the real seams, each easing down and seating;
+     the cutaway under a ring goes as it seats, and the fins stand in for the cutaway's own. Then the tiles fly in from the windward side in six
+     groups, bottom first, while the fins turn a quarter round to edge-on, and the finished pictures take over. About 2.9 s */
+  var RING_Z = [10, 21.86, 31.01, 40.16, 49.31, 58.46, 67.61, 76.76, 85.91, 97.15, 108.65, 120.15, 131.65, 143.15, 154.65, 162];
+  var RINGS = RING_Z.length - 1, R_T0 = 0.3, R_GAP = 0.1, R_DUR = 0.34, T_TILE = 1.85, T_GAP = 0.08, T_DUR = 0.3, T_FIN = 1.85, T_FINE = 2.55, T_END = 2.6, T_FADE = 0.3;
+  var RG = 'img/launch/ring/', ZT = 162, ZH = 152, HULL_L = { ship: 'img/launch/ship-turned.webp', booster: 'img/launch/booster-turned.webp' };
   function hull(left, top, w, h, play) {
-    var H = 152.5, pics = function () {
-      return '<img alt="" src="' + HULL_L.ship + '" style="top:0;height:' + (72 / H * 100).toFixed(3) + '%">' +
-        '<img alt="" src="' + HULL_L.booster + '" style="top:' + (71 / H * 100).toFixed(3) + '%;height:' + (81.5 / H * 100).toFixed(3) + '%">';
-    };
+    var pos = function (part) { return part === 'ship' ? 'top:0;height:' + (72 / ZH * 100).toFixed(3) + '%' : 'top:' + ((ZT - 91.5) / ZH * 100).toFixed(3) + '%;height:' + (81.5 / ZH * 100).toFixed(3) + '%'; };
+    var two = function (ship, boost, cls, st) { return (ship ? '<img alt="" class="' + (cls || '') + '" src="' + ship + '" style="' + pos('ship') + (st || '') + '">' : '') + (boost ? '<img alt="" class="' + (cls || '') + '" src="' + boost + '" style="' + pos('booster') + (st || '') + '">' : ''); };
     var o = '<div class="rb-hc' + (play ? ' play' : '') + '" style="left:' + left + 'px;top:' + top + 'px;width:' + w + 'px;height:' + h + 'px" aria-hidden="true">';
-    if (!play || matchMedia('(prefers-reduced-motion: reduce)').matches) return o + pics() + '</div>';
+    var fin = two(HULL_L.ship, HULL_L.booster, 'hfinal');
+    if (!play || matchMedia('(prefers-reduced-motion: reduce)').matches) return o + fin + '</div>';
     for (var i = 0; i < RINGS; i++) {
-      var t = 1 - (i + 1) / RINGS;   /* ring i, counted from the bottom */
-      o += '<div class="hb" data-i="' + i + '" style="top:' + (t * 100).toFixed(4) + '%;height:' + (100 / RINGS + 0.04).toFixed(4) + '%;opacity:0">' +
-        '<div class="hi" style="top:' + (-t * RINGS * 100).toFixed(4) + '%;height:' + (RINGS * 100) + '%">' + pics() + '</div></div>';
+      var z0 = RING_Z[i], z1 = RING_Z[i + 1], t = (ZT - z1) / ZH, hh = (z1 - z0) / ZH;
+      o += '<div class="hb" data-i="' + i + '" style="top:' + (t * 100).toFixed(4) + '%;height:' + (hh * 100 + 0.05).toFixed(4) + '%;opacity:0">' +
+        '<div class="hi" style="top:' + (-t / hh * 100).toFixed(4) + '%;height:' + (100 / hh).toFixed(4) + '%">' + two(RG + 'ship-steel.webp', RG + 'booster-steel.webp') + '</div>' +
+        '<img class="rt" alt="" src="' + RG + 'ring-top.webp" style="position:absolute;left:' + (40 / 180 * 100 + (20 - 9) / 2 / 20 * 100 / 1.8).toFixed(3) + '%;width:' + (9 / 20 * 100 / 1.8).toFixed(3) + '%;top:0;height:' + (1.25 / (z1 - z0) * 100).toFixed(3) + '%;transform-origin:50% 100%"></div>';
     }
+    for (var g = 1; g <= 6; g++) o += two(RG + 'ship-tiles-' + g + '.webp', null, 'htile', ';opacity:0');
+    [0, 15, 30, 45, 60, 75, 90].forEach(function (d, k) { var n = ('0' + d).slice(-2); o += two(RG + 'ship-fins-' + n + '.webp', RG + 'booster-fins-' + n + '.webp', 'hfin', ';opacity:' + (k ? 0 : 1)); });
+    o += fin.replace(/class="hfinal" src="([^"]+)" style="([^"]+)"/g, 'class="hfinal" src="$1" style="$2;opacity:0"');
     setTimeout(hullRun, 30);
     return o + '</div>';
   }
   function hullRun() {
     [].slice.call(document.querySelectorAll('.rb-hc.play:not([data-run])')).forEach(function (hc) {
       hc.setAttribute('data-run', '1');
-      var hr = hc.getBoundingClientRect(), rb = hc.parentNode, seat = function (i) { return R_T0 + i * R_GAP + R_DUR; }, end = seat(RINGS - 1) + 0.2;
+      var hr = hc.getBoundingClientRect(), rb = hc.parentNode, seat = function (i) { return R_T0 + i * R_GAP + R_DUR; }, ms = function (x) { return x * 1000; };
       [].slice.call(hc.querySelectorAll('.hb')).forEach(function (b) {
-        var i = +b.getAttribute('data-i');
-        b.animate([{ opacity: 0, transform: 'translateY(-210%) scaleX(1.05)', filter: 'brightness(1)' }, { opacity: 1, offset: 0.35 },
-          { transform: 'translateY(4%) scaleX(1)', filter: 'brightness(1.12)', offset: 0.82 }, { opacity: 1, transform: 'none', filter: 'brightness(1)' }],
-          { duration: R_DUR * 1000, delay: (R_T0 + i * R_GAP) * 1000, easing: 'cubic-bezier(.3,.6,.35,1)', fill: 'both' });
+        var i = +b.getAttribute('data-i'), d = { duration: ms(R_DUR), delay: ms(R_T0 + i * R_GAP), easing: 'cubic-bezier(.25,.6,.3,1)', fill: 'both' };
+        b.animate([{ opacity: 0, transform: 'translateY(-260%)' }, { opacity: 1, offset: 0.3 }, { transform: 'translateY(3%)', offset: 0.85 }, { opacity: 1, transform: 'none' }], d);
+        var rt = b.querySelector('.rt'); if (rt) rt.animate([{ transform: 'scaleY(1)', opacity: 1 }, { transform: 'scaleY(1)', opacity: 1, offset: 0.6 }, { transform: 'scaleY(0)', opacity: 0 }], d);
       });
       /* the cutaway: each ring's band goes from under it as it seats, bottom first */
-      var cut = [].slice.call(rb.querySelectorAll(rb.classList.contains('rkt') ? ':scope>div:not(.rb-hc)' : '.rb-out.v4o'));
+      var cut = [].slice.call(rb.querySelectorAll(rb.classList.contains('rkt') ? ':scope>div:not(.rb-hc)' : '.rb-out.v4o')), end = seat(RINGS - 1) + 0.05;
       cut.forEach(function (c) {
-        var r = c.getBoundingClientRect(), K = [{ offset: 0, clipPath: 'inset(-40% -60% 0 -60%)', opacity: 1 }];
+        var r = c.getBoundingClientRect(), K = [{ offset: 0, clipPath: 'inset(-40% -60% 0% -60%)', opacity: 1 }];
         for (var i = 0; i < RINGS; i++) {
-          var yTop = hr.top + hr.height * (1 - (i + 1) / RINGS), cover = Math.max(0, Math.min(1, (r.bottom - yTop) / r.height)), f = seat(i) / end - 0.02;
+          var yTop = hr.top + hr.height * (ZT - RING_Z[i + 1]) / ZH, cover = Math.max(0, Math.min(1, (r.bottom - yTop) / r.height)), f = Math.max(0, seat(i) - 0.06) / end;
           var last = K[K.length - 1]; if (f <= last.offset) continue;
-          K.push({ offset: f, clipPath: last.clipPath, opacity: 1 }, { offset: Math.min(1, f + 0.015), clipPath: 'inset(-40% -60% ' + (cover * 100).toFixed(2) + '% -60%)', opacity: 1 });
+          K.push({ offset: f, clipPath: last.clipPath, opacity: 1 }, { offset: Math.min(1, f + 0.01), clipPath: 'inset(-40% -60% ' + (cover * 100).toFixed(2) + '% -60%)', opacity: 1 });
         }
         K.push({ offset: 1, clipPath: 'inset(-40% -60% 100% -60%)', opacity: 0 });
-        c.animate(K, { duration: end * 1000, fill: 'forwards' });
+        c.animate(K, { duration: ms(end), fill: 'forwards' });
       });
+      /* the tiles, six groups from the bottom, flying in from the windward side and settling */
+      [].slice.call(hc.querySelectorAll('.htile')).forEach(function (el, g) {
+        el.animate([{ opacity: 0, transform: 'translateX(-55%) rotate(-4deg)' }, { opacity: 1, offset: 0.45 }, { opacity: 1, transform: 'translateX(1.5%)', offset: 0.85 }, { opacity: 1, transform: 'none' }],
+          { duration: ms(T_DUR), delay: ms(T_TILE + g * T_GAP), easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
+      });
+      /* the fins: out to the sides (as in the cutaway) until the tiles come, then turning to edge-on through the seven steps */
+      var fins = [].slice.call(hc.querySelectorAll('.hfin')), steps = fins.length / 2, st = (T_FINE - T_FIN) / (steps - 1);
+      fins.forEach(function (el, n) {
+        var k = Math.floor(n / 2), on = T_FIN + (k - 0.5) * st, off = T_FIN + (k + 0.5) * st, tot = T_END + T_FADE, f = function (x) { return Math.max(0, Math.min(1, x / tot)); };
+        var K = k === 0 ? [{ offset: 0, opacity: 1 }, { offset: f(off - 0.04), opacity: 1 }, { offset: f(off + 0.04), opacity: 0 }, { offset: 1, opacity: 0 }]
+          : k === steps - 1 ? [{ offset: 0, opacity: 0 }, { offset: f(on - 0.04), opacity: 0 }, { offset: f(on + 0.04), opacity: 1 }, { offset: f(T_END), opacity: 1 }, { offset: 1, opacity: 0 }]
+          : [{ offset: 0, opacity: 0 }, { offset: f(on - 0.04), opacity: 0 }, { offset: f(on + 0.04), opacity: 1 }, { offset: f(off - 0.04), opacity: 1 }, { offset: f(off + 0.04), opacity: 0 }, { offset: 1, opacity: 0 }];
+        el.animate(K, { duration: ms(tot), fill: 'forwards' });
+      });
+      /* the finished pictures take over (their seams are softer and the fins cast a little shadow) */
+      var fade = [{ opacity: 0 }, { opacity: 1 }], fd = { duration: ms(T_FADE), delay: ms(T_END), fill: 'forwards' };
+      [].slice.call(hc.querySelectorAll('.hfinal')).forEach(function (el) { el.animate(fade, fd); });
+      [].slice.call(hc.querySelectorAll('.hb,.htile')).forEach(function (el) { el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms(T_FADE), delay: ms(T_END + T_FADE), fill: 'forwards', composite: 'replace' }); });
     });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
