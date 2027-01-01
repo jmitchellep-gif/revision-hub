@@ -14,7 +14,10 @@
   /* how full each tank is after n stars (John, 1 Jan 2027: the booster fills over stars 1 to 9, the ship over 10 to 15; replaces 10 and 5).
      The early stars add only a little each, so the first flights climb step by step (targets from John's list; the fractions are ours, tuned with this model) */
   var FB = [0, 0.0004, 0.001, 0.004, 0.021, 0.05, 0.093, 0.35, 0.62, 1], FSH = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.17, 0.26, 0.5, 0.67, 0.83, 1], HOME = 0.3;
-  function FUEL(n) { return window.LK_FUEL_TRY ? window.LK_FUEL_TRY(n) : [n >= 9 ? 1 : FB[n], n <= 9 ? 0 : FSH[n]]; }
+  /* with the pad films, 1 to 3 stars carry the fuel their burns use: three engines at full thrust burn about 2.2 t a second, and the stack is too heavy
+     to lift on fewer (ours). 1 star about 12 t (about 5 s on the clamps), 2 stars about 22 t (16 s, mostly throttled back), 3 stars about 38 t (17 s) */
+  var PADF = [0, 0.0033, 0.006, 0.0105];
+  function FUEL(n) { return window.LK_FUEL_TRY ? window.LK_FUEL_TRY(n) : PAD_FILMS && n >= 1 && n <= 3 ? [PADF[n], 0] : [n >= 9 ? 1 : FB[n], n <= 9 ? 0 : FSH[n]]; }
   /* 1 star: the engines light, but with so little fuel the flight computer stops them before the clamps let go. 2 stars: a short hop off the pad
      and back down, lower than the tower (ours: drawn as a hop, like the early Starship test hops, not worked out by the model) */
   function pad(n) {
@@ -38,30 +41,30 @@
      about 0.6 g); ours, tuned to the heights in John's list. Times run from ignition at T-3 s. ---------- */
   var SHORE = 185, IMG = 'img/launch/'; /* the sea begins this far east of the pad, in metres (ours) */
   function padFilm(n) {
-    var S = [], ev = [], G = 9.81, T0 = -3, kind = n === 1 ? 'hold' : n === 2 ? 'hop' : 'fall', tEnd, maxh = 0, tmax = 0, fuel = n === 1 ? 0.0004 : n === 2 ? 0.001 : 0.004;
+    var S = [], ev = [], G = 9.81, T0 = -3, kind = n === 1 ? 'hold' : n === 2 ? 'hop' : 'fall', tEnd, maxh = 0, tmax = 0, fuel = PADF[n];
     var rk, st = function (t) { return Math.max(0, Math.min(1, t)); }, ease = function (u) { u = st(u); return u * u * (3 - 2 * u); };
     if (kind === 'hold') {
       /* the engines light and build to full while the clamps hold; at zero the flight computer sees too little fuel to fly and shuts them down, and they spool away */
-      tEnd = 5.5; ev.push({ t: 0.2, n: 'Engines off' });
+      var tOff = 2.6; tEnd = tOff + 5; ev.push({ t: tOff, n: 'Engines off' });
       rk = [[T0, 1], [tEnd, 1]];
-      for (var t = T0; t <= tEnd + 1e-6; t += 0.05) { var pw = ease((t - T0) / 1.8) * (1 - ease((t - 0.2) / 1.9)); S.push({ t: t, x: 0, y: 0, a: 0, e: pw > 0.04 ? 3 : 0, pw: pw, f: 0, bf: fuel * (1 - st((t - T0) / 3.4)), h: 0, v: 0 }); }
+      for (var t = T0; t <= tEnd + 1e-6; t += 0.05) { var pw = ease((t - T0) / 1.8) * (1 - ease((t - tOff) / 2.2)); S.push({ t: t, x: 0, y: 0, a: 0, e: t < tOff ? 3 : 0, pw: pw, f: 0, bf: fuel * (1 - st((t - T0) / 3.4)), h: 0, v: 0 }); }
     } else if (kind === 'hop') {
       /* up, slowing to a hover about 110 m up (its base well below the tower's deck), a hover of a few seconds, then down faster than it rose,
          with a late hard flare just before it touches the mount. The height is built from smooth pieces; the throttle follows the push needed */
-      var HT = 110, tU = 7, tH = 3.2, tD = 5.5, TH = tU + tH + tD; tEnd = TH + 3; tmax = tU + tH / 2; maxh = HT;
+      var HT = 110, tU = 7.5, tH = 3.2, tD = 6, TH = tU + tH + tD; tEnd = TH + 3; tmax = tU + tH / 2; maxh = HT;
       ev.push({ t: 0, n: 'Liftoff' }, { t: tU, n: 'Hovering' }, { t: TH, n: 'Back on the pad' });
       rk = [[T0, 1], [tEnd, 1]];
-      var hAt = function (t) { if (t <= 0) return 0; if (t < tU) { var u = t / tU; return HT * (1 - Math.pow(1 - u, 2.2)); } if (t < tU + tH) return HT + 1.6 * Math.sin((t - tU) / tH * Math.PI); if (t < TH) { var d = (t - tU - tH) / tD; return HT * (1 - Math.pow(d, 1.7)) * (1 - 0.02 * Math.sin(d * 3)); } return 0; };
+      var hAt = function (t) { if (t <= 0) return 0; if (t < tU) return HT * ease(t / tU); if (t < tU + tH) return HT + 1.6 * Math.sin((t - tU) / tH * Math.PI); if (t < TH) { var d = (t - tU - tH) / tD; return HT * (1 - ease(Math.pow(d, 0.8))); } return 0; };
       for (var t2 = T0; t2 <= tEnd + 1e-6; t2 += 0.05) {
         var h = Math.max(0, hAt(t2)), hp = Math.max(0, hAt(t2 - 0.05)), hn = Math.max(0, hAt(t2 + 0.05)), v = (hn - hp) / 0.1, acc = (hn - 2 * h + hp) / 0.0025;
         var flare = t2 > TH - 1.6 && t2 <= TH ? 0.35 * Math.sin((t2 - (TH - 1.6)) / 1.6 * Math.PI) : 0;
         var pw2 = t2 < 0 ? 0.8 * ease((t2 - T0) / 1.8) : t2 <= TH ? Math.min(1, Math.max(0.35, 0.62 + 0.38 * (acc / 4) + flare + 0.05 * Math.sin(t2 * 9) * st((t2 - tU) / 0.5) * (1 - st((t2 - tU - tH) / 0.5)))) : 0.9 * (1 - ease((t2 - TH) / 1.4));
-        S.push({ t: t2, x: 0, y: h, a: 0, e: pw2 > 0.04 ? 3 : 0, pw: pw2, f: 0, bf: fuel * (1 - st((t2 - T0) / (TH + 3))), h: h, v: Math.abs(v) });
+        S.push({ t: t2, x: 0, y: h, a: 0, e: t2 < TH ? 3 : 0, pw: pw2, f: 0, bf: fuel * (1 - st((t2 - T0) / (TH + 3))), h: h, v: Math.abs(v) });
       }
     } else {
       var A = 6, TB = 17, AX = 0.55, vb = A * TB, hb = A * TB * TB / 2, vx = AX * TB, xb = AX * TB * TB / 2, tA = TB + vb / G, hA = hb + vb * vb / (2 * G), tI = tA + Math.sqrt(2 * hA / G);
-      tEnd = tI + 4; maxh = hA; tmax = tA;
-      ev.push({ t: 0, n: 'Liftoff' }, { t: 5.5, n: 'Clear of the tower' }, { t: TB, n: 'Engines off' }, { t: tA, n: 'Highest point' }, { t: tI, n: 'Into the sea' });
+      tEnd = tI + 2.6; maxh = hA; tmax = tA;
+      ev.push({ t: 0, n: 'Liftoff' }, { t: 7.6, n: 'Clear of the tower' }, { t: TB, n: 'Engines off' }, { t: tA, n: 'Highest point' }, { t: tI, n: 'Into the sea' });
       rk = [[T0, 1], [6, 1], [8.5, 3.6], [15, 3.6], [16.4, 1.4], [18.4, 1.4], [20, 4.6], [tA - 3, 4.6], [tA, 1.6], [tA + 3, 5.2], [tI - 2.5, 5.2], [tI, 1], [tEnd, 1]];
       for (var t3 = T0; t3 <= tEnd + 1e-6; t3 += 0.05) {
         var b = Math.max(0, Math.min(t3, TB)), c = Math.max(0, t3 - TB), y, x, vy, vxx;
@@ -72,7 +75,7 @@
         var tip = 0.02 + 0.62 * ease((t3 - (tA - 3)) / 7) + 0.12 * Math.sin((t3 - tA) * 0.9) * st((t3 - tA) / 4);
         var pw3 = t3 < TB ? st((t3 - T0) / 0.6) : 1 - st((t3 - TB) / 0.7);
         if (y > maxh) maxh = y;
-        S.push({ t: t3, x: x, y: y, a: t3 > TB ? tip : 0.02 * st(t3 / 4), e: pw3 > 0.04 ? 3 : 0, pw: pw3, f: 0, bf: fuel * (1 - st((t3 - T0) / (TB + 3))), h: y, v: Math.hypot(vy, vxx), gone: down });
+        S.push({ t: t3, x: x, y: y, a: t3 > TB ? tip : 0.035 * st(t3 / 4), e: t3 < TB ? 3 : 0, pw: pw3, f: 0, bf: fuel * (1 - st((t3 - T0) / (TB + 3))), h: y, v: Math.hypot(vy, vxx), gone: down });
       }
       var fx = S[S.length - 1].x;
       return { stars: n, S: S, ev: ev, kind: kind, maxh: maxh, tmax: tmax, range: fx, tEnd: tEnd, boost: false, B: [], padFilm: true, rk: rk, tI: tI, sea: fx > SHORE };
@@ -305,7 +308,7 @@
     '.fl-end{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:4;text-align:center;padding:24px 34px;border-radius:18px;background:var(--fl-hud);border:1px solid var(--edge2);width:min(520px,calc(100% - 32px));box-sizing:border-box}' +
     '.fl-end h2{font-size:1.9rem;margin:6px 0 8px}.fl-end p{margin:0 0 8px}.fl-end .facts{color:var(--mut);margin:0 0 6px}.fl-end .done{margin-top:12px;min-width:140px}' +
     '@media (max-height:760px) and (min-width:601px){.fl-pan{padding:6px 12px}.fl-clock{top:10px;padding:5px 18px}.fl-clock b{font-size:1.3rem}.fl-pb{bottom:10px;left:10px}.fl-ps{bottom:10px;right:10px}.fl-dial{width:120px;height:74px}.fl-eng{width:42px;height:42px}.fl-side{gap:2px}}' +
-    '@media (max-width:600px){.fl-clock{top:8px;left:8px;right:8px;transform:none;min-width:0;display:flex;gap:10px;align-items:baseline;justify-content:center;padding:6px 10px}.fl-clock b{font-size:1.15rem}.fl-clock .ev{font-size:.95rem}' +
+    '@media (max-width:600px){.fl-clock{top:8px;left:8px;right:8px;transform:none;min-width:0;display:flex;gap:10px;align-items:baseline;justify-content:center;padding:6px 10px}.fl-clock b{font-size:1.15rem}.fl-clock .ev{font-size:1rem}' +
     '.fl-pb,.fl-ps{top:56px;bottom:auto;width:calc(50% - 12px);padding:6px 8px}.fl-pb{left:8px}.fl-ps{right:8px}' +
     '.fl-st{grid-template-columns:auto;column-gap:0}.fl-st .k{grid-column:1}.fl-st .fl-side{grid-row:auto;grid-column:1}.fl-st .need{margin:2px 0 0;flex-direction:column;gap:0}.fl-st .need span{display:flex;justify-content:space-between;gap:6px}.fl-dial{width:100%;max-width:150px;height:auto}.fl-side{min-width:0}.fl-eng{display:none}.fl-side .lit{display:none}.fl-bar{grid-template-columns:4.2em 1fr}' +
     '.fl-skip{top:auto;bottom:20px;right:12px}}';
@@ -577,13 +580,16 @@
     var prLast = 0; function padRead(t) { var nw = performance.now(); if (nw - prLast < 120 && !ended) return; prLast = nw; var q = at(F.S, t), hh = Math.max(0, q.y);
       prEl.textContent = 'Height ' + (hh < 1000 ? fmt(Math.round(hh)) + ' m' : km(hh) + ' km') + ' \u00b7 ' + fmt(q.v * 3.6) + ' km/h \u00b7 ' + (q.e ? q.e + ' engines lit' : 'engines off'); }
     function padUsable() { var ec = ov.querySelector('.fl-end'); if (ec) return { top: 20, bot: ec.getBoundingClientRect().top - 12 }; var c = hud.querySelector('.fl-clock').getBoundingClientRect(); return { top: c.bottom + 10, bot: H - (PH ? 76 : 34) }; }
+    function sm3(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
     function padCam(t) {
       /* close on the pad: the ground along the top of the readouts, the tower's mast near the top. As the rocket climbs past the tower the camera
          tilts up after it and widens a little, so it stays big enough to see it tip; it comes back down with it */
       var u = padUsable(), uh = Math.max(120, u.bot - u.top), q = at(F.S, t), hy = Math.max(0, q.y);
-      /* the view widens as it climbs, so the pad, the tower and the coast stay in the shot all the way to the top: the height reads against them */
-      var Hm = Math.max(PH ? 235 : 205, 1.15 * hy + 225), sc = Math.max(Hm / uh, (PH ? 250 : 280) / W);
+      /* the view widens as it climbs, up to about 950 m tall, so the rocket stays large; above that it follows the rocket, and the readout gives the height */
+      var Hm = Math.max(PH ? 235 : 205, Math.min(PH ? 1050 : 950, 1.15 * hy + 225)), sc = Math.max(Hm / uh, (PH ? 250 : 280) / W);
       var lo = Math.max(-10, hy + 178 - 0.9 * uh * sc), cy = lo + uh * sc / 2, cx = (PH ? 0 : 25) + (PH ? 0.95 : 0.8) * q.x;
+      /* coming down, the view opens out to hold the tower and the splash together */
+      if (F.sea && t > F.tmax) { var wq = sm3((t - F.tmax - 4) / 10), span = F.range + 260, scw = span / W; sc = sc + (Math.max(sc, scw) - sc) * wq; cx = cx + (F.range / 2 - 20 - cx) * wq; lo = Math.max(-10, hy + 178 - 0.9 * uh * sc); cy = lo + uh * sc / 2; }
       var sh = q.pw * Math.max(0, 1 - (q.y + 11) / 60) * (F.kind === 'hold' ? 0.9 : 0.35);
       return { cx: cx + sh * Math.sin(t * 61), cy: cy + sh * Math.cos(t * 47), sc: sc, my: (u.top + u.bot) / 2 };
     }
@@ -674,7 +680,7 @@
       var mw = (25 + 40 * Math.min(1, a / 2.5)) * k, mh = (8 + 14 * Math.min(1, a / 2)) * k, ma = 0.55 * Math.min(1, a / 0.4) * Math.max(0, 1 - a / 5), mg = ctx.createRadialGradient(x, y - mh * 0.4, 0, x, y - mh * 0.4, mw);
       mg.addColorStop(0, 'rgba(' + rgb + ',' + ma.toFixed(3) + ')'); mg.addColorStop(1, 'rgba(' + rgb + ',0)'); ctx.fillStyle = mg; ctx.beginPath(); ctx.ellipse(x, y - mh * 0.4, mw, mh, 0, 0, 2 * Math.PI); ctx.fill();
       ctx.restore();
-      var rr = (20 + 60 * a) * k; ctx.save(); ctx.strokeStyle = 'rgba(' + rgb + ',' + (0.6 * Math.max(0, 1 - a / 3.5)).toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(x, y + 1, rr + 4, Math.max(1.5, rr * 0.08), 0, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+      var rr = (20 + 60 * a) * k; ctx.save(); ctx.strokeStyle = 'rgba(' + rgb + ',' + (0.6 * Math.max(0, 1 - a / 3.5)).toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.rect(X(SHORE), 0, W, H); ctx.clip(); ctx.beginPath(); ctx.ellipse(x, y + 1, rr + 4, Math.max(1.5, rr * 0.08), 0, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
     }
     function frame(now) {
       var dt = Math.min(0.1, (now - last) / 1000); last = now; if (!ended) p = Math.min(TL.total, p + dt);
