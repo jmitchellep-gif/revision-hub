@@ -8,30 +8,31 @@
    from home and the rocketry cards run in date order (ours, not John's). Card design, wrapper and binder: ChatGPT's (brief 2026-12-25-quote-cards-claude.md). */
 (function(){
 "use strict";
-/* ok:false = not on the site yet (wording not confirmed against the original). check = what is still to be checked. */
+/* ok:false = not on the site yet (wording not confirmed against the original). check = what is still to be checked.
+   yr = what the card shows after the name (John, 1 Jan 2027: "Just the name and date is OK, unless a source is needed for context"); src stays as our record, off the card. */
 window.LK_QUOTES={
  "opening":{q:"Though my soul may set in darkness, it will rise in perfect light; I have loved the stars too fondly to be fearful of the night.",
-  who:"Sarah Williams",src:"The Old Astronomer, 1867",img:"img/quotes/qc-williams-milkyway.jpg",credit:"Photo: Steve Jurvetson, CC BY 2.0",ok:true},
+  who:"Sarah Williams",yr:"1867",src:"The Old Astronomer, 1867",img:"img/quotes/qc-williams-milkyway.jpg",credit:"Photo: Steve Jurvetson, CC BY 2.0",ok:true},
  "first-star":{q:"We are all in the gutter, but some of us are looking at the stars.",
-  who:"Oscar Wilde",src:"Lady Windermere's Fan, 1892",img:"img/quotes/qc-wilde.jpg",credit:"Photo: Napoleon Sarony, 1882, public domain",ok:true},
+  who:"Oscar Wilde",yr:"1892",src:"Lady Windermere's Fan, 1892",img:"img/quotes/qc-wilde.jpg",credit:"Photo: Napoleon Sarony, 1882, public domain",ok:true},
  "rocket-built":{q:"Earth is the cradle of humanity, but one cannot live in the cradle forever.",
-  who:"Konstantin Tsiolkovsky",src:"1911",img:null,credit:"",ok:false,
+  who:"Konstantin Tsiolkovsky",yr:"1911",src:"1911",img:null,credit:"",ok:false,
   check:"The Russian is in his 1911 article and says \"planet\" and \"mind\"; this common English version is loose. Needs a checked translation."},
- "launch":{who:"Carl Sagan",src:"Pale Blue Dot, 1994",ok:true,in:"pale-blue-dot.js",
+ "launch":{who:"Carl Sagan",yr:"1994",src:"Pale Blue Dot, 1994",ok:true,in:"pale-blue-dot.js",
   note:"Words, voice and picture are in pale-blue-dot.js (LK_PBD), as John supplied them."},
  "doors":{q:"For myself, I declare I don\u2019t know anything about it. But the sight of the stars always makes me dream\u2026",
-  who:"Vincent van Gogh",src:"Letter to his brother Theo, Arles, July 1888",img:"img/quotes/qc-vangogh.jpg",credit:"Painting: Vincent van Gogh, 1888, Mus\u00e9e d'Orsay, public domain",ok:true,
+  who:"Vincent van Gogh",yr:"1888",src:"Letter to his brother Theo, Arles, July 1888",img:"img/quotes/qc-vangogh.jpg",credit:"Painting: Vincent van Gogh, 1888, Mus\u00e9e d'Orsay, public domain",ok:true,
   checked:"vangoghletters.org letter 638, Van Gogh Museum translation"},
  "core":{q:"And we were very happy in spite of the difficult conditions under which we worked\u2026 A great tranquillity reigned in our poor, shabby hangar\u2026 We lived in a preoccupation as complete as that of a dream.",
-  who:"Marie Curie",src:"Pierre Curie, 1923, translated by Charlotte and Vernon Kellogg",img:null,credit:"",ok:true,
+  who:"Marie Curie",yr:"1923",src:"Pierre Curie, 1923, translated by Charlotte and Vernon Kellogg",img:null,credit:"",ok:true,
   checked:"Project Gutenberg eBook 69617, chapter V. A different passage from the one on the Curie notebook artefact."},
  "all-lit":{q:"There is stardust in your veins, we are literally, ultimately children of the stars.",
-  who:"Jocelyn Bell Burnell",src:"Euroscience Open Forum, Dublin, 2012",img:"img/quotes/qc-sagan-casa.jpg",credit:"Photo: Cassiopeia A, NASA/JPL-Caltech, false colour, public domain",ok:true,
+  who:"Jocelyn Bell Burnell",yr:"2012",src:"Euroscience Open Forum, Dublin, 2012",img:"img/quotes/qc-sagan-casa.jpg",credit:"Photo: Cassiopeia A, NASA/JPL-Caltech, false colour, public domain",ok:true,
   checked:"Irish Times, 16 Jul 2012, \"The secret is in the stars\""},
- "all-main":{q:"Poets say science takes away from the beauty of the stars\u2014mere globs of gas atoms. Nothing is \u201cmere.\u201d I too can see the stars on a desert night, and feel them. But do I see less or more? \u2026 A vast pattern\u2014of which I am a part\u2014perhaps my stuff was belched from some forgotten star, as one is belching there. \u2026 It does not do harm to the mystery to know a little about it. For far more marvelous is the truth than any artists of the past imagined!",
-  who:"Richard Feynman",src:"The Feynman Lectures on Physics, 1963",img:"img/quotes/qc-feynman.jpg",pos:"50% 75%",credit:"Photo: Los Alamos National Laboratory, public domain",ok:true,
+ "all-main":{q:"Poets say science takes away from the beauty of the stars\u2014mere globs of gas atoms. \u2026 I too can see the stars on a desert night, and feel them. But do I see less or more? \u2026 It does not do harm to the mystery to know a little about it. For far more marvelous is the truth than any artists of the past imagined!",
+  who:"Richard Feynman",yr:"1963",src:"The Feynman Lectures on Physics, 1963",img:"img/quotes/qc-feynman.jpg",pos:"50% 75%",credit:"Photo: Los Alamos National Laboratory, public domain",ok:true,
   checked:"Vol. I, ch. 3, footnote 1, word for word from the Caltech page (John pasted the whole footnote, 25 Dec): https://www.feynmanlectures.caltech.edu/I_03.html",
-  cut:"Ours: three passages of the footnote joined by ellipses; US spelling \"marvelous\" as printed"}
+  cut:"John's shorter cut (1 Jan 2027): two gaps marked with ellipses (\"Nothing is mere.\" and the vast-pattern passage left out); ends \"imagined!\" as on the Caltech page; US spelling \"marvelous\" as printed"}
 };
 
 const TOPIC=["Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"];

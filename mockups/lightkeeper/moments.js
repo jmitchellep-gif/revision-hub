@@ -74,7 +74,7 @@ body:has(.qk-ov) .lkd-pill{display:none}
       if (!document.querySelector('link[href*="Source+Serif"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap'; document.head.appendChild(l); } }
     const back = document.activeElement, ov = document.createElement('div'); ov.className = 'qk-ov';
     ov.innerHTML = `<div class="qk${Q.q.length > 300 ? ' long' : ''}" role="dialog" aria-modal="true" aria-label="${esc(m ? m.n : 'Quote')}">${Q.img ? `<div class="pic" aria-hidden="true" style="background-image:url('${esc(Q.img)}')${Q.pos ? ';background-position:' + esc(Q.pos) : ''}"></div>` : ''}
-      <div class="body"><p class="kick">${esc(m ? m.n : '')}</p><blockquote>“${esc(Q.q)}”</blockquote><cite>${esc(Q.who)}${Q.src ? ', ' + esc(Q.src) : ''}</cite>${Q.img && Q.credit ? `<p class="credit">${esc(Q.credit)}</p>` : ''}</div>
+      <div class="body"><p class="kick">${esc(m ? m.n : '')}</p><blockquote>“${esc(Q.q)}”</blockquote><cite>${esc(Q.who)}${Q.yr ? ', ' + esc(Q.yr) : Q.src ? ', ' + esc(Q.src) : ''}</cite>${Q.img && Q.credit ? `<p class="credit">${esc(Q.credit)}</p>` : ''}</div>
       <div class="foot">${Q.play ? '<button type="button" class="quiet qk-play">Play the reading</button>' : ''}${o.again ? '<button type="button" class="quiet qk-again">Watch again</button>' : ''}<button type="button" class="done qk-done">Done</button></div></div>`;
     document.body.appendChild(ov);
     const q = s => ov.querySelector(s), btns = () => [...ov.querySelectorAll('button')];
