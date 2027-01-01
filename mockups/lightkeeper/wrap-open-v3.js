@@ -1,11 +1,11 @@
-/* ChatGPT's third pack opening and its arrival (1 Jan 2027, design-collaboration/briefs/2027-01-01-foil-card-wrapper-chatgpt/opening-v3/,
-   timings.md and arrival.md): a try-out, used only with ?pack=v3 until John says yes. Built exactly as ChatGPT designed it:
+/* ChatGPT's pack opening and its arrival (design-collaboration/briefs/2027-01-01-foil-card-wrapper-chatgpt/opening-v4/, timings.md,
+   and opening-v3/arrival.md). John, 1 Jan 2027: "good enough for now" (to refine later). Built exactly as ChatGPT designed it:
    the pack appears floating in front of the ship's window, facing the student, and waits there for a click, tap or Enter.
    Then it opens in place: rear foil, the card (the real quote card on its front), front foil, one clock, the stage never moves.
-   All sizes come from img/wrap/open3/meta.json (made by tools/art/pack-frames.py), so a taller canvas swaps straight in.
+   All sizes come from img/wrap/open3/meta.json (made by tools/art/pack-frames.py), so new frames swap straight in (the 1080 x 2400 stage runs down off the screen).
    wrapped.js uses LK_PACK3.geo() to place the waiting pack and LK_PACK3.open(id, go) to open it; go() opens the real card. */
 (function () {
-  const DIR = 'img/wrap/open3/';
+  const DIR = 'img/wrap/pack/';
   const css = `.pk3{position:fixed;inset:0;z-index:79}
 .pk3::before{content:"";position:absolute;inset:0;background:var(--qc-veil);opacity:0;transition:opacity .6s ease}
 .pk3.in::before{opacity:.6}.pk3.solid::before{transition:opacity .28s ease;opacity:1}.pk3.bare::before{transition:none;opacity:0}
@@ -13,7 +13,7 @@
 .pk3-st canvas,.pk3-st svg{position:absolute;left:0;top:0;width:100%;height:100%}
 .pk3-st polygon{fill:var(--o2-edge)}
 .pk3-card{position:absolute;left:0;top:0;width:470px;height:658px;transform-origin:0 0;backface-visibility:hidden;visibility:hidden}
-.pk3-back{background:url(img/wrap/open/card-back.webp) 0 0/100% 100%}
+.pk3-back{background:url(img/wrap/pack/card-back.webp) 0 0/100% 100%}
 .pk3-front{overflow:hidden;border-radius:18px}
 /* the quote card's own look, copied from moments.js (it adds its styles only when a card first opens) */
 .pk3-front .qk{width:min(460px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--panel-solid);border:1px solid var(--edge2);box-shadow:0 20px 60px var(--qc-shadow);transform:translateY(14px) scale(.97);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -86,7 +86,11 @@
     const st = ov.querySelector('.pk3-st'), [cr, cf] = ov.querySelectorAll('canvas'), xr = cr.getContext('2d'), xf = cf.getContext('2d'), back = ov.querySelector('.pk3-back'), front = ov.querySelector('.pk3-front'), edge = ov.querySelector('svg'), sk = ov.querySelector('.pk3-skip');
     let over = false, raf = 0, frame = -1;
     const paint = (cx, im) => { if (im && im.complete && im.naturalWidth) { cx.clearRect(0, 0, M.w, M.h); cx.drawImage(im, 0, 0, M.w, M.h); } };
-    const draw = n => { frame = n; paint(xr, L.r[n]); paint(xf, L.f[n]); const c = M.cards[n];
+    /* the stage's bottom must be at or below the screen's bottom for the wrapper to leave the scene (timings.md). Where it isn't
+       (phones, short windows), the empty wrapper is carried the rest of the way down once the card is clear of it (frame 88 on). */
+    const reach = () => { const h = geo(); return h ? Math.max(0, (innerHeight + 40 - (h.T + M.h * h.S)) / h.S) : 0; };
+    const fall = n => { const k = Math.max(0, Math.min(1, (n - 88) / 30)), y = reach() * k * k; cr.style.transform = cf.style.transform = y ? `translateY(${y}px)` : ''; };
+    const draw = n => { frame = n; paint(xr, L.r[n]); paint(xf, L.f[n]); fall(n); const c = M.cards[n];
       if (!c) { back.style.visibility = front.style.visibility = 'hidden'; edge.innerHTML = ''; return; }
       const [isF, q, br, eq] = c, el = isF ? front : back; (isF ? back : front).style.visibility = 'hidden'; edge.innerHTML = eq.map(p => `<polygon points="${p.join(' ')}"/>`).join('');
       if (Math.min(Math.hypot(q[2] - q[0], q[3] - q[1]), Math.hypot(q[4] - q[6], q[5] - q[7])) < 12) { el.style.visibility = 'hidden'; return; }
