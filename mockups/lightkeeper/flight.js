@@ -582,7 +582,7 @@
          tilts up after it and widens a little, so it stays big enough to see it tip; it comes back down with it */
       var u = padUsable(), uh = Math.max(120, u.bot - u.top), q = at(F.S, t), hy = Math.max(0, q.y);
       /* the view widens as it climbs, so the pad, the tower and the coast stay in the shot all the way to the top: the height reads against them */
-      var Hm = Math.max(PH ? 235 : 205, 1.15 * hy + 200), sc = Math.max(Hm / uh, (PH ? 250 : 280) / W);
+      var Hm = Math.max(PH ? 235 : 205, 1.15 * hy + 225), sc = Math.max(Hm / uh, (PH ? 250 : 280) / W);
       var lo = Math.max(-10, hy + 178 - 0.9 * uh * sc), cy = lo + uh * sc / 2, cx = (PH ? 0 : 25) + (PH ? 0.95 : 0.8) * q.x;
       var sh = q.pw * Math.max(0, 1 - (q.y + 11) / 60) * (F.kind === 'hold' ? 0.9 : 0.35);
       return { cx: cx + sh * Math.sin(t * 61), cy: cy + sh * Math.cos(t * 47), sc: sc, my: (u.top + u.bot) / 2 };
@@ -604,7 +604,7 @@
       var gs = ctx.createLinearGradient(0, y0, 0, H); gs.addColorStop(0, K.sea2); gs.addColorStop(1, K.sea); ctx.fillStyle = gs; ctx.fillRect(xs, y0 + Math.max(1, 1.5 * k), W - xs, H - y0);
       var I = PF.img, ok = function (im) { return im && im.complete && im.naturalWidth; };
       if (ok(I.ground)) ctx.drawImage(I.ground, X(-182), Y(1.5), 364 * k, 4.5 * k);
-      if (ok(I.tower)) ctx.drawImage(I.tower, X(-8.5), Y(146), 34 * k, 146 * k);   /* drawn at the real tower's 146 m */ else tower(Math.max(0, t));
+      if (ok(I.tower)) ctx.drawImage(I.tower, X(-10), Y(171), 40 * k, 171 * k);   /* the Home tower, as the ground view draws it */ else tower(Math.max(0, t));
       if (ok(I.mount)) ctx.drawImage(I.mount, X(-17), Y(13), 41 * k, 13 * k);
       /* the engines' light on everything near them */
       /* the engines' light: on the pad, the mount, the tower and the steam near them, fading with height and dying with the engines */
@@ -631,8 +631,8 @@
     }
     /* the stack side on: a steel booster (grid fins at the top, the dark hot-staging ring) under the ship, whose heat shield darkens one side */
     function padRocket(q, t) {
-      var K = PF.K, k = 1 / cam.sc, BL = 71, SL = 52, WD = 9, pw = q.pw || 0, cm = 50, I = PF.img, art = I.booster && I.booster.complete && I.booster.naturalWidth && I.ship.complete && I.ship.naturalWidth;
-      /* turned about its middle (50 m up); the engines' exit is 11 m above the pad floor while it stands on the mount */
+      var K = PF.K, k = 1 / cam.sc, BL = 80, SL = 70, WD = 9, pw = q.pw || 0, cm = 60, I = PF.img, art = I.booster && I.booster.complete && I.booster.naturalWidth && I.ship.complete && I.ship.naturalWidth;
+      /* turned about its middle (60 m up); the engines' exit is 11 m above the pad floor while it stands on the mount */
       ctx.save(); ctx.translate(X(q.x), Y(q.y + cm)); ctx.rotate(q.a); ctx.scale(k, k); ctx.translate(0, cm - 11);
       /* the plume: a white-hot core and a golden flame, shorter when throttled back, splashing sideways when it meets the ground */
       if (pw > 0.02) {
@@ -643,8 +643,8 @@
         if (L > gnd) { var sp = (L - gnd) * 1.6 + 8; ctx.globalAlpha = 0.6 * pw; var gg = ctx.createRadialGradient(0, gnd, 0, 0, gnd, sp); gg.addColorStop(0, C.plume); gg.addColorStop(1, 'rgba(255,217,138,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.ellipse(0, gnd - 1, sp, sp * 0.22, 0, 0, 2 * Math.PI); ctx.fill(); }
         ctx.restore();
       }
-      /* the pictures are drawn 153 m tall; 0.8 brings the stack to the real 123 m (booster 71 m, ship 52 m) beside the 146 m tower */
-      if (art) { ctx.scale(0.8, 0.8); ctx.drawImage(I.booster, -10, -80.5, 20, 81.5); ctx.drawImage(I.ship, -10, -151, 20, 72); ctx.restore(); return; }
+      /* full size, as on Home: the planned Starship V4, an 80 m booster and a 70 m ship (the picture files have a little empty margin) */
+      if (art) { ctx.drawImage(I.booster, -10, -80.5, 20, 81.5); ctx.drawImage(I.ship, -10, -151, 20, 72); ctx.restore(); return; }
       /* drawn stand-in until the pictures have loaded: engine bells */
       ctx.fillStyle = K.lo; ctx.beginPath(); ctx.moveTo(-WD * 0.45, 0); ctx.lineTo(WD * 0.45, 0); ctx.lineTo(WD * 0.5, -2.2); ctx.lineTo(-WD * 0.5, -2.2); ctx.fill();
       var body = function (y1, y2) { var gb = ctx.createLinearGradient(-WD / 2, 0, WD / 2, 0); gb.addColorStop(0, K.lo); gb.addColorStop(0.42, K.hi); gb.addColorStop(0.62, K.hi); gb.addColorStop(1, K.lo); ctx.fillStyle = gb; ctx.fillRect(-WD / 2, -y2, WD, y2 - y1); };
