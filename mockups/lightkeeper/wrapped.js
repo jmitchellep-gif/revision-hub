@@ -8,6 +8,9 @@
   const KEY = 'lk-wrapped', who = () => (window.LK_STUDENT && LK_STUDENT.id) || 'none';
   const get = () => { let r = null; try { r = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} return r && r.s === who() ? r : { s: who(), ids: [] }; };
   const put = r => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} };
+  /* a replay (again=1) lands a wrapped card too, but keeps nothing for the student: it lives only until the page closes */
+  const TEMP = [];
+  const all = () => TEMP.concat(get().ids.filter(i => !TEMP.includes(i)));
   const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = `.wr{position:fixed;z-index:60;width:46px;height:64px;padding:0;border:0;background:none;cursor:pointer;min-height:0;filter:drop-shadow(0 4px 8px var(--wr-shadow))}
 .wr .pk,.wr-fly .pk,.wr-big .pk{position:absolute;inset:0;clip-path:polygon(0 4%,6% 0,12% 4%,18% 0,24% 4%,30% 0,36% 4%,42% 0,48% 4%,54% 0,60% 4%,66% 0,72% 4%,78% 0,84% 4%,90% 0,96% 4%,100% 0,100% 100%,96% 96%,90% 100%,84% 96%,78% 100%,72% 96%,66% 100%,60% 96%,54% 100%,48% 96%,42% 100%,36% 96%,30% 100%,24% 96%,18% 100%,12% 96%,6% 100%,0 96%);
@@ -29,7 +32,7 @@
   const small = t => t.getBoundingClientRect().height < 70;
   function where(t) { const r = t.getBoundingClientRect(); return small(t) ? { x: r.right - 16, y: r.top - 12 } : { x: r.right - 46 - Math.min(14, r.width * .1), y: r.top + Math.min(14, r.height * .1) }; }
   function show(t) {
-    style(); if (t) tgt = t; let el = document.getElementById('wrPile'); const ids = get().ids;
+    style(); if (t) tgt = t; let el = document.getElementById('wrPile'); const ids = all();
     if (!ids.length || !tgt || !document.contains(tgt) || !tgt.getClientRects().length) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement('button'); el.id = 'wrPile'; el.className = 'wr'; el.type = 'button'; el.onclick = e => { e.stopPropagation(); open(); }; document.body.appendChild(el); }
     el.classList.toggle('sm', small(tgt)); el.innerHTML = (ids.length > 1 ? pack('pk2') : '') + pack() + `<span class="n">${ids.length > 1 ? ids.length : 'New'}</span>`;
@@ -37,8 +40,8 @@
     el.title = ids.length > 1 ? ids.length + ' new cards' : 'A new card';
     const p = where(tgt); el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
   }
-  function arrive(id, t) {
-    style(); const r = get(); if (!r.ids.includes(id)) { r.ids.push(id); put(r); }
+  function arrive(id, t, o) {
+    style(); if (o && o.replay) { if (!TEMP.includes(id)) TEMP.push(id); } else { const r = get(); if (!r.ids.includes(id)) { r.ids.push(id); put(r); } }
     if (t) tgt = t; if (!tgt || RM()) { show(); return; }
     const f = document.createElement('div'); f.className = 'wr-fly'; f.innerHTML = pack();
     f.style.left = (innerWidth / 2 - 23) + 'px'; f.style.top = (innerHeight + 20) + 'px'; document.body.appendChild(f);
@@ -47,13 +50,13 @@
     setTimeout(() => { f.remove(); show(); }, 1150);
   }
   function open(o) {
-    o = o || {}; const r = get(), id = r.ids[0]; if (!id) return false;
-    r.ids.shift(); put(r); show(); style();
+    o = o || {}; const id = all()[0]; if (!id) return false;
+    const k = TEMP.indexOf(id); if (k >= 0) TEMP.splice(k, 1); const r = get(); if (r.ids.includes(id)) { r.ids = r.ids.filter(i => i !== id); put(r); } show(); style();
     const b = document.createElement('div'); b.className = 'wr-big'; b.innerHTML = pack(); document.body.appendChild(b);
     const go = () => { b.remove(); if (window.LK_MOMENTS) LK_MOMENTS.card(id, { onDone: () => { show(); if (o.onDone) o.onDone(); } }); };
     if (RM()) { go(); return true; }
     requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('go'))); setTimeout(go, 520); return true;
   }
   addEventListener('resize', () => show()); addEventListener('scroll', () => show(), true);
-  window.LK_WRAPPED = { arrive, show, open, waiting: () => get().ids.slice() };
+  window.LK_WRAPPED = { arrive, show, open, waiting: all };
 })();

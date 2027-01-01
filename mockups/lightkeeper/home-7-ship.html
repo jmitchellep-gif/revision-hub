@@ -463,7 +463,7 @@ function firstOpen(){const again=/[?&]again=1/.test(location.search),calm=matchM
  const end=()=>{if(over)return;over=true;T.forEach(t=>typeof t==="number"?clearTimeout(t):0);sk.remove();DMOVE="";DOORS="open";try{localStorage.setItem(DKEY,"open")}catch(x){}
   if(!again){if(L.setShutters)L.setShutters();try{L.shutters=true}catch(x){}if(window.LK_MOMENTS)LK_MOMENTS.see("doors")}
   history.replaceState(null,"",location.pathname+location.search.replace(/([?&])(doors=first|again=1)&?/g,"$1").replace(/[?&]$/,"")+location.hash);
-  DBUSY=false;if(rail){rail.style.transition="";rail.style.filter=""}{const p=document.getElementById("sky7p");if(p)p.remove()}B.remove("cer3","dim3","up3","open3","calm3","fade3");render();setTimeout(()=>{if(window.LK_MOMENTS&&LK_MOMENTS.quote("doors")){if(again||!window.LK_WRAPPED)LK_MOMENTS.card("doors",{});else LK_WRAPPED.arrive("doors",WRAP_AT())}},calm?0:400)};
+  DBUSY=false;if(rail){rail.style.transition="";rail.style.filter=""}{const p=document.getElementById("sky7p");if(p)p.remove()}B.remove("cer3","dim3","up3","open3","calm3","fade3");render();setTimeout(()=>{if(window.LK_MOMENTS&&LK_MOMENTS.quote("doors")){if(!window.LK_WRAPPED)LK_MOMENTS.card("doors",{});else LK_WRAPPED.arrive("doors",WRAP_AT(),{replay:again})}},calm?0:400)};
  sk.onclick=end;addEventListener("keydown",e=>{if(e.key==="Escape"&&!over&&!document.querySelector(".qk-ov")){e.stopPropagation();end()}},true);
  /* the side menu of the frame around the page dims with the room */
  const rail=(()=>{let w=window;for(let k=0;k<4;k++){try{const r=w.document.getElementById("rail");if(r)return r;if(w===w.parent)break;w=w.parent}catch(x){break}}return null})();
