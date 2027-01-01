@@ -35,3 +35,10 @@ tfix("S58-20", accept=["gamma rays and neutrons", "fast neutrons", "neutrons and
 # S58-24: "uranium-235 atoms" stays refused: the neutron is absorbed by the nucleus (an earlier review's choice).
 tfix("S59-07", accept=["a lot of heat energy", "lots of heat energy"])
 tfix("S59-16", accept=["helium nucleus", "a helium nucleus", "helium nuclei"])
+# Outside Claude check, 1 Jan 2027: right answers that were refused, and a wrong fuel that was accepted.
+tfix("S58-15", accept=["nuclear fission chain reaction", "a nuclear fission chain reaction"])
+tfix("S59-20", accept=["repulsive electrostatic force", "repulsive electrostatic forces", "electrostatic repulsion between positive nuclei",
+                       "electrostatic repulsion between the positive nuclei"])
+# S58-24: the reactor is fuelled by uranium, so plutonium-239 is not the nucleus here.
+tfix("S58-24", drop_acc=["plutonium 239", "pu 239", "pu239"],
+     why={"plutonium 239": "The question says the reactor is fuelled by uranium, so the neutrons must be absorbed by uranium-235 nuclei."})

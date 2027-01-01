@@ -17,3 +17,12 @@ tfix("S77-24", accept=["so it doesnt let heat escape", "so it does not let heat 
 tfix("S41-07", accept=["collisions between the gas molecules and the walls of the container", "collisions between the molecules and the walls",
                        "between the molecules and the walls", "collisions between molecules and the container walls"])
 tfix("S77-02", accept=["1.0 kg", "1.0kg", "1.00 kg", "1.0 kilogram"])
+# Outside Claude check, 1 Jan 2027.
+tfix("S41-07", accept=["collisions between the particles and the walls", "collisions between particles and walls",
+                       "collisions between the gas and the walls", "between the gas and the walls",
+                       "between air molecules and the walls", "collisions between air molecules and the walls",
+                       "the collisions with the walls, not with each other", "collisions with the walls, not with each other"])
+tfix("S41-29", accept=["it moves in a straight line", "it travels in a straight line", "it goes in a straight line", "moves in a straight line"])
+# S40-14: "free fall" alone doesn't name the quantity; "acceleration of free fall" still scores.
+tfix("S40-14", drop_if=[["free", "fall"]], add_if=[["acceleration", "free", "fall"]], reject=["free fall", "freefall"],
+     why={"free fall": "Free fall is a kind of motion, not the quantity. Write gravitational field strength."})

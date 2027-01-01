@@ -11341,7 +11341,9 @@
     "magnetic field strength",
     "electric field strength",
     "force per kg",
-    "force per kilogram"
+    "force per kilogram",
+    "free fall",
+    "freefall"
    ],
    "tests": {
     "right": [
@@ -11383,7 +11385,9 @@
      "magnetic field strength",
      "force per kg",
      "the magnetic field strength",
-     "electric field strength"
+     "electric field strength",
+     "free fall",
+     "freefall"
     ]
    },
    "feedback": "g is the gravitational field strength: 10 N/kg on Earth. That is the name Edexcel uses (g.f.s. for short); on Earth it equals the acceleration of free fall. Examiners don't accept 'gravity' on its own for g.",
@@ -11417,7 +11421,8 @@
     "magnetic field strength": "g is about gravity, not magnetism: gravitational field strength.",
     "electric field strength": "g is about gravity, not electricity: gravitational field strength.",
     "force per kg": "Which force? Its name is gravitational field strength: the force due to gravity on each kilogram.",
-    "force per kilogram": "Which force? Its name is gravitational field strength: the force due to gravity on each kilogram."
+    "force per kilogram": "Which force? Its name is gravitational field strength: the force due to gravity on each kilogram.",
+    "free fall": "Free fall is a kind of motion, not the quantity. Write gravitational field strength."
    },
    "accept_if": [
     [
@@ -11430,16 +11435,17 @@
      "strength"
     ],
     [
-     "free",
-     "fall"
-    ],
-    [
      "acceleration",
      "gravity"
     ],
     [
      "gravitational",
      "acceleration"
+    ],
+    [
+     "acceleration",
+     "free",
+     "fall"
     ]
    ],
    "reject_words": [
@@ -13523,7 +13529,15 @@
     "collisions with all walls",
     "with all walls",
     "collisions between the gas molecules and the walls of the container",
-    "collisions between molecules and the container walls"
+    "collisions between molecules and the container walls",
+    "collisions between the particles and the walls",
+    "collisions between particles and walls",
+    "collisions between the gas and the walls",
+    "between the gas and the walls",
+    "between air molecules and the walls",
+    "collisions between air molecules and the walls",
+    "the collisions with the walls, not with each other",
+    "collisions with the walls, not with each other"
    ],
    "reject": [
     "with each other",
@@ -13588,7 +13602,15 @@
      "molecules with the walls",
      "collisions between the gas molecules and the walls of the container",
      "between the molecules and the walls",
-     "collisions between molecules and the container walls"
+     "collisions between molecules and the container walls",
+     "collisions between the particles and the walls",
+     "collisions between particles and walls",
+     "collisions between the gas and the walls",
+     "between the gas and the walls",
+     "between air molecules and the walls",
+     "collisions between air molecules and the walls",
+     "the collisions with the walls, not with each other",
+     "collisions with the walls, not with each other"
     ],
     "wrong": [
      "with each other",
@@ -15503,7 +15525,11 @@
     "in straight lines",
     "straight path",
     "a straight line path",
-    "linear"
+    "linear",
+    "it moves in a straight line",
+    "it travels in a straight line",
+    "it goes in a straight line",
+    "moves in a straight line"
    ],
    "reject": [
     "line",
@@ -15528,7 +15554,11 @@
      "in a straight line",
      "straigt line",
      "a straight path",
-     "straight"
+     "straight",
+     "it moves in a straight line",
+     "it travels in a straight line",
+     "it goes in a straight line",
+     "moves in a straight line"
     ],
     "wrong": [
      "curved",

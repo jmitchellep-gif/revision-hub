@@ -19964,7 +19964,9 @@
     "a chain reaction",
     "nuclear chain reaction",
     "fission chain reaction",
-    "a fission chain reaction"
+    "a fission chain reaction",
+    "nuclear fission chain reaction",
+    "a nuclear fission chain reaction"
    ],
    "reject": [
     "fusion",
@@ -19976,7 +19978,9 @@
      "Chain Reaction",
      "chain reacton",
      "fission chain reaction",
-     "a fission chain reaction"
+     "a fission chain reaction",
+     "nuclear fission chain reaction",
+     "a nuclear fission chain reaction"
     ],
     "wrong": [
      "fusion",
@@ -20221,9 +20225,6 @@
    "answer_hint": "Name and mass number",
    "accept": [
     "uranium 235",
-    "plutonium 239",
-    "pu 239",
-    "pu239",
     "u 235",
     "u235",
     "uranium 235 nuclei",
@@ -20248,7 +20249,10 @@
     "uranium 235 atom",
     "u 235 atoms",
     "u 235 atom",
-    "uranium atoms"
+    "uranium atoms",
+    "plutonium 239",
+    "pu 239",
+    "pu239"
    ],
    "tests": {
     "right": [
@@ -20263,7 +20267,10 @@
      "uranium",
      "uranium nuclei",
      "uranium-235 atoms",
-     "U-235 atom"
+     "U-235 atom",
+     "plutonium 239",
+     "pu 239",
+     "pu239"
     ]
    },
    "feedback": "Neutrons cause more fissions when they are absorbed by other U-235 nuclei.",
@@ -20283,7 +20290,8 @@
     "uranium 235 atom": "Say nuclei: it is the nucleus that absorbs the neutron.",
     "u 235 atoms": "Say nuclei: it is the nucleus that absorbs the neutron.",
     "u 235 atom": "Say nuclei: it is the nucleus that absorbs the neutron.",
-    "uranium atoms": "Say uranium-235 nuclei: it is the nucleus that absorbs the neutron."
+    "uranium atoms": "Say uranium-235 nuclei: it is the nucleus that absorbs the neutron.",
+    "plutonium 239": "The question says the reactor is fuelled by uranium, so the neutrons must be absorbed by uranium-235 nuclei."
    },
    "model": "uranium-235",
    "use": [
@@ -24808,7 +24816,11 @@
     "repulsion of protons",
     "electrostatic repulsion of positive charges",
     "electrostatic repulsion force",
-    "electrostatic force of repulsion between the nuclei"
+    "electrostatic force of repulsion between the nuclei",
+    "repulsive electrostatic force",
+    "repulsive electrostatic forces",
+    "electrostatic repulsion between positive nuclei",
+    "electrostatic repulsion between the positive nuclei"
    ],
    "reject": [
     "gravity",
@@ -24845,7 +24857,11 @@
      "repulsion of positive charges",
      "positive charges repel",
      "electrostatic repulsion force",
-     "electrostatic force of repulsion between the nuclei"
+     "electrostatic force of repulsion between the nuclei",
+     "repulsive electrostatic force",
+     "repulsive electrostatic forces",
+     "electrostatic repulsion between positive nuclei",
+     "electrostatic repulsion between the positive nuclei"
     ],
     "wrong": [
      "gravity",
