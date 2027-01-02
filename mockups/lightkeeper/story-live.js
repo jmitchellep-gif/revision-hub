@@ -101,7 +101,7 @@
   if (unrated) needs.push({ ic: 'conf', col: 'var(--info)', t: plural(unrated, 'star') + ' not rated yet', d: 'Your confidence, 1 to 5', btn: 'Rate', or: 1, go: { kind: 'Confidence rating' } });
   if (!F.launched && left) needs.push({ ic: 'skills', col: 'var(--info)', t: 'Rocket: ' + plural(left, 'part') + ' to build', d: (15 - left) + ' of 15 built', btn: 'Open', or: 3, go: { kind: 'Rocket' } });
   else if (!F.launched) needs.push({ ic: 'skills', col: 'var(--info)', t: 'Your rocket is built', d: C.lit < 15 ? C.lit + ' of 15 stars of fuel' : 'The tanks are full', btn: 'Open', or: 3, go: { kind: 'Rocket' } });
-  if (tried[low] && needs.length < 3) needs.push({ ic: 'skills', col: 'var(--notyet)', t: SKILL[low] + ' is your lowest core skill', d: sk[low] + '%', btn: 'Practise', or: 4, go: { kind: 'Core skill builder' } });
+  if (tried[low] && needs.length < 3) needs.push({ ic: 'skills', col: 'var(--notyet)', t: SKILL[low] + ' is your lowest core skill', d: sk[low] + '%', btn: 'Practise', or: 4, go: { kind: 'Core skill builder', skill: ['calc', 'graph', 'prac', 'exam'][low] } });
 
   var inClass = Object.keys(SCHOOL).filter(function (t) { return SCHOOL[t] && SCHOOL[t].from && SCHOOL[t].to === undefined; }).sort(function (a, b) { return SCHOOL[a].from < SCHOOL[b].from ? 1 : -1; })[0];
   var API = window.LK_STUDENT = {

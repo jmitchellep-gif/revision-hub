@@ -36,9 +36,9 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 
 | Area | Reached from | Today | Demo plan |
 | --- | --- | --- | --- |
-| Galaxy (before launch: star chart; after: colour map) | Telescope, sky, Galaxy button, any plinth | Works | Keep |
+| Galaxy: the one Map, in colour at every stage (John, 2 Jan 2027) | Sky galaxy and Open Map on the ground, the big window on board, any plinth, Map in the menu | Works | Keep |
 | Rocket | Rocket on the pad | Works | Keep |
-| Collection and tools | Field cabin, Collection button | Works | Keep |
+| Collection and tools | Collection button on the ground; the album and bookshelf on board | Works | Keep |
 | Tools (calculator, equations, specification) | Tools button | Works | Keep |
 | Plan (revision planner) | Plan button | Opens the planner pop-up | Keep; full planner after the demo (task 14) |
 | Profile and target grade | Name, top right | Works | Keep |
@@ -49,7 +49,7 @@ One student per chapter of the story, switched with the Demo tab on the right ed
 
 ## 3. My reading of earlier decisions (guesses flagged)
 
-- **Before launch the galaxy is the star chart**, never the colour map (memory: "no colour until the shutters open"; John preferred the white-on-black night look). The grainy colour view (`map.html?see=1`) stays in the code but leaves the demo path. *Guess:* the telescope and the Galaxy button both open the star chart.
+- **Replaced 2 Jan 2027: the Map is in colour at every stage; only the shutter-opening animation is grey.** Before that: before launch the galaxy is the star chart, never the colour map (memory: "no colour until the shutters open"; John preferred the white-on-black night look). The grainy colour view (`map.html?see=1`) stays in the code but leaves the demo path. *Guess:* the telescope and the Galaxy button both open the star chart.
 - **Four students, one per chapter**, rather than one student jumping forward with presenter controls. Presenter controls (task 11) become extras for questions from the floor. *Recommendation, on John's card.*
 - Staff use the public GitHub Pages site on their own laptops; nothing needs a school sign-in.
 

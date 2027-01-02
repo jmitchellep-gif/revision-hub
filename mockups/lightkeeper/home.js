@@ -83,7 +83,7 @@ function pick(i){const x=Q.splice(i,1)[0];Q.unshift(x);fire()}
 /* a star's own page in the dashboard, for the same student (28 Dec): its check, exam questions and way back all live there and follow the story setting; the older topic and question pages don't */
 const dashAt=(t,star)=>{const L=window.LK_STUDENT,b=L&&L.planURL?L.planURL.replace(/#.*$/,""):L&&L.offURL?L.offURL().replace(/#.*$/,""):"../student/dashboard.html";return b+"#map/"+t+(star?"/"+star:"")};
 function taskHref(s){const slug=s.t&&window.LK_TOPIC_PAGES?LK_TOPIC_PAGES[s.t]:null;
- if(s.kind==="Core skill builder")return "skills/index.html";
+ if(s.kind==="Core skill builder"){const i=SK.findIndex(k=>k.k===s.skill);return i<0?"skills/index.html":dashAt("s"+(i+1))}   // that skill on the Map (2 Jan 2027: every weakest skill opened the same graph lesson)
  if(s.kind==="Rocket")return "home-7.html#rocket";   // before launch the rocket is on Home: #rocket opens its task list
  if(s.carry)return dashAt(0).replace(/#.*$/,"#start/carry");
  if(s.plan)return dashAt(0).replace(/#.*$/,"#start");
@@ -201,7 +201,7 @@ const OWN=STEPS.slice();let was="";
 const LOWS=(n,of)=>[n+(n==="Calculations"||n==="Practical skills"?" are":" is")+" your weakest skill",of];
 function skillSync(k4){if(k4.low<0)return;const n=SK[k4.low].n,of=k4.v[k4.low]+"% in "+(k4.by==="quiz"?"quizzes":"exam questions"),say=LOWS(n,of);
  SK.forEach((s,i)=>s.v=k4.v[i]||0);
- (LKH.needs||[]).forEach(d=>{if(d.go&&d.go.kind==="Core skill builder"){d.t=say[0];d.d=of}});
+ (LKH.needs||[]).forEach(d=>{if(d.go&&d.go.kind==="Core skill builder"){d.t=say[0];d.d=of;d.go.skill=SK[k4.low].k}});
  OWN.forEach(s=>{if(s.kind==="Core skill builder"){s.story=s.plain=["Core skills: "+n.toLowerCase(),of];s.why=say[0]+", at "+of+".";s.skill=SK[k4.low].k}})}
 function planStep(){let x=null,c=null,k4=null;try{const f=window.parent!==window&&window.parent.COSMOS_FRAME&&window.parent.document.getElementById("dash"),w=f&&f.contentWindow,as=(location.search.match(/[?&]as=(\w+)/)||[])[1];if(!w||!w.TopicSpace||!w.TopicSpace.now||!w.Plan||!w.Stu||as&&as!==w.Stu.id)return false;x=w.TopicSpace.now();c=w.TopicSpace.carry();k4=w.TopicSpace.skills()}catch(e){return false}
  const key=JSON.stringify([x,c,k4]);if(key===was)return true;was=key;STEPS.length=0;skillSync(k4);

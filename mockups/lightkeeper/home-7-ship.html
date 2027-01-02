@@ -75,13 +75,7 @@ body{background:#07060a}
 .ppan{grid-column:2;grid-row:2;align-self:start;margin-top:10px;max-width:520px;border-radius:18px;padding:12px 14px;display:none}
 .plain .ppan{display:block}
 .plain .lcol .nx,.plain .strip7,.plain .chip7,.plain .ppan{background:var(--panel);border-color:var(--edge)}
-/* full galaxy */
-.gview{position:fixed;inset:var(--nav) 0 0 0;z-index:40;background:#000;clip-path:ellipse(30% 26% at 55% 18%);opacity:0;pointer-events:none;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s}
-.gview.open{clip-path:ellipse(100% 100% at 50% 50%);opacity:1;pointer-events:auto}
-.gview iframe{width:100%;height:100%;border:0}
-.gview.chart iframe{position:absolute;left:0;right:0;bottom:0;top:62px;height:calc(100% - 62px)}
-.gview .back,.cview7 .back{position:absolute;left:18px;top:14px;z-index:2}
-@media (prefers-reduced-motion:reduce){.gview{transition:none}}
+.cview7 .back{position:absolute;left:18px;top:14px;z-index:2}
 /* collection */
 .cview7{position:fixed;inset:var(--nav) 0 0 0;z-index:40;display:none;background:radial-gradient(ellipse at 50% 0%,#3a2618,#140c08 70%);padding:66px 40px 22px}
 .cview7.open{display:flex;flex-direction:column;gap:12px}
@@ -262,11 +256,10 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 
 /* every figure in Your progress lines up along the top, whatever wraps beneath it (30 Dec, found at phone size) */
 #strip .st7{align-self:start;align-content:start;justify-content:flex-start}#strip .st7 b{height:26px;line-height:26px;white-space:nowrap}
-/* the Map waits out of sight between visits: hidden from the keyboard too until it opens */
-.gview{visibility:hidden;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s,visibility 0s .55s}.gview.open{visibility:visible;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s,visibility 0s}
-@media (prefers-reduced-motion:reduce){.gview,.gview.open{transition:none}}
 
 /* THE 3D ROOM (John, 30 Dec: "Ok go"): our own room as a stand-in until ChatGPT's final art; ?art=old brings back the earlier pictures */
+/* the room is a picture: only its buttons take clicks, so the window behind it does too */
+:where(.st3){pointer-events:none}:where(.st3) :where(button){pointer-events:auto}
 .st3{position:absolute;transform-origin:0 0}.st3>img,.st3>.p3 img{position:absolute;display:block;pointer-events:none;user-select:none}
 .p3{position:absolute;border:0;background:none;padding:0;cursor:pointer;color:#fff;border-radius:6px}
 .p3 .n3{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:3px;font-family:var(--font-head);font-weight:700;color:#fff;white-space:nowrap;letter-spacing:-.01em;pointer-events:none}.p3 .n3.gd{color:var(--dk-name-gold)}
@@ -330,7 +323,6 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 <header class="top6" id="top"></header>
 <div id="scene"><div id="sceneA"></div><div id="sceneB" class="lit"></div></div>
 <div id="panels"><section class="pn" id="lcol" aria-label="Next step"></section><section class="pn" id="needs" aria-label="Needs you"></section><div id="pfloor" class="lit" aria-label="Plinths"></div><div id="wall7" aria-hidden="true"></div><div id="shelf7" data-door="shelf" aria-label="Bookshelf"></div><section class="strip7 pn" id="strip" aria-label="Your progress"></section></div>
-<div class="gview" id="gview" role="dialog" aria-label="Your galaxy"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
 <script src="img/room3d/places.js"></script><script src="img/room3d/main-sequence.js"></script><script src="img/room3d/doors/places.js"></script><script src="blast-doors.js"></script><script src="img/room3d/doors-tryout/places.js"></script><script src="img/room3d/doors-tryout/doors-scene.js"></script><script src="circling-stars.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="wrapped.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
 <script>
@@ -644,11 +636,11 @@ function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p
  else if(TAB==="practice")row=`<div class="dials">${HKC.simGrid().match(/<div title[\s\S]*?<\/div>/g).map((d,i)=>`<a href="${esc((window.LK.sims[i]||{}).href||"#")}">${d}</a>`).join("")}</div><span class="sep"></span>${HKC.EXV.length?`<div class="st7"><b>${HKC.EXV[HKC.EXV.length-1]}%</b><span>Exam practice</span><i>${HKC.EXV.length>1?"up from "+HKC.EXV[0]+"%":"last paper"}</i></div><div class="spk" data-draw="exam"></div>`:`<div class="st7"><b>0</b><span>Exam questions</span><i>none answered yet</i></div>`}`;
  else row=`<div class="skb">${HK.SK.map(k=>`<div><b>${k.v<50?HK.warn+" ":""}${k.v}%</b>${esc(k.n)}${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</div>`).join("")}</div>`;
  return tabs+`<div class="srow">${row}</div>`}
-/* a new quote card waits wrapped on the album (or the Collection button where no album shows) until clicked (John, 1 Jan; wrapped.js, story thread) */
-const WRAP_AT=()=>[...document.querySelectorAll("[data-album]")].find(e=>{const r=e.getBoundingClientRect();return r.width&&r.top>=0&&r.bottom<=innerHeight})||document.querySelector('#top [data-door="shelf"]');
+/* a new quote card waits wrapped on the album until clicked (John, 1 Jan; wrapped.js, story thread) */
+const WRAP_AT=()=>[...document.querySelectorAll("[data-album]")].find(e=>{const r=e.getBoundingClientRect();return r.width&&r.top>=0&&r.bottom<=innerHeight})||document.querySelector("[data-album]");
 function render(){setTimeout(()=>window.LK_WRAPPED&&LK_WRAPPED.show(WRAP_AT()),0);const st=HK.story;if(!st){location.replace(LK_STUDENT.offURL());return}
  const ABOUT=((window.LK_STUDENT&&(LK_STUDENT.planURL||LK_STUDENT.offURL&&LK_STUDENT.offURL()))||"../student/dashboard.html").replace(/#.*$/,"").replace(/^([^?]*)(\?|$)/,(m,a,q)=>a+"?story=on"+(q?"&":""))+"#about";
- document.getElementById("top").innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`${st?`<a class="pill" href="rocket.html">${ic("rocket")}Rocket</a><button class="pill" data-door="galaxy">${ic("map")}Galaxy</button><button class="pill" data-door="shelf">${ic("book")}Collection</button>`:`<button class="pill" data-hk="go" data-d="map">${ic("map")}${esc(HK.W("map"))}</button>`}<button class="pill" data-hkp-open>${ic("clock")}Plan</button><a class="pill ab" href="${esc(ABOUT)}" title="About" aria-label="About">${ic("info")}<span class="w">About</span></a><button class="pill" data-hk="tools">`);
+ document.getElementById("top").innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`<button class="pill" data-hkp-open>${ic("clock")}Plan</button><a class="pill ab" href="${esc(ABOUT)}" title="About" aria-label="About">${ic("info")}<span class="w">About</span></a><button class="pill" data-hk="tools">`);
  const done=HK.TOPICS.filter(t=>t.total&&t.lit===t.total).length,s0=HK.step(0),nOr=HK.ors().length,
   needs=HKC.NEEDS().filter(x=>!(s0.rule===2&&x.or===2)).slice(0,2);
  const lc=document.getElementById("lcol"),was=lc.classList.contains("more");
@@ -685,23 +677,14 @@ function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Bui
  <div class="shelf7"><h3>Great Quotes <span>${nm} of ${MOS.length}${(m=>m?" · Next: "+esc(m.earn):"")(MOS.find(m=>!m.got))}</span></h3><div class="row">${MOS.map(m=>m.got?`<button class="it card" data-moment="${m.id}" title="${esc(m.n)}"><img src="${esc(m.thumb||m.pic)}" alt="${esc(m.n)}"></button>`:`<span class="it lock" title="${esc(m.earn)}">?</span>`).join("")}</div></div>`}
 let VIEW=null,PUSHED=false;
 /* the Collection has its own address (#collection): Back closes it, and a reload or bookmark reopens it */
-/* the galaxy view also has its own step in the history (#galaxy), so the phone's own back button closes it (John, 30 Dec); GL0 = the history length before it */
-let GL0=0,GDIRECT=false;
-/* the galaxy on a phone tells Home when an arm is open or it is zoomed in, so the button says where it leads (30 Dec) */
-window.LK_GAL=inside=>{const b=document.querySelector("#gview .back");if(b)b.lastChild.textContent=inside&&!GDIRECT?"Whole galaxy":"Back to Home"};
-function show(v,t){const was=VIEW;VIEW=v;
- if(v==="galaxy"&&was!=="galaxy"){GDIRECT=!!t;if(location.hash!=="#galaxy"){GL0=history.length;location.hash="galaxy"}}
- else if(was==="galaxy"&&v!=="galaxy"&&location.hash==="#galaxy"){if(GL0){const n=history.length-GL0;GL0=0;history.go(-Math.max(1,n))}else history.replaceState(null,"",location.pathname+location.search)}
+/* the galaxy, from the window or a plinth, is the one Map, the same as in the menu (John, 2 Jan 2027: two kinds of galaxy view weren't needed) */
+const mapAt=t=>{const L=window.LK_STUDENT,b=L&&L.planURL?L.planURL.replace(/#.*$/,""):L&&L.offURL?L.offURL().replace(/#.*$/,""):"../student/dashboard.html";location.href=b+"#map"+(t?"/"+t:"")};
+function show(v,t){if(v==="galaxy"){mapAt(t);return}const was=VIEW;VIEW=v;
  if(v==="shelf"&&location.hash!=="#collection"){PUSHED=true;location.hash="collection"}
- else if(was==="shelf"&&v!=="shelf"&&location.hash==="#collection"){if(PUSHED){PUSHED=false;history.back()}else history.replaceState(null,"",location.pathname+location.search)}const g=document.getElementById("gview"),c=document.getElementById("cview");
- if(v==="galaxy"){const f=LAUNCHED&&preMap();if(f){const go=()=>{const w=f.contentWindow;try{w.LK_SHOW&&w.LK_SHOW();if(t)w.focusOn(+t-1);else w.LK_BACK&&w.LK_BACK()}catch(x){}};if(f.dataset.ready)setTimeout(go,40);else f.onload=()=>{f.dataset.ready=1;go()}}
-  else g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe src="${LAUNCHED?"map.html":"chart.html"}${t?"#topic-"+t:""}" title="${LAUNCHED?"Your galaxy":"Your star chart"}"></iframe>`}
- g.classList.toggle("open",v==="galaxy");g.classList.toggle("chart",!LAUNCHED);c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(VIEW)return;const f=g.querySelector("iframe[data-pre]");if(f){try{f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK()}catch(x){}setTimeout(()=>{try{if(!VIEW)f.contentWindow.LK_HIDE()}catch(x){}},2500)}else g.innerHTML=""},600)}
-/* the Map is loaded ahead, out of sight, once Home has settled, and kept: a tap on a plinth, the window or Galaxy shows it at once (John, 30 Dec) */
-function preMap(){const g=document.getElementById("gview");let f=g.querySelector("iframe[data-pre]");if(!f){g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe data-pre="1" src="map.html?pre=1" title="Your galaxy"></iframe>`;f=g.querySelector("iframe");f.addEventListener("load",()=>{f.dataset.ready=1},{once:true})}return f}
-addEventListener("load",()=>{if(LAUNCHED)(window.requestIdleCallback||setTimeout)(()=>{if(!document.querySelector("#gview iframe"))preMap()},{timeout:2500})});
+ else if(was==="shelf"&&v!=="shelf"&&location.hash==="#collection"){if(PUSHED){PUSHED=false;history.back()}else history.replaceState(null,"",location.pathname+location.search)}const c=document.getElementById("cview");
+ c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll()}
 document.addEventListener("click",e=>{const d=e.target.closest(".spine:not(.todo),.album,.bk3,.bk4,[data-frame],[data-album]")?null:e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;if(k==="scope")window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used("scope");
-  if(k==="close"){const f=document.querySelector("#gview iframe");try{if(!GDIRECT&&d.closest("#gview")&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}else if(k==="doors")doorAct();else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic"){/* Earth (John, 28 Dec), and on board since 2 Jan: the whole plinth opens its topic, or the core skills, in the Map; the artefact is seen up close from there or the Collection */
+  if(k==="close")show(null);else if(k==="doors")doorAct();else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic"){/* Earth (John, 28 Dec), and on board since 2 Jan: the whole plinth opens its topic, or the core skills, in the Map; the artefact is seen up close from there or the Collection */
    {const L=window.LK_STUDENT,b=L&&L.planURL?L.planURL.replace(/#.*$/,""):L&&L.offURL?L.offURL().replace(/#.*$/,""):"../student/dashboard.html";location.href=b+"#map/"+d.dataset.t}}else if(k==="plan"){if(window.LK_STUDENT&&LK_STUDENT.planURL)location.href=LK_STUDENT.planURL;else HKP.open()}else if(k==="rocket"){if(EARTH&&innerWidth>600&&innerHeight>450)document.getElementById("pad").contentWindow.postMessage({rocketOpen:true},location.origin);else location.href="rocket.html"}return}
  const to=e.target.closest("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
  const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-home7-tab",TAB)}catch(x){}render();return}
@@ -710,7 +693,7 @@ document.addEventListener("click",e=>{const d=e.target.closest(".spine:not(.todo
  /* a moment: its quote card, with Watch again; one with no quote yet plays straight away */
  const mo=e.target.closest("[data-moment]");if(mo){const m=LK_MOMENTS.list().find(x=>x.id===mo.dataset.moment);if(m.quote)LK_MOMENTS.card(m.id,{again:m.again});else location.href=m.again;return}
  const it=e.target.closest("[data-item]");if(it)HK.uc(it.dataset.item.replace(/^./,c=>c.toUpperCase()))});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW&&!document.querySelector(".qk-ov,.pbd-ov")){const f=document.querySelector("#gview iframe");try{if(!GDIRECT&&VIEW==="galaxy"&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW&&!document.querySelector(".qk-ov,.pbd-ov"))show(null)});
 /* back from watching a moment again: the Collection; otherwise a big moment just reached plays now */
 /* the first opening waits for the student to open the doors themselves (John, 1 Jan); leaving first keeps it waiting for next time */
 if(NEWDOORS&&FIRST&&LK_DOOR_PLACES[BDK])window.__pre=LK_DOOR_PRELOAD(LK_DOOR_PLACES[BDK],ND_DIR+BDK+"-");if(FIRST)setTimeout(()=>{const b=document.getElementById("dk3");if(b)b.focus({preventScroll:true})},800);else if(location.hash==="#collection")show("shelf");else if(location.hash==="#galaxy")history.replaceState(null,"",location.pathname+location.search);else if(window.LK_MOMENTS&&window.LK_STUDENT&&LK_STUDENT.student){const nx=LK_MOMENTS.next();if(nx)location.replace(nx.play)}      /* a big moment just reached plays now, as on home-7.html */
@@ -730,7 +713,7 @@ HK.openTopic=t=>show("galaxy",t);HK.on(render);addEventListener("resize",render)
 /* the plaque's words are measured in their own typeface: draw again once it has loaded */
 try{document.fonts.load("700 20px 'Crimson Pro'").then(()=>render())}catch(x){}
 /* the book reader links back here with #collection; Back from the Collection takes the address off again */
-addEventListener("hashchange",()=>{if(location.hash==="#collection"){if(VIEW!=="shelf")show("shelf")}else if(VIEW==="shelf"){PUSHED=false;show(null)}else if(VIEW==="galaxy"&&location.hash!=="#galaxy"){GL0=0;show(null)}});
+addEventListener("hashchange",()=>{if(location.hash==="#collection"){if(VIEW!=="shelf")show("shelf")}else if(VIEW==="shelf"){PUSHED=false;show(null)}});
 /* this tab is trying the ship Home: Home and Back to Home elsewhere lead back here (frame.js, dashboard.js); today's Home clears it */
 try{sessionStorage.setItem("lk-ship-home","1")}catch(x){}
 

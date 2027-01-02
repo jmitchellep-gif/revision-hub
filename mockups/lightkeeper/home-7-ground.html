@@ -23,13 +23,7 @@ if(!getComputedStyle(document.documentElement).getPropertyValue("--gd-line")&&na
 .chip7{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:14px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;line-height:1.2}
 .chip7:hover{border-color:rgba(245,179,1,.85)}
 .chip7 .grow{min-width:0}.chip7 .cap2{display:block;font-weight:600}
-/* full galaxy */
-.gview{position:fixed;inset:var(--nav) 0 0 0;z-index:40;background:#000;clip-path:ellipse(30% 26% at 55% 18%);opacity:0;pointer-events:none;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s}
-.gview.open{clip-path:ellipse(100% 100% at 50% 50%);opacity:1;pointer-events:auto}
-.gview iframe{width:100%;height:100%;border:0}
-.gview.chart iframe{position:absolute;left:0;right:0;bottom:0;top:62px;height:calc(100% - 62px)}
-.gview .back,.cview7 .back{position:absolute;left:18px;top:14px;z-index:2}
-@media (prefers-reduced-motion:reduce){.gview{transition:none}}
+.cview7 .back{position:absolute;left:18px;top:14px;z-index:2}
 /* collection */
 .cview7{position:fixed;inset:var(--nav) 0 0 0;z-index:40;display:none;background:radial-gradient(ellipse at 50% 0%,#3a2618,#140c08 70%);padding:66px 40px 22px}
 .cview7.open{display:flex;flex-direction:column;gap:12px}
@@ -122,9 +116,6 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 .wide #lcol .nx-t{font-size:1.3rem;margin:2px 0 4px}.wide #lcol .guide .bub{font-size:var(--fs-cap);line-height:1.3}.wide #lcol .nx-a{margin-top:8px}.wide #lcol .nx-a .btn.big{min-height:48px}
 .wide #needs .chip7{min-height:50px;padding:6px 2px}
 .phone #top .pill{padding:0 10px;gap:5px}.phone #top{gap:8px}
-/* the Map waits out of sight between visits: hidden from the keyboard too until it opens */
-.gview{visibility:hidden;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s,visibility 0s .55s}.gview.open{visibility:visible;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s,visibility 0s}
-@media (prefers-reduced-motion:reduce){.gview,.gview.open{transition:none}}
 .p3{position:absolute;border:0;background:none;padding:0;cursor:pointer;color:#fff;border-radius:6px}
 .p3 .n3{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:3px;font-family:var(--font-head);font-weight:700;color:#fff;white-space:nowrap;letter-spacing:-.01em;pointer-events:none}
 .p3 .n3 i{position:absolute;left:9%;right:9%;bottom:14%;height:9%;min-height:3px;border-radius:2px;background:var(--dk-bar-off);overflow:hidden}.p3 .n3 i b{display:block;height:100%;background:var(--dk-bar)}
@@ -226,7 +217,6 @@ body.dk{background:var(--gd-bg)}#scene{background:var(--gd-bg)}
 <div id="panels"><section class="pn" id="lcol" aria-label="Next step"></section><section class="pn" id="needs" aria-label="Needs you"></section><div id="pfloor" aria-label="Plinths"></div><section class="pn" id="rk" aria-label="Your rocket"></section></div>
 <div id="rkback" hidden></div><section id="rkp" role="dialog" aria-label="Your rocket" hidden></section>
 <div id="lgo" role="dialog" aria-modal="true" aria-labelledby="lgoT" hidden></div>
-<div class="gview" id="gview" role="dialog" aria-label="Your star chart"></div>
 <div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
 <script src="img/ground/ground.js?v=8"></script><script src="img/rocket/v4/v4.js?v=drive"></script><script>window.RB_V4=true</script><script src="rocket-parts.js"></script><script src="rocket-big.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script>/* the ground view is Home before launch only: a launched student goes on to Home on board (home-7.html picks today's or the ship Home) */(function(){try{if(window.LK_STUDENT&&LK_STUDENT.launched){sessionStorage.removeItem("lk-ship-home");location.replace("home-7.html"+location.search+location.hash)}}catch(x){}})()</script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="wrapped.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
 <script>
@@ -320,7 +310,7 @@ function goTask(id){const k=PARTS.find(k=>k.id===id);if(!k)return;openRocket(fal
 function render(){/* a new quote card waits wrapped on the Collection button until clicked (John, 1 Jan; wrapped.js, off until its picture is in) */setTimeout(()=>window.LK_WRAPPED&&LK_WRAPPED.show(document.querySelector('#top [data-door="shelf"]')),0);
  if(!HK.story){location.replace(LS.offURL());return}
  const ABOUT=DASH.replace(/^([^?]*)(\?|$)/,(m,a,q)=>a+"?story=on"+(q?"&":""))+"#about",r=RK(),top=document.getElementById("top");
- top.innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`<a class="pill" href="rocket.html">${ic("rocket")}Rocket</a><button class="pill" data-door="galaxy">${ic("map")}Galaxy</button><button class="pill" data-door="shelf">${ic("book")}Collection</button><button class="pill" data-hkp-open>${ic("clock")}Plan</button><a class="pill ab" href="${esc(ABOUT)}" title="About" aria-label="About">${ic("info")}<span class="w">About</span></a><button class="pill" data-hk="tools">`);
+ top.innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`<button class="pill" data-door="shelf">${ic("book")}Collection</button><button class="pill" data-hkp-open>${ic("clock")}Plan</button><a class="pill ab" href="${esc(ABOUT)}" title="About" aria-label="About">${ic("info")}<span class="w">About</span></a><button class="pill" data-hk="tools">`);
  document.body.classList.toggle("ready",!r.next);
  const done=HK.TOPICS.filter(t=>t.total&&t.lit===t.total).length,hl=top.querySelector(".hello");
  if(hl){const w=document.createElement("div");w.className="who7";hl.replaceWith(w);w.append(hl);w.insertAdjacentHTML("beforeend",`<p><b>${HK.lit}</b> of ${HK.S.length} stars lit${HK.bright?` · <b>${HK.bright}</b> strong`:""}</p>`)}
@@ -356,17 +346,10 @@ function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Bui
  <div class="shelf7"><h3>Great Quotes <span>${nm} of ${MOS.length}${(m=>m?" · Next: "+esc(m.earn):"")(MOS.find(m=>!m.got))}</span></h3><div class="row">${MOS.map(m=>m.got?`<button class="it card" data-moment="${m.id}" title="${esc(m.n)}"><img src="${esc(m.thumb||m.pic)}" alt="${esc(m.n)}"></button>`:`<span class="it lock" title="${esc(m.earn)}">?</span>`).join("")}</div></div>`}
 let VIEW=null,PUSHED=false;
 /* the Collection has its own address (#collection): Back closes it, and a reload or bookmark reopens it */
-/* the galaxy view also has its own step in the history (#galaxy), so the phone's own back button closes it (John, 30 Dec); GL0 = the history length before it */
-let GL0=0,GDIRECT=false;
-/* the galaxy on a phone tells Home when an arm is open or it is zoomed in, so the button says where it leads (30 Dec) */
-window.LK_GAL=inside=>{const b=document.querySelector("#gview .back");if(b)b.lastChild.textContent=inside&&!GDIRECT?"Whole galaxy":"Back to Home"};
-function show(v){const was=VIEW,g=document.getElementById("gview"),c=document.getElementById("cview");VIEW=v;if(v)openRocket(false);
- if(v==="galaxy"&&was!=="galaxy"){if(location.hash!=="#galaxy"){GL0=history.length;location.hash="galaxy"}}
- else if(was==="galaxy"&&v!=="galaxy"&&location.hash==="#galaxy"){if(GL0){const n=history.length-GL0;GL0=0;history.go(-Math.max(1,n))}else history.replaceState(null,"",location.pathname+location.search)}
+function show(v){const was=VIEW,c=document.getElementById("cview");VIEW=v;if(v)openRocket(false);
  if(v==="shelf"&&location.hash!=="#collection"){PUSHED=true;location.hash="collection"}
  else if(was==="shelf"&&v!=="shelf"&&location.hash==="#collection"){if(PUSHED){PUSHED=false;history.back()}else history.replaceState(null,"",location.pathname+location.search)}
- if(v==="galaxy")g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe src="chart.html" title="Your star chart"></iframe>`;
- g.classList.add("chart");g.classList.toggle("open",v==="galaxy");c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(!VIEW)g.innerHTML=""},600)}
+ c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll()}
 window.show=show;
 document.addEventListener("click",e=>{const q=s=>e.target.closest(s);
  if(q("[data-launch]")){pressLaunch();return}
@@ -376,23 +359,21 @@ document.addEventListener("click",e=>{const q=s=>e.target.closest(s);
  if(q("[data-rkclose]")||e.target.id==="rkback"){openRocket(false);return}
  const tk=q("[data-task7]");if(tk){e.preventDefault();goTask(tk.dataset.task7);return}
  const d=q("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;
-  if(k==="close"){if(d.closest("#gview")&&inBack())return;show(null)}else if(k==="galaxy"||k==="shelf")show(k);
+  if(k==="close")show(null);else if(k==="galaxy")location.href=DASH+"#map";/* the same Map as in the menu (John, 2 Jan 2027) */
+  else if(k==="shelf")show(k);
   /* Earth (John, 28 Dec): a plinth opens its topic, or the core skills, in the Map */
   else if(k==="topic")location.href=DASH+"#map/"+d.dataset.t;return}
  const to=q("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
  const gl=q("[data-go]");if(gl){location.href=gl.dataset.go;return}
  const mo=q("[data-moment]");if(mo){const m=LK_MOMENTS.list().find(x=>x.id===mo.dataset.moment);if(m.quote)LK_MOMENTS.card(m.id,{again:m.again});else location.href=m.again}});
-window.LK_GAL_ALL=true;/* the button says "Whole galaxy" while an arm is open, at every size */
-/* the chart steps back from an opened arm to the whole galaxy first, then out to Home (as home-7.html) */
-const inBack=()=>{try{const f=document.querySelector("#gview iframe");return!GDIRECT&&!!(f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())}catch(x){return false}};
 document.addEventListener("keydown",e=>{const g=document.getElementById("lgo");if(g.hidden||document.querySelector(".qk-ov,.pbd-ov,.fl-ov"))return;
  if(e.key==="Escape"){e.stopImmediatePropagation();if(!g.classList.contains("dark"))unask()}
  else if(e.key==="Tab"){const f=[...g.querySelectorAll(".btn")];if(!f.length)return;e.preventDefault();f[(f.indexOf(document.activeElement)+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
-document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".qk-ov,.pbd-ov"))return;if(!document.getElementById("rkp").hidden)openRocket(false);else if(VIEW){if(VIEW==="galaxy"&&inBack())return;show(null)}});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".qk-ov,.pbd-ov"))return;if(!document.getElementById("rkp").hidden)openRocket(false);else if(VIEW)show(null)});
 if(location.hash==="#collection")show("shelf");else if(location.hash==="#galaxy")history.replaceState(null,"",location.pathname+location.search);else if(window.LK_MOMENTS&&window.LK_STUDENT&&LK_STUDENT.student){const nx=LK_MOMENTS.next();if(nx)location.replace(nx.play)}      /* a big moment just reached plays now, as on home-7.html */
 HK.openTopic=t=>{location.href=DASH+"#map/"+t};HK.on(render);addEventListener("resize",render);
 const padHash=()=>{if(location.hash==="#rocket"){history.replaceState(null,"",location.pathname+location.search);openRocket(true)}};padHash();
-addEventListener("hashchange",()=>{padHash();if(location.hash==="#collection"){if(VIEW!=="shelf")show("shelf")}else if(VIEW==="shelf"){PUSHED=false;show(null)}else if(VIEW==="galaxy"&&location.hash!=="#galaxy"){GL0=0;show(null)}});
+addEventListener("hashchange",()=>{padHash();if(location.hash==="#collection"){if(VIEW!=="shelf")show("shelf")}else if(VIEW==="shelf"){PUSHED=false;show(null)}});
 /* this tab is trying the ground Home: Home and Back to Home elsewhere lead back here (frame.js, dashboard.js, student.js); today's Home clears it */
 try{sessionStorage.setItem("lk-ship-home","home-7-ground.html")}catch(x){}
 

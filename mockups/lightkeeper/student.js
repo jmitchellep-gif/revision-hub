@@ -154,7 +154,7 @@ if(S){
    rows.forEach(r=>{if((r.kind==="Star check"||r.kind==="Lab check")&&r.got>0)f.push("star");if((r.kind==="Star check"||r.kind==="Lab check")&&r.of===10&&r.got>=9)f.push("main");
     if(r.kind==="Exam question"){f.push("exam");marks+=+r.got||0;if(r.of>=5)f.push("long")}if(r.kind==="Topic review")f.push("paper")})});if(marks>=30)f.push("marks30");
   /* tasks a page reported (LK_PART_DONE in rocket-parts.js) */
-  f.push(...getJ("lk-used",[]));
+  f.push(...getJ("lk-used",[]));if(getJ("lk-learned",[]).length)f.push("learn");   // a lesson just finished in a simulation, before the dashboard has read it
   /* work done on the dashboard as this same student (its own save, cs-<name>) */
   const as=get("lk-as"),me=as&&{sam:"new",chloe:"discovering",ella:"evidence",leo:"halfway",maya:"ready",god:"god"}[as]===ID?getJ("cs-"+as,null):null;
   if(me){let m=0;(me.results||[]).forEach(r=>{const k=r.kind||"";if(/check$/i.test(k)&&r.got>0)f.push("star");if(/check$/i.test(k)&&r.of===10&&r.got>=9)f.push("main");
@@ -240,7 +240,7 @@ if(S&&window.LK&&STARS){
  :[/* at most 3 fading stars suggested a day, no overdue count (John, 22 Dec); the rest show on the galaxy */
   F.length?{ic:"warn",col:"var(--fade)",t:(Math.min(3,F.length)===1?"1 star":Math.min(3,F.length)+" stars")+" to review today",d:F.slice(0,3).map(x=>x.n).join(" · "),btn:"Review",or:2,go:{kind:"Star check",t:F[0].t,star:F[0].id}}:{ic:"check",col:"var(--info)",t:"Nothing fading",d:"Every lit star is up to date",btn:"Next step",or:1},
   (PR[0]||NO[0])?{ic:"conf",col:"var(--fade)",t:(PR[0]||NO[0]).n+" rated too high",d:"Your rating is ahead of your results",btn:"Check it",or:1,go:{kind:"Star check",t:(PR[0]||NO[0]).t,star:(PR[0]||NO[0]).id}}:{ic:"conf",col:"var(--info)",t:(BR[0]||STARS[0]).n+": better than you think",d:"Your results are ahead of your rating",btn:"Re-rate",or:1,go:{kind:"Confidence rating"}},
-  {ic:"skills",col:"var(--notyet)",t:SK[LOW]?LOWN+(LOW===0||LOW===2?" are":" is")+" your weakest skill":"Core skills: "+LOWN.toLowerCase(),d:LOWAT,btn:"Practise",or:4,go:{kind:"Core skill builder"}}];
+  {ic:"skills",col:"var(--notyet)",t:SK[LOW]?LOWN+(LOW===0||LOW===2?" are":" is")+" your weakest skill":"Core skills: "+LOWN.toLowerCase(),d:LOWAT,btn:"Practise",or:4,go:{kind:"Core skill builder",skill:["calc","graph","prac","exam"][LOW]}}];
  if(ID==="god"&&S.conf&&S.conf.some(t=>t.some(Boolean))){const c=s=>S.conf[s.t-1][JALL[s.id]]||0,un=STARS.filter(s=>!c(s)),hi=byPri(STARS.filter(s=>c(s)>3&&seen[s.id]<2))[0];
   needs[LIKE==="new"?0:1]=un.length?{ic:"conf",col:"var(--info)",t:un.length+(un.length===1?" star":" stars")+" not rated yet",d:"Your confidence, 1 to 5",btn:"Rate",or:1,go:{kind:"Confidence rating"}}
    :hi?{ic:"conf",col:"var(--fade)",t:hi.n+" rated too high",d:"Your rating is ahead of your results",btn:"Check it",or:1,go:{kind:"Star check",t:hi.t,star:hi.id}}

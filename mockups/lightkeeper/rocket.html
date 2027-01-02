@@ -89,9 +89,6 @@ body .pcard.dcard,body.rbig .pcard.dcard{grid-template-columns:120px 1fr}.dcard 
 .why{text-align:center;color:var(--mut);font-size:var(--fs-small);min-height:1.5em}
 .why .lnk{background:none;border:0;padding:0;min-height:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .fuel .frow{display:grid;grid-template-columns:4.6em 1fr 3.6em;align-items:center;gap:8px;margin-top:4px;font-size:var(--fs-small)}.fuel .frow b{font:800 1rem var(--font-head)}.fuel .frow:first-child{margin-top:0}.fuel .frow span{text-align:right;color:var(--mut)}.fuel .frow .gauge{margin:0}.fuel .fadd{font-size:var(--fs-cap);color:var(--mut);margin-top:6px;line-height:1.3}
-.rdemo{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;font-size:var(--fs-cap)}
-.rdemo button{min-height:36px;padding:0 8px;font-size:var(--fs-cap)}
-.rdemo span{flex-basis:100%;color:var(--dim);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 /* the topic pop-up */
 .pcard{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}
 .pimg{width:200px;height:169px;border-radius:12px;background:var(--black) center/contain no-repeat;border:1px solid var(--edge)}
@@ -105,7 +102,6 @@ body .pcard.dcard,body.rbig .pcard.dcard{grid-template-columns:120px 1fr}.dcard 
 /* launch sequence */
 .seq{position:fixed;inset:0;z-index:80;background:var(--black);display:none}
 .seq.open{display:block}
-body.live .rdemo{display:none} /* a signed-in student (LK_STUDENT.live) never gets the demo controls */
 body:has(.seq.open) .lkd-pill{display:none} /* the Demo tab stays off the full-screen launch */
 .seq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;transform:scale(1.02)}
 .seq img.on{opacity:1;animation:pan 4.2s linear forwards}
@@ -116,18 +112,18 @@ body:has(.seq.open) .lkd-pill{display:none} /* the Demo tab stays off the full-s
 .seq .fin.on{display:block}
 @media (prefers-reduced-motion:reduce){.seq img.on{animation:none}.seq img{transition:none}}
 .rk-kick{display:none}
-@media (max-height:760px){.fuel .frow{margin-top:2px}.fuel .fadd{margin-top:3px}.why{min-height:0}.tp{min-height:31px;padding:1px 8px}.rsk{padding:2px 6px}.rskh{padding:0 6px 1px}.rskh b{font-size:.98rem}.tower{padding:10px 14px;gap:5px}.plq{padding:6px 12px 6px 14px}.fuel{padding:9px 12px}.rdemo{flex-wrap:nowrap;gap:4px}.rdemo span{display:none}.rdemo button{flex:1 1 auto;padding:0 6px;white-space:nowrap}}
+@media (max-height:760px){.fuel .frow{margin-top:2px}.fuel .fadd{margin-top:3px}.why{min-height:0}.tp{min-height:31px;padding:1px 8px}.rsk{padding:2px 6px}.rskh{padding:0 6px 1px}.rskh b{font-size:.98rem}.tower{padding:10px 14px;gap:5px}.plq{padding:6px 12px 6px 14px}.fuel{padding:9px 12px}}
 /* phones (22 Dec): one scrolling column, the rocket first, then the tower and fuel, then the list of tasks */
 @media (max-width:600px){.tag{display:none}
  body{overflow:auto}html,body{height:auto}html{overflow-x:hidden}body{position:relative;overflow-x:clip}
  .world,.ov{position:absolute}
  .wrap{height:auto;display:flex;flex-direction:column;gap:12px;padding:12px}
  .wrap .col{display:contents}
- .wrap .col>.row{order:1}.stagebox{order:2;height:50vh;min-height:360px}.tower{order:3}.rdemo{order:4}.skills{order:5;overflow:visible;flex:none}
+ .wrap .col>.row{order:1}.stagebox{order:2;height:50vh;min-height:360px}.tower{order:3}.skills{order:5;overflow:visible;flex:none}
 }
 @media (max-width:1300px){.rk-kick{display:none}.wrap{grid-template-columns:340px minmax(0,1fr) 300px;gap:14px}}
 /* inside story Home before launch (?home=1, John 26 Dec): the pad scene is Home's picture; the task list and tower open when the rocket is clicked */
-body.home .wrap{display:none}body.home .wrap .row{padding-left:0!important}body.home .tag{display:none}body.home.open .wrap{display:grid}body.home .back,body.home .rdemo{display:none}
+body.home .wrap{display:none}body.home .wrap .row{padding-left:0!important}body.home .tag{display:none}body.home.open .wrap{display:grid}body.home .back{display:none}
 body.home.open .world{filter:brightness(.7)}
 .hx{position:absolute;background:none;border:0;padding:0;min-height:0;border-radius:8px;cursor:pointer}
 .hx:hover,.hx:focus-visible{background:rgba(160,180,255,.10);outline:1px solid var(--edge2);filter:none}
@@ -196,7 +192,6 @@ body.rbig .pcard{grid-template-columns:240px 1fr}
  <div class="stagebox" id="box"></div>
  <div class="col">
   <div class="pan tower" id="tower"></div>
-  <div class="pan rdemo" aria-label="Demo controls"><span>Demo</span><button data-demo="start">Day one</button><button data-demo="mid">Half built</button><button data-demo="built">Built</button><button data-demo="all">Fuelled</button></div>
  </div>
 </main>
 
@@ -427,7 +422,6 @@ document.addEventListener("click",e=>{const lv=e.target.closest("[data-rv]");if(
  if(HOME&&document.body.classList.contains("open")&&!e.target.closest(".pan,.modal,.seq,.tag")){panels(false);return}
  if(e.target.closest("[data-close]")||e.target.closest("#mClose")||e.target===$("#modal")){closeModal();return}
  const sk=e.target.closest("[data-sk]");if(sk){const s=SK.find(x=>x.id===sk.dataset.sk);const t=s.t.find(t=>!P.has(t.id))||s.t[0];openTopic(t.id);return}
- const d=e.target.closest("[data-demo]");if(d){D=DEMO[d.dataset.demo];P=new Set(D.p);if(innerWidth<=600)scrollTo(0,0);draw();return}   /* a phone: back up to the rocket, to see it change */
  const bd=e.target.closest("[data-build]");if(bd){const id=bd.dataset.build,u=GO[id];
   /* a part is built when its task is done in its own place (opening a page never builds one, John 26 Dec) */
   if(u){NAV(u);return}closeModal();draw();return}
