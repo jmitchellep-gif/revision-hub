@@ -11,7 +11,7 @@ rocketry:[
  {id:'7-2008',h:'SpaceX reaches orbit',d:['28 Sep 2008 · Falcon 1'],l:['After three failures, one more would','have bankrupted the company'],img:'johns-photo-flight-5-2009-large.jpg',box:[520,330,1176],c:'SpaceX, 2009'},
  {id:'8-2026',h:'The whole rocket comes home',d:['21–22 Dec 2026 · Starship Flight 16'],l:['‘The Holy Grail’ of','rocketry is achieved'],img:'double-catch-still-whole-1038x1840.png',box:[0,782,1038],c:'Many photos combined · Andrew McCarthy',local:1}],
 quotes:[
- {id:'1-williams',n:'Sarah Williams',y:'1867',q:['Though my soul may set in darkness, it will rise in perfect light; I have loved the stars too fondly to be fearful of the night.'],blank:1},
+ {id:'1-williams',n:'Sarah Williams',y:'1867',q:['Though my soul may set in darkness, it will rise in perfect light; I have loved the stars too fondly to be fearful of the night.'],blank:1,note:'No known photograph'},
  {id:'2-wilde',n:'Oscar Wilde',y:'1892',q:['We are all in the gutter, but some of us are looking at the stars.'],p:'oscar-wilde.png'},
  {id:'3-clarke',n:'Arthur C. Clarke',y:'1965',q:['For all but a vanishingly brief instant near the dawn of history, the word ‘ship’ will mean – ‘spaceship.’ '],p:'arthur-c-clarke.png'},
  {id:'4-sagan',n:'Carl Sagan',y:'1994',q:['Consider again that dot.','That’s here, that’s home, that’s us.'],p:'sagan2.png',L:[['“Consider again','that dot.'],['That’s here,','that’s home,','that’s us.”']]},

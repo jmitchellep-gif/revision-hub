@@ -36,7 +36,7 @@ function quoteFront(c){let p='';
   p=`<clipPath id="wh"><rect rx="24" x="${x0}" y="142" width="${pw}" height="962"/></clipPath><g clip-path="url(#wh)">${im(c.whole,x0-x*k,142-y*k,W*k,H*k)}</g><rect x="${x0-8}" y="134" width="${pw+16}"  height="978" rx="30" fill="none" stroke="#c9a96a" stroke-width="2"/>`+tx(c.c,470,1150,'DM Sans',27,CREAM)}
  else{const[W,H]=SZ[c.p],bb=c.bb,k=Math.min(800/(bb[2]-bb[0]),1026/(bb[3]-bb[1])),x=470-(bb[0]+bb[2])/2*k,y=1176-bb[3]*k,i=im(c.p,x,y,W*k,H*k);
   if(c.round){const hw=(bb[2]-bb[0])/2*k-1,l=470-hw,r=470+hw,d=`M${l} 1050C${l+80} 1124 330 1176 470 1176S${r-80} 1124 ${r} 1050V965C${r} 905 ${r-26} 872 ${r-84} 846`;p=ring+`<clipPath id="rd"><path d="${d}V0H${l}Z"/></clipPath><g clip-path="url(#rd)">${i}</g><path d="${d}" fill="none" stroke="#3a1a2c" stroke-width="5"/>`}else p=ring+i}
- return svg('quotes-'+c.id+'-front',im('f-gold-front.png')+p+tx('Great Quotes',470,109,CG,63,CREAM,B)+tx(c.n,470,1238,CG,77,CREAM,B))}
+ return svg('quotes-'+c.id+'-front',im('f-gold-front.png')+p+tx('Great Quotes',470,109,CG,63,CREAM,B)+tx(c.n,470,c.note?1196:1238,CG,77,CREAM,B)+(c.note?tx(c.note,470,1242,CG,38,CREAM,B):''))}
 
 // one flight path across all eight rocketry fronts; each craft is a small picture sitting on it
 const P1='M0,905C140 905 280 905 420,905C486.67 905 553.33 870.25 620,853.45C883.33 787.07 1146.67 675.38 1410,658.62C1723.33 638.68 2036.67 624.28 2350,624.28C2663.33 624.28 2976.67 645.82 3290,645.82C3630 645.82 3970 566.52 4310,501.52C4566.67 452.45 4823.33 346.1 5080,274.57C5186.67 244.85 5293.33 231.88 5400,190C5463.33 165.13 5526.67 107.82 5590,45C5610 25 5630 -11.7 5650,-40';
