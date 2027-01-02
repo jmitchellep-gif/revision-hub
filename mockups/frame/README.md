@@ -30,7 +30,13 @@ Open: `mockups/frame/?as=leo` (or `sam`, `chloe`, `maya`, `ella`).
 - **To switch back:** `git revert` the commit called "The one menu replaces the old ones" and push (public pages), and cb07005 (signed in). Each works without the other.
 - The dashboard's addresses, `#bar` with its `data-act` names, and `--bar` are what the frame relies on.
 
+## Change student (demo only; John, 2 Jan 2027)
+
+The student's name (More on a phone) opens the menu with the five made-up students at the top, and what each one's Home shows. `CAST` in `frame.js` has the words. A different student starts clean: `change()` marks the tab, and `arrive()` clears that student's work, every `lk-*` setting and the tab's `lk-ship-home` before any page opens. The student already open just goes Home, with their work kept.
+
 ## God mode (John, 28 Dec 2026)
+
+Put away for now (John, 2 Jan 2027). To bring it back: `GOD` to true in `frame.js` and in the top `index.html`, and its link in the Demo tab in `lightkeeper/student.js`. Until then its address opens Leo.
 
 `?as=god`: a sixth made-up student whose grades, stars, confidence, marks, core skills and rocket can all be changed in a panel beside the page. It is never offered when signed in (`COSMOS_HUB`).
 

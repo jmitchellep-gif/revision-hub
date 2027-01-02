@@ -4,8 +4,25 @@
 (function () {
   'use strict';
   var R = document.documentElement, $ = function (s) { return document.querySelector(s); }, dash = $('#dash'), work = $('#work'), rail = $('#rail');
+  var GOD = false;      // God mode is put away for now (John, 2 Jan 2027). true brings it back here; its card is in index.html, and its link in the Demo tab in lightkeeper/student.js
+  /* the made-up students, in the order of how far each has got: what the menu says beside each, and the same with the story off */
+  var CAST = [['sam', 'Sam', 'On the ground, first visit', 'First visit'], ['ella', 'Ella', 'On the ground, just started', 'Just started'], ['chloe', 'Chloe', 'On the ground, nearly ready', 'Five topics started'], ['leo', 'Leo', 'On the ship, just launched', 'Four topics started'], ['maya', 'Maya', 'On the ship, nearly finished', 'Nearly finished']];
+  if (!window.COSMOS_HUB) arrive();
   var ROOT = new URL('../', location.href).href, DASH = ROOT + 'student/dashboard.html', QUICK = window.COSMOS_QUICK, OPEN = QUICK ? ROOT + QUICK.page : DASH, q = new URLSearchParams(location.search).get('as') || (/[?&](?:as|who)=(sam|chloe|leo|maya|ella|god)\b/.exec(location.hash) || [])[1];
   var HUB = window.COSMOS_HUB, ASK = location.search.replace(/^\?/, '').split('&').filter(function (x) { return x && !/^(built|as=|story=)/.test(x); }).concat(q ? 'as=' + q : []).join('&');      // what the dashboard is asked for, such as ?as=leo&route=4SD0
+  /** Before any page opens: a student just chosen in the menu starts clean. It waits until here because the pages being left save as they close. */
+  function arrive() {
+    try {
+      var id = sessionStorage.getItem('cosmos-fresh'), L = localStorage, others = function (k) { var l = JSON.parse(L.getItem(k) || '[]'); return Array.isArray(l) ? JSON.stringify(l.filter(function (r) { return r.who !== id; })) : '[]'; };
+      if (id) {
+        var keep = { 'lk-papers': others('lk-papers'), 'lk-added': others('lk-added') };      // another student's papers and results stay theirs
+        [L, sessionStorage].forEach(function (S) { Object.keys(S).forEach(function (k) { if (/^lk-/.test(k) || k === 'cosmos-home' || k === 'cosmos-fresh' || k === 'cs-last-' + id || k === 'cs-' + id || k.indexOf('cs-run-' + id) === 0) S.removeItem(k); }); });      // lk-ship-home too: it says which Home this tab was last on
+        Object.keys(keep).forEach(function (k) { if (keep[k] !== '[]') L.setItem(k, keep[k]); });
+        if (id === 'ella') L.setItem('lk-route', '4SD0');      // she takes Double Award, as in lightkeeper/student.js
+      }
+      if (!GOD && (/[?&]as=god\b/.test(location.search + location.hash) || !/[?&]as=/.test(location.search) && L.getItem('cs-who') === '"god"')) { L.setItem('cs-who', '"leo"'); history.replaceState(null, '', location.pathname + '?as=leo'); }      // an old link to God mode
+    } catch (e) {}
+  }
   function first(p) { return OPEN + (ASK ? (/\?/.test(OPEN) ? '&' : '?') + ASK : '') + '#' + p; }
   window.COSMOS_FRAME = true;      // story-live.js: story Home in here is the real one
   var css = '', at = 'home', from = 'map', origin = null, shown = dash, timer = {}, eyes = new WeakMap();
@@ -166,22 +183,30 @@
   }
   function closeMenu(e) { var m = $('.fmenu'); if (!m) return; var b = $('[data-do=me][aria-expanded=true]'); if (e && b) b.focus(); m.remove(); $('.fback').remove(); rail.querySelectorAll('[data-do=me]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); }
   function openMenu(b) {
-    var S = win(dash).Stu, m = document.createElement('div'), k = document.createElement('div'), yr = S.mine.examYear; m.className = 'fmenu'; k.className = 'fback'; k.onclick = function () { closeMenu(); }; b.setAttribute('aria-expanded', 'true');
-    m.innerHTML = '<p class="who' + (DEMO ? ' only' : '') + '"><span></span>' + DEMO + '</p>' + (HUB ? '' : '<button data-do="god">God mode</button><hr>') + '<a class="only ph" href="#results/conf">Confidence</a><a class="only" href="#resources">Resources</a><a class="only" href="#plan">Plan</a><button class="only" data-do="tools">Tools</button>' + (able ? '<button class="only" data-do="story">Story<b>' + (story() ? 'On' : 'Off') + '</b></button>' : '') + '<hr class="only">' +
+    var S = (win(dash) || {}).Stu; if (!S) return setTimeout(function () { if (!$('.fmenu')) openMenu(b); }, 150);      // pressed before the page has loaded
+    var m = document.createElement('div'), k = document.createElement('div'), yr = S.mine.examYear; m.className = 'fmenu'; k.className = 'fback'; k.onclick = function () { closeMenu(); }; b.setAttribute('aria-expanded', 'true');
+    m.innerHTML = (HUB ? '<p class="who"><span></span></p>' : '<p class="who">Change student' + DEMO + '</p>' + CAST.map(function (c) { return '<button class="st" data-who="' + c[0] + '"' + (c[0] === S.id ? ' aria-current="true"' : '') + '><span>' + c[1] + '<small>' + c[able && story() ? 2 : 3] + '</small></span>' + (c[0] === S.id ? I('<path d="M5 12l5 5 9-10"/>') : '') + '</button>'; }).join('')) + (HUB ? '' : GOD ? '<button data-do="god">God mode</button><hr>' : '<hr>') + '<a class="only ph" href="#results/conf">Confidence</a><a class="only" href="#resources">Resources</a><a class="only" href="#plan">Plan</a><button class="only" data-do="tools">Tools</button>' + (able ? '<button class="only" data-do="story">Story<b>' + (story() ? 'On' : 'Off') + '</b></button>' : '') + '<hr class="only">' +
       '<button data-in="[data-act=target]">Target grade<b>' + (S.mine.target || '–') + '</b></button><button data-in="[data-act=examyear]">Exams<b>' + (yr ? 'Summer ' + yr : '–') + '</b></button><button data-in="[data-act=extra]">Extra time<b>' + (S.extra() ? S.extra() + '%' : 'None') + '</b></button><a href="#school">Covered in school</a><hr>' +
       '<a class="only ph" href="#about">About</a><button data-do="feedback">Feedback</button>' + (HUB ? '<p class="only sv">' + $('.sav').textContent + '</p>' : '');
-    m.querySelector('.who span').textContent = S.who; rail.after(k, m); [].filter.call(m.querySelectorAll('a,button'), function (x) { return x.offsetWidth; })[0].focus();
+    if (HUB) m.querySelector('.who span').textContent = S.who; rail.after(k, m); (m.querySelector('[aria-current]') || [].filter.call(m.querySelectorAll('a,button'), function (x) { return x.offsetWidth; })[0]).focus();
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('a,button'); if (!b) return; var d = b.dataset, was = !!$('.fmenu');
     closeMenu(); if (b.tagName === 'A') { e.preventDefault(); var to = b.getAttribute('href').slice(1), w = win(work); if (to === 'home' && w && w.document.querySelector('#gview.open,#cview.open')) w.show(null); return go(to); }
     if (d.do === 'me') { if (!was) openMenu(b); }
+    if (d.who) change(d.who);
     if (d.in) inDash(d.in);
     if (d.do === 'tools') { var w = win(shown); if (w.LKT) { if (w.document.body.classList.contains('lt-open')) w.LKT.close(); else w.LKT.open(0); } else if (R.classList.contains('over')) unover(); else { over(); win(dash).LKT.open(0); } }
     if (d.do === 'god') { if (window.God) God.toggle(); else becomeGod(); }
     if (d.do === 'feedback') feedback(win(shown));
     if (d.do === 'story') { story(!story()); go('home'); }
   });
+  /** Another made-up student, started clean at their own Home (John, 2 Jan 2027: this is how the demo moves from scene to scene). The one already here just goes Home, with their work kept. */
+  function change(id) {
+    if (id === win(dash).Stu.id) return go('home');
+    try { sessionStorage.setItem('cosmos-fresh', id); } catch (e) {}
+    location.href = location.pathname + '?as=' + id + '&story=' + (story() ? 'on' : 'off') + (/[?&]built/.test(location.search) ? '&built' : '');
+  }
   /* ---- God mode (demo only; John, 28 Dec): a made-up student whose grades and progress are set in a panel beside the page. god.js and god.css are fetched only for that student ---- */
   /** Carry on with the last God mode, or start one as a copy of this student. */
   function becomeGod() { var w = win(dash); try { if (!localStorage.getItem('cs-god-set')) localStorage.setItem('cs-god-set', JSON.stringify(w.StudentDemo.copy(w.Stu.id))); sessionStorage.removeItem('cosmos-god-shut'); } catch (e) {} location.href = location.pathname + '?as=god' + (/[?&]built/.test(location.search) ? '&built' : ''); }
@@ -195,7 +220,9 @@
       again: function () { var p = at[0] === '~' ? 'home' : at, W = win(dash); hunt(dash); if (QUICK) W.History.prototype.replaceState.call(W.history, null, '', first(p)); W.location.reload(); } };
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(e); });
-  $('.rail').addEventListener('click', function () { if (R.classList.contains('dim')) { var w = win(R.classList.contains('over') ? dash : shown), v = pop(w.document); if (!v) return; if (v.close) v.close(); else if (v.classList.contains('veil')) v.click(); else v.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); } }, true);
+  /* in the demo, the student's name stays clear and opens its menu even behind a pop-up or a story moment, such as Sam's opening, so the next student is always one press away (frame.css, .demo) */
+  if (!HUB) R.classList.add('demo');
+  $('.rail').addEventListener('click', function (e) { if (R.classList.contains('dim')) { var w = win(R.classList.contains('over') ? dash : shown), v = pop(w.document); if (!v || !HUB && !v.close && !v.classList.contains('veil') && e.target.closest('[data-do=me]')) return; if (v.close) v.close(); else if (v.classList.contains('veil')) v.click(); else v.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); } }, true);
   addEventListener('popstate', function (e) { var p = here(); from = (e.state || {}).from || 'map'; origin = (e.state || {}).origin || null; if (HUB) {} else if (p === 'home') story(false); else if (/home-7\.html/.test(p)) story(true); if (p !== at) show(p); });
 
   /* signed in: is it saved? Said in the menu, because the dashboard's own bar is put away (the words are hub.js's) */
