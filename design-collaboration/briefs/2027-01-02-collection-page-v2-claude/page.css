@@ -1,4 +1,4 @@
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;overflow:hidden}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#17100c;overflow:hidden}
 #stage{position:absolute;left:50%;top:calc(50% - 20px);width:1470px;height:840px;transform-origin:0 0;overflow:hidden;color:#eef2ff;font:400 17px/1.5 "Nunito Sans",sans-serif;background:#03050d}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}:focus-visible{outline:3px solid #a9dcff;outline-offset:3px;border-radius:8px}
 .bg{position:absolute;inset:0;background:center/100% 100%}
@@ -61,3 +61,6 @@ iframe{position:absolute;border:0;color-scheme:dark;background:transparent}
 .in2{position:absolute;inset:0;pointer-events:none;animation:lift .42s cubic-bezier(.2,.7,.2,1)}.in2>*,.in1>*{pointer-events:auto}.in1{position:absolute;inset:0;pointer-events:none;animation:step .3s ease-out}
 @media(prefers-reduced-motion:reduce){.in1,.in2{animation:none}.turn .cw{transition:none}}
 .bs{position:absolute;border-radius:6px;box-shadow:0 20px 44px rgba(0,0,0,.6);animation:fadein .4s .9s both}@keyframes fadein{from{opacity:0}}
+.cov{position:relative}.cov em{position:absolute;left:16%;right:8%;top:50%;transform:translateY(-50%);font:600 15px/1.25 "Nunito Sans";text-align:center;color:#eceef6;text-shadow:0 1px 3px #000}.cov.slot em{left:8%}.cov.grey em{top:auto;bottom:8%;transform:none}
+.c .nf{font:600 168px/1.12 "Nunito Sans";text-align:center;color:#e9ecf7;margin-top:70px}.c.ip .nf{color:#26262c}
+.sh+.sh~.cell .plq.in{margin-top:20px}
