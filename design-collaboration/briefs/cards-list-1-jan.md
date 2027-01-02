@@ -23,7 +23,11 @@ ON THE CARD (John, 1 Jan 2027): just the name and the year, e.g. "Galileo Galile
 - 8 rocketry cards: Goddard 1926, V-2 1944, Sputnik 1957, Gagarin/Tereshkova 1961/63, Apollo 11, Voyager 1, Falcon 9 SES-10, Starship Flight 16 double catch (21–22 Dec 2026, SpaceX photo). All real photos except Gagarin/Tereshkova, which has NO picture (only Roscosmos photos, no licence found).
 - Card design (front, back, frame, finish) for all 24 is not designed yet; today's card is the plain pop-up panel.
 
-## Paste box for ChatGPT (ready 1 Jan 2027, after John accepted opening v4)
+## OUT OF DATE (2 Jan 2027): old paste box, do not use
+
+John's layout changed on 2 Jan: every card has two sides of its own (side 1 from the pack, side 2 after the turn), so the shared Cosmos back is no longer "unchanged", and the titles are Great Quotes, A History of Rocketry, Iconic Photos. The current brief is design-collaboration/briefs/2027-01-02-card-faces-chatgpt-brief.md and the message John pasted on 2 Jan. The text below is kept only as a record.
+
+~~Paste box for ChatGPT (ready 1 Jan 2027, after John accepted opening v4)~~
 
 > ChatGPT, next are the cards themselves for the Cosmos revision website (Edexcel IGCSE Physics, students 14 to 16). John accepted your opening v4 as good enough for now; it is live on the ship Home with the real quote card on its front. Each big moment (first star lit, the blast doors opening, the core igniting, every star lit, and so on) earns a quote card, which arrives in your foil pack and is then kept in the card album on the ship's wall, beside 8 real space photos and 8 rocketry history photos, so all 24 should look like one family in one binder. John's reaction so far: the plain pop-up panel we use now looks a little like PowerPoint, and special things should look special (frame, finish, number, rarity).
 > Fixed facts:
@@ -36,7 +40,7 @@ ON THE CARD (John, 1 Jan 2027): just the name and the year, e.g. "Galileo Galile
 
 ## Pass list (Claude checks the design before John sees it)
 1. Quote word for word from the list, with name and year only; nothing invented or shown as real that isn't.
-2. Fits the 940 x 1316 front exactly; turns in the v4 opening without a jump; the back is unchanged.
+2. (OUT OF DATE 2 Jan: each card now has its own two sides) Fits the 940 x 1316 front exactly; turns in the v4 opening without a jump; the back is unchanged.
 3. Readable at 350 px wide (phone) and 460 px (laptop): quote 18 px or more, credit lines legible, nothing cut off.
 4. The longest quote (Feynman, three passages) still fits, with or without scrolling agreed.
 5. Person drawn in the Radioactivity Lab style, a real likeness, with the picture credit on the card.
