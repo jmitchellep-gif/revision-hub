@@ -1306,6 +1306,8 @@ function marksByType(){
     '<table class="rtab"><thead><tr><th>Type of question</th><th>Marks</th><th>Score</th></tr></thead><tbody>' + l.map(function(x){ var pc = Math.round(100 * x[1] / x[2]);
       return '<tr><td>' + esc(x[0]) + '</td><td><b>' + x[1] + '</b> of ' + x[2] + '</td><td><span class="bar"><i style="width:' + pc + '%"></i></span>' + pc + '%</td></tr>'; }).join("") + '</tbody></table>';
 }
+function reviewEmpty(){ return !triedMarks() && !RV.A.some(function(a){ return !(a.resp == null || a.resp === "" || a.resp.value === ""); }); }
+function saveReview(by){ var t = Date.now(); lostSaveAll(); S.forEach(function(s){ if (by[s.id].of) saveResult({star: s.id, t: t, kind: "Topic review", got: by[s.id].got, of: by[s.id].of, date: today()}); }); }
 function renderReviewResults(){
   examMode(false); pcase(false);
   var by = reviewScore(), got = 0, of = 0, open = 0;
@@ -1313,11 +1315,13 @@ function renderReviewResults(){
   var rows = S.map(function(s){ var r = by[s.id], pc = r.of ? Math.round(100 * r.got / r.of) : 0;
     return '<tr><td><a href="#' + s.id + '">' + esc(s.name) + '</a></td><td><b>' + r.got + '</b> of ' + r.of + '</td><td><span class="bar"><i style="width:' + pc + '%"></i></span>' + pc + '%' + (r.open ? ' <span class="small">(' + r.open + ' to mark)</span>' : '') + '</td></tr>'; }).join("");
   if (RV.kind === "paper"){ renderPaperResults(got, of, open); return; }
+  // marked to the end: saved by itself, as a paper is; with nothing answered there is nothing to save
+  var none = reviewEmpty(); if (!open && !RV.saved){ if (!none) saveReview(by); RV.saved = true; keepPaper(); }
   var h = '<div class="headrow"><div class="grow">' + back("map", "Topic map") + '<h1 class="title">Topic review: your results</h1><div class="pts">' + timeLine() + '</div></div></div>' +
     '<section class="box"><div class="stats"><div class="stat"><b>' + got + ' / ' + of + '</b><span>marks' + (open ? ' so far' : '') + '</span></div>' + (open ? '<div class="stat"><b>' + open + '</b><span>written answers to mark</span></div>' : '<div class="stat"><b>' + (of ? Math.round(100 * got / of) : 0) + '%</b><span>of the marks</span></div>') + '</div>' +
     (open ? '<p>The clock has stopped.</p><div class="acts"><button class="btn main" data-firstmark>Start marking</button></div>' : '') +
     '<table class="rtab"><thead><tr><th>Star</th><th>Marks</th><th>Score</th></tr></thead><tbody>' + rows + '</tbody></table>' + (open ? '' : marksByType()) +
-    (open ? '' : '<div class="acts"><button class="btn done" data-rsave' + (RV.saved ? " disabled" : "") + '>' + (RV.saved ? "Saved to your stars" : "Save to your stars") + '</button></div>') + '</section>' +
+    (open ? '' : '<p role="status">' + (none ? 'No answers, so nothing is saved' : 'Saved to My results') + '</p>') + '</section>' +
     '<h2 class="sec">Section A: quick questions</h2>' + RV.A.map(function(a, k){ return aItemHTML(a, k, true); }).join("") +
     '<h2 class="sec">Section B: exam questions</h2>' + RV.B.map(function(b, k){ return bItemHTML(b, k, true); }).join("") +
     endBox(open, '<b>' + got + ' / ' + of + '</b> marks');
@@ -1370,12 +1374,7 @@ function reviewClick(e){
   if ((t = e.target.closest("[data-goto-b]"))){ e.preventDefault(); var it = document.querySelector('.ritem[data-b="' + t.dataset.gotoB + '"]'); if (it) it.scrollIntoView({behavior: "smooth", block: "start"}); return; }
   if (e.target.closest("[data-totop]")){ window.scrollTo({top: 0, behavior: "smooth"}); return; }
   if (e.target.closest("[data-guided-r]")){ setGuided(!getGuided()); keepScroll(renderReviewResults); return; }
-  if (e.target.closest("[data-rsave]") && !RV.saved){
-    lostSaveAll();
-    if (RV.kind === "paper") savePaper();
-    else { var by = reviewScore(); S.forEach(function(s){ if (by[s.id].of) saveResult({star: s.id, kind: "Topic review", got: by[s.id].got, of: by[s.id].of, date: today()}); }); }
-    RV.saved = true; keepScroll(renderReviewResults); return;
-  }
+  if (e.target.closest("[data-ragain]")){ RV = RVS.review = null; renderReviewIntro(); window.scrollTo(0, 0); return; }
 }
 /* ---------- papers (John, 23 Dec): whole exam questions, 30+ marks, timed, with an estimated grade ---------- */
 var WHOLE = PG.whole && window.COSMOS_WHOLE;   // topic/paper.html: one whole released paper (papers/<id>.js)
@@ -1560,7 +1559,7 @@ function gradeWhy(){
 function endBox(open, line){
   if (open){ var left = RV.B.map(function(b, k){ return b.done || b.auto || b.part.opts.length ? null : '<a href="#" data-goto-b="' + k + '">' + esc(RV.kind === "paper" ? "Question " + (b.q + 1) + b.part.label.replace(/^\d+/, "") : "Question " + (RV.A.length + k + 1)) + '</a>'; }).filter(Boolean);
     return '<section class="box endbox"><h2>' + open + ' still to mark</h2><p class="left">' + left.join("") + '</p></section>'; }
-  return '<section class="box endbox"><h2>Marking finished</h2><p>' + line + '</p><div class="acts"><button class="btn" data-totop>See your result</button>' + (RV.kind !== "paper" && !RV.saved ? '<button class="btn done" data-rsave>Save to your stars</button>' : '<a class="btn main" href="' + (RV.whole ? homeHref() : '#map') + '">' + (RV.whole ? 'Back' : 'Back to ' + esc(TOPIC)) + '</a>') + '</div></section>';
+  return '<section class="box endbox"><h2>Marking finished</h2><p>' + line + '</p><div class="acts"><button class="btn" data-totop>See your result</button>' + (RV.kind !== "paper" ? '<button class="btn" data-ragain>Start another review</button>' : '') + ('<a class="btn main" href="' + (RV.whole ? homeHref() : '#map') + '">' + (RV.whole ? 'Back' : 'Back to ' + esc(TOPIC)) + '</a>') + '</div></section>';
 }
 function renderPaperResults(got, of, open){
   var pc = of ? Math.round(100 * got / of) : 0, sm = selfMarked(), flags = [];
@@ -1698,21 +1697,27 @@ document.addEventListener("change", function(e){ if (RV && RV.started && !RV.sub
    listed in "lk-papers-open" for the Past papers list and Home's Paused button: [{key, id, name, href, who, started, paused}]. */
 function whoNow(){ try { return (typeof SITE_WHO !== "undefined" && SITE_WHO) || (location.search.match(/[?&]who=(\w+)/) || [])[1] || ""; } catch (e) { return ""; } }
 var PKEY = "lk-paper-now-" + SLUG + (whoNow() ? "-" + whoNow() : "");
-function openList(fn){ try { var l = JSON.parse(localStorage.getItem("lk-papers-open")) || []; l = fn(l.filter(function(x){ return x.key !== PKEY; })); localStorage.setItem("lk-papers-open", JSON.stringify(l.slice(0, 20))); } catch (e) {} }
+function openList(fn, key){ try { var l = JSON.parse(localStorage.getItem("lk-papers-open")) || []; l = fn(l.filter(function(x){ return x.key !== (key || PKEY); })); localStorage.setItem("lk-papers-open", JSON.stringify(l.slice(0, 20))); } catch (e) {} }
 // a topic review in progress (or marked but not yet saved) lasts through a reload, with the same questions drawn
-var VKEY = "lk-review-now-" + SLUG, RVF = ["started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took", "early"];
+/* A topic review is kept like a paper (3 Jan 2027): it saves itself once the last answer is marked, one left part way is on Home's Paused button,
+   and the last one marked stays to look at until another is started. */
+var VKEY = "lk-review-now-" + SLUG + (whoNow() ? "-" + whoNow() : ""), RVF = ["saved", "leftAt", "started", "endAt", "pauseMs", "paused", "pausedAt", "everPaused", "off", "everOff", "over", "inTime", "submitted", "took", "early"];
 function keepReview(){ try {
-  if (!RV.started || RV.saved){ sessionStorage.removeItem(VKEY); return; }
+  if (!RV.started){ localStorage.removeItem(VKEY); openList(function(l){ return l; }, VKEY); return; }
   var k = {total: RV.total, mins: RV.mins, A: RV.A.map(function(a){ return [a.item.id, a.vi, a.order, a.resp, a.star]; }),
     B: RV.B.map(function(b){ return [b.part.id, b.ans, b.fin, b.pick, b.ticks, b.done, b.auto, b.why || "", !!b.wby, !!b.blank, !!b.claim]; })};
-  RVF.forEach(function(f){ k[f] = RV[f]; }); sessionStorage.setItem(VKEY, JSON.stringify(k)); } catch (e) {} }
-function resumeReview(){ try { var k = JSON.parse(sessionStorage.getItem(VKEY)); if (!k) return null;
+  RVF.forEach(function(f){ k[f] = RV[f]; });
+  openList(function(l){ return RV.saved ? l : [{key: VKEY, id: "REVIEW-" + SLUG, name: "Topic review: " + TOPIC, href: location.pathname + location.search + "#review", who: whoNow(), started: RV.started, paused: !!RV.paused, marking: !!RV.submitted}].concat(l); }, VKEY);
+  if (RV.saved){ localStorage.setItem(VKEY + "-done", JSON.stringify(k)); localStorage.removeItem(VKEY); return; }
+  localStorage.setItem(VKEY, JSON.stringify(k)); } catch (e) {} }
+function resumeReview(){ try { var k = JSON.parse(localStorage.getItem(VKEY) || localStorage.getItem(VKEY + "-done")); if (!k) return null;
   var items = {}, parts = {}; Q.items.forEach(function(it){ items[it.id] = it; }); S.forEach(function(st){ partsOf(st.id).forEach(function(p){ parts[p.id] = p; }); });
   var r = {A: [], B: [], total: k.total, mins: k.mins, timer: null};
   k.A.forEach(function(a){ if (items[a[0]]) r.A.push({item: items[a[0]], vi: a[1], order: a[2], resp: a[3], star: a[4]}); });
   k.B.forEach(function(b){ if (parts[b[0]]) r.B.push({part: parts[b[0]], ans: b[1] || "", fin: b[2] || "", pick: b[3] || null, ticks: b[4] || {}, done: !!b[5], auto: !!b[6], why: b[7] || "", wby: !!b[8], blank: !!b[9], claim: !!b[10]}); });
   if (r.A.length !== k.A.length || r.B.length !== k.B.length) return null;
-  RVF.forEach(function(f){ r[f] = k[f]; });
+  RVF.forEach(function(f){ r[f] = k[f]; }); r.lostSaved = !!k.saved;
+  if (k.leftAt && !k.paused && !k.off && !k.submitted && Date.now() - k.leftAt > 60000){ r.paused = r.everPaused = true; r.pausedAt = k.leftAt; }   // as for a paper
   if (r.submitted) r.A.forEach(function(a){ a.res = a.resp == null || a.resp === "" ? {ok: false, why: ""} : M.markItem(a.item, a.vi, a.resp); });
   return r; } catch (e) { return null; } }
 function keepPaper(){ if (!RV || RV.viewOnly) return; if (RV.kind !== "paper"){ keepReview(); return; } try {
@@ -1733,7 +1738,7 @@ function resumePaper(key){ try { var k = JSON.parse(key ? localStorage.getItem(k
 /* A paper or test left part way (the tab closed, or put away on a phone) is kept with its answers and drawings, and its
    clock stops from the moment the student went: on coming back after more than a minute it opens paused (John, 25 Dec:
    students who "have to go off somewhere"). A reload or a quick look at another tab changes nothing. */
-function leaving(gone){ if (!RV || RV.kind !== "paper" || !RV.started || RV.submitted || RV.viewOnly) return; RV.leftAt = gone ? Date.now() : null; try { readReview(); } catch (e) {} keepPaper(); }
+function leaving(gone){ if (!RV || !RV.started || RV.submitted || RV.viewOnly) return; RV.leftAt = gone ? Date.now() : null; try { readReview(); } catch (e) {} keepPaper(); }
 window.addEventListener("pagehide", function(){ leaving(true); });
 document.addEventListener("visibilitychange", function(){ leaving(document.visibilityState === "hidden"); });
 window.COSMOS_TEST_RV = function(){ return RV; };   // for the page checks (tools/topic/check-paper.js)
@@ -2042,7 +2047,7 @@ window.COSMOS_VIEWS = {
       try { if (sessionStorage.getItem("lk-show-done") === PKEY){ sessionStorage.removeItem("lk-show-done"); var dn = resumePaper(PKEY + "-done");
         if (dn){ renderNav("paper"); dn.saved = dn.viewOnly = dn.lostSaved = true; RV = dn; renderReviewResults(); return true; } } } catch (e) {}
       renderNav("paper"); RV = RVS.paper || (RVS.paper = resumePaper()) || null; if (RV && RV.kind === "paper" && RV.started && !RV.submitted){ renderReviewTest(); if (RV.y) setTimeout(function(){ window.scrollTo(0, RV.y); }, 60); } else if (RV && RV.kind === "paper" && RV.submitted) renderReviewResults(); else renderPaperIntro(); return true; }
-    if (h === "review"){ RV = RVS.review || (RVS.review = resumeReview()) || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted && !RV.saved) renderReviewResults(); else renderReviewIntro(); return true; }
+    if (h === "review"){ RV = RVS.review || (RVS.review = resumeReview()) || null; renderNav("review"); if (RV && RV.started && !RV.submitted) renderReviewTest(); else if (RV && RV.submitted) renderReviewResults(); else renderReviewIntro(); return true; }
     if (!/^S\d+\/exam\/./.test(h)) try { sessionStorage.removeItem(RUNKEY); } catch (e) {}   // a run ends when the student leaves its questions
     var g = h.match(/^go\/(all|S\d+(?:\.\d+)?|P\d+\.\d+P?)$/);
     if (g) { if (startRun(g[1])) return true; location.replace("#map"); return true; }

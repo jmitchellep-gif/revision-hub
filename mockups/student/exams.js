@@ -16,7 +16,7 @@ window.StudentExams = (function () {
   function n(t, k) { var c = (IDX[t] || {})[k]; return c ? c[ROUTE] : 0; }
   function inTopic(t) { return S.starsOf(t).reduce(function (a, s) { return a + n(t, s.id); }, 0); }
   function go(t, what) { var s = S.starsOf(t)[0]; return S.examUrl(s.id).replace(/#.*$/, '#go/' + what); }
-  function marks(l) { var g = 0, o = 0; l.forEach(function (r) { if (r.kind === 'Exam question') { g += r.got; o += r.of; } }); return o ? g + ' / ' + o : ''; }
+  function marks(l) { var g = 0, o = 0; l.forEach(function (r) { if (S.isExam(r)) { g += r.got; o += r.of; } }); return o ? g + ' / ' + o : ''; }
   function onTopic(t) { return [].concat.apply([], S.starsOf(t).map(function (s) { return S.onStar(s.id); })); }
 
   function top(v) {

@@ -59,6 +59,8 @@ const ORDER=["new","discovering","halfway","ready"];
 /* ---- which student ---- */
 const qs=(Q.match(/[?&]student=(\w+)/)||[])[1];
 let ID=get("lk-student");
+/* work saved by another page of the one menu while this one waits out of sight (ratings, a mind map, a lesson): the menu loads this page again as it comes back (frame.js, show) */
+addEventListener("storage",e=>{if(e.oldValue!==e.newValue&&/^(cs-(sam|ella|chloe|leo|maya|god)|lk-(used|rate5|learned|profile|.+-results))$/.test(e.key||""))window.LK_STALE=true});
 function wipe(){try{Object.keys(localStorage).filter(k=>k.indexOf("lk-")===0).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 /* the student view (mockups/student) opens these pages for its own student, marked by who: their extra time comes with them */
 function choose(id){const s=STUDENTS[id],plain=self!==top&&get("lk-game")==="off",was=getJ("lk-profile",{}),papers=getJ("lk-papers",null);if(!s)return;wipe();if(papers)set("lk-papers",JSON.stringify(papers));set("lk-student",id);set("lk-student-mod","{}");set("lk-game",plain?"off":"on");   // inside the one menu, story off stays off

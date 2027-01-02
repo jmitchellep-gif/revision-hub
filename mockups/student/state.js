@@ -106,10 +106,17 @@ window.Stu = (function () {
   function start(t) { return shorts(t)[0]; }
   /** Learn it, or check it once it has been learnt since the test. */
   function lesson(s) { return task(mine.learned[s] > onStar(s).pop().t ? 'check' : 'learn', s); }
+  /** Exam marks: an exam question, or a key idea's marks in a topic review (3 Jan 2027: a finished review showed nowhere). */
+  function isExam(r) { return r.kind === 'Exam question' || r.kind === 'Topic review'; }
+  /** A topic review as one result, newest first: its marks over every key idea. t 0 or nothing: every topic. */
+  function reviews(t) {
+    var by1 = {}; results().forEach(function (r) { if (r.kind !== 'Topic review' || !by[r.star] || t && by[r.star].t !== t) return; var k = by[r.star].t + '/' + r.t, x = by1[k] = by1[k] || { name: 'Topic review: ' + TOPICS[by[r.star].t], topic: by[r.star].t, got: 0, of: 0, t: r.t, loose: true }; x.got += r.got; x.of += r.of; });     // loose: no grade, as on the review's own page
+    return Object.keys(by1).map(function (k) { return by1[k]; }).sort(function (a, b) { return b.t - a.t; });
+  }
   /** A topic's four measures. */
   function topic(t) {
     var st = starsOf(t), L = life(), ids = {}, lv = []; st.forEach(function (s) { ids[s.id] = 1; if (L[s.id].level) lv.push(L[s.id].level); });
-    var all = results().filter(function (r) { return ids[r.star]; }), ex = all.filter(function (r) { return r.kind === 'Exam question'; }), auto = ex.filter(function (r) { return r.auto; });
+    var all = results().filter(function (r) { return ids[r.star]; }), ex = all.filter(isExam), auto = ex.filter(function (r) { return r.auto; });
     var seen = {}; auto.forEach(function (r) { seen[r.star] = 1; });
     var e = sum(ex), a = sum(auto), teach = all.filter(function (r) { return r.kind === 'Teacher exam'; }), last = Math.max.apply(null, [0].concat(teach.map(function (r) { return r.t; })));
     var te = sum(teach.filter(function (r) { return r.t === last; }));
@@ -118,7 +125,7 @@ window.Stu = (function () {
       exam: !e.of ? { state: 'none' } : { state: a.of >= J.topic && Object.keys(seen).length >= J.topicStars ? 'judged' : 'early', pct: e.pct, answers: e.of, got: e.got, few: a.of >= J.topic ? Object.keys(seen).length : 0 },
       teacher: !te.of ? { state: 'none' } : { state: te.of >= J.teacher ? 'judged' : 'early', pct: te.pct, answers: te.of, t: last } };
   }
-  function exams() { var l = results().filter(function (r) { return r.kind === 'Exam question'; }), s = sum(l); s.last = l.length ? Math.max.apply(null, l.map(function (r) { return r.t; })) : null; return s; }
+  function exams() { var l = results().filter(isExam), s = sum(l); s.last = l.length ? Math.max.apply(null, l.map(function (r) { return r.t; })) : null; return s; }
 
   /* ---- words: with the story off, a star is a key idea ---- */
   var W = {
@@ -252,7 +259,7 @@ window.Stu = (function () {
   }
   return {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
-    save: save, life: life, latest: latest, lastCheck: lastCheck, lastQuiz: lastQuiz, lastTest: lastTest, offer: offer, then: then, stretch: stretch, noted: noted, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
+    save: save, life: life, latest: latest, lastCheck: lastCheck, lastQuiz: lastQuiz, lastTest: lastTest, offer: offer, then: then, stretch: stretch, noted: noted, onStar: onStar, topic: topic, isExam: isExam, reviews: reviews, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
     examYear: examYear, examYears: examYears, yearGroup: yearGroup, examPapers: examPapers, examWait: examWait, examDate: examDate, setExamYear: function (y) { mine.examYear = y; keepYear(); save(); },
     learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, begin: begin, improve: improve, checkLength: checkLength, lab: lab, learnLab: learnLab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, sittings: sittings, minutes: minutes, paperMins: paperMins, load: load, LEARN: LEARN,
     setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); mine.examYear = null; keepYear(); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); localStorage.removeItem('cs-run-' + id); localStorage.removeItem('cs-run-' + id + '-kept'); set('lk-added', get('lk-added', []).filter(function (r) { return r.who !== id; })); } catch (e) {} }
