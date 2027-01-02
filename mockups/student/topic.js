@@ -71,6 +71,7 @@ window.TopicSpace = (function () {
     var due = l.filter(function (x) { return x.due; }).sort(mine)[0], weak = S.start(t), low = l.filter(function (x) { return weak ? x.id === weak : x.quiz && L[x.id].stage < 3 && x.quiz.got / x.quiz.of < .9; }).sort(function (a, b) { return a.quiz.got / a.quiz.of - b.quiz.got / b.quiz.of || mine(a, b); })[0], x = due || low || l.filter(function (x) { return !x.quiz; })[0];
     if (!x) return { tile: 'exam', name: 'All ' + S.TOPICS[t] + ' questions', note: count(all(t), 'question'), go: paper(t, 'all') };
     var k = due ? 'review' : weak && low ? S.lesson(weak).kind : low && low.quiz.got / low.quiz.of >= .5 ? 'check' : 'learn', lab = !due && (k === 'check' || S.mine.learned[x.id] > ((S.lastCheck(x.id) || {}).t || 0)) && S.labFirst(x.id), n = S.name(x.id);
+    if (lab && S.night) return { tile: 'quiz', star: x.id, name: 'Quiz: ' + n, note: S.checkLength(x.id) + ' questions', go: { href: lab.url.replace('mode=explore', 'mode=check') } };
     if (lab) return { tile: 'lab', star: x.id, name: lab.name, note: 'Ends with the quiz on ' + esc(n), go: { href: lab.url } };
     if (k === 'learn') return { tile: 'learn', star: x.id, name: 'Learn ' + n, note: S.learnMins(x.id) + ' min', go: { run: { type: 'learn', star: x.id } } };
     return { tile: 'quiz', star: x.id, name: (L[x.id].quick ? 'Quick check: ' : 'Check ') + n, note: S.checkLength(x.id) + ' questions' + (S.pass(x.id) ? ' · ' + S.pass(x.id) : ''), go: { run: { type: 'check', star: x.id } } };
@@ -92,7 +93,7 @@ window.TopicSpace = (function () {
   function lead(html, k) { return k === 'quiz' && !/class="gold"/.test(html) ? html.replace(/^<(button|a)( class="[^"]*")?/, '<$1 class="gold"') : html; }
   function topic(g) {
     var t = g.t, F = D.facts(t), n = next(t), on = tray || n.tile, note = { learn: '', quiz: F.quiz == null ? '' : 'Average ' + F.quiz + '%', exam: F.marks.of ? F.marks.got + ' / ' + F.marks.of + ' marks' : '', lab: '' };
-    return back('map', 'Whole course') + head(Art.topic(t), g.name, artefact(t) + '<a class="tp-res" href="#results/quiz/' + t + '">Results</a>') + bar(g) + sure(t, F) + (window.StudentSchool ? StudentSchool.line(t) : '') + review(g) +
+    return back('map', 'Whole course') + head('', g.name, artefact(t) + '<a class="tp-res" href="#results/quiz/' + t + '">Results</a>') + bar(g) + sure(t, F) + (window.StudentSchool ? StudentSchool.line(t) : '') + review(g) +
       '<div class="tp-four">' + ['learn', 'quiz', 'exam', 'lab'].map(function (k) { return '<button class="tp-t" data-tp="tray" data-k="' + k + '" aria-expanded="' + (k === on) + '">' + I(ICON[k]) + '<span><b>' + NAME[k] + '</b><small>' + (k === n.tile && k !== on ? 'Next step' : note[k]) + '</small></span></button>'; }).join('') + '</div>' +
       '<div class="tp-tray">' + (lead(options(t, on, n), on) || first(t)) + (on !== 'quiz' && !Diagnostic.skipped(t) && !g.ideas.some(function (x) { return x.state !== 'none'; }) ? placed(t) : '') + '</div>' + list(g);
   }
@@ -115,11 +116,11 @@ window.TopicSpace = (function () {
   function practicals(id) { var l = window.Practicals ? Practicals.forStar(id) : []; return l.length ? '<div class="tp-tray tp-pr">' + l.map(function (p) { return item(p.name, 'Practical', { href: p.url }); }).join('') + '</div>' : ''; }
   function idea(g, x) {
     var t = g.t, id = x.id, L = S.life()[id], c = S.lastCheck(id), m = D.facts(t).ideas.filter(function (y) { return y.id === id; })[0].exam, lab = Pages.lab(t, id), own = lab && COSMOS_LAB_TESTS.indexOf(id) >= 0;
-    var on = L.fading ? 'quiz' : L.stage === 3 ? 'exam' : (!c || c.got / c.of < .5) && !(S.mine.learned[id] > (c ? c.t : 0)) ? 'learn' : S.labFirst(id) ? 'lab' : 'quiz', test = !own || L.stage === 3 || L.quick;
+    var on = L.fading ? 'quiz' : L.stage === 3 ? 'exam' : (!c || c.got / c.of < .5) && !(S.mine.learned[id] > (c ? c.t : 0)) ? 'learn' : S.labFirst(id) && !S.night ? 'lab' : 'quiz', test = !own || L.stage === 3 || L.quick;
     if (S.start(t) === id && S.lesson(id).kind === 'learn') on = 'learn';
     return back('map/' + t, g.name) + head('', x.name) + '<div class="tp-is"><span>' + dot(x) + (x.due ? 'To review' : word(x).replace(/^./, function (a) { return a.toUpperCase(); })) + (c ? ' · last quiz ' + c.got + '/' + c.of : '') + '</span>' + chip(t + '/' + id, L.level) + '<a class="tp-res" href="#results/quiz/' + t + '/' + id + '">Results</a></div>' +
       '<div class="tp-four">' + tile('learn', S.learnMins(id) + ' min', { run: { type: 'learn', star: id } }, on === 'learn') +
-      (!test ? tile('quiz', 'In the simulation', { href: lab.url.replace('mode=explore', 'mode=check') }) : L.stage === 3 && !L.fading ? tile('quiz', 'Due ' + S.date(L.due), 'none') : tile('quiz', S.checkLength(id) + ' questions', { run: { type: 'check', star: id } }, on === 'quiz')) +
+      (!test ? tile('quiz', S.night ? '10 questions' : 'In the simulation', { href: lab.url.replace('mode=explore', 'mode=check') }, on === 'quiz') : L.stage === 3 && !L.fading ? tile('quiz', 'Due ' + S.date(L.due), 'none') : tile('quiz', S.checkLength(id) + ' questions', { run: { type: 'check', star: id } }, on === 'quiz')) +
       tile('exam', m.of ? m.got + ' / ' + m.of + ' marks' : count(exams(t, id), 'question'), paper(t, id), on === 'exam') +
       (lab ? tile('lab', esc(lab.name), { href: lab.url }, on === 'lab') : tile('lab', 'Under construction', 'none')) + '</div>' + practicals(id) + list(g, id);
   }
@@ -134,6 +135,30 @@ window.TopicSpace = (function () {
     return back('map/' + g.t, g.name) + head('', x.name) + '<div class="tp-is"><span>' + dot(x) + (x.due ? 'To review' : word(x).replace(/^./, function (a) { return a.toUpperCase(); })) + (c ? ' · last quiz ' + c.got + '/' + c.of : '') + '</span>' + chip(g.t + '/' + x.id, L.level) + '<a class="tp-res" href="#results/quiz/' + g.t + '/' + x.id + '">Results</a></div>' +
       '<div class="tp-four">' + (url ? tile('learn', '', { href: url }, learn && L.stage < 3) + (L.wait ? tile('quiz', L.stage === 3 && L.due ? 'Due ' + S.date(L.due) : 'From tomorrow', 'none') : L.stage === 3 && !x.due ? tile('quiz', 'Due ' + S.date(L.due), 'none') : tile('quiz', (L.quick ? S.RULES.quick : S.RULES.check) + ' questions', { href: D.coreUrl(x.id, true) }, !learn)) : tile('learn', 'Under construction', 'none') + tile('quiz', 'Under construction', 'none')) + (ex ? tile('exam', 'In ' + S.TOPICS[ex.t], { href: ex.href, away: true }) : '') + '</div>' + list(g, x.id);
   }
+
+  /* ---- PREVIEW (3 Jan 2027, after John: choosing a key idea only led to choosing again). One panel for a topic or a group of core skills: what to do next, then the key ideas.
+     Pressing a key idea, here or on the galaxy, starts what it needs next, named at the end of its row; the one they have just been in (#map/2/S18) shows all four. ---- */
+  function best(id) { var A = acts(id), l = A ? A.acts.filter(function (a) { return a.go !== 'none'; }) : []; return l.filter(function (a) { return a.gold; })[0] || l.filter(function (a) { return a.k === 'exam'; })[0] || l[0]; }
+  function press(go, inner, cls) { var c = ' class="' + cls + '"'; if (go === 'none') return '<span' + c + '>' + inner + '</span>'; if (go.run) { runs.push(go.run); return '<button' + c + ' data-tp="run" data-n="' + (runs.length - 1) + '">' + inner + '</button>'; } return '<a' + c + ' href="' + go.href + '"' + (go.away ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>'; }
+  function row(g, x, open) {
+    var b = best(x.id), A = open && acts(x.id).acts, c = A && (S.by[x.id] ? S.life() : D.coreLife())[x.id];
+    return '<li data-id="' + x.id + '"' + (open ? ' class="on" aria-current="true"' : '') + '>' + press(b ? b.go : 'none', dot(x) + '<span>' + esc(x.name) + '<span class="sr">, ' + word(x) + (x.due ? ', to review' : '') + '</span></span><em>' + (!b ? '' : b.fact === 'Carry on' ? 'Carry on' : x.due && b.k === 'quiz' ? 'Review' : b.name) + '</em>' + I('go'), 'tp-row') +
+      (A ? '<div class="tp-do">' + A.map(function (a) { return press(a.go, '<b>' + a.name + '</b>' + (a.fact || a.go === 'none' ? '<small>' + esc(a.fact || a.note) + '</small>' : ''), 'tp-a' + (a.go === 'none' ? ' tp-off' : '')); }).join('') + '</div>' + (S.by[x.id] ? practicals(x.id) : '') + '<div class="tp-ln">' + chip(g.t + '/' + x.id, c && c.level) + '<a class="tp-res" href="#results/quiz/' + g.t + '/' + x.id + '">Results</a></div>' : '') + '</li>';
+  }
+  function one(g, x) {
+    var sk = !!g.t.charAt, t = g.t, more, n, lk = function (name, go) { return press(go, name, 'tp-w'); };
+    if (sk) { var k = +t.charAt(1); n = D.coreNext(D.skill(k)); more = D.coreTest() ? lk('Diagnostic test', { href: D.coreTest() }) : ''; }
+    else { var w = next(t), i = Diagnostic.info(t); n = item(w.name, w.note, w.go, 'gold');
+      more = (window.COSMOS_NOTES && COSMOS_NOTES[t] ? lk('Notes', { href: '#notes/' + t }) + lk('Flashcards', { href: '#cards/' + t }) : '') + lk('Topic review', { href: S.reviewUrl(t), away: true }) + lk('All questions', paper(t, 'all')) + lk('Make a test', { href: '#exams/test/' + t }) +
+        (i ? '<button class="tp-w" data-act="' + (i.open ? 'diagnostic-go' : 'diagnostic') + '" data-t="' + t + '">Diagnostic test</button>' : ''); }
+    return back('map', 'Whole course') + head('', g.name, artefact(t) + '<a class="tp-res" href="#results/quiz/' + t + '">Results</a>') + bar(g) + (x ? '' : n || '') + review(g) +
+      '<ul class="m-ls tp-ls">' + g.ideas.map(function (y) { return row(g, y, x && y.id === x.id); }).join('') + '</ul><div class="tp-wh">' + more + '</div>' + (sk || !window.StudentSchool ? '' : StudentSchool.line(t));
+  }
+  /* a star, or its name on the galaxy, does what its row does */
+  if (S.night) document.addEventListener('click', function (e) {
+    var a = e.target.closest('.m-l a[href^="#map/"]'), m = a && /^#map\/\w+\/([SK]\d+)$/.exec(a.getAttribute('href')), b = m && best(m[1]); if (!b || e.metaKey || e.ctrlKey) return; e.preventDefault(); e.stopPropagation();
+    if (b.go.run) return Run.start(b.go.run); var l = document.createElement('a'); l.href = b.go.href; if (b.go.away) l.target = '_blank'; document.body.appendChild(l); l.click(); l.remove();
+  }, true);
 
   /* ---- everything ---- */
   var VERB = { learn: 'Learn ', check: 'Check ', review: 'Quick check: ', mixed: 'Review ', improve: 'Improve ', exam: 'Exam questions: ', diagnostic: 'Diagnostic test: ', lab: '', paper: '' };
@@ -174,7 +199,7 @@ window.TopicSpace = (function () {
     var here = v.topic + ''; if (here !== at) { tray = ''; at = here; } runs = [];
     var g = v.topic && M.topics.concat(M.skills).filter(function (g) { return g.t === v.topic; })[0], x = g && v.idea && g.ideas.filter(function (x) { return x.id === v.idea; })[0];
     setTimeout(function () { var l = document.querySelector('.m-r .m-ls'), a = l && l.querySelector('[aria-current]'); if (a && l.scrollHeight > l.clientHeight) l.scrollTop = a.offsetTop - l.clientHeight / 2 + a.offsetHeight / 2; });
-    return '<section class="m-r' + (g && g.t.charAt ? ' m-rs' : '') + '" aria-live="polite">' + (v.review ? due(M) : !g ? course(M) : g.t.charAt ? x ? core(g, x) : skill(g) : x ? idea(g, x) : topic(g)) + '</section>';
+    return '<section class="m-r' + (g && g.t.charAt ? ' m-rs' : '') + '" aria-live="polite">' + (v.review ? due(M) : !g ? course(M) : S.night ? one(g, x) : g.t.charAt ? x ? core(g, x) : skill(g) : x ? idea(g, x) : topic(g)) + '</section>';
   }
 
   document.addEventListener('click', function (e) {

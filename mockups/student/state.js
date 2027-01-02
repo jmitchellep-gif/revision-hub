@@ -149,7 +149,8 @@ window.Stu = (function () {
   }
   /** Where a star's check is, if it is in a simulation (John, 24 Dec): null for one whose simulation has no test of its own, one that is strong, or one ready for a quick check. */
   /** The address of the lab where a key idea is learned (John, 24 Dec: one place to learn), or null for a lesson that is on this website's own pages. */
-  function learnLab(s) { return /^S5[35]$/.test(s) && lab(s) ? lab(s).url.replace('mode=explore', 'mode=learn') : null; }
+  var NIGHT = false; try { NIGHT = sessionStorage.getItem('cosmos-steps') === 'on'; } catch (e) {}     // the preview: more key ideas are learned in their simulation (sims/core/night.js)
+  function learnLab(s) { return (/^S5[35]$/.test(s) || NIGHT && (window.COSMOS_LAB_LESSONS || {})[s]) && lab(s) ? lab(s).url.replace('mode=explore', 'mode=learn') : null; }
   function labFirst(s) { var L = life()[s]; return L.stage < 3 && !L.quick && (window.COSMOS_LAB_TESTS || []).indexOf(s) >= 0 ? lab(s) : null; }
   /** The quiz to offer on some stars, best first, after flashcards or notes: a quick check on the ones ready for one, or else the first check not taken yet. Null if there is nothing to gain today. */
   function offer(l) {
@@ -159,7 +160,7 @@ window.Stu = (function () {
   }
   /** Minutes for a lesson: our estimates, longer for the stars that have a full one (learn-radioactivity.js). */
   var LESSON = { S51: 8, S52: 14, S53: 12, S55: 14, S56: 8, S57: 8, S58: 8, S59: 8 };
-  function learnMins(s) { return LESSON[s] || 2 * by[s].pts.length + 1; }
+  function learnMins(s) { var n = NIGHT && learnLab(s) && (window.COSMOS_LAB_LESSONS || {})[s]; return n && n.length ? n.length : LESSON[s] || 2 * by[s].pts.length + 1; }
   function mins(n) { return 'About ' + n + ' minutes'; }
   function questions(n) { return n + ' questions · ' + mins(n); }
 
@@ -179,7 +180,7 @@ window.Stu = (function () {
     var said = c ? (c.kind === CosmosStars.DIAGNOSTIC ? 'Your diagnostic test was ' : 'Your last quiz was ') + c.got + '/' + c.of + ' ' + when(c.t) : '';
     if (kind === 'review') return { kind: kind, star: s, title: 'Review ' + n, why: why === 'missed' || !c ? said : (story ? 'This star is fading. ' : 'Due for review. ') + 'You last passed it ' + when(c.t), len: questions(checkLength(s)), pass: pass(s), btn: 'Start the check', run: { type: 'check', star: s }, or: 'Or review ' + n };
     if (kind === 'learn') return { kind: kind, star: s, title: 'Learn ' + n, why: said || (lv ? 'You rated this ' + lv : ''), len: mins(learnMins(s)), m: learnMins(s), btn: 'Start learning', run: { type: 'learn', star: s }, or: 'Or learn ' + n };
-    if (kind === 'lab') { var b = lab(s); return { kind: kind, star: s, title: b.name + ' simulation', why: 'For ' + n + ', with ' + RULES.check + ' questions under Check', len: 'With its quiz: ' + RULES.check + ' questions', pass: pass(s), m: 15, btn: 'Open the simulation', href: b.url, or: 'Or open the ' + b.name + ' simulation' }; }
+    if (kind === 'lab') { var b = lab(s); if (NIGHT) return { kind: kind, star: s, title: 'Quiz: ' + n, why: said || 'Next in ' + T, len: questions(RULES.check), pass: pass(s), m: 8, btn: 'Start the quiz', href: b.url.replace('mode=explore', 'mode=check'), or: 'Or the quiz on ' + n }; return { kind: kind, star: s, title: b.name + ' simulation', why: 'For ' + n + ', with ' + RULES.check + ' questions under Check', len: 'With its quiz: ' + RULES.check + ' questions', pass: pass(s), m: 15, btn: 'Open the simulation', href: b.url, or: 'Or open the ' + b.name + ' simulation' }; }
     if (kind === 'exam') return { kind: kind, star: s, title: 'Exam questions on ' + n, why: CosmosStars.word(L, story) + ' in ' + T, len: '', btn: 'Open the questions', href: examUrl(s), or: 'Or try exam questions on ' + n };
     if (!L.fading && labFirst(s)) return task('lab', s);     // its check is in the simulation
     var y = kind === 'confirm' && lv ? 'You rated this ' + lv + (L.tries && latest(s).state === 'judged' ? '. Your latest result is ' + latest(s).pct + '%' : L.tries && latest(s).answers ? '. ' + latest(s).answers + (latest(s).answers === 1 ? ' answer' : ' answers') + ' so far' : L.stage ? '' : ', with no results yet')
@@ -254,7 +255,7 @@ window.Stu = (function () {
     id: id, who: base.name, mine: mine, base: base, story: function () { return story; }, STARS: STARS, TOPICS: TOPICS, SLUGS: SLUGS, LABS: LABS, SKILLS: SKILLS, by: by, W: W, RULES: RULES,
     save: save, life: life, latest: latest, lastCheck: lastCheck, lastQuiz: lastQuiz, lastTest: lastTest, offer: offer, then: then, stretch: stretch, noted: noted, onStar: onStar, topic: topic, exams: exams, starsOf: starsOf, date: date, when: when, name: name, point: point, target: target, setExtra: function (pct) { setExtra(pct); save(); }, extra: function () { return mine.extra; },
     examYear: examYear, examYears: examYears, yearGroup: yearGroup, examPapers: examPapers, examWait: examWait, examDate: examDate, setExamYear: function (y) { mine.examYear = y; keepYear(); save(); },
-    learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, begin: begin, improve: improve, checkLength: checkLength, lab: lab, learnLab: learnLab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, sittings: sittings, minutes: minutes, paperMins: paperMins, load: load, LEARN: LEARN,
+    night: NIGHT, learnMins: learnMins, tasks: tasks, tests: tests, test: nextTest, resting: resting, start: start, shorts: shorts, lesson: lesson, three: three, task: task, begin: begin, improve: improve, checkLength: checkLength, lab: lab, learnLab: learnLab, labFirst: labFirst, questions: questions, pass: pass, need: need, examUrl: examUrl, reviewUrl: reviewUrl, papers: papers, sittings: sittings, minutes: minutes, paperMins: paperMins, load: load, LEARN: LEARN,
     setStory: function (v) { set('cs-story', v); }, setWho: function (v) { set('cs-who', v); }, reset: function () { setExtra(0); mine.examYear = null; keepYear(); putSat(sat().filter(function (r) { return r.who !== id; })); try { localStorage.removeItem('cs-' + id); localStorage.removeItem('cs-run-' + id); localStorage.removeItem('cs-run-' + id + '-kept'); set('lk-added', get('lk-added', []).filter(function (r) { return r.who !== id; })); } catch (e) {} }
   };
 })();

@@ -84,6 +84,8 @@ window.GalaxyMap = (function () {
     return [['strong', false, w], ['started', false, 'Started'], ['none', false, 'Not started'], ['strong', true, 'To review']].map(function (r) { return k(r[0], r[1], r[2]); }).join('');
   }
 
+  /** The same four marks as the stars', small, for a name. */
+  function markSVG(x) { return '<svg class="gm-m" viewBox="0 0 20 20" aria-hidden="true">' + (x.due ? '<circle class="r" cx="10" cy="10" r="6.5"/><circle class="r" cx="10" cy="10" r="9"/>' : '') + '<circle class="o" cx="10" cy="10" r="4.500"/>' + (x.state === 'strong' ? '<circle class="f" cx="10" cy="10" r="4.500"/>' : x.state === 'started' ? '<path class="f" d="M10 5.500a4.500 4.500 0 0 0 0 9z"/>' : '') + '</svg>'; }
   function draw(box, view, data) { plate(); outlines();
     last = [box, view, data];
     var W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
@@ -160,7 +162,7 @@ window.GalaxyMap = (function () {
     var due = 0; (data.topics || []).concat(data.skills || []).forEach(function (T) { due += T.due || 0; });
     /* on a chosen arm every key idea is named beside its own point, so the arm reads like the list in the panel */
     var LB = FT ? fT.ideas.filter(function (x) { return SQ[x.id]; }).map(function (x) { return { x: x, q: SQ[x.id] }; }) : FG ? cs.filter(function (c) { return c.g.t === FG; }).map(function (c) { return { x: c.x, q: [c.sx, c.sy] }; }) : [];
-    var lbl = LB.map(function (L) { return '<a class="gm-l' + (FT ? ' col' : '') + (L.x.id === view.idea ? ' on" aria-current="true' : '') + '" href="#map/' + FOC + '/' + L.x.id + '" data-id="' + L.x.id + '">' + esc(L.x.name) + '</a>'; }).join('');
+    var lbl = LB.map(function (L) { return '<a class="gm-l' + (FT ? ' col' : '') + (L.x.id === view.idea ? ' on" aria-current="true' : '') + '" href="#map/' + FOC + '/' + L.x.id + '" data-id="' + L.x.id + '">' + (FT ? markSVG(L.x) : '') + esc(L.x.name) + '</a>'; }).join('');
     ov.innerHTML = links.join('') + names.map(function (n) { var T = n.T; if (PH && !FT) return '<a class="gm-n short" data-t="' + T.t + '" href="' + n.href + '"><b>' + esc(SHORT[T.t] || T.name) + '</b></a>'; return '<a class="gm-n' + (n.core ? ' gm-core' : '') + '" href="' + n.href + '"><b>' + esc(T.name) + '</b>' + (n.core ? ' ' : '') + '<span class="gm-cnt">' + T.strong + ' of ' + T.of + ' ' + SW + (T.due ? ' · <i>' + T.due + ' to review</i>' : '') + '</span><span class="gm-say"></span></a>'; }).join('') + groups + lbl +
       (due ? '<a class="gm-rev" href="#map/review"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' + due + ' to review</a>' : '') + (PH && !FOC ? '<div class="gm-cap" hidden></div>' : '') + '<div class="gm-key">' + keyHTML(view.story) + '</div>';
     var b0 = root.getBoundingClientRect(), keyH = ov.querySelector('.gm-key').offsetHeight, rv = ov.querySelector('.gm-rev');
@@ -212,15 +214,11 @@ window.GalaxyMap = (function () {
       EL.forEach(function (el) { el.style.maxWidth = Math.max(140, W - CX - 12) + 'px'; });
       var HS = EL.map(function (el) { return el.offsetHeight; }), YS = LB.map(function (L, i) { return L.q[1] - HS[i] / 2; }), top0 = 8;
       if (TN) { TN.classList.add('gm-head'); var tw = TN.offsetWidth, th = TN.offsetHeight; if (rv) { var rb = rv.getBoundingClientRect(); if (CX + tw > rb.left - b0.left - 8) top0 = rb.bottom - b0.top + 8; } top0 += th + 12; }
-      for (var j = 0; j < YS.length; j++) YS[j] = Math.max(YS[j], j ? YS[j - 1] + HS[j - 1] + 4 : top0);
-      var over = YS.length ? YS[YS.length - 1] + HS[HS.length - 1] - lim : 0; if (over > 0) { for (j = YS.length - 1; j >= 0; j--) { YS[j] -= over; if (j && YS[j - 1] + HS[j - 1] + 4 > YS[j]) over = YS[j - 1] + HS[j - 1] + 4 - YS[j]; else break; } }
-      /* too many names for the height: stack them evenly from the top, a little smaller if they still don't fit (never above the topic's name) */
-      if (YS.length && YS[0] < top0) { var stack = function () { var sum = 0; HS.forEach(function (h) { sum += h; }); var g = YS.length > 1 ? Math.min(4, (lim - top0 - sum) / (YS.length - 1)) : 0; for (var m = 0; m < YS.length; m++) YS[m] = m ? YS[m - 1] + HS[m - 1] + g : top0; return g; };
-        if (stack() < 0) { EL.forEach(function (el) { el.classList.add('tight'); }); HS = EL.map(function (el) { return el.offsetHeight; }); stack(); } }
-      var ld = ''; EL.forEach(function (el, i) { el.style.left = CX.toFixed(1) + 'px'; el.style.top = YS[i].toFixed(1) + 'px';
-        var x0 = LB[i].q[0] + R + 3, y0 = LB[i].q[1], x1 = CX - 3, y1 = YS[i] + HS[i] / 2, len = Math.hypot(x1 - x0, y1 - y0);
-        ld += '<i class="gm-lead" style="left:' + x0.toFixed(1) + 'px;top:' + y0.toFixed(1) + 'px;width:' + len.toFixed(1) + 'px;transform:rotate(' + Math.atan2(y1 - y0, x1 - x0).toFixed(4) + 'rad)"></i>'; });
-      ov.insertAdjacentHTML('afterbegin', ld);
+      /* evenly spaced, centred on the arm's own stars (John, 2 Jan 2027: even spacing, and no lines across to the stars; each name carries its star's mark instead) */
+      var sum = 0, fit = function () { sum = 0; HS.forEach(function (h) { sum += h; }); return YS.length > 1 ? (lim - top0 - sum) / (YS.length - 1) : 0; }, g = fit();
+      if (g < 3) { EL.forEach(function (el) { el.classList.add('tight'); }); HS = EL.map(function (el) { return el.offsetHeight; }); g = fit(); } g = Math.min(g, 22);
+      var mid = LB.length ? (LB[0].q[1] + LB[LB.length - 1].q[1]) / 2 : 0, all = sum + g * (YS.length - 1), y = Math.max(top0, Math.min(lim - all, mid - all / 2));
+      EL.forEach(function (el, i) { YS[i] = y; el.style.left = CX.toFixed(1) + 'px'; el.style.top = y.toFixed(1) + 'px'; y += HS[i] + g; });
       if (TN) { TN.style.left = CX.toFixed(1) + 'px'; TN.style.top = Math.max(6, (YS.length ? Math.min(YS[0], top0) : top0) - TN.offsetHeight - 12).toFixed(1) + 'px'; }
     } else [].forEach.call(ov.querySelectorAll('.gm-l'), function (el, i) {
       var q = LB[i].q, w = el.offsetWidth, h = el.offsetHeight, best = null;

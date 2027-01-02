@@ -1065,7 +1065,12 @@ function partClick(e, s, pid){
   var saveExam = again ? function(){} : window.COSMOS_SAVE_EXAM, keepAnswer = again ? function(){} : keepAnswer0, partWhy = again ? function(){} : partWhy1;
   if ((t = e.target.closest("[data-pick]"))){ st.pick = t.dataset.pick; renderPart(s, pid); return; }
   if (e.target.closest("[data-commit]")){
-    var ta = $("[data-ans]"); if (ta) st.ans = ta.value; var fi = $("[data-fin]"); if (fi) st.fin = fi.value; st.committed = true; keepAnswer(p, st.ans, ""); if (p.opts.length || p.join || !nothingTyped(p, st) && !(onPaper(p) && !soloTools(p))) worked(p.marks, false, again);
+    var ta = $("[data-ans]"); if (ta) st.ans = ta.value; var fi = $("[data-fin]"); if (fi) st.fin = fi.value;
+    /* nothing written: the mark scheme doesn't just open. Asking for it is no marks, and no points can be claimed after */
+    var gave = e.target.closest("[data-gave]"), empty = !p.opts.length && !p.join && !onPaper(p) && nothingTyped(p, st);
+    if (empty && !gave){ var ac = e.target.closest(".acts"), nt = ac && ac.querySelector(".small"); if (nt && !ac.querySelector("[data-gave]")){ nt.textContent = "Nothing written yet."; nt.insertAdjacentHTML("afterend", '<button class="btn" data-commit data-gave>I don\'t know</button>'); } if (ta || fi) (ta || fi).focus(); return; }
+    st.committed = true; keepAnswer(p, st.ans, "");
+    if (empty){ st.done = true; st.ticks = {}; saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: 0, of: p.marks, date: today(), auto: false, ans: ansOf(p, st.pick, st.fin)}); partWhy(p, s, st); renderPart(s, pid); return; } if (p.opts.length || p.join || !nothingTyped(p, st) && !(onPaper(p) && !soloTools(p))) worked(p.marks, false, again);
     if (p.ans && finalRight(p, st.fin)){
       st.auto = st.done = true; p.ms.forEach(function(m, i){ if (isPoint(p, i)) st.ticks[i] = true; });
       saveExam(s, st, {star: s.id, kind: "Exam question", part: pid, got: p.marks, of: p.marks, date: today(), auto: true, ans: ansOf(p, null, st.fin)});

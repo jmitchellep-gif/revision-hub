@@ -1,0 +1,94 @@
+/* A simulation opened from a key idea, in the activities' look: "Night sky with coloured panels" (John, 2 Jan 2027). The picture stands on a navy card, what to do on cream. night.js.
+   Laptops only: a phone keeps the lab's own layout (phone.css) with these colours in the panel. Every colour is in ../../tokens.css. */
+html.nt{background:none!important;color-scheme:light;--nt-ink:var(--dash-plan-ink);--nt-line:var(--dash-pick-line)}
+html.nt:not(.nt-on) .app{visibility:hidden}
+html.nt body{background:none!important;font-family:"Nunito Sans",sans-serif;color:var(--nt-ink)}html.nt body::before,html.nt body::after,html.nt .app::before,html.nt .app::after{display:none!important}
+
+html.nt:root body.framed :is(.top,#rail,#modeSeg,#doNow,#dimlay,#progress,#lqpop,#lbReady,.halffoot,.railsel),html.nt :is(.top,#rail,#modeSeg,#doNow,#dimlay,#progress,#lqpop,#lbReady){display:none!important}
+
+html.nt .stage.card{background:var(--dash-now);border:6px solid var(--dash-know);border-radius:14px;box-shadow:none;filter:none!important}html.nt .stage.card::before,html.nt .stage.card::after{display:none!important}
+html.nt .canvas-wrap{border-radius:6px;overflow:hidden;background:var(--dash-now)}
+html.nt .stage .stage-bar.stage-bar{background:none!important;border:0;padding:6px 8px 0;min-height:0;box-shadow:none}html.nt:is(.nt-learn,.nt-check) .stage-bar:not(:has(#playBtn:not(.hidden))){display:none}
+html.nt .stage-bar .btn,html.nt #toggles :is(.tool,.btn,select),html.nt .stage .ovbox .btn{font:700 16px/20px "Nunito Sans",sans-serif;text-transform:none;letter-spacing:0;color:var(--dash-now-ink);background:none;border:1.5px solid var(--dash-bar-line);border-radius:10px;box-shadow:none;min-height:40px}
+html.nt .stage .btn.primary,html.nt .stage .ovbox .btn.go{background:var(--stu-gold);border-color:var(--stu-gold);color:var(--stu-gold-ink);font-weight:800;text-shadow:none}
+/* once the doing is done, the only gold button is the one in the panel */
+html.nt.nt-learn .stage .ovbox .btn.go:not(.glow){background:none;border-color:var(--dash-bar-line);color:var(--dash-now-ink)}
+/* the controls, on the same card as the picture */
+html.nt .ovbox{background:none!important;border:0!important;box-shadow:none!important;color:var(--dash-now-ink);font-family:"Nunito Sans",sans-serif}html.nt .ovbox::before,html.nt .ovbox::after{display:none!important}
+html.nt .ovbox .oh{font:700 16px/22px "Nunito Sans",sans-serif;text-transform:none;letter-spacing:0;color:var(--dash-now-soft)}
+html.nt .ovbox .ctl-row .name{font:700 17px/24px "Nunito Sans",sans-serif;color:var(--dash-now-ink)}html.nt .ovbox .ctl-row .val{font:800 17px/24px "Nunito Sans",sans-serif;background:none;border:0;box-shadow:none;color:var(--dash-now-ink)}
+html.nt .ovbox .tile{font:700 16px/20px "Nunito Sans",sans-serif;color:var(--dash-now-ink);background:none;border:1.5px solid var(--dash-bar-line);border-radius:8px;box-shadow:none}html.nt .ovbox .tile[aria-pressed=true]{background:var(--dash-now-ink);color:var(--dash-now);border-color:var(--dash-now-ink)}html.nt .ovbox .tile[aria-pressed=true] *{color:inherit;stroke:currentColor}
+html.nt .ovbox input[type=range]{-webkit-appearance:none;appearance:none;height:28px;background:linear-gradient(90deg,var(--dash-now-dot) var(--p,50%),var(--dash-bar-line) 0) center/100% 6px no-repeat;border:0;box-shadow:none;border-radius:3px;cursor:pointer}
+html.nt .ovbox input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin:0;border-radius:50%;background:var(--dash-now-dot);border:4px solid var(--dash-now);box-shadow:0 0 0 2px var(--dash-now-dot)}html.nt .ovbox input[type=range]::-webkit-slider-runnable-track{background:none;border:0;box-shadow:none;height:26px}
+html.nt .ovbox input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--dash-now-dot);border:4px solid var(--dash-now);box-shadow:0 0 0 2px var(--dash-now-dot)}
+html.nt .glow{animation:none!important;box-shadow:none!important;outline:3px solid var(--dash-now-dot)!important;outline-offset:6px;border-radius:8px}html.nt input[type=range].glow{outline:0!important}html.nt .ctl .glow.glow:not(.btn.primary):not(#playBtn):not(#x){outline:0!important}html.nt #ovctl{zoom:var(--ntz,1)}html.nt .ctl:has(.glow){outline:3px solid var(--dash-now-dot);outline-offset:8px;border-radius:6px}
+html.nt.nt-learn .ovbox .ctl:has(.lk),html.nt.nt-learn .ovbox .tiles:has(.lk):not(:has(.may)),html.nt .ovbox .lk{opacity:.45!important;filter:none!important}
+/* the panel */
+html.nt #panel :is(.nt-body,.nt-fb,.nt-do,.cb-row,.cb-fb) :is(p,div,span,b,li,i,em){font-family:"Nunito Sans",sans-serif}
+
+html.nt #panel>.card{background:none;border:0;box-shadow:none;border-radius:0;color:var(--nt-ink);padding:18px 26px}html.nt #panel>.card::before{display:none!important}
+html.nt #panel .checkbar>:not(.nt-body){zoom:1!important}html.nt #panel .checkbar.hidden{display:none!important}
+html.nt .nt-top{display:flex;align-items:center;gap:16px;margin-bottom:16px;flex:none}html.nt .nt-top b{font:800 17px/24px "Nunito Sans",sans-serif;white-space:nowrap}
+html.nt .nt-bar{flex:1;display:flex;gap:5px;list-style:none;margin:0;padding:0}html.nt .nt-bar li{flex:1;height:8px;border-radius:4px;background:var(--dash-seg)}html.nt .nt-bar .past{background:var(--dash-route)}html.nt .nt-bar .now{background:var(--dash-now)}
+html.nt .nt-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin:0 -6px;padding:0 6px 5px;font-size:18px;line-height:27px}
+html.nt .nt-body h2{font:700 27px/34px "Exo 2",sans-serif;color:var(--dash-plan-head);margin:0 0 8px;text-wrap:balance}
+html.nt .nt-body h3{font:700 19px/27px "Nunito Sans",sans-serif;color:var(--nt-ink);margin:0 0 12px}
+html.nt .nt-body p{margin:0}html.nt .nt-teach{font-size:20px;line-height:30px;margin-bottom:18px}html.nt .nt-teach b{font-weight:800}
+html.nt .nt-do{display:flex;gap:12px;align-items:center;background:var(--dash-now);color:var(--dash-now-ink);border-radius:10px;padding:14px 16px;font-size:19px;line-height:28px;font-weight:700;margin-bottom:22px}html.nt .nt-do i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--dash-now-dot);margin:0 5px}html.nt .nt-do.done{background:var(--dash-pick);color:var(--nt-ink)}html.nt .nt-do.done b{font-weight:800}
+html.nt .nti{width:26px;height:26px;flex:none;fill:none;stroke:var(--lt-card);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}html.nt .nti circle{stroke:none}html.nt .nti.ok circle{fill:var(--stu-right)}html.nt .nti.no circle{fill:var(--stu-wrong)}
+html.nt :is(.nt-opts,.cb-opts){display:grid!important;grid-template-columns:1fr!important;grid-auto-flow:row!important;gap:9px!important}html.nt .nt-opts.row{grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important;grid-auto-flow:column!important}
+html.nt :is(.nt-o,.cb-opts .tile){display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px!important;padding:10px 16px!important;text-align:left;font:600 18px/25px "Nunito Sans",sans-serif!important;color:var(--nt-ink);background:var(--lt-card);border:2px solid var(--nt-line);border-radius:10px;box-shadow:none;cursor:pointer;white-space:normal;opacity:1}
+html.nt :is(.nt-o,.cb-opts .tile):not(:disabled):hover{background:var(--dash-pick);border-color:var(--dash-route)}
+html.nt .nt-o:disabled{cursor:default}html.nt .nt-o em{font-style:normal;font-weight:800;color:var(--stu-right)}
+html.nt :is(.nt-o.right,.cb-opts .tile.right){border-color:var(--stu-right);background:var(--stu-right-fill)}html.nt .nt-o.truth{border-color:var(--stu-right)}html.nt :is(.nt-o.wrong,.cb-opts .tile.wrong){border-color:var(--stu-wrong);background:var(--stu-wrong-fill);opacity:1;text-decoration:none}html.nt .cb-opts .tile.elim{opacity:.5}
+html.nt :is(.nt-num,.cb-num){display:flex!important;flex-direction:row!important;align-items:center;gap:10px;font-size:20px;font-weight:700;flex-wrap:wrap}html.nt :is(.nt-num,.cb-num) :is(label,.unit,span){color:var(--nt-ink);font:700 20px/28px "Nunito Sans",sans-serif}
+html.nt #panel :is(.nt-num,.cb-num,.cb-frac,.ddw) input{width:130px;height:52px;box-sizing:border-box;border:2px solid var(--nt-line);border-radius:10px;background:var(--lt-card);color:var(--nt-ink);font:800 22px/28px "Nunito Sans",sans-serif;text-align:center}html.nt #panel input:focus{outline:3px solid var(--focus);outline-offset:0}html.nt #panel .nt-num input.right{border-color:var(--stu-right);background:var(--stu-right-fill);color:var(--nt-ink);opacity:1}html.nt #panel .nt-num input.wrong{border-color:var(--stu-wrong);background:var(--stu-wrong-fill);opacity:1}
+html.nt .nt-fb{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:18px;line-height:27px}html.nt .nt-fb>div{min-width:0}html.nt .nt-fb p+div{margin-top:4px}html.nt .nt-fb.ask{font-weight:700}
+html.nt .nt-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;margin-top:16px;padding-top:14px;border-top:2px solid var(--dash-seg)}
+html.nt .nt-gold,html.nt #panel .btn.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;border:0;border-radius:12px;background:var(--stu-gold);color:var(--stu-gold-ink);font:800 18px/24px "Nunito Sans",sans-serif;box-shadow:inset 0 -3px 0 var(--stu-gold-press);cursor:pointer;text-shadow:none;text-transform:none;letter-spacing:0}html.nt .nt-gold:hover,html.nt #panel .btn.primary:hover{background:var(--stu-gold-hover)}
+html.nt .nt-q,html.nt #panel .btn:not(.primary){display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 14px;border:0;border-radius:10px;background:none;color:var(--dash-plan-link);font:700 17px/24px "Nunito Sans",sans-serif;cursor:pointer;box-shadow:none;text-shadow:none;text-transform:none;letter-spacing:0}html.nt .nt-q:hover,html.nt #panel .btn:not(.primary):hover{background:var(--dash-pick)}
+html.nt .nta{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+html.nt #panel :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* the end */
+html.nt .nt-end ul{list-style:none;margin:10px 0 0;padding:0}html.nt .nt-end li{display:flex;align-items:center;gap:12px;min-height:46px;padding:5px 0;border-top:1px solid var(--nt-line);font-weight:600;line-height:24px}html.nt .nt-end li span{flex:1}html.nt .nt-end li button{min-height:38px;padding:4px 14px;border:2px solid var(--dash-route);border-radius:8px;background:var(--lt-card);color:var(--nt-ink);font:700 16px/22px "Nunito Sans",sans-serif;cursor:pointer}html.nt .nt-end li button:hover{background:var(--dash-pick)}
+/* working, one step to a line */
+html.nt #panel :is(.nt-teach,.nt-fb,.nt-do,h3) :is(.ework,.ework span,.eqln,.eqn){font-size:inherit!important}html.nt #panel .ework,html.nt #panel .work{color:var(--nt-ink);line-height:1.5;font-weight:600;background:none;border:0;margin:4px 0 0}html.nt #panel :is(.nt-teach,.nt-fb) b{color:inherit}
+/* cards to place */
+html.nt #panel .ddc{font:600 17px/23px "Nunito Sans",sans-serif;color:var(--nt-ink);background:var(--lt-card);border:2px solid var(--nt-line);border-radius:10px;box-shadow:none;min-height:46px;padding:8px 12px;text-align:left}html.nt #panel .ddc.sel{border-color:var(--dash-now);box-shadow:0 0 0 2px var(--dash-now)}html.nt #panel .ddc.ok{border-color:var(--stu-right);background:var(--stu-right-fill)}html.nt #panel .ddc.no{border-color:var(--stu-wrong);background:var(--stu-wrong-fill)}
+html.nt #panel .ddz{background:var(--dash-pick);border:2px dashed var(--dash-route);border-radius:10px;color:var(--nt-ink)}html.nt #panel .ddz.can{border-color:var(--dash-now)}html.nt #panel .ddz .zl{color:var(--nt-ink);font:800 17px/23px "Nunito Sans",sans-serif;background:none;border:0}html.nt #panel .ddpool{background:none;border:0;padding:0;margin:0 0 12px}html.nt #panel .zempty{color:var(--dash-plan-note)}html.nt #panel .ddw{color:var(--nt-ink)}
+/* the quiz */
+html.nt #checkbar .cb-top{display:flex;order:0;margin:0;justify-content:flex-end;min-height:0}html.nt #checkbar .cb-top :is(.tagq,.cb-sc,.endr){display:none!important}html.nt #checkbar .cb-q{font:700 24px/33px "Exo 2",sans-serif;color:var(--dash-plan-head);margin-bottom:16px}html.nt #checkbar .cb-q small{font:600 18px/26px "Nunito Sans",sans-serif;color:var(--nt-ink)}
+html.nt #checkbar .cb-row{display:flex;flex-direction:column;align-items:stretch;gap:14px}html.nt #checkbar .cb-num .btn{margin-left:auto}html.nt #checkbar .cb-fb{background:var(--dash-pick);border:0;color:var(--nt-ink);font-size:17px;line-height:25px}
+html.nt #checkbar .cb-top,html.nt #boardQ,html.nt #testSel,html.nt #newTabBtn,html.nt.nt-check :is(#toggles,.sb-reset){display:none!important}html.nt #checkbar .cb-q{display:block!important}html.nt #checkbar .nt-foot>span{display:flex;gap:4px}html.nt #checkbar .cb-row .btn{margin:0}
+html.nt.nt-plain .stage.card{display:none!important}
+/* cards to place on the picture */
+html.nt #ddov .ddw{color:var(--dash-now-ink);font:700 21px/34px "Nunito Sans",sans-serif}html.nt #ddov .ddw *{font-family:"Nunito Sans",sans-serif}html.nt #ddov .ddgo{display:none!important}
+html.nt #ddov .ddz{background:var(--dash-night);border:2px dashed var(--dash-bar-line);border-radius:10px}html.nt #ddov .ddpool{background:none;border:0}html.nt #ddov .ddc{background:var(--dash-now-ink);color:var(--dash-now);border:2px solid var(--dash-now-ink);border-radius:10px;box-shadow:none;font:700 17px/23px "Nunito Sans",sans-serif;min-height:44px}html.nt #ddov .ddc.sel{outline:3px solid var(--dash-now-dot);outline-offset:2px}
+/* Simulation: the cards about it */
+html.nt #why{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;font-size:19px;line-height:29px}html.nt #why>*{zoom:1!important;margin:0}html.nt #why :is(p,b,div,span,button,li){font-family:"Nunito Sans",sans-serif}html.nt #why p{font-size:19px!important;line-height:29px;color:var(--nt-ink)}html.nt #why p b{color:inherit}
+html.nt #why h3{font:700 27px/34px "Exo 2",sans-serif!important;color:var(--dash-plan-head)}html.nt #why>svg.dg{background:var(--dash-now);border-radius:10px;padding:16px;box-sizing:border-box;width:100%;max-width:none;max-height:250px;flex:none}
+html.nt #why .ik{display:flex;gap:6px;background:none;border:0;padding:0}html.nt #why .ikb{flex:1;min-height:44px;border:0;border-radius:8px;background:var(--dash-seg);color:var(--nt-ink);font:800 17px/24px "Nunito Sans",sans-serif;box-shadow:none}html.nt #why .ikb:hover{background:var(--dash-pick)}html.nt #why .ikb[aria-pressed=true]{background:var(--dash-now);color:var(--dash-now-ink)}
+html.nt #why .fx,html.nt #why .eq{background:var(--dash-pick);border:0;color:var(--nt-ink);border-radius:10px}
+html.nt #why .try{background:var(--dash-now);border:0;color:var(--dash-now-ink);border-radius:10px;padding:14px 16px;font-size:18px;line-height:26px;margin-top:auto;box-shadow:none}html.nt #why .try *{color:inherit}html.nt #why .try::before{display:none}
+html.nt #why .xrow{display:flex;gap:6px;flex:none}html.nt #why .xb{flex:1 1 auto;min-height:48px;border:2px solid var(--dash-route);border-radius:10px;background:none;color:var(--nt-ink);font:700 16px/21px "Nunito Sans",sans-serif;box-shadow:none}html.nt #why .xb:hover{background:var(--dash-pick)}
+html.nt .t1 .nt-do.done,html.nt .t2:has(.nt-fb:is(.ok,.no)) :is(.nt-o,.cb-opts .tile):disabled:not(.right,.truth,.wrong){display:none!important}
+/* laptops: the picture and the panel side by side, filling the screen */
+@media(min-width:761px){
+html.nt .app{background:none!important;filter:none!important;display:block;height:100vh}
+html.nt .main{height:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;padding:14px 16px 16px;background:none!important;max-width:none}
+html.nt #panel{background:var(--dash-plan);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;gap:0;padding:0;filter:none!important;min-height:0}
+html.nt #panel .checkbar{zoom:1;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:0;background:none;border:0;border-radius:0;box-shadow:none;padding:20px 26px 18px;color:var(--nt-ink);max-height:none}
+html.nt.nt-plain .main{grid-template-columns:minmax(0,840px);justify-content:center;grid-template-rows:auto;align-content:start}html.nt.nt-plain #panel{min-height:min(480px,100%);max-height:100%}html.nt.nt-plain .nt-body{flex:1 1 auto}
+html.nt .stage.card{border-width:10px;overflow:hidden}
+}
+/* phones: the lab's own order, one under the other (phone.css), in the same colours. What to do comes first; in a quiz the picture stands over its question */
+@media(max-width:760px){
+html.nt .app{background:none!important}html.nt .phseg{display:none}html.nt #testSel,html.nt .main>select,html.nt #railSel{display:none!important}
+html.nt .stage{order:-3}html.nt #panel .checkbar.checkbar:not(.hidden){display:flex!important;flex-direction:column;order:-4;background:var(--dash-plan);border:0;border-radius:14px;box-shadow:none;padding:14px 16px;color:var(--nt-ink);gap:0;width:100%;box-sizing:border-box}html.nt #panel .checkbar.checkbar>*{order:0!important;zoom:1!important}
+html.nt.nt-check body.phb .stage{order:-5}html.nt #panel>.card{background:var(--dash-plan);border-radius:14px;padding:14px 16px}
+html.nt .nt-body{margin:0;padding:0;overflow:visible}html.nt .nt-body h2{font-size:24px;line-height:30px}html.nt .nt-teach{font-size:18px;line-height:26px;margin-bottom:12px}html.nt .nt-do{padding:12px;margin-bottom:14px}html.nt .nt-foot{margin-top:12px;padding-top:12px}html.nt .nt-foot:not(:has(button)){display:none}html.nt .nt-top{margin-bottom:12px}
+html.nt #checkbar .cb-q{font-size:20px;line-height:28px}html.nt #why .xrow{flex-wrap:wrap}html.nt .ovbox .tile::before{display:none!important}
+}
+/* boxes to tick */
+html.nt #panel .ddtick{display:grid;grid-template-columns:1fr;gap:8px}html.nt #panel .ddt{display:flex;align-items:center;gap:12px;min-height:50px;padding:9px 14px;text-align:left;font:600 18px/25px "Nunito Sans",sans-serif;color:var(--nt-ink);background:var(--lt-card);border:2px solid var(--nt-line);border-radius:10px;box-shadow:none;cursor:pointer;opacity:1}html.nt #panel .ddt:not(:disabled):hover{background:var(--dash-pick)}html.nt #panel .ddt span{color:inherit;flex:1}
+html.nt #panel .ddt .bx{flex:none;display:grid;place-items:center;width:24px;height:24px;border:2px solid var(--dash-route);border-radius:6px;background:var(--lt-card);color:var(--dash-now-ink);font:800 17px/20px "Nunito Sans",sans-serif}html.nt #panel .ddt.on .bx{background:var(--dash-now);border-color:var(--dash-now)}html.nt #panel .ddt.on{border-color:var(--dash-now)}html.nt #panel .ddt.ok{border-color:var(--stu-right);background:var(--stu-right-fill)}html.nt #panel .ddt.no{border-color:var(--stu-wrong);background:var(--stu-wrong-fill)}html.nt #panel .ddt .mk{color:var(--stu-wrong);font-weight:800}

@@ -19,7 +19,7 @@
       var s = r.star || (r.stars || []).length === 1 && r.stars[0]; return s ? { id: s, k: r.type === 'learn' ? 'learn' : 'quiz', over: p === 'result' } : null;
     }
     if (!W || F.shown() !== F.work) return null;
-    if (/\/sims\//.test(p)) { m = /[#&]from=(S\d+)/.exec(W.location.hash); var b = W.document.querySelector('#modeSeg [aria-pressed=true]'); return m ? { id: m[1], k: b && b.dataset.mode === 'check' ? 'quiz' : 'lab' } : null; }
+    if (/\/sims\//.test(p)) { m = /[#&]from=(S\d+)/.exec(W.location.hash); var b = W.document.querySelector('#modeSeg [aria-pressed=true]'); return m ? { id: m[1], k: b ? { check: 'quiz', learn: 'learn' }[b.dataset.mode] || 'lab' : 'lab' } : null; }
     if (/\/skills\/index/.test(p)) { m = /#star\/(K\d+)(\/check)?/.exec(W.location.hash); return m ? { id: m[1], k: m[2] ? 'quiz' : 'learn' } : null; }
     if (/\/topic\/\w+\.html[^#]*#S\d+\/exam\/./.test(p) && W.COSMOS_RUN) {
       r = W.COSMOS_RUN(); if (!r) return null; var o = F.origin(), k = o && /^map\/s\d\/(K\d+)/.exec(o.p);
@@ -28,7 +28,7 @@
     return null;
   }
   /** A planned session carries on from the session, so the way back is there and nothing else is suggested. */
-  function live(D) { return !!(D.Plan && D.Plan.live && D.Plan.live()); }
+  function live(D, id) { var g = D.Plan && D.Plan.live && D.Plan.live(), s = g && g.steps[g.i], r = s && s.run; return !!(s && (s.star === id || r && (r.star === id || (r.stars || []).indexOf(id) >= 0))); }
 
   function tab(a, i, h, quiet) {
     var on = a.k === h.k, next = a.gold && !on && !quiet, note = next ? 'Next step' : a.fact;
@@ -44,7 +44,7 @@
   function paint() {
     var D = F.win(F.dash), h = here(), html = '', back = null; if (!F.on()) h = null;
     if (h) {
-      var s = h.id && D.TopicSpace.acts(h.id), quiet = live(D); list = s ? s.acts : [];
+      var s = h.id && D.TopicSpace.acts(h.id), quiet = live(D, h.id); list = s ? s.acts : [];
       back = quiet ? { p: 'plan', name: 'Your session' } : s ? { p: s.home, name: s.name } : { p: h.go, name: h.name };
       html = '<div class="stp-t"><button class="stp-b" data-go="' + back.p + '">' + LEFT + '<span>' + esc(back.name) + '</span></button>' + (list.length ? '<div class="stp-a">' + list.map(function (a, i) { return tab(a, i, h, quiet); }).join('') + '</div>' : '') + '</div>' + (h.run ? numbers(h.run) : '');
       ends(h, back, quiet);
@@ -86,4 +86,7 @@
   new ResizeObserver(function () { whole(); F.stage.style.setProperty('--stp', bar.offsetHeight + 'px'); }).observe(bar);
   addEventListener('storage', function () { setTimeout(paint, 60); });     // marks just saved on the page inside
   F.paint = paint; paint();
+  /** For a page inside (sims/core/night.js): the key idea's activities, and a way to open one. */
+  F.acts = function (id) { var s = F.win(F.dash).TopicSpace.acts(id); return s ? s.acts : []; };
+  F.open = function (k) { var i = list.findIndex(function (a) { return a.k === k; }), b = bar.querySelector('.stp-a [data-i="' + i + '"]'); if (b) b.click(); };
 })();

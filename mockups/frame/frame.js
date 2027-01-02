@@ -124,10 +124,16 @@
     s.width = on ? '740px' : ''; s.height = on ? H / k + 'px' : ''; s.transform = on ? 'scale(' + k + ')' : ''; s.transformOrigin = on ? '0 0' : '';
   }
   addEventListener('resize', fit);
+  /** A simulation opened from a key idea: the activities' look, and its lesson and quiz in the panel (lightkeeper/sims/core/night.js). Its colours come first, so the lab's own names win. */
+  function night(w, d) {
+    var L = function (u, first) { var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = u; if (first) d.head.prepend(l); else d.head.appendChild(l); };
+    L(ROOT + 'lightkeeper/tokens.css', true); L(ROOT + 'student/fonts.css', true); L(ROOT + 'lightkeeper/sims/core/night.css'); d.documentElement.classList.add('nt');
+    w.addEventListener('load', function () { ['night-steps.js', 'night.js'].forEach(function (u) { var s = d.createElement('script'); s.async = false; s.src = ROOT + 'lightkeeper/sims/core/' + u; d.body.appendChild(s); }); });
+  }
   function dress(f, w, d) {
     if (f === work) fit();
     if (f === work && w.location.href.indexOf(DASH) === 0) { var home = placeOf(w.location.href); w.location.replace('about:blank'); history.replaceState(null, '', '#' + home); return show(home); }      // a page in here sent itself to the dashboard, which is already open
-    d.fr = true; var s = d.createElement('style'); s.textContent = css; d.head.appendChild(s); if (window.Steps) { var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = ROOT + 'frame/steps-in.css'; d.head.appendChild(l); d.documentElement.classList.add('fr-steps'); } d.documentElement.classList.add('in-frame', 'fr-' + (f === dash ? 'dash' : (/\/(topic|skills|sims|questions)\//.exec(w.location.pathname) || [0, 'story'])[1]));
+    d.fr = true; var s = d.createElement('style'); s.textContent = css; d.head.appendChild(s); if (window.Steps) { var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = ROOT + 'frame/steps-in.css'; d.head.appendChild(l); d.documentElement.classList.add('fr-steps'); if (/\/sims\/(?!radio)[\w-]+-lab\.html/.test(w.location.pathname) && /[#&]from=S\d/.test(w.location.hash)) night(w, d); } d.documentElement.classList.add('in-frame', 'fr-' + (f === dash ? 'dash' : (/\/(topic|skills|sims|questions)\//.exec(w.location.pathname) || [0, 'story'])[1]));
     function ready() {
       story(); if (f === work && !dash.getAttribute('src')) { hunt(dash); dash.src = first('home'); } if (f === work && at[0] === '~') { follow(placeOf(w.location.href) || at); front(work); } if (f === dash) { mapKeys(d); if (shown !== dash) paint(); godMode(); } mark(f); dim(f);
       if (d.body) { var o = new w.MutationObserver(function () { if (due) return; due = setTimeout(function () { due = 0; dim(f); }, 30); }), due = 0; o.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open', 'hidden'] }); eyes.set(d, o); }
