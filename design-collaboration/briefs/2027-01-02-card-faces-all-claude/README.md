@@ -11,3 +11,5 @@ John, 2 Jan: a front should suggest what is on the back, not recreate it.
 Kept off GitHub, in the project files only: the 2026 back (Andrew McCarthy's picture, no permission yet), the 1957 back (Sputnik photo, source not traced), and the rocketry sheet, which shows both.
 
 Known small points: the Bell Burnell portrait is a smaller file than the others, so it is slightly soft. The 2026 picture is soft because our copy is small. The V-2 photo crops off the base of the fins. Long photo credits are shortened on the card to the agencies; the full credits in `rewards.js` must still show on the website.
+
+Iconic Photos fronts, two quieter looks to choose from (John, 2 Jan, 8:23 PM): `-front-muted.png` (the same glimpses, darker, in the blue of the border) and `-front-lines.png` (line drawings by Claude over the photos, in `source/lines.js`). Sheets 3a and 3b.
