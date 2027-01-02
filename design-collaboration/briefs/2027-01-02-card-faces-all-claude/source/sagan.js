@@ -1,0 +1,1 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1086,height:1448}});await p.goto('http://127.0.0.1:8123/cards/src/sagan.html');await p.waitForTimeout(500);await p.locator('#s').screenshot({path:__dirname+'/../a/sagan2.png',omitBackground:true});await b.close()})()

@@ -11,10 +11,10 @@ rocketry:[
  {id:'7-2008',h:'SpaceX reaches orbit',d:['28 Sep 2008 · Falcon 1'],l:['After three failures, one more would','have bankrupted the company'],img:'johns-photo-flight-5-2009-large.jpg',box:[520,330,1176],c:'SpaceX, 2009'},
  {id:'8-2026',h:'The whole rocket comes home',d:['21–22 Dec 2026 · Starship Flight 16'],l:['‘The Holy Grail’ of','rocketry is achieved'],img:'double-catch-still-whole-1038x1840.png',box:[0,782,1038],c:'Many photos combined · Andrew McCarthy',local:1}],
 quotes:[
- {id:'1-williams',n:'Sarah Williams',y:'1867',q:['Though my soul may set in darkness, it will rise in perfect light; I have loved the stars too fondly to be fearful of the night.'],whole:'bowater-old-astronomer-4x-master.png',trim:[95,54,1835,3624],c:'The Old Astronomer by Charlie Bowater',local:1},
+ {id:'1-williams',n:'Sarah Williams',y:'1867',q:['Though my soul may set in darkness, it will rise in perfect light; I have loved the stars too fondly to be fearful of the night.'],blank:1},
  {id:'2-wilde',n:'Oscar Wilde',y:'1892',q:['We are all in the gutter, but some of us are looking at the stars.'],p:'oscar-wilde.png'},
  {id:'3-clarke',n:'Arthur C. Clarke',y:'1965',q:['For all but a vanishingly brief instant near the dawn of history, the word ‘ship’ will mean – ‘spaceship.’ '],p:'arthur-c-clarke.png'},
- {id:'4-sagan',n:'Carl Sagan',y:'1994',q:['Consider again that dot.','That’s here, that’s home, that’s us.'],p:'carl-sagan.png',round:1,pic:1,s:58,L:[['“Consider again that dot.'],['That’s here, that’s','home, that’s us.”']]},
+ {id:'4-sagan',n:'Carl Sagan',y:'1994',q:['Consider again that dot.','That’s here, that’s home, that’s us.'],p:'sagan2.png',L:[['“Consider again','that dot.'],['That’s here,','that’s home,','that’s us.”']]},
  {id:'5-van-gogh',n:'Vincent van Gogh',y:'1888',q:['For myself, I declare I don’t know anything about it. But the sight of the stars always makes me dream…'],p:'vincent-van-gogh.png'},
  {id:'6-galileo',n:'Galileo Galilei',y:'1623',q:['Philosophy is written in this grand book, the universe…','It is written in the language of mathematics…'],p:'galileo.png',L:[['“Philosophy is written','in this grand book,','the universe…'],['It is written in','the language of','mathematics…”']]},
  {id:'7-bell-burnell',n:'Jocelyn Bell Burnell',y:'2012',q:['There is stardust in your veins, we are literally, ultimately children of the stars.'],p:'j06.webp'},
