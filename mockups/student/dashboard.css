@@ -66,7 +66,7 @@ button.d-stop:hover b{text-decoration:underline;text-underline-offset:3px}
 .d-tpw{display:grid;grid-template-columns:108px minmax(0,1fr);gap:9px;align-items:center;width:100%;min-height:57px!important;padding:0;border-bottom:1px solid var(--dash-know-rule)}.d-tpw:last-child{border:0}.d-tpw:hover{background:var(--dash-know-hover)}
 .d-tn{min-width:0}.d-tn b{display:block;font-size:16px;line-height:21px;font-weight:800}.d-tn small{display:block;font-size:14px;line-height:18px;color:var(--dash-know-soft)}.d-tn .d-rv{color:var(--dash-review);font-weight:800}
 .d-due .d-tn{border-left:3px solid var(--dash-due);padding-left:6px}
-.d-brs{display:grid;min-width:0}.d-bw{display:block;padding:3px 0}.d-bw:hover .d-tk{box-shadow:0 0 0 2px var(--dash-know-soft)}
+.d-brs{display:grid;min-width:0}.d-bw{display:grid;grid-template-columns:13px minmax(0,1fr);gap:5px;align-items:center;padding:3px 0}.d-lt{font-size:14px;line-height:12px;font-weight:800;text-align:center;color:var(--dash-know-head)}.d-skw .d-lt{color:var(--dash-skill-head)}.d-bw:hover .d-tk{box-shadow:0 0 0 2px var(--dash-know-soft)}
 .d-tk{display:block;height:12px;border-radius:3px;background:var(--dash-track);position:relative;overflow:hidden}.d-tk i{display:block;height:100%}
 .d-tk.d-none{background:none;box-shadow:inset 0 0 0 1px var(--dash-empty-line)}.d-tk.d-zero{overflow:visible;background:none;box-shadow:inset 0 0 0 1px var(--dash-empty-line);font-size:14px;line-height:12px;padding-left:4px;color:var(--dash-ink)}
 .d-sks{display:grid;grid-auto-rows:1fr;flex:1}

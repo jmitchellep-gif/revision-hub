@@ -144,7 +144,7 @@ window.Dash = (function () {
   }
   function track(k, v) { return '<span class="d-tk d-' + k + (v == null ? ' d-none' : v === 0 ? ' d-zero' : '') + '">' + (v === 0 ? '0' : v ? '<i style="width:' + v + '%"></i>' : '') + '</span>'; }
   /** The three bars, for a topic or a core skill. */
-  function three(m) { return '<span class="d-brs">' + BARS.map(function (b) { return '<span class="d-bw" data-v="' + b[0] + '"' + (b[0] === 'conf' ? ' title="Rate confidence"' : '') + '>' + (b[0] === 'exam' && m.exam == null && m.marks.of ? '<span class="d-tk d-few">' + m.marks.got + ' / ' + m.marks.of + ' marks</span>' : track(b[0], m[b[0]])) + '</span>'; }).join('') + '</span>'; }
+  function three(m) { return '<span class="d-brs">' + BARS.map(function (b) { return '<span class="d-bw" data-v="' + b[0] + '"' + (b[0] === 'conf' ? ' title="Rate confidence"' : '') + '><b class="d-lt">' + b[1].charAt(0) + '</b>' + (b[0] === 'exam' && m.exam == null && m.marks.of ? '<span class="d-tk d-few">' + m.marks.got + ' / ' + m.marks.of + ' marks</span>' : track(b[0], m[b[0]])) + '</span>'; }).join('') + '</span>'; }
   function sayBars(m) { return 'Confidence ' + (m.conf == null ? 'not rated' : m.mean.toFixed(1) + ' out of 5') + '. Quizzes ' + (m.quiz == null ? 'none yet' : m.quiz + '%') + '. Exam questions ' + (m.exam == null ? m.marks.of ? count(m.marks.of, 'mark') + ' so far' : 'none yet' : m.exam + '%'); }
   function row(t) {
     var m = facts(t), test = S.test(), d = test && test.topic === t ? test.days : 9;
@@ -271,7 +271,7 @@ window.Dash = (function () {
     if (new1) S.save();
   }
   takeMarks();
-  addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#plan.*|#results.*|#map.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) { var f = null; try { f = window.frameElement; } catch (z) {} if (f && f.hidden) stale = true; else Pages.draw(); } });     // work finished in another tab
+  addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-profile|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#plan.*|#results.*|#map.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) { var f = null; try { f = window.frameElement; } catch (z) {} if (f && f.hidden) stale = true; else Pages.draw(); } });     // work finished in another tab
   /* in the one menu, work is finished while this page is out of sight: it is drawn again as it is shown (frame.js, front) */
   var stale = false; addEventListener('cosmos-front', function () { if (stale && !document.querySelector('.veil,.menu')) { stale = false; Pages.draw(); } });
   return { paused: kept, storyOn: storyOn, open: open, bar: bar, course: course, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, CORE: CORE, coreLife: coreLife, coreTest: coreTest, storyHome: storyHome, storyOn: storyOn, coreUrl: coreUrl, coreNext: coreNext, corePick: corePick, edit: edit, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };

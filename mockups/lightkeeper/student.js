@@ -155,7 +155,7 @@ if(S){
   if(ST.length&&ST.every(rd))f.push("rateall");if([1,2,3,4,5,6,7,8].some(t=>{const a=ST.filter(x=>x.t===t);return a.length&&a.every(rd)}))f.push("rate1");
   let marks=0;Object.keys(localStorage).filter(k=>/^lk-.+-results$/.test(k)).forEach(k=>{const rows=getJ(k,[]);if(!Array.isArray(rows)||!rows.length)return;if(k==="lk-skills-results")f.push("skill");
    rows.forEach(r=>{if((r.kind==="Star check"||r.kind==="Lab check")&&r.got>0)f.push("star");if((r.kind==="Star check"||r.kind==="Lab check")&&r.of===10&&r.got>=9)f.push("main");
-    if(r.kind==="Exam question"){f.push("exam");marks+=+r.got||0;if(r.of>=5)f.push("long")}if(r.kind==="Topic review")f.push("paper")})});if(marks>=30)f.push("marks30");
+    if(r.kind==="Exam question"){f.push("exam");marks+=+r.got||0;if(r.of>=5)f.push("long")}if(r.kind==="Long answer"&&r.of>=5)f.push("long");if(r.kind==="Topic review")f.push("paper")})});if(marks>=30)f.push("marks30");
   /* tasks a page reported (LK_PART_DONE in rocket-parts.js) */
   f.push(...getJ("lk-used",[]));if(getJ("lk-learned",[]).length)f.push("learn");   // a lesson just finished in a simulation, before the dashboard has read it
   /* work done on the dashboard as this same student (its own save, cs-<name>) */
