@@ -467,7 +467,7 @@ input,select,textarea,button{font:inherit}
  .qside>.morecue,.fitbox>.qtext>.morecue,.fitbox>.opts>.morecue{display:flex;justify-content:center;align-items:flex-end;position:sticky;bottom:0;height:48px;margin-top:-48px;pointer-events:none;
   background:linear-gradient(rgba(0,0,0,0),var(--panel-solid) 85%)}
  .fitbox>.more>.morecue,.fitbox>.opts.more>.morecue{background:linear-gradient(rgba(0,0,0,0),var(--panel-solid) 85%)}
- .morecue button{pointer-events:auto;display:grid;place-items:center;width:44px;height:32px;margin-bottom:2px;border-radius:16px;border:1px solid var(--edge2);background:var(--panel2);color:var(--ink);cursor:pointer}
+ .morecue button{pointer-events:auto;display:flex;align-items:center;gap:4px;height:36px;padding:0 10px 0 16px;margin-bottom:2px;border-radius:18px;border:1px solid var(--edge2);font:700 16px var(--font-body);background:var(--panel-solid);box-shadow:0 2px 8px #0003;color:var(--ink);cursor:pointer}
  .morecue button:hover{border-color:var(--ink)}
 }
 /* options lettered in a picture or table: four letter buttons in a row */
@@ -779,3 +779,17 @@ h2.sec .pnbtn[aria-expanded="true"]{background:var(--sel);border-color:var(--sel
 u.msu{text-decoration-line:underline;text-decoration-style:double;text-decoration-thickness:1px;text-underline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mskey-go{margin:2px 0 6px;text-align:right}.mskey-go[hidden]{display:none}.mskey-go a{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;font-weight:700;text-underline-offset:3px}
+/* a long set-up (roomy() in topic-views.js): closer lines, then a wider panel, then two columns */
+@media (min-width:1000px){
+ .qsplit.snug>.qside{padding:14px 18px;gap:8px;line-height:1.4}
+ .qsplit.snug .qside :is(p,ul,ol){margin-bottom:6px}.qsplit.snug .qside li{margin-bottom:2px}.qsplit.snug .qside .qfig{margin:4px 0}.qsplit.snug .qside .prev{margin-top:4px}
+ .wrap:has(>main .qsplit.wide){max-width:1400px}
+ .qsplit.wide{grid-template-columns:minmax(0,2fr) minmax(330px,1fr)}
+ .qsplit.solo.wide{grid-template-columns:minmax(0,1fr)}
+ .qsplit.two>.qside{display:block;columns:2;column-gap:28px}
+ .qsplit.solo.two .fitbox>.qtext{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}.qsplit.solo.two .fitbox>.qtext>:not(.qfig){grid-column:1/-1}.qsplit.solo.two .fitbox>.qtext .qfig{margin:0}
+ .qsplit.two>.qside>*+*{margin-top:8px}
+ .qsplit.two .qside :is(.qfig,table,li,.eq){break-inside:avoid}.qsplit.two .qside :is(p:has(+.qfig),p:has(+ul),p:has(+.tabwrap),.plab){break-after:avoid}
+ .qsplit.two .qside p{orphans:2;widows:2}
+ .qsplit.two .qside .morecue{display:none}
+}

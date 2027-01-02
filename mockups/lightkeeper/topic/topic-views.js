@@ -704,7 +704,7 @@ function renderPart(s, pid){
   // keep each column where the student had scrolled it (ticking and Done re-draw the page), so Next question lands where Done was
   var stage = st.committed ? (fin ? ":fin" : ":mark") : "";
   var kept = PART_KEY === pid + stage, keep = kept ? [".qside", ".aside"].map(function(k){ var e = $(k); return e ? e.scrollTop : 0; }) : [0, 0];
-  PART_KEY = pid + stage;
+  PART_KEY = pid + stage; PART_NOW = p;
   // a part measured or drawn on its picture gets the ruler, protractor and pen here too (25 Dec), drawing until the answer is in
   SOLO = soloTools(p) ? {q: p.id.replace(/(Q\d+).*/, "$1"), lock: !!st.committed} : null;
   JONE = p.join ? {p: p, st: st, change: function(){ var c = $("[data-commit]"); if (c) c.disabled = !joinGet(p, st).length; }} : null;
@@ -721,11 +721,12 @@ function renderPart(s, pid){
   if (window.innerWidth < 1000){ var su = st.sure ? $(".mfoot .sure") : mcq && st.committed ? $(".abox .acts") : null; if (su && stage && !kept || su && st.sure) su.scrollIntoView({block: "center"}); }
   // sizes are only known once the pictures and fonts have loaded (or after 1.2 s: lazy pictures out of view never do)
   document.querySelectorAll(".qsplit img").forEach(function(im){ im.loading = "eager"; });
-  var wait = [].slice.call(document.querySelectorAll(".qsplit img")).filter(function(im){ return !im.complete; }).map(function(im){
+  var late = false, wait = [].slice.call(document.querySelectorAll(".qsplit img")).filter(function(im){ return !im.complete; }).map(function(im){
     return new Promise(function(ok){ im.addEventListener("load", ok); im.addEventListener("error", ok); }); });
   if (document.fonts) wait.push(document.fonts.ready);
   var at = ++RENDERS;
-  Promise.race([Promise.all(wait), new Promise(function(ok){ setTimeout(ok, 1200); })]).then(function(){ if ($(".qsplit") && RENDERS === at) arrange(stage && !kept, true); });
+  Promise.race([Promise.all(wait), new Promise(function(ok){ setTimeout(function(){ late = true; ok(); }, 1200); })]).then(function(){ if ($(".qsplit") && RENDERS === at) arrange(stage && !kept, true); });
+  wait.length && Promise.all(wait).then(function(){ if (late && $(".qsplit") && RENDERS === at){ roomy(); if (window.SLOT_ONE) SLOT_ONE(); drawAll(); moreCue(); } });   // a slow picture is fitted in when it comes
   arrange(false);
   var ta = $("[data-ans]"); if (ta) ta.addEventListener("input", function(){ st.ans = ta.value; });
   window.SLOT_ONE = function(){ var m = document.getElementById("main"); if (m && m.querySelector(".qtext")) slotify(m, p, st.ans, st.committed, $("[data-ans]")); };
@@ -733,7 +734,7 @@ function renderPart(s, pid){
   var fi = $("[data-fin]"); if (fi) fi.addEventListener("input", function(){ st.fin = fi.value; });
   var fx = $("[data-fix]"); if (fx) fx.addEventListener("input", function(){ st.fix = fx.value; st.fixSaved = false; });
 }
-var PART_KEY = "", RENDERS = 0, SOLO = null;
+var PART_KEY = "", PART_NOW = null, RENDERS = 0, SOLO = null;
 // a picture given the paper's width but held to a height by its column would be squashed: it keeps its shape instead
 function keepShape(){ document.querySelectorAll(".qsplit .qfig img").forEach(function(im){ if (!im.naturalWidth || !im.style.width || im.style.width === "auto") return;
   if (Math.abs(im.clientWidth / im.clientHeight - im.naturalWidth / im.naturalHeight) > 0.03) im.style.width = "auto"; }); }
@@ -931,9 +932,25 @@ window.addEventListener("resize", fitPage);
 // laptops: a long question moves left when the set-up leaves room; a long answer box gives up height if the question is cut;
 // on moving to marking, the left column shows the question and, above all, the student's own answer; wide tables tighten
 // join the boxes: the paper's picture shrinks just enough for its column never to scroll
-function arrange(toMark, ready){ arrange0(toMark, ready);
+function arrange(toMark, ready){ arrange0(toMark, ready); if (ready) roomy();
   var jq = $(".qsplit.joinleft .qside"), jim = jq && jq.querySelector(".joinfig img"), over = jq ? jq.scrollHeight - jq.clientHeight : 0;
   if (jim && over > 0) jim.style.maxHeight = Math.max(160, jim.getBoundingClientRect().height - over - 16) + "px"; }
+// a set-up longer than its panel uses the space beside it (John: no scrolling to answer): first closer lines and pictures a little
+// smaller, then a wider panel with two columns, then smaller pictures again, never under 60% of their size. The first that
+// fits stays; where none does, the one that hides least, and the More button says so. Pictures that are measured keep their size.
+var ROOM = [[""], ["snug", .85], ["snug wide"], ["snug wide two"], ["snug wide two", .85], ["snug wide two", .7], ["snug wide two", .55], ["snug wide", .7]];
+function roomy(){ var q = $(".qsplit"), box = $(".fitbox"), side = $(".qside") || box && box.querySelector(".qtext"); if (!q || !side || !box || q.classList.contains("joinleft") || box.querySelector(".slotted,.opt[disabled]")) return;
+  var all = ["snug", "wide", "two"]; if (window.innerWidth < 1000){ all.forEach(function(c){ q.classList.remove(c); }); return; }
+  var ask = box.querySelector(".qtext"), pics = measuredNow() ? [] : [].slice.call(side.querySelectorAll(".qfig img"));
+  pics.forEach(function(im){ if (im.dataset.css0 == null) im.dataset.css0 = im.style.cssText; });
+  var set = function(x){ all.forEach(function(c){ q.classList.toggle(c, x[0].split(" ").indexOf(c) >= 0); });
+    pics.forEach(function(im){ im.style.cssText = im.dataset.css0; }); if (q.classList.contains("snug") && !x[1]) keepShape(); if (!x[1]) return;
+    pics.map(function(im){ return [im, im.getBoundingClientRect().height]; }).forEach(function(y){ y[0].style.maxHeight = Math.max(110, +y[0].dataset.h0 * .6, y[1] * x[1]) + "px"; y[0].style.width = "auto"; }); };
+  var hidden = function(){ return [side, ask].reduce(function(n, e){ if (!e) return n; var h = e.scrollHeight - e.clientHeight, w = e.scrollWidth - e.clientWidth; return n + (h > 4 ? h : 0) + (w > 4 ? 2000 + w : 0); }, 0); };
+  set(ROOM[0]); pics.forEach(function(im){ im.dataset.h0 = im.getBoundingClientRect().height; });
+  var best = 0, least = hidden(); for (var i = 1; i < ROOM.length && least; i++){ set(ROOM[i]); var n = hidden(); if (n < least){ least = n; best = i; } }
+  if (i < ROOM.length || best !== i - 1) set(ROOM[best]); fitSplit(); }
+function measuredNow(){ var p = SOLO && !SOLO.lock && PART_NOW; return !!(p && p.meas); }
 function arrange0(toMark, ready){
   fitEqs(); fitSplit(); keepShape();
   if (window.innerWidth >= 1000){
@@ -985,18 +1002,18 @@ function moreCue(){
     if (window.innerWidth < 1000) return;
     var cue = [].filter.call(e.children, function(c){ return c.classList.contains("morecue"); })[0];
     if (!cue){ cue = document.createElement("div"); cue.className = "morecue";
-      cue.innerHTML = '<button type="button" aria-label="Scroll down" title="Scroll down">' + DOWN + '</button>';
+      cue.innerHTML = '<button type="button">More' + DOWN + '</button>';
       cue.firstChild.addEventListener("click", function(){ e.scrollBy({top: Math.round(e.clientHeight * 0.7), behavior: "smooth"}); }); }
     e.appendChild(cue);   // kept last, after anything moved in
     // more = the last real content ends below the box's visible foot
     var set = function(){ var last = cue.previousElementSibling, r = e.getBoundingClientRect();
       // and not when 40px or less is left to scroll: the cue would sit on the last line (a graph's axis label) rather than point to more
-      e.classList.toggle("more", !!last && last.getBoundingClientRect().bottom > r.bottom - (parseFloat(getComputedStyle(e).paddingBottom) || 0) + 2 && e.scrollHeight - e.clientHeight - e.scrollTop > 40); };
+      e.classList.toggle("more", !!last && last.getBoundingClientRect().bottom > r.bottom - (parseFloat(getComputedStyle(e).paddingBottom) || 0) + 2 && e.scrollHeight - e.clientHeight - e.scrollTop > 14); };
     if (!e._cue){ e._cue = 1; e.addEventListener("scroll", set, {passive: true}); }
     set();
   });
 }
-window.addEventListener("resize", function(){ fitSplit(); moreCue(); });
+window.addEventListener("resize", function(){ fitSplit(); roomy(); moreCue(); });
 // save an exam result and note the star's stage before and after, so the result can show what changed
 window.COSMOS_SAVE_EXAM = saveExam;
 function saveExam(s, st, r){
