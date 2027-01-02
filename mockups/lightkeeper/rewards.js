@@ -94,7 +94,7 @@ const ROCKETS=[
  {id:"apollo-11",name:"People walk on the Moon",line:"20 Jul 1969 · Armstrong and Aldrin, with Collins",credit:"NASA",
   facts:["Buzz Aldrin walking near the lunar module Eagle; Neil Armstrong took the photo.","They landed in the Sea of Tranquillity.","Michael Collins stayed in orbit in the command module Columbia."],
   src:[["NASA image AS11-40-5903",NIL+"as11-40-5903"]]},
- {id:"voyager-1",name:"A probe leaves our solar system",line:"Launched 5 Sep 1977, into interstellar space 25 Aug 2012 · Voyager 1",credit:"NASA/JPL-Caltech/KSC",cardCredit:"Path drawn from NASA/JPL Horizons positions",
+ {id:"voyager-1",name:"A probe reaches interstellar space",line:"Launched 5 Sep 1977, into interstellar space 25 Aug 2012 · Voyager 1",credit:"NASA/JPL-Caltech/KSC",cardCredit:"Path drawn from NASA/JPL Horizons positions",
   facts:["Launched on a Titan/Centaur rocket from Kennedy Space Center.","On about 25 Aug 2012 it left the Sun's bubble of particles. By Sep 2013 it was about 19 billion km from the Sun.","Scientists knew from the plasma around it, which was more than 40 times denser than inside the bubble."],
   src:[["NASA image PIA21747",NIL+"PIA21747"],["NASA/JPL: Voyager 1 enters interstellar space","https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space"]]},
  {id:"falcon-1",name:"A private rocket reaches orbit",line:"28 Sep 2008 · Falcon 1",credit:"SpaceX, 2009",about:"Falcon 1's next launch, 14 Jul 2009",

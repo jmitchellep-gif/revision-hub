@@ -7,7 +7,7 @@ rocketry:[
  {id:'3-1957',h:'The first satellite (Russian)',d:['4 Oct 1957 · Sputnik 1'],l:['The start of the space race','between USA and USSR'],img:'sputnik-cleaned-1729.png',box:[0,30,1729],c:'Replica'},
  {id:'4-1961',h:'The first people in space',d:['1961 and 1963'],l:['The first man and first woman','in orbit were Russian'],img:'raw-gagarin-tereshkova.jpg',box:[62,12,1510],bot:870,ly:1106,names:[['Yuri Gagarin',246],['Valentina Tereshkova',676]]},
  {id:'5-1969',h:'People walk on the Moon',d:['20 Jul 1969 · Apollo 11'],l:['The first people to stand on','another world'],img:'apollo-11.jpg',box:[29,0,1542],bot:1004,ly:1174,ny:92,c:'NASA',names:[['Buzz Aldrin (Neil Armstrong in the visor)',470]]},
- {id:'6-1977',h:'A probe leaves our solar system',d:['Launched 5 Sep 1977 · Voyager 1'],l:['Now more than 1 light-day','away from Earth'],path:1,dk:1},
+ {id:'6-1977',h:'A probe reaches interstellar space',hs:52,d:['Launched 5 Sep 1977 · Voyager 1'],l:['Now more than 1 light-day','away from Earth'],path:1,dk:1},
  {id:'7-2008',h:'A private rocket reaches orbit',d:['28 Sep 2008 · Falcon 1'],l:['If this fourth attempt had also failed,','SpaceX would have gone bankrupt'],img:'johns-photo-flight-5-2009-large.jpg',box:[520,330,1176],c:'SpaceX, 2009'},
  {id:'8-2026',h:'An entire orbital rocket is recovered',hs:48,d:['21–22 Dec 2026 · Starship Flight 16'],l:['‘The Holy Grail’ of','rocketry is achieved'],img:'double-catch-still-whole-1038x1840.png',box:[0,782,1038],c:'Many photos combined · Andrew McCarthy',local:1}],
 quotes:[
