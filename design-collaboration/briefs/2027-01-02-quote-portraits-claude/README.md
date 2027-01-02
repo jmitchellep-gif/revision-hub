@@ -2,7 +2,7 @@
 
 Reference pictures for ChatGPT to draw the people on the quote cards from, in the Radioactivity Lab's picture style. Nothing here goes on the site as it is.
 
-Every person is drawn with a slight smile (John, 1 Jan 2027).
+Every person is drawn with a slight smile (John, 1 Jan 2027), and with NO props (John, 2 Jan 2027): leave out anything they hold, such as the telescope in the Galileo reference.
 
 | File | Who | What it is | Licence |
 |---|---|---|---|
