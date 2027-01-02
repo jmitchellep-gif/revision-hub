@@ -4,7 +4,7 @@
    is not shown yet. Every page that shows a card loads rewards.js first.
    Seen moments are kept in lk-moments as {s: demo student, seen: {id: date}}. The first time a student's record is read, every moment
    they have already reached counts as seen, so a demo student never replays their past; only a moment reached from then on plays.
-   The look is a stand-in: ChatGPT designs the cards and scenes. */
+   The card faces are the finished ones (John, 2 Jan 2027; front and back in rewards.js). */
 (function () {
   const ST = () => window.LK_STUDENT || {};
   const C = () => ST().counts || { lit: 0, tot: 1, ms: 0 };
@@ -21,7 +21,7 @@
   ];
   /* Sagan's card quotes his own words from pale-blue-dot.js and plays his reading */
   function quote(id) {
-    if (id === 'launch') { const P = window.LK_PBD, w = P && P.paras && (P.paras[0].match(/Consider again that dot\.[^.]*\./) || [])[0]; return { q: w || 'Consider again that dot.', who: 'Carl Sagan', src: 'Pale Blue Dot (1994)', img: 'img/quotes/qp-sagan.webp', credit: '', ok: true, play: !!P }; }
+    if (id === 'launch') { const P = window.LK_PBD, w = P && P.paras && (P.paras[0].match(/Consider again that dot\.[^.]*\./) || [])[0], F = (window.LK_QUOTES || {}).launch || {}; return { front: F.front, back: F.back, thumb: F.thumb, yr: F.yr, q: w || 'Consider again that dot.', who: 'Carl Sagan', src: 'Pale Blue Dot (1994)', img: 'img/quotes/qp-sagan.webp', credit: '', ok: true, play: !!P }; }
     const Q = (window.LK_QUOTES || {})[id];
     return Q && Q.ok !== false && Q.q ? Q : null;
   }
@@ -37,7 +37,7 @@
   }
   function reached(id) { const m = M.find(x => x.id === id); try { return !!(m && m.at(ST())); } catch (e) { return false; } }
   const API = {
-    list: () => M.map(m => { const q = quote(m.id); return Object.assign({}, m, { got: reached(m.id), quote: q, pic: (q && q.img) || m.pic || '', again: m.id === 'launch' ? m.play : m.play + '&again=1' }); }),
+    list: () => M.map(m => { const q = quote(m.id); return Object.assign({}, m, { got: reached(m.id), quote: q, pic: (q && q.img) || m.pic || '', thumb: (q && q.thumb) || '', again: m.id === 'launch' ? m.play : m.play + '&again=1' }); }),
     reached,
     seen: id => !!rec().seen[id],
     see: id => { const r = rec(); if (!r.seen[id]) { r.seen[id] = today(); put(r); } },
@@ -47,36 +47,47 @@
       const r = rec(), last = Math.max(-1, ...M.slice(0, 5).map((m, i) => r.seen[m.id] ? i : -1));
       return M.find((m, i) => !r.seen[m.id] && !(i < 5 && i < last) && reached(m.id) && m.id !== 'launch' && m.id !== 'doors') || null; },
     quote,
-    card
+    card,
+    box,
+    flip: (el, f, btns, onTurn) => { style(); el.classList.add('qk'); el.innerHTML = flipHTML(f, btns); flipOn(el, f, onTurn); }
   };
 
-  /* ---- the quote card: one pop-up shell, no ×; Esc, Done or a click outside closes it ---- */
+  /* ---- the quote card: one pop-up shell, no ×; Esc, Return or a click outside closes it ---- */
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const css = `.qk-ov{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--qc-veil);opacity:0;transition:opacity .5s ease}
+  /* The card has two sides and only one ever shows (John, 2 Jan 2027). A click on it, or Turn over below it, turns it. Every button sits
+     below the card, never on it. box() = its size and centre, shared with the pack opening so the card never changes size between them. */
+  const css = `.qk-ov{--cw:min(460px,calc(100vw - 40px),calc((100vh - 132px) / 1.4));position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:var(--qc-veil);opacity:0;transition:opacity .5s ease}
 .qk-ov.in{opacity:1}
-.qk{width:min(460px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--panel-solid);border:1px solid var(--edge2);box-shadow:0 20px 60px var(--qc-shadow);transform:translateY(14px) scale(.97);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.qk{position:relative;flex:none;width:var(--cw);aspect-ratio:5/7}
+.qk-ov .qk{margin-bottom:64px;transform:translateY(14px) scale(.97);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .qk-ov.in .qk{transform:none}
-.qk .pic{flex:0 0 auto;aspect-ratio:5/3;max-height:40vh;background:center/cover no-repeat}
-.qk .body{padding:20px 24px 8px;overflow:auto}
-.qk .kick{font:700 var(--fs-cap) var(--font-body);color:var(--mut);margin:0 0 8px}
-.qk blockquote{margin:0;font:italic 400 22px/1.4 var(--font-quote);color:var(--ink)}
-.qk.long blockquote{font-size:18px;line-height:1.42}
-.qk.long .pic{max-height:26vh}
-.qk cite{display:block;margin-top:12px;font:600 var(--fs-small) var(--font-body);font-style:normal;color:var(--mut)}
-.qk .credit{margin:8px 0 0;font:500 var(--fs-cap)/1.4 var(--font-body);color:var(--dim)}
-.qk .credit a{color:inherit}
-.qk .foot{display:flex;gap:10px;align-items:center;padding:14px 24px 20px}
-.qk .foot .done{margin-left:auto}
+.qk-card{position:absolute;inset:0;perspective:1800px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qk-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.2,1)}
+.qk.turned .qk-in{transform:rotateY(180deg)}
+.qk-in img{position:absolute;inset:0;width:100%;height:100%;border-radius:3.8%/2.7%;box-shadow:0 14px 44px var(--qc-shadow);backface-visibility:hidden;-webkit-backface-visibility:hidden;user-select:none}
+.qk-in img+img{transform:rotateY(180deg)}
+@media (hover:hover){.qk-card:hover .qk-in{transform:rotateY(5deg)}.qk.turned .qk-card:hover .qk-in{transform:rotateY(185deg)}}
+.qk .foot{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:max-content;max-width:calc(100vw - 16px)}
+.qk .foot button{white-space:nowrap}.qk .foot .quiet{background:var(--panel-solid)}.qk .foot svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.qk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body:has(.qk-ov) .lkd-pill{display:none}
-@media (prefers-reduced-motion: reduce){.qk-ov,.qk{transition:none}}`;
+@media (orientation:landscape) and (max-height:520px){.qk-ov{--cw:min(460px,calc((100vh - 24px) / 1.4))}.qk-ov .qk{margin-bottom:0}.qk-ov .qk .foot{left:100%;top:50%;transform:translateY(-50%);margin:0 0 0 20px;flex-direction:column}}
+@media (prefers-reduced-motion: reduce){.qk-ov,.qk-ov .qk,.qk-in{transition:none}.qk-card:hover .qk-in{transform:none}.qk.turned .qk-card:hover .qk-in{transform:rotateY(180deg)}}`;
+  function box() { const W = innerWidth, H = innerHeight, side = W > H && H <= 520, w = side ? Math.min(460, (H - 24) / 1.4) : Math.min(460, W - 40, (H - 132) / 1.4); return { w, cx: W / 2, cy: side ? H / 2 : (H - 64) / 2 }; }
+  function style() { if (document.getElementById('qkCss')) return; const s = document.createElement('style'); s.id = 'qkCss'; s.textContent = css; document.head.appendChild(s); }
+  const TURN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4.500L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4.500L20 15"/><path d="M20 20v-5h-5"/></svg>';
+  /* f = {front, back, say: [words on the front, words on the back]}; btns = the buttons after Turn over */
+  const flipHTML = (f, btns) => `<div class="qk-card"><div class="qk-in"><img class="qk-f" src="${esc(f.front)}" alt="" draggable="false"><img class="qk-b" src="${esc(f.back)}" alt="" draggable="false"></div></div><p class="sr" aria-live="polite">${esc(f.say[0])}</p>
+      <div class="foot"><button type="button" class="main qk-turn">${TURN}Turn over</button>${btns || ''}</div>`;
+  function flipOn(k, f, onTurn) { const t = () => { const on = k.classList.toggle('turned'); k.querySelector('.sr').textContent = f.say[on ? 1 : 0]; if (onTurn) onTurn(on); };
+    k.querySelector('.qk-card').addEventListener('click', t); k.querySelector('.qk-turn').addEventListener('click', t); }
   function card(id, o) {
     o = o || {}; const Q = quote(id), m = M.find(x => x.id === id); if (!Q) { if (o.onDone) o.onDone(); return null; }
-    if (!document.getElementById('qkCss')) { const s = document.createElement('style'); s.id = 'qkCss'; s.textContent = css; document.head.appendChild(s);
-      if (!document.querySelector('link[href*="Source+Serif"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap'; document.head.appendChild(l); } }
+    style();
     const back = document.activeElement, ov = document.createElement('div'); ov.className = 'qk-ov';
-    ov.innerHTML = `<div class="qk${Q.q.length > 300 ? ' long' : ''}" role="dialog" aria-modal="true" aria-label="${esc(m ? m.n : 'Quote')}">${Q.img ? `<div class="pic" aria-hidden="true" style="background-image:url('${esc(Q.img)}')${Q.pos ? ';background-position:' + esc(Q.pos) : ''}"></div>` : ''}
-      <div class="body"><p class="kick">${esc(m ? m.n : '')}</p><blockquote>“${esc(Q.q)}”</blockquote><cite>${esc(Q.who)}${Q.yr ? ', ' + esc(Q.yr) : Q.src ? ', ' + esc(Q.src) : ''}</cite>${Q.img && Q.credit ? `<p class="credit">${Q.creditUrl ? `<a href="${esc(Q.creditUrl)}" target="_blank" rel="noopener">${esc(Q.credit)}</a>` : esc(Q.credit)}</p>` : ''}</div>
-      <div class="foot">${Q.play ? '<button type="button" class="quiet qk-play">Play the reading</button>' : ''}${o.again ? '<button type="button" class="quiet qk-again">Watch again</button>' : ''}<button type="button" class="done qk-done">Done</button></div></div>`;
+    const f = { front: Q.front, back: Q.back, say: [`Great Quotes. ${Q.who}`, `“${Q.q}” ${Q.who}, ${Q.yr}`] };
+    ov.innerHTML = `<div class="qk" role="dialog" aria-modal="true" aria-label="${esc(m ? m.n : 'Quote')}">${flipHTML(f, `${Q.play ? '<button type="button" class="quiet qk-play">Play the reading</button>' : ''}${o.again ? '<button type="button" class="quiet qk-again">Watch again</button>' : ''}<button type="button" class="quiet qk-done">Return</button>`)}</div>`;
+    flipOn(ov.querySelector('.qk'), f);
     document.body.appendChild(ov);
     const q = s => ov.querySelector(s), btns = () => [...ov.querySelectorAll('button')];
     let gone = false;
@@ -90,7 +101,7 @@ body:has(.qk-ov) .lkd-pill{display:none}
     if (q('.qk-again')) q('.qk-again').onclick = () => close(() => { location.href = o.again; });
     if (q('.qk-play')) q('.qk-play').onclick = () => { try { localStorage.setItem('lk-sound', 'on'); } catch (e) {} window.LK_PBD.show({ faint: true, onDone: () => q('.qk-play').focus() }); };
     requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('in')));
-    setTimeout(() => (q('.qk-play') || q('.qk-done')).focus({ preventScroll: true }), 300);
+    setTimeout(() => q('.qk-turn').focus({ preventScroll: true }), 300);
     return { close: () => close(o.onDone) };
   }
   window.LK_MOMENTS = API;

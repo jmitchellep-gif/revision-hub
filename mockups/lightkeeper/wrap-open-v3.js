@@ -14,19 +14,7 @@
 .pk3-st polygon{fill:var(--o2-edge)}
 .pk3-card{position:absolute;left:0;top:0;width:470px;height:658px;transform-origin:0 0;backface-visibility:hidden;visibility:hidden}
 .pk3-back{background:url(img/wrap/pack/card-back.webp) 0 0/100% 100%}
-.pk3-front{overflow:hidden;border-radius:18px}
-/* the quote card's own look, copied from moments.js (it adds its styles only when a card first opens) */
-.pk3-front .qk{width:min(460px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--panel-solid);border:1px solid var(--edge2);box-shadow:0 20px 60px var(--qc-shadow);transform:translateY(14px) scale(.97);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.pk3-front .qk .pic{flex:0 0 auto;aspect-ratio:5/3;max-height:40vh;background:center/cover no-repeat}
-.pk3-front .qk .body{padding:20px 24px 8px;overflow:auto}
-.pk3-front .qk .kick{font:700 var(--fs-cap) var(--font-body);color:var(--mut);margin:0 0 8px}
-.pk3-front .qk blockquote{margin:0;font:italic 400 22px/1.4 var(--font-quote);color:var(--ink)}
-.pk3-front .qk.long blockquote{font-size:18px;line-height:1.42}
-.pk3-front .qk.long .pic{max-height:26vh}
-.pk3-front .qk cite{display:block;margin-top:12px;font:600 var(--fs-small) var(--font-body);font-style:normal;color:var(--mut)}
-.pk3-front .qk .credit{margin:8px 0 0;font:500 var(--fs-cap)/1.4 var(--font-body);color:var(--dim)}
-.pk3-front .qk{max-height:none;transform-origin:0 0;transition:none;box-shadow:none}
-.pk3-front .qk .pic{max-height:none}
+.pk3-front img{display:block;width:100%;height:100%}
 .pk3-skip{position:fixed;right:20px;bottom:20px;z-index:82}
 .wr.pk3w{filter:none;transform-origin:0 0}.wr.pk3w img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .wr.pk3w .sh{position:absolute;left:6%;right:-2%;top:8%;bottom:-3%;border-radius:6%;background:var(--wr-shadow);filter:blur(14px);opacity:.75}
@@ -45,12 +33,11 @@
     FR = { r: [], f: [], ready: p, first: p0 }; return FR;
   }
   /* full size: the card's last position lands on the real card (same width, centred), kept on screen for its whole path */
-  const RWf = () => Math.min(460, innerWidth - 40);
+  const BOX = () => LK_MOMENTS.box();
   function geo() {
     if (!META) return null; const last = [...META.cards].reverse().find(c => c && c[0]), q = last[1];
     const fw = q[2] - q[0], fx = (q[0] + q[2]) / 2, fy = (q[1] + q[5]) / 2, [y0, y1] = META.cardY;
-    const fh = q[5] - q[1], S = Math.min(RWf() / fw, (innerHeight - 40) / fh);
-    const L = innerWidth / 2 - fx * S, T = innerHeight / 2 - fy * S;
+    const B = BOX(), S = B.w / fw, L = B.cx - fx * S, T = B.cy - fy * S;
     /* while the card slides out it rides higher than where it ends: the view follows it up, gently, so it is never cut off at the top */
     const need = META.cards.map(c => (c ? Math.max(T, 8 - Math.min(c[1][1], c[1][3]) * S) : T));
     const Tm = need.map((_, i) => Math.max(...need.slice(Math.max(0, i - 12), i + 13)));
@@ -74,7 +61,7 @@
     Object.assign(el.style, { left: '0px', top: '0px', width: w + 'px', height: h + 'px', transform: m3d(w, h, Q) }); el._q = Q; return true;
   }
   function style() { if (document.getElementById('p3Css')) return; const s = document.createElement('style'); s.id = 'p3Css'; s.textContent = css; document.head.appendChild(s);
-    if (!document.querySelector('link[href*="Source+Serif"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap'; document.head.appendChild(l); } }
+  }
   function m3d(w, h, q) {
     const [x0, y0, x1, y1, x2, y2, x3, y3] = q;
     const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, den = dx1 * dy2 - dx2 * dy1;
@@ -85,15 +72,13 @@
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function open(id, go, from) {
     style(); const g = geo(); if (!g || matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
-    const L = load(), M = META, Q = window.LK_MOMENTS && LK_MOMENTS.quote(id), mo = window.LK_MOMENTS && LK_MOMENTS.list().find(x => x.id === id);
+    const L = load(), M = META, Q = window.LK_MOMENTS && LK_MOMENTS.quote(id);
     const ov = document.createElement('div'); ov.className = 'pkx';
     ov.innerHTML = `<div class="pk3-st" style="width:${M.w}px;height:${M.h}px;transform:translate(${g.L}px,${g.T}px) scale(${g.S})"><canvas class="r" width="${M.w}" height="${M.h}"></canvas><svg viewBox="0 0 ${M.w} ${M.h}" aria-hidden="true"></svg>
-      <div class="pk3-card pk3-back" aria-hidden="true"></div><div class="pk3-card pk3-front" aria-hidden="true">${Q ? `<div class="qk${Q.q.length > 300 ? ' long' : ''}">${Q.img ? `<div class="pic" style="background-image:url('${esc(Q.img)}')${Q.pos ? ';background-position:' + esc(Q.pos) : ''}"></div>` : ''}<div class="body"><p class="kick">${esc(mo ? mo.n : '')}</p><blockquote>“${esc(Q.q)}”</blockquote><cite>${esc(Q.who)}${Q.yr ? ', ' + esc(Q.yr) : Q.src ? ', ' + esc(Q.src) : ''}</cite>${Q.img && Q.credit ? `<p class="credit">${esc(Q.credit)}</p>` : ''}</div></div>` : ''}</div>
+      <div class="pk3-card pk3-back" aria-hidden="true"></div><div class="pk3-card pk3-front" aria-hidden="true">${Q ? `<img src="${esc(Q.front)}" alt="">` : ''}</div>
       <canvas class="f" width="${M.w}" height="${M.h}"></canvas></div><button type="button" class="quiet pk3-skip">Skip</button>`;
     document.body.appendChild(ov);
-    /* the card's front is the real quote card, laid out at the real card's width so its words wrap the same, then scaled onto the face */
-    const RW = RWf(), fk = ov.querySelector('.pk3-front .qk');
-    if (fk) Object.assign(fk.style, { width: RW + 'px', height: (658 * RW / 470) + 'px', maxHeight: 'none', transform: `scale(${470 / RW})`, transformOrigin: '0 0', transition: 'none', boxShadow: 'none' });
+    if (Q) new Image().src = Q.back;   /* ready for the turn */
     const st = ov.querySelector('.pk3-st'), [cr, cf] = ov.querySelectorAll('canvas'), xr = cr.getContext('2d'), xf = cf.getContext('2d'), back = ov.querySelector('.pk3-back'), front = ov.querySelector('.pk3-front'), edge = ov.querySelector('svg'), sk = ov.querySelector('.pk3-skip');
     let over = false, raf = 0, frame = -1, liftDone = false;
     const paint = (cx, im) => { if (im && im.complete && im.naturalWidth) { cx.clearRect(0, 0, M.w, M.h); cx.drawImage(im, 0, 0, M.w, M.h); } };
@@ -116,10 +101,7 @@
       if (!q) { ov.remove(); return; }
       q.style.transition = 'none'; q.classList.add('in'); ov.classList.add('bare'); const k = q.querySelector('.qk');
       /* the real card takes the turned card's exact place and size: no zoom after the turn */
-      if (k && fr) { k.style.transition = 'none'; const s = fr.width / k.getBoundingClientRect().width, nat = k.scrollHeight, bd = k.querySelector('.body'); if (bd) bd.style.flex = '1 1 auto';
-        k.style.height = k.style.maxHeight = (fr.height / s) + 'px';
-        /* where the words need more room than the card's shape (phones), it grows down to fit them */
-        if (nat > fr.height / s + 2) setTimeout(() => { k.style.transition = 'height .35s ease, max-height .35s ease'; k.style.height = k.style.maxHeight = Math.min(nat, (innerHeight - 12 - fr.top) / s) + 'px'; }, 60);
+      if (k && fr) { k.style.transition = 'none'; const s = fr.width / k.getBoundingClientRect().width;
         const kr = k.getBoundingClientRect(); k.style.transformOrigin = '0 0'; k.style.transform = `translate(${fr.left - kr.left}px,${fr.top - kr.top}px) scale(${s})`;
         ov.querySelector('.pk3-st').style.visibility = 'hidden'; }
       else if (k) { st.style.transition = 'opacity .35s ease'; st.style.opacity = '0'; k.style.transition = 'none'; k.style.opacity = '0'; requestAnimationFrame(() => requestAnimationFrame(() => { k.style.transition = 'opacity .4s ease'; k.style.opacity = '1'; })); }

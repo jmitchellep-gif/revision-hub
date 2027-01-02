@@ -4,8 +4,8 @@ window.CARDS={
 rocketry:[
  {id:'1-1926',h:'The first liquid-fuel rocket',d:['16 Mar 1926 · Robert Goddard'],l:['Flew for just 2.5 seconds'],img:'goddard.jpg',box:[0,88,1228],dk:1,c:'NASA'},
  {id:'2-1944',h:'The first rocket to reach space',d:['20 Jun 1944 · V-2, Germany'],l:['Designed as a weapon','and built by WWII prisoners'],img:'v2.jpg',box:[0,40,1221],dk:1,c:'NASA, 1946'},
- {id:'3-1957',h:'The first satellite',d:['4 Oct 1957 · Sputnik 1'],l:['The start of the space race','between USA and USSR'],img:'sputnik-cleaned-1729.png',box:[0,30,1729],c:'Replica'},
- {id:'4-1961',h:'The first people in space',d:['1961 and 1963 · Yuri Gagarin','and Valentina Tereshkova'],l:['The first man and first woman','in orbit, both Russian'],img:'raw-gagarin-tereshkova.jpg',box:[62,42,1510],top:282,bot:926,ly:1102,c:'Picture made with AI from two photos, 1961 and 1963'},
+ {id:'3-1957',h:'The first satellite (Russian)',d:['4 Oct 1957 · Sputnik 1'],l:['The start of the space race','between USA and USSR'],img:'sputnik-cleaned-1729.png',box:[0,30,1729],c:'Replica'},
+ {id:'4-1961',h:'The first people in space',d:['1961 and 1963'],l:['The first man and first woman','in orbit were Russian'],img:'raw-gagarin-tereshkova.jpg',box:[62,12,1510],bot:870,ly:1106,names:[['Yuri Gagarin',246],['Valentina Tereshkova',676]]},
  {id:'5-1969',h:'People walk on the Moon',d:['20 Jul 1969 · Neil Armstrong and','Buzz Aldrin, Apollo 11'],l:['The first people to stand on','another world'],img:'apollo-11.jpg',box:[29,0,1542],c:'NASA'},
  {id:'6-1977',h:'Leaving the Sun behind',d:['Launched 5 Sep 1977 · Voyager 1'],l:['Now more than 1 light-day','away from Earth'],path:1,dk:1},
  {id:'7-2008',h:'SpaceX reaches orbit',d:['28 Sep 2008 · Falcon 1'],l:['If this fourth attempt had also failed,','SpaceX would have gone bankrupt'],img:'johns-photo-flight-5-2009-large.jpg',box:[520,330,1176],c:'SpaceX, 2009'},

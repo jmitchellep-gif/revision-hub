@@ -19,6 +19,7 @@ async function rocketBack(c){
  return svg('rocketry-'+c.id+'-back',im('f-steel.png')+`<clipPath id="curl"><rect x="44" y="588" width="18" height="140"/><rect x="878" y="588" width="18" height="140"/></clipPath>`+p+`<g clip-path="url(#curl)">${im(c.dk?'b-engr.png':'b-steel.png')}</g>`+
   tx(c.h,470,122,CG,58,INK,B)+c.d.map((t,i)=>tx(t,470,180+i*46,'DM Sans',37,'#222c35')).join('')+
   (c.c?`<text x="850" y="${bot+33}" text-anchor="end" font-family="DM Sans" font-size="27" fill="#222c35">${c.c}</text>`:'')+
+  (c.names||[]).map(([n,x])=>tx(n,x,bot+52,'DM Sans',37,'#222c35')).join('')+
   c.l.map((t,i)=>tx(t,470,(c.ly||(lt?1176:1204))+i*56,'Lora',45,INK)).join(''))}
 
 function wrap(ps,s,max){const f=`400 ${s}px Lora`,fit=(t,m)=>{const o=[''];t.split(' ').forEach(w=>{const n=o[o.length-1],j=n?n+' '+w:w;if(wd(j,f)<=m)o[o.length-1]=j;else o.push(w)});return o};
