@@ -14,8 +14,8 @@ START FROM
 GitHub, jmitchellep-gif/revision-hub, main: design-collaboration/briefs/2027-01-02-card-fronts-claude/. For rocketry open all-eight-in-a-row.jpg, then fronts/. For Iconic Photos open iconic-all-eight.jpg, then iconic-fronts/. README.md has the scale, sources and credits. They are our mock-ups: they show the idea and the facts, not the finish. Improve on them in your own way, and tell us if you think something else would work better.
 
 FACTS THAT CAN'T CHANGE
-- Each front has the set title, one large year, the flight path and the distance from Earth, and no other words.
-- The line leaves each card at the height where it enters the next. Heights follow the scale in the README.
+- On rocketry, each front has the set title, one large year, the flight path and the distance from Earth, and no other words.
+- The flight line leaves each card at the height where it enters the next. Heights follow the scale in the README.
 - Every craft must be recognisable and accurate to the real one, never a symbol. Check each against real photos. Our Vostok is only a rough drawing from its measurements.
 - On the 1969 card the line ends at the Apollo 11 landing site, as in our mock-up.
 - On Iconic Photos, each front has the set title, the photo's name and its year, and no other words. Use the real photos in iconic-greyscale-photos/. Never redraw, extend or add to them.
