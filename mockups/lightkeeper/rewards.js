@@ -13,7 +13,8 @@
 /* Portraits (qp-*.webp): drawn by ChatGPT in the Radioactivity Lab style, approved by John 2 Jan 2027 ("i'm happy with all these portraits"); slight smile, no props. Bell Burnell = lab picture j06. */
 window.LK_QUOTES={
  "opening":{q:"Though my soul may set in darkness, it will rise in perfect light; I have loved the stars too fondly to be fearful of the night.",
-  who:"Sarah Williams",yr:"1867",src:"The Old Astronomer, 1867",img:"img/quotes/qc-williams-milkyway.jpg",credit:"Photo: Steve Jurvetson, CC BY 2.0",ok:true},
+  who:"Sarah Williams",yr:"1867",src:"The Old Astronomer, 1867",img:"img/quotes/qc-williams-bowater.webp",credit:"Art: The Old Astronomer by Charlie Bowater",creditUrl:"https://x.com/charliebowater/status/759813157036630016",ok:true,
+  /* JOHN 2 Jan 2027: Charlie Bowater's "The Old Astronomer" (2016), used with a credit only: the artist's PERMISSION HAS NOT BEEN GIVEN. This card only (not the opening, not for ChatGPT); one file, so it can be swapped or removed quickly. Only the plain outer edge trimmed. */},
  "first-star":{q:"We are all in the gutter, but some of us are looking at the stars.",
   who:"Oscar Wilde",yr:"1892",src:"Lady Windermere's Fan, 1892",img:"img/quotes/qp-wilde.webp",credit:"",ok:true},
  "rocket-built":{q:"For all but a vanishingly brief instant near the dawn of history, the word \u2018ship\u2019 will mean \u2013 \u2018spaceship.\u2019",
