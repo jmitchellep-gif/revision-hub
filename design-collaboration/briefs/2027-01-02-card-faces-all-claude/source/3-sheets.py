@@ -15,5 +15,5 @@ def sheet(name,pairs):
 g=lambda k:sorted(glob.glob(O+'/'+k))
 fr=lambda b:b.replace('-back','-front')
 sheet('1-rocketry',[(fr(b),b,'') for b in g('rocketry-*-back.png')])
-sheet('2-great-quotes',[(fr(b),b,'New drawing to come' if 'williams' in b else 'Our stand-in, ChatGPT to redraw' if 'sagan' in b else '') for b in g('quotes-*-back.png')])
+sheet('2-great-quotes',[(fr(b),b,'' if 'williams' in b else '' if 'sagan' in b else '') for b in g('quotes-*-back.png')])
 sheet('3-iconic-photos',[(fr(b),b,'') for b in g('iconic-*-back.png')])
