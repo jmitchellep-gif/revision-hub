@@ -21,7 +21,7 @@
   ];
   /* Sagan's card quotes his own words from pale-blue-dot.js and plays his reading */
   function quote(id) {
-    if (id === 'launch') { const P = window.LK_PBD, w = P && P.paras && (P.paras[0].match(/Consider again that dot\.[^.]*\./) || [])[0]; return { q: w || 'Consider again that dot.', who: 'Carl Sagan', src: 'Pale Blue Dot (1994)', img: 'img/moments/pale-blue-dot.jpg', credit: 'Photo: NASA/JPL-Caltech', ok: true, play: !!P }; }
+    if (id === 'launch') { const P = window.LK_PBD, w = P && P.paras && (P.paras[0].match(/Consider again that dot\.[^.]*\./) || [])[0]; return { q: w || 'Consider again that dot.', who: 'Carl Sagan', src: 'Pale Blue Dot (1994)', img: 'img/quotes/qp-sagan.webp', credit: '', ok: true, play: !!P }; }
     const Q = (window.LK_QUOTES || {})[id];
     return Q && Q.ok !== false && Q.q ? Q : null;
   }

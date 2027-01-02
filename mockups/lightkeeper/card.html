@@ -47,6 +47,7 @@ if(!got){
  document.getElementById("txt").innerHTML=`<p class="k">${esc(k)}</p><h1>${esc(c.name)}</h1><p class="line">${esc(c.line)}</p>
  <ul>${c.facts.map(f=>`<li>${esc(f).replace(/(\d) (?=[a-z])/g,"$1&nbsp;")}</li>`).join("")}</ul>
  ${c.credit?`<p class="cr">Photo${c.about?": "+esc(c.about)+".":":"} ${esc(c.credit)}</p>`:""}
+ ${c.note?`<p class="cr">${esc(c.note)}</p>`:""}
  <p class="src">Sources: ${c.src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p>`;
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape")location.href=document.getElementById("back").href});
