@@ -10,27 +10,28 @@
 "use strict";
 /* ok:false = not on the site yet (wording not confirmed against the original). check = what is still to be checked.
    yr = what the card shows after the name (John, 1 Jan 2027: "Just the name and date is OK, unless a source is needed for context"); src stays as our record, off the card. */
+/* Portraits (qp-*.webp): drawn by ChatGPT in the Radioactivity Lab style, approved by John 2 Jan 2027 ("i'm happy with all these portraits"); slight smile, no props. Bell Burnell = lab picture j06. */
 window.LK_QUOTES={
  "opening":{q:"Though my soul may set in darkness, it will rise in perfect light; I have loved the stars too fondly to be fearful of the night.",
   who:"Sarah Williams",yr:"1867",src:"The Old Astronomer, 1867",img:"img/quotes/qc-williams-milkyway.jpg",credit:"Photo: Steve Jurvetson, CC BY 2.0",ok:true},
  "first-star":{q:"We are all in the gutter, but some of us are looking at the stars.",
-  who:"Oscar Wilde",yr:"1892",src:"Lady Windermere's Fan, 1892",img:"img/quotes/qc-wilde.jpg",credit:"Photo: Napoleon Sarony, 1882, public domain",ok:true},
+  who:"Oscar Wilde",yr:"1892",src:"Lady Windermere's Fan, 1892",img:"img/quotes/qp-wilde.webp",credit:"",ok:true},
  "rocket-built":{q:"For all but a vanishingly brief instant near the dawn of history, the word \u2018ship\u2019 will mean \u2013 \u2018spaceship.\u2019",
-  who:"Arthur C. Clarke",yr:"1965",src:"\"Ships for the Stars\", Voices from the Sky, 1965",img:null,credit:"",ok:true,
+  who:"Arthur C. Clarke",yr:"1965",src:"\"Ships for the Stars\", Voices from the Sky, 1965",img:"img/quotes/qp-clarke.webp",credit:"",ok:true,
   check:"Widely quoted wording, chosen by John (2 Jan 2027); NOT checked against the book (all copies online are loan-only). A reader's 1969 Mayflower paperback has: For all but a brief moment near the dawn of history, the word 'ship' will mean simply - 'spaceship.'"},
  "launch":{who:"Carl Sagan",yr:"1994",src:"Pale Blue Dot, 1994",ok:true,in:"pale-blue-dot.js",
   note:"Words, voice and picture are in pale-blue-dot.js (LK_PBD), as John supplied them."},
  "doors":{q:"For myself, I declare I don\u2019t know anything about it. But the sight of the stars always makes me dream\u2026",
-  who:"Vincent van Gogh",yr:"1888",src:"Letter to his brother Theo, Arles, July 1888",img:"img/quotes/qc-vangogh.jpg",credit:"Painting: Vincent van Gogh, 1888, Mus\u00e9e d'Orsay, public domain",ok:true,
+  who:"Vincent van Gogh",yr:"1888",src:"Letter to his brother Theo, Arles, July 1888",img:"img/quotes/qp-vangogh.webp",credit:"",ok:true,
   checked:"vangoghletters.org letter 638, Van Gogh Museum translation"},
  "core":{q:"Philosophy is written in this grand book, the universe\u2026 It is written in the language of mathematics\u2026",
-  who:"Galileo Galilei",yr:"1623",src:"The Assayer, 1623, translated by Stillman Drake (Discoveries and Opinions of Galileo, Doubleday Anchor, 1957, pp. 237\u2013238)",img:null,credit:"",ok:true,
+  who:"Galileo Galilei",yr:"1623",src:"The Assayer, 1623, translated by Stillman Drake (Discoveries and Opinions of Galileo, Doubleday Anchor, 1957, pp. 237\u2013238)",img:"img/quotes/qp-galileo.webp",credit:"",ok:true,
   checked:"John's cut (1 Jan 2027, replaces Marie Curie). Checked against the scan of Drake's 1957 translation on archive.org (B-001-001-741), pp. 237\u2013238."},
  "all-lit":{q:"There is stardust in your veins, we are literally, ultimately children of the stars.",
-  who:"Jocelyn Bell Burnell",yr:"2012",src:"Euroscience Open Forum, Dublin, 2012",img:"img/quotes/qc-sagan-casa.jpg",credit:"Photo: Cassiopeia A, NASA/JPL-Caltech, false colour, public domain",ok:true,
+  who:"Jocelyn Bell Burnell",yr:"2012",src:"Euroscience Open Forum, Dublin, 2012",img:"img/quotes/qp-bellburnell.webp",credit:"",ok:true,
   checked:"Irish Times, 16 Jul 2012, \"The secret is in the stars\""},
  "all-main":{q:"Poets say science takes away from the beauty of the stars\u2014mere globs of gas atoms. Nothing is \u201cmere.\u201d I too can see the stars on a desert night, and feel them. But do I see less or more? \u2026 It does not do harm to the mystery to know a little about it. For far more marvelous is the truth than any artists of the past imagined!",
-  who:"Richard Feynman",yr:"1963",src:"The Feynman Lectures on Physics, 1963",img:"img/quotes/qc-feynman.jpg",pos:"50% 75%",credit:"Photo: Los Alamos National Laboratory, public domain",ok:true,
+  who:"Richard Feynman",yr:"1963",src:"The Feynman Lectures on Physics, 1963",img:"img/quotes/qp-feynman.webp",credit:"",ok:true,
   checked:"Vol. I, ch. 3, footnote 1, word for word from the Caltech page (John pasted the whole footnote, 25 Dec): https://www.feynmanlectures.caltech.edu/I_03.html",
   cut:"John's final cut (1 Jan 2027): the vast-pattern passage left out, marked with an ellipsis; ends \"imagined!\" as on the Caltech page; US spelling \"marvelous\" as printed"}
 };
