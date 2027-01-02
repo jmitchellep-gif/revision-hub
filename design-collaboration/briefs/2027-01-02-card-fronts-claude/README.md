@@ -1,4 +1,4 @@
-# A History of Rocketry: the flight path fronts (mock-ups, 2 Jan 2027)
+# Card fronts: A History of Rocketry and Iconic Photos (mock-ups, 2 Jan 2027)
 
 John chose the idea on 2 Jan 2027. These are mock-ups, not finished art, and nothing here is live.
 
@@ -22,3 +22,22 @@ The ground is at y = 905 px. Height above it = 47 px x log10(distance in metres)
 | 2026 | Starship caught by the tower | 277 km | bigrocketnews.com, Flight 16 | the live card photo, SpaceX |
 
 Voyager's line never comes back. The 2015 and 2026 flights start again from the ground, because they were the ones that returned.
+
+# Iconic Photos: greyscale photo in a circle, blue border
+
+John chose the greyscale circle on 2 Jan 2027 and suggested the blue border.
+
+- `iconic-all-eight.jpg`: the eight fronts side by side
+- `iconic-fronts/`: each front at 940 x 1316
+- `iconic-greyscale-photos/`: the square pictures behind the circles, 1380 x 1380, cropped and turned to greyscale only
+
+| Card | Year | Credit |
+|---|---|---|
+| Earthrise | 1968 | NASA |
+| The Blue Marble | 1972 | NASA |
+| The Day the Earth Smiled | 2013 | NASA/JPL-Caltech/SSI |
+| Pluto's heart | 2015 | NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute |
+| The first photo of a black hole | 2019 | EHT Collaboration (CC BY 4.0), cropped and turned to greyscale |
+| Pillars of Creation | 2022 | NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI) |
+| Webb's First Deep Field | 2022 | NASA, ESA, CSA, STScI |
+| The heart of the Milky Way | 2026 | NASA, STScI, Caltech/IPAC; image processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC) |
