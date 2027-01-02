@@ -70,7 +70,7 @@ window.TopicSpace = (function () {
     var L = S.life(), l = D.facts(t).ideas.filter(function (x) { return !S.resting(x.id); }), up = S.tasks().map(function (x) { return x.run && x.kind !== 'held' && (x.run.star || (x.run.stars || [])[0]); }).filter(function (s) { return s && S.by[s] && S.by[s].t === t; })[0], mine = function (a, b) { return (b.id === up) - (a.id === up); };
     var due = l.filter(function (x) { return x.due; }).sort(mine)[0], weak = S.start(t), low = l.filter(function (x) { return weak ? x.id === weak : x.quiz && L[x.id].stage < 3 && x.quiz.got / x.quiz.of < .9; }).sort(function (a, b) { return a.quiz.got / a.quiz.of - b.quiz.got / b.quiz.of || mine(a, b); })[0], x = due || low || l.filter(function (x) { return !x.quiz; })[0];
     if (!x) return { tile: 'exam', name: 'All ' + S.TOPICS[t] + ' questions', note: count(all(t), 'question'), go: paper(t, 'all') };
-    var k = due ? 'review' : weak && low ? S.lesson(weak).kind : low && low.quiz.got / low.quiz.of >= .5 ? 'check' : 'learn', lab = !due && (k === 'check' || S.mine.learned[x.id] > ((S.lastQuiz(x.id) || {}).t || 0)) && S.labFirst(x.id), n = S.name(x.id);
+    var k = due ? 'review' : weak && low ? S.lesson(weak).kind : low && low.quiz.got / low.quiz.of >= .5 ? 'check' : 'learn', lab = !due && (k === 'check' || S.mine.learned[x.id] > ((S.lastCheck(x.id) || {}).t || 0)) && S.labFirst(x.id), n = S.name(x.id);
     if (lab) return { tile: 'lab', star: x.id, name: lab.name, note: 'Ends with the quiz on ' + esc(n), go: { href: lab.url } };
     if (k === 'learn') return { tile: 'learn', star: x.id, name: 'Learn ' + n, note: S.learnMins(x.id) + ' min', go: { run: { type: 'learn', star: x.id } } };
     return { tile: 'quiz', star: x.id, name: (L[x.id].quick ? 'Quick check: ' : 'Check ') + n, note: S.checkLength(x.id) + ' questions' + (S.pass(x.id) ? ' · ' + S.pass(x.id) : ''), go: { run: { type: 'check', star: x.id } } };
@@ -105,7 +105,7 @@ window.TopicSpace = (function () {
   var got4 = null;
   /** The four things to do with a key idea or a core skill as data, for the strip along the top of an activity (frame/steps.js, a preview): where each goes, which is suggested, and its latest figure. */
   function acts(id) {
-    var M = TopicMap.data(), x, g = M.topics.concat(M.skills).filter(function (g) { return g.ideas.some(function (y) { return y.id === id && (x = y); }); })[0], kept = runs, c = S.by[id] ? S.lastQuiz(id) : D.skillChecks(id).pop(); if (!g) return null;
+    var M = TopicMap.data(), x, g = M.topics.concat(M.skills).filter(function (g) { return g.ideas.some(function (y) { return y.id === id && (x = y); }); })[0], kept = runs, c = S.by[id] ? S.lastCheck(id) : D.skillChecks(id).pop(); if (!g) return null;
     got4 = []; try { (S.by[id] ? idea : core)(g, x); } finally { var l = got4; got4 = null; runs = kept; }
     return { name: x.name, home: 'map/' + g.t + '/' + id, acts: l.map(function (a) {
       var half = a.go.run && Run.paused(a.go.run), quiz = a.k === 'quiz', due = quiz && /^(Due|From)/.test(a.note);
@@ -114,7 +114,7 @@ window.TopicSpace = (function () {
   /** The practicals the exam board names on this key idea, each a page of its own. */
   function practicals(id) { var l = window.Practicals ? Practicals.forStar(id) : []; return l.length ? '<div class="tp-tray tp-pr">' + l.map(function (p) { return item(p.name, 'Practical', { href: p.url }); }).join('') + '</div>' : ''; }
   function idea(g, x) {
-    var t = g.t, id = x.id, L = S.life()[id], c = S.lastQuiz(id), m = D.facts(t).ideas.filter(function (y) { return y.id === id; })[0].exam, lab = Pages.lab(t, id), own = lab && COSMOS_LAB_TESTS.indexOf(id) >= 0;
+    var t = g.t, id = x.id, L = S.life()[id], c = S.lastCheck(id), m = D.facts(t).ideas.filter(function (y) { return y.id === id; })[0].exam, lab = Pages.lab(t, id), own = lab && COSMOS_LAB_TESTS.indexOf(id) >= 0;
     var on = L.fading ? 'quiz' : L.stage === 3 ? 'exam' : (!c || c.got / c.of < .5) && !(S.mine.learned[id] > (c ? c.t : 0)) ? 'learn' : S.labFirst(id) ? 'lab' : 'quiz', test = !own || L.stage === 3 || L.quick;
     if (S.start(t) === id && S.lesson(id).kind === 'learn') on = 'learn';
     return back('map/' + t, g.name) + head('', x.name) + '<div class="tp-is"><span>' + dot(x) + (x.due ? 'To review' : word(x).replace(/^./, function (a) { return a.toUpperCase(); })) + (c ? ' · last quiz ' + c.got + '/' + c.of : '') + '</span>' + chip(t + '/' + id, L.level) + '<a class="tp-res" href="#results/quiz/' + t + '/' + id + '">Results</a></div>' +

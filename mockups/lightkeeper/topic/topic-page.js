@@ -125,7 +125,7 @@ function buildState(){   // run on every view, so a result saved a moment ago sh
   });
 }
 buildState();
-window.COSMOS_STAR_NOW = function(id){ buildState(); var d = DEMO[id]; return d ? {word: stateWord(id), due: d.due, icon: stateIcon(id)} : null; };
+window.COSMOS_STAR_NOW = function(id){ buildState(); var d = DEMO[id]; return d ? {word: STORY ? stateWord(id) : stateWord(id).replace(STAGE[2], STAGE[1]), due: d.due, icon: stateIcon(id)} : null; };
 var STORY = true; try { STORY = localStorage.getItem("lk-game") !== "off"; } catch (e) {}
 /* Story off (the student view thread, 25 Dec): these pages are part of the student site. No list of stars beside the
    questions, the topic map and star pages are the student dashboard's Map, and Home is the dashboard. With the story

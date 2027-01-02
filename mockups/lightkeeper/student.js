@@ -61,7 +61,8 @@ const qs=(Q.match(/[?&]student=(\w+)/)||[])[1];
 let ID=get("lk-student");
 function wipe(){try{Object.keys(localStorage).filter(k=>k.indexOf("lk-")===0).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 /* the student view (mockups/student) opens these pages for its own student, marked by who: their extra time comes with them */
-function choose(id){const s=STUDENTS[id],was=getJ("lk-profile",{}),papers=getJ("lk-papers",null);if(!s)return;wipe();if(papers)set("lk-papers",JSON.stringify(papers));set("lk-student",id);set("lk-student-mod","{}");set("lk-game","on");
+function choose(id){const s=STUDENTS[id],plain=self!==top&&get("lk-game")==="off",was=getJ("lk-profile",{}),papers=getJ("lk-papers",null);if(!s)return;wipe();if(papers)set("lk-papers",JSON.stringify(papers));set("lk-student",id);set("lk-student-mod","{}");set("lk-game",plain?"off":"on");   // inside the one menu, story off stays off
+ 
  set("lk-profile",JSON.stringify({name:s.name,cls:s.cls,board:"edexcel",target:s.target,extra:!!(was.who&&was.extra),...(was.who?{who:was.who,extraPct:was.extraPct}:{})}));set("lk-route",s.route||"4PH1")}
 if(qs&&(STUDENTS[qs]||qs==="none")){if(qs==="none"){wipe()}else if(qs!==ID)choose(qs);ID=get("lk-student");
  /* from the student dashboard: keep its course (4PH1/4SD0) and which student it was (as=), also when the same student comes back */

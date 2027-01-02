@@ -449,7 +449,7 @@ details.ritem summary .more{grid-column:4;grid-row:1}
 
 /* ---- Rearranging, hands-on (rearrange.js, John 29 Dec): a big equation, every letter, number, sign, bracket and ² a tile; while a tile is over the other side the step shows on both sides ---- */
 .rqbox{padding:20px 28px 22px}
-.rq{display:flex;flex-direction:column;gap:14px}
+div.rq{display:flex;flex-direction:column;gap:14px}
 .rqpick{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .rqp{min-height:var(--tap);padding:0 16px;border-radius:10px;border:1px solid var(--lt-line);background:var(--lt-card);color:var(--ink);font:inherit;font-size:19px;white-space:nowrap;cursor:pointer}
 .rqp:hover{border-color:var(--dash-now)}

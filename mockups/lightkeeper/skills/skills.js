@@ -48,7 +48,7 @@
   const DIAG_KIND = CS ? CS.DIAGNOSTIC : 'Diagnostic test';
   function starRows(id) { return (BASE && BASE.core || []).concat(load('lk-skills-results', [])).filter(x => x.star === id && (x.kind === 'Star check' || x.kind === DIAG_KIND) && x.of && (x.who || null) === (WHO || null)).sort((a, b) => a.t - b.t); }
   const STORY = (() => { try { return localStorage.getItem('lk-game') !== 'off'; } catch (e) { return true; } })();
-  const stageWord = st => CS ? CS.word(st, STORY) : '';
+  const stageWord = st => CS ? (w => STORY || w !== CS.PLAIN[2] ? w : CS.PLAIN[1])(CS.word(st, STORY)) : '';
   const CHECK = STORY ? 'Star check' : 'Quiz';   // story off: the student site's word (its Map and Home say Quiz)
   const DIAG_EACH = CS && CS.RULES.diagnostic ? CS.RULES.diagnostic.each : 3;
   /** the stars it can still raise: not main-sequence, or fading (as a topic's diagnostic) */
@@ -619,7 +619,7 @@
           '<span class="rq">' + stemHTML(it.stem) + '</span><span class="ry"><span>' + eqs(keepUnit(sup(esc(yours)))) + '</span>' + (g ? '' : '<span>' + eqs(keepUnit(sup(esc('Answer: ' + key)))) + '</span>') + '</span>' + I.more + '</summary>' +
           '<div class="rb">' + qitem(it, j, itemBody(it, j, true), '', true, '<div class="fbw">' + fbOf(it, a) + '</div>').replace(/<p class="q" data-check="question">.*?<\/p>/, '') + '</div></details>';
       }).join('') +
-      (chk ? '<div class="after"><button class="btn done" data-act="back">Done</button></div></section>' : '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>');
+      (chk ? '<div class="after">' + (!S.star.diag && got < (S.of || S.items.length) / 2 ? '<a class="btn main" href="#star/' + S.star.id + '">Learn ' + esc(S.star.name) + '</a>' : '<button class="btn done" data-act="back">Done</button>') + '</div></section>' : '<div class="after"><a class="btn" href="#' + rung.id + '">Learn</a></div></section>');
     S.review = false;
     return out;
   }
