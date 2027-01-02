@@ -13,5 +13,5 @@ John, 2 Jan, 1:07 PM: no "Not found yet" on covers; muted only, and hover says i
 John, 2 Jan, 1:09 to 1:10 PM: grey covers for books not found; artefacts were slightly too big and overlapped (now smaller, with the topic on each plinth); otherwise the page looks good; it goes to ChatGPT for improvements.
 Ours: the two versions, "Return" goes back to where you came from, left and right arrow keys turn pages while a book is open.
 
-Stand-ins: card faces, artefacts, case and wall. `source/case.py` (Blender) draws the case and wall, `source/ribbon.py` makes the pages with and without the ribbon (`img/spread/`).
+Cards: the finished faces from rewards.js (front, back, thumb), since the evening of 2 Jan. Stand-ins: artefacts, case and wall. `source/case.py` (Blender) draws the case and wall, `source/ribbon.py` makes the pages with and without the ribbon (`img/spread/`).
 The live book page (`book-open.html`) still shows the ribbon on every page: pass on once John has settled it.

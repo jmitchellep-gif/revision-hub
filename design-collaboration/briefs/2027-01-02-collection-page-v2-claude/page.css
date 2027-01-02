@@ -37,7 +37,7 @@ iframe{position:absolute;border:0;color-scheme:dark;background:transparent}
 .st{position:absolute;display:flex;justify-content:space-between;align-items:baseline;height:30px;white-space:nowrap}.st b{font:700 18px/30px "Exo 2",sans-serif}.st span{font-size:16px;font-weight:600;color:#d7ddf3}.st:hover b{text-decoration:underline;text-underline-offset:4px}
 .ledge{position:absolute;height:7px;background:linear-gradient(#b88a52,#4b331f 40%,#1d120b);box-shadow:0 8px 14px rgba(0,0,0,.5)}
 .plq.in{position:static;transform:none;margin-top:12px;padding:3px 14px 4px}
-.cov.plain{border-radius:2px 5px 5px 2px}.cov.grey{filter:grayscale(1) brightness(.55) contrast(.8)}
+.cov.plain{border-radius:2px 5px 5px 2px}.cov.grey{filter:grayscale(1) brightness(.72) contrast(.7);opacity:.55;box-shadow:none}
 .cov.slot{box-shadow:inset 0 6px 18px rgba(0,0,0,.45);background:rgba(8,10,20,.34);border:2px dashed rgba(225,222,235,.62)}
 /* turning pages: paper tabs on the book */
 .pt{position:absolute;height:84px;width:84px;display:flex;align-items:center;justify-content:center;gap:5px;z-index:4;background:linear-gradient(90deg,#d9c9a6,#f3e8cf 22%,#efe2c6);color:#35240f;font:700 17px/1.15 "Crimson Pro",serif;text-align:left;box-shadow:0 8px 18px rgba(0,0,0,.45)}
@@ -49,7 +49,7 @@ iframe{position:absolute;border:0;color-scheme:dark;background:transparent}
 /* the two versions */
 .V1.main .bg{background-image:url(img/case-main.jpg)}.V1.cards .bg{background-image:url(img/case-cards.jpg)}.V1.all .bg{background-image:url(img/case-all.jpg)}.V1.one .bg{background-image:url(img/wall-one.jpg)}.V2 .bg{background-image:url(img/wall-all.jpg)}
 .rail span,.st span{color:#f2e2c8}.lip{color:#f4dfbd}.lip.m{color:#d3bd9e}
-.nb{position:absolute;transform:translateX(-50%)}.nb .it>span{filter:brightness(.74)}.nb .it:hover>span{filter:none}.nb .cov.grey{filter:grayscale(1) brightness(.42)}
+.nb{position:absolute;transform:translateX(-50%)}.nb .it>span{filter:brightness(.74)}.nb .it:hover>span{filter:none}
 .note{transform:translateY(-50%);padding:24px 26px 28px;border-radius:14px;background:rgba(24,15,9,.74)}.note .by{color:#f0e6d8}.note p:not(.by):not(.need){font-size:19px;margin:18px 0 0}
 .plq b{text-wrap:balance}.plq:not(.here):not(.in){padding:5px 16px 6px;opacity:.86}.plq:not(.here):not(.in) b{font-size:18px}
 .gap{position:absolute;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;text-align:center}.gap:before{content:"";position:absolute;inset:auto 0 0;height:100%;background:radial-gradient(ellipse at 50% 100%,rgba(255,214,140,.5),transparent 68%)}
@@ -64,4 +64,7 @@ iframe{position:absolute;border:0;color-scheme:dark;background:transparent}
 .sh+.sh~.cell .plq.in{margin-top:20px}
 .cov.plain{filter:brightness(.72)}
 .tip{position:absolute;z-index:8;pointer-events:none;width:max-content;max-width:270px;padding:12px 16px 13px;border-radius:10px;background:#16100c;border:1px solid rgba(240,212,160,.5);box-shadow:0 12px 28px rgba(0,0,0,.6);font-size:16px;line-height:1.35;animation:fadein .12s}.tip b{display:block;font:700 18px/1.2 "Exo 2",sans-serif}.tip i{display:block;font-style:normal;font-weight:700;color:#ffd06a}.tip b+i{margin-top:4px}
-.c.ip.miss{filter:brightness(.48) saturate(.6)}
+/* card faces */
+.cw{display:block;position:relative;width:calc(940px*var(--s));height:calc(1316px*var(--s));flex:none}.cf{display:block;width:100%;height:100%}.cf.miss{filter:grayscale(1) brightness(.8) contrast(.8);opacity:.4}
+.cw:has(.cf.miss),.turn .cw{box-shadow:none!important}
+.nb .it>.cov.grey,.nb .it:hover>.cov.grey{filter:grayscale(1) brightness(.72) contrast(.7)}

@@ -1,40 +1,29 @@
 /* Collection mock-up, version 2. Address: #look=1|2&v=main ; &v=g&g=0-2 (Books, Cards, Artefacts) ; &v=i&sec=0-4&i=0-8 ; #home=1 = Home. Version 1: display case, then the gallery wall. Version 2: one room, one row */
 const M="../../../mockups/lightkeeper/",st=document.getElementById("stage");
 const Q=["opening","first-star","rocket-built","launch","doors","core","all-lit","all-main"],QE=["Your first visit","Light your first star","Build all 15 parts of the rocket","Launch the rocket","After launch, light every star in one topic","Bring all 15 core skill stars to Main-sequence","Light every star","Bring every star to Main-sequence"];
-const ALT={opening:M+"img/quotes/qc-williams-milkyway.jpg",launch:M+"img/moments/pale-blue-dot.jpg"};
 const S=window.LK_SLOTS,by=s=>S.filter(x=>x.set===s),yr=c=>(c.line.match(/\d{4}/)||[""])[0];
 const SETS=[
  {n:"Books",k:"book",got:5,items:BOOKS.map((b,i)=>({n:b.t,by:b.a,where:b.where.replace(/ \([^)]*\)$/,""),why:b.why,img:M+"img/books/"+b.cover.replace(".png",".webp"),need:`Make every star Main-sequence in ${i===7?"all 8":i+1+" of 8"} topics (5 done)`}))},
- {n:"Great Quotes",k:"gq",got:5,items:Q.map((id,i)=>{const q=LK_QUOTES[id];return{n:q.who,yr:q.yr,q:id==="launch"?"Consider again that dot. That’s here, that’s home, that’s us.":q.q,img:ALT[id]||"img/q-"+id+".webp",pic:!!ALT[id],need:QE[i]}})},
- {n:"A History of Rocketry",k:"hr",got:7,items:by("rocketry").map((c,i)=>({...c,own:c.need,n:c.name,yr:yr(c),img:c.img&&M+c.img,need:"Finish, then master, each of the 4 core skills (7 of 8 steps done)"}))},
- {n:"Iconic Photos",k:"ip",got:7,items:by("image").map(c=>({...c,own:c.need,n:c.name,yr:yr(c),img:M+c.img,need:"Light every star in all 8 topics (7 done)"}))},
+ {n:"Great Quotes",k:"gq",got:5,items:Q.map((id,i)=>{const q=LK_QUOTES[id];return{n:q.who,yr:q.yr,q:id==="launch"?"Consider again that dot. That’s here, that’s home, that’s us.":q.q,need:QE[i],card:q}})},
+ {n:"A History of Rocketry",k:"hr",got:7,items:by("rocketry").map((c,i)=>({...c,card:c,own:c.need,n:c.name,yr:yr(c),img:c.img&&M+c.img,need:"Finish, then master, each of the 4 core skills (7 of 8 steps done)"}))},
+ {n:"Iconic Photos",k:"ip",got:7,items:by("image").map(c=>({...c,card:c,own:c.need,n:c.name,yr:yr(c),img:M+c.img,need:"Light every star in all 8 topics (7 done)"}))},
  {n:"Artefacts",k:"art",got:9,items:LK_ARTEFACTS.map((a,i)=>({n:a.name,by:a.made,story:a.story,topic:["Core skills","Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"][a.t],img:`img/art-${i}.webp`}))}];
 const P={};new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>P[k]=v);
-let look=P.look||"",dflt=P.look||"1",v=P.v||"main",g=+P.g||0,sec=+P.sec||0,i=+P.i||0,ret="",side=+P.side||(+P.sec===2||+P.sec===3?2:1),missing=P.miss||"grey",pages=1;
+let look=P.look||"",dflt=P.look||"1",v=P.v||"main",g=+P.g||0,sec=+P.sec||0,i=+P.i||0,ret="",side=+P.side||1,missing=P.miss||"grey",pages=1;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),sv=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const L="M15 5l-7 7 7 7",R="M9 5l7 7-7 7",G="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z";
 const BK="M19 12H5M11 6l-6 6 6 6",FW="M5 12h14M13 6l6 6-6 6",TN="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5";
-const IC={gq:'<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/>',hr:'<path d="M12 1.5c3 2.5 4.5 6 4.5 10v5h-9v-5c0-4 1.5-7.5 4.5-10zM7.5 13l-3 4v3l3-2zM16.5 13l3 4v3l-3-2zM10 18h4l-2 4.5z" fill="currentColor"/>',ip:'<circle cx="12" cy="12" r="5.5" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="4" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-20 12 12)"/>'};
 const has=(s,k)=>k<SETS[s].got,isCard=s=>s>0&&s<4;
-function face(s,k,f){const T=SETS[s],x=T.items[k],band=`<div class="band"><svg viewBox="0 0 24 24">${IC[T.k]}</svg>${T.n}<span class="n">${k+1} of 8</span></div>`;
- if(!has(s,k))return `<div class="c ${T.k} miss">${band}<div class="in"><div class="mk"><svg viewBox="0 0 24 24">${IC[T.k]}</svg></div></div></div>`;
- if(f===3)return T.k==="hr"?`<div class="c hr">${band}<div class="in" style="bottom:64px">${x.img?`<div class="phm" style="background-image:url(${x.img})"></div>`:""}<div class="yrm">${x.yr}</div></div></div>`:`<div class="c ip"><div class="full m" style="background-image:url(${x.img})"></div></div>`;
- const lis=`<ul>${(x.facts||[]).slice(0,T.k==="hr"?2:3).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
- if(T.k==="gq")return f===1?`<div class="c gq">${band}<div class="in"><div class="por">${x.pic?`<div class="pic" style="background-image:url(${x.img})"></div>`:`<img src="${x.img}" alt="">`}</div><div class="nm" ${x.n.length>16?'style="font-size:78px"':""}>${esc(x.n)}</div></div></div>`:
-  `<div class="c gq"><div class="in" style="justify-content:center;top:92px"><div class="q" ${x.q.length>200?'style="font-size:46px"':""}>“${esc(x.q)}”</div><div class="who">${esc(x.n)}, ${x.yr}</div></div></div>`;
- if(T.k==="hr")return f===1?`<div class="c hr">${band}<div class="in"><div class="yr">${x.yr}</div></div></div>`:
-  `<div class="c hr"><div class="in" style="top:84px">${x.img?`<div class="ph"><div class="phi" style="background-image:url(${x.img})"></div></div>`:""}<div class="t">${esc(x.n)}</div><div class="ln">${esc(x.line)}</div>${lis}${x.credit?`<div class="cr">Photo: ${esc(x.credit)}</div>`:""}</div></div>`;
- return f===1?`<div class="c ip">${band}<div class="in" style="justify-content:center"><div class="ipyr">${x.yr}</div><div class="t">${esc(x.n)}</div><div class="ln">${esc(x.line)}</div>${lis}</div></div>`:
-  `<div class="c ip"><div class="full" style="background-image:url(${x.img})"></div><div class="fcr"${x.credit.split(";")[0].length>60?' style="font-size:30px"':""}>Photo: ${esc(x.credit.split(";")[0])}</div></div>`}
+/* the finished card faces (rewards.js front, back, thumb): side 1 = front, side 2 = back. Not found = the front, greyed like the books */
+const face=(s,k,f,h=600)=>{const c=SETS[s].items[k].card;return `<img class="cf${has(s,k)?"":" miss"}" src="${M+(f===2?c.back:h>140?c.front:c.thumb)}" alt="">`};
 const GR=[{n:"Books",s:[0],one:"book"},{n:"Cards",s:[1,2,3],one:"card"},{n:"Artefacts",s:[4],one:"artefact"}],gOf=s=>s===0?0:s===4?2:1;
 const sum=(ss,f)=>ss.reduce((a,s)=>a+f(SETS[s]),0),got=ss=>sum(ss,t=>t.got),tot=ss=>sum(ss,t=>t.items.length);
-const show=s=>SETS[s].k==="gq"?1:3;   // small copies show the picture, without the small print
 const cover=(k,h)=>{const x=SETS[0].items[k],m=has(0,k)?"":" "+missing,src=!m||missing==="grey"?x.img:missing==="plain"?"img/blank-book.webp":"";
  return `<span class="cov${m}" style="width:${h*.786}px;height:${h}px;${src?`background-image:url(${src})`:""}"></span>`};
 const small=(s,k,h,names)=>{const x=SETS[s].items[k];
  if(s===0)return cover(k,h);
  if(s===4)return `<span class="obj" style="width:${h*.941}px;height:${h}px;background-image:url(${x.img})"><span style="font-size:${Math.max(14,h*.056)}px">${h>200?esc(x.n):esc(x.topic)}</span></span>`;
- return `<span class="cw" style="--s:${h/1316};border-radius:${h/30}px;box-shadow:0 ${h/20}px ${h/10}px rgba(0,0,0,.5)">${face(s,k,has(s,k)||h<200?show(s):0)}</span>`};
+ return `<span class="cw" style="--s:${h/1316};border-radius:${h/30}px;box-shadow:0 ${h/20}px ${h/10}px rgba(0,0,0,.5)">${face(s,k,1,h)}</span>`};
 const did=t=>t.replace(/^After launch, light/,"After launch, you lit").replace(/^Finish or master core skills \((\d) of 8\)/,"Step $1 of 8 in finishing and mastering the core skills").replace("Your first","On your first").replace(/^Light/,"You lit").replace(/^Build/,"You built").replace(/^Launch/,"You launched").replace(/^Bring/,"You brought");
 const need=x=>`<p class="need"><b>Not found yet</b>${esc(x.need)}</p>`;
 const turn=h=>`<button class="turn${side===2?" s2":""}" data-turn aria-label="Turn the card over" style="--s:${h/1316}"><span class="cw"><span class="f">${face(sec,i,1)}</span><span class="f b">${face(sec,i,2)}</span></span></button>`;
@@ -105,7 +94,7 @@ function draw(){const bgk=v==="main"?"main":v==="g"?(g===1?"cards":"all"):"one";
  st.innerHTML=look?'<div class="bg"></div>'+(v==="main"?main():v==="g"?(g===1?cards():grid(g?4:0)):(look==="1"?V1():V2()))+bar():home();forJohn();
  const p=look?{look,v,...(v==="g"?{g}:v==="i"?{sec,i,side}:{})}:{home:dflt};history.replaceState(null,"","#"+new URLSearchParams(p))}
 if(P.home){dflt=P.home;look=""}
-const pic=s=>s===2||s===3?2:1;
+const pic=()=>1;
 const go=k=>{if(k>=0&&k<SETS[sec].items.length){i=k;draw()}};
 const page=d=>{const f=st.querySelector("iframe");if(f)f.contentWindow.postMessage({turn:d},"*")};
 function back(){if(!look)return;if(v==="i"&&ret){v=ret;ret=""}else{dflt=look;look="";ret=""}draw()}

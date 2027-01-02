@@ -15,6 +15,6 @@
 > - The ribbon shows only on the opening page of the extract. Only one side of a card shows at a time, with no buttons on the card. Artefacts never touch or overlap.
 > - John is colourblind: nothing may rely on colour alone.
 >
-> The covers, page layout of the text and artefacts are real parts of the site, so keep them recognisable. The card faces are stand-ins; you are designing those separately.
+> The covers, page layout of the text, artefacts and card faces are real parts of the site, so keep them recognisable.
 >
 > Before you send it, check: every book, card and artefact is there and counted; no invented words or objects; nothing overlaps or is cut off; found and not found can be told apart in black and white; it still reads on a laptop screen 1180 wide.
