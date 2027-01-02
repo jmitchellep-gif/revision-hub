@@ -289,7 +289,8 @@
   }
 
   /* ---------- drawing ---------- */
-  var CSS = '.fl-ov{position:fixed;inset:0;z-index:950;background:var(--fl-sky-high);color:var(--ink);overflow:hidden}' +
+  var CSS = '.fl-film{position:fixed;inset:0;z-index:960;background:var(--black);opacity:0;transition:opacity .6s ease}.fl-film.on{opacity:1}.fl-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.fl-film .fl-skip{position:absolute;right:20px;top:20px;z-index:3;background:rgba(6,9,24,.85)}@media (max-width:600px){.fl-film .fl-skip{top:auto;bottom:20px;right:12px}}' +
+    '.fl-ov{position:fixed;inset:0;z-index:950;background:var(--fl-sky-high);color:var(--ink);overflow:hidden}' +
     '.fl-ov canvas{position:absolute;inset:0;width:100%;height:100%}' +
     '.fl-skip{position:absolute;right:20px;top:20px;z-index:3;background:rgba(6,9,24,.85)}' +
     '.fl-hud{position:absolute;inset:0;pointer-events:none}' +
@@ -362,12 +363,48 @@
     }
   }
 
+  /* THE LAUNCH FILM (John, 3 Jan: "I do want to have an animation in place as a placeholder"). With full tanks, Launch plays these clips in order
+     (or one joined file), with Skip, muted unless the site's sound is on (lk-sound); then the coded flight carries on from FILM_HANDOFF seconds after
+     liftoff. If the first clip is missing or won't play within 8 s, the whole coded flight runs instead.
+     OFF: LAUNCH_FILMS = []. To switch it on, list the approved files, e.g. ['img/launch/film/grok-launch-8s.mp4'].
+     ?film=a.mp4,b.mp4 tries files in one tab without switching anything on */
+  var LAUNCH_FILMS = [];
+  var FILM_HANDOFF = 10;    /* the clip ends with the rocket just off the mount; the coded flight cuts in at 10 s after liftoff, already a wider shot, so it reads as a new camera rather than the same moment drawn twice (ours) */
+  function filmList() { var m = location.search.match(/[?&]film=([^&]+)/); return m ? decodeURIComponent(m[1]).split(',').filter(Boolean) : LAUNCH_FILMS; }
   function run(opt) {
+    var n = Math.max(1, Math.min(15, opt.stars | 0)), list = filmList();
+    if (n >= 15 && list.length && !opt.from && !opt.noFilm) return film(list, opt);
+    return runCoded(opt);
+  }
+  function film(list, opt) {
+    if (!document.getElementById('fl-css')) { var st = document.createElement('style'); st.id = 'fl-css'; st.textContent = CSS; document.head.appendChild(st); }
+    var ov = document.createElement('div'); ov.className = 'fl-film'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Launch');
+    ov.innerHTML = '<video playsinline preload="auto"></video><button class="quiet fl-skip">Skip</button>'; document.body.appendChild(ov);
+    var v = ov.querySelector('video'), sk = ov.querySelector('.fl-skip'), i = 0, started = false, over = false, sound = false;
+    try { sound = localStorage.getItem('lk-sound') === 'on'; } catch (e) {}
+    v.muted = !sound;
+    var wait = setTimeout(fail, 8000);
+    function stop() { if (over) return false; over = true; clearTimeout(wait); document.removeEventListener('keydown', key, true); v.pause(); return true; }
+    function gone() { ov.classList.remove('on'); setTimeout(function () { ov.remove(); }, 700); }
+    /* nothing played: the whole coded flight instead */
+    function fail() { if (started) { next(); return; } if (!stop()) return; ov.remove(); runCoded(opt); }
+    /* the clips are done: the coded flight picks up from the same moment, under the last frame, which then fades */
+    function handoff(skip) { if (!stop()) return; runCoded(Object.assign({}, opt, { from: FILM_HANDOFF, skip: skip })); setTimeout(gone, 60); }
+    function next() { i++; if (i >= list.length) { handoff(false); return; } load(); }
+    function load() { v.src = list[i]; var pl = v.play(); if (pl && pl.catch) pl.catch(function () { if (!v.muted) { v.muted = true; v.play().catch(fail); } else fail(); }); }
+    v.addEventListener('playing', function () { if (!started) { started = true; clearTimeout(wait); } });
+    v.addEventListener('ended', next); v.addEventListener('error', fail);
+    sk.onclick = function () { if (started) handoff(true); else fail(); };
+    function key(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); sk.click(); } else if (e.key === 'Tab') { e.preventDefault(); e.stopPropagation(); sk.focus(); } }
+    document.addEventListener('keydown', key, true);
+    requestAnimationFrame(function () { ov.classList.add('on'); }); sk.focus(); load();
+  }
+  function runCoded(opt) {
     var n = Math.max(1, Math.min(15, opt.stars | 0)), F = simulate(n), SHORT = SHORT_LAUNCH && n < 15 && !opt.full && !/[?&]launch=full/.test(location.search), TL = F.padFilm ? padTL(F) : SHORT ? quick(F) : timeline(F);
     /* the short launch names only lift-off and where it ends up: the rest would flash past */
     var EVS = SHORT ? F.ev.filter(function (e) { return /^(Liftoff|Orbit|Fell back to Earth|Engines off|Back on the pad)$/.test(e.n); }) : F.ev;
     if (!document.getElementById('fl-css')) { var st = document.createElement('style'); st.id = 'fl-css'; st.textContent = CSS; document.head.appendChild(st); }
-    var C = { sky0: hex(col('--fl-sky-low')), sky1: hex(col('--fl-sky-high')), earth: col('--fl-earth'), earth2: col('--fl-earth2'), air: col('--fl-air'), ship: col('--fl-ship'), boost: col('--fl-boost'), plume: col('--fl-plume'), steel: col('--rk-steel'), steam: col('--fl-steam'), star: col('--sc-star'), tower: col('--fl-tower') };
+    var C = { sky0: hex(col('--fl-sky-low')), sky1: hex(col('--fl-sky-high')), earth: col('--fl-earth'), earth2: col('--fl-earth2'), air: col('--fl-air'), night: col('--fl-earth-night'), ship: col('--fl-ship'), boost: col('--fl-boost'), plume: col('--fl-plume'), steel: col('--rk-steel'), steam: col('--fl-steam'), star: col('--sc-star'), tower: col('--fl-tower') };
     var ov = document.createElement('div'); ov.className = 'fl-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Launch');
     ov.innerHTML = '<canvas></canvas><button class="quiet fl-skip">Skip</button><div class="fl-count" aria-live="polite"></div>' +
       '<div class="fl-hud"><div class="fl-pan fl-clock"><b>T+00:00</b><div class="ev" aria-live="polite"></div></div>' +
@@ -379,7 +416,7 @@
     size(); addEventListener('resize', size);
     var stars = []; (function () { var a = 11; for (var i = 0; i < 160; i++) { a = (a * 16807) % 2147483647; var x = a / 2147483647; a = (a * 16807) % 2147483647; var y = a / 2147483647; a = (a * 16807) % 2147483647; stars.push([x, y, 0.4 + 0.6 * a / 2147483647]); } })();
     /* the countdown (John, 1 Jan 2027), the same at the start of every launch: the engines light on 3 (the booster's ignition starts at T-3 s), then "Liftoff", SpaceX's own word */
-    var PRE = 3, cam = null, p = -PRE, last = performance.now(), raf = 0, done = false, evShown = -1, ended = false, endAt = 0, camFrom = null;
+    var PRE = 3, cam = null, p = opt.from != null ? TL.pAt(opt.from) : -PRE, last = performance.now(), raf = 0, done = false, evShown = -1, ended = false, endAt = 0, camFrom = null;
     var tS = F.B.length ? F.B[0].t : 1e9, tC = F.B.length ? F.tC : -1e9, Bend = F.B.length ? F.B[F.B.length - 1].t : 0;
     var lastBurn = 0; for (var i0 = F.S.length - 1; i0 > 0; i0--) if (F.S[i0].e) { lastBurn = F.S[i0].t; break; }
     skip.focus();
@@ -451,6 +488,10 @@
     function drawEarth() {
       var R = RE / cam.sc, ex = X(0), ey = Y(-RE);
       ctx.fillStyle = C.earth;
+      /* seen whole, the Earth is lit from one side (the ocean blue brighter towards the light, dark on the far side) with the air glowing round its edge (3 Jan) */
+      var whole = R < 4e4;
+      if (whole && PAD_LOOK) { var lg = ctx.createRadialGradient(ex - 0.45 * R, ey - 0.5 * R, 0.05 * R, ex, ey, 1.02 * R); lg.addColorStop(0, C.earth2); lg.addColorStop(0.55, C.earth); lg.addColorStop(1, C.night); ctx.fillStyle = lg;
+        ctx.save(); var ag = ctx.createRadialGradient(ex, ey, R * 0.98, ex, ey, R * 1.16); ag.addColorStop(0, C.air); ag.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalAlpha = 0.45; ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(ex, ey, R * 1.16, 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }
       var phc = Math.atan2(cam.cx, cam.cy + RE), dl = Math.min(Math.PI, 1.6 * Math.hypot(W, H) * cam.sc / RE + 0.001);
       ctx.beginPath();
       if (dl >= Math.PI || R < 4e4) { ctx.arc(ex, ey, R, 0, 2 * Math.PI); }
@@ -485,6 +526,11 @@
       ctx.fillRect(X(-8), Y(20), Math.max(2, 16 / cam.sc), Math.max(1.5, 3 / cam.sc));
       ctx.lineWidth = Math.max(1, 2 / cam.sc); ctx.beginPath(); [-7, 7].forEach(function (x) { ctx.moveTo(X(x), Y(20)); ctx.lineTo(X(x * 1.3), Y(0)); }); ctx.stroke();
       ctx.restore();
+    }
+    /* the catching arms alone, in front of the tower picture (the same movement as in tower()) */
+    function catchArms(t) {
+      var x0 = X(7), c = F.B.length ? sm((t - (tC - 2.5)) / 3) : 0, pad = 1 - sm((t - 1) / 3), reach = 2.6 - 9.6 * Math.max(c, pad), ah = 160 - 62 * sm((t - 20) / 60);
+      ctx.save(); ctx.fillStyle = C.tower; ctx.fillRect(X(reach), Y(ah), x0 - X(reach), Math.max(1.5, 3.5 / cam.sc)); ctx.restore();
     }
     /* steam from the water deluge: a cloud that billows out along the ground at lift-off and thins away */
     function steam(t) {
@@ -536,9 +582,11 @@
     function sprite(pt, q, kind) {
       var L = kind === 'stack' ? 150 : kind === 'ship' ? 70 : 80, min = kind === 'stack' ? (PH ? 32 : 44) : (PH ? 18 : 24), len = Math.max(L / cam.sc, min), wd = Math.max(9 / cam.sc, len * (kind === 'stack' ? 0.06 : 0.1));
       ctx.save(); ctx.translate(X(pt[0]), Y(pt[1])); ctx.rotate(q.a);
-      if (kind === 'stack') { var lb = len * 80 / 150; if (q.e) plume(lb, len, wd, q.h + 20, 1, true); boosterShape(lb, wd); shipShape(len - lb, wd); }
-      else if (kind === 'booster') { if (q.e) plume(len, len, wd, q.h - 80, 1, q.e >= 13); boosterShape(len, wd); }
-      else { if (q.e) plume(0, len, wd, q.h, 1, q.e >= 9); shipShape(len, wd); }
+      /* the ground view's pictures of the booster and ship when they have loaded (PAD_LOOK), the plain shapes until then */
+      var I = PF && PF.img, art = PAD_LOOK && I && I.booster && I.booster.complete && I.booster.naturalWidth && I.ship.complete && I.ship.naturalWidth, u;
+      if (kind === 'stack') { var lb = len * 80 / 150; if (q.e) plume(lb, len, wd, q.h + 20, 1, true); if (art) { u = len / 150; ctx.drawImage(I.booster, -10 * u, -0.5 * u, 20 * u, 81.5 * u); ctx.drawImage(I.ship, -10 * u, -71 * u, 20 * u, 72 * u); } else { boosterShape(lb, wd); shipShape(len - lb, wd); } }
+      else if (kind === 'booster') { if (q.e) plume(len, len, wd, q.h - 80, 1, q.e >= 13); if (art) { u = len / 80; ctx.drawImage(I.booster, -10 * u, -0.5 * u, 20 * u, 81.5 * u); } else boosterShape(len, wd); }
+      else { if (q.e) plume(0, len, wd, q.h, 1, q.e >= 9); if (art) { u = len / 70; ctx.drawImage(I.ship, -10 * u, -71 * u, 20 * u, 72 * u); } else shipShape(len, wd); }
       ctx.restore();
       return len;
     }
@@ -558,13 +606,17 @@
       if (xl + tw > W - 8) { x -= xl + tw - (W - 8); } if (xl < 8) { x += 8 - xl; } if (Math.abs(nx) <= 0.35) y += ny > 0 ? 6 : -6; ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 4; ctx.fillText(txt, x, y); ctx.restore();
     }
     /* ---------- drawing the pad films: dusk over the pad, the tower, the water-deluge steam, the engines' light, and the rocket ---------- */
-    var PF = F.padFilm ? (function () {
+    /* PAD_LOOK (3 Jan): the longer flights open on the same dusk pad as the pad films and Home (the reviewer: flat shapes "unlike the scene it starts from"),
+       and the rocket is drawn from the ground view's pictures all the way. false = the flat look before */
+    function PW(q) { return q.pw != null ? q.pw : q.e ? 1 : 0; }
+    var PAD_LOOK = !/[?&]flat=1/.test(location.search);
+    var PF = (F.padFilm || PAD_LOOK) ? (function () {
       var K = { top: hex(col('--pf-sky-top')), mid: hex(col('--pf-sky-mid')), dusk: hex(col('--pf-dusk')), hill: col('--pf-hill'), land: col('--pf-land'), land2: col('--pf-land2'), sea: col('--pf-sea'), sea2: col('--pf-sea2'), lamp: col('--pf-lamp'),
         lo: col('--pf-steel-lo'), hi: col('--pf-steel-hi'), tile: col('--pf-tile'), core: col('--pf-plume-core'), glow: hex(col('--pf-plume-glow')), spray: hex(col('--pf-spray')) };
       /* steam puffs, let off while the engines fire near the ground: each drifts out from the pad, slows, rises and thins */
       var puffs = [], rs = 7;
       function rnd() { rs = (rs * 16807) % 2147483647; return rs / 2147483647; }
-      for (var te = -3; te < F.tEnd; te += 0.06) { var q = at(F.S, te), ex = q.y + 11, st = q.pw * Math.max(0, 1 - ex / 90); if (st < 0.12) continue;
+      for (var te = -3; te < Math.min(F.tEnd, 40); te += 0.06) { var q = at(F.S, te), ex = q.y + 11, st = PW(q) * Math.max(0, 1 - ex / 90); if (st < 0.12) continue;
         for (var sd = -1; sd <= 1; sd += 2) for (var m = 0; m < 2; m++) puffs.push({ t: te, d: sd, v: 8 + rnd() * 40, st: st * (0.6 + 0.4 * rnd()), j: rnd(), y0: rnd() * 6, x0: q.x }); }
       /* 3 stars: the spray thrown up where it hits the sea */
       var drops = []; for (var dd = 0; dd < 120; dd++) drops.push({ v: 25 + rnd() * 50, th: (rnd() - 0.5) * (dd < 50 ? 0.35 : 1.1), r: 3 + rnd() * 6, j: rnd() });
@@ -626,7 +678,7 @@
       if (ok(I.mount)) ctx.drawImage(I.mount, X(-17), Y(13), 41 * k, 13 * k);
       /* the engines' light on everything near them */
       /* the engines' light: on the pad, the mount, the tower and the steam near them, fading with height and dying with the engines */
-      var ex = q.x, ey = q.y + 11, pw = q.pw || 0, near = Math.max(0, 1 - ey / 120), gr = 70 * k * (0.5 + 0.5 * pw);
+      var ex = q.x, ey = q.y + 11, pw = PW(q), near = Math.max(0, 1 - ey / 120), gr = 70 * k * (0.5 + 0.5 * pw);
       if (pw > 0.02 && near > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; var gx = X(ex), gy = Y(Math.min(ey, 8)), rg = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
         rg.addColorStop(0, 'rgba(' + K.glow.join(',') + ',' + (0.5 * pw * near).toFixed(3) + ')'); rg.addColorStop(1, 'rgba(' + K.glow.join(',') + ',0)'); ctx.fillStyle = rg; ctx.fillRect(gx - gr, gy - gr, gr * 2, gr * 2); ctx.restore(); }
       /* the rocket, unless it has gone into the sea */
@@ -650,7 +702,7 @@
     }
     /* the stack side on: a steel booster (grid fins at the top, the dark hot-staging ring) under the ship, whose heat shield darkens one side */
     function padRocket(q, t) {
-      var K = PF.K, k = 1 / cam.sc, BL = 80, SL = 70, WD = 9, pw = q.pw || 0, cm = 60, I = PF.img, art = I.booster && I.booster.complete && I.booster.naturalWidth && I.ship.complete && I.ship.naturalWidth;
+      var K = PF.K, k = 1 / cam.sc, BL = 80, SL = 70, WD = 9, pw = PW(q), cm = 60, I = PF.img, art = I.booster && I.booster.complete && I.booster.naturalWidth && I.ship.complete && I.ship.naturalWidth;
       /* turned about its middle (60 m up); the engines' exit is 11 m above the pad floor while it stands on the mount */
       ctx.save(); ctx.translate(X(q.x), Y(q.y + cm)); ctx.rotate(q.a); ctx.scale(k, k); ctx.translate(0, cm - 11);
       /* the plume: a white-hot core and a golden flame, shorter when throttled back, splashing sideways when it meets the ground */
@@ -695,6 +747,7 @@
       ctx.restore();
       var rr = (20 + 60 * a) * k; ctx.save(); ctx.strokeStyle = 'rgba(' + rgb + ',' + (0.6 * Math.max(0, 1 - a / 3.5)).toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.rect(X(SHORE), 0, W, H); ctx.clip(); ctx.beginPath(); ctx.ellipse(x, y + 1, rr + 4, Math.max(1.5, rr * 0.08), 0, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
     }
+    var pcv = null, pcx = null;
     function frame(now) {
       var dt = Math.min(0.1, (now - last) / 1000); last = now; if (!ended) p = Math.min(TL.total, p + dt);
       var t = p < 0 ? (F.padFilm ? p : 0) : TL.simAt(p); countSet();
@@ -708,6 +761,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var s = at(F.S, t); if (p < 0) s = Object.assign({}, s, { e: 33 }); var ds = D(s), skyF = Math.min(1, Math.max(0, s.h / 60e3));
       ctx.fillStyle = mix(C.sky0, C.sky1, skyF); ctx.fillRect(0, 0, W, H);
+      var padA = PF && !F.padFilm ? 1 - sm((cam.sc - 1.4) / 2.2) : 0;
       ctx.fillStyle = C.star; stars.forEach(function (z) { ctx.globalAlpha = z[2] * (0.15 + 0.85 * skyF); ctx.fillRect(z[0] * W, z[1] * H, 1.4, 1.4); }); ctx.globalAlpha = 1;
       drawEarth(); if (cam.sc < 12) tower(t); steam(t + (p < 0 ? p + PRE : PRE));
       var sepd = F.B.length && t >= tS;
@@ -721,6 +775,13 @@
         var bq = at(F.B, t), lb = t >= Bend && cam.sc > 8 ? 0 : sprite([bq.x, bq.y], bq, 'booster'); if (t < tC + 14) label([bq.x, bq.y, bq.a], t >= Bend ? 'Booster, caught' : 'Booster', lb, C.boost, true, t > tC - 60);
         var lsh = sprite(ds, s, 'ship'); glow(ds, t, lsh); label([ds[0], ds[1], s.a], 'Ship', lsh, C.ship);
       } else sprite(ds, s, 'stack');
+      /* the pad scene over the plain one while the camera is close on the pad (drawn apart, then laid over, so it can fade) */
+      if (padA > 0.004) { if (!pcv) { pcv = document.createElement('canvas'); pcx = pcv.getContext('2d'); } if (pcv.width !== cv.width || pcv.height !== cv.height) { pcv.width = cv.width; pcv.height = cv.height; }
+        var keep = ctx; ctx = pcx; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); padFrame(now, p < 0 ? 0 : t);
+        /* the booster coming home to the tower, and the arms that catch it */
+        if (sepd) { catchArms(t); var bq2 = at(F.B, t), lb2 = sprite([bq2.x, bq2.y], bq2, 'booster'); if (t < tC + 14) label([bq2.x, bq2.y, bq2.a], t >= Bend ? 'Booster, caught' : 'Booster', lb2, C.boost, true, t > tC - 60); }
+        ctx = keep;
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = padA; ctx.drawImage(pcv, 0, 0); ctx.restore(); }
       hudSet(t, s, sepd ? at(F.B, t) : null);
       if (p >= TL.total && !ended) end();
       if (!done) raf = requestAnimationFrame(frame);
@@ -776,6 +837,7 @@
     }
     document.addEventListener('keydown', key, true);
     ov.addEventListener('click', function (e) { if (e.target.closest('.fl-skip')) { ended = false; p = TL.total; end(); } else if (e.target.closest('.fl-end .done')) close(); });
+    if (opt.skip) { ended = false; p = TL.total; end(); }
     raf = requestAnimationFrame(frame);
     /* for checks: jump to a moment, in seconds of the playback */
     return { flight: F, close: close, total: TL.total, shots: TL.shots, camAt: function (q) { return camAt(q); }, seek: function (q) { p = Math.max(0, Math.min(TL.total, q)); } };

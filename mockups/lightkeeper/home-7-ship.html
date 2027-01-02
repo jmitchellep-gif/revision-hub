@@ -296,6 +296,7 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 .nd3 .bd3{filter:none!important}.cer4 #top,.cer4 #panels,.cer4 #pfloor,.cer4 #dk3{opacity:calc(1 - .3*var(--du,0))}.cer4 .n3{opacity:calc(1 - .25*var(--du,0))}
 .cer4 #sceneB>.st3>:not(.room3):not(.bd3):not(.fl3b):not(.fl3):not(#bdwin):not(canvas){filter:brightness(calc(1 - .33*var(--do,0)))}.cer4 #sceneB .fl3b{opacity:1}.cer4 .fl3{opacity:var(--gf,1)!important;transition:none!important}.cer4 .shade3{display:none}.cer4 .dp3{filter:brightness(calc(1 - .33*var(--do,0)))}
 .cer4 #dk3,.cer4 .hot,.cer4 .p3,.cer4 .bk4,.cer4 #panels,.cer4 #top{pointer-events:none}.cer4 #dk3{outline:0}
+.arrive3 body::after{content:"";position:fixed;inset:0;z-index:999;background:var(--dk-shade);pointer-events:none;animation:arrive3 2.6s ease-in .3s both}@keyframes arrive3{from{opacity:1}to{opacity:0}}
 .cer3:not(.fade3) .fl3b{opacity:0}.cer3.grey3 #sky7,.grey3e #sky7{filter:grayscale(1) brightness(.45)}.cer3.grey3 .fl3b{opacity:1}.cer3.grey3 .fl3{opacity:1!important}.cer3.grey3.fade3 .fl3{opacity:0!important;transition:opacity 2.4s ease!important}
 .cer3.grey3 #sky7p,.grey3e #sky7p{-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 var(--r),transparent calc(var(--r) + 14%));mask-image:radial-gradient(circle at 50% 50%,#000 var(--r),transparent calc(var(--r) + 14%))}.cer3 .fl3b{transition:opacity 2s ease}#sky7p{position:absolute;border:0;pointer-events:none;background:#000}
 .fl3b{position:absolute;pointer-events:none;-webkit-backdrop-filter:saturate(var(--sat));backdrop-filter:saturate(var(--sat));-webkit-mask-image:linear-gradient(transparent,#000 60px);mask-image:linear-gradient(transparent,#000 60px)}
@@ -328,6 +329,8 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 <script>
 /* THE BLAST DOORS (John, 2 Jan: "new doors are good"): the doors from the try-out page (img/room3d/doors-tryout/, doors-scene.js) for the first
    opening, everyday opening and closing. To bring the old doors back: NEW_DOORS=false here, or ?olddoors=1 in one tab */
+/* ARRIVING FROM THE LAUNCH (3 Jan): the room fades up out of the dark once, after the launch's quote card (rocket.html sets lk-arrive) */
+try{if(sessionStorage.getItem("lk-arrive")){sessionStorage.removeItem("lk-arrive");if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("arrive3")}}catch(x){}
 const NEW_DOORS=true,NEWDOORS=NEW_DOORS&&!/[?&]olddoors=1/.test(location.search),ND_DIR="img/room3d/doors-tryout/";if(NEWDOORS)document.documentElement.classList.add("nd3");
 
 {

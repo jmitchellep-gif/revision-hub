@@ -406,14 +406,20 @@ const SEQ=[["l2-ready","Fuelled and ready"],["l3-liftoff","Lift-off"],["l4-stagi
 let TM=[];
 /* the flight (flight.js): any amount of fuel. Short of escape it ends on its own card and comes back here with the fuel put back;
    an escape goes on to the Pale Blue Dot and on board */
+/* with full tanks, flight.js plays the launch film first when it is switched on (LAUNCH_FILMS there) */
 function launch(){if(!window.LK_FLIGHT){lookBack();return}LK_FLIGHT.run({stars:Math.min(NEED,D.lit),onDone:k=>{if(k!=="escape"){draw();$("#launch").focus();return}
  const q=$("#seq");q.querySelectorAll("img").forEach(i=>i.remove());/* no still here: the old one was a placeholder drawing; the Pale Blue Dot follows on the dark */q.classList.add("open");$("#fin").classList.remove("on");lookBack()}})}
 /* the launch ends on its quote card, Sagan's Pale Blue Dot, which plays his reading over the photo (John, 25 Dec); then on board.
    Skip leaves the pictures but still gives the card. ?watch=1 (from the Collection) plays it again and goes back there, changing nothing */
 const WATCH=/[?&]watch=1/.test(location.search);
-function lookBack(){TM.forEach(clearTimeout);TM=[];$("#skip").style.display="none";$("#cap").style.display="none";
+function lookBack(){TM.forEach(clearTimeout);TM=[];
+ /* the launch counts from here, however the student leaves (reviewer, 3 Jan: a refresh before Done lost it) */
+ if(!WATCH&&LKS&&!LKS.launched)LKS.setLaunched();$("#skip").style.display="none";$("#cap").style.display="none";
  if(window.LK_MOMENTS){LK_MOMENTS.see("launch");LK_MOMENTS.card("launch",{onDone:finish})}else if(window.LK_PBD)LK_PBD.show({onDone:finish});else finish()}
-function finish(){TM.forEach(clearTimeout);TM=[];const q=$("#seq"),imgs=[...q.querySelectorAll("img")];imgs.forEach((im,j)=>im.classList.toggle("on",j===0));$("#cap").style.display="none";$("#skip").style.display="none";$("#fin").classList.add("on");$("#finDone").focus()}
+/* after the quote card, straight on board: the ship's room fades up out of the dark (home-7-ship.html, lk-arrive), instead of a box on a black screen.
+   A page with no student still gets the box */
+function finish(){if(WATCH){NAV("home-7.html#collection");return}if(LKS){try{sessionStorage.setItem("lk-arrive","1")}catch(x){}NAV("home-7.html");return}
+ TM.forEach(clearTimeout);TM=[];const q=$("#seq"),imgs=[...q.querySelectorAll("img")];imgs.forEach((im,j)=>im.classList.toggle("on",j===0));$("#cap").style.display="none";$("#skip").style.display="none";$("#fin").classList.add("on");$("#finDone").focus()}
 
 document.addEventListener("click",e=>{const lv=e.target.closest("[data-rv]");if(lv){const v=lv.dataset.rv,l=v==="list";document.body.classList.toggle("rlist",l);if(v==="ship"||v==="booster")RocketBig.phone=v;rvSync();if(!l)bigDraw();return}
  const rv=e.target.closest("[data-rbv]");if(rv){RocketBig.setView($("#box"),rv.dataset.rbv,bigDraw);return}
@@ -433,7 +439,7 @@ document.addEventListener("mouseout",e=>{const t=e.target.closest("[data-t]");if
 document.addEventListener("focusin",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,true)});
 document.addEventListener("focusout",e=>{const t=e.target.closest("[data-t]");if(t)hi(t.dataset.t,false)});
 document.addEventListener("keydown",e=>{const sq=$("#seq").classList.contains("open"),fin=$("#fin").classList.contains("on");
- if(e.key==="Escape"){if($("#modal").classList.contains("open"))closeModal();else if(HOME&&document.body.classList.contains("open")&&!sq)panels(false);else if(sq&&fin)$("#finDone").click();else if(sq&&$("#skip").style.display!=="none")lookBack()}
+ if(e.key==="Escape"){if($("#modal").classList.contains("open"))closeModal();else if(HOME&&document.body.classList.contains("open")&&!sq)panels(false);else if(sq&&fin)$("#finDone").click();else if(sq&&$("#skip").style.display!=="none")$("#skip").click()}
  /* the launch fills the screen: keep the keyboard inside it */
  else if(e.key==="Tab"&&sq&&!document.querySelector(".pbd-ov,.qk-ov")){e.preventDefault();(fin?$("#finDone"):$("#skip")).focus()}
  /* the pop-up keeps the keyboard inside it */

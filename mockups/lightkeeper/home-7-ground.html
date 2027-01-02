@@ -304,7 +304,9 @@ function unask(){document.getElementById("lgo").hidden=true;const b=document.que
    an escape goes on to the Pale Blue Dot, then on board. The lift-off film will start here, from this very scene */
 let FL=null;const flight=()=>FL||(FL=new Promise((ok,no)=>{if(window.LK_FLIGHT){ok();return}const e=document.createElement("script");e.src="flight.js";e.onload=ok;e.onerror=()=>{FL=null;e.remove();no()};document.head.append(e)}));
 function lift(){document.getElementById("lgo").hidden=true;openRocket(false);flight().then(()=>LK_FLIGHT.run({stars:RK().lit,onDone:k=>{if(k!=="escape"){const b=document.querySelector(".gobtn");if(b)b.focus();return}
-  {const g=document.getElementById("lgo");g.className="dark";g.innerHTML="";g.hidden=false}const end=()=>ask("You're on board",`<p>The ship is clear of Earth. The blast shutters are still closed.</p>`,`<button class="btn main" data-lgo="aboard">Done</button>`,true);
+  /* the launch counts from here, however the student leaves (reviewer, 3 Jan: a refresh at the last box lost it); after the quote card, straight on board,
+     where the ship's room fades up out of the dark (home-7-ship.html, lk-arrive) instead of a box on a black screen */
+  LS.setLaunched();{const g=document.getElementById("lgo");g.className="dark";g.innerHTML="";g.hidden=false}const end=()=>{try{sessionStorage.setItem("lk-arrive","1")}catch(x){}location.href="home-7.html"};
   if(window.LK_MOMENTS){LK_MOMENTS.see("launch");LK_MOMENTS.card("launch",{onDone:end})}else end()}}),()=>{location.href="rocket.html"})}
 function goTask(id){const k=PARTS.find(k=>k.id===id);if(!k)return;openRocket(false);if(k.key==="profile"){LKP.open();return}location.href=DASH+k.go}
 function render(){/* a new quote card waits wrapped on the Collection button until clicked (John, 1 Jan; wrapped.js, off until its picture is in) */setTimeout(()=>window.LK_WRAPPED&&LK_WRAPPED.show(document.querySelector('#top [data-door="shelf"]')),0);
