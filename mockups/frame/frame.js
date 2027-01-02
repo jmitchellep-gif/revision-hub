@@ -6,20 +6,21 @@
   var R = document.documentElement, $ = function (s) { return document.querySelector(s); }, dash = $('#dash'), work = $('#work'), rail = $('#rail');
   var GOD = false;      // God mode is put away for now (John, 2 Jan 2027). true brings it back here; its card is in index.html, and its link in the Demo tab in lightkeeper/student.js
   /* the made-up students, in the order of how far each has got: what the menu says beside each, and the same with the story off */
-  var CAST = [['sam', 'Sam', 'On the ground, first visit', 'First visit'], ['ella', 'Ella', 'On the ground, just started', 'Just started'], ['chloe', 'Chloe', 'On the ground, nearly ready', 'Five topics started'], ['leo', 'Leo', 'On the ship, just launched', 'Four topics started'], ['maya', 'Maya', 'On the ship, nearly finished', 'Nearly finished']];
+  var CAST = [['sam', 'First visit', 'Sam, nothing done yet', 'Sam, nothing done yet'], ['ella', 'Ella', 'On the ground, just started', 'Just started'], ['chloe', 'Chloe', 'On the ground, nearly ready', 'Five topics started'], ['leo', 'Leo', 'On the ship, just launched', 'Four topics started'], ['maya', 'Maya', 'On the ship, nearly finished', 'Nearly finished']];
   if (!window.COSMOS_HUB) arrive();
   var ROOT = new URL('../', location.href).href, DASH = ROOT + 'student/dashboard.html', QUICK = window.COSMOS_QUICK, OPEN = QUICK ? ROOT + QUICK.page : DASH, q = new URLSearchParams(location.search).get('as') || (/[?&](?:as|who)=(sam|chloe|leo|maya|ella|god)\b/.exec(location.hash) || [])[1];
   var HUB = window.COSMOS_HUB, ASK = location.search.replace(/^\?/, '').split('&').filter(function (x) { return x && !/^(built|as=|story=)/.test(x); }).concat(q ? 'as=' + q : []).join('&');      // what the dashboard is asked for, such as ?as=leo&route=4SD0
   /** Before any page opens: a student just chosen in the menu starts clean. It waits until here because the pages being left save as they close. */
   function arrive() {
     try {
-      var id = sessionStorage.getItem('cosmos-fresh'), L = localStorage, others = function (k) { var l = JSON.parse(L.getItem(k) || '[]'); return Array.isArray(l) ? JSON.stringify(l.filter(function (r) { return r.who !== id; })) : '[]'; };
+      var id = sessionStorage.getItem('cosmos-fresh'), his = new RegExp('^cs-(\\w+-)?' + id + '(-|$)'), L = localStorage, others = function (k) { var l = JSON.parse(L.getItem(k) || '[]'); return Array.isArray(l) ? JSON.stringify(l.filter(function (r) { return r.who !== id; })) : '[]'; };
       if (id) {
         var keep = { 'lk-papers': others('lk-papers'), 'lk-added': others('lk-added') };      // another student's papers and results stay theirs
-        [L, sessionStorage].forEach(function (S) { Object.keys(S).forEach(function (k) { if (/^lk-/.test(k) || k === 'cosmos-home' || k === 'cosmos-fresh' || k === 'cs-last-' + id || k === 'cs-' + id || k.indexOf('cs-run-' + id) === 0) S.removeItem(k); }); });      // lk-ship-home too: it says which Home this tab was last on
+        [L, sessionStorage].forEach(function (S) { Object.keys(S).forEach(function (k) { if (/^(lk-|physlabs\.|cosmos-(home|fresh)$|cs-(exam|learned|skills)-who$)/.test(k) || his.test(k)) S.removeItem(k); }); });      // physlabs: a simulation's own place in its questions. his: the work, quiz, flashcards and so on under this student's name. lk-ship-home too: it says which Home this tab was last on
         Object.keys(keep).forEach(function (k) { if (keep[k] !== '[]') L.setItem(k, keep[k]); });
         if (id === 'ella') L.setItem('lk-route', '4SD0');      // she takes Double Award, as in lightkeeper/student.js
       }
+      if (!/[?&](as|who)=/.test(location.search + location.hash) && !L.getItem('cs-who')) L.setItem('cs-who', '"sam"');      // opened for the first time in this browser with no student named: nothing done yet
       if (!GOD && (/[?&]as=god\b/.test(location.search + location.hash) || !/[?&]as=/.test(location.search) && L.getItem('cs-who') === '"god"')) { L.setItem('cs-who', '"leo"'); history.replaceState(null, '', location.pathname + '?as=leo'); }      // an old link to God mode
     } catch (e) {}
   }
@@ -203,7 +204,7 @@
   });
   /** Another made-up student, started clean at their own Home (John, 2 Jan 2027: this is how the demo moves from scene to scene). The one already here just goes Home, with their work kept. */
   function change(id) {
-    if (id === win(dash).Stu.id) return go('home');
+    if (id === win(dash).Stu.id && id !== 'sam') return go('home');      // a first visit is new every time (John, 2 Jan)
     try { sessionStorage.setItem('cosmos-fresh', id); } catch (e) {}
     location.href = location.pathname + '?as=' + id + '&story=' + (story() ? 'on' : 'off') + (/[?&]built/.test(location.search) ? '&built' : '');
   }

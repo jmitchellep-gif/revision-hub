@@ -32,7 +32,7 @@ Open: `mockups/frame/?as=leo` (or `sam`, `chloe`, `maya`, `ella`).
 
 ## Change student (demo only; John, 2 Jan 2027)
 
-The student's name (More on a phone) opens the menu with the five made-up students at the top, and what each one's Home shows. `CAST` in `frame.js` has the words. A different student starts clean: `change()` marks the tab, and `arrive()` clears that student's work, every `lk-*` setting and the tab's `lk-ship-home` before any page opens. The student already open just goes Home, with their work kept.
+The student's name (More on a phone) opens the menu with the five made-up students at the top, and what each one's Home shows. `CAST` in `frame.js` has the words. A different student starts clean: `change()` marks the tab, and `arrive()` clears that student's work, every `lk-*` setting and the tab's `lk-ship-home` before any page opens. The student already open just goes Home, with their work kept, except First visit (Sam), which is new every time. With no student in the address, the website opens on the last one used in that browser, or on Sam if there is none.
 
 ## God mode (John, 28 Dec 2026)
 
