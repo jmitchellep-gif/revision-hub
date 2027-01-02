@@ -1,0 +1,38 @@
+/* PREVIEW: the pages under the strip (exam questions, lessons and quizzes) in "Night sky with coloured panels", John's pick, 2 Jan 2027. Only with ?steps=on: frame.js puts fr-steps on the page inside.
+   The sky is the frame's own, showing through. Cream = what to do; pale blue = what to look at; white = Pearson's own pictures and the answer boxes. Simulations keep their own look. */
+html.fr-steps:is(.fr-topic,.fr-skills),html.fr-steps:is(.fr-topic,.fr-skills) body,html.fr-steps:has(body.p-run,body.p-result),html.fr-steps body:is(.p-run,.p-result){background:none!important}
+/* lessons and quizzes */
+html.fr-steps :is(.p-run,.p-result) :is(.panel,.lrn#lrn){--lt-line:var(--dash-pick-line);--lt-edge:var(--dash-route);--lt-mist:var(--dash-pick);background:var(--dash-plan);border:0;border-radius:14px;box-shadow:none;color:var(--dash-plan-ink)}
+html.fr-steps .p-run .card .prog{background:var(--dash-seg)}
+html.fr-steps .p-run .kick{color:var(--dash-plan-soft)}
+html.fr-steps .p-run .card .ph .stp{background:none}
+html.fr-steps .p-run .card .say.on{background:var(--dash-pick)}
+html.fr-steps .p-run :is(.ans,.ln):not(.on,.right,.wrong,.truth,.slot1){background-color:var(--lt-card)}
+html.fr-steps .p-run .gold:disabled{background:var(--dash-seg);color:var(--dash-plan-note)}
+html.fr-steps .p-run :is(.gfx,.cols.idea:has(.sheet)>div+div,.cols.idea:not(:has(.pair,.sheet))>div:first-child){background:var(--dash-know);border-radius:12px;padding:14px}
+html.fr-steps .p-run .cols.idea:has(.sheet)>div+div{border:0;padding:18px 24px!important}
+html.fr-steps .p-run .card .ft{background:var(--dash-plan)}
+/* the end of a lesson or a quiz: no picture band behind its name */
+html.fr-steps .p-result .top{background:none;color:var(--dash-now-ink)}html.fr-steps .p-result .top .sky{display:none}html.fr-steps .p-result .top *{color:inherit}
+/* exam questions */
+html.fr-steps:is(.fr-topic,.fr-skills) :is(.headrow,.parthead) :is(h1,.title,.pts,.nnote,.sub,p):not(.box *){color:var(--dash-now-ink)}
+html.fr-steps:is(.fr-topic,.fr-skills) header.top{background:none;border-color:transparent}
+html.fr-steps.fr-topic .qsplit .box{border:0;border-radius:14px;box-shadow:none}
+html.fr-steps.fr-topic .qside{--edge:var(--dash-know-line);--panel:var(--dash-know);--panel-solid:var(--dash-know);background:var(--dash-know)}
+html.fr-steps.fr-topic .qside .qfig{background:var(--lt-card);border-radius:10px;padding:8px}
+html.fr-steps.fr-topic .aside{--edge:var(--dash-pick-line);--panel:var(--dash-plan);--panel-solid:var(--dash-plan)}
+html.fr-steps.fr-topic .aside .box{background:var(--dash-plan);color:var(--dash-plan-ink)}
+html.fr-steps.fr-topic .aside :is(textarea,input:not([type=checkbox])),html.fr-steps.fr-topic .aside .opt:not([aria-pressed=true],.ok,.no,.right,.wrong,.key){background-color:var(--lt-card)}
+html.fr-steps.fr-topic .aside .btn.main:disabled{background:var(--dash-seg);color:var(--dash-plan-note);opacity:1}
+html.fr-steps.fr-topic .aside>.prog,html.fr-steps.fr-topic .aside>p{color:var(--dash-now-ink)}
+@media(min-width:761px){html.fr-steps.fr-topic .wrap{padding-top:14px}}
+/* core skills */
+html.fr-steps.fr-skills{color-scheme:light}
+html.fr-steps.fr-skills.stp-acts :is(header.top,.headrow .seg){display:none}
+html.fr-steps.fr-skills .wrap{padding-top:14px}
+html.fr-steps.fr-skills #nav{background:var(--dash-stats);border:0;border-radius:14px;box-shadow:none}
+html.fr-steps.fr-skills #main>.box{--edge:var(--dash-pick-line);background:var(--dash-plan);border:0;border-radius:14px;box-shadow:none;color:var(--dash-plan-ink)}
+/* headings that stand on the sky itself: a topic review's sections, the long answers */
+html.fr-steps:is(.fr-topic,.fr-skills) :is(h1,h2.sec):not(.box *,.card *,section *,dialog *){color:var(--dash-now-ink)}
+html.fr-steps.fr-skills .btn.stop{background:var(--lt-card);color:var(--dash-ink)}
+html.fr-steps.fr-topic span.due{color:var(--dash-review)}

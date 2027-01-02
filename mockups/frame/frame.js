@@ -127,7 +127,7 @@
   function dress(f, w, d) {
     if (f === work) fit();
     if (f === work && w.location.href.indexOf(DASH) === 0) { var home = placeOf(w.location.href); w.location.replace('about:blank'); history.replaceState(null, '', '#' + home); return show(home); }      // a page in here sent itself to the dashboard, which is already open
-    d.fr = true; var s = d.createElement('style'); s.textContent = css; d.head.appendChild(s); d.documentElement.classList.add('in-frame', 'fr-' + (f === dash ? 'dash' : (/\/(topic|skills|sims|questions)\//.exec(w.location.pathname) || [0, 'story'])[1]));
+    d.fr = true; var s = d.createElement('style'); s.textContent = css; d.head.appendChild(s); if (window.Steps) { var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = ROOT + 'frame/steps-in.css'; d.head.appendChild(l); d.documentElement.classList.add('fr-steps'); } d.documentElement.classList.add('in-frame', 'fr-' + (f === dash ? 'dash' : (/\/(topic|skills|sims|questions)\//.exec(w.location.pathname) || [0, 'story'])[1]));
     function ready() {
       story(); if (f === work && !dash.getAttribute('src')) { hunt(dash); dash.src = first('home'); } if (f === work && at[0] === '~') { follow(placeOf(w.location.href) || at); front(work); } if (f === dash) { mapKeys(d); if (shown !== dash) paint(); godMode(); } mark(f); dim(f);
       if (d.body) { var o = new w.MutationObserver(function () { if (due) return; due = setTimeout(function () { due = 0; dim(f); }, 30); }), due = 0; o.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open', 'hidden'] }); eyes.set(d, o); }

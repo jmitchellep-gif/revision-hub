@@ -50,13 +50,19 @@
       ends(h, back, quiet);
     }
     bar.hidden = !h; document.documentElement.classList.toggle('stp-on', !!h); paint.h = h;
-    if (html === was) return; was = html; var l = bar.querySelector('ol'), x = l && l.scrollLeft; bar.innerHTML = html; bar.setAttribute('aria-label', back ? back.name : '');
+    if (html === was) return; was = html; var l = bar.querySelector('ol'), x = l && l.scrollLeft; bar.innerHTML = html; whole(); bar.setAttribute('aria-label', back ? back.name : '');
     var c = bar.querySelector('ol [aria-current]'); if (c) { l = bar.querySelector('ol'); if (x != null) l.scrollLeft = x; if (c.offsetLeft < l.scrollLeft + 60 || c.offsetLeft > l.scrollLeft + l.clientWidth - 110) l.scrollLeft = c.offsetLeft - l.clientWidth / 2; }
+  }
+  /** Whole numbers only: the row is never wide enough for part of one. */
+  function whole() {
+    var l = bar.querySelector('ol'), b = l && l.querySelector('button'); if (!b) return; l.style.maxWidth = '';
+    var w = b.offsetWidth + 4; if (l.scrollWidth > l.clientWidth) l.style.maxWidth = Math.floor((l.clientWidth + 4) / w) * w - 4 + 'px';
   }
   /** Where the last button of a page leads, and the page's own way back, which the strip replaces. */
   function ends(h, back, quiet) {
     var w = F.win(F.shown()), d = w && w.document; if (!d || !d.head) return;
     if (!d.getElementById('stp-in')) { var s = d.createElement('style'); s.id = 'stp-in'; s.textContent = 'html.in-frame.in-frame :is(.parthead .backlink,.headrow .backlink,body .backlink),#backStar,html.in-frame .l-leave.l-out,.result .end .quiet{display:none!important}'; d.head.appendChild(s); }
+    d.documentElement.classList.toggle('stp-acts', list.length > 0);     // steps-in.css: a core skill's own Learn and Quiz buttons step aside
     if (quiet) return;
     var a = h.over ? d.querySelector('.result .end a.line[href="#home"]') : h.run && d.querySelector('a.btn.main[href*="#exams"]'); if (!a) return;
     a.setAttribute('href', (h.over ? '' : F.DASH) + '#' + back.p); a.textContent = 'Back to ' + back.name;
@@ -77,7 +83,7 @@
     }
     F.go(u, false, back);
   });
-  new ResizeObserver(function () { F.stage.style.setProperty('--stp', bar.offsetHeight + 'px'); }).observe(bar);
+  new ResizeObserver(function () { whole(); F.stage.style.setProperty('--stp', bar.offsetHeight + 'px'); }).observe(bar);
   addEventListener('storage', function () { setTimeout(paint, 60); });     // marks just saved on the page inside
   F.paint = paint; paint();
 })();
