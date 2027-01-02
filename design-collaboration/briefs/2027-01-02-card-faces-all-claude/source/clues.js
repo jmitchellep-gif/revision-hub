@@ -21,7 +21,15 @@ const RY=270;const rec=C(395,RY,100,5,PL)+[90,84,78,72,66,60,54].map(r=>C(395,RY
 const palm=(x,h,s,l)=>{const tx=x+l,ty=905-h;let o=P(`M${x-7*s} 905Q${x-4*s+l*.15} ${905-h*.5} ${tx-3*s} ${ty}M${x+7*s} 905Q${x+6*s+l*.15} ${905-h*.5} ${tx+3*s} ${ty}`,3.4);
 for(const[a,L]of[[-172,92],[-148,98],[-118,84],[-84,76],[-52,90],[-24,98],[4,88]]){const r=a*Math.PI/180,ex=tx+L*s*Math.cos(r),ey=ty+L*s*Math.sin(r)+46*s,cx=tx+L*.62*s*Math.cos(r),cy=ty+L*.95*s*Math.sin(r)-14*s;o+=P(`M${tx} ${ty}Q${cx} ${cy} ${ex} ${ey}`,3.6);
 for(let t=.25;t<1;t+=.125){const u=1-t,px=u*u*tx+2*u*t*cx+t*t*ex,py=u*u*ty+2*u*t*cy+t*t*ey,d=Math.cos(r)>=0?1:-1;o+=P(`M${px.toFixed(1)} ${py.toFixed(1)}q${(4*d*s).toFixed(1)} ${(10*s).toFixed(1)} ${(3*d*s).toFixed(1)} ${(22*s*(1.15-t*.6)).toFixed(1)}`,2)}}return o};
-// 2026: the tower's open arms
-let tw='';for(let y=905;y>560;y-=49)tw+=`M690 ${y}L770 ${y-49}M770 ${y}L690 ${y-49}M690 ${y-49}H770`;
-const arms=P('M690 905V513M770 905V513',5)+P(tw,2.6,.8)+P('M690 640L474 596V616L690 672M690 712L474 776V756',4.5)+P('M518 605v21M562 614v24M606 623v26M650 632v29M518 763v-19M562 750v-18M606 737v-17M650 724v-16',2.2,.8);
-return[tree()+dot(620,853.4),air+dot(470,658.6),sig+dot(470,624.3),port,way+moon+apollo,rec,palm(715,165,.85,22)+palm(806,105,.6,-12)+dot(470,632),arms+dot(570,690)]})();
+// 2026: the launch tower's open arms, the flight path coming down between them
+const tower=(()=>{const a=706,b=786,c=822,top=530,n=8,h=(905-top)/n,k=.5;let t='',v='';// front face a-b, side face b-c
+for(let q=0;q<n;q++){const y=905-q*h,z=y-h,m=(a+b)/2;t+=`M${a} ${z}H${b}L${c} ${z+10}`;v+=`M${a} ${y}L${m} ${z}L${b} ${y}M${b} ${y}L${c} ${z+10}`}
+const body=P(`M${a} 905V${top}H${b}L${c} ${top+10}V905Z`,4.5,1,PL)+P(`M${b} 905V${top}`,4)+P(t,2.6)+P(v,2,.75);
+const head=P(`M${a-10} ${top}V${top-16}H${b+4}L${c+8} ${top-6}V${top+10}L${b+4} ${top}Z`,4,1,PL)+P(`M${a+6} ${top-16}V${top-52}H${b-10}V${top-16}M${a+6} ${top-52}L${b-10} ${top-16}M${a+6} ${top-52}H${a-34}V${top-38}M${b-10} ${top-52}L${c} ${top-8}`,3.2)+P(`M${b-10} ${top-52}V${top-92}`,2.6);
+// an arm: a tapering truss from the carriage to its tip
+const arm=(x0,y0,d0,x1,y1,d1,w,f)=>{const N=9,T=i=>[x0+(x1-x0)*i/N,y0+(y1-y0)*i/N],U=i=>[x0+(x1-x0)*i/N,y0+d0+(y1+d1-y0-d0)*i/N];let z='';for(let i=0;i<N;i++){const A=i%2?U(i):T(i),B=i%2?T(i+1):U(i+1);z+=`M${A.map(v=>v.toFixed(1)).join(' ')}L${B.map(v=>v.toFixed(1)).join(' ')}`}
+return P(`M${x0} ${y0}L${x1} ${y1}V${y1+d1}L${x0} ${y0+d0}Z`,w,1,PL)+P(z,2,.75)+P(`M${x1} ${y1}h${f}v${d1}h${-f}`,w,1,PL)};
+const far=arm(712,722,40,500,734,18,3.6,-10),near=arm(716,800,54,468,826,22,4.5,-12);
+const car=P(`M${a-12} 706H${b+6}V866H${a-12}Z`,4.5,1,PL)+P(`M${b+6} 706L${c+8} 716V872L${b+6} 866`,4.5,1,PL)+P(`M${a-12} 706L${b+6} 786L${a-12} 866M${b+6} 706L${a-12} 786L${b+6} 866M${a-12} 786H${b+6}`,2.4,.75);
+return body+head+`<g transform="translate(0 -48)">${far}</g>`+`<path d="M480 656C540 666 570 685 570 736" stroke="${PL}" stroke-width="24" stroke-linecap="butt"/><path d="M270 649.2C450 649.2 570 630 570 736" stroke-width="10"/>`+`<g transform="translate(0 -48)">${car+near+C(700,826,7,3,PL)}</g>`})();
+return[tree()+dot(620,853.4),air+dot(470,658.6),sig+dot(470,624.3),port,way+moon+apollo,rec,palm(715,165,.85,22)+palm(806,105,.6,-12)+dot(470,632),tower+dot(570,738)]})();
