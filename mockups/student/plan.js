@@ -339,7 +339,7 @@ window.Plan = (function () {
   function go() {
     var g = live(), s = g && step(g), o = $('.toast'); if (!s) return; if (o) o.remove();     // an old Undo must not take back a finished step
     var out = s.href || s.k === 'learn' && Learn.lab(s.star); if (s.run && !out) return Run.start(s.run);
-    if (out) { s.opened = 1; S.save(); window.open(out, '_blank'); if (location.hash === '#plan' || NEW && /^(#home)?$/.test(location.hash)) redraw(); else location.hash = '#plan'; return; }     // exam questions and labs are pages of their own: they open in a new tab, and Done here moves on
+    if (out) { s.opened = 1; S.save(); window.open(out, '_blank'); if (location.hash === '#plan' || NEW && /^(#home)?$/.test(location.hash)) redraw(); else if (S.via) location.replace('#plan'); else location.hash = '#plan'; return; }     // exam questions and labs are pages of their own: they open in a new tab, and Done here moves on
     if (s.k === 'rate') { location.hash = '#rate/' + s.t; return; }
     if (NEW && s.k === 'end') { if (Dash.ideas().length) location.hash = '#results/conf/session'; else close(); return; }     // the last step: how confident are you now, on what this session was about (John, 26 Dec)
     if (location.hash === '#plan') redraw(); else location.hash = '#plan';

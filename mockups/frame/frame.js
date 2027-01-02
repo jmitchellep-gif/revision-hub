@@ -56,15 +56,20 @@
   }
   /** Keep the outer address in step with a page that has moved by itself. */
   function follow(p) { place(p); history.replaceState(state(), '', '#' + p); }
+  var left = null;     // the dashboard's address when a page was opened from it: news of that address can arrive late, and must not call the page back (1 start in 15 stopped on the page before)
+  var launch = '';     // work is being started from a button on this section's page (#start, pages.js): the Map it passes through is not a step of its own, and the work belongs to that section
   /** Where we are now. A lesson or a quiz keeps the menu item it was started from, and the Map's last place is remembered, so Map in the menu reopens it (2 Jan 2027). */
-  function place(p) { if (at !== p && /^(run|result)$/.test(p) && at[0] !== '~' && !/^(run|result)$/.test(at)) from = section(at); at = p; if (/^map(\/|$)/.test(p)) lastMap = p; }
+  function place(p) {
+    if (/^start(\/|$)/.test(p)) launch = section(at); var l = launch;
+    if (at !== p && /^(run|result)$/.test(p) && at[0] !== '~' && !/^(run|result)$/.test(at)) { from = l || section(at); launch = ''; }
+    at = p; if (/^map(\/|$)/.test(p)) lastMap = p; }
   /** Kept with each step of the browser's history: which menu item it belongs to, and the place on the Map it was opened from. */
   function state() { return { from: from, origin: origin }; }
   function here() { return decodeURI(location.hash.slice(1)) || 'home'; }
   /** Go to a place, as a new step for the browser's Back button. */
-  function go(p, step, way) { if (p === 'home' && story()) p = storyHome(); if (p === at) return show(p); from = section(at);
-    if (at[0] !== '~') { var h = /^map\/./.test(at) && win(dash).document.querySelector('.m-r h1,.m-r h2'); origin = p[0] !== '~' ? null : step ? at === 'plan' ? { p: 'plan', name: 'Plan' } : { p: 'home', name: 'Home' } : h ? { p: at, name: h.textContent } : null; } else if (p[0] !== '~') origin = null; if (way) origin = way;      // way: the key idea a page is opened from, when it isn't the page before (steps.js)
-    history.pushState(state(), '', '#' + p); show(p); }
+  function go(p, step, way) { if (p === 'home' && story()) p = storyHome(); if (p === at) return show(p); var l = p[0] === '~' && launch; launch = ''; from = l || section(at);
+    if (at[0] !== '~') { var h = /^map\/./.test(at) && win(dash).document.querySelector('.m-r h1,.m-r h2'); origin = p[0] !== '~' ? null : step ? at === 'plan' ? { p: 'plan', name: 'Plan' } : { p: 'home', name: 'Home' } : h ? { p: at, name: h.textContent } : null; } else if (p[0] !== '~') origin = null; if (l === 'home') origin = at === 'plan' ? { p: 'plan', name: 'Plan', s: 'home' } : { p: 'home', name: 'Home' }; if (way) origin = way;      // way: the key idea a page is opened from, when it isn't the page before (steps.js)
+    history[l ? 'replaceState' : 'pushState'](state(), '', '#' + p); show(p); }
   function show(p) {
     if (p === 'home' && story()) { p = storyHome(); history.replaceState(null, '', '#' + p); }
     if (!story() && /home-7\.html/.test(p)) { p = 'home'; history.replaceState(null, '', '#home'); }      // an old step back to story mode after it was turned off
@@ -75,7 +80,7 @@
       var w = win(dash); if (w && w.location.href.indexOf(DASH) === 0) { if ((w.location.hash.slice(1) || 'home') !== p) w.location.replace(w.location.href.split('#')[0] + '#' + p); } else dash.src = first(p);
       front(dash);
     } else {
-      var url = ROOT + p.slice(1), ww = win(work);
+      var url = ROOT + p.slice(1), ww = win(work), d0 = win(dash); left = d0 ? d0.location.hash : null;
       if (ww && ww.location.href === url) { if (ww.LK_STALE) { hunt(work); ww.location.reload(); } else front(work); }      // LK_STALE: something was finished since it was drawn (lightkeeper/student.js)
       else if (ww && ww.location.href.split('#')[0] === url.split('#')[0]) { ww.location.replace(url); front(work); }
       else { try { sessionStorage.setItem('cosmos-home', DASH); } catch (e) {} hunt(work); open(url); }      // the page before stays on screen until this one is ready
@@ -88,7 +93,7 @@
 
   /* ---- the menu ---- */
   function section(p) {
-    if (p[0] === '~') return /mark-schemes/.test(p) ? 'resources' : /home-7|\/questions\/|moment|rocket|artefact|card\.html|chart/.test(p) ? 'home' : /\/topic\/\w+\.html[^#]*(#(map|S\d+(\/learn)?))?$/.test(p) && !/\/(test|paper)\.html/.test(p) ? 'map': /\/topic\/|\/test\.html|paper/.test(p) ? origin ? section(origin.p) : 'exams' : from;
+    if (p[0] === '~') return /mark-schemes/.test(p) ? 'resources' : /home-7|\/questions\/|moment|rocket|artefact|card\.html|chart/.test(p) ? 'home' : /\/topic\/\w+\.html[^#]*(#(map|S\d+(\/learn)?))?$/.test(p) && !/\/(test|paper)\.html/.test(p) ? 'map': /\/topic\/|\/test\.html|paper/.test(p) ? origin ? origin.s || section(origin.p) : 'exams' : from;
     var s = p.split('/')[0]; return s === 'how' ? 'about' : /^results\/conf/.test(p) ? 'results/conf' : /^(star|topic|topics|skills)$/.test(s) ? 'map' : /^(notes|cards|practicals)$/.test(s) ? 'resources' : /^(home|map|exams|resources|plan|results|about|school)$/.test(s) ? s : from;
   }
   function tone(p) {
@@ -139,10 +144,11 @@
       if (d.body) { var o = new w.MutationObserver(function () { if (due) return; due = setTimeout(function () { due = 0; dim(f); }, 30); }), due = 0; o.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open', 'hidden'] }); eyes.set(d, o); }
     }
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
-    function moved() { if (f !== shown) return; var p = placeOf(w.location.href); if (p === 'home' && story()) return show(p); if (p && p !== at) { hush(w); follow(p); paint(); } mark(f); }
+    function moved() { if (f !== shown || f === dash && at[0] === '~' && w.location.hash === left) return; var p = placeOf(w.location.href); if (p === 'home' && story()) return show(p); if (p && p !== at) { hush(w); follow(p); paint(); } mark(f); }
     /* a step of a revision session opens in a new tab outside the frame; in here it opens like any other page. The dashboard first moves to its own Plan, where Done is, and that is the way back */
     function tabs() { var tab = w.open; w.open = function (u) { var p = u && placeOf(new URL(u, w.location.href).href); if (!p) return tab.apply(w, arguments); setTimeout(function () { go(p, true); }, 60); return null; }; }
     if (f === dash) { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', tabs); else tabs(); }      // once hub.js has put its own there
+    ['pointerdown', 'keydown'].forEach(function (e) { w.addEventListener(e, function () { launch = ''; }, true); });
     w.addEventListener('hashchange', moved); var set = w.history.replaceState; w.history.replaceState = function () { set.apply(this, arguments); moved(); };
     w.addEventListener('pagehide', function () { hunt(f); });
     if (w.navigation) w.navigation.addEventListener('navigate', function (e) { if (e.cancelable && !e.hashChange && e.navigationType !== 'reload' && e.navigationType !== 'traverse' && send(f, e.destination.url)) e.preventDefault(); });

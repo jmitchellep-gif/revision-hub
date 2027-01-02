@@ -89,16 +89,18 @@ window.Run = (function () {
   /** A dated record for the hub (John, 31 Dec): a set started, or a practice finished, which has no result of its own. Nothing shows it. */
   function did(how, got, of) { if (window.COSMOS_HUB && COSMOS_HUB.did) COSMOS_HUB.did({ what: { check: 'Quiz', mixed: 'Mixed quiz', diagnostic: 'Diagnostic test', learn: 'Lesson', practise: 'Practice', improve: 'Improve' }[run.type] || 'Quiz', how: how, topic: run.t || (Stu.by[run.star || (run.stars || [])[0]] || {}).t, star: run.star || ((run.stars || []).length === 1 ? run.stars[0] : ''), item: run.pt || '', got: got, of: of }); }
   var from = '';     // the page a set was started on, where pausing goes back to
+  /** Stu.via: started from another page's button (#start in pages.js), so the browser's Back leads to that page, not to the Map in between. */
+  function toRun() { if (Stu.via) location.replace('#run'); else location.hash = '#run'; }
   /** Start a set, or carry on with the same one if it was left half way. */
   function start(o) {
     if (o.type === 'learn' && Learn.lab(o.star)) { location.href = Learn.lab(o.star); return; }
     var was = current(), l = kept(); from = /^#(run|result)?$/.test(location.hash) ? '' : location.hash;
-    if (was && key(was) === key(o) && begun(was)) { run = was; location.hash = '#run'; return resume(false, true) && show(); }
+    if (was && key(was) === key(o) && begun(was)) { run = was; toRun(); return resume(false, true) && show(); }
     if (begun(was) && !isDiag(was)) l.unshift(was);
     var again = l.filter(function (r) { return key(r) === key(o); })[0]; setKept(l.filter(function (r) { return key(r) !== key(o); }));
     if (isDiag(o)) again = Diagnostic.open(o.t);
-    if (again) { run = again; keep(); location.hash = '#run'; return resume(false, true) && show(); }
-    run = null; Stu.starting = true; location.hash = '#run'; ready(o).then(function () { Stu.starting = false; run = make(o); keep(); show(); did('started'); }).catch(lost); show();
+    if (again) { run = again; keep(); toRun(); return resume(false, true) && show(); }
+    run = null; Stu.starting = true; toRun(); ready(o).then(function () { Stu.starting = false; run = make(o); keep(); show(); did('started'); }).catch(lost); show();
   }
   /** Carry on with a set. on: the student chose to, so it opens on the next question, not the one already marked. */
   function resume(notTest, on) { run = held(notTest); if (!run) return false; setKept(kept().filter(function (r) { return key(r) !== key(run); })); keep(); Stu.starting = true; ready(run).then(function () { Stu.starting = false; mend(); var d = on && !/^(learn|improve)$/.test(run.type) && !isDiag(run) && run.done[run.pos]; if (d && !d.suggest && run.pos < run.steps.length - 1) { run.pos++; keep(); } show(); }).catch(lost); return true; }

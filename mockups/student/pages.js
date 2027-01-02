@@ -258,6 +258,13 @@ window.Pages = (function () {
     stay('#map');
   }
 
+  /* #start: do the plan's next step, the one the Map shows; #start/S52/review: a quiz on that key idea, or /exam for its exam questions. The story Home's button comes here. Back leads to the page it was pressed on */
+  function begin(a, h) {
+    if (a === 'task') return rocketTask(h[2]);
+    if (a === 'carry') { history.replaceState(null, '', '#map'); var left = Run.all()[0]; if (left) Run.start(Run.ask(left)); else draw(); return; }
+    var to = S.by[a]; history.replaceState(null, '', '#map' + (to ? '/' + to.t + '/' + a : '')); if (to) { to = S.task(/^(review|exam)$/.test(h[2]) ? h[2] : 'check', a); if (to.kind === 'lab') to.href = to.href.replace('mode=explore', 'mode=check'); S.begin(to); } else if (!window.TopicSpace || !TopicSpace.begin()) draw();
+  }
+
   /* ---- which page ---- */
   var shown = null;
   function draw() {
@@ -269,10 +276,7 @@ window.Pages = (function () {
     var h = location.hash.slice(1).split('/'), p = h[0] || 'home', a = LK_STAR(h[1]), out, on = 'topics'; runs = [];
     if (Stu.starting) { bar('topics'); $('#page').innerHTML = '<main class="wrap run" id="main"><section class="panel card load" aria-busy="true" aria-label="Loading"><i></i><i></i><i></i></section></main>'; return; }
     if (window.Later && !Later.home() && Later.wait()) { bar(p); $('#page').innerHTML = '<main class="wrap run" id="main"><section class="panel card load" aria-busy="true" aria-label="Loading"><i></i><i></i><i></i></section></main>'; return; }     // later.js: this page's files are on their way
-    if (p === 'start' && a === 'task') return rocketTask(h[2]);
-    /* #start: do the plan's next step, the one the Map shows; #start/S52/review: a quiz on that key idea, or /exam for its exam questions. The story Home's button comes here. Back leads to the Map */
-    if (p === 'start' && a === 'carry') { history.replaceState(null, '', '#map'); var left = Run.all()[0]; if (left) Run.start(Run.ask(left)); else draw(); return; }
-    if (p === 'start') { var to = S.by[a]; history.replaceState(null, '', '#map' + (to ? '/' + to.t + '/' + a : '')); if (to) { to = S.task(/^(review|exam)$/.test(h[2]) ? h[2] : 'check', a); if (to.kind === 'lab') to.href = to.href.replace('mode=explore', 'mode=check'); S.begin(to); } else if (!window.TopicSpace || !TopicSpace.begin()) draw(); return; }
+    if (p === 'start') { S.via = true; try { begin(a, h); } finally { S.via = false; } return; }
     if (p === 'run') { if (!Run.now() && !Run.resume()) { location.replace('#home'); return; } if (Stu.starting) return draw(); out = Run.draw(); }
     else { if (Run.now()) { Run.leave(); if (window.Dash && p !== 'result' && Dash.paused) setTimeout(Dash.paused); }
       if (p === 'topics') out = topics(); else if (p === 'topic' && S.TOPICS[+a]) out = topic(+a); else if (p === 'star' && S.by[a]) out = star(a); else if (/^(notes|cards)$/.test(p) && COSMOS_NOTES[a]) out = Learn.page(p, a); else if (p === 'rate' && S.TOPICS[+a]) out = rating(+a); else if (p === 'result') out = result();
