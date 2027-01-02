@@ -366,7 +366,7 @@
   /* THE LAUNCH FILM (John, 3 Jan: "I do want to have an animation in place as a placeholder"). With full tanks, Launch plays these clips in order
      (or one joined file), with Skip, muted unless the site's sound is on (lk-sound); then the coded flight carries on from FILM_HANDOFF seconds after
      liftoff. If the first clip is missing or won't play within 8 s, the whole coded flight runs instead.
-     OFF: LAUNCH_FILMS = []. To switch it on, list the approved files, e.g. ['img/launch/film/grok-launch-8s.mp4'].
+     OFF: LAUNCH_FILMS = []. To switch it on, list the approved files, e.g. ['img/launch/film/lift-off.mp4'].
      ?film=a.mp4,b.mp4 tries files in one tab without switching anything on */
   var LAUNCH_FILMS = [];
   var FILM_HANDOFF = 10;    /* the clip ends with the rocket just off the mount; the coded flight cuts in at 10 s after liftoff, already a wider shot, so it reads as a new camera rather than the same moment drawn twice (ours) */
