@@ -13,3 +13,5 @@ Kept off GitHub, in the project files only: the 2026 back (Andrew McCarthy's pic
 Known small points: the Bell Burnell portrait is a smaller file than the others, so it is slightly soft. The 2026 picture is soft because our copy is small. The V-2 photo crops off the base of the fins. Long photo credits are shortened on the card to the agencies; the full credits in `rewards.js` must still show on the website.
 
 Iconic Photos fronts: John chose the line drawings (2 Jan, 8:30 PM). `-front.png` is the line drawing by Claude over the photo (`source/lines.js`), `-front-photo.png` the same close-up as a greyscale photo, `-front-muted.png` the muted version he passed over.
+
+Rocketry fronts (2 Jan, 8:40 PM): one small line-drawn clue each on the flight path, in `source/clues.js`. They replace the small craft pictures.
