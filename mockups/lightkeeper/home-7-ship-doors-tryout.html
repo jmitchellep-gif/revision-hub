@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<!-- TRY-OUT ONLY (2 Jan 2027): our blast door concept on a copy of home-7-ship.html, for John to compare. Nothing links here; the live page is home-7-ship.html -->
+<html lang="en-GB"><head><meta charset="utf-8">
+<!-- the ship's new Home, a try-out (30 Dec, from the v6 mock-ups); today's Home (home-7.html) stays for everyone. Opened by itself: inside the one menu -->
+<script>if(self===top&&!/^(localhost|127\.)/.test(location.hostname)&&!/[?&]alone\b/.test(location.search)){location.replace('../frame/#~lightkeeper/home-7-ship-doors-tryout.html'+location.search+location.hash);document.write('<plaintext hidden>')}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmos · Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@700&family=Exo+2:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="tools.css">
+<style>
+body{overflow:hidden;background:var(--bg)}
+body{background:#07060a}
+.lcol .nx-k .tag{font-size:12px;letter-spacing:.04em}
+.hello{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:1400px){.hello span{display:none}}
+.room{position:fixed;left:0;top:var(--nav);width:100vw;height:calc(100vh - var(--nav));overflow:hidden;z-index:0;background:#0a0807}
+.stage{position:absolute;left:0;top:0;width:1344px;height:756px;transform-origin:0 0}
+.stage .sky{position:absolute;left:250px;top:-130px;width:844px;height:530px;border:0;pointer-events:none;clip-path:ellipse(415px 255px at 422px 265px);background:none}
+.stage img.rm{position:absolute;inset:0;width:1344px;height:756px;pointer-events:none;user-select:none}
+.stage::before{content:"";position:absolute;right:100%;top:0;bottom:0;width:600px;background:linear-gradient(90deg,#0a0807,#1a120c)}
+.hot{position:absolute;border:0;background:none;cursor:pointer;border-radius:18px;padding:0;color:#fff;font-size:18px}
+.hl{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;padding:7px 14px;border-radius:10px;background:rgba(6,9,24,.92);border:1px solid rgba(245,179,1,.55);font:800 19px var(--font-head);opacity:0;transition:opacity .15s;pointer-events:none;z-index:3}
+.hot:hover,.hot:focus-visible{box-shadow:0 0 0 3px rgba(245,179,1,.8),0 0 40px rgba(245,179,1,.35);outline:0}
+.hot:hover .lbl,.hot:focus-visible .hl{opacity:1}
+.hot.win{border-radius:50%}.hot.win .hl{bottom:auto;top:66%}
+.hot.win:hover,.hot.win:focus-visible{box-shadow:0 0 0 4px rgba(245,179,1,.6),0 0 80px rgba(120,170,255,.35)}
+/* plinths: one per topic */
+.pl{position:absolute;width:84px;border-radius:14px}
+.pl .glow{position:absolute;left:50%;top:46px;width:60px;height:60px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen}
+.pl .obj{-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent);position:absolute;left:50%;top:44px;width:54px;height:54px;transform:translate(-50%,-50%) scale(var(--s));object-fit:contain;mix-blend-mode:screen;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,220,150,.5))}
+.pl .plq{position:absolute;left:50%;top:var(--mid);transform:translate(-50%,-50%) scale(var(--s));transform-origin:50% 50%;min-width:58px;max-width:92px;padding:3px 4px 3px;letter-spacing:-.015em;border-radius:4px;background:linear-gradient(180deg,#e3c37a 0%,#b88d44 55%,#9c7434 100%);color:#24170a;text-align:center;font:800 11.5px/1.1 var(--font-head);box-shadow:0 1px 0 rgba(255,240,200,.5) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 3px 6px rgba(0,0,0,.65);pointer-events:none;white-space:nowrap}
+.pl .plq small{display:block;font:800 15px/1.05 var(--font-head);white-space:normal}.pl .plq small .fd{display:inline-block}
+.pl .plq .fd{font:800 13px var(--font-head);color:#7a3000}
+.pl .gems{position:absolute;left:50%;top:calc(var(--mid) + 24px);transform:translateX(-50%) scale(var(--s));transform-origin:50% 0;display:flex;gap:7px;pointer-events:none}
+.pl .gem{width:10px;height:10px;transform:rotate(45deg);border:1.5px solid var(--gem-edge);background:var(--gem-off);border-radius:2px}
+.pl .gem.half{background:linear-gradient(135deg,transparent 50%,var(--gem-gold) 50%)}
+.pl .gem.on{background:var(--gem-gold);box-shadow:0 0 6px 2px var(--gem-gold),0 0 14px 4px rgba(255,216,74,.45)}
+.pl .ticks{position:absolute;left:50%;top:calc(var(--cap) + 2px);transform:translateX(-50%) scale(var(--s));transform-origin:50% 0;display:flex;gap:2px;pointer-events:none}.pl .ticks.t2{top:calc(var(--cap) + 11px)}
+.pl .ticks i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.plain .room{display:none}
+.ui{position:relative;z-index:2;height:calc(100vh - var(--nav));display:grid;grid-template-columns:var(--lw,360px) minmax(0,1fr);grid-template-rows:56px minmax(0,1fr) auto;gap:0 14px;padding:0 0 12px 16px;pointer-events:none}
+.ui>*{pointer-events:auto}
+.top6{grid-column:1/3;background:linear-gradient(180deg,rgba(6,5,10,.85),rgba(6,5,10,0));margin-left:-16px;padding:0 18px}
+.lcol{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;gap:10px;min-height:0;padding-bottom:0}
+.lcol .nx,.strip7,.chip7,.ppan{background:rgba(12,9,8,.9);border:1px solid rgba(214,170,90,.5);box-shadow:0 16px 40px rgba(0,0,0,.5);backdrop-filter:blur(6px)}
+.lcol .nx{border-radius:20px;padding:16px 18px}
+.lcol .nx-t{font-size:1.75rem;margin:4px 0 8px;line-height:1.1}
+.lcol .nx-a{flex-wrap:wrap;margin-top:12px;gap:8px}
+.lcol .nx-a .btn{flex:1 1 100%;justify-content:center}
+.lcol .nx-a .or-btn{flex:1 1 100%;max-width:none;min-height:48px}
+.lcol h3{font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:#d9c3a0;margin:4px 0 0 4px;text-shadow:0 1px 3px #000}
+.chip7{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:14px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;line-height:1.2}
+.chip7:hover{border-color:rgba(245,179,1,.85)}
+.chip7 .grow{min-width:0}.chip7 .cap2{display:block;font-weight:600}
+.strip7{grid-column:2;grid-row:3;justify-self:start;width:var(--sw,640px);margin-left:var(--sx,0px);border-radius:18px;padding:8px 12px 10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+.tabs7{display:flex;flex-direction:column;gap:3px}
+.tabs7 button{min-height:30px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--mut);font:800 13px var(--font-head);cursor:pointer;text-align:left}
+.tabs7 button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.tabs7 button[aria-selected=true]{background:var(--sel);color:#fff}
+.srow{display:flex;align-items:center;gap:10px;min-width:0;height:100%}
+.strip7.tight .srow{flex-wrap:wrap;gap:6px 14px}.strip7.tight .srow>.st7{flex:0 1 auto}.strip7.tight .srow>:not(.st7){flex:1 1 100%;min-width:0}.strip7.tight .srow>.spk{flex:0 0 120px;align-self:stretch;min-height:44px}.strip7.tight .dials{grid-template-columns:repeat(4,minmax(0,1fr))}.strip7.tight .dials>a>div{width:auto}.strip7.tight .skb{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.st7{display:flex;flex-direction:column;min-width:0}
+.st7 b{font:800 22px/1 var(--font-head)}.st7 b small{font-size:13px;color:var(--mut)}
+.st7 span{font-size:12px;font-weight:700;white-space:nowrap}.st7 i{font-style:normal;font-size:11px;color:var(--mut);white-space:nowrap}
+.sep{width:1px;align-self:stretch;background:var(--edge)}
+.cf{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1;font-size:12px}
+.cf a{display:grid;grid-template-columns:auto 10px auto minmax(18px,1fr) auto;gap:6px;align-items:center;color:inherit;text-decoration:none;white-space:nowrap}
+.cf{container-type:inline-size}@container (max-width:340px){.cf a{gap:4px}.cf .cbar{display:none}.cf a{grid-template-columns:auto 10px 1fr;row-gap:0}.cf .n{grid-column:3;grid-row:2;color:var(--mut)}}
+.cf .lab{font:800 10px var(--font-head);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.cf .dot{width:9px;height:9px;border-radius:50%}.cf .cbar{width:auto!important;height:8px}.cf .n{color:var(--mut)}
+.dials{display:grid;grid-template-columns:repeat(4,auto);gap:4px 4px;align-items:end}
+.dials>a{display:block;color:inherit;text-decoration:none;border-radius:8px}.dials>a:hover,.dials>a:focus-visible{background:var(--ed-hover-bg)}
+.dials>a>div{text-align:center;font-size:var(--fs-cap);color:var(--mut);line-height:1.1;width:96px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.spk{flex:1;min-width:90px;height:52px}
+.skb{display:flex;gap:10px;flex:1;min-width:0}
+.skb>div{flex:1;min-width:0;font-size:11.5px;color:var(--mut)}.skb b{display:block;color:var(--ink);font-size:13px}
+.ppan{grid-column:2;grid-row:2;align-self:start;margin-top:10px;max-width:520px;border-radius:18px;padding:12px 14px;display:none}
+.plain .ppan{display:block}
+.plain .lcol .nx,.plain .strip7,.plain .chip7,.plain .ppan{background:var(--panel);border-color:var(--edge)}
+/* full galaxy */
+.gview{position:fixed;inset:var(--nav) 0 0 0;z-index:40;background:#000;clip-path:ellipse(30% 26% at 55% 18%);opacity:0;pointer-events:none;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s}
+.gview.open{clip-path:ellipse(100% 100% at 50% 50%);opacity:1;pointer-events:auto}
+.gview iframe{width:100%;height:100%;border:0}
+.gview.chart iframe{position:absolute;left:0;right:0;bottom:0;top:62px;height:calc(100% - 62px)}
+.gview .back,.cview7 .back{position:absolute;left:18px;top:14px;z-index:2}
+@media (prefers-reduced-motion:reduce){.gview{transition:none}}
+/* collection */
+.cview7{position:fixed;inset:var(--nav) 0 0 0;z-index:40;display:none;background:radial-gradient(ellipse at 50% 0%,#3a2618,#140c08 70%);padding:66px 40px 22px}
+.cview7.open{display:flex;flex-direction:column;gap:12px}
+.cview7 h2{position:absolute;left:50%;top:16px;transform:translateX(-50%);margin:0;font-size:1.5rem}
+.cgrid{flex:2.2;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.cgrid .shelf7{min-height:0}.cgrid .it{height:auto;flex:1 1 0;max-width:76px;aspect-ratio:3/4}
+.shelf7 h3 span{color:var(--mut);letter-spacing:0;text-transform:none;font-weight:700;margin-left:6px}
+.it.got{display:grid;place-items:center;border:2px solid var(--edge2);border-radius:8px;background:var(--panel-solid)}
+.cview7 .cnt{position:absolute;right:24px;top:22px;color:#d9c3a0;font-weight:700;font-size:14px}
+.shelf7{flex:1;min-height:0;display:flex;flex-direction:column}
+.shelf7 h3{margin:0 0 4px 6px;font:800 var(--fs-cap) var(--font-head);letter-spacing:.1em;text-transform:uppercase;color:#d9c3a0}
+.shelf7 .row{flex:1;min-height:0;display:flex;align-items:flex-end;gap:14px;padding:0 18px;border-bottom:14px solid #5b3a22;box-shadow:0 12px 0 -4px #2b1a10;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1))}
+.it{position:relative;height:90%;aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;border-radius:4px;transition:transform .15s;color:var(--ink)}
+.it:hover{transform:translateY(-6px)}
+.it img{width:100%;height:100%;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:4px 6px 14px rgba(0,0,0,.6)}
+.it.art img{object-fit:contain;border-radius:0;box-shadow:none;mix-blend-mode:screen}
+.it.card img{border-radius:8px;background:#000;border:3px solid #c9ccd6}
+.it.card.rare img{border-color:#e7b9ff}.it.card.gold img{border-color:#e9c35b}
+.it.lock{cursor:default;border:2px dashed rgba(217,195,160,.35);border-radius:8px;display:grid;place-items:center;color:#d9c3a0;font-size:12px;font-weight:700;line-height:1.25;text-align:center;padding:6px}
+.it.lock:hover{transform:none}
+.it.tool{aspect-ratio:auto;width:230px;height:auto;min-height:56px;align-self:center;border-radius:12px;background:linear-gradient(180deg,#24314f,#141b30);border:1px solid #4a5a85;display:grid;grid-template-columns:30px 1fr;gap:0 10px;align-items:center;padding:8px 12px;text-align:left;font-family:var(--font-head);font-weight:800;font-size:15px}
+.it.tool svg{grid-row:1/3}.it.tool span{font-family:inherit;font-weight:600;font-size:12px;color:var(--mut);line-height:1.2}
+@media (max-width:1300px){.st7.wk7{display:none}}
+.plain .strip7{width:auto;margin-left:0;justify-self:stretch;max-width:860px}
+@media (max-height:720px){.lcol .nx{padding:12px 16px}.lcol .nx-t{font-size:1.5rem}.lcol .nx-why,.guide .bub{font-size:13.5px}.guide .bub{padding:5px 10px}.lcol .nx-a{margin-top:8px}.lcol .nx-a .btn.big{min-height:48px}.lcol .nx-a .or-btn{min-height:44px}.chip7{min-height:42px;padding:4px 12px}.lcol .chip7 .cap2{display:none}}
+/* readable sizes (layout check, 22 Dec): student text 16 px, captions and labels 14 px (--fs-cap) */
+.lcol .nx-k .tag,.gsw,.cf .n,.lcol .or-btn .cap2,.chip7 .cap2,.st7 span,.st7 i,.cf,.cf .lab,.skb>div,.it.lock,.it.tool span,.st7 b small{font-size:var(--fs-cap)}
+.lcol .nx-why,.guide .bub,.chip7,.tabs7 button,.skb b{font-size:var(--fs-small)}
+.dials>a>div{font-size:var(--fs-cap);width:96px}
+@media (max-height:720px){.lcol .nx-why,.guide .bub{font-size:var(--fs-small)}}
+.chip7{line-height:1.3}.lcol .or-btn b.ell{white-space:normal;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+.cf a>*{min-width:max-content}
+@media (max-width:1300px){.cf a{grid-template-columns:auto 10px auto 1fr auto}.cf .cbar{display:none!important}}
+/* simpler Home (22 Dec): the scene fills the whole window (a soft copy of it behind), progress line, other options folded away */
+.room::before{content:"";position:absolute;inset:-40px;background:var(--roombg) center bottom/cover no-repeat;filter:blur(18px) brightness(.55);z-index:0}
+.room .stage{z-index:1}
+.prog7{margin:0 0 8px 4px;font:700 var(--fs-small) var(--font-body);color:#e9dcc4;text-shadow:0 1px 3px #000}.prog7 b{font:800 20px var(--font-head);color:#fff}
+.lcol:not(.more) .nx-a .or-btn{display:none}
+.or-more{display:block;width:max-content;text-align:left;margin:6px 0 4px 4px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--info);font:700 var(--fs-small) var(--font-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lcol.more .or-more{display:none}
+.lcol .gsw{white-space:nowrap;flex:none}.lcol .nx-k{flex-wrap:wrap;row-gap:6px}
+@media (max-width:1300px) and (min-width:601px){.lcol .nx-k .nxw{display:none}}
+.st7 i{white-space:nowrap}
+/* phones (22 Dec): one scrolling column; the room scene steps back to a soft backdrop and the plinths become the plain topic list */
+/* phones, upright or sideways: there's no room for the scene beside the panels, so it becomes one scrolling column */
+@media (max-width:600px),(max-height:450px){
+ body{overflow:auto}
+ .room{top:0;height:100vh}.room .stage{display:none}
+ .ui{height:auto;min-height:calc(100vh - var(--nav));display:flex;flex-direction:column;gap:12px;padding:0 12px 24px}
+ .top6{margin:0 -12px;padding:10px 12px;flex-wrap:wrap;gap:8px;background:rgba(6,5,10,.88)}
+ .top6 .hello{flex:1 1 100%;white-space:normal}
+ .lcol{gap:10px}
+ .ppan{display:block;max-width:none;margin:0}
+ .strip7{width:auto!important;margin:0!important;grid-template-columns:minmax(0,1fr)}
+ .tabs7{flex-direction:row;flex-wrap:wrap}
+ .srow{flex-wrap:wrap;gap:12px 16px}.srow>.st7{flex:1 1 26%}.srow>:not(.st7){flex:1 1 100%;min-width:0}
+}
+/* Earth: the rocket pad underneath (rocket.html?home=1); it comes to the front while its task list is open */
+iframe.pad{position:fixed;left:0;top:0;width:100vw;height:100vh;border:0;z-index:0;background:var(--rk-bg3)}
+body.pad .room{background:none}body.pad .room::before,body.pad .stage::before{display:none}
+body.pad-open iframe.pad{z-index:60}
+/* the plaques: each topic name on one line (the plinths stand in two staggered rows so long names have room) */
+body.pad .pl .plq{max-width:none;padding:3px 7px}
+body.pad .pl .ticks{top:calc(var(--cap) - 1px)}body.pad .pl .ticks.t2{top:calc(var(--cap) + 7px)}
+@media (max-width:600px),(max-height:450px){iframe.pad{display:none}}
+.pgrid{display:none}
+@media (max-width:600px),(max-height:450px){
+ .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .ppan{display:none}
+ .pg{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-height:120px;padding:10px 6px 8px;border-radius:14px;border:1px solid rgba(214,170,90,.5);background:rgba(12,9,8,.9);color:var(--ink);cursor:pointer}
+ .pg-o{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,255,255,.06),transparent 70%);box-shadow:inset 0 0 0 1.5px rgba(217,195,160,.25)}
+ .pg-o img{width:54px;height:54px;object-fit:contain;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}
+ .pg .plq{padding:3px 7px;border-radius:4px;background:linear-gradient(180deg,#e3c37a 0%,#b88d44 55%,#9c7434 100%);color:#24170a;font:800 13px/1.15 var(--font-head);text-align:center;white-space:nowrap}
+ .pg-t{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:66px}.pg-t i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+ @media (max-height:450px){.pgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+}
+/* phones: Rocket, Galaxy and Collection fit on one line (30 Dec) */
+@media (max-width:600px){#top .pill{padding:0 10px;gap:6px}}
+/* the Collection on a phone, upright or sideways: one scrolling column, the tools as a list, as many to a shelf as fit */
+@media (max-width:600px),(max-height:450px){
+ .cview7{overflow-y:auto;padding:12px 12px 24px}
+ .cview7.open{display:block}
+ .cview7 .back{position:static;margin:0 0 10px}
+ .cview7 h2{position:static;transform:none;margin:0 0 12px 4px;font-size:1.35rem}
+ .cgrid{display:block}
+ .shelf7{margin-bottom:18px}
+ .shelf7 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:10px;padding:10px 10px 0;align-items:end}
+ .shelf7 .row .it{width:auto;max-width:none;height:auto;aspect-ratio:3/4}
+ .shelf7 .row:has(.tool){grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding:0;border-bottom:0;box-shadow:none;background:none}
+ .shelf7 .row .it.tool{aspect-ratio:auto;width:auto}
+}
+body.pad .room,body.pad .stage{pointer-events:none}body.pad .stage .hot{pointer-events:auto}
+/* the ship's new Home, try-out (30 Dec): v6 mock-ups in /mnt/project-files/design/midnight-press-expansion-30-dec/deck-directions/ */
+body.dk{background:var(--dk-bg);overflow:hidden}
+body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
+#scene{position:absolute;left:0;top:0;width:100%;overflow:hidden;background:var(--dk-bg)}
+.phone #scene{position:relative;border-radius:0}
+.im{position:absolute;overflow:hidden;pointer-events:none}.im.blur{filter:blur(18px) brightness(.55);transform:scale(1.08)}.im img{position:absolute;left:0;top:0;display:block;user-select:none}
+#sky7{position:absolute;border:0;pointer-events:none;background:#000}
+.doors{position:absolute;overflow:hidden;pointer-events:none}
+.doors i{position:absolute;top:0;height:100%;background-repeat:no-repeat;transition:transform 3.4s cubic-bezier(.55,0,.35,1)}
+@media (prefers-reduced-motion:reduce){.doors i{transition:none}}
+.dk .hot{position:absolute;border:0;background:none;cursor:pointer;border-radius:22px;padding:0}
+.dk .hot:hover,.dk .hot:focus-visible{box-shadow:0 0 0 3px rgba(245,179,1,.8),0 0 40px rgba(245,179,1,.3);outline:0}
+#ring7{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.dp{position:absolute;width:108px;height:46px;transform-origin:50% 100%;border:0;background:none;padding:0;cursor:pointer;color:#fff}
+.dp .b{position:absolute;left:0;top:0;width:108px;display:block}
+.dp .o{position:absolute;left:50%;transform:translateX(-50%);filter:drop-shadow(0 3px 3px #000a);pointer-events:none}
+.dp .g{position:absolute;left:-26px;top:-84px;width:160px;height:130px;background:radial-gradient(closest-side,#ffd9a038,#0000);pointer-events:none}
+.dp .s{position:absolute;left:-2px;bottom:-10px;width:112px;height:22px;background:radial-gradient(closest-side,#000c,#0000);pointer-events:none}
+.dp .n{position:absolute;left:8px;width:92px;top:14px;height:29px;border-radius:3px;background:var(--dk-plaque);font:700 13px/19px var(--font-head);text-align:center;white-space:nowrap;letter-spacing:-.01em}
+.dp .n i{position:absolute;left:7px;right:7px;bottom:4px;height:4px;border-radius:2px;background:var(--dk-bar-off);overflow:hidden}.dp .n i b{display:block;height:100%;background:var(--dk-bar)}
+.dp:hover .n,.dp:focus-visible .n{box-shadow:0 0 0 2px rgba(245,179,1,.85),0 0 18px rgba(245,179,1,.45)}.dp:focus-visible{outline:0}
+/* the top bar sits over the room */
+#top.top6{position:absolute;left:0;right:0;top:0;z-index:5;margin:0;padding:6px 12px 0 18px;background:linear-gradient(180deg,rgba(6,5,10,.7),rgba(6,5,10,0));display:flex;align-items:center;gap:10px;height:60px}
+#top .hello{text-shadow:0 1px 4px #000}
+/* panels */
+#panels{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;display:flex;gap:12px;align-items:stretch}
+.pn{background:var(--dk-panel);border:1px solid var(--dk-edge);border-radius:16px;color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.45);min-width:0}
+.kick{font:800 var(--fs-cap) var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--dk-kick);margin:0 0 4px}
+#lcol.pn{flex:1.12 1 0;padding:12px 16px;display:flex;flex-direction:column;align-self:flex-end}
+#lcol .nx{background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none;border-radius:0}
+#lcol .nx-t{font-size:1.4rem;margin:2px 0 6px;line-height:1.15}
+#lcol .guide .em{display:none}#lcol .guide .bub{background:none;border:0;padding:0;margin:0;font-size:var(--fs-small);line-height:1.35}#lcol .guide .bub b{display:inline;margin-right:6px;color:var(--dk-kick)}
+#lcol .nx-a{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}
+#lcol .nx-a .btn{flex:0 0 auto;min-width:190px;justify-content:center}
+#lcol .nx-a .or-btn{flex:1 1 100%;max-width:none;min-height:48px}
+#lcol:not(.more) .nx-a .or-btn{display:none}
+#lcol .or-more{margin:0;min-height:44px}
+#needs.pn{flex:1 1 0;padding:12px 16px}
+#needs .chip7{background:none;border:0;box-shadow:none;backdrop-filter:none;border-top:1px solid rgba(255,255,255,.11);border-radius:0;padding:8px 2px;min-height:56px}
+#needs .chip7:hover{background:rgba(255,255,255,.04)}
+#strip.pn{flex:1 1 0;padding:10px 14px;display:block;width:auto;margin:0}
+#strip .tabs7{flex-direction:row;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+#strip .srow{height:auto}
+#shelf7,#pfloor{display:none}
+.wide #panels>*{max-height:none}
+/* tall: tablet upright, a page that scrolls */
+.tall #panels,.phone #panels{position:relative;left:auto;right:auto;bottom:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 24px;margin-top:-6px}
+.tall #lcol.pn,.phone #lcol.pn{align-self:stretch}
+#shelf7{position:relative;height:100%;min-height:150px;border-radius:18px;border:6px solid var(--dk-shelf);background:radial-gradient(200px 90px at 50% 0,var(--dk-shelf-hi),var(--dk-shelf-lo));box-shadow:inset 0 0 12px #000;cursor:pointer;padding:0;overflow:hidden}
+#shelf7{display:none;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 18px 8px}
+.tall #shelf7,.phone #shelf7{display:flex}.phone #shelf7{min-height:206px}
+#shelf7 .bk7{display:flex;align-items:flex-end;gap:2px}
+#shelf7 .spine,#shelf7 .album{padding:0;border:0;border-radius:2px;background:none;min-height:0;display:block;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.5),4px 0 8px rgba(0,0,0,.45)}
+#shelf7 .spine.todo{box-shadow:none;border:2px dashed var(--dk-sub);border-radius:3px;opacity:.75}
+#shelf7 img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#shelf7 .spine:hover,#shelf7 .album:hover,#shelf7 .spine:focus-visible,#shelf7 .album:focus-visible{outline:3px solid rgba(245,179,1,.85);outline-offset:1px;filter:brightness(1.1)}
+/* phones: one column */
+.phone #top.top6{position:relative;height:auto;flex-wrap:wrap;padding:10px 12px 8px;background:var(--dk-bg)}
+.phone #top .hello{flex:1 1 100%;white-space:normal}
+.phone #top .pill{padding:0 12px;gap:6px}
+.phone #panels{grid-template-columns:1fr;padding:12px 12px 24px;margin:0}
+.phone #pfloor{display:block;position:relative;overflow:hidden;margin:0 -12px}
+.phone #lcol .guide .em{display:grid}
+.phone #lcol .nx-a .btn{flex:1 1 100%}
+.tall #scene{position:relative}
+.wide #panels{align-items:flex-end}.wide #panels>.pn{min-height:var(--ph,150px)}
+#needs[hidden]{display:none}
+/* light on the plinths (v10 mock-up): .lamp or .halo on the wrapper */
+.dp .pad,.dp .beam{position:absolute;pointer-events:none;display:none}
+.lamp .dp .pad{display:block;left:15px;width:78px;top:1px;height:11px;border-radius:50%;background:radial-gradient(closest-side,var(--dk-lamp-hi),var(--dk-lamp) 60%,var(--dk-lamp-lo));box-shadow:0 0 9px 2px var(--dk-lamp-shine)}
+.lamp .dp .beam{display:block;left:4px;width:100px;top:-46px;height:62px;background:radial-gradient(50px 56px at 50% 100%,var(--dk-beam),var(--dk-beam-mid) 45%,var(--dk-beam-end) 100%)}
+.lamp .dp .g{left:-6px;top:-70px;width:120px;height:120px;background:radial-gradient(closest-side,var(--dk-lamp-glow),transparent)}
+.lamp .dp .o{filter:brightness(1.1) drop-shadow(0 2px 2px #0006) drop-shadow(0 0 5px var(--dk-lamp-edge))}
+.halo .dp .g{left:-6px;top:-78px;width:120px;height:120px;background:radial-gradient(closest-side,var(--dk-halo-1) 0,var(--dk-halo-2) 38%,var(--dk-halo-3) 70%,transparent)}
+.halo .dp .o{filter:brightness(1.1) drop-shadow(0 0 1.5px var(--dk-halo-rim)) drop-shadow(0 0 7px var(--dk-halo-glow))}
+#panels>*{grid-column:auto;grid-row:auto;justify-self:stretch}
+#strip .srow>.st7{flex:1 1 0;min-width:64px}#strip .st7 i{white-space:normal}#strip .st7.wk7{display:none}
+@media (max-width:1300px) and (min-width:601px){#lcol .nx-k .nxw{display:none}}#strip.nar .st7 i{display:none}#lcol .nxw{margin-right:.3em}.phone #lcol .nx-k{flex-wrap:wrap}
+/* laptops and sideways tablets: compact cards so the whole window stays in view (coordinator, 30 Dec) */
+.wide #strip[data-tab=progress] .st7 i{display:none}.wide #strip .tabs7{margin-bottom:6px}.wide #strip .tabs7 button{min-height:30px}.wide #strip .srow{gap:6px 14px}
+.wide #lcol .nx-t{font-size:1.3rem;margin:2px 0 4px}.wide #lcol .guide .bub{font-size:var(--fs-cap);line-height:1.3}.wide #lcol .nx-a{margin-top:8px}.wide #lcol .nx-a .btn.big{min-height:48px}
+.wide #needs .chip7{min-height:50px;padding:6px 2px}
+/* short laptop screens: the panels keep to their essentials so the room keeps its height */
+/* short windows: shorter cards, so the plinths keep their size */@media (max-height:800px){.wide #strip.nar .cf .n{display:none}}.wide .room3{-webkit-mask-image:var(--edge,none);mask-image:var(--edge,none)}
+@media (max-height:760px){.wide #lcol .guide{display:none}.wide #needs .grow .cap2{display:none}.wide #needs .chip7{min-height:48px}.wide #strip .st7 i{display:none}.wide #strip .cf>a+a+*{display:none}}#lcol .nx-k{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}#lcol .nx-k .tag{white-space:nowrap;margin:0}#lcol .gsw{white-space:nowrap;flex:none;margin-left:auto}
+.phone #top .pill{padding:0 10px;gap:5px}.phone #top{gap:8px}
+
+/* every figure in Your progress lines up along the top, whatever wraps beneath it (30 Dec, found at phone size) */
+#strip .st7{align-self:start;align-content:start;justify-content:flex-start}#strip .st7 b{height:26px;line-height:26px;white-space:nowrap}
+/* the Map waits out of sight between visits: hidden from the keyboard too until it opens */
+.gview{visibility:hidden;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s,visibility 0s .55s}.gview.open{visibility:visible;transition:clip-path .55s cubic-bezier(.6,0,.2,1),opacity .2s,visibility 0s}
+@media (prefers-reduced-motion:reduce){.gview,.gview.open{transition:none}}
+
+/* THE 3D ROOM (John, 30 Dec: "Ok go"): our own room as a stand-in until ChatGPT's final art; ?art=old brings back the earlier pictures */
+.st3{position:absolute;transform-origin:0 0}.st3>img,.st3>.p3 img{position:absolute;display:block;pointer-events:none;user-select:none}
+.p3{position:absolute;border:0;background:none;padding:0;cursor:pointer;color:#fff;border-radius:6px}
+.p3 .n3{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:3px;font-family:var(--font-head);font-weight:700;color:#fff;white-space:nowrap;letter-spacing:-.01em;pointer-events:none}.p3 .n3.gd{color:var(--dk-name-gold)}
+.p3 .n3 i{position:absolute;left:9%;right:9%;bottom:14%;height:9%;min-height:3px;border-radius:2px;background:var(--dk-bar-off);overflow:hidden}.p3 .n3 i b{display:block;height:100%;background:var(--dk-bar)}
+.p3:hover .n3,.p3:focus-visible .n3{box-shadow:0 0 0 2px rgba(245,179,1,.85),0 0 18px rgba(245,179,1,.45)}.p3:focus-visible{outline:0}
+.bk3{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:2px}.bk3 img{width:100%;height:100%;display:block}.bk3:hover,.bk3:focus-visible{outline:2px solid rgba(245,179,1,.85);outline-offset:1px}
+.q3{position:absolute;left:0;top:0;transform-origin:0 0;background:center/cover no-repeat;pointer-events:none}.q3.pic{background-size:100% 100%}
+.q3.pic{box-shadow:inset 0 0 8px var(--dk-bg);filter:brightness(.9)}.q3.card{box-shadow:inset 0 0 0 1.5px var(--dk-gold),0 2px 5px var(--dk-bg);border-radius:2px}
+.pk3{width:min(640px,calc(100vw - 24px));height:auto;max-height:min(680px,calc(100vh - 24px))}
+.pk3 .hkp-b{display:block;overflow:auto;padding:4px 22px 6px}
+.pk3-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.pk3-g button{display:flex;flex-direction:column;gap:6px;padding:6px;min-height:48px;border-radius:12px;border:1px solid var(--edge2);background:none;color:var(--ink);font:600 14px inherit;cursor:pointer;text-align:left}
+.pk3-g button img{width:100%;aspect-ratio:7/4;object-fit:cover;border-radius:7px;display:block}
+.pk3-g button[aria-pressed=true]{background:var(--sel);box-shadow:inset 0 0 0 2px var(--sel-edge)}
+.pk3 .hkp-f{display:flex;justify-content:space-between;padding:12px 22px 16px}
+.poly3{border-radius:0!important;box-shadow:none!important;outline:0!important}.poly3 svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}.poly3 polygon{fill:none;stroke:none;stroke-width:6;stroke-linejoin:round}
+.poly3:hover polygon,.poly3:focus-visible polygon{stroke:var(--dk-ring-glow)}
+.hot3{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:8px}.hot3:hover,.hot3:focus-visible{box-shadow:0 0 0 3px rgba(245,179,1,.7);outline:0}
+.bd3{position:absolute;pointer-events:none;filter:brightness(var(--bd-lift))}
+/* John, 1 Jan: "need more light on the doors for opening": the doors stay lit while the room dims, with a little more light on them as the lock turns */
+.cer3 .bd3{transition:filter .6s ease}.cer3.dim3 .bd3{filter:brightness(var(--bd-lift-cer))}.cer3.up3 .bd3{filter:brightness(var(--bd-lift));transition:filter 1.6s ease}
+.r3 #wall7,.r3 #shelf7{display:none}
+/* the first opening of the blast doors: doors-scene.js sets --du (the website leaves the stage) and --do (the room's objects go dark), 0 to 1 */
+.bd3{filter:none!important}.cer4 #top,.cer4 #panels,.cer4 #pfloor,.cer4 #dk3{opacity:calc(1 - .3*var(--du,0))}.cer4 .n3{opacity:calc(1 - .25*var(--du,0))}
+.cer4 #sceneB>.st3>:not(.room3):not(.bd3):not(.fl3b):not(.fl3):not(#bdwin):not(canvas){filter:brightness(calc(1 - .33*var(--do,0)))}.cer4 #sceneB .fl3b{opacity:1}.cer4 .fl3{opacity:var(--gf,1)!important;transition:none!important}.cer4 .shade3{display:none}.cer4 .dp3{filter:brightness(calc(1 - .33*var(--do,0)))}
+.cer4 #dk3,.cer4 .hot,.cer4 .p3,.cer4 .bk4,.cer4 #panels,.cer4 #top{pointer-events:none}.cer4 #dk3{outline:0}
+#strip .st7 i.keep{display:block!important}
+/* the first opening's lighting (John, 1 Jan: low, not off; the galaxy's own light; weight from events, not length). By class, so a redraw keeps it.
+   The room picture already shows the galaxy in its glass, so only the room round the glass is shaded: no second galaxy */
+.shade3{position:absolute;left:0;top:0;pointer-events:none;background:var(--dk-shade);opacity:0;transition:opacity .6s ease}
+.cer3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b):not(.bd3),.cer3 #top,.cer3 #panels,.cer3 #pfloor{transition:filter .6s ease}
+.cer3.dim3 .shade3{opacity:.64}.cer3.dim3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b):not(.bd3),.cer3.dim3 #top,.cer3.dim3 #panels,.cer3.dim3 #pfloor{filter:brightness(.36)}
+.cer3.up3 .shade3{opacity:0;transition:opacity 1.6s ease}.cer3.up3 #sceneB>.st3>:not(.room3):not(.shade3):not(.fl3):not(.fl3b):not(.bd3),.cer3.up3 #top,.cer3.up3 #panels,.cer3.up3 #pfloor{filter:none;transition:filter 1.6s ease}
+.cer3.open3 .fl3{opacity:0;transition:opacity 2.2s ease .3s}
+.cer3.calm3 *{transition-duration:.3s!important;animation:none!important}
+.skip3{position:absolute;z-index:9;min-height:34px!important;padding:0 14px!important;font-size:13px;opacity:.8;background:var(--dk-hud)!important;min-height:44px;color:var(--ink)}.cer3 #dk3{pointer-events:none}.cer3 .hot,.cer3 .p3,.cer3 .bk4{pointer-events:none}
+.cer3:not(.fade3) .fl3b{opacity:0}.cer3.grey3 #sky7{filter:grayscale(1) brightness(.45)}.cer3.grey3 .fl3b{opacity:1}.cer3.grey3 .fl3{opacity:1!important}.cer3.grey3.fade3 .fl3{opacity:0!important;transition:opacity 2.4s ease!important}
+.cer3.grey3 #sky7p{-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 var(--r),transparent calc(var(--r) + 14%));mask-image:radial-gradient(circle at 50% 50%,#000 var(--r),transparent calc(var(--r) + 14%))}.cer3 .fl3b{transition:opacity 2s ease}#sky7p{position:absolute;border:0;pointer-events:none;background:#000}
+.fl3b{position:absolute;pointer-events:none;-webkit-backdrop-filter:saturate(var(--sat));backdrop-filter:saturate(var(--sat));-webkit-mask-image:linear-gradient(transparent,#000 60px);mask-image:linear-gradient(transparent,#000 60px)}
+.fl3{position:absolute;pointer-events:none;-webkit-backdrop-filter:saturate(0) sepia(.45) brightness(.88);backdrop-filter:saturate(0) sepia(.45) brightness(.88);-webkit-mask-image:linear-gradient(transparent,#000 60px);mask-image:linear-gradient(transparent,#000 60px)}   /* the strong count beside stars lit, as the Map and the ground view give it (31 Dec) */
+.ms3{width:.9em;height:.9em;flex:none;margin-right:.3em;fill:var(--orb-plate);overflow:visible}
+.plq3{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;align-items:center;justify-content:center;pointer-events:none}.plq3 span{font-family:'Crimson Pro',Georgia,serif;font-weight:700;color:var(--dk-plaque-ink);white-space:nowrap;line-height:1}
+.bk4{position:absolute;border:0;background:none;padding:0;min-height:0;cursor:pointer}.bk4 img{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;transition:transform .18s ease-out,opacity .12s;box-shadow:0 6px 14px var(--dk-bg)}
+.bk4:hover,.bk4:focus-visible{z-index:6;outline:0}.bk4:hover img,.bk4:focus-visible img{opacity:1;transform:scale(1.5)}
+.bk4 .bn{position:absolute;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:2px;padding:9px 13px;border-radius:9px;background:var(--dk-hud);border:1px solid var(--dk-edge);color:var(--ink);font-size:12px;line-height:1.2;text-align:left;white-space:nowrap;pointer-events:none}
+.bk4 .bn b{font-family:var(--font-head);font-size:14px;font-weight:700}.bk4.rt .bn{left:calc(125% + 8px)}.bk4.lf .bn{right:calc(125% + 8px)}
+.bk4:hover .bn,.bk4:focus-visible .bn{display:flex}
+.dk3{position:absolute;z-index:6;transform:translateX(-50%);display:flex;align-items:center;gap:.45em;padding:0 1.1em;min-height:0;border-radius:3px;background:var(--dk-hud);border:1px solid var(--dk-sign-edge);box-shadow:inset 0 1px 0 #ffffff14,0 0 14px var(--dk-sign-glow);color:var(--dk-sign-ink);font-family:var(--font-head);font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 0 8px var(--dk-sign-glow);white-space:nowrap}
+.dk3.inv{animation:inv3 2.4s ease-in-out infinite}@keyframes inv3{0%,100%{box-shadow:inset 0 1px 0 #ffffff14,0 0 10px var(--dk-sign-glow);filter:brightness(.85)}50%{box-shadow:inset 0 1px 0 #ffffff14,0 0 26px var(--dk-sign-ink);filter:brightness(1.25)}}
+@media (prefers-reduced-motion:reduce){.dk3.inv{animation:none;outline:2px solid var(--dk-sign-ink);outline-offset:3px}}
+.dk3::before{content:"";position:absolute;inset:-12px -6px}.dk3:hover,.dk3:focus-visible{border-color:var(--dk-sign-ink)}.dk3.mv{cursor:default}
+.dk3 .nm{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);white-space:nowrap;font-size:var(--fs-small);font-weight:700;padding:4px 9px;border-radius:6px;background:var(--dk-hud);opacity:0;pointer-events:none;transition:opacity .15s}
+.dk3:hover .nm,.dk3:focus-visible .nm{opacity:1}
+#dsay{position:absolute;z-index:5;transform:translate(-50%,-50%);max-width:min(340px,80vw);text-align:center;padding:10px 16px;border-radius:10px;background:var(--dk-hud);border:1px solid var(--edge2);color:var(--ink);font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s}
+#dsay.on{opacity:1}
+.r3.phone #wall7,.r3.phone #shelf7,.r3.tall #shelf7{display:block;position:relative;border:0;border-radius:0;background:none;box-shadow:none;padding:0;min-height:0;height:auto;overflow:visible}
+.r3 #shelf7:hover{box-shadow:none}.r3.phone #shelf7 .st3>img:first-child{border-radius:13px}
+.r3.phone #pfloor .dp3{position:absolute;border:0;background:none;padding:0;cursor:pointer;color:#fff;transform-origin:50% 100%}
+.r3.phone #pfloor .dp3 img{width:100%;height:100%;display:block;pointer-events:none}
+/* blast doors: add to tokens.css */
+:root{
+ --bd-warm:#ffe2b4;                       /* the seam and the rim strips */
+ --bd-warm-rgba:rgba(255,222,170,1);      /* the same light as a glow */
+ --bd-pale:#dce8ff;                       /* galaxy light on the door edges */
+ --bd-pale-rgba:rgba(205,222,255,1);      /* galaxy light in the gap */
+ --bd-grey:#8f97a8;                       /* the galaxy before any topic is lit */
+ --bd-tongue-0:#1d1a19;--bd-tongue-1:#4a443f;--bd-tongue-2:#8a7c6c; /* the doors' interlocking tongues: shade, light, edge */
+}
+</style></head><body class="dk">
+<header class="top6" id="top"></header>
+<div id="scene"><div id="sceneA"></div><div id="sceneB" class="lit"></div></div>
+<div id="panels"><section class="pn" id="lcol" aria-label="Next step"></section><section class="pn" id="needs" aria-label="Needs you"></section><div id="pfloor" class="lit" aria-label="Plinths"></div><div id="wall7" aria-hidden="true"></div><div id="shelf7" data-door="shelf" aria-label="Bookshelf"></div><section class="strip7 pn" id="strip" aria-label="Your progress"></section></div>
+<div class="gview" id="gview" role="dialog" aria-label="Your galaxy"></div>
+<div class="cview7" id="cview" role="dialog" aria-label="Collection and tools"></div>
+<script src="img/room3d/places.js"></script><script src="img/room3d/main-sequence.js"></script><script src="img/room3d/doors/places.js"></script><script src="blast-doors.js"></script><script src="img/room3d/doors-tryout/places.js"></script><script src="img/room3d/doors-tryout/doors-scene.js"></script><script src="circling-stars.js"></script><script src="data.js"></script><script src="star-rules.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="sims/lab-map.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script><script src="pale-blue-dot.js"></script><script src="moments.js"></script><script src="wrapped.js"></script><script src="home.js"></script><script src="home-charts.js"></script><script src="home-plan.js"></script><script src="tools.js"></script><script src="profile.js"></script>
+<script>
+{
+const {esc,ic}=HK;
+const LAUNCHED=true,EARTH=false,L=window.LK_STUDENT||{};
+const DRIVE=L.drive||0,IMG="img/deck-trial/";
+/* the room picture, a stand-in: swap the two files (room-open, room-closed: 1080 x 608 units, window and doors where G says) when the finished room arrives */
+const ROOM=k=>`${IMG}room-${k}.webp`;
+/* the doors: the student's own state (open once their shutters have opened); the demo can ask for ?doors=closed, opening or open */
+const DQ=(location.search.match(/[?&]doors=(closed|opening|open|first)/)||[])[1],FIRST=DQ==="first";
+/* John, 31 Dec: closed until they unlock (every star in one topic lit, his 16 Dec rule); clicking them before then says they're locked; once unlocked the student
+   closes and opens them whenever they like (kept per student, lk-doors-<as>). A coded stand-in: ChatGPT's door pictures or film can replace the two panels */
+const DUNLOCK=!!L.shutters||DQ==="open"||DQ==="opening"||FIRST,DKEY="lk-doors-"+(new URLSearchParams(location.search).get("as")||"me");
+let DOORS=FIRST?"closed":DQ||(DUNLOCK?(()=>{try{return localStorage.getItem(DKEY)==="closed"?"closed":"open"}catch(e){return "open"}})():"closed");
+/* the plinths: Core skills in the middle, the eight topics round it in order; stand-in pictures until ChatGPT draws the finished ones */
+const OBJ=[["sphere",36],["hammer",58],["coil",36],["telescope",70],["shield",44],["gauge",50],["compass",52],["notebook",48],["record",46]];
+/* John, 30 Dec (v7): eight plinths 45 degrees apart, Core skills in the centre; laptops and tablets leave a gap at 12 o'clock, the phone puts Waves there; on laptops and tablets the angles are cheated a little so no plinth stands straight above another (v12) */
+const E8=[-55,-20,20,55,105,155,205,255],O8=[-90,-45,0,45,90,135,180,225];
+/* the spiral: one thin, faint gold line per arm, running into the Core skills plinth (John, 30 Dec; v11 mock-up) */
+const TONE="gold";
+/* light on the plinths: one class on their wrapper, "lamp" for now; ?light=halo shows the other one */
+const LIGHT=(location.search.match(/[?&]light=(lamp|halo)/)||[])[1]||"lamp";
+/* every star at Main-sequence (the topic's book rule; Core skills: all 15) = a black and gold plinth, its name in gold, its artefact floating and small stars circling it (John, 1 Jan).
+   Once earned the plinth stays. If any of those stars fades, the circling stars and the star by the name go until it is relit (John, 1 Jan).
+   For checking: ?ms=all shows all nine, ?ms=faded all nine with a star faded */
+const MSALL=/[?&]ms=(all|faded)/.test(location.search),MSF=/[?&]ms=faded/.test(location.search),MSV="?v=gold1",MSL=on=>on?", every star at Main-sequence":", every star has reached Main-sequence, review its fading stars to relight them";
+function pdata(){const A=(window.LK_ARTEFACTS||[]).find(a=>a.t===0),core=L.core||{},cf=!!(A&&window.LK_CORE_FOUND&&LK_CORE_FOUND());
+ const cs=(core.stars||"").replace(/[^0-3]/g,""),cms=MSALL||cs.length>=15&&/^3+$/.test(cs),con=cms&&!MSF&&!core.fade;
+ const out=[{t:"s1",n:"Core skills",f:core.level!=null?core.level:0,got:cf||MSALL,ms:cms,on:con,ns:15,lab:"Core skills"+(cf?": artefact found":"")+(cms?MSL(con):"")}];
+ HK.TOPICS.forEach(t=>{const got=MSALL||LK_MEETS({lit:t.lit,tot:t.total},LK_RULES.artefact),a=window.LK_ARM&&LK_ARM(t.i),ms=MSALL||!!(a&&LK_MEETS(a,LK_RULES.book)),on=ms&&!MSF&&!(a&&a.fade);
+  out.push({t:t.i,n:t.short,f:t.total?t.lit/t.total:0,got,ms,on,ns:t.total||8,lab:`${t.n}: ${t.lit} of ${t.total} lit${got?", artefact found":""}${ms?MSL(on):""}`})});return out}
+const MSTAR='<svg class="ms3" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10 2.4-2.4 10 0 2.4 2.4 0 10-2.4 2.4-10 0-2.4-2.4Z"/></svg>';
+function plinth(d,i,x,base,z){const [f,w]=OBJ[i];
+ return `<button class="dp" data-door="topic" data-t="${d.t}" style="left:${(x-54).toFixed(1)}px;top:${(base-46).toFixed(1)}px;transform:scale(${z.toFixed(3)})" aria-label="${esc(d.lab)}"><span class="g"></span><span class="s"></span><img class="b" src="${IMG}pl.webp" alt=""><span class="beam"></span><span class="pad"></span>${d.got?`<img class="o" style="width:${(w*1.12).toFixed(1)}px;bottom:${f==="shield"||f==="record"?37:38}px" src="${IMG}${f}.webp" alt="">${f==="coil"?`<img class="o" style="width:${(w*1.12).toFixed(1)}px;bottom:79px;filter:none" src="${IMG}spark.webp" alt="">`:""}`:""}<span class="n">${esc(d.n)}<i><b style="width:${Math.round(d.f*100)}%"></b></i></span></button>`}
+/* one floor: every point goes through the same view; r = 1 is the circle, th in degrees clockwise from 12 o'clock (v7.js) */
+const PT=(R,r,th)=>{const a=th*Math.PI/180,c=-Math.cos(a)*r,p=1/(1-R.k*c);return[R.cx+R.rx*Math.sin(a)*r*p,R.cy+R.ry*c*p,p]};
+const poly=a=>"M"+a.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")+"Z";
+const loop=(R,r)=>{const a=[];for(let t=0;t<360;t+=4)a.push(PT(R,r,t));return poly(a)};
+const defs=`<defs><filter id="q" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="8"/></filter><filter id="q3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>`;
+const swirl=R=>{const c=`var(--dk-${TONE})`,gl=`var(--dk-${TONE}-glow)`;let l="",g="";
+ for(const t of R.A){const arm=(dt,wd,r1)=>{const L=[],M=[],n=60,r0=.1;for(let i=0;i<=n;i++){const r=r0+(r1-r0)*i/n,th=t+dt*(1-r)-R.sw*Math.log(1/r)/Math.log(1/r0);
+   /* the line rises a little towards the centre, so it meets the Core skills plinth rather than its foot */
+   const J=(r,th)=>{const [x,y]=PT(R,r,th);return [x,y-(R.ry>150?24:15)*(1-r)]},[x,y]=J(r,th),r2=r+.004,[X,Y]=J(r2,t+dt*(1-r2)-R.sw*Math.log(1/r2)/Math.log(1/r0)),d=Math.hypot(X-x,Y-y)||1,q=wd*Math.pow(Math.sin(Math.PI*(.1+.75*i/n)),.7);L.push([x-(Y-y)/d*q,y+(X-x)/d*q]);M.unshift([x+(Y-y)/d*q,y-(X-x)/d*q])}return poly(L.concat(M))};
+  l+=`<path d="${arm(0,.6,1)}"/>`;g+=`<path d="${arm(0,1.3,1)}"/>`}
+ return `<path d="${loop(R,.2)}" style="fill:${gl}" opacity=".35" filter="url(#q3)"/><g style="fill:${gl}" opacity=".3" filter="url(#q)">${g}</g><g style="fill:${c}" opacity=".62">${l}</g>`};
+const floorSVG=(R,w,h)=>`<svg id="ring7" width="${w}" height="${h}">${defs}${swirl(R)}</svg>`;
+/* the plinths stand on the same floor, nearer ones larger; drawn back to front */
+const stand=(P,R,z)=>[...R.A.map((t,i)=>[i+1,PT(R,1,t)]),[0,PT(R,0,0)]].sort((a,b)=>a[1][1]-b[1][1]).map(([i,[x,y,p]])=>{const q=z*p;return plinth(P[i],i,x,y+15*q,q)}).join("");
+/* one room picture, 1080 x 608 units: the top (walls and window) scales evenly, the floor below 372 stretches to the height it is given */
+const G={glass:[411,136,844,340],doors:[365,132,885,349],seam:629,shelf:[915,176,1068,370]};
+function room(k,sc,ox,oy,fl){const w=1080*sc;return `<div class="im" style="left:${ox}px;top:${oy}px;width:${w}px;height:${372*sc}px"><img src="${ROOM(k)}" style="width:${w}px;height:${608*sc}px" alt=""></div><div class="im" style="left:${ox}px;top:${oy+372*sc}px;width:${w}px;height:${fl}px"><img src="${ROOM(k)}" style="width:${w}px;height:${608*fl/236}px;top:${-372*fl/236}px" alt=""></div>`}
+const R0=(b,sc,ox,oy)=>`left:${ox+b[0]*sc}px;top:${oy+b[1]*sc}px;width:${(b[2]-b[0])*sc}px;height:${(b[3]-b[1])*sc}px`;
+function windowHTML(sc,ox,oy){/* the doors are painted on the closed picture: two halves of it, which slide apart */const g=G.glass,d=G.doors,sh=DOORS!=="closed";
+ const half=(a,b,cl)=>`<i class="${cl}" style="left:${(a-d[0])*sc}px;width:${(b-a)*sc}px;background-image:url(${ROOM("closed")});background-size:${1080*sc}px ${608*sc}px;background-position:${-a*sc}px ${-d[1]*sc}px"></i>`;
+ sky(sh?`${R0(g,sc,ox,oy)};border-radius:${22*sc}px`:null);
+ return (DOORS==="open"?"":`<div class="doors" id="doors" style="${R0(d,sc,ox,oy)};border-radius:${30*sc}px">${half(d[0],G.seam,"l")}${half(G.seam,d[2],"r")}</div>`)
+  +`<button class="hot win" data-door="galaxy" style="${R0(g,sc,ox,oy)}" aria-label="Your galaxy: open the map"></button>`}
+/* the galaxy through the window: one frame kept between layouts, so a resize or a tab change doesn't reload it */
+function sky(css){let f=document.getElementById("sky7");if(!css){if(f)f.style.display="none";return}
+ if(!f){f=document.createElement("iframe");f.id="sky7";f.tabIndex=-1;f.title="";/* on board the galaxy always fills the window, whatever the drive (John, 1 Jan, replacing "small and distant until the drives", 16 Dec) */
+  f.src=`map.html?bg=1&win=1&drive=3${(location.search.match(/[?&]lit=[\d,]+/)||[""])[0].replace("?","&")}`;document.getElementById("scene").insertBefore(f,document.getElementById("sceneB"))}f.style.cssText=css}
+/* ---- THE 3D ROOM (John, 30 Dec "Ok go"): a stand-in until ChatGPT's final art; the pieces and their places come from "Make the ship view truly stunning" (img/room3d/, places.js) ---- */
+const R3ON=!/[?&]art=old/.test(location.search)&&!!window.R3_PLACES,R3D="img/room3d/",RP=window.R3_PLACES||{};
+/* the framed picture (John, 30 Dec): everyone starts with the blueprint and can swap it for three starters; each space-image card earned adds its picture */
+/* portrait cuts of every picture a student can hang (31 Dec), named as the site's ids or card files; the plaque under the frame names it */
+const PORTRAIT=["apollo-11","artemis-2","blue-marble","earthrise","falcon-9","goddard","m87","milky-way-heart","pillars","pluto-heart","saturn","sputnik","v2","voyager-1","webb-deep-field"];
+const portrait=src=>{const f=(src.match(/([\w-]+)\.\w+$/)||[])[1];return PORTRAIT.includes(f)?R3D+"pictures/"+f+".webp":src};
+const plaqueName=p=>p[0]==="blueprint"?"STARSHIP":p[1].toUpperCase();
+const PICS0=[["blueprint","Blueprint",R3D+"pictures/blueprint.webp"],["starry-night","The Starry Night",R3D+"pictures/starry-night.webp","Vincent van Gogh, 1889, Museum of Modern Art, New York (public domain)"],["milky-way","The Milky Way",R3D+"pictures/milky-way.webp","ESO/S. Brunier (CC BY 4.0)"],["pale-blue-dot","Pale Blue Dot",R3D+"pictures/pale-blue-dot.webp","NASA/JPL-Caltech"]];
+const cardsEarned=()=>(window.LK_SLOTS||[]).filter(x=>x.set==="image"&&x.img&&window.LK_EARNED&&LK_EARNED(x));
+const pics3=()=>[...PICS0,...cardsEarned().map(c=>[c.id,c.name,portrait(c.img),c.credit])];
+const PKEY="lk-frame-"+(new URLSearchParams(location.search).get("as")||"me");
+const picNow=()=>{const all=pics3();let id=(location.search.match(/[?&]pic=([\w-]+)/)||[])[1];try{id=id||localStorage.getItem(PKEY)}catch(e){}return all.find(p=>p[0]===id)||all[0]};
+/* an image laid on four corners (top left, top right, bottom right, bottom left) with a CSS matrix3d */
+function quad3(src,Q,cls){const w=Math.hypot(Q[1][0]-Q[0][0],Q[1][1]-Q[0][1]),h=Math.hypot(Q[3][0]-Q[0][0],Q[3][1]-Q[0][1]);
+ /* a box the shape of the place it goes (not a square), so a portrait picture or a card keeps its proportions */
+ return `<i class="q3 ${cls||""}" style="width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;transform:${hom3(Q,w,h)};background-image:url('${src}')"></i>`}
+/* a box of w x h laid on four corners, for the plaque's words */
+function hom3(Q,w,h){const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=Q,dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/den,k=(dx1*sy-sx*dy1)/den;
+ const a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;return `matrix3d(${[a/w,d/w,0,g/w,b/h,e/h,0,k/h,0,0,1,0,x0,y0,0,1].map(v=>+v.toFixed(7)).join(",")})`}
+let MCV=null;const textW=(t,font)=>{MCV=MCV||document.createElement("canvas").getContext("2d");MCV.font=font;return MCV.measureText(t).width};
+/* the gold plaque under the picture: its name in capitals, one line, shrunk to fit 88% of the width */
+function plaque3(Q){const p=picNow(),t=plaqueName(p),w=Math.hypot(Q[1][0]-Q[0][0],Q[1][1]-Q[0][1]),h=Math.hypot(Q[3][0]-Q[0][0],Q[3][1]-Q[0][1]),sp=.06;
+ const fs=Math.min(h*.6,.88*w/((textW(t,"700 100px 'Crimson Pro'")/100)+sp*t.length));
+ return `<div class="plq3" style="width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;transform:${hom3(Q,w,h)}"><span style="font-size:${fs.toFixed(2)}px;letter-spacing:${sp}em">${esc(t)}</span></div>`}
+/* the eight books in a row, found or not (John, 31 Dec): pointing pulls the spine out 1.5 times with its name and author beside it, over the other books; a click opens it */
+function books3(R,B,dir,boxes){return BOOKS.map(([f,t,a],i)=>{const b=B.find(x=>x.f===f),q=(R.pieces||[]).find(x=>x.book===f),o=boxes(f);if(!o)return "";
+ const at=`left:${o[0]}px;top:${o[1]}px;width:${o[2]-o[0]}px;height:${o[3]-o[1]}px`,got=b&&b.got,src=got?"img/books/spines/"+f+".webp":R3D+"spines-unlit/"+f+".webp";
+ return `<button class="bk4 ${i<3?"rt":"lf"}" data-go="book-open.html?b=${i}&amp;open=1" style="${at}" aria-label="${esc(t)}, ${esc(a)}${got?"":", not found yet"}"><img src="${src}" alt=""><span class="bn"><b>${BOOK_LINES[f]||esc(t)}</b>${esc(a)}</span></button>`}).join("")}
+const box3=Q=>{const xs=Q.map(p=>p[0]),ys=Q.map(p=>p[1]),a=Math.min(...xs),b=Math.min(...ys);return `left:${a}px;top:${b}px;width:${Math.max(...xs)-a}px;height:${Math.max(...ys)-b}px`};
+/* a tap area shaped like the thing in the picture (an angled album, a spine in perspective): clipped to its outline, with the highlight drawn on that outline (John, 31 Dec) */
+const grow3=(Q,f)=>{const cx=Q.reduce((a,p)=>a+p[0],0)/Q.length,cy=Q.reduce((a,p)=>a+p[1],0)/Q.length;return Q.map(([x,y])=>[cx+(x-cx)*f,cy+(y-cy)*f])};
+function poly3(Q,attrs,cls){const xs=Q.map(p=>p[0]),ys=Q.map(p=>p[1]),a=Math.min(...xs)-2,b=Math.min(...ys)-2,w=Math.max(...xs)+2-a,h=Math.max(...ys)+2-b,pts=Q.map(([x,y])=>`${(x-a).toFixed(1)},${(y-b).toFixed(1)}`).join(" ");
+ return `<button class="${cls||"hot3"} poly3" ${attrs} style="left:${a}px;top:${b}px;width:${w}px;height:${h}px;clip-path:polygon(${Q.map(([x,y])=>`${(x-a).toFixed(1)}px ${(y-b).toFixed(1)}px`).join(",")})"><svg width="${w}" height="${h}" aria-hidden="true"><polygon points="${pts}"/></svg></button>`}
+/* the album's outline on its stand, measured on each room picture (31 Dec) */
+/* the phone wall is drawn face on: the frame's opening and the album's two pages, measured on its picture */
+const frameBtn=Q=>{const p=picNow();return poly3(grow3(Q,1.1),`data-frame title="Change the picture" aria-label="Picture: ${esc(p[1])}. Change it"`)};
+/* the window's glass in each picture (measured by eye, 30 Dec), page pixels at the picture's own size */
+const GLASS3={"laptop":[[500.4,66.6],[1065.6,66.6],[1108.2,109.2],[1108.2,323.9],[1065.6,366.6],[500.4,366.6],[457.8,323.9],[457.8,109.2]],"tablet-sideways":[[401.0,105.0],[863.0,105.0],[897.8,139.8],[897.8,315.3],[863.0,350.2],[401.0,350.2],[366.2,315.3],[366.2,139.8]],"tablet-upright":[[152.6,109.7],[667.4,109.7],[706.2,148.5],[706.2,344.1],[667.4,382.9],[152.6,382.9],[113.8,344.1],[113.8,148.5]],"phone":[[58.1,33.4],[331.9,33.4],[352.6,54.0],[352.6,158.1],[331.9,178.7],[58.1,178.7],[37.4,158.1],[37.4,54.0]]};
+const slug=n=>n.toLowerCase().replace(/\s+/g,"-");
+const bookGot=()=>{const SL=window.LK_SLOTS||[];return BOOKS.map(([f,t],i)=>{const x=SL.find(x=>x.id==="book-"+(i+1));return {f,t,x,got:!!(x&&window.LK_EARNED&&LK_EARNED(x))}})};
+const cardsGot=()=>{const SL=window.LK_SLOTS||[];return SL.filter(x=>x.set==="image"&&window.LK_EARNED&&LK_EARNED(x)).length};
+/* the window: the student's own galaxy behind the glass (sky7), the shutters over it until they open, and the button that opens the Map */
+function glass3(kind,s,ox,oy){const g=GLASS3[kind],xs=g.map(p=>p[0]),ys=g.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,box=`left:${ox+x0*s}px;top:${oy+y0*s}px;width:${w*s}px;height:${h*s}px`;
+ const clip=`clip-path:polygon(${g.map(p=>`${((p[0]-x0)/w*100).toFixed(2)}% ${((p[1]-y0)/h*100).toFixed(2)}%`).join(",")})`;
+ sky(DUNLOCK||DOORS!=="closed"?`${box};${clip}`:null);GBOX=[ox+x0*s,oy+y0*s,w*s,h*s];
+ const bs=Math.max(36,Math.min(48,h*s*.16));
+ return (kind==="phone"?(BDK="phone",`<div class="bd3w" style="position:absolute;pointer-events:none;left:${ox}px;top:${oy}px;width:0;height:0;transform:scale(${s});transform-origin:0 0;z-index:1"><i id="bdr0"></i>${window.LK_DOOR_WINDOW&&LK_DOOR_PLACES[kind]?LK_DOOR_WINDOW(LK_DOOR_PLACES[kind],"img/room3d/doors-tryout/"+kind+"-"):""}</div><div class="bd3" id="bd3" style="left:${ox}px;top:${oy}px;width:0;height:0;transform:scale(${s});transform-origin:0 0;z-index:2"></div>`):"")+`<button class="hot win" data-door="${DOORS==="open"?"galaxy":"doors"}" style="${box}" aria-label="${DOORS==="open"?"Your galaxy: open the map":"Blast doors"}"></button>`
+  +`<button class="dk3${FIRST&&!FDONE?" inv":""}" id="dk3" data-door="doors" style="left:${ox+(x0+w/2)*s}px;top:${Math.max(4,oy+y0*s-Math.max(24,h*s*.09)-4)}px;height:${Math.max(24,h*s*.09)}px;font-size:${Math.max(10,Math.min(13,h*s*.045)).toFixed(1)}px" aria-label="${doorName()}">${doorIcon()}</button>`}
+/* the button in the window's corner: a lock until the doors unlock, then close or open */
+let GBOX=null,DBUSY=false;
+/* the lit sign set into the frame above the doors (John, 1 Jan): the action when still, "Opening" or "Closing" while they move */
+let DMOVE="";const doorName=()=>DMOVE?"Blast doors "+DMOVE.toLowerCase():!DUNLOCK?"Blast doors locked":DOORS==="open"?"Close the blast doors":"Open the blast doors";
+function doorIcon(){if(DMOVE)return `<span>${DMOVE}</span>`;return (!DUNLOCK?'<svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>':"")+`<span>${!DUNLOCK?"Locked":DOORS==="open"?"Close":"Open"}</span>`}
+function doorSign(){const b=document.getElementById("dk3");if(b){b.classList.toggle("inv",FIRST&&!FDONE);b.innerHTML=doorIcon();b.setAttribute("aria-label",doorName());b.classList.toggle("mv",!!DMOVE)}}
+function doorSay(t){let m=document.getElementById("dsay");if(!m){m=document.createElement("div");m.id="dsay";m.setAttribute("role","status");document.getElementById("scene").appendChild(m)}
+ if(GBOX){m.style.left=(GBOX[0]+GBOX[2]/2)+"px";m.style.top=(GBOX[1]+GBOX[3]/2)+"px"}m.textContent=t;m.classList.add("on");clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove("on"),3200)}
+let FDONE=false;   /* the first opening has run on this page */
+/* the doors slide apart (or together) with the room still (John, 1 Jan: the zoom "isn't actually worthwhile") */
+function doorAct(){if(DBUSY)return;if(FIRST&&!FDONE){FDONE=true;doorSign();firstOpen();return}if(!DUNLOCK){doorSay("The blast doors are locked. Light every star in one topic to open them.");return}
+ const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,opening=DOORS!=="open";
+ document.querySelectorAll(".fl3").forEach(f=>{f.style.transition=calm?"none":"opacity 3s ease";f.style.opacity=opening?0:1});
+ DBUSY=true;DMOVE=opening?"Opening":"Closing";doorSign();
+ const fin=()=>{BDGO=null;DOORS=opening?"open":"closed";try{localStorage.setItem(DKEY,DOORS)}catch(x){}
+  const w=document.querySelector("#sceneB .hot.win");if(w){w.dataset.door=opening?"galaxy":"doors";w.setAttribute("aria-label",opening?"Your galaxy: open the map":"Blast doors")}
+  DMOVE="";doorSign();DBUSY=false};
+ doorsGo(opening,fin,calm)}
+/* THE BLAST DOORS (John, 1 Jan: the three-ring lock, then the doors part with effort), drawn by blast-doors.js from the films thread's pieces.
+   Everyday opening is quicker than the first (speed 1.8, about 3.6 s); closing 2.9 s. A redraw of the room makes them again where they were */
+let BD=null,BDK="",BDGO=null;const BD_EVERY=1.8;
+function doorsGo(opening,done,calm,speed){if(!BD){done();return}
+ if(calm){BD.set(opening?BD.T:0);done();return}
+ BDGO={opening,done,speed};opening?BD.open(done,speed||BD_EVERY):BD.close(done)}
+/* the doors' sign never sits under the top bar's buttons (found at 1180 wide, 1 Jan): if they meet, it drops just below them */
+function fitSign(){const d=document.getElementById("dk3");if(!d)return;d.style.marginTop="";const r=d.getBoundingClientRect();let low=0;
+ document.querySelectorAll("#top button,#top a").forEach(b=>{if(!b.offsetParent)return;const q=b.getBoundingClientRect();if(q.right>r.left-4&&q.left<r.right+4&&q.bottom>r.top-4&&q.top<r.bottom+4)low=Math.max(low,q.bottom+6-r.top)});
+ if(low>0)d.style.marginTop=low+"px"}
+/* the first opening while it plays; the page redraws itself when the window changes size, and the scene carries on from the same moment */
+let SCN=null;
+function mountDoors(){requestAnimationFrame(fitSign);const host=document.getElementById("bd3"),J=(window.LK_DOOR_PLACES||{})[BDK];if(!host||!J||!window.LK_DOORS_DAILY){BD=null;return}
+ const was=BD?BD.t:null;if(BD)BD.stop();BD=LK_DOORS_DAILY(host,J,"img/room3d/doors-tryout/"+BDK+"-");
+ BD.set(BDGO&&was!=null?was:DOORS==="open"?BD.T:0);
+ if(BDGO){const g=BDGO;g.opening?BD.open(g.done,g.speed||BD_EVERY):BD.close(g.done)}}
+/* THE FIRST OPENING (John, 1 Jan): the room's lights dim to almost dark, the doors part slowly with the galaxy the only light, then the lights come back on
+   and the colour reaches the floor; a pause on the galaxy, then the quote card. Home with ?doors=first (moment.html?m=shutters comes here); &again=1 replays it */
+function firstOpen(){const again=/[?&]again=1/.test(location.search),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,T=[],at=(ms,f)=>T.push(setTimeout(f,calm?Math.min(ms,ms*.25):ms));
+ let over=false;DBUSY=true;const B=document.body.classList;
+ document.body.classList.add("cer3");const sk=document.createElement("button");sk.className="quiet skip3";sk.id="skip3";sk.textContent="Skip";document.getElementById("scene").appendChild(sk);
+ const end=()=>{if(over)return;over=true;T.forEach(t=>typeof t==="number"?clearTimeout(t):0);sk.remove();DMOVE="";DOORS="open";BDGO=null;if(BD)BD.stop();try{localStorage.setItem(DKEY,"open")}catch(x){}
+  if(!again){if(L.setShutters)L.setShutters();try{L.shutters=true}catch(x){}if(window.LK_MOMENTS)LK_MOMENTS.see("doors")}
+  history.replaceState(null,"",location.pathname+location.search.replace(/([?&])(doors=first|again=1)&?/g,"$1").replace(/[?&]$/,"")+location.hash);
+  DBUSY=false;if(rail){rail.style.transition="";rail.style.filter=""}{const p=document.getElementById("sky7p");if(p)p.remove()}B.remove("cer3","dim3","up3","open3","calm3","fade3");render();setTimeout(()=>{if(window.LK_MOMENTS&&LK_MOMENTS.quote("doors")){if(!window.LK_WRAPPED)LK_MOMENTS.card("doors",{});else LK_WRAPPED.arrive("doors",WRAP_AT(),{replay:again})}},calm?0:400)};
+ sk.onclick=end;addEventListener("keydown",e=>{if(e.key==="Escape"&&!over&&!document.querySelector(".qk-ov")){e.stopPropagation();sk.click()}},true);
+ /* the side menu of the frame around the page dims with the room */
+ const rail=(()=>{let w=window;for(let k=0;k<4;k++){try{const r=w.document.getElementById("rail");if(r)return r;if(w===w.parent)break;w=w.parent}catch(x){break}}return null})();
+ if(rail){rail.style.transition="filter .6s ease";rail.style.filter="brightness(.36)"}
+ const railUp=()=>{if(rail){rail.style.transition="filter 1.6s ease";rail.style.filter=""}};
+ /* Skip in the glass's top corner, clear of the panels and the top buttons */
+ const skAt=()=>{const pn=document.getElementById("panels"),sc=document.getElementById("scene"),over=pn&&getComputedStyle(pn).position==="absolute";sk.style.right="14px";sk.style.bottom=(over?pn.offsetHeight+24:12)+"px";/* phone: up in the greeting's row, clear of the galaxy */if(BDK==="phone"){document.body.appendChild(sk);sk.style.bottom="auto";sk.style.top="4px"}else{document.getElementById("scene").appendChild(sk);sk.style.top="auto"}};skAt();
+ const start=from=>{const J=LK_DOOR_PLACES[BDK],ph=BDK==="phone",st=document.querySelector("#sceneB>.st3"),room=ph?document.getElementById("bdr0"):st.querySelector(".room3");B.remove("cer3");if(!calm)B.add("cer4");if(BD)BD.root.style.display="none";
+ if(rail){rail.style.transition="";rail.style.filter=""}
+ /* the floor's colour: nothing under it moves during the scene, so it is a still copy of the room instead of a live filter */
+ if(!ph&&!calm)st.querySelectorAll(".fl3b,.fl3").forEach(f=>{const i=room.cloneNode();i.className="";i.style.clipPath="none";i.style.top="-"+f.style.top;i.style.position="absolute";i.style.maxWidth="none";i.style.filter=getComputedStyle(f).backdropFilter;f.style.overflow="hidden";f.style.backdropFilter=f.style.webkitBackdropFilter="none";f.appendChild(i)});
+ const doors=LK_DOORS(document.getElementById("bd3"),J,"img/room3d/doors-tryout/"+BDK+"-");document.getElementById("bd3").style.filter="none";
+ const sc=window.__scene=LK_DOOR_SCENE({from,calm,doors,places:J,src:"img/room3d/doors-tryout/"+BDK+"-",sky:document.getElementById("sky7"),size:ph?[390,205]:RP[BDK].css,scale:GBOX[2]/(J.glass[2]-J.glass[0]),roomAfter:room,roomLightAfter:ph?null:st.querySelector('.fl3'),
+  dim:(u,o,g)=>{document.body.style.setProperty("--gf",g.toFixed(3));document.body.style.setProperty("--du",u.toFixed(3));document.body.style.setProperty("--do",o.toFixed(3));if(rail)rail.style.filter=u?`brightness(${(1-.33*u).toFixed(3)})`:""},sign:w=>{if(w!==DMOVE){DMOVE=w;doorSign()}},done:why=>{SCN=null;DMOVE="";B.remove("cer4");end()}});
+ SCN={again:()=>{const t=sc.now;sc.stop();DMOVE="";skAt();start(t)}};sk.onclick=()=>sc.skip();if(!window.__hold||from)sc.play()};
+ start(0)}
+/* the laptop and both tablets: one room picture, then each earned object on its plinth, each found book, the framed picture and the album's cards */
+/* plinths and artefacts redrawn at 90% on laptop and sideways tablet (John, 1 Jan: "a touch too big"); same file names, so a new address */
+const R3V="?v=p80b";
+/* a name plate's text: its own share of the plate, never under 12.5 px on screen (John's standard for the ship room, 1 Jan), smaller only where a name wouldn't fit */
+function plateFont(pd,pw,ph,s){let f=Math.max(ph*.4*(pd.on?.88:1),12.5/s);const w=textW(pd.n,`700 ${f}px "Exo 2",system-ui,sans-serif`)*.99+(pd.on?f*1.05:0);const r=pd.ms?.86:.88;if(w>pw*r)f*=pw*r/w;return f}
+function stage3(kind,s,ox,oy,P){const R=RP[kind],[cw,ch]=R.css,d=R3D+kind+"/",B=bookGot(),MS=(window.R3_MS||{})[kind],objs=[];const G3=GLASS3[kind],hole=G3?`;clip-path:path(evenodd,'M0 0H${cw}V${ch}H0Z M${G3.map(p=>p[0]+" "+p[1]).join(" L")}Z')`:"";
+ /* the glass is cut out of the room picture, so the window shows the student's own galaxy (sky7 behind it), not the fully lit one painted in (1 Jan) */
+ let h=`<img class="room3" src="${d}room-day-one.webp${R3V}" style="left:0;top:0;width:${cw}px;height:${ch}px${hole}" alt="">`,btn="";
+ /* the blast doors, straight after the room so the artefacts stand in front of them */
+ BDK=kind;h+=`${window.LK_DOOR_WINDOW&&LK_DOOR_PLACES[kind]?LK_DOOR_WINDOW(LK_DOOR_PLACES[kind],"img/room3d/doors-tryout/"+kind+"-"):""}<div class="bd3" id="bd3" style="left:0;top:0;width:0;height:0"></div>`;
+ /* while the doors are shut the floor shows no colour from the galaxy, so the opening stays a surprise (31 Dec) */
+ {const g=GLASS3[kind],lit=HK.S.length?HK.lit/HK.S.length:1;if(g&&lit<1){const gy=Math.max(...g.map(p=>p[1]))-6;h+=`<div class="fl3b" style="left:0;top:${gy}px;width:${cw}px;height:${ch-gy}px;--sat:${Math.max(.15,lit).toFixed(2)}"></div>`}}   /* the floor reflects only as much colour as the galaxy has */
+ {const g=GLASS3[kind];if(g&&FIRST)h+=`<div class="shade3" style="width:${cw}px;height:${ch}px;clip-path:path(evenodd,'M0 0H${cw}V${ch}H0Z M${g.map(p=>p[0]+" "+p[1]).join(" L")}Z')"></div>`;if(g&&DOORS!=="open"){const gy=Math.max(...g.map(p=>p[1]))-6;h+=`<div class="fl3" style="left:0;top:${gy}px;width:${cw}px;height:${ch-gy}px"></div>`}}
+ const atq=q=>`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`,md=R3D+"main-sequence/"+kind+"/";
+ R.pieces.forEach(q=>{const at=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`,src=d+q.file.replace(/\.png$/,".webp")+(q.topic?R3V:"");
+  if(q.topic){const pd=P.find(x=>slug(x.n)===slug(q.topic));if(!pd)return;const m=pd.ms&&MS&&MS.plinths.find(x=>x.topic===slug(q.topic));
+   /* drawn from the back of the room to the front, so a plinth's circling stars pass in front of the ones behind it */
+   if(m&&window.LK_ORBIT){const o=pd.on?LK_ORBIT(m.orbit,pd.ns):{back:"",front:""};objs.push([m.main.y+m.main.h,`<img src="${md}${m.main.file}${MSV}" style="${atq(m.main)}" alt="">${o.back}<img src="${md}${m.front.file}${MSV}" style="${atq(m.front)}" alt="">${o.front}`])}
+   else if(pd.got)objs.push([q.y+q.h,`<img src="${src}" style="${at}" alt="">`]);const [a,b,c,e]=q.plate,pw=c-a,ph=e-b,top=m?m.front.y:Math.max(q.y,b-pw*1.05);
+   btn+=`<button class="p3" data-door="topic" data-t="${pd.t}" style="left:${a-6}px;top:${top}px;width:${pw+12}px;height:${e+8-top}px" aria-label="${esc(pd.lab)}"><span class="n3${pd.ms?" gd":""}" style="left:6px;top:${b-top}px;width:${pw}px;height:${ph}px;font-size:${plateFont(pd,pw,ph,s).toFixed(1)}px;padding-bottom:${(ph*.12).toFixed(1)}px">${pd.on?MSTAR:""}${esc(pd.n)}<i><b style="width:${Math.round(pd.f*100)}%"></b></i></span></button>`}
+  else if(q.book){const bk=B.find(x=>x.f===q.book);if(bk&&bk.got)h+=`<img src="${src}" style="${at}" alt="">`}});
+ h+=objs.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join("");h+=wall3(R);btn+=wallBtn(R);
+ if(R.bookOutlines)btn+=books3(R,B,kind+"/",f=>{const O=R.bookOutlines[f];if(!O)return null;const xs=O.map(p=>p[0]),ys=O.map(p=>p[1]);return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]});
+ return `<div class="st3" style="left:${ox}px;top:${oy}px;width:${cw}px;height:${ch}px;transform:scale(${s})">${h}</div><div class="st3" style="left:${ox}px;top:${oy}px;width:${cw}px;height:${ch}px;transform:scale(${s});z-index:3">${btn}</div>`}
+/* the framed picture (always drawn, the blueprint too), its gold plaque, and the album's earned cards */
+function wall3(R){let h="";if(R.picture)h+=quad3(picNow()[2],R.picture,"pic");if(R.plaque)h+=plaque3(R.plaque);
+ /* the album shows only cards actually earned (John, 30 Dec) */
+ if(R.albumCards)cardsEarned().slice(0,R.albumCards.length).forEach((c,i)=>h+=quad3(c.img,R.albumCards[i],"card"));return h}
+function wallBtn(R){let b="";if(R.picture)b+=frameBtn(R.plaque?[R.picture[0],R.picture[1],R.plaque[2],R.plaque[3]]:R.picture);
+ /* the open album takes taps in its own shape (John, 31 Dec: an angled album with a square box "doesn't make sense") */
+ if(R.albumCards){const A=R.albumCards,Q=[A[0][0],A[A.length-1][1],A[A.length-1][2],A[0][3]];b+=poly3(grow3(Q,1.12),'data-album aria-label="Album of cards" title="Cards"')}return b}
+/* a strip drawn at its own size (the upright tablet's shelf; the phone's wall and shelf), fitted to the width of its box */
+function strip3(el,key,dir,bg){const R=RP[key];if(!el||!R)return;const [cw,ch]=R.css,k=el.clientWidth/cw,B=bookGot();let h=`<img src="${R3D+dir}${bg}" style="left:0;top:0;width:${cw}px;height:${ch}px" alt="">`,btn="";
+ R.pieces.forEach(q=>{const at=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`,src=R3D+dir+q.file.replace(/\.png$/,".webp");
+  if(q.book){const bk=B.find(x=>x.f===q.book);if(bk&&bk.got)h+=`<img src="${src}" style="${at}" alt="">`}});
+ h+=wall3(R);btn+=wallBtn(R);if(R.bookBoxes)btn+=books3(R,B,dir,f=>R.bookBoxes[f]);
+ el.style.height=ch*k+"px";el.innerHTML=`<div class="st3" style="left:0;top:0;width:${cw}px;height:${ch}px;transform:scale(${k})">${h}${btn}</div>`;
+ if(key!=="phone/wall")el.setAttribute("aria-label",`Bookshelf: ${B.filter(x=>x.got).length} of 8 books`)}
+/* the phone's plinths: each is one picture, empty until its object is found, with the name plate written on it */
+function plinth3(d,x,base,z){const f=slug(d.n),pp=RP["phone/plate"]||{x0:.145,x1:.855,y0:.678,y1:.919},w=122,h=130,ph=(pp.y1-pp.y0)*h;
+ return `<button class="dp3" data-door="topic" data-t="${d.t}" style="left:${(x-w/2).toFixed(1)}px;top:${(base-h).toFixed(1)}px;width:${w}px;height:${h}px;transform:scale(${z.toFixed(3)})" aria-label="${esc(d.lab)}">${(()=>{const M=window.R3_MS&&R3_MS.phone,q=d.ms&&M&&M.orbit[f];if(!q||!window.LK_ORBIT)return `<img src="${R3D}phone/plinths/${d.got?"with-object":"empty"}-${f}.webp" alt="">`;const o=d.on?LK_ORBIT(q,d.ns):{back:"",front:""},up=`position:absolute;left:0;top:${-M.up}px;height:${h+M.up}px`,m=R3D+"main-sequence/phone/";
+  return `<img src="${m}main-${f}.webp${MSV}" alt="" style="${up}">${o.back}<img src="${m}front-${f}.webp${MSV}" alt="" style="${up}">${o.front}`})()}<span class="p3" style="position:absolute;inset:0;pointer-events:none"><span class="n3${d.ms?" gd":""}" style="left:${pp.x0*w}px;top:${pp.y0*h}px;width:${(pp.x1-pp.x0)*w}px;height:${ph}px;font-size:${(()=>{let f=Math.min(13.5,ph*.42)*(d.on?.88:1);const t=textW(d.n,`700 ${f}px "Exo 2",system-ui,sans-serif`)*.99+(d.on?f*1.05:0),r=(pp.x1-pp.x0)*w*.86;return d.ms&&t>r?f*r/t:f})().toFixed(1)}px;padding-bottom:${(ph*.14).toFixed(1)}px">${d.on?MSTAR:""}${esc(d.n)}<i><b style="width:${Math.round(d.f*100)}%"></b></i></span></span></button>`}
+const stand3=(P,R,z)=>[...R.A.map((t,i)=>[i+1,PT(R,1,t)]),[0,PT(R,0,0)]].sort((a,b)=>a[1][1]-b[1][1]).map(([i,[x,y,p]])=>plinth3(P[i],x,y+12*z*p,z*p)).join("");
+/* which picture fits the screen best: the nearest shape */
+const kind3=(W,H)=>{const a=W/H;return a<1?"tablet-upright":Math.abs(a-1470/840)<Math.abs(a-1180/820)?"laptop":"tablet-sideways"};
+/* in each room picture: the floor line of the front plinths, the top of the Collection plaque and of the picture's lamp */
+const FOOT3={laptop:[657,82,58],"tablet-sideways":[610,118,94]};
+function layout3(){const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05&&H>450?"wide":"tall";
+ document.body.classList.remove("wide","tall","phone");document.body.classList.add("dk","r3",mode);
+ const sc0=document.getElementById("scene"),pf=document.getElementById("pfloor"),P=pdata();let h="",A="";
+ /* the picture is drawn for the whole window, the menu included: where this page sits in it */
+ let NX=0;try{if(frameElement)NX=Math.max(0,frameElement.getBoundingClientRect().left)}catch(x){}
+ if(mode==="wide"){const pnl=document.getElementById("panels"),lc=document.getElementById("lcol"),mo=lc.classList.contains("more");pnl.style.setProperty("--ph","0px");if(mo)lc.classList.remove("more");
+  const pn=Math.max(146,...[...pnl.children].filter(e=>e.offsetParent).map(e=>e.offsetHeight));if(mo)lc.classList.add("more");pnl.style.setProperty("--ph",pn+"px");
+  /* as big as the window allows, with the front plinths and their lit bases clear of the cards (John, 1 Jan): spare ceiling goes off the top first, as long as the Collection plaque stays below the top buttons and the picture's lamp below the greeting */const kd=kind3(W+NX,H),[cw,ch]=RP[kd].css,WW=W+NX,pt=H-12-pn-16,[foot,sgn,lamp]=FOOT3[kd],s=Math.min(WW/cw,Math.max(pt/foot*.97,Math.min((pt-64)/(foot-sgn),(pt-52)/(foot-lamp)))),gx=WW-cw*s,ox=(gx>0&&gx<=NX?gx:gx/2)-NX,oy=Math.min(0,pt-foot*s);   /* a picture a little narrower than the window keeps its spare width under the sidebar, not as a strip on the right (1 Jan) */
+  A=`<div class="im blur" style="left:0;top:0;width:${W}px;height:${H}px;background:url(${R3D}${kd}/room-day-one.webp) center/cover"></div>`;
+  h=stage3(kd,s,ox,oy,P)+glass3(kd,s,ox,oy);sc0.style.height=H+"px";
+  /* where the picture stops short of the window, its edge melts into the blurred copy */const eL=ox>2?6:0,eR=ox+cw*s<W-2?94:100;sc0.style.setProperty("--edge",eL||eR<100?`linear-gradient(90deg,transparent,#000 ${eL}%,#000 ${eR}%,transparent)`:"none")}
+ else if(mode==="tall"){const kd="tablet-upright",[cw,ch]=RP[kd].css,s=W/cw,hs=Math.round(770*s);
+  h=stage3(kd,s,0,0,P)+glass3(kd,s,0,0)+`<div class="im" style="left:0;top:${hs-42}px;width:${W}px;height:42px;background:linear-gradient(transparent,var(--dk-bg));z-index:2;pointer-events:none"></div>`;sc0.style.height=hs+"px"}
+ else{const tb=0,s=W/390,wh=205*s;
+  A=`<img src="${R3D}phone/window.webp" style="position:absolute;left:0;top:${tb}px;width:${W}px;height:${wh}px" alt="">`;h=glass3("phone",s,0,tb);sc0.style.height=(tb+wh)+"px";
+  const k=W/390,fh=508*k,R={cx:W/2,cy:294*k,rx:131*k,ry:180*k,k:.02,A:O8,sw:120,w:3.6,r1:.99,ci:.5};
+  pf.innerHTML=`<div class="im" style="left:0;top:0;width:${W}px;height:${fh}px;background:radial-gradient(${260*k}px ${300*k}px at 50% 58%,var(--dk-pool),transparent)">${Array.from({length:70},(_,i)=>`<i style="position:absolute;left:${((i*137.5)%390)*k}px;top:${((i*89.3)%508)*k}px;width:${i%7?1:2}px;height:${i%7?1:2}px;border-radius:2px;background:#fff;opacity:${(.15+(i%5)*.09).toFixed(2)}"></i>`).join("")}</div>`+floorSVG(R,W,fh)+stand3(P,R,.86*k);pf.style.height=fh+"px"}
+ document.getElementById("sceneA").innerHTML=A;document.getElementById("sceneB").innerHTML=h;mountDoors();if(SCN)SCN.again();
+ if(mode==="tall")strip3(document.getElementById("shelf7"),"tablet-upright/shelf","tablet-upright/shelf/","shelf-day-one.webp");
+ if(mode==="phone"){strip3(document.getElementById("wall7"),"phone/wall","phone/wall/","wall-day-one.webp");strip3(document.getElementById("shelf7"),"phone/shelf","phone/shelf/","shelf-day-one.webp")}
+ if(DOORS==="opening"&&!BDGO)setTimeout(()=>{if(DOORS==="opening"&&!BDGO)doorsGo(true,()=>{BDGO=null;DOORS="open"},false,1)},1200)}
+
+function layout(){if(R3ON)return layout3();const W=innerWidth,H=innerHeight,mode=W<=600?"phone":W>H*1.05&&H>450?"wide":"tall";
+ document.body.classList.remove("wide","tall","phone");document.body.classList.add("dk",mode);
+ const sc0=document.getElementById("scene"),pf=document.getElementById("pfloor"),P=pdata(),top=document.getElementById("top");let h="",A="";
+ if(mode==="wide"){const pnl=document.getElementById("panels"),lc=document.getElementById("lcol"),mo=lc.classList.contains("more");pnl.style.setProperty("--ph","0px");if(mo)lc.classList.remove("more");
+  const pn=Math.max(146,...[...pnl.children].filter(e=>e.offsetParent).map(e=>e.offsetHeight));if(mo)lc.classList.add("more");pnl.style.setProperty("--ph",pn+"px");
+  const y0=H-12-pn,ry=Math.max(96,Math.min(135,H*.145)),LAP=!matchMedia("(pointer:coarse)").matches,R={cx:W/2,cy:y0-ry*1.075-14,rx:(LAP?.397:.387)*W,ry,k:.07,A:E8,sw:105};
+  /* the plinths close to the window: the glass ends a little above the back of the circle */
+  const G0=R.cy-ry*.935-50,sc=Math.min(W/898,G0/235),ox=Math.min(0,Math.max(W/2-627*sc,W-1080*sc)),oy=Math.min(0,G0-340*sc)/* the glass ends a little above the back of the circle; on short screens the room shrinks so the window's frame stays in view */,ft=oy+372*sc,z=LAP?Math.max(H<760?1.05:1.1,1.33*W/1374):Math.max(1.07,W/1350);/* laptops: bigger plinths (John, 30 Dec; v13) */
+  A=`<div class="im blur" style="left:0;top:0;width:${W}px;height:${H}px;background:url(${ROOM(DOORS==="closed"?"closed":"open")}) center/cover"></div>`+room(DOORS==="closed"?"closed":"open",sc,ox,oy,H-ft);h=windowHTML(sc,ox,oy)+`<button class="hot" data-door="shelf" style="${R0(G.shelf,sc,ox,oy)}" aria-label="Bookshelf: collection and tools"></button>`+floorSVG(R,W,H)+stand(P,R,z);sc0.style.height=H+"px"}
+ else if(mode==="tall"){const sc=W/546,ox=W/2-627*sc,oy=70-136*sc,gb=oy+340*sc,ry=.161*W,R={cx:W/2,cy:gb+50+ry*.935,rx:.41*W,ry,k:.07,A:E8,sw:105},hs=Math.round(R.cy+ry*1.075+56),ft=oy+372*sc,z=Math.max(1.07,W/860);
+  A=room(DOORS==="closed"?"closed":"open",sc,ox,oy,hs-ft);h=windowHTML(sc,ox,oy)+floorSVG(R,W,hs)+stand(P,R,z)+`<div class="im" style="left:0;top:${hs-50}px;width:${W}px;height:50px;background:linear-gradient(transparent,var(--dk-bg))"></div>`;sc0.style.height=hs+"px"}
+ else{/* phone: the window at the top; the plinths further down, Waves at 12 o'clock */
+  const sc=W/560,ox=W/2-627*sc,oy=-92*sc,hs=Math.round(300*sc);A=room(DOORS==="closed"?"closed":"open",sc,ox,oy,200);h=windowHTML(sc,ox,oy);sc0.style.height=hs+"px";
+  const k=W/390,fh=508*k,R={cx:W/2,cy:294*k,rx:131*k,ry:180*k,k:.02,A:O8,sw:120,w:3.6,r1:.99,ci:.5};
+  pf.innerHTML=`<div class="im" style="left:0;top:0;width:${W}px;height:${fh}px;background:radial-gradient(${260*k}px ${300*k}px at 50% 58%,var(--dk-pool),transparent)">${Array.from({length:70},(_,i)=>`<i style="position:absolute;left:${((i*137.5)%390)*k}px;top:${((i*89.3)%508)*k}px;width:${i%7?1:2}px;height:${i%7?1:2}px;border-radius:2px;background:#fff;opacity:${(.15+(i%5)*.09).toFixed(2)}"></i>`).join("")}</div>`+floorSVG(R,W,fh)+stand(P,R,Math.max(1,k));pf.style.height=fh+"px"}
+ document.querySelectorAll(".lit").forEach(e=>{e.classList.remove("lamp","halo");e.classList.add(LIGHT)});
+ document.getElementById("sceneA").innerHTML=A;document.getElementById("sceneB").innerHTML=h;mountDoors();if(SCN)SCN.again();
+ /* the bookshelf (phone, upright tablet): the real spines of the books this student has earned, each opening its book; the album opens the Collection at its cards; the empty shelf opens the Collection (John, 30 Dec) */
+ const sh=document.getElementById("shelf7");if(sh){const SL=window.LK_SLOTS||[],all=BOOKS.map(([f,t],i)=>{const x=SL.find(x=>x.id==="book-"+(i+1));return {f,t,x,got:!!(x&&window.LK_EARNED&&LK_EARNED(x))}});
+  /* every book has its place: a collected one is its spine, one still to collect is a dotted outline (John, 30 Dec: "there are other books to collect") */
+  const w=sh.clientWidth-24,aw=Math.min(44,w*.12),bw=Math.max(28,Math.min(46,(w-aw-12-2*all.length)/all.length)),bh=Math.round(Math.min(bw/.196,sh.clientHeight-22));
+  sh.innerHTML=`<div class="bk7">${all.map(b=>b.got?`<button class="spine" data-go="${esc(b.x.href)}" title="${esc(b.t)}" aria-label="${esc(b.t)}" style="width:${bw.toFixed(1)}px;height:${bh}px"><img src="img/books/spines/${b.f}.webp" alt=""></button>`:`<span class="spine todo" aria-hidden="true" style="width:${bw.toFixed(1)}px;height:${bh}px"></span>`).join("")}</div><button class="album" data-album title="Cards" aria-label="Album of cards" style="width:${aw.toFixed(1)}px;height:${Math.round(bh*.8)}px"><img src="${IMG}sp8.webp" alt=""></button>`;
+  sh.setAttribute("aria-label",`Bookshelf: ${all.filter(b=>b.got).length} of ${all.length} books`)}
+ if(DOORS==="opening"&&!BDGO)setTimeout(()=>{if(DOORS==="opening"&&!BDGO)doorsGo(true,()=>{BDGO=null;DOORS="open"},false,1)},1200)}
+let TAB="progress";try{TAB=localStorage.getItem("lk-home7-tab")||TAB}catch(e){}
+function strip(){const st=HK.story,P=window.LK.points,c={},wk={};P.forEach(p=>(p.h||[]).forEach(h=>{(c[h[1]]=c[h[1]]||new Set()).add(h[0]);if(h[0]>=72)(wk[h[1]]=wk[h[1]]||new Set()).add(h[0])}));
+ /* a signed-in student's own totals (LK_STUDENT.home.glance, from the hub) when there are some, else counted from the demo evidence */
+ const G=(window.LK_STUDENT&&LK_STUDENT.home&&LK_STUDENT.home.glance)||{},o=(v,d)=>v!=null?v:d;const LQ=(window.LK_STUDENT&&LK_STUDENT.localQuiz)||{n:0,week:0},NEWQ=!!(window.LK_STUDENT&&LK_STUDENT.student&&(LK_STUDENT.student.like||LK_STUDENT.id)==="new");   /* a new student's count is only what they did here */
+ const n=k=>c[k]?c[k].size:0,w=k=>wk[k]?wk[k].size:0,sims=window.LK.sims,lab=sims.filter(x=>x.best!=null).length,ex=o(G.exam,NEWQ?0:P.reduce((a,p)=>a+(p.h||[]).filter(h=>h[1]==="exam"||h[1]==="past paper").length,0));
+ const tabs=`<div class="tabs7" role="tablist">${[["progress","Progress"],["practice","Practice"],["skills","Skills"]].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${TAB===k}">${l}</button>`).join("")}</div>`;
+ let row;
+ if(TAB==="progress"){/* most and least sure only among topics the student has started: a topic never begun isn't "least sure", just not started */
+  const T=HK.TOPICS.filter(t=>t.stars&&(t.stars.some(x=>x.stage>=1)||HKP.topicStats(t).n||window.LK_STUDENT&&LK_STUDENT.id==="god")).map(t=>({t,s:HKP.topicStats(t)})).filter(x=>x.s.n>=5).sort((a,b)=>b.s.avg-a.s.avg),cf=(l,x)=>`<a href="#" data-hk="topic" data-t="${x.t.i}" title="${x.s.g} rated 4 or 5, ${x.s.a} rated 3, ${x.s.r} rated 1 or 2 · results ${x.s.res}%"><span class="lab">${l}</span><i class="dot" style="background:${st?x.t.hue:"var(--info)"}"></i><b>${esc(x.t.short)}</b>${HKP.confBar(x.s,1)}<span class="n">${x.s.g} of ${x.s.n} rated 4 or 5</span></a>`;
+  row=`<div class="st7"><b>${o(G.quiz,NEWQ?LQ.n:n("quiz")+LQ.n)}</b><span>Quizzes</span><i>+${o(G.quizWeek,NEWQ?LQ.week:w("quiz")+LQ.week)} this week</i></div><div class="st7"><b>${lab}<small>/${sims.length}</small></b><span>Labs tried</span><i>${(r=>r+(r===1?" run":" runs"))(o(G.labRuns,sims.reduce((a,x)=>a+(x.tries||0),0)))}</i></div><div class="st7"><b>${ex}</b><span>Exam Qs</span><i>${(k=>k+(k===1?" full paper":" full papers"))(o(G.papers,n("past paper")))}</i></div><div class="st7 wk7"><b>${HK.weekNow()}<small>/3</small></b><span>Reviews</span><i>this week</i></div><span class="sep"></span><div class="cf">${T.length?cf("Most sure",T[0])+(T.length>1?cf("Least sure",T[T.length-1]):""):`<span class="n">No ratings yet</span>`}</div>`}
+ else if(TAB==="practice")row=`<div class="dials">${HKC.simGrid().match(/<div title[\s\S]*?<\/div>/g).map((d,i)=>`<a href="${esc((window.LK.sims[i]||{}).href||"#")}">${d}</a>`).join("")}</div><span class="sep"></span>${HKC.EXV.length?`<div class="st7"><b>${HKC.EXV[HKC.EXV.length-1]}%</b><span>Exam practice</span><i>${HKC.EXV.length>1?"up from "+HKC.EXV[0]+"%":"last paper"}</i></div><div class="spk" data-draw="exam"></div>`:`<div class="st7"><b>0</b><span>Exam questions</span><i>none answered yet</i></div>`}`;
+ else row=`<div class="skb">${HK.SK.map(k=>`<div><b>${k.v<50?HK.warn+" ":""}${k.v}%</b>${esc(k.n)}${HK.bar(k.v,100,k.v<50?"var(--notyet)":null)}</div>`).join("")}</div>`;
+ return tabs+`<div class="srow">${row}</div>`}
+/* a new quote card waits wrapped on the album (or the Collection button where no album shows) until clicked (John, 1 Jan; wrapped.js, story thread) */
+const WRAP_AT=()=>[...document.querySelectorAll("[data-album]")].find(e=>{const r=e.getBoundingClientRect();return r.width&&r.top>=0&&r.bottom<=innerHeight})||document.querySelector('#top [data-door="shelf"]');
+function render(){setTimeout(()=>window.LK_WRAPPED&&LK_WRAPPED.show(WRAP_AT()),0);const st=HK.story;if(!st){location.replace(LK_STUDENT.offURL());return}
+ const ABOUT=((window.LK_STUDENT&&(LK_STUDENT.planURL||LK_STUDENT.offURL&&LK_STUDENT.offURL()))||"../student/dashboard.html").replace(/#.*$/,"").replace(/^([^?]*)(\?|$)/,(m,a,q)=>a+"?story=on"+(q?"&":""))+"#about";
+ document.getElementById("top").innerHTML=HKC.head().replace(`<button class="pill" data-hk="tools">`,`${st?`<a class="pill" href="rocket.html">${ic("rocket")}Rocket</a><button class="pill" data-door="galaxy">${ic("map")}Galaxy</button><button class="pill" data-door="shelf">${ic("book")}Collection</button>`:`<button class="pill" data-hk="go" data-d="map">${ic("map")}${esc(HK.W("map"))}</button>`}<button class="pill" data-hkp-open>${ic("clock")}Plan</button><a class="pill ab" href="${esc(ABOUT)}" title="About" aria-label="About">${ic("info")}<span class="w">About</span></a><button class="pill" data-hk="tools">`);
+ const done=HK.TOPICS.filter(t=>t.total&&t.lit===t.total).length,s0=HK.step(0),nOr=HK.ors().length,
+  needs=HKC.NEEDS().filter(x=>!(s0.rule===2&&x.or===2)).slice(0,2);
+ const lc=document.getElementById("lcol"),was=lc.classList.contains("more");
+ lc.innerHTML=`${HKC.nextHTML()}${nOr?`<button class="or-more" data-ormore aria-expanded="false">${nOr} other ${nOr===1?"option":"options"}</button>`:""}`;
+ {const b=lc.querySelector(".nx-a .btn.main"),o=lc.querySelector("[data-ormore]");if(b&&o)b.after(o)}
+ const om=lc.querySelector("[data-ormore]");if(om)om.onclick=()=>{const o=lc.classList.toggle("more");om.setAttribute("aria-expanded",o);layout()};
+ const nd=document.getElementById("needs");nd.hidden=!needs.length;
+ nd.innerHTML=`<h3 class="kick">Needs you</h3>`+needs.map(x=>`<a class="chip7" href="#" data-hk="need" data-or="${x.or}"${x.go?` data-task="${HK.esc(JSON.stringify(x.go))}"`:""}><span style="color:${x.col}">${ic(x.ic,20)}</span><span class="grow"><span>${esc(x.t)}</span><span class="cap2">${esc(x.d)}</span></span><span class="cap2" style="color:var(--ink)">${esc(x.btn)}</span>${ic("go",16)}</a>`).join("");
+ const s=document.getElementById("strip");s.classList.add("tight");s.dataset.tab=TAB;s.classList.toggle("nar",innerWidth>600&&innerWidth*.32<400);
+ s.innerHTML=strip().replace('<div class="srow"><div class="st7">',`<div class="srow"><div class="st7"><b>${HK.lit}<small>/${HK.S.length}</small></b><span>Stars lit</span><i class="keep">${HK.bright} strong</i></div><div class="st7">`);
+ layout();requestAnimationFrame(()=>HKC.drawIn(s))}
+const BOOKS=[["hitchhikers-guide","The Hitchhiker's Guide to the Galaxy","Douglas Adams"],["all-systems-red","All Systems Red","Martha Wells"],["the-martian","The Martian","Andy Weir"],["we-are-legion","We Are Legion (We Are Bob)","Dennis E. Taylor"],["enders-game","Ender's Game","Orson Scott Card"],["hpmor","Harry Potter and the Methods of Rationality","Eliezer Yudkowsky"],["foundation","Prelude to Foundation","Isaac Asimov"],["northern-lights","Northern Lights","Philip Pullman"]];
+/* where the long titles break beside a pulled-out book (John, 31 Dec: Prelude to Foundation over two lines, like We Are Legion) */
+const BOOK_LINES={"we-are-legion":"We Are Legion<br>(We Are Bob)","foundation":"Prelude to<br>Foundation","hitchhikers-guide":"The Hitchhiker's Guide<br>to the Galaxy","hpmor":"Harry Potter and the<br>Methods of Rationality"};
+function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Build the story, rewards and artefacts"): an artefact with a topic's
+ first lit star, a space image when every star in a topic is lit, a book when every one is Main-sequence, rocketry from the core skills.
+ Each set shows its earned slots, then "?" (its need is the hover name); the next need is beside the shelf name. Moments come from moments.js. */
+ const SL=window.LK_SLOTS||[],has=x=>window.LK_EARNED?!!LK_EARNED(x):false,MOS=window.LK_MOMENTS?LK_MOMENTS.list():[];
+ const BOOKN={};BOOKS.forEach(([f,t],i)=>BOOKN[i+1]=[f,t]);
+ /* "in 6 topics" read as six more: say the total and how many are done now (a topic all lit for a space image, all Main-sequence for a book) */
+ const TT=HK.TOPICS.filter(t=>t.total),dn={image:TT.filter(t=>t.lit>=t.total).length,book:TT.filter(t=>t.bright>=t.total).length};
+ const need=x=>{const m=String(x.need||"").match(/^(.*) in (\d+) topics$/);return m&&dn[x.set]!=null?`${m[1]} in ${+m[2]===TT.length?"all "+TT.length:m[2]+" of "+TT.length} topics (${dn[x.set]} done)`:x.need};
+ const slot=(x,first)=>{if(has(x)){
+   if(x.set==="book"){const [f,t]=BOOKN[x.n];return `<button class="it" data-go="${x.href}" title="${esc(t)}"><img src="img/books/${f}.webp" alt="${esc(t)}"></button>`}
+   if(x.set==="artefact")return `<button class="it art" data-go="${x.href}" title="${esc(x.short)}"><img src="${x.img}" loading="lazy" decoding="async" alt="${esc(x.short)} artefact"></button>`;
+   return `<button class="it got" data-go="card.html?c=${encodeURIComponent(x.id)}" title="${esc(x.name)}">${x.img?`<img src="${x.img}" loading="lazy" decoding="async" alt="${esc(x.name)}">`:ic(x.set==="rocketry"?"skills":"map",22)}</button>`}
+  return `<span class="it lock" title="${esc(need(x))}">?</span>`};
+ const shelf=(set,name)=>{const xs=SL.filter(x=>x.set===set);let nx=true;const n=xs.filter(has).length,nx1=xs.find(x=>!has(x));
+  return `<div class="shelf7"><h3>${name} <span>${n} of ${xs.length}${nx1?" · Next: "+esc(need(nx1)):""}</span></h3><div class="row">${xs.map(x=>{const g=has(x),f=!g&&nx;if(f)nx=false;return slot(x,f)}).join("")}</div></div>`};
+ const nm=MOS.filter(m=>m.got).length;
+ return `<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><h2>Collection and tools</h2>
+ <div class="shelf7" style="flex:.8"><h3>Tools</h3><div class="row">${[["calc","Calculator","Fractions, powers and roots as written"],["paper","Equations","Pearson's list, words and symbols"],["book","Specification","Every point, with your ratings"]].map(([i,n,d],k)=>`<button class="it tool" data-tool-open="${k}">${ic(i,26)}${n}<span>${d}</span></button>`).join("")}</div></div>
+ <div class="cgrid">${shelf("book","Books")}${shelf("artefact","Artefacts")}${shelf("image","Space images")}${shelf("rocketry","Rocketry")}</div>
+ <div class="shelf7"><h3>Moments <span>${nm} of ${MOS.length}${(m=>m?" · Next: "+esc(m.earn):"")(MOS.find(m=>!m.got))}</span></h3><div class="row">${MOS.map(m=>m.got?`<button class="it card" data-moment="${m.id}" title="${esc(m.n)}"><img src="${esc(m.pic)}" alt="${esc(m.n)}"></button>`:`<span class="it lock" title="${esc(m.earn)}">?</span>`).join("")}</div></div>`}
+let VIEW=null,PUSHED=false;
+/* the Collection has its own address (#collection): Back closes it, and a reload or bookmark reopens it */
+/* the galaxy view also has its own step in the history (#galaxy), so the phone's own back button closes it (John, 30 Dec); GL0 = the history length before it */
+let GL0=0,GDIRECT=false;
+/* the galaxy on a phone tells Home when an arm is open or it is zoomed in, so the button says where it leads (30 Dec) */
+window.LK_GAL=inside=>{const b=document.querySelector("#gview .back");if(b)b.lastChild.textContent=inside&&!GDIRECT?"Whole galaxy":"Back to Home"};
+function show(v,t){const was=VIEW;VIEW=v;
+ if(v==="galaxy"&&was!=="galaxy"){GDIRECT=!!t;if(location.hash!=="#galaxy"){GL0=history.length;location.hash="galaxy"}}
+ else if(was==="galaxy"&&v!=="galaxy"&&location.hash==="#galaxy"){if(GL0){const n=history.length-GL0;GL0=0;history.go(-Math.max(1,n))}else history.replaceState(null,"",location.pathname+location.search)}
+ if(v==="shelf"&&location.hash!=="#collection"){PUSHED=true;location.hash="collection"}
+ else if(was==="shelf"&&v!=="shelf"&&location.hash==="#collection"){if(PUSHED){PUSHED=false;history.back()}else history.replaceState(null,"",location.pathname+location.search)}const g=document.getElementById("gview"),c=document.getElementById("cview");
+ if(v==="galaxy"){const f=LAUNCHED&&preMap();if(f){const go=()=>{const w=f.contentWindow;try{w.LK_SHOW&&w.LK_SHOW();if(t)w.focusOn(+t-1);else w.LK_BACK&&w.LK_BACK()}catch(x){}};if(f.dataset.ready)setTimeout(go,40);else f.onload=()=>{f.dataset.ready=1;go()}}
+  else g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe src="${LAUNCHED?"map.html":"chart.html"}${t?"#topic-"+t:""}" title="${LAUNCHED?"Your galaxy":"Your star chart"}"></iframe>`}
+ g.classList.toggle("open",v==="galaxy");g.classList.toggle("chart",!LAUNCHED);c.classList.toggle("open",v==="shelf");if(v==="shelf")c.innerHTML=coll();if(!v)setTimeout(()=>{if(VIEW)return;const f=g.querySelector("iframe[data-pre]");if(f){try{f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK()}catch(x){}setTimeout(()=>{try{if(!VIEW)f.contentWindow.LK_HIDE()}catch(x){}},2500)}else g.innerHTML=""},600)}
+/* the Map is loaded ahead, out of sight, once Home has settled, and kept: a tap on a plinth, the window or Galaxy shows it at once (John, 30 Dec) */
+function preMap(){const g=document.getElementById("gview");let f=g.querySelector("iframe[data-pre]");if(!f){g.innerHTML=`<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><iframe data-pre="1" src="map.html?pre=1" title="Your galaxy"></iframe>`;f=g.querySelector("iframe");f.addEventListener("load",()=>{f.dataset.ready=1},{once:true})}return f}
+addEventListener("load",()=>{if(LAUNCHED)(window.requestIdleCallback||setTimeout)(()=>{if(!document.querySelector("#gview iframe"))preMap()},{timeout:2500})});
+document.addEventListener("click",e=>{const d=e.target.closest(".spine:not(.todo),.album,.bk3,.bk4,[data-frame],[data-album]")?null:e.target.closest("[data-door]");if(d){e.preventDefault();const k=d.dataset.door;if(k==="scope")window.LK_STUDENT&&LK_STUDENT.used&&LK_STUDENT.used("scope");
+  if(k==="close"){const f=document.querySelector("#gview iframe");try{if(!GDIRECT&&d.closest("#gview")&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}else if(k==="doors")doorAct();else if(k==="galaxy"||k==="shelf")show(k);else if(k==="topic"){/* Earth (John, 28 Dec): the whole plinth opens its topic, or the core skills, in the Map; the artefact is seen up close from there or the Collection */
+   if(EARTH||d.dataset.t==="s1"){const L=window.LK_STUDENT,b=L&&L.planURL?L.planURL.replace(/#.*$/,""):L&&L.offURL?L.offURL().replace(/#.*$/,""):"../student/dashboard.html";location.href=b+"#map/"+d.dataset.t}else show("galaxy",d.dataset.t)}else if(k==="plan"){if(window.LK_STUDENT&&LK_STUDENT.planURL)location.href=LK_STUDENT.planURL;else HKP.open()}else if(k==="rocket"){if(EARTH&&innerWidth>600&&innerHeight>450)document.getElementById("pad").contentWindow.postMessage({rocketOpen:true},location.origin);else location.href="rocket.html"}return}
+ const to=e.target.closest("[data-tool-open]");if(to){show(null);LKT.open(+to.dataset.toolOpen);return}
+ const t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;try{localStorage.setItem("lk-home7-tab",TAB)}catch(x){}render();return}
+ const al=e.target.closest("[data-album]");if(al&&window.LK_WRAPPED&&LK_WRAPPED.open())return;if(al){show("shelf");const c=document.getElementById("cview"),m=[...c.querySelectorAll(".shelf7 h3")].find(h=>/^Space images/.test(h.textContent));if(m)m.scrollIntoView({block:"start"});return}
+ const gl=e.target.closest("[data-go]");if(gl){location.href=gl.dataset.go;return}
+ /* a moment: its quote card, with Watch again; one with no quote yet plays straight away */
+ const mo=e.target.closest("[data-moment]");if(mo){const m=LK_MOMENTS.list().find(x=>x.id===mo.dataset.moment);if(m.quote)LK_MOMENTS.card(m.id,{again:m.again});else location.href=m.again;return}
+ const it=e.target.closest("[data-item]");if(it)HK.uc(it.dataset.item.replace(/^./,c=>c.toUpperCase()))});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VIEW&&!document.querySelector(".qk-ov,.pbd-ov")){const f=document.querySelector("#gview iframe");try{if(!GDIRECT&&VIEW==="galaxy"&&f&&f.contentWindow.LK_BACK&&f.contentWindow.LK_BACK())return}catch(x){}show(null)}});
+/* back from watching a moment again: the Collection; otherwise a big moment just reached plays now */
+/* the first opening waits for the student to open the doors themselves (John, 1 Jan); leaving first keeps it waiting for next time */
+if(FIRST&&LK_DOOR_PLACES[BDK])window.__pre=LK_DOOR_PRELOAD(LK_DOOR_PLACES[BDK],"img/room3d/doors-tryout/"+BDK+"-");if(FIRST)setTimeout(()=>{const b=document.getElementById("dk3");if(b)b.focus({preventScroll:true})},800);else if(location.hash==="#collection")show("shelf");else if(location.hash==="#galaxy")history.replaceState(null,"",location.pathname+location.search);else if(window.LK_MOMENTS&&window.LK_STUDENT&&LK_STUDENT.student){const nx=LK_MOMENTS.next();if(nx)location.replace(nx.play)}      /* a big moment just reached plays now, as on home-7.html */
+/* choosing the framed picture: one pop-up, Cancel left, Done right; closes on click outside or Esc */
+let PK=null;
+function picker3(){const el=document.getElementById("pk3")||document.body.appendChild(Object.assign(document.createElement("div"),{id:"pk3"}));
+ if(!PK){el.innerHTML="";return}
+ el.innerHTML=`<div class="hkp-back" data-pk="cancel"></div><div class="hkp pk3" role="dialog" aria-modal="true" aria-labelledby="pk3T"><header class="hkp-h"><h2 id="pk3T">Picture on the wall</h2></header>
+ <div class="hkp-b"><div class="pk3-g">${pics3().map(p=>`<button data-pk-id="${p[0]}" title="${esc(p[3]||"")}" aria-pressed="${p[0]===PK}"><img src="${p[2]}" alt="" loading="lazy">${esc(p[1])}</button>`).join("")}</div></div>
+ <footer class="hkp-f"><button class="btn quiet" data-pk="cancel">Cancel</button><button class="btn done" data-pk="done">Done</button></footer></div>`;
+ const b=el.querySelector('[aria-pressed=true]');if(b)b.focus()}
+document.addEventListener("click",e=>{if(e.target.closest("[data-frame]")){e.preventDefault();PK=picNow()[0];picker3();return}
+ if(!PK)return;const t=e.target.closest("[data-pk-id]");if(t){PK=t.dataset.pkId;picker3();return}
+ const a=e.target.closest("[data-pk]");if(a){if(a.dataset.pk==="done"){try{localStorage.setItem(PKEY,PK)}catch(x){}PK=null;picker3();render()}else{PK=null;picker3()}}});
+document.addEventListener("keydown",e=>{if(!PK)return;if(e.key==="Escape"){PK=null;picker3()}else if(e.key==="Enter")document.querySelector("[data-pk=done]").click()});
+HK.openTopic=t=>show("galaxy",t);HK.on(render);addEventListener("resize",render);
+/* the plaque's words are measured in their own typeface: draw again once it has loaded */
+try{document.fonts.load("700 20px 'Crimson Pro'").then(()=>render())}catch(x){}
+/* the book reader links back here with #collection; Back from the Collection takes the address off again */
+addEventListener("hashchange",()=>{if(location.hash==="#collection"){if(VIEW!=="shelf")show("shelf")}else if(VIEW==="shelf"){PUSHED=false;show(null)}else if(VIEW==="galaxy"&&location.hash!=="#galaxy"){GL0=0;show(null)}});
+/* this tab is trying the ship Home: Home and Back to Home elsewhere lead back here (frame.js, dashboard.js); today's Home clears it */
+try{sessionStorage.setItem("lk-ship-home","1")}catch(x){}
+
+}
+</script>
+</body></html>
