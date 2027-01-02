@@ -181,4 +181,7 @@ addEventListener("resize",()=>{layout();show();ctrl()});
 if(!LIST.length){document.getElementById("h").textContent="Reward books";document.getElementById("by").hidden=true;const e=document.getElementById("earned");e.className="mut";e.textContent=LK_RULES.book==="main"?"Make every star in a topic Main-sequence":"Light every star in a topic";e.hidden=false;document.getElementById("stage").hidden=true;document.getElementById("ctrl").innerHTML=BACK}
 else{document.fonts.ready.then(()=>{layout();show();ctrl();if(/[?&]open=1/.test(Q)&&found(cur))setTimeout(()=>setOpen(true),400)});
 draw()}
+
+/* mock-up: tell the page outside which pages are open, and turn when it asks */
+{const c0=ctrl;ctrl=function(){c0();parent.postMessage({p:sp+1,n:N},"*")};addEventListener("message",e=>{if(e.data&&e.data.turn)step(e.data.turn)});if(new URLSearchParams(location.search).get("out"))document.getElementById("ctrl").style.display="none"}
 </script></body></html>
