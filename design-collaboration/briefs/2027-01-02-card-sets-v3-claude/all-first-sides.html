@@ -1,0 +1,69 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Card sets v3</title><link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=Exo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet"><style>
+:root{
+ /* mock-up only; these go into tokens.css when the design is built */
+ --gq-bg1:#1b1533;--gq-bg2:#07081a;--gq-halo:#3a2d5c;--gq-gold:#ffd06a;--gq-ink:#f6efe2;--gq-mut:#cbbfdc;
+ --hr-bg:#1d4a78;--hr-grid:rgba(200,225,255,.16);--hr-edge:#e0a45a;--hr-ink:#f1f6ff;--hr-mut:#c7d8f2;--hr-print:#f4f1ea;
+ --ip-bg:#ebe5d8;--ip-line:#2a2a33;--ip-ink:#1f1d24;--ip-mut:#4d4a57;--ip-acc:#8a5a12;
+ --pbd-sky:#0b0706;
+}
+body{margin:0;background:#070b17;color:#eef2ff;font-family:"Nunito Sans",system-ui,sans-serif;padding:26px 30px}
+h1{font:700 22px "Exo 2",sans-serif;margin:0 0 4px;text-align:center}
+.sub{font:600 14px "Nunito Sans";color:#bcc5e4;text-align:center;margin:0 0 16px}
+.grid{display:grid;gap:12px 28px;justify-content:center}
+.lab{font:600 14px "Nunito Sans";color:#bcc5e4;text-align:center;margin:0 0 6px}
+.slot{overflow:hidden}
+.c{width:940px;height:1316px;transform-origin:0 0;position:relative;border-radius:44px;overflow:hidden}
+.in{position:absolute;inset:92px 84px 84px;display:flex;flex-direction:column}
+.band{position:absolute;left:84px;right:84px;top:62px;display:flex;align-items:center;gap:20px;font:800 38px "Exo 2",sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.band svg{width:58px;height:58px;flex:0 0 auto}.band .n{margin-left:auto;font:700 34px "Nunito Sans";letter-spacing:0;text-transform:none}
+.s1 .in{top:150px}
+/* GREAT QUOTES: dark night, fine star dots, solid double gold line */
+.gq{background:radial-gradient(circle at 50% 38%,var(--gq-bg1),var(--gq-bg2) 70%);color:var(--gq-ink)}
+.gq::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,240,210,.55) 1.6px,transparent 2.2px),radial-gradient(circle,rgba(255,240,210,.35) 1.2px,transparent 1.8px);background-size:97px 89px,61px 67px;background-position:13px 7px,41px 29px;opacity:.55}
+.gq::after{content:"";position:absolute;inset:18px;border-radius:32px;border:14px double var(--gq-gold);pointer-events:none}
+.gq .band{color:var(--gq-gold)}.gq .band .n{color:var(--gq-mut)}
+.por{position:relative;flex:1 1 auto;display:flex;align-items:flex-end;justify-content:center}
+.por::before{content:"";position:absolute;left:50%;top:50%;width:820px;height:820px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--gq-halo),transparent 68%)}
+.por img{position:relative;height:100%;max-width:100%;object-fit:contain;object-position:bottom}
+.stand{position:relative;flex:1 1 auto;margin:10px 40px 0;border:4px dashed var(--gq-mut);border-radius:30px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 40px/1.35 "Nunito Sans";color:var(--gq-mut);padding:40px}
+.nm{position:relative;font:700 92px/1.04 "Crimson Pro",serif;color:var(--gq-gold);text-align:center;margin-top:34px}
+.q{position:relative;font:italic 400 66px/1.4 "Source Serif 4",Georgia,serif;color:var(--gq-ink)}
+.q.long{font-size:56px}
+.who{position:relative;font:700 40px "Nunito Sans";color:var(--gq-gold);margin-top:44px}
+/* PALE BLUE DOT side */
+.pbd{position:absolute;inset:18px;border-radius:32px;overflow:hidden;background:var(--pbd-sky);isolation:isolate}
+.pbd i{position:absolute;top:-20%;height:140%;transform:rotate(9deg);mix-blend-mode:screen;filter:blur(6px)}
+.pbd .r1{left:18%;width:120px;background:linear-gradient(90deg,transparent,rgba(120,70,40,.55),transparent)}
+.pbd .r2{left:43%;width:210px;background:linear-gradient(90deg,transparent,rgba(210,150,90,.55),rgba(240,200,150,.6),rgba(210,150,90,.55),transparent)}
+.pbd .r3{left:72%;width:90px;background:linear-gradient(90deg,transparent,rgba(150,110,170,.45),transparent)}
+.pbd .grain{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,235,210,.22) 1px,transparent 1.6px);background-size:7px 9px;opacity:.5}
+.pbd .dot{position:absolute;left:560px;top:860px;width:11px;height:11px;border-radius:50%;background:#bfe3ff;box-shadow:0 0 14px 4px rgba(170,215,255,.55)}
+.pbdin{position:absolute;inset:0;padding:150px 96px 0}
+.pbd-who{position:absolute;left:96px;bottom:110px;font:700 40px "Nunito Sans";color:var(--gq-gold)}
+/* A HISTORY OF ROCKETRY: mid blueprint blue, grid, dashed copper line + corner marks */
+.hr{background:var(--hr-bg);color:var(--hr-ink)}
+.hr::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--hr-grid) 2px,transparent 2px),linear-gradient(90deg,var(--hr-grid) 2px,transparent 2px),linear-gradient(rgba(200,225,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(200,225,255,.07) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-2px -2px}
+.hr::after{content:"";position:absolute;inset:22px;border-radius:30px;border:12px dashed var(--hr-edge);pointer-events:none}
+.hr .band{color:var(--hr-edge)}.hr .band .n{color:var(--hr-mut)}
+.yr{position:relative;margin:auto 0;text-align:center;font:800 300px/1 "Exo 2",sans-serif;letter-spacing:-.02em;color:var(--hr-ink);text-shadow:0 0 0 transparent}
+.yr small{display:block;font:700 44px "Nunito Sans";letter-spacing:.02em;color:var(--hr-mut);margin-top:26px}
+.print{position:relative;flex:0 0 auto;height:560px;background:var(--hr-print);padding:16px;border-radius:10px;transform:rotate(-1.2deg);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.print div{width:100%;height:100%;background:center/cover no-repeat;border-radius:4px}
+.t{position:relative;font:700 58px/1.12 "Exo 2",sans-serif;margin-top:40px}
+.ln{position:relative;font:600 36px/1.3 "Nunito Sans";margin:12px 0 22px}
+.hr .ln{color:var(--hr-mut)}
+ul{position:relative;margin:0;padding-left:40px}li{font:400 33px/1.42 "Nunito Sans";margin-bottom:12px}
+.cr{position:relative;font:600 26px/1.35 "Nunito Sans";margin-top:auto}
+.hr .cr{color:var(--hr-mut)}
+/* ICONIC PHOTOS: light paper mount, thin dark keyline, no pattern */
+.ip{background:var(--ip-bg);color:var(--ip-ink)}
+.ip::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(0,0,0,.025) 1px,transparent 1px);background-size:5px 5px}
+.ip::after{content:"";position:absolute;inset:30px;border-radius:26px;border:4px solid var(--ip-line);pointer-events:none}
+.ip .band{color:var(--ip-ink)}.ip .band .n{color:var(--ip-mut)}
+.ip .t{font-size:80px;margin-top:0}
+.ipyr{position:relative;font:700 150px/1 "Crimson Pro",serif;color:var(--ip-acc);margin:0 0 6px}
+.ip .ln{color:var(--ip-mut)}
+.ip .cr{color:var(--ip-mut)}
+.mount{position:absolute;inset:78px 78px 150px;background:center/cover no-repeat;box-shadow:0 0 0 3px var(--ip-line)}
+.mcr{position:absolute;left:78px;right:78px;bottom:92px;font:600 28px "Nunito Sans";color:var(--ip-mut);text-align:center}
+</style></head><body><h1>All first sides together</h1><p class="sub">Side 1 of every card in the three sets, as it comes out of the pack.</p><div class="grid" style="grid-template-columns:repeat(5,auto)"><div><div class="slot" style="width:282px;height:395px"><div class="c gq s1" style="transform:scale(0.3)"><div class="band"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>Great Quotes<span class="n">6 of 8</span></div><div class="in"><div class="por"><img src="img/galileo.webp" alt=""></div><div class="nm">Galileo Galilei</div></div></div></div></div><div><div class="slot" style="width:282px;height:395px"><div class="c gq s1" style="transform:scale(0.3)"><div class="band"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>Great Quotes<span class="n">5 of 8</span></div><div class="in"><div class="por"><img src="img/vangogh.webp" alt=""></div><div class="nm">Vincent van Gogh</div></div></div></div></div><div><div class="slot" style="width:282px;height:395px"><div class="c gq s1" style="transform:scale(0.3)"><div class="band"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>Great Quotes<span class="n">7 of 8</span></div><div class="in"><div class="por"><img src="img/bellburnell.webp" alt=""></div><div class="nm">Jocelyn Bell Burnell</div></div></div></div></div><div><div class="slot" style="width:282px;height:395px"><div class="c gq s1" style="transform:scale(0.3)"><div class="band"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>Great Quotes<span class="n">4 of 8</span></div><div class="in"><div class="stand">Stand-in: drawn portrait of Carl Sagan, smiling slightly, no props (ChatGPT)</div><div class="nm">Carl Sagan</div></div></div></div></div><div><div class="slot" style="width:282px;height:395px"><div class="c ip s1" style="transform:scale(0.3)"><div class="band"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="4" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-20 12 12)"/></svg>Iconic Photos<span class="n">2 of 8</span></div><div class="in" style="justify-content:center"><div class="ipyr">1968</div><div class="t">Earthrise</div><div class="ln">Earth from the Moon, Apollo 8, 24 Dec 1968</div><ul><li>Taken from lunar orbit on Christmas Eve 1968.</li><li>The Moon&#x27;s horizon in the photo is about 570 km from the spacecraft; Earth is about 386,000 km away.</li><li>The line between day and night crosses Africa.</li></ul></div></div></div></div><div><div class="slot" style="width:282px;height:395px"><div class="c ip s1" style="transform:scale(0.3)"><div class="band"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="4" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-20 12 12)"/></svg>Iconic Photos<span class="n">3 of 8</span></div><div class="in" style="justify-content:center"><div class="ipyr">2013</div><div class="t">The Day the Earth Smiled</div><div class="ln">Saturn backlit by the Sun, Cassini, 19 Jul 2013</div><ul><li>Cassini passed into Saturn&#x27;s shadow, so the Sun was hidden behind the planet and the rings were lit from behind.</li><li>It is 141 photos joined together, spanning about 650,000 km.</li><li>Earth is in it too, as a tiny dot. People on Earth were told in advance, the first time a photo of Earth from that far away was announced.</li></ul></div></div></div></div><div><div class="slot" style="width:282px;height:395px"><div class="c ip s1" style="transform:scale(0.3)"><div class="band"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="4" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-20 12 12)"/></svg>Iconic Photos<span class="n">5 of 8</span></div><div class="in" style="justify-content:center"><div class="ipyr">2022</div><div class="t">Pillars of Creation</div><div class="ln">James Webb Space Telescope, released 19 Oct 2022</div><ul><li>Columns of cool gas and dust in the Eagle Nebula (M16), about 6,500 light years away.</li><li>In near-infrared light the gas and dust look partly see-through, and newly formed stars show as bright red dots.</li><li>Some of the young stars here are thought to be only a few hundred thousand years old.</li></ul></div></div></div></div><div><div class="slot" style="width:282px;height:395px"><div class="c hr s1" style="transform:scale(0.3)"><div class="band"><svg viewBox="0 0 24 24"><path d="M12 1.5c3 2.5 4.5 6 4.5 10v5h-9v-5c0-4 1.5-7.5 4.5-10zM7.5 13l-3 4v3l3-2zM16.5 13l3 4v3l-3-2zM10 18h4l-2 4.5z" fill="currentColor"/></svg>A History of Rocketry<span class="n">1 of 8</span></div><div class="in"><div class="yr">1926</div></div></div></div></div><div><div class="slot" style="width:282px;height:395px"><div class="c hr s1" style="transform:scale(0.3)"><div class="band"><svg viewBox="0 0 24 24"><path d="M12 1.5c3 2.5 4.5 6 4.5 10v5h-9v-5c0-4 1.5-7.5 4.5-10zM7.5 13l-3 4v3l3-2zM16.5 13l3 4v3l-3-2zM10 18h4l-2 4.5z" fill="currentColor"/></svg>A History of Rocketry<span class="n">5 of 8</span></div><div class="in"><div class="yr">1969</div></div></div></div></div><div><div class="slot" style="width:282px;height:395px"><div class="c hr s1" style="transform:scale(0.3)"><div class="band"><svg viewBox="0 0 24 24"><path d="M12 1.5c3 2.5 4.5 6 4.5 10v5h-9v-5c0-4 1.5-7.5 4.5-10zM7.5 13l-3 4v3l3-2zM16.5 13l3 4v3l-3-2zM10 18h4l-2 4.5z" fill="currentColor"/></svg>A History of Rocketry<span class="n">8 of 8</span></div><div class="in"><div class="yr">2026</div></div></div></div></div></div></body></html>
