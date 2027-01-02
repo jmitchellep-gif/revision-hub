@@ -25,7 +25,7 @@
     host.appendChild(cv); const g = cv.getContext('2d');
     const P = {}, all = []; pieces(J).forEach(([n, f]) => all.push(P[n] = load(src + f + '.webp')));
     const sil = {}, shape = n => { if (sil[n]) return sil[n]; const i = P[n + 'N'], s = document.createElement('canvas'); s.width = i.naturalWidth; s.height = i.naturalHeight; const q = s.getContext('2d'); q.drawImage(i, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillRect(0, 0, s.width, s.height); return sil[n] = s; };
-    const rb = J.ringBox, warm = css('--bd-warm') || '#ffe2b4', pale = css('--bd-pale') || '#dce8ff';
+    const rb = J.ringBox, warm = css('--bd-warm'), pale = css('--bd-pale');
     /* one piece: its dark shape first, then each lamp's light added */
     const LIT = {}, light = (n, L) => { const key = LAMPS.map(l => P[n + l] ? Math.round(L[l] * 1000) : 0).join(), i = P[n + 'N'], c = LIT[n] || (LIT[n] = { s: document.createElement('canvas') }); if (c.key === key) return c.s;   /* the lamps added together, kept until one of them changes */
       if (!c.key) { c.s.width = i.naturalWidth; c.s.height = i.naturalHeight; c.q = c.s.getContext('2d'); } c.key = key; const q = c.q; q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; q.clearRect(0, 0, c.s.width, c.s.height); q.globalCompositeOperation = 'lighter';
@@ -40,14 +40,14 @@
     }
     const line = (p, dx, w, col, a) => { if (a <= .004) return; g.globalAlpha = Math.min(1, a); g.strokeStyle = col; g.lineWidth = w * Z; g.beginPath(); p.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](q[0] - x0 + dx, q[1] - y0)); g.stroke(); g.globalAlpha = 1; };
     const glow = (x, y, rx, ry, col, a) => { if (a <= .004) return; g.save(); g.translate(x, y); g.scale(rx, ry); const q = g.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, col); q.addColorStop(.35, col.replace(/[\d.]+\)$/, '.35)')); q.addColorStop(1, col.replace(/[\d.]+\)$/, '0)')); g.globalAlpha = Math.min(1, a); g.fillStyle = q; g.fillRect(-1, -1, 2, 2); g.restore(); g.globalAlpha = 1; };
-    const WARM = css('--bd-warm-rgba') || 'rgba(255,222,170,1)', PALE = css('--bd-pale-rgba') || 'rgba(205,222,255,1)';
+    const WARM = css('--bd-warm-rgba'), PALE = css('--bd-pale-rgba');
     const st = Math.sign(J.seamTop[0][0] - J.lock[0]) * TONGUE, b0 = J.seamBottom[0], t0 = J.seamTop[0], t1 = J.seamTop[1], b2 = J.seamBottom[2], b1 = J.seamBottom[1], my = J.lock[1], sl = TONGUE * .64;
     const EDGE = [[J.seamTop[2][0], J.seamTop[2][1] - 12], t1, t0, [J.lock[0] + st, my - sl], [J.lock[0] - st, my + sl], b2, b1, [b0[0], b0[1] + 12]];
     /* the face of each interlocking tongue: dark metal, a little lighter towards its lit edge */
     function tongue(o, jy, s, L) {
       const q = -s * TONGUE, y = s < 0 ? [t1[1], t0[1], my - sl, my] : [b1[1], b2[1], my + sl, my], a = Math.min(1, .35 + .65 * (L.S || 0)), P = new Path2D(); [[0, y[0]], [q, y[1]], [q, y[2]], [0, y[3]]].forEach((p, i) => P[i ? 'lineTo' : 'moveTo'](cx + o + p[0], p[1] - y0 + jy)); P.closePath();
-      const f = g.createLinearGradient(cx + o, 0, cx + o + q, 0); f.addColorStop(0, css('--bd-tongue-0') || '#1d1a19'); f.addColorStop(1, css('--bd-tongue-1') || '#4a443f');
-      g.save(); g.globalCompositeOperation = 'lighter'; g.clip(P); g.globalAlpha = a; g.fillStyle = f; g.fill(P); g.globalAlpha = a * .35; g.strokeStyle = css('--bd-tongue-2') || '#8a7c6c'; g.lineWidth = 2 * Z; g.stroke(P); g.restore(); g.globalAlpha = 1;
+      const f = g.createLinearGradient(cx + o, 0, cx + o + q, 0); f.addColorStop(0, css('--bd-tongue-0')); f.addColorStop(1, css('--bd-tongue-1'));
+      g.save(); g.globalCompositeOperation = 'lighter'; g.clip(P); g.globalAlpha = a; g.fillStyle = f; g.fill(P); g.globalAlpha = a * .35; g.strokeStyle = css('--bd-tongue-2'); g.lineWidth = 2 * Z; g.stroke(P); g.restore(); g.globalAlpha = 1;
     }
     /* S: {lamps:{N,O,I,R,S}, a:{ringA,ringB,hub}, inner: how far in the lock's light reaches (px), beam, flare, seam 0..1, seamA, bars 0..1, l, r: each leaf's travel px, j: jolt px, pale: the galaxy's light in the gap, edge} */
     let was = '';
@@ -67,7 +67,7 @@
       /* light along the join, outwards from the lock */
       if (S.seam > 0 && S.seamA > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.lineJoin = 'round'; const q = S.seam, up = J.seamTop, dn = J.seamBottom, yT = mix(t1[1] + 10, 0, 0); g.beginPath(); g.rect(0, cy - R[0] - q * (cy - R[0] + 14), W, 2 * R[0] + q * 2 * (H - cy - R[0] + 14)); g.clip(); [[7, .16], [3, .45], [1.3, 1]].forEach(([w, a]) => { line(up, 0, w, warm, a * S.seamA); line(dn, 0, w, warm, a * S.seamA); }); g.restore(); }
       /* the light waiting behind the rings */
-      if (S.beam > .004) { const w = J.gap + 2, len = R[0] - S.inner; g.globalAlpha = Math.min(1, S.beam); const q = g.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0); q.addColorStop(0, warm); q.addColorStop(.35, '#fffaf0'); q.addColorStop(.65, '#fffaf0'); q.addColorStop(1, warm); g.fillStyle = q; g.fillRect(cx - w / 2, cy - R[0] + jy, w, len); g.fillRect(cx - w / 2, cy + S.inner + jy, w, len); g.globalAlpha = 1; }
+      if (S.beam > .004) { const w = J.gap + 2, len = R[0] - S.inner; g.globalAlpha = Math.min(1, S.beam); const q = g.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0); q.addColorStop(0, warm); q.addColorStop(.35, css('--bd-hot')); q.addColorStop(.65, css('--bd-hot')); q.addColorStop(1, warm); g.fillStyle = q; g.fillRect(cx - w / 2, cy - R[0] + jy, w, len); g.fillRect(cx - w / 2, cy + S.inner + jy, w, len); g.globalAlpha = 1; }
       /* the bolts, drawn back into their housings */
       ['left', 'right'].forEach((s, i) => { const [a, b] = J.bars[s], w = b[0] - a[0], d = (w + 3) * S.bars * (i ? 1 : -1), o = i ? r : l; g.save(); g.beginPath(); g.rect(a[0] - x0 + o, a[1] - y0 + jy, w, b[1] - a[1]); g.clip(); piece('bars', L, o + d, jy, W, H); g.restore(); });
       /* the rings: each half goes with its own leaf */
@@ -143,9 +143,9 @@
       const w = o.sky.contentWindow; for (let i = 0; i < 80; i++) { try { M = w.eval('ready>1&&AM&&W?({LIT,IW,IH,TOP,CORE,spread,flareOf,cam,W,H}):null'); } catch (e) { M = null; } if (M && Math.abs(M.W - o.sky.clientWidth) < 2) break; await new Promise(r => setTimeout(r, 100)); }
       if (!M) return; if (w.LK_HIDE) w.LK_HIDE();
       M.done = M.TOP.map((t, i) => t.nodes.length && t.lit === t.nodes.length ? i : -1).filter(i => i >= 0); if (o.newest != null && M.done.includes(o.newest)) M.done = [...M.done.filter(i => i !== o.newest), o.newest];
-      const s = document.createElement('canvas'); s.width = gc.width; s.height = gc.height; const x = s.getContext('2d'); img(x, M.LIT); x.globalCompositeOperation = 'saturation'; x.fillStyle = '#000'; x.fillRect(0, 0, s.width, s.height); x.globalCompositeOperation = 'multiply'; x.fillStyle = css('--bd-grey') || '#8f97a8'; x.fillRect(0, 0, s.width, s.height);
+      const s = document.createElement('canvas'); s.width = gc.width; s.height = gc.height; const x = s.getContext('2d'); img(x, M.LIT); x.globalCompositeOperation = 'saturation'; x.fillStyle = '#000'; x.fillRect(0, 0, s.width, s.height); x.globalCompositeOperation = 'multiply'; x.fillStyle = css('--bd-grey'); x.fillRect(0, 0, s.width, s.height);
       /* a soft, pale, colourless core from the start: the brightest part of the grey galaxy, well below a lit arm */
-      const [cx, cy] = at(M.CORE), rg = x.createRadialGradient(cx, cy, 0, cx, cy, s.height * .34); rg.addColorStop(0, 'rgba(226,230,238,.44)'); rg.addColorStop(.12, 'rgba(214,220,232,.35)'); rg.addColorStop(.32, 'rgba(190,198,214,.17)'); rg.addColorStop(.62, 'rgba(170,180,200,.06)'); rg.addColorStop(1, 'rgba(160,170,190,0)'); x.globalCompositeOperation = 'screen'; x.fillStyle = rg; x.fillRect(0, 0, s.width, s.height); GREY = s;
+      const [cx, cy] = at(M.CORE), rg = x.createRadialGradient(cx, cy, 0, cx, cy, s.height * .34); rg.addColorStop(0, css('--bd-core-0')); rg.addColorStop(.12, css('--bd-core-1')); rg.addColorStop(.32, css('--bd-core-2')); rg.addColorStop(.62, css('--bd-core-3')); rg.addColorStop(1, css('--bd-core-4')); x.globalCompositeOperation = 'screen'; x.fillStyle = rg; x.fillRect(0, 0, s.width, s.height); GREY = s;
       M.done.forEach(i => M.flareOf(i));
       if (M.done.length) { const m = document.createElement('canvas'); m.width = m.height = 24; const y = m.getContext('2d', { willReadFrequently: true }); y.drawImage(M.flareOf(M.done[M.done.length - 1]), 0, 0, 24, 24); const d = y.getImageData(0, 0, 24, 24).data; let a = [0, 0, 0], n = 0; for (let i = 0; i < d.length; i += 4) { const v = d[i + 3]; a[0] += d[i] * v; a[1] += d[i + 1] * v; a[2] += d[i + 2] * v; n += v; } const h = Math.max(...a) || 1; tint = a.map(v => Math.round(255 * Math.pow(v / h, .8))); }
     }
@@ -158,13 +158,13 @@
       u.globalCompositeOperation = 'source-over'; u.clearRect(0, 0, gc.width, gc.height); u.drawImage(GREY, 0, 0);
       M.done.forEach((i, j) => { const f = fr[j]; if (f <= 0) return; const e = f < 1 ? .5 * f + .5 * sm(f) : 1, full = f >= 1, a = full ? M.flareOf(i) : M.spread(i, e * 1.08);
         u.globalCompositeOperation = 'source-over'; img(u, a, .92); u.globalCompositeOperation = 'lighter'; img(u, a, .18 + .22 * fl);
-        const T = M.TOP[i], s = M.cam.s * gc.width / M.W; T.nodes.forEach(nd => { const q = full ? 1 : k(e * 1.08 - nd.d / T.arm.len, 0, .07); if (q <= 0) return; const pop = full ? .35 : 1 - .65 * k(e * 1.08 - nd.d / T.arm.len, .07, .3), [x, y] = at([nd.x, nd.y]), r = (9 + 15 * pop + 7 * fl) * s, h = u.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, `rgba(255,255,255,${q})`); h.addColorStop(.18, `rgba(255,255,255,${.75 * q})`); h.addColorStop(.4, `rgba(${tint},${.35 * q})`); h.addColorStop(1, `rgba(${tint},0)`); u.fillStyle = h; u.fillRect(x - r, y - r, 2 * r, 2 * r); }); });
+        const T = M.TOP[i], s = M.cam.s * gc.width / M.W; T.nodes.forEach(nd => { const q = full ? 1 : k(e * 1.08 - nd.d / T.arm.len, 0, .07); if (q <= 0) return; const pop = full ? .35 : 1 - .65 * k(e * 1.08 - nd.d / T.arm.len, .07, .3), [x, y] = at([nd.x, nd.y]), r = (9 + 15 * pop + 7 * fl) * s, h = u.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, `rgba(${css('--bd-star-rgb')},${q})`); h.addColorStop(.18, `rgba(${css('--bd-star-rgb')},${.75 * q})`); h.addColorStop(.4, `rgba(${tint},${.35 * q})`); h.addColorStop(1, `rgba(${tint},0)`); u.fillStyle = h; u.fillRect(x - r, y - r, 2 * r, 2 * r); }); });
       u.globalCompositeOperation = 'source-over'; gc.style.opacity = 1 - away; M.fl = fl; M.arm = Math.max(0, ...fr);
     }
     function drawRoom(t, P) {
       const dark = sm(k(t, 0, 800)) * (1 - sm(k(t, AT['lamps-back'], T - 200))), key = [dark, P.open, P.gap > 0, ...Object.values(P.lamps), P.gap > 0 ? sm(k(t, AT['lamps-back'] + 300, T - 200)) : 0, M && M.arm ? .30 * sm(M.arm) + .35 * (M.fl || 0) : 0].map(v => Math.round(v * 250)).join(); if (key === rs) return; rs = key;
       q.setTransform(rk, 0, 0, rk, 0, 0); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; q.clearRect(0, 0, RW, RH + 60);
-      if (dark > 0) { q.fillStyle = `rgba(2,3,8,${DIM * dark})`; q.fillRect(0, 0, RW, RH + 60); }
+      if (dark > 0) { q.fillStyle = `rgba(${css('--bd-dark-rgb')},${DIM * dark})`; q.fillRect(0, 0, RW, RH + 60); }
       q.globalCompositeOperation = 'lighter'; const add = (i, a) => { if (a > .004 && ok(i)) { q.globalAlpha = Math.min(1, a); q.drawImage(i, 0, 0, RW, RH); } };
       const L = P.lamps, lit = (L.O + L.I + L.R + L.S) / 4 * dark; add(RP.on, .3 * lit * (1 - P.open));
       if (P.gap > 0) { const fade = .8 * (1 - sm(k(t, AT['lamps-back'] + 300, T - 200))), x = P.open * 2 * GAPS[GAPS.length - 1]; let i = 0; while (i < GAPS.length - 2 && GAPS[i + 1] < x) i++; const f = k(x, GAPS[i], GAPS[i + 1]), first = Math.min(1, x / GAPS[0]); add(RP['g' + i], (1 - f) * fade * first); add(RP['g' + (i + 1)], f * fade);

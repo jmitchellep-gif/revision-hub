@@ -222,3 +222,17 @@ body.big{--fs:19px;--fs-small:18px;--fs-cap:16px}
 :root{--quiet:#14263B8C}
 html body:not(#_) :is(.veil,.modal,.hkp-back,#bey,.cpop,#lqpop):not(#op *),html body:not(#_) dialog::backdrop{background:var(--quiet)!important;-webkit-backdrop-filter:blur(3px) brightness(.9)!important;backdrop-filter:blur(3px) brightness(.9)!important}
 body:has(:is(.veil,.hkp-back,.modal.open,dialog[open])) .lkd-foot{visibility:hidden}      /* the demo tab floats above everything, so it goes while a pop-up is open */
+
+/* blast doors (John, 2 Jan: the new doors, doors-scene.js) */
+:root{
+ --bd-warm:#ffe2b4;                       /* the seam and the rim strips */
+ --bd-warm-rgba:rgba(255,222,170,1);      /* the same light as a glow */
+ --bd-hot:#fffaf0;                        /* the middle of the light behind the rings */
+ --bd-pale:#dce8ff;                       /* galaxy light on the door edges */
+ --bd-pale-rgba:rgba(205,222,255,1);      /* galaxy light in the gap */
+ --bd-grey:#8f97a8;                       /* the galaxy before any topic is lit */
+ --bd-core-0:rgba(226,230,238,.44);--bd-core-1:rgba(214,220,232,.35);--bd-core-2:rgba(190,198,214,.17);--bd-core-3:rgba(170,180,200,.06);--bd-core-4:rgba(160,170,190,0); /* the grey galaxy's pale core */
+ --bd-star-rgb:255,255,255;               /* a star as the light reaches it */
+ --bd-dark-rgb:2,3,8;                     /* the room with its lights down */
+ --bd-tongue-0:#1d1a19;--bd-tongue-1:#4a443f;--bd-tongue-2:#8a7c6c; /* the doors' interlocking tongues: shade, light, edge */
+}
