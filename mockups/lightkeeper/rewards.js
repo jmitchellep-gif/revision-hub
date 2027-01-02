@@ -31,10 +31,10 @@ window.LK_QUOTES={
  "all-lit":{q:"There is stardust in your veins, we are literally, ultimately children of the stars.",
   who:"Jocelyn Bell Burnell",yr:"2012",src:"Euroscience Open Forum, Dublin, 2012",img:"img/quotes/qp-bellburnell.webp",credit:"",ok:true,
   checked:"Irish Times, 16 Jul 2012, \"The secret is in the stars\""},
- "all-main":{q:"Poets say science takes away from the beauty of the stars\u2014mere globs of gas atoms. Nothing is \u201cmere.\u201d I too can see the stars on a desert night, and feel them. But do I see less or more? \u2026 It does not do harm to the mystery to know a little about it. For far more marvelous is the truth than any artists of the past imagined!",
+ "all-main":{q:"Poets say science takes away from the beauty of the stars… It does not do harm to the mystery to know a little about it. For far more marvelous is the truth than any artists of the past imagined!",
   who:"Richard Feynman",yr:"1963",src:"The Feynman Lectures on Physics, 1963",img:"img/quotes/qp-feynman.webp",credit:"",ok:true,
   checked:"Vol. I, ch. 3, footnote 1, word for word from the Caltech page (John pasted the whole footnote, 25 Dec): https://www.feynmanlectures.caltech.edu/I_03.html",
-  cut:"John's final cut (1 Jan 2027): the vast-pattern passage left out, marked with an ellipsis; ends \"imagined!\" as on the Caltech page; US spelling \"marvelous\" as printed"}
+  cut:"John's shorter cut (2 Jan 2027, 10:20 PM KL): only the opening and the last two sentences, the gap marked with an ellipsis; US spelling \"marvelous\" as printed"}
 };
 
 /* The card faces (John, 2 Jan 2027): 24 cards in three sets, each a front (out of the pack) and a back (after it turns over), 940 x 1316.
@@ -101,7 +101,7 @@ const ROCKETS=[
   facts:["The first privately built liquid-fuel rocket to reach orbit.","The first three launches had all failed. Elon Musk said a fourth failure \"would have been absolutely game over\".","It took off from Kwajalein Atoll in the Pacific Ocean, carrying a 165 kg block in place of a satellite."],
   src:[["Space.com: SpaceX launches Falcon 1 into orbit","https://www.space.com/5905-spacex-successfully-launches-falcon-1-rocket-orbit.html"],["CBS News: 60 Minutes, 2014","https://www.cbsnews.com/news/tesla-and-spacex-elon-musks-industrial-empire"]],
   check:"JOHN 2 Jan 2027: the card is Flight 4 (28 Sep 2008, 23:15 UTC). The photo shows FLIGHT 5 (14 Jul 2009, SpaceX, public domain, Wikimedia Commons \"2009 Falcon 1 launches from Omelek Island 02.jpg\"); he chose it knowing that."},
- {id:"double-catch",name:"The whole rocket comes home",line:"21–22 Dec 2026 · Starship Flight 16",credit:"SpaceX",about:"Ship 43 held by the tower's arms at Starbase, Texas",cardCredit:"Photo: many photos from two days, combined. Andrew McCarthy",cardCreditUrl:"https://x.com/AJamesMcCarthy/status/2136474020480794878",
+ {id:"double-catch",name:"An entire orbital rocket is recovered",line:"21–22 Dec 2026 · Starship Flight 16",credit:"SpaceX",about:"Ship 43 held by the tower's arms at Starbase, Texas",cardCredit:"Photo: many photos from two days, combined. Andrew McCarthy",cardCreditUrl:"https://x.com/AJamesMcCarthy/status/2136474020480794878",
   facts:["Launched from Starbase, Texas, on 21 Dec 2026. Super Heavy Booster 23 flew back and was caught by the tower's arms about 6.5 minutes later.","Ship 43 released 24 Starlink satellites and went 14 times round Earth, about 275 km up.","About 22.5 hours after launch the tower caught the ship too: the first time both stages of a Starship came back on the same flight."],
   src:[["Spaceflight Now: Double catch","https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/"],["SpaceX photo, as published by autoevolution","https://www.autoevolution.com/news/starship-flight-16-in-glorious-photos-plus-the-juicy-details-of-a-mission-for-the-history-books-280332.html"]]}];
 

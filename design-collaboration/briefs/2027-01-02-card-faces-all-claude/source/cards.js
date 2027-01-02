@@ -9,7 +9,7 @@ rocketry:[
  {id:'5-1969',h:'People walk on the Moon',d:['20 Jul 1969 · Apollo 11'],l:['The first people to stand on','another world'],img:'apollo-11.jpg',box:[29,0,1542],bot:1004,ly:1174,ny:92,c:'NASA',names:[['Buzz Aldrin (Neil Armstrong in the visor)',470]]},
  {id:'6-1977',h:'A probe leaves our solar system',d:['Launched 5 Sep 1977 · Voyager 1'],l:['Now more than 1 light-day','away from Earth'],path:1,dk:1},
  {id:'7-2008',h:'A private rocket reaches orbit',d:['28 Sep 2008 · Falcon 1'],l:['If this fourth attempt had also failed,','SpaceX would have gone bankrupt'],img:'johns-photo-flight-5-2009-large.jpg',box:[520,330,1176],c:'SpaceX, 2009'},
- {id:'8-2026',h:'The whole rocket comes home',d:['21–22 Dec 2026 · Starship Flight 16'],l:['‘The Holy Grail’ of','rocketry is achieved'],img:'double-catch-still-whole-1038x1840.png',box:[0,782,1038],c:'Many photos combined · Andrew McCarthy',local:1}],
+ {id:'8-2026',h:'An entire orbital rocket is recovered',hs:48,d:['21–22 Dec 2026 · Starship Flight 16'],l:['‘The Holy Grail’ of','rocketry is achieved'],img:'double-catch-still-whole-1038x1840.png',box:[0,782,1038],c:'Many photos combined · Andrew McCarthy',local:1}],
 quotes:[
  {id:'1-williams',n:'Sarah Williams',y:'1867',q:['Though my soul may set in darkness, it will rise in perfect light; I have loved the stars too fondly to be fearful of the night.'],p:'sarah-williams.png',note:'No known photograph'},
  {id:'2-wilde',n:'Oscar Wilde',y:'1892',q:['We are all in the gutter, but some of us are looking at the stars.'],p:'oscar-wilde.png'},
@@ -18,7 +18,7 @@ quotes:[
  {id:'5-van-gogh',n:'Vincent van Gogh',y:'1888',q:['For myself, I declare I don’t know anything about it. But the sight of the stars always makes me dream…'],p:'vincent-van-gogh.png'},
  {id:'6-galileo',n:'Galileo Galilei',y:'1623',q:['Philosophy is written in this grand book, the universe…','It is written in the language of mathematics…'],p:'galileo.png',L:[['“Philosophy is written','in this grand book,','the universe…'],['It is written in','the language of','mathematics…”']]},
  {id:'7-bell-burnell',n:'Jocelyn Bell Burnell',y:'2012',q:['There is stardust in your veins, we are literally, ultimately children of the stars.'],p:'j06.webp'},
- {id:'8-feynman',n:'Richard Feynman',y:'1963',q:['Poets say science takes away from the beauty of the stars—mere globs of gas atoms. Nothing is “mere.” I too can see the stars on a desert night, and feel them. But do I see less or more? … It does not do harm to the mystery to know a little about it. For far more marvelous is the truth than any artists of the past imagined!'],p:'richard-feynman.png'}],
+ {id:'8-feynman',n:'Richard Feynman',y:'1963',q:['Poets say science takes away from the beauty of the stars…','It does not do harm to the mystery to know a little about it. For far more marvelous is the truth than any artists of the past imagined!'],p:'richard-feynman.png'}],
 // back = [width of the photo on the card, x, y] of its centre; fronts use our greyscale squares
 iconic:[
  {id:'1-blue-marble',n:['The Blue Marble'],y:'1972',g:'blue-marble.jpg',img:'blue-marble.jpg',w:1217,c:'NASA'},
