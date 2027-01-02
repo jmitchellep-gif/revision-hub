@@ -33,7 +33,7 @@ li{margin:.35em 0}
 <script src="data.js"></script><script src="stars.js"></script><script src="student.js"></script><script src="artefacts.js"></script><script src="rewards.js"></script>
 <script>
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const SETS={image:"Space photo",rocketry:"Rocketry"};
+const SETS={image:"Iconic Photos",rocketry:"A History of Rocketry"};
 const id=(location.search.match(/[?&]c=([a-z0-9-]+)/)||[])[1]||"image-earthrise";
 const c=LK_SLOTS.find(s=>s.id===id&&SETS[s.set])||LK_SLOTS.find(s=>s.id==="image-earthrise");
 const got=LK_EARNED(c)!==false;

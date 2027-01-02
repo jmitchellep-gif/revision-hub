@@ -644,8 +644,8 @@ function coll(){/* the sets of 8 come from rewards.js (LK_SLOTS, LK_EARNED; "Bui
  const nm=MOS.filter(m=>m.got).length;
  return `<button class="btn back bk" data-door="close">${ic("back",18)}Back to Home</button><h2>Collection and tools</h2>
  <div class="shelf7" style="flex:.8"><h3>Tools</h3><div class="row">${[["calc","Calculator","Fractions, powers and roots as written"],["paper","Equations","Pearson's list, words and symbols"],["book","Specification","Every point, with your ratings"]].map(([i,n,d],k)=>`<button class="it tool" data-tool-open="${k}">${ic(i,26)}${n}<span>${d}</span></button>`).join("")}</div></div>
- <div class="cgrid">${shelf("book","Books")}${shelf("artefact","Artefacts")}${shelf("image","Space images")}${shelf("rocketry","Rocketry")}</div>
- <div class="shelf7"><h3>Moments <span>${nm} of ${MOS.length}${(m=>m?" · Next: "+esc(m.earn):"")(MOS.find(m=>!m.got))}</span></h3><div class="row">${MOS.map(m=>m.got?`<button class="it card" data-moment="${m.id}" title="${esc(m.n)}"><img src="${esc(m.pic)}" alt="${esc(m.n)}"></button>`:`<span class="it lock" title="${esc(m.earn)}">?</span>`).join("")}</div></div>`}
+ <div class="cgrid">${shelf("book","Books")}${shelf("artefact","Artefacts")}${shelf("image","Iconic Photos")}${shelf("rocketry","A History of Rocketry")}</div>
+ <div class="shelf7"><h3>Great Quotes <span>${nm} of ${MOS.length}${(m=>m?" · Next: "+esc(m.earn):"")(MOS.find(m=>!m.got))}</span></h3><div class="row">${MOS.map(m=>m.got?`<button class="it card" data-moment="${m.id}" title="${esc(m.n)}"><img src="${esc(m.pic)}" alt="${esc(m.n)}"></button>`:`<span class="it lock" title="${esc(m.earn)}">?</span>`).join("")}</div></div>`}
 let VIEW=null,PUSHED=false;
 /* the Collection has its own address (#collection): Back closes it, and a reload or bookmark reopens it */
 /* the galaxy view also has its own step in the history (#galaxy), so the phone's own back button closes it (John, 30 Dec); GL0 = the history length before it */
