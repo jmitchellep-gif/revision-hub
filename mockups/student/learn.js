@@ -313,4 +313,6 @@ addEventListener('focusin',e=>{const t=e.target;t.matches('.lrn input[type=text]
 addEventListener('pointerdown',()=>document.documentElement.classList.add('mouse'),true);addEventListener('keydown',()=>document.documentElement.classList.remove('mouse'),true);
 /* These key ideas are learned in their lab (John, 24 Dec: one place to learn); the address of its Learn, or null for a lesson that is still here. */
 const lab=Stu.learnLab;
-return{has,lab,steps,begin,frame,show,page,open:()=>render(1)}})();
+/** Write what you remember about one key idea, straight away: the topic's notes page then opens on it (a rocket task, pages.js). */
+const remember=(t,star)=>{page('notes',t);if(!S.write)S.write=Object.assign(newBlurt(),{i:Math.max(0,D.ready.indexOf(star))})};
+return{has,lab,steps,begin,frame,show,page,remember,open:()=>render(1)}})();

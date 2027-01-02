@@ -271,7 +271,7 @@ window.Dash = (function () {
     if (new1) S.save();
   }
   takeMarks();
-  addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#plan.*|#results.*|#map.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) { var f = null; try { f = window.frameElement; } catch (z) {} if (f && f.hidden) stale = true; else Pages.draw(); } });     // work finished in another tab
+  addEventListener('storage', function (e) { if (/-results$/.test(e.key || '')) takeMarks(); if (/^(cs-|lk-profile|lk-papers|lk-skills|lk-.*-results)/.test(e.key || '') && /^(#home|#plan.*|#results.*|#map.*)?$/.test(location.hash) && !document.querySelector('.veil,.menu')) { var f = null; try { f = window.frameElement; } catch (z) {} if (f && f.hidden) stale = true; else Pages.draw(); } });     // work finished in another tab
   /* in the one menu, work is finished while this page is out of sight: it is drawn again as it is shown (frame.js, front) */
   var stale = false; addEventListener('cosmos-front', function () { if (stale && !document.querySelector('.veil,.menu')) { stale = false; Pages.draw(); } });
   return { paused: kept, storyOn: storyOn, open: open, bar: bar, course: course, home: home, skill: skill, steps: skillSteps, STEPS: SKILL_STEPS, ideas: ideas, skillChecks: skillChecks, CORE: CORE, coreLife: coreLife, coreTest: coreTest, storyHome: storyHome, storyOn: storyOn, coreUrl: coreUrl, coreNext: coreNext, corePick: corePick, edit: edit, results: function (v, t, star) { return Results.page(v, t, star); }, BARS: BARS, NEED: NEED, facts: facts, track: track, ratingKey: ratingKey, tests: tests, grade: grade, average: average };

@@ -24,6 +24,11 @@ window.Stu = (function () {
   if (!mine.confLog) mine.confLog = base.confLog || {};     // each topic's average confidence on the days it changed (progress.js)
   if (!mine.skillRatings && window.SKILL_POINTS) mine.skillRatings = base.skillRatings;     // skill point: 1 to 5
   if (mine.target === undefined) mine.target = base.target;
+  /* One target grade on both Homes (3 Jan 2027): the story Home keeps it in lk-profile, with the time it was chosen. The later choice counts, when both show the same demo student (lk-as). Signed in, hub.js does this */
+  function sameOne() { try { return !window.COSMOS_HUB && localStorage.getItem('lk-as') === id; } catch (e) { return false; } }
+  function takeTarget() { var p = profile(); if (!sameOne() || !p.target || !(p.targetAt > (mine.targetAt || 0))) return false; mine.target = held = p.target; mine.targetAt = p.targetAt; return true; }
+  function giveTarget() { if (mine.target === held) return; held = mine.target; mine.targetAt = Date.now(); if (!sameOne()) return; var p = profile(); p.target = mine.target; p.targetAt = mine.targetAt; set('lk-profile', p); }
+  var held = mine.target; takeTarget();
   /* the tools drawer keeps ratings under its own name. Ratings this student made there (on Home or the rocket) come back first, or loading here would wipe them (31 Dec) */
   if (get('lk-rate5-who', null) === id) { var r5 = get('lk-rate5', null); if (r5 && JSON.stringify(r5) !== JSON.stringify(mine.ratings)) { mine.ratings = r5; set('cs-' + id, mine); } }
   try { localStorage.setItem('lk-rate5', JSON.stringify(mine.ratings)); localStorage.setItem('lk-rate5-who', JSON.stringify(id)); if (!window.COSMOS_DASHBOARD || !localStorage.getItem('lk-game')) localStorage.setItem('lk-game', story ? 'on' : 'off'); } catch (e) {}     // the dashboard is always drawn with the story off, and that isn't the student's own choice
@@ -65,9 +70,10 @@ window.Stu = (function () {
   })();
 
   var by = {}; STARS.forEach(function (s) { by[s.id] = s; });
-  function save() { set('cs-' + id, mine); fresh = null; if (JSON.stringify(mine.ratings) !== localStorage.getItem('lk-rate5')) { set('lk-rate5', mine.ratings); set('lk-rate5-who', id); } }     // Home and the rocket count ratings from lk-rate5 (31 Dec)
+  function save() { giveTarget(); set('cs-' + id, mine); fresh = null; if (JSON.stringify(mine.ratings) !== localStorage.getItem('lk-rate5')) { set('lk-rate5', mine.ratings); set('lk-rate5-who', id); } }     // Home and the rocket count ratings from lk-rate5 (31 Dec)
+  addEventListener('storage', function (e) { if (e.key === 'lk-profile' && takeTarget()) save(); });
   /** Another tab has saved this student's work: take it up here, or the next save from this tab would undo it. */
-  addEventListener('storage', function (e) { if (e.key !== 'cs-' + id || !e.newValue) return; var now = get('cs-' + id, null); if (!now) return; Object.keys(mine).forEach(function (k) { delete mine[k]; }); Object.assign(mine, now); fresh = null; });
+  addEventListener('storage', function (e) { if (e.key !== 'cs-' + id || !e.newValue) return; var now = get('cs-' + id, null); if (!now) return; Object.keys(mine).forEach(function (k) { delete mine[k]; }); Object.assign(mine, now); held = mine.target; fresh = null; });
   /** Everything done, without Paper 2P questions on Double Award. */
   /** Marks earned with the notes open show nothing about what the student knows, so they stay out of every figure (26 Dec). */
   function noted(r) { return !!r.notes || / TEST-\S*-notes /.test(' ' + (r.part || '') + ' '); }

@@ -74,7 +74,7 @@
   D.stars.forEach(function (s) { waits[s.t] = waits[s.t] || toRate(s); });
   function some(l, f) { return l.some(f); }
   var done = { profile: D.target, rate1: some(Object.keys(waits), function (t) { return !waits[t]; }), learn: H.json('lk-learned', []).length, star: C.lit, skill: D.core.results.length, exam: exam.length,
-    long: some(own, function (r) { return r.kind === 'Exam question' ? r.of >= 5 : some(r.parts || [], function (p) { return p[2] >= 5; }); }), fix: some(H.json('lk-lost', []), function (x) { return x.fix === 'done'; }),
+    long: some(own, function (r) { return r.kind === 'Exam question' || r.kind === 'Long answer' ? r.of >= 5 : some(r.parts || [], function (p) { return p[2] >= 5; }); }), fix: some(H.json('lk-lost', []), function (x) { return x.fix === 'done'; }),
     diag: some(own.concat(D.core.results), function (r) { return r.kind === 'Diagnostic test'; }), rateall: !some(Object.keys(waits), function (t) { return waits[t]; }), main: some(D.stars, function (s) { return D.state[s.id].stage === 3 || (D.state[s.id].passes || []).length; }),
     marks30: exam.reduce(function (a, r) { return a + r.got; }, 0) >= 30, paper: some(own, function (r) { return r.kind === 'Topic review'; }) };      // flashcards and blurting leave nothing else behind, so only used() shows those
   function parts() { return F.launched ? ALL.slice() : Object.keys(PART).filter(function (k) { return done[k] || F['use' + k]; }).map(function (k) { return PART[k]; }); }

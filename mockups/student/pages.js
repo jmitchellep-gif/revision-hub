@@ -231,6 +231,33 @@ window.Pages = (function () {
   /** Load afresh, without the demo options in the address, which would undo the change. */
   function again(hash) { if (location.search) location.href = location.pathname + hash; else { location.hash = hash; location.reload(); } }
 
+  /** #start/task/<key>: a rocket part's task (lightkeeper/rocket-parts.js), opened where it is done: the lesson, quiz or exam questions themselves, never the page above them (3 Jan 2027).
+      The key idea is the plan's next one, or the first in its topic with that activity to do. */
+  function rocketTask(key) {
+    var x = TopicSpace.now(), t = x && S.TOPICS[x.t] && x.t || TopicMap.first(), ids = (x ? x.ids : []).concat(S.starsOf(t).map(function (s) { return s.id; })).filter(function (s, i, l) { return S.by[s] && l.indexOf(s) === i && !S.resting(s); });
+    function stay(hash) { history.replaceState(null, '', hash); draw(); }
+    /** The key idea's own button: learn, quiz or exam. */
+    function go(k, ok) {
+      if (ok) ids = ids.concat(Object.keys(S.by).filter(function (s) { return S.by[s].t && ids.indexOf(s) < 0 && !S.resting(s); }));     // any topic will do
+      for (var i = 0; i < ids.length; i++) { if (ok && !ok(ids[i])) continue; var b = (TopicSpace.acts(ids[i]) || { acts: [] }).acts.filter(function (y) { return y.k === k; })[0]; if (!b || b.go === 'none' || !b.go.run && !b.go.href) continue;
+        history.replaceState(null, '', '#map/' + S.by[ids[i]].t + '/' + ids[i]); S.begin(b.go); return; }
+      stay('#map/' + t);
+    }
+    var notes = window.COSMOS_NOTES || {}, n = notes[t] ? t : +Object.keys(notes)[0];
+    if (key === 'learn') return go('learn');
+    if (key === 'star') return go('quiz');
+    if (key === 'main') return go('quiz', function (s) { return S.checkLength(s) === S.RULES.check; });
+    if (key === 'exam' || key === 'marks30') return go('exam');
+    if (key === 'skill') { var K = window.LK_SKILL_STARS.map(function (k) { return Dash.coreUrl(k.id, true); }).filter(Boolean)[0]; if (!K) return stay('#map/s1'); history.replaceState(null, '', '#map/s1'); location.href = K; return; }
+    if (key === 'long') { history.replaceState(null, '', '#exams'); location.href = '../lightkeeper/skills/long-answer.html?who=' + S.id; return; }
+    if (key === 'paper') { history.replaceState(null, '', '#map/' + t); location.href = S.reviewUrl(t); return; }
+    if (key === 'flash') return stay('#cards/' + n);
+    if (key === 'blurt') { var L = S.mine.learned || {}, last = Object.keys(L).filter(function (s) { return S.by[s] && notes[S.by[s].t] && notes[S.by[s].t].ready.indexOf(s) >= 0; }).sort(function (a, b) { return L[b] - L[a]; })[0]; n = last ? S.by[last].t : n; Learn.remember(n, last || ids[0]); return stay('#notes/' + n); }
+    if (key === 'fix') { var w = S.mine.weak[0]; if (!w) return stay('#results/exam'); history.replaceState(null, '', '#results'); S.begin(S.improve(w)); return; }
+    if (key === 'diag') { var T = [t].concat(Object.keys(S.TOPICS).map(Number)).filter(function (q) { return S.TOPICS[q] && Diagnostic.info(q); }), d = T[0]; if (!d) return stay('#map'); stay('#map/' + d); return Diagnostic.info(d).open ? Run.start({ type: 'diagnostic', t: d }) : Diagnostic.ask(d); }
+    stay('#map');
+  }
+
   /* ---- which page ---- */
   var shown = null;
   function draw() {
@@ -242,6 +269,7 @@ window.Pages = (function () {
     var h = location.hash.slice(1).split('/'), p = h[0] || 'home', a = LK_STAR(h[1]), out, on = 'topics'; runs = [];
     if (Stu.starting) { bar('topics'); $('#page').innerHTML = '<main class="wrap run" id="main"><section class="panel card load" aria-busy="true" aria-label="Loading"><i></i><i></i><i></i></section></main>'; return; }
     if (window.Later && !Later.home() && Later.wait()) { bar(p); $('#page').innerHTML = '<main class="wrap run" id="main"><section class="panel card load" aria-busy="true" aria-label="Loading"><i></i><i></i><i></i></section></main>'; return; }     // later.js: this page's files are on their way
+    if (p === 'start' && a === 'task') return rocketTask(h[2]);
     /* #start: do the plan's next step, the one the Map shows; #start/S52/review: a quiz on that key idea, or /exam for its exam questions. The story Home's button comes here. Back leads to the Map */
     if (p === 'start' && a === 'carry') { history.replaceState(null, '', '#map'); var left = Run.all()[0]; if (left) Run.start(Run.ask(left)); else draw(); return; }
     if (p === 'start') { var to = S.by[a]; history.replaceState(null, '', '#map' + (to ? '/' + to.t + '/' + a : '')); if (to) { to = S.task(/^(review|exam)$/.test(h[2]) ? h[2] : 'check', a); if (to.kind === 'lab') to.href = to.href.replace('mode=explore', 'mode=check'); S.begin(to); } else if (!window.TopicSpace || !TopicSpace.begin()) draw(); return; }

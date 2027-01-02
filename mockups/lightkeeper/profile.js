@@ -17,7 +17,7 @@ const XT=[0,25,50],xtOf=p=>p.extra?(+p.extraPct||25):0;
 let P={...DEF};try{Object.assign(P,JSON.parse(localStorage.getItem("lk-profile")||"{}"))}catch(e){}
 const route=()=>{const q=(location.search.match(/[?&]route=(4PH1|4SD0)/)||[])[1];if(q)return q;try{const v=localStorage.getItem("lk-route");return ROUTES[v]?v:"4PH1"}catch(e){return "4PH1"}};
 let OPEN=false,VIEW="main",D=null,G=null,CONFIRM=false;   // D = draft profile, G = grade being picked
-const save=()=>{try{localStorage.setItem("lk-profile",JSON.stringify({...JSON.parse(localStorage.getItem("lk-profile")||"{}"),name:P.name,cls:P.cls,board:P.board,target:P.target,extra:!!P.extra,...(P.extra?{extraPct:+P.extraPct||25}:{}),...(P.examYear?{examYear:P.examYear}:{})}));if(P.route)localStorage.setItem("lk-route",P.route)}catch(e){}};
+const save=()=>{try{localStorage.setItem("lk-profile",JSON.stringify({...JSON.parse(localStorage.getItem("lk-profile")||"{}"),name:P.name,cls:P.cls,board:P.board,target:P.target,...(P.targetAt?{targetAt:P.targetAt}:{}),extra:!!P.extra,...(P.extra?{extraPct:+P.extraPct||25}:{}),...(P.examYear?{examYear:P.examYear}:{})}));if(P.route)localStorage.setItem("lk-route",P.route)}catch(e){}};
 const log=(from,to)=>{try{const L=JSON.parse(localStorage.getItem("lk-target-log")||"[]");L.push({from,to,at:new Date().toISOString(),lowered:to<from});localStorage.setItem("lk-target-log",JSON.stringify(L))}catch(e){}};
 
 /* the summer the student sits their exams (John, 26 Dec), kept as examYear and shared with the student view: this summer's, until July, and the next two */
@@ -67,7 +67,7 @@ function close(){OPEN=false;render();if(BACK&&BACK.focus&&document.contains(BACK
 function commitGrade(){const from=P.target,to=G;if(to==null)return false;
  if(from!=null&&to!==from&&!CONFIRM){CONFIRM=true;render();return false}
  if(from==null&&D.examYear)P.examYear=D.examYear;
- if(from!==to){P.target=to;D.target=to;if(from!=null)log(from,to);save();  setTimeout(()=>location.reload(),0)}
+ if(from!==to){P.target=to;P.targetAt=Date.now();D.target=to;if(from!=null)log(from,to);save();  setTimeout(()=>location.reload(),0)}
  return true}
 function done(){if(VIEW==="grade"){if(!commitGrade())return;if(OPEN==="grade"){close();return}VIEW="main";CONFIRM=false;render();return}
  const nm=($("#lkpName")||{}).value;D.name=(nm||"").trim()||P.name;
