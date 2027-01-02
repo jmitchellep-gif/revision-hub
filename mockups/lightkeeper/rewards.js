@@ -80,10 +80,10 @@ const ROCKETS=[
  {id:"sputnik",name:"The first satellite orbits Earth",line:"4 Oct 1957 · Sputnik 1",credit:"NASA",about:"A full-size model at the Paris Air Show, 1975",
   facts:["Launched by the Soviet Union.","A sphere 58 cm across, with a mass of 83.6 kg.","It took about 98 minutes to go once round Earth."],
   src:[["NASA image S76-22361",NIL+"S76-22361"],["NASA: Dawn of the space age","https://www.nasa.gov/history/dawn-of-the-space-age"]]},
- {id:"gagarin-tereshkova",name:"People go into space",line:"1961 and 1963 · Yuri Gagarin and Valentina Tereshkova",credit:"",
+ {id:"gagarin-tereshkova",name:"People go into space",line:"1961 and 1963 · Yuri Gagarin and Valentina Tereshkova",credit:"",img:"img/cards/gagarin-tereshkova.jpg",
   facts:["On 12 Apr 1961, Yuri Gagarin, aged 27, became the first person to orbit Earth, in Vostok 1.","On 16 Jun 1963, Valentina Tereshkova, aged 26, became the first woman in space, in Vostok 6.","Her flight lasted 2 days, 23 hours and 12 minutes."],
   src:[["NASA: Vostok 1","https://www.nasa.gov/image-article/vostok-1-control-panel/"],["ESA: First woman in space","https://www.esa.int/About_Us/ESA_history/50_years_of_humans_in_space/First_woman_in_space_Valentina"]],
-  check:"No photo yet: the ones found are credited to Roscosmos with no licence"},
+  check:"Photos chosen by John, 2 Jan 2027. Owner and licence NOT confirmed (Soviet-era press portraits, source not traced); swap if questioned. Pair by ChatGPT (design-collaboration/briefs/2027-01-02-gagarin-tereshkova-chatgpt/), both faces checked against John's originals (crop, scale and tone only); dividing line and names ours. Fallback pair: /mnt/project-files/design/gagarin-tereshkova-2-jan/"},
  {id:"apollo-11",name:"People walk on the Moon",line:"20 Jul 1969 · Armstrong and Aldrin, with Collins",credit:"NASA",
   facts:["Buzz Aldrin walking near the lunar module Eagle; Neil Armstrong took the photo.","They landed in the Sea of Tranquillity.","Michael Collins stayed in orbit in the command module Columbia."],
   src:[["NASA image AS11-40-5903",NIL+"as11-40-5903"]]},
@@ -107,7 +107,7 @@ IMAGES.forEach((c,i)=>slots.push({...c,id:"image-"+c.id,set:"image",n:i+1,img:"i
  need:i?"Light every star in "+(i+1)+" topics":"Light every star in a topic"}));
 for(let i=0;i<8;i++)slots.push({id:"book-"+(i+1),set:"book",n:i+1,href:"book-open.html?b="+i,
  need:i?"Make every star Main-sequence in "+(i+1)+" topics":"Make every star in a topic Main-sequence"});
-ROCKETS.forEach((c,i)=>slots.push({...c,id:"rocketry-"+c.id,set:"rocketry",n:i+1,img:c.credit?"img/cards/"+c.id+".jpg":null,
+ROCKETS.forEach((c,i)=>slots.push({...c,id:"rocketry-"+c.id,set:"rocketry",n:i+1,img:c.img||(c.credit?"img/cards/"+c.id+".jpg":null),
  need:i?"Finish or master core skills ("+(i+1)+" of 8)":"Light every star in a core skill"}));
 window.LK_SLOTS=slots;
 

@@ -57,7 +57,7 @@ Taken in shelf order (`book-open.html`, `books.js`). John chose and pasted every
 
 ## The 16 picture cards: first draft (25 Dec)
 
-Each space photo and rocketry card has the real photo from its agency (15 of 16), a title, a date line, three checked facts and their sources: `rewards.js` (`LK_SLOTS`), shown plainly by `card.html?c=<id>` until ChatGPT designs the card. The facts are taken from the sources' own words, with no story text; choosing which three facts is ours. Rocketry 4 (Gagarin and Tereshkova) has no photo yet (`docs/IMAGES-TO-REPLACE.md`).
+Each space photo and rocketry card has the real photo from its agency (16 of 16), a title, a date line, three checked facts and their sources: `rewards.js` (`LK_SLOTS`), shown plainly by `card.html?c=<id>` until ChatGPT designs the card. The facts are taken from the sources' own words, with no story text; choosing which three facts is ours. Rocketry 4 (Gagarin and Tereshkova) uses two portraits John chose on 2 Jan 2027, side by side in one picture; their rights are not confirmed (`docs/IMAGES-TO-REPLACE.md`).
 
 ## Rocketry (8): the core skills
 
