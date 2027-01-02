@@ -83,7 +83,7 @@
   };
 
   /* ---------- the first opening ---------- */
-  const MOMENTS = window.LK_DOOR_MOMENTS = [['ring-1-start', 700], ['lock-start', 700], ['ring-1', 1600], ['ring-2-start', 1780], ['ring-2', 2620], ['ring-3-start', 2780], ['ring-3', 3600], ['bars-back', 4000], ['doors-start', 4600], ['doors-moving', 5050], ['doors-settle', 7900], ['grey-hold', 8100], ['arm-lights', 9200], ['lamps-back', 10900], ['card', 12300]];
+  const MOMENTS = window.LK_DOOR_MOMENTS = [['ring-1-start', 700], ['lock-start', 700], ['ring-1', 1600], ['ring-2-start', 1780], ['ring-2', 2620], ['ring-3-start', 2780], ['ring-3', 3600], ['bars-back', 4000], ['doors-start', 4600], ['doors-moving', 5050], ['doors-settle', 7900], ['grey-hold', 7950], ['arm-lights', 8000], ['lamps-back', 9700], ['card', 11100]];   /* John, 2 Jan: a shorter wait before the galaxy lights up (it was 1.3 s after the doors settled, at 9.2 s; now as they settle, at 8.0 s) */
   const AT = Object.fromEntries(MOMENTS), T = AT.card;
   const DIM = .33, FLARE = AT['lamps-back'] - 150;                 /* the room keeps two thirds of its light */
   /* room, doors and galaxy for any moment t */

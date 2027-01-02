@@ -305,6 +305,7 @@ body.dk.tall,body.dk.phone{overflow-x:hidden;overflow-y:auto}
 .cer3.calm3 *{transition-duration:.3s!important;animation:none!important}
 .skip3{position:absolute;z-index:9;min-height:34px!important;padding:0 14px!important;font-size:13px;opacity:.8;background:var(--dk-hud)!important;min-height:44px;color:var(--ink)}.cer3 #dk3{pointer-events:none}.cer3 .hot,.cer3 .p3,.cer3 .bk4{pointer-events:none}
 .cer3:not(.fade3) .fl3b{opacity:0}.cer3.grey3 #sky7{filter:grayscale(1) brightness(.45)}.cer3.grey3 .fl3b{opacity:1}.cer3.grey3 .fl3{opacity:1!important}.cer3.grey3.fade3 .fl3{opacity:0!important;transition:opacity 2.4s ease!important}
+.grey3e #sky7{filter:grayscale(1) brightness(.45)}.grey3e #sky7p{-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 var(--r),transparent calc(var(--r) + 14%));mask-image:radial-gradient(circle at 50% 50%,#000 var(--r),transparent calc(var(--r) + 14%))}#sky7p{position:absolute;border:0;pointer-events:none;background:#000}
 .cer3.grey3 #sky7p{-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 var(--r),transparent calc(var(--r) + 14%));mask-image:radial-gradient(circle at 50% 50%,#000 var(--r),transparent calc(var(--r) + 14%))}.cer3 .fl3b{transition:opacity 2s ease}#sky7p{position:absolute;border:0;pointer-events:none;background:#000}
 .fl3b{position:absolute;pointer-events:none;-webkit-backdrop-filter:saturate(var(--sat));backdrop-filter:saturate(var(--sat));-webkit-mask-image:linear-gradient(transparent,#000 60px);mask-image:linear-gradient(transparent,#000 60px)}
 .fl3{position:absolute;pointer-events:none;-webkit-backdrop-filter:saturate(0) sepia(.45) brightness(.88);backdrop-filter:saturate(0) sepia(.45) brightness(.88);-webkit-mask-image:linear-gradient(transparent,#000 60px);mask-image:linear-gradient(transparent,#000 60px)}   /* the strong count beside stars lit, as the Map and the ground view give it (31 Dec) */
@@ -465,10 +466,22 @@ function doorAct(){if(DBUSY)return;if(FIRST&&!FDONE){FDONE=true;doorSign();first
  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,opening=DOORS!=="open";
  document.querySelectorAll(".fl3").forEach(f=>{f.style.transition=calm?"none":"opacity 3s ease";f.style.opacity=opening?0:1});
  DBUSY=true;DMOVE=opening?"Opening":"Closing";doorSign();
+ const lit=opening&&!calm?lightUp(EVERY_LIGHT,1800):null;
  const fin=()=>{BDGO=null;DOORS=opening?"open":"closed";try{localStorage.setItem(DKEY,DOORS)}catch(x){}
   const w=document.querySelector("#sceneB .hot.win");if(w){w.dataset.door=opening?"galaxy":"doors";w.setAttribute("aria-label",opening?"Your galaxy: open the map":"Blast doors")}
   DMOVE="";doorSign();DBUSY=false};
  doorsGo(opening,fin,calm)}
+/* EVERY OPENING LIGHTS THE GALAXY (John, 2 Jan: "each time we open and close the blast doors, including the first one, we should have it light up
+   with whatever is currently shown"; a shorter wait before it starts). The doors part on the galaxy in dim grey, then the student's own stars light
+   from the core outwards. A copy of the window's galaxy (#sky7p) grows from the middle over the greyed one. Everyday: the light starts 2.8 s
+   after the click, as the doors come fully apart on the grey galaxy, and takes 1.8 s */
+const EVERY_LIGHT=2800;
+function lightUp(startMs,dur){const sky=document.getElementById("sky7");if(!sky)return null;const B=document.body.classList;let gone=false,t1=0;
+ const pk=document.createElement("iframe");pk.id="sky7p";pk.tabIndex=-1;pk.title="";pk.src=sky.src;pk.style.cssText=sky.style.cssText;pk.style.setProperty("--r","0%");sky.after(pk);B.add("grey3e");
+ const t0=performance.now(),grow=()=>{if(gone)return;const a=performance.now(),step=t=>{if(gone||!pk.isConnected)return;const k=Math.min(1,(t-a)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;pk.style.setProperty("--r",(e*120).toFixed(1)+"%");if(k<1)requestAnimationFrame(step);else{B.remove("grey3e");pk.remove()}};requestAnimationFrame(step)};
+ let loaded=false;pk.addEventListener("load",()=>{loaded=true});
+ t1=setTimeout(function wait(){if(gone)return;if(loaded||performance.now()-t0>startMs+1500)grow();else t1=setTimeout(wait,100)},startMs);
+ return {done(){/* the doors have finished: the light carries on to its end on its own */},stop(){gone=true;clearTimeout(t1);B.remove("grey3e");pk.remove()}}}
 /* THE BLAST DOORS (John, 1 Jan: the three-ring lock, then the doors part with effort), drawn by blast-doors.js from the films thread's pieces.
    Everyday opening is quicker than the first (speed 1.8, about 3.6 s); closing 2.9 s. A redraw of the room makes them again where they were */
 let BD=null,BDK="",BDGO=null;const BD_EVERY=1.8;
