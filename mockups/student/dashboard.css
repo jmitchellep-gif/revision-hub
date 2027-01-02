@@ -46,7 +46,7 @@
 .d-stop.d-rest .d-dot{background:var(--dash-rest);color:var(--dash-rest-ink)}.d-stop.d-rest .d-dot .ic{width:17px;height:17px;stroke-width:3}
 .d-route.d-many{gap:0 8px}.d-path:has(.d-many){grid-template-columns:264px minmax(0,1fr);gap:14px}.d-many .d-stop:not(:last-child) .d-mn:after{margin-right:-8px}
 button.d-stop:hover b{text-decoration:underline;text-underline-offset:3px}
-.d-picks{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.d-picks:has(:nth-child(9):last-child){grid-template-columns:repeat(5,1fr)}.d-picks button{background:var(--dash-pick);border:1px solid var(--dash-pick-line);border-radius:8px;text-align:center;font-weight:800;color:var(--dash-seg-ink)}.d-picks button:hover{background:var(--dash-pick-hover)}
+.d-picks{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.d-picks:has(:nth-child(9):last-child){grid-template-columns:repeat(5,1fr)}.d-picks button{background:var(--dash-pick);border:1px solid var(--dash-pick-line);border-radius:8px;text-align:center;font-weight:800;color:var(--dash-seg-ink)}.d-picks button:hover{background:var(--dash-pick-hover)}.d-nt.d-mix{margin:8px 0 2px;font-size:16px;line-height:20px}
 
 /* grades and totals */
 .d-sts{display:grid;grid-template-columns:1fr 1.4fr 1fr;background:var(--dash-stats);border:1px solid var(--dash-stats-line);border-radius:12px;overflow:hidden}
