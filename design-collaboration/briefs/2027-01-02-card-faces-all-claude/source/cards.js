@@ -21,11 +21,11 @@ quotes:[
  {id:'8-feynman',n:'Richard Feynman',y:'1963',q:['Poets say science takes away from the beauty of the stars…','It does not do harm to the mystery to know a little about it. For far more marvelous is the truth than any artists of the past imagined!'],p:'richard-feynman.png'}],
 // back = [width of the photo on the card, x, y] of its centre; fronts use our greyscale squares
 iconic:[
- {id:'1-blue-marble',n:['The Blue Marble'],y:'1972',g:'blue-marble.jpg',img:'blue-marble.jpg',w:1217,c:'NASA'},
- {id:'2-earthrise',n:['Earthrise'],y:'1968',g:'earthrise.jpg',img:'earthrise.jpg',w:1217,c:'NASA'},
- {id:'3-saturn',n:['The Day the','Earth Smiled'],y:'2013',g:'saturn.jpg',img:'saturn.jpg',w:1690,c:'NASA/JPL-Caltech/SSI'},
- {id:'4-pluto-heart',n:['Pluto’s heart'],y:'2015',g:'pluto-heart.jpg',img:'pluto-heart.jpg',w:930,c:'NASA/JHUAPL/SwRI'},
- {id:'5-pillars',n:['Pillars of Creation'],y:'2022',g:'pillars.jpg',img:'pillars.jpg',w:1217,dx:-60,c:'NASA, ESA, CSA, STScI'},
- {id:'6-milky-way-heart',n:['The heart of','the Milky Way'],y:'2026',g:'milky-way-heart.jpg',img:'milky-way-heart.jpg',w:1008,c:'NASA, STScI, Caltech/IPAC'},
- {id:'7-m87',n:['The first photo','of a black hole'],y:'2019',g:'m87.jpg',img:'m87.jpg',w:2100,c:'EHT Collaboration'},
- {id:'8-webb-deep-field',n:['Webb’s First','Deep Field'],y:'2022',g:'webb-deep-field.jpg',img:'webb-deep-field.jpg',w:1200,c:'NASA, ESA, CSA, STScI'}]};
+ {id:'1-blue-marble',t:'Earth',n:['The Blue Marble'],y:'1972',g:'blue-marble.jpg',img:'blue-marble.jpg',w:1217,c:'NASA'},
+ {id:'2-earthrise',t:'Earth from the Moon',n:['Earthrise'],y:'1968',g:'earthrise.jpg',img:'earthrise.jpg',w:1217,c:'NASA'},
+ {id:'3-saturn',t:'Saturn in front of the Sun',n:['The Day the','Earth Smiled'],y:'2013',g:'saturn.jpg',img:'saturn.jpg',w:1690,c:'NASA/JPL-Caltech/SSI'},
+ {id:'4-pluto-heart',t:'Pluto',n:['Pluto’s heart'],y:'2015',g:'pluto-heart.jpg',img:'pluto-heart.jpg',w:930,c:'NASA/JHUAPL/SwRI'},
+ {id:'5-pillars',t:'Part of the Eagle Nebula',n:['Pillars of Creation'],y:'2022',g:'pillars.jpg',img:'pillars.jpg',w:1217,dx:-60,c:'NASA, ESA, CSA, STScI'},
+ {id:'6-milky-way-heart',t:'The centre of our galaxy',n:['The heart of','the Milky Way'],y:'2026',g:'milky-way-heart.jpg',img:'milky-way-heart.jpg',w:1008,c:'NASA, STScI, Caltech/IPAC'},
+ {id:'7-m87',t:'Black hole in the galaxy M87',n:['The first photo','of a black hole'],y:'2019',g:'m87.jpg',img:'m87.jpg',w:2100,c:'EHT Collaboration'},
+ {id:'8-webb-deep-field',t:'Thousands of galaxies',n:['Webb’s First','Deep Field'],y:'2022',g:'webb-deep-field.jpg',img:'webb-deep-field.jpg',w:1200,c:'NASA, ESA, CSA, STScI'}]};
