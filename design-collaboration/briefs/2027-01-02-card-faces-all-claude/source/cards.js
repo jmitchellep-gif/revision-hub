@@ -28,4 +28,4 @@ iconic:[
  {id:'5-pillars',t:'Stars forming in the Eagle Nebula',n:['Pillars of Creation'],y:'2022',g:'pillars.jpg',img:'pillars.jpg',w:1217,dx:-60,c:'NASA, ESA, CSA, STScI'},
  {id:'6-milky-way-heart',t:'Centre of our galaxy',n:['The heart of','the Milky Way'],y:'2026',g:'milky-way-heart.jpg',img:'milky-way-heart.jpg',w:1008,c:'NASA, STScI, Caltech/IPAC'},
  {id:'7-m87',t:'Black hole',n:['The first photo','of a black hole'],y:'2019',g:'m87.jpg',img:'m87.jpg',w:2100,c:'EHT Collaboration'},
- {id:'8-webb-deep-field',t:['Countless galaxies, in a patch of sky as','small as a grain of sand at arm’s length'],n:['Webb’s First','Deep Field'],y:'2022',g:'webb-deep-field.jpg',img:'webb-deep-field.jpg',w:1200,c:'NASA, ESA, CSA, STScI'}]};
+ {id:'8-webb-deep-field',t:'Countless galaxies fill every part of our sky',n:['Webb’s First','Deep Field'],y:'2022',g:'webb-deep-field.jpg',img:'webb-deep-field.jpg',w:1200,c:'NASA, ESA, CSA, STScI'}]};
