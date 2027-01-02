@@ -4,7 +4,7 @@ WHO IT'S FOR
 Students of 14 to 16 earn these cards by revising physics on Cosmos. Each one should feel like a treasured object that was worth earning.
 
 WHAT JOHN DECIDED
-- Great Quotes stays as you designed it, and he likes its border so much that all three sets now share it: the same fine lines and corner ornaments, in gold for Great Quotes, steel for rocketry and blue for Iconic Photos. What is inside the border stays different for each set.
+- Great Quotes stays as you designed it, and all three sets now share its border: the same fine lines and corner ornaments, in gold for Great Quotes, steel for rocketry and blue for Iconic Photos. What is inside the border stays different for each set.
 - He didn't like the X pattern behind the year on the rocketry front, and rocketry looked too much like Iconic Photos.
 - He chose a new idea for rocketry: one flight path that runs across all eight fronts. Each card works alone, and the eight side by side make one picture.
 - He likes the concept but wants the pictures on it to be better. That is where we need you.
