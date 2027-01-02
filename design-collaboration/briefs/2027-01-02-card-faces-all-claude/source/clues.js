@@ -22,14 +22,14 @@ const palm=(x,h,s,l)=>{const tx=x+l,ty=905-h;let o=P(`M${x-7*s} 905Q${x-4*s+l*.1
 for(const[a,L]of[[-172,92],[-148,98],[-118,84],[-84,76],[-52,90],[-24,98],[4,88]]){const r=a*Math.PI/180,ex=tx+L*s*Math.cos(r),ey=ty+L*s*Math.sin(r)+46*s,cx=tx+L*.62*s*Math.cos(r),cy=ty+L*.95*s*Math.sin(r)-14*s;o+=P(`M${tx} ${ty}Q${cx} ${cy} ${ex} ${ey}`,3.6);
 for(let t=.25;t<1;t+=.125){const u=1-t,px=u*u*tx+2*u*t*cx+t*t*ex,py=u*u*ty+2*u*t*cy+t*t*ey,d=Math.cos(r)>=0?1:-1;o+=P(`M${px.toFixed(1)} ${py.toFixed(1)}q${(4*d*s).toFixed(1)} ${(10*s).toFixed(1)} ${(3*d*s).toFixed(1)} ${(22*s*(1.15-t*.6)).toFixed(1)}`,2)}}return o};
 // 2026: the launch tower's open arms, the flight path coming down between them
-const tower=(()=>{const a=706,b=786,c=822,top=530,n=8,h=(905-top)/n,k=.5;let t='',v='';// front face a-b, side face b-c
-for(let q=0;q<n;q++){const y=905-q*h,z=y-h,m=(a+b)/2;t+=`M${a} ${z}H${b}L${c} ${z+10}`;v+=`M${a} ${y}L${m} ${z}L${b} ${y}M${b} ${y}L${c} ${z+10}`}
-const body=P(`M${a} 905V${top}H${b}L${c} ${top+10}V905Z`,4.5,1,PL)+P(`M${b} 905V${top}`,4)+P(t,2.6)+P(v,2,.75);
-const head=P(`M${a-10} ${top}V${top-16}H${b+4}L${c+8} ${top-6}V${top+10}L${b+4} ${top}Z`,4,1,PL)+P(`M${a+6} ${top-16}V${top-52}H${b-10}V${top-16}M${a+6} ${top-52}L${b-10} ${top-16}M${a+6} ${top-52}H${a-34}V${top-38}M${b-10} ${top-52}L${c} ${top-8}`,3.2)+P(`M${b-10} ${top-52}V${top-92}`,2.6);
-// an arm: a tapering truss from the carriage to its tip
-const arm=(x0,y0,d0,x1,y1,d1,w,f)=>{const N=9,T=i=>[x0+(x1-x0)*i/N,y0+(y1-y0)*i/N],U=i=>[x0+(x1-x0)*i/N,y0+d0+(y1+d1-y0-d0)*i/N];let z='';for(let i=0;i<N;i++){const A=i%2?U(i):T(i),B=i%2?T(i+1):U(i+1);z+=`M${A.map(v=>v.toFixed(1)).join(' ')}L${B.map(v=>v.toFixed(1)).join(' ')}`}
-return P(`M${x0} ${y0}L${x1} ${y1}V${y1+d1}L${x0} ${y0+d0}Z`,w,1,PL)+P(z,2,.75)+P(`M${x1} ${y1}h${f}v${d1}h${-f}`,w,1,PL)};
-const far=arm(712,722,40,500,734,18,3.6,-10),near=arm(716,800,54,468,826,22,4.5,-12);
-const car=P(`M${a-12} 706H${b+6}V866H${a-12}Z`,4.5,1,PL)+P(`M${b+6} 706L${c+8} 716V872L${b+6} 866`,4.5,1,PL)+P(`M${a-12} 706L${b+6} 786L${a-12} 866M${b+6} 706L${a-12} 786L${b+6} 866M${a-12} 786H${b+6}`,2.4,.75);
-return body+head+`<g transform="translate(0 -48)">${far}</g>`+`<path d="M480 656C540 666 570 685 570 736" stroke="${PL}" stroke-width="24" stroke-linecap="butt"/><path d="M270 649.2C450 649.2 570 630 570 736" stroke-width="10"/>`+`<g transform="translate(0 -48)">${car+near+C(700,826,7,3,PL)}</g>`})();
+const tower=(()=>{const a=742,b=814,D=[-46,-50],top=566,n=6,h=(905-top)/n,pt=(x,y,t)=>[x+D[0]*t,y+D[1]*t].map(v=>+v.toFixed(1)).join(' ');
+// one drawing rule for everything: seen from above, depth always runs up and to the left (D), so the tower, carriage and both arms stay parallel
+const box=(x0,x1,y0,y1,t0,t1,w)=>P(`M${pt(x0,y0,t0)}L${pt(x0,y0,t1)}L${pt(x0,y1,t1)}L${pt(x0,y1,t0)}Z`,w,1,PL)+P(`M${pt(x0,y0,t0)}L${pt(x0,y0,t1)}L${pt(x1,y0,t1)}L${pt(x1,y0,t0)}Z`,w,1,PL)+P(`M${pt(x0,y0,t0)}L${pt(x1,y0,t0)}L${pt(x1,y1,t0)}L${pt(x0,y1,t0)}Z`,w,1,PL);
+let r='',v='';for(let q=0;q<n+1;q++){const y=905-(q-1)*h,z=y-h;r+=`M${b} ${y}H${a}L${pt(a,y,1)}`;v+=`M${a} ${y}L${b} ${z}M${pt(a,y,1)}L${a} ${z}`}
+const body=`<clipPath id="gr"><rect x="0" y="0" width="940" height="905"/></clipPath><g clip-path="url(#gr)">${box(a,b,top,1000,0,1,4.5)+P(r,2.8)+P(v,2,.7)}</g>`+P(`M${pt(a,top,1)}v-52`,3.4);
+// one arm shape, used twice: same length, same height, same truss
+const L=250,y0=764,d0=26,d1=15,x0=a-8,arm=t=>{const x1=x0-L,N=10,ox=D[0]*t,oy=D[1]*t,T=i=>[x0+(x1-x0)*i/N+ox,y0+(d0-d1)/2*i/N+oy],U=i=>[x0+(x1-x0)*i/N+ox,y0+d0-(d0-d1)/2*i/N+oy],f=p=>p.map(v=>v.toFixed(1)).join(' ');let z='';for(let i=0;i<N;i++)z+=`M${f(i%2?U(i):T(i))}L${f(i%2?T(i+1):U(i+1))}`;
+return P(`M${f(T(0))}L${f(T(N))}L${f(U(N))}L${f(U(0))}Z`,4.2,1,PL)+P(z,2,.75)};
+const c0=-.2,c1=1.3,y2=750,y3=804,car=box(a-8,b+8,y2,y3,c0,c1,4.5)+P(`M${pt(a-8,y2,c0)}L${pt(b+8,y3,c0)}M${pt(b+8,y2,c0)}L${pt(a-8,y3,c0)}`,2,.7);
+return body+car+arm(c1)+`<path d="M480 656C540 666 570 685 570 736" stroke="${PL}" stroke-width="24" stroke-linecap="butt"/><path d="M270 649.2C450 649.2 570 630 570 736" stroke-width="10"/>`+arm(c0)})();
 return[tree()+dot(620,853.4),air+dot(470,658.6),sig+dot(470,624.3),orbit,moon,rec,palm(715,165,.85,22)+palm(806,105,.6,-12)+dot(470,632),tower+dot(570,738)]})();
