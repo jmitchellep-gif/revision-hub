@@ -55,7 +55,7 @@ if (!/^#(paper|marked)$/.test(location.hash)) history.replaceState(null, "", loc
 <script>try { if (/[?&]who=/.test(location.search) || sessionStorage.getItem("lk-who") || localStorage.getItem("lk-game") === "off") window.LK_DEMO_NOBAR = true; } catch (e) {}   // signed in on the student site: its own name shows, not a demo student</script>
 <script src="../data.js"></script><script src="../stars.js"></script><script src="../student.js"></script>
 <script src="../questions/mark.js"></script>
-<script src="../star-rules.js"></script><script src="topic-page.js"></script><script src="../eqglue.js"></script>
+<script>if (/[?&]who=/.test(QS) && !window.COSMOS_HUB) document.write('<script src="../../student/demo-parts.js"><\/script>');   // a made-up student's results name real questions, so Reattempt and My weak spots have something to work on</script><script src="../star-rules.js"></script><script src="topic-page.js"></script><script src="../eqglue.js"></script>
 <script src="on-figure.js"></script><script src="../grade-boundaries.js"></script><script src="test-maker.js"></script>
 <script src="repeat-words.js"></script><script src="topic-views.js"></script>
 <script src="../tools.js"></script><script>LKT.rail(0);</script>
