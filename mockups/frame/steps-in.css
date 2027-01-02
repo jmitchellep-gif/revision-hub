@@ -24,7 +24,7 @@ html.fr-steps.fr-topic .aside{--edge:var(--dash-pick-line);--panel:var(--dash-pl
 html.fr-steps.fr-topic .aside .box{background:var(--dash-plan);color:var(--dash-plan-ink)}
 html.fr-steps.fr-topic .aside :is(textarea,input:not([type=checkbox])),html.fr-steps.fr-topic .aside .opt:not([aria-pressed=true],.ok,.no,.right,.wrong,.key){background-color:var(--lt-card)}
 html.fr-steps.fr-topic .aside .btn.main:disabled{background:var(--dash-seg);color:var(--dash-plan-note);opacity:1}
-html.fr-steps.fr-topic .aside>.prog,html.fr-steps.fr-topic .aside>p{color:var(--dash-now-ink)}
+html.fr-steps.fr-topic .aside>:is(.prog,p){background:var(--dash-plan);color:var(--dash-plan-ink);border-radius:14px;padding:9px 22px}html.fr-steps.fr-topic .aside:has(>.prog,>p){gap:10px}
 @media(min-width:761px){html.fr-steps.fr-topic .wrap{padding-top:14px}}
 /* core skills */
 html.fr-steps.fr-skills{color-scheme:light}
@@ -36,3 +36,19 @@ html.fr-steps.fr-skills #main>.box{--edge:var(--dash-pick-line);background:var(-
 html.fr-steps:is(.fr-topic,.fr-skills) :is(h1,h2.sec):not(.box *,.card *,section *,dialog *){color:var(--dash-now-ink)}
 html.fr-steps.fr-skills .btn.stop{background:var(--lt-card);color:var(--dash-ink)}
 html.fr-steps.fr-topic span.due{color:var(--dash-review)}
+/* exam questions: the paper and question number stand in the panel; both panels reach the foot of the screen, the main button always bottom right */
+html.fr-steps.fr-topic .box .parthead{margin:0}
+html.fr-steps.fr-topic .box .parthead h1.title{font-size:20px;line-height:26px;color:var(--dash-know-head)}html.fr-steps.fr-topic .box .parthead :is(.pts,.nnote){color:var(--dash-know-soft)}
+html.fr-steps.fr-topic .aside .parthead h1.title{color:var(--dash-plan-head)}html.fr-steps.fr-topic .aside .parthead :is(.pts,.nnote){color:var(--dash-plan-soft)}
+@media(min-width:1000px){
+html.fr-steps.fr-topic .qsplit{height:calc(100vh - var(--qtop,220px) - 16px);align-items:stretch}
+html.fr-steps.fr-topic .aside>.fitbox,html.fr-steps.fr-topic .aside>.marking:last-child{flex:1 0 auto}
+html.fr-steps.fr-topic .aside>.fitbox:not(.open){flex-shrink:1}
+html.fr-steps.fr-topic .aside .fitbox .acts{margin-top:auto;padding-top:10px;flex-flow:row-reverse wrap-reverse}
+html.fr-steps.fr-topic .aside .acts .small{margin-right:auto}
+html.fr-steps.fr-topic .aside .marking .mfoot{margin-top:auto}
+}
+/* lessons and quizzes under the strip: it has the name already, so how far along comes first */
+html.fr-steps.stp-acts .p-run .card .ph h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.fr-steps .p-run .card .prog{height:12px;border-radius:0;box-shadow:none}html.fr-steps .p-run .card .prog i{background:var(--dash-now);border-radius:0}
+html.fr-steps .p-run .card .prog[style]{-webkit-mask:repeating-linear-gradient(90deg,var(--dash-night) 0 calc((100% + 4px)/var(--n) - 4px),transparent 0 calc((100% + 4px)/var(--n)));mask:repeating-linear-gradient(90deg,var(--dash-night) 0 calc((100% + 4px)/var(--n) - 4px),transparent 0 calc((100% + 4px)/var(--n)))}

@@ -698,6 +698,8 @@ function renderPart(s, pid){
         '<textarea class="ans" data-fix rows="4" aria-label="Your improved answer">' + esc(st.fix) + '</textarea>' +
         '<div class="acts"><button class="btn" data-savefix>Save</button><span class="small" id="fixsaved">' + (st.fixSaved ? "Saved." : "") + '</span></div></section>';
   }
+  // under the strip the paper and question number belong to the panel with the set-up, or to the question's own where there is none
+  if (stepsOn()){ if (left) left = h + left; else right = right.replace(/<section class="box[^>]*>/, function(x){ return x + h; }); h = ""; }
   h += '<div class="qsplit' + (left ? '' : ' solo') + '">' + (left ? '<section class="box qbox qside">' + left + '</section>' : '') + '<div class="aside">' + right + '</div></div>';
   // keep each column where the student had scrolled it (ticking and Done re-draw the page), so Next question lands where Done was
   var stage = st.committed ? (fin ? ":fin" : ":mark") : "";
