@@ -19,10 +19,10 @@ The ground is at y = 905 px. Height above it = 47 px x log10(distance in metres)
 | 1961 | Vostok 1 | 327 km, highest point of Gagarin's orbit | Wikipedia, Vostok 1 | our own drawing: ball 2.3 m across, instrument module 2.43 m wide and 2.25 m long |
 | 1969 | The Moon, line ending at the Apollo 11 landing site | 384,400 km, the average distance | standard value | NASA GSFC_20171208_Archive_e001861 |
 | 1977 | Voyager 1, line leaving the top of the card | 25.9 billion km, one light-day, 18 Nov 2026 | NASA JPL | NASA PIA17049 (artist's concept) |
-| 2015 | Falcon 9 booster, landed. NOT SETTLED: John hasn't chosen this card's moment | 200 km | Physics Today; Al Jazeera | NASA KSC-20261013-PH-SPX01_0014 (a later landing) |
+| 2008 | Falcon 1, Flight 4 (28 Sep 2008): SpaceX's first rocket to reach orbit. John's idea, 2 Jan | 643 km, highest point of its final orbit | Wikipedia, Falcon 1 | our own drawing, traced from the outline in SpaceX's photo of this launch (Wikimedia Commons, Falcon_1_Flight_4_liftoff.jpg, free to reuse, 640 x 480) |
 | 2026 | Starship caught by the tower | 277 km | bigrocketnews.com, Flight 16 | the live card photo, SpaceX |
 
-Voyager's line never comes back. The 2015 and 2026 flights start again from the ground, because they were the ones that returned.
+Voyager's line never comes back. So a new line starts from the ground for the SpaceX cards and ends at the tower that catches Starship.
 
 # Iconic Photos: greyscale photo in a circle, blue border
 
