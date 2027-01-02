@@ -76,7 +76,7 @@
       front(dash);
     } else {
       var url = ROOT + p.slice(1), ww = win(work);
-      if (ww && ww.location.href === url) front(work);
+      if (ww && ww.location.href === url) { if (ww.LK_STALE) { hunt(work); ww.location.reload(); } else front(work); }      // LK_STALE: something was finished since it was drawn (lightkeeper/student.js)
       else if (ww && ww.location.href.split('#')[0] === url.split('#')[0]) { ww.location.replace(url); front(work); }
       else { try { sessionStorage.setItem('cosmos-home', DASH); } catch (e) {} hunt(work); open(url); }      // the page before stays on screen until this one is ready
     }

@@ -131,7 +131,7 @@ window.Dash = (function () {
   var BARS = [['conf', 'Confidence'], ['quiz', 'Quizzes'], ['exam', 'Exam questions']], NEED = 10;
   function pc(got, of) { return Math.round(100 * got / of); }
   /** Exam questions on one key idea: every mark so far. */
-  function marks(s) { return S.onStar(s).reduce(function (o, r) { if (r.kind === 'Exam question') { o.got += r.got; o.of += r.of; o.t = Math.max(o.t, r.t); } return o; }, { got: 0, of: 0, t: 0 }); }
+  function marks(s) { return S.onStar(s).reduce(function (o, r) { if (S.isExam(r)) { o.got += r.got; o.of += r.of; o.t = Math.max(o.t, r.t); } return o; }, { got: 0, of: 0, t: 0 }); }
   function mean(l, f) { return l.length ? l.reduce(function (n, x) { return n + f(x); }, 0) / l.length : null; }
   /** What the bars and My results show for a topic. tried: how many have had a quiz; begun: how many have any result, as on the Map. ideas: each key idea with its latest quiz, rating and exam marks. */
   function facts(t) {
@@ -262,7 +262,7 @@ window.Dash = (function () {
     if (r.kind === 'Exam question' && r.part) o[r.star + '/' + r.part + '/' + r.got + '/' + r.date] = r;
     else if (r.kind === 'Topic review' && r.parts) r.parts.forEach(function (x) { o[r.id + '/' + x[0]] = { star: r.star, kind: 'Exam question', part: x[0], got: x[1], of: x[2], auto: r.auto, sat: r.t, notes: CosmosStars.noted(r) || undefined }; });     // a paper or a test counts as the exam questions in it
     else if (r.kind === 'Lab check' && r.id) o['lab/' + r.id] = { star: r.star, kind: r.kind, got: r.got, of: r.of, auto: true, sat: r.t, miss: r.miss };     // a simulation's quiz counts like any other
-    else if (r.kind === 'Topic review') o['review/' + r.star + '/' + r.got + '/' + r.of + '/' + r.date] = r; }); }); return o; }
+    else if (r.kind === 'Topic review') { var q = 'review/' + r.star + '/' + r.got + '/' + r.of + '/' + r.date; o[o[q] ? q + '/' + r.id : q] = Object.assign({ sat: r.t }, r); } }); }); return o; }
   function takeMarks() {
     var o = get('cs-exam-who'), now = marksNow(), new1 = 0;
     if (o.who !== S.id) { try { localStorage.setItem('cs-exam-who', JSON.stringify({ who: S.id, had: Object.keys(now) })); } catch (e) {} return; }

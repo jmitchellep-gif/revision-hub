@@ -178,7 +178,7 @@ body.dk{background:var(--gd-bg)}#scene{background:var(--gd-bg)}
 .wide #lcol.pn{flex:1.32 1 0;justify-content:center}.wide #lcol .or-more{align-self:center}
 .wide #lcol.more .nx{display:block}.wide #lcol.more .nx-a{max-width:none;flex-direction:row;flex-wrap:wrap;margin-top:10px;gap:8px 16px}.wide #lcol.more .nx-a .btn{width:auto}
 #top .who7{min-width:0;flex:1}#top .who7 p{margin:1px 0 0;font:400 var(--fs-small) var(--font-body);text-shadow:0 1px 5px #000;white-space:nowrap}#top .who7 p b{font:800 18px var(--font-head)}
-.wide #top.top6,.tall #top.top6{height:66px;background:none}
+.wide #top.top6,.tall #top.top6{height:66px;background:none;pointer-events:none}.top6 :is(a,button){pointer-events:auto}/* the greeting lies over the rocket's "Next part" label: clicks go through to it */
 .tall #lcol.pn{grid-column:1/-1}.tall #panels{margin-top:-56px;z-index:4}.tall #needs[hidden]+#pfloor+#rk{grid-column:1/-1}
 .phone #scene{margin-top:0}.phone #panels{margin-top:-14px;z-index:4;padding-top:0}.phone #top.top6{position:absolute;background:linear-gradient(var(--gd-top),transparent)}
 .phone #top .who7{flex:1 1 100%}.phone #top .who7 p{display:none}.phone #rk .kick,.phone #rk .pr7{display:none}.phone #rk.pn{padding:2px 16px}.phone #rk .np7{margin:0;min-height:50px}

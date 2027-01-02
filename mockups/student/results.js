@@ -63,7 +63,7 @@ window.Results = (function () {
     var m = /^IG-PH-(\dP)-(\d\d)(\d\d)(-R)?-Q(\d+)([a-h]?)([ivx]*)$/.exec(part || ''); if (!m) return 'Exam question';
     return ({ '01': 'Jan', '06': 'June', 11: 'Nov' }[m[3]] || '') + ' 20' + m[2] + ' · Paper\u00a0' + m[1] + (m[4] ? 'R' : '') + ' · <span class="nw">Q' + m[5] + (m[6] ? '(' + m[6] + ')' : '') + (m[7] ? '(' + m[7] + ')' : '') + '</span>';
   }
-  function asked(r, name) { return result({ name: S.date(r.t), note: (name ? esc(S.name(r.star)) + ' · ' : '') + where(r.part), x: r, v: 'exam', href: S.examUrl(r.star) + (r.part ? '/' + r.part : ''), away: true }); }
+  function asked(r, name) { return result({ name: S.date(r.t), note: (name ? esc(S.name(r.star)) + ' · ' : '') + (r.kind === 'Topic review' ? 'Topic review' : where(r.part)), x: r, v: 'exam', href: S.examUrl(r.star) + (r.part ? '/' + r.part : ''), away: true }); }
   /** Exam questions on a core skill star: the topic and skill point with most of them, { t, href }, or null. */
   function coreExams(k) {
     var X = window.COSMOS_EXAM_INDEX || {}, way = LK_ROUTE === '4SD0' ? 1 : 0, best = 0, t, p;
@@ -73,7 +73,7 @@ window.Results = (function () {
   function practise(k) { var x = coreExams(k); return x ? '<div class="r-go"><a class="line" href="' + x.href + '" target="_blank" rel="noopener">Exam questions in ' + S.TOPICS[x.t] + '</a></div>' : '<p>No exam questions yet</p>'; }
   /** Every result behind a row, newest first, with a way to go and work on it. id is a key idea, or a core skill star such as K3. */
   function every(id) {
-    var idea = S.by[id], l = [], go = '', exam = idea ? S.onStar(id).filter(function (r) { return r.kind === 'Exam question'; }) : (of(at.t).points[id] || { l: [] }).l;
+    var idea = S.by[id], l = [], go = '', exam = idea ? S.onStar(id).filter(function (r) { return S.isExam(r); }) : (of(at.t).points[id] || { l: [] }).l;
     if (at.v !== 'exam') l = quizzes(id).slice().sort(newest).map(function (r) { return result({ name: S.date(r.t), note: (/^(Star|Skill) check$/.test(r.kind) ? S.W.check() : r.kind === 'Lab check' ? 'Simulation quiz' : r.kind) + (r.miss && r.miss.length ? ' · lost marks on ' + r.miss.map(function (p) { return esc(S.point(p)); }).join('; ') : ''), x: r, v: 'quiz' }); });
     if (at.v === 'exam' || at.v === 'conf' && !idea) l = l.concat(exam.slice().sort(newest).map(function (r) { return asked(r, !idea); }));
     if (idea) go = '<div class="r-go">' + (at.v === 'exam' ? '<a class="line" href="' + S.examUrl(id) + '" target="_blank" rel="noopener">' + (l.length ? 'More exam questions' : 'Exam questions') + '</a>' : '') + '<a class="line" href="#star/' + id + '">Revise ' + esc(S.name(id)) + '</a></div>';
@@ -97,7 +97,7 @@ window.Results = (function () {
   /** What an idea or core skill scored in the session: its latest quiz, and all its exam questions together. */
   function scored(id, g) {
     function today(r) { return r.t >= g.t0; }
-    var q = quizzes(id).filter(today).sort(newest)[0] || g.did.filter(function (d) { return d.star === id && d.of; }).pop(), e = !S.by[id] ? [] : S.onStar(id).filter(function (r) { return r.kind === 'Exam question' && today(r); });
+    var q = quizzes(id).filter(today).sort(newest)[0] || g.did.filter(function (d) { return d.star === id && d.of; }).pop(), e = !S.by[id] ? [] : S.onStar(id).filter(function (r) { return S.isExam(r) && today(r); });
     function one(v, name, x) { return '<span><i class="d-sw d-' + v + '"></i>' + name + '<b>' + out(x) + '</b></span>'; }
     return (q ? one('quiz', 'Quiz', q) : '') + (e.length ? one('exam', 'Exam questions', e.reduce(function (o, r) { return { got: o.got + r.got, of: o.of + r.of }; }, { got: 0, of: 0 })) : '');
   }
@@ -138,7 +138,7 @@ window.Results = (function () {
       var tried = m.ideas.filter(function (x) { return x.exam.of; }).sort(function (a, b) { return share(a.exam) - share(b.exam); }), rest = m.ideas.filter(function (x) { return !x.exam.of; }), next = tried.filter(function (x) { return share(x.exam) < .9; })[0] || rest[0];
       var q = tried.reduce(function (o, x) { return { got: o.got + x.exam.got, of: o.of + x.exam.of }; }, { got: 0, of: 0 }), all = D.tests().filter(function (x) { return x.topic === t && !x.url; }), tests = all.filter(function (x) { return !x.made && x.added !== 'self'; }).map(sat), made = all.filter(function (x) { return x.made; }).sort(newest).map(sat);
       return head(S.TOPICS[t], open(t), adds() + (next ? ask(next.id) : '')) +
-        group('School tests', tests) + group('Papers', all.filter(function (x) { return x.added === 'self'; }).map(sat).concat(S.papers(t).map(function (p) { return p.last ? sat({ name: p.name, got: p.last.got, of: p.last.of, t: p.last.t, url: p.url, loose: / (untimed|paused)/.test(p.last.part || '') || p.last.counts === false }) : result({ name: p.name, note: p.marks + ' marks · ' + p.mins + ' minutes', href: p.url, away: true }); })).concat(made)) +
+        group('School tests', tests) + group('Topic reviews', S.reviews(t).map(sat)) + group('Papers', all.filter(function (x) { return x.added === 'self'; }).map(sat).concat(S.papers(t).map(function (p) { return p.last ? sat({ name: p.name, got: p.last.got, of: p.last.of, t: p.last.t, url: p.url, loose: / (untimed|paused)/.test(p.last.part || '') || p.last.counts === false }) : result({ name: p.name, note: p.marks + ' marks · ' + p.mins + ' minutes', href: p.url, away: true }); })).concat(made)) +
         group('Questions', tried.map(function (x) { return result({ name: S.name(x.id), note: S.date(x.exam.t), x: x.exam, more: x.id }); }).concat(rest.map(function (x) { return result({ name: S.name(x.id), note: 'Not tried', more: x.id }); })), q.of ? '<b>' + out(q) + ' marks</b>' : '');
     }
   };
@@ -187,7 +187,7 @@ window.Results = (function () {
       var sure = awake(over)[0]; return head('Confidence and quizzes', '', sure ? start('check', sure.id) : l.length ? '' : begin()) + (l.length ? D.ratingKey() + key(RATED) + group('Worth checking again', rows(over)) + group('Better than you think', rows(under)) + (over.length || under.length ? '' : empty('Your confidence matches your quizzes')) : empty('Nothing to compare yet'));
     },
     exam: function () {
-      var l = D.tests().sort(newest), a = D.average(), q = [].concat.apply([], S.STARS.map(function (s) { return S.onStar(s.id).filter(function (r) { return r.kind === 'Exam question'; }); })).sort(newest).slice(0, 6);
+      var l = D.tests().concat(S.reviews()).sort(newest), a = D.average(), q = [].concat.apply([], S.STARS.map(function (s) { return S.onStar(s.id).filter(function (r) { return S.isExam(r); }); })).sort(newest).slice(0, 6);
       return head('Exams and papers', a ? 'Average grade ' + a.grade + ' · estimated' + (S.mine.target ? ' · target ' + S.mine.target : '') : '', adds() + ask((whole().ideas.filter(function (x) { return x.exam.of; }).sort(function (a, b) { return share(a.exam) - share(b.exam); })[0] || { id: S.STARS[0].id }).id)) + (l.length ? '<ul class="r-ls">' + l.map(sat).join('') + '</ul>' : empty('No school tests or papers yet')) +
         group('Recent questions', q.map(function (r) { return result({ name: S.name(r.star), note: S.TOPICS[S.by[r.star].t] + ' · ' + S.date(r.t), x: r, more: r.star }); }));
     }
