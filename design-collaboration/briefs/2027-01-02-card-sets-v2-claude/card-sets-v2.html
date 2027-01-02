@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Card sets v2, both sides (mock-up)</title>
+<link rel="stylesheet" href="../../../mockups/lightkeeper/tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=Exo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--gd-bg);color:var(--ink);font-family:var(--font-body);padding:24px 28px}
+.grid{display:grid;grid-template-columns:repeat(4,auto);gap:14px 30px;justify-content:center}
+.set{font:700 20px var(--font-head);text-align:center}
+.side{font:600 14px var(--font-body);color:var(--mut);text-align:center;margin:8px 0 6px}
+.slot{width:376px;height:526px}
+.c{width:940px;height:1316px;transform:scale(.4);transform-origin:0 0;position:relative;border-radius:44px;overflow:hidden;background:url(../2027-01-01-foil-card-wrapper-chatgpt/opening-v4/card-front-blank.png) 0 0/100% 100%}
+/* one border per set: differs in lightness AND pattern */
+.c::after{content:"";position:absolute;inset:14px;border-radius:34px;pointer-events:none}
+.up::after{border:14px double var(--gd-gold)}            /* Looking Up: light gold, double line */
+.out::after{border:10px dotted var(--acc-silver)}         /* Out There: very light silver, dots */
+.lv::after{border:14px dashed var(--o2-edge)}             /* Leaving Earth: dark bronze, dashes */
+.in{position:absolute;inset:80px;display:flex;flex-direction:column}
+.band{display:flex;align-items:center;gap:22px;font:800 40px var(--font-head);letter-spacing:.06em;text-transform:uppercase}
+.band svg{width:60px;height:60px;flex:0 0 auto}
+.band .n{margin-left:auto;font:700 34px var(--font-body);letter-spacing:0;text-transform:none;color:var(--mut)}
+.up .band{color:var(--gd-gold)}.out .band{color:var(--acc-silver)}.lv .band{color:var(--o2-edge)}
+.pt{flex:1 1 auto;display:flex;align-items:flex-end;justify-content:center;margin-top:30px;overflow:hidden}
+.pt img{height:100%;max-width:100%;object-fit:contain;object-position:bottom}
+.stand{flex:1 1 auto;margin-top:30px;border:4px dashed var(--dim);border-radius:24px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 40px/1.35 var(--font-body);color:var(--dim);padding:40px}
+.nm{font:700 86px/1.05 "Crimson Pro",serif;color:var(--gd-gold);text-align:center;margin-top:30px}
+.q{font:italic 400 66px/1.38 var(--font-quote);color:var(--ink)}
+.who{font:600 40px var(--font-body);color:var(--mut);margin-top:40px}
+.cr{font:500 26px/1.35 var(--font-body);color:var(--dim)}
+.bleed{position:absolute;inset:40px;border-radius:30px;background:center/cover no-repeat}
+.yr{font:700 330px/1 "Crimson Pro",serif;color:var(--gd-gold);text-align:center;margin:auto 0}
+.t{font:700 60px/1.12 var(--font-head);color:var(--ink)}
+.ln{font:600 36px/1.3 var(--font-body);color:var(--mut);margin:12px 0 26px}
+ul{margin:0;padding-left:40px}li{font:400 34px/1.42 var(--font-body);color:var(--ink);margin-bottom:14px}
+.ph{height:540px;border-radius:22px;background:center/cover no-repeat;margin-bottom:30px;flex:0 0 auto}
+.pbd{position:absolute;inset:40px;border-radius:30px;background:var(--gd-sheet);overflow:hidden}
+.pbd .ray{position:absolute;left:66%;top:-10%;width:60px;height:130%;transform:rotate(12deg);background:var(--qc-gold-a);opacity:.6}
+.pbd .dot{position:absolute;left:73%;top:66%;width:14px;height:14px;border-radius:50%;background:var(--acc-rare)}
+.pbd .lab{position:absolute;left:40px;bottom:30px;font:600 28px var(--font-body);color:var(--dim)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="4" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-20 12 12)"/></symbol>
+ <symbol id="i-lv" viewBox="0 0 24 24"><path d="M12 1.5c3 2.5 4.5 6 4.5 10v5h-9v-5c0-4 1.5-7.5 4.5-10zM7.5 13l-3 4v3l3-2zM16.5 13l3 4v3l-3-2zM10 18h4l-2 4.5z" fill="currentColor"/></symbol>
+</defs></svg>
+<div class="grid">
+ <div class="set">Quote (Bell Burnell)</div><div class="set">Quote (Sagan)</div><div class="set">Space photo</div><div class="set">Rocketry</div>
+ <div><div class="side">Side 1: as it comes out of the pack</div><div class="slot"><div class="c up"><div class="in">
+  <div class="band"><svg><use href="#i-up"/></svg>Looking Up<span class="n">7 of 8</span></div>
+  <div class="pt"><img src="../../../mockups/lightkeeper/sims/radioactivity/img/j06.webp" alt=""></div>
+  <div class="nm">Jocelyn Bell Burnell</div></div></div></div></div>
+ <div><div class="side">Side 1: as it comes out of the pack</div><div class="slot"><div class="c up"><div class="in">
+  <div class="band"><svg><use href="#i-up"/></svg>Looking Up<span class="n">4 of 8</span></div>
+  <div class="stand">Stand-in: drawn portrait of Carl Sagan (ChatGPT)</div>
+  <div class="nm">Carl Sagan</div></div></div></div></div>
+ <div><div class="side">Side 1: as it comes out of the pack</div><div class="slot"><div class="c out"><div class="in">
+  <div class="band"><svg><use href="#i-out"/></svg>Out There<span class="n">2 of 8</span></div>
+  <div style="margin:auto 0">
+  <div class="t" style="font-size:88px">Earthrise</div><div class="ln" style="font-size:42px">Earth from the Moon, Apollo 8 · <span style="color:var(--gd-gold)">1968</span></div>
+  <ul><li>Taken from lunar orbit on Christmas Eve 1968.</li><li>The Moon's horizon in the photo is about 570 km from the spacecraft; Earth is about 386,000 km away.</li><li>The line between day and night crosses Africa.</li></ul>
+  <div class="cr" style="margin-top:30px">Photo: NASA</div></div></div></div></div></div>
+ <div><div class="side">Side 1: as it comes out of the pack</div><div class="slot"><div class="c lv"><div class="in">
+  <div class="band"><svg><use href="#i-lv"/></svg>Leaving Earth<span class="n">8 of 8</span></div>
+  <div class="yr">2026</div></div></div></div></div>
+ <div><div class="side">Side 2: after it turns</div><div class="slot"><div class="c up"><div class="in" style="justify-content:center;padding:0 10px">
+  <div class="q">“There is stardust in your veins, we are literally, ultimately children of the stars.”</div>
+  <div class="who">Jocelyn Bell Burnell, 2012</div></div></div></div></div>
+ <div><div class="side">Side 2: after it turns</div><div class="slot"><div class="c up"><div class="pbd"><div class="ray"></div><div class="dot"></div><div class="lab">Stand-in: artistic Pale Blue Dot (ChatGPT)</div></div><div class="in" style="justify-content:flex-start;padding:60px 10px 0">
+  <div class="q">“Consider again that dot. That’s here, that’s home, that’s us.”</div>
+  <div class="who">Carl Sagan, 1994</div></div></div></div></div>
+ <div><div class="side">Side 2: after it turns</div><div class="slot"><div class="c out"><div class="bleed" style="background-image:url(../../../mockups/lightkeeper/img/cards/earthrise.jpg)"></div></div></div></div>
+ <div><div class="side">Side 2: after it turns</div><div class="slot"><div class="c lv"><div class="in">
+  <div class="ph" style="background-image:url(../../../mockups/lightkeeper/img/cards/double-catch.jpg)"></div>
+  <div class="t">Both stages caught by the tower</div><div class="ln">21–22 Dec 2026 · Starship Flight 16</div>
+  <ul><li>Super Heavy Booster 23 flew back and was caught by the tower's arms about 6.5 minutes after launch.</li><li>About 22.5 hours later the tower caught Ship 43 too.</li></ul>
+  <div class="cr" style="margin-top:auto">Photo: SpaceX</div></div></div></div></div>
+</div></body></html>
