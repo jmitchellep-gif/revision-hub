@@ -39,6 +39,7 @@ function delatex(t, fr){
   t = t.replace(/\^\{(-?[\d.]+)\}|\^(-?\d+|[a-z]\b)/g, function(_, a, b){ return SUP0 + (a || b).replace("-", "−") + SUP1; });
   // subscripts after a symbol (V_p, N_s, v_{max}); blanks to fill (____) are left alone
   t = t.replace(/([A-Za-zλρθ])_(?:\{([^{}_]+)\}|([A-Za-z0-9])(?![A-Za-z0-9_]))/g, function(_, x, a, b){ return x + SUB0 + (a || b) + SUB1; });
+  t = t.replace(/\b([VIEv])_([a-z]{2,}|LDR)\b/g, function(_, x, a){ return x + SUB0 + a + SUB1; });   // V_LDR, I_out, E_useful
   return t.replace(/\{([^{}]*)\}/g, "$1");
 }
 function rich(t){
@@ -184,9 +185,9 @@ function glueOps(h){ var n = 0; return String(h).replace(/&nbsp;=&nbsp;/g, " = "
       return c.replace(/([A-Za-z]{3,}|\S?) ([=+×÷\/−-]) (?=(\S))/g, function(m, w, op, nx){ if (op === "/" && w.length >= 3) return m;   // "rearrangement / evaluation"
         return w + (op === "=" && n++ ? " =&nbsp;" : "&nbsp;" + op + "&nbsp;"); }); }).join("")
     // then each glued run (operands joined by &nbsp;op&nbsp;) is held in one unbreakable span, powers of ten included
-    .replace(/(?:=&nbsp;)?(?:<span class="nobr">[^<]*<sup>[^<]*<\/sup><\/span>|[^\s<>;,&])+(?:&nbsp;[=+×÷\/−-]&nbsp;(?:<span class="nobr">[^<]*<sup>[^<]*<\/sup><\/span>|[^\s<>;,&])+)+/g, '<span class="nobr">$&</span>')
+    .replace(/(?:=&nbsp;)?(?:<span class="nobr">[^<]*<sup>[^<]*<\/sup><\/span>|<sub>[^<]*<\/sub>|[^\s<>;,&])+(?:&nbsp;[=+×÷\/−-]&nbsp;(?:<span class="nobr">[^<]*<sup>[^<]*<\/sup><\/span>|<sub>[^<]*<\/sub>|[^\s<>;,&])+)+/g, '<span class="nobr">$&</span>')
     // a later "= value" with no operator in it still moves as one ("= 10.59…×10³")
-    .replace(/ =&nbsp;((?:<span class="nobr">[^<]*<sup>[^<]*<\/sup><\/span>|[^\s<>;,&])+)/g, ' <span class="nobr">=&nbsp;$1</span>')
+    .replace(/ =&nbsp;((?:<span class="nobr">[^<]*<sup>[^<]*<\/sup><\/span>|<sub>[^<]*<\/sub>|[^\s<>;,&])+)/g, ' <span class="nobr">=&nbsp;$1</span>')
     .replace(/<\/span>([;,])/g, "$1</span>"); }   // a clause's ; stays with its equation
 function msName(p, i){ var f = (window.COSMOS_ONFIG || {})[p.id]; return f && f.ms ? f.ms[i] || "" : ""; }
 function cleanPoint(t){ return String(t).replace(/\bPOT error\b/g, "power of ten error").replace(/(^|[\s(:,])-(?=\d)/g, "$1−").replace(/\s*(?:^|(?<=[^\d.]))\(\d\)\s*$/, "").replace(/^MP\d+[.:)]?\s*/i, ""); }
@@ -377,7 +378,7 @@ var UALT = [["C", "°C", 1], ["degC", "°C", 1], ["oC", "°C", 1], ["J/kgC", "J/
   ["km/s", "m/s", 1e3], ["cm/s", "m/s", 1e-2], ["m/s", "km/s", 1e-3], ["cm/s", "km/s", 1e-5], ["km/h", "m/s", 1 / 3.6], ["cm/s^2", "m/s^2", 1e-2], ["m/s^2", "cm/s^2", 100]];
 function unitAlt(ty, sc){ for (var i = 0; i < UALT.length; i++) if (UALT[i][0] === ty && UALT[i][1] === sc) return UALT[i][2]; return 0; }
 // the student's answer as they wrote it, with the unit they typed or else the scheme's
-function finWithUnit(p, t, nice){ var u = unitTyped(t) || p.ans.u || ""; return (nice ? finalNice(t) : esc(stripUnit(t))) + (u ? " " + esc(u) : ""); }
+function finWithUnit(p, t, nice){ var u = unitTyped(t) || p.ans.u || ""; return (nice ? finalNice(t) : esc(stripUnit(t))) + (u ? " " + rich(u) : ""); }
 var SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 function numText(t){
   t = stripUnit(t).replace(/[−–]/g, "-").replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function(x){ return "^" + x.replace(/⁻/g, "-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function(c){ return SUP.indexOf(c); }); });
@@ -438,7 +439,7 @@ function tenOff(p, t){
 function finalHTML(p, st, lock){
   if (!p.ans) return "";
   var ten = lock ? tenOff(p, st.fin) : "";
-  var uu = lock && unitTyped(st.fin) || p.ans.u, u = uu ? '<span class="unit">' + esc(uu) + '</span>' : '';
+  var uu = lock && unitTyped(st.fin) || p.ans.u, u = uu ? '<span class="unit">' + rich(uu) + '</span>' : '';
   return '<div class="inrow fin"><label for="fin">' + esc(finalLabel(p)) + ' =</label>' +
     (lock ? '<b>' + (String(st.fin || "").trim() ? finalNice(st.fin) : '<span class="none">no final answer</span>') + '</b>' + u
           : '<input class="tx num" id="fin" data-fin inputmode="decimal" autocomplete="off" value="' + esc(st.fin || "") + '">' + u) + '</div>' +
