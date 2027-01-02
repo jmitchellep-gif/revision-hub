@@ -2,6 +2,7 @@
 
 John chose the idea on 2 Jan 2027. These are mock-ups, not finished art, and nothing here is live.
 
+- `three-sets-one-border.png`: one card from each set in the shared border (taken from ChatGPT's Galileo card and recoloured)
 - `all-eight-in-a-row.jpg`: the eight fronts edge to edge
 - `fronts/`: each front at 940 x 1316
 - `moon-nasa.jpg`: the Moon picture used
@@ -25,7 +26,7 @@ Voyager's line never comes back. The 2015 and 2026 flights start again from the 
 
 # Iconic Photos: greyscale photo in a circle, blue border
 
-John chose the greyscale circle on 2 Jan 2027 and suggested the blue border.
+John chose the greyscale circle on 2 Jan 2027, then asked for one border style on all three sets, based on Great Quotes, and fine blue marks round the circle.
 
 - `iconic-all-eight.jpg`: the eight fronts side by side
 - `iconic-fronts/`: each front at 940 x 1316
