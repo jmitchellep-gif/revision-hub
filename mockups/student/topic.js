@@ -7,7 +7,7 @@
    Counts, states and order come from TopicMap.data() in map.js, so the panel and the galaxy always agree. */
 window.TopicSpace = (function () {
   'use strict';
-  var S = Stu, D = Dash, I = Art.icon, esc = function (t) { return QText.esc(String(t)).replace(/\S+ = \S+/g, '<span class="nw">$&</span>'); }, runs = [], tray = '', at = '', NAME = { learn: 'Learn', quiz: 'Quiz', exam: 'Exam questions', lab: 'Simulation' }, ICON = { learn: 'book', quiz: 'tick', exam: 'paper', lab: 'lab' };
+  var S = Stu, D = Dash, I = Art.icon, esc = function (t) { return QText.esc(String(t)).replace(/\S+ = \S+/g, '<span class="nw">$&</span>'); }, runs = [], opened = 0, tray = '', at = '', NAME = { learn: 'Learn', quiz: 'Quiz', exam: 'Exam questions', lab: 'Simulation' }, ICON = { learn: 'book', quiz: 'tick', exam: 'paper', lab: 'lab' };
   function count(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 
   /* ---- parts every panel uses ---- */
@@ -25,7 +25,7 @@ window.TopicSpace = (function () {
   }
   /** One thing to do: a name, a line under it, and where it goes (an address, or a set of questions to start). cls: gold for the suggested one. */
   function item(name, note, go, cls) {
-    var c = ' class="' + (cls || 'tp-i') + (go === 'none' ? ' tp-off' : '') + '"', half = go.run && Run.paused(go.run); if (half) note = 'Carry on from question ' + Math.min(half.steps.length, Object.keys(half.done).length + 1) + ' of ' + half.steps.length;
+    var c = ' class="' + (cls || 'tp-i') + (go === 'none' ? ' tp-off' : '') + '"', half = go.run && Run.paused(go.run); if (half) note = 'Carry on from ' + Run.at(half).toLowerCase();
     var inner = '<b>' + esc(name) + '</b>' + (note ? '<small>' + note + '</small>' : '');
     if (go.href) return '<a' + c + ' href="' + go.href + '"' + (go.away ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>';
     if (go.act) return '<button' + c + ' data-act="' + go.act + '" data-t="' + go.t + '">' + inner + '</button>';
@@ -101,7 +101,16 @@ window.TopicSpace = (function () {
 
   /* ---- one key idea ---- */
   function chip(where, level) { return '<a class="cfl" href="#results/conf/' + where + '">' + (level ? '<b class="r' + (level < 3 ? 'low' : level === 3 ? 'mid' : 'high') + '">' + level + '</b>Confidence' : 'Rate confidence') + '</a>'; }
-  function tile(k, note, go, gold) { return item(NAME[k], note, go, 'tp-t' + (gold ? ' tp-f' : '')).replace(/><b>(.*?)<\/b>(<small>.*<\/small>)?</, function (x, b, s) { return '>' + I(ICON[k]) + '<span><b>' + b + '</b>' + (s || '') + '</span><'; }); }
+  function tile(k, note, go, gold) { if (got4) got4.push({ k: k, name: NAME[k], note: note, go: go, gold: !!gold }); return item(NAME[k], note, go, 'tp-t' + (gold ? ' tp-f' : '')).replace(/><b>(.*?)<\/b>(<small>.*<\/small>)?</, function (x, b, s) { return '>' + I(ICON[k]) + '<span><b>' + b + '</b>' + (s || '') + '</span><'; }); }
+  var got4 = null;
+  /** The four things to do with a key idea or a core skill as data, for the strip along the top of an activity (frame/steps.js, a preview): where each goes, which is suggested, and its latest figure. */
+  function acts(id) {
+    var M = TopicMap.data(), x, g = M.topics.concat(M.skills).filter(function (g) { return g.ideas.some(function (y) { return y.id === id && (x = y); }); })[0], kept = runs, c = S.by[id] ? S.lastQuiz(id) : D.skillChecks(id).pop(); if (!g) return null;
+    got4 = []; try { (S.by[id] ? idea : core)(g, x); } finally { var l = got4; got4 = null; runs = kept; }
+    return { name: x.name, home: 'map/' + g.t + '/' + id, acts: l.map(function (a) {
+      var half = a.go.run && Run.paused(a.go.run), quiz = a.k === 'quiz', due = quiz && /^(Due|From)/.test(a.note);
+      a.fact = half && half !== Run.now() ? 'Carry on' : quiz ? due ? a.note : c ? c.got + ' / ' + c.of : '' : a.k === 'learn' ? S.mine.learned[id] ? 'Done' : '' : a.k === 'exam' ? /marks$/.test(a.note) ? a.note : '' : ''; return a; }) };
+  }
   /** The practicals the exam board names on this key idea, each a page of its own. */
   function practicals(id) { var l = window.Practicals ? Practicals.forStar(id) : []; return l.length ? '<div class="tp-tray tp-pr">' + l.map(function (p) { return item(p.name, 'Practical', { href: p.url }); }).join('') + '</div>' : ''; }
   function idea(g, x) {
@@ -130,7 +139,7 @@ window.TopicSpace = (function () {
   var VERB = { learn: 'Learn ', check: 'Check ', review: 'Quick check: ', mixed: 'Review ', improve: 'Improve ', exam: 'Exam questions: ', diagnostic: 'Diagnostic test: ', lab: '', paper: '' };
   /** The step Home would start with, and its place in the plan, or null. Home asks a new student to pick a topic instead, and here the list below does that. */
   function first1() {
-    var g = Plan.live(); if (!g && Plan.choosing()) return null;
+    var g = Plan.live(); if (!g && Plan.choosing() && !Object.keys(S.mine.ratings).length) return null;     // once they have rated something, the plan knows where to start: with a lesson
     var l = g ? g.steps : Plan.plan(), n = -1; l.some(function (s, i) { if ((!g || i >= g.i) && s.k !== 'rest' && s.k !== 'end') { n = i; return true; } return false; }); if (n < 0) return null;
     var s = l[n], ids = s.run && (s.run.stars || s.run.star && [s.run.star]) || (s.star ? [s.star] : []); return { n: n, s: s, ids: ids, name: s.over ? s.title : (s.k === 'mixed' && ids.length === 1 ? VERB.review : VERB[s.k] || '') + s.name };
   }
@@ -171,7 +180,9 @@ window.TopicSpace = (function () {
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-tp]'); if (!b) return;
     if (b.dataset.tp === 'run') return Run.start(runs[+b.dataset.n]);
-    tray = b.dataset.k; Pages.draw(); var f = document.querySelector('.tp-t[data-k=' + tray + ']'); if (f) f.focus({ preventScroll: true });
+    /* the one already open: pressing it does its first thing, as it would on a key idea (2 Jan 2027: Learn on a new topic seemed to do nothing) */
+    if (b.getAttribute('aria-expanded') === 'true') { var go1 = Date.now() - opened > 500 && document.querySelector('.tp-tray>a,.tp-tray>button'); if (go1) go1.click(); return; }
+    opened = Date.now(); tray = b.dataset.k; Pages.draw(); var f = document.querySelector('.tp-t[data-k=' + tray + ']'); if (f) f.focus({ preventScroll: true });
   });
-  return { panel: panel, step: step, now: now, carry: carry, skills: skills, begin: begin, next: function (t) { var n = next(t); return item(n.name, '', n.go, 'gold'); } };     // the same next step on My results
+  return { panel: panel, acts: acts, step: step, now: now, carry: carry, skills: skills, begin: begin, next: function (t) { var n = next(t); return item(n.name, '', n.go, 'gold'); } };     // the same next step on My results
 })();

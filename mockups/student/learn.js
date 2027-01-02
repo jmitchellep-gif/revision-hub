@@ -31,7 +31,8 @@ function show(r,h){if(!$('#lrn'))return;const again=r===run&&$('#lrn').childElem
 const guided=()=>!!run&&!!KITS[D.calc[run.star]]?.guided;
 function quietBar(){document.body.classList.add('l-quietbar');$('#bar .brand')?.removeAttribute('href');$('#bar .me')?.insertAdjacentHTML('beforeend',`<a class="l-leave" href="${Plan.live()?'#plan':'#star/'+run.star}">Leave lesson</a>`)}
 const top=(name,sub,right)=>`<div class="l-top"><h1 tabindex="-1">${name}<span>${sub}</span></h1>${right||''}</div>`;
-const lead=r=>top('Learn',esc(Stu.name(run.star)),r);
+/* inside the one menu the page's own bar is put away, so the way out is on the lesson (2 Jan 2027) */
+const lead=r=>`<a class="l-leave l-out" href="${Plan.live()?'#plan':'#star/'+run.star}">${Art.icon('back')}Leave lesson</a>`+top('Learn',esc(Stu.name(run.star)),r);
 const lots=i=>!D.notes?D.points[i].length>8?' l-lots':'':D.notes[i].length>6?' l-lots':D.notes[i].some(x=>x.includes('l-er'))?' l-rows':'';      // a star with a lot to say: its words go in two columns on a laptop
 const VIEW=[['notes','Notes'],['cards','Flashcards']];
 function notes(){const i=section(run.star),calc=D.calc[run.star],label=(calc?KITS[calc].name:'Write what you remember')+GO(),next=()=>{S.notes=false;S.blurt.until=0;render(1)},mine=[...D.cards,...D.long].filter(c=>c[0]===i),

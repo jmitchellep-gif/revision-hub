@@ -79,7 +79,7 @@ window.StudentSchool = (function () {
     var M = TopicMap.data().topics, back = /^#exams/.test(from) ? ['Exams', '#exams/test'] : /^#map/.test(from) ? ['Map', from] : ['Home', '#home'];
     if (S.TOPICS[t] && t && !shown) shown = +t; if (!shown) shown = [1, 2, 3, 4, 5, 6, 7, 8].filter(function (t) { return state(t) === 'started'; })[0] || 0;
     if (S.TOPICS[t] && t) setTimeout(function () { var r = document.getElementById('sc-' + t); if (r) r.scrollIntoView({ block: 'nearest' }); });
-    return '<main class="dsh r-pg x-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="' + back[1] + '">' + I('back') + back[0] + '</a><h1>Covered in school</h1></div></div>' +
+    return '<main class="dsh r-pg x-pg" id="main"><div class="r-top"><div class="r-tt"><a class="r-back" href="' + back[1] + '">' + I('back') + back[0] + '</a><h1>Covered in school</h1></div><a class="blue" href="' + back[1] + '">Done</a></div>' +
       '<section class="r-main x-main x-solo sc-m"><div class="sc-h" aria-hidden="true"><span>Topic</span><span>In school</span><span>Started on</span><span>Finished on</span><span>On this website</span></div><ul>' +
       M.map(function (g) { return row(g.t, g); }).join('') + '</ul></section></main>';
   }

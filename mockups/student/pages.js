@@ -237,6 +237,7 @@ window.Pages = (function () {
     var sent = Galaxy.address(location.hash); if (sent) { location.replace(sent); return; }
     if (window.Dash && /^#rate\//.test(location.hash)) { location.replace(location.hash.replace('rate', 'results/conf')); return; }     // ratings are changed in one place
     if (window.Dash && /^#(topics|topic|skills)\b/.test(location.hash)) { location.replace(location.hash.replace(/^#(topics|topic|skills)/, function (x, p) { return p === 'skills' ? '#map/s1' : '#map'; })); return; }     // the Map covers topics and skills
+    if (window.Dash && /^#star\/S\d+$/.test(location.hash) && S.by[location.hash.slice(6)]) { location.replace('#map/' + S.by[location.hash.slice(6)].t + '/' + location.hash.slice(6)); return; }     // one page for a key idea, on the Map: never the older one (2 Jan 2027)
     if (window.Resources && location.hash === '#labs') { location.replace('#resources'); return; }     // the simulations are in Resources
     var h = location.hash.slice(1).split('/'), p = h[0] || 'home', a = LK_STAR(h[1]), out, on = 'topics'; runs = [];
     if (Stu.starting) { bar('topics'); $('#page').innerHTML = '<main class="wrap run" id="main"><section class="panel card load" aria-busy="true" aria-label="Loading"><i></i><i></i><i></i></section></main>'; return; }

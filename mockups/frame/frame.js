@@ -26,7 +26,7 @@
   }
   function first(p) { return OPEN + (ASK ? (/\?/.test(OPEN) ? '&' : '?') + ASK : '') + '#' + p; }
   window.COSMOS_FRAME = true;      // story-live.js: story Home in here is the real one
-  var css = '', at = 'home', from = 'map', origin = null, shown = dash, timer = {}, eyes = new WeakMap();
+  var css = '', at = 'home', lastMap = 'map', from = 'map', origin = null, shown = dash, timer = {}, eyes = new WeakMap();
   function key(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} }
   var able = !HUB || HUB.canStory(), asked = (/[?&]story=(on|off)\b/.exec(location.search) || [])[1], chose = able && (asked ? asked === 'on' : HUB ? HUB.storyOn() : key('lk-game') === 'on');
   if (!asked && !HUB && /^#~lightkeeper\/home-7\.html/.test(location.hash)) chose = true;      // a link to the story's Home
@@ -55,20 +55,22 @@
     return u.href.indexOf(ROOT) === 0 && !/^frame\//.test(u.href.slice(ROOT.length)) ? '~' + u.href.slice(ROOT.length) : null;
   }
   /** Keep the outer address in step with a page that has moved by itself. */
-  function follow(p) { at = p; history.replaceState(state(), '', '#' + p); }
+  function follow(p) { place(p); history.replaceState(state(), '', '#' + p); }
+  /** Where we are now. A lesson or a quiz keeps the menu item it was started from, and the Map's last place is remembered, so Map in the menu reopens it (2 Jan 2027). */
+  function place(p) { if (at !== p && /^(run|result)$/.test(p) && at[0] !== '~' && !/^(run|result)$/.test(at)) from = section(at); at = p; if (/^map(\/|$)/.test(p)) lastMap = p; }
   /** Kept with each step of the browser's history: which menu item it belongs to, and the place on the Map it was opened from. */
   function state() { return { from: from, origin: origin }; }
   function here() { return decodeURI(location.hash.slice(1)) || 'home'; }
   /** Go to a place, as a new step for the browser's Back button. */
-  function go(p, step) { if (p === 'home' && story()) p = storyHome(); if (p === at) return show(p); from = section(at);
-    if (at[0] !== '~') { var h = /^map\/./.test(at) && win(dash).document.querySelector('.m-r h1,.m-r h2'); origin = p[0] !== '~' ? null : step ? at === 'plan' ? { p: 'plan', name: 'Plan' } : { p: 'home', name: 'Home' } : h ? { p: at, name: h.textContent } : null; } else if (p[0] !== '~') origin = null;
+  function go(p, step, way) { if (p === 'home' && story()) p = storyHome(); if (p === at) return show(p); from = section(at);
+    if (at[0] !== '~') { var h = /^map\/./.test(at) && win(dash).document.querySelector('.m-r h1,.m-r h2'); origin = p[0] !== '~' ? null : step ? at === 'plan' ? { p: 'plan', name: 'Plan' } : { p: 'home', name: 'Home' } : h ? { p: at, name: h.textContent } : null; } else if (p[0] !== '~') origin = null; if (way) origin = way;      // way: the key idea a page is opened from, when it isn't the page before (steps.js)
     history.pushState(state(), '', '#' + p); show(p); }
   function show(p) {
     if (p === 'home' && story()) { p = storyHome(); history.replaceState(null, '', '#' + p); }
     if (!story() && /home-7\.html/.test(p)) { p = 'home'; history.replaceState(null, '', '#home'); }      // an old step back to story mode after it was turned off
     if (!HUB && /home-7\.html(\?(?!.*student=).*)?$/.test(p)) { p = storyHome(); history.replaceState(null, '', '#' + p); }      // an old link that names no student
     var old = win(shown); if (old && old.LKT && old.LKT.close && old.document.body && old.document.body.classList.contains('lt-open')) old.LKT.close();
-    if (old && old.document) hush(old); unover(); at = p;
+    if (old && old.document) hush(old); unover(); place(p);
     if (p[0] !== '~') {
       var w = win(dash); if (w && w.location.href.indexOf(DASH) === 0) { if ((w.location.hash.slice(1) || 'home') !== p) w.location.replace(w.location.href.split('#')[0] + '#' + p); } else dash.src = first(p);
       front(dash);
@@ -82,7 +84,7 @@
   }
   /** Pages work out their way back from the page that opened them, so the dashboard opens them, as it does without the frame. */
   function open(url) { var d = win(dash), w = work.contentWindow; if (d && d.Stu) new d.Function('w', 'u', 'w.location.replace(u)')(w, url); else w.location.replace(url); }
-  function front(f) { shown = f; dash.hidden = f !== dash; work.hidden = f !== work; look(f); }
+  function front(f) { var w = f === dash && shown !== dash && win(dash); shown = f; dash.hidden = f !== dash; work.hidden = f !== work; if (w && w.Stu) w.dispatchEvent(new w.Event('cosmos-front')); look(f); }
 
   /* ---- the menu ---- */
   function section(p) {
@@ -98,6 +100,7 @@
     rail.querySelectorAll('[data-p]').forEach(function (a) { if (a.dataset.p === s) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); rail.querySelector('.more').classList.toggle('on', s === 'resources' || s === 'plan' || s === 'about' || s === 'results/conf');
     var st = rail.querySelector('[data-do=story]'), w = win(dash), who = w && w.Stu && w.Stu.who || ''; if (st) st.setAttribute('aria-pressed', story());
     rail.querySelector('.av').textContent = who.charAt(0); if (who !== named) { named = who; fitName(); }
+    if (window.Steps && Steps.paint) Steps.paint();
   }
   var named = '';
   /** The name in the menu: all of it on up to two lines (one on a very short screen), a little smaller if it has to be, else the first name and an initial, else the first name cut with dots. The student's menu has it in full. */
@@ -193,7 +196,7 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('a,button'); if (!b) return; var d = b.dataset, was = !!$('.fmenu');
-    closeMenu(); if (b.tagName === 'A') { e.preventDefault(); var to = b.getAttribute('href').slice(1), w = win(work); if (to === 'home' && w && w.document.querySelector('#gview.open,#cview.open')) w.show(null); return go(to); }
+    closeMenu(); if (b.tagName === 'A') { e.preventDefault(); var to = b.getAttribute('href').slice(1), w = win(work); if (to === 'home' && w && w.document.querySelector('#gview.open,#cview.open')) w.show(null); return go(to === 'map' && !/^map/.test(at) ? lastMap : to); }
     if (d.do === 'me') { if (!was) openMenu(b); }
     if (d.who) change(d.who);
     if (d.in) inDash(d.in);
@@ -220,6 +223,10 @@
       /** Load the dashboard again from the start, as after choosing another student to copy. */
       again: function () { var p = at[0] === '~' ? 'home' : at, W = win(dash); hunt(dash); if (QUICK) W.History.prototype.replaceState.call(W.history, null, '', first(p)); W.location.reload(); } };
   }
+  /* the strip along the top of every activity: a preview, only with ?steps=on, for that tab (steps.js, 2 Jan 2027; John hasn't seen it yet) */
+  try { var st0 = (/[?&]steps=(on|off)\b/.exec(location.search) || [])[1]; if (st0) sessionStorage.setItem('cosmos-steps', st0); if (!HUB && sessionStorage.getItem('cosmos-steps') === 'on') {
+    window.Steps = { dash: dash, work: work, stage: $('#stage'), DASH: DASH, win: win, go: go, placeOf: placeOf, at: function () { return at; }, shown: function () { return shown; }, origin: function () { return origin; }, on: function () { return !!win(shown); } };
+    var s1 = document.createElement('link'), s2 = document.createElement('script'); s1.rel = 'stylesheet'; s1.href = 'steps.css'; s2.src = 'steps.js'; document.head.appendChild(s1); document.body.appendChild(s2); } } catch (e) {}
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(e); });
   /* in the demo, the student's name stays clear and opens its menu even behind a pop-up or a story moment, such as Sam's opening, so the next student is always one press away (frame.css, .demo) */
   if (!HUB) R.classList.add('demo');

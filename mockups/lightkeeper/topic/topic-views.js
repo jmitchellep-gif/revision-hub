@@ -305,8 +305,21 @@ function runFor(pid){
   var i = r.ids.indexOf(pid); if (i < 0) return null;
   var byId = {}; EXAM.forEach(function(p){ byId[p.id] = p; });
   var nx = null; for (var j = i + 1; j < r.ids.length && !nx; j++) nx = byId[r.ids[j]] || null;
-  return {what: r.what, at: i + 1, of: r.ids.length, next: nx};
+  var num = stepsOn() ? numbered(r).map(function(p){ return p.id; }).indexOf(pid) : i;
+  return {what: r.what, at: num + 1, of: r.ids.length, next: nx};
 }
+/* NUMBERED QUESTIONS, a preview (2 Jan 2027, mockups/frame/steps.js): only with ?steps=on. A question's number never changes: paper order, easiest first
+   where a run goes easiest first, level 5 last. "Next question" after marking still follows runOrder, so it goes past what is done. */
+function stepsOn(){ try { return sessionStorage.getItem("cosmos-steps") === "on"; } catch (e) { return false; } }
+function numbered(r){ var ez = easyFirst(); return runParts(r.what).filter(function(p){ return r.ids.indexOf(p.id) >= 0; }).map(function(p, i){ return {p: p, i: i, g: p.d === 5 ? 1 : 0, e: ez ? ease(p) : 0}; })
+  .sort(function(a, b){ return a.g - b.g || a.e - b.e || a.i - b.i; }).map(function(x){ return x.p; }); }
+window.COSMOS_RUN = function(){
+  var id = decodeURIComponent((location.hash.split("/exam/")[1] || "")).replace(/~.*$/, ""), star = location.hash.slice(1).split("/")[0], r = null;
+  try { r = JSON.parse(sessionStorage.getItem(RUNKEY)); } catch (e) {}
+  if (!r || !r.ids || r.ids.indexOf(id) < 0) r = {what: star, ids: partsOf(star).map(function(p){ return p.id; })};
+  if (r.ids.indexOf(id) < 0) return null;
+  return {what: r.what, id: id, list: numbered(r).map(function(p){ var l = lastFor(p.id), f = flagOf(p.id); return {id: p.id, star: p.star, got: l ? l.got : 0, of: l ? l.of : 0, flag: !!(f && !f.done)}; })};
+};
 
 /* ---------- Exam questions: answer and mark one part ---------- */
 var EX = {};   // state per part id: {ans, pick, committed, ticks:{}, done, fix}
