@@ -8,7 +8,7 @@ rocketry:[
  {id:'4-1961',h:'The first people in space',d:['1961 and 1963 · Yuri Gagarin','and Valentina Tereshkova'],l:['The first man and first woman','in orbit, both Russian'],img:'raw-gagarin-tereshkova.jpg',box:[62,42,1510],top:282,bot:926,ly:1102,c:'Picture made with AI from two photos, 1961 and 1963'},
  {id:'5-1969',h:'People walk on the Moon',d:['20 Jul 1969 · Neil Armstrong and','Buzz Aldrin, Apollo 11'],l:['The first people to stand on','another world'],img:'apollo-11.jpg',box:[29,0,1542],c:'NASA'},
  {id:'6-1977',h:'Leaving the Sun behind',d:['Launched 5 Sep 1977 · Voyager 1'],l:['Now more than 1 light-day','away from Earth'],path:1,dk:1},
- {id:'7-2008',h:'SpaceX reaches orbit',d:['28 Sep 2008 · Falcon 1'],l:['After three failures, one more would','have bankrupted the company'],img:'johns-photo-flight-5-2009-large.jpg',box:[520,330,1176],c:'SpaceX, 2009'},
+ {id:'7-2008',h:'SpaceX reaches orbit',d:['28 Sep 2008 · Falcon 1'],l:['If this fourth attempt had also failed,','SpaceX would have gone bankrupt'],img:'johns-photo-flight-5-2009-large.jpg',box:[520,330,1176],c:'SpaceX, 2009'},
  {id:'8-2026',h:'The whole rocket comes home',d:['21–22 Dec 2026 · Starship Flight 16'],l:['‘The Holy Grail’ of','rocketry is achieved'],img:'double-catch-still-whole-1038x1840.png',box:[0,782,1038],c:'Many photos combined · Andrew McCarthy',local:1}],
 quotes:[
  {id:'1-williams',n:'Sarah Williams',y:'1867',q:['Though my soul may set in darkness, it will rise in perfect light; I have loved the stars too fondly to be fearful of the night.'],blank:1,note:'No known photograph'},
