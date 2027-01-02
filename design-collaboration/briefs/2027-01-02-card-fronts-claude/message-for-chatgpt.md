@@ -20,6 +20,7 @@ FACTS THAT CAN'T CHANGE
 - Every craft must be recognisable and accurate to the real one, never a symbol. Check each against real photos. Our Vostok is only a rough drawing from its measurements.
 - On the 1969 card the line ends at the Apollo 11 landing site, as in our mock-up.
 - On Iconic Photos, each front has the set title, the photo's name and its year, and no other words. Use the real photos in iconic-greyscale-photos/. Never redraw, extend or add to them.
+- John wants little text on the cards. A rocketry back has a heading, a date line and one or two short sentences, so the photo gets the space.
 - All three sets use the same lettering style for their titles and names.
 - John is colourblind, so the sets must be easy to tell apart in black and white. Rocketry has a pale steel plate inside its border because the other two are dark.
 
@@ -27,7 +28,7 @@ MAKE THESE EIGHT SIDES FIRST, THEN STOP FOR JOHN
 1. Rocketry front, 1957: Sputnik 1, 939 km.
 2. Rocketry front, 1961: Vostok 1, 327 km.
 3. Rocketry front, 1969: the Moon, 384,400 km.
-4. Rocketry back, 1969. Photo: mockups/lightkeeper/img/cards/apollo-11.jpg, credit NASA. Heading: People walk on the Moon. Line under it: 20 Jul 1969 · Apollo 11. Text: Neil Armstrong and Buzz Aldrin landed in the Sea of Tranquillity while Michael Collins circled above. They were the first people to stand on another world, and they brought back 21.5 kg of Moon rock.
+4. Rocketry back, 1969. Photo: mockups/lightkeeper/img/cards/apollo-11.jpg, credit NASA. Heading: People walk on the Moon. Line under it: 20 Jul 1969 · Apollo 11. Text: Neil Armstrong and Buzz Aldrin became the first people to stand on another world, while Michael Collins circled above.
 5. Your Galileo back again, with quotation marks round the quote and more space at the sides. The words and year stay the same.
 6. Iconic front: Earthrise, 1968.
 7. Iconic front: Pillars of Creation, 2022.
