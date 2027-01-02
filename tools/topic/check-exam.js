@@ -99,16 +99,12 @@ for (const f of fs.readdirSync(dir).filter(f => /-exam\.js$/.test(f))) {
           if (!(await page.$("[data-fix]"))) bad(`${w}px: Done after a wrong final answer didn't finish marking`);
         }
       }
-      // nothing typed, marks ticked: asks once whether it was answered on paper
+      // nothing typed: Commit answer says so and keeps the scheme hidden; "I don't know" shows it, with no marks (2 Jan)
       await page.goto(BASE + "#" + calc.star); await page.goto(BASE + "#" + calc.star + "/exam/" + encodeURIComponent(calc.id)); await fresh(); await page.waitForSelector("[data-fin]");
       await page.click("[data-commit]"); await page.waitForTimeout(200);
-      const t0 = await page.$("[data-tick]:not([disabled])"); if (t0) await t0.click();
-      await page.click("[data-done]"); await page.waitForTimeout(150);
-      if (!(await page.$("[data-tick][disabled]"))) bad(`${w}px: the answer mark isn't held back when no final answer is typed`);
-      if (!(await page.$(".sure"))) bad(`${w}px: marks for a blank answer didn't ask "Did you answer on paper?"`);
-      else { await over("on paper?"); await shot("5-calc-paper"); await page.click("[data-sure]"); await page.waitForTimeout(150); if (!(await page.$("[data-fix]"))) bad(`${w}px: "Yes, on paper" didn't finish marking`); }
-      {
-      }
+      if (await page.$("ol.ms")) bad(`${w}px: an empty answer showed the mark scheme`);
+      if (!(await page.$("[data-gave]"))) bad(`${w}px: an empty answer didn't offer "I don't know"`);
+      else { await over("nothing written"); await shot("5-calc-empty"); await page.click("[data-gave]"); await page.waitForTimeout(200); if (!(await page.$("[data-fix]"))) bad(`${w}px: "I don't know" didn't finish the question`); }
     }
     // topic review
     await page.goto(BASE + "#review"); await page.waitForSelector("[data-start]"); await over("review intro"); await shot("6-review-intro");

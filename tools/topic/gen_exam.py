@@ -291,6 +291,9 @@ def fixes(blocks, parts):
             p["figures"] = list(p.get("figures") or []) + [g for g in src["figures"] if g["id"] == f["draw_here"]["fig"]]
             p["text"] = p["text"] + "\n\n[[fig:" + f["draw_here"]["fig"] + "]]"
             p["draw_here"] = SAME_PICTURE.get(paper_of(pid) + "/" + f["draw_here"]["fig"], "").split("/")[-1] or f["draw_here"]["fig"]
+        if "space" in f:   # the paper's own blank answer space, made by make_answer_space.py, so it can be drawn in on screen
+            p["figures"] = list(p.get("figures") or []) + [{"id": f["space"]["fig"], "label": f["space"]["alt"], "as_text": "no"}]
+            p["text"] = p["text"] + "\n\n[[fig:" + f["space"]["fig"] + "]]"
         p["drop_stems"] = f.get("drop_stems", [])
         p["draw_too"] = bool(f.get("draw"))
 

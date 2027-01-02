@@ -54,6 +54,7 @@ var I = {
   undo: '<path d="M9 5L4 10l5 5M4 10h11a5 5 0 010 10h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
   "t-pen": '<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 013 3L8 18.5zM13.5 7l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   "t-line": '<path d="M4 20L20 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="20" r="1.8" fill="currentColor"/><circle cx="20" cy="4" r="1.8" fill="currentColor"/>',
+  "t-txt": '<path d="M5 6V4h14v2M12 4v16M9 20h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   "t-pt": '<path d="M4 3v17h17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10.5 7.5l7 7M17.5 7.5l-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
   "t-ruler": '<rect x="2" y="8" width="20" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4" stroke="currentColor" stroke-width="1.6"/>',
   "t-prot": '<path d="M2 18a10 10 0 0120 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 18l5-6M12 8v2M6.5 11l1.3 1.3M17.5 11l-1.3 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',

@@ -538,6 +538,9 @@ body.paper-on .toolrail [data-lt-open="2"],body.paper-on #ltDrawer [data-tool="2
 .slot.gap{width:7em;max-width:100%;margin:2px 4px}
 .slot.box{width:2.8em;text-align:center;padding:0 2px;min-height:30px;font-size:16px}
 .slot.cell{width:100%;min-width:6em}
+.slotgrid{border-collapse:collapse;width:min(100%,460px);margin:6px 0}.slotgrid td,.slotgrid th{border:1px solid var(--edge2);padding:3px;text-align:left;font-weight:400}.slotgrid th{font-weight:700;background:var(--panel2)}.slotgrid .slot{min-width:0;min-height:30px}.slotgrid th .slot{font-weight:700}.ans .slotgrid td,.ans .slotgrid th{padding:3px 10px}
+.pcase [data-pen="txt"]{display:none}.pcase.haslab [data-pen="txt"]{display:inline-flex}
+.dlab{position:absolute;z-index:3;width:10em;font:700 16px/1.2 inherit;font-family:inherit;font-size:16px;font-weight:700;color:var(--draw-label);background:var(--paper,#fff);border:2px solid var(--draw-ink);border-radius:6px;padding:3px 6px}
 .ans.slotted{display:none}
 .slotans{margin:0;padding-left:0;list-style:none}.slotans li+li{margin-top:4px}.slotans .mut{color:var(--mut);margin-right:6px}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.25}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.frac>span{padding:0 3px}

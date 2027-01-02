@@ -470,7 +470,7 @@ function answerHTML(p, st, lock){
       if (lock){ if (o[0] === p.key){ cls += " right"; mark = ic("tick"); } else if (st.pick === o[0]){ cls += " wrong"; mark = ic("cross"); } }
       return '<button class="opt' + cls + '" data-pick="' + o[0] + '"' + (lock ? ' disabled' : '') + '><b>' + o[0] + '</b><span>' + rich(o[1]) + '</span>' + mark + '</button>'; }).join("") + '</div>';
   } else {
-    h += onPaper(p) ? (lock ? '<div class="ans locked"><span class="none">' + (!soloTools(p) ? 'Drawn on paper.' : soloInked(p) ? 'Drawn on the diagram.' : 'Nothing drawn on the diagram.') + '</span></div>' : '')
+    h += onPaper(p) ? (lock ? '<div class="ans locked"><span class="none">' + (!soloTools(p) ? 'Drawn on paper.' : soloInked(p) ? (SPACE.test(p.text) ? 'Your drawing is with the question.' : 'Drawn on the diagram.') : SPACE.test(p.text) ? 'Nothing drawn.' : 'Nothing drawn on the diagram.') + '</span></div>' : '')
        : lock ? '<div class="ans locked">' + (getGuided() ? highlight(st.ans, p) : (String(st.ans).trim() ? esc(st.ans).replace(/\n/g, "<br>") : '<span class="none">No answer written.</span>')) + '</div>'
               : '<textarea class="ans" data-ans' + (p.marks >= 4 ? ' data-long' : '') + ' rows="' + Math.min(10, 2 + p.marks * 2) + '" aria-label="' + (p.ans ? "Your working" : "Your answer") + '" spellcheck="true">' + esc(st.ans) + '</textarea>';
     h += finalHTML(p, st, lock);
@@ -742,6 +742,7 @@ function keepShape(){ document.querySelectorAll(".qsplit .qfig img").forEach(fun
 // anything drawn on this question's pictures (single questions keep one drawing per question and picture: "solo/<Q>/<src>")
 function soloInked(p){ try { var a = JSON.parse(localStorage.getItem("lk-draw")) || {}, k = "solo/" + p.id.replace(/(Q\d+).*/, "$1") + "/";
   return Object.keys(a).some(function(x){ return x.indexOf(k) === 0 && (a[x] || []).length; }); } catch (e) { return false; } }
+var SPACE = /\[\[fig:[\w\-]+\/[\w\-]+-space\|/;   // the paper's blank answer space (make_answer_space.py), where words can be typed on the drawing too
 function soloTools(p){ return !!(p.meas || p.draws || onPaper(p)) && /\[\[fig:/.test([p.stem, p.text].concat((p.prev || []).map(function(q){ return q.text; })).join(" ")); }
 // a formula on its own line shrinks to fit a narrow column rather than break (never below 14px; then it may scroll)
 /* ---------- answers written in place: on a picture, in a sentence's gap, in an empty table cell or a nuclear equation's box ----------
@@ -777,7 +778,11 @@ function slotsFor(root, p){ var k = slotKind(p), out = [];
         x.style.left = Math.max(0, r.left - fr.left + a[0] * r.width / 100 + (bw - w) / 2) + "px"; x.style.top = (r.top - fr.top + a[1] * r.height / 100 + (bh - h) / 2) + "px";
         x.dataset.name = a[4] || "";
         out.push(x); }); } }
-  if (k.gaps || k.boxes || k.table) [].forEach.call(root.querySelectorAll(".qtext"), function(q){
+  if (fig && fig.grid){ var gq = root.querySelector(".aside .qtext") || [].slice.call(root.querySelectorAll(".qtext")).pop();
+    if (gq && !gq.querySelector(".slotgrid")){ var g = ""; for (var gi = 0; gi < fig.grid[0]; gi++){ g += "<tr>"; for (var gj = 0; gj < fig.grid[1]; gj++) g += (gi ? '<td><input class="slot cell" aria-label="Row ' + gi + ', column ' + (gj + 1) + '"></td>' : '<th><input class="slot cell" aria-label="Heading ' + (gj + 1) + '"></th>'); g += "</tr>"; }
+      root.querySelectorAll(".qfig img").forEach(function(x){ if (fig.twice && x.getAttribute("src").indexOf(fig.twice) >= 0) x.closest(".qfig").style.display = "none"; });   // the same results, written out below it
+      var gt = document.createElement("table"); gt.className = "slotgrid"; gt.innerHTML = g; gq.insertBefore(gt, gq.querySelector(".morecue")); } }
+  if (k.gaps || k.boxes || k.table || fig && fig.grid) [].forEach.call(root.querySelectorAll(".qtext"), function(q){
     var walker = document.createTreeWalker(q, NodeFilter.SHOW_TEXT), n, nodes = [];
     while ((n = walker.nextNode())) if ((k.gaps && /_{2,}|…{2,}|\.{4,}/.test(n.nodeValue)) || (k.boxes && /□/.test(n.nodeValue))) nodes.push(n);
     nodes.forEach(function(n){ var parts = n.nodeValue.split(/(_{2,}|…{2,}|\.{4,}|□)/), fr = document.createDocumentFragment();
@@ -806,6 +811,8 @@ function slotify(root, p, ans, lock, ta){ if (!root || p.opts.length || onPaper(
   if (ta) ta.classList.add("slotted"); root.classList.add("hasslots");
   // once committed, the answer shows each box's answer beside what it is, so it can be checked against the scheme
   var al = lock && root.querySelector(".ans.locked");
+  if (al && !al.dataset.slots && pk && pk.grid && xs.some(function(x){ return x.value.trim(); })){ al.dataset.slots = 1; var gt = root.querySelector(".qtext .slotgrid"), gc = gt.cloneNode(true);   // the table as they filled it in
+    [].forEach.call(gc.querySelectorAll("input"), function(x, i){ x.parentNode.textContent = xs[i].value.trim(); }); al.innerHTML = ""; al.appendChild(gc); gt.style.display = "none"; }
   if (al && !al.dataset.slots){ al.dataset.slots = 1; al.innerHTML = '<ol class="slotans">' + xs.map(function(x, i){ return '<li><span class="mut">' + esc(x.dataset.name || ((x.classList.contains("box") ? "Box " : "Gap ") + (i + 1))) + '</span> ' + (x.value.trim() ? esc(x.value.trim()) : '<span class="none">blank</span>') + '</li>'; }).join("") + '</ol>'; }
   // a picture of the same equation with empty boxes, when the text copy is the one to type in, is left out
   if (xs.some(function(x){ return x.classList.contains("box"); })) root.querySelectorAll(".qfig img").forEach(function(im){ if (/empty (dashed )?boxes|empty box/i.test(im.alt)) im.closest(".qfig").style.display = "none"; }); }
@@ -1847,8 +1854,10 @@ function drawAll(){
         im.style.width = Math.round(Math.min(Math.max(want, 320), (window.innerHeight * 0.62) * W / H)) + "px"; } else im.addEventListener("load", drawAll, {once: true}); }
     if (!f.classList.contains("dfig")){ f.classList.add("dfig"); var cv = document.createElement("canvas"); cv.className = "dcv"; f.appendChild(cv);
       var a = document.createElement("div"); a.className = "dacts"; a.hidden = true; a.innerHTML = '<button class="btn" data-dundo>' + ic("undo") + 'Undo</button><button class="btn" data-dclear>Clear</button>'; f.appendChild(a);
-      cvInit(f, cv); if (!im.complete) im.addEventListener("load", function(){ figDraw(f); }, {once: true}); }
+      cvInit(f, cv); if (!im.complete) im.addEventListener("load", function(){ figDraw(f); }, {once: true});
+      if (window.ResizeObserver) new ResizeObserver(function(){ if (!f._cur) figDraw(f); }).observe(im); }   // the drawing stays exactly over its picture when the page settles
     figDraw(f); });
+  var pcs = document.querySelector(".pcase"); if (pcs) pcs.classList.toggle("haslab", !!document.querySelector('#main .dfig img[src*="-space."]'));
   instAll(); var none = !document.querySelector("#main .dfig");
   document.querySelectorAll(".pcase [data-pen]").forEach(function(b){ b.disabled = none; }); }
 /* A ring drawn round the answer on a picture that takes a click answer ("Draw a circle around the anomalous result")
@@ -1866,15 +1875,29 @@ function figDraw(f){ var im = f.querySelector("img"), cv = f.querySelector("canv
   cv.style.left = (r.left - fr.left) + "px"; cv.style.top = (r.top - fr.top) + "px"; cv.style.width = r.width + "px"; cv.style.height = r.height + "px";
   cv.width = Math.round(r.width * dp); cv.height = Math.round(r.height * dp);
   var g = cv.getContext("2d"); g.setTransform(dp, 0, 0, dp, 0, 0); g.lineCap = g.lineJoin = "round"; g.lineWidth = 2.5; g.strokeStyle = getComputedStyle(f).getPropertyValue("--draw-ink").trim();
-  L.forEach(function(s){ g.beginPath(); var P = s.p.map(function(q){ return [q[0] * r.width, q[1] * r.height]; });
+  L.forEach(function(s){ if (s.t === "txt"){ g.fillStyle = getComputedStyle(f).getPropertyValue("--draw-label").trim(); g.font = "700 " + labSize(r.width) + "px " + getComputedStyle(f).fontFamily; g.textBaseline = "middle"; g.fillText(s.s, s.p[0][0] * r.width, s.p[0][1] * r.height); return; }
+    g.beginPath(); var P = s.p.map(function(q){ return [q[0] * r.width, q[1] * r.height]; });
     if (s.t === "pt" || P.length === 1){ var x = P[0][0], y = P[0][1], d = s.t === "pt" ? 6 : 5; g.moveTo(x - d, y - d); g.lineTo(x + d, y + d); g.moveTo(x + d, y - d); g.lineTo(x - d, y + d); }   // a neat cross, as when plotting
     else P.forEach(function(q, i){ if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); });
     g.stroke(); }); }
+function labSize(w){ return Math.max(12, Math.min(17, w / 32)); }
+// a label: a click opens a small box there (on an existing label, that label again); Enter or a click elsewhere keeps it
+function labEdit(f, cv, q){ var id = f.dataset.draw, L = drawGet(id), W = cv.clientWidth, H = cv.clientHeight, fs = labSize(W), before = JSON.stringify(L);
+  var old = L.filter(function(s){ var x = (q[0] - (s.p[0] || [])[0]) * W, y = (q[1] - (s.p[0] || [])[1]) * H; return s.t === "txt" && x > -8 && x < s.s.length * fs * .6 + 8 && Math.abs(y) < fs; }).pop();
+  if (old) q = old.p[0]; var x = document.createElement("input"); x.className = "dlab"; x.maxLength = 40; x.setAttribute("aria-label", "Label"); x.value = old ? old.s : ""; f.appendChild(x);
+  x.style.left = Math.max(0, Math.min(cv.offsetLeft + q[0] * W - 8, cv.offsetLeft + W - x.offsetWidth)) + "px"; x.style.top = (cv.offsetTop + q[1] * H - x.offsetHeight / 2) + "px";
+  var done = false, keep = function(ok){ if (done) return; done = true; var t = x.value.trim(); x.remove(); if (!ok || t === (old ? old.s : "")) return;
+    if (old){ if (t) old.s = t; else L.splice(L.indexOf(old), 1); } else { q = [Math.max(0, Math.min(q[0], 1 - t.length * fs * .58 / W)), q[1]]; L.push({t: "txt", p: [q], s: t}); }
+    (HIST[id] = HIST[id] || []).push(before); PEN.last = id; drawPut(id, L); };
+  x.onblur = function(){ keep(true); }; x.onkeydown = function(e){ e.stopPropagation(); if (e.key === "Enter") keep(true); if (e.key === "Escape") keep(false); };
+  setTimeout(function(){ x.focus(); }, 0); }
 function cvInit(f, cv){
   var id = function(){ return f.dataset.draw; }, sz = function(){ return [cv.clientWidth, cv.clientHeight]; }, drag = null;
   function at(e){ var r = cv.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))]; }
   function near(a, b, px){ var s = sz(); return Math.hypot((a[0] - b[0]) * s[0], (a[1] - b[1]) * s[1]) < px; }
-  cv.addEventListener("pointerdown", function(e){ if (!PEN.tool || !sitting() || f.classList.contains("slotfig")) return; e.preventDefault(); cv.setPointerCapture(e.pointerId);
+  cv.addEventListener("pointerdown", function(e){ if (!PEN.tool || !sitting() || f.classList.contains("slotfig")) return; e.preventDefault();
+    if (PEN.tool === "txt"){ var o = f.querySelector(".dlab"); if (o){ o.blur(); return; } if (document.activeElement) document.activeElement.blur(); labEdit(f, cv, at(e)); return; }
+    cv.setPointerCapture(e.pointerId);
     var L = f._L = drawGet(id()), q = at(e); (HIST[id()] = HIST[id()] || []).push(JSON.stringify(L)); PEN.last = id();
     if (PEN.tool === "pt"){ drag = L.filter(function(s){ return s.t === "pt" && near(s.p[0], q, 14); }).pop(); if (!drag){ drag = {t: "pt", p: [q]}; L.push(drag); } else drag.p[0] = q; f._cur = null; }
     else { // a straight line starting near the end of another starts exactly there, so the two meet
@@ -1895,7 +1918,7 @@ document.addEventListener("click", function(e){ var f = e.target.closest(".dfig"
   if (e.target.closest("[data-dclear]")){ var L = drawGet(f.dataset.draw); if (L.length){ (HIST[f.dataset.draw] = HIST[f.dataset.draw] || []).push(JSON.stringify(L)); drawPut(f.dataset.draw, []); } } });
 
 /* ---- the pencil case: on the tool rail while a paper or test is sat ---- */
-var PCASE = [["pen", "Pen", "Pen"], ["line", "Line", "Straight line"], ["pt", "Point", "Point"], ["ruler", "Ruler", "Ruler"], ["prot", "Protractor", "Protractor"]];
+var PCASE = [["pen", "Pen", "Pen"], ["line", "Line", "Straight line"], ["pt", "Point", "Point"], ["txt", "Label", "Label"], ["ruler", "Ruler", "Ruler"], ["prot", "Protractor", "Protractor"]];
 function pcase(on){ var rail = document.querySelector(".toolrail"), c = document.querySelector(".pcase");
   if (!on){ if (c) c.remove(); var o = document.querySelector(".pc-open"); if (o) o.remove(); PEN.tool = null; Object.keys(PEN.inst).forEach(instOff);
     var l = document.querySelector(".instlayer"); if (l) l.remove();

@@ -19,4 +19,16 @@ for paper, crop, new, w, h, top in SPACES:
     ImageDraw.Draw(out).rectangle([0, 0, w - 1, h - 1], outline=(200, 205, 214), width=3)   # the space's edge, faint
     out.save(os.path.join(FIG, paper, new + ".webp"), "WEBP", lossless=True)
     sizes[paper + "/" + new] = [w, h]
+# a whole answer space with nothing printed in it: (paper, new id, width, height, side of a square in px, 0 for plain)
+for paper, new, w, h, sq in [("IG-PH-1P-2301", "Q3bi-space", 1344, 672, 42), ("IG-PH-1P-2206", "Q8biii-space", 1344, 672, 42),
+                             ("IG-PH-2P-2201", "Q6bv-space", 1000, 440, 0)]:
+    out = Image.new("RGB", (w, h), "white")
+    d = ImageDraw.Draw(out)
+    for k in range(sq, w, sq) if sq else []:
+        d.line([(k, 0), (k, h)], fill=(190, 205, 222), width=2)
+    for k in range(sq, h, sq) if sq else []:
+        d.line([(0, k), (w, k)], fill=(190, 205, 222), width=2)
+    d.rectangle([0, 0, w - 1, h - 1], outline=(150, 165, 185), width=3)
+    out.save(os.path.join(FIG, paper, new + ".webp"), "WEBP", lossless=True)
+    sizes[paper + "/" + new] = [w, h]
 json.dump(sizes, open(sizes_path, "w", encoding="utf-8"), indent=0)

@@ -16,6 +16,10 @@ window.COSMOS_ONFIG = {
   "IG-PH-1P-2206-R-Q7c": {fig: "IG-PH-1P-2206-R/Q7c-fig1", at: [[40.9, 54.7, 9.2, 35.9, "Radon, bottom number"], [80.7, 8.5, 9.2, 35.9, "Alpha particle, top number"], [80.7, 54.7, 9.2, 35.9, "Alpha particle, bottom number"]]},
   // a table to complete: its blank cells take the answers
   "IG-PH-1P-2101-R-Q2a": {table: true},
+  // the sentences' own gaps take the words
+  "IG-PH-1P-2201-R-Q5cii": {gaps: true},
+  // a whole table to draw: an empty one (rows, columns; the first row is its headings) is filled in
+  "IG-PH-2P-1906-R-Q6bii": {grid: [7, 2], twice: "IG-PH-2P-1906-R/Q6-fig2"},
   // circled, crossed or ticked by clicking (pick: cells, words, ticks, grid, place; one: a single choice;
   // size: a placed circle's width and height in % of the picture, else 30 px)
   "IG-PH-1P-2201-R-Q4b": {pick: "words"},
