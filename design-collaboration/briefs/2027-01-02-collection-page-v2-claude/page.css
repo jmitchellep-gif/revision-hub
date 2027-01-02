@@ -37,7 +37,7 @@ iframe{position:absolute;border:0;color-scheme:dark;background:transparent}
 .st{position:absolute;display:flex;justify-content:space-between;align-items:baseline;height:30px;white-space:nowrap}.st b{font:700 18px/30px "Exo 2",sans-serif}.st span{font-size:16px;font-weight:600;color:#d7ddf3}.st:hover b{text-decoration:underline;text-underline-offset:4px}
 .ledge{position:absolute;height:7px;background:linear-gradient(#b88a52,#4b331f 40%,#1d120b);box-shadow:0 8px 14px rgba(0,0,0,.5)}
 .plq.in{position:static;transform:none;margin-top:12px;padding:3px 14px 4px}
-.cov.plain{border-radius:2px 5px 5px 2px}.cov.grey{filter:grayscale(1) brightness(.5) contrast(.85)}
+.cov.plain{border-radius:2px 5px 5px 2px}.cov.grey{filter:grayscale(1) brightness(.55) contrast(.8)}
 .cov.slot{box-shadow:inset 0 6px 18px rgba(0,0,0,.45);background:rgba(8,10,20,.34);border:2px dashed rgba(225,222,235,.62)}
 /* turning pages: paper tabs on the book */
 .pt{position:absolute;height:84px;width:84px;display:flex;align-items:center;justify-content:center;gap:5px;z-index:4;background:linear-gradient(90deg,#d9c9a6,#f3e8cf 22%,#efe2c6);color:#35240f;font:700 17px/1.15 "Crimson Pro",serif;text-align:left;box-shadow:0 8px 18px rgba(0,0,0,.45)}

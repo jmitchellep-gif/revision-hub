@@ -1,4 +1,4 @@
-/* Collection mock-up, version 2. Address: #look=1|2&v=main ; &v=g&g=0-2 (Books, Cards, Artefacts) ; &v=i&sec=0-4&i=0-8 ; &miss=plain|grey|slot ; #home=1 = Home. Version 1: display case, then the gallery wall. Version 2: one room, one row */
+/* Collection mock-up, version 2. Address: #look=1|2&v=main ; &v=g&g=0-2 (Books, Cards, Artefacts) ; &v=i&sec=0-4&i=0-8 ; #home=1 = Home. Version 1: display case, then the gallery wall. Version 2: one room, one row */
 const M="../../../mockups/lightkeeper/",st=document.getElementById("stage");
 const Q=["opening","first-star","rocket-built","launch","doors","core","all-lit","all-main"],QE=["Your first visit","Light your first star","Build all 15 parts of the rocket","Launch the rocket","After launch, light every star in one topic","Bring all 15 core skill stars to Main-sequence","Light every star","Bring every star to Main-sequence"];
 const ALT={opening:M+"img/quotes/qc-williams-milkyway.jpg",launch:M+"img/moments/pale-blue-dot.jpg"};
@@ -10,7 +10,7 @@ const SETS=[
  {n:"Iconic Photos",k:"ip",got:7,items:by("image").map(c=>({...c,own:c.need,n:c.name,yr:yr(c),img:M+c.img,need:"Light every star in all 8 topics (7 done)"}))},
  {n:"Artefacts",k:"art",got:9,items:LK_ARTEFACTS.map((a,i)=>({n:a.name,by:a.made,story:a.story,topic:["Core skills","Forces","Electricity","Waves","Energy","Matter","Magnetism","Radioactivity","Astrophysics"][a.t],img:`img/art-${i}.webp`}))}];
 const P={};new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>P[k]=v);
-let look=P.look||"",dflt=P.look||"1",v=P.v||"main",g=+P.g||0,sec=+P.sec||0,i=+P.i||0,ret="",side=+P.side||(+P.sec===2||+P.sec===3?2:1),missing=P.miss||"plain",pages=1;
+let look=P.look||"",dflt=P.look||"1",v=P.v||"main",g=+P.g||0,sec=+P.sec||0,i=+P.i||0,ret="",side=+P.side||(+P.sec===2||+P.sec===3?2:1),missing=P.miss||"grey",pages=1;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),sv=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const L="M15 5l-7 7 7 7",R="M9 5l7 7-7 7",G="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z";
 const BK="M19 12H5M11 6l-6 6 6 6",FW="M5 12h14M13 6l6 6-6 6",TN="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5";
@@ -33,7 +33,7 @@ const cover=(k,h)=>{const x=SETS[0].items[k],m=has(0,k)?"":" "+missing,src=!m||m
  return `<span class="cov${m}" style="width:${h*.786}px;height:${h}px;${src?`background-image:url(${src})`:""}"></span>`};
 const small=(s,k,h,names)=>{const x=SETS[s].items[k];
  if(s===0)return cover(k,h);
- if(s===4)return `<span class="obj" style="width:${h*.941}px;height:${h}px;background-image:url(${x.img})"><span style="font-size:${Math.max(14,h*.056)}px">${names||h>200?esc(x.n):""}</span></span>`;
+ if(s===4)return `<span class="obj" style="width:${h*.941}px;height:${h}px;background-image:url(${x.img})"><span style="font-size:${Math.max(14,h*.056)}px">${h>200?esc(x.n):esc(x.topic)}</span></span>`;
  return `<span class="cw" style="--s:${h/1316};border-radius:${h/30}px;box-shadow:0 ${h/20}px ${h/10}px rgba(0,0,0,.5)">${face(s,k,has(s,k)||h<200?show(s):0)}</span>`};
 const did=t=>t.replace(/^After launch, light/,"After launch, you lit").replace(/^Finish or master core skills \((\d) of 8\)/,"Step $1 of 8 in finishing and mastering the core skills").replace("Your first","On your first").replace(/^Light/,"You lit").replace(/^Build/,"You built").replace(/^Launch/,"You launched").replace(/^Bring/,"You brought");
 const need=x=>`<p class="need"><b>Not found yet</b>${esc(x.need)}</p>`;
@@ -54,7 +54,7 @@ const panel=(y0,y1,sh)=>look==="2"&&sh?`<i class="sh" style="left:${X0-10}px;rig
 const along=(s,h,foot,names)=>{const n=SETS[s].items.length,e=look==="1"&&s!==4?14:0,w=(XW-2*e)/n,f=s===4?.966:1;return SETS[s].items.map((_,k)=>`<div class="cell" style="left:${X0+e+k*w}px;width:${w}px;top:${foot-h*f}px">${item(s,k,small(s,k,h,names))}</div>`).join("")};
 function main(){let h=panel(92,290,1)+panel(306,606)+panel(622,824,1);
  h+=rail(92,290,"Books",[0],'data-g="0"')+rail(306,606,"Cards",[1,2,3],'data-g="1"')+rail(622,824,"Artefacts",[4],'data-g="2"');
- h+=along(0,166,look==="1"?286:look==="2"?281:275)+along(4,190,look==="1"?820:815,1);
+ h+=along(0,166,look==="1"?286:look==="2"?281:275)+along(4,158,look==="1"?819:815);
  const w=XW/3;if(look==="1")h+=`<i class="ledge" style="left:${X0}px;width:${XW}px;top:462px"></i>`;
  [1,2,3].forEach((s,c)=>{const x=X0+c*w;h+=`<button class="st" data-open="${s},0" style="left:${x+17}px;width:${w-34}px;top:312px"><b>${SETS[s].n}</b><span>${SETS[s].got} of 8</span></button>`;
   const q=(w-30)/4;h+=SETS[s].items.map((_,k)=>`<div class="cell" style="left:${x+15+(k%4)*q}px;width:${q}px;top:${k<4?348:look==="1"?488:475}px">${item(s,k,small(s,k,114))}</div>`).join("")});
@@ -77,7 +77,7 @@ function V1(){const T=SETS[sec],x=T.items[i],f=has(sec,i),F=720;let h="";
  else h+=at(735,366,f?turn(560):small(sec,i,560))+(f?sides(735,656)+label(735,742,sec,i,0,1):`<div class="abs" style="left:0;right:0;top:742px;text-align:center">${need(x)}</div>`);
  return h+"</div>"}
 /* version 2: one room. The whole set stands along the bottom; the one you picked has come out of the row, and its gap holds its name */
-function V2(){const T=SETS[sec],x=T.items[i],f=has(sec,i),n=T.items.length,rh=sec===4?186:136,w=sec===4?148:sec===0?146:134,X=k=>735+(k-(n-1)/2)*w,F=812;
+function V2(){const T=SETS[sec],x=T.items[i],f=has(sec,i),n=T.items.length,rh=sec===4?172:136,w=sec===4?148:sec===0?146:134,X=k=>735+(k-(n-1)/2)*w,F=812;
  let h=T.items.map((_,k)=>k===i?`<div class="gap${has(sec,k)?"":" m"}" style="left:${X(k)}px;width:${w-16}px;top:${F-rh+(sec===4?10:0)}px;height:${rh-(sec===4?10:0)}px"><b>${esc(nm(sec,k))}</b></div>`:`<div class="cell" style="left:${X(k)-w/2}px;width:${w}px;top:${F-(sec===4?rh*.966:rh)}px"><button class="it" data-i="${k}" data-t="${sec},${k}" aria-label="${esc(tip(sec,k))}">${small(sec,k,rh,1)}</button></div>`).join("");
  h+=`<div class="in2" style="transform-origin:${X(i)}px 745px">`;
  if(sec===0)h+=f?reader(735,90,402,"edge"):at(600,368,cover(i,500))+`<div class="abs note" style="left:836px;width:430px;top:368px"><h2>${esc(x.n)}</h2><p class="by">${esc(x.by)}</p>${need(x).replace('class="need"','class="need" style="margin-top:22px"')}</div>`;
@@ -89,7 +89,7 @@ function bar(){const cur=v==="main"?-1:v==="g"?g:gOf(sec),t=(k,n,ss,ic="")=>`<bu
 function home(){const b=(x,y,w,h,o,n)=>`<button style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" ${o} aria-label="${esc(n)}" title="${esc(n)}"></button>`;
  return `<div class="home">${b(860,10,136,46,'data-g="-1"',"Collection")}${SETS[0].items.map((t,k)=>b(1265+k*16,108,16,82,`data-open="0,${k}"`,t.n)).join("")}${b(1240,214,70,70,'data-open="3,0"',"The Blue Marble")}${b(1311,214,68,74,'data-open="3,1"',"Earthrise")}</div>`}
 /* hover (or Tab): what it is, or how to find it, beside the thing and never over it */
-const LABELLED=(s,k)=>has(s,k)&&(s===4||s===1||v==="g"&&s===0||v==="i"&&look==="1");
+const LABELLED=(s,k)=>has(s,k)&&(s===4&&(v==="g"||v==="i"&&look==="1")||s===1||v==="g"&&s===0||v==="i"&&look==="1");
 function hint(t){const o=st.querySelector(".tip");if(o)o.remove();if(!t)return;const[s,k]=t.dataset.t.split(",").map(Number);if(LABELLED(s,k))return;
  const S0=st.getBoundingClientRect(),q=S0.width/1470,b=t.getBoundingClientRect(),e=document.createElement("div"),x=SETS[s].items[k],f=has(s,k);e.className="tip";
  e.innerHTML=(f||s===0?`<b>${esc(x.n)}</b>`:"")+(f?"":`<i>Not found yet</i><span>${esc(x.need)}</span>`);st.append(e);
@@ -99,11 +99,11 @@ st.addEventListener("mouseover",e=>hint(e.target.closest("[data-t]")));st.addEve
 /* under the mock-up, for John only: swaps the look and the missing books without changing the view */
 const jo=document.getElementById("john");
 function forJohn(){const o=(a,k,cur)=>a.map(([q,n])=>`<button data-${k}="${q}" aria-pressed="${q===cur}">${n}</button>`).join("");
- jo.innerHTML=`<b>For John only</b><span>Version</span>${o([["1","1 Case, then wall"],["2","2 One room"]],"look",look||dflt)}<span>Books not found yet</span>${o([["plain","Plain book"],["grey","Grey cover"],["slot","Empty space"]],"miss",missing)}`}
-jo.onclick=e=>{const d=e.target.dataset;if(d.look){dflt=d.look;if(look)look=d.look;else{look=d.look;v="main"}}else if(d.miss)missing=d.miss;else return;draw()};
+ jo.innerHTML=`<b>For John only</b><span>Version</span>${o([["1","1 Case, then wall"],["2","2 One room"]],"look",look||dflt)}`}
+jo.onclick=e=>{const d=e.target.dataset;if(d.look){dflt=d.look;if(look)look=d.look;else{look=d.look;v="main"}}else return;draw()};
 function draw(){const bgk=v==="main"?"main":v==="g"?(g===1?"cards":"all"):"one";st.className=look?"V"+look+" "+bgk:"";pages=1;
  st.innerHTML=look?'<div class="bg"></div>'+(v==="main"?main():v==="g"?(g===1?cards():grid(g?4:0)):(look==="1"?V1():V2()))+bar():home();forJohn();
- const p=look?{look,v,...(v==="g"?{g}:v==="i"?{sec,i,side}:{}),miss:missing}:{home:dflt};history.replaceState(null,"","#"+new URLSearchParams(p))}
+ const p=look?{look,v,...(v==="g"?{g}:v==="i"?{sec,i,side}:{})}:{home:dflt};history.replaceState(null,"","#"+new URLSearchParams(p))}
 if(P.home){dflt=P.home;look=""}
 const pic=s=>s===2||s===3?2:1;
 const go=k=>{if(k>=0&&k<SETS[sec].items.length){i=k;draw()}};
